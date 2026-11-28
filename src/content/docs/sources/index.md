@@ -19,6 +19,7 @@ See [Standards status](/SoCal-Super-Standards/bulletins/standards-status/) for w
 | LA Supplemental Street Design Guide (BOE and LADOT) | Feb 2020, rev. May 2020 | Current as provided | [Full document](/SoCal-Super-Standards/ladot/supplemental-street-design-guide/) |
 | LA Complete Streets Design Guide | Amendment III | Current as provided | [Full document](/SoCal-Super-Standards/ladot/complete-streets/) |
 | LADOT 2028 Games Active Transportation Design Guide | 06/2026 print | Current (supersedes 09/2025) | [Full document](/SoCal-Super-Standards/ladot/games-corridors/) |
+| LADOT Worksite Traffic Control Plan (WTCP) Standard Plans | Approved 02/2020 | Current as provided | [Full plan set (with and without bike lanes)](/SoCal-Super-Standards/ladot/work-zone-standard-plans/) |
 | LADOT Marked Crosswalk Guidelines | Rev. 10/2020 | Current as provided | [Full document](/SoCal-Super-Standards/ladot/marked-crosswalks/) |
 | LADOT Drafting Standards for Striping and Signal Plans | Feb 2005 | Current as provided | [Full document](/SoCal-Super-Standards/ladot/cad-standards/) |
 | LADOT Parking Standards (Council File 22-0922 exhibits) | As filed 10/2022 | Check for a newer version | [Full document](/SoCal-Super-Standards/ladot/parking/) |

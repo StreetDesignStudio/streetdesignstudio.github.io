@@ -91,6 +91,8 @@ def render(root,details):
         statewide=editorial('statewide')
         guides=editorial('guides')
         if statewide:body.extend([statewide,''])
+        agency_visual=editorial('ladot-wtcp')      # LADOT work zone standard plans, kept like the statewide block
+        if agency_visual:body.extend([agency_visual,''])
         for label,_,r,caption in groups.get(slug,[]):body+=['### '+label,'',graphic(label,r,caption),'']
         for number in EXTRA.get(slug,[]):
             agency='Federal MUTCD' if slug=='signals' else 'CA MUTCD 2026'

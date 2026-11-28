@@ -94,6 +94,7 @@ jobs:
           python3 -I pipeline/check_links.py
           python3 -I pipeline/check_link_targets.py
           python3 -I pipeline/check_sign_names.py
+          python3 -I pipeline/check_ladot_markings.py
           python3 pipeline/check_declutter.py
           python3 pipeline/check_printed_citations.py
           python3 -I pipeline/check_bike_refs.py

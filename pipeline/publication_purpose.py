@@ -9,6 +9,7 @@ PURPOSE = {
     'fhwa/step-uncontrolled-crossings': 'Use site conditions and crash patterns to select a treatment for an uncontrolled pedestrian crossing. The guide covers site inventory, countermeasure selection and monitoring.',
     'ladot/cad-standards': 'Check LADOT drawing conventions, layer names and sheet setup before drafting or reviewing a plan submittal.',
     'ladot/complete-streets': 'Find the street classification, then compare the design elements assigned to that street type.',
+    'ladot/work-zone-standard-plans': 'Pick the worksite traffic control plan that matches the street: lanes in each direction, bike lane or not, and where the work sits, then check its general notes.',
     'ladot/games-corridors': 'Look up LADOT design details for active transportation on 2028 Games corridors, including bikeways, intersections and curb treatments.',
     'ladot/geometric-plan-sample': 'Review the sample geometric plan for sheet layout, callouts and presentation of the proposed design.',
     'ladot/marked-crosswalks': 'Check the City’s criteria for installing a marked crossing, then review the controls and markings for that location.',

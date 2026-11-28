@@ -39,7 +39,8 @@ def add_cad_tabs(root):
 CATEGORY_LABELS = {
     'cat-lines': 'Striping details', 'cat-arrows': 'Arrows', 'cat-words': 'Words and symbols',
     'cat-crosswalks': 'Crosswalks', 'cat-applications': 'Lane-use examples', 'cat-bike': 'Bicycle markings',
-    'cat-color': 'Colored pavement', 'cat-curb': 'Curb paint', 'cat-local': 'Local agency standards',
+    'cat-color': 'Colored pavement', 'cat-curb': 'Curb paint', 'cat-parking': 'Parking stalls',
+    'cat-calming': 'Raised crossings and calming', 'cat-local': 'Other local standards',
 }
 
 
