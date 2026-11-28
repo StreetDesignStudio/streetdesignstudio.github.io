@@ -128,9 +128,9 @@ Draw stripes, conduit and utility lines with line types, not blocks. Load a pack
 
 | Package | Line types | Units |
 |---|---|---|
-| [SSS-STRIPING-PLAN.lin]({BASE}/downloads/cad-tools/SSS-STRIPING-PLAN.lin) | Lane line (7 ft and 17 ft), two-way left-turn lane (12 ft and 36 ft), bike lane line (4 ft and 8 ft), cat track, dotted extension, and a remove pattern for each | Feet, LTSCALE 1 |
-| [SSS-SIGNAL-PLAN.lin]({BASE}/downloads/cad-tools/SSS-SIGNAL-PLAN.lin) | Existing and remove signal conduit, remove equipment, substructure, abandon, remove pedestrian phase, match line | Feet, LTSCALE 1 |
-| [SSS-SURVEY-UTILITY.lin]({BASE}/downloads/cad-tools/SSS-SURVEY-UTILITY.lin) | Electric, gas, water, telephone, fiber, storm drain and sewer lines (plain and painted), fences, top and toe of slope, flow line, edge of pavement | Plotted inches, PSLTSCALE 1 |
+| [STRIPING-PLAN.lin]({BASE}/downloads/cad-tools/STRIPING-PLAN.lin) | Lane line (7 ft and 17 ft), two-way left-turn lane (12 ft and 36 ft), bike lane line (4 ft and 8 ft), cat track, dotted extension, and a remove pattern for each | Feet, LTSCALE 1 |
+| [SIGNAL-PLAN.lin]({BASE}/downloads/cad-tools/SIGNAL-PLAN.lin) | Existing and remove signal conduit, remove equipment, substructure, abandon, remove pedestrian phase, match line | Feet, LTSCALE 1 |
+| [SURVEY-UTILITY.lin]({BASE}/downloads/cad-tools/SURVEY-UTILITY.lin) | Electric, gas, water, telephone, fiber, storm drain and sewer lines (plain and painted), fences, top and toe of slope, flow line, edge of pavement | Plotted inches, PSLTSCALE 1 |
 
 Read from the line type tables of LA plan sets: a signing and striping plan, a traffic signal plan and a topographic survey.
 

@@ -28,10 +28,10 @@ FEET_SCALES = [1, 2, 4, 5, 8, 10, 20, 40, 50, 100]          # 1 in = N ft
 INCH_SCALES = [0.25, 0.5, 1, 2, 4, 8]                       # 1 in = N plotted in (signals are drawn in plotted inches)
 
 LIBRARIES = [
-    {'file': 'SSS-PMARK-LIBRARY.dwg', 'route': 'markings/cad', 'units': 'ft', 'layer': 'P-PMARK',
-     'title': 'SSS PAVEMENT MARKING BLOCKS', 'pick': lambda r: not r.get('dynamic')},
-    {'file': 'SSS-SIGNAL-LIBRARY.dwg', 'route': 'signals/cad', 'units': 'in', 'layer': 'P-SIGNAL',
-     'title': 'SSS CALTRANS ELECTRICAL SYMBOLS (ES-1A TO ES-1C)', 'pick': lambda r: r['code'].startswith('CT-ES')},
+    {'file': 'PAVEMENT-MARKING-LIBRARY.dwg', 'route': 'markings/cad', 'units': 'ft', 'layer': 'P-PMARK',
+     'title': 'PAVEMENT MARKING BLOCKS', 'pick': lambda r: not r.get('dynamic')},
+    {'file': 'SIGNAL-LIBRARY.dwg', 'route': 'signals/cad', 'units': 'in', 'layer': 'P-SIGNAL',
+     'title': 'CALTRANS ELECTRICAL SYMBOLS (ES-1A TO ES-1C)', 'pick': lambda r: r['code'].startswith('CT-ES')},
 ]
 
 

@@ -37,21 +37,21 @@ tableOfContents: false
 
 | File | Use |
 |---|---|
-| [SSS-ARCH-D-SHEET.dwt](/SoCal-Super-Standards/downloads/cad-tools/SSS-ARCH-D-SHEET.dwt) | 24 x 36 in sheet template (feet) with the SSS layers, NOPLOT and a title strip |
-| [SSS-PLAN-BLACK.ctb](/SoCal-Super-Standards/downloads/cad-tools/SSS-PLAN-BLACK.ctb) | Plot style: every color plots black |
-| [SSS-STRIPING-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SSS-STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
-| [SSS-SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SSS-SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
-| [SSS-SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SSS-SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
-| [SSS-DYNAMIC-FAMILY-MAP.csv](/SoCal-Super-Standards/downloads/cad-tools/SSS-DYNAMIC-FAMILY-MAP.csv) | Which dynamic block and state each published block becomes |
-| [SSS-DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/SSS-DYNBUILD.zip) | Builds dynamic blocks in AutoCAD from one drawing: visibility states, rotation at the base point, array grips for crosswalks and bike crossings. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
-| [SSS-CAD-TOOLS.lsp](/SoCal-Super-Standards/downloads/cad-tools/SSS-CAD-TOOLS.lsp) | SSSDYNEXPORT: copies a drawing's dynamic blocks into a clean library with a CSV of their properties |
+| [ARCH-D-SHEET.dwt](/SoCal-Super-Standards/downloads/cad-tools/ARCH-D-SHEET.dwt) | 24 x 36 in sheet template (feet) with the standard layers, NOPLOT and a title strip |
+| [PLAN-BLACK.ctb](/SoCal-Super-Standards/downloads/cad-tools/PLAN-BLACK.ctb) | Plot style: every color plots black |
+| [STRIPING-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
+| [SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
+| [SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
+| [DYNAMIC-FAMILY-MAP.csv](/SoCal-Super-Standards/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv) | Which dynamic block and state each published block becomes |
+| [DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip) | Builds dynamic blocks in AutoCAD from one drawing: visibility states, rotation at the base point, array grips for crosswalks and bike crossings. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
+| [CAD-TOOLS.lsp](/SoCal-Super-Standards/downloads/cad-tools/CAD-TOOLS.lsp) | DYNEXPORT: copies a drawing's dynamic blocks into a clean library with a CSV of their properties |
 
 <details class="cad-more"><summary>Use the libraries in AutoCAD</summary>
 
 - **Blocks palette:** BLOCKSPALETTE, Libraries tab, then browse to a library DWG (or its folder). Drag a block in; it lands on its base point.
 - **DesignCenter:** ADCENTER, open a library DWG, Blocks, drag or double-click. Right-click the drawing and choose Create Tool Palette for a palette of the whole library.
 - **Tool palettes:** drag blocks from DesignCenter onto a palette. Set each tool's layer to the family layer (P-PMARK, P-SIGNAL, P-SIGN).
-- **Sheets:** every library opens with one 24 x 36 layout per block group, ready to plot with SSS-PLAN-BLACK.ctb.
+- **Sheets:** every library opens with one 24 x 36 layout per block group, ready to plot with PLAN-BLACK.ctb.
 
 </details>
 

@@ -1289,41 +1289,41 @@
         "title": "Lane defender, 15 ft"
       }
     ],
-    "note": "True size, one unit = one foot. Each drawing opens as one block insert on layer P-PMARK; block geometry is a SOLID hatch with its outline on layer 0, ByBlock. Base point: the middle of an arrow's tail, or the bottom center of a word or symbol (top center for yield line triangles, which sit on the line). Caltrans blocks follow the 2026 Standard Plans; (R) arrows are mirror images, as the plans direct. Stripes are drawn with line types (SSS-STRIPING-PLAN.lin), not blocks. Plan-library blocks are at true size. Green bike crossing dashes (PM-BIKE-XING) repeat every 8 ft along the crossing path (ARRAYPATH). Raised elements are plan outlines at true size.",
+    "note": "True size, one unit = one foot. Each drawing opens as one block insert on layer P-PMARK; block geometry is a SOLID hatch with its outline on layer 0, ByBlock. Base point: the middle of an arrow's tail, or the bottom center of a word or symbol (top center for yield line triangles, which sit on the line). Caltrans blocks follow the 2026 Standard Plans; (R) arrows are mirror images, as the plans direct. Stripes are drawn with line types (STRIPING-PLAN.lin), not blocks. Plan-library blocks are at true size. Green bike crossing dashes (PM-BIKE-XING) repeat every 8 ft along the crossing path (ARRAYPATH). Raised elements are plan outlines at true size.",
     "downloads": [
       {
-        "label": "SSS-PMARK-LIBRARY.dwg",
-        "path": "downloads/markings/cad/SSS-PMARK-LIBRARY.dwg",
+        "label": "PAVEMENT-MARKING-LIBRARY.dwg",
+        "path": "downloads/markings/cad/PAVEMENT-MARKING-LIBRARY.dwg",
         "note": "every static marking block in one drawing, one 24 x 36 sheet per group, for the Blocks palette, DesignCenter or a tool palette"
       },
       {
-        "label": "SSS-STRIPING-PLAN.lin",
-        "path": "downloads/cad-tools/SSS-STRIPING-PLAN.lin",
+        "label": "STRIPING-PLAN.lin",
+        "path": "downloads/cad-tools/STRIPING-PLAN.lin",
         "note": "striping line types from LA plan sets: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet"
       },
       {
-        "label": "SSS-SIGNAL-PLAN.lin",
-        "path": "downloads/cad-tools/SSS-SIGNAL-PLAN.lin",
+        "label": "SIGNAL-PLAN.lin",
+        "path": "downloads/cad-tools/SIGNAL-PLAN.lin",
         "note": "signal and electrical line types: conduit, remove conduit, remove equipment, substructure, abandon, in feet"
       },
       {
-        "label": "SSS-SURVEY-UTILITY.lin",
-        "path": "downloads/cad-tools/SSS-SURVEY-UTILITY.lin",
+        "label": "SURVEY-UTILITY.lin",
+        "path": "downloads/cad-tools/SURVEY-UTILITY.lin",
         "note": "survey and utility line types: painted and plain utility lines, fences, slopes, edge of pavement, in plotted inches"
       },
       {
-        "label": "SSS-CAD-TOOLS.lsp",
-        "path": "downloads/cad-tools/SSS-CAD-TOOLS.lsp",
-        "note": "AutoCAD routine SSSDYNEXPORT: copies a drawing's dynamic blocks, cleaned and renamed, into one library DWG with a CSV of their visibility states and other dynamic properties"
+        "label": "CAD-TOOLS.lsp",
+        "path": "downloads/cad-tools/CAD-TOOLS.lsp",
+        "note": "AutoCAD routine DYNEXPORT: copies a drawing's dynamic blocks, cleaned and renamed, into one library DWG with a CSV of their visibility states and other dynamic properties"
       },
       {
-        "label": "SSS-STRIPING-PLAN-LIBRARY.dwg",
-        "path": "downloads/markings/cad/SSS-STRIPING-PLAN-LIBRARY.dwg",
+        "label": "STRIPING-PLAN-LIBRARY.dwg",
+        "path": "downloads/markings/cad/STRIPING-PLAN-LIBRARY.dwg",
         "note": "every block from the LA signing and striping plan library in one drawing, grips and visibility states intact"
       },
       {
-        "label": "SSS-SIGNAL-PLAN-LIBRARY.dwg",
-        "path": "downloads/signals/cad/SSS-SIGNAL-PLAN-LIBRARY.dwg",
+        "label": "SIGNAL-PLAN-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-PLAN-LIBRARY.dwg",
         "note": "every block from the LA traffic signal plan library in one drawing (signals, arrows, sign posts, site items), grips and visibility states intact"
       }
     ]
@@ -3641,18 +3641,18 @@
     "note": "Caltrans 2026 electrical legend symbols (Standard Plans ES-1A, ES-1B and ES-1C) at plotted size: one unit = one plotted inch, insert at the drawing scale (x40 at 1\" = 40'), base point at the Caltrans cell origin. LA plan-library blocks (PM-, SG-, SN-, SV-) are in feet at plan size, insert at 1; most are dynamic with existing, proposed, remove and abandon states on E-, P-, R- and A- layers. Every drawing opens as block inserts only, geometry on layer 0 ByBlock or its state layer.",
     "downloads": [
       {
-        "label": "SSS-SIGNAL-LIBRARY.dwg",
-        "path": "downloads/signals/cad/SSS-SIGNAL-LIBRARY.dwg",
+        "label": "SIGNAL-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-LIBRARY.dwg",
         "note": "every Caltrans ES-1 symbol in one drawing, one 24 x 36 sheet per group, for the Blocks palette, DesignCenter or a tool palette"
       },
       {
-        "label": "SSS-SIGNAL-PLAN-LIBRARY.dwg",
-        "path": "downloads/signals/cad/SSS-SIGNAL-PLAN-LIBRARY.dwg",
+        "label": "SIGNAL-PLAN-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-PLAN-LIBRARY.dwg",
         "note": "every block from the LA traffic signal plan library in one drawing (signals, arrows, sign posts, site items), grips and visibility states intact"
       },
       {
-        "label": "SSS-SURVEY-LIBRARY.dwg",
-        "path": "downloads/signals/cad/SSS-SURVEY-LIBRARY.dwg",
+        "label": "SURVEY-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SURVEY-LIBRARY.dwg",
         "note": "every survey symbol in one drawing, grips and visibility states intact"
       }
     ]

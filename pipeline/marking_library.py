@@ -15,7 +15,7 @@ from ezdxf import bbox
 
 CATALOG = Path('data/reference/design-blocks.json')
 FOLDER = Path('public/downloads/markings/cad')
-NAME = 'SSS-PMARK-LIBRARY.dwg'
+NAME = 'PAVEMENT-MARKING-LIBRARY.dwg'
 GAP = 4.0      # ft between blocks
 TEXT = 1.0     # ft label height
 

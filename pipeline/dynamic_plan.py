@@ -3,7 +3,7 @@
 Reads data/reference/dynamic-plan.json (revision 2: families drawn from the LA plan drawings, example dynamic
 blocks kept as masters) and writes
   src/content/docs/cad/dynamic-blocks.md                 the plan, one card per dynamic block
-  public/downloads/cad-tools/SSS-DYNAMIC-FAMILY-MAP.csv   block, dynamic block, state, master (drives build and swap)
+  public/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv   block, dynamic block, state, master (drives build and swap)
 
   python3 pipeline/dynamic_plan.py
 """
@@ -60,7 +60,7 @@ description: How every pavement marking, signal and survey block folds into dyna
 tableOfContents: false
 ---
 
-<div class="srcbar">Built from LA plan drawings: a signing and striping plan, a traffic signal plan and a topographic survey. Their dynamic blocks, line types and setbacks were read from the drawings. <a href="{BASE}/downloads/cad-tools/SSS-DYNAMIC-FAMILY-MAP.csv">Family map (CSV)</a></div>
+<div class="srcbar">Built from LA plan drawings: a signing and striping plan, a traffic signal plan and a topographic survey. Their dynamic blocks, line types and setbacks were read from the drawings. <a href="{BASE}/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv">Family map (CSV)</a></div>
 
 <div class="dyn-figs"><p><b>{mn + sn + vn}</b> blocks</p><p><b>{len(fams)}</b> dynamic blocks</p><p><b>{kept}</b> plan library blocks kept as drawn</p><p><b>{len(PLAN["retired"])}</b> striping blocks now <a href="{BASE}/markings/line-types/#cad-line-types">line types</a></p></div>
 
@@ -89,5 +89,5 @@ w.writerow(['block', 'dynamic_block', 'state', 'master'])
 for f in fams:
     for m in f['members']: w.writerow([m['block'], f['name'], m['state'], f['master']])
 for r in PLAN['retired']: w.writerow([r['block'], 'line type', r['block'], r['replaced_by']])
-Path('public/downloads/cad-tools/SSS-DYNAMIC-FAMILY-MAP.csv').write_text(buf.getvalue())
+Path('public/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv').write_text(buf.getvalue())
 print(len(fams), 'dynamic blocks,', mn + sn + vn, 'blocks')

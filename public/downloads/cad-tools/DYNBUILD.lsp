@@ -1,10 +1,10 @@
-;;; SSS-DYNBUILD.lsp  ·  SoCal Super Standards dynamic block builder (v5)
+;;; DYNBUILD.lsp  ·  SoCal Super Standards dynamic block builder (v5)
 ;;;
-;;; Open SSS-DYNAMIC-SOURCE.dwg, APPLOAD this file, then run:
-;;;   SSSDYNTEST    builds four samples (turn arrow, continental crosswalk, green bike crossing, a signal head)
-;;;   SSSDYNBUILD   builds every family listed in the drawing
-;;;   SSSDYNONE     builds one family by name
-;;; Save the drawing and send it back. Each run writes SSS-DYNBUILD.log beside the drawing with a
+;;; Open DYNAMIC-SOURCE.dwg, APPLOAD this file, then run:
+;;;   DYNTEST    builds four samples (turn arrow, continental crosswalk, green bike crossing, a signal head)
+;;;   DYNBUILD   builds every family listed in the drawing
+;;;   DYNONE     builds one family by name
+;;; Save the drawing and send it back. Each run writes DYNBUILD.log beside the drawing with a
 ;;; PASS or FAIL line per family; send the log too if anything fails.
 ;;;
 ;;; What each family gets (all about the base point at 0,0):
@@ -22,7 +22,7 @@
 
 ;; ---------------------------------------------------------------- utilities
 (defun sss:log (msg)
-  (princ (strcat "\nSSS: " msg))
+  (princ (strcat "\nDYN: " msg))
   (if *sss-log* (write-line msg *sss-log*))
   msg)
 
@@ -95,7 +95,7 @@
 
 ;; ---------------------------------------------------------------- family list
 (defun sss:dict ()
-  (cdr (assoc -1 (dictsearch (namedobjdict) "SSS_DYNAMIC"))))
+  (cdr (assoc -1 (dictsearch (namedobjdict) "DYN_FAMILIES"))))
 
 (defun sss:read (d key / x out st)
   ;; one family XRECORD -> assoc list; states as (name block lines spacing)
@@ -109,7 +109,7 @@
       (reverse out))))
 
 (defun sss:families (/ d i key out f)
-  (if (null (setq d (sss:dict))) (progn (sss:log "No SSS_DYNAMIC list: open SSS-DYNAMIC-SOURCE.dwg first.") nil)
+  (if (null (setq d (sss:dict))) (progn (sss:log "No DYN_FAMILIES list: open DYNAMIC-SOURCE.dwg first.") nil)
     (progn
       (setq i 0)
       (while (setq f (sss:read d (setq key (strcat "F" (substr (itoa (+ 1000 i)) 2)))))
@@ -143,7 +143,7 @@
   ;; 1. place every state at the base point, each on its own temporary layer
   (setq made (ssadd) i 0)
   (foreach st states            ; st = (name block lines spacing)
-    (setq i (1+ i) tag (sss:layer (strcat "SSS$STATE$" (itoa i))))
+    (setq i (1+ i) tag (sss:layer (strcat "DYN$STATE$" (itoa i))))
     (sss:layer (strcat tag "$L"))
     (sss:layer (strcat tag "$U"))
     (if (/= (cadr st) "")
@@ -161,7 +161,7 @@
   (sss:cmd (list "_.-BEDIT" name))
   (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (exit)))
   (command "_.ZOOM" "_E")
-  (setq all (sss:sel '((-4 . "<OR") (8 . "SSS$STATE$*") (-4 . "OR>"))))
+  (setq all (sss:sel '((-4 . "<OR") (8 . "DYN$STATE$*") (-4 . "OR>"))))
   ;; length grip and arrays (crosswalks, bike crossings)
   (if (= (sss:get f 72) 1)
     (sss:step "length" '(lambda ()
@@ -170,9 +170,9 @@
                      "1")))
       (setq sp 0.0)
       (foreach st states (if (> (cadddr st) 0) (setq sp (cadddr st))))
-      (if (and lin (> sp 0) (setq ss (sss:sel '((8 . "SSS$STATE$*$U")))))
+      (if (and lin (> sp 0) (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
         (sss:cmd (list "_.BACTIONTOOL" "_Array" lin ss "" (rtos sp 2 4))))
-      (if (and lin (setq ss (sss:sel '((8 . "SSS$STATE$*$L")))))
+      (if (and lin (setq ss (sss:sel '((8 . "DYN$STATE$*$L")))))
         (sss:cmd (list "_.BACTIONTOOL" "_Stretch" lin ""
                        (if (= axis 0) (list (- (car len) 0.5) -2.0 0.0) (list -2.0 (- (cadr len) 0.5) 0.0))
                        (if (= axis 0) (list (+ (car len) 0.5) 14.0 0.0) (list 14.0 (+ (cadr len) 0.5) 0.0))
@@ -182,7 +182,7 @@
         (progn
           (setq w (car (sss:get f 13)))
           (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list w 0.0 0.0) (list (/ w 2.0) (- (* 1.5 r)) 0.0) "1")))
-          (if (and wid (setq ss (sss:sel '((8 . "SSS$STATE$*$U")))))
+          (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
             (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list (- w 0.5) -1.0 0.0) (list (+ w 0.5) 3.0 0.0) ss "")))))
       t)))
   ;; flip about the lane center (lane arrows)
@@ -207,7 +207,7 @@
       (sss:cmd (list "_.BPARAMETER" "_Visibility" (list 0.0 (- (* 1.5 r)) 0.0) "1"))
       (setq i 0)
       (foreach st states
-        (setq i (1+ i) tag (strcat "SSS$STATE$" (itoa i)))
+        (setq i (1+ i) tag (strcat "DYN$STATE$" (itoa i)))
         (sss:cmd (list "_.-BVSTATE" "_New" (car st) "_Hide"))
         (setq ss (sss:state-set tag))
         (foreach p (list lin wid flp rot) (if p (setq ss (if ss (ssadd p ss) (ssadd p)))))
@@ -217,7 +217,7 @@
       (sss:cmd (list "_.-BVSTATE" "_Delete" "VisibilityState0"))
       t)))
   ;; temporary layers back to 0
-  (if (setq ss (sss:sel '((8 . "SSS$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
+  (if (setq ss (sss:sel '((8 . "DYN$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
   (sss:cmd (list "_.BSAVE"))
   (sss:cmd (list "_.BCLOSE"))
   (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (exit)))
@@ -244,7 +244,7 @@
       (sss:log (strcat (if (vl-every 'eval want) "  PASS " "  FAIL ") name
                        "  visibility " (itoa nvis) "/" (itoa (if (> n 1) n 0))
                        "  properties: " (sss:join (reverse names) ", ")))))
-  (sss:cmd (list "_.-PURGE" "_LA" "SSS$STATE$*" "_N"))
+  (sss:cmd (list "_.-PURGE" "_LA" "DYN$STATE$*" "_N"))
   name)
 
 (defun sss:state-set (tag)
@@ -264,8 +264,8 @@
 
 ;; ---------------------------------------------------------------- run
 (defun sss:run (pick / fams vars old done failed r)
-  (setq *sss-log* (open (strcat (getvar "DWGPREFIX") "SSS-DYNBUILD.log") "a"))
-  (sss:log (strcat "---- SSS-DYNBUILD v5  " (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
+  (setq *sss-log* (open (strcat (getvar "DWGPREFIX") "DYNBUILD.log") "a"))
+  (sss:log (strcat "---- DYNBUILD v5  " (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
                    "  AutoCAD " (getvar "ACADVER")))
   (sss:bclose-discard)
   (setq vars '("CMDECHO" "FILEDIA" "CMDDIA" "EXPERT" "ATTREQ" "OSMODE" "INSUNITS" "CLAYER" "PICKFIRST"
@@ -296,9 +296,9 @@
   (setq *sss-log* nil)
   (princ))
 
-(defun c:SSSDYNTEST () (sss:run '("TURN ARROW" "CROSSWALK CONTINENTAL" "BIKE XING GREEN" "SIGNAL HEAD RYG")))
-(defun c:SSSDYNBUILD () (sss:run nil))
-(defun c:SSSDYNONE (/ n) (if (/= "" (setq n (getstring T "\nBlock name (for example STOP or TURN ARROW): "))) (sss:run (list (strcase n)))))
+(defun c:DYNTEST () (sss:run '("TURN ARROW" "CROSSWALK CONTINENTAL" "BIKE XING GREEN" "SIGNAL HEAD RYG")))
+(defun c:DYNBUILD () (sss:run nil))
+(defun c:DYNONE (/ n) (if (/= "" (setq n (getstring T "\nBlock name (for example STOP or TURN ARROW): "))) (sss:run (list (strcase n)))))
 
-(princ "\nSSS-DYNBUILD v5 loaded. SSSDYNTEST builds four samples; SSSDYNBUILD builds them all.")
+(princ "\nDYNBUILD v5 loaded. DYNTEST builds four samples; DYNBUILD builds them all.")
 (princ)

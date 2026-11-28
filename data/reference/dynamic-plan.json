@@ -1,5 +1,5 @@
 {
- "note": "Dynamic block plan, revision 2 (2026-11-28), from the LA plan drawings (signing and striping, traffic signal and survey). Example dynamic blocks are masters kept as drawn; published blocks fold in only where base point and actions match. Striping detail blocks retired into line types (SSS-STRIPING-PLAN.lin).",
+ "note": "Dynamic block plan, revision 2 (2026-11-28), from the LA plan drawings (signing and striping, traffic signal and survey). Example dynamic blocks are masters kept as drawn; published blocks fold in only where base point and actions match. Striping detail blocks retired into line types (STRIPING-PLAN.lin).",
  "families": [
   {
    "id": "ARROW",
@@ -2533,199 +2533,199 @@
  "retired": [
   {
    "block": "CT-DET-1",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-2",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-5",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-6",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-8",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-9",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-9A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-11",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-12",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-12A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-15",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-16",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-18",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-19",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-21",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-22",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-24",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-25",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-25A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-26",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-27",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-27B",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-27C",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-28",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-29",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-31",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-32",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-34",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-34A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-35",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-35A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-36",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-36A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-36B",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-37",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-37B",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-37D",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-38",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-38A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-38B",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-38D",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-39",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-39A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-40",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-41",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-42",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-44A",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-44B",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   },
   {
    "block": "CT-DET-45",
-   "replaced_by": "SSS-STRIPING-PLAN.lin"
+   "replaced_by": "STRIPING-PLAN.lin"
   }
  ]
 }
