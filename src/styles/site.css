@@ -1435,3 +1435,7 @@ table.cad-downloads td{vertical-align:middle;padding:.35rem .6rem .35rem 0}
 .dyn-chips img{display:block;width:4.2rem;height:3.2rem;object-fit:contain;background:var(--sl-color-gray-6);border-radius:.3rem;padding:.2rem;margin-bottom:.15rem}
 .dyn-kept li{width:5.4rem}.dyn-kept img{width:5.4rem;height:4rem}
 @media (max-width:50rem){.dyn-fam{grid-template-columns:5rem minmax(0,1fr);align-items:start}.dyn-from{grid-column:1/-1}.dyn-hero{width:5rem;height:5rem}.dyn-hero img{width:4.2rem;height:4.2rem}.dyn-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* LADOT drawings inside each marking category */
+.sl-markdown-content h3.mcat-sub{font-size:1rem;margin:1.25rem 0 .5rem;padding-top:.75rem;border-top:1px solid var(--sl-color-gray-5)}
+.sl-markdown-content h3.mcat-sub .mcat-note{display:block;font-weight:400;font-size:.85rem;margin-top:.25rem;color:var(--sl-color-gray-2)}

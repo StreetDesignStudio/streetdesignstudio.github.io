@@ -18,6 +18,23 @@ Work zones, closures, detours, tapers, channelizing devices and pedestrian and b
 </div>
 <!-- /topic-statewide -->
 
+<!-- topic-ladot-wtcp -->
+### LADOT worksite traffic control plan standard plans
+
+Every LADOT WTCP standard plan, by lanes in each direction and whether the street has a bike lane: [open the plan set](/SoCal-Super-Standards/ladot/work-zone-standard-plans/).
+
+<div class="type-gallery">
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/01-one-lane-each-direction-no-bike-lane/#p3"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0003.webp" alt="LADOT WTCP, One lane each direction, no bike lane, Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane" /></a><figcaption>One lane each direction, no bike lane: Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/02-two-lanes-each-direction-no-bike-lane/#p24"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0003.webp" alt="LADOT WTCP, Two lanes each direction, no bike lane, Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane" /></a><figcaption>Two lanes each direction, no bike lane: Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/03-three-lanes-each-direction-no-bike-lane/#p69"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0003.webp" alt="LADOT WTCP, Three lanes each direction, no bike lane, Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane" /></a><figcaption>Three lanes each direction, no bike lane: Far Side – Right Side Closure; Narrowing of Lane & No Bike Lane</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/04-one-lane-each-direction-with-bike-lane/#p116"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0116.webp" alt="LADOT WTCP, One lane each direction, with bike lane, Far Side – Right Side Closure & Bike Lane Closure" /></a><figcaption>One lane each direction, with bike lane: Far Side – Right Side Closure & Bike Lane Closure</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/05-two-lanes-each-direction-with-bike-lane/#p137"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0116.webp" alt="LADOT WTCP, Two lanes each direction, with bike lane, Far Side – Right Side Closure & Bike Lane Closure" /></a><figcaption>Two lanes each direction, with bike lane: Far Side – Right Side Closure & Bike Lane Closure</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/06-three-lanes-each-direction-with-bike-lan/#p178"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0116.webp" alt="LADOT WTCP, Three lanes each direction, with bike lane, Far Side – Right Side Closure & Bike Lane Closure" /></a><figcaption>Three lanes each direction, with bike lane: Far Side – Right Side Closure & Bike Lane Closure</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/07-curb-and-gutter-replacement/#p201"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0201.webp" alt="LADOT WTCP, Curb and gutter replacement, Near side, two or three lanes each direction, no bike lane, curb lane under 18 ft: right lane closure" /></a><figcaption>Curb and gutter replacement: Near side, two or three lanes each direction, no bike lane, curb lane under 18 ft: right lane closure</figcaption></figure>
+  <figure class="mfig"><a href="/SoCal-Super-Standards/ladot/work-zone-standard-plans/08-corner-ramp-replacement/#p222"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/work-zone-standard-plans/p0222.webp" alt="LADOT WTCP, Corner ramp replacement, Condition 1: Primary street with bike lane and parking, secondary street with bike lane and parking" /></a><figcaption>Corner ramp replacement: Condition 1: Primary street with bike lane and parking, secondary street with bike lane and parking</figcaption></figure>
+</div>
+<!-- /topic-ladot-wtcp -->
+
 <!-- topic-guides -->
 <details class="topic-list"><summary>Federal Guidance (FHWA, U.S. Access Board)</summary>
 

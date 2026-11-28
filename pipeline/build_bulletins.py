@@ -443,6 +443,7 @@ LA_REF = [
  ("Supplemental Street Design Guide", "July 2020", f"{BASE}/ladot/supplemental-street-design-guide/", "Bus bulbs, curb extensions, separated bikeways"),
  ("2028 Games Corridors Design Guide", "2025-2026", f"{BASE}/ladot/games-corridors/", "Games route S&S details"),
  ("Traffic Signal Design Notes", "March 2023", "https://ladot.lacity.gov/sites/default/files/2026-04/traffic-signal-design-notes-03-2023.pdf", "Signal plan sign notes (SN series)"),
+ ("Worksite Traffic Control Plan (WTCP) Standard Plans", "February 2020", f"{BASE}/ladot/work-zone-standard-plans/", "Work zones with and without bike lanes, curb and gutter and corner ramp replacement"),
  ("Worksite Traffic Control Plans Design Review Checklist", "ver. 1, Aug 2022", "https://ladot.lacity.gov/sites/default/files/2026-04/mca-checklist-worksite-traffic-control-plans-wtcp.pdf", "Temporary striping and WTCP title sheet contents"),
  ("Drafting Standards for Striping and Signal Plans (Final Drafting Manual)", "February 2005", "https://ladot.lacity.gov/sites/default/files/documents/final-drafting-manual.pdf", "Line types, weights, text, title blocks"),
 ]

@@ -168,7 +168,7 @@ export default defineConfig({
         { label: 'LA County Agencies', collapsed: true, items: [
           { label: "LA BOE Street Design Manual", link: "/boe/street-design/" },
           ...cityAgencyDocs,
-          { label: 'LADOT (12 Manuals & Drawings)', collapsed: true, items: [
+          { label: 'LADOT (13 Manuals & Drawings)', collapsed: true, items: [
             { label: 'All LADOT Documents', link: '/ladot/' },
             ...ladotDocs,
           ] },
