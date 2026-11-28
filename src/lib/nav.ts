@@ -131,23 +131,6 @@ function init() {
         { label: `All ${src} drawings`, href: `${BASE}/details/?src=${encodeURIComponent(src)}` },
       );
     }
-    // Secondary LADOT detail pages not listed as primary items in details.json
-    const ladotDir = './src/content/docs/details/ladot';
-    if (fs.existsSync(ladotDir)) {
-      const extras: NavLink[] = [];
-      for (const f of fs.readdirSync(ladotDir).sort()) {
-        if (!f.endsWith('.md')) continue;
-        const slug = f.slice(0, -3);
-        const id = `details/ladot/${slug}`;
-        if (!NAV_MAP.has(id)) {
-          const num = slug.replace(/^.*?(s-\d+(?:-\d+)?)$/i, '$1').toUpperCase().replace(/-/g, '.').replace(/^S\./, 'S-');
-          extras.push({ label: `${num} (secondary sheet)`, href: `${BASE}/${id}/` });
-        }
-      }
-      if (extras.length) {
-        registerSeq(extras, { label: 'All LADOT drawings', href: `${BASE}/details/?sg=LADOT&type=Standard+drawing` });
-      }
-    }
   } catch {}
 
   // 7. Sign Library pages (ordered as in data/signs/signs.json)

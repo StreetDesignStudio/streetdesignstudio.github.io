@@ -64,17 +64,20 @@ if (id && id !== '404') {
       if (grp) crumbs.push({ label: grp });
     }
   } else if (top === 'details') {
-    if (segs.length > 1) {
-      crumbs.push({ label: 'Detail & Drawing Index', href: `${BASE}/details/` });
-      const agMap: Record<string, [string, string]> = {
-        ladot: ['LADOT Drawings', `${BASE}/details/?sg=LADOT&type=Standard+drawing`],
-        caltrans: ['Caltrans Standard Plans', `${BASE}/details/?sg=Caltrans&type=Standard+drawing`],
-        burbank: ['Burbank Standard Plans', `${BASE}/details/?sg=Burbank&type=Standard+drawing`],
-        pasadena: ['Pasadena Standard Plans', `${BASE}/details/?sg=Pasadena&type=Standard+drawing`],
-      };
-      const ag = agMap[segs[1]];
-      if (ag) crumbs.push({ label: ag[0], href: ag[1] });
-    }
+    // a drawing page lives inside the publication that issues it
+    const GUIDES: [string, string, [string, string][]][] = [
+      ['ladot', 'mpp-531-', [['Agencies', '/agencies/'], ['LADOT', '/ladot/'], ['MPP 531', '/ladot/mpp-531/']]],
+      ['ladot', 'mpp-521-', [['Agencies', '/agencies/'], ['LADOT', '/ladot/'], ['MPP 521', '/ladot/mpp-521/']]],
+      ['ladot', 'red-book-', [['Agencies', '/agencies/'], ['LADOT', '/ladot/'], ['Red Book', '/ladot/red-book/']]],
+      ['ladot', 'supp-street-design-guide-', [['Agencies', '/agencies/'], ['LADOT', '/ladot/'], ['Supp. Street Design Guide', '/ladot/supplemental-street-design-guide/']]],
+      ['ladot', 'parking-standards-', [['Agencies', '/agencies/'], ['LADOT', '/ladot/'], ['Parking Standards', '/ladot/parking/']]],
+      ['caltrans', 'caltrans-std-plans-2026-', [['Agencies', '/agencies/'], ['Caltrans', '/caltrans/'], ['2026 Standard Plans', '/caltrans/standard-plans-2026/']]],
+      ['burbank', '', [['Cities', '/cities/'], ['Burbank Standard Plans', '/burbank/standard-plans/']]],
+      ['pasadena', '', [['Cities', '/cities/'], ['Pasadena Standard Plans', '/pasadena/standard-plans/']]],
+    ];
+    const guide = segs.length > 2 ? GUIDES.find(([a, prefix]) => a === segs[1] && (segs[2] || '').startsWith(prefix)) : undefined;
+    if (guide) for (const [label, href] of guide[2]) crumbs.push({ label, href: BASE + href });
+    else if (segs.length > 1) crumbs.push({ label: 'Detail & Drawing Index', href: `${BASE}/details/` });
   } else if (top === 'signs') {
     if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Sign chart', href: `${BASE}/signs/` });
   } else if (top === 'markings') {

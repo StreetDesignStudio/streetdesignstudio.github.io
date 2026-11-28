@@ -241,7 +241,7 @@
           block.append(sibling.cloneNode(true));
         }
       }
-      if(row.image && !block.querySelector('figure img')){
+      if(row.image && !block.querySelector('figure img, .sheet-card')){
         const fig=create('figure'),link=create('a'),im=create('img');fig.className='dfig';im.src=link.href=row.image;im.alt=row.title;
         link.append(im);fig.append(link);heading.after(fig);
       }

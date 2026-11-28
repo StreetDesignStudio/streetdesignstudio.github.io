@@ -13,12 +13,17 @@ from lxml import html
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
-from ladot_drawings import ownership, native_route
+from ladot_drawings import ownership, native_route, PRIMARY
 from current_catalog import BASE,read
 
 dist=Path('dist')
 editions=read('data/reference/ladot-editions.json')
 total=0
+first={}
+for key in PRIMARY:
+    with pymupdf.open(dist/'ladot-publications'/(key+'.pdf')) as pdf:
+        for code in ownership(key,pdf,read('data/docs/ladot__'+key+'.json'),editions[key]):first.setdefault(code,key)
+reprints=0
 for key,edition in editions.items():
     source=dist/'ladot-publications'/(key+'.pdf')
     assert sha256(source.read_bytes()).hexdigest()==edition['sha256']
@@ -32,6 +37,14 @@ for key,edition in editions.items():
             assert manual.xpath('//*[@id=$id]/a[@href=$href]',id='p'+str(page),href=BASE+'/ladot-publications/'+key+'.pdf#page='+str(page))
         for code,pages in groups.items():
             href=native_route(key,code)
+            if first[code]!=key:
+                # a reprint of a drawing issued in an earlier manual: one page, in that manual
+                home=native_route(first[code],code)
+                assert manual.xpath('//*[@data-drawing-index]//a[@href=$href]',href=home+'#sheet-1'),(key,code)
+                stub=(dist/href.removeprefix(BASE+'/')/'index.html').read_text()
+                assert 'http-equiv="refresh"' in stub and home in stub,(key,code)
+                reprints+=1
+                continue
             assert manual.xpath('//*[@data-drawing-index]//a[@href=$href]',href=href+'#sheet-1')
             rendered=html.parse(str(dist/href.removeprefix(BASE+'/')/'index.html'))
             plates=rendered.xpath('//figure[starts-with(@id,"sheet-")]')
@@ -42,7 +55,7 @@ for key,edition in editions.items():
                 assert fig.xpath('.//a[@href=$href]',href=edition['url']+'#page='+str(page))
                 assert published[page-1]['drawings']==[[code,i,len(pages)]],(key,code,page)
                 total+=1
-print(f'All {total} drawing sheets match native publisher indexes and scans.')
+print(f'All {total} drawing sheets match native publisher indexes and scans; {reprints} reprints open their first manual.')
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
