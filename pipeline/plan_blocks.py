@@ -162,8 +162,8 @@ SUBS = {'BIKE LANE ARROW': 'PM-DYN-SUB-BIKE-ARROW', 'BIKE-SYM2': 'PM-DYN-SUB-BIK
 FAMILIES = {'PM': ('markings/cad', 'P-PMARK'), 'SG': ('signals/cad', 'P-SIGNAL'), 'SN': ('signals/cad', 'P-SIGN'),
             'SV': ('signals/cad', 'E-SITE')}
 # one library per source drawing: a library cannot mix dynamic data from two drawings outside AutoCAD
-LIBRARIES = {'westwood-ss': 'SSS-STRIPING-PLAN-LIBRARY.dwg', 'westwood-ts': 'SSS-SIGNAL-PLAN-LIBRARY.dwg',
-             'westwood-survey': 'SSS-SURVEY-LIBRARY.dwg'}
+LIBRARIES = {'westwood-ss': 'STRIPING-PLAN-LIBRARY.dwg', 'westwood-ts': 'SIGNAL-PLAN-LIBRARY.dwg',
+             'westwood-survey': 'SURVEY-LIBRARY.dwg'}
 LIBRARY_ROUTE = {'westwood-ss': 'markings/cad', 'westwood-ts': 'signals/cad', 'westwood-survey': 'signals/cad'}
 STATE = {'SIGEQ': 'SIGNAL', 'SIGCOND': 'SIGNAL', 'SIGCIVIL': 'SITE', 'SIGN': 'SIGN', 'STRP-PVMTXT': 'PMARK',
          'STRP-PVM': 'PMARK', 'PMARK': 'PMARK', 'REMOVE': 'SIGN', 'REMOVE-STRP-PVMTXT': 'PMARK'}
@@ -544,7 +544,7 @@ def layout(doc, names, insert_layer=None):
             right = max(right, x)
             row_h = max(row_h, h + 2)
         sheet(doc, f'{gi + 1:02d} {group}', (x0 - 3, y - row_h - 3, x0 + right, 6.0), 'ft',
-              'SSS LA PLAN LIBRARY', group)
+              'LA PLAN LIBRARY', group)
     for n in old_sheets:     # the source drawing's own sheets do not belong in a block library
         doc.layouts.delete(n)
 
@@ -676,7 +676,7 @@ def publish(rows):
         for r in family:
             if r['group'] not in section['groups']:
                 section['groups'].append(r['group'])
-        downloads = [d for d in section.get('downloads', []) if d['label'] != 'SSS-PMARK-DYNAMIC.dwg'
+        downloads = [d for d in section.get('downloads', []) if d['label'] != 'PAVEMENT-MARKING-DYNAMIC.dwg'
                      and d['label'] not in LIBRARIES.values()]
         for source, library in LIBRARIES.items():
             if any(r['library'] == library for r in family):

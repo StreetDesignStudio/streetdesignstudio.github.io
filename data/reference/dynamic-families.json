@@ -4091,6 +4091,12 @@
    "placement": "Base at the sign face bottom center (the post)",
    "states": [
     {
+     "state": "STANDARD",
+     "code": "G33-1(CA)",
+     "id": "pico-g33-1-ca-799ed0",
+     "block": "G33-1(CA)$STANDARD"
+    },
+    {
      "state": "LEFT TURN",
      "code": "G33-1(CA)(LT)",
      "id": "pico-g33-1-ca-lt-10f66c0",
@@ -4404,6 +4410,12 @@
    "conditions": null,
    "placement": "Base at the sign face bottom center (the post)",
    "states": [
+    {
+     "state": "STANDARD",
+     "code": "R9-3bP",
+     "id": "pico-r9-3bp-14154d8",
+     "block": "R9-3bP$STANDARD"
+    },
     {
      "state": "LEFT",
      "code": "R9-3bP(L)",
@@ -4731,6 +4743,18 @@
      "code": "W1-1R",
      "id": "mutcd-sheet-w1-1r-1106e",
      "block": "W1-1$RIGHT"
+    },
+    {
+     "state": "LEFT TURN",
+     "code": "W1-1(LT)",
+     "id": "pico-w1-1-lt-587a58",
+     "block": "W1-1$LEFT-TURN"
+    },
+    {
+     "state": "RIGHT TURN",
+     "code": "W1-1(RT)",
+     "id": "pico-w1-1-rt-5438e0",
+     "block": "W1-1$RIGHT-TURN"
     }
    ]
   },
@@ -4809,6 +4833,12 @@
      "code": "W1-4R",
      "id": "mutcd-sheet-w1-4r-11102",
      "block": "W1-4$RIGHT"
+    },
+    {
+     "state": "LEFT TURN",
+     "code": "W1-4(LT)",
+     "id": "pico-w1-4-lt-1425387",
+     "block": "W1-4$LEFT-TURN"
     }
    ]
   },
@@ -5254,6 +5284,12 @@
    "conditions": null,
    "placement": "Base at the sign face bottom center (the post)",
    "states": [
+    {
+     "state": "BLANK",
+     "code": "R2-1",
+     "id": "official-r2-1",
+     "block": "R2-1 SPEED$BLANK"
+    },
     {
      "state": "25 MPH",
      "code": "R2-1(25)",

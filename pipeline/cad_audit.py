@@ -27,10 +27,10 @@ ROOT = Path('public/downloads')
 NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$')   # sign codes keep their case (W4-2l)
 INSERT_LAYERS = {'G-SHEET', 'G-SHEET-TEXT', 'P-PMARK', 'P-STRP', 'E-SITE', 'E-SITE-TEXT', 'P-SIGN-TEXT', 'P-SIGN', 'P-SIGNAL', 'P-SIGNAL-TEXT', 'P-PMARK-TEXT', 'P-SIGN-TEXT', 'P-SIGN-TABL', 'P-SIGN-TITL'}
 BLOCK_LAYERS = {'0', 'Defpoints', 'NOPLOT'} | {f'{s}-{d}' for s in 'EPRA' for d in ('PMARK', 'SIGNAL', 'SITE', 'SIGN')}
-LIBRARIES = {'SSS-PMARK-LIBRARY', 'SSS-SIGNAL-LIBRARY', 'SSS-STRIPING-PLAN-LIBRARY', 'SSS-SIGNAL-PLAN-LIBRARY',
-             'SSS-SURVEY-LIBRARY', 'MASTER'}
-WORKBENCH = {'SSS-DYNAMIC-SOURCE'}   # the AutoCAD build drawing: a review sheet, not a block file
-DYNAMIC_LIBRARIES = {'SSS-STRIPING-PLAN-LIBRARY', 'SSS-SIGNAL-PLAN-LIBRARY', 'SSS-SURVEY-LIBRARY'}
+LIBRARIES = {'PAVEMENT-MARKING-LIBRARY', 'SIGNAL-LIBRARY', 'STRIPING-PLAN-LIBRARY', 'SIGNAL-PLAN-LIBRARY',
+             'SURVEY-LIBRARY', 'MASTER'}
+WORKBENCH = {'DYNAMIC-SOURCE'}   # the AutoCAD build drawing: a review sheet, not a block file
+DYNAMIC_LIBRARIES = {'STRIPING-PLAN-LIBRARY', 'SIGNAL-PLAN-LIBRARY', 'SURVEY-LIBRARY'}
 
 
 def audit(path, libredwg):

@@ -37,7 +37,7 @@ def body(rec):
     return 'A,' + ','.join(out)
 
 PACKS = {
- 'SSS-STRIPING-PLAN.lin': ('Striping line types from LA plan sets (Westwood signing and striping, 2025). Units: feet, true length. '
+ 'STRIPING-PLAN.lin': ('Striping line types from LA plan sets (Westwood signing and striping, 2025). Units: feet, true length. '
                            'LTSCALE 1 and PSLTSCALE 0 so stripe and gap lengths read true in model space.',
    [('LANELN', 'Lane line 7 ft stripe 17 ft gap'),
     ('2WLTL', 'TWLTL and 45 mph line 12 ft stripe 36 ft gap'),
@@ -47,12 +47,12 @@ PACKS = {
     ('R-SOLID', 'Remove solid striping'),
     ('R-LANELN', 'Remove broken lane line'), ('R-2WLTL', 'Remove two-way left-turn lane line'),
     ('R-BIKELN', 'Remove bike lane line'), ('R-CATTRK', 'Remove cat track'), ('R-ELETRK', 'Remove elephant track')]),
- 'SSS-SIGNAL-PLAN.lin': ('Signal and electrical line types from LA plan sets (Westwood TS-1, 2025). Units: feet, true length. '
+ 'SIGNAL-PLAN.lin': ('Signal and electrical line types from LA plan sets (Westwood TS-1, 2025). Units: feet, true length. '
                          'LTSCALE 1 and PSLTSCALE 0, as on the source sheet.',
    [('SIGCOND', 'Existing signal conduit'), ('R-SIGCOND', 'Remove signal conduit'), ('R-SIGEQ', 'Remove signal equipment'),
     ('SUBSTR', 'Substructure'), ('ABANDON', 'Abandon ---- A ----'), ('R-PEDPHASE', 'Remove pedestrian phase'),
     ('MMDASH', 'Match and limit dash')]),
- 'SSS-SURVEY-UTILITY.lin': ('Survey and utility line types from the Westwood topographic survey and plan base (2025). '
+ 'SURVEY-UTILITY.lin': ('Survey and utility line types from the Westwood topographic survey and plan base (2025). '
                             'Units: plotted inches, PSLTSCALE 1 and MSLTSCALE 1. Text elements use the STANDARD style.',
    [('ELECTRIC LINE', ''), ('ELECTRIC PAINTED', ''), ('OVERHEAD LINE', ''), ('OVERHEAD ELECTRIC', ''), ('GAS LINE', ''),
     ('GAS PAINTED', ''), ('WATER LINE', ''), ('WATER PAINTED', ''), ('TELCO LINE', ''), ('TELCO PAINTED', ''),

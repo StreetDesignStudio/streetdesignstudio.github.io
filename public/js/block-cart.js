@@ -65,7 +65,7 @@
     c.addEventListener('change', () => { state.options[name] = c.checked; save(); });
     return el('label', {class: 'bc-check'}, c, el('span', {text}));
   };
-  const title = el('input', {type: 'text', name: 'title', maxlength: 60, placeholder: 'SSS BLOCK LIBRARY'});
+  const title = el('input', {type: 'text', name: 'title', maxlength: 60, placeholder: 'BLOCK LIBRARY'});
   title.value = state.options.title;
   title.addEventListener('input', () => { state.options.title = title.value; try { localStorage.setItem(key, JSON.stringify(state)); } catch {} });
   const signsCheck = check('signs', '');
@@ -132,10 +132,10 @@
       if (data.progress) { status.textContent = 'Adding original drawings · ' + data.progress + ' of ' + data.total; return; }
       worker.terminate(); busy = false;
       if (data.error) { status.textContent = 'Download failed. ' + data.error; render(); return; }
-      const name = ((state.options.title || 'SSS-BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'SSS-BLOCK-LIBRARY') + '.zip';
+      const name = ((state.options.title || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY') + '.zip';
       const url = URL.createObjectURL(new Blob([data.buffer], {type: 'application/zip'})), a = el('a', {href: url, download: name});
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and SSS-ASSEMBLE.scr.';
+      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr.';
       render();
     };
     worker.postMessage({items, options: {...state.options, title: title.value}});

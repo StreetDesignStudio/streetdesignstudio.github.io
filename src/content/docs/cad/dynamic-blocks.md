@@ -4,7 +4,7 @@ description: How every pavement marking, signal and survey block folds into dyna
 tableOfContents: false
 ---
 
-<div class="srcbar">Built from LA plan drawings: a signing and striping plan, a traffic signal plan and a topographic survey. Their dynamic blocks, line types and setbacks were read from the drawings. <a href="/SoCal-Super-Standards/downloads/cad-tools/SSS-DYNAMIC-FAMILY-MAP.csv">Family map (CSV)</a></div>
+<div class="srcbar">Built from LA plan drawings: a signing and striping plan, a traffic signal plan and a topographic survey. Their dynamic blocks, line types and setbacks were read from the drawings. <a href="/SoCal-Super-Standards/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv">Family map (CSV)</a></div>
 
 <div class="dyn-figs"><p><b>324</b> blocks</p><p><b>74</b> dynamic blocks</p><p><b>47</b> plan library blocks kept as drawn</p><p><b>49</b> striping blocks now <a href="/SoCal-Super-Standards/markings/line-types/#cad-line-types">line types</a></p></div>
 

@@ -7,7 +7,7 @@ Plans A20 sheets) becomes:
   - a true-size block, CT-DET-<n>, drawn along +X for one full repeat of all its lines and markers,
     base point at the start of the reference line (y = 0); stripes are SOLID hatches in their
     marking color (yellow ACI 2, white ACI 7, black contrast ACI 250), markers are 4 in squares;
-  - one linetype per broken line in SSS-CALTRANS-STRIPING.lin (feet), for drawing long runs.
+  - one linetype per broken line in CALTRANS-STRIPING.lin (feet), for drawing long runs.
 
   python3 pipeline/striping_blocks.py --libredwg <dir with dxf2dwg and dwg2dxf>
 """
@@ -26,7 +26,7 @@ from striping_db import D, MARKERS
 
 CATALOG = Path('data/reference/design-blocks.json')
 OUT = Path('public/downloads/markings/cad')
-LIN = Path('public/downloads/cad-tools/SSS-CALTRANS-STRIPING.lin')
+LIN = Path('public/downloads/cad-tools/CALTRANS-STRIPING.lin')
 COLOR = {'Y': 2, 'W': 7, 'K': 250}
 MARKER = {'Y2': 2, 'Y1': 2, 'C1': 7, 'RC': 1, 'RY': 1}
 MARKER_SIZE = 4 / 12

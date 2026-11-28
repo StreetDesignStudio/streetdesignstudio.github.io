@@ -56,9 +56,9 @@ python3 pipeline/marking_library.py --libredwg <dir>
   against a stated size (`SHAPES` in `plan_marking_blocks.py`).
 - Striping: every Caltrans detail in `striping_db.py` becomes `CT-DET-<n>`, one full repeat along
   +X from the start of the reference line, stripes in marking colors (yellow 2, white 7, black
-  contrast 250), 4 in markers; broken lines also go to `SSS-CALTRANS-STRIPING.lin` (feet).
-- `SSS-PMARK-LIBRARY.dwg` collects every block for the Blocks palette Libraries tab (striping one
-  detail per row). The same script renders `SSS-PMARK-LIBRARY.webp` from the DWG as read back, on
+  contrast 250), 4 in markers; broken lines also go to `CALTRANS-STRIPING.lin` (feet).
+- `PAVEMENT-MARKING-LIBRARY.dwg` collects every block for the Blocks palette Libraries tab (striping one
+  detail per row). The same script renders `PAVEMENT-MARKING-LIBRARY.webp` from the DWG as read back, on
   pavement gray (#2e2e2e, dark enough that ACI 7 draws white).
 - Colored fields under a white marking (`FIELDS`, the ISA's blue ACI 5 square) are their own hatch,
   written first so the white marking draws over them.
@@ -69,12 +69,12 @@ python3 pipeline/marking_library.py --libredwg <dir>
 ## Line types and the dynamic block plan (revision 2, 2026-11-28)
 
 - Striping detail blocks (`CT-DET-*`) are retired: lines are drawn with line types. `striping_blocks.py` stays for
-  reference only; do not republish its blocks or `SSS-CALTRANS-STRIPING.lin`.
-- `python3 pipeline/linetype_packages.py` writes `SSS-STRIPING-PLAN.lin` (feet), `SSS-SIGNAL-PLAN.lin` (feet) and
-  `SSS-SURVEY-UTILITY.lin` (plotted inches) from `data/reference/plan-linetypes.json`, the line type tables read from
+  reference only; do not republish its blocks or `CALTRANS-STRIPING.lin`.
+- `python3 pipeline/linetype_packages.py` writes `STRIPING-PLAN.lin` (feet), `SIGNAL-PLAN.lin` (feet) and
+  `SURVEY-UTILITY.lin` (plotted inches) from `data/reference/plan-linetypes.json`, the line type tables read from
   the LA signing and striping, signal and survey drawings (ODA File Converter to DXF, ezdxf). Descriptions stay ASCII,
   no commas, 47 characters at most; text elements use the STANDARD style.
-- `python3 pipeline/dynamic_plan.py` writes `cad/dynamic-blocks.md` and `SSS-DYNAMIC-FAMILY-MAP.csv` from
+- `python3 pipeline/dynamic_plan.py` writes `cad/dynamic-blocks.md` and `DYNAMIC-FAMILY-MAP.csv` from
   `data/reference/dynamic-plan.json`. Rules: a plan-library dynamic block is the master and is never stripped
   (states, flips, stretches, arrays, built-in setbacks stay); blocks merge only with the same base point and
   actions; defaults come from the plans (green-back bike lane marking, continental crosswalk 2 ft bar 3 ft gap,
@@ -132,14 +132,14 @@ python3 pipeline/plan_blocks.py --source westwood-ss=<S&S DWG> --source westwood
   does not know stops the build: add it to `STATE`, `TO_ZERO`, `NO_PLOT`, `GREEN` or `ALIASES`.
 - Merging: identical definitions (geometry, nested blocks, dynamic bytes) publish once; a same-named
   block that differs keeps the first source's version (reported).
-- One library per source drawing (SSS-STRIPING-PLAN-LIBRARY, SSS-SIGNAL-PLAN-LIBRARY,
-  SSS-SURVEY-LIBRARY): dynamic data from two drawings cannot be merged outside AutoCAD.
+- One library per source drawing (STRIPING-PLAN-LIBRARY, SIGNAL-PLAN-LIBRARY,
+  SURVEY-LIBRARY): dynamic data from two drawings cannot be merged outside AutoCAD.
 - Stripped from every file: Civil 3D and Map dictionaries, page setups, material records, named views,
   ACDSDATA, unused styles, linetypes and application names, the survey's GEODATA (a block library has no
   project location) and empty nested blocks.
 - Checks: proxy bytes per kept block unchanged, LibreDWG decodes native evaluation graphs and no proxies,
   model space holds block references only.
-- `SSS-CAD-TOOLS.lsp` (`SSSDYNEXPORT`) stays for drawings handled in AutoCAD.
+- `CAD-TOOLS.lsp` (`DYNEXPORT`) stays for drawings handled in AutoCAD.
 - Static blocks drawn in place at state plane coordinates (the left turn calming pieces) get their base
   point moved to the bottom center; polylines collapsed to one point are dropped. Dynamic blocks are
   never edited this way (their actions can point at vertices).
@@ -174,7 +174,7 @@ Order after any block change: builder(s) → `cad_normalize.py` → `block_libra
   `public/data/cad-block-entities/` with `index.json`; `test_block_cart.mjs` fails if a published block has none.
 - `block-cart.js` (cards' Add buttons, side cart, layout options), `block-library-worker.js` (combined DXF
   from `public/cad-library/template.dxf.in`, sheet frames per group at the plan scale, LibreDWG wasm encode,
-  ZIP with originals and SSS-ASSEMBLE.scr), `block-generators.js` (crosswalk, green bike crossing, green
+  ZIP with originals and ASSEMBLE.scr), `block-generators.js` (crosswalk, green bike crossing, green
   panel, limit line, pavement text; LADOT dots hatch at scale 10 as on the Westwood plans).
 - Pavement text uses the FHWA elongated alphabet (`pavement_alphabet.py` → `public/js/pavement-alphabet.js`,
   Pavement Markings 10-1 to 10-7; the source U stops 4 grid squares short and its stems are extended).
@@ -183,11 +183,11 @@ Order after any block change: builder(s) → `cad_normalize.py` → `block_libra
 - Pavement text lines hold at most 5 characters and 11 ft across (one lane); the editor refuses longer lines.
 - Library and single-block drawings are in feet (`$INSUNITS` 2). The library sorts blocks by code by default;
   sign legends are always in sign-code order.
-- After any sign face change, rebuild `SSS-DYNAMIC-SOURCE.dwg` (`dynamic_source.py`): sign states are read from
+- After any sign face change, rebuild `DYNAMIC-SOURCE.dwg` (`dynamic_source.py`): sign states are read from
   the published sign drawings.
 - Browser-combined blocks are AutoCAD 2000 and static; the script reinserts the originals for grips.
 
-## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `SSS-DYNBUILD.lsp` (v2)
+## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `DYNBUILD.lsp` (v2)
 
 How dynamic blocks are made and kept up:
 - A family merges published variants that share one placement rule (all lane arrows, all words, each
@@ -199,14 +199,14 @@ How dynamic blocks are made and kept up:
   one gap from the curb) and green bike crossings (5 to 8 ft; 2 ft dash every 8 ft, first dash at the
   line). A length grip arrays the unit block and stretches the full-length lines; rotation turns all.
 - `python3 pipeline/dynamic_families.py` writes the family list; `python3 pipeline/dynamic_source.py
-  --libredwg <dir> --libdxfrw <path>` writes `SSS-DYNAMIC-SOURCE.dwg`: every state as a block, the family
-  list as XRECORDs (SSS_DYNAMIC), a review sheet with every state and an empty slot per family. The
+  --libredwg <dir> --libdxfrw <path>` writes `DYNAMIC-SOURCE.dwg`: every state as a block, the family
+  list as XRECORDs (DYN_FAMILIES), a review sheet with every state and an empty slot per family. The
   same face published twice (shape and line style) is one state.
-- In AutoCAD: open the source drawing, APPLOAD `SSS-DYNBUILD.lsp`, `SSSDYNTEST` then `SSSDYNBUILD`.
+- In AutoCAD: open the source drawing, APPLOAD `DYNBUILD.lsp`, `DYNTEST` then `DYNBUILD`.
   Per family: states placed at 0,0 as nested inserts (lines exploded once), -BLOCK, -BEDIT, visibility,
   length + array/stretch, flip (arrows), rotation (includes the other grips), layers back to 0, BSAVE,
   then a copy at the review slot is checked through its dynamic properties: PASS or FAIL in
-  `SSS-DYNBUILD.log`. Extra prompts a release adds take their default and are logged.
+  `DYNBUILD.log`. Extra prompts a release adds take their default and are logged.
 - Publish: the user sends back the saved drawing; cut each family out with `plan_blocks.cut` (keeps
   the dynamic data byte for byte) and publish; never re-author parameters outside AutoCAD.
  `composed_blocks.py`

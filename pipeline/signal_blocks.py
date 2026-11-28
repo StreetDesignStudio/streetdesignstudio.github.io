@@ -25,7 +25,7 @@ from sign_cells import r2000_document
 CATALOG = Path('data/reference/design-blocks.json')
 ROUTE = 'signals/cad'
 OUT = Path('public/downloads') / ROUTE
-LIBRARY = 'SSS-SIGNAL-LIBRARY.dwg'
+LIBRARY = 'SIGNAL-LIBRARY.dwg'
 SOURCE = 'https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards'
 UNITS_PER_INCH = 50.0
 SKIP = {'AHT', 'te'}                  # arrowheads of leader notes and text nodes

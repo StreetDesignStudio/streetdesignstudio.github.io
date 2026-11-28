@@ -1,14 +1,14 @@
-"""SSS-DYNAMIC-SOURCE.dwg: every dynamic family state in one drawing, ready for AutoCAD to build.
+"""DYNAMIC-SOURCE.dwg: every dynamic family state in one drawing, ready for AutoCAD to build.
 
 The drawing holds
 - one block definition per state, named FAMILY$STATE (geometry on layer 0 ByLayer, NOPLOT frames kept),
   square to X and Y, with the family's shared base point at 0,0 (signs: the face bottom center);
-- the family list as XRECORDs in the named dictionary SSS_DYNAMIC (F000, F001, ...), which
-  SSS-DYNBUILD.lsp reads: label, units, grip radius, flip line and the ordered state blocks;
+- the family list as XRECORDs in the named dictionary DYN_FAMILIES (F000, F001, ...), which
+  DYNBUILD.lsp reads: label, units, grip radius, flip line and the ordered state blocks;
 - a review sheet in model space: one row per family, every state in order with its name, plus an
   empty slot where the routine places the finished dynamic block for a side-by-side check.
 
-The drawing opens zoomed to the sheet. Run SSSDYNBUILD in it, save, and upload the saved drawing.
+The drawing opens zoomed to the sheet. Run DYNBUILD in it, save, and upload the saved drawing.
 
   python3 pipeline/dynamic_source.py --libredwg <dir> [--libdxfrw <path>]
 """
@@ -28,8 +28,8 @@ import cad_standard as std
 
 FAMILIES = Path('data/reference/dynamic-families.json')
 HYDRATED = Path('public/downloads/sign-blocks/manifest.json')
-OUT = Path('public/downloads/cad-tools/SSS-DYNAMIC-SOURCE.dwg')
-REVIEW = 'SSS-REVIEW'
+OUT = Path('public/downloads/cad-tools/DYNAMIC-SOURCE.dwg')
+REVIEW = 'REVIEW'
 UNITS = {'ft': 2, 'in': 1}
 WRAP = 320.0         # ft, review sheet row length before a family wraps to a new line
 SIGN_SCALE = 10.0     # sign rows on the review sheet are shown 10x so they read beside the markings
@@ -169,7 +169,7 @@ def build(work):
 
     # review sheet and manifest
     msp = doc.modelspace()
-    root = doc.rootdict.add_new_dict('SSS_DYNAMIC')
+    root = doc.rootdict.add_new_dict('DYN_FAMILIES')
     y, gap, inserts = 0.0, 6.0, 0
     for i, f in enumerate(fams):
         scale = SIGN_SCALE if f['units'] == 'in' else 1.0
@@ -210,13 +210,13 @@ def build(work):
             tags += [(300, st['name']), (3, st['block']), (4, st.get('lines') or ''), (42, float(st.get('spacing') or 0.0))]
         root.add_xrecord(f'F{i:03d}').reset(tags)
         y = base_y + ymin - 3.0 - gap
-    msp.add_mtext('SSS DYNAMIC FAMILY SOURCE  ·  APPLOAD SSS-DYNBUILD.LSP, RUN SSSDYNTEST (ONE FAMILY) OR SSSDYNBUILD '
+    msp.add_mtext('DYNAMIC FAMILY SOURCE  ·  APPLOAD DYNBUILD.LSP, RUN DYNTEST (ONE FAMILY) OR DYNBUILD '
                   '(ALL), SAVE, UPLOAD THIS DRAWING', dxfattribs={'layer': REVIEW, 'char_height': 2.4,
                                                                  'insert': (0, 8.0), 'attachment_point': 7})
     std.zoom(doc, margin=0.02)
     out_dxf = work / 'out'
     out_dxf.mkdir()
-    doc.saveas(out_dxf / 'SSS-DYNAMIC-SOURCE.dxf')
+    doc.saveas(out_dxf / 'DYNAMIC-SOURCE.dxf')
     return fams, doc, inserts
 
 
@@ -386,7 +386,7 @@ def verify(dwg, fams, inserts, work, libredwg, libdxfrw):
         n = sum(1 for e in doc.modelspace() if e.dxftype() == 'INSERT')
         if n != inserts:
             raise ValueError(f'{reader}: review sheet has {n} inserts, expected {inserts}')
-        nfam = len(doc.rootdict['SSS_DYNAMIC']) if 'SSS_DYNAMIC' in doc.rootdict else -1
+        nfam = len(doc.rootdict['DYN_FAMILIES']) if 'DYN_FAMILIES' in doc.rootdict else -1
         if reader == 'libredwg' and nfam != len(fams):
             raise ValueError(f'{reader}: family list has {nfam} records, expected {len(fams)}')
         print(f'{reader}: {len(want)} state blocks, {n} review inserts read back')
@@ -403,7 +403,7 @@ if __name__ == '__main__':
         dwg_dir = work / 'dwg'
         dwg_dir.mkdir()
         oda(work / 'out', dwg_dir, 'DWG')
-        dwg = dwg_dir / 'SSS-DYNAMIC-SOURCE.dwg'
+        dwg = dwg_dir / 'DYNAMIC-SOURCE.dwg'
         verify(dwg, fams, inserts, work, a.libredwg, a.libdxfrw)
         OUT.write_bytes(dwg.read_bytes())
         print(OUT, f'{OUT.stat().st_size / 1e6:.1f} MB,', len(fams), 'families,', sum(len(f['expanded']) for f in fams), 'visibility states')

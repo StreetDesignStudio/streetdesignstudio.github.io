@@ -2,7 +2,7 @@
 // Builds one combined AutoCAD library from the block cart: every selected block (and edited block) as a
 // named block, laid out by group inside 24 x 36 sheet frames at the chosen plan scale, with labels and a
 // title strip; encoded to DWG in the browser (LibreDWG). The ZIP also holds the original DWG of every
-// block (dynamic grips intact) and SSS-ASSEMBLE.scr, which inserts those originals in AutoCAD at the
+// block (dynamic grips intact) and ASSEMBLE.scr, which inserts those originals in AutoCAD at the
 // same positions.
 importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js');
 
@@ -120,7 +120,7 @@ function compose(template, list, options) {
     const ox = (i - 1) * (W + 4 * k);
     for (const [a1, b1, c1, d1] of [[0, 0, W, 0], [W, 0, W, H], [W, H, 0, H], [0, H, 0, 0], [0, titleH, W, titleH]])
       model.push(line(ox + a1, b1, ox + c1, d1, 'G-SHEET'));
-    model.push(mtext((options.title || 'SSS BLOCK LIBRARY').toUpperCase() + '  ·  ' + String(sheetGroup[i]).toUpperCase(), ox + 0.3 * k, titleH / 2, 0.3 * k, 'G-SHEET-TEXT', 4));
+    model.push(mtext((options.title || 'BLOCK LIBRARY').toUpperCase() + '  ·  ' + String(sheetGroup[i]).toUpperCase(), ox + 0.3 * k, titleH / 2, 0.3 * k, 'G-SHEET-TEXT', 4));
     model.push(mtext('PLAN SCALE 1" = ' + k + "'  ·  SHEET " + i + ' OF ' + sheet + '  ·  SOCAL SUPER STANDARDS', ox + W - 0.3 * k, titleH / 2, 0.18 * k, 'G-SHEET-TEXT', 6));
   }
   const xmax = Math.max(1, sheet) * (W + 4 * k), ymax = H;
@@ -135,7 +135,7 @@ function compose(template, list, options) {
 }
 
 function script(placed, options) {
-  const out = ['; SSS-ASSEMBLE.scr  ·  inserts the original drawings (dynamic grips intact) at the library positions',
+  const out = ['; ASSEMBLE.scr  ·  inserts the original drawings (dynamic grips intact) at the library positions',
     '; Start a new drawing (feet) saved in this unzipped folder, then run SCRIPT and pick this file.', '-LAYER', 'M', 'P-PMARK', ''];
   for (const {b, x, y} of placed) {
     if (!b.file) continue;
@@ -162,8 +162,8 @@ async function build({items, options}) {
   const {dxf, placed} = compose(template, list, options);
   const {encodeDwg} = await import('../cad-codec/codec.js');
   const dwg = await encodeDwg(dxf);
-  const stem = ((options.title || 'SSS-BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'SSS-BLOCK-LIBRARY';
-  const files = {[stem + '.dwg']: dwg, [stem + '.dxf']: new TextEncoder().encode(dxf), 'SSS-ASSEMBLE.scr': new TextEncoder().encode(script(placed, options))};
+  const stem = ((options.title || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'BLOCK-LIBRARY';
+  const files = {[stem + '.dwg']: dwg, [stem + '.dxf']: new TextEncoder().encode(dxf), 'ASSEMBLE.scr': new TextEncoder().encode(script(placed, options))};
   let done = 0;
   const originals = list.filter(b => b.file);
   for (const b of originals) {
@@ -172,7 +172,7 @@ async function build({items, options}) {
   }
   files['README.txt'] = new TextEncoder().encode(
     stem + '.dwg: every selected block in one drawing, one 24 x 36 sheet frame per group at 1" = ' + options.scale + "'.\r\n" +
-    'Blocks combined here are static (AutoCAD 2000). For dynamic grips, start a drawing in this folder and run SCRIPT SSS-ASSEMBLE.scr:\r\n' +
+    'Blocks combined here are static (AutoCAD 2000). For dynamic grips, start a drawing in this folder and run SCRIPT ASSEMBLE.scr:\r\n' +
     'it inserts the original drawings from individual\\ at the same positions.\r\n');
   return fflate.zipSync(files, {level: 4, mtime: new Date(1980, 0, 1)});
 }

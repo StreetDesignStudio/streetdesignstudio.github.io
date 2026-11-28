@@ -1,8 +1,8 @@
-;;; SSS-CAD-TOOLS.lsp  ·  SoCal Super Standards block tools for AutoCAD
+;;; CAD-TOOLS.lsp  ·  SoCal Super Standards block tools for AutoCAD
 ;;;
-;;; SSSDYNEXPORT
+;;; DYNEXPORT
 ;;;   Copies every dynamic block in the current drawing into one clean library drawing,
-;;;   <drawing name>-SSS-DYNAMIC.dwg, beside the current drawing, plus a CSV of each block's
+;;;   <drawing name>-DYNAMIC.dwg, beside the current drawing, plus a CSV of each block's
 ;;;   dynamic properties (visibility states, flips, rotations, lengths and their allowed values).
 ;;;   AutoCAD writes the library, so parameters, actions and visibility states stay intact.
 ;;;   In the copy, block geometry moves to layer 0 with ByBlock linetype and lineweight;
@@ -11,7 +11,7 @@
 ;;;   prefixed (default PM-) with -DYN at the end. The current drawing is put back exactly as it
 ;;;   was when the command ends.
 ;;;
-;;; Load with APPLOAD, then type SSSDYNEXPORT. Upload the DWG and CSV to publish them on SSS.
+;;; Load with APPLOAD, then type DYNEXPORT. Upload the DWG and CSV to publish them on the site.
 
 (vl-load-com)
 
@@ -77,7 +77,7 @@
                         out)))))
   (reverse out))
 
-(defun c:SSSDYNEXPORT (/ doc ms defs prefix base file csv f x gap ref mn mx width objs sset name new used n arr)
+(defun c:DYNEXPORT (/ doc ms defs prefix base file csv f x gap ref mn mx width objs sset name new used n arr)
   (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
         ms (vla-get-ModelSpace doc)
         defs (sss:dynamic-defs doc))
@@ -89,7 +89,7 @@
     (progn
       (setq prefix (getstring (strcat "\nName prefix <PM->: ")))
       (if (= prefix "") (setq prefix "PM-"))
-      (setq base (strcat (getvar "DWGPREFIX") (vl-filename-base (getvar "DWGNAME")) "-SSS-DYNAMIC")
+      (setq base (strcat (getvar "DWGPREFIX") (vl-filename-base (getvar "DWGNAME")) "-DYNAMIC")
             file (strcat base ".dwg")
             csv (strcat base ".csv")
             x 0.0 gap 10.0 n 0)
@@ -116,7 +116,7 @@
       (vla-AddItems sset arr)
       (vla-WBlock doc file sset)
       (vla-Delete sset)
-      ;; property list for the SSS catalog
+      ;; property list for the site catalog
       (if (setq f (open csv "w"))
         (progn
           (write-line "block,property,current,allowed" f)
@@ -131,5 +131,5 @@
       (princ (strcat "\n" (itoa n) " dynamic block(s) written to " file "\nProperties: " csv)))))
   (princ))
 
-(princ "\nSSS-CAD-TOOLS loaded. Command: SSSDYNEXPORT")
+(princ "\nCAD-TOOLS loaded. Command: DYNEXPORT")
 (princ)

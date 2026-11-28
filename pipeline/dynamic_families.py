@@ -3,7 +3,7 @@ LADDER, R3-5), with a short visibility list, rotation, and flip, length or width
 Pavement markings carry no codes in their names; the source standard goes in the block description.
 
 The family list is computed from the catalogs (data/reference/dynamic-families.json records it).
-dynamic_source.py writes SSS-DYNAMIC-SOURCE.dwg; SSS-DYNBUILD.lsp builds every block in AutoCAD.
+dynamic_source.py writes DYNAMIC-SOURCE.dwg; DYNBUILD.lsp builds every block in AutoCAD.
 
 Every state of a family shares the family's base point rule, so parameters and actions act the same
 way in every state. Families never mix placement rules.
@@ -20,8 +20,8 @@ from pathlib import Path
 CATALOG = Path('data/reference/design-blocks.json')
 SIGNS = Path('data/reference/cad-block-downloads/manifest.json')
 OUT = Path('data/reference/dynamic-families.json')
-PACKAGE = Path('public/downloads/cad-tools/SSS-DYNBUILD.zip')
-LISP = Path('public/downloads/cad-tools/SSS-DYNBUILD.lsp')
+PACKAGE = Path('public/downloads/cad-tools/DYNBUILD.zip')
+LISP = Path('public/downloads/cad-tools/DYNBUILD.lsp')
 SIDE = re.compile(r'^(?P<base>.+?)(?:\s*\((?P<p>L|R|LT|RT)\)|(?<=\d)(?P<s>L|R))$')
 
 
@@ -132,7 +132,7 @@ def signal_families(section):
     """Caltrans ES-1 symbols come as new and existing pairs: one block, states PROPOSED and EXISTING.
     Every other static signal, lighting and survey symbol: its own block with a rotation grip."""
     rows = {r['code']: r for r in section['blocks'] if not r.get('dynamic') and r['code'] not in SUPERSEDED
-            and not r['code'].startswith('SSS-')}
+            and not r['code'].endswith('-LIBRARY')}
     pairs = OrderedDict()
     for c in rows:
         m = ES_PAIR.match(c)
@@ -316,13 +316,13 @@ def write():
     return fams
 
 
-SOURCE = Path('public/downloads/cad-tools/SSS-DYNAMIC-SOURCE.dwg')
-README = """SSS dynamic block build (v5)
+SOURCE = Path('public/downloads/cad-tools/DYNAMIC-SOURCE.dwg')
+README = """Dynamic block build (v5)
 
-1. Open SSS-DYNAMIC-SOURCE.dwg in AutoCAD (2018 or later).
-2. APPLOAD SSS-DYNBUILD.lsp.
-3. Run SSSDYNTEST (four sample families) or SSSDYNBUILD (every family).
-4. Each family gets a PASS or FAIL line in SSS-DYNBUILD.log beside the drawing.
+1. Open DYNAMIC-SOURCE.dwg in AutoCAD (2018 or later).
+2. APPLOAD DYNBUILD.lsp.
+3. Run DYNTEST (four sample families) or DYNBUILD (every family).
+4. Each family gets a PASS or FAIL line in DYNBUILD.log beside the drawing.
 5. Save the drawing and send it back with the log.
 """
 
