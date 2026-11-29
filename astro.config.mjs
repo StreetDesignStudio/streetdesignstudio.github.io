@@ -77,6 +77,7 @@ export default defineConfig({
         './src/styles/browse.css',
         './src/styles/reading.css',
         './src/styles/shell.css',
+        './src/styles/density.css',
       ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/drzkid96/SoCal-Super-Standards' }],
       lastUpdated: false,
@@ -95,6 +96,8 @@ export default defineConfig({
         { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/sheets.js?v=' + scriptVersion('sheets'), defer: true } },
         { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/recent-pages.js?v=' + scriptVersion('recent-pages'), defer: true } },
         { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/reader-size.js?v=' + scriptVersion('reader-size'), defer: true } },
+        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/sliders.js?v=' + scriptVersion('sliders'), defer: true } },
+        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/page-tools.js?v=' + scriptVersion('page-tools'), defer: true } },
         { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/calculations.js?v=' + scriptVersion('calculations'), defer: true } },
         { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
       ],
@@ -102,32 +105,33 @@ export default defineConfig({
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
       sidebar: [
-        { label: 'Quick Lookup', items: [
+        { label: 'Find', items: [
           { label: 'Search all standards', link: '/search/' },
-          { label: 'Detail & Drawing Index', link: '/details/' },
-          { label: 'Sign Library', link: '/signs/' },
-          { label: 'Pavement Markings', link: '/markings/' },
-          { label: 'Caltrans Line Types', link: '/markings/line-types/' },
-          { label: 'Keyword Index A–Z', link: '/keywords/' },
-          { label: 'What Governs (Status)', link: '/bulletins/standards-status/' },
+          { label: 'Drawings and details', link: '/details/' },
+          { label: 'Signs', link: '/signs/' },
+          { label: 'LA County street map', link: 'https://drzkid96.github.io/fp-sign-inventory/' },
+          { label: 'Pavement markings', link: '/markings/' },
+          { label: 'Keyword index', link: '/keywords/' },
+          { label: 'What governs', link: '/bulletins/standards-status/' },
         ] },
-        { label: 'CAD', collapsed: true, items: [
-          { label: 'CAD home', link: '/cad/' },
-          { label: 'Sign blocks', link: '/signs/cad/' },
-          { label: 'Pavement marking blocks', link: '/markings/cad/' },
-          { label: 'Signal and survey blocks', link: '/signals/cad/' },
+        { label: 'CAD Store', collapsed: true, items: [
+          { label: 'Store home', link: '/cad/' },
+          { label: 'Signs', link: '/signs/cad/' },
+          { label: 'Pavement markings', link: '/markings/cad/' },
+          { label: 'Signals and survey', link: '/signals/cad/' },
           { label: 'Dynamic blocks', link: '/cad/dynamic-blocks/' },
           { label: 'Line types', link: '/markings/line-types/#cad-line-types' },
-          { label: 'Templates and tools', link: '/cad/#tools' },
+          { label: 'Custom blocks', link: '/cad/#make' },
+          { label: 'Setup files', link: '/cad/#setup' },
         ] },
-        { label: 'Design by Topic', collapsed: true, items: [
+        { label: 'Topics', collapsed: true, items: [
           { label: 'All 12 Topics (Visual Hub)', link: '/topics/' },
           ...flatTopics,
           { label: 'Tool: Lane Width Comparison', link: '/bulletins/lane-widths/' },
           { label: 'Tool: Bikeway Comparison', link: '/bulletins/bikeway-design-comparison/' },
           { label: 'Tool: LADOT Curb Paint Calc', link: '/ladot/curb-paint/' },
         ] },
-        { label: 'Issuing agencies', collapsed: true, items: [
+        { label: 'Agencies', collapsed: true, items: [
           { label: 'Browse agencies', link: '/agencies/' },
           { label: 'Southern California regional standards', link: '/regions/' },
           { label: 'Caltrans', link: '/caltrans/' },
@@ -136,7 +140,7 @@ export default defineConfig({
           { label: 'LA Bureau of Engineering', link: '/boe/' },
           { label: 'LADOT', link: '/ladot/' },
         ] },
-        { label: 'State & Federal Standards', collapsed: true, items: [
+        { label: 'State and federal manuals', collapsed: true, items: [
           { label: 'CA MUTCD 2026', collapsed: true, items: [{ label: 'Overview', link: '/ca-mutcd/' }, ...caParts, { label: 'LA28 Supplement (GRN)', link: '/caltrans/la28-supplement/' }] },
           { label: 'Caltrans 2026 Standard Plans', link: '/caltrans/standard-plans-2026/' },
           { label: 'Bulletins & Policy Memos', collapsed: true, items: [
@@ -165,7 +169,7 @@ export default defineConfig({
           ] },
           { label: 'Federal MUTCD 11th Ed. R1', collapsed: true, items: [{ label: 'Overview', link: '/mutcd/' }, ...fedParts] },
         ] },
-        { label: 'LA County Agencies', collapsed: true, items: [
+        { label: 'LA County cities', collapsed: true, items: [
           { label: "LA BOE Street Design Manual", link: "/boe/street-design/" },
           ...cityAgencyDocs,
           { label: 'LADOT (13 Manuals & Drawings)', collapsed: true, items: [
@@ -173,7 +177,7 @@ export default defineConfig({
             ...ladotDocs,
           ] },
         ] },
-        { label: 'National Design Guides', collapsed: true, items: [
+        { label: 'National guides', collapsed: true, items: [
           { label: 'All Guides & Coverage', link: '/guides/' },
           ...refCards,
           ...guideDocs,

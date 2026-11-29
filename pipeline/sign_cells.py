@@ -177,6 +177,9 @@ def sources():
                     text = gzip.decompress(archive.read('geometry/' + rec['id'] + '.dxf.gz')).decode()
                     bounds = geometry[rec['id']]['bounds']
                 rows.append((rec, text, bounds))
+    import sign_names
+    for rec, _, _ in rows:
+        sign_names.rename(rec)
     return rows
 
 

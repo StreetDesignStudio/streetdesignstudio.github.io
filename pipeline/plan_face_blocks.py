@@ -3,6 +3,7 @@ import json
 import speed_faces
 import sign_cells
 from cad_block_package import clean_path
+import sign_names
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -22,7 +23,7 @@ def publish_pack(pack):
         for row in rows:
             n=speed_faces.value(row)
             if n:speed_faces.standardize(row,metadata)
-            web=clean_path(row['file'])
+            web=sign_names.file_path(clean_path(row['file']),sign_names.rename(row))
             for member,destination in [(row['file'],Path('public/downloads/sign-blocks')/web), (row['preview'][1:],Path('public')/row['preview'][1:])]:
                 destination.parent.mkdir(parents=True,exist_ok=True)
                 data=speeds.read(str(n)+destination.suffix) if n else archive.read(member)
@@ -37,6 +38,13 @@ def publish_geometry():
     for pack in (PACK,Path('data/reference/additional-sign-blocks.zip')):
         add_geometry(pack,folder,path)
     speed_faces.geometry(folder)
+    # the browser builds legend drawings from these definitions: they carry the standard block names
+    index=json.loads(path.read_text())
+    names=sign_names.all_names()
+    records=index.get('records',index)
+    for key,entry in records.items():
+        if key in names and isinstance(entry,dict) and 'name' in entry:entry['name']=names[key]
+    path.write_text(json.dumps(index,separators=(',',':')))
 
 def add_geometry(pack,folder,path):
     with ZipFile(pack) as archive:

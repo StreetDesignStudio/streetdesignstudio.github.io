@@ -154,7 +154,8 @@
   controls.append(make('span','size-label','Card size'),category,slider,output,reset);
   (filter.querySelector('.sign-chart-options') || filter.querySelector('.mview') || filter).append(controls);
   const valid = n => Number.isInteger(n) && n >= 0 && n < presets.length;
-  function level(key) { return valid(sizes[key]) ? sizes[key] : valid(sizes['*']) ? sizes['*'] : 4; }
+  const standard = matchMedia('(max-width: 40rem)').matches ? 2 : 3;   // four cards across a phone, about ten across a desktop
+  function level(key) { return valid(sizes[key]) ? sizes[key] : valid(sizes['*']) ? sizes['*'] : standard; }
   function draw() {
     for (const [key,grids] of gridGroups) {
       const n = level(key);
@@ -180,7 +181,7 @@
   }
   category.onchange = draw;
   slider.oninput = () => change(Number(slider.value)-1);
-  reset.onclick = () => change(4);
+  reset.onclick = () => change(standard);
   draw();
 })();
 // Share the available viewport between the source and its real, wrapping toolbars.

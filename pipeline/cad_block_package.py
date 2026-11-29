@@ -10,6 +10,7 @@ import zipfile
 import subprocess
 import speed_faces
 import sign_cells
+import sign_names
 
 SOURCE = Path('data/reference/cad-block-downloads')
 PUBLIC = Path('public/downloads/sign-blocks')
@@ -25,6 +26,13 @@ MASTER_FIX = {'file': 'master-fix.patch.zst',
 MASTER_LETTERING = {'file': 'lettering-master.patch.zst',
                     'from': 'ec617d7fd64bc24859c944a043f37307f78ed016d5e9f0b611a59ad113e8d80a',
                     'to': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d'}
+
+
+# Block definitions renamed to the naming standard (sign_names.py): short codes in capitals. Re-encoded with
+# LibreDWG and read back by LibreDWG and libdxfrw; master-names.json maps each old name to its new one.
+MASTER_NAMES = {'file': 'names-master.patch.zst',
+                'from': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d',
+                'to': '61268ad2617beb53cbfdee1d71edc18e3941804416b00e19453d356b1876e674'}
 
 
 def sha(data):
@@ -91,7 +99,7 @@ def clean_path(file):
 
 def fix_master(data, public):
     """Apply MASTER_FIX, then MASTER_LETTERING, each when the master is the one it was made from."""
-    for step in (MASTER_FIX, MASTER_LETTERING):
+    for step in (MASTER_FIX, MASTER_LETTERING, MASTER_NAMES):
         patch = SOURCE/step['file']
         if not patch.exists() or sha(data) != step['from']:
             continue
@@ -214,6 +222,10 @@ def hydrate(source=SOURCE, public=PUBLIC):
         speed_meta=json.loads(speeds.read('metadata.json'))
         faces={n:(speeds.read(f'{n}.dwg'),speeds.read(f'{n}.webp')) for n in range(15,60,5)}
     for rec in manifest['records']:speed_faces.standardize(rec,speed_meta)
+    master_names=json.loads((source/'master-names.json').read_text())
+    for rec in manifest['records']:                              # one naming standard (sign_names.py)
+        sign_names.rename(rec)
+        rec['masterBlockName']=master_names.get(rec['masterBlockName'],rec['masterBlockName'])
     groups=defaultdict(list)
     for rec in manifest['records']:
         groups[family_of(rec)].append(rec)
@@ -259,7 +271,7 @@ def hydrate(source=SOURCE, public=PUBLIC):
                     data=checked(faces[speed][0] if speed else packed.read(file),rec,file)
                     data=sign_cells.apply(rec,data)
                     if not re.match(rb'AC10[0-9]{2}',data[:6]):raise ValueError('Invalid native DWG '+file)
-                    web=clean_path(file)
+                    web=sign_names.file_path(clean_path(file),rec['blockName'])
                     n=1
                     while web.casefold() in written:   # 'R9-3B (L)' and 'R9-3B-L' are different drawings
                         n+=1

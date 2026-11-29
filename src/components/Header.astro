@@ -4,22 +4,26 @@ import { agencyCatalogVersion } from '../lib/agency-catalog';
 const BASE = '/SoCal-Super-Standards';
 const path = Astro.url.pathname;
 const primary = [
-  ['Guides','guides'], ['Topics','topics'], ['Municipalities','map'], ['Tools','tools'], ['CAD','cad'],
+  ['Guides','guides'], ['Topics','topics'], ['Municipalities','map'], ['Tools','tools'], ['CAD Store','cad'],
 ];
 const directories = [
-  ['Sign chart and downloads','signs'], ['Drawings and details','details'], ['Pavement markings','markings'],
-  ['Federal MUTCD','mutcd'], ['California MUTCD','ca-mutcd'], ['Transit agency guides','transit'], ['Agency directory','regions'],
+  ['Libraries'],
+  ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
+  ['Manuals'],
+  ['California MUTCD','ca-mutcd'], ['Federal MUTCD','mutcd'], ['Transit guides','transit'],
+  ['Places'],
+  ['Agencies','agencies'], ['Agency directory','regions'],
 ];
 ---
 <div class="sss-header">
   <div class="title-wrapper sl-flex"><SiteTitle /></div>
   <nav class="sss-topnav print:hidden" aria-label="Browse standards">
-    {primary.map(([name,slug])=><a class="nav-primary" href={BASE+'/'+slug+'/'} aria-current={(path.startsWith(BASE+'/'+slug+'/') || (slug==='cad' && /\/cad\/$/.test(path)))?'location':undefined}>{name}</a>)}
+    {primary.map(([name,slug])=><a class="nav-primary" href={BASE+'/'+slug+'/'} aria-current={(path.startsWith(BASE+'/'+slug+'/') || (slug==='cad' && /\/cad\/$|\/markings\/line-types\/$/.test(path)))?'location':undefined}>{name}</a>)}
     <details class="nav-menu" name="site-header-menu">
       <summary>Browse</summary>
       <div class="nav-dropdown">
         {primary.map(([name,slug])=><a class="nav-small" href={BASE+'/'+slug+'/'}>{name}</a>)}
-        {directories.map(([name,slug])=><a href={BASE+'/'+slug+'/'}>{name}</a>)}
+        {directories.map(([name,slug])=>slug ? <a href={BASE+'/'+slug+'/'}>{name}</a> : <span class="nav-group">{name}</span>)}
       </div>
     </details>
   </nav>

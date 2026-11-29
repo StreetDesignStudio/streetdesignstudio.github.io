@@ -1,5 +1,5 @@
 ---
-title: Design Guides — Coverage & Authority
+title: National design guides
 description: Federal, state, and national street, bikeway, and pedestrian design guides — clearly separated by what is on this site in full, what is a verified digest with figures, and what is a quick-reference & page index.
 tableOfContents: false
 ---

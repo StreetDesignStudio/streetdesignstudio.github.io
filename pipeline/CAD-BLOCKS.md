@@ -109,9 +109,12 @@ python3 pipeline/signal_blocks.py --json es01a.json es01b.json es01c.json --libr
 - `CT-<sheet>-<item>`: official Caltrans geometry (A24A to A24F, DET, ES-1A to ES-1C).
 - Plan-library blocks from LA plan sets: `PM-` pavement markings, `SG-` signals, `SN-` signs, `SV-` survey
   and site features, then a descriptive item; `-DYN` marks a dynamic block; sub-blocks `<prefix>-SUB-<item>`.
-- File name = block name; one-block files insert at 0,0. Sign files keep their source block names (they
-  match the master and the legend export); their paths are cleaned by `cad_block_package.clean_path`
-  (lower-case kebab folders, no spaces or brackets, numbered when two clean to one).
+- File name = block name; one-block files insert at 0,0.
+- Sign blocks follow `sign_names.py`: the sign code in capitals, no spaces, only A-Z 0-9 hyphen and parentheses,
+  at most 20 characters, a number for a second drawing of the same code (R4-11-2), up to three words for a
+  sign with no code (STOP-AHEAD). The name from the source drawing stays in the record as `sourceBlockName`.
+  After any change to the sign records rebuild the cells (`sign_cells.py build`); the master catalog carries
+  the names through `names-master.patch.zst` and `master-names.json`; `check_sign_names.py` runs in CI.
 - Insert layers: P-SIGN, P-PMARK, P-STRP, P-SIGNAL, E-SITE (labels on `<layer>-TEXT`). Inside blocks:
   0 ByBlock, green fields ACI 3, non-plotting geometry on Defpoints, states on E-, P-, R-, A- plus
   PMARK, SIGNAL, SIGN or SITE (P- layers white).
