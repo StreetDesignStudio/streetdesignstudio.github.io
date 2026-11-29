@@ -66,6 +66,26 @@ def identity(rec):
     named = overrides().get(rec['id'])
     if named:
         return named                                         # told apart by hand (sign-block-names.json)
+    raw = raw_identity(rec)
+    return renamed().get(raw, raw)                           # every drawing of a renamed sign takes its name
+
+
+_renamed = None
+
+
+def renamed():
+    """{source identity: standard name} where every hand-named drawing of that identity got one name."""
+    global _renamed
+    if _renamed is None:
+        names, by_id = {}, {r['id']: r for r in catalog()}
+        for rid, name in overrides().items():
+            if rid in by_id:
+                names.setdefault(raw_identity(by_id[rid]), set()).add(name)
+        _renamed = {raw: next(iter(n)) for raw, n in names.items() if len(n) == 1}
+    return _renamed
+
+
+def raw_identity(rec):
     import speed_faces
     speed = speed_faces.value(rec)                       # every R2-1 is its posted value; the plain code draws 50
     if speed:
@@ -84,7 +104,10 @@ def rank(rec):
     """Lower is better: issued artwork, then the national drawing library, then the sign library, then plan sets."""
     source = rec.get('sourceDrawing')
     kind = rec.get('sourceKind')
-    return (SOURCE_RANK.index(source) if source in SOURCE_RANK else len(SOURCE_RANK),
+    # a drawing given a sign's code by hand never displaces a drawing that already carries that code
+    renamed_here = int(identity(rec) != raw_identity(rec))
+    return (renamed_here,
+            SOURCE_RANK.index(source) if source in SOURCE_RANK else len(SOURCE_RANK),
             DRAWN_RANK.index(kind) if kind in DRAWN_RANK else len(DRAWN_RANK),
             0 if rec.get('sizeStatus') == 'published reference size' else 1)
 

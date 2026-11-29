@@ -56,6 +56,7 @@ def build(root):
     # one agency directory: the county directory under /regions/ lists state, federal and local agencies alike
     (root / 'agencies' / 'index.md').unlink(missing_ok=True)
     moved['/agencies/'] = '/regions/'
+    moved['/ask/'] = '/search/'                   # the old ask page held one line pointing to search
     pattern = re.compile('(' + re.escape(BASE) + ')(' + '|'.join(re.escape(k) for k in moved) + r')(?=["\')#?\s<]|$)', re.M)
     for page in root.rglob('*.md*'):
         text = page.read_text()

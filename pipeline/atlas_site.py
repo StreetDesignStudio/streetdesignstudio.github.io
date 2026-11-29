@@ -33,16 +33,15 @@ TITLES={'la-boe':'Los Angeles Bureau of Engineering','ladot':'Los Angeles Depart
         'fhwa':'Federal Highway Administration','mts':'San Diego Metropolitan Transit System','ictc':'Imperial County Transportation Commission'}
 SECTIONS={
  'tools':('Tools','Look up standards, get CAD blocks or run an engineering check.','teal'),
- 'cad':('CAD','Sign, pavement marking and signal blocks as DWG, block editors and AutoCAD templates.','teal'),
- 'topics':('Design topics','Compare treatments, then follow their governing sections and agency drawings.','teal'),
- 'signs':('Sign chart','Every sign by code, with its face, sizes, sources and DWG.','amber'),
+ 'cad':('CAD Store','Sign, pavement marking and signal blocks as DWG, the block cart, custom blocks and setup files.','teal'),
+ 'topics':('Topics','Compare treatments, then follow their governing sections and agency drawings.','teal'),
+ 'signs':('Signs','Every sign by code, with its face, sizes, sources and DWG.','amber'),
  'markings':('Pavement markings','Caltrans striping details, arrows, words, crosswalks, bicycle and colored-pavement markings and curb paint.','amber'),
  'mutcd':('Federal MUTCD','FHWA · 11th Edition with Revision 1','blue'),
  'ca-mutcd':('California MUTCD','Caltrans · California MUTCD 2026','green'),
- 'details':('Drawing and detail index','Find the drawing number, source publication, and all sheets in the set.','amber'),
- 'transit':('Transit operator guidance','Select the operating agency and trace the boarding, vehicle, and street design requirements.','violet'),
- 'agencies':('Issuing agencies','Find the authority responsible for a publication and open its reference collection.','green'),
- 'regions':('Jurisdiction directory','Browse by county, city, operator, or issuing agency.','green'),
+ 'details':('Drawings and details','Find the drawing number, source publication, and all sheets in the set.','amber'),
+ 'transit':('Transit agencies','Select the operating agency and trace the boarding, vehicle, and street design requirements.','violet'),
+ 'regions':('Agencies','State, federal, county, city and transit agencies, by county.','green'),
  'cities':('Municipal standards','Locate city standards and check the street jurisdiction for your project.','green'),
  'guides':('Design guides','Compare design guidance by publisher and application.','teal'),
  'bulletins':('Design bulletins and policy','Read the issuing agency, applicability, and related manual sections together.','blue'),
@@ -51,12 +50,11 @@ SECTIONS={
  'caltrans':('Caltrans publications','State highway design, standard plans, and California traffic control guidance.','green'),
  'fhwa':('Federal Highway Administration','Federal transportation guidance and evaluation resources.','blue'),
  'ada':('Accessibility guidance','U.S. Access Board · accessible routes and facility elements','violet'),
- 'map':('Browse by location','Choose a municipality to find its standards, issuing agencies, and official city website. Select a street for roadway and transit records.','teal'),
+ 'map':('Municipalities','Choose a municipality to find its standards, issuing agencies, and official city website. Select a street for roadway and transit records.','teal'),
  'sources':('Source directory','Browse issuing organizations and source publications.','blue'),
  'keywords':('Keyword index','Find a subject and follow it to its reference.','teal'),
  'search':('Standards search','Find an identifier, a publication, or wording across the site.','teal'),
- 'guide':('Using the reference','Browse by guide, design topic, or municipality.','blue'),
- 'ask':('Reference tools','Search sources and review the available engineering tools.','blue')}
+ 'guide':('How to use this site','Four ways to find a standard, a drawing or CAD.','blue')}
 
 def anchor(url,label):
     return '<a href="'+escape(url,quote=True)+'">'+escape(label)+'</a>'

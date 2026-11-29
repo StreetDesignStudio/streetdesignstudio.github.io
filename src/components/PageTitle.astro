@@ -79,7 +79,7 @@ if (id && id !== '404') {
     if (guide) for (const [label, href] of guide[2]) crumbs.push({ label, href: BASE + href });
     else if (segs.length > 1) crumbs.push({ label: 'Detail and Drawing Index', href: `${BASE}/details/` });
   } else if (top === 'signs') {
-    if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Sign chart', href: `${BASE}/signs/` });
+    if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Signs', href: `${BASE}/signs/` });
   } else if (top === 'markings') {
     if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Pavement markings', href: `${BASE}/markings/` });
   } else if (top === 'bulletins') {

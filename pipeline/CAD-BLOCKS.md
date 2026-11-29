@@ -116,6 +116,12 @@ python3 pipeline/signal_blocks.py --json es01a.json es01b.json es01c.json --libr
   drawing library, FP sign library, plan sets) each drew many of the same signs: `keepers()` publishes the
   best one (SOURCE_RANK) and retires the rest, whose designations become aliases. Two different signs that
   would share a name stop the build until one is named in `data/reference/sign-block-names.json`.
+- A source library label is never a name: no CAL-, OR/OW/OB (old FP library codes), NLU-, FTP-, MOT-, SP-, SS,
+  library numbers (41-0335) or specimen letters (D1-1-A). A face that is a standard sign takes its MUTCD or
+  California code; anything else takes its own words. Each was set by looking at the face
+  (`sign-block-names.json`); every drawing of a renamed source code follows it (`sign_names.renamed`).
+  A hand-renamed drawing never displaces a drawing that already carries the code. CI: `check_sign_names.py`.
+- Sign cards show the published size only. Source library, match status and geometry status are build records.
   After any change to the sign records rebuild the cells (`sign_cells.py build`) and the master catalog
   (`names-master.patch.zst`, pinned in `cad_block_package.MASTER_NAMES`); `check_sign_names.py` runs in CI.
 - One arrow, one card: a mirrored arrow (`-R`, `-MIRROR`) is the Caltrans figure placed for the other hand. Its

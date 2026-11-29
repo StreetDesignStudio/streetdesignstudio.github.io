@@ -1,20 +1,20 @@
 ---
 title: LA County cities
-description: Direct access to traffic and roadway standard drawings across LADOT and 10 LA County municipalities — 150+ local sheets embedded and searchable.
+description: Traffic and roadway standard drawings for LADOT and ten LA County cities, with more than 150 local sheets on the site.
 tableOfContents: false
 ---
 
-[Browse Southern California regional and major-city standards →](/SoCal-Super-Standards/regions/)
+[All Southern California agencies by county →](/SoCal-Super-Standards/regions/)
 
 <figure class="vibe-hero map-hero"><a href="/SoCal-Super-Standards/figs/county/la-county-planning.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/county/la-county-planning.webp" alt="Los Angeles County Jurisdictions" /></a><figcaption><strong>Los Angeles County cities and supervisorial districts</strong> · LA County Planning, revised July 2026. <a href="https://planning.lacounty.gov/wp-content/uploads/2026/08/Sup_Dist_2026_Countywide_reduced.pdf">Original county map (PDF)</a> · <a href="https://planning.lacounty.gov/maps-and-gis/map-catalog/">Map catalog</a></figcaption></figure>
 
 For Los Angeles street geometry, use the [BOE Street Design Manual](/SoCal-Super-Standards/boe/street-design/). For City traffic controls, open the [LADOT manuals and drawings](/SoCal-Super-Standards/ladot/). The municipal directory below links to the other ten cities’ design standards.
 
-:::tip[How Local Standards Interact with State Law]
+:::tip[How local standards work with state law]
 In every LA County city, **CA MUTCD 2026** is the legal baseline for signs, signals, and markings, and **Caltrans HDM Ch. 1000** sets statutory minimums for bikeways (SHC § 891). Local city standard plans govern **curb geometry, driveways, sidewalks, bus pads, detector loops, street lighting, and work-zone TCPs**, falling back to **Caltrans Standard Plans** and **SPPWC (Greenbook)** where no city sheet exists.
 :::
 
-## Visual Snapshot Across LA County
+## Standard sheets at a glance
 
 <div class="mgrid">
   <figure class="mfig">
@@ -51,9 +51,9 @@ In every LA County city, **CA MUTCD 2026** is the legal baseline for signs, sign
   </figure>
 </div>
 
-## LA County Agency Directory & Coverage Matrix
+## Coverage by city
 
-| Jurisdiction | Pop. | Local Standard Set | Bikeways | Crosswalks / Curb Ramps | Signals / Loops | Work-Zone TCPs | Open Page |
+| Jurisdiction | Pop. | Local standard set | Bikeways | Crosswalks and curb ramps | Signals and loops | Work-zone TCPs | Open |
 |---|---|---|---|---|---|---|---|
 | **City of Los Angeles (LADOT)** | ~3.9M | MPP 531, MPP 521, Red Book, CSDG, 2028 Games DG | Full | Full | Full | Full | [LADOT Hub](/SoCal-Super-Standards/ladot/) |
 | **Long Beach** | ~450k | 100 & 300 Series (22 sheets embedded) | LB 302–306 | LB 307, 315, 122 | LB 313, Caltrans | Std. Practice + Hours | [Long Beach](/SoCal-Super-Standards/long-beach/standard-plans/) |
@@ -67,12 +67,10 @@ In every LA County city, **CA MUTCD 2026** is the legal baseline for signs, sign
 | **Culver City** | ~40k | 2025 CSDS & TCPs (45 sheets embedded) | Full CSDS | Full CSDS | CSDS / Caltrans | 3 Ex. TCPs + 15 Notes | [Culver City](/SoCal-Super-Standards/culver-city/standard-plans/) |
 | **West Hollywood** | ~36k | Mobility & NTMP (7 sheets embedded) | Green & Class IV | Crosswalk / NTMP | Caltrans | Pavement & TCP | [West Hollywood](/SoCal-Super-Standards/west-hollywood/standard-plans/) |
 
-## Filter All Agency Drawings Directly
-
 Need a specific drawing across agencies? Jump straight into the [Detail and Drawing Index filtered to Standard Drawings](/SoCal-Super-Standards/details/?type=Standard+drawing) (**338 drawings** across LADOT, Caltrans, Long Beach, Palmdale, Torrance, Burbank, Pasadena, Gardena, Glendora, and Culver City).
 
 <!-- ALL-LA-CITIES-SS-TABLE -->
-## Complete LA County Directory: All 88 Cities + Unincorporated County (S&S & Standards)
+## All 88 cities and unincorporated county
 
 Direct links to the **most relevant Signing & Striping (S&S), Traffic Engineering, Standard Plans, or Public Works page** for every incorporated city in Los Angeles County plus Unincorporated LA County Public Works (**89 jurisdictions total**). Cities with **Embedded Sheets** already have local standard drawings hosted directly on this site.
 
