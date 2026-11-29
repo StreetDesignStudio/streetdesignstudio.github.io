@@ -81,6 +81,7 @@ def base_key(key, known, legacy=False):
     patterns = [r'-(LEFT|RIGHT|SYMBOL)$',r'-(\d+(?:FT\d*|K)?)$']
     if not legacy:
         patterns += [r'(?<=\d)[LRP]$',r'-[A-Z]$',r'(?<=\d)[A-Z]$']
+        patterns.insert(0, r'(?<=^R2-1)[1-9][05]$')     # a posted speed (R2-135) is the R2-1 sign with a value
     for pattern in patterns:
         match = re.search(pattern,key)
         if match and key[:match.start()] in known:
@@ -103,8 +104,16 @@ def collect():
     audit={item['source']:item for item in drawing_audit()}
     detail_titles={key:code+' · '+title for edition in read(SOURCE/'cad.json').values() for key,code,title,_ in edition['rows']}
     entries, declared = {}, {}
+    first, merged = {}, {}
     def record(raw):
         key = designation_key(raw)
+        if not re.search(r'\d', key):
+            # a sign with no code is one sign however a plan words its label:
+            # 'EXCEPT BUSES (CUSTOM)' and 'UNNUMBERED EXCEPT BUSES' share a page
+            same = ' '.join(w for w in re.findall(r'[A-Z]+', key) if w not in ('UNNUMBERED', 'CUSTOM', 'SIGN'))
+            if first.setdefault(same, key) != key:
+                merged[key] = first[same]
+                key = first[same]
         row = entries.setdefault(key,dict(key=key,code=raw,aliases=[],drawings={},faces=[],art=[]))
         if raw not in row['aliases']:row['aliases'].append(raw)
         return row
@@ -170,6 +179,8 @@ def collect():
             if parent!=key:url+='#plan-'+slug(key)
         if row['baseOfficial'] and not declared.get(key) and base_key(key,known,legacy=True)==key:
             MOVED[f'/signs/plan-{slug(key)}/'] = url.removeprefix(BASE)     # its own page until 2026-11-28
+        for other,target in merged.items():
+            if target==key:MOVED[f'/signs/plan-{slug(other)}/']=url.removeprefix(BASE)
         if url in routes and routes[url]!=key:raise ValueError(f'Conflicting plan sign route: {url}')
         routes[url]=key
         row['url']=url

@@ -193,6 +193,8 @@ from atlas_site import prepare as prepare_atlas, finish as finish_atlas
 atlas_profiles=prepare_atlas(root,look)
 from printed_citations import repair as repair_printed_citations
 repair_printed_citations(root, current_details)
+from current_catalog import figure_page_titles
+figure_page_titles(current_details)      # later steps retitle some pages from the publication itself
 save(PUBLIC/"details.json",current_details)
 from reference_presentation import build as simplify_reference_pages
 simplify_reference_pages(root)

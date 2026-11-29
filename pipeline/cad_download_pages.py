@@ -69,11 +69,15 @@ def mark(rec):
 
 
 def data_row(rec, units, standalone=False):
-    title=ESC(rec['code'])
-    if not standalone:
-        title=f'<a href="{ESC(rec["signUrl"])}">{title}</a>'
     form=ESC(rec['blockName'])
-    block=f' · inserted block <code>{form}</code>' if rec['blockName']!=rec['code'] else ''
+    same=re.sub(r'\s','',rec['code']).upper()==rec['blockName']
+    if standalone:
+        title=ESC(rec['code'])
+        block='' if same else f' · inserted block <code>{form}</code>'
+    else:
+        # the CAD catalog lists each drawing by its block name (sign_names.py); the sign code follows when it differs
+        title=f'<a href="{ESC(rec["signUrl"])}">{form}</a>'
+        block='' if same else f' · sign <code>{ESC(rec["code"])}</code>'
     normalized=bool(re.search(r'unknown|unverified|normalized',rec.get('sizeStatus',''),re.I))
     dims_label=('Normalized block ' if normalized else '')+ESC(dims(rec,units))
     if rec.get('publishedSides'):
