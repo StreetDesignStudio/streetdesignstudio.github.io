@@ -19,6 +19,13 @@ npx astro build
 ```
 Pushing to `main` deploys to GitHub Pages.
 
+### Storage (room past the 1 GB Pages limit)
+
+GitHub Pages serves at most 1 GB per site, so the build splits it three ways:
+- **Main site** (this repo): pages, scripts, data and thumbnails.
+- **Media shards**: page images and publication PDFs, each set served by its own sibling repo on the same address (`drzkid96.github.io/sss-media-1/`, `sss-media-2/`). `data/reference/storage.json` maps folders to repos. After the tests, `pipeline/media_shards.py` moves those folders out of `dist/`, rewrites every link and checks each shard's size. On `main` it publishes each changed shard as a single commit on its `gh-pages` branch (secret `MEDIA_TOKEN`: contents and pages write on the media repos), then deploys the main site once the shards serve the new files. To add space, create another public repo and move a folder to it in `storage.json`.
+- **Download store** (a release of this repo): DWG, ZIP and other files of 1 MB or more that are only downloaded (`pipeline/asset_store.py`).
+
 ### Rebuilding the reference site
 
 Install `pymupdf`, `pillow`, and `lxml` in the project Python environment. Run `python pipeline/manual_art.py` to prepare missing original chart pages, then run `npm ci` and `npm run build`. Astro prepares the editorial pages and tracked catalog in a staging directory. The published drawing catalog is sourced from `data/catalog/details.json`. Edit the source catalog and curated Markdown when updating drawings. Run `node pipeline/test_calculations.mjs` and `python3 pipeline/check_links.py` after building.
