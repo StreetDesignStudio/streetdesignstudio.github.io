@@ -207,14 +207,16 @@ from article_layout import build as prepare_editorial_articles
 prepare_editorial_articles(root, current_details)
 from design_blocks import build as build_design_blocks
 build_design_blocks(root, look)
-from dynamic_families import package as package_dynamic_families
-package_dynamic_families()
 from declutter import build as declutter
 declutter(root)
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
 from agency_homes import build as one_home_per_agency
 one_home_per_agency(root)
+from agency_identity import build as agency_marks
+agency_marks(root)
+from heading_order import build as order_headings
+order_headings(root)
 from canonical_sheets import build as one_home_per_sheet
 one_home_per_sheet(root)
 from search_catalog import build as build_search_catalog

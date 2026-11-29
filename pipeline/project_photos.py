@@ -55,15 +55,50 @@ PHOTOS = {
     'anaheim': Photo('anaheim-transit-center','Transit center boarding bays','ARTIC, Anaheim',
         'The passenger plaza connects the station entrance to signed bus bays along its outer edge.',
         'OCTA Transit Supportive Design Guidelines · p. 138',TRANSIT['octa']+'#page=148'),
+    'gctd-bus-bulb': Photo('gctd-bus-bulb','Bus bulb','Gold Coast Transit District',
+        'The shelter stands on a planted curb extension, so riders wait and board at the edge of the travel lane.',
+        'GCTD Bus Stop Guidelines · 4.3 Curb extension',TRANSIT['gold-coast']+'#page=17'),
+    'mts-rapid-downtown': Photo('mts-rapid-downtown','Rapid bus at a curbside stop','Downtown San Diego',
+        'An articulated Rapid bus stops at the curb in front of a downtown block, with riders on the sidewalk beside it.',
+        'MTS Designing for Transit · p. 5',TRANSIT['mts']+'#page=13'),
+    'mts-rapid-station': Photo('mts-rapid-station','Rapid station platform','San Diego MTS',
+        'Riders cross a wide platform with planters and seating as an articulated Rapid bus pulls alongside.',
+        'MTS Designing for Transit · p. 38',TRANSIT['mts']+'#page=46'),
+    'octa-speed-survival': Photo('octa-speed-survival','Pedestrian survival and vehicle speed','',
+        'Nine of ten pedestrians survive a crash at 20 mph, five of ten at 30 mph and one of ten at 40 mph.',
+        'OCTA Transit Supportive Design Guidelines · Figure 8',TRANSIT['octa']+'#page=37'),
+    'octa-boarding-island': Photo('octa-boarding-island','Boarding island bus stop','',
+        'A bus stops beside a boarding island with a shelter. The bike lane and its crossing markings run through the stop.',
+        'OCTA Transit Supportive Design Guidelines · p. 115',TRANSIT['octa']+'#page=125'),
+    'octa-queue-jump': Photo('octa-queue-jump','Bus queue jump','',
+        'A right turn ONLY EXCEPT BUSES sign hangs between the signal heads, with the peak-hour turn restriction beside it.',
+        'OCTA Transit Supportive Design Guidelines · p. 126',TRANSIT['octa']+'#page=136'),
+    'octa-bus-lane-markings': Photo('octa-bus-lane-markings','Red bus lane with shared bicycle marking','',
+        'The red curb lane carries ONLY BUS legends and a shared-lane bicycle marking. A RIGHT LANE BUSES ONLY sign stands at the corner.',
+        'OCTA Transit Supportive Design Guidelines · 5.15.2',TRANSIT['octa']+'#page=161'),
+    'omnitrans-boarding': Photo('omnitrans-boarding','Curbside boarding','San Bernardino Valley',
+        'Riders walk from the shelter to the front door of a bus stopped at the curb.',
+        'Omnitrans Transit Design Guidelines · cover',TRANSIT['omnitrans']+'#page=1'),
+    'omnitrans-turnout': Photo('omnitrans-turnout','Bus turnout with a bus pad','San Bernardino Valley',
+        'The shelter and BUS STOP sign stand beside a turnout where the pavement widens for the bus.',
+        'Omnitrans Transit Design Guidelines · Figure 5-1',TRANSIT['omnitrans']+'#page=17'),
 }
 
 # Topic and publication placements name the facility visible in the photograph.
 PAGES = {
-    'topics/bikeways.md': ('venice','redondo','griffith'),
-    'topics/transit.md': ('bus-lane','sbx-center','sbx-curb'),
-    'topics/speed-and-calming.md': ('harvard',),
+    'topics/bikeways.md': ('venice','redondo','griffith','octa-boarding-island'),
+    'topics/transit.md': ('bus-lane','octa-bus-lane-markings','mts-rapid-downtown','sbx-center','sbx-curb','omnitrans-turnout'),
+    'topics/speed-and-calming.md': ('harvard','octa-speed-survival'),
     'topics/striping-intersections.md': ('driveway','griffith'),
-    'topics/crosswalks.md': ('mts-refuge',),
+    'topics/crosswalks.md': ('mts-refuge','octa-speed-survival'),
+    'topics/signals.md': ('octa-queue-jump',),
+    'topics/curb-parking-loading.md': ('gctd-bus-bulb','omnitrans-turnout'),
+    'topics/school-zones.md': ('octa-speed-survival',),
+    'regions/octa/index.md': ('octa-boarding-island','octa-bus-lane-markings','octa-queue-jump','anaheim'),
+    'regions/mts/index.md': ('mts-rapid-downtown','mts-rapid-station','mts-platform'),
+    'regions/omnitrans/index.md': ('omnitrans-boarding','omnitrans-turnout','sbx-center'),
+    'regions/gold-coast/index.md': ('gctd-bus-bulb',),
+    'regions/ladot/index.md': ('venice','griffith','bus-lane'),
     'topics/accessibility.md': ('mts-refuge','mts-platform'),
     'transit/octa/index.md': ('anaheim',),
     'transit/mts/index.md': ('mts-platform','mts-refuge'),
@@ -80,10 +115,10 @@ def field_card(key, home=False):
     if home:
         image = BASE+'/thumbs/figs/projects/'+photo.file+'.webp'
         return (f'<figure class="home-photo"><img decoding="async" src="{image}" alt="{escape(photo.description)}" />'
-                f'<figcaption><strong>{escape(photo.treatment)}</strong><span>{escape(photo.place)}</span>'
+                f'<figcaption><strong>{escape(photo.treatment)}</strong>{("<span>"+escape(photo.place)+"</span>") if photo.place else ""}'
                 f'<a href="{escape(photo.source)}">{escape(photo.credit)}</a></figcaption></figure>')
     return (f'<figure><a href="{image}"><img loading="lazy" decoding="async" src="{image}" alt="{escape(photo.description)}" /></a>'
-            f'<figcaption><strong>{escape(photo.treatment)}</strong> · {escape(photo.place)}<br/>{escape(photo.description)}'
+            f'<figcaption><strong>{escape(photo.treatment)}</strong>{(" · "+escape(photo.place)) if photo.place else ""}<br/>{escape(photo.description)}'
             f'<a href="{escape(photo.source)}">{escape(photo.credit)}</a></figcaption></figure>')
 
 
@@ -97,7 +132,13 @@ def place(root):
     for filename, keys in PAGES.items():
         path = root/filename
         cards = ''.join(field_card(key) for key in keys)
-        insert_gallery(path, '\n\n## Local project examples\n\n<div class="project-gallery">'+cards+'</div>\n\n')
+        section = '\n\n## Local project examples\n\n<div class="project-gallery">'+cards+'</div>\n\n'
+        if filename.startswith('regions/'):           # on a profile the agency's publications come first
+            source = path.read_text()
+            pos = source.find('\n## Project coordination')
+            path.write_text(source[:pos]+section+source[pos:] if pos >= 0 else source+section)
+            continue
+        insert_gallery(path, section)
 
     street = 'urban-street-design-guide/'
     bikeway = 'urban-bikeway-design-guide/designing-safe-intersections/design-strategies-for-signalized-intersections/'

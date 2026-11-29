@@ -2,7 +2,7 @@
 
 Reads data/reference/dynamic-plan.json (revision 2: families drawn from the LA plan drawings, example dynamic
 blocks kept as masters) and writes
-  src/content/docs/cad/dynamic-blocks.md                 the plan, one card per dynamic block
+  build-kit/dynamic/DYNAMIC-PLAN.md                 the plan, one card per dynamic block
 
   python3 pipeline/dynamic_plan.py
 """
@@ -89,7 +89,7 @@ tableOfContents: false
 
 {section('Survey')}
 '''
-Path('src/content/docs/cad/dynamic-blocks.md').write_text(md)
+Path('build-kit/dynamic/DYNAMIC-PLAN.md').write_text(md)
 # DYNAMIC-FAMILY-MAP.csv is written by dynamic_families.py, from the built block names
 
 print(len(fams), 'dynamic blocks,', mn + sn + vn, 'blocks')

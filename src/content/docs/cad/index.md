@@ -1,6 +1,6 @@
 ---
 title: CAD Store
-description: Sign, pavement marking, signal and survey blocks as DWG, block editors, the block cart, sheet template, plot style, line types and AutoCAD routines.
+description: Sign, pavement marking, signal and survey blocks as DWG, block editors, the block cart, sheet template, plot style and line types.
 tableOfContents: false
 ---
 
@@ -17,7 +17,6 @@ tableOfContents: false
 <a class="cad-hub-card" href="/SoCal-Super-Standards/signs/cad/"><img src="/SoCal-Super-Standards/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Legend-cell blocks in FHWA lettering, a legend builder and a PDF sign chart</span></a>
 <a class="cad-hub-card" href="/SoCal-Super-Standards/markings/cad/"><img src="/SoCal-Super-Standards/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans arrows, words, symbols and crosswalks at true size, with proposed, existing and remove states</span></a>
 <a class="cad-hub-card" href="/SoCal-Super-Standards/signals/cad/"><img src="/SoCal-Super-Standards/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal and survey blocks</strong><span>Caltrans ES-1 electrical symbols, LA signal plan blocks and survey symbols</span></a>
-<a class="cad-hub-card" href="/SoCal-Super-Standards/cad/dynamic-blocks/"><img src="/SoCal-Super-Standards/block-previews/markings/cad/PM-ARROW-SET-DYN.svg" alt="" loading="lazy"><strong>Dynamic blocks</strong><span>Every marking, signal and survey block folded into dynamic blocks, with masters, defaults and setbacks</span></a>
 <a class="cad-hub-card" href="/SoCal-Super-Standards/markings/line-types/#cad-line-types"><img src="/SoCal-Super-Standards/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Line types</strong><span>Striping, signal and utility line type packages for long runs</span></a>
 <a class="cad-hub-card" href="/SoCal-Super-Standards/details/?agency=LADOT"><img src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>LADOT standard drawings</strong><span>Every MPP 531, MPP 521 and Red Book drawing as a DWG, one layout per sheet</span></a>
 </div>
@@ -43,15 +42,7 @@ tableOfContents: false
 | [SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
 | [SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
 
-<h2 id="routines">4 · AutoCAD routines</h2>
-
-| File | Use |
-|---|---|
-| [DYNAMIC-FAMILY-MAP.csv](/SoCal-Super-Standards/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv) | Which dynamic block and state each published block becomes |
-| [DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip) | Builds the dynamic block library in AutoCAD, and DYNSWAP replaces static blocks in a plan drawing with dynamic ones. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
-| [CAD-TOOLS.lsp](/SoCal-Super-Standards/downloads/cad-tools/CAD-TOOLS.lsp) | DYNEXPORT: copies a drawing's dynamic blocks into a clean library with a CSV of their properties |
-
-<h2 id="howto">5 · Use in AutoCAD</h2>
+<h2 id="howto">4 · Use in AutoCAD</h2>
 
 <details class="cad-more"><summary>Use the libraries in AutoCAD</summary>
 

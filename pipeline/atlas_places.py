@@ -48,7 +48,7 @@ def home_map_card(base, api):
         options = ''.join(f'<option value="{geoid}">{escape(title)}</option>' for title,geoid in sorted(names))
         groups.append(f'<optgroup label="{name} County">{options}</optgroup>')
     return (
-        '<section class="home-column home-map"><h2>Municipalities</h2>'
+        '<section class="home-column home-map"><h2>Where is the project?</h2>'
         f'<svg viewBox="{diagram["viewBox"]}" role="group" aria-label="Browse seven counties. Dark green shows incorporated cities.">'
         + ''.join(shapes) + '</svg>'
         '<span class="home-map-key">Incorporated cities</span>'

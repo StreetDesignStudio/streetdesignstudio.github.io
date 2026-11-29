@@ -12,7 +12,7 @@ tableOfContents: false
 <a href="/SoCal-Super-Standards/markings/line-types/"><b>Caltrans line types</b><span>Every striping detail as a line type, with stripe and gap lengths.</span></a>
 <a href="/SoCal-Super-Standards/search/"><b>Standards search</b><span>Find a provision, sheet number or sign code.</span></a>
 </section><section><h2>CAD</h2>
-<a href="/SoCal-Super-Standards/cad/"><b>CAD home</b><span>Block libraries, the block cart, templates and AutoCAD routines.</span></a>
+<a href="/SoCal-Super-Standards/cad/"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>
 <a href="/SoCal-Super-Standards/signs/?import=1"><b>Sign legend from plan sheets</b><span>Read a PDF or paste a screenshot, then download the legend DWG.</span></a>
 <a href="/SoCal-Super-Standards/markings/cad/?edit=pavetext"><b>Pavement text block</b><span>Any legend in FHWA elongated letters, as a DWG.</span></a>
 <a href="/SoCal-Super-Standards/markings/cad/?edit=crosswalk"><b>Crosswalk and bike crossing blocks</b><span>Crosswalks, green bike crossings and limit lines to your dimensions.</span></a>

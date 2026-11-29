@@ -70,6 +70,7 @@
   const KEEP_OPEN = '.sss-ms-wrap, .publication, .operator-book, .reg-controls, .agency-browser, .calc, canvas, .dx, .legend-frame';
   const sections = [];
   const long = document.documentElement.scrollHeight > innerHeight * 2.2;      // measured before anything closes
+  const reading = Boolean(article.querySelector('.reading-pages'));          // a page-by-page reading stays open
   let current = null;
   const pending = [];
   for (const el of [...article.children]) {
@@ -98,7 +99,7 @@
     }
   }
   sections.forEach((s, i) => {
-    s.details.open = !long || sections.length < 3 || i === 0 || Boolean(s.details.querySelector(KEEP_OPEN));
+    s.details.open = reading || !long || sections.length < 3 || i === 0 || Boolean(s.details.querySelector(KEEP_OPEN));
   });
   const reveal = id => {
     const target = id && document.getElementById(id);

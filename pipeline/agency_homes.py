@@ -52,8 +52,10 @@ def build(root):
         profile.write_text(fold(profile.read_text(), body_of(landing.read_text())))
         landing.unlink()
         moved[f'/{folder}/'] = f'/regions/{key}/'
-    if not moved:
-        return moved
+    moved['/cad/dynamic-blocks/'] = '/cad/'      # the build kit is back-end work, never a page
+    # one agency directory: the county directory under /regions/ lists state, federal and local agencies alike
+    (root / 'agencies' / 'index.md').unlink(missing_ok=True)
+    moved['/agencies/'] = '/regions/'
     pattern = re.compile('(' + re.escape(BASE) + ')(' + '|'.join(re.escape(k) for k in moved) + r')(?=["\')#?\s<]|$)', re.M)
     for page in root.rglob('*.md*'):
         text = page.read_text()

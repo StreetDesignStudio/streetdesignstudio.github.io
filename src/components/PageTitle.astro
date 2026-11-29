@@ -47,7 +47,7 @@ if (id && id !== '404') {
   if (cadPage) {
     crumbs.push({ label: 'CAD Store', href: `${BASE}/cad/` });   // block libraries live in the CAD hub
   } else if (agency || ['mutcd','ca-mutcd'].includes(top)) {
-    crumbs.push({ label: 'Agencies', href: BASE+'/agencies/' });
+    crumbs.push({ label: 'Agencies', href: BASE+'/regions/' });
     if (segs.length > 1 && agency) crumbs.push({label: agency.short, href: sectionHome(top)});
     if (top === 'mutcd' || top === 'ca-mutcd') {
       const publisher = top === 'mutcd' ? 'fhwa' : 'caltrans';
@@ -55,7 +55,7 @@ if (id && id !== '404') {
     }
   }
   if (top === 'regions' && segs.length>1) {
-    crumbs.push({label:'Agency directory by county',href:BASE+'/regions/'});
+    crumbs.push({label:'Agencies',href:BASE+'/regions/'});
     if(segs.length>2){const issuers=JSON.parse(fs.readFileSync('public/data/agency-modes.json','utf8'));const issuer=issuers[segs[1]];if(issuer)crumbs.push({label:issuer.name,href:issuer.home});}
   } else if (top === 'topics') {
     if (segs.length > 1) {
@@ -66,12 +66,12 @@ if (id && id !== '404') {
   } else if (top === 'details') {
     // a drawing page lives inside the publication that issues it
     const GUIDES: [string, string, [string, string][]][] = [
-      ['ladot', 'mpp-531-', [['Agencies', '/agencies/'], ['LADOT', '/regions/ladot/'], ['MPP 531', '/ladot/mpp-531/']]],
-      ['ladot', 'mpp-521-', [['Agencies', '/agencies/'], ['LADOT', '/regions/ladot/'], ['MPP 521', '/ladot/mpp-521/']]],
-      ['ladot', 'red-book-', [['Agencies', '/agencies/'], ['LADOT', '/regions/ladot/'], ['Red Book', '/ladot/red-book/']]],
-      ['ladot', 'supp-street-design-guide-', [['Agencies', '/agencies/'], ['LADOT', '/regions/ladot/'], ['Supp. Street Design Guide', '/ladot/supplemental-street-design-guide/']]],
-      ['ladot', 'parking-standards-', [['Agencies', '/agencies/'], ['LADOT', '/regions/ladot/'], ['Parking Standards', '/ladot/parking/']]],
-      ['caltrans', 'caltrans-std-plans-2026-', [['Agencies', '/agencies/'], ['Caltrans', '/regions/caltrans/'], ['2026 Standard Plans', '/caltrans/standard-plans-2026/']]],
+      ['ladot', 'mpp-531-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['MPP 531', '/ladot/mpp-531/']]],
+      ['ladot', 'mpp-521-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['MPP 521', '/ladot/mpp-521/']]],
+      ['ladot', 'red-book-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Red Book', '/ladot/red-book/']]],
+      ['ladot', 'supp-street-design-guide-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Supp. Street Design Guide', '/ladot/supplemental-street-design-guide/']]],
+      ['ladot', 'parking-standards-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Parking Standards', '/ladot/parking/']]],
+      ['caltrans', 'caltrans-std-plans-2026-', [['Agencies', '/regions/'], ['Caltrans', '/regions/caltrans/'], ['2026 Standard Plans', '/caltrans/standard-plans-2026/']]],
       ['burbank', '', [['Cities', '/cities/'], ['Burbank Standard Plans', '/burbank/standard-plans/']]],
       ['pasadena', '', [['Cities', '/cities/'], ['Pasadena Standard Plans', '/pasadena/standard-plans/']]],
     ];

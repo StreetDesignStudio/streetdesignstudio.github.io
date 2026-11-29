@@ -81,7 +81,6 @@ def build(root,lookup):
     for f in geo['features']:
         county=f['properties']['name'];block=reg.split('id="county-'+slug(county)+'"',1)[1].split('</section>')[0]
         f['properties']['issuers']=[{'name':re.sub(r'<.*?>','',' '.join(label.split())).replace('→','').strip(),'url':u} for u,label in re.findall(r'<a href="([^"]+)">(.*?)</a>',block)]
-    with (root/'regions/index.md').open('a') as out:out.write(f'\n\n[County boundaries and agencies · GeoJSON]({BASE}/api/v1/counties.geojson) · [Reference API v1]({BASE}/api/v1/index.json)\n')
     save(api/'counties.geojson',geo);save(api/'agencies.json',modes)
     books={}
     for f in sorted(Path('data/docs').glob('*.json')):
@@ -115,11 +114,12 @@ def build(root,lookup):
                 ('Transit agency guides','transit'),('LADOT manuals','ladot')],'redondo'),
         column('Topics','topics',[('Bikeways','topics/bikeways'),('Crossings','topics/crosswalks'),
                 ('Transit and boarding','topics/transit'),('Striping and intersections','topics/striping-intersections')],'venice'),
-        home_map_card(BASE,Path('public/api/v2')),
     ]
+    # Where the project is comes before anything else a designer picks: the city, then the agencies that review it.
+    place=('<div class="home-place">'+home_map_card(BASE,Path('public/api/v2'))+'<!--home-agencies--></div>')
     home.write_text('---\ntitle: Southern California transportation standards\ntemplate: splash\n---\n\n' +
-                    search + '\n\n' + home_tasks() + '\n\n' + home_cad() + '\n\n' +
-                    '<div class="home-columns">' + ''.join(cols) + '</div>\n')
+                    search + '\n\n' + home_tasks() + '\n\n' + place + '\n\n' + home_cad() + '\n\n' +
+                    '<div class="home-columns two">' + ''.join(cols) + '</div>\n')
 
 
 def _count(path, key=None):
@@ -158,7 +158,8 @@ def home_cad():
               'Pavement text, crosswalks and bike crossings to your dimensions, as DWG')]
     body = ''.join(f'<a href="{BASE}/{url}"><img src="{BASE}/{img}" alt="" loading="lazy" /><strong>{escape(t)}</strong><span>{escape(d)}</span></a>'
                    for t, url, img, d in cards)
-    return ('<section class="home-cad" aria-labelledby="home-cad-title"><h2 id="home-cad-title"><a href="'+BASE+'/cad/">CAD</a></h2>'
+    return ('<section class="home-cad" aria-labelledby="home-cad-title"><h2 id="home-cad-title"><a href="'+BASE+'/cad/">CAD Store</a></h2>'
+            '<p>Blocks, line types and setup files as DWG, ready to insert.</p>'
             f'<div class="home-cad-grid">{body}</div></section>')
 
 
