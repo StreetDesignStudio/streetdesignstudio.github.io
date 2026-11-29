@@ -100,7 +100,7 @@
     signsCheck.querySelector('span').textContent = 'Include the ' + signs.length + ' sign' + (signs.length === 1 ? '' : 's') + ' in your sign legend';
     for (const b of document.querySelectorAll('[data-block-add]')) {
       const on = has(b.dataset.blockAdd);
-      b.textContent = on ? 'In cart ✓' : 'Add';
+      b.textContent = on ? 'In cart ✓' : (b.dataset.addLabel || 'Add');
       b.setAttribute('aria-pressed', String(on));
     }
     if (drawer.hidden) return;

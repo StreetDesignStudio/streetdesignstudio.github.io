@@ -62,7 +62,7 @@ def posted_speed(rec):
     code=rec['code']
     printed=re.fullmatch(r'SPEED LIMIT (\d{1,2})',str(rec.get('historicalLegend','')),re.I)
     suffix=re.fullmatch(r'R2-1(?:[- (]| ?MPH )*(\d{2})\)?',code,re.I)
-    return int(suffix[1]) if suffix else int(printed[1]) if code=='R2-1' and printed else None
+    return int(suffix[1]) if suffix else (int(printed[1]) if printed else 50) if code=='R2-1' else None   # plain R2-1 draws 50
 
 def write_options(records):
     options=[]

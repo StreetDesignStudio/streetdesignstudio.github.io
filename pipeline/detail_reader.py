@@ -111,7 +111,7 @@ def describe(row, page_lookup):
     elif kind=='Line type':
         intro=f'{num} depicts the {title[:1].lower()+title[1:]} pattern.'
     elif kind=='Marking':
-        intro=f'This marking detail shows “{title}” from {row["src"]} Figure {num}.'
+        intro=(f'This marking detail shows “{(num+": " if row.get("fig") and num else "")+title}” from {row["src"]} Figure {row.get("fig",num)}.')
     elif detail and not re.search(r'—\s*'+re.escape(title)+r'\.?$',detail,re.I):
         parts=sentences(detail)
         intro=' '.join(parts[:3]).rstrip(' .')+'.'
@@ -219,6 +219,8 @@ def enrich(root,details,lookup):
         if u not in present:
             r=dict(src='CA MUTCD 2026',sg='MUTCD',type='Marking',num=m['figure'],title=m['name'],url=u,img=BASE+m['img'],full=BASE+m['img'],topics=['striping-intersections'])
             details.append(r);present.add(u)
+    from current_catalog import marking_numbers
+    marking_numbers(details)
     # Include city sheets which used to exist only as unindexed gallery images.
     images={(r.get('full') or r.get('img','')).replace('/thumbs/figs/','/figs/') for r in details}
     for file in root.glob('*/standard-plans.md'):

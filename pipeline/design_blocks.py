@@ -8,6 +8,36 @@ from urllib.parse import quote
 from current_catalog import BASE
 
 
+# One arrow, one card: a mirrored arrow is the same figure placed for the other hand, so it shares the card of
+# the figure Caltrans draws. base code: (card title, drawn hand, mirrored hand)
+HANDED = {
+    'CT-A24A-TYPE-IV-L': ('Turn arrow', 'Left', 'Right'),
+    'CT-A24A-TYPE-VI': ('Lane drop arrow', 'Right lane', 'Left lane'),
+    'CT-A24A-TYPE-VII-L': ('Through and turn arrow', 'Left', 'Right'),
+    'CT-A24B-TYPE-II-L': ('Type II arrow', 'Left', 'Right'),
+    'CT-A24B-TYPE-III-L': ('Type III arrow', 'Left', 'Right'),
+}
+
+
+def actions(code, href, files, route):
+    """Add and DWG buttons; an arrow with a mirrored hand offers both hands on its one card."""
+    other = mirror_of(code)
+    if code not in HANDED or other not in files:
+        return (f'<span class="block-actions"><button type="button" data-block-add="{escape(code)}">Add</button>'
+                f'<a download href="{href}">DWG</a></span>')
+    _, drawn, mirrored = HANDED[code]
+    other_href = f'{BASE}/{quote((Path("downloads") / route / files[other]).as_posix())}'
+    return (f'<span id="{escape(other.lower())}" class="block-actions handed">'
+            f'<button type="button" data-block-add="{escape(code)}" data-add-label="Add {escape(drawn.lower())}">Add {escape(drawn.lower())}</button>'
+            f'<a download href="{href}">{escape(drawn)} DWG</a>'
+            f'<button type="button" data-block-add="{escape(other)}" data-add-label="Add {escape(mirrored.lower())}">Add {escape(mirrored.lower())}</button>'
+            f'<a download href="{other_href}">{escape(mirrored)} DWG</a></span>')
+
+
+def mirror_of(code):
+    return code[:-2] + '-R' if code.endswith('-L') else code + '-MIRROR'
+
+
 def build(root, lookup):
     catalog = json.loads(Path('data/reference/design-blocks.json').read_text())
     details = json.loads(Path('data/reference/block-info.json').read_text())   # pipeline/block_info.py
@@ -42,6 +72,8 @@ def build(root, lookup):
             lines.append('')
         groups = {name: [] for name in collection['groups']}
         used = set()
+        mirrors = {mirror_of(base): base for base in HANDED}
+        files = {row['code']: row['file'] for row in collection['blocks']}
         for row in collection['blocks']:
             code, filename = row['code'], row['file']
             if not code.strip() or code.casefold() in used or Path(filename).name != filename or not filename.lower().endswith('.dwg'):
@@ -56,6 +88,10 @@ def build(root, lookup):
             preview = Path('block-previews') / route / (Path(filename).stem + '.svg')
             if not (Path('public') / preview).is_file():
                 raise ValueError(f'Missing preview picture: {preview} (run pipeline/block_previews.py)')
+            if code in mirrors and mirrors[code] in files:
+                continue                                    # offered on the card of the figure it mirrors
+            if code in HANDED and mirror_of(code) in files:
+                label = HANDED[code][0] + label[len(row.get('title', row['name'])):]
             groups[row['group']].append((code, label, asset, preview, row.get('placement', '')))
         if not used:
             lines.append('No DWG blocks have been published yet. Browse the design references below.')
@@ -70,8 +106,7 @@ def build(root, lookup):
                 lines.append(f'<figure class="block-card" id="{escape(code.lower())}" data-info="{data}"><a class="block-zoom" href="{BASE}/{quote(preview.as_posix())}" aria-label="View {escape(code)} larger">'
                              f'<img src="{BASE}/{quote(preview.as_posix())}" alt="{escape(name)}" loading="lazy" decoding="async"></a>'
                              f'<figcaption><strong>{escape(re.sub(r"[;,]\s*(?:with\s+)?(?:existing|proposed|remove)\b.*states?$", "", name.split(" · ")[0], flags=re.I))}</strong>' + (f'<span class="block-code">{escape(code)}</span>' if route != 'markings/cad' else '') +
-                             f'<span class="block-actions"><button type="button" data-block-add="{escape(code)}">Add</button>'
-                             f'<a download href="{href}">DWG</a></span></figcaption></figure>')
+                             actions(code, href, files, route) + '</figcaption></figure>')
             lines.append('</div>')
         lines.extend(['', '## Design references', ''])
         for name, path in collection['references'].items():

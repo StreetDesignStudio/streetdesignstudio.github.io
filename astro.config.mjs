@@ -134,11 +134,11 @@ export default defineConfig({
         { label: 'Agencies', collapsed: true, items: [
           { label: 'Browse agencies', link: '/agencies/' },
           { label: 'Southern California regional standards', link: '/regions/' },
-          { label: 'Caltrans', link: '/caltrans/' },
-          { label: 'FHWA', link: '/fhwa/' },
-          { label: 'U.S. Access Board', link: '/ada/' },
-          { label: 'LA Bureau of Engineering', link: '/boe/' },
-          { label: 'LADOT', link: '/ladot/' },
+          { label: 'Caltrans', link: '/regions/caltrans/' },
+          { label: 'FHWA', link: '/regions/fhwa/' },
+          { label: 'U.S. Access Board', link: '/regions/u-s-access-board/' },
+          { label: 'LA Bureau of Engineering', link: '/regions/la-boe/' },
+          { label: 'LADOT', link: '/regions/ladot/' },
         ] },
         { label: 'State and federal manuals', collapsed: true, items: [
           { label: 'CA MUTCD 2026', collapsed: true, items: [{ label: 'Overview', link: '/ca-mutcd/' }, ...caParts, { label: 'LA28 Supplement (GRN)', link: '/caltrans/la28-supplement/' }] },
@@ -173,7 +173,7 @@ export default defineConfig({
           { label: "LA BOE Street Design Manual", link: "/boe/street-design/" },
           ...cityAgencyDocs,
           { label: 'LADOT (13 Manuals & Drawings)', collapsed: true, items: [
-            { label: 'All LADOT Documents', link: '/ladot/' },
+            { label: 'All LADOT Documents', link: '/regions/ladot/' },
             ...ladotDocs,
           ] },
         ] },
