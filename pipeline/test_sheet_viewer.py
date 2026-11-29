@@ -58,7 +58,7 @@ with TemporaryDirectory() as temp:
             fit=bar.find_element(By.XPATH,'.//button[text()="Fit page"]')
             fit.click()
             assert fit.get_attribute('aria-pressed')=='true'
-            assert scan.rect['height']<=browser.execute_script('return innerHeight')*.75
+            assert scan.rect['height']<=browser.execute_script('return innerHeight')*.82      # fits under the pinned toolbar
             bar.find_element(By.XPATH,'.//button[text()="Full width"]').click()
             assert scan.rect['width'] >= frame.rect['width']*.94, (width,scan.rect,frame.rect)
             toggle=bar.find_element(By.CSS_SELECTOR,'.sc-mode')

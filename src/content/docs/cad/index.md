@@ -1,5 +1,5 @@
 ---
-title: CAD
+title: CAD Store
 description: Sign, pavement marking, signal and survey blocks as DWG, block editors, the block cart, sheet template, plot style, line types and AutoCAD routines.
 tableOfContents: false
 ---
@@ -9,11 +9,9 @@ tableOfContents: false
 <script src="/SoCal-Super-Standards/js/block-generators.js" defer></script>
 <script src="/SoCal-Super-Standards/js/block-cart.js" defer></script>
 
-<nav class="cad-tabs" aria-label="CAD"><a href="/SoCal-Super-Standards/cad/" aria-current="page">CAD home</a><a href="/SoCal-Super-Standards/signs/cad/">Sign blocks</a><a href="/SoCal-Super-Standards/markings/cad/">Pavement marking blocks</a><a href="/SoCal-Super-Standards/signals/cad/">Signal and survey blocks</a><a href="/SoCal-Super-Standards/cad/#tools">Templates and tools</a></nav>
-
 <p class="landing-lede">Every block is an AutoCAD 2000 DWG that opens in any release. Pick blocks from a library, add them to the cart, and download one drawing with all of them.</p>
 
-<h2 id="libraries">Block libraries</h2>
+<h2 id="libraries">1 · Pick blocks</h2>
 
 <div class="cad-hub-grid">
 <a class="cad-hub-card" href="/SoCal-Super-Standards/signs/cad/"><img src="/SoCal-Super-Standards/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Legend-cell blocks in FHWA lettering, a legend builder and a PDF sign chart</span></a>
@@ -24,7 +22,7 @@ tableOfContents: false
 <a class="cad-hub-card" href="/SoCal-Super-Standards/details/?agency=LADOT"><img src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>LADOT standard drawings</strong><span>Every MPP 531, MPP 521 and Red Book drawing as a DWG, one layout per sheet</span></a>
 </div>
 
-<h2 id="make">Make a block</h2>
+<h2 id="make">2 · Make a custom block</h2>
 
 <div class="cad-make">
 <button type="button" data-block-editor="pavetext"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>
@@ -33,7 +31,9 @@ tableOfContents: false
 <button type="button" onclick="window.SSSBlockCart&&SSSBlockCart.open()"><strong>Block cart</strong><span>One drawing with every block you added, a sheet per group at your plan scale</span></button>
 </div>
 
-<h2 id="tools">Templates and tools</h2>
+<h2 id="setup">3 · Set up the drawing</h2>
+
+<span id="tools"></span>
 
 | File | Use |
 |---|---|
@@ -42,9 +42,16 @@ tableOfContents: false
 | [STRIPING-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
 | [SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
 | [SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
+
+<h2 id="routines">4 · AutoCAD routines</h2>
+
+| File | Use |
+|---|---|
 | [DYNAMIC-FAMILY-MAP.csv](/SoCal-Super-Standards/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv) | Which dynamic block and state each published block becomes |
 | [DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip) | Builds the dynamic block library in AutoCAD, and DYNSWAP replaces static blocks in a plan drawing with dynamic ones. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
 | [CAD-TOOLS.lsp](/SoCal-Super-Standards/downloads/cad-tools/CAD-TOOLS.lsp) | DYNEXPORT: copies a drawing's dynamic blocks into a clean library with a CSV of their properties |
+
+<h2 id="howto">5 · Use in AutoCAD</h2>
 
 <details class="cad-more"><summary>Use the libraries in AutoCAD</summary>
 

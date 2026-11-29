@@ -8,29 +8,35 @@ from html import escape
 from pathlib import Path
 
 BASE = '/SoCal-Super-Standards'
-CAD_TABS = [('cad', 'CAD home'), ('signs/cad', 'Sign blocks'), ('markings/cad', 'Pavement marking blocks'),
-            ('signals/cad', 'Signal and survey blocks'), ('cad', 'Templates and tools', 'tools')]
+CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Pavement markings'),
+            ('signals/cad', 'Signals and survey'), ('cad/dynamic-blocks', 'Dynamic blocks'),
+            ('markings/line-types', 'Line types', 'cad-line-types'), ('cad', 'Custom blocks', 'make'),
+            ('cad', 'Setup files', 'setup')]
 
 
 def cad_tabs(current):
-    """Tab strip shared by every CAD page; current is the route ('cad', 'signs/cad', ...)."""
+    """The CAD Store band shared by every CAD page: name, departments, cart. current is the page's route."""
     links = []
     for item in CAD_TABS:
         route, label = item[0], item[1]
         anchor = '#' + item[2] if len(item) > 2 else ''
-        here = route == current and not anchor
+        here = route == current and (not anchor or route != 'cad')
         links.append(f'<a href="{BASE}/{route}/{anchor}"' + (' aria-current="page"' if here else '') + f'>{escape(label)}</a>')
-    return '<nav class="cad-tabs" aria-label="CAD">' + ''.join(links) + '</nav>'
+    cart = (f'<a class="cad-store-cart" href="{BASE}/cad/?cart=1" '
+            'onclick="if(window.SSSBlockCart){SSSBlockCart.open();return false}">Cart</a>')
+    return (f'<div class="cad-store not-content"><a class="cad-store-name" href="{BASE}/cad/">CAD Store</a>'
+            '<nav class="cad-tabs" aria-label="CAD Store">' + ''.join(links) + '</nav>' + cart + '</div>')
 
 
 def add_cad_tabs(root):
-    """Put the CAD tabs at the top of each block library page (the hub carries its own)."""
-    for route in ('signs/cad', 'markings/cad', 'signals/cad'):
-        page = root / route / 'index.md'
-        if not page.is_file():
+    """Put the CAD Store band at the top of every CAD page."""
+    for route in ('cad', 'signs/cad', 'markings/cad', 'signals/cad', 'cad/dynamic-blocks', 'markings/line-types'):
+        page = next((p for p in (root / route / 'index.md', root / (route + '.md')) if p.is_file()), None)
+        if page is None:
             continue
         text = page.read_text()
-        if 'class="cad-tabs"' in text:
+        text = re.sub(r'<nav class="cad-tabs".*?</nav>\n?', '', text, flags=re.S)
+        if 'class="cad-store ' in text:
             continue
         head, sep, body = text.partition('\n---\n')
         page.write_text(head + sep + '\n' + cad_tabs(route) + '\n' + body)

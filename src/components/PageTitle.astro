@@ -45,7 +45,7 @@ if (id && id !== '404') {
   const agency = Object.hasOwn(agencies,top) ? agencies[top as AgencyKey] : undefined;
   const cadPage = segs[1] === 'cad' && segs.length === 2;
   if (cadPage) {
-    crumbs.push({ label: 'CAD', href: `${BASE}/cad/` });   // block libraries live in the CAD hub
+    crumbs.push({ label: 'CAD Store', href: `${BASE}/cad/` });   // block libraries live in the CAD hub
   } else if (agency || ['mutcd','ca-mutcd'].includes(top)) {
     crumbs.push({ label: 'Agencies', href: BASE+'/agencies/' });
     if (segs.length > 1 && agency) crumbs.push({label: agency.short, href: BASE+'/'+top+'/'});

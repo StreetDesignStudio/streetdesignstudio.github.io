@@ -281,6 +281,7 @@
   }, true);
   window.addEventListener('storage', e => { if (e.key === key) { state = load(); render(); } if (e.key === signKey) render(); });
   window.SSSBlockCart = {open: openCart, add: toggle, edit: openEditor};
+  if (new URLSearchParams(location.search).get('cart')) openCart();     // the CAD Store band's Cart link from pages without the cart
   render();
   const wanted = new URLSearchParams(location.search).get('edit');      // links such as ?edit=pavetext open the editor
   if (wanted && G()?.families?.[wanted]) openEditor(wanted);

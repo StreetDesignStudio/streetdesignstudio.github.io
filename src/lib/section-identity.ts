@@ -38,7 +38,7 @@ export function sectionIdentity(id: string) {
   if(book?.url===url && top!=='regions')type=top==='transit'?'Operator guide':'Source publication';
   if(top==='map')type=sub?'Database documentation':'Municipal directory';
   const tone=agency?.kind==='Transit agency'?'violet':family[2];
-  const parent: Link | undefined=cad ? (top==='cad' ? undefined : {label:'CAD',href:BASE+'/cad/'}) : book && book.url!==url ? {label:book.title,href:book.url} :
+  const parent: Link | undefined=cad ? (top==='cad' ? undefined : {label:'CAD Store',href:BASE+'/cad/'}) : book && book.url!==url ? {label:book.title,href:book.url} :
     agency && agency.home!==url ? {label:agency.name,href:agency.home} :
     sub ? {label:family[0],href:BASE+'/'+(aliases[top]||top)+'/'} : undefined;
   const mapHref = agency ? BASE+'/map/?issuer='+agency.key :
