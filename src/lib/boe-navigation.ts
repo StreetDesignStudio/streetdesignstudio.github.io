@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { BASE, getPageNav } from './nav';
+import { BASE, getPageNav, sectionHome } from './nav';
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 
 type Entry = StarlightRouteData['sidebar'][number];
@@ -78,7 +78,7 @@ function manualNavigation(tree: Group, current: string, index: string): Group {
 function collection(current: string, route: StarlightRouteData): Group | undefined {
   const id = current.slice(BASE.length + 1).replace(/\/$/, '');
   const [section] = id.split('/');
-  const index = BASE + '/' + section + '/';
+  const index = sectionHome(section);
   if (current.startsWith(manual)) {
     return group('BOE Street Design Manual', [sectionLink('Manual index', manual, current), ...sections(manual, current)]);
   }

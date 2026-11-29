@@ -216,9 +216,11 @@ with TemporaryDirectory() as temp:
         assert browser.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18].get_attribute('href')==target
         browser.get(base+'details/?agency=LADOT')
         assert wait.until(lambda d:Select(d.find_element(By.ID,'dx-sg')).first_selected_option.text=='LADOT')
-        for agency in ['caltrans','fhwa','ada','boe','ladot']:
+        # one landing per agency: the folder address opens the agency profile
+        for agency,profile in [('caltrans','caltrans'),('fhwa','fhwa'),('ada','u-s-access-board'),('boe','la-boe'),('ladot','ladot')]:
             browser.get(base+agency+'/')
-            heading=browser.find_element(By.CSS_SELECTOR,'.agency-heading')
+            wait.until(lambda d:d.current_url.endswith('/regions/'+profile+'/'))
+            heading=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.agency-heading'))
             assert heading.get_attribute('data-agency')==agency and heading.find_element(By.TAG_NAME,'h1').is_displayed()
         browser.get(base+'cities/')
         maplink=browser.find_element(By.CSS_SELECTOR,'.map-hero figcaption a[href$=".pdf"]')

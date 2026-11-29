@@ -111,13 +111,16 @@ python3 pipeline/signal_blocks.py --json es01a.json es01b.json es01c.json --libr
   and site features, then a descriptive item; `-DYN` marks a dynamic block; sub-blocks `<prefix>-SUB-<item>`.
 - File name = block name; one-block files insert at 0,0.
 - Sign blocks follow `sign_names.py`: one drawing per sign, named by the sign code in capitals, no spaces,
-  only A-Z 0-9 hyphen and parentheses, at most 20 characters; posted speeds are `R2-1(35)`; a sign with no
+  only A-Z 0-9 hyphen and parentheses, at most 20 characters; posted speeds are `R2-1(35)` and the plain R2-1 is `R2-1(50)`, the value it draws; a sign with no
   code gets the words of its name (STOP-AHEAD). Names are never numbered. The sources (issued artwork, MUTCD
   drawing library, FP sign library, plan sets) each drew many of the same signs: `keepers()` publishes the
   best one (SOURCE_RANK) and retires the rest, whose designations become aliases. Two different signs that
   would share a name stop the build until one is named in `data/reference/sign-block-names.json`.
   After any change to the sign records rebuild the cells (`sign_cells.py build`) and the master catalog
   (`names-master.patch.zst`, pinned in `cad_block_package.MASTER_NAMES`); `check_sign_names.py` runs in CI.
+- One arrow, one card: a mirrored arrow (`-R`, `-MIRROR`) is the Caltrans figure placed for the other hand. Its
+  DWG stays for the dynamic families and the cart, and it is offered on the card of the figure it mirrors
+  (`design_blocks.HANDED`), never as a card of its own. `check_duplicates.py` runs in CI.
 - Insert layers: P-SIGN, P-PMARK, P-STRP, P-SIGNAL, E-SITE (labels on `<layer>-TEXT`). Inside blocks:
   0 ByBlock, green fields ACI 3, non-plotting geometry on Defpoints, states on E-, P-, R-, A- plus
   PMARK, SIGNAL, SIGN or SITE (P- layers white).

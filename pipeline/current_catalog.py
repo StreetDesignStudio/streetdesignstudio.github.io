@@ -42,6 +42,33 @@ def route_map(deletions):
 FILE_NAME = re.compile(r'^(?:Copy of [^:]*\d{4}|[\w.-]+ \(\d+\)|[\w.-]+_\w+ \(final\))\s*(?::\s*|$)', re.I)
 
 
+def marking_numbers(details):
+    """A marking row is not its parent figure: it carries its own designation, and the figure moves beside it."""
+    items = {BASE + '/markings/#' + m['id']: m for m in json.loads(Path('data/markings/items.json').read_text())}
+    for row in details:
+        if row.get('type') != 'Marking':
+            continue
+        item = items.get(row['url'], {})
+        row.setdefault('fig', row['num'])
+        title = row['title']
+        named = re.match(r'Caltrans (Detail \w+)', title)
+        detail = item.get('detail') or (named and named[1])
+        if detail:
+            row['num'] = detail
+            own = re.sub(r'^(?:Caltrans Detail \w+|' + re.escape(row['fig']) + r'\s+' + re.escape(detail) + r'):?\s*', '', title)
+            title = own or re.sub(r'\s+DETAIL \w+$', '', item.get('figure_title', '')) or title
+        else:
+            row['num'] = ''
+            if row['fig'] and title.startswith(row['fig']) and item.get('figure_title'):
+                title = item['figure_title'] + ',' + title[len(row['fig']):]
+        title = re.sub(r'\s*-\s*\(FOR [^)]*(?:\([LR]\)[^)]*)?MIRROR IMAGE\)$', ', mirrored for the other hand', title)
+        title = re.sub(r'\bType ((?:Cs )?[IVXivx]+)\b', lambda m: 'Type ' + m[1].upper(), title)
+        row['title'] = re.sub(r'\b(Arrow|Ft)\b', lambda m: m[1].lower(), title)
+        note = 'Figure ' + row['fig']
+        if row['fig'] and note not in row.get('kw', ''):
+            row['kw'] = (row.get('kw', '') + ' ' + note).strip()
+
+
 def figure_page_titles(details):
     """A page indexed as a figure is titled for what it shows, once.
 
@@ -100,6 +127,7 @@ def prepare(root, lookup, deletions):
         if row.get('also'):
             row['also'] = [r for r in row['also'] if r.get('url','').split('#')[0] not in stale and r.get('src') != 'Caltrans Std. Plans 2018']
     figure_page_titles(details)
+    marking_numbers(details)
     save(PUBLIC/'details.json', details)
     for name in ('previews', 'checks'):
         path = PUBLIC/(name+'.json')

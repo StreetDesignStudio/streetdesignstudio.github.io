@@ -20,7 +20,7 @@ BASE = '/SoCal-Super-Standards'
 WIDTH, HEIGHT = 390, 844
 # route: most screens tall when first opened on a phone
 BUDGET = {'': 3, 'guides/': 3, 'topics/': 3, 'agencies/': 3, 'tools/': 4, 'cad/': 4, 'cities/': 6, 'markings/': 6,
-          'ladot/': 5, 'details/': 14, 'regions/': 5, 'topics/bikeways/': 5, 'signs/': 40, 'markings/cad/': 5,
+          'regions/ladot/': 6, 'regions/caltrans/': 6, 'details/': 14, 'regions/': 5, 'topics/bikeways/': 5, 'signs/': 40, 'markings/cad/': 5,
           'signals/cad/': 5, 'cad/dynamic-blocks/': 5, 'markings/line-types/': 5}
 CAD = ['cad/', 'signs/cad/', 'markings/cad/', 'signals/cad/', 'cad/dynamic-blocks/', 'markings/line-types/']
 FILES = ['cad/', 'markings/cad/', 'signals/cad/', 'signs/r3-7/']
