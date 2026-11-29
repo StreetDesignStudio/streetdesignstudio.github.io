@@ -9,33 +9,28 @@ description: Four ways in, matched to how traffic engineering work actually happ
   <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp" alt="LADOT original sheets" /></a><figcaption><strong>LADOT original sheets</strong><br><small>Original scan with sheet notes and title block</small></figcaption></figure>
 </div>
 
-
 ## Four ways in
 
-**1. You're designing something.** Open **Design by topic** in the sidebar. Topics are grouped by the part of the street you're working on: pedestrians, bikes and transit, curb and street design, intersections and signals, signs, and work zones and rail. Each topic page has:
+**1. You are designing a street element.** Open **Topics**. Each topic (crossings, bikeways, transit stops, signals, curbs, work zones and more) gathers the CA MUTCD 2026 provisions, the matching federal section, agency drawings, signs, bulletins and local project photos in one place.
 
-- **The rules.** Every CA MUTCD 2026 section on the topic, its first Standard (or Guidance), a count of its shall, should and may provisions, and the matching federal section. A "CA amended" badge means California changed the federal text.
-- **LADOT requirements.** The City standard drawings for the topic, each opening its own drawing page.
-- **Figures and signs**, plus a link to every related figure and drawing in the Detail and Drawing Index.
+**2. You have a number or a term.** Type a drawing number (`S-481.0`), sign code (`R3-17`), section (`3C.05`), Caltrans detail (`Detail 22`), bulletin (`DIB 94`) or plain words (`red curb`) in the search box on the home page. Press <kbd>/</kbd> on a library page to filter it, or <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to search every page.
 
-**2. You have a number or term.** Type a drawing number (`S-481.0` or `s481`), sign code (`R3-17`), section (`3C.05`), Caltrans detail (`Detail 22`), bulletin (`DIB 94`), or plain term (`red curb`, `curb ramp`) in the search bar on the home page or Detail Index and press Enter to jump straight there. Press <kbd>/</kbd> on any library page to focus its filter box, or <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to run full-text search across every page.
+**3. You know where the project is.** Pick the city on the home page map or open **Agencies**. Each agency profile lists its manuals, standard plans and transit guidance, and names the other agencies that review work in the same place.
 
+**4. You need CAD.** Open the **CAD Store**. Sign, pavement marking and signal blocks download as AutoCAD 2000 DWG files. Add blocks to the cart to get one drawing with all of them, or build pavement text and crosswalks to your dimensions.
 
-**4. You're reading the source.** Use the top navigation bar or **Source documents** in the sidebar for the full CA MUTCD 2026, LA28 Supplement, Caltrans 2026 Standard Plans, federal MUTCD 11th Edition Revision 1, bulletins and LADOT documents. **Standards status** and **Sources and versions** list current editions and what has been superseded.
+## Finding a drawing
 
-## Finding details
-
-- **Detail and Drawing Index.** Every CA and federal MUTCD figure and table, every LADOT standard drawing, and every figure page from the LADOT design guides. Filter by source, document, type and topic, or type words. Filters stay in the URL, so you can bookmark or share a filtered view.
-- **LADOT drawing pages.** Find the drawing by number, then select a sheet within its original set. Read the notes alongside the drawing and download the selected sheet or full set.
-- **Sign Library.** Every standard sign drawn at the same scale, with sizes, CA status, governing sections and the LADOT pages that use it. Hover over any sign code anywhere on the site to see the sign.
+- **Drawings and details.** Every CA and federal MUTCD figure and table, every agency standard drawing and the figure pages of the LADOT design guides. Filter by agency, document, type and topic. Filters stay in the address, so a filtered view can be bookmarked or shared.
+- **Drawing pages.** Each standard drawing opens with its sheets, notes and downloads for the sheet or the full set.
+- **Signs.** Every standard sign at one scale, with sizes, California status, governing sections and the drawings that use it. Point at a sign code anywhere on the site to see the sign.
 
 ## Order of authority
 
-CA MUTCD 2026 is the legal standard in California. The federal MUTCD is the national baseline that California adopts with amendments. LADOT documents add City of Los Angeles requirements on top of the CA MUTCD. Design guides (NACTO, FHWA guides) are guidance only.
+CA MUTCD 2026 is the legal standard in California. The federal MUTCD is the national baseline that California adopts with amendments. Agency documents add local requirements on top of the CA MUTCD. Design guides such as NACTO and the FHWA guides are guidance only. **Which standard governs** and **Sources and versions** list the current editions and what each supersedes.
 
-On manual pages, provisions are color-coded:
+On manual pages, provisions are formatted by strength:
 
 - **Standard** (shall): bold.
 - **Guidance** (should): italic.
 - **Option** (may) and **Support**: regular text.
-- California text is blue with a CA mark.

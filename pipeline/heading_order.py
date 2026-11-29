@@ -15,6 +15,16 @@ TOKEN = re.compile(r'(?P<md>^(?P<hashes>#{2,6})[ \t]+(?=\S))|(?P<open><h(?P<lv>[
 PAGED = re.compile(r'^#{2,6} Page \d+', re.M)
 
 
+# Headings written by data in title case, shown in sentence case
+DISPLAY = {'Regulatory Signs': 'Regulatory signs', 'Warning Signs and Object Markers': 'Warning signs and object markers',
+           'School Signs': 'School signs', 'Temporary Traffic Control Signs': 'Temporary traffic control signs',
+           'Guide Signs': 'Guide signs', 'Caltrans Design Information Bulletins &amp; HDM standards': 'Caltrans design bulletins and HDM',
+           'Related Topics &amp; Tools': 'Related topics and tools', 'Federal Guidance (FHWA, U.S. Access Board)': 'Federal guidance (FHWA, U.S. Access Board)',
+           'National Design Guides (AASHTO, NACTO, CPBS)': 'National design guides (AASHTO, NACTO, CPBS)'}
+DISPLAY_TAG = re.compile('>(' + '|'.join(re.escape(k) for k in DISPLAY) + ')</(h[2-6]|summary)>')
+DISPLAY_LINE = re.compile(r'^(#{2,3} )(' + '|'.join(re.escape(k) for k in DISPLAY) + r')[ \t]*$', re.M)
+
+
 def fix(text):
     if FENCE.search(text):
         return text                                   # code samples keep their literal headings
@@ -44,7 +54,8 @@ def build(root):
     changed = 0
     for page in Path(root).rglob('*.md*'):
         text = page.read_text()
-        new = fix(text)
+        new = DISPLAY_LINE.sub(lambda m: m[1] + DISPLAY[m[2]], fix(text))
+        new = DISPLAY_TAG.sub(lambda m: '>' + DISPLAY[m[1]] + '</' + m[2] + '>', new)
         if len(PAGED.findall(new)) >= 3 and 'reading-pages' not in new:
             new = new.rstrip() + '\n\n<span class="reading-pages" hidden></span>\n'
         if new != text:

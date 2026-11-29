@@ -10,7 +10,7 @@ const manual = BASE + '/boe/street-design/';
 const directoryNames: Record<string, [string, string, string]> = JSON.parse(
   readFileSync('.standards/section-identity.json', 'utf8'));
 const operators: string[][] = JSON.parse(readFileSync('data/reference/transit-guides.json', 'utf8'));
-const directories = ['guides', 'topics', 'map', 'signs', 'details', 'markings', 'transit', 'regions'];
+const directories = ['topics', 'guides', 'map', 'regions', 'signs', 'details', 'markings', 'cad', 'tools'];
 const pages: Record<string, Page> = JSON.parse(readFileSync('.standards/boe-navigation.json', 'utf8'));
 const children = new Map<string, string[]>();
 for (const [url, page] of Object.entries(pages)) {

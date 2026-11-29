@@ -34,6 +34,10 @@ def actions(code, href, files, route):
             f'<a download href="{other_href}">{escape(mirrored)} DWG</a></span>')
 
 
+# Headings people read; the group keys stay as the data names them.
+GROUP_LABEL = {'Words and symbols': 'Symbols', 'Dynamic blocks': 'Dynamic blocks from LA plans'}
+
+
 def mirror_of(code):
     return code[:-2] + '-R' if code.endswith('-L') else code + '-MIRROR'
 
@@ -98,7 +102,7 @@ def build(root, lookup):
         for group, rows in groups.items():
             if not rows:
                 continue
-            lines.extend(['', '## ' + group, '', '<div class="block-grid">'])
+            lines.extend(['', '## ' + GROUP_LABEL.get(group, group), '', '<div class="block-grid">'])
             for code, name, asset, preview, place in sorted(rows):
                 href = f'{BASE}/{quote(asset.as_posix())}'
                 detail = dict(details.get(code, {}), placement=place) if place else details.get(code, {})

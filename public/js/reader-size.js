@@ -36,7 +36,7 @@
   let preference = saved === 'fit' || (Number.isInteger(saved) && saved >= 10 && saved <= 100) ? saved : null;
   const groups = [];
   const allScans = [...article.querySelectorAll('figure.dfig img, figure.mfig a > img, figure.type-example a > img, .sdetail-img img.sheet')].filter(
-    img => !img.closest('.vibe-hero, .sheet-strip, .sgrid, .thumbgrid') && !/\/vibes\/|\/photo[-/]/i.test(img.src)
+    img => !img.closest('.vibe-hero, .sheet-strip, .sgrid, .thumbgrid, .mgrid') && !/\/vibes\/|\/photo[-/]/i.test(img.src)
   );
   const decks = new Map();
   for (const img of allScans) {
@@ -63,6 +63,9 @@
     restore();
     requestAnimationFrame(restore);
   }
+  // a lone example card is a picture, not a sheet to size
+  const loose = decks.get(null);
+  if (loose && loose.length < 2 && loose.every(img => img.closest('figure.type-example'))) decks.delete(null);
   for (const [deck, images] of decks) {
     const scope = deck || article;
     const controls = make('div', 'reader-size not-content');

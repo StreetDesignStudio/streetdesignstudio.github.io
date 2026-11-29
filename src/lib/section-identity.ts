@@ -17,7 +17,7 @@ const books = Object.values(profiles).flatMap(profile => profile.publications)
 const first = (s:string) => s.charAt(0).toUpperCase()+s.slice(1);
 const names: Record<string,string> = {
   topics:'Design topic', signs:'Sign reference', markings:'Marking reference', details:'Drawing or detail',
-  bulletins:'Policy and design reference', guides:'Design guide', regions:'Jurisdiction directory',
+  bulletins:'Policy and design reference', guides:'Design guide', regions:'Agencies',
   transit:'Operator guide', boe:'Street design section', mutcd:'Manual chapter', 'ca-mutcd':'Manual chapter',
   search:'Search', map:'Municipal standards map', agencies:'Agency directory', keywords:'Subject index'
 };
