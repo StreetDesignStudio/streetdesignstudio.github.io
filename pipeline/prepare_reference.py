@@ -210,6 +210,8 @@ from declutter import build as declutter
 declutter(root)
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
+from canonical_sheets import build as one_home_per_sheet
+one_home_per_sheet(root)
 from search_catalog import build as build_search_catalog
 build_search_catalog(root, look, current_details)
 finish_atlas(root,atlas_profiles)

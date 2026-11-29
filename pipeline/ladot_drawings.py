@@ -11,6 +11,7 @@ from current_catalog import BASE, read, save
 
 
 # The third physical page is explicitly titled "Supplement to S-440.0".
+PRIMARY = ('mpp-531','mpp-521','red-book')
 SHEET_LABELS = {('mpp-531','S-440.0',1):'Sheet 1 of 2',
                 ('mpp-531','S-440.0',2):'Sheet 2 of 2',
                 ('mpp-531','S-440.0',3):'Supplement to S-440.0'}
@@ -109,29 +110,51 @@ def native_route(key,code):
     return f'{BASE}/details/ladot/{key}-{slug(code)}/'
 
 
+def drawing_title(doc,code,numbers):
+    meta=doc.get('drawing_titles',{}).get(code,{})
+    first=doc['pages'][numbers[0]-1]
+    cleaned=first.get('clean') or {}
+    title=meta.get('title') or cleaned.get('title') or first['title'] or code
+    # Remove per-sheet qualifiers from the title of the entire drawing set.
+    title=re.sub(r'\s*\((?:Standard Drawing )?S-[^)]*\)|\s*\(Sheet [^)]+\)|,?\s+Sheet [\w-]+ of \d+.*$','',title,flags=re.I).strip(' :,.')
+    return title or code
+
+
 def prepare(root, details, look):
     editions=read('data/reference/ladot-editions.json')
     inventory={}
     previews=read("public/data/previews.json")
     index=read("public/data/ladot-index.json")
+    plans={}
+    moved={}
     for key,edition in editions.items():
         doc=read('data/docs/ladot__'+key+'.json')
         pdf=source_pdf(key,edition)
-        groups=ownership(key,pdf,doc,edition)
+        plans[key]=(doc,pdf,ownership(key,pdf,doc,edition))
+    # A drawing reprinted in several manuals has one page, in the first manual of PRIMARY that prints it.
+    primary={}
+    for key in sorted(plans,key=lambda k:PRIMARY.index(k) if k in PRIMARY else len(PRIMARY)):
+        for code,numbers in plans[key][2].items():primary.setdefault(code,(key,len(numbers)))
+    for key,edition in editions.items():
+        doc,pdf,groups=plans[key]
         chapter_text={}
         inventory[key]={}
         by_url={r['url']:r for r in details}
         for code,numbers in groups.items():
             href=native_route(key,code)
             file=root/(href.removeprefix(BASE+'/').strip('/')+'.md')
+            home,count=primary[code]
+            if home!=key:
+                target=native_route(home,code)
+                moved[href]=target
+                inventory[key][code]=(code,drawing_title(doc,code,numbers),numbers,target)
+                if file.exists():file.unlink()
+                details[:]=[r for r in details if r.get('url')!=href]
+                continue
             old=file.read_text() if file.exists() else ''
             meta=doc.get('drawing_titles',{}).get(code,{})
             first=doc['pages'][numbers[0]-1]
-            cleaned=first.get('clean') or {}
-            title=meta.get('title') or cleaned.get('title') or first['title'] or code
-            # Remove per-sheet qualifiers from the title of the entire drawing set.
-            title=re.sub(r'\s*\((?:Standard Drawing )?S-[^)]*\)|\s*\(Sheet [^)]+\)|,?\s+Sheet [\w-]+ of \d+.*$','',title,flags=re.I).strip(' :,.')
-            title=title or code
+            title=drawing_title(doc,code,numbers)
             fixed=(code,title,numbers,href)
             inventory[key][code]=fixed
             existing_notes={}
@@ -197,6 +220,20 @@ def prepare(root, details, look):
                 record['title']=code+' · '+title
                 record['drawingURL']=href+f'#sheet-{pos}'
         pdf.close()
+    for view in list(previews):
+        if view.split('#')[0] in {h.removeprefix(BASE) for h in moved}:del previews[view]
+    for hits in look.values():
+        hits[:]=[[t,moved.get(u.split('#')[0],u.split('#')[0])+('#'+u.split('#',1)[1] if '#' in u else '')] for t,u in hits]
+    if moved:
+        pattern=re.compile('|'.join(re.escape(h) for h in sorted(moved,key=len,reverse=True)))
+        for md in root.rglob('*.md'):
+            text=md.read_text()
+            if pattern.search(text):md.write_text(pattern.sub(lambda m:moved[m[0]],text))
+    if moved:
+        # Astro writes these redirects (astro.config.mjs reads .standards/redirects.json after this step)
+        routes=read('.standards/redirects.json')
+        routes.update({old.removeprefix(BASE):new.removeprefix(BASE) for old,new in moved.items()})
+        save(Path('.standards/redirects.json'),routes)
     save('public/data/previews.json',previews)
     save('public/data/ladot-index.json',index)
     link_references(root,inventory,editions)
@@ -276,7 +313,7 @@ def link_references(root,inventory,editions):
                 for code in dict.fromkeys(codes):
                     if current and code==current[0]:continue
                     owner=key if code in inventory[key] else next(iter(all_codes.get(code,[])),None)
-                    if owner:refs.append(f'<a href="{native_route(owner,code)}#sheet-1">{code}</a>')
+                    if owner:refs.append(f'<a href="{inventory[owner][code][3]}#sheet-1">{code}</a>')
                 if refs:links.append('Cited drawings: '+', '.join(refs))
                 return m[1]+' &middot; '.join(links)
             body=re.sub(r'(<span id="p(\d+)" class="anchor"></span>\s*###?[^\n]*\s*<div class="pmeta">)Drawings: (.*?)(?= &middot;|</div>)',meta,body,flags=re.S)
@@ -288,7 +325,7 @@ def link_references(root,inventory,editions):
                 if not target:return match[0]
                 num=int(match['sheet'] or 1)
                 if not 1<=num<=len(inventory[target][code][2]):return match[0]
-                return f'<a href="{native_route(target,code)}#sheet-{num}">{match[0]}</a>'
+                return f'<a href="{inventory[target][code][3]}#sheet-{num}">{match[0]}</a>'
             text=code_ref.sub(drawing,fragments[i])
             if key:
                 for name,(page,title) in editions[key]['tables'].items():

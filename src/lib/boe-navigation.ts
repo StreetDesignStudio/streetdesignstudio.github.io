@@ -19,6 +19,17 @@ for (const [url, page] of Object.entries(pages)) {
   children.set(page.parent, siblings);
 }
 
+const GUIDES = [
+  { agency: 'ladot', prefix: 'mpp-531-', label: 'LADOT MPP 531', href: '/ladot/mpp-531/', src: 'MPP 531' },
+  { agency: 'ladot', prefix: 'mpp-521-', label: 'LADOT MPP 521', href: '/ladot/mpp-521/', src: 'MPP 521' },
+  { agency: 'ladot', prefix: 'red-book-', label: 'LADOT Red Book', href: '/ladot/red-book/', src: 'Red Book' },
+  { agency: 'ladot', prefix: 'supp-street-design-guide-', label: 'Supplemental Street Design Guide', href: '/ladot/supplemental-street-design-guide/', src: 'Supp. Street Design Guide' },
+  { agency: 'ladot', prefix: 'parking-standards-', label: 'LADOT Parking Standards', href: '/ladot/parking/', src: 'Parking Standards' },
+  { agency: 'caltrans', prefix: 'caltrans-std-plans-2026-', label: 'Caltrans 2026 Standard Plans', href: '/caltrans/standard-plans-2026/', src: 'Caltrans Std. Plans 2026' },
+  { agency: 'burbank', prefix: '', label: 'Burbank Standard Plans', href: '/burbank/standard-plans/', src: 'Burbank Std. Plans' },
+  { agency: 'pasadena', prefix: '', label: 'Pasadena Standard Plans', href: '/pasadena/standard-plans/', src: 'Pasadena Std. Plans' },
+];
+
 function sectionLink(label: string, href: string, current: string): Entry {
   return { type: 'link', label, href, isCurrent: current === href, attrs: {}, badge: undefined };
 }
@@ -74,6 +85,20 @@ function collection(current: string, route: StarlightRouteData): Group | undefin
   if (section === 'mutcd' || section === 'ca-mutcd') {
     const edition = findGroup(route.sidebar, section === 'mutcd' ? 'Federal MUTCD 11th Ed. R1' : 'CA MUTCD 2026');
     if (edition) return manualNavigation(edition, current, index);
+  }
+  // a drawing page sits in the publication that issues it: contents, the neighbouring drawings, the drawing list
+  if (section === 'details') {
+    const [, agency, slug = ''] = id.split('/');
+    const guide = GUIDES.find(g => g.agency === agency && slug.startsWith(g.prefix));
+    if (guide && slug) {
+      const nav = getPageNav(id);
+      const list: Entry[] = [sectionLink(guide.label + ' contents', BASE + guide.href, current)];
+      if (nav?.prev) list.push(sectionLink('Previous · ' + nav.prev.label, nav.prev.href, current));
+      if (route.entry.data.title) list.push(sectionLink(route.entry.data.title, current, current));
+      if (nav?.next) list.push(sectionLink('Next · ' + nav.next.label, nav.next.href, current));
+      list.push(sectionLink('All ' + guide.label + ' drawings', `${BASE}/details/?src=${encodeURIComponent(guide.src)}`, current));
+      return group(guide.label, list);
+    }
   }
   const entries = new Map<string, Entry>();
   const add = (label: string, href: string) => {

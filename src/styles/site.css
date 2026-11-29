@@ -1439,3 +1439,10 @@ table.cad-downloads td{vertical-align:middle;padding:.35rem .6rem .35rem 0}
 /* LADOT drawings inside each marking category */
 .sl-markdown-content h3.mcat-sub{font-size:1rem;margin:1.25rem 0 .5rem;padding-top:.75rem;border-top:1px solid var(--sl-color-gray-5)}
 .sl-markdown-content h3.mcat-sub .mcat-note{display:block;font-weight:400;font-size:.85rem;margin-top:.25rem;color:var(--sl-color-gray-2)}
+
+/* A sheet shown away from its home: a card that opens the drawing or the page that holds it */
+.sl-markdown-content .sheet-card{display:inline-flex;align-items:center;gap:.75rem;max-width:32rem;margin:.5rem 0 1rem;padding:.5rem .75rem .5rem .5rem;border:1px solid var(--sl-color-gray-5);border-radius:.5rem;text-decoration:none;color:inherit;background:var(--sl-color-bg)}
+.sl-markdown-content .sheet-card:hover,.sl-markdown-content .sheet-card:focus-visible{border-color:var(--sl-color-accent);outline:none}
+.sl-markdown-content .sheet-card img{width:5.5rem;height:4.25rem;object-fit:contain;background:#fff;border-radius:.25rem;margin:0}
+.sl-markdown-content .sheet-card span{display:flex;flex-direction:column;font-size:.9rem;line-height:1.3;color:var(--sl-color-accent-high)}
+.sl-markdown-content .sheet-card b{color:var(--sl-color-text);font-weight:600}

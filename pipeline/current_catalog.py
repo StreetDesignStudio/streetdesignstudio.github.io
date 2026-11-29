@@ -30,6 +30,9 @@ def route_map(deletions):
     # These undated Supplemental Guide reprints have a dated master in MPP 531.
     for code in ('s-481-0', 's-525-0'):
         routes['/details/ladot/supp-street-design-guide-'+code+'/'] = '/details/ladot/mpp-531-'+code+'/'
+    # drawing pages retired as orphans or duplicates, each sent to the one page that holds the drawing
+    for old_url, new_url in read('data/reference/moved-drawings.json').items():
+        routes[old_url.removeprefix(BASE)] = new_url.removeprefix(BASE)
     for sign in read('data/signs/signs.json'):
         if sign['code'] in deletions['codes']:
             routes['/signs/'+sign['slug']+'/'] = STATUS
