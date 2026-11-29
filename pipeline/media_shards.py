@@ -115,7 +115,8 @@ def check(rules, totals):
                 fails.append(f'{f}: still links {s}')
                 break
         for m in refs.finditer(text):
-            if not (MEDIA / m[1] / m[2]).is_file():
+            target = MEDIA / m[1] / m[2]
+            if not (target.is_file() or (m[2].endswith('/') and target.is_dir())):   # a folder a viewer pages through
                 missing.add(f'/{m[1]}/{m[2]}')
     for repo, (n, files) in totals.items():
         line = f'{repo}: {files:,} files, {size_mb(n)} of {size_mb(rules["limitBytes"])}'
