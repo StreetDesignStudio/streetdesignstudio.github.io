@@ -118,6 +118,7 @@ jobs:
           python pipeline/test_site_navigation.py
           python pipeline/check_landings.py
           python pipeline/check_sign_names.py
+          python pipeline/check_duplicates.py
           python pipeline/test_sign_cart.py
       - name: Move media to the storage shards
         env:

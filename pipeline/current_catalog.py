@@ -39,6 +39,40 @@ def route_map(deletions):
     return routes
 
 
+FILE_NAME = re.compile(r'^(?:Copy of [^:]*\d{4}|[\w.-]+ \(\d+\)|[\w.-]+_\w+ \(final\))\s*(?::\s*|$)', re.I)
+
+
+def figure_page_titles(details):
+    """A page indexed as a figure is titled for what it shows, once.
+
+    The catalog took some titles from the PDF's file name ('Copy of Figure 3 (req 10 chart) - 11-17-2014',
+    repeated on 22 pages) or from the middle of a sentence. Such a page takes its printed heading when the
+    page has a short one (EXHIBIT 6), else 'Page n'; titles still repeated within a publication get their page."""
+    pages = {}
+    def heading(row):
+        doc, _, anchor = row['url'].removeprefix(BASE + '/').partition('#')
+        parts = doc.strip('/').split('/')
+        file = Path('data/docs') / ('__'.join(parts[:2]) + '.json')
+        if file not in pages:
+            pages[file] = {str(p['page']): p for p in read(file)['pages']} if file.is_file() else {}
+        text = ' '.join((pages[file].get(anchor.lstrip('p'), {}).get('text') or '').split())
+        return text.title() if 2 < len(text) <= 48 and re.search('[A-Za-z]{3}', text) else ''
+    rows = [r for r in details if r.get('type') == 'Figure page']
+    for row in rows:
+        n = row['num'].lstrip('p')
+        title = FILE_NAME.sub('', row['title']).strip()
+        if not title or title[0].islower():
+            title = heading(row) or f'Page {n}'
+        row['title'] = title
+    seen = {}
+    for row in rows:
+        seen.setdefault((row['src'], row['title']), []).append(row)
+    for group in seen.values():
+        if len(group) > 1:
+            for row in group:
+                row['title'] += f" (page {row['num'].lstrip('p')})"
+
+
 def prepare(root, lookup, deletions):
     routes = route_map(deletions)
     stale = {BASE+key for key in routes}
@@ -65,6 +99,7 @@ def prepare(root, lookup, deletions):
     for row in details:
         if row.get('also'):
             row['also'] = [r for r in row['also'] if r.get('url','').split('#')[0] not in stale and r.get('src') != 'Caltrans Std. Plans 2018']
+    figure_page_titles(details)
     save(PUBLIC/'details.json', details)
     for name in ('previews', 'checks'):
         path = PUBLIC/(name+'.json')

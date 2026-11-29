@@ -178,6 +178,7 @@ def sources():
                     bounds = geometry[rec['id']]['bounds']
                 rows.append((rec, text, bounds))
     import sign_names
+    rows = [row for row in rows if not sign_names.retired(row[0])]      # one drawing per sign
     for rec, _, _ in rows:
         sign_names.rename(rec)
     return rows
