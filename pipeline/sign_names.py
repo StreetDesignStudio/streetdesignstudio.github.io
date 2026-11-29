@@ -67,10 +67,9 @@ def identity(rec):
     if named:
         return named                                         # told apart by hand (sign-block-names.json)
     import speed_faces
-    if rec['id'] != 'official-r2-1':                     # the R2-1 page face; every posted value is R2-1(value)
-        speed = speed_faces.value(rec)
-        if speed:
-            return f'R2-1({speed})'
+    speed = speed_faces.value(rec)                       # every R2-1 is its posted value; the plain code draws 50
+    if speed:
+        return f'R2-1({speed})'
     code = re.sub(r'^UNNUMBERED\s+|\s*\(CUSTOM\)', '', unicodedata.normalize('NFKD', rec['code']).upper())
     return re.sub(r'\s+', '', code).replace('–', '-')
 

@@ -193,7 +193,8 @@ from atlas_site import prepare as prepare_atlas, finish as finish_atlas
 atlas_profiles=prepare_atlas(root,look)
 from printed_citations import repair as repair_printed_citations
 repair_printed_citations(root, current_details)
-from current_catalog import figure_page_titles
+from current_catalog import figure_page_titles, marking_numbers
+marking_numbers(current_details)
 figure_page_titles(current_details)      # later steps retitle some pages from the publication itself
 save(PUBLIC/"details.json",current_details)
 from reference_presentation import build as simplify_reference_pages
@@ -212,6 +213,8 @@ from declutter import build as declutter
 declutter(root)
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
+from agency_homes import build as one_home_per_agency
+one_home_per_agency(root)
 from canonical_sheets import build as one_home_per_sheet
 one_home_per_sheet(root)
 from search_catalog import build as build_search_catalog

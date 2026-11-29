@@ -26,7 +26,7 @@ def standardize(row,metadata):
         row[key]=details[key]
     row.update(width=24,height=30,sizeStatus='published reference size',sizeBasis='Standardized 24 × 30 in R2-1 panel',
                geometryStatus='Standardized posted speed',sizeCondition='',geometryNote='',
-               masterBlockName='R2-1' if row['id']=='official-r2-1' else f'R2-1({speed})')
+               masterBlockName=f'R2-1({speed})')
 
 def write_faces():
     with ZipFile(PACK) as z:

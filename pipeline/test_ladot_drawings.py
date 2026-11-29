@@ -75,7 +75,7 @@ with TemporaryDirectory() as temp:
         wait=WebDriverWait(driver,25)
         for width in (1440,390):
             driver.set_window_size(width,900)
-            driver.get(base+'ladot/')
+            driver.get(base+'regions/ladot/')
             a=driver.find_element(By.CSS_SELECTOR,'main a[href$="/details/ladot/mpp-531-s-481-0/#sheet-1"]')
             driver.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",a)
             a.click()
