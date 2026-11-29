@@ -18,6 +18,7 @@ LIBRARIES = {
     '3346-signs-14-15': ('3346 signing sheets 14–15', '3346-SIGNS_14-15.dwg'),
 }
 CATALOG = PUBLIC/'plan-signs.json'
+MOVED = {}      # former plan sign pages now shown on their standard sign's page
 
 
 def source_name(source):
@@ -72,10 +73,15 @@ def sign_destinations():
     return {designation_key(alias):r['url'] for r in read(CATALOG) for alias in r['aliases']}
 
 
-def base_key(key, known):
+def base_key(key, known, legacy=False):
     if '-MOD' in key:
         return key.split('-MOD')[0]
-    for pattern in [r'-(LEFT|RIGHT|SYMBOL)$',r'-(\d+(?:FT\d*|K)?)$']:
+    # a left or right hand (M4-10L), a lettered plan variant (D1-1-A, R3-4B) or a plaque letter (R16-9P)
+    # belongs on the standard sign's page
+    patterns = [r'-(LEFT|RIGHT|SYMBOL)$',r'-(\d+(?:FT\d*|K)?)$']
+    if not legacy:
+        patterns += [r'(?<=\d)[LRP]$',r'-[A-Z]$',r'(?<=\d)[A-Z]$']
+    for pattern in patterns:
         match = re.search(pattern,key)
         if match and key[:match.start()] in known:
             return key[:match.start()]
@@ -162,10 +168,18 @@ def collect():
             parent = base if base!=key and base in entries else key
             url = BASE+'/signs/plan-'+slug(parent)+'/'
             if parent!=key:url+='#plan-'+slug(key)
+        if row['baseOfficial'] and not declared.get(key) and base_key(key,known,legacy=True)==key:
+            MOVED[f'/signs/plan-{slug(key)}/'] = url.removeprefix(BASE)     # its own page until 2026-11-28
         if url in routes and routes[url]!=key:raise ValueError(f'Conflicting plan sign route: {url}')
         routes[url]=key
         row['url']=url
         row['drawings']=list(row['drawings'].values())
+    # a variant of a variant that itself sits on a standard sign's page goes to that page too
+    for key,row in entries.items():
+        parent=row['url'].split('#')[0].rstrip('/').rsplit('/',1)[-1]
+        owner=next((r for k,r in entries.items() if '#' in row['url'] and 'plan-'+slug(k)==parent and '#' in r['url']),None)
+        if owner:row['url']=owner['url'].split('#')[0]+'#plan-'+slug(key)
+    for key,row in entries.items():
         for drawing in row['drawings']:
             drawing['detailTitles']={k:detail_titles[k] for k in drawing.get('details',[])}
             drawing['wording']=sorted(drawing.get('wording',{}).values(),key=lambda g:(-g['count'],g['text']))
@@ -391,6 +405,9 @@ def build(root,lookup):
         text += '\n\n' + observed_section(sorted(items, key=lambda r:r['key'])) + '\n'
         page.write_text(text)
     library_source_pages(root,rows,lookup)
+    if MOVED:
+        redirects = Path('.standards/redirects.json')
+        save(redirects, {**read(redirects), **MOVED})
     save(CATALOG, rows)
     update_chart(root/'signs/index.md',rows)
     from cad_block_package import SOURCE as DOWNLOADS

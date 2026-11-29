@@ -15,6 +15,13 @@ tableOfContents: false
 - **Conditions as the plans draw them.** Markings take proposed, existing or remove from the layer. Signal and survey blocks keep Existing, Proposed, Remove and Abandoned as states.
 - **Lines are line types.** Stripes, conduit and utility lines use the [line type packages](/SoCal-Super-Standards/markings/line-types/#cad-line-types).
 
+<h2 id="build">Build and swap in AutoCAD</h2>
+
+<p><a class="ai-btn" download href="/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip">DYNBUILD.zip</a> holds the source drawing, the plan library masters, the routine and the family map.</p>
+
+1. **Build the library once.** Unzip, open DYNAMIC-SOURCE.dwg, load DYNBUILD.lsp and run DYNBUILD. Masters from the plan drawings keep their states and grips, and the other members are added as new states. Each family gets a PASS or FAIL line in DYNBUILD.log. Save the drawing as DYNAMIC-LIBRARY.dwg.
+2. **Swap a plan drawing.** Load DYNBUILD.lsp and run DYNSWAP. Every static block in the family map becomes its dynamic block at the same point, rotation, scale and layer, in the matching state, with right-hand arrows flipped. UNDO reverses it.
+
 <h2 id="markings">Pavement markings · 94 blocks into 22</h2>
 
 <h3>Arrows · 2</h3>

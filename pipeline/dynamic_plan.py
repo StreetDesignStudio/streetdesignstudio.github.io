@@ -3,7 +3,6 @@
 Reads data/reference/dynamic-plan.json (revision 2: families drawn from the LA plan drawings, example dynamic
 blocks kept as masters) and writes
   src/content/docs/cad/dynamic-blocks.md                 the plan, one card per dynamic block
-  public/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv   block, dynamic block, state, master (drives build and swap)
 
   python3 pipeline/dynamic_plan.py
 """
@@ -71,6 +70,13 @@ tableOfContents: false
 - **Conditions as the plans draw them.** Markings take proposed, existing or remove from the layer. Signal and survey blocks keep Existing, Proposed, Remove and Abandoned as states.
 - **Lines are line types.** Stripes, conduit and utility lines use the [line type packages]({BASE}/markings/line-types/#cad-line-types).
 
+<h2 id="build">Build and swap in AutoCAD</h2>
+
+<p><a class="ai-btn" download href="{BASE}/downloads/cad-tools/DYNBUILD.zip">DYNBUILD.zip</a> holds the source drawing, the plan library masters, the routine and the family map.</p>
+
+1. **Build the library once.** Unzip, open DYNAMIC-SOURCE.dwg, load DYNBUILD.lsp and run DYNBUILD. Masters from the plan drawings keep their states and grips, and the other members are added as new states. Each family gets a PASS or FAIL line in DYNBUILD.log. Save the drawing as DYNAMIC-LIBRARY.dwg.
+2. **Swap a plan drawing.** Load DYNBUILD.lsp and run DYNSWAP. Every static block in the family map becomes its dynamic block at the same point, rotation, scale and layer, in the matching state, with right-hand arrows flipped. UNDO reverses it.
+
 <h2 id="markings">Pavement markings · {mn} blocks into {mf}</h2>
 
 {section('Markings')}
@@ -84,10 +90,6 @@ tableOfContents: false
 {section('Survey')}
 '''
 Path('src/content/docs/cad/dynamic-blocks.md').write_text(md)
-buf = io.StringIO(); w = csv.writer(buf, lineterminator='\n')
-w.writerow(['block', 'dynamic_block', 'state', 'master'])
-for f in fams:
-    for m in f['members']: w.writerow([m['block'], f['name'], m['state'], f['master']])
-for r in PLAN['retired']: w.writerow([r['block'], 'line type', r['block'], r['replaced_by']])
-Path('public/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv').write_text(buf.getvalue())
+# DYNAMIC-FAMILY-MAP.csv is written by dynamic_families.py, from the built block names
+
 print(len(fams), 'dynamic blocks,', mn + sn + vn, 'blocks')

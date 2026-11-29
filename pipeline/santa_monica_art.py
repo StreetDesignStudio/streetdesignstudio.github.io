@@ -48,7 +48,7 @@ def render():
                 scale = 1900 / page.rect.width
                 pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
                 with Image.frombytes('RGB', (pix.width, pix.height), pix.samples) as image:
-                    image.save(DIRECTORY / f'{name}-{index:02d}.webp', lossless=True, method=3)
+                    image.save(DIRECTORY / f'{name}-{index:02d}.webp', quality=80, method=6)
         print(f'Rendered {pages} original Santa Monica {name} pages.')
 
 def insert_previews(path):

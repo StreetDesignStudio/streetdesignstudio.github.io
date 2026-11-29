@@ -50,7 +50,8 @@ def plan(rules, repo):
         site = path.relative_to(DIST).as_posix()
         size = path.stat().st_size
         always = any(site.startswith(prefix) for prefix in rules.get('always', []))
-        if (size < rules['minBytes'] and not always) or site in rules.get('keep', []):
+        # data files are read by page scripts, which cannot fetch from the release (no CORS)
+        if (size < rules['minBytes'] and not always) or site in rules.get('keep', []) or path.suffix == '.json':
             continue
         name = rules.get('names', {}).get(site, path.name)
         if name in names:

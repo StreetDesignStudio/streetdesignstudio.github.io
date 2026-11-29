@@ -1,0 +1,445 @@
+{
+ "PM-ARROW-SET-DYN": {
+  "states": [
+   "Type 1-18",
+   "Type 1-24",
+   "Type 1",
+   "Type 2-L/R",
+   "Type 2-Both",
+   "Type 3-L/R",
+   "Type 3-Both",
+   "Type 4-L/R",
+   "Type 5",
+   "Type 6-L/R",
+   "Type 7-L/R",
+   "Type 8-Both"
+  ],
+  "params": [
+   "FLIP",
+   "VISIBILITY"
+  ]
+ },
+ "PM-THRU-ARROW-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "PM-BIKE-LANE-GREEN-DYN": {
+  "states": [
+   "5FT GREEN BACK",
+   "6FT GREEN BACK",
+   "7FT GREEN BACK"
+  ],
+  "params": [
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "PM-BIKE-LANE-GREEN-5FT-DYN": {
+  "states": [
+   "Front Basepoint",
+   "Back Basepoint"
+  ],
+  "params": [
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "PM-BIKE-LEFT-THRU-ARROW-DYN": {
+  "states": [],
+  "params": [
+   "ROTATION"
+  ]
+ },
+ "PM-YIELD-LINE-DYN": {
+  "states": [],
+  "params": [
+   "LINEAR"
+  ]
+ },
+ "PM-CURB-STOP-DYN": {
+  "states": [
+   "6' Non-Mountable",
+   "6' Mountable",
+   "4' Mountable"
+  ],
+  "params": [
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "SG-VEHICLE-HEAD-RYG-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "LINEAR",
+   "VISIBILITY"
+  ]
+ },
+ "SG-VEHICLE-HEAD-RYG-ARROWS-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "FLIP",
+   "VISIBILITY"
+  ]
+ },
+ "SG-LONG-VISOR-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-PED-HEAD-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "POLAR",
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "SG-FLASHING-BEACON-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-STANDARD-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-PUSH-BUTTON-POST-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "SG-LOOP-6FT-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove",
+   "Abandoned"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-LOOP-6FT-PAIR-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove",
+   "Abandoned"
+  ],
+  "params": [
+   "FLIP",
+   "POINT",
+   "VISIBILITY"
+  ]
+ },
+ "SG-LOOP-TRANSIT-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove",
+   "Abandoned"
+  ],
+  "params": [
+   "LINEAR",
+   "VISIBILITY"
+  ]
+ },
+ "SG-VIDEO-DETECTOR-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-CONTROLLER-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-PULL-BOX-3-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SG-LUMINAIRE-ARM-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Removed"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SN-SIGN-POST-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-MANHOLE-DYN": {
+  "states": [],
+  "params": [
+   "LINEAR"
+  ]
+ },
+ "SV-BACKFLOW-PREVENTER-DYN": {
+  "states": [],
+  "params": [
+   "BASEPOINT",
+   "POLAR"
+  ]
+ },
+ "SV-BIKE-RACK-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-BUS-BENCH-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-FIRE-HYDRANT-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-GAS-METER-DYN": {
+  "states": [],
+  "params": [
+   "ALIGNMENT",
+   "BASEPOINT",
+   "ROTATION"
+  ]
+ },
+ "SV-GUY-WIRE-DYN": {
+  "states": [],
+  "params": [
+   "BASEPOINT",
+   "LINEAR",
+   "ROTATION"
+  ]
+ },
+ "SV-LIGHT-POLE-DYN": {
+  "states": [
+   "Lamp",
+   "Light 0",
+   "Light 1",
+   "Light 2",
+   "Light 3 (in Y)",
+   "Light 3 (in T)",
+   "Light 4",
+   "Light Ground",
+   "Light Reflector"
+  ],
+  "params": [
+   "LINEAR",
+   "ROTATION",
+   "VISIBILITY"
+  ]
+ },
+ "SV-MAILBOX-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-METER-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-NEWS-RACK-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-PALM-TREE-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-PARKING-METER-DYN": {
+  "states": [
+   "CIRC"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-POLE-DYN": {
+  "states": [],
+  "params": [
+   "BASEPOINT",
+   "LINEAR"
+  ]
+ },
+ "SV-POWER-POLE-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-POWER-POLE-GUY-ANCHOR-DYN": {
+  "states": [
+   "Existing",
+   "Proposed",
+   "Remove"
+  ],
+  "params": [
+   "LINEAR",
+   "VISIBILITY"
+  ]
+ },
+ "SV-SHRUB-DYN": {
+  "states": [],
+  "params": [
+   "LINEAR"
+  ]
+ },
+ "SV-SIGN-DYN": {
+  "states": [],
+  "params": [
+   "ROTATION"
+  ]
+ },
+ "SV-STREET-LIGHT-DYN": {
+  "states": [],
+  "params": [
+   "BASEPOINT",
+   "ROTATION"
+  ]
+ },
+ "SV-TREE-DYN": {
+  "states": [],
+  "params": []
+ },
+ "SV-TREE-PINE-DYN": {
+  "states": [],
+  "params": [
+   "LINEAR",
+   "ROTATION"
+  ]
+ },
+ "SV-TREE-STUMP-DYN": {
+  "states": [],
+  "params": [
+   "LINEAR"
+  ]
+ },
+ "SV-UTILITY-POLE-DYN": {
+  "states": [],
+  "params": [
+   "BASEPOINT",
+   "LINEAR"
+  ]
+ },
+ "SV-VALVE-DYN": {
+  "states": [
+   "Existing",
+   "Remove"
+  ],
+  "params": [
+   "VISIBILITY"
+  ]
+ },
+ "SV-WATER-METER-DYN": {
+  "states": [],
+  "params": [
+   "ALIGNMENT",
+   "BASEPOINT",
+   "ROTATION"
+  ]
+ }
+}

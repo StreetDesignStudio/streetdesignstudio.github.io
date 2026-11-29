@@ -36,5 +36,5 @@ for name, digest in DIGESTS.items():
             continue
         for n in sorted({n for row in catalog if row['file']==name for n in row['pages']}):
             pix=doc[n-1].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False)
-            Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(out/(path.stem+'-'+str(n)+'.webp'),'WEBP',quality=90,method=3)
+            Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(out/(path.stem+'-'+str(n)+'.webp'),'WEBP',quality=76,method=6)
 print(f'{len(list(out.glob("*.webp")))} FHWA dimensioned sheets prepared.')

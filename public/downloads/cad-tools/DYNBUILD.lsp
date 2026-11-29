@@ -1,22 +1,24 @@
-;;; DYNBUILD.lsp  ·  SoCal Super Standards dynamic block builder (v5)
+;;; DYNBUILD.lsp  ·  SoCal Super Standards dynamic blocks (v6, plan revision 2)
 ;;;
-;;; Open DYNAMIC-SOURCE.dwg, APPLOAD this file, then run:
-;;;   DYNTEST    builds four samples (turn arrow, continental crosswalk, green bike crossing, a signal head)
+;;; Unzip DYNBUILD.zip into one folder, open DYNAMIC-SOURCE.dwg, APPLOAD this file, then run:
+;;;   DYNTEST    builds four samples (continental crosswalk, lane word, loop detector, signal standard)
 ;;;   DYNBUILD   builds every family listed in the drawing
 ;;;   DYNONE     builds one family by name
-;;; Save the drawing and send it back. Each run writes DYNBUILD.log beside the drawing with a
-;;; PASS or FAIL line per family; send the log too if anything fails.
+;;; Each run writes DYNBUILD.log beside the drawing, one PASS or FAIL line per family.
+;;; Save the drawing as DYNAMIC-LIBRARY.dwg and send it back with the log.
+;;;
+;;;   DYNSWAP    in any plan drawing: replaces the static blocks listed in DYNAMIC-FAMILY-MAP.csv with
+;;;              the dynamic block, at the same point, rotation, scale and layer, in the right state.
+;;;              It asks once for DYNAMIC-LIBRARY.dwg. Writes DYNSWAP.log beside the drawing.
 ;;;
 ;;; What each family gets (all about the base point at 0,0):
-;;;   - Visibility, a short list: markings PROPOSED / EXISTING / REMOVE (LADOT Drafting Standards p. 10:
-;;;     filled, outline, dashed outline; green paint has no REMOVE); signs their directions; Caltrans
-;;;     signal symbols PROPOSED / EXISTING. A block with one state gets no list.
-;;;   - Rotation grip at the base point; it also turns the length, width and flip grips.
-;;;   - Crosswalks and the green bike crossing: a length grip repeats the bars or dashes; full-length
-;;;     lines stretch; the bike crossing also has a width grip (5 to 8 ft lanes).
-;;;   - Turn, through-turn and lane drop arrows: a flip grip about the lane center (x = 5.5 ft).
-;;;   - The block description names the standard it comes from (Properties, Insert dialog).
-;;; Variants stay nested blocks (never exploded); geometry stays on layer 0 ByLayer.
+;;;   - Families from the LA plan drawings keep their master block as drawn (states, flips, stretches,
+;;;     setbacks). The other members are added as new visibility states.
+;;;   - Other families: one visibility state per member, a rotation grip at the base point.
+;;;   - Crosswalks and the green bike crossing: a length grip repeats the bars or dashes, a width grip
+;;;     sets the crosswalk or lane width. Continental (2 ft bar, 3 ft gap) is the default crosswalk.
+;;;   - Markings carry their condition by layer, so they have no condition states.
+;;;   - The block description names the standard (Properties, Insert dialog).
 
 (vl-load-com)
 
@@ -98,13 +100,13 @@
   (cdr (assoc -1 (dictsearch (namedobjdict) "DYN_FAMILIES"))))
 
 (defun sss:read (d key / x out st)
-  ;; one family XRECORD -> assoc list; states as (name block lines spacing)
+  ;; one family XRECORD -> assoc list; states as (name block lines spacing scale)
   (if (setq x (dictsearch d key))
     (progn
       (foreach g x
         (cond ((= (car g) 300) (if st (setq out (cons (cons 'state (reverse st)) out))) (setq st (list (cdr g))))
-              ((and st (member (car g) '(3 4 42))) (setq st (cons (cdr g) st)))
-              ((member (car g) '(1 2 70 40 71 10 11 41 72 12 73 13 301)) (setq out (cons g out)))))
+              ((and st (member (car g) '(3 4 42 43))) (setq st (cons (cdr g) st)))
+              ((member (car g) '(1 2 70 40 71 10 11 41 72 12 73 13 301 302 303)) (setq out (cons g out)))))
       (if st (setq out (cons (cons 'state (reverse st)) out)))
       (reverse out))))
 
@@ -121,7 +123,10 @@
 
 ;; ---------------------------------------------------------------- build one family
 (defun sss:place (blk tag / e)
-  (entmake (list '(0 . "INSERT") (cons 2 blk) (cons 8 tag) '(10 0.0 0.0 0.0) '(41 . 1.0) '(42 . 1.0) '(43 . 1.0) '(50 . 0.0)))
+  (sss:place-at blk tag 1.0))
+
+(defun sss:place-at (blk tag k)
+  (entmake (list '(0 . "INSERT") (cons 2 blk) (cons 8 tag) '(10 0.0 0.0 0.0) (cons 41 k) (cons 42 k) (cons 43 k) '(50 . 0.0)))
   (entlast))
 
 (defun sss:explode-into (blk tag / e objs out)
@@ -133,7 +138,7 @@
     (foreach o objs (vla-put-Layer o tag) (ssadd (vlax-vla-object->ename o) out)))
   out)
 
-(defun sss:build (f / name states n r fx sp len axis made i tag st e ss all lin wid w rot flp vis
+(defun sss:build-new (f / name states n r fx sp len axis made i tag st e ss all lin wid w rot flp vis
                     spacings ok slot scale obj props names allowed nvis want)
   (setq name (sss:get f 1) states (sss:states f) n (length states)
         r (sss:get f 40) len (sss:get f 12) axis (sss:get f 73) slot (sss:get f 11) scale (sss:get f 41))
@@ -149,7 +154,7 @@
     (if (/= (cadr st) "")
       (if (= (sss:get f 72) 1)
         (sss:ss+ made (sss:explode-into (cadr st) (strcat tag "$U")))   ; array units: plain geometry
-        (ssadd (sss:place (cadr st) tag) made)))
+        (ssadd (sss:place-at (cadr st) tag (if (nth 4 st) (nth 4 st) 1.0)) made)))
     (if (/= (caddr st) "") (sss:ss+ made (sss:explode-into (caddr st) (strcat tag "$L")))))
   (if (= (sslength made) 0) (progn (sss:log "  FAIL nothing to place") (exit)))
   ;; 2. the block itself
@@ -177,13 +182,20 @@
                        (if (= axis 0) (list (- (car len) 0.5) -2.0 0.0) (list -2.0 (- (cadr len) 0.5) 0.0))
                        (if (= axis 0) (list (+ (car len) 0.5) 14.0 0.0) (list 14.0 (+ (cadr len) 0.5) 0.0))
                        ss "")))
-      ;; width grip (green bike crossing): stretches the dash and moves the far edge line
+      ;; width grip: across the array. Green bike crossing (array along y): stretches the dash and moves the
+      ;; far edge line. Crosswalks (array along x): stretches the bars and moves the far line.
       (if (> (car (sss:get f 13)) 0)
         (progn
           (setq w (car (sss:get f 13)))
-          (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list w 0.0 0.0) (list (/ w 2.0) (- (* 1.5 r)) 0.0) "1")))
-          (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
-            (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list (- w 0.5) -1.0 0.0) (list (+ w 0.5) 3.0 0.0) ss "")))))
+          (if (= axis 0)
+            (progn
+              (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list 0.0 w 0.0) (list (- (* 1.5 r)) (/ w 2.0) 0.0) "1")))
+              (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*")))))
+                (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list -1.0 (- w 1.25) 0.0) (list (+ (car len) 1.0) (+ w 0.5) 0.0) ss ""))))
+            (progn
+              (setq wid (sss:make-param (list "_.BPARAMETER" "_Linear" '(0.0 0.0 0.0) (list w 0.0 0.0) (list (/ w 2.0) (- (* 1.5 r)) 0.0) "1")))
+              (if (and wid (setq ss (sss:sel '((8 . "DYN$STATE$*$U")))))
+                (sss:cmd (list "_.BACTIONTOOL" "_Stretch" wid "" (list (- w 0.5) -1.0 0.0) (list (+ w 0.5) 3.0 0.0) ss "")))))))
       t)))
   ;; flip about the lane center (lane arrows)
   (if (= (sss:get f 71) 1)
@@ -247,6 +259,191 @@
   (sss:cmd (list "_.-PURGE" "_LA" "DYN$STATE$*" "_N"))
   name)
 
+;; ---------------------------------------------------------------- dispatch
+(defun sss:build (f)
+  (if (/= "" (sss:get f 302)) (sss:extend f) (sss:build-new f)))
+
+;; ---------------------------------------------------------------- masters from the LA plan drawings
+;; A master is copied from its own DWG (masters folder beside this drawing) through ObjectDBX, which keeps
+;; its dynamic data exactly as drawn.
+(defun sss:dbx (/ v)
+  (setq v (substr (getvar "ACADVER") 1 2))
+  (vla-GetInterfaceObject (vlax-get-acad-object) (strcat "ObjectDBX.AxDbDocument." v)))
+
+(defun sss:copy-block (path blk / dbx src r)
+  (if (tblsearch "BLOCK" blk) t
+    (progn
+      (setq dbx (sss:dbx))
+      (setq r (vl-catch-all-apply 'vla-Open (list dbx path)))
+      (if (vl-catch-all-error-p r)
+        (progn (sss:log (strcat "  could not open " path)) (vlax-release-object dbx) nil)
+        (progn
+          (setq src (vl-catch-all-apply 'vla-Item (list (vla-get-Blocks dbx) blk)))
+          (if (not (vl-catch-all-error-p src))
+            (vla-CopyObjects dbx (vlax-safearray-fill (vlax-make-safearray vlax-vbObject '(0 . 0)) (list src))
+                             (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object)))))
+          (vlax-release-object dbx)
+          (if (tblsearch "BLOCK" blk) t (progn (sss:log (strcat "  " blk " is not in " path)) nil)))))))
+
+(defun sss:geometry ()
+  ;; drawing objects in the Block Editor: everything but parameters, grips and actions
+  (sss:sel '((-4 . "<NOT") (0 . "*PARAMETER*,*GRIP*,*ACTION*") (-4 . "NOT>"))))
+
+(defun sss:vis-states (blk / obj props out)
+  ;; visibility states of a dynamic block, read from a temporary insert
+  (setq obj (vla-InsertBlock (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object)))
+                             (vlax-3d-point '(0.0 0.0 0.0)) blk 1.0 1.0 1.0 0.0))
+  (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
+    (if (wcmatch (strcase (vla-get-PropertyName p)) "VISIBILITY*")
+      (setq out (mapcar 'vlax-variant-value (vlax-get p 'AllowedValues)))))
+  (vla-Delete obj)
+  out)
+
+(defun sss:extend (f / name master path states old new i tag made ss obj props names nvis rot)
+  ;; keep the master as drawn; add each other member as a new visibility state; rename to the plain name
+  (setq name (sss:get f 1) master (sss:get f 302) states (sss:states f))
+  (sss:log (strcat "family " name " (master " master " + " (itoa (length states)) " states)"))
+  (setq path (strcat (getvar "DWGPREFIX") "masters\\" (sss:get f 303)))
+  (if (not (sss:copy-block path master)) (progn (sss:log "  FAIL master not loaded") (exit)))
+  (setvar "INSUNITS" (sss:get f 70))
+  (setq old (sss:vis-states master))
+  (sss:cmd (list "_.-BEDIT" master))
+  (if (/= (getvar "BLOCKEDITOR") 1) (progn (sss:log "  FAIL the Block Editor did not open") (exit)))
+  (setq made (sss:geometry))
+  ;; a master with no visibility list: its own drawing becomes the first state
+  (if (null old)
+    (sss:step "visibility" '(lambda ()
+      (sss:cmd (list "_.BPARAMETER" "_Visibility" (list 0.0 (- (* 1.5 (sss:get f 40))) 0.0) "1"))
+      (sss:cmd (list "_.-BVSTATE" "_Rename" "VisibilityState0" "As drawn"))
+      (setq old '("As drawn"))
+      t)))
+  (setq i 0 new (ssadd))
+  (foreach st states
+    (setq i (1+ i) tag (sss:layer (strcat "DYN$STATE$" (itoa i))))
+    (ssadd (sss:place-at (cadr st) tag (if (nth 4 st) (nth 4 st) 1.0)) new))
+  ;; master states hide the new members; each new state shows only its member
+  (sss:step "states" '(lambda ()
+    (foreach v old
+      (sss:cmd (list "_.-BVSTATE" "_Set" v))
+      (sss:cmd (list "_.BVHIDE" new "" "_Current")))
+    (setq i 0)
+    (foreach st states
+      (setq i (1+ i))
+      (sss:cmd (list "_.-BVSTATE" "_New" (car st) "_Hide"))
+      (if (setq ss (sss:sel (list (cons 8 (strcat "DYN$STATE$" (itoa i))))))
+        (sss:cmd (list "_.BVSHOW" ss "" "_Current"))))
+    (sss:cmd (list "_.-BVSTATE" "_Set" (car old)))
+    t))
+  ;; a master with no rotation grip gets one over everything
+  (if (not (member "ROTATION" (sss:params master)))
+    (sss:step "rotation" '(lambda ()
+      (setq rot (sss:make-param (list "_.BPARAMETER" "_Rotation" '(0.0 0.0 0.0) (list (sss:get f 40) 0.0 0.0) "0"
+                                      (list (* 1.4 (sss:get f 40)) (* 1.4 (sss:get f 40)) 0.0))))
+      (if rot (sss:cmd (list "_.BACTIONTOOL" "_Rotate" rot (sss:geometry) "")))
+      t))
+    (sss:log "  NOTE the master's own grips act on its own states; the added states turn with the block"))
+  (if (setq ss (sss:sel '((8 . "DYN$STATE$*")))) (sss:cmd (list "_.CHPROP" ss "" "_LA" "0" "")))
+  (sss:cmd (list "_.BSAVE"))
+  (sss:cmd (list "_.BCLOSE"))
+  (if (= (getvar "BLOCKEDITOR") 1) (progn (sss:bclose-discard) (sss:log "  FAIL the Block Editor would not close") (exit)))
+  (if (not (tblsearch "BLOCK" name)) (sss:cmd (list "_.-RENAME" "_Block" master name)))
+  (vl-catch-all-apply 'vla-put-Comments
+    (list (vla-item (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) name) (sss:get f 301)))
+  (setq nvis (length (sss:vis-states name)))
+  (sss:log (strcat (if (= nvis (+ (length old) (length states))) "  PASS " "  FAIL ") name
+                   "  visibility " (itoa nvis) "/" (itoa (+ (length old) (length states)))))
+  (sss:cmd (list "_.-PURGE" "_LA" "DYN$STATE$*" "_N"))
+  name)
+
+(defun sss:params (blk / obj out)
+  ;; dynamic property names of a block, upper case
+  (setq obj (vla-InsertBlock (vla-get-ModelSpace (vla-get-ActiveDocument (vlax-get-acad-object)))
+                             (vlax-3d-point '(0.0 0.0 0.0)) blk 1.0 1.0 1.0 0.0))
+  (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
+    (setq out (cons (strcase (vla-get-PropertyName p)) out)))
+  (vla-Delete obj)
+  (if (vl-some '(lambda (n) (wcmatch n "ANGLE*")) out) (cons "ROTATION" out) out))
+
+;; ---------------------------------------------------------------- swap static blocks for dynamic ones
+(defun sss:csv-split (line / out cur c)
+  (setq out '() cur "")
+  (foreach c (vl-string->list line)
+    (if (= c 44) (setq out (cons cur out) cur "") (setq cur (strcat cur (chr c)))))
+  (reverse (cons cur out)))
+
+(defun sss:read-map (path / fh line rows)
+  (if (setq fh (open path "r"))
+    (progn
+      (read-line fh)
+      (while (setq line (read-line fh))
+        (setq line (sss:csv-split line))
+        (if (and (= (length line) 5) (not (wcmatch (cadr line) "line type*")))
+          (setq rows (cons (cons (strcase (car line)) (cdr line)) rows))))
+      (close fh)))
+  rows)
+
+(defun sss:set-prop (obj pattern value / done)
+  (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
+    (if (and (wcmatch (strcase (vla-get-PropertyName p)) pattern) (not (vla-get-ReadOnly p)))
+      (if (not (vl-catch-all-error-p
+                 (vl-catch-all-apply 'vla-put-Value
+                   (list p (vlax-make-variant value (vlax-variant-type (vla-get-Value p)))))))
+        (setq done t))))
+  done)
+
+(defun sss:get-prop (obj pattern / out)
+  (if (= (vla-get-IsDynamicBlock obj) :vlax-true)
+    (foreach p (vlax-invoke obj 'GetDynamicBlockProperties)
+      (if (and (null out) (wcmatch (strcase (vla-get-PropertyName p)) pattern))
+        (setq out (vl-princ-to-string (vlax-variant-value (vla-get-Value p)))))))
+  (if out out ""))
+
+(defun c:DYNSWAP (/ map lib doc ss i e o row dyn st new n skipped log k)
+  (vl-load-com)
+  (setq map (sss:read-map (cond ((findfile "DYNAMIC-FAMILY-MAP.csv"))
+                                ((findfile (strcat (getvar "DWGPREFIX") "DYNAMIC-FAMILY-MAP.csv")))
+                                (t (getfiled "Family map" "DYNAMIC-FAMILY-MAP" "csv" 0)))))
+  (if (null map) (progn (princ "\nDYNSWAP: no family map.") (exit)))
+  (setq lib (cond (*sss-library*) ((findfile "DYNAMIC-LIBRARY.dwg")) (t (getfiled "Dynamic block library" "DYNAMIC-LIBRARY" "dwg" 0))))
+  (setq *sss-library* lib)
+  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) n 0 skipped '())
+  (setq log (open (strcat (getvar "DWGPREFIX") "DYNSWAP.log") "a"))
+  (write-line (strcat "---- DYNSWAP " (getvar "DWGNAME") "  library " lib) log)
+  (vla-StartUndoMark doc)
+  (if (setq ss (ssget "_X" '((0 . "INSERT"))))
+    (progn
+      (setq i 0)
+      (repeat (sslength ss)
+        (setq e (ssname ss i) i (1+ i) o (vlax-ename->vla-object e))
+        (if (and (setq row (assoc (strcase (vla-get-EffectiveName o)) map))
+                 (/= (strcase (vla-get-EffectiveName o)) (strcase (car (cdr row)))))
+          (progn
+            (setq dyn (nth 1 row) st (nth 2 row) k (atof (nth 4 row)))
+            (if (= st "") (setq st (sss:get-prop o "VISIBILITY*")))   ; a master keeps its own state
+            (if (sss:copy-block lib dyn)
+              (progn
+                (setq new (vla-InsertBlock (vla-ObjectIDToObject doc (vla-get-OwnerID o))
+                                           (vla-get-InsertionPoint o) dyn 1.0 1.0 1.0 (vla-get-Rotation o)))
+                (if (<= k 0) (setq k 1.0))
+                (vla-put-XScaleFactor new (/ (vla-get-XScaleFactor o) k))
+                (vla-put-YScaleFactor new (/ (vla-get-YScaleFactor o) k))
+                (vla-put-ZScaleFactor new (/ (vla-get-ZScaleFactor o) k))
+                (vla-put-Layer new (vla-get-Layer o))
+                (if (/= st "") (if (not (sss:set-prop new "VISIBILITY*" st))
+                                 (write-line (strcat "  state not found: " dyn " / " st) log)))
+                (if (= (nth 3 row) "1") (sss:set-prop new "FLIP*" 1))
+                (vla-Delete o)
+                (setq n (1+ n)))
+              (if (not (member dyn skipped)) (setq skipped (cons dyn skipped)))))))))
+  (vla-EndUndoMark doc)
+  (foreach d skipped (write-line (strcat "  not in the library: " d) log))
+  (write-line (strcat "  " (itoa n) " blocks replaced") log)
+  (close log)
+  (princ (strcat "\nDYNSWAP: " (itoa n) " static blocks replaced by dynamic blocks"
+                 (if skipped (strcat "; " (itoa (length skipped)) " families missing from the library (see DYNSWAP.log)") "")
+                 ". UNDO reverses it."))
+  (princ))
+
 (defun sss:state-set (tag)
   (sss:ss+ (sss:ss+ (sss:sel (list (cons 8 tag))) (sss:sel (list (cons 8 (strcat tag "$L")))))
            (sss:sel (list (cons 8 (strcat tag "$U"))))))
@@ -265,7 +462,7 @@
 ;; ---------------------------------------------------------------- run
 (defun sss:run (pick / fams vars old done failed r)
   (setq *sss-log* (open (strcat (getvar "DWGPREFIX") "DYNBUILD.log") "a"))
-  (sss:log (strcat "---- DYNBUILD v5  " (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
+  (sss:log (strcat "---- DYNBUILD v6  " (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM)")
                    "  AutoCAD " (getvar "ACADVER")))
   (sss:bclose-discard)
   (setq vars '("CMDECHO" "FILEDIA" "CMDDIA" "EXPERT" "ATTREQ" "OSMODE" "INSUNITS" "CLAYER" "PICKFIRST"
@@ -296,9 +493,9 @@
   (setq *sss-log* nil)
   (princ))
 
-(defun c:DYNTEST () (sss:run '("TURN ARROW" "CROSSWALK CONTINENTAL" "BIKE XING GREEN" "SIGNAL HEAD RYG")))
+(defun c:DYNTEST () (sss:run '("CROSSWALK CONTINENTAL" "LANE WORD" "LOOP DETECTOR SINGLE" "SIGNAL STANDARD")))
 (defun c:DYNBUILD () (sss:run nil))
-(defun c:DYNONE (/ n) (if (/= "" (setq n (getstring T "\nBlock name (for example STOP or TURN ARROW): "))) (sss:run (list (strcase n)))))
+(defun c:DYNONE (/ n) (if (/= "" (setq n (getstring T "\nBlock name (for example LANE WORD or CROSSWALK LADDER): "))) (sss:run (list (strcase n)))))
 
-(princ "\nDYNBUILD v5 loaded. DYNTEST builds four samples; DYNBUILD builds them all.")
+(princ "\nDYNBUILD v6 loaded. DYNTEST builds four samples; DYNBUILD builds them all; DYNSWAP swaps a plan drawing.")
 (princ)
