@@ -18,6 +18,9 @@ total = sum(sections.values())
 store = dist / 'data/asset-store.json'
 stored = sum(a['bytes'] for a in json.loads(store.read_text())['assets']) if store.is_file() else 0
 rows = ['| Section | MB |', '|---|---:|'] + [f'| {k} | {v/1e6:,.1f} |' for k, v in sorted(sections.items(), key=lambda kv: -kv[1])]
+for shard in sorted(Path('media').glob('*')) if Path('media').is_dir() else []:
+    size = sum(f.stat().st_size for f in shard.rglob('*') if f.is_file())
+    rows.append(f'| media shard {shard.name} (own Pages site) | {size/1e6:,.1f} |')
 rows += [f'| **Pages total** | **{total/1e6:,.1f}** of {LIMIT/1e6:,.0f} |', f'| Download store (release) | {stored/1e6:,.1f} |']
 report = '\n'.join(rows)
 print(report)

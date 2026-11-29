@@ -1,0 +1,10 @@
+{
+  "note": "Media shards: each repo below serves its folders as its own GitHub Pages site on the same address (drzkid96.github.io/<repo>/). pipeline/media_shards.py moves these folders out of the built site and rewrites every link. Add space by adding a repo here (create it with Pages from the gh-pages branch) and moving folders to it.",
+  "owner": "drzkid96",
+  "warnBytes": 900000000,
+  "limitBytes": 1000000000,
+  "shards": {
+    "sss-media-1": ["figs/ladot/", "figs/mutcd/", "figs/ca-mutcd/", "figs/fhwa-shs/", "figs/shs/"],
+    "sss-media-2": ["regional-sheets/", "ladot-publications/", "transit-publications/", "operator-pages/"]
+  }
+}

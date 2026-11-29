@@ -117,6 +117,10 @@ jobs:
           python pipeline/test_atlas_browser.py
           python pipeline/test_site_navigation.py
           python pipeline/test_sign_cart.py
+      - name: Move media to the storage shards
+        env:
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+        run: python pipeline/media_shards.py ${{ github.event_name != 'pull_request' && '--deploy' || '' }}
       - name: Move large downloads to the download store
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
