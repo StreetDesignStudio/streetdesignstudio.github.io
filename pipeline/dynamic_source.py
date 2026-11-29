@@ -28,7 +28,7 @@ import cad_standard as std
 
 FAMILIES = Path('data/reference/dynamic-families.json')
 HYDRATED = Path('public/downloads/sign-blocks/manifest.json')
-OUT = Path('public/downloads/cad-tools/DYNAMIC-SOURCE.dwg')
+OUT = Path('build-kit/dynamic/DYNAMIC-SOURCE.dwg')
 REVIEW = 'REVIEW'
 UNITS = {'ft': 2, 'in': 1}
 WRAP = 320.0         # ft, review sheet row length before a family wraps to a new line

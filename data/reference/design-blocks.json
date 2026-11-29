@@ -1312,11 +1312,6 @@
         "note": "survey and utility line types: painted and plain utility lines, fences, slopes, edge of pavement, in plotted inches"
       },
       {
-        "label": "CAD-TOOLS.lsp",
-        "path": "downloads/cad-tools/CAD-TOOLS.lsp",
-        "note": "AutoCAD routine DYNEXPORT: copies a drawing's dynamic blocks, cleaned and renamed, into one library DWG with a CSV of their visibility states and other dynamic properties"
-      },
-      {
         "label": "STRIPING-PLAN-LIBRARY.dwg",
         "path": "downloads/markings/cad/STRIPING-PLAN-LIBRARY.dwg",
         "note": "every block from the LA signing and striping plan library in one drawing, grips and visibility states intact"

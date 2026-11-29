@@ -9,7 +9,7 @@ from pathlib import Path
 
 BASE = '/SoCal-Super-Standards'
 CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Pavement markings'),
-            ('signals/cad', 'Signals and survey'), ('cad/dynamic-blocks', 'Dynamic blocks'),
+            ('signals/cad', 'Signals and survey'),
             ('markings/line-types', 'Line types', 'cad-line-types'), ('cad', 'Custom blocks', 'make'),
             ('cad', 'Setup files', 'setup')]
 
@@ -30,7 +30,7 @@ def cad_tabs(current):
 
 def add_cad_tabs(root):
     """Put the CAD Store band at the top of every CAD page."""
-    for route in ('cad', 'signs/cad', 'markings/cad', 'signals/cad', 'cad/dynamic-blocks', 'markings/line-types'):
+    for route in ('cad', 'signs/cad', 'markings/cad', 'signals/cad', 'markings/line-types'):
         page = next((p for p in (root / route / 'index.md', root / (route + '.md')) if p.is_file()), None)
         if page is None:
             continue

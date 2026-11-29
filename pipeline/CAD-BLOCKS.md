@@ -74,7 +74,7 @@ python3 pipeline/marking_library.py --libredwg <dir>
   `SURVEY-UTILITY.lin` (plotted inches) from `data/reference/plan-linetypes.json`, the line type tables read from
   the LA signing and striping, signal and survey drawings (ODA File Converter to DXF, ezdxf). Descriptions stay ASCII,
   no commas, 47 characters at most; text elements use the STANDARD style.
-- `python3 pipeline/dynamic_plan.py` writes `cad/dynamic-blocks.md` and `DYNAMIC-FAMILY-MAP.csv` from
+- `python3 pipeline/dynamic_plan.py` writes `build-kit/dynamic/DYNAMIC-PLAN.md` and `DYNAMIC-FAMILY-MAP.csv` from
   `data/reference/dynamic-plan.json`. Rules: a plan-library dynamic block is the master and is never stripped
   (states, flips, stretches, arrays, built-in setbacks stay); blocks merge only with the same base point and
   actions; defaults come from the plans (green-back bike lane marking, continental crosswalk 2 ft bar 3 ft gap,
@@ -148,7 +148,7 @@ python3 pipeline/plan_blocks.py --source westwood-ss=<S&S DWG> --source westwood
   project location) and empty nested blocks.
 - Checks: proxy bytes per kept block unchanged, LibreDWG decodes native evaluation graphs and no proxies,
   model space holds block references only.
-- `CAD-TOOLS.lsp` (`DYNEXPORT`) stays for drawings handled in AutoCAD.
+- `build-kit/dynamic/CAD-TOOLS.lsp` (`DYNEXPORT`) stays for drawings handled in AutoCAD; it is not published.
 - Static blocks drawn in place at state plane coordinates (the left turn calming pieces) get their base
   point moved to the bottom center; polylines collapsed to one point are dropped. Dynamic blocks are
   never edited this way (their actions can point at vertices).
@@ -197,6 +197,10 @@ Order after any block change: builder(s) → `cad_normalize.py` → `block_libra
 - Browser-combined blocks are AutoCAD 2000 and static; the script reinserts the originals for grips.
 
 ## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `DYNBUILD.lsp` (v6, plan revision 2)
+
+- The build kit is back-end work, never a site page or a public download. It lives in `build-kit/dynamic/`
+  (DYNBUILD.zip, the source drawing, the routine, the family map) and goes to Adrian in chat. The site
+  publishes only finished blocks: after the AutoCAD run, each dynamic family is cut into the block libraries.
 
 - `data/reference/dynamic-plan.json` is the plan; `dynamic-masters.json` holds the visibility states and
   parameters read from each -DYN master with LibreDWG `dwgread -O JSON` (rerun when a master changes).

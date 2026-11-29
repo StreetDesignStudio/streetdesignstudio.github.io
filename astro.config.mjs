@@ -119,7 +119,6 @@ export default defineConfig({
           { label: 'Signs', link: '/signs/cad/' },
           { label: 'Pavement markings', link: '/markings/cad/' },
           { label: 'Signals and survey', link: '/signals/cad/' },
-          { label: 'Dynamic blocks', link: '/cad/dynamic-blocks/' },
           { label: 'Line types', link: '/markings/line-types/#cad-line-types' },
           { label: 'Custom blocks', link: '/cad/#make' },
           { label: 'Setup files', link: '/cad/#setup' },
@@ -132,7 +131,6 @@ export default defineConfig({
           { label: 'Tool: LADOT Curb Paint Calc', link: '/ladot/curb-paint/' },
         ] },
         { label: 'Agencies', collapsed: true, items: [
-          { label: 'Browse agencies', link: '/agencies/' },
           { label: 'Southern California regional standards', link: '/regions/' },
           { label: 'Caltrans', link: '/regions/caltrans/' },
           { label: 'FHWA', link: '/regions/fhwa/' },

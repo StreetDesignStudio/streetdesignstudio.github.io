@@ -19,8 +19,8 @@ from pathlib import Path
 OUT = Path('data/reference/dynamic-families.json')
 PLAN = Path('data/reference/dynamic-plan.json')
 MASTERS = Path('data/reference/dynamic-masters.json')   # visibility states and parameters read from each -DYN master (LibreDWG)
-PACKAGE = Path('public/downloads/cad-tools/DYNBUILD.zip')
-LISP = Path('public/downloads/cad-tools/DYNBUILD.lsp')
+PACKAGE = Path('build-kit/dynamic/DYNBUILD.zip')
+LISP = Path('build-kit/dynamic/DYNBUILD.lsp')
 # Array blocks: drawn by dynamic_source.py from these dimensions (Caltrans Std. Plan A24F; the LA
 # plan crossing dash). Elements are (x0, y0, x1, y1) in feet. 'unit' repeats along the length grip at
 # 'spacing'; 'lines' run the full length and stretch with it; 'width' adds a width grip.
@@ -120,7 +120,7 @@ def families():
     return out
 
 
-MAP = Path('public/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv')
+MAP = Path('build-kit/dynamic/DYNAMIC-FAMILY-MAP.csv')
 
 
 def swap_rows(fams):
@@ -168,7 +168,7 @@ def write():
     return fams
 
 
-SOURCE = Path('public/downloads/cad-tools/DYNAMIC-SOURCE.dwg')
+SOURCE = Path('build-kit/dynamic/DYNAMIC-SOURCE.dwg')
 README = """Dynamic blocks (v6, plan revision 2)
 
 Build the library (once):
