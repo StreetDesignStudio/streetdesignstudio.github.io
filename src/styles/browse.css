@@ -168,3 +168,4 @@ body:has(.home-columns) main footer:has(> .meta:empty):not(:has(> :not(.meta,.pa
 
 .home-columns.two .home-lane .home-photo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.7rem;align-items:center}
 .home-columns.two .home-lane .home-photo img{max-height:9rem;width:100%;object-fit:cover;border-radius:.3rem}
+.county-directory li .city-seal{display:inline-block;width:1.15rem;height:1.15rem;object-fit:contain;vertical-align:-.2rem;margin:0 .35rem 0 0}

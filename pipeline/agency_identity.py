@@ -1,7 +1,8 @@
 """Agency identity: a mark for every issuing agency, so a page shows whose standard it is at a glance.
 
-Marks come from the agencies' own published documents already on this site (guide covers and sheet title blocks).
-An agency whose documents carry no reusable mark gets a lettered badge in its own colour. Every mark links to the
+Marks come from the agencies' own published documents on this site (guide covers and sheet title blocks), the
+agencies' websites, or public-domain seals on Wikimedia Commons (data/reference/agency-mark-sources.json). An agency
+with no mark from any of these gets a lettered badge in its own colour. Every mark links to the
 agency's profile, the one home for that agency.
 """
 import json
@@ -14,7 +15,6 @@ MODES = Path('public/data/agency-modes.json')
 
 # key: (image, source of the mark)
 MARKS = {
-    'ladot': ('city-of-la', 'City of Los Angeles seal, LADOT MPP 531 cover'),
     'la-boe': ('city-of-la', 'City of Los Angeles seal, LADOT MPP 531 cover'),
     'glendora': ('glendora', 'City of Glendora seal, Standard Designs title block'),
     'la-metro': ('la-metro', 'Metro Transit Service Policy cover'),
@@ -24,6 +24,37 @@ MARKS = {
     'riverside-transit': ('riverside-transit', 'RTA Bus Stop Design Guidelines cover'),
     'gold-coast': ('gold-coast', 'Gold Coast Transit District Bus Stop Guidelines cover'),
     'ictc': ('ictc', 'ICTC Bus Stop Design and Safety Guideline Handbook cover'),
+    'burbank': ('burbank', 'Wikimedia Commons, public domain'),
+    'pasadena': ('pasadena', 'Wikimedia Commons, public domain'),
+    'long-beach': ('long-beach', 'Wikimedia Commons, public domain'),
+    'palmdale': ('palmdale', 'Wikimedia Commons, public domain'),
+    'torrance': ('torrance', 'Wikimedia Commons, public domain'),
+    'santa-monica': ('santa-monica', 'Wikimedia Commons, public domain'),
+    'west-hollywood': ('west-hollywood', 'Wikimedia Commons, public domain'),
+    'culver-city': ('culver-city', 'Wikimedia Commons, public domain'),
+    'anaheim': ('anaheim', 'Wikimedia Commons, public domain'),
+    'chula-vista': ('chula-vista', 'Wikimedia Commons, public domain'),
+    'city-of-riverside': ('city-of-riverside', 'Wikimedia Commons, public domain'),
+    'city-of-san-bernardino': ('city-of-san-bernardino', 'Wikimedia Commons, public domain'),
+    'city-of-san-diego': ('city-of-san-diego', 'Wikimedia Commons, public domain'),
+    'escondido': ('escondido', 'Wikimedia Commons, public domain'),
+    'fontana': ('fontana', 'Wikimedia Commons, public domain'),
+    'irvine': ('irvine', 'Wikimedia Commons, public domain'),
+    'moreno-valley': ('moreno-valley', 'Wikimedia Commons, public domain'),
+    'ontario': ('ontario', 'Wikimedia Commons, public domain'),
+    'santa-ana': ('santa-ana', 'Wikimedia Commons, public domain'),
+    'imperial-county': ('imperial-county', 'Wikimedia Commons, public domain'),
+    'los-angeles-county-public-works': ('los-angeles-county-public-works', 'Wikimedia Commons, public domain'),
+    'orange-county-public-works': ('orange-county-public-works', 'Wikimedia Commons, public domain'),
+    'riverside-county': ('riverside-county', 'Wikimedia Commons, public domain'),
+    'san-bernardino-county': ('san-bernardino-county', 'Wikimedia Commons, public domain'),
+    'san-diego-county': ('san-diego-county', 'Wikimedia Commons, public domain'),
+    'u-s-access-board': ('u-s-access-board', 'Wikimedia Commons, public domain'),
+    'sandag': ('sandag', 'Wikimedia Commons, public domain'),
+    'fhwa': ('fhwa', 'Wikimedia Commons, public domain'),
+    'ventura-county': ('ventura-county', 'Wikimedia Commons, public domain'),
+    'ladot': ('ladot', 'Wikimedia Commons, public domain'),
+    'caltrans': ('caltrans', 'Caltrans website'),
 }
 # Badge colours for the five agencies that already carry a heading colour; the rest take a stable hue.
 INK = {'caltrans': '#123b65', 'fhwa': '#14334a', 'u-s-access-board': '#392963', 'la-boe': '#234a4d', 'ladot': '#1c3847'}
@@ -48,12 +79,29 @@ def hue(key):
     return value
 
 
+CITY_SEALS = Path('public/figs/cities')
+
+
+def city_seal(place):
+    return bool(place) and (CITY_SEALS / f'{place}.webp').is_file()
+
+
+def place_of(key):
+    try:
+        return json.loads(Path('public/api/v2/profiles.json').read_text()).get(key, {}).get('place')
+    except (OSError, ValueError):
+        return None
+
+
 def mark(key, name, size=''):
-    """The agency's mark: its own logo when a document of it carries one, otherwise a lettered badge."""
+    """The agency's mark: its logo or seal when one is on file, otherwise a lettered badge."""
     cls = 'agency-mark' + (' ' + size if size else '')
     if key in MARKS:
         image, _ = MARKS[key]
         return f'<span class="{cls} logo"><img src="{BASE}/figs/agencies/{image}.webp" alt="{escape(name)}" loading="lazy" /></span>'
+    place = place_of(key)
+    if city_seal(place):
+        return f'<span class="{cls} logo"><img src="{BASE}/figs/cities/{place}.webp" alt="{escape(name)}" loading="lazy" /></span>'
     colour = INK.get(key, f'hsl({hue(key)} 38% 32%)')
     return f'<span class="{cls} badge" style="--mark:{colour}" aria-hidden="true">{escape(letters(key, name))}</span>'
 
@@ -107,4 +155,8 @@ def build(root):
     for key, mode in modes.items():
         home_url = mode['home']
         text = re.sub(r'<a href="' + re.escape(home_url) + r'">', lambda m: m[0] + mark(key, mode['name'], 'tiny'), text)
+    # every municipality in the county lists carries its seal when one is on file
+    def seal(m):
+        return m[0] + (f'<img class="city-seal" src="{BASE}/figs/cities/{m[1]}.webp" alt="" loading="lazy" />' if city_seal(m[1]) else '')
+    text = re.sub(r'<li id="city-([0-9]+)">', seal, text)
     directory.write_text(text)
