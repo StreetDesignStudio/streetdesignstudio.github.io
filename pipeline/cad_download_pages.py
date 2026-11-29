@@ -245,7 +245,8 @@ def write_pages(root, lookup, release):
     rows=[]
     def browse_order(rec):        # sign-code order, issued artwork first within a code
         issued=rec.get('sourceKind')=='current issued sign artwork'
-        return (sort_key(rec['blockName']),not issued,bool(rec.get('observationIds')),sort_key(rec['id']))
+        coded=bool(re.match(r'(R|W|S|M|D|E|G|I|OM|EM|CW|SW|SR|SC|SG)\d',rec['blockName']))
+        return (not coded,sort_key(rec['blockName']),not issued,bool(rec.get('observationIds')),sort_key(rec['id']))
     for r in sorted(records,key=browse_order):
         text=' '.join([r['code'],r['blockName'],*r['aliases'],str(r.get('description','')),str(source(r)),str(r.get('sizeStatus','')),str(r.get('geometryStatus',''))])
         attrs={'id':mark(r),'data-code':r['code'],'data-width':r['width'],'data-height':r['height'],'data-availability':'dwg','data-query':text,'data-keys':'|'.join(designation_key(a) for a in r['aliases']),
