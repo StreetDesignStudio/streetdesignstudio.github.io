@@ -1,5 +1,5 @@
 ---
-title: Search standards
+title: Search
 description: Find section numbers, drawings, signs, and wording in the standards.
 tableOfContents: false
 pagefind: false

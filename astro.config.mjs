@@ -109,6 +109,7 @@ export default defineConfig({
           { label: 'Search all standards', link: '/search/' },
           { label: 'Drawings and details', link: '/details/' },
           { label: 'Signs', link: '/signs/' },
+          { label: 'LA County street map', link: 'https://drzkid96.github.io/fp-sign-inventory/' },
           { label: 'Pavement markings', link: '/markings/' },
           { label: 'Keyword index', link: '/keywords/' },
           { label: 'What governs', link: '/bulletins/standards-status/' },

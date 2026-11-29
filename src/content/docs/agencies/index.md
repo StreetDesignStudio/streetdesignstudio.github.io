@@ -1,5 +1,5 @@
 ---
-title: Standards by agency
+title: Agencies
 description: Find the issuing agency for California, federal and Los Angeles street standards.
 tableOfContents: false
 ---
