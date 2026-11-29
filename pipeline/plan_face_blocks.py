@@ -19,8 +19,9 @@ def publish():
 def publish_pack(pack):
     with ZipFile(pack) as archive, ZipFile(speed_faces.PACK) as speeds:
         metadata=json.loads(speeds.read('metadata.json'))
-        rows=json.loads(archive.read('records.json'))
+        rows=[row for row in json.loads(archive.read('records.json')) if not sign_names.retired(row)]   # one drawing per sign
         for row in rows:
+            row['aliases']=[*row.get('aliases',[]),*sign_names.absorbed(row)]
             n=speed_faces.value(row)
             if n:speed_faces.standardize(row,metadata)
             web=sign_names.file_path(clean_path(row['file']),sign_names.rename(row))

@@ -28,11 +28,12 @@ MASTER_LETTERING = {'file': 'lettering-master.patch.zst',
                     'to': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d'}
 
 
-# Block definitions renamed to the naming standard (sign_names.py): short codes in capitals. Re-encoded with
-# LibreDWG and read back by LibreDWG and libdxfrw; master-names.json maps each old name to its new one.
+# One drawing per sign under the naming standard (sign_names.py): retired drawings removed, definitions
+# renamed, and the contact sheet laid out again by family in code order. Re-encoded with LibreDWG and read
+# back by LibreDWG and libdxfrw.
 MASTER_NAMES = {'file': 'names-master.patch.zst',
                 'from': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d',
-                'to': '61268ad2617beb53cbfdee1d71edc18e3941804416b00e19453d356b1876e674'}
+                'to': 'b09e598302af7c05f100c2713e91ff26294fdd30eb9177e88dad0f474263b3e2'}
 
 
 def sha(data):
@@ -222,10 +223,12 @@ def hydrate(source=SOURCE, public=PUBLIC):
         speed_meta=json.loads(speeds.read('metadata.json'))
         faces={n:(speeds.read(f'{n}.dwg'),speeds.read(f'{n}.webp')) for n in range(15,60,5)}
     for rec in manifest['records']:speed_faces.standardize(rec,speed_meta)
-    master_names=json.loads((source/'master-names.json').read_text())
+    retired={rec['id'] for rec in manifest['records'] if sign_names.retired(rec)}     # one drawing per sign
     for rec in manifest['records']:                              # one naming standard (sign_names.py)
+        if rec['id'] in retired:continue
         sign_names.rename(rec)
-        rec['masterBlockName']=master_names.get(rec['masterBlockName'],rec['masterBlockName'])
+        rec['masterBlockName']=rec['blockName']
+        rec['aliases']=[*rec.get('aliases',[]),*sign_names.absorbed(rec)]
     groups=defaultdict(list)
     for rec in manifest['records']:
         groups[family_of(rec)].append(rec)
@@ -266,6 +269,7 @@ def hydrate(source=SOURCE, public=PUBLIC):
                 if len(records)!=part['records'] or sorted(expected)!=sorted(packed.namelist()):
                     raise ValueError('Unexpected contents in '+name)
                 for rec in sorted(records,key=lambda r:r['file']):
+                    if rec['id'] in retired:continue
                     file=filename(rec['file'],'.dwg')
                     speed=speed_faces.value(rec)
                     data=checked(faces[speed][0] if speed else packed.read(file),rec,file)
@@ -297,6 +301,7 @@ def hydrate(source=SOURCE, public=PUBLIC):
             member(out,REFERENCE,data)
         if release.get('readme'):
             member(out,'README.txt',checked((source/'README.txt').read_bytes(),release['readme'],'README.txt'))
+        manifest['records']=[rec for rec in manifest['records'] if rec['id'] not in retired]
         member(out,INDEX,dump(manifest))
     spec=sign_cells.cells()[1]
     if spec:

@@ -102,7 +102,7 @@ def run(browser, base, downloads):
     catalog = {row['id']: row for row in json.load(urlopen(base + 'data/sign-block-options.json'))}
     stop = 'official-r1-1'
     current = 'official-w3-1'
-    historic = 'mutcd-sheet-w3-1-1120a'
+    historic = 'official-w3-2'      # a second sign, picked on its own sign page (each sign has one drawing)
     wait = WebDriverWait(browser, 20)
     css = lambda selector: browser.find_element(By.CSS_SELECTOR, selector)
 
@@ -141,8 +141,7 @@ def run(browser, base, downloads):
     click(picker(stop))
     search('W3-1')
     click(wait.until(lambda _: picker(current)))
-    assert not browser.find_elements(By.CSS_SELECTOR, f'input[data-cart-select="{historic}"]')   # the chart shows each sign once
-    browser.get(base+'signs/w3-1/')      # other drawings of the same sign are picked on its sign page
+    browser.get(base+'signs/w3-2/')      # a sign page offers the same pick as the chart
     if not picker(historic):
         hidden = css(f'input[data-cart-select="{historic}"]')
         click(hidden.find_element(By.XPATH, 'ancestor::details[1]/summary'))
@@ -157,12 +156,16 @@ def run(browser, base, downloads):
     assert wait.until(lambda _: picker(current)).is_selected()
     assert list_selections() == {stop,current,historic}
     close()
-    browser.get(base+'signs/w3-1/')
+    browser.get(base+'signs/w3-2/')
     if not picker(historic):
         hidden = css(f'input[data-cart-select="{historic}"]')
         click(hidden.find_element(By.XPATH, 'ancestor::details[1]/summary'))
     assert wait.until(lambda _: picker(historic)).is_selected()
-    assert picker(current).is_selected()
+    browser.get(base+'signs/w3-1/')
+    if not picker(current):
+        hidden = css(f'input[data-cart-select="{current}"]')
+        click(hidden.find_element(By.XPATH, 'ancestor::details[1]/summary'))
+    assert wait.until(lambda _: picker(current)).is_selected()
     click(picker(current))
     count(2)
     assert list_selections() == {stop,historic}
