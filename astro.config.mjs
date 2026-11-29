@@ -106,6 +106,7 @@ export default defineConfig({
           { label: 'Search all standards', link: '/search/' },
           { label: 'Detail & Drawing Index', link: '/details/' },
           { label: 'Sign Library', link: '/signs/' },
+          { label: 'LA County Street Map', link: 'https://drzkid96.github.io/fp-sign-inventory/' },
           { label: 'Pavement Markings', link: '/markings/' },
           { label: 'Caltrans Line Types', link: '/markings/line-types/' },
           { label: 'Keyword Index A–Z', link: '/keywords/' },
