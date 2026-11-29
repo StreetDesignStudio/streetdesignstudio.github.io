@@ -33,7 +33,7 @@ MASTER_LETTERING = {'file': 'lettering-master.patch.zst',
 # back by LibreDWG and libdxfrw.
 MASTER_NAMES = {'file': 'names-master.patch.zst',
                 'from': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d',
-                'to': '56df262dcf7ab2cd78de6c5fcafcf8fdba7ee3c7e395d01e11f590673a8f663a'}
+                'to': 'bc3d368c83d230895c4bcdeb23c91a4ed20daf0da7b835965e903f77ee3e73c7'}
 
 
 def sha(data):

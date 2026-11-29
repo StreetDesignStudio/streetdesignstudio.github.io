@@ -77,19 +77,20 @@ def data_row(rec, units, standalone=False):
     else:
         # the CAD catalog lists each drawing by its block name (sign_names.py); the sign code follows when it differs
         title=f'<a href="{ESC(rec["signUrl"])}">{form}</a>'
-        block='' if same else f' · sign <code>{ESC(rec["code"])}</code>'
+        block=''                                  # the block name is the sign; source labels never show
     normalized=bool(re.search(r'unknown|unverified|normalized',rec.get('sizeStatus',''),re.I))
     dims_label=('Normalized block ' if normalized else '')+ESC(dims(rec,units))
     if rec.get('publishedSides'):
         nominal=' × '.join(f'{value:g}' for value in rec['publishedSides'])
         dims_label=f'{ESC(nominal)} in published sides · CAD bounds '+dims_label
     size_status=ESC(rec.get('sizeStatus') or '')
-    labels=[dims_label,size_status,ESC(rec['matchStatus'])]
-    geometry=rec.get('geometryStatus') or ''
-    if geometry and geometry not in ('current issued artwork','documented source variant'):
-        labels.append(ESC(geometry))
-    if rec.get('sourceDrawing')!='official-standard' and source(rec):labels.append(ESC(source(rec)))
-    labels=[label for label in labels if label]
+    # what a designer needs on the card: the sign size when it is known, and whether it is a historical legend.
+    # Match status, geometry status and the source library are build records, never card text.
+    labels=[] if normalized else [ESC(dims(rec,units))]
+    if rec.get('publishedSides'):
+        labels=[ESC(' × '.join(f'{value:g}' for value in rec['publishedSides']))+' in sides']
+    if rec.get('historicalLegend') and rec.get('geometryStatus')!='Standardized posted speed':
+        labels.append('Historical legend')
     desc=ESC(rec.get('description',''))
     cites=[]
     if rec.get('sourceUrl'):
@@ -185,7 +186,7 @@ def write_pages(root, lookup, release):
         rec['matchStatus']=kind
         if std and not rec.get('description'):
             title=std.get('descriptor','')
-            rec['description']=title if kind=='From issued artwork' else ('Catalog reference · '+title if title else '')
+            rec['description']=title
         aliases=rec.get('aliases') or []
         rec['aliases']=list(dict.fromkeys([rec['code'],*aliases,*(plan['aliases'] if plan else [])]))
         by_url[url].append(rec);by_code[key].append(rec)

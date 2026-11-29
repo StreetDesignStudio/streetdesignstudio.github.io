@@ -27,6 +27,11 @@ for r in rows:
         fails.append(f'{r["id"]}: file {r["file"]} is not named for its block {name}')
     if not (Path('public/downloads/sign-blocks') / r['file']).is_file():
         fails.append(f'{r["id"]}: {r["file"]} was not published')
+# a name is the sign's code or its own words: never a source prefix, a library number or a specimen letter
+SOURCE_LABEL = re.compile(r'^(CAL-|O[RWBDE]\d|OB[RW]|NLU-|FTP-|MOT-|NWZ|SP-\d|SS\d|T-[A-Z]\(|TRI-)|^\d{2}-\d{4}|^[A-Z]{1,2}\d+-\d+[A-Z]?-[A-Z]$|&')
+for r in rows:
+    if SOURCE_LABEL.search(r['blockName']):
+        fails.append(f'{r["id"]}: {r["blockName"]} carries a source label, not a sign name')
 for line in fails[:30]:
     print('FAIL', line)
 if fails:
