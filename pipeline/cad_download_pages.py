@@ -9,7 +9,10 @@ from urllib.parse import quote
 from zipfile import ZipFile
 
 from cad_sign_catalog import LIBRARIES, designation_key, slug
-from cad_block_package import PUBLIC as BLOCK_FILES, dump, hydrate
+from cad_block_package import PUBLIC as BLOCK_FILES, dump, hydrate, family_of
+
+SIZED, UNSIZED = 'Published size', 'Size not published'
+FAMILIES = ['Regulatory', 'Warning', 'School', 'Temporary traffic control', 'Guide', 'Object markers', 'Local and other']
 from current_catalog import BASE
 import sign_cart_ui as cart
 
@@ -242,11 +245,12 @@ def write_pages(root, lookup, release):
     rows=[]
     def browse_order(rec):        # sign-code order, issued artwork first within a code
         issued=rec.get('sourceKind')=='current issued sign artwork'
-        return (sort_key(rec['code']),not issued,bool(rec.get('observationIds')),sort_key(rec['id']))
+        return (sort_key(rec['blockName']),not issued,bool(rec.get('observationIds')),sort_key(rec['id']))
     for r in sorted(records,key=browse_order):
         text=' '.join([r['code'],r['blockName'],*r['aliases'],str(r.get('description','')),str(source(r)),str(r.get('sizeStatus','')),str(r.get('geometryStatus',''))])
         attrs={'id':mark(r),'data-code':r['code'],'data-width':r['width'],'data-height':r['height'],'data-availability':'dwg','data-query':text,'data-keys':'|'.join(designation_key(a) for a in r['aliases']),
-               'data-source':source(r),'data-sources':'|'.join(r['sourceLabels']),'data-status':r.get('sizeStatus') or '','data-kind':r['matchStatus']}
+               'data-source':'','data-sources':'','data-status':SIZED if r.get('sizeStatus')!='Reference size unknown' else UNSIZED,
+               'data-kind':family_of(r)}
         if r.get('publishedSides'):
             attrs['data-published-width'],attrs['data-published-height']=r['publishedSides'][:2]
         props=' '.join(f'{k}="{ESC(v)}"' for k,v in attrs.items())
@@ -264,22 +268,21 @@ def write_pages(root, lookup, release):
           download(release['bundle'],'All individual drawings · ZIP',release['bundleBytes'],'SOCAL-SIGN-BLOCKS.zip'))
     controls=(f'<form class="cad-find" hidden><label>Search blocks<input type="search" name="q" placeholder="Sign code, description or size (24 × 24)"></label>'
               '<details class="cad-filter-options"><summary>Filters</summary><div class="cad-filter-grid">'
-              f'<label>Drawing source<select name="source"><option value="">All sources</option>{options([label for r in records for label in r["sourceLabels"]])}</select></label>'
-              f'<label>Size basis<select name="size"><option value="">All sizes</option>{options([r.get("sizeStatus") for r in records])}</select></label>'
-              f'<label>Designation<select name="kind"><option value="">All designations</option>{options([r["matchStatus"] for r in records])}</select></label>'
+              f'<label>Sign type<select name="kind"><option value="">All types</option>{"".join(f"<option>{ESC(f)}</option>" for f in FAMILIES if any(family_of(r)==f for r in records))}</select></label>'
+              f'<label>Size<select name="size"><option value="">All signs</option><option>{SIZED}</option><option>{UNSIZED}</option></select></label>'
+              '<input type="hidden" name="source" value="">'
               '</div></details><button type="reset" hidden>Clear</button></form>')
     about=f'{len(by_code):,} designations · {count:,} individual DWGs'
     if release.get('format'):about+=' · '+ESC(release['format'])
     usage=(f'Drawing units · {ESC(units)}. Insertion point · {ESC(release["basepoint"])}. '
-           'Each individual drawing holds one sign block and its code as MTEXT, sized to the LADOT plan sign legend cell. '
-           'The master contains the true-size named blocks for browsing and detail work. '
-           'Published sizes identify the application cited in the record. Source dimensions come from the original drawing. '
-           '“Reference size unknown” blocks use a normalized 1-inch face width. Verify the physical size with the issuing agency before using them at scale.')
+           'Each drawing holds one sign block and its name, sized to the LADOT plan sign legend cell. '
+           'The master holds every block at true size. A block shown without a size is drawn 1 inch wide. '
+           'Check its size with the issuing agency before using it at scale.')
     body=(CSS+f'\n\n<section class="cad-library" data-cad-downloads><div class="sign-library-actions"><a class="sign-chart-back" href="{BASE}/signs/">Browse sign chart</a>'+cart.shell()+f'</div><div class="cad-bulk">{bulk}</div>'
           f'{controls}<p class="cad-count" role="status" aria-live="polite">{about}</p>'
           '<ul class="cad-records">'+''.join(rows)+'</ul>'
           '<div class="cad-paging" hidden><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button></div>'+
-          f'<details class="cad-source-list"><summary>Sources, examples and size notes</summary>{legend_examples}<p>{usage}</p><p>{source_links}</p>{standard_link}</details></section>'
+          f'<details class="cad-source-list"><summary>Examples and size notes</summary>{legend_examples}<p>{usage}</p>{standard_link}</details></section>'
           f'\n\n<script src="{BASE}/js/cad-downloads.js" defer></script>\n'
           f'<link rel="stylesheet" href="{BASE}/js/block-cart.css">\n<script src="{BASE}/js/pavement-alphabet.js" defer></script>\n<script src="{BASE}/js/block-generators.js" defer></script>\n'
           f'<script src="{BASE}/js/block-cart.js" defer></script>\n')
