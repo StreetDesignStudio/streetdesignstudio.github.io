@@ -124,7 +124,9 @@ if (id && id !== '404') {
 }
 
 const identity = id && id !== '404' ? sectionIdentity(id) : undefined;
-const activeHub = Object.hasOwn(agencies, id) ? agencies[id as AgencyKey] : undefined;
+// an agency's one landing is its profile, which carries the agency heading
+const hubKey = (Object.keys(agencies) as AgencyKey[]).find(key => sectionHome(key) === `${BASE}/${id}/`);
+const activeHub = hubKey ? agencies[hubKey] : undefined;
 const nav = id && id !== '404' ? getPageNav(id) : undefined;
 const breadcrumbs = crumbs.filter(c=>c.href && c.href!==BASE+'/'+id+'/' && c.label!=='Home');
 const parent = identity?.parent;
@@ -135,7 +137,7 @@ const trail = distinct.slice(-2);
 const showNavigation = !(id === 'signs' || id.startsWith('signs/') || id === 'details' || id.startsWith('details/'));
 ---
 {identity ? (
-  <header class:list={["section-heading", {"agency-heading":!!activeHub}]} data-agency={activeHub ? id : undefined} data-section-identity={identity.type} data-tone={identity.tone}>
+  <header class:list={["section-heading", {"agency-heading":!!activeHub}]} data-agency={hubKey} data-section-identity={identity.type} data-tone={identity.tone}>
     {trail.length>0 && <nav class="article-trail" aria-label="Breadcrumb">{trail.map(c=><a href={c.href}>{c.label}</a>)}</nav>}
     <div class="page-title-row">
       <DefaultPageTitle />
