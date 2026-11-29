@@ -202,7 +202,14 @@ def write_pages(root, lookup, release):
                 if pair not in lookup.setdefault(alias.upper(),[]):lookup[alias.upper()].append(pair)
     from plan_face_blocks import publish
     supplemental=publish()
-    for row in supplemental:by_url[row["signUrl"]].append(row)
+    from cad_sign_catalog import MOVED      # plan sign pages folded into their standard sign's page
+    for row in supplemental:
+        page_url,_,frag=row['signUrl'].partition('#')
+        moved=MOVED.get(page_url.removeprefix(BASE))
+        if moved:
+            target,_,anchor=moved.partition('#')
+            row['signUrl']=BASE+target+'#'+(frag or anchor)
+        by_url[row["signUrl"]].append(row)
     for url, variants in by_url.items():
         dest=page(root,url)
         if not dest.is_file():

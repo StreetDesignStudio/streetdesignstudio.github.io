@@ -82,7 +82,7 @@ def render(pdf):
                 if box is None:
                     continue
                 pix = page.get_pixmap(matrix=pymupdf.Matrix(1.6, 1.6), clip=box, alpha=False)
-                Image.frombytes('RGB', (pix.width, pix.height), pix.samples).save(target, 'WEBP', quality=80, method=4)
+                Image.frombytes('RGB', (pix.width, pix.height), pix.samples).save(target, 'WEBP', quality=76, method=6)
                 n += 1
     return n
 

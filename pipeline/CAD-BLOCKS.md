@@ -187,28 +187,25 @@ Order after any block change: builder(s) → `cad_normalize.py` → `block_libra
   the published sign drawings.
 - Browser-combined blocks are AutoCAD 2000 and static; the script reinserts the originals for grips.
 
-## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `DYNBUILD.lsp` (v2)
+## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `DYNBUILD.lsp` (v6, plan revision 2)
 
-How dynamic blocks are made and kept up:
-- A family merges published variants that share one placement rule (all lane arrows, all words, each
-  sign's directions, R2-1 speeds, Caltrans ES-1 new and existing pairs). Never mix rules: one base point
-  serves every state. Every other static marking and signal block is a family of one (rotation only).
-- Markings carry three conditions per variant (LADOT Drafting Standards for Striping and Signal Plans,
-  2005, p. 10): PROPOSED filled, EXISTING outline only, REMOVE dashed outline.
-- Array families (`ARRAYS`): crosswalks (Caltrans A24F basic, continental, ladder, triple four; bars start
-  one gap from the curb) and green bike crossings (5 to 8 ft; 2 ft dash every 8 ft, first dash at the
-  line). A length grip arrays the unit block and stretches the full-length lines; rotation turns all.
-- `python3 pipeline/dynamic_families.py` writes the family list; `python3 pipeline/dynamic_source.py
-  --libredwg <dir> --libdxfrw <path>` writes `DYNAMIC-SOURCE.dwg`: every state as a block, the family
-  list as XRECORDs (DYN_FAMILIES), a review sheet with every state and an empty slot per family. The
-  same face published twice (shape and line style) is one state.
-- In AutoCAD: open the source drawing, APPLOAD `DYNBUILD.lsp`, `DYNTEST` then `DYNBUILD`.
-  Per family: states placed at 0,0 as nested inserts (lines exploded once), -BLOCK, -BEDIT, visibility,
-  length + array/stretch, flip (arrows), rotation (includes the other grips), layers back to 0, BSAVE,
-  then a copy at the review slot is checked through its dynamic properties: PASS or FAIL in
-  `DYNBUILD.log`. Extra prompts a release adds take their default and are logged.
-- Publish: the user sends back the saved drawing; cut each family out with `plan_blocks.cut` (keeps
-  the dynamic data byte for byte) and publish; never re-author parameters outside AutoCAD.
+- `data/reference/dynamic-plan.json` is the plan; `dynamic-masters.json` holds the visibility states and
+  parameters read from each -DYN master with LibreDWG `dwgread -O JSON` (rerun when a master changes).
+- `python3 pipeline/dynamic_families.py` writes `dynamic-families.json` and `DYNAMIC-FAMILY-MAP.csv`
+  (block, dynamic block, state, flip, scale). `dynamic_source.py --libredwg <dir> --libdxfrw <path>` writes
+  `DYNAMIC-SOURCE.dwg` with the members as blocks and the build list as XRECORDs (DYN_FAMILIES).
+- A family whose master is a -DYN block is extended: AutoCAD copies the master from `masters/` through
+  ObjectDBX (dynamic data intact), adds each other member as a new visibility state, adds a rotation grip
+  only if the master has none, and renames it to the plain name. Members already drawn as master states
+  are not added. Every other family is built new.
+- Caltrans ES cells (plotted inches) inside a feet family are placed at 20x (1 in = 20 ft); DYNSWAP
+  divides the old insert scale by the same factor.
+- One array action holds one spacing, so crosswalks are one array block per pattern (continental default,
+  2 ft bar 3 ft gap), each with a length and a width grip.
+- DYNSWAP (same file) replaces mapped static inserts in a plan drawing from DYNAMIC-LIBRARY.dwg.
+- Publish: the user sends back DYNAMIC-LIBRARY.dwg and DYNBUILD.log; cut each family out with
+  `plan_blocks.cut` (dynamic data byte for byte); never author parameters outside AutoCAD.
+
  `composed_blocks.py`
 
 `python3 pipeline/composed_blocks.py --libredwg <dir>` writes blocks the plans draw as loose geometry

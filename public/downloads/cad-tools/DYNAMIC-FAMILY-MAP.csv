@@ -1,374 +1,374 @@
-block,dynamic_block,state,master
-PM-ARROW-SET-DYN,Lane-use arrow (Caltrans types),12 Caltrans types,PM-ARROW-SET-DYN
-CT-A24A-TYPE-I-10FT,Lane-use arrow (Caltrans types),Type 1,PM-ARROW-SET-DYN
-CT-A24A-TYPE-I-18FT,Lane-use arrow (Caltrans types),Type 1-18,PM-ARROW-SET-DYN
-CT-A24A-TYPE-I-24FT,Lane-use arrow (Caltrans types),Type 1-24,PM-ARROW-SET-DYN
-CT-A24B-TYPE-II-L,Lane-use arrow (Caltrans types),Type 2-L/R,PM-ARROW-SET-DYN
-CT-A24B-TYPE-II-R,Lane-use arrow (Caltrans types),Type 2-L/R,PM-ARROW-SET-DYN
-CT-A24B-TYPE-II-B,Lane-use arrow (Caltrans types),Type 2-Both,PM-ARROW-SET-DYN
-CT-A24B-TYPE-III-L,Lane-use arrow (Caltrans types),Type 3-L/R,PM-ARROW-SET-DYN
-CT-A24B-TYPE-III-R,Lane-use arrow (Caltrans types),Type 3-L/R,PM-ARROW-SET-DYN
-CT-A24B-TYPE-III-B,Lane-use arrow (Caltrans types),Type 3-Both,PM-ARROW-SET-DYN
-CT-A24A-TYPE-IV-L,Lane-use arrow (Caltrans types),Type 4-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-IV-R,Lane-use arrow (Caltrans types),Type 4-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-V,Lane-use arrow (Caltrans types),Type 5,PM-ARROW-SET-DYN
-CT-A24A-TYPE-VI,Lane-use arrow (Caltrans types),Type 6-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-VI-MIRROR,Lane-use arrow (Caltrans types),Type 6-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-VII-L,Lane-use arrow (Caltrans types),Type 7-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-VII-R,Lane-use arrow (Caltrans types),Type 7-L/R,PM-ARROW-SET-DYN
-CT-A24A-TYPE-VIII,Lane-use arrow (Caltrans types),Type 8-Both,PM-ARROW-SET-DYN
-PM-THRU-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Through,PM-THRU-ARROW-DYN
-PM-LEFT-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Left,PM-THRU-ARROW-DYN
-PM-RIGHT-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Right,PM-THRU-ARROW-DYN
-PM-THRU-LEFT-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Through and left,PM-THRU-ARROW-DYN
-PM-THRU-RIGHT-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Through and right,PM-THRU-ARROW-DYN
-PM-LEFT-RIGHT-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Left and right,PM-THRU-ARROW-DYN
-PM-MERGE-ARROW-DYN,"Lane-use arrow (LA plan, with conditions)",Merge,PM-THRU-ARROW-DYN
-PM-BIKE-LANE-GREEN-DYN,Bike lane marking (symbol and arrow on green back),"5, 6 or 7 ft green back",PM-BIKE-LANE-GREEN-DYN
-PM-BIKE-SYMBOL,Bike lane marking (symbol and arrow on green back),Symbol (nested),PM-BIKE-LANE-GREEN-DYN
-PM-BIKE-ARROW,Bike lane marking (symbol and arrow on green back),Arrow (nested),PM-BIKE-LANE-GREEN-DYN
-PM-BIKE-LANE-GREEN-5FT-DYN,"Bike lane marking pair, 25 ft apart",Front or back base point,PM-BIKE-LANE-GREEN-5FT-DYN
-CT-A24C-BIKE-SYMBOL,Bike symbol and bike lane arrow (no green),Bike symbol,CT-A24C-BIKE-SYMBOL
-CT-A24C-BIKE-SYMBOL-PERSON,Bike symbol and bike lane arrow (no green),Bike symbol with rider,CT-A24C-BIKE-SYMBOL
-CT-A24A-BIKE-LANE-ARROW,Bike symbol and bike lane arrow (no green),Bike lane arrow,CT-A24C-BIKE-SYMBOL
-PM-BIKE-LEFT-THRU-ARROW-DYN,Bike turn arrow,Left and through,PM-BIKE-LEFT-THRU-ARROW-DYN
-CT-A24C-SHARROW,Shared lane marking,Sharrow,CT-A24C-SHARROW
-PM-BIKE-XING-GREEN-5FT,Green bike crossing,5 ft,PM-BIKE-XING-GREEN-6FT
-PM-BIKE-XING-GREEN-6FT,Green bike crossing,6 ft,PM-BIKE-XING-GREEN-6FT
-PM-BIKE-XING-GREEN-6P5FT,Green bike crossing,6.5 ft,PM-BIKE-XING-GREEN-6FT
-PM-BIKE-XING-GREEN-7FT,Green bike crossing,7 ft,PM-BIKE-XING-GREEN-6FT
-PM-BIKE-XING-GREEN-8FT,Green bike crossing,8 ft,PM-BIKE-XING-GREEN-6FT
-CT-A24F-CONTINENTAL,Crosswalk,Continental,CT-A24F-CONTINENTAL
-CT-A24F-LADDER,Crosswalk,Ladder,CT-A24F-CONTINENTAL
-CT-A24F-BASIC,Crosswalk,Standard,CT-A24F-CONTINENTAL
-CT-A24F-TRIPLE-FOUR,Crosswalk,Triple-four,CT-A24F-CONTINENTAL
-CT-A24F-DIAGONAL,Crosswalk,Diagonal,CT-A24F-CONTINENTAL
-PM-WAIT-HERE,Word before the line (built-in setback),WAIT HERE,PM-WAIT-HERE
-CT-A24D-STOP,Word before the line (built-in setback),STOP,PM-WAIT-HERE
-PM-KEEP-CLEAR,Word past the line (built-in setback),KEEP CLEAR,PM-KEEP-CLEAR
-PM-BUS-ONLY,Word past the line (built-in setback),BUS ONLY,PM-KEEP-CLEAR
-CT-A24E-ONLY,Lane word,ONLY,CT-A24E-ONLY
-CT-A24E-BIKE,Lane word,BIKE,CT-A24E-ONLY
-CT-A24E-BUS,Lane word,BUS,CT-A24E-ONLY
-CT-A24E-LANE,Lane word,LANE,CT-A24E-ONLY
-CT-A24E-HOV,Lane word,HOV,CT-A24E-ONLY
-CT-A24E-NO,Lane word,NO,CT-A24E-ONLY
-CT-A24E-KEEP,Lane word,KEEP,CT-A24E-ONLY
-CT-A24E-CLEAR,Lane word,CLEAR,CT-A24E-ONLY
-CT-A24E-TRAIL,Lane word,TRAIL,CT-A24E-ONLY
-CT-A24D-LEFT,Lane word,LEFT,CT-A24E-ONLY
-CT-A24D-RIGHT,Lane word,RIGHT,CT-A24E-ONLY
-CT-A24D-TURN,Lane word,TURN,CT-A24E-ONLY
-CT-A24D-YIELD,Lane word,YIELD,CT-A24E-ONLY
-CT-A24D-WAIT,Lane word,WAIT,CT-A24E-ONLY
-CT-A24D-HERE,Lane word,HERE,CT-A24E-ONLY
-CT-A24E-NORTH,Route and direction word,NORTH,CT-A24E-NORTH
-CT-A24E-SOUTH,Route and direction word,SOUTH,CT-A24E-NORTH
-CT-A24E-EAST,Route and direction word,EAST,CT-A24E-NORTH
-CT-A24E-WEST,Route and direction word,WEST,CT-A24E-NORTH
-CT-A24E-FWY,Route and direction word,FWY,CT-A24E-NORTH
-CT-A24E-EXPRS,Route and direction word,EXPRS,CT-A24E-NORTH
-CT-A24D-SLOW,Warning word,SLOW,CT-A24D-SLOW
-CT-A24D-SCHOOL,Warning word,SCHOOL,CT-A24D-SLOW
-CT-A24D-XING,Warning word,XING,CT-A24D-SLOW
-CT-A24D-PED,Warning word,PED,CT-A24D-SLOW
-CT-A24D-AHEAD,Warning word,AHEAD,CT-A24D-SLOW
-CT-A24D-SIGNAL,Warning word,SIGNAL,CT-A24D-SLOW
-CT-A24D-RUNAWAY,Warning word,RUNAWAY,CT-A24D-SLOW
-CT-A24D-VEHICLES,Warning word,VEHICLES,CT-A24D-SLOW
-CT-A24D-BIKE-4FT,"Bike lane and parking word, 4 ft",BIKE,CT-A24D-BIKE-4FT
-CT-A24D-LANE-4FT,"Bike lane and parking word, 4 ft",LANE,CT-A24D-BIKE-4FT
-CT-A24D-COMPACT,"Bike lane and parking word, 4 ft",COMPACT,CT-A24D-BIKE-4FT
-CT-A24C-NUMERAL-0,Pavement numeral,0,CT-A24C-NUMERAL-0
-CT-A24C-NUMERAL-2,Pavement numeral,2,CT-A24C-NUMERAL-0
-CT-A24C-NUMERAL-3,Pavement numeral,3,CT-A24C-NUMERAL-0
-CT-A24C-NUMERAL-4,Pavement numeral,4,CT-A24C-NUMERAL-0
-CT-A24C-NUMERAL-5,Pavement numeral,5,CT-A24C-NUMERAL-0
-CT-A24B-RXR,Railroad crossing marking,RXR,CT-A24B-RXR
-CT-A24C-DIAMOND,Lane and parking symbol,Diamond,CT-A24C-DIAMOND
-CT-A24C-ISA,Lane and parking symbol,Accessible parking,CT-A24C-DIAMOND
-PM-YIELD-LINE-DYN,Yield line,Array,PM-YIELD-LINE-DYN
-PM-YIELD-LINE-TRIANGLE,Yield line,Triangle,PM-YIELD-LINE-DYN
-PM-CURB-STOP-DYN,Curb stop,"6 ft or 4 ft, mountable or not",PM-CURB-STOP-DYN
-PM-LEFT-TURN-CALMING-10FT,Left turn calming,10 ft curb,PM-LEFT-TURN-CALMING-10FT
-PM-LEFT-TURN-CALMING-3FT,Left turn calming,3 ft bump,PM-LEFT-TURN-CALMING-10FT
-PM-LANE-DEFENDER-15FT,Lane defender,15 ft,PM-LANE-DEFENDER-15FT
-SG-VEHICLE-HEAD-RYG-DYN,"Vehicle head, ball",RYG,SG-VEHICLE-HEAD-RYG-DYN
-SG-RYG-LOUVERED-DYN,"Vehicle head, ball",RYG louvered,SG-VEHICLE-HEAD-RYG-DYN
-CT-ES1B-NSMS,"Vehicle head, ball",Caltrans new,SG-VEHICLE-HEAD-RYG-DYN
-CT-ES1B-ESMS,"Vehicle head, ball",Caltrans existing,SG-VEHICLE-HEAD-RYG-DYN
-CT-ES1B-NSFAV,"Vehicle head, ball","Angle visor, new",SG-VEHICLE-HEAD-RYG-DYN
-CT-ES1B-ESFAV,"Vehicle head, ball","Angle visor, existing",SG-VEHICLE-HEAD-RYG-DYN
-SG-VEHICLE-HEAD-RYG-ARROWS-DYN,"Vehicle head, arrows",RYG arrows,SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-SG-VEHICLE-HEAD-R-YG-ARROWS-DYN,"Vehicle head, arrows","Red ball, YG arrows",SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN,"Vehicle head, arrows",Green up arrow,SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-SG-YG-ARROW-SECTIONS-DYN,"Vehicle head, arrows",YG arrow sections,SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-SG-GREEN-ARROW-SECTION-DYN,"Vehicle head, arrows",Green arrow section,SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-CT-ES1B-N312LA,"Vehicle head, arrows","Caltrans left arrows, new",SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-CT-ES1B-E312LA,"Vehicle head, arrows","Caltrans left arrows, existing",SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-CT-ES1B-N12UA,"Vehicle head, arrows","Caltrans up arrow, new",SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-CT-ES1B-E12UA,"Vehicle head, arrows","Caltrans up arrow, existing",SG-VEHICLE-HEAD-RYG-ARROWS-DYN
-SG-LONG-VISOR-DYN,Visor,Long,SG-LONG-VISOR-DYN
-SG-BEVEL-VISOR-DYN,Visor,Bevel,SG-LONG-VISOR-DYN
-SG-PED-HEAD-DYN,Pedestrian head,LA plan,SG-PED-HEAD-DYN
-CT-ES1B-NPSH,Pedestrian head,Caltrans new,SG-PED-HEAD-DYN
-CT-ES1B-EPSH,Pedestrian head,Caltrans existing,SG-PED-HEAD-DYN
-SG-FLASHING-BEACON-DYN,Flashing beacon,LA plan,SG-FLASHING-BEACON-DYN
-CT-ES1B-NCFB,Flashing beacon,"With sign, new",SG-FLASHING-BEACON-DYN
-CT-ES1B-ECFB,Flashing beacon,"With sign, existing",SG-FLASHING-BEACON-DYN
-CT-ES1B-NFBARM,Flashing beacon,"On arm, new",SG-FLASHING-BEACON-DYN
-CT-ES1B-EFBARM,Flashing beacon,"On arm, existing",SG-FLASHING-BEACON-DYN
-CT-ES1B-NM15FB,Flashing beacon,"On 15-FBS, new",SG-FLASHING-BEACON-DYN
-CT-ES1B-EM15FB,Flashing beacon,"On 15-FBS, existing",SG-FLASHING-BEACON-DYN
-SG-STANDARD-DYN,Signal standard,Standard,SG-STANDARD-DYN
-SG-STANDARD-T3-DYN,Signal standard,T3,SG-STANDARD-DYN
-SG-STANDARD-T5-DYN,Signal standard,T5,SG-STANDARD-DYN
-CT-ES1B-NTYPE1,Signal standard,"Type 1, new",SG-STANDARD-DYN
-CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED,Signal standard,"Type 1, existing",SG-STANDARD-DYN
-CT-ES1B-N15TS,Signal standard,"15TS, new",SG-STANDARD-DYN
-CT-ES1B-E15TS,Signal standard,"15TS, existing",SG-STANDARD-DYN
-CT-ES1B-N21TS,Signal standard,"21TS, new",SG-STANDARD-DYN
-CT-ES1B-E21TS,Signal standard,"21TS, existing",SG-STANDARD-DYN
-CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM,Mast arm standard,"Mast arm, new",CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM
-CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM,Mast arm standard,"Mast arm, existing",CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM
-CT-ES1B-NMSWLS,Mast arm standard,"With luminaire, new",CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM
-CT-ES1B-EMSWLS,Mast arm standard,"With luminaire, existing",CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM
-SG-PUSH-BUTTON-POST-DYN,Push button,Post,SG-PUSH-BUTTON-POST-DYN
-SG-PED-PUSH-BUTTON-DYN,Push button,Button on pole,SG-PUSH-BUTTON-POST-DYN
-CT-ES1B-N-POST-WITH-PUSH-BUTTON,Push button,"Caltrans post, new",SG-PUSH-BUTTON-POST-DYN
-CT-ES1B-EPPB,Push button,"Caltrans post, existing",SG-PUSH-BUTTON-POST-DYN
-SG-LOOP-6FT-DYN,"Loop detector, single",6 ft round,SG-LOOP-6FT-DYN
-SG-LOOP-6FT-OCTAGON-DYN,"Loop detector, single",6 ft octagon,SG-LOOP-6FT-DYN
-SG-LOOP-8X6FT-OCTAGON-DYN,"Loop detector, single",8 x 6 ft octagon,SG-LOOP-6FT-DYN
-SG-LOOP-3FT-BIKE-DYN,"Loop detector, single",3 ft bike,SG-LOOP-6FT-DYN
-SG-LOOP-6FT-COMBO-BIKE-DYN,"Loop detector, single",6 ft combo bike,SG-LOOP-6FT-DYN
-CT-ES1C-N-TYPE-A-LOOP-DETECTOR,"Loop detector, single","Type A, new",SG-LOOP-6FT-DYN
-CT-ES1C-E-TYPE-A-LOOP-DETECTOR,"Loop detector, single","Type A, existing",SG-LOOP-6FT-DYN
-CT-ES1C-N-TYPE-B-LOOP-DETECTOR,"Loop detector, single","Type B, new",SG-LOOP-6FT-DYN
-CT-ES1C-E-TYPE-B-LOOP-DETECTOR,"Loop detector, single","Type B, existing",SG-LOOP-6FT-DYN
-CT-ES1C-N-TYPE-C-LOOP-DETECTOR,"Loop detector, single","Type C, new",SG-LOOP-6FT-DYN
-CT-ES1C-E-TYPE-C-LOOP-DETECTOR,"Loop detector, single","Type C, existing",SG-LOOP-6FT-DYN
-CT-ES1C-N-TYPE-D-LOOP-DETECTOR,"Loop detector, single","Type D, new",SG-LOOP-6FT-DYN
-CT-ES1C-E-TYPE-D-LOOP-DETECTOR,"Loop detector, single","Type D, existing",SG-LOOP-6FT-DYN
-CT-ES1C-N-TYPE-Q-LOOP-DETECTOR,"Loop detector, single","Type Q, new",SG-LOOP-6FT-DYN
-CT-ES1C-E-TYPE-Q-LOOP-DETECTOR,"Loop detector, single","Type Q, existing",SG-LOOP-6FT-DYN
-SG-LOOP-6FT-PAIR-DYN,"Loop detector, pair",6 ft pair,SG-LOOP-6FT-PAIR-DYN
-SG-LOOP-6FT-NON-BIKE-PAIR-DYN,"Loop detector, pair","6 ft pair, not bike",SG-LOOP-6FT-PAIR-DYN
-SG-LOOP-6FT-OCTAGON-PAIR-DYN,"Loop detector, pair",6 ft octagon pair,SG-LOOP-6FT-PAIR-DYN
-SG-LOOP-3FT-BIKE-PAIR-DYN,"Loop detector, pair",3 ft bike pair,SG-LOOP-6FT-PAIR-DYN
-SG-LOOP-TRANSIT-DYN,Transit loop,Transit,SG-LOOP-TRANSIT-DYN
-SG-VIDEO-DETECTOR-DYN,Detector and camera,Video detection,SG-VIDEO-DETECTOR-DYN
-SG-VIDEO-CAMERA-DYN,Detector and camera,Video camera,SG-VIDEO-DETECTOR-DYN
-SG-OVERHEAD-DETECTOR-DYN,Detector and camera,Overhead,SG-VIDEO-DETECTOR-DYN
-SG-OPTICAL-DETECTOR-DYN,Detector and camera,Optical (EVP),SG-VIDEO-DETECTOR-DYN
-SG-PHOTO-ENFORCEMENT-CAMERA-DYN,Detector and camera,Photo enforcement,SG-VIDEO-DETECTOR-DYN
-CT-ES1B-NEVD,Detector and camera,"Caltrans EVD, new",SG-VIDEO-DETECTOR-DYN
-CT-ES1B-EEVD,Detector and camera,"Caltrans EVD, existing",SG-VIDEO-DETECTOR-DYN
-CT-ES1C-N-DETECTION-DEVICE,Detector and camera,"Caltrans device, new",SG-VIDEO-DETECTOR-DYN
-CT-ES1C-E-DETECTION-DEVICE,Detector and camera,"Caltrans device, existing",SG-VIDEO-DETECTOR-DYN
-CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION,Detection zone and roadway sensor,"Zone, new",CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION
-CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION,Detection zone and roadway sensor,"Zone, existing",CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION
-CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC,Detection zone and roadway sensor,"Piezo, new",CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION
-CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC,Detection zone and roadway sensor,"Piezo, existing",CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION
-CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN,Detection zone and roadway sensor,"Radar feedback sign, existing",CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION
-SG-CONTROLLER-DYN,Cabinet,Controller,SG-CONTROLLER-DYN
-SG-COMMUNICATION-CABINET-DYN,Cabinet,Communication,SG-CONTROLLER-DYN
-SG-VIDEO-CAMERA-CABINET-DYN,Cabinet,Video camera,SG-CONTROLLER-DYN
-CT-ES1B-NCNTRLCAB,Cabinet,"Caltrans controller, new",SG-CONTROLLER-DYN
-CT-ES1B-E170,Cabinet,"Caltrans controller, existing",SG-CONTROLLER-DYN
-CT-ES1B-NTIII,Cabinet,"Service Type III, new",SG-CONTROLLER-DYN
-CT-ES1B-ETIII,Cabinet,"Service Type III, existing",SG-CONTROLLER-DYN
-CT-ES1B-NTDC,Cabinet,"Telephone demarc, new",SG-CONTROLLER-DYN
-CT-ES1B-ETDC,Cabinet,"Telephone demarc, existing",SG-CONTROLLER-DYN
-CT-ES1B-NPMUT,Cabinet,"Transformer, new",SG-CONTROLLER-DYN
-CT-ES1B-EPMUT,Cabinet,"Transformer, existing",SG-CONTROLLER-DYN
-SG-PULL-BOX-3-DYN,Pull box and vault,No. 3,SG-PULL-BOX-3-DYN
-SG-PULL-BOX-2-DYN,Pull box and vault,No. 2,SG-PULL-BOX-3-DYN
-SG-FIBER-SPLICE-VAULT-DYN,Pull box and vault,Fiber splice vault,SG-PULL-BOX-3-DYN
-SG-LUMINAIRE-ARM-DYN,Luminaire (LA plan),With arm,SG-LUMINAIRE-ARM-DYN
-SG-LUMINAIRE-DYN,Luminaire (LA plan),Head,SG-LUMINAIRE-ARM-DYN
-SG-LUMINAIRE-NO-ARM-E,Luminaire (LA plan),"No arm, existing",SG-LUMINAIRE-ARM-DYN
-CT-ES1A-ET15,Lighting standard (Caltrans),Existing lighting standard Type 15,CT-ES1A-NT15
-CT-ES1A-ET15D,Lighting standard (Caltrans),Existing lighting standard Type 15D,CT-ES1A-NT15
-CT-ES1A-ET15DS,Lighting standard (Caltrans),Existing 15D structure,CT-ES1A-NT15
-CT-ES1A-ET15S,Lighting standard (Caltrans),Existing 15 structure,CT-ES1A-NT15
-CT-ES1A-ET21,Lighting standard (Caltrans),Existing lighting standard Type 21,CT-ES1A-NT15
-CT-ES1A-ET21D,Lighting standard (Caltrans),Existing lighting standard Type 21D,CT-ES1A-NT15
-CT-ES1A-ET21DS,Lighting standard (Caltrans),Existing 21D structure,CT-ES1A-NT15
-CT-ES1A-ET21S,Lighting standard (Caltrans),Existing 21 structure,CT-ES1A-NT15
-CT-ES1A-ET30,Lighting standard (Caltrans),Existing lighting standard Type 30,CT-ES1A-NT15
-CT-ES1A-ET31,Lighting standard (Caltrans),Existing lighting standard Type 31,CT-ES1A-NT15
-CT-ES1A-ET32,Lighting standard (Caltrans),Existing lighting standard Type 32,CT-ES1A-NT15
-CT-ES1A-NT15,Lighting standard (Caltrans),New lighting standard Type 15,CT-ES1A-NT15
-CT-ES1A-NT15D,Lighting standard (Caltrans),New lighting standard Type 15D,CT-ES1A-NT15
-CT-ES1A-NT15DS,Lighting standard (Caltrans),New 15D structure,CT-ES1A-NT15
-CT-ES1A-NT15S,Lighting standard (Caltrans),New 15 structure,CT-ES1A-NT15
-CT-ES1A-NT21,Lighting standard (Caltrans),New lighting standard Type 21,CT-ES1A-NT15
-CT-ES1A-NT21D,Lighting standard (Caltrans),New lighting standard Type 21D,CT-ES1A-NT15
-CT-ES1A-NT21DS,Lighting standard (Caltrans),New 21D structure,CT-ES1A-NT15
-CT-ES1A-NT21S,Lighting standard (Caltrans),New 21 structure,CT-ES1A-NT15
-CT-ES1A-NT30,Lighting standard (Caltrans),New lighting standard Type 30,CT-ES1A-NT15
-CT-ES1A-NT31,Lighting standard (Caltrans),New lighting standard Type 31,CT-ES1A-NT15
-CT-ES1A-NT32,Lighting standard (Caltrans),New lighting standard Type 32,CT-ES1A-NT15
-CT-ES1A-NCE,Electrolier and soffit light (Caltrans),New city electrolier,CT-ES1A-NCE
-CT-ES1A-ECE,Electrolier and soffit light (Caltrans),Existing city electrolier,CT-ES1A-NCE
-CT-ES1A-NELECT,Electrolier and soffit light (Caltrans),New non-standard electrolier (see project legend),CT-ES1A-NCE
-CT-ES1A-EELECT,Electrolier and soffit light (Caltrans),Existing non-standard electrolier (see project legend),CT-ES1A-NCE
-CT-ES1A-NFFE,Electrolier and soffit light (Caltrans),New electrolier foundation (future installation),CT-ES1A-NCE
-CT-ES1A-EFFE,Electrolier and soffit light (Caltrans),Existing electrolier foundation (future installation),CT-ES1A-NCE
-CT-ES1A-NLOWP,Electrolier and soffit light (Caltrans),New luminaire on wood pole,CT-ES1A-NCE
-CT-ES1A-ELOWP,Electrolier and soffit light (Caltrans),Existing luminaire on wood pole,CT-ES1A-NCE
-CT-ES1A-NF70W,Electrolier and soffit light (Caltrans),Flush-mounted soffit luminaire,CT-ES1A-NCE
-CT-ES1A-NP70W,Electrolier and soffit light (Caltrans),Pendant soffit luminaire,CT-ES1A-NCE
-CT-ES1A-NW70W,Electrolier and soffit light (Caltrans),Wall-mounted luminaire,CT-ES1A-NCE
-CT-ES1A-ESOWLM,Electrolier and soffit light (Caltrans),Existing soffit or wall-mounted luminaire to be modified as specified,CT-ES1A-NCE
-CT-ES1A-ESOWLU,Electrolier and soffit light (Caltrans),Existing soffit or wall-mounted luminaire to remain unmodified,CT-ES1A-NCE
-CT-ES1B-NSSMIS,Sign structure (Caltrans),"New single post, single sign, full cantilever",CT-ES1B-NSSMIS
-CT-ES1B-ESSMIS,Sign structure (Caltrans),"Existing single post, single sign, full cantilever",CT-ES1B-NSSMIS
-CT-ES1B-NSGN1PELECT,Sign structure (Caltrans),"New single post, single sign, full cantilever with electrolier",CT-ES1B-NSSMIS
-CT-ES1B-ESGN1PELECT,Sign structure (Caltrans),"Existing single post, single sign, full cantilever with electrolier",CT-ES1B-NSSMIS
-CT-ES1B-NSCMIS,Sign structure (Caltrans),"New single post, single sign, balanced butterfly",CT-ES1B-NSSMIS
-CT-ES1B-ESCMIS,Sign structure (Caltrans),"Existing single post, single sign, balanced butterfly",CT-ES1B-NSSMIS
-CT-ES1B-NSCDIS,Sign structure (Caltrans),"New single post, double sign, balanced butterfly",CT-ES1B-NSSMIS
-CT-ES1B-ESCDIS,Sign structure (Caltrans),"Existing single post, double sign, balanced butterfly",CT-ES1B-NSSMIS
-CT-ES1B-NDPIS,Sign structure (Caltrans),"New double post, single sign",CT-ES1B-NSSMIS
-CT-ES1B-EDPIS,Sign structure (Caltrans),"Existing double post, single sign",CT-ES1B-NSSMIS
-CT-ES1B-NISWL,Sign structure (Caltrans),"New double post, single sign with electrolier",CT-ES1B-NSSMIS
-CT-ES1B-EISWL,Sign structure (Caltrans),"Existing double post, single sign with electrolier",CT-ES1B-NSSMIS
-CT-ES1B-NIBMS,Sign structure (Caltrans),New single sign mounted on structure,CT-ES1B-NSSMIS
-CT-ES1B-EIBMS,Sign structure (Caltrans),Existing single sign mounted on structure,CT-ES1B-NSSMIS
-SN-SIGN-POST-DYN,Sign and post,Sign and post,SN-SIGN-POST-DYN
-SN-SIGN-DYN,Sign and post,Sign face line,SN-SIGN-POST-DYN
-CT-ES1B-NWPP,"Wood pole, guy, guard post and barricade","New wood pole, ""U"" indicates utility owned",CT-ES1B-NWPP
-CT-ES1B-NPGUY,"Wood pole, guy, guard post and barricade",New pole guy with anchor,CT-ES1B-NWPP
-CT-ES1B-EPGUY,"Wood pole, guy, guard post and barricade",Existing pole guy with anchor,CT-ES1B-NWPP
-CT-ES1B-EGP,"Wood pole, guy, guard post and barricade",Existing guard post,CT-ES1B-NWPP
-CT-ES1B-NPBAR,"Wood pole, guy, guard post and barricade",New pedestrian barricade,CT-ES1B-NWPP
-CT-ES1B-EPBAR,"Wood pole, guy, guard post and barricade",Existing pedestrian barricade,CT-ES1B-NWPP
-CT-ES1A-BPN,"Wood pole, guy, guard post and barricade","Pedestrian barricade, type as indicated on plan",CT-ES1B-NWPP
-CT-ES1B-NR,Conduit riser and break,"Riser, new",CT-ES1B-NR
-CT-ES1B-ER,Conduit riser and break,"Riser, existing",CT-ES1B-NR
-SG-CONDUIT-BREAK,Conduit riser and break,Break,CT-ES1B-NR
-CT-ES1A-AB,Abbreviation tag (Caltrans ES-1A),AB,CT-ES1A-RL
-CT-ES1A-BC,Abbreviation tag (Caltrans ES-1A),BC,CT-ES1A-RL
-CT-ES1A-CB,Abbreviation tag (Caltrans ES-1A),CB,CT-ES1A-RL
-CT-ES1A-CC,Abbreviation tag (Caltrans ES-1A),CC,CT-ES1A-RL
-CT-ES1A-CF,Abbreviation tag (Caltrans ES-1A),CF,CT-ES1A-RL
-CT-ES1A-DH,Abbreviation tag (Caltrans ES-1A),DH,CT-ES1A-RL
-CT-ES1A-FA,Abbreviation tag (Caltrans ES-1A),FA,CT-ES1A-RL
-CT-ES1A-IS,Abbreviation tag (Caltrans ES-1A),IS,CT-ES1A-RL
-CT-ES1A-NS,Abbreviation tag (Caltrans ES-1A),NS,CT-ES1A-RL
-CT-ES1A-PEC,Abbreviation tag (Caltrans ES-1A),PEC,CT-ES1A-RL
-CT-ES1A-PEU,Abbreviation tag (Caltrans ES-1A),PEU,CT-ES1A-RL
-CT-ES1A-RC,Abbreviation tag (Caltrans ES-1A),RC,CT-ES1A-RL
-CT-ES1A-RL,Abbreviation tag (Caltrans ES-1A),RL,CT-ES1A-RL
-CT-ES1A-RR,Abbreviation tag (Caltrans ES-1A),RR,CT-ES1A-RL
-CT-ES1A-RS,Abbreviation tag (Caltrans ES-1A),RS,CT-ES1A-RL
-CT-ES1A-SC,Abbreviation tag (Caltrans ES-1A),SC,CT-ES1A-RL
-CT-ES1A-SD,Abbreviation tag (Caltrans ES-1A),SD,CT-ES1A-RL
-CT-ES1A-TSP,Abbreviation tag (Caltrans ES-1A),TSP,CT-ES1A-RL
-SG-NOTE-FLAG,Note tag with attribute,Flag,SG-NOTE-FLAG
-SG-NOTE-BOX,Note tag with attribute,Box,SG-NOTE-FLAG
-SG-NOTE-STANDARD-NUMBER,Note tag with attribute,Standard number,SG-NOTE-FLAG
-CT-ES1C-CIRCUIT-BREAKER,Wiring diagram symbol,Circuit breaker,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-CONTACTOR-COIL,Wiring diagram symbol,Contactor coil,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-CONTACTOR-NC-CONTACT,Wiring diagram symbol,"Contactor, NC contact",CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-CONTACTOR-NO-CONTACT,Wiring diagram symbol,"Contactor, NO contact",CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-ENCLOSURE-BOND,Wiring diagram symbol,Enclosure bond,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-GROUNDING-ELECTRODE,Wiring diagram symbol,Grounding electrode,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-RECEPTACLE,Wiring diagram symbol,Receptacle,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-TERMINAL-BLOCKS,Wiring diagram symbol,Terminal blocks,CT-ES1C-CIRCUIT-BREAKER
-CT-ES1C-TIE-POINT,Wiring diagram symbol,Tie point,CT-ES1C-CIRCUIT-BREAKER
-SV-MANHOLE-DYN,Manhole,Manhole,SV-MANHOLE-DYN
-SV-MANHOLE-STORM-DRAIN,Manhole,Storm drain,SV-MANHOLE-DYN
-SV-MANHOLE-SEWER,Manhole,Sewer,SV-MANHOLE-DYN
-SV-MANHOLE-ELECTRIC,Manhole,Electric,SV-MANHOLE-DYN
-SV-MANHOLE-TELEPHONE,Manhole,Telephone,SV-MANHOLE-DYN
-SV-MANHOLE-WATER,Manhole,Water,SV-MANHOLE-DYN
-SV-MANHOLE-UNKNOWN,Manhole,Unknown,SV-MANHOLE-DYN
-SV-WATER-VALVE,Valve and small utility point,Water valve (survey),SV-WATER-VALVE
-SV-GAS-VALVE,Valve and small utility point,Gas valve (survey),SV-WATER-VALVE
-SV-IRRIGATION-CONTROL-VALVE,Valve and small utility point,Irrigation control valve (survey),SV-WATER-VALVE
-SV-POST-INDICATOR-VALVE,Valve and small utility point,Post indicator valve (survey),SV-WATER-VALVE
-SV-SEWER-CLEANOUT,Valve and small utility point,Sewer cleanout (survey),SV-WATER-VALVE
-SV-MONITORING-WELL,Valve and small utility point,Monitoring well (survey),SV-WATER-VALVE
-SV-WELL,Valve and small utility point,Well (survey),SV-WATER-VALVE
-SV-VENT,Valve and small utility point,Vent (survey),SV-WATER-VALVE
-SV-ELECTRIC-OUTLET,Valve and small utility point,Electric outlet (survey),SV-WATER-VALVE
-SV-TRAFFIC-SIGNAL-BASE,Survey sign and pole point,Signal base,SV-TRAFFIC-SIGNAL-BASE
-SV-RAILROAD-SIGN,Survey sign and pole point,Railroad sign,SV-TRAFFIC-SIGNAL-BASE
-SV-TREE-E,Survey sign and pole point,Tree,SV-TRAFFIC-SIGNAL-BASE
-SV-TREE-PALM,Survey sign and pole point,Palm,SV-TRAFFIC-SIGNAL-BASE
-SV-BACKFLOW-PREVENTER-DYN,Backflow preventer,As drawn,SV-BACKFLOW-PREVENTER-DYN
-SV-BIKE-RACK-DYN,Bike rack,As drawn,SV-BIKE-RACK-DYN
-SV-BUS-BENCH-DYN,Bus bench,As drawn,SV-BUS-BENCH-DYN
-SV-FIRE-HYDRANT-DYN,Fire hydrant,As drawn,SV-FIRE-HYDRANT-DYN
-SV-GAS-METER-DYN,Gas meter,As drawn,SV-GAS-METER-DYN
-SV-GUY-WIRE-DYN,Guy wire,As drawn,SV-GUY-WIRE-DYN
-SV-LIGHT-POLE-DYN,Light pole,As drawn,SV-LIGHT-POLE-DYN
-SV-MAILBOX-DYN,Mailbox,As drawn,SV-MAILBOX-DYN
-SV-METER-DYN,Meter,As drawn,SV-METER-DYN
-SV-NEWS-RACK-DYN,News rack,As drawn,SV-NEWS-RACK-DYN
-SV-PALM-TREE-DYN,Palm tree,As drawn,SV-PALM-TREE-DYN
-SV-PARKING-METER-DYN,Parking meter,As drawn,SV-PARKING-METER-DYN
-SV-POLE-DYN,Pole,As drawn,SV-POLE-DYN
-SV-POWER-POLE-DYN,Power pole,As drawn,SV-POWER-POLE-DYN
-SV-POWER-POLE-GUY-ANCHOR-DYN,Power pole with guy anchor,As drawn,SV-POWER-POLE-GUY-ANCHOR-DYN
-SV-SHRUB-DYN,Shrub,As drawn,SV-SHRUB-DYN
-SV-SIGN-DYN,Sign,As drawn,SV-SIGN-DYN
-SV-STREET-LIGHT-DYN,Street light,As drawn,SV-STREET-LIGHT-DYN
-SV-TREE-DYN,Tree,As drawn,SV-TREE-DYN
-SV-TREE-PINE-DYN,Pine tree,As drawn,SV-TREE-PINE-DYN
-SV-TREE-STUMP-DYN,Tree stump,As drawn,SV-TREE-STUMP-DYN
-SV-UTILITY-POLE-DYN,Utility pole,As drawn,SV-UTILITY-POLE-DYN
-SV-VALVE-DYN,Valve,As drawn,SV-VALVE-DYN
-SV-WATER-METER-DYN,Water meter,As drawn,SV-WATER-METER-DYN
-CT-DET-1,line type,CT-DET-1,STRIPING-PLAN.lin
-CT-DET-2,line type,CT-DET-2,STRIPING-PLAN.lin
-CT-DET-5,line type,CT-DET-5,STRIPING-PLAN.lin
-CT-DET-6,line type,CT-DET-6,STRIPING-PLAN.lin
-CT-DET-8,line type,CT-DET-8,STRIPING-PLAN.lin
-CT-DET-9,line type,CT-DET-9,STRIPING-PLAN.lin
-CT-DET-9A,line type,CT-DET-9A,STRIPING-PLAN.lin
-CT-DET-11,line type,CT-DET-11,STRIPING-PLAN.lin
-CT-DET-12,line type,CT-DET-12,STRIPING-PLAN.lin
-CT-DET-12A,line type,CT-DET-12A,STRIPING-PLAN.lin
-CT-DET-15,line type,CT-DET-15,STRIPING-PLAN.lin
-CT-DET-16,line type,CT-DET-16,STRIPING-PLAN.lin
-CT-DET-18,line type,CT-DET-18,STRIPING-PLAN.lin
-CT-DET-19,line type,CT-DET-19,STRIPING-PLAN.lin
-CT-DET-21,line type,CT-DET-21,STRIPING-PLAN.lin
-CT-DET-22,line type,CT-DET-22,STRIPING-PLAN.lin
-CT-DET-24,line type,CT-DET-24,STRIPING-PLAN.lin
-CT-DET-25,line type,CT-DET-25,STRIPING-PLAN.lin
-CT-DET-25A,line type,CT-DET-25A,STRIPING-PLAN.lin
-CT-DET-26,line type,CT-DET-26,STRIPING-PLAN.lin
-CT-DET-27,line type,CT-DET-27,STRIPING-PLAN.lin
-CT-DET-27B,line type,CT-DET-27B,STRIPING-PLAN.lin
-CT-DET-27C,line type,CT-DET-27C,STRIPING-PLAN.lin
-CT-DET-28,line type,CT-DET-28,STRIPING-PLAN.lin
-CT-DET-29,line type,CT-DET-29,STRIPING-PLAN.lin
-CT-DET-31,line type,CT-DET-31,STRIPING-PLAN.lin
-CT-DET-32,line type,CT-DET-32,STRIPING-PLAN.lin
-CT-DET-34,line type,CT-DET-34,STRIPING-PLAN.lin
-CT-DET-34A,line type,CT-DET-34A,STRIPING-PLAN.lin
-CT-DET-35,line type,CT-DET-35,STRIPING-PLAN.lin
-CT-DET-35A,line type,CT-DET-35A,STRIPING-PLAN.lin
-CT-DET-36,line type,CT-DET-36,STRIPING-PLAN.lin
-CT-DET-36A,line type,CT-DET-36A,STRIPING-PLAN.lin
-CT-DET-36B,line type,CT-DET-36B,STRIPING-PLAN.lin
-CT-DET-37,line type,CT-DET-37,STRIPING-PLAN.lin
-CT-DET-37B,line type,CT-DET-37B,STRIPING-PLAN.lin
-CT-DET-37D,line type,CT-DET-37D,STRIPING-PLAN.lin
-CT-DET-38,line type,CT-DET-38,STRIPING-PLAN.lin
-CT-DET-38A,line type,CT-DET-38A,STRIPING-PLAN.lin
-CT-DET-38B,line type,CT-DET-38B,STRIPING-PLAN.lin
-CT-DET-38D,line type,CT-DET-38D,STRIPING-PLAN.lin
-CT-DET-39,line type,CT-DET-39,STRIPING-PLAN.lin
-CT-DET-39A,line type,CT-DET-39A,STRIPING-PLAN.lin
-CT-DET-40,line type,CT-DET-40,STRIPING-PLAN.lin
-CT-DET-41,line type,CT-DET-41,STRIPING-PLAN.lin
-CT-DET-42,line type,CT-DET-42,STRIPING-PLAN.lin
-CT-DET-44A,line type,CT-DET-44A,STRIPING-PLAN.lin
-CT-DET-44B,line type,CT-DET-44B,STRIPING-PLAN.lin
-CT-DET-45,line type,CT-DET-45,STRIPING-PLAN.lin
+block,dynamic_block,state,flip,scale
+PM-ARROW-SET-DYN,LANE USE ARROW,,0,1.0
+CT-A24A-TYPE-I-10FT,LANE USE ARROW,Type 1,0,1.0
+CT-A24A-TYPE-I-18FT,LANE USE ARROW,Type 1-18,0,1.0
+CT-A24A-TYPE-I-24FT,LANE USE ARROW,Type 1-24,0,1.0
+CT-A24B-TYPE-II-L,LANE USE ARROW,Type 2-L/R,0,1.0
+CT-A24B-TYPE-II-R,LANE USE ARROW,Type 2-L/R,1,1.0
+CT-A24B-TYPE-II-B,LANE USE ARROW,Type 2-Both,0,1.0
+CT-A24B-TYPE-III-L,LANE USE ARROW,Type 3-L/R,0,1.0
+CT-A24B-TYPE-III-R,LANE USE ARROW,Type 3-L/R,1,1.0
+CT-A24B-TYPE-III-B,LANE USE ARROW,Type 3-Both,0,1.0
+CT-A24A-TYPE-IV-L,LANE USE ARROW,Type 4-L/R,0,1.0
+CT-A24A-TYPE-IV-R,LANE USE ARROW,Type 4-L/R,1,1.0
+CT-A24A-TYPE-V,LANE USE ARROW,Type 5,0,1.0
+CT-A24A-TYPE-VI,LANE USE ARROW,Type 6-L/R,0,1.0
+CT-A24A-TYPE-VI-MIRROR,LANE USE ARROW,Type 6-L/R,1,1.0
+CT-A24A-TYPE-VII-L,LANE USE ARROW,Type 7-L/R,0,1.0
+CT-A24A-TYPE-VII-R,LANE USE ARROW,Type 7-L/R,1,1.0
+CT-A24A-TYPE-VIII,LANE USE ARROW,Type 8-Both,0,1.0
+PM-THRU-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,,0,1.0
+PM-LEFT-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Left,0,1.0
+PM-RIGHT-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Right,0,1.0
+PM-THRU-LEFT-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Through and left,0,1.0
+PM-THRU-RIGHT-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Through and right,0,1.0
+PM-LEFT-RIGHT-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Left and right,0,1.0
+PM-MERGE-ARROW-DYN,LANE USE ARROW LA PLAN WITH CONDITIONS,Merge,0,1.0
+PM-BIKE-LANE-GREEN-DYN,BIKE LANE MARKING,,0,1.0
+PM-BIKE-SYMBOL,BIKE LANE MARKING,Symbol (nested),0,1.0
+PM-BIKE-ARROW,BIKE LANE MARKING,Arrow (nested),0,1.0
+PM-BIKE-LANE-GREEN-5FT-DYN,BIKE LANE MARKING PAIR 25 FT APART,,0,1.0
+CT-A24C-BIKE-SYMBOL,BIKE SYMBOL AND BIKE LANE ARROW,Bike symbol,0,1.0
+CT-A24C-BIKE-SYMBOL-PERSON,BIKE SYMBOL AND BIKE LANE ARROW,Bike symbol with rider,0,1.0
+CT-A24A-BIKE-LANE-ARROW,BIKE SYMBOL AND BIKE LANE ARROW,Bike lane arrow,0,1.0
+PM-BIKE-LEFT-THRU-ARROW-DYN,BIKE TURN ARROW,,0,1.0
+CT-A24C-SHARROW,SHARED LANE MARKING,Sharrow,0,1.0
+PM-BIKE-XING-GREEN-5FT,BIKE XING GREEN,,0,1.0
+PM-BIKE-XING-GREEN-6FT,BIKE XING GREEN,,0,1.0
+PM-BIKE-XING-GREEN-6P5FT,BIKE XING GREEN,,0,1.0
+PM-BIKE-XING-GREEN-7FT,BIKE XING GREEN,,0,1.0
+PM-BIKE-XING-GREEN-8FT,BIKE XING GREEN,,0,1.0
+CT-A24F-CONTINENTAL,CROSSWALK CONTINENTAL,,0,1.0
+CT-A24F-LADDER,CROSSWALK LADDER,,0,1.0
+CT-A24F-BASIC,CROSSWALK STANDARD,,0,1.0
+CT-A24F-TRIPLE-FOUR,CROSSWALK TRIPLE FOUR,,0,1.0
+CT-A24F-DIAGONAL,CROSSWALK DIAGONAL,,0,1.0
+PM-WAIT-HERE,WORD BEFORE THE LINE,WAIT HERE,0,1.0
+CT-A24D-STOP,WORD BEFORE THE LINE,STOP,0,1.0
+PM-KEEP-CLEAR,WORD PAST THE LINE,KEEP CLEAR,0,1.0
+PM-BUS-ONLY,WORD PAST THE LINE,BUS ONLY,0,1.0
+CT-A24E-ONLY,LANE WORD,ONLY,0,1.0
+CT-A24E-BIKE,LANE WORD,BIKE,0,1.0
+CT-A24E-BUS,LANE WORD,BUS,0,1.0
+CT-A24E-LANE,LANE WORD,LANE,0,1.0
+CT-A24E-HOV,LANE WORD,HOV,0,1.0
+CT-A24E-NO,LANE WORD,NO,0,1.0
+CT-A24E-KEEP,LANE WORD,KEEP,0,1.0
+CT-A24E-CLEAR,LANE WORD,CLEAR,0,1.0
+CT-A24E-TRAIL,LANE WORD,TRAIL,0,1.0
+CT-A24D-LEFT,LANE WORD,LEFT,0,1.0
+CT-A24D-RIGHT,LANE WORD,RIGHT,0,1.0
+CT-A24D-TURN,LANE WORD,TURN,0,1.0
+CT-A24D-YIELD,LANE WORD,YIELD,0,1.0
+CT-A24D-WAIT,LANE WORD,WAIT,0,1.0
+CT-A24D-HERE,LANE WORD,HERE,0,1.0
+CT-A24E-NORTH,ROUTE AND DIRECTION WORD,NORTH,0,1.0
+CT-A24E-SOUTH,ROUTE AND DIRECTION WORD,SOUTH,0,1.0
+CT-A24E-EAST,ROUTE AND DIRECTION WORD,EAST,0,1.0
+CT-A24E-WEST,ROUTE AND DIRECTION WORD,WEST,0,1.0
+CT-A24E-FWY,ROUTE AND DIRECTION WORD,FWY,0,1.0
+CT-A24E-EXPRS,ROUTE AND DIRECTION WORD,EXPRS,0,1.0
+CT-A24D-SLOW,WARNING WORD,SLOW,0,1.0
+CT-A24D-SCHOOL,WARNING WORD,SCHOOL,0,1.0
+CT-A24D-XING,WARNING WORD,XING,0,1.0
+CT-A24D-PED,WARNING WORD,PED,0,1.0
+CT-A24D-AHEAD,WARNING WORD,AHEAD,0,1.0
+CT-A24D-SIGNAL,WARNING WORD,SIGNAL,0,1.0
+CT-A24D-RUNAWAY,WARNING WORD,RUNAWAY,0,1.0
+CT-A24D-VEHICLES,WARNING WORD,VEHICLES,0,1.0
+CT-A24D-BIKE-4FT,BIKE LANE AND PARKING WORD 4 FT,BIKE,0,1.0
+CT-A24D-LANE-4FT,BIKE LANE AND PARKING WORD 4 FT,LANE,0,1.0
+CT-A24D-COMPACT,BIKE LANE AND PARKING WORD 4 FT,COMPACT,0,1.0
+CT-A24C-NUMERAL-0,PAVEMENT NUMERAL,0,0,1.0
+CT-A24C-NUMERAL-2,PAVEMENT NUMERAL,2,0,1.0
+CT-A24C-NUMERAL-3,PAVEMENT NUMERAL,3,0,1.0
+CT-A24C-NUMERAL-4,PAVEMENT NUMERAL,4,0,1.0
+CT-A24C-NUMERAL-5,PAVEMENT NUMERAL,5,0,1.0
+CT-A24B-RXR,RAILROAD CROSSING MARKING,RXR,0,1.0
+CT-A24C-DIAMOND,LANE AND PARKING SYMBOL,Diamond,0,1.0
+CT-A24C-ISA,LANE AND PARKING SYMBOL,Accessible parking,0,1.0
+PM-YIELD-LINE-DYN,YIELD LINE,,0,1.0
+PM-YIELD-LINE-TRIANGLE,YIELD LINE,Triangle,0,1.0
+PM-CURB-STOP-DYN,CURB STOP,,0,1.0
+PM-LEFT-TURN-CALMING-10FT,LEFT TURN CALMING,10 ft curb,0,1.0
+PM-LEFT-TURN-CALMING-3FT,LEFT TURN CALMING,3 ft bump,0,1.0
+PM-LANE-DEFENDER-15FT,LANE DEFENDER,15 ft,0,1.0
+SG-VEHICLE-HEAD-RYG-DYN,VEHICLE HEAD BALL,,0,1.0
+SG-RYG-LOUVERED-DYN,VEHICLE HEAD BALL,RYG louvered,0,1.0
+CT-ES1B-NSMS,VEHICLE HEAD BALL,Caltrans new,0,20.0
+CT-ES1B-ESMS,VEHICLE HEAD BALL,Caltrans existing,0,20.0
+CT-ES1B-NSFAV,VEHICLE HEAD BALL,"Angle visor, new",0,20.0
+CT-ES1B-ESFAV,VEHICLE HEAD BALL,"Angle visor, existing",0,20.0
+SG-VEHICLE-HEAD-RYG-ARROWS-DYN,VEHICLE HEAD ARROWS,,0,1.0
+SG-VEHICLE-HEAD-R-YG-ARROWS-DYN,VEHICLE HEAD ARROWS,"Red ball, YG arrows",0,1.0
+SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN,VEHICLE HEAD ARROWS,Green up arrow,0,1.0
+SG-YG-ARROW-SECTIONS-DYN,VEHICLE HEAD ARROWS,YG arrow sections,0,1.0
+SG-GREEN-ARROW-SECTION-DYN,VEHICLE HEAD ARROWS,Green arrow section,0,1.0
+CT-ES1B-N312LA,VEHICLE HEAD ARROWS,"Caltrans left arrows, new",0,20.0
+CT-ES1B-E312LA,VEHICLE HEAD ARROWS,"Caltrans left arrows, existing",0,20.0
+CT-ES1B-N12UA,VEHICLE HEAD ARROWS,"Caltrans up arrow, new",0,20.0
+CT-ES1B-E12UA,VEHICLE HEAD ARROWS,"Caltrans up arrow, existing",0,20.0
+SG-LONG-VISOR-DYN,VISOR,,0,1.0
+SG-BEVEL-VISOR-DYN,VISOR,Bevel,0,1.0
+SG-PED-HEAD-DYN,PEDESTRIAN HEAD,,0,1.0
+CT-ES1B-NPSH,PEDESTRIAN HEAD,Caltrans new,0,20.0
+CT-ES1B-EPSH,PEDESTRIAN HEAD,Caltrans existing,0,20.0
+SG-FLASHING-BEACON-DYN,FLASHING BEACON,,0,1.0
+CT-ES1B-NCFB,FLASHING BEACON,"With sign, new",0,20.0
+CT-ES1B-ECFB,FLASHING BEACON,"With sign, existing",0,20.0
+CT-ES1B-NFBARM,FLASHING BEACON,"On arm, new",0,20.0
+CT-ES1B-EFBARM,FLASHING BEACON,"On arm, existing",0,20.0
+CT-ES1B-NM15FB,FLASHING BEACON,"On 15-FBS, new",0,20.0
+CT-ES1B-EM15FB,FLASHING BEACON,"On 15-FBS, existing",0,20.0
+SG-STANDARD-DYN,SIGNAL STANDARD,,0,1.0
+SG-STANDARD-T3-DYN,SIGNAL STANDARD,T3,0,1.0
+SG-STANDARD-T5-DYN,SIGNAL STANDARD,T5,0,1.0
+CT-ES1B-NTYPE1,SIGNAL STANDARD,"Type 1, new",0,20.0
+CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED,SIGNAL STANDARD,"Type 1, existing",0,20.0
+CT-ES1B-N15TS,SIGNAL STANDARD,"15TS, new",0,20.0
+CT-ES1B-E15TS,SIGNAL STANDARD,"15TS, existing",0,20.0
+CT-ES1B-N21TS,SIGNAL STANDARD,"21TS, new",0,20.0
+CT-ES1B-E21TS,SIGNAL STANDARD,"21TS, existing",0,20.0
+CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM,MAST ARM STANDARD,"Mast arm, new",0,1.0
+CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM,MAST ARM STANDARD,"Mast arm, existing",0,1.0
+CT-ES1B-NMSWLS,MAST ARM STANDARD,"With luminaire, new",0,1.0
+CT-ES1B-EMSWLS,MAST ARM STANDARD,"With luminaire, existing",0,1.0
+SG-PUSH-BUTTON-POST-DYN,PUSH BUTTON,,0,1.0
+SG-PED-PUSH-BUTTON-DYN,PUSH BUTTON,Button on pole,0,1.0
+CT-ES1B-N-POST-WITH-PUSH-BUTTON,PUSH BUTTON,"Caltrans post, new",0,20.0
+CT-ES1B-EPPB,PUSH BUTTON,"Caltrans post, existing",0,20.0
+SG-LOOP-6FT-DYN,LOOP DETECTOR SINGLE,,0,1.0
+SG-LOOP-6FT-OCTAGON-DYN,LOOP DETECTOR SINGLE,6 ft octagon,0,1.0
+SG-LOOP-8X6FT-OCTAGON-DYN,LOOP DETECTOR SINGLE,8 x 6 ft octagon,0,1.0
+SG-LOOP-3FT-BIKE-DYN,LOOP DETECTOR SINGLE,3 ft bike,0,1.0
+SG-LOOP-6FT-COMBO-BIKE-DYN,LOOP DETECTOR SINGLE,6 ft combo bike,0,1.0
+CT-ES1C-N-TYPE-A-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type A, new",0,20.0
+CT-ES1C-E-TYPE-A-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type A, existing",0,20.0
+CT-ES1C-N-TYPE-B-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type B, new",0,20.0
+CT-ES1C-E-TYPE-B-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type B, existing",0,20.0
+CT-ES1C-N-TYPE-C-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type C, new",0,20.0
+CT-ES1C-E-TYPE-C-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type C, existing",0,20.0
+CT-ES1C-N-TYPE-D-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type D, new",0,20.0
+CT-ES1C-E-TYPE-D-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type D, existing",0,20.0
+CT-ES1C-N-TYPE-Q-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type Q, new",0,20.0
+CT-ES1C-E-TYPE-Q-LOOP-DETECTOR,LOOP DETECTOR SINGLE,"Type Q, existing",0,20.0
+SG-LOOP-6FT-PAIR-DYN,LOOP DETECTOR PAIR,,0,1.0
+SG-LOOP-6FT-NON-BIKE-PAIR-DYN,LOOP DETECTOR PAIR,"6 ft pair, not bike",0,1.0
+SG-LOOP-6FT-OCTAGON-PAIR-DYN,LOOP DETECTOR PAIR,6 ft octagon pair,0,1.0
+SG-LOOP-3FT-BIKE-PAIR-DYN,LOOP DETECTOR PAIR,3 ft bike pair,0,1.0
+SG-LOOP-TRANSIT-DYN,TRANSIT LOOP,,0,1.0
+SG-VIDEO-DETECTOR-DYN,DETECTOR AND CAMERA,,0,1.0
+SG-VIDEO-CAMERA-DYN,DETECTOR AND CAMERA,Video camera,0,1.0
+SG-OVERHEAD-DETECTOR-DYN,DETECTOR AND CAMERA,Overhead,0,1.0
+SG-OPTICAL-DETECTOR-DYN,DETECTOR AND CAMERA,Optical (EVP),0,1.0
+SG-PHOTO-ENFORCEMENT-CAMERA-DYN,DETECTOR AND CAMERA,Photo enforcement,0,1.0
+CT-ES1B-NEVD,DETECTOR AND CAMERA,"Caltrans EVD, new",0,20.0
+CT-ES1B-EEVD,DETECTOR AND CAMERA,"Caltrans EVD, existing",0,20.0
+CT-ES1C-N-DETECTION-DEVICE,DETECTOR AND CAMERA,"Caltrans device, new",0,20.0
+CT-ES1C-E-DETECTION-DEVICE,DETECTOR AND CAMERA,"Caltrans device, existing",0,20.0
+CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION,DETECTION ZONE AND ROADWAY SENSOR,"Zone, new",0,1.0
+CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION,DETECTION ZONE AND ROADWAY SENSOR,"Zone, existing",0,1.0
+CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC,DETECTION ZONE AND ROADWAY SENSOR,"Piezo, new",0,1.0
+CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC,DETECTION ZONE AND ROADWAY SENSOR,"Piezo, existing",0,1.0
+CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN,DETECTION ZONE AND ROADWAY SENSOR,"Radar feedback sign, existing",0,1.0
+SG-CONTROLLER-DYN,CABINET,,0,1.0
+SG-COMMUNICATION-CABINET-DYN,CABINET,Communication,0,1.0
+SG-VIDEO-CAMERA-CABINET-DYN,CABINET,Video camera,0,1.0
+CT-ES1B-NCNTRLCAB,CABINET,"Caltrans controller, new",0,20.0
+CT-ES1B-E170,CABINET,"Caltrans controller, existing",0,20.0
+CT-ES1B-NTIII,CABINET,"Service Type III, new",0,20.0
+CT-ES1B-ETIII,CABINET,"Service Type III, existing",0,20.0
+CT-ES1B-NTDC,CABINET,"Telephone demarc, new",0,20.0
+CT-ES1B-ETDC,CABINET,"Telephone demarc, existing",0,20.0
+CT-ES1B-NPMUT,CABINET,"Transformer, new",0,20.0
+CT-ES1B-EPMUT,CABINET,"Transformer, existing",0,20.0
+SG-PULL-BOX-3-DYN,PULL BOX AND VAULT,,0,1.0
+SG-PULL-BOX-2-DYN,PULL BOX AND VAULT,No. 2,0,1.0
+SG-FIBER-SPLICE-VAULT-DYN,PULL BOX AND VAULT,Fiber splice vault,0,1.0
+SG-LUMINAIRE-ARM-DYN,LUMINAIRE,,0,1.0
+SG-LUMINAIRE-DYN,LUMINAIRE,Head,0,1.0
+SG-LUMINAIRE-NO-ARM-E,LUMINAIRE,"No arm, existing",0,1.0
+CT-ES1A-ET15,LIGHTING STANDARD,Existing lighting standard Type 15,0,1.0
+CT-ES1A-ET15D,LIGHTING STANDARD,Existing lighting standard Type 15D,0,1.0
+CT-ES1A-ET15DS,LIGHTING STANDARD,Existing 15D structure,0,1.0
+CT-ES1A-ET15S,LIGHTING STANDARD,Existing 15 structure,0,1.0
+CT-ES1A-ET21,LIGHTING STANDARD,Existing lighting standard Type 21,0,1.0
+CT-ES1A-ET21D,LIGHTING STANDARD,Existing lighting standard Type 21D,0,1.0
+CT-ES1A-ET21DS,LIGHTING STANDARD,Existing 21D structure,0,1.0
+CT-ES1A-ET21S,LIGHTING STANDARD,Existing 21 structure,0,1.0
+CT-ES1A-ET30,LIGHTING STANDARD,Existing lighting standard Type 30,0,1.0
+CT-ES1A-ET31,LIGHTING STANDARD,Existing lighting standard Type 31,0,1.0
+CT-ES1A-ET32,LIGHTING STANDARD,Existing lighting standard Type 32,0,1.0
+CT-ES1A-NT15,LIGHTING STANDARD,New lighting standard Type 15,0,1.0
+CT-ES1A-NT15D,LIGHTING STANDARD,New lighting standard Type 15D,0,1.0
+CT-ES1A-NT15DS,LIGHTING STANDARD,New 15D structure,0,1.0
+CT-ES1A-NT15S,LIGHTING STANDARD,New 15 structure,0,1.0
+CT-ES1A-NT21,LIGHTING STANDARD,New lighting standard Type 21,0,1.0
+CT-ES1A-NT21D,LIGHTING STANDARD,New lighting standard Type 21D,0,1.0
+CT-ES1A-NT21DS,LIGHTING STANDARD,New 21D structure,0,1.0
+CT-ES1A-NT21S,LIGHTING STANDARD,New 21 structure,0,1.0
+CT-ES1A-NT30,LIGHTING STANDARD,New lighting standard Type 30,0,1.0
+CT-ES1A-NT31,LIGHTING STANDARD,New lighting standard Type 31,0,1.0
+CT-ES1A-NT32,LIGHTING STANDARD,New lighting standard Type 32,0,1.0
+CT-ES1A-NCE,ELECTROLIER AND SOFFIT LIGHT,New city electrolier,0,1.0
+CT-ES1A-ECE,ELECTROLIER AND SOFFIT LIGHT,Existing city electrolier,0,1.0
+CT-ES1A-NELECT,ELECTROLIER AND SOFFIT LIGHT,New non-standard electrolier (see project legend),0,1.0
+CT-ES1A-EELECT,ELECTROLIER AND SOFFIT LIGHT,Existing non-standard electrolier (see project legend),0,1.0
+CT-ES1A-NFFE,ELECTROLIER AND SOFFIT LIGHT,New electrolier foundation (future installation),0,1.0
+CT-ES1A-EFFE,ELECTROLIER AND SOFFIT LIGHT,Existing electrolier foundation (future installation),0,1.0
+CT-ES1A-NLOWP,ELECTROLIER AND SOFFIT LIGHT,New luminaire on wood pole,0,1.0
+CT-ES1A-ELOWP,ELECTROLIER AND SOFFIT LIGHT,Existing luminaire on wood pole,0,1.0
+CT-ES1A-NF70W,ELECTROLIER AND SOFFIT LIGHT,Flush-mounted soffit luminaire,0,1.0
+CT-ES1A-NP70W,ELECTROLIER AND SOFFIT LIGHT,Pendant soffit luminaire,0,1.0
+CT-ES1A-NW70W,ELECTROLIER AND SOFFIT LIGHT,Wall-mounted luminaire,0,1.0
+CT-ES1A-ESOWLM,ELECTROLIER AND SOFFIT LIGHT,Existing soffit or wall-mounted luminaire to be modified as specified,0,1.0
+CT-ES1A-ESOWLU,ELECTROLIER AND SOFFIT LIGHT,Existing soffit or wall-mounted luminaire to remain unmodified,0,1.0
+CT-ES1B-NSSMIS,SIGN STRUCTURE,"New single post, single sign, full cantilever",0,1.0
+CT-ES1B-ESSMIS,SIGN STRUCTURE,"Existing single post, single sign, full cantilever",0,1.0
+CT-ES1B-NSGN1PELECT,SIGN STRUCTURE,"New single post, single sign, full cantilever with electrolier",0,1.0
+CT-ES1B-ESGN1PELECT,SIGN STRUCTURE,"Existing single post, single sign, full cantilever with electrolier",0,1.0
+CT-ES1B-NSCMIS,SIGN STRUCTURE,"New single post, single sign, balanced butterfly",0,1.0
+CT-ES1B-ESCMIS,SIGN STRUCTURE,"Existing single post, single sign, balanced butterfly",0,1.0
+CT-ES1B-NSCDIS,SIGN STRUCTURE,"New single post, double sign, balanced butterfly",0,1.0
+CT-ES1B-ESCDIS,SIGN STRUCTURE,"Existing single post, double sign, balanced butterfly",0,1.0
+CT-ES1B-NDPIS,SIGN STRUCTURE,"New double post, single sign",0,1.0
+CT-ES1B-EDPIS,SIGN STRUCTURE,"Existing double post, single sign",0,1.0
+CT-ES1B-NISWL,SIGN STRUCTURE,"New double post, single sign with electrolier",0,1.0
+CT-ES1B-EISWL,SIGN STRUCTURE,"Existing double post, single sign with electrolier",0,1.0
+CT-ES1B-NIBMS,SIGN STRUCTURE,New single sign mounted on structure,0,1.0
+CT-ES1B-EIBMS,SIGN STRUCTURE,Existing single sign mounted on structure,0,1.0
+SN-SIGN-POST-DYN,SIGN AND POST,,0,1.0
+SN-SIGN-DYN,SIGN AND POST,Sign face line,0,1.0
+CT-ES1B-NWPP,WOOD POLE GUY GUARD POST AND BARRICADE,"New wood pole, ""U"" indicates utility owned",0,1.0
+CT-ES1B-NPGUY,WOOD POLE GUY GUARD POST AND BARRICADE,New pole guy with anchor,0,1.0
+CT-ES1B-EPGUY,WOOD POLE GUY GUARD POST AND BARRICADE,Existing pole guy with anchor,0,1.0
+CT-ES1B-EGP,WOOD POLE GUY GUARD POST AND BARRICADE,Existing guard post,0,1.0
+CT-ES1B-NPBAR,WOOD POLE GUY GUARD POST AND BARRICADE,New pedestrian barricade,0,1.0
+CT-ES1B-EPBAR,WOOD POLE GUY GUARD POST AND BARRICADE,Existing pedestrian barricade,0,1.0
+CT-ES1A-BPN,WOOD POLE GUY GUARD POST AND BARRICADE,"Pedestrian barricade, type as indicated on plan",0,1.0
+CT-ES1B-NR,CONDUIT RISER AND BREAK,"Riser, new",0,1.0
+CT-ES1B-ER,CONDUIT RISER AND BREAK,"Riser, existing",0,1.0
+SG-CONDUIT-BREAK,CONDUIT RISER AND BREAK,Break,0,1.0
+CT-ES1A-AB,ABBREVIATION TAG,AB,0,1.0
+CT-ES1A-BC,ABBREVIATION TAG,BC,0,1.0
+CT-ES1A-CB,ABBREVIATION TAG,CB,0,1.0
+CT-ES1A-CC,ABBREVIATION TAG,CC,0,1.0
+CT-ES1A-CF,ABBREVIATION TAG,CF,0,1.0
+CT-ES1A-DH,ABBREVIATION TAG,DH,0,1.0
+CT-ES1A-FA,ABBREVIATION TAG,FA,0,1.0
+CT-ES1A-IS,ABBREVIATION TAG,IS,0,1.0
+CT-ES1A-NS,ABBREVIATION TAG,NS,0,1.0
+CT-ES1A-PEC,ABBREVIATION TAG,PEC,0,1.0
+CT-ES1A-PEU,ABBREVIATION TAG,PEU,0,1.0
+CT-ES1A-RC,ABBREVIATION TAG,RC,0,1.0
+CT-ES1A-RL,ABBREVIATION TAG,RL,0,1.0
+CT-ES1A-RR,ABBREVIATION TAG,RR,0,1.0
+CT-ES1A-RS,ABBREVIATION TAG,RS,0,1.0
+CT-ES1A-SC,ABBREVIATION TAG,SC,0,1.0
+CT-ES1A-SD,ABBREVIATION TAG,SD,0,1.0
+CT-ES1A-TSP,ABBREVIATION TAG,TSP,0,1.0
+SG-NOTE-FLAG,NOTE TAG WITH ATTRIBUTE,Flag,0,1.0
+SG-NOTE-BOX,NOTE TAG WITH ATTRIBUTE,Box,0,1.0
+SG-NOTE-STANDARD-NUMBER,NOTE TAG WITH ATTRIBUTE,Standard number,0,1.0
+CT-ES1C-CIRCUIT-BREAKER,WIRING DIAGRAM SYMBOL,Circuit breaker,0,1.0
+CT-ES1C-CONTACTOR-COIL,WIRING DIAGRAM SYMBOL,Contactor coil,0,1.0
+CT-ES1C-CONTACTOR-NC-CONTACT,WIRING DIAGRAM SYMBOL,"Contactor, NC contact",0,1.0
+CT-ES1C-CONTACTOR-NO-CONTACT,WIRING DIAGRAM SYMBOL,"Contactor, NO contact",0,1.0
+CT-ES1C-ENCLOSURE-BOND,WIRING DIAGRAM SYMBOL,Enclosure bond,0,1.0
+CT-ES1C-GROUNDING-ELECTRODE,WIRING DIAGRAM SYMBOL,Grounding electrode,0,1.0
+CT-ES1C-RECEPTACLE,WIRING DIAGRAM SYMBOL,Receptacle,0,1.0
+CT-ES1C-TERMINAL-BLOCKS,WIRING DIAGRAM SYMBOL,Terminal blocks,0,1.0
+CT-ES1C-TIE-POINT,WIRING DIAGRAM SYMBOL,Tie point,0,1.0
+SV-MANHOLE-DYN,MANHOLE,,0,1.0
+SV-MANHOLE-STORM-DRAIN,MANHOLE,Storm drain,0,1.0
+SV-MANHOLE-SEWER,MANHOLE,Sewer,0,1.0
+SV-MANHOLE-ELECTRIC,MANHOLE,Electric,0,1.0
+SV-MANHOLE-TELEPHONE,MANHOLE,Telephone,0,1.0
+SV-MANHOLE-WATER,MANHOLE,Water,0,1.0
+SV-MANHOLE-UNKNOWN,MANHOLE,Unknown,0,1.0
+SV-WATER-VALVE,VALVE AND SMALL UTILITY POINT,Water valve (survey),0,1.0
+SV-GAS-VALVE,VALVE AND SMALL UTILITY POINT,Gas valve (survey),0,1.0
+SV-IRRIGATION-CONTROL-VALVE,VALVE AND SMALL UTILITY POINT,Irrigation control valve (survey),0,1.0
+SV-POST-INDICATOR-VALVE,VALVE AND SMALL UTILITY POINT,Post indicator valve (survey),0,1.0
+SV-SEWER-CLEANOUT,VALVE AND SMALL UTILITY POINT,Sewer cleanout (survey),0,1.0
+SV-MONITORING-WELL,VALVE AND SMALL UTILITY POINT,Monitoring well (survey),0,1.0
+SV-WELL,VALVE AND SMALL UTILITY POINT,Well (survey),0,1.0
+SV-VENT,VALVE AND SMALL UTILITY POINT,Vent (survey),0,1.0
+SV-ELECTRIC-OUTLET,VALVE AND SMALL UTILITY POINT,Electric outlet (survey),0,1.0
+SV-TRAFFIC-SIGNAL-BASE,SURVEY SIGN AND POLE POINT,Signal base,0,1.0
+SV-RAILROAD-SIGN,SURVEY SIGN AND POLE POINT,Railroad sign,0,1.0
+SV-TREE-E,SURVEY SIGN AND POLE POINT,Tree,0,1.0
+SV-TREE-PALM,SURVEY SIGN AND POLE POINT,Palm,0,1.0
+SV-BACKFLOW-PREVENTER-DYN,BACKFLOW PREVENTER,,0,1.0
+SV-BIKE-RACK-DYN,BIKE RACK,,0,1.0
+SV-BUS-BENCH-DYN,BUS BENCH,,0,1.0
+SV-FIRE-HYDRANT-DYN,FIRE HYDRANT,,0,1.0
+SV-GAS-METER-DYN,GAS METER,,0,1.0
+SV-GUY-WIRE-DYN,GUY WIRE,,0,1.0
+SV-LIGHT-POLE-DYN,LIGHT POLE,,0,1.0
+SV-MAILBOX-DYN,MAILBOX,,0,1.0
+SV-METER-DYN,METER,,0,1.0
+SV-NEWS-RACK-DYN,NEWS RACK,,0,1.0
+SV-PALM-TREE-DYN,PALM TREE,,0,1.0
+SV-PARKING-METER-DYN,PARKING METER,,0,1.0
+SV-POLE-DYN,POLE,,0,1.0
+SV-POWER-POLE-DYN,POWER POLE,,0,1.0
+SV-POWER-POLE-GUY-ANCHOR-DYN,POWER POLE WITH GUY ANCHOR,,0,1.0
+SV-SHRUB-DYN,SHRUB,,0,1.0
+SV-SIGN-DYN,SIGN,,0,1.0
+SV-STREET-LIGHT-DYN,STREET LIGHT,,0,1.0
+SV-TREE-DYN,TREE,,0,1.0
+SV-TREE-PINE-DYN,PINE TREE,,0,1.0
+SV-TREE-STUMP-DYN,TREE STUMP,,0,1.0
+SV-UTILITY-POLE-DYN,UTILITY POLE,,0,1.0
+SV-VALVE-DYN,VALVE,,0,1.0
+SV-WATER-METER-DYN,WATER METER,,0,1.0
+CT-DET-1,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-2,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-5,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-6,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-8,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-9,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-9A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-11,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-12,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-12A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-15,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-16,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-18,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-19,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-21,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-22,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-24,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-25,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-25A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-26,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-27,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-27B,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-27C,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-28,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-29,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-31,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-32,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-34,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-34A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-35,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-35A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-36,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-36A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-36B,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-37,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-37B,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-37D,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-38,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-38A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-38B,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-38D,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-39,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-39A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-40,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-41,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-42,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-44A,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-44B,line type STRIPING-PLAN.lin,,0,1.0
+CT-DET-45,line type STRIPING-PLAN.lin,,0,1.0

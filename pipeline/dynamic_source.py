@@ -166,6 +166,7 @@ def build(work):
     # conditions (LADOT: proposed filled, existing outline, remove dashed outline) and array units
     for f in fams:
         f['expanded'] = expand(doc, f)
+    fams = [f for f in fams if f['expanded']]      # a dynamic master with no other members is used as drawn
 
     # review sheet and manifest
     msp = doc.modelspace()
@@ -205,9 +206,11 @@ def build(work):
                 (71, 1 if f.get('flip_x') is not None else 0), (10, (float(f.get('flip_x') or 0.0), 0.0, 0.0)),
                 (11, (slot[0], slot[1], 0.0)), (41, scale), (72, 1 if f['kind'] == 'array' else 0), (12, end),
                 (73, 0 if f.get('axis', 'x') == 'x' else 1), (13, (float(f.get('width') or 0.0), 0.0, 0.0)),
-                (301, (f.get('description') or f['label'])[:250])]
+                (301, (f.get('description') or f['label'])[:250]),
+                (302, f.get('master') or ''), (303, (f.get('master_file') or '').split('/')[-1])]
         for st in f['expanded']:
-            tags += [(300, st['name']), (3, st['block']), (4, st.get('lines') or ''), (42, float(st.get('spacing') or 0.0))]
+            tags += [(300, st['name']), (3, st['block']), (4, st.get('lines') or ''), (42, float(st.get('spacing') or 0.0)),
+                     (43, float(st.get('scale') or 1.0))]
         root.add_xrecord(f'F{i:03d}').reset(tags)
         y = base_y + ymin - 3.0 - gap
     msp.add_mtext('DYNAMIC FAMILY SOURCE  ·  APPLOAD DYNBUILD.LSP, RUN DYNTEST (ONE FAMILY) OR DYNBUILD '
@@ -335,13 +338,13 @@ def expand(doc, f):
             block = st['block'] if c == 'PROPOSED' else derive(doc, st['block'], f['name'] + '$' + c, c, units)
             out.append(dict(name=c, block=block))
         return out
-    return [dict(name=st['state'], block=st['block']) for st in f['states']]
+    return [dict(name=st['state'], block=st['block'], scale=st.get('scale', 1.0)) for st in f['states']]
 
 
 def review_extents(doc, f, st):
     if f['kind'] != 'array':
-        e = bbox.extents(doc.blocks[st['block']])
-        return e.extmin.x, e.extmin.y, e.extmax.x, e.extmax.y
+        e, k = bbox.extents(doc.blocks[st['block']]), st.get('scale', 1.0)
+        return e.extmin.x * k, e.extmin.y * k, e.extmax.x * k, e.extmax.y * k
     boxes = [bbox.extents(doc.blocks[n]) for n in (st['block'], st['lines']) if n]
     xs0 = min(b.extmin.x for b in boxes)
     ys0 = min(b.extmin.y for b in boxes)
@@ -353,7 +356,8 @@ def review_extents(doc, f, st):
 def place_review(msp, f, st, at, scale):
     """Review copy of one state: the block, or for an array state the unit repeated over the default length."""
     if f['kind'] != 'array':
-        msp.add_blockref(st['block'], at, dxfattribs={'layer': '0', 'xscale': scale, 'yscale': scale})
+        k = scale * st.get('scale', 1.0)
+        msp.add_blockref(st['block'], at, dxfattribs={'layer': '0', 'xscale': k, 'yscale': k})
         return 1
     n = 0
     if st['lines']:

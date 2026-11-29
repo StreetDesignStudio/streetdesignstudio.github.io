@@ -160,7 +160,7 @@ Path("public/data/lookup.json").write_text(json.dumps(look))
 from santa_monica_art import insert_previews
 insert_previews(root/'santa-monica/standard-plans.md')
 from regional_reader import build as build_regions
-build_regions(root, look)
+build_regions(root, look, current_details)
 # Manual entry points follow the published chapter sequence in both editions.
 for manual,other in [('mutcd','ca-mutcd'),('ca-mutcd','mutcd')]:
     path=root/manual/'index.md'

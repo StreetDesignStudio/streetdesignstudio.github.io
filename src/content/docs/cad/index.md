@@ -43,7 +43,7 @@ tableOfContents: false
 | [SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
 | [SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
 | [DYNAMIC-FAMILY-MAP.csv](/SoCal-Super-Standards/downloads/cad-tools/DYNAMIC-FAMILY-MAP.csv) | Which dynamic block and state each published block becomes |
-| [DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip) | Builds dynamic blocks in AutoCAD from one drawing: visibility states, rotation at the base point, array grips for crosswalks and bike crossings. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
+| [DYNBUILD.zip](/SoCal-Super-Standards/downloads/cad-tools/DYNBUILD.zip) | Builds the dynamic block library in AutoCAD, and DYNSWAP replaces static blocks in a plan drawing with dynamic ones. See the <a href="/SoCal-Super-Standards/cad/dynamic-blocks/">dynamic block plan</a> |
 | [CAD-TOOLS.lsp](/SoCal-Super-Standards/downloads/cad-tools/CAD-TOOLS.lsp) | DYNEXPORT: copies a drawing's dynamic blocks into a clean library with a CSV of their properties |
 
 <details class="cad-more"><summary>Use the libraries in AutoCAD</summary>

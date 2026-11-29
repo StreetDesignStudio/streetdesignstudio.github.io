@@ -1,7 +1,7 @@
 {
   "release": "download-store",
   "repository": "drzkid96/SoCal-Super-Standards",
-  "minBytes": 4000000,
+  "minBytes": 1000000,
   "keep": [],
   "names": {
     "downloads/sign-blocks/master.dwg": "SOCAL-SIGN-CATALOG.dwg",

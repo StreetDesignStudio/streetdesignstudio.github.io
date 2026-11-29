@@ -48,7 +48,40 @@ def subject(record):
     ]
     return next((label for label,pattern in groups if re.search(pattern,title)), 'Public works and street design')
 
-def build(root,lookup):
+NUMBER=re.compile(r'^(?:Std\.? )?([A-Z]{0,3}-?\d[\w.\-]*)\s*(?:·|-)\s+(.+)$')
+
+
+def thumb(key):
+    """A small preview of a publication's first sheet for the drawing index."""
+    src=Path('public/regional-sheets')/key/'1.avif'
+    out=Path('public/thumbs/regional')/(key+'.webp')
+    if src.exists() and not out.exists():
+        from PIL import Image
+        out.parent.mkdir(parents=True,exist_ok=True)
+        with Image.open(src) as im:
+            im.thumbnail((360,360))
+            im.convert('RGB').save(out,'WEBP',quality=78)
+    return f'{BASE}/thumbs/regional/{key}.webp' if out.exists() else ''
+
+
+def index_row(name,d,url,about,labels):
+    """The publication as a row of the Detail and Drawing Index, so every agency sheet is found from one place."""
+    m=NUMBER.match(d['title'])
+    num,title=(m[1],m[2]) if m else ('',d['title'])
+    return dict(src=name+' Std. Plans' if m else name+' publications',sg=name,type='Standard drawing' if m else 'Publication',
+                num=num,title=title,url=url,img=thumb(d['key']),sheets=d['pages'],topics=[],
+                sum=about,description=about,kw=' '.join(l for l in labels if l)[:400])
+
+
+def source_menu(root,names):
+    """Add the regional agencies to the index's source filter."""
+    page=root/'details/index.md'
+    text=page.read_text()
+    options=''.join(f'<option value="{escape(n,quote=True)}">{escape(n)}</option>' for n in names if f'value="{escape(n,quote=True)}"' not in text)
+    page.write_text(text.replace('<option value="FHWA">',options+'<option value="FHWA">',1))
+
+
+def build(root,lookup,details=None):
     docs=prepare()
     from topic_reader import PATTERNS
     titles=json.loads(Path('data/reference/atlas/regional-sheet-titles.json').read_text())
@@ -87,7 +120,7 @@ def build(root,lookup):
             lines.append(f'- [{escape(title)}]({url})')
             labels=[sheet_label(titles.get(d['key'],{}).get(str(i),l)) for i,l in enumerate(d['labels'],1)]
             about=summary(name,title,labels)
-            body=[f'<header class="reg-head"><h1>{escape(name)} · {escape(title)}</h1><p class="reg-about">{escape(about)}</p></header>',
+            body=[f'<header class="reg-head"><p class="reg-about detail-description">{escape(about)}</p></header>',
                   f'<p class="reg-credit">{escape(name)} · <a href="{escape(d["source"])}">Publisher PDF</a></p>',
                   '<div class="reg-controls" hidden><button type="button" data-step="-1">← Previous</button><label>Page <select aria-label="Select sheet"></select></label><button type="button" data-step="1">Next →</button><button type="button" class="reg-overview" aria-expanded="false">Sheet grid</button></div><div class="reg-contact" hidden></div>']
             for i,(label,txt) in enumerate(zip(labels,d['texts'],strict=True),1):
@@ -103,6 +136,8 @@ def build(root,lookup):
                 for topic,pattern in patterns.items():
                     if pattern.search(txt):lookup.setdefault(name+' · '+topic,[]).append(listing)
             write(root,route,name+' · '+title,'\n'.join(body),about)
+            if details is not None:
+                details.append(index_row(name,d,url,about,labels))
         lines+=['','## Search this collection','','<div class="agency-browser" data-agency="'+key+'"><input aria-label="Filter collection" placeholder="Filter by title or identifier"><div role="status"></div><ul></ul><button hidden>More results</button></div>']
         write(root,'regions/'+key,name,'\n'.join(lines))
     shapes=json.loads(Path('data/reference/regional/county-paths.json').read_text())
@@ -113,6 +148,8 @@ def build(root,lookup):
         maplinks.append(f'<a href="#county-{slug(county)}" aria-label="Browse {county} County"><path d="{ds}"/><text x="{x}" y="{y}">{county}</text></a>')
     static_svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 460 380"><style>path{fill:#b5cec1;stroke:#fff;stroke-width:1.4}text{font:600 10px sans-serif;fill:#214b48;text-anchor:middle}</style>'+''.join(maplinks)+'</svg>'
     Path('public/data/region-map.svg').write_text(static_svg)
+    if details is not None:
+        source_menu(root,[n for n in [*sorted(by)] if by.get(n)])
     body=['<div class="geobrowse"><svg viewBox="0 -20 460 380" role="group" aria-label="Southern California counties">' + ''.join(maplinks) + '</svg><p>Choose a county on the map or browse the directory below.</p></div>']
     for county,choices in [('State and federal',['Caltrans','FHWA','U.S. Access Board']),*counties.items()]:
         body+=['<section class="county-group" id="county-'+slug(county)+'"><h2>'+escape(county+(' County' if county in counties else ''))+'</h2><div class="juris-list">']
