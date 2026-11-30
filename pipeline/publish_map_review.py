@@ -37,12 +37,12 @@ def main():
         if not (0 < width <= 10000 and 0 < height <= 10000):
             raise RuntimeError("Unexpected review image dimensions: " + name)
         images.append((name, data, width, height))
-    if not images:
-        print("No rendered map review images were produced.")
-        return
     outcome = os.environ.get("MAP_REVIEW_OUTCOME", "unknown")
     if outcome == "success" and {item[0] for item in images} != set(EXPECTED):
         raise RuntimeError("A successful browser gate must produce all six review images.")
+    if not images:
+        print("No rendered map review images were produced.")
+        return
 
     repo = os.environ["GITHUB_REPOSITORY"]
     tested = os.environ["GITHUB_SHA"]
