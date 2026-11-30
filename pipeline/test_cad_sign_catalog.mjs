@@ -79,7 +79,7 @@ for(const asset of art){
 }
 for(const [query,end] of [['R10-15','/signs/r10-15/'],['R10-15 (MOD)','/signs/r10-15/#plan-r10-15-mod'],
   ['R10-15-MOD','/signs/r10-15/#plan-r10-15-mod'],['R2-1(30)','/signs/r2-1/#plan-r2-1-30'],
-  ['G1-4(CA)','/signs/g1-4ca/'],['W11-2(MOD B)','/signs/w11-2/#plan-w11-2-mod-b']]){
+  ['R26A(CA)','/signs/r26aca/'],['W11-2(MOD B)','/signs/w11-2/#plan-w11-2-mod-b']]){
   const hits=await direct(query);
   assert.equal(hits[0].url,base+end,query);
 }
