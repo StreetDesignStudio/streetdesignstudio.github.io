@@ -110,7 +110,7 @@ jobs:
           node pipeline/test_sign_import.mjs
           node pipeline/test_sign_legend_pdf.mjs
           python pipeline/test_cad_downloads.py
-          python -m pip install selenium ezdxf
+          python -m pip install selenium ezdxf 'shapely>=2,<3'
           python pipeline/test_sheet_viewer.py
           python pipeline/test_publication_viewport.py
           python pipeline/test_ladot_drawings.py
