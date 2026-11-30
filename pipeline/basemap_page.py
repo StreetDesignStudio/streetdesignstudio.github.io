@@ -4,7 +4,7 @@ import json
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+from current_catalog import BASE
 DATA = Path('data/reference/basemap')
 
 
