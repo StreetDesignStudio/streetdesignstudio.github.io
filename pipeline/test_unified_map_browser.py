@@ -65,8 +65,9 @@ def query(browser, field):
 
 
 def city_result(browser, city, route):
-    return WebDriverWait(browser, 20).until(lambda d:
-        Select(d.find_element(By.ID, "atlas-city")).first_selected_option.get_attribute("value") == city
+    return WebDriverWait(browser, 45).until(lambda d:
+        d.execute_script("const root=document.querySelector('[data-unified-map]');return !!window.SSSMap?.ready && !!root && !root.inert")
+        and Select(d.find_element(By.ID, "atlas-city")).first_selected_option.get_attribute("value") == city
         and any(urlsplit(link.get_attribute("href")).path == BASE + route
                 for link in d.find_elements(By.CSS_SELECTOR, "#atlas-context a")))
 
