@@ -1,0 +1,35 @@
+name: Verify map snapshot publication access
+on:
+  push:
+    branches: [recovery/map-data-publication-20261130]
+    paths: [.github/workflows/publish-map-snapshot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.MEDIA_TOKEN }}
+          debug: false
+          retries: 0
+          script: |
+            const expected='sha256:51ccaf40304527156736e2787a4d24fb04c7d7771f60ae55876efd88d54c9669';
+            let failed=false;
+            try {
+              const a=await github.rest.actions.getArtifact({owner:'drzkid96',repo:'fp-sign-inventory',artifact_id:15398981883});
+              if(a.data.expired || a.data.digest !== expected) throw new Error('Artifact metadata did not match the pinned snapshot');
+              core.notice('Pinned source artifact is readable and matches the verified digest.');
+            } catch(e) { failed=true; core.error('Source artifact access failed: HTTP '+(e.status||'metadata mismatch')); }
+            try {
+              const r=await github.rest.repos.get({owner:'StreetDesignStudio',repo:'streetdesign-map-data'});
+              if(r.data.private || r.data.archived) throw new Error('Destination must be public and active');
+              const p=await github.rest.repos.getPages({owner:'StreetDesignStudio',repo:'streetdesign-map-data'});
+              core.notice('Destination Pages source: '+JSON.stringify(p.data.source||{build_type:p.data.build_type}));
+              const b=await github.rest.git.createBlob({owner:'StreetDesignStudio',repo:'streetdesign-map-data',content:'',encoding:'utf-8'});
+              if(b.data.sha!=='e69de29bb2d1d6434b8b29ae775ad8c2e48c5391') throw new Error('Unexpected blob receipt');
+              core.notice('Destination content-write access verified. No branches changed.');
+            } catch(e) { failed=true; core.error('Destination publication access failed: HTTP '+(e.status||'configuration mismatch')); }
+            if(failed) core.setFailed('Map snapshot publication access needs a different authorized transfer path.');
