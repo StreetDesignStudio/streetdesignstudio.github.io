@@ -31,8 +31,11 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   page, filter or DWG catalog. Download folders and the master catalog headings follow these groups.
 - Standard-face blocks: `build_additional_signs.py` draws common signs that had no drawing (ranked by plan and
   manual use, California status, at most 48 in) from the SHS chart into `additional-sign-blocks.zip`
-  (118 records). `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
-  the CAD Store lists them with the native drawings (`data-face="standard"`). 927 blocks in all.
+  (118 records), plus (2026-11-29) 148 California signs sized from Caltrans specification sheets
+  (`data/reference/ca-sign-spec-sizes.json`, size read from each sheet and checked against the face aspect; sheets
+  where the table was ambiguous were read by eye) and 239 more CA-adopted federal signs: 505 records.
+  Faces that came out blank or solid (yellow CA faces, logo panels) are left out. `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
+  the CAD Store lists them with the native drawings (`data-face="standard"`). 1,314 blocks in all.
 - Master DWG: `/tmp/master/rebuild.py` lays the contact sheet out by `sign_names.group`; re-encode, read back
   with both readers, `zstd --patch-from` into `names-master.patch.zst`, and pin the new hash in `MASTER_NAMES`.
 - Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`

@@ -29,6 +29,10 @@ R10-3k(CA) R10-41c R2-12 R2-2aP R3-12a R3-12c R39-3(CA) R4-16 R4-9a R5-10 R9-22 
 S23(CA) W11-12P W13-11 W25-2 W4-4aP W4-4bP W4-6 W5-3a W6-5 W6-5a R1-6d R1-7
 R1-7a R1-8 R10-10a R10-11c R10-11d R10-12a""".split()
 # The second block: California signs the manuals cite most that had no drawing (see CAD-BLOCKS.md).
+# The third block (2026-11-29): California signs with a Caltrans specification sheet, sized from that sheet
+# (data/reference/ca-sign-spec-sizes.json), and the remaining CA-adopted federal signs the manuals cite.
+CODES += """R9-14 W9-6 G20-5aP R9-15 R9-16 R11-3 R12-1 W9-6e R1-9 R3-33 R3-51d R4-10 R10-14a R12-2 W1-11 W1-13 W1-15 W3-6 W3-8 W9-6a W9-6f W9-6gP W9-6hP W9-7 W13-6 W16-17P R22-2 R3-28 W3-7 W12-2a W12-2b R1-9d R2-2bP R2-2cP R2-3P R2-4P R2-13 R2-14 R3-1a R3-1d R3-1e R3-1f R3-1g R3-1h R3-2a R3-5hP R3-6a R3-6b R3-9e R3-9f R3-9g R3-9h R3-9i R3-11hP R3-12h R3-14b R3-14c R3-15a R3-15b R3-15d R3-17aP R3-19 R3-19a R3-19b R3-20 R3-23 R3-23a R3-24 R3-25 R3-29P R3-30P R3-31 R3-32P R3-33a R3-40 R3-42 R3-42a R3-42b R3-42c R3-43 R3-44 R3-44a R3-44b R3-45 R3-45a R3-51 R3-51aP R3-51bP R3-51cP R3-51e R3-52 R3-52a R3-52c R3-56 R3-57P R4-8a R4-8b R4-12 R4-13 R4-14 R4-18 R4-19 R4-20 R4-21 R5-1b R5-2aP R5-2b R5-7 R5-8 R5-10dP R5-11 R5-12 R6-6 R6-7 R7-10 R7-20 R7-21 R7-21aP R7-22 R7-111 R7-112 R7-113 R7-114 R7-200a R7-201P R7-202P R7-203 R8-3c R8-3d R8-3f R8-10 R8-10a R9-3cP R9-19P R9-21 R9-23a R9-23b R9-23c R9-24 R9-26 R9-27 R10-18 R10-18a R10-19P R10-19aP R10-20aP R10-28 R10-31P R12-4 R12-6 R12-7 R12-7aP R14-2 R14-4 R14-5 R15-3P R15-4a R15-4b R15-4c R15-5 R15-5a R15-6a R15-7 R15-7a R16-3 R16-4 R16-5 R16-6 R16-7 R16-8 R16-9 R16-10 R16-11 R16-15 R16-15a W2-10 W2-11 W3-5a W3-9 W4-5 W5-4a W7-2P W7-2bP W7-3P W7-4b W7-4c W7-6 W8-13 W8-14 W8-18 W8-19 W8-21 W8-22 W8-25 W8-26 W9-6dP W10-1aP W10-5P W10-7 W10-8 W10-9 W10-11a W10-14aP W10-14P W10-15P W10-16 W11-11 W11-14 W13-10 W13-12 W14-1a W16-7aP W16-10P W16-10aP W16-12P W16-16aP W16-19P W16-21P W19-1 W19-2 W19-3 W19-4 W19-5 W23-2a W26-1 R3-12b R3-12d R3-13a R3-14a R3-15c R3-15e R8-3e R11-2b R11-2c W13-7 W13-8 W13-9 W13-13 W14-2a R100A(CA) R101(CA) R108(CA) R111(CA) R113(CA) R113A(CA) R114(CA) R114A(CA) R115(CA) R116(CA) R18B(CA) R2-4(CA) R20-1(CA) R20D-1P(CA) R20D-2P(CA) R20H(CA) R21(CA) R22(CA) R23(CA) R24(CA) R24B(CA) R24C(CA) R24D(CA) R24E(CA) R24F(CA) R25(CA) R25E(CA) R26A(CA) R26K(CA) R27(CA) R27A(CA) R28(CA) R28A(CA) R28C(CA) R29(CA) R3(CA) R30C(CA) R30E(CA) R30F(CA) R32C(CA) R32D(CA) R32F(CA) R36(CA) R38(CA) R39-1(CA) R47(CA) R47A(CA) R48-1P(CA) R48-2(CA) R53E(CA) R55(CA) R6-3A(CA) R6-4A(CA) R61-1(CA) R61-11(CA) R61-13(CA) R61-15(CA) R61-17(CA) R61-22(CA) R61-24(CA) R61-26(CA) R61-28(CA) R61-3(CA) R61-32(CA) R61-36(CA) R61-5(CA) R73-4(CA) R73-8(CA) R74(CA) R75(CA) R76(CA) R76-1(CA) R78(CA) R79(CA) R80-1(CA) R90-1(CA) R91-1(CA) R91-4(CA) S12(CA) S18(CA) S22-1(CA) S25(CA) S35(CA) S35-1P(CA) S35-2P(CA) S35-3P(CA) SC10(CA) SC11(CA) SC13(CA) SC15(CA) SG19(CA) SG20(CA) SG30(CA) SG31(CA) SG32(CA) SG34(CA) SG35-1P(CA) SG35P(CA) SG42-1(CA) SG42-10(CA) SG42-11(CA) SG42-12(CA) SG42-2(CA) SG42-3(CA) SG42-4(CA) SG42-5(CA) SG42-6(CA) SG42-7(CA) SG42-8(CA) SG42-9(CA) SG47A(CA) SG47B(CA) SG47C(CA) SG47D(CA) SR15(CA) SR17(CA) SR18(CA) SR19-1(CA) SR20-1(CA) SR25(CA) SR26(CA) SR46(CA) SR49(CA) SR50-1(CA) SR50-2(CA) SR53(CA) SR54(CA) SR55(CA) SR58(CA) SR6-1(CA) SR60-1(CA) SR60-2(CA) SR60-4(CA) SR60-6(CA) SR60-8(CA) SR62(CA) SR63(CA) SR63A(CA) SR64A(CA) SR8-1(CA) W11-1(CA) W20-8 W20A(CA) W34C(CA) W48P(CA) W59-1(CA) W72B(CA) W74-1(CA)""".split()
+SPEC = json.loads(Path('data/reference/ca-sign-spec-sizes.json').read_text())
 
 
 def build(converter):
@@ -38,10 +42,13 @@ def build(converter):
     with tempfile.TemporaryDirectory() as temp, ZipFile('data/reference/additional-sign-blocks.zip','w',ZIP_DEFLATED) as archive:
         for code in CODES:
             r = signs[code]
-            sizes_by_use = sizes[code]['cols']
-            size = next((v for k,v in sizes_by_use.items() if ('Single Lane' in k or k=='Conventional Road') and re.match(r'\d+ x \d+', v or '')),
+            if code in SPEC:
+                w,h = SPEC[code]['width'],SPEC[code]['height']
+            else:
+              sizes_by_use = sizes[code]['cols']
+              size = next((v for k,v in sizes_by_use.items() if ('Single Lane' in k or k=='Conventional Road') and re.match(r'\d+ x \d+', v or '')),
                         next(v for v in sizes_by_use.values() if re.match(r'\d+ x \d+', v or '')))
-            w,h = map(int,re.findall(r'\d+',size)[:2])
+              w,h = map(int,re.findall(r'\d+',size)[:2])
             pixels = render_pixels(Path('public'+r['svg']),1000)
             ink,panel = isolate_issued_panel(pixels,monochrome(pixels),code)
             y,x = np.where(panel if panel is not None else ink)
