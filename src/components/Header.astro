@@ -1,37 +1,52 @@
 ---
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import { agencyCatalogVersion } from '../lib/agency-catalog';
 const BASE = '';
 const path = Astro.url.pathname;
 const primary = [
-  ['Guides','guides'], ['Topics','topics'], ['Map','map'], ['Tools','tools'], ['CAD Store','cad'],
+  ['Standards','guides'], ['Map','map'], ['CAD Store','cad'], ['Tools','tools'],
 ];
 const directories = [
-  ['Libraries'],
-  ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
-  ['Manuals'],
-  ['California MUTCD','ca-mutcd'], ['Federal MUTCD','mutcd'], ['Transit guides','transit'],
-  ['Places'],
-  ['Agencies','agencies'], ['Agency directory','regions'],
+  ['Find a reference'],
+  ['Design topics','topics'], ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
+  ['Read a manual'],
+  ['California MUTCD','ca-mutcd'], ['Federal MUTCD','mutcd'], ['Transit guidance','transit'],
+  ['Choose a place'],
+  ['City and agency directory','regions'], ['Map sources and downloads','map/data'],
 ];
+const cadPage = /^\/(?:cad\/|[^/]+\/cad\/|markings\/line-types\/)/.test(path);
+const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'
+  ? path !== '/' && !cadPage && !/^\/(?:map|tools|search)\//.test(path)
+  : path.startsWith(BASE+'/'+slug+'/');
 ---
-<div class="sss-header">
-  <div class="title-wrapper sl-flex"><SiteTitle /></div>
-  <nav class="sss-topnav print:hidden" aria-label="Browse standards">
-    {primary.map(([name,slug])=><a class="nav-primary" href={BASE+'/'+slug+'/'} aria-current={(path.startsWith(BASE+'/'+slug+'/') || (slug==='cad' && /\/cad\/$|\/markings\/line-types\/$/.test(path)))?'location':undefined}>{name}</a>)}
-    <details class="nav-menu" name="site-header-menu">
+<div class="sss-header studio-header">
+  <div class="title-wrapper sl-flex">
+    <a class="studio-brand site-title" href={BASE+'/'} aria-label="Street Design Studio home">
+      <img class="studio-brand-light" src={BASE+'/brand/wordmark.svg'} width="340" height="74" alt="Street Design Studio" />
+      <img class="studio-brand-dark" src={BASE+'/brand/wordmark-reversed.svg'} width="340" height="74" alt="" aria-hidden="true" />
+      <img class="studio-brand-mark" src={BASE+'/brand/symbol-small.svg'} width="100" height="100" alt="" aria-hidden="true" />
+    </a>
+  </div>
+  <nav class="sss-topnav print:hidden" aria-label="Main navigation">
+    {primary.map(([name,slug])=><a class="nav-primary" href={BASE+'/'+slug+'/'} aria-current={active(slug)?'location':undefined}>{name}</a>)}
+    <details class="nav-menu studio-browse" name="site-header-menu">
       <summary>Browse</summary>
       <div class="nav-dropdown">
-        {primary.map(([name,slug])=><a class="nav-small" href={BASE+'/'+slug+'/'}>{name}</a>)}
+        {primary.map(([name,slug])=><a class="nav-small" href={BASE+'/'+slug+'/'} aria-current={active(slug)?'location':undefined}>{name}</a>)}
         {directories.map(([name,slug])=>slug ? <a href={BASE+'/'+slug+'/'}>{name}</a> : <span class="nav-group">{name}</span>)}
       </div>
     </details>
   </nav>
-  <a class="sss-search-link" href={BASE+'/search/'} aria-label="Search all standards"><span>Search</span></a>
+  <a class="sss-search-link" href={BASE+'/search/'} aria-label="Search all standards">
+    <svg class="studio-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span>
+  </a>
   <details class="nav-menu settings-menu" name="site-header-menu">
-    <summary><span data-workspace-name>Settings</span></summary>
+    <summary aria-label="Agency and reading settings">
+      <svg class="studio-header-icon studio-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2 21h20M9 21v-5h6v5M8 9h1m6 0h1m-8 3h1m6 0h1"/></svg><span data-workspace-name>Agency &amp; view</span>
+    </summary>
     <div class="nav-dropdown">
       <label>City or agency<select id="agency-mode" aria-label="Choose city or agency"><option value="">All agencies</option></select></label>
+      <a href={BASE+'/regions/'}>Browse all agency libraries</a>
+      <span class="nav-group">Reading preferences</span>
       <label>Reading width<select data-pref="width"><option value="auto">Adaptive</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
       <label>Navigation panels<select data-pref="panels"><option value="auto">Show sidebars</option><option value="focus">Focus on document</option></select></label>
       <label>Figure columns<select data-pref="grid"><option value="auto">Automatic</option><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label>

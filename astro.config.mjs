@@ -71,6 +71,7 @@ export default defineConfig({
         './src/styles/reading.css',
         './src/styles/shell.css',
         './src/styles/density.css',
+        './src/styles/studio.css',
       ],
       lastUpdated: false,
       components: {

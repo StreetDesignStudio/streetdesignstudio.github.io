@@ -165,6 +165,7 @@ def capture_browser_diagnostics(browser):
 def capture_support_pages(browser, base):
     wait = WebDriverWait(browser, 45)
     for route, name, selector in (
+        ("", "home", ".studio-home"),
         ("map/data/", "sources-downloads", "#street-data-catalog"),
         ("cad/base-map/", "cad-base-map", 'a[href$="/BASEMAP-EXISTING.dwt"]'),
     ):
@@ -207,7 +208,7 @@ def capture_support_pages(browser, base):
                       return {tables:tables.length,downloads:downloadLinks.length,problems};
                     """)
                     assert layout["tables"] >= 2 and layout["downloads"] > 0 and not layout["problems"], layout
-            capture(browser, label + "-" + name + ".png", full_page=False,
+            capture(browser, label + "-" + name + ".png", full_page=name == "home",
                     scroll_to=selector if name == "sources-downloads" else None)
     browser.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})
 
@@ -273,6 +274,19 @@ def run(browser, base):
     published = {row["id"] for row in reference_manifest["layers"] if row.get("tiles") and row.get("status") != "download-only"}
     expected_defaults = set(reference_manifest.get("defaultLayers", [])) & published
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
+    layer_filter = browser.find_element(By.ID, "map-layer-filter")
+    layer_filter.send_keys("curb")
+    visible_labels = [row.text.lower() for row in browser.find_elements(
+        By.CSS_SELECTOR, '.um-reference-row:not([hidden]) label')]
+    assert visible_labels and all("curb" in label for label in visible_labels), visible_labels
+    assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
+    layer_filter.clear()
+    layer_filter.send_keys("no-such-layer-123")
+    assert "No matching layers" in browser.find_element(By.ID, "map-layer-filter-status").text
+    layer_filter.clear()
+    # WebDriver clear does not consistently emit an input event across Chrome versions.
+    layer_filter.send_keys(" ")
+    assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="curbs"]').is_displayed()
     browser.get(base + "map/?r=none")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
     assert browser.execute_script("return window.SSSMap.controllers.references.getState()") == []

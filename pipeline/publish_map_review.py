@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 
 EXPECTED = (
+    "desktop1440-home.png", "mobile390-home.png",
     "desktop1440-map-context.png", "desktop1440-engineering-layers.png",
     "mobile390-map-context.png", "mobile390-engineering-layers.png",
     "desktop1440-concept.png", "mobile390-concept.png",
@@ -41,7 +42,7 @@ def main():
         images.append((name, data, width, height))
     outcome = os.environ.get("MAP_REVIEW_OUTCOME", "unknown")
     if outcome == "success" and {item[0] for item in images} != set(EXPECTED):
-        raise RuntimeError("A successful browser gate must produce all ten review images.")
+        raise RuntimeError("A successful browser gate must produce all twelve review images.")
     if not images:
         print("No rendered map review images were produced.")
         return

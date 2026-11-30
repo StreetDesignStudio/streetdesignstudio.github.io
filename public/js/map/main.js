@@ -2,6 +2,7 @@ import {createURLs,setQuery,hasCameraHash} from './state.js';
 import {createDataLayers} from './layers.js';
 import {createMunicipal} from './municipal.js';
 import {createReferenceLayers} from './reference-layers.js';
+import {setupLayerFilter} from './layer-filter.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -89,6 +90,7 @@ async function start(){
       createReferenceLayers(ctx).then(value=>{references=value;app.controllers.references=value;})
     ]);
     for(const result of results)if(result.status==='rejected'){console.error('Map component unavailable',result.reason);message('Some map data is unavailable. Municipal references and source downloads remain available.');}
+    disposers.push(setupLayerFilter(root));
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;

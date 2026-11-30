@@ -21,12 +21,17 @@
     <aside id="panel" class="um-layer-panel" aria-label="Map layers">
       <button id="fold" type="button" class="um-panel-toggle" aria-expanded="true" aria-controls="map-layer-body">Close layers</button>
       <div id="map-layer-body" class="um-layer-body">
+        <div class="um-layer-search">
+          <label class="um-sr-only" for="map-layer-filter">Filter geometry and street data layers</label>
+          <input id="map-layer-filter" type="search" placeholder="Find a layer…" autocomplete="off" aria-describedby="map-layer-filter-status">
+          <p id="map-layer-filter-status" class="key1" role="status" hidden></p>
+        </div>
         <div id="legend" hidden></div>
-        <details class="sec" open><summary>Base map geometry</summary>
+        <details class="sec" data-layer-family="reference" open><summary>Base map geometry</summary>
           <p class="key1">Source geometry with its own vintage and coverage. The street-data year filter does not apply.</p>
           <div id="reference-groups"><p class="foot">Checking reference layers…</p></div>
         </details>
-        <details class="sec"><summary>Street data</summary>
+        <details class="sec" data-layer-family="street"><summary>Street data</summary>
           <div class="views" id="views" aria-label="Street data views"></div>
           <div id="data-groups"><p class="foot">Loading the source catalog…</p></div>
           <label class="since">Observation/inventory year <select id="since" aria-label="Earliest street data year"></select> onward</label>
