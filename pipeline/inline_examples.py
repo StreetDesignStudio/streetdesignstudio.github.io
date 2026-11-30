@@ -72,7 +72,8 @@ class Artwork:
                         url=route+f'#sheet-{position}'
                         label=code+(f' · sheet {position} of {count}' if count>1 else '')
                         self.urls[url]=Example(parent.source,label,parent.title,url,row['image'])
-        retired = set(read('data/ca_deleted_signs.json')['codes'])
+        from sign_scope import removed as unpublished_signs
+        retired = set(read('data/ca_deleted_signs.json')['codes']) | set(unpublished_signs())
         for sign in read('data/signs/signs.json'):
             if sign['code'] in retired or not sign.get('svg'):
                 continue

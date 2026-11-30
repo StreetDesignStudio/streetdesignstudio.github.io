@@ -33,7 +33,10 @@ official.update({
 })
 targets={k.casefold():v for k,v in official.items()}
 candidates=defaultdict(set)
+from sign_scope import removed as unpublished_signs
+_unpublished=unpublished_signs()
 for s in read('data/signs/signs.json'):
+    if s['code'] in _unpublished:continue          # no page: the code stays plain text
     candidates[s['code'].upper()].add(BASE+'/signs/'+s['slug']+'/')
 for s in read(DIST/'data/details.json'):
     if s['type']=='Standard drawing' and re.fullmatch(r'[A-Z][A-Z\d .-]*\d[A-Z\d.-]*',s['num']):

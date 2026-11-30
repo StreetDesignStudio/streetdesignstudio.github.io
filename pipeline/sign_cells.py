@@ -191,7 +191,10 @@ def build(libredwg: Path, libdxfrw: Path | None = None, dest=PACK):
     with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(dest.with_suffix('.tmp'), 'w', zipfile.ZIP_DEFLATED) as out:
         tmp = Path(tmp)
         for rec, text, bounds in rows:
-            data, record, found = encode(rec, text, bounds, tmp, libredwg, libdxfrw)
+            try:
+                data, record, found = encode(rec, text, bounds, tmp, libredwg, libdxfrw)
+            except subprocess.CalledProcessError as error:
+                raise SystemExit(f"Cell for {rec.get('id')} ({rec.get('code')}) failed: {error}")
             warnings.update(found)
             info = zipfile.ZipInfo('dwg/' + rec['id'] + '.dwg', (1980, 1, 1, 0, 0, 0))
             out.writestr(info, data, zipfile.ZIP_DEFLATED, compresslevel=9)
