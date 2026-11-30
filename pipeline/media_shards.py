@@ -205,8 +205,9 @@ if __name__ == '__main__':
     ap.add_argument('--deploy', action='store_true')
     a = ap.parse_args()
     rules = json.loads(RULES.read_text())
-    if a.deploy and not os.environ.get('MEDIA_TOKEN'):
-        # until the media repos and their token exist, the site keeps every file on its own Pages site
+    if not os.environ.get('MEDIA_TOKEN'):
+        # until the media repos and their token exist, the site keeps every file on its own Pages site;
+        # pull requests do the same so their size budget matches what main will publish
         print('::warning::MEDIA_TOKEN is not set: media stays on the main site (see data/reference/storage.json)')
         sys.exit(0)
     totals = split(rules)

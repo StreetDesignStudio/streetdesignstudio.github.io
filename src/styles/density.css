@@ -40,7 +40,8 @@
   .home-cad-grid:not(.slide-row){grid-template-columns:repeat(4,1fr)}
   .home-cad-grid:not(.slide-row) a :is(p,span:not(:first-child)){display:none}
   .mtiles{grid-template-columns:repeat(4,1fr)}
-  .mtile{font-size:.72rem}
+  .mtile{font-size:.72rem;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}   /* count under the name: no mid-word breaks */
+  .mtile strong{hyphens:manual}
   .vis-strip.slide-row,.cad-hub-grid.slide-row,.home-cad-grid.slide-row,.agency-cards.slide-row,.rel-grid.slide-row,.authority-books.slide-row,.guide-list.slide-row{--slide-card:9.5rem}
   .type-gallery.slide-row{--slide-card:12rem}
   .mcat-sec .slide-row{--slide-card:var(--card-size,9rem)}
@@ -117,3 +118,5 @@ details.page-sec:has(> summary [hidden]){display:none}
 .dl-filter.in-section{margin-top:.1rem}
 @media(max-width:40rem){.sdetail .sss-ms-wrap{--reader-window-height:36dvh}}
 .sl-markdown-content:has(.mtiles) .page-nav-links{display:none}
+/* CAD Store band on phones: name and cart on one row, departments scroll on their own full-width row */
+@media (max-width:40rem){.cad-store{flex-wrap:wrap;row-gap:.3rem}.cad-store-name{border-right:0;margin-right:auto}.cad-store .cad-tabs{order:3;flex-basis:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}

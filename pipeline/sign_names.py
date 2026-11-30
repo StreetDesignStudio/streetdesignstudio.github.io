@@ -65,9 +65,14 @@ def identity(rec):
     """What a record draws: two records with one identity are the same sign."""
     named = overrides().get(rec['id'])
     if named:
-        return named                                         # told apart by hand (sign-block-names.json)
+        return handed(named)                                 # told apart by hand (sign-block-names.json)
     raw = raw_identity(rec)
-    return renamed().get(raw, raw)                           # every drawing of a renamed sign takes its name
+    return handed(renamed().get(raw, raw))                   # every drawing of a renamed sign takes its name
+
+
+def handed(code):
+    """W1-4(LT), W1-4(L) and W1-4L are one sign: the left-hand face."""
+    return re.sub(r'\(([LR])T?\)$', r'\1', code)
 
 
 _renamed = None

@@ -34,8 +34,12 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   (118 records), plus (2026-11-29) 148 California signs sized from Caltrans specification sheets
   (`data/reference/ca-sign-spec-sizes.json`, size read from each sheet and checked against the face aspect; sheets
   where the table was ambiguous were read by eye) and 239 more CA-adopted federal signs: 505 records.
-  Faces that came out blank or solid (yellow CA faces, logo panels) are left out. `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
-  the CAD Store lists them with the native drawings (`data-face="standard"`). 1,314 blocks in all.
+  Faces that came out blank or solid (yellow CA faces, logo panels) are left out.
+- Traced faces are one solid HATCH with every ring as a path, simplified to 1.2 px of the 1000 px trace
+  (about 0.1% of the sign): drawings are about a third of their first size and look the same.
+- Hand: `sign_names.handed()` makes W1-4(LT), W1-4(L) and W1-4L one sign, so plan-set drawings of a handed
+  sign fold into the standard one (1,523 blocks). `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
+  the CAD Store lists them with the native drawings (`data-face="standard"`). 1,523 blocks in all.
 - Master DWG: `/tmp/master/rebuild.py` lays the contact sheet out by `sign_names.group`; re-encode, read back
   with both readers, `zstd --patch-from` into `names-master.patch.zst`, and pin the new hash in `MASTER_NAMES`.
 - Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`

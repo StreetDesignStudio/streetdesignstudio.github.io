@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 
 BASE = '/SoCal-Super-Standards'
-CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Pavement markings'),
+CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Markings'),
             ('signals/cad', 'Signals and survey'),
             ('markings/line-types', 'Line types', 'cad-line-types'), ('cad', 'Custom blocks', 'make'),
             ('cad', 'Setup files', 'setup')]
