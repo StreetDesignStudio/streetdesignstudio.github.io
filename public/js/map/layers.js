@@ -9,7 +9,7 @@ export async function createDataLayers(ctx) {
   const empty={type:'FeatureCollection',features:[]};
   const $ = s => root.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const V = '?v=' + (ctx.dataVersion || 1);
-  let REG = null, IDX = {}, SINCE_Y = 2021; const SPEC = {}, IDS = {}, BASEF = {};
+  let REG = null, IDX = {}, SINCE_Y = 2021, catalogSource = 'live'; const SPEC = {}, IDS = {}, BASEF = {};
   const tpl = (t, p) => String(t || '').replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '').replace(/\s+/g, ' ').replace(/^\s*(and|at|to)\s+|\s+(and|at|to)\s*$/g, '').trim();
   const fmt = (v, f) => v === undefined || v === null || v === '' ? null : f === 'num' ? Number(v).toLocaleString() : f === 'mph' ? `${v} mph` : f === 'money' ? `$${Number(v).toFixed(2)}`
     : f === 'date' && +v > 1e11 ? new Date(+v).toISOString().slice(0, 10) : String(v);
@@ -18,7 +18,15 @@ export async function createDataLayers(ctx) {
 
   async function init() {
     const get = (u, d) => fetch(ctx.dataURL(u) + V,{signal:AbortSignal.timeout(20000)}).then(r => r.ok ? r.json() : d).catch(() => d);
+    const validRegistry = value => !!value && Array.isArray(value.layers) && value.layers.length > 0 && Array.isArray(value.groups) && typeof value.since === 'string';
+    const validIndex = value => !!value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length > 0;
     [REG, IDX] = await Promise.all([get('data/layers.json', null), get('data/layers/index.json', {})]);
+    if (!validRegistry(REG) || !validIndex(IDX)) {
+      const saved = await get(ctx.siteURL('data/street-layer-snapshot.json'), null);
+      if (validRegistry(saved?.registry) && validIndex(saved?.index)) {
+        REG = saved.registry; IDX = saved.index; catalogSource = 'snapshot';
+      } else { REG = null; IDX = {}; catalogSource = 'unavailable'; }
+    }
     if (!REG) { $('#data-groups').textContent='Street inventory catalog unavailable. Retry this page or use Sources and downloads.'; return; }
     SINCE_Y = +REG.since.slice(0, 4);
     const box = $('#data-groups'); if (!box) return;
@@ -26,7 +34,8 @@ export async function createDataLayers(ctx) {
     const groups = REG.groups.map(g => ({g, ls: REG.layers.filter(l => l.group === g.id)})).filter(x => x.ls.length);
     $('#views').innerHTML = groups.map(({g, ls}) => `<button data-view="${g.id}" ${ls.some(ready) ? '' : 'disabled'}><i style="--c:${g.color}"></i>${esc(g.title)}</button>`).join('')
       + '<button data-view="" class="clear">Clear</button>';
-    box.innerHTML = groups.map(({g, ls}) => `<details data-g="${g.id}"><summary><i style="--c:${g.color}"></i>${esc(g.title.toUpperCase())}<span class="n"></span></summary><div class="chips">${ls.map(l => { const s = IDX[l.id] || {};
+    const catalogNotice = catalogSource === 'snapshot' ? '<p class="note-x stale" role="status">Using the saved street-data catalog. The live catalog is unavailable.</p>' : '';
+    box.innerHTML = catalogNotice + groups.map(({g, ls}) => `<details data-g="${g.id}"><summary><i style="--c:${g.color}"></i>${esc(g.title.toUpperCase())}<span class="n"></span></summary><div class="chips">${ls.map(l => { const s = IDX[l.id] || {};
       const n = ready(l) ? ` <small>${s.count.toLocaleString()}${s.error?' · retained':''}</small>` : ''; 
       return `<button data-dl="${l.id}" ${ready(l) ? '' : 'disabled'} title="${esc(s.error?'Retained earlier tiles; latest refresh failed: '+s.error:ready(l)?l.source.name:s.skipped||'Not built yet')}"><i class="${l.geom === 'line' ? 'ln' : l.geom === 'polygon' ? 'sq' : ''}" style="--c:${g.color}"></i>${esc(l.title)}${n}</button>`; }).join('')}</div></details>`).join('');
     const yrs = []; for (let y = SINCE_Y; y <= new Date().getFullYear(); y++) yrs.push(y);
@@ -150,7 +159,7 @@ export async function createDataLayers(ctx) {
 
   let hitTest=()=>false,restoreDateFilter=()=>{};
   await init();
-  return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,
+  return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,catalogSource,
     getState:()=>REG?REG.layers.filter(l=>isOn(l.id)).map(l=>l.id):[],
     setState(ids){restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}},
     report,destroy(){clearTimeout(hoverTimer);for(const args of ownedEvents)map.off(...args);}

@@ -52,6 +52,8 @@ async function start(){
       $('#transit-owner').textContent='Visible stop source: '+(owner==='atlas:stops'?'municipal atlas':'street inventory')+'. The other stop overlay is off.';
     }
   };
+  const loadingText='Loading map…';
+  root.inert=true;root.setAttribute('aria-busy','true');message(loadingText);
   try{
     await script(urls.siteURL('vendor/map/maplibre-gl.js'));
     await script(urls.siteURL('vendor/map/pmtiles.js'));
@@ -90,14 +92,14 @@ async function start(){
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;
-    app.ready=true;root.dataset.ready='true';if(!status.textContent)message('');
+    app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
   }catch(error){
     console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
     for(const dispose of disposers.splice(0))dispose();map?.remove();map=null;app.map=null;
     $('#atlas-map').textContent='Interactive map unavailable';ctx.map=null;
     municipal=await createMunicipal(ctx);app.controllers.municipal=municipal;app.ready=true;root.dataset.ready='fallback';
     restoring=false;
-  }
+  }finally{root.inert=false;root.setAttribute('aria-busy','false');}
   function setBasemap(value){
     basemap=['local','street','aerial'].includes(value)?value:'local';$('#atlas-basemap').value=basemap;
     writeQuery({b:basemap==='local'?null:basemap});

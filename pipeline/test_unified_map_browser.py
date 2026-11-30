@@ -88,7 +88,10 @@ def run(browser, base):
     browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
     browser.set_window_size(1600, 1000)
     browser.get(base + "map/")
+    wait.until(lambda d: d.execute_script("return !!window.SSSMap"))
+    assert browser.execute_script("return window.SSSMap.ready || document.querySelector('[data-unified-map]').inert")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready === true"))
+    assert browser.execute_script("const root=document.querySelector('[data-unified-map]');return !root.inert && root.getAttribute('aria-busy')==='false'")
     assert choices(browser, "city") == {p["id"] for p in cities}
     assert choices(browser, "county") == set(CITY_COUNTS)
     assert len(browser.find_elements(By.CSS_SELECTOR, "#atlas-map canvas.maplibregl-canvas")) == 1
@@ -147,15 +150,32 @@ def run(browser, base):
     assert browser.execute_script("return window.SSSAgency.active") == ""
     assert choices(browser, "county") == set(CITY_COUNTS)
 
+    # A failed live catalog uses the bundled snapshot and preserves saved choices.
+    browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS + [
+        "*fp-sign-inventory/data/layers.json*", "*fp-sign-inventory/data/layers/index.json*",
+    ]})
+
     # Legacy sign queries are harmless; shared parameters and camera hashes survive changes.
     browser.get(base + "map/?city=" + PASADENA + "&topic=crosswalks&code=R1-1&l=lacity_adt,transit_routes&retained=test#15/34.14764/-118.14765")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
+    assert browser.execute_script("return window.SSSMap.controllers.layers.catalogSource") == "snapshot"
     assert query(browser, "code") == "R1-1" and query(browser, "retained") == "test"
     assert set(query(browser, "l").split(",")) == {"lacity_adt", "transit_routes"}
     assert browser.execute_script("return Math.abs(window.SSSMap.map.getCenter().lng+118.14765)<.001")
-    browser.execute_script("window.SSSMap.controllers.layers.setVisible('county_signals',true)")
-    assert query(browser, "code") == "R1-1" and query(browser, "retained") == "test"
-    assert set(query(browser, "l").split(",")) == {"lacity_adt", "transit_routes", "county_signals"}
+    layer_state = browser.execute_script("""
+      const ctl=window.SSSMap.controllers.layers;
+      ctl.setVisible('county_signals',true);
+      return {url:location.href,active:ctl.getState(),catalog:ctl.catalogSource,
+        requested:['lacity_adt','transit_routes','county_signals'].map(id=>({
+          id,disabled:document.querySelector('[data-dl="'+id+'"]')?.disabled,
+          count:ctl.index[id]?.count,tiles:ctl.index[id]?.tiles}))};
+    """)
+    expected_layers = {"lacity_adt", "transit_routes", "county_signals"}
+    changed_query = parse_qs(urlsplit(layer_state["url"]).query)
+    assert set(layer_state["active"]) == expected_layers, layer_state
+    assert set(changed_query.get("l", [""])[0].split(",")) == expected_layers, layer_state
+    assert changed_query.get("code") == ["R1-1"] and changed_query.get("retained") == ["test"], layer_state
+    browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
 
     specs = browser.execute_script("return Object.keys(window.SSSMap.controllers.layers.specs)")
     assert len(specs) == 22, specs
