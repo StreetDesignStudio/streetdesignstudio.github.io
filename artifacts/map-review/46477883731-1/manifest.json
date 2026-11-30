@@ -1,0 +1,66 @@
+{
+  "schema": "sss.map-review.v1",
+  "repository": "drzkid96/SoCal-Super-Standards",
+  "headCommit": "f341c2651afdaed697194e18e2483c2762dac4c1",
+  "testedCommit": "8f941cbc7de2a4e4c4a1aa088811d6b2838c3405",
+  "workflowRun": 46477883731,
+  "workflowAttempt": 1,
+  "browserGateOutcome": "success",
+  "branch": "review/unified-map-46477883731-1",
+  "images": [
+    {
+      "file": "desktop1440-map-context.png",
+      "path": "artifacts/map-review/46477883731-1/desktop1440-map-context.png",
+      "bytes": 214781,
+      "sha256": "6f7166e1ee70c1f047039284f729d8d1497be8164b3f28a69c2cdac05a134581",
+      "gitBlobSha": "8f7fa9cef95e1bf7c6fc6471fc6b8b7c58b5d336",
+      "width": 1425,
+      "height": 1089
+    },
+    {
+      "file": "desktop1440-engineering-layers.png",
+      "path": "artifacts/map-review/46477883731-1/desktop1440-engineering-layers.png",
+      "bytes": 118384,
+      "sha256": "bfbd22e521d9f25a813774175c3dee3a0364cd80d3374c7341c2a02b49a5135f",
+      "gitBlobSha": "912dbe61c4f42f6979b07dc51221bc0551d05c4b",
+      "width": 1425,
+      "height": 1089
+    },
+    {
+      "file": "mobile390-map-context.png",
+      "path": "artifacts/map-review/46477883731-1/mobile390-map-context.png",
+      "bytes": 70139,
+      "sha256": "b9ade8c0f279f6c74967d92046a557be297816b9db2f6695c2292e855934ee42",
+      "gitBlobSha": "6974a3ac0447507bd191208656342e918dfa7a7c",
+      "width": 390,
+      "height": 1196
+    },
+    {
+      "file": "mobile390-engineering-layers.png",
+      "path": "artifacts/map-review/46477883731-1/mobile390-engineering-layers.png",
+      "bytes": 88370,
+      "sha256": "4d6f0c549e41ef4b53e45fadd3d272348f4d708f4e36a716540104121076380f",
+      "gitBlobSha": "02de5680762b32e39e9733cd22ba143c107fd0c3",
+      "width": 390,
+      "height": 1196
+    },
+    {
+      "file": "desktop1440-concept.png",
+      "path": "artifacts/map-review/46477883731-1/desktop1440-concept.png",
+      "bytes": 146787,
+      "sha256": "a21ae66a51ad26cac47996738411af72a2b71b463e9ec6d47f65eb09ea9f6895",
+      "gitBlobSha": "ba7ceda3d574bfb7552bb7852b2b308f961fe075",
+      "width": 1425,
+      "height": 1159
+    },
+    {
+      "file": "mobile390-concept.png",
+      "path": "artifacts/map-review/46477883731-1/mobile390-concept.png",
+      "bytes": 120899,
+      "sha256": "a0ba6ae9219200824bec64ce0d3581495a033e6cd0c8ea9b504b7e46994179ae",
+      "gitBlobSha": "25b5ef4af21145e06db3c632a84a196a72fb253b",
+      "width": 390,
+      "height": 1680
+    }
+  ]
+}
