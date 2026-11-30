@@ -45,7 +45,7 @@ const cityAgencyDocs = [
 const ladotDocs = ladotCfg.map(doc => ({ label: doc.short, link: `/${doc.slug}/` }));
 
 export default defineConfig({
-  site: 'https://streetdesign.studio',
+  site: 'https://drzkid96.github.io',
   trailingSlash: 'always',
   redirects: Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('.standards/redirects.json','utf8'))).map(([from, to]) => [from, ''+to])),
   integrations: [
@@ -55,7 +55,9 @@ export default defineConfig({
     } } },
     starlight({
       title: 'Street Design Studio',
-      description: 'Southern California transportation standards. Browse by municipality, issuing agency, guide, design topic or drawing number.',
+      logo: { src: './src/assets/logo.svg', alt: '' },
+      favicon: '/favicon.svg',
+      description: 'Southern California transportation design standards hub. Browse by municipality, issuing agency, guide, design topic or drawing number.',
       customCss: [
         '@fontsource/albert-sans/400.css',
         '@fontsource/albert-sans/500.css',
@@ -79,6 +81,11 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       head: [
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#00574A' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'Street Design Studio' } },
         { tag: 'script', attrs: { src: '/js/jurisdiction.js?v=' + scriptVersion('jurisdiction'), defer: true } },
         { tag: 'script', attrs: { src: '/js/search.js?v=' + scriptVersion('search'), defer: true } },
         { tag: 'script', attrs: { src: '/js/site.js?v=' + scriptVersion('site'), defer: true } },

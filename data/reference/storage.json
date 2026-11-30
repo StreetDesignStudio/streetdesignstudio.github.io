@@ -1,5 +1,5 @@
 {
-  "note": "Media shards: each repo below serves its folders as its own GitHub Pages project site under the same domain as the main site (streetdesign.studio/<repo>/). pipeline/media_shards.py moves these folders out of the built site and rewrites every link. Downloads live in a shard too, because release assets of a private repo are not public. Add space by adding a repo here and moving folders to it.",
+  "note": "Media shards: each repo below serves its folders as its own GitHub Pages project site under the same domain as the main site (drzkid96.github.io/<repo>/). pipeline/media_shards.py moves these folders out of the built site and rewrites every link. Downloads live in a shard too, because release assets of a private repo are not public. Add space by adding a repo here and moving folders to it.",
   "owner": "drzkid96",
   "warnBytes": 900000000,
   "limitBytes": 1000000000,

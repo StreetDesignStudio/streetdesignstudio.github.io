@@ -25,7 +25,7 @@ STOPS = 'https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHrailroad/CA_Tran
 SHN = 'https://geodata.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles/FeatureServer/0'
 HPMS = 'https://www.arcgis.com/sharing/rest/content/items/5e6a977c2d7c4ec1bdc82e684d3384f2'
 EDGES = 'https://www2.census.gov/geo/tiger/TIGER2025/EDGES/'
-HEADERS = {'User-Agent':'Street Design Studio geographic index (streetdesign.studio)'}
+HEADERS = {'User-Agent':'Street Design Studio geographic index (drzkid96.github.io)'}
 
 def get(url, headers=None, timeout=90):
     for attempt in range(3):
