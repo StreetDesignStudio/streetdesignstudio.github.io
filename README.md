@@ -49,3 +49,7 @@ For a new geographic release install GDAL (including `ogr2ogr`), `pyshp==2.3.1`,
 The City of Pasadena GIS supplement covers named in-city centerlines. It includes the city street classification and source record ID. Inspect `api/v2/road-context.json` for the edition, extent and GeoJSON file. Routine builds use the reviewed snapshot. Refresh that source with `python pipeline/atlas/supplement.py --refresh`.
 
 The compiler also runs `pipeline/atlas/operator_feeds.py`. It pairs each multi-operator record with native GTFS trips and stop times, retaining the original feed group when the stop location or route set differs.
+
+## Integrations
+
+Snippets waiting to be integrated live in `integrations/` (see `integrations/README.md`), for example `integrations/sign-match/`: identify a sign code from a photo by matching it to `public/signs`.
