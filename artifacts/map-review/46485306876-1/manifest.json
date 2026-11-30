@@ -1,0 +1,67 @@
+{
+  "schema": "sss.map-review.v1",
+  "repository": "drzkid96/SoCal-Super-Standards",
+  "headCommit": "f341c2651afdaed697194e18e2483c2762dac4c1",
+  "testedCommit": "8f941cbc7de2a4e4c4a1aa088811d6b2838c3405",
+  "workflowRun": 46485306876,
+  "workflowAttempt": 1,
+  "browserGateOutcome": "partial-support-only",
+  "branch": "review/unified-map-46485306876-1",
+  "images": [
+    {
+      "file": "desktop1440-sources-downloads.png",
+      "path": "artifacts/map-review/46485306876-1/desktop1440-sources-downloads.png",
+      "bytes": 215024,
+      "sha256": "251c171b91dae5dcb940bcb3de3ed0916955c21307e5bdf15324b0a7f05d09ed",
+      "gitBlobSha": "56f152f265ffca125ad42e8c38c65c2fb4558d24",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-sources-downloads.png",
+      "path": "artifacts/map-review/46485306876-1/mobile390-sources-downloads.png",
+      "bytes": 56068,
+      "sha256": "f4060ccf884a6b1f29b974ac4e35175020b946eb73aeece6c552aa7a0cb7f810",
+      "gitBlobSha": "225255b773a8b04a8abf43e59232c30aecdfe465",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "desktop1440-cad-base-map.png",
+      "path": "artifacts/map-review/46485306876-1/desktop1440-cad-base-map.png",
+      "bytes": 159777,
+      "sha256": "d4f705f48708862d8abe3f370535ca8ae778916e16766009cf1b4f2074c357df",
+      "gitBlobSha": "4c1e7a92f4add5d0988f07163388d07a111a7013",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-cad-base-map.png",
+      "path": "artifacts/map-review/46485306876-1/mobile390-cad-base-map.png",
+      "bytes": 86916,
+      "sha256": "506eb5220667e61ae1ec36ea67ca3f0aca02bc7e668775449e22024f6ca569f7",
+      "gitBlobSha": "f4d287c7c5f91e01315a62c8814e6dee7bd73da2",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "reviewToolsCommit": "dfe3e59efb22e681ca0fbc16076eaa90db5f0f46",
+  "renderedBuild": {
+    "workflowRun": 46477883731,
+    "workflowAttempt": 1,
+    "workflowUrl": "https://github.com/drzkid96/SoCal-Super-Standards/actions/runs/46477883731",
+    "headCommit": "f341c2651afdaed697194e18e2483c2762dac4c1",
+    "testedCommit": "8f941cbc7de2a4e4c4a1aa088811d6b2838c3405",
+    "artifactId": 15405879034,
+    "artifactName": "github-pages",
+    "artifactBytes": 832526322,
+    "artifactDigest": "sha256:8b6ec5ac895416d0e05215a9b363ee99e770c174fae4fea704dfc7fef32c34ef",
+    "digestEvidence": "GitHub artifact metadata",
+    "reviewToolsCommit": "dfe3e59efb22e681ca0fbc16076eaa90db5f0f46",
+    "reviewScope": "Sources and CAD layout only",
+    "geometryVerification": "not performed"
+  },
+  "reviewScope": "Sources and CAD layout only",
+  "supportCaptureOutcome": "success",
+  "geometryVerification": "not performed"
+}
