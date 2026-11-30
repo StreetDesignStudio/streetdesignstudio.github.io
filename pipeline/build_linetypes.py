@@ -2,7 +2,7 @@
 import json, os, re, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from striping_db import D, MARKERS
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 items = {i["detail"].upper().replace("DETAIL ", ""): i for i in json.load(open("data/markings/items.json")) if i["kind"] == "line" and i["detail"].startswith("Detail")}
 figs = {}
@@ -62,7 +62,7 @@ if os.path.exists("data/caltrans_2026_details.json") and os.path.exists("data/do
     m = json.load(open("data/caltrans_2026_details.json"))
     for sheet, dets in m["sheets"].items():
         for dn in dets:
-            CT[dn] = (sheet, "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-" + sheet.lower() + "/")
+            CT[dn] = (sheet, "/details/caltrans/caltrans-std-plans-2026-" + sheet.lower() + "/")
     CT_DEL, CT_ED = set(m["deleted"]), "2026"
 else:
     CT_SHEETS = {
@@ -74,7 +74,7 @@ else:
     if os.path.exists("data/docs/caltrans__standard-plans-2018.json"):
         for sheet, dets in CT_SHEETS.items():
             for dn in dets.split():
-                CT[dn] = (sheet, "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2018-" + sheet.replace("RSP ", "").lower() + "/")
+                CT[dn] = (sheet, "/details/caltrans/caltrans-std-plans-2018-" + sheet.replace("RSP ", "").lower() + "/")
 rows_html, data = [], []
 for rec in D:
     k = rec["d"]

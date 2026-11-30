@@ -2,7 +2,7 @@
 LADOT documents and drawings, signs and figures. Output: src/content/docs/topics/<slug>.md + index."""
 import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-ROOT, BASE = ".", "/SoCal-Super-Standards"
+ROOT, BASE = ".", ""
 esc = lambda t: html.escape(str(t), quote=False)
 ca = json.load(open("data/ca-mutcd/sections.json"))
 fed = {s["num"]: s for s in json.load(open("data/mutcd/sections.json"))}

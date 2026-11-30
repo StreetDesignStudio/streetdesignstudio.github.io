@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 2 (page 105)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0105.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0105.webp" alt="S-58.16 sheet 1"></a><figcaption>Red Book S-58.16, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p105">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0105.webp"><img loading="lazy" src="/figs/ladot/red-book/p0105.webp" alt="S-58.16 sheet 1"></a><figcaption>Red Book S-58.16, sheet 1. <a href="/ladot/red-book/07-pages-97-112/#p105">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>* Width can be increased by 12 inches to accommodate &quot;North&quot; or &quot;South&quot; legend.</p>
 <div class="dwg-callouts"><strong>Callouts:</strong> Installation per Std. Dwg. S-98.0. Unistrut installation (Detail &quot;A&quot;). Cantilever pole with 12&#x27; arm (Std. Dwg. S98.0). 1&quot; flex conduit. Trailblazer LED sign. Static guide sign (optional).</div>
@@ -25,7 +25,7 @@ tableOfContents: false
 
 ### Sheet 2 of 2 (page 106)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0106.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0106.webp" alt="S-58.16 sheet 2"></a><figcaption>Red Book S-58.16, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p106">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0106.webp"><img loading="lazy" src="/figs/ladot/red-book/p0106.webp" alt="S-58.16 sheet 2"></a><figcaption>Red Book S-58.16, sheet 2. <a href="/ladot/red-book/07-pages-97-112/#p106">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Trailblazer signs to be used in conjunction with static freeway overhead guide signs.</li>
@@ -50,4 +50,4 @@ tableOfContents: false
 </ol>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-98-0/"><b>S-98.0</b> Sign, Cantilever, 12&#x27; Arm Special (Arm Mounting Height 20&#x27;-6&quot;)<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/curb-parking-loading/">Curb, parking and loading zones</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/street-name-and-guide-signs/">Street name and guide signs</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-conduit">conduit</a> &middot; <b>Signs:</b> <a href="/SoCal-Super-Standards/keywords/#c-guidesign">guide sign</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/details/ladot/red-book-s-98-0/"><b>S-98.0</b> Sign, Cantilever, 12&#x27; Arm Special (Arm Mounting Height 20&#x27;-6&quot;)<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/curb-parking-loading/">Curb, parking and loading zones</a> <a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/topics/street-name-and-guide-signs/">Street name and guide signs</a> <a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/keywords/#c-conduit">conduit</a> &middot; <b>Signs:</b> <a href="/keywords/#c-guidesign">guide sign</a></dd></div></dl></section>

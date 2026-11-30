@@ -4,7 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 LADOT_REPORT = 'https://ladot.lacity.gov/sites/default/files/documents/annual-report-year-2023.pdf'
 DIB = 'https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf'
 TRANSIT = {r[0]:r[4] for r in json.loads(Path('data/reference/transit-guides.json').read_text())}

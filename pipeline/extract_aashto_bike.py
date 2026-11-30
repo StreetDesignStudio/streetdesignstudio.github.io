@@ -21,7 +21,7 @@ import argparse, html, json, os, re, sys
 import pymupdf
 from PIL import Image
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 
 

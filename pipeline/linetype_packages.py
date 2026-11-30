@@ -1,4 +1,4 @@
-"""Line type packages for SoCal Super Standards, extracted from LA plan drawings (Westwood signing and striping,
+"""Line type packages for Street Design Studio, extracted from LA plan drawings (Westwood signing and striping,
 TS-1 and topographic survey). Their line type tables were read into data/reference/plan-linetypes.json
 (ODA File Converter to DXF, then ezdxf). This writes the three .lin packages to public/downloads/cad-tools and
 checks that every pattern parses.
@@ -65,7 +65,7 @@ ALIAS = {'R-SOLID': 'R-Solid'}
 os.makedirs('public/downloads/cad-tools', exist_ok=True)
 report = {}
 for fn, (head, items) in PACKS.items():
-    lines = [f';; {fn[:-4]}', f';; {head}', ';; SoCal Super Standards. Load with LINETYPE > Load > File.', '']
+    lines = [f';; {fn[:-4]}', f';; {head}', ';; Street Design Studio. Load with LINETYPE > Load > File.', '']
     doc = ezdxf.new('R2018'); ok = 0
     for name, desc in items:
         rec = L[ALIAS.get(name, name)]

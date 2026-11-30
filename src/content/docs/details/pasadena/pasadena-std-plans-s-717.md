@@ -15,7 +15,7 @@ tableOfContents: false
 
 ## Sheet
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/pasadena/standard-plans/p0022.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/pasadena/standard-plans/p0022.webp" alt="S-717 sheet 1"></a><figcaption>Pasadena Std. Plans S-717, sheet 1. <a href="/SoCal-Super-Standards/pasadena/standard-plans/01-pages-1-23/#p22">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/pasadena/standard-plans/p0022.webp"><img loading="lazy" src="/figs/pasadena/standard-plans/p0022.webp" alt="S-717 sheet 1"></a><figcaption>Pasadena Std. Plans S-717, sheet 1. <a href="/pasadena/standard-plans/01-pages-1-23/#p22">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">Notes</h5>
 <ol class="dwg-notes">
@@ -25,4 +25,4 @@ tableOfContents: false
 <div class="dwg-callouts"><strong>Callouts:</strong> 760 mm (30&quot;) high intensity R1R. 11 mm (7/16&quot;) hole, 9.5 mm (3/8&quot;) rivet. Galvanized 65 mm (2 1/2&quot;) O.D. square tube (12 gauge), 3.0 m (10&#x27;) long, ASTM-A446. Galvanized 75 mm (3&quot;) O.D. square anchor tube [wall thickness 5 mm (3/16&quot;)], 610 mm (24&quot;) long, ASTM-A500 Grade B. 11 mm (7/16&quot;) dia. hole in each tube for 9.5 mm (3/8&quot;) drive rivet. Plug end of anchor tube to exclude concrete. Tamped backfill (typical).</div>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Similar at other agencies</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/mpp-531-s-410-4-2/"><b>S-410.4.2</b> Parking Meter Post Installation Concrete Setting<span>MPP 531</span></a></dd></div><div><dt>Index entries</dt><dd><b>Poles, foundations and structures:</b> <a href="/SoCal-Super-Standards/keywords/#c-signpost">sign post</a> &middot; <b>Signs:</b> <a href="/SoCal-Super-Standards/keywords/#c-stopsign">stop sign</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/SoCal-Super-Standards/keywords/#c-sidewalk">sidewalk</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Similar at other agencies</dt><dd><a class="xchip" href="/details/ladot/mpp-531-s-410-4-2/"><b>S-410.4.2</b> Parking Meter Post Installation Concrete Setting<span>MPP 531</span></a></dd></div><div><dt>Index entries</dt><dd><b>Poles, foundations and structures:</b> <a href="/keywords/#c-signpost">sign post</a> &middot; <b>Signs:</b> <a href="/keywords/#c-stopsign">stop sign</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/keywords/#c-sidewalk">sidewalk</a></dd></div></dl></section>

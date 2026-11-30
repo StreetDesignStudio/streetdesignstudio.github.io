@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r53dca.webp" alt="R53D(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r53dca.webp" alt="R53D(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R53D(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Autos With Trailers Trucks Prohibited regulatory sign</dd>
 <dt>Legend</dt><dd>AUTOS WITH TRAILERS TRUCKS PROHIBITED</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r53">R53 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r53">R53 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-12(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R53D%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b45">CA MUTCD 2026 &sect;2B.45</a> Selective Exclusion Signs and Plaques</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b45">CA MUTCD 2026 &sect;2B.45</a> Selective Exclusion Signs and Plaques</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/r53bca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r53bca.webp" alt="R53B(CA)"><span><b>R53B(CA)</b> Trucks Right Lane Only regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r53eca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r53eca.webp" alt="R53E(CA)"><span><b>R53E(CA)</b> End Truck Lane Control regulatory sign</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/r53bca/"><img loading="lazy" src="/signs/ca/r53bca.webp" alt="R53B(CA)"><span><b>R53B(CA)</b> Trucks Right Lane Only regulatory sign</span></a><a class="rsign" href="/signs/r53eca/"><img loading="lazy" src="/signs/ca/r53eca.webp" alt="R53E(CA)"><span><b>R53E(CA)</b> End Truck Lane Control regulatory sign</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

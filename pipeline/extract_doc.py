@@ -19,7 +19,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 CFG_PATH, SLUG, ROOT = sys.argv[1:4]
 cfg = next(c for c in json.load(open(CFG_PATH)) if c["slug"] == SLUG)
-BASE = os.environ.get("SITE_BASE", "/SoCal-Super-Standards")
+BASE = os.environ.get("SITE_BASE", "")
 doc = pymupdf.open(cfg["path"])
 signs = {}
 try:

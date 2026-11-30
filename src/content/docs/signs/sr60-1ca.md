@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/sr60-1ca.webp" alt="SR60-1(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/sr60-1ca.webp" alt="SR60-1(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">SR60-1(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Right Lane Bus Lane Ahead regulatory sign</dd>
 <dt>Legend</dt><dd>RIGHT LANE BUS LANE AHEAD</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-sr60">SR60 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-sr60">SR60 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2G-1(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=SR60-1%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2g/#2g06">CA MUTCD 2026 &sect;2G.06</a> Preferential Lane Advance Signs (R3-12, R3-12e, R3-12f, R3-15, R3-15a, and R3-15d)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2g/#2g102ca">CA MUTCD 2026 &sect;2G.102(CA)</a> Regulatory Signs for Preferential Lanes at Metered On-Ramps</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2g/#2g06">CA MUTCD 2026 &sect;2G.06</a> Preferential Lane Advance Signs (R3-12, R3-12e, R3-12f, R3-15, R3-15a, and R3-15d)</li><li><a href="/ca-mutcd/2g/#2g102ca">CA MUTCD 2026 &sect;2G.102(CA)</a> Regulatory Signs for Preferential Lanes at Metered On-Ramps</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/sr60-2ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/sr60-2ca.webp" alt="SR60-2(CA)"><span><b>SR60-2(CA)</b> Right Lane Bus Lane Ahead On 4Th St.…</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/sr60-4ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/sr60-4ca.webp" alt="SR60-4(CA)"><span><b>SR60-4(CA)</b> Right Lane Bus Taxis Only 24 Hours regulatory…</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/sr60-6ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/sr60-6ca.webp" alt="SR60-6(CA)"><span><b>SR60-6(CA)</b> Right Lane Trains Right Turns Only 24 Hours…</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/sr60-8ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/sr60-8ca.webp" alt="SR60-8(CA)"><span><b>SR60-8(CA)</b> Right Lane Buses Taxis Only 6Am - 9Pm Mon…</span></a></div></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/transit/">Transit, bus lanes and bus stops</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/SoCal-Super-Standards/keywords/#c-buslane">bus lane</a></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/sr60-2ca/"><img loading="lazy" src="/signs/ca/sr60-2ca.webp" alt="SR60-2(CA)"><span><b>SR60-2(CA)</b> Right Lane Bus Lane Ahead On 4Th St.…</span></a><a class="rsign" href="/signs/sr60-4ca/"><img loading="lazy" src="/signs/ca/sr60-4ca.webp" alt="SR60-4(CA)"><span><b>SR60-4(CA)</b> Right Lane Bus Taxis Only 24 Hours regulatory…</span></a><a class="rsign" href="/signs/sr60-6ca/"><img loading="lazy" src="/signs/ca/sr60-6ca.webp" alt="SR60-6(CA)"><span><b>SR60-6(CA)</b> Right Lane Trains Right Turns Only 24 Hours…</span></a><a class="rsign" href="/signs/sr60-8ca/"><img loading="lazy" src="/signs/ca/sr60-8ca.webp" alt="SR60-8(CA)"><span><b>SR60-8(CA)</b> Right Lane Buses Taxis Only 6Am - 9Pm Mon…</span></a></div></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/topics/transit/">Transit, bus lanes and bus stops</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/keywords/#c-buslane">bus lane</a></dd></div></dl></section>
 <!-- /rel-sign -->

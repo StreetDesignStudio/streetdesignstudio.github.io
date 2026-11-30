@@ -6,7 +6,7 @@ import json
 import re
 import sys
 
-BASE='/SoCal-Super-Standards'
+BASE=''
 DIST=Path(sys.argv[1]) if len(sys.argv)>1 else Path('dist')
 def read(path):return json.loads(Path(path).read_text())
 

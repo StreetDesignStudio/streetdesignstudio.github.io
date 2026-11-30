@@ -13,7 +13,7 @@ except ImportError:
     pymupdf = None
 sys.path.insert(0, os.path.dirname(__file__))
 from topics_def import T, GROUPS
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 TOPIC_RX = {t[0]: re.compile(t[4] + "|" + t[6], re.I) for t in T}

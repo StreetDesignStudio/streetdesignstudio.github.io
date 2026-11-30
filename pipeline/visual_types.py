@@ -82,7 +82,7 @@ def graphic(title,r,caption,compact=False):
     image=(r.get('full') or r['img']).replace('/thumbs/figs/','/figs/')
     classes = 'type-example reading-example' if compact else 'type-example'
     thumbnail = image.replace('/figs/', '/thumbs/figs/', 1)
-    preview = thumbnail if compact and Path('public'+thumbnail.removeprefix('/SoCal-Super-Standards')).is_file() else image
+    preview = thumbnail if compact and Path('public'+thumbnail.removeprefix('')).is_file() else image
     return (f'<figure class="{classes}"><figcaption><strong>{escape(title)}</strong> {escape(caption)}</figcaption>'
             f'<a href="{image}"><img src="{preview}" loading="lazy" alt="{escape(title,quote=True)} — {escape(r["src"],quote=True)} {escape(r["num"],quote=True)}"></a>'
             f'<a class="source-sheet" href="{r["url"]}">{escape(r["src"])} · {escape(r["num"])} — open source</a></figure>')

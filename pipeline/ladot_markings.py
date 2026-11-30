@@ -8,7 +8,7 @@ belongs to. check_ladot_markings.py fails the build when one is left out.
 import html
 import re
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 esc = lambda t: html.escape(str(t), quote=False)
 
 # Signs, posts and signal hardware are not markings, even when an arrow or a crossing is in the title.

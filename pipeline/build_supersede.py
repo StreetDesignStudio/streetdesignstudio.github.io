@@ -7,7 +7,7 @@ Run after build_bulletins.py and build_index.py.
 """
 import collections, glob, json, os, re
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 CHECKED = "November 18, 2026"
 B = f"{BASE}/bulletins"
 det = json.load(open("public/data/details.json"))

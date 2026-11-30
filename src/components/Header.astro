@@ -1,7 +1,7 @@
 ---
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import { agencyCatalogVersion } from '../lib/agency-catalog';
-const BASE = '/SoCal-Super-Standards';
+const BASE = '';
 const path = Astro.url.pathname;
 const primary = [
   ['Guides','guides'], ['Topics','topics'], ['Municipalities','map'], ['Tools','tools'], ['CAD Store','cad'],
@@ -37,7 +37,6 @@ const directories = [
       <label>Figure columns<select data-pref="grid"><option value="auto">Automatic</option><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label>
       <label>Sheet scale<select data-pref="scale"><option value="100">Fit</option><option value="75">75%</option><option value="125">125%</option><option value="150">150%</option></select></label>
       <button type="button" data-open-checks hidden>Checks and calculators</button>
-      <a href="https://github.com/drzkid96/SoCal-Super-Standards">Site repository</a>
     </div>
   </details>
   <script is:inline src={BASE+'/js/agency-catalog-'+agencyCatalogVersion+'.js'}></script>

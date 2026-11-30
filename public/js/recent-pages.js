@@ -1,5 +1,5 @@
 (() => {
-  const base = '/SoCal-Super-Standards/';
+  const base = '/';
   const path = location.pathname;
   if (!path.startsWith(base)) return;
   try {

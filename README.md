@@ -1,8 +1,10 @@
-# SoCal Super Standards
+# Street Design Studio
+
+Southern California transportation design standards hub.
 
 Searchable traffic engineering standards for Southern California: CA MUTCD 2026, federal MUTCD, LADOT, FHWA, ADA, and design guides. Every rule links back to its source page.
 
-Live site: https://drzkid96.github.io/SoCal-Super-Standards/
+Live site: https://streetdesignstudio.github.io/
 
 ## How it works
 - `pipeline/` Python scripts turn the official PDFs into site content and structured data (each record keeps its source document and page).
@@ -21,10 +23,11 @@ Pushing to `main` deploys to GitHub Pages.
 
 ### Storage (room past the 1 GB Pages limit)
 
-GitHub Pages serves at most 1 GB per site, so the build splits it three ways:
-- **Main site** (this repo): pages, scripts, data and thumbnails.
-- **Media shards**: page images and publication PDFs, each set served by its own sibling repo on the same address (`drzkid96.github.io/sss-media-1/`, `sss-media-2/`). `data/reference/storage.json` maps folders to repos. After the tests, `pipeline/media_shards.py` moves those folders out of `dist/`, rewrites every link and checks each shard's size. On `main` it publishes each changed shard as a single commit on its `gh-pages` branch (secret `MEDIA_TOKEN`: contents and pages write on the media repos), then deploys the main site once the shards serve the new files. To add space, create another public repo and move a folder to it in `storage.json`.
-- **Download store** (a release of this repo): DWG, ZIP and other files of 1 MB or more that are only downloaded (`pipeline/asset_store.py`).
+GitHub Pages serves at most 1 GB per site, so the build splits it in two:
+- **Main site** (this repo, the StreetDesignStudio organization site, served from the root): pages, scripts, data and thumbnails.
+- **Media shards**: figures, sheet images, publication PDFs and every download, each set served by its own sibling repo in the organization as a project site under the same domain (streetdesignstudio.github.io/streetdesign-media-1/, streetdesign-media-2/). `data/reference/storage.json` maps folders to repos. After the tests, `pipeline/media_shards.py` moves those folders out of `dist/`, rewrites every link and checks each shard's size. On `main` it publishes each changed shard as a single commit on its `gh-pages` branch (secret `MEDIA_TOKEN`: contents and pages write on the media repos), then deploys the main site once the shards serve the new files. To add space, create another repo in the organization and move a folder to it in `storage.json`.
+
+Old drzkid96.github.io/SoCal-Super-Standards/ links forward to the same page here.
 
 ### Rebuilding the reference site
 

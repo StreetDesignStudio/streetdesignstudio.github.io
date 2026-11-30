@@ -7,7 +7,7 @@ except ImportError:
 sys.path.insert(0, os.path.dirname(__file__))
 from topics_def import T
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 TOPIC_RX = {t[0]: re.compile(t[4] + "|" + t[6], re.I) for t in T}
 TN = {t[0]: t[1] for t in T}

@@ -17,38 +17,38 @@ tableOfContents: false
 
 ### Sheet 1 of 8 (page 137)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0137.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0137.webp" alt="Detail 600 sheet 1"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 1. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p137">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0137.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0137.webp" alt="Detail 600 sheet 1"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 1. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p137">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
-<p>No general notes are printed on this sheet. Callouts refer to notes 2 and 3 of Detail 600, to sheets 3, 4 and 5 of the detail, to Standard Plan S-442 for curb ramps, and to LADOT Standard Drawing <a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-483-1/">S-483.1</a> for pavement markings.</p>
+<p>No general notes are printed on this sheet. Callouts refer to notes 2 and 3 of Detail 600, to sheets 3, 4 and 5 of the detail, to Standard Plan S-442 for curb ramps, and to LADOT Standard Drawing <a href="/details/ladot/mpp-531-s-483-1/">S-483.1</a> for pavement markings.</p>
 </details>
 
 ### Sheet 2 of 8 (page 138)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0138.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0138.webp" alt="Detail 600 sheet 2"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 2. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p138">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0138.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0138.webp" alt="Detail 600 sheet 2"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 2. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p138">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 3 of 8 (page 139)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0139.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0139.webp" alt="Detail 600 sheet 3"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 3. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p139">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0139.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0139.webp" alt="Detail 600 sheet 3"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 3. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p139">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 4 of 8 (page 140)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0140.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0140.webp" alt="Detail 600 sheet 4"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 4. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p140">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0140.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0140.webp" alt="Detail 600 sheet 4"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 4. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p140">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 5 of 8 (page 141)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0141.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0141.webp" alt="Detail 600 sheet 5"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 5. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p141">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0141.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0141.webp" alt="Detail 600 sheet 5"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 5. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p141">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 6 of 8 (page 142)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0142.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0142.webp" alt="Detail 600 sheet 6"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 6. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p142">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0142.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0142.webp" alt="Detail 600 sheet 6"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 6. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p142">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 7 of 8 (page 143)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0143.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0143.webp" alt="Detail 600 sheet 7"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 7. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p143">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0143.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0143.webp" alt="Detail 600 sheet 7"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 7. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p143">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 8 of 8 (page 144)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0144.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0144.webp" alt="Detail 600 sheet 8"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 8. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/08-pages-127-144/#p144">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0144.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0144.webp" alt="Detail 600 sheet 8"></a><figcaption>Supp. Street Design Guide Detail 600, sheet 8. <a href="/ladot/supplemental-street-design-guide/08-pages-127-144/#p144">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">The width of the top of raised crosswalks should match the width of the connecting sidewalk, shared use path, or desired crosswalk, but not less than 10 ft in width.</li>
@@ -63,4 +63,4 @@ tableOfContents: false
 </ol>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/mpp-531-s-483-1/"><b>S-483.1</b> Raised Crosswalks<span>MPP 531</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Pavement markings:</b> <a href="/SoCal-Super-Standards/keywords/#c-crosswalk">crosswalk</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/SoCal-Super-Standards/keywords/#c-uncontrolled">uncontrolled crossing</a>, <a href="/SoCal-Super-Standards/keywords/#c-curbramp">curb ramp</a> &middot; <b>Traffic calming:</b> <a href="/SoCal-Super-Standards/keywords/#c-raisedxwalk">raised crosswalk</a> &middot; <b>Plans and CAD:</b> <a href="/SoCal-Super-Standards/keywords/#c-cad">CAD standards</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/details/ladot/mpp-531-s-483-1/"><b>S-483.1</b> Raised Crosswalks<span>MPP 531</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Pavement markings:</b> <a href="/keywords/#c-crosswalk">crosswalk</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/keywords/#c-uncontrolled">uncontrolled crossing</a>, <a href="/keywords/#c-curbramp">curb ramp</a> &middot; <b>Traffic calming:</b> <a href="/keywords/#c-raisedxwalk">raised crosswalk</a> &middot; <b>Plans and CAD:</b> <a href="/keywords/#c-cad">CAD standards</a></dd></div></dl></section>

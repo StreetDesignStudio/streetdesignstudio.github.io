@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r24eca.webp" alt="R24E(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r24eca.webp" alt="R24E(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R24E(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Block Wheels To Curb regulatory sign</dd>
 <dt>Legend</dt><dd>BLOCK WHEELS TO CURB</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r24">R24 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r24">R24 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-25(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R24E%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/r24ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24ca.webp" alt="R24(CA)"><span><b>R24(CA)</b> Park Parallel Pap regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r24aca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24aca.webp" alt="R24A(CA)"><span><b>R24A(CA)</b> School Bus Only regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r24bca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24bca.webp" alt="R24B(CA)"><span><b>R24B(CA)</b> Taxicab Tat Only regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r24cca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24cca.webp" alt="R24C(CA)"><span><b>R24C(CA)</b> Tour Bus Only regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r24dca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24dca.webp" alt="R24D(CA)"><span><b>R24D(CA)</b> Mail Deposit Only regulatory sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r24fca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r24fca.webp" alt="R24F(CA)"><span><b>R24F(CA)</b> Back-In Angle Parking Only regulatory sign</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/r24ca/"><img loading="lazy" src="/signs/ca/r24ca.webp" alt="R24(CA)"><span><b>R24(CA)</b> Park Parallel Pap regulatory sign</span></a><a class="rsign" href="/signs/r24aca/"><img loading="lazy" src="/signs/ca/r24aca.webp" alt="R24A(CA)"><span><b>R24A(CA)</b> School Bus Only regulatory sign</span></a><a class="rsign" href="/signs/r24bca/"><img loading="lazy" src="/signs/ca/r24bca.webp" alt="R24B(CA)"><span><b>R24B(CA)</b> Taxicab Tat Only regulatory sign</span></a><a class="rsign" href="/signs/r24cca/"><img loading="lazy" src="/signs/ca/r24cca.webp" alt="R24C(CA)"><span><b>R24C(CA)</b> Tour Bus Only regulatory sign</span></a><a class="rsign" href="/signs/r24dca/"><img loading="lazy" src="/signs/ca/r24dca.webp" alt="R24D(CA)"><span><b>R24D(CA)</b> Mail Deposit Only regulatory sign</span></a><a class="rsign" href="/signs/r24fca/"><img loading="lazy" src="/signs/ca/r24fca.webp" alt="R24F(CA)"><span><b>R24F(CA)</b> Back-In Angle Parking Only regulatory sign</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

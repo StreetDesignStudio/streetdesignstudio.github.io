@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/sw48ca.webp" alt="SW48(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/sw48ca.webp" alt="SW48(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">SW48(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>TRACTOR-SEMIS OVER ___ FEET KINGPIN TO REAR AXLE NOT ADVISED warning sign</dd>
 <dt>Legend</dt><dd>TRACTOR-SEMIS CTOR-SEMIS OVER VER FEET KINGPIN TO REAR AXLE NOT ADVISED VISED</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#warning">Warning Signs and Object Markers</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-sw48">SW48 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#warning">Warning Signs and Object Markers</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-sw48">SW48 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2C-6(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=SW48%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2c/#2c101ca">CA MUTCD 2026 &sect;2C.101(CA)</a> TRACTOR-SEMIS OVER ___ FEET KINGPIN TO REAR AXLE NOT ADVISED (SW48(CA))</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2c/#2c103ca">CA MUTCD 2026 &sect;2C.103(CA)</a> Safety Corridor Sign (SW33(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2c/#2c101ca">CA MUTCD 2026 &sect;2C.101(CA)</a> TRACTOR-SEMIS OVER ___ FEET KINGPIN TO REAR AXLE NOT ADVISED (SW48(CA))</li><li><a href="/ca-mutcd/2c/#2c103ca">CA MUTCD 2026 &sect;2C.103(CA)</a> Safety Corridor Sign (SW33(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/sw48-1pca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/sw48-1pca.webp" alt="SW48-1P(CA)"><span><b>SW48-1P(CA)</b> Next Right warning sign</span></a></div></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/speed-and-calming/">Speed limits, speed zones and traffic calming</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/crosswalks/">Crosswalks and pedestrian crossings</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/SoCal-Super-Standards/keywords/#c-warnsign">warning sign</a></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/sw48-1pca/"><img loading="lazy" src="/signs/ca/sw48-1pca.webp" alt="SW48-1P(CA)"><span><b>SW48-1P(CA)</b> Next Right warning sign</span></a></div></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/topics/speed-and-calming/">Speed limits, speed zones and traffic calming</a> <a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a> <a class="kchip tchip" href="/topics/crosswalks/">Crosswalks and pedestrian crossings</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/keywords/#c-warnsign">warning sign</a></dd></div></dl></section>
 <!-- /rel-sign -->

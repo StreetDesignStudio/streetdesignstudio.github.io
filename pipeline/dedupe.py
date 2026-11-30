@@ -13,7 +13,7 @@ import difflib, glob, json, os, re
 from collections import defaultdict
 from PIL import Image
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 PRI = ["MPP 531", "MPP 521", "Red Book", "Burbank Std. Plans", "Pasadena Std. Plans", "Caltrans Std. Plans 2026", "Caltrans Std. Plans 2018"]
 det = json.load(open("public/data/details.json"))
 

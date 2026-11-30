@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-export const BASE = '/SoCal-Super-Standards';
+export const BASE = '';
 
 // One home per agency: its profile. A folder such as /caltrans/ holds the agency's publications and has no landing.
 const modes: Record<string, { roots: string[]; home: string }> = JSON.parse(fs.readFileSync('public/data/agency-modes.json', 'utf8'));

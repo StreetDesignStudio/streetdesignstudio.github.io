@@ -15,7 +15,7 @@ tableOfContents: false
 
 ## Sheet
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0072.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0072.webp" alt="S-70.2 sheet 1"></a><figcaption>Red Book S-70.2, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/05-pages-65-80/#p72">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0072.webp"><img loading="lazy" src="/figs/ladot/red-book/p0072.webp" alt="S-70.2 sheet 1"></a><figcaption>Red Book S-70.2, sheet 1. <a href="/ladot/red-book/05-pages-65-80/#p72">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">This standard drawing describes a two, three or four pair loop detector lead-in cable, individually shielded and jacketed and suitable for installation in a pavement sawcut, conduit, or direct burial.</li>
@@ -28,4 +28,4 @@ tableOfContents: false
 <div class="dwg-callouts"><strong>Callouts:</strong> Do not connect unused pair. Drain wire connected to earth ground at controller cabinet.</div>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-70-3/"><b>S-70.3</b> Multi-Pair Loop Lead-In Cable<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-cabinet">controller cabinet</a>, <a href="/SoCal-Super-Standards/keywords/#c-wiring">signal wiring</a> &middot; <b>Detection and communications:</b> <a href="/SoCal-Super-Standards/keywords/#c-loop">loop detector</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-70-3/"><b>S-70.3</b> Multi-Pair Loop Lead-In Cable<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/keywords/#c-cabinet">controller cabinet</a>, <a href="/keywords/#c-wiring">signal wiring</a> &middot; <b>Detection and communications:</b> <a href="/keywords/#c-loop">loop detector</a></dd></div></dl></section>

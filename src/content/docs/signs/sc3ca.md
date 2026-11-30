@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/sc3ca.webp" alt="SC3(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/sc3ca.webp" alt="SC3(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">SC3(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Detour straight ahead work zone sign</dd>
 <dt>Legend</dt><dd>DETOUR with straight-ahead arrow</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#ttc">Temporary Traffic Control Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-sc3">SC3 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#ttc">Temporary Traffic Control Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-sc3">SC3 &middot; Other</a></dd>
 <dt>Colors</dt><dd>Black legend and border on orange</dd>
 <dt>Source</dt><dd><a href="https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sc/f0019306-sc3-a11y.pdf">Caltrans sign specification SC3(CA) (PDF)</a></dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=SC3%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/6i/#6i02">CA MUTCD 2026 &sect;6I.02</a> Detour Signs and Plaques (M4-8P, M4-8a, M4-8bP, M4-9, M4-9a, M4-9b, M4-9c, and M4-</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/6i/#6i02">CA MUTCD 2026 &sect;6I.02</a> Detour Signs and Plaques (M4-8P, M4-8a, M4-8bP, M4-9, M4-9a, M4-9b, M4-9c, and M4-</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/temporary-traffic-control/">Temporary traffic control</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/bikeways/">Bikeways and bicycle facilities</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/SoCal-Super-Standards/keywords/#c-ttc">temporary traffic control</a></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/temporary-traffic-control/">Temporary traffic control</a> <a class="kchip tchip" href="/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/topics/bikeways/">Bikeways and bicycle facilities</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/keywords/#c-ttc">temporary traffic control</a></dd></div></dl></section>
 <!-- /rel-sign -->

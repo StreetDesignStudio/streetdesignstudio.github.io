@@ -1,5 +1,5 @@
 (() => {
-  const base = '/SoCal-Super-Standards';
+  const base = '';
   const modes = window.__agencyCatalog;
   if (!modes) return;
   for (const control of document.querySelectorAll('[data-pref]')) {
