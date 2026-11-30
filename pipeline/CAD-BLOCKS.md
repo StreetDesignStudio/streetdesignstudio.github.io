@@ -323,6 +323,22 @@ may report findings.
 - Caltrans and LA-area CAD symbol libraries are MicroStation DGN v8 and .cel; cadkit reads them.
   ODA File Converter does not read DGN.
 
+## Existing-conditions base map kit (2026-11-30)
+
+- Rule book `data/reference/basemap/rules.json` (ids S, Q, G, M, I, P, D, L, R; HALT or FLAG; auto or process;
+  each rule links its site source). `basemap_page.py` writes it to /cad/base-map/ on every build.
+- Layer map `data/reference/basemap/layer-map.json`: one layer per drawn type, NOPLOT and NOPLOT-REVIEW never plot.
+  A partial base map keeps its own layers (L1); the map names a layer only when the drawing has none for that type.
+- Template: `python3 pipeline/basemap_template.py MARKING_DWG_DIR` (the built site's downloads/markings/cad)
+  writes `public/downloads/cad-tools/BASEMAP-EXISTING.dwt`: feet, R2000, line types, ROMANS, the layers and the
+  68 legend blocks. Encoded with ODA File Converter, because LibreDWG drops the no-plot flag; read back by both readers.
+- Checker: `python3 pipeline/basemap_check.py DRAWING [--layers MAP] [--flags]` (MAP: a copy of the layer map
+  pointed at the drawing's own layers) reads the DWG through LibreDWG, checks tags
+  (XDATA app SSS_BASEMAP: source, confidence H/M/L, role), entity types, elevations, curb deflections and
+  kinks, gaps and overruns, centerline ends, stop line angles, offsets on the 0.5 ft grid and legend centering.
+  Exit 1 on any HALT; `--flags` writes squares and notes on NOPLOT-REVIEW. `test_basemap_check.py` plants
+  15 faults and runs in CI.
+
 ## Still open
 
 - Every A24A to A24E figure is published (57 entries). Striping details 36 to 36B are the

@@ -101,25 +101,10 @@ def build(root,lookup):
             loc.write_text(header+sep+tool+'\n\n'+body)
     save(api/'guides.json',books)
     save(api/'index.json',{'version':1,'counties':'counties.geojson','agencies':'agencies.json','guides':'guides.json','coordinates':'WGS84 longitude, latitude','source':'US Census county boundaries, Plotly US counties GeoJSON distribution'})
-    home=root/'index.mdx';old=home.read_text()
-    search=old[old.index('<div class="home-search-wrap">'):old.index('<div class="ql-samples"')].strip()+'</div>'
-    from project_photos import field_card
     from atlas_places import home_map_card
-    def column(title, path, destinations, photo):
-        links=''.join(f'<a href="{BASE}/{url}/">{name}</a>' for name,url in destinations)
-        return (f'<section class="home-column home-lane"><h2><a href="{BASE}/{path}/">{title}</a></h2>'+
-                '<nav aria-label="'+title+'">'+links+'</nav>'+field_card(photo,home=True)+'</section>')
-    cols=[
-        column('Guides','guides',[('California MUTCD','ca-mutcd'),('Federal MUTCD','mutcd'),
-                ('Transit agency guides','transit'),('LADOT manuals','ladot')],'redondo'),
-        column('Topics','topics',[('Bikeways','topics/bikeways'),('Crossings','topics/crosswalks'),
-                ('Transit and boarding','topics/transit'),('Striping and intersections','topics/striping-intersections')],'venice'),
-    ]
-    # Where the project is comes before anything else a designer picks: the city, then the agencies that review it.
-    place=('<div class="home-place">'+home_map_card(BASE,Path('public/api/v2'))+'<!--home-agencies--></div>')
-    home.write_text('---\ntitle: Southern California transportation standards\ntemplate: splash\n---\n\n' +
-                    search + '\n\n' + home_tasks() + '\n\n' + place + '\n\n' + home_cad() + '\n\n' +
-                    '<div class="home-columns two">' + ''.join(cols) + '</div>\n')
+    # Keep the static county/city picker and the agency marker used by later build passes.
+    # The homepage has no map-engine dependency; the interactive workspace loads at /map/.
+    (root/'index.mdx').write_text(home_page(home_map_card(BASE,Path('public/api/v2'))))
 
 
 def _count(path, key=None):
@@ -133,33 +118,103 @@ def _count(path, key=None):
 
 
 def home_tasks():
-    """The four things people come to do, each with what it answers."""
-    tasks = [('Look up a sign', 'signs/', 'California and federal codes, faces, sizes and DWGs'),
-             ('Pavement markings', 'markings/', 'Striping details, arrows, words, crosswalks and curb paint'),
-             ('Find a drawing', 'details/', 'Standard plans and agency details, filtered by agency and type'),
-             ('Design by topic', 'topics/', 'Bikeways, crossings, signals and curbs with the rules that govern them')]
-    cards = ''.join(f'<a href="{BASE}/{url}"><strong>{escape(t)}</strong><span>{escape(d)}</span></a>' for t, url, d in tasks)
-    more = ''.join(f'<a href="{BASE}/{url}">{escape(t)}</a>' for t, url in
-                   [('California MUTCD', 'ca-mutcd/'), ('Caltrans line types', 'markings/line-types/'),
-                    ('Sign legend from plan sheets', 'signs/?import=1'), ('Jurisdiction map', 'map/'), ('Calculators', 'tools/#calculators')])
-    return (f'<nav class="home-tasks" aria-label="Start here">{cards}</nav>'
-            f'<nav class="home-more" aria-label="More tools">{more}</nav>')
+    """Three clear entry points, with a direct route to the tools used most often."""
+    paths = [
+        ('standards', 'Standards', 'guides/', 'Find the guidance that applies.',
+         'Agency manuals, standard drawings and design topics, linked to their sources.', 'Browse standards'),
+        ('map', 'Map', 'map/', 'Understand the street.',
+         'Explore jurisdictions, street records and available base-map geometry in one workspace.', 'Open the map'),
+        ('cad', 'CAD Store', 'cad/', 'Get it into the plan.',
+         'Sign blocks, pavement markings, signal symbols and drafting setup files.', 'Browse CAD'),
+    ]
+    cards = ''.join(
+        f'<a class="studio-journey studio-journey-{key}" href="{BASE}/{url}">'
+        f'<span class="studio-journey-icon" aria-hidden="true">{home_icon(key)}</span>'
+        f'<span class="studio-journey-label">{name}</span><strong>{title}</strong><span class="studio-journey-description">{description}</span>'
+        f'<span class="studio-journey-link">{action}{home_icon("arrow")}</span></a>'
+        for key,name,url,title,description,action in paths)
+    shortcuts = ''.join(f'<a href="{BASE}/{url}">{escape(name)}</a>' for name,url in [
+        ('Signs','signs/'), ('Drawings','details/'), ('Markings','markings/'),
+        ('CA MUTCD','ca-mutcd/'), ('Calculators','tools/#calculators'), ('Sign legend builder','signs/?import=1')])
+    return (f'<nav class="studio-journeys" aria-label="Choose a workspace">{cards}</nav>'
+            f'<nav class="studio-shortcuts" aria-label="Quick references"><span>Go directly to</span>{shortcuts}</nav>')
 
 
 def home_cad():
-    """The three CAD libraries, each with a picture of a typical block."""
-    cards = [('Sign blocks', 'signs/cad/', 'signs/R1-1.svg',
-              'Legend-cell sign blocks in FHWA lettering, a legend builder and a PDF sign chart'),
-             ('Pavement markings', 'markings/cad/', 'block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg',
-              'Caltrans arrows, words, symbols and crosswalks at true size, striping details, LA plan blocks'),
-             ('Signals and survey', 'signals/cad/', 'block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg',
-              'Caltrans electrical symbols, LA signal plan blocks and survey symbols'),
-             ('Make a block', 'cad/#make', 'block-previews/markings/cad/CT-A24E-ONLY.svg',
-              'Pavement text, crosswalks and bike crossings to your dimensions, as DWG')]
-    body = ''.join(f'<a href="{BASE}/{url}"><img src="{BASE}/{img}" alt="" loading="lazy" /><strong>{escape(t)}</strong><span>{escape(d)}</span></a>'
-                   for t, url, img, d in cards)
-    return ('<section class="home-cad" aria-labelledby="home-cad-title"><h2 id="home-cad-title"><a href="'+BASE+'/cad/">CAD Store</a></h2>'
-            '<p>Blocks, line types and setup files as DWG, ready to insert.</p>'
-            f'<div class="home-cad-grid">{body}</div></section>')
+    """Keep CAD categories visible without duplicating the full store on the homepage."""
+    cards = [
+        ('Sign blocks','signs/cad/','signs/R1-1.svg','Codes, faces and legend cells'),
+        ('Pavement markings','markings/cad/','block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg','Arrows, words and symbols'),
+        ('Signals & survey','signals/cad/','block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg','Plan symbols and equipment'),
+    ]
+    body=''.join(f'<a href="{BASE}/{url}"><span class="studio-cad-image"><img src="{BASE}/{image}" alt="" loading="lazy" decoding="async" /></span>'
+                 f'<span><strong>{escape(title)}</strong><small>{escape(description)}</small></span>{home_icon("arrow")}</a>'
+                 for title,url,image,description in cards)
+    return (f'<section class="studio-cad" aria-labelledby="studio-cad-title"><div class="studio-section-heading"><div>'
+            f'<p class="studio-kicker">Drawing resources</p><h2 id="studio-cad-title">Put it in the plan.</h2></div>'
+            f'<a href="{BASE}/cad/">Open CAD Store{home_icon("arrow")}</a></div><div class="studio-cad-links">{body}</div>'
+            f'<nav class="studio-cad-extras" aria-label="More CAD resources"><a href="{BASE}/markings/line-types/">Line types</a>'
+            f'<a href="{BASE}/cad/#setup">Setup files</a><a href="{BASE}/cad/#make">Make a block</a></nav></section>')
+
+
+def home_icon(name):
+    """Small interface icons are geometric paths, independent of font glyph coverage."""
+    paths = {
+        'arrow':'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+        'search':'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+        'standards':'<path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1v15"/><path d="M5 8h4m-4 4h4m6-4h4m-4 4h4"/>',
+        'map':'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3V5Zm7-3v17m6-14v17"/>',
+        'cad':'<path d="m12 2 10 5v10l-10 5-10-5V7l10-5Zm0 10 10-5M12 12 2 7m10 5v10M7 4.5l10 5"/>',
+    }
+    return ('<svg class="studio-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" '
+            'stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>')
+
+
+def home_page(place):
+    """Render only the homepage; retain the later agency and geographic build hooks."""
+    # home-columns also tells the shared document controls not to turn this landing into accordions.
+    place=place.replace('Where is the project?', 'Choose a city or county.').replace(
+        'Browse the municipal standards map →', 'Explore the map').replace('>Select city</option>', '>Choose a city</option>')
+    samples=''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
+        ('S-481.0','S-481.0'), ('R3-17','R3-17'), ('Bikeways','Bikeways'), ('Pasadena','Pasadena')])
+    authorities=''.join(f'<a href="{BASE}/{url}"><strong>{name}</strong><span>{description}</span>{home_icon("arrow")}</a>' for name,url,description in [
+        ('Caltrans','regions/caltrans/','State standards and California MUTCD'),
+        ('LADOT','regions/ladot/','Signing, striping and traffic signals'),
+        ('LA Bureau of Engineering','regions/la-boe/','Street geometry and public improvements'),
+        ('Transit agencies','transit/','Stops, boarding and operations'),
+    ])
+    topics=''.join(f'<a href="{BASE}/topics/{slug}/">{name}{home_icon("arrow")}</a>' for name,slug in [
+        ('Bikeways','bikeways'), ('Crosswalks','crosswalks'), ('Accessibility','accessibility'),
+        ('Striping & intersections','striping-intersections'), ('Signals','signals'),
+        ('Curb, parking & loading','curb-parking-loading'), ('Transit','transit'), ('Work zones','temporary-traffic-control')])
+    return f'''---
+title: Street standards. Maps. CAD.
+description: A practical workspace for Southern California transportation design. Find standards, explore street data and get CAD resources.
+template: splash
+---
+
+<div class="studio-home home-columns">
+<div class="studio-intro"><p class="studio-kicker">Southern California</p><p class="studio-lead">Find the governing guidance, understand the street, and bring the right details into your plan.</p></div>
+<section class="studio-search" aria-label="Search standards">
+<div class="home-search-wrap">
+<label class="studio-search-label" for="studio-search-query">What are you working on?</label>
+<div class="quick-lookup big" data-mode="unified">
+<form class="ql-box" action="{BASE}/search/" method="get" role="search" aria-label="Search all standards">
+{home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="Sign code, drawing, place or topic" autocomplete="off" aria-label="Sign code, drawing, place or topic" />
+<button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button><button type="submit" class="ql-full" data-open-search>Search</button>
+</form><div class="ql-res" role="listbox" aria-label="Suggested references"></div></div>
+<div class="ql-samples" aria-label="Example searches"><span>Try</span>{samples}<span class="studio-search-hint">Press <kbd>/</kbd> to search</span></div>
+</div></section>
+{home_tasks()}
+<section class="studio-place" aria-labelledby="studio-place-title">
+<div class="studio-section-heading"><div><p class="studio-kicker">Jurisdictions &amp; agencies</p><h2 id="studio-place-title">Start with the place.</h2></div><a href="{BASE}/regions/">All agencies{home_icon('arrow')}</a></div>
+<div class="studio-place-grid">{place}<section class="studio-authorities" aria-label="Frequently used agency libraries">{authorities}</section></div>
+<details class="studio-agency-directory"><summary>Browse agency libraries</summary><!--home-agencies--></details>
+</section>
+<div class="studio-resource-grid"><section class="studio-topics" aria-labelledby="studio-topics-title"><div class="studio-section-heading"><div><p class="studio-kicker">Design guidance</p><h2 id="studio-topics-title">Work through a design.</h2></div><a href="{BASE}/topics/">All topics{home_icon('arrow')}</a></div><nav aria-label="Design topics">{topics}</nav><a class="studio-governing-link" href="{BASE}/bulletins/standards-status/">Which standard governs?{home_icon('arrow')}</a></section>{home_cad()}</div>
+<section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
+<footer class="studio-home-footer"><span>Street Design Studio</span><p>Standards, source documents and street data for practical transportation design.</p><nav aria-label="About this resource"><a href="{BASE}/guide/">How to use this site</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Map data &amp; downloads</a></nav></footer>
+</div>
+'''
 
 

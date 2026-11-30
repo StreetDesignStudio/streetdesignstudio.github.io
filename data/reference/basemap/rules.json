@@ -1,0 +1,333 @@
+{
+ "title": "Existing-conditions base map rules",
+ "version": "2026-11-30",
+ "scope": "Existing-conditions striping base maps drawn from approved plans, written cross-sections, the designer's curb line and image reads: longitudinal lines, legends, crosswalks, stop and limit lines, parking markings, curb paint and driveways. Signs, posts and signals follow in a later round.",
+ "severity": {
+  "HALT": "Stops the build. The drawing is not delivered until the rule passes.",
+  "FLAG": "Allowed in the drawing, listed on the review list with its location and sources."
+ },
+ "rules": [
+  {
+   "id": "S1",
+   "group": "Sources",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Approved sources decide geometry: the designer's curb line, written existing-condition cross-sections and as-built or approved plans. A photo read or OpenStreetMap never overrides them."
+  },
+  {
+   "id": "S2",
+   "group": "Sources",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Photo reads and OpenStreetMap fill only what the approved sources do not show, and must fit the approved geometry: parallel to it, inside the curb, closing to the cross-section widths."
+  },
+  {
+   "id": "S3",
+   "group": "Sources",
+   "severity": "FLAG",
+   "check": "process",
+   "rule": "Where sources disagree, the approved source is drawn and both sources are named on the review list. A newer image that shows a change is never applied silently."
+  },
+  {
+   "id": "S4",
+   "group": "Sources",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Every source is registered to the drawing's coordinate system and units before use. A source that misses the curb line by more than 0.5 ft after registration is re-registered or set aside."
+  },
+  {
+   "id": "S5",
+   "group": "Sources",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "The standards check plausibility only. Nothing is drawn because a standard says it should exist; existing conditions are drawn as they are, never corrected to the standard."
+  },
+  {
+   "id": "S6",
+   "group": "Sources",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "The designer's drawing is never edited in place. New work is delivered as a new file; entities already in the drawing are not moved, changed or deleted."
+  },
+  {
+   "id": "Q1",
+   "group": "Confidence",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "Every new entity carries its source and confidence. High: an approved source, or two sources that agree. Medium: one clear image read. Low: a partial read."
+  },
+  {
+   "id": "Q2",
+   "group": "Confidence",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "Low-confidence reads are never drawn on a plotting layer. They go to the review layer as a flag with the reason."
+  },
+  {
+   "id": "Q3",
+   "group": "Confidence",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "An unclear aerial read is read again in Street View before it is drawn or flagged."
+  },
+  {
+   "id": "G1",
+   "group": "Geometry",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "Linework is lightweight polylines only. No LINE, ARC, CIRCLE, SPLINE, ELLIPSE or 3D polylines. Legends are blocks from the site library."
+  },
+  {
+   "id": "G2",
+   "group": "Geometry",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "No elevations: every vertex, insertion point, elevation and thickness is zero."
+  },
+  {
+   "id": "G3",
+   "group": "Geometry",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "Curves are arcs inside the polyline, tangent to the straight runs on each side. The curb line has no angle points anywhere."
+  },
+  {
+   "id": "G4",
+   "group": "Geometry",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "A marking line changes direction only at a real taper or curve. A bend under 2 degrees is a kink and is removed."
+  },
+  {
+   "id": "G5",
+   "group": "Geometry",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "No zero-length segments, repeated vertices or duplicate entities."
+  },
+  {
+   "id": "G6",
+   "group": "Geometry",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Ends join logically: a line that ends near another line or the curb ends exactly on it. Gaps and overruns between 0.01 ft and 1 ft are errors."
+  },
+  {
+   "id": "G7",
+   "group": "Geometry",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Offsets between parallel lines, and from the curb, are multiples of 0.5 ft unless an approved source gives another value."
+  },
+  {
+   "id": "M1",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Faded markings that still exist are drawn at full standard geometry. Ground-off scars, utility locate paint and construction marks are not drawn."
+  },
+  {
+   "id": "M2",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "No raised pavement markers.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.14 Raised pavement markers",
+     "href": "/ca-mutcd/3b/#3b14"
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Show every marking that controls traffic or that design depends on: centerlines, lane lines, edge lines, bike lane lines and buffers, bus lane lines, stop and limit lines, crosswalks, words, arrows, curb paint and parking markings."
+  },
+  {
+   "id": "M4",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "A lane line never crosses a centerline. Yellow separates opposing flows; white separates lanes in the same direction.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.01 Yellow center lines",
+     "href": "/ca-mutcd/3b/#3b01"
+    },
+    {
+     "title": "CA MUTCD 3B.06 White lane lines",
+     "href": "/ca-mutcd/3b/#3b06"
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "group": "Markings",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Double yellow is continuous between intersections. It ends only at a limit line, stop line, crosswalk edge, the intersection edge or the drawing limit."
+  },
+  {
+   "id": "M6",
+   "group": "Markings",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Longitudinal lines run parallel to the curb or to the line that controls them, except through a taper."
+  },
+  {
+   "id": "M7",
+   "group": "Markings",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Arrows and words sit centered between the lines of their lane (0.5 ft tolerance) and point with traffic. The position along the lane comes from the images.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.20 Words, symbols and arrows",
+     "href": "/ca-mutcd/3b/#3b20"
+    },
+    {
+     "title": "Caltrans Standard Plan A24A arrows",
+     "href": "/details/caltrans/caltrans-std-plans-2026-a24a/"
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Arrow type matches the lane's movement as read, and every legend uses the site's block for that legend, unchanged in shape and size."
+  },
+  {
+   "id": "M9",
+   "group": "Markings",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Line patterns, widths and colors follow the drawing's own style sample and the Caltrans line details. No double white is drawn unless a source shows one.",
+   "sources": [
+    {
+     "title": "Caltrans Standard Plans A20A-A20G line details",
+     "href": "/details/caltrans/caltrans-std-plans-2026-a20a/"
+    }
+   ]
+  },
+  {
+   "id": "I1",
+   "group": "Intersections",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "Stop and limit lines are square to the lane lines they cross (within 5 degrees) and span the approach lanes from the centerline to the curb or edge line.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.19 Stop and yield lines",
+     "href": "/ca-mutcd/3b/#3b19"
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "group": "Intersections",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "The distance from a stop or limit line to the crosswalk is drawn as the images show it, at a 0.5 ft value. Existing lines are not moved to the 5 ft proposed default."
+  },
+  {
+   "id": "I3",
+   "group": "Intersections",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Crosswalks run curb to curb, aligned with the curb returns, in the pattern the images show. Continental bars are drawn at the spacing the images show.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3C.03 Design of crosswalk markings",
+     "href": "/ca-mutcd/3c/#3c03"
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "group": "Intersections",
+   "severity": "FLAG",
+   "check": "auto",
+   "rule": "No longitudinal line enters the intersection box unless a source shows it (cat tracks, extensions). Centerlines and lane lines end at the stop line or crosswalk edge."
+  },
+  {
+   "id": "I5",
+   "group": "Intersections",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Every approach is drawn as a set: centerline, lane lines, stop or limit line, crosswalk, arrows. An approach with a missing piece is flagged, not left incomplete."
+  },
+  {
+   "id": "P1",
+   "group": "Parking and curb",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Parking stalls, T marks and L marks are drawn only where the images or approved plans show them, at the lengths shown, snapped to 0.5 ft.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.27 Parking space markings",
+     "href": "/ca-mutcd/3b/#3b27"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "group": "Parking and curb",
+   "severity": "FLAG",
+   "check": "process",
+   "rule": "Curb paint is drawn along the curb line with its color and the start and end read from the images.",
+   "sources": [
+    {
+     "title": "CA MUTCD 3B.18 Curb markings for parking regulations",
+     "href": "/ca-mutcd/3b/#3b18"
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "group": "Driveways",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Every driveway seen in the images is drawn in the style of the drawing's sample driveway. The curb line stays continuous and tangent through it."
+  },
+  {
+   "id": "L1",
+   "group": "Layers",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "Use the layers already in the drawing. A new layer is added only when the drawing has no layer for that element, named per the layer map."
+  },
+  {
+   "id": "L2",
+   "group": "Layers",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "No new entity on layer 0 or Defpoints, except inside blocks."
+  },
+  {
+   "id": "L3",
+   "group": "Layers",
+   "severity": "HALT",
+   "check": "auto",
+   "rule": "The no-plot layers are set to not plot. Lane centerlines used to place arrows, offset guides, registration marks and review flags go only on them; finished work never does."
+  },
+  {
+   "id": "R1",
+   "group": "Run",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Order: register sources, curb line and driveways, longitudinal lines, stop and limit lines and crosswalks, legends, parking and curb paint, intersection pass, checker."
+  },
+  {
+   "id": "R2",
+   "group": "Run",
+   "severity": "HALT",
+   "check": "process",
+   "rule": "Save after each stage and never overwrite the designer's file or an earlier output. Deliver the drawing as AutoCAD 2000 with the review list."
+  }
+ ]
+}

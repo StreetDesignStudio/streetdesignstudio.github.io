@@ -1,0 +1,917 @@
+{
+  "version": 2,
+  "kind": "engineering_reference",
+  "snapshot": "2026-11-30",
+  "layers": [
+    {
+      "id": "curbs",
+      "name": "Curb faces",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/curb_face.pmtiles",
+          "sourceLayer": "curb_face",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "c5f066d0cfe77734f1d857ac2798bdac5801a1791a5d91df271ba4d57d716c52",
+          "bytes": 38874781,
+          "bounds": [
+            -118.668164,
+            33.70583,
+            -118.155466,
+            34.329869
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "curb_face"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1jUEMVauUXmQdFpCQxtgGmnlc77yUooWh/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1njocExj348JPv8sVnyCkC-OnDc0MGG4C/view?usp=drivesdk"
+      },
+      "count": 42904,
+      "countUnit": "features",
+      "description": "Inferred street-facing boundaries; globally joined, with CAD-matched arc-densified linework generalized for web display.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ],
+      "width": 1.8
+    },
+    {
+      "id": "back_sidewalk",
+      "name": "Back of sidewalk",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/back_sidewalk.pmtiles",
+          "sourceLayer": "back_sidewalk",
+          "minzoom": 14,
+          "maxzoom": 17,
+          "sha256": "aa27ecaa97eef98f24fb5507d246f4e74e87f021eb26baa4e1f1f26807ca08b7",
+          "bytes": 43279102,
+          "bounds": [
+            -118.668172,
+            33.705809,
+            -118.155514,
+            34.329882
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "back_sidewalk"
+      ],
+      "color": "#697D83",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1tuF1Cq4XGtLRAXV_l1Kx_PVQ1eQ4JIEX/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1tnc8aPf2hFYQKJYlfSbvoPg2CX5yAs0V/view?usp=drivesdk"
+      },
+      "count": 97827,
+      "countUnit": "features",
+      "description": "Inferred back edge of sidewalk; globally joined, with CAD-matched arc-densified linework generalized for web display.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ],
+      "width": 1.15
+    },
+    {
+      "id": "driveways",
+      "name": "Driveway X symbols",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_x.pmtiles",
+          "sourceLayer": "driveway_x",
+          "minzoom": 15,
+          "maxzoom": 17,
+          "sha256": "4575d1b9fffc75f276b6bc3bdfd6af300ef418969b0494cfe5d3fa5e6ed3fb21",
+          "bytes": 38569195,
+          "bounds": [
+            -118.662909,
+            33.706112,
+            -118.155601,
+            34.328242
+          ],
+          "width": 1.2
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_sides.pmtiles",
+          "sourceLayer": "driveway_sides",
+          "minzoom": 15,
+          "maxzoom": 17,
+          "sha256": "5af891198a430f35edd15786ab9a6b1960b097f73b74a74cee237b59aa7432dd",
+          "bytes": 37249809,
+          "bounds": [
+            -118.662909,
+            33.706112,
+            -118.155601,
+            34.328242
+          ],
+          "width": 2.2
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "driveway_x",
+        "driveway_sides"
+      ],
+      "color": "#B34C19",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/13o9faEyPVomDyQbsdkmPs6QE1PR20sCs/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
+      },
+      "count": 357842,
+      "countUnit": "driveway symbols",
+      "description": "Footprint-derived driveway X marks and heavier side lines; 35,375 oriented-box approximations retain their method flags.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
+        "35,375 symbols use oriented-box approximations. Complex footprints remain in the review download."
+      ]
+    },
+    {
+      "id": "ramp_inventory",
+      "name": "Access ramp inventory",
+      "category": "Engineering references",
+      "geom": "point",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/ramp_inventory.pmtiles",
+          "sourceLayer": "ramp_inventory",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "cab53adcd1f5c55679630b830476d49d507a9e10a5965d04ed047f4035b36116",
+          "bytes": 4809622,
+          "bounds": [
+            -118.667556,
+            33.706565,
+            -118.155503,
+            34.329338
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "ramp_inventory"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1AqL5fcSUSQOQM2dGDCZNkql43MnX3dcL/view?usp=drivesdk"
+      },
+      "count": 91759,
+      "countUnit": "features",
+      "description": "Corner inventory centroids; HASRAMP yes/no, no measured ramp outline",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "alley_sidewalk_areas",
+      "name": "Alley sidewalk areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+          "sourceLayer": "alley_sidewalk_areas",
+          "minzoom": 14,
+          "maxzoom": 17,
+          "sha256": "bb25ba676814c99f46bfbed26470a2f0c1f8c3934ae689123d5eed6e3bab3d65",
+          "bytes": 2993599,
+          "bounds": [
+            -118.656732,
+            33.70689,
+            -118.161173,
+            34.325369
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "alley_sidewalk_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1kEDO5XlmIES_HtS6IAXBuq8Rv1Yc2DED/view?usp=drivesdk"
+      },
+      "count": 14539,
+      "countUnit": "features",
+      "description": "Mapped alley-sidewalk surface areas",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "county_street_centerlines",
+      "name": "County street centerlines",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+          "sourceLayer": "county_street_centerlines",
+          "minzoom": 8,
+          "maxzoom": 15,
+          "sha256": "263ac8b8eb33e353460eb39fc3f8b3fc555c57247f3156c64e983aa760654dc2",
+          "bytes": 62000885,
+          "bounds": [
+            -118.902743,
+            34.08288,
+            -117.625304,
+            34.823276
+          ],
+          "width": 0.75
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+          "sourceLayer": "county_street_centerlines",
+          "minzoom": 8,
+          "maxzoom": 15,
+          "sha256": "f7df04fcf5ef7def60a33e597628c1076c3421ac57302844aeafd6b332b5d5c5",
+          "bytes": 57380882,
+          "bounds": [
+            -118.9452,
+            32.806279,
+            -117.706812,
+            34.095535
+          ],
+          "width": 0.75
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "county_street_centerlines"
+      ],
+      "color": "#647D83",
+      "source": {
+        "name": "LA County CAMS",
+        "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0"
+      },
+      "sourceDate": "Agency edit 2026-11-23",
+      "extractedAt": "2026-11-30",
+      "coverage": "88 cities and unincorporated Los Angeles County",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1K6VYdZGDpLj4FnvL0ldFDwNsBfHm4akP/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1NDQB22PSQnPPrRtguFY6_fSkKH44n32R/view?usp=drivesdk"
+      },
+      "count": 384782,
+      "countUnit": "features",
+      "description": "Addressing/cartographic centerlines; not measured road edges or routing network",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Addressing/cartographic inventory, not a routing or pavement-edge dataset."
+      ]
+    },
+    {
+      "id": "pavement_areas",
+      "name": "Mapped pavement areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pavement_areas.pmtiles",
+          "sourceLayer": "pavement_areas",
+          "minzoom": 11,
+          "maxzoom": 16,
+          "sha256": "56647272f47828addd990f33b814ac1a05dfc5ddbb828d1ad9ed7da36ab9f5a3",
+          "bytes": 2662796,
+          "bounds": [
+            -118.542848,
+            33.912239,
+            -118.304588,
+            34.0871039
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "pavement_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1z3g0PwbjcRa7_QGHEkLrzYjKylPavJ_I/view?usp=drivesdk"
+      },
+      "count": 154,
+      "countUnit": "features",
+      "description": "154 EOP areas; 141 Culver and 13 broader West LA",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "block_areas",
+      "name": "Mapped blocks",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/block_areas.pmtiles",
+          "sourceLayer": "block_areas",
+          "minzoom": 11,
+          "maxzoom": 15,
+          "sha256": "f15da3fc7a1c351c61e6f6621126a0735fc07927f3d95538f9a22eb0aed1bd70",
+          "bytes": 233816,
+          "bounds": [
+            -118.448386,
+            33.976859,
+            -118.36975,
+            34.035006
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "block_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/13h28OETRbMHFK8B6Aicqr5XvBIm2cUiu/view?usp=drivesdk"
+      },
+      "count": 756,
+      "countUnit": "features",
+      "description": "Block reference areas; not pavement surfaces; two repaired polygons",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_freeway_areas",
+      "name": "Culver City freeway areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+          "sourceLayer": "culver_freeway_areas",
+          "minzoom": 11,
+          "maxzoom": 15,
+          "sha256": "ade4cdd960cbd2adcfecbb3afa168badb07fabaf26f2a34e90a35642b6b83a91",
+          "bytes": 41206,
+          "bounds": [
+            -118.496361,
+            33.937291,
+            -118.285445,
+            34.09479
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_freeway_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1sJQoJMelDniuqTpRjNpkUAkWWa-EqMPi/view?usp=drivesdk"
+      },
+      "count": 2,
+      "countUnit": "features",
+      "description": "Two freeway areas; one geometry repaired in final master",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_water_areas",
+      "name": "Culver City water areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_water_areas.pmtiles",
+          "sourceLayer": "culver_water_areas",
+          "minzoom": 9,
+          "maxzoom": 14,
+          "sha256": "1fd93ffa37db13f60db7974325a1c65422333bbdfa3631914ebcae3ee2cfd5c1",
+          "bytes": 9903,
+          "bounds": [
+            -118.45779,
+            33.963137,
+            -118.372124,
+            34.036378
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_water_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1uGjaCIH_Y4ExdxPegAEb42CkSKcftB1d/view?usp=drivesdk"
+      },
+      "count": 3,
+      "countUnit": "features",
+      "description": "Waterbody reference polygons",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_state_park_areas",
+      "name": "Culver City state park areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+          "sourceLayer": "culver_state_park_areas",
+          "minzoom": 9,
+          "maxzoom": 14,
+          "sha256": "79ece6893388550f051a4360bc9e3f324b9e2cef32b853a5aa857106d796b540",
+          "bytes": 2611,
+          "bounds": [
+            -118.385151,
+            34.014479,
+            -118.377972,
+            34.020567
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_state_park_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1Q4ueMwBQoHVfCht6Uo4TY9W481B0o17N/view?usp=drivesdk"
+      },
+      "count": 1,
+      "countUnit": "features",
+      "description": "State-park reference polygon",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "osm_kerbs",
+      "name": "OSM mapped kerbs",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_kerbs.pmtiles",
+          "sourceLayer": "osm_kerbs",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "aa8714443d1918e4af5cdb7972b801cc0a4ae63849078caaa8756f39a08bc8fc",
+          "bytes": 808340,
+          "bounds": [
+            -118.819993,
+            33.750461,
+            -117.7507,
+            34.747741
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "osm_kerbs"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Sparse, voluntarily mapped features in the County study area",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1EsLNRmxLg7ilP8N30iSL7iDoLZUnE7WW/view?usp=drivesdk"
+      },
+      "count": 1965,
+      "countUnit": "features",
+      "description": "Volunteer-tagged kerb ways, retained separately under ODbL",
+      "license": {
+        "name": "Open Database License (ODbL)",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "warnings": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "osm_transport_areas",
+      "name": "OSM transportation areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+          "sourceLayer": "osm_transport_areas",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "b9c71d3ef0efa4add72a57ab13907c676b5ff0415e1000cf9eaa46c5571da852",
+          "bytes": 736530,
+          "bounds": [
+            -118.809295,
+            33.706415,
+            -117.705817,
+            34.725785
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "osm_transport_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Sparse, voluntarily mapped features in the County study area",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1XB1fS68EkuTVLNb6iw96gYm7k6oO2ayL/view?usp=drivesdk"
+      },
+      "count": 1672,
+      "countUnit": "features",
+      "description": "Mixed pedestrian/cycle, island and vehicle areas; inspect surface tags",
+      "license": {
+        "name": "Open Database License (ODbL)",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "warnings": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "pasadena_curb_markings",
+      "name": "Pasadena curb markings",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+          "sourceLayer": "pasadena_curb_markings",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
+          "bytes": 82552,
+          "bounds": [
+            -118.159013,
+            34.125582,
+            -118.075056,
+            34.180596
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "pasadena_curb_markings"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Pasadena curb marking pilot",
+        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/CurbMarking/FeatureServer/0"
+      },
+      "sourceDate": "Retrieved 2026-11-30; capture date unreported",
+      "extractedAt": "2026-11-30",
+      "coverage": "Partial Pasadena pilot coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1QLc1NS4WLgsSiQAfOLSJKTh9QLi_P10s/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1rgbcLUETVTgvgC8w6UWSF8iB8xG34hil/view?usp=drivesdk"
+      },
+      "count": 280,
+      "countUnit": "features",
+      "description": "Specific-plan pilot curb colors; partial inventory",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "280 records do not constitute a complete city curb inventory."
+      ]
+    },
+    {
+      "id": "sidewalk_inventory_areas",
+      "name": "Sidewalk inventory areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+          "sourceLayer": "sidewalk_inventory_areas",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "78449875b28dcc579a39a79b2410cd6927cafbc678ef7976e7612c3779e8ec76",
+          "bytes": 328394,
+          "bounds": [
+            -118.672881,
+            33.698074,
+            -118.148737,
+            34.343064
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "sidewalk_inventory_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Published City of Los Angeles inventory coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1duR-KTNmMRWEwSQBy50pZG3ZeydBpt7U/view?usp=drivesdk"
+      },
+      "count": 12,
+      "countUnit": "features",
+      "description": "Administrative inventory areas",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "sidewalk_compliance_parcels",
+      "name": "Sidewalk compliance parcels",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+          "sourceLayer": "sidewalk_compliance_parcels",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "942a3bb5d566ccec3da0ffb1e4697df80a65cd022dc4d83e54cd0c44ae21a08b",
+          "bytes": 1401324,
+          "bounds": [
+            -118.66817,
+            33.707455,
+            -118.166086,
+            34.326296
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "sidewalk_compliance_parcels"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Published City of Los Angeles inventory coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1O26p9n6onR37IMfIGjK1rKB3rsZcOirA/view?usp=drivesdk"
+      },
+      "count": 7025,
+      "countUnit": "features",
+      "description": "7,025 source rows, 7,017 unique OIDs; use FID to retain row identity",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "noaa_lidar_tile_index",
+      "name": "LiDAR tile footprints",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+          "sourceLayer": "noaa_lidar_tile_index",
+          "minzoom": 9,
+          "maxzoom": 13,
+          "sha256": "0a639337e7f1a128c839c799f3cbd85676e6b9ba2100303ae41a645ac5df0aaf",
+          "bytes": 2952073,
+          "bounds": [
+            -118.950866,
+            33.291693,
+            -117.632924,
+            34.830185
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "noaa_lidar_tile_index"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "NOAA LARIAC LiDAR",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
+      },
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "extractedAt": "2026-11-30",
+      "coverage": "Los Angeles County published tile index",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1Jayrjn4m7LSP16aM0RhxGrsYqi1uXBqI/view?usp=drivesdk"
+      },
+      "count": 13810,
+      "countUnit": "features",
+      "description": "13,810 tile footprints and URLs; no point-cloud payload",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "noaa_dem_tile_index",
+      "name": "DEM tile footprints",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+          "sourceLayer": "noaa_dem_tile_index",
+          "minzoom": 9,
+          "maxzoom": 13,
+          "sha256": "65540fffab45cf4e526c00a3e9a04310ccbb7a1eeffec90433e29068cbe54f41",
+          "bytes": 2093825,
+          "bounds": [
+            -118.9507,
+            33.291785,
+            -117.633022,
+            34.830113
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "noaa_dem_tile_index"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "NOAA LARIAC DEM",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
+      },
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "extractedAt": "2026-11-30",
+      "coverage": "Los Angeles County published tile index",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1X5oHC5hP9sP2hxQeoBaVc63W2okEFIcw/view?usp=drivesdk"
+      },
+      "count": 13810,
+      "countUnit": "features",
+      "description": "13,810 tile footprints and URLs; no DEM payload",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "coverage_main_grid",
+      "name": "Basemap source coverage grid",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+          "sourceLayer": "coverage_main_grid",
+          "minzoom": 8,
+          "maxzoom": 12,
+          "sha256": "b92bd236d7a2b565a3216692cb7a42a57f0275753f491a42e68ff80c9339b5a7",
+          "bytes": 850175,
+          "bounds": [
+            -118.946764,
+            32.7974419,
+            -117.640727,
+            34.831542
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "coverage_main_grid"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA basemap source QA",
+        "url": "https://drive.google.com/file/d/1lR54lVYjm0OwU0iTlo3ueAoS3gfThVdr/view"
+      },
+      "sourceDate": "Assessment 2026-11-30",
+      "extractedAt": "2026-11-30",
+      "coverage": "5,000-foot grid across County land",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk"
+      },
+      "count": 4845,
+      "countUnit": "features",
+      "description": "4,845 county-land grid cells, width 5,000 feet",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Counts indicate source presence, not percent of physical assets mapped."
+      ]
+    }
+  ],
+  "defaultLayers": [
+    "county_street_centerlines",
+    "curbs",
+    "back_sidewalk",
+    "driveways"
+  ],
+  "publication": {
+    "manifest": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/manifest.json",
+    "bytes": 297361420,
+    "archives": 21,
+    "sourceLayers": 20,
+    "themes": 19,
+    "sourceVerification": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/publication-verified-20261130.json",
+    "sourceHostingCommit": "f16579f5997cafe0bdfba5582df908f3eb7552dc",
+    "sourceHostingWorkflowRun": 46462322323,
+    "sourceLiveRangesVerified": true,
+    "verification": "https://streetdesignstudio.github.io/streetdesign-map-data/data/verification/20261130-46512416417-1.json",
+    "hostingRepository": "StreetDesignStudio/streetdesign-map-data",
+    "liveRangesVerified": true,
+    "hostingCommit": "5b7af4eee8599c331f15cee252167110666bc515",
+    "hostingWorkflowRun": 46512416417,
+    "verifiedAt": "2026-11-30T21:04:12.414994+00:00"
+  }
+}

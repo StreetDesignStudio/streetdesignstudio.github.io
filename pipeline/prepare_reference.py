@@ -193,6 +193,8 @@ from workbench import build as build_workbench
 build_workbench(root,look)
 from atlas_site import prepare as prepare_atlas, finish as finish_atlas
 atlas_profiles=prepare_atlas(root,look)
+from unified_map import prepare as prepare_unified_map
+prepare_unified_map(root,look)
 from printed_citations import repair as repair_printed_citations
 repair_printed_citations(root, current_details)
 from current_catalog import figure_page_titles, marking_numbers
@@ -211,6 +213,8 @@ from design_blocks import build as build_design_blocks
 build_design_blocks(root, look)
 from declutter import build as declutter
 declutter(root)
+from basemap_page import build as build_basemap_page
+build_basemap_page(root)          # CAD Store: existing-conditions base map template and rules
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
 from agency_homes import build as one_home_per_agency

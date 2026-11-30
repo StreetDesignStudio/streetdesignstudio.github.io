@@ -15,8 +15,52 @@ jobs:
       group: standards-build-${{ github.ref }}
       cancel-in-progress: true
     runs-on: ubuntu-latest
+    env:
+      MEDIA_TOKEN_CONFIGURED: ${{ secrets.MEDIA_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify configured media publishing access
+        if: env.MEDIA_TOKEN_CONFIGURED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        timeout-minutes: 2
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.MEDIA_TOKEN }}
+          debug: false
+          retries: 0
+          script: |
+            const fs = require('node:fs');
+            const rules = JSON.parse(fs.readFileSync('data/reference/storage.json', 'utf8'));
+            const owner = rules.owner;
+            const repos = Object.keys(rules.shards || {});
+            if (owner !== 'StreetDesignStudio' || !repos.length || repos.length > 16 ||
+                repos.some(repo => !/^streetdesign-media-[1-9][0-9]*$/.test(repo))) {
+              core.setFailed('Unexpected media repository configuration.');
+              return;
+            }
+            for (const repo of repos) {
+              try {
+                const metadata = await github.rest.repos.get({owner, repo});
+                if (metadata.data.private || metadata.data.archived) {
+                  core.setFailed(`Media repository ${owner}/${repo} must be public and active.`);
+                  return;
+                }
+                const pages = await github.rest.repos.getPages({owner, repo});
+                if (pages.data.source?.branch !== 'gh-pages' || pages.data.build_type === 'workflow') {
+                  core.setFailed(`Media repository ${owner}/${repo} must publish Pages from its gh-pages branch.`);
+                  return;
+                }
+                const blob = await github.rest.git.createBlob({owner, repo, content: '', encoding: 'utf-8'});
+                if (blob.data.sha !== 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391') {
+                  core.setFailed(`Unexpected empty-object receipt for ${owner}/${repo}.`);
+                  return;
+                }
+                core.notice(`Verified media access and Pages source for ${owner}/${repo}; no refs changed.`);
+              } catch (error) {
+                const status = Number(error.status) || 'unknown';
+                core.setFailed(`MEDIA_TOKEN cannot publish to ${owner}/${repo} (HTTP ${status}).`);
+                return;
+              }
+            }
       - uses: actions/cache@v4
         with:
           path: .ladot-sources
@@ -84,13 +128,15 @@ jobs:
           node-version: 22
           cache: npm
       - name: Build the site
+        id: site_build
         run: |
+          python -m py_compile pipeline/publish_map_review.py pipeline/test_unified_map_browser.py
           npm ci
           npm run build
       - name: Verify JS syntax, internal links, and bike citations
         run: |
           node pipeline/test_calculations.mjs
-          for f in public/js/*.js public/js/atlas/*.js; do node --check "$f"; done
+          for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do node --check "$f"; done
           python3 -I pipeline/check_links.py
           python3 -I pipeline/check_link_targets.py
           python3 -I pipeline/check_sign_names.py
@@ -102,6 +148,8 @@ jobs:
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
       - name: Test desktop and mobile sheet navigation and municipal map
+        if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
+        id: map_browser
         run: |
           node pipeline/test_atlas_worker.mjs
           node pipeline/test_location_search.mjs
@@ -109,18 +157,36 @@ jobs:
           node pipeline/test_block_cart.mjs
           node pipeline/test_sign_import.mjs
           node pipeline/test_sign_legend_pdf.mjs
+          node pipeline/test_concept_geometry.mjs
+          node pipeline/test_unified_map_policies.mjs
+          python pipeline/test_storage_preservation.py
           python pipeline/test_cad_downloads.py
-          python -m pip install selenium ezdxf
+          python -m pip install selenium ezdxf 'shapely>=2,<3'
+          python pipeline/test_basemap_check.py
           python pipeline/test_sheet_viewer.py
           python pipeline/test_publication_viewport.py
           python pipeline/test_ladot_drawings.py
-          python pipeline/test_atlas_browser.py
+          python pipeline/test_unified_map_browser.py
           python pipeline/test_site_navigation.py
           python pipeline/check_landings.py
           python pipeline/check_sign_names.py
           python pipeline/check_duplicates.py
           python pipeline/check_headings.py
           python pipeline/test_sign_cart.py
+      - name: Preserve rendered map review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-map-visual-review
+          path: artifacts/unified-map/
+          if-no-files-found: ignore
+      - name: Preserve map images in a new review branch
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAP_REVIEW_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          MAP_REVIEW_OUTCOME: ${{ steps.map_browser.outcome }}
+        run: python pipeline/publish_map_review.py
       - name: Move media to the storage shards
         env:
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}

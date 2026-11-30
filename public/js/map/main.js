@@ -1,0 +1,139 @@
+import {createURLs,setQuery,hasCameraHash} from './state.js';
+import {createDataLayers} from './layers.js';
+import {createMunicipal} from './municipal.js';
+import {createReferenceLayers} from './reference-layers.js';
+import {setupLayerFilter} from './layer-filter.js';
+
+const root=document.querySelector('[data-unified-map]');
+const empty=()=>({type:'FeatureCollection',features:[]});
+const script=url=>new Promise((resolve,reject)=>{const el=document.createElement('script'),timer=setTimeout(()=>reject(Error('Map engine timed out')),20000);el.src=url;el.onload=()=>{clearTimeout(timer);resolve();};el.onerror=()=>{clearTimeout(timer);reject(Error('Map engine unavailable'));};document.head.append(el);});
+const clone=value=>JSON.parse(JSON.stringify(value));
+
+async function start(){
+  if(!root)return;
+  const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
+  let map,municipal,layers,references,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
+  const disposers=[];
+  const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
+  function message(text){status.textContent=text;status.hidden=!text;}
+  function foldLayers(folded){$('#panel').classList.toggle('folded',folded);$('#fold').textContent=folded?'Layers':'Close layers';$('#fold').setAttribute('aria-expanded',String(!folded));}
+  $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
+  foldLayers(innerWidth<760);
+  function showPanel(kind){
+    $('#card').hidden=false;$('#card-body').hidden=kind!=='record';$('#atlas-report').hidden=kind!=='context';
+    root.querySelectorAll('[data-card-tab]').forEach(button=>{const active=button.dataset.cardTab===kind;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
+    if(innerWidth<760)foldLayers(true);
+  }
+  function showRecord(){$('#record-tab').disabled=false;showPanel('record');}
+  function showContext(){showPanel('context');}
+  root.querySelectorAll('[data-card-tab]').forEach(button=>button.onclick=()=>{
+    showPanel(button.dataset.cardTab);
+    if(button.dataset.cardTab==='context'&&locationPoint)municipal?.choose(locationPoint[0],locationPoint[1],'',false,false,true);
+  });
+  $('#close').onclick=()=>{$('#card').hidden=true;$('#map-place').focus();};
+  $('#map-place').onclick=()=>showContext();
+  const onEscape=event=>{if(event.key==='Escape'){if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
+  root.addEventListener('keydown',onEscape);disposers.push(()=>root.removeEventListener('keydown',onEscape));
+  function setSelection(feature){selection=feature&&clone(feature);if(feature?.geometry?.type==='Point')locationPoint=feature.geometry.coordinates.slice();}
+  function noteLocation(x,y){locationPoint=[x,y];}
+  function selectPoint(x,y){noteLocation(x,y);map?.getSource('sss-selection')?.setData({type:'Feature',geometry:{type:'Point',coordinates:[x,y]},properties:{}});}
+  function clearSelection(){selection=null;locationPoint=null;map?.getSource('sss-selection')?.setData(empty());$('#record-tab').disabled=true;$('#card-body').replaceChildren();}
+  const writeQuery=(values,options)=>restoring?new URL(location.href):setQuery(values,options);
+  const ctx={root,...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
+    dataVersion:'20261130',
+    fitPadding:()=>innerWidth<760?{top:25,right:25,bottom:25,left:25}:{top:30,right:40,bottom:30,left:40},
+    setBasemap:value=>setBasemap(value),
+    claimTransit(owner,visible=true){
+      if(!visible){if(app.displayOwners.transit_stops===owner){app.displayOwners.transit_stops=null;$('#transit-owner').textContent='Both transit stop overlays are off.';}if(owner==='atlas:stops')writeQuery({stops:null});return;}
+      if(owner==='registry:transit_stops'){
+        const toggle=$('#atlas-stops');if(toggle.checked){toggle.checked=false;toggle.dispatchEvent(new Event('change'));}
+      }else if(owner==='atlas:stops'){layers?.setVisible('transit_stops',false);}
+      app.displayOwners.transit_stops=owner;
+      writeQuery({stops:owner==='atlas:stops'?'atlas':null});
+      $('#transit-owner').textContent='Visible stop source: '+(owner==='atlas:stops'?'municipal atlas':'street inventory')+'. The other stop overlay is off.';
+    }
+  };
+  const loadingText='Loading map…';
+  root.inert=true;root.setAttribute('aria-busy','true');message(loadingText);
+  try{
+    await script(urls.siteURL('vendor/map/maplibre-gl.js'));
+    await script(urls.siteURL('vendor/map/pmtiles.js'));
+    const maplibre=window.maplibregl,protocol=new window.pmtiles.Protocol();maplibre.addProtocol('pmtiles',protocol.tile);
+    map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e8eff0'}}]},
+      center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:true});
+    app.map=map;ctx.map=map;ctx.maplibre=maplibre;
+    map.addControl(new maplibre.NavigationControl({showCompass:false}),'bottom-right');
+    map.addControl(new maplibre.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'bottom-right');
+    map.addControl(new maplibre.ScaleControl({unit:'imperial'}),'bottom-left');
+    map.addControl(new maplibre.AttributionControl({compact:true,customAttribution:['<a href="https://gis.data.ca.gov/">California CDT/CDTFA</a>','<a href="https://www.naturalearthdata.com/">Natural Earth</a>','© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>']}),'bottom-right');
+    await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Map canvas did not initialize')),20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
+    map.addSource('sss-anchor',{type:'geojson',data:empty()});map.addLayer({id:'sss-basemap-anchor',type:'circle',source:'sss-anchor'});map.addLayer({id:'sss-overlay-anchor',type:'circle',source:'sss-anchor'});
+    map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#FF6622','circle-stroke-width':3}});
+    // Basemap sources are created only on explicit selection; local geometry is the default.
+    const onError=event=>{
+      if(event.sourceId?.startsWith('sss-base-')&&basemap!=='local'){setBasemap('local');message('The imagery provider is unavailable. Minimal map restored.');}
+      else if(event.sourceId?.startsWith('dl-'))message('A selected street layer could not load. Source downloads remain available.');
+    };
+    map.on('error',onError);disposers.push(()=>map.off('error',onError));
+    const observer=new ResizeObserver(()=>map.resize());observer.observe($('#atlas-map'));disposers.push(()=>observer.disconnect());
+    const onClick=event=>{
+      if(drawing){points.push([event.lngLat.lng,event.lngLat.lat]);updateSketch();return;}
+      if($('#atlas-inspect').checked){municipal?.choose(event.lngLat.lng,event.lngLat.lat,'',false);return;}
+      if(layers?.hitTest(event)||references?.hitTest(event))return;
+      municipal?.hitTest(event);
+    };
+    map.on('click',onClick);disposers.push(()=>map.off('click',onClick));
+    setupSketch();
+    const results=await Promise.allSettled([
+      createMunicipal(ctx).then(value=>{municipal=value;app.controllers.municipal=value;}),
+      createDataLayers(ctx).then(value=>{layers=value;app.controllers.layers=value;}),
+      createReferenceLayers(ctx).then(value=>{references=value;app.controllers.references=value;})
+    ]);
+    for(const result of results)if(result.status==='rejected'){console.error('Map component unavailable',result.reason);message('Some map data is unavailable. Municipal references and source downloads remain available.');}
+    disposers.push(setupLayerFilter(root));
+    const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
+    window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
+    municipal?.restoreControls();restoring=false;
+    app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
+  }catch(error){
+    console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
+    for(const dispose of disposers.splice(0))dispose();map?.remove();map=null;app.map=null;
+    $('#atlas-map').textContent='Interactive map unavailable';ctx.map=null;
+    municipal=await createMunicipal(ctx);app.controllers.municipal=municipal;app.ready=true;root.dataset.ready='fallback';
+    restoring=false;
+  }finally{root.inert=false;root.setAttribute('aria-busy','false');}
+  function setBasemap(value){
+    basemap=['local','street','aerial'].includes(value)?value:'local';$('#atlas-basemap').value=basemap;
+    writeQuery({b:basemap==='local'?null:basemap});
+    if(!map)return;
+    const sources={street:{tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'},aerial:{tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],maxzoom:16,attribution:'Imagery: <a href="https://www.usgs.gov/">USGS</a>'}};
+    for(const kind of ['street','aerial']){
+      const id='sss-base-'+kind;
+      if(kind===basemap&&!map.getSource(id)){map.addSource(id,{type:'raster',tileSize:256,...sources[kind]});map.addLayer({id,type:'raster',source:id,layout:{visibility:'none'}},map.getLayer('atlas-land-fill')?'atlas-land-fill':'sss-basemap-anchor');}
+      if(map.getLayer(id))map.setLayoutProperty(id,'visibility',kind===basemap?'visible':'none');
+    }
+    if(map.getLayer('atlas-land-fill'))map.setLayoutProperty('atlas-land-fill','visibility',basemap==='local'?'visible':'none');
+    if(map.getLayer('atlas-city-fill'))map.setPaintProperty('atlas-city-fill','fill-opacity',basemap==='local'?0.62:0.05);
+  }
+  function updateSketch(){
+    sketch=points.length?{type:'FeatureCollection',features:[{type:'Feature',id:'sketch-1',geometry:points.length===1?{type:'Point',coordinates:points[0]}:{type:'LineString',coordinates:points.slice()},properties:{kind:'user_sketch',source:'User-drawn map sketch',crs:'EPSG:4326',accuracy:'Unmeasured sketch'}}]}:empty();
+    map?.getSource('sss-sketch')?.setData(sketch);
+    try{localStorage.setItem('sss-map-sketch-v1',JSON.stringify(sketch));}catch{}
+    window.dispatchEvent(new CustomEvent('sss:map-sketch',{detail:clone(sketch)}));
+    $('#sketch-status').textContent=points.length?points.length+' vertices · unmeasured sketch':'Click Draw line, then click the map. Finish before inspecting features.';
+  }
+  function setupSketch(){
+    map.addSource('sss-sketch',{type:'geojson',data:empty()});
+    map.addLayer({id:'sss-sketch-line',type:'line',source:'sss-sketch',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#FF6622','line-width':3,'line-dasharray':[2,1]}});
+    map.addLayer({id:'sss-sketch-point',type:'circle',source:'sss-sketch',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':'#FF6622','circle-radius':5}});
+    try{const saved=JSON.parse(localStorage.getItem('sss-map-sketch-v1')||'null'),geometry=saved?.features?.[0]?.geometry;const coordinates=geometry?.type==='LineString'?geometry.coordinates:geometry?.type==='Point'?[geometry.coordinates]:[];if(coordinates.every(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90))points=coordinates.map(p=>p.slice(0,2));}catch{}
+    updateSketch();
+    $('#sketch-draw').onclick=()=>{drawing=!drawing;$('#sketch-draw').textContent=drawing?'Finish line':'Draw line';$('#sketch-draw').setAttribute('aria-pressed',String(drawing));map.getCanvas().style.cursor=drawing?'crosshair':'';};
+    $('#sketch-undo').onclick=()=>{points.pop();updateSketch();};
+    $('#sketch-clear').onclick=()=>{points=[];updateSketch();};
+    $('#sketch-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sketch,null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='sss-map-sketch.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  }
+  app.destroy=()=>{if(destroyed)return;destroyed=true;for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();map?.remove();};
+  window.addEventListener('pagehide',event=>{if(!event.persisted)app.destroy();},{once:true});
+}
+start().catch(error=>{console.error(error);if(root){const status=root.querySelector('#map-status');status.hidden=false;status.textContent='The map could not initialize. Open Sources and downloads or browse the municipal standards directory.';}});

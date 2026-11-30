@@ -44,8 +44,8 @@ print(f'{sum(placements.values())} inline examples, {len(pictures)} distinct ima
 for group in sorted(families):
     print(f'{group}: {placements[group]} examples on {families[group]} pages')
 
-# Verify publication placement, credits and assets in built HTML. This also catches
-# a homepage generator replacing an engineering example with an uncredited banner.
+# Verify publication placement, credits and assets in built HTML. The homepage
+# links to these illustrated topics rather than repeating their photo galleries.
 from project_photos import PAGES, PHOTOS
 
 for filename, keys in PAGES.items():
@@ -59,11 +59,32 @@ for filename, keys in PAGES.items():
         assert len(matches) == 1, (target, photo.treatment)
         assert matches[0].find('a/img').get('alt') == photo.description, (target,src)
         assert (dist/src[len(BASE)+1:]).is_file(), (target,src)
-home = html.parse(str(dist/'index.html'))
-for key in ('redondo','venice'):
-    photo = PHOTOS[key]
-    preview = BASE+'/thumbs/figs/projects/'+photo.file+'.webp'
-    assert home.xpath('//figure[@class="home-photo" and img[@src=$src] and figcaption/a[@href=$credit]]',
-                      src=preview, credit=photo.source), key
-    assert (dist/preview[len(BASE)+1:]).is_file(), preview
-print(f'{len(PHOTOS)} documented regional photos, {sum(map(len,PAGES.values()))} field placements, 2 credited homepage photos')
+
+def verify_homepage(home, dist):
+    """Check the search and reference journeys, preserving the photo sources."""
+    assert len(home.xpath('//main//h1')) == 1, 'Homepage must have one page title'
+    forms = home.xpath('//form[@role="search" and @method="get" and @action=$url]', url=BASE+'/search/')
+    assert len(forms) == 1, 'Homepage search must work as a native GET form'
+    search = forms[0]
+    inputs = search.xpath('.//input[@type="search" and @name="q" and @id]')
+    assert len(inputs) == 1, 'Homepage search must submit the query as q'
+    assert home.xpath('//label[@for=$id]', id=inputs[0].get('id')), 'Homepage search needs a visible label'
+    assert search.xpath('.//button[@type="submit" and @data-open-search]'), 'Full-search hook missing'
+    lookup = search.getparent()
+    assert 'quick-lookup' in lookup.get('class', '').split() and lookup.get('data-mode') == 'unified'
+    assert lookup.xpath('./div[@class="ql-res" and @role="listbox"]'), 'Search suggestion hook missing'
+    journeys = home.xpath('//nav[@aria-label="Choose a workspace"]/a/@href')
+    assert journeys == [BASE+'/guides/', BASE+'/map/', BASE+'/cad/'], journeys
+    assert home.xpath('//form[@method="get" and @action=$url]/select[@name="city" and @required]',
+                      url=BASE+'/map/'), 'Municipality picker must retain its map GET route'
+    for path in ('topics/bikeways/', 'regions/', 'sources/', 'tools/#calculators'):
+        assert home.xpath('//main//a[@href=$url]', url=BASE+'/'+path), ('Homepage reference route', path)
+    # The original credited figures are checked on every topic/publication above.
+    # Keep their existing homepage-size assets available for other previews too.
+    for key in ('redondo', 'venice'):
+        preview = BASE+'/thumbs/figs/projects/'+PHOTOS[key].file+'.webp'
+        assert (dist/preview[len(BASE)+1:]).is_file(), preview
+
+
+verify_homepage(html.parse(str(dist/'index.html')), dist)
+print(f'{len(PHOTOS)} documented regional photos, {sum(map(len,PAGES.values()))} field placements; search-led homepage routes verified')

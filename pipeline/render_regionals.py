@@ -12,6 +12,24 @@ from urllib.request import Request, urlopen
 CATALOG = Path('data/reference/regional/catalog.json.gz')
 ASSETS = Path('public/regional-sheets')
 
+def render_records(records):
+    """Use one process on constrained hosts; retain the existing parallel default."""
+    configured = os.environ.get('SSS_RENDER_WORKERS')
+    try:
+        workers = int(configured) if configured is not None else min(5, os.cpu_count() or 1)
+    except ValueError as err:
+        raise ValueError('SSS_RENDER_WORKERS must be a positive integer') from err
+    if workers < 1:
+        raise ValueError('SSS_RENDER_WORKERS must be a positive integer')
+    if workers == 1:
+        for record in records:
+            render(record)
+        return
+    # Concurrent PyMuPDF documents require separate processes, not threads.
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(mp_context=get_context('fork'), max_workers=workers) as pool:
+        list(pool.map(render, records))
+
 def render(reg):
     import pymupdf
     from PIL import Image
@@ -56,8 +74,5 @@ def prepare():
                     archive.extractall(ASSETS)
     with gzip.open(CATALOG,'rt',encoding='utf-8') as f: records=json.load(f)
     records.extend(json.loads(Path("data/reference/atlas/county-publications.json").read_text()))
-    # PyMuPDF documents must be handled by separate processes.
-    from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(mp_context=get_context('fork'), max_workers=min(5,os.cpu_count() or 1)) as pool:
-        list(pool.map(render,records))
+    render_records(records)
     return records
