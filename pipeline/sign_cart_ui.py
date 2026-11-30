@@ -18,6 +18,7 @@ def format_size(rec):
     return f'{rec["width"]:g} × {rec["height"]:g} in'
 
 def variant(rec):
+    if rec.get('variantLabel'):return rec['variantLabel']
     label=rec.get('historicalLegend')
     if isinstance(label,str) and label:return label
     if rec['sourceDrawing']=='official-standard':
@@ -26,7 +27,7 @@ def variant(rec):
 
 def checkbox(rec,descriptive=False):
     dims=format_size(rec)
-    label=' · '.join(filter(None,(dims,variant(rec)))) if descriptive else (dims or 'Select DWG')
+    label=' · '.join(filter(None,(dims,variant(rec)))) if descriptive or rec.get('variantLabel') else (dims or 'Select DWG')
     return (f'<label class="sign-check"><input type="checkbox" data-cart-select="{ESC(rec["id"])}" '
             f'aria-label="Select {ESC(rec["code"])} · {ESC(label)}">'
             f'<span>{ESC(label)}</span></label>')

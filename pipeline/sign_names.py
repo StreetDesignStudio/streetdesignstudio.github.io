@@ -58,7 +58,8 @@ def base_name(code):
 
 
 def overrides():
-    return json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
+    from native_sign_identity import name_overrides
+    return (json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}) | name_overrides()
 
 
 def identity(rec):
@@ -133,6 +134,8 @@ def catalog():
                     _catalog += json.loads(pack.read('records.json'))
             else:
                 _catalog += json.loads(Path(source).read_text())['records']
+        from native_sign_identity import source_catalog
+        _catalog = source_catalog(_catalog)
     return _catalog
 
 

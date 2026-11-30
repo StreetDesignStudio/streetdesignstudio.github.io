@@ -46,6 +46,8 @@ def publish_geometry():
     for key,entry in records.items():
         if key in names and isinstance(entry,dict) and 'name' in entry:entry['name']=names[key]
     path.write_text(json.dumps(index,separators=(',',':')))
+    from native_sign_identity import apply_geometry
+    apply_geometry(folder)
 
 def add_geometry(pack,folder,path):
     with ZipFile(pack) as archive:

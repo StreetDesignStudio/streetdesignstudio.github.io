@@ -320,7 +320,8 @@ def hydrate(source=SOURCE, public=PUBLIC):
             (public/name).unlink(missing_ok=True)
         if old.get('preview') and old['preview'] not in live_previews:
             (public.parent.parent/preview_path(old)[0]).unlink(missing_ok=True)
-    return manifest
+    from native_sign_identity import apply_release
+    return apply_release(manifest, public)
 
 
 if __name__=='__main__':
