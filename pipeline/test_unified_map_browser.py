@@ -140,8 +140,12 @@ def run(browser, base):
     browser.get(base + "map/?agency=pasadena&city=" + PASADENA)
     city_result(browser, PASADENA, "regions/pasadena/")
     assert choices(browser, "city") == {PASADENA}
-    browser.get(base + "map/?issuer=pasadena")
+    # Agency scope is deliberately remembered across pages. Reset it through
+    # the public query control before testing a one-page issuer selection.
+    browser.get(base + "map/?agency=&issuer=pasadena")
     city_result(browser, PASADENA, "regions/pasadena/")
+    assert browser.execute_script("return window.SSSAgency.active") == ""
+    assert choices(browser, "county") == set(CITY_COUNTS)
 
     # Legacy sign queries are harmless; shared parameters and camera hashes survive changes.
     browser.get(base + "map/?city=" + PASADENA + "&topic=crosswalks&code=R1-1&l=lacity_adt,transit_routes&retained=test#15/34.14764/-118.14765")
@@ -225,14 +229,25 @@ def run(browser, base):
         browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 800})
         browser.get(base + "map/?city=" + PASADENA)
         city_result(browser, PASADENA, "regions/pasadena/")
+        wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
         assert browser.execute_script("return document.documentElement.scrollWidth<=innerWidth+1"), width
         assert len(browser.find_elements(By.TAG_NAME, "h1")) == 1
         assert len(browser.find_elements(By.CSS_SELECTOR, "#atlas-map canvas.maplibregl-canvas")) == 1
+        # The former atlas CSS and Markdown prose spacing also load on this
+        # route. The shared map must fill its own workspace at every size.
+        wait.until(lambda d: d.execute_script("""
+          const workspace=document.querySelector('.um-workspace'),map=document.getElementById('atlas-map'),canvas=map.querySelector('canvas');
+          return [map,canvas].every(el=>Math.abs(el.getBoundingClientRect().width-workspace.clientWidth)<=2
+            &&Math.abs(el.getBoundingClientRect().height-workspace.clientHeight)<=2);
+        """))
         for name in ("county", "city"):
             box = browser.find_element(By.ID, "atlas-" + name).rect
             assert box["width"] > 60 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
+        if width >= 768:
+            tops = [browser.find_element(By.ID, "atlas-" + name).rect["y"]
+                    for name in ("county", "city", "topic")]
+            assert max(tops) - min(tops) <= 1, (width, tops)
         if width in (390, 1440):
-            wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
             label = "mobile390" if width == 390 else "desktop1440"
             capture(browser, label + "-map-context.png")
             browser.find_element(By.ID, "close").click()
