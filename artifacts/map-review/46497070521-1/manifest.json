@@ -1,0 +1,111 @@
+{
+  "schema": "sss.map-review.v1",
+  "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+  "headCommit": "f341c2651afdaed697194e18e2483c2762dac4c1",
+  "testedCommit": "8f941cbc7de2a4e4c4a1aa088811d6b2838c3405",
+  "workflowRun": 46497070521,
+  "workflowAttempt": 1,
+  "browserGateOutcome": "partial-support-only",
+  "branch": "review/unified-map-46497070521-1",
+  "images": [
+    {
+      "file": "desktop1440-sources-downloads.png",
+      "path": "artifacts/map-review/46497070521-1/desktop1440-sources-downloads.png",
+      "bytes": 215571,
+      "sha256": "4dad62873725e0dfe68d2f99fe2d63bfe5ac168ad70db23af30315c0973ec089",
+      "gitBlobSha": "e85a69ac7c9de5201b2e2be1a3490617519fea40",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-sources-downloads.png",
+      "path": "artifacts/map-review/46497070521-1/mobile390-sources-downloads.png",
+      "bytes": 77862,
+      "sha256": "5335fd1b539f76f173ab06232ec675277bc659a7b62e60d9129dc6811fc3a179",
+      "gitBlobSha": "a16aa33475bd753182aec29aad43cb11b6a2af5e",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "desktop1440-cad-base-map.png",
+      "path": "artifacts/map-review/46497070521-1/desktop1440-cad-base-map.png",
+      "bytes": 159777,
+      "sha256": "d4f705f48708862d8abe3f370535ca8ae778916e16766009cf1b4f2074c357df",
+      "gitBlobSha": "4c1e7a92f4add5d0988f07163388d07a111a7013",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-cad-base-map.png",
+      "path": "artifacts/map-review/46497070521-1/mobile390-cad-base-map.png",
+      "bytes": 86916,
+      "sha256": "506eb5220667e61ae1ec36ea67ca3f0aca02bc7e668775449e22024f6ca569f7",
+      "gitBlobSha": "f4d287c7c5f91e01315a62c8814e6dee7bd73da2",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "reviewToolsCommit": "0fbcc83c6cf851259397a01782e4a62351bfef8e",
+  "renderedBuild": {
+    "workflowRun": 46477883731,
+    "workflowAttempt": 1,
+    "workflowUrl": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46477883731",
+    "headCommit": "f341c2651afdaed697194e18e2483c2762dac4c1",
+    "testedCommit": "8f941cbc7de2a4e4c4a1aa088811d6b2838c3405",
+    "artifactId": 15405879034,
+    "artifactName": "github-pages",
+    "artifactBytes": 832526322,
+    "artifactDigest": "sha256:8b6ec5ac895416d0e05215a9b363ee99e770c174fae4fea704dfc7fef32c34ef",
+    "digestEvidence": "GitHub artifact metadata",
+    "reviewToolsCommit": "0fbcc83c6cf851259397a01782e4a62351bfef8e",
+    "sourceOverlayCommit": "d2b39815a0ac429c7f665f4d45d9429d185962fe",
+    "sourceOverlays": [
+      {
+        "repositoryPath": "public/js/map/catalog.js",
+        "sitePath": "js/map/catalog.js",
+        "gitBlobSha": "7cf2fc8d552245094473c264261b7db1d1ff27f2",
+        "sha256": "8c5912b5b944269ff45ae4a1a3557b70879d99b2d4ae65d2d75195758bf75229",
+        "bytes": 6165,
+        "baseAssetSha256": "33387fa31bff5490f6331e2608f02f07ba335e7a46c63a392a1a94a55678fd9b",
+        "baseAssetBytes": 4187
+      },
+      {
+        "repositoryPath": "public/js/map/catalog.css",
+        "sitePath": "js/map/catalog.css",
+        "gitBlobSha": "51069c482d192f965349e0e83cabd1248c998007",
+        "sha256": "b16bfc90f8ff84345f4e6d0c09ee7293c9531c3c49a730aa7c7cf4504363cabd",
+        "bytes": 1817,
+        "baseAssetSha256": null,
+        "baseAssetBytes": 0
+      }
+    ],
+    "renderingMethod": "Saved Pages build plus exact public catalog source files; not a new full build",
+    "reviewScope": "Sources and CAD layout only",
+    "geometryVerification": "not performed"
+  },
+  "reviewScope": "Sources and CAD layout only",
+  "supportCaptureOutcome": "success",
+  "geometryVerification": "not performed",
+  "sourceOverlayCommit": "d2b39815a0ac429c7f665f4d45d9429d185962fe",
+  "sourceOverlays": [
+    {
+      "repositoryPath": "public/js/map/catalog.js",
+      "sitePath": "js/map/catalog.js",
+      "gitBlobSha": "7cf2fc8d552245094473c264261b7db1d1ff27f2",
+      "sha256": "8c5912b5b944269ff45ae4a1a3557b70879d99b2d4ae65d2d75195758bf75229",
+      "bytes": 6165,
+      "baseAssetSha256": "33387fa31bff5490f6331e2608f02f07ba335e7a46c63a392a1a94a55678fd9b",
+      "baseAssetBytes": 4187
+    },
+    {
+      "repositoryPath": "public/js/map/catalog.css",
+      "sitePath": "js/map/catalog.css",
+      "gitBlobSha": "51069c482d192f965349e0e83cabd1248c998007",
+      "sha256": "b16bfc90f8ff84345f4e6d0c09ee7293c9531c3c49a730aa7c7cf4504363cabd",
+      "bytes": 1817,
+      "baseAssetSha256": null,
+      "baseAssetBytes": 0
+    }
+  ],
+  "renderingMethod": "Saved Pages build plus exact public catalog source files; not a new full build"
+}
