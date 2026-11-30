@@ -1,0 +1,7450 @@
+{
+ "schema": "sss.fhwa-inventory.v1",
+ "source": {
+  "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/index.htm",
+  "reviewedDate": "2026-11-30",
+  "sha256": "a7f496193d476e84bf8553a157cadc4ba0b2b1895885580e6275dd390454da4e",
+  "bytes": 206392
+ },
+ "uniqueCodes": 1059,
+ "records": [
+  {
+   "code": "R1-1",
+   "name": "Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-2",
+   "name": "Yield",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-2aP",
+   "name": "To Oncoming Traffic (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-2bP",
+   "name": "To Traffic in Circle (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-2cP",
+   "name": "To All Lanes (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-3P",
+   "name": "All-Way (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-5",
+   "name": "Yield Here to Pedestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-5b",
+   "name": "Stop Here for Pedestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-5d",
+   "name": "Yield Here to Trail Crossing",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-5e",
+   "name": "Stop Here for Trail Crossing",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-6",
+   "name": "In-Street Pedestrian Crossing - Yield",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-6a",
+   "name": "In-Street Pedestrian Crossing - Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-6d",
+   "name": "In-Street Trail Crossing - Yield",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-6e",
+   "name": "In-Street Trail Crossing - Stop",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-9",
+   "name": "Overhead Pedestrian Crossing - Yield",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-9a",
+   "name": "Overhead Pedestrian Crossing - Stop",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-9d",
+   "name": "Overhead Trail Crossing - Yield",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-9e",
+   "name": "Overhead Trail Crossing - Stop",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-10P",
+   "name": "Except Right Turn (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-1",
+   "name": "Speed Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-2P",
+   "name": "Truck Speed Limit (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-2aP",
+   "name": "Bus Speed Limit (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R2-2bP",
+   "name": "Truck-Bus Speed Limit (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R2-2cP",
+   "name": "Vehicles Over X Tons Speed Limit (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R2-3P",
+   "name": "Night Speed Limit (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-4P",
+   "name": "Minimum Speed Limit (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-4a",
+   "name": "Combined Maximum and Minimum Speed Limits",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-5P",
+   "name": "Unless Otherwise Posted (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-5aP",
+   "name": "Citywide (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-5bP",
+   "name": "Neighborhood (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-5cP",
+   "name": "Residential (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-6P",
+   "name": "Fines Higher (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-6aP",
+   "name": "Fines Double (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-6bP",
+   "name": "$XX Fine (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-10",
+   "name": "Begin Higher Fines Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-11",
+   "name": "End Higher Fines Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-13",
+   "name": "End Variable Speed Limit",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R2-14",
+   "name": "End Truck Speed Limit",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1",
+   "name": "Movement Prohibition - No Right Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-1a",
+   "name": "No Right Turn Across Tracks (activated blank-out)",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-1b",
+   "name": "Movement Prohibition, Vehicle Class (1 line)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1c",
+   "name": "Movement Prohibition, Vehicle Class (2 lines)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1d",
+   "name": "Movement Prohibition, Vehicle Class (3 lines)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1e",
+   "name": "Movement Prohibition, Vehicle Exception (1 line)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1f",
+   "name": "Movement Prohibition, Vehicle Exception (2 lines)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1g",
+   "name": "Movement Prohibition, Part-Time (2 lines)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-1h",
+   "name": "Movement Prohibition, Part-Time (3 lines)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-2",
+   "name": "Movement Prohibition - No Left Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-2a",
+   "name": "No Left Turn Across Tracks (activated blank-out)",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-3",
+   "name": "Movement Prohibition - No Turns",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-4",
+   "name": "Movement Prohibition - No U Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5",
+   "name": "Mandatory Movement Lane Control - Turn Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5a",
+   "name": "Mandatory Movement Lane Control - Through Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5bP",
+   "name": "Left Lane (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5cP",
+   "name": "HOV 2+ (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5dP",
+   "name": "Taxi Lane (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5fP",
+   "name": "Right Lane (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5gP",
+   "name": "Bus Lane (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-5hP",
+   "name": "Bike Lane (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-6",
+   "name": "Optional Movement Lane Control - Thru and Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-6a",
+   "name": "Optional Movement Lane Control - U and Left Turns",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-6b",
+   "name": "Optional Movement Lane Control - Oblique",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-7",
+   "name": "Right (Left) Lane Must Turn Right (Left)",
+   "notes": "New Size",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-7aP",
+   "name": "Except Buses (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-7bP",
+   "name": "Except Bicycles (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-8",
+   "name": "Advance Intersection Lane Control (2 lanes)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-8a",
+   "name": "Advance Intersection Lane Control (3 lanes)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-8b",
+   "name": "Advance Intersection Lane Control (3 lanes)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-8x",
+   "name": "Advance Intersection Lane Control with Bike Lane",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-8zd",
+   "name": "Advance Circular Intersection Lane Control (2 lanes)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-8ze",
+   "name": "Advance Circular Intersection Lane Control (2 lanes)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-8zf",
+   "name": "Advance Circular Intersection Lane Control (2 lanes)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-8zg",
+   "name": "Advance Circular Intersection Lane Control (2 lanes)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-9a",
+   "name": "Two-Way Left Turn Only (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-9b",
+   "name": "Two-Way Left Turn Only (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-9cP",
+   "name": "BEGIN (plaque)",
+   "notes": "New Size Added, Revised Size",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-9dP",
+   "name": "END (plaque)",
+   "notes": "New Size Added, Revised Size",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-9e",
+   "name": "Reversible Lane Control (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-9f",
+   "name": "Reversible Lane Control (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-9g",
+   "name": "Advance Reversible Lane Control Transition",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-9h",
+   "name": "Advance Reversible Lane Control Transition",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-9i",
+   "name": "End Reverse Lane",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-10",
+   "name": "Preferential Lane Vehicle Occupancy Definition (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-10a",
+   "name": "Preferential Lane Vehicle Occupancy Definition (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-11",
+   "name": "Preferential Lane Operation - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-11a",
+   "name": "Preferential Lane Operation - High-Occupancy Vehicles (post-mounted)",
+   "notes": "Revised",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-11b",
+   "name": "Preferential Lane Operation - High-Occupancy Vehicles, Full-Time (post-mounted)",
+   "notes": "Redesignated and Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-11c",
+   "name": "Preferential Lane Operation - High-Occupancy Vehicles, Full-Time (post-mounted)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-11d",
+   "name": "Preferential Lane Operation (post-mounted)",
+   "notes": "Redesignated",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-11e",
+   "name": "Preferential Lane Operation - Full-Time (post-mounted)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-11f",
+   "name": "Preferential Lane Operation (post-mounted)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-11g",
+   "name": "Preferential Lane Operation - Full-Time (post-mounted)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-11hP",
+   "name": "Motorcycles Allowed (plaque)",
+   "notes": "Redesignated",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-12",
+   "name": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12a",
+   "name": "Preferential Lane Ends - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12b",
+   "name": "Preferential Lane Ends - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12c",
+   "name": "Preferential Lane Restriction Ends - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12d",
+   "name": "Preferential Lane Restriction Ends - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12e",
+   "name": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-12f",
+   "name": "Preferential Lane Ahead (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-12g",
+   "name": "Preferential Lane Ends (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-12h",
+   "name": "Preferential Lane Ends (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-13",
+   "name": "Preferential Lane Vehicle Occupancy Definition (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-13a",
+   "name": "Preferential Lane Vehicle Occupancy Definition (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-14",
+   "name": "HOV Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-14a",
+   "name": "HOV Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-14b",
+   "name": "HOV Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-14c",
+   "name": "Preferential Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-15",
+   "name": "HOV Lane Ahead (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-15a",
+   "name": "HOV Lane Begins XX Miles (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-15b",
+   "name": "HOV Lane Ends (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-15c",
+   "name": "HOV Lane Ends (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-15d",
+   "name": "Preferential Lane Ahead or Ends (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-15e",
+   "name": "Preferential Lane Ahead or Ends (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-17",
+   "name": "Bike Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-17aP",
+   "name": "Ahead (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-17bP",
+   "name": "Ends (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-18",
+   "name": "Movement Prohibition - No U or Left Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-19",
+   "name": "Lane for Left Turn Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-19a",
+   "name": "Lane for U Turn Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-19b",
+   "name": "Lane for U and Left Turns Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-20",
+   "name": "Begin Right (Left) Turn Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-23",
+   "name": "All Turns from Right Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-23a",
+   "name": "U Turn from Right Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-24",
+   "name": "All Turns Directional (Oblique)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-24a",
+   "name": "U and Left Turns Directional (Oblique)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-24b",
+   "name": "U Turn Directional (Oblique)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-25",
+   "name": "All Turns Directional",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-25a",
+   "name": "U and Left Turns Directional",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-25b",
+   "name": "U Turn Directional",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-26",
+   "name": "U and Left Turns Directional (Through)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-26a",
+   "name": "U Turn Directional (Through)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-27",
+   "name": "Movement Prohibition - No Straight Through",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-28",
+   "name": "Toll Rate",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-29P",
+   "name": "Pay Toll (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-30P",
+   "name": "Take Ticket (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-31",
+   "name": "ETC Account Only",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-32P",
+   "name": "No Cash (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-33",
+   "name": "Right (Left) Lane Must Exit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-33a",
+   "name": "Right (Left) Lane Must Exit",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-40",
+   "name": "Priced Managed Lane Vehicle Occupancy Definition (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-42",
+   "name": "Priced Managed Lane Ends (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-42a",
+   "name": "Priced Managed Lane Ends Advance (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-42b",
+   "name": "Priced Managed Lane Restriction Ends (post-mounted)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-42c",
+   "name": "Priced Managed Lane Restriction Ends Advance (post-mounted)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-43",
+   "name": "Priced Managed Lane Vehicle Occupancy Definition",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-44",
+   "name": "Priced Managed Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-44a",
+   "name": "Priced Managed Lane Operation (overhead)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-44b",
+   "name": "Priced Managed Lane Operation (overhead)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-45",
+   "name": "Priced Managed Lane Ends (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-45a",
+   "name": "Priced Managed Lane Restriction Ends (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R3-48",
+   "name": "Priced Managed Lane Toll Rate",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-48a",
+   "name": "Priced Managed Lane Toll Rate",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R3-51",
+   "name": "Part-Time Travel on Shoulder Operation",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-51aP",
+   "name": "No Trucks (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-51bP",
+   "name": "No Trucks or Buses (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-51cP",
+   "name": "Emergency Stopping Only Other Times (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-51d",
+   "name": "Part-Time Travel on Shoulder Variable Operation",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-51e",
+   "name": "Part-Time Travel on Shoulder on Green Arrow",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-52",
+   "name": "Part-Time Travel on Shoulder Ends",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-52a",
+   "name": "Part-Time Travel on Shoulder Ends Advance",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-52b",
+   "name": "Shoulder Must Exit Advance",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-52c",
+   "name": "Part-Time Travel on Shoulder Begins Advance",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-56",
+   "name": "Begin Exit Lane",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R3-57P",
+   "name": "To Traffic on Shoulder (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R4-1",
+   "name": "Do Not Pass",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-2",
+   "name": "Pass With Care",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-3",
+   "name": "Slower Traffic Keep Right",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-4",
+   "name": "Begin Right Turn Lane Yield to Bikes",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-5",
+   "name": "Trucks Use Right Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-7",
+   "name": "Keep Right",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-7a",
+   "name": "Keep Right",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-7b",
+   "name": "Keep Right",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-7c",
+   "name": "Narrow Keep Right",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-8",
+   "name": "Keep Left",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-8a",
+   "name": "Keep Left",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-8b",
+   "name": "Keep Left",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R4-8c",
+   "name": "Narrow Keep Left",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-9",
+   "name": "Stay in Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-10",
+   "name": "Runaway Vehicles Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-12",
+   "name": "Slow Vehicles with XX or More Following Vehicles Must Use Turn-Out",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-13",
+   "name": "Slow Vehicles Must Use Turn-Out Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-14",
+   "name": "Slow Vehicles Must Turn Out",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-16",
+   "name": "Keep Right Except to Pass",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-17",
+   "name": "Do Not Drive on Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-18",
+   "name": "Do Not Pass on Shoulder",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R4-19",
+   "name": "Bicycle Passing Clearance",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R4-20",
+   "name": "All Traffic",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R4-21",
+   "name": "Right (Left) Turn Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R5-1",
+   "name": "Do Not Enter",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-1a",
+   "name": "Wrong Way",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-1b",
+   "name": "Bicycle Wrong Way",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-2",
+   "name": "No Trucks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-2aP",
+   "name": "Except Local Delivery (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R5-2b",
+   "name": "No Thru Trucks",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R5-3",
+   "name": "No Motor Vehicles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-4",
+   "name": "No Commercial Vehicles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-5",
+   "name": "No Vehicles with Lugs",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-6",
+   "name": "No Bicycles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-7",
+   "name": "No Non-Motorized Traffic",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-8",
+   "name": "No Motor-Driven Cycles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-10",
+   "name": "No Pedestrians, Bicycles, Motor-Driven Cycles",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-10a",
+   "name": "No Pedestrians, Bicycles, Motor-Driven Cycles on Freeway",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R5-10b",
+   "name": "No Pedestrians or Bicycles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-10c",
+   "name": "No Pedestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-10dP",
+   "name": "On Freeway (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R5-11",
+   "name": "Authorized Vehicles Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R5-12",
+   "name": "No Thru Traffic",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R6-1",
+   "name": "One Way",
+   "notes": "New Size Added, Revised Size",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R6-2",
+   "name": "One Way",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R6-3",
+   "name": "Divided Highway Crossing",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R6-3a",
+   "name": "Divided Highway Crossing",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R6-5P",
+   "name": "Roundabout Circulation (plaque)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R6-6",
+   "name": "BEGIN ONE WAY",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R6-7",
+   "name": "END ONE WAY",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-1",
+   "name": "No Parking Any Time",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-2",
+   "name": "No Parking (Part-Time)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-2a",
+   "name": "No Parking (Part-Time)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-3",
+   "name": "No Parking Except Sundays and Holidays",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-4",
+   "name": "No Standing Any Time",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-4a",
+   "name": "No Stopping Any Time",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-5",
+   "name": "Parking Permitted (Time Limit, Part-Time)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-6",
+   "name": "No Parking Loading Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-8",
+   "name": "Reserved Parking - Accessible",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-8aP",
+   "name": "Van Accessible (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-9",
+   "name": "No Parking Bike Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-9a",
+   "name": "No Parking Bike Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-10",
+   "name": "Back-In Parking",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-20",
+   "name": "Parking Fee Station, Multispace Meter",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-21",
+   "name": "Metered Parking",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-21aP",
+   "name": "Mobile Parking Payment (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-22",
+   "name": "Metered Parking",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-107",
+   "name": "No Parking Bus Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-107a",
+   "name": "No Parking Bus Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-107b",
+   "name": "No Parking Bus Stop (with transit pictograph)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-108",
+   "name": "Parking Allowed (Time Limit, Part-Time)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-111",
+   "name": "No Parking Except Electric Vehicles",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-111a",
+   "name": "No Parking Except Electric Vehicles (Part-Time)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-112",
+   "name": "Electric Vehicle Parking (Time Limit)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-112a",
+   "name": "Electric Vehicle Parking (Time Limit, Part-Time)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-112b",
+   "name": "Electric Vehicle Parking (Time Limit, Part-Time)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-113",
+   "name": "No Parking Except While Charging",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-113aP",
+   "name": "Vehicle Must be Plugged In (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-113bP",
+   "name": "Vacate Stall When Charging Completed (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-114",
+   "name": "Vehicle Charging Only (Time Limit)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-114a",
+   "name": "Vehicle Charging Only (Time Limit, Part-Time)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-114b",
+   "name": "Vehicle Charging Only (Time Limit, Part-Time)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R7-200",
+   "name": "No Parking/Restricted Parking (combined sign)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-200a",
+   "name": "No Parking/Restricted Parking (combined sign)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-201P",
+   "name": "Tow Away Zone (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-201aP",
+   "name": "Tow Away Zone (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-202P",
+   "name": "This Side of Sign (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R7-203",
+   "name": "Snow Emergency Route",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-1",
+   "name": "No Parking on Pavement",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-2",
+   "name": "No Parking Except on Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3",
+   "name": "No Parking (symbol)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3a",
+   "name": "No Parking",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3c",
+   "name": "On Pavement",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3d",
+   "name": "On Bridge",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3e",
+   "name": "On Tracks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-3f",
+   "name": "Except on Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-4",
+   "name": "Emergency Parking Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-5",
+   "name": "No Stopping on Pavement",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-6",
+   "name": "No Stopping Except on Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-7",
+   "name": "Emergency Stopping Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-8",
+   "name": "Do Not Stop On Tracks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-9",
+   "name": "Tracks Out of Service",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-10",
+   "name": "Stop Here When Flashing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R8-10a",
+   "name": "Stop Here When Flashing",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R9-1",
+   "name": "Walk on Left Facing Traffic",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-2",
+   "name": "Cross Only at Crosswalks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-3",
+   "name": "No Pedestrian Crossing (symbol)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-3a",
+   "name": "No Pedestrian Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-3bP",
+   "name": "Use Crosswalk (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-3cP",
+   "name": "Ride With Traffic (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-4",
+   "name": "No Hitchhiking (symbol)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-4a",
+   "name": "No Hitchhiking",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-5",
+   "name": "Bicycles Use Pedestrian Signal",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-6",
+   "name": "Bicycles Yield to Pedestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-7",
+   "name": "Shared-Use Path Restriction",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-13",
+   "name": "No Skaters",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-14",
+   "name": "No Equestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-15",
+   "name": "No Snowmobiles",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-16",
+   "name": "No All-Terrain Vehicles",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-19P",
+   "name": "Except on Shoulder (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-20",
+   "name": "Bicycles May Use Allowed Use of Full Lane",
+   "notes": "Redesignated and Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-21",
+   "name": "Bicycles Use Shoulder Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-22",
+   "name": "Bicycles Must Exit",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-23",
+   "name": "Bicycle All Turns from Bike Lane",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-23a",
+   "name": "Bicycle Left Turn from Bike Lane",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-23b",
+   "name": "Bicycle Left Turn Must Use Turn Box",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-23c",
+   "name": "Bicycle Left Turn Must Use Turn Box (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-24",
+   "name": "Bicycle All Turns (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-24a",
+   "name": "Bicycle All Turns (with arrow, horizontal)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-25",
+   "name": "Bicycle U and Left Turns (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-25a",
+   "name": "Bicycle U and Left Turns (with arrow, horizontal)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-25b",
+   "name": "Bicycle U and Left Turns (with arrow, through)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-26",
+   "name": "Bicycle U Turn (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-26a",
+   "name": "Bicycle U Turn (with arrow, horizontal)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-26b",
+   "name": "Bicycle U Turn (with arrow, through)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-27",
+   "name": "Bicycle Left Turn (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-27a",
+   "name": "Bicycle Left Turn (with arrow, horizontal)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-27b",
+   "name": "Bicycle Left Turn (with arrow, through)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-1",
+   "name": "Cross Only on Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-2",
+   "name": "Cross Only on Walk Signal",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-3",
+   "name": "Push Button for Walk Signal",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-3a",
+   "name": "Push Button to Cross Street - Wait for Walk Signal",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R10-3b",
+   "name": "Push Button Educational",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3c",
+   "name": "Push Button Educational",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3d",
+   "name": "Push Button Educational - Two-Stage Crossing",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3e",
+   "name": "Push Button Educational - Countdown Signal",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3f",
+   "name": "Push Button Educational - Street Name",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3g",
+   "name": "Push Button Educational - Street Name",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3h",
+   "name": "Push Button Educational - Street Name - Two-Stage Crossing",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-3i",
+   "name": "Push Button Educational - Countdown Signal - Street Name",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "R10-4",
+   "name": "Push Button for Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-4a",
+   "name": "Push Button - Wait for Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-5",
+   "name": "Left on Green Arrow Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-6",
+   "name": "Stop Here on Red",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-6a",
+   "name": "Stop Here on Red",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-7",
+   "name": "Do Not Block Intersection",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-8",
+   "name": "Use Lane with Green Arrow",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-10",
+   "name": "Left (Right) Turn Signal",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-10a",
+   "name": "U Turn Signal",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-10b",
+   "name": "Left (Right) Lane Signal",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-10c",
+   "name": "Left (Right) Turn Lane Signal",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-11",
+   "name": "No Turn on Red",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-11a",
+   "name": "No Turn on Circular Red",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-11b",
+   "name": "No Turn on Red",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-11c",
+   "name": "No Turn on Red Except From Right Lane",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-11d",
+   "name": "No Turn on Red From This Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-12",
+   "name": "Left Turn Yield on Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-12a",
+   "name": "Left Turn Yield on Flashing Yellow Arrow",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-12b",
+   "name": "Left Turn Yield to Bicycle",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-13",
+   "name": "Emergency Signal",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-14",
+   "name": "Emergency Signal - Stop on Flashing Red",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-14a",
+   "name": "Emergency Signal - Stop on Flashing Red (overhead)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-14b",
+   "name": "Stop Here on Flashing Red",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-15",
+   "name": "Turning Vehicles Yield to Pedestrians",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-15a",
+   "name": "Turning Vehicles Stop for Pedestrians",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-16",
+   "name": "U-Turn Yield to Right Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-17a",
+   "name": "Right on Red Arrow After Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-18",
+   "name": "Traffic Laws Photo Enforced",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-18a",
+   "name": "Traffic Signal Photo Enforced",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-19P",
+   "name": "Photo Enforced (symbol plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-19aP",
+   "name": "Photo Enforced (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-20aP",
+   "name": "SUNDAY (and times) (2 lines) (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-20aP",
+   "name": "MON-FRI (and times) (3 lines) (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-22",
+   "name": "Bicycle Detector",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-23",
+   "name": "Crosswalk - Stop on Red",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-23a",
+   "name": "STOP ON RED - YIELD ON FLASHING RED AFTER STOP",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-24",
+   "name": "Bike Push Button for Green Light",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-25",
+   "name": "Push Button to Turn On For Warning Lights - Wait for Gap",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-26",
+   "name": "Bike Push Button for Green Light (arrow)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-27",
+   "name": "Left Turn Yield on Flashing Red Arrow After Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-28",
+   "name": "XX Vehicles Per Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-29",
+   "name": "XX Vehicles Per Green Each Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-30",
+   "name": "Right Turn on Red Must Yield to U-Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-31P",
+   "name": "At Signal (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-32P",
+   "name": "Push Button for 2 Seconds for Extra Crossing Time",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R10-40",
+   "name": "Bicycle Signal Mandatory Movement (Turn)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-40a",
+   "name": "Bicycle Signal Mandatory Movement (Thru)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-41",
+   "name": "Bicycle Signal Optional Movement (Thru and Turn)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-41a",
+   "name": "Bicycle Signal Optional Movement (Left and Right Turns)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-41b",
+   "name": "Bicycle Signal Optional Movement (All)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R10-41c",
+   "name": "Bicycle Signal Optional Movement (Left and Thru)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R11-1",
+   "name": "Keep Off Median",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R11-2",
+   "name": "Road Closed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R11-2a",
+   "name": "Street Closed",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R11-2b",
+   "name": "Bridge Out",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R11-2c",
+   "name": "Path Closed",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R11-3",
+   "name": "Road Closed - Local Traffic Only",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R11-3a",
+   "name": "Street Closed - Local Traffic Only",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R11-3b",
+   "name": "Bridge Out - Local Traffic Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R11-4",
+   "name": "Road Closed to Thru Traffic",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R12-1",
+   "name": "Weight Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R12-2",
+   "name": "Weight Limit",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R12-4",
+   "name": "Weight Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R12-5",
+   "name": "Weight Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R12-6",
+   "name": "Weight Limit - Specialized Hauling Vehicles",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R12-7",
+   "name": "Weight Limit - Emergency Vehicles",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R12-7aP",
+   "name": "Weight Limit - Emergency Vehicles (plaque)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R13-1",
+   "name": "Vehicle Inspection Area",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R14-1",
+   "name": "Truck Route",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R14-2",
+   "name": "Hazardous Material Route",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R14-3",
+   "name": "Hazardous Material Prohibition",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R14-4",
+   "name": "National Network Route",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R14-5",
+   "name": "National Network Prohibition",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-1",
+   "name": "Grade Crossing (Crossbuck)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-2P",
+   "name": "Number of Tracks (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-3P",
+   "name": "Exempt (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-4a",
+   "name": "Light Rail Only Right Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-4b",
+   "name": "Light Rail Only Left Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-4c",
+   "name": "Light Rail Only Center Lane",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-5",
+   "name": "Light Rail Do Not Pass",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-5a",
+   "name": "Do Not Pass Stopped Train",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-6",
+   "name": "No Motor Vehicles On Tracks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-6a",
+   "name": "Do Not Drive On Tracks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R15-7",
+   "name": "Light Rail Divided Highway Symbol",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R15-7a",
+   "name": "Light Rail Divided Highway Symbol (T-Intersection)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "R15-8",
+   "name": "Look",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-3",
+   "name": "Move Over or Reduce Speed",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R16-4",
+   "name": "Minor Crashes Move Vehicles from Travel Lanes",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-5",
+   "name": "Lights On When Using Wipers",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-6",
+   "name": "Lights On When Raining",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-7",
+   "name": "Turn On Headlights Next XX Miles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-8",
+   "name": "Turn On Headlights",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-9",
+   "name": "Check Headlights",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-10",
+   "name": "Begin Daytime Headlight Section",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-11",
+   "name": "End Daytime Headlight Section",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R16-15",
+   "name": "No Hand-Held Phone Use By Driver",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R16-15a",
+   "name": "No Hand-Held Phone Use By Driver",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W1-1",
+   "name": "Horizontal Alignment - Turn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-2",
+   "name": "Horizontal Alignment - Curve",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-3",
+   "name": "Horizontal Alignment - Reverse Turn",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-4",
+   "name": "Horizontal Alignment - Reverse Curve",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-5",
+   "name": "Horizontal Alignment - Winding Road",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-6",
+   "name": "Large Arrow (1-direction)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-7",
+   "name": "Large Arrow (2-direction)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-8",
+   "name": "Chevron Alignment",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-10",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-10a",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-10b",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-10c",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-10d",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-10e",
+   "name": "Combination Horizontal Alignment/Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-11",
+   "name": "Hairpin Curve",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-13",
+   "name": "Truck Rollover",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-15",
+   "name": "270-degree Curve",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W2-1",
+   "name": "Intersection Warning - Crossroad",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W2-2",
+   "name": "Intersection Warning - Side Road",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W2-3",
+   "name": "Intersection Warning - Oblique Side Road (Obtuse)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W2-3a",
+   "name": "Intersection Warning - Oblique Side Road (Acute)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W2-4",
+   "name": "Intersection Warning - T-Intersection",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W2-5",
+   "name": "Intersection Warning - Y-Intersection",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W2-6",
+   "name": "Intersection Warning - Circular",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W2-7",
+   "name": "Intersection Warning - Offset Side Roads",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W2-8",
+   "name": "Intersection Warning - Side Roads",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W2-10",
+   "name": "Traffic Entering When Flashing",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W2-11",
+   "name": "Traffic Approaching When Flashing",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W3-1",
+   "name": "Stop Ahead",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W3-2",
+   "name": "Yield Ahead",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W3-3",
+   "name": "Signal Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-4",
+   "name": "Be Prepared to Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-5",
+   "name": "Reduced Speed Limit Ahead",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W3-5a",
+   "name": "XX MPH Speed Zone Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-5b",
+   "name": "Variable Speed Zone Ahead",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W3-5c",
+   "name": "XX MPH Truck Speed Zone Ahead",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W3-6",
+   "name": "Draw Bridge",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-7",
+   "name": "Ramp Meter Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-8",
+   "name": "Ramp Metered When Flashing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W3-9",
+   "name": "Traffic Using Shoulder",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W4-1",
+   "name": "Merge",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W4-2",
+   "name": "Lane Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W4-3",
+   "name": "Added Lane",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W4-4P",
+   "name": "Cross Traffic Does Not Stop (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W4-4aP",
+   "name": "Traffic From Left (Right) Does Not Stop (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W4-4bP",
+   "name": "Oncoming Traffic Does Not Stop (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W4-5",
+   "name": "Entering Roadway Merge",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W4-5aP",
+   "name": "No Merge Area (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W4-6",
+   "name": "Entering Roadway Added Lane",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W4-7",
+   "name": "Heavy Merge From Right (Left)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W4-8",
+   "name": "Single-Lane Transition",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W5-1",
+   "name": "Road Narrows",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W5-2",
+   "name": "Narrow Bridge",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W5-2a",
+   "name": "Narrow Underpass",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W5-3",
+   "name": "One Lane Bridge",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W5-3a",
+   "name": "One Lane Underpass",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W5-4",
+   "name": "Ramp Narrows",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W5-4a",
+   "name": "Path Narrows",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W6-1",
+   "name": "Divided Highway",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W6-2",
+   "name": "Divided Highway Ends",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W6-3",
+   "name": "Two-Way Traffic",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W6-5",
+   "name": "Two-Way Traffic (3-Lane)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W6-5a",
+   "name": "Two-Way Traffic (3-Lane)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W7-1",
+   "name": "Hill",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-1a",
+   "name": "Hill with Grade",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W7-2P",
+   "name": "Use Low Gear (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-2bP",
+   "name": "Trucks Use Lower Gear (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-3P",
+   "name": "XX% Grade (plaque)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W7-3aP",
+   "name": "Next XX Miles (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-3bP",
+   "name": "XX% Grade XX Miles (plaque)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W7-4",
+   "name": "Runaway Truck Ramp XX Miles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-4b",
+   "name": "Runaway Truck Ramp Entrance Direction with Arrow",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-4c",
+   "name": "Truck Escape Ramp",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-4dP",
+   "name": "Sand (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-4eP",
+   "name": "Gravel (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-4fP",
+   "name": "Paved (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-5",
+   "name": "Hill (Bicycle)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W7-6",
+   "name": "Hill Blocks View",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-1",
+   "name": "Bump",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-2",
+   "name": "Dip",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-3",
+   "name": "Pavement Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-4",
+   "name": "Soft Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-5",
+   "name": "Slippery When Wet",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-5P",
+   "name": "When Wet (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-5aP",
+   "name": "Ice (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-5bP",
+   "name": "Steel Deck (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-5cP",
+   "name": "Excess Oil (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-6",
+   "name": "Truck Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-7",
+   "name": "Loose Gravel",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-8",
+   "name": "Rough Road",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-9",
+   "name": "Low Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-10",
+   "name": "Bicycle Surface Condition",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-10P",
+   "name": "Slippery When Wet (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-11",
+   "name": "Uneven Lanes",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-12",
+   "name": "No Center Line",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-13",
+   "name": "Bridge Ices Before Road",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-14",
+   "name": "Fallen Rocks",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-15",
+   "name": "Grooved Pavement",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-15aP",
+   "name": "Motorcycle (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-16",
+   "name": "Metal Bridge Deck",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-17",
+   "name": "Shoulder Drop-Off",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-17P",
+   "name": "Shoulder Drop-Off (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-18",
+   "name": "Road May Flood",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-19",
+   "name": "Depth Gauge",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-21",
+   "name": "Gusty Winds Area",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-22",
+   "name": "Fog Area",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-23",
+   "name": "No Shoulder",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-25",
+   "name": "Shoulder Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W8-26",
+   "name": "Road Ends Advance",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W8-26a",
+   "name": "Street Ends Advance",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-1",
+   "name": "Right (Left) Lane Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-4",
+   "name": "Lanes Merge",
+   "notes": "",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-5",
+   "name": "Bicycle Lane Ends",
+   "notes": "",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-5a",
+   "name": "Bicycles Merging",
+   "notes": "",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-6",
+   "name": "Pay Toll XX Miles Cars (price)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-6a",
+   "name": "Stop Ahead Pay Toll Cars (price)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-6bP",
+   "name": "Pay Toll XX Miles Cars (price) (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-6cP",
+   "name": "Stop Ahead Pay Toll (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-6dP",
+   "name": "Stop Ahead Pay Toll (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-6e",
+   "name": "Take Ticket XX Miles",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-6f",
+   "name": "Stop Ahead Take Ticket",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-6gP",
+   "name": "Take Ticket XX Miles (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-6hP",
+   "name": "Stop Ahead Take Ticket (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W9-7",
+   "name": "Right (Left) Lane for Exit Only Ahead",
+   "notes": "Revised",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-1",
+   "name": "Grade Crossing Advance Warning",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-1aP",
+   "name": "Exempt (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-2",
+   "name": "Grade Crossing Advance Warning - Crossroad with Grade Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-3",
+   "name": "Grade Crossing Advance Warning - Side Road with Grade Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-4",
+   "name": "Grade Crossing Advance Warning - T-Intersection with Grade Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-5",
+   "name": "Low Ground Clearance",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-5P",
+   "name": "Low Ground Clearance (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-7",
+   "name": "Light Rail Activated Blank-Out",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-8",
+   "name": "Trains May Exceed 80 mph",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-9",
+   "name": "No Train Horn",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-9P",
+   "name": "No Train Horn (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-11",
+   "name": "Storage Space",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-11a",
+   "name": "Storage Space Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-11b",
+   "name": "Storage Space Behind",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-12",
+   "name": "Skewed Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-13P",
+   "name": "No Gates or Lights (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-14aP",
+   "name": "Use Next Crossing (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-14P",
+   "name": "Next Crossing (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-15P",
+   "name": "Rough Crossing (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W10-16",
+   "name": "Another Train Coming (Blank-Out)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W10-21",
+   "name": "Busway Crossing",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W10-21aP",
+   "name": "Signal Ahead (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W11-1",
+   "name": "Bicycle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-2",
+   "name": "Pedestrian",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-3",
+   "name": "Large Animal - Deer",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-4",
+   "name": "Large Animal - Cattle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-5",
+   "name": "Farm Vehicle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-6",
+   "name": "Snowmobile",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-7",
+   "name": "Equestrian",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-8",
+   "name": "Emergency Vehicle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-9",
+   "name": "Handicapped",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-10",
+   "name": "Truck",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-11",
+   "name": "Golf Cart",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-12P",
+   "name": "Emergency Signal Ahead (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-14",
+   "name": "Horse-Drawn Vehicle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-15",
+   "name": "Trail Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-15P",
+   "name": "Trail Crossing (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-15a",
+   "name": "Trail Crossing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-16",
+   "name": "Large Animal - Bear",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-17",
+   "name": "Large Animal - Sheep",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-18",
+   "name": "Large Animal - Bighorn Sheep",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-19",
+   "name": "Large Animal - Donkey",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-20",
+   "name": "Large Animal - Elk",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-21",
+   "name": "Large Animal - Moose",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W11-22",
+   "name": "Large Animal - Wild Horse",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W12-1",
+   "name": "Double Arrow",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W12-2",
+   "name": "Low Clearance Advance",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W12-2a",
+   "name": "Low Clearance Overhead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W12-2b",
+   "name": "Low Clearance - Lane Overhead",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-1P",
+   "name": "Advisory Speed (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-1aP",
+   "name": "Advisory Speed Confirmation (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-2",
+   "name": "Advisory Exit Speed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-3",
+   "name": "Advisory Ramp Speed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-6",
+   "name": "Combination Horizontal Alignment/ Advisory Exit Speed - 270-degree Loop",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-7",
+   "name": "Combination Horizontal Alignment/ Advisory Ramp Speed - 270-degree Loop",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-8",
+   "name": "Combination Horizontal Alignment/ Advisory Exit Speed - 180-degree Loop",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-9",
+   "name": "Combination Horizontal Alignment/ Advisory Ramp Speed - 180-degree Loop",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-10",
+   "name": "Combination Horizontal Alignment/ Advisory Exit Speed - Turn",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-11",
+   "name": "Combination Horizontal Alignment/ Advisory Ramp Speed - Turn",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-12",
+   "name": "Combination Horizontal Alignment/ Advisory Exit Speed - Truck Rollover",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-13",
+   "name": "Combination Horizontal Alignment/ Advisory Ramp Speed - Truck Rollover",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-20",
+   "name": "Vehicle Speed Feedback",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W13-20aP",
+   "name": "Vehicle Speed Feedback (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W14-1",
+   "name": "Dead End",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W14-1a",
+   "name": "Dead End (with arrow)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W14-2",
+   "name": "No Outlet",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W14-2a",
+   "name": "No Outlet (with arrow)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W14-3",
+   "name": "No Passing Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W15-1",
+   "name": "Playground",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-1P",
+   "name": "In Road (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-1aP",
+   "name": "In Street (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-2P",
+   "name": "XX Feet (2-line plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-2aP",
+   "name": "XX Ft (1-line plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-3P",
+   "name": "XX Miles (2-line plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-3aP",
+   "name": "XX Miles (1-line plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-4P",
+   "name": "Next XX Feet (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-5P",
+   "name": "Directional Arrow (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-6P",
+   "name": "Advance Turn Arrow (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-7P",
+   "name": "Downward Diagonal Arrow (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-7aP",
+   "name": "Dual Downward Diagonal Arrow (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-8P",
+   "name": "Advance Street Name (1-line plaque)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W16-8aP",
+   "name": "Advance Street Name (2-line plaque)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W16-9P",
+   "name": "Ahead (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-10P",
+   "name": "Photo Enforced (symbol plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-10aP",
+   "name": "Photo Enforced (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-11P",
+   "name": "High-Occupancy Vehicles (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-12P",
+   "name": "Traffic Circle (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-12aP",
+   "name": "Roundabout (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-13P",
+   "name": "When Flashing (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-15P",
+   "name": "New (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-16P",
+   "name": "Last Exit Before Toll (1-line plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-16aP",
+   "name": "Last Exit Before Toll (2-line plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-17P",
+   "name": "Toll (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-18P",
+   "name": "NOTICE (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W16-19P",
+   "name": "LAST IN CORRIDOR (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-20P",
+   "name": "EXCEPT BICYCLES (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W16-21P",
+   "name": "2-Way Bicycle Cross Traffic (plaque)",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W17-1",
+   "name": "Speed Hump",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W18-1",
+   "name": "No Traffic Signs",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W19-1",
+   "name": "Freeway Ends XX Miles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W19-2",
+   "name": "Expressway Ends XX Miles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W19-3",
+   "name": "Freeway Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W19-4",
+   "name": "Expressway Ends",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W19-5",
+   "name": "All Traffic Must Exit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W23-2",
+   "name": "New Traffic Pattern Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W23-2a",
+   "name": "New Signal Operation Ahead",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "W25-1",
+   "name": "Oncoming Traffic Has Extended Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W25-2",
+   "name": "Oncoming Traffic May Have Extended Green",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W26-1",
+   "name": "Watch For Stopped Traffic",
+   "notes": "New Sign",
+   "issued": "6/7/24",
+   "release": "1.0"
+  },
+  {
+   "code": "OM1-1",
+   "name": "Object Marker Type 1",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM1-2",
+   "name": "Object Marker Type 1",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM1-3",
+   "name": "Object Marker Type 1",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM2-1V",
+   "name": "Object Marker Type 2",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM2-1H",
+   "name": "Object Marker Type 2",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM2-2V",
+   "name": "Object Marker Type 2",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM2-2H",
+   "name": "Object Marker Type 2",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM3-R",
+   "name": "Object Marker Type 3",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM3-C",
+   "name": "Object Marker Type 3",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM3-L",
+   "name": "Object Marker Type 3",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM4-1",
+   "name": "Object Marker Type 4",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM4-2",
+   "name": "Object Marker Type 4",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "OM4-3",
+   "name": "Object Marker Type 4",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M1-1",
+   "name": "Interstate Route (1, 2 digits)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-1a",
+   "name": "Interstate Route (1, 2 digits)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-2",
+   "name": "Off-Interstate Route - Loop (1, 2 digits)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-3",
+   "name": "Off-Interstate Route - Spur (1, 2 digits)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-4",
+   "name": "U.S. Route (1, 2 digits)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-5",
+   "name": "State Route (1, 2 digits)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-6",
+   "name": "County Route",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-7",
+   "name": "Forest Route",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-8",
+   "name": "State or Local Bicycle Route",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-8a",
+   "name": "State or Local Bicycle Route",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-8b",
+   "name": "Non-Numbered Bicycle Route (2 lines)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-8c",
+   "name": "Non-Numbered Bicycle Route (3 lines)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-9",
+   "name": "U.S. Bicycle Route",
+   "notes": "Revised",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-10",
+   "name": "Eisenhower Interstate System",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M1-10a",
+   "name": "Eisenhower Interstate System",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M2-1P",
+   "name": "Junction (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M2-2",
+   "name": "Combination Junction (2 route signs)",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M3-1P",
+   "name": "Cardinal Direction - North (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M3-2P",
+   "name": "Cardinal Direction - East (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M3-3P",
+   "name": "Cardinal Direction -South (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M3-4P",
+   "name": "Cardinal Direction - West (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-1aP",
+   "name": "Alternate (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-1P",
+   "name": "Alternate (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-2P",
+   "name": "By-Pass (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-3P",
+   "name": "Business (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-4P",
+   "name": "Truck (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-5P",
+   "name": "To (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-6P",
+   "name": "End (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-7P",
+   "name": "Temporary (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-7aP",
+   "name": "Temporary (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-11",
+   "name": "Emergency Route",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-11a",
+   "name": "Emergency Route",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-11bP",
+   "name": "Emergency Route To (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-11cP",
+   "name": "Emergency Route To (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-12",
+   "name": "End Emergency Route",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-14P",
+   "name": "Begin (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-17",
+   "name": "Toll Collector Symbol Panel",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M4-18",
+   "name": "Exact Change Symbol Panel",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-1P",
+   "name": "Advance Turn Arrow (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-2P",
+   "name": "Advance Turn Arrow - Oblique (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-3P",
+   "name": "Advance Turn Arrow - Circular Intersection (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-4P",
+   "name": "Lane Designation - Left Lane (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-5P",
+   "name": "Lane Designation - Center Lane (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M5-6P",
+   "name": "Lane Designation - Right Lane (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-1P",
+   "name": "Directional Arrow - Turn (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-2aP",
+   "name": "Directional Arrow - Oblique, Downward (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-2P",
+   "name": "Directional Arrow - Oblique (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-3P",
+   "name": "Directional Arrow - Through (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-4P",
+   "name": "Directional Arrow - Turn (Two-Way) (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-5P",
+   "name": "Directional Arrow - Oblique (Two-Way) (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-6P",
+   "name": "Directional Arrow - Through and Turn (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M6-7P",
+   "name": "Directional Arrow - Through and Oblique (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-1",
+   "name": "National Scenic Byway",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-1aP",
+   "name": "National Scenic Byway (plaque)",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-2",
+   "name": "Byway Identification",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-2aP",
+   "name": "Byway Identification (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-3",
+   "name": "State Scenic Byway System",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-3a",
+   "name": "State Scenic Byway - Simple Graphic and Byway Identification",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M10-3bP",
+   "name": "Scenic Byway (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M11-1",
+   "name": "National Historic Trail - Identification",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M11-1aP",
+   "name": "National Historic Trail - Historic Route (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M11-1bP",
+   "name": "National Historic Trail - Crossing (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M11-1cP",
+   "name": "National Historic Trail - Auto Tour Route (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "M11-1dP",
+   "name": "National Historic Trail - Distance (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "D1-1",
+   "name": "Destination (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-1a",
+   "name": "Destination and Distance (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-1b",
+   "name": "Bicycle Destination (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-1c",
+   "name": "Bicycle Destination and Distance (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-1d",
+   "name": "Circular Intersection Destination (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-1e",
+   "name": "Circular Intersection Departure Guide",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-2",
+   "name": "Destination (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-2a",
+   "name": "Destination and Distance (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-2b",
+   "name": "Bicycle Destination (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-2c",
+   "name": "Bicycle Destination and Distance (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-2d",
+   "name": "Circular Intersection Destination (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-3",
+   "name": "Destination (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-3a",
+   "name": "Destination and Distance (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-3b",
+   "name": "Bicycle Destination (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-3c",
+   "name": "Bicycle Destination and Distance (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-3d",
+   "name": "Circular Intersection Destination (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-5",
+   "name": "Circular Intersection Diagrammatic Destination",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D1-5a",
+   "name": "Circular Intersection Diagrammatic Destination, Right-Turn Bypass",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-1",
+   "name": "Distance (1 line)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-1a",
+   "name": "Bike Route Destination and Distance (1 Line)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-2",
+   "name": "Distance (2 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-2a",
+   "name": "Bike Route Destination and Distance (2 Lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-3",
+   "name": "Distance (3 lines)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D2-3a",
+   "name": "Bike Route Destination and Distance (3 Lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D3-1",
+   "name": "Street Name",
+   "notes": "New Size Added",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D3-1a",
+   "name": "Street Name with Route Sign",
+   "notes": "New Size Added",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D3-2",
+   "name": "Advance Street Name",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D4-1",
+   "name": "Parking Area Directional",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D4-2",
+   "name": "Park - Ride",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D4-3",
+   "name": "Bicycle Parking Area Directional",
+   "notes": "Revised",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D4-4",
+   "name": "Bicycle Sharing Station Directional",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D4-4a",
+   "name": "Bicycle Lockers Directional",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-1",
+   "name": "Rest Area Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-1a",
+   "name": "Rest Area Advance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-2",
+   "name": "Rest Area Entrance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-2a",
+   "name": "Rest Area Gore",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-5",
+   "name": "Rest Area Directional",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-6",
+   "name": "Next Rest Area",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-7",
+   "name": "Rest Area Tourist Info Center Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-7a",
+   "name": "Rest Area Tourist Info Center Advance Direction",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-8",
+   "name": "Rest Area Tourist Info Center Entrance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-9",
+   "name": "Parking Area Advance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-9a",
+   "name": "Parking Area Entrance Direction",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-9b",
+   "name": "Parking Area Gore",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-10",
+   "name": "Picnic Area (Roadside Table, Roadside Park) Advance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-10a",
+   "name": "Picnic Area (Roadside Table, Roadside Park) Entrance Direction",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-10b",
+   "name": "Picnic Area (Roadside Table, Roadside Park) Gore",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-11",
+   "name": "Scenic Area (Scenic View, Scenic Overlook) Advance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-11a",
+   "name": "Scenic Area (Scenic View, Scenic Overlook) Entrance Direction",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-11b",
+   "name": "Scenic Area (Scenic View, Scenic Overlook) Gore",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-12",
+   "name": "Interstate Oasis",
+   "notes": "Revised Size",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-12aP",
+   "name": "Interstate Oasis (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-12b",
+   "name": "Interstate Oasis Directional",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-13",
+   "name": "Brake Check Area Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-14",
+   "name": "Brake Check Area Entrance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-15",
+   "name": "Chain-Up Area Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D5-16",
+   "name": "Chain-Up Area Entrance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D8-1",
+   "name": "Advance Weigh Station Distance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D8-1a",
+   "name": "Weigh Station Ahead",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D8-2",
+   "name": "Weigh Station Advance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D8-3",
+   "name": "Weigh Station Entrance Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-1",
+   "name": "Telephone",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-2",
+   "name": "Hospital",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-3",
+   "name": "Camping",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-4",
+   "name": "Litter Container",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-6",
+   "name": "International Symbol of Accessibility",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-6P",
+   "name": "Van Accessible (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-7",
+   "name": "Gas",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-8",
+   "name": "Food",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-9",
+   "name": "Lodging",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-10",
+   "name": "Tourist Information",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11",
+   "name": "Diesel Fuel",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11a",
+   "name": "Alternative Fuel - Compressed Natural Gas",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11b",
+   "name": "Electric Vehicle Charging",
+   "notes": "Revised",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11bP",
+   "name": "Electric Vehicle Charging (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11c",
+   "name": "Alternative Fuel - Ethanol",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11d",
+   "name": "Alternative Fuel - Liquefied Natural Gas",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11e",
+   "name": "Alternative Fuel - Liquefied Petroleum Gas",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11f",
+   "name": "Alternative Fuel - Hydrogen",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-11g",
+   "name": "Alternative Fuel - Biofuel",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-12",
+   "name": "RV Sanitary Station",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-13",
+   "name": "Emergency Medical Services",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-13aP",
+   "name": "Hospital (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-13bP",
+   "name": "Ambulance Station (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-13cP",
+   "name": "Emergency Medical Care (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-13dP",
+   "name": "Trauma Center (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-14",
+   "name": "Police",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16",
+   "name": "Truck Parking",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16aP",
+   "name": "Truck External Power (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16b",
+   "name": "Truck Parking Availability - Exit Number",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16c",
+   "name": "Truck Parking Availability - Distance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16d",
+   "name": "Truck Parking Availability - Rest Areas",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-16e",
+   "name": "Truck Parking Availability - Combined",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-17a",
+   "name": "Next EV Charging XX Miles",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-17P",
+   "name": "Next Services Advance (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18",
+   "name": "General Services (up to 6 symbols) with Exit Number",
+   "notes": "Redesignated and Revised",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18a",
+   "name": "General Services with Exit Number",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18b",
+   "name": "General Services (up to 6 symbols) with Action Message",
+   "notes": "Redesignated and Revised",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18c",
+   "name": "General Services with Action Message",
+   "notes": "Revised",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18dP",
+   "name": "Rural Interchange General Services (up to 3 symbols) (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18eP",
+   "name": "Rural Interchange General Services (1 line) (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-18fP",
+   "name": "Rural Interchange General Services (2 lines) (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-19",
+   "name": "Alternative Fuels Corridor",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-19aP",
+   "name": "Alternative Fuels Corridor (1 line) (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-19bP",
+   "name": "Alternative Fuels Corridor (2 lines) (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-20",
+   "name": "Pharmacy",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-20aP",
+   "name": "24-Hour (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-21",
+   "name": "Telecommunication Device for the Deaf",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D9-22",
+   "name": "Wireless Internet",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-1",
+   "name": "Reference Location (1 digit)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-1a",
+   "name": "Intermediate Reference Location (2 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-2",
+   "name": "Reference Location (2 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-2a",
+   "name": "Intermediate Reference Location (3 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-3",
+   "name": "Reference Location (3 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-3a",
+   "name": "Intermediate Reference Location (4 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-4",
+   "name": "Enhanced Reference Location",
+   "notes": "New Size Added",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D10-5",
+   "name": "Intermediate Enhanced Reference Location",
+   "notes": "New Size Added",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-1",
+   "name": "Bike Route",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-1bP",
+   "name": "Bike Route (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-1c",
+   "name": "Bike Route with Destination",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10a",
+   "name": "Shared-Use Path Destination (1 line)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10b",
+   "name": "Shared-Use Path Destination (2 lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10c",
+   "name": "Shared-Use Path Destination (3 lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10d",
+   "name": "Shared-Use Path Destination and Distance (1 line)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10e",
+   "name": "Shared-Use Path Destination and Distance (2 lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-10f",
+   "name": "Shared-Use Path Destination and Distance (3 lines)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-11",
+   "name": "Bicycles Directional",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-12",
+   "name": "Pedestrians Directional",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-13",
+   "name": "Skaters Directional",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-14",
+   "name": "Equestrians Directional",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-20",
+   "name": "Bicycle Left Turn May Use Turn Box",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D11-20a",
+   "name": "Bicycle Left Turn Box (with arrow, oblique)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-1",
+   "name": "Radio-Weather Information",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-1a",
+   "name": "Radio-Traffic Information",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-1bP",
+   "name": "Urgent Message When Flashing (plaque)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-2",
+   "name": "Carpool Information",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-3",
+   "name": "Channel 9 Monitored",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-4",
+   "name": "Emergency Call 911",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-5",
+   "name": "Travel Info Call 511 (Pictograph)",
+   "notes": "Revised Size",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-5a",
+   "name": "Travel Info Call 511",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D12-6",
+   "name": "Roadside Assistance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D13-1",
+   "name": "Crossover (Directional)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D13-2",
+   "name": "Advance Crossover",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D13-3",
+   "name": "Freeway Entrance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D13-3a",
+   "name": "Freeway Entrance (Directional)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D15-1",
+   "name": "Combination Lane Use / Destination",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-1",
+   "name": "Next Truck Lane XX Miles",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-2",
+   "name": "Advance Truck Lane",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-3",
+   "name": "Next Passing Lane",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-4",
+   "name": "Advance Passing Lane",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-5",
+   "name": "Advance Emergency Turn-Out",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-6",
+   "name": "Emergency Turn-Out (Directional)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "D17-7",
+   "name": "Advance Slow Vehicle Turn-Out",
+   "notes": "Revised Size",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "I1-1",
+   "name": "Traffic Signal Speed",
+   "notes": "",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-1",
+   "name": "Jurisdictional Boundary",
+   "notes": "Redesignated, New Size Added",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-2",
+   "name": "Geographical Feature",
+   "notes": "Redesignated, New Size Added",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-3",
+   "name": "Grade Separation Identification",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-3a",
+   "name": "Grade Separation Identification (2 lines)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-4",
+   "name": "Future Interstate Corridor",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-4a",
+   "name": "Future I-XX Corridor",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I2-5",
+   "name": "Project Information",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-5",
+   "name": "Airport",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-6",
+   "name": "Bus Station",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-7",
+   "name": "Train Station",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-8",
+   "name": "Light Rail Transit Station",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-9",
+   "name": "Vehicle Ferry Terminal",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-10",
+   "name": "Passenger Only Ferry Terminal",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I3-10P",
+   "name": "Ferry (Plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I4-1",
+   "name": "Library",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I4-2",
+   "name": "Recycling Center",
+   "notes": "Redesignated and Revised",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I13-1",
+   "name": "Emergency Notificaiton",
+   "notes": "Redesignated and Revised",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I13-2",
+   "name": "Push to Exit",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-1",
+   "name": "Acknowledgment",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-2",
+   "name": "Acknowledgment",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-3",
+   "name": "Acknowledgment",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-4",
+   "name": "Acknowledgment - Rest Area",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-4a",
+   "name": "Acknowledgment - Welcome Center",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "I20-5P",
+   "name": "Acknowledgment (plaque)",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "E1-1",
+   "name": "Advance Guide (1 destination)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-2",
+   "name": "Advance Guide (2 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-3",
+   "name": "Advance Guide (3 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5P",
+   "name": "Exit Number (1, 2 digits) (plaque)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5aP",
+   "name": "Exit Number (3 digits) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5bP",
+   "name": "Exit Number (1, 2 digits with single-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5cP",
+   "name": "Exit Number (3 digits with single-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5dP",
+   "name": "Exit Number (1, 2 digits with dual-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5eP",
+   "name": "Exit Number (3 digits with dual-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5fP",
+   "name": "Left Exit Number (1, 2 digits) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5gP",
+   "name": "Left Exit Number (3 digits) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5hP",
+   "name": "Left Exit Number (1, 2 digits with single-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5iP",
+   "name": "Left Exit Number (3 digits with single-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5jP",
+   "name": "Left Exit Number (1, 2 digits with dual-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5kP",
+   "name": "Left Exit Number (3 digits with dual-letter suffix) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E1-5mP",
+   "name": "Left (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E2-1aP",
+   "name": "Next Exit (2 lines) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E2-1P",
+   "name": "Next Exit (1 line) (plaque)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E3-1",
+   "name": "Supplemental (1 destination)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E3-2",
+   "name": "Supplemental (2 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E4-1",
+   "name": "Exit Direction (1 destination)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E4-2",
+   "name": "Exit Direction (2 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E4-3",
+   "name": "Exit Direction (3 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E5-1",
+   "name": "Exit Gore (no exit number)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E5-1a",
+   "name": "Exit Gore (1, 2 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E5-1bP",
+   "name": "Exit Number (plaque) (1, 2 digits)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E5-1c",
+   "name": "Narrow Exit Gore",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E6-1",
+   "name": "Pull-Through",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E6-1a",
+   "name": "Pull-Through (Destination)",
+   "notes": "Redesignated",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E6-2",
+   "name": "Pull-Through (Down Arrows)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E6-2a",
+   "name": "Pull-Through (Destination, Down Arrows)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-1",
+   "name": "Post-Interchange Distance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-2",
+   "name": "Post-Interchange Distance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-3",
+   "name": "Post-Interchange Distance",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-4",
+   "name": "Post-Interchange Travel Time",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-5",
+   "name": "Distance and Travel Time",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E7-6",
+   "name": "Comparative Travel Time",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-1",
+   "name": "Preferential Lane Entrance Gore",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-1a",
+   "name": "Preferential Lane Intermediate Entrance Gore",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-2",
+   "name": "Preferential Lane Entrance Direction (overhead)",
+   "notes": "Revised Size",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-2a",
+   "name": "Preferential Lane Entrance Direction (post-mounted)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-3",
+   "name": "Preferential Lane Entrance Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-4",
+   "name": "Preferential Lane Direct Exit Gore",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-5",
+   "name": "Preferential Lane Intermediate Egress Direction",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E8-6",
+   "name": "Preferential Lane Intermediate Egress Advance",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-1",
+   "name": "Interchange Sequence (2 interchanges)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-2",
+   "name": "Interchange Sequence (3 interchanges)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-3",
+   "name": "Next Exits (1 destination)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-3a",
+   "name": "Next Exits (2 destinations)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-4",
+   "name": "Community Interchanges (2 interchanges)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E9-5",
+   "name": "Community Interchanges (3 interchanges)",
+   "notes": "New Sign",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1",
+   "name": "Exit Only (with Down arrow)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1a",
+   "name": "Exit",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1b",
+   "name": "Only",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1c",
+   "name": "Exit Only",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1d",
+   "name": "Exit Only (with Directional arrow)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1e",
+   "name": "Exit Only (with two Directional arrows)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-1f",
+   "name": "Exit Only (with two Down arrows)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E11-2",
+   "name": "Left (panel)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "E13-2",
+   "name": "Exit Direction Advisory Speed - Ramp (panel)",
+   "notes": "",
+   "issued": "2/10/2026",
+   "release": "6.0"
+  },
+  {
+   "code": "EM1-1",
+   "name": "Evacuation Route",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM1-1a",
+   "name": "Evacuation Route - Hurricane",
+   "notes": "New Sign",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM1-2",
+   "name": "Evacuation Route - Tsunami",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM2-1",
+   "name": "Area Closed",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM2-2",
+   "name": "Traffic Control Point",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM2-3",
+   "name": "Maintain Top Safe Speed",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM2-4",
+   "name": "Permit Required",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM3-1",
+   "name": "Emergency Aid Center - Medical",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM3-1a",
+   "name": "Emergency Aid Center - Welfare",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM3-1b",
+   "name": "Emergency Aid Center - Registration",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM3-1c",
+   "name": "Emergency Aid Center - Decontamination",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM4-1",
+   "name": "Shelter Directional - Emergency",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM4-1a",
+   "name": "Shelter Directional - Hurricane",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM4-1b",
+   "name": "Shelter Directional - Fallout",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "EM4-1c",
+   "name": "Shelter Directional - Chemical",
+   "notes": "Redesignated",
+   "issued": "8/29/2025",
+   "release": "5.0"
+  },
+  {
+   "code": "R1-7",
+   "name": "Wait on Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-7a",
+   "name": "Wait on Stop - Go on Slow",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-8",
+   "name": "Go on Slow",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R2-12",
+   "name": "End Work Zone Speed Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R4-9a",
+   "name": "Stay in Lane to Merge Point",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R9-8",
+   "name": "Pedestrian Crosswalk",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-9",
+   "name": "Sidewalk Closed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-10",
+   "name": "Sidewalk Closed, Use Other Side",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-11",
+   "name": "Sidewalk Closed Ahead, Cross Here",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-11a",
+   "name": "Sidewalk Closed, Cross Here",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R9-12",
+   "name": "Bike Lane Closed",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R22-2",
+   "name": "Turn Off 2-Way Radio and Cell Phone",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W1-4b",
+   "name": "Reverse Curve (2 lanes)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W1-4c",
+   "name": "Reverse Curve (3 lanes)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W6-4",
+   "name": "Narrow Two-Way Traffic",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W8-24",
+   "name": "Steel Plate Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W9-2a",
+   "name": "Merge Here Take Turns",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W9-3",
+   "name": "Interior Lane Shift Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W13-4P",
+   "name": "On Ramp (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W20-1",
+   "name": "Road Work (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-1b",
+   "name": "Path Work (with distance)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W20-2",
+   "name": "Detour (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-2a",
+   "name": "Bike Detour (with distance)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W20-3",
+   "name": "Road Closed (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-3a",
+   "name": "Path Closed (with distance)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W20-4",
+   "name": "One Lane Road (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-5",
+   "name": "Lane Closed (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-5a",
+   "name": "2 Lanes Closed (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-5b",
+   "name": "Bike Lane Closed (with distance)",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "W20-7",
+   "name": "Flagger",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W20-7a",
+   "name": "Flagger",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W20-8",
+   "name": "Slow and Stop (on Stop/Slow Paddle)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-1",
+   "name": "Workers",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-1a",
+   "name": "Workers",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-2",
+   "name": "Fresh Oil (Tar)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-3",
+   "name": "Road Machinery Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-4",
+   "name": "Slow Moving Vehicle",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-5",
+   "name": "Shoulder Work",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-5a",
+   "name": "Shoulder Closed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-5b",
+   "name": "Shoulder Closed (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W21-6",
+   "name": "Survey Crew",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W21-7",
+   "name": "Utility Work (with distance)",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W21-8",
+   "name": "Mowing Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W22-1",
+   "name": "Blasting Zone Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W22-3",
+   "name": "End Blasting Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W23-1",
+   "name": "Slow Traffic Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "W24-1",
+   "name": "Double Reverse Curve (1 lane)",
+   "notes": "Revised",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W24-1a",
+   "name": "Double Reverse Curve (2 lanes)",
+   "notes": "Revised",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W24-1b",
+   "name": "Double Reverse Curve (3 lanes)",
+   "notes": "Revised",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "W24-1cP",
+   "name": "All Lanes (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "E5-2",
+   "name": "Exit Open",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "E5-2a",
+   "name": "Exit Closed",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "E5-3",
+   "name": "Exit Only",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "G20-1",
+   "name": "Road Work Next XX Miles",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "G20-2",
+   "name": "End Road Work",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "G20-4",
+   "name": "Pilot Car Follow Me",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "G20-5aP",
+   "name": "Work Zone (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-8P",
+   "name": "Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-8a",
+   "name": "End Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-8bP",
+   "name": "End (plaque)",
+   "notes": "Redesignated",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-9",
+   "name": "Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-9a",
+   "name": "Bicyclist/Pedestrian Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-9b",
+   "name": "Pedestrian Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-9c",
+   "name": "Bicyclist Detour (with arrow)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "M4-10",
+   "name": "Detour",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S1-1",
+   "name": "School",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S3-1",
+   "name": "School Bus Stop Ahead",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "S3-2",
+   "name": "School Bus Turn Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-1P",
+   "name": "Time of Day (plaque) X:XX to X:XX AM X:XX to X:XX PM",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-2P",
+   "name": "When Children Are Present (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-3P",
+   "name": "School (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-4P",
+   "name": "When Flashing (plaque)",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-5",
+   "name": "Reduced School Speed Limit Ahead",
+   "notes": "",
+   "issued": "3/12/25",
+   "release": "4.0"
+  },
+  {
+   "code": "S4-5a",
+   "name": "Reduced School Speed Limit Ahead",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-6P",
+   "name": "Days of Week (plaque) Mon-Fri",
+   "notes": "Revised Size",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S4-7P",
+   "name": "All Year (plaque)",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S5-1",
+   "name": "School Speed Limit XX When Flashing",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S5-2",
+   "name": "End School Zone",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "S5-3",
+   "name": "End School Speed Limit",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-5a",
+   "name": "Yield Here to School Crossing",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-5c",
+   "name": "Stop Here for School Crossing",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-6b",
+   "name": "In-Street School Crossing - Yield",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-6c",
+   "name": "In-Street School Crossing - Stop",
+   "notes": "",
+   "issued": "12/20/24",
+   "release": "3.0"
+  },
+  {
+   "code": "R1-9b",
+   "name": "Overhead School Crossing - Yield",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  },
+  {
+   "code": "R1-9c",
+   "name": "Overhead School Crossing - Stop",
+   "notes": "New Sign",
+   "issued": "9/27/24",
+   "release": "2.0"
+  }
+ ],
+ "families": {
+  "R3-8X": {
+   "name": "Bike lane control",
+   "members": [
+    "R3-8xa",
+    "R3-8xb",
+    "R3-8xc"
+   ],
+   "source": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf",
+   "sourceSha256": "b1a9091e78eeb8a3605cc1041ba403c34048d1a2182265f3027eb864c922b3ff",
+   "pages": [
+    93,
+    94,
+    95
+   ],
+   "basis": "The release index lists R3-8x as a family. The three issued layout sheets identify R3-8xa, R3-8xb and R3-8xc as distinct configurations."
+  }
+ }
+}

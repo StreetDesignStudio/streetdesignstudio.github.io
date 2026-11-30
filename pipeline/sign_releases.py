@@ -10,8 +10,39 @@ FHWA = 'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/'
 CATALOG = Path('data/reference/fhwa-layouts-5-6.json')
 
 
-def prepare(root, lookup):
+def load_catalog():
+    """Require a verified combined-book page or individual issued artwork."""
+    from fhwa_release_art import load_manifest
     rows = json.loads(CATALOG.read_text())
+    individual = load_manifest()['signs']
+    invalid = [row['code'] for row in rows
+               if not isinstance(row.get('pages'), list)
+               or not row['pages'] and row['code'] not in individual
+               or any(type(page) is not int or page < 1 for page in row['pages'])
+               or row['pages'] != sorted(set(row['pages']))]
+    if invalid:
+        raise ValueError('FHWA issued signs need verified layouts/artwork: ' + ', '.join(invalid))
+    for row in rows:
+        row['source_art'] = individual.get(row['code'])
+    return rows
+
+
+def release_previews():
+    """Exact issued artwork for the final preview index, after base imports."""
+    previews = {}
+    for row in load_catalog():
+        slug = re.sub('[^a-z0-9-]+', '-', row['code'].lower()).strip('-')
+        if row['source_art']:
+            images = [face['public'] for face in row['source_art']['faces']]
+        else:
+            images = [f'/figs/fhwa-shs/{row["file"][:-4]}-{page}.webp' for page in row['pages']]
+        previews[f'{BASE}/signs/{slug}/'] = dict(t=row['code'] + ' ' + row['name'],
+                                                i=images[:4], exact=True)
+    return previews
+
+
+def prepare(root, lookup):
+    rows = load_catalog()
     cards = defaultdict(list)
     for row in rows:
         code, name = row['code'], row['name']
@@ -46,8 +77,30 @@ def prepare(root, lookup):
                     lines.append(f'- [Sheet {i}]({source}#page={page})')
             if figures:lines.extend(['','<div class="mfig-grid">'+''.join(figures)+'</div>'])
         else:
-            lines.append('FHWA lists this designation in the release table. The individual layout page has not been confirmed.')
-            lines.append(f'[Find {escape(code)} in the official release index]({FHWA}index.htm)')
+            art = row['source_art']
+            for asset in [*art['faces'], *art['layouts']]:
+                if not Path('public' + asset['public']).is_file():
+                    raise ValueError('Missing verified FHWA original: ' + asset['public'])
+            face = art['faces'][0]['public']
+            thumb = f'<span class="simg"><img loading="lazy" decoding="async" src="{BASE}{face}" alt=""></span>'
+            lines.extend(['## Sign faces', '', '<div class="mfig-grid">' + ''.join(
+                f'<figure class="mfig"><a href="{BASE}{asset["public"]}"><img src="{BASE}{asset["public"]}" '
+                f'loading="lazy" alt="{escape(code)} · {escape(asset["label"])}"></a>'
+                f'<figcaption>{escape(code)} · {escape(asset["label"])} · '
+                f'<a href="{BASE}{asset["public"]}">Official SVG</a></figcaption></figure>'
+                for asset in art['faces']) + '</div>', '', '## Dimensioned layouts', ''])
+            figures = []
+            for i, asset in enumerate(art['layouts'], 1):
+                image = asset['preview']
+                if not Path('public' + image).is_file():
+                    raise ValueError('Missing FHWA layout rendering: ' + image)
+                label = f'{escape(code)} · SHS sheet {escape(asset["label"])}'
+                figures.append(f'<figure class="mfig"><span id="sheet-{i}"></span>'
+                               f'<a href="{BASE}{asset["public"]}"><img src="{BASE}{image}" loading="lazy" '
+                               f'alt="{label}, FHWA dimensioned layout"></a><figcaption>{label} · '
+                               f'<a href="{BASE}{asset["public"]}">Official PDF</a></figcaption></figure>')
+            lines.extend(['<div class="mfig-grid">' + ''.join(figures) + '</div>', '',
+                          f'[FHWA original vector and layout archive]({FHWA}zip_files/2024_SHS_Release_5-Guide_Signs_Vector_Graphics.zip)'])
         lines.extend(['','[California MUTCD sign provisions]('+BASE+'/ca-mutcd/) · [FHWA release history]('+FHWA+'index.htm)',''])
         path.write_text('\n'.join(lines))
         category = 'regulatory' if code.startswith('R') else 'guide'

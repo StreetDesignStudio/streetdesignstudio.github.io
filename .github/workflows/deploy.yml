@@ -85,7 +85,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .fhwa-releases
-          key: fhwa-layouts-${{ hashFiles('pipeline/render_fhwa_sheets.py') }}
+          key: fhwa-layouts-${{ hashFiles('pipeline/render_fhwa_sheets.py', 'pipeline/fhwa_release_art.py', 'data/reference/fhwa-release5-artwork.json', 'data/reference/fhwa-layouts-5-6.json') }}
+          restore-keys: |
+            fhwa-layouts-
       - name: Prepare FHWA dimensioned layouts
         run: |
           python -m pip install pymupdf pillow

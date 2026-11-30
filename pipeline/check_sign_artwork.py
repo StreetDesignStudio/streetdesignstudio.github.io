@@ -34,8 +34,13 @@ let raw='';for await(const part of process.stdin)raw+=part;
 const jobs=JSON.parse(raw),results=new Array(jobs.length);let next=0;
 async function inspect(job){
   try{
-    const input=sharp(job.path,{density:144,limitInputPixels:67108864});
-    const metadata=await input.metadata();
+    // Publisher vectors can use full fabrication dimensions (for example a
+    // 156-inch sign). Read that extent without rasterizing a giant image, then
+    // render at the same 512-pixel inspection size used for every asset.
+    const metadata=await sharp(job.path,{density:72,limitInputPixels:false}).metadata();
+    if(!(metadata.width>0&&metadata.height>0))throw Error('SVG has no positive drawing extent');
+    const density=Math.max(1,Math.min(144,72*512/Math.max(metadata.width,metadata.height)));
+    const input=sharp(job.path,{density,limitInputPixels:67108864});
     const {data,info}=await input.resize(512,512,{fit:'inside'}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
     if(!(metadata.width>0&&metadata.height>0&&info.width>0&&info.height>0))throw Error('SVG has no positive drawing extent');
     const channel=(at,bg,c)=>Math.round(data[at+c]*data[at+3]/255+bg*(1-data[at+3]/255));
@@ -182,6 +187,16 @@ def audit(public, chart_path):
             else:
                 add(row['preview'], name, row['id'])
 
+    # Some issued layouts are present only in FHWA's vector archive. Check all
+    # original face variants and layout previews, including those beyond the
+    # first face used by the chart card.
+    source_art = json.loads((REPOSITORY / 'data/reference/fhwa-release5-artwork.json').read_text())
+    for code, sign in source_art['signs'].items():
+        for face in sign['faces']:
+            add(face['public'], 'FHWA issued face', code)
+        for layout in sign['layouts']:
+            add(layout['preview'], 'FHWA issued layout', code)
+
     jobs, missing = [], []
     for asset in sorted(references):
         path = public / asset
@@ -218,9 +233,11 @@ def self_test():
     with tempfile.TemporaryDirectory(prefix='sss-artwork-check-') as folder:
         folder = Path(folder)
         (folder / 'outline.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><rect x="5" y="5" width="90" height="70" fill="none" stroke="black" stroke-width="2"/></svg>')
+        (folder / 'large-outline.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11232 5184"><rect x="100" y="100" width="11032" height="4984" fill="none" stroke="black" stroke-width="80"/></svg>')
         (folder / 'empty.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><rect width="100" height="80" fill="white"/></svg>')
-        results = {row['asset']: row for row in svg_metrics([dict(asset=name, path=str(folder / name)) for name in ['outline.svg', 'empty.svg']])}
+        results = {row['asset']: row for row in svg_metrics([dict(asset=name, path=str(folder / name)) for name in ['outline.svg', 'large-outline.svg', 'empty.svg']])}
         assert 'error' not in results['outline.svg']
+        assert 'error' not in results['large-outline.svg']
         assert 'error' in results['empty.svg']
     print('Artwork detector self-check: blank panel outlines pass; uniform and transparent rasters/SVGs fail.')
 

@@ -2,13 +2,13 @@
 from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
-import json
 import sys
 
 import pymupdf
 from PIL import Image
 
-from sign_releases import CATALOG, FHWA
+from sign_releases import FHWA, load_catalog
+from fhwa_release_art import hydrate as hydrate_individual_art
 import shs_layouts
 
 DIGESTS = {
@@ -21,7 +21,7 @@ cache=Path(sys.argv[1])
 cache.mkdir(exist_ok=True,parents=True)
 out=Path('public/figs/fhwa-shs')
 out.mkdir(exist_ok=True,parents=True)
-catalog=json.loads(CATALOG.read_text())
+catalog=load_catalog()
 for name, digest in DIGESTS.items():
     path=cache/name
     if not path.exists():
@@ -37,4 +37,5 @@ for name, digest in DIGESTS.items():
         for n in sorted({n for row in catalog if row['file']==name for n in row['pages']}):
             pix=doc[n-1].get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False)
             Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(out/(path.stem+'-'+str(n)+'.webp'),'WEBP',quality=76,method=6)
+hydrate_individual_art(cache)
 print(f'{len(list(out.glob("*.webp")))} FHWA dimensioned sheets prepared.')

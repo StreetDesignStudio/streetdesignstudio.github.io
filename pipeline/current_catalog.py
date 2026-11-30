@@ -150,6 +150,9 @@ def prepare(root, lookup, deletions):
         if not item['i']:del previews[key]
     save(preview_path, previews)
     signs = read(PUBLIC/'signs-index.json')
+    from fhwa_inventory import sync_reviewed_records
+    sync_reviewed_records(signs, previews)
+    save(preview_path, previews)
     for key in list(signs):
         if signs[key]['code'] in deletions['codes']:
             del signs[key]

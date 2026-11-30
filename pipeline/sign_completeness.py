@@ -59,6 +59,8 @@ def finish(root, lookup, public=Path('public')):
     plans = json.loads((data / 'plan-signs.json').read_text())
     index = json.loads((data / 'signs-index.json').read_text())
     previews = json.loads((data / 'previews.json').read_text())
+    from sign_releases import release_previews
+    previews.update(release_previews())
     chart = html.fragment_fromstring((root / 'signs/index.md').read_text(), create_parent=True)
     cards = chart.xpath('.//a[contains(concat(" ", normalize-space(@class), " "), " scard ")]')
     failures = []
@@ -122,11 +124,15 @@ def finish(root, lookup, public=Path('public')):
     for rec in options:
         if rec['id'] not in selectable:
             failures.append('Native variant unavailable from chart: ' + rec['blockName'])
+    from fhwa_inventory import audit as audit_fhwa_inventory
+    fhwa_inventory = audit_fhwa_inventory(index, lookup)
+    failures.extend(fhwa_inventory['failures'])
     receipt = dict(sourceSigns=len(expected), publishedSigns=len(index), chartCards=len(cards),
                    chartArtworkFiles=len(assets), nativeSignOptions=len(options),
                    directlySelectableNativeSigns=len(selectable),
                    sourceOnlyCallouts=source_only, cardsWithoutExactFace=blank_cards,
                    failures=sorted(set(failures)),
+                   fhwaInventory=fhwa_inventory,
                    sourceCatalogSha256=sha256(Path('data/signs/signs.json').read_bytes()).hexdigest())
     (data / 'previews.json').write_text(json.dumps(previews, ensure_ascii=False, separators=(',', ':')))
     (data / 'sign-completeness.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')

@@ -2114,7 +2114,10 @@
   "date": "2/10/2026",
   "release": 6,
   "file": "2024_SHS_Release_6-Guide_Signs.pdf",
-  "pages": []
+  "pages": [
+   161,
+   162
+  ]
  },
  {
   "code": "D12-1",
@@ -2502,7 +2505,7 @@
  },
  {
   "code": "I13-1",
-  "name": "Emergency Notificaiton",
+  "name": "Emergency Notification",
   "date": "8/29/2025",
   "release": 5,
   "file": "2024_SHS_Release_5-Guide_Signs.pdf",
