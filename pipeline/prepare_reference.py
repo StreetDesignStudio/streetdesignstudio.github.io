@@ -177,6 +177,8 @@ for manual,other in [('mutcd','ca-mutcd'),('ca-mutcd','mutcd')]:
             lines.extend(['',f'## Part {part}',''])
         lines.append(f'- [{code} · {chapter["title"]}]({base}/{manual}/{code.lower()}/)')
     path.write_text('\n'.join(lines)+'\n')
+from sign_scope import apply as scope_signs
+scope_signs(root, look)          # signs with no published size or drawing details are not published
 from cad_sign_catalog import build as build_cad_sign_catalog
 build_cad_sign_catalog(root,look)
 from cad_blocks.web_entities import SOURCE as cad_entity_source, source_parts as cad_entity_parts, hydrate as hydrate_cad_entities

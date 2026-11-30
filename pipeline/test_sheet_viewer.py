@@ -79,7 +79,7 @@ with TemporaryDirectory() as temp:
         q.send_keys('BOE E 550',Keys.ENTER)
         wait.until(lambda d:'/boe/street-design/' in d.current_url)
         assert browser.find_element(By.TAG_NAME,'h1').text.startswith('E 550')
-        for query, expected in [('G1-4(CA)', '/signs/g1-4ca/'), ('S 481.0','/details/ladot/mpp-531-s-481-0/'), ('Caltrans T31','#plan-t31')]:
+        for query, expected in [('R26A(CA)', '/signs/r26aca/'), ('S 481.0','/details/ladot/mpp-531-s-481-0/'), ('Caltrans T31','#plan-t31')]:
             browser.get(base+'search/?q='+__import__('urllib.parse',fromlist=['quote']).quote(query))
             first=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#standards-results li a'))
             assert expected in first.get_attribute('href'), (query,first.text,first.get_attribute('href'))
