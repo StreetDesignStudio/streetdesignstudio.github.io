@@ -9,7 +9,8 @@ Rules live in data/reference/asset-store.json:
   minBytes  files under dist/downloads/ at or above this size move to the store
   always    site path prefixes that always move to the store, whatever their size
   keep      site paths that always stay on Pages (for example files fetched by page scripts)
-  names     site path -> asset name (the file name the user receives); default is the file name
+  names     site path -> readable base name; default is the file name. Published names append
+            the full content SHA-256, so earlier release assets and URLs remain intact.
 
 Run after the site is built and tested:
   python pipeline/asset_store.py            # plan only: rewrite links, remove files from dist
@@ -53,12 +54,17 @@ def plan(rules, repo):
         # data files are read by page scripts, which cannot fetch from the release (no CORS)
         if (size < rules['minBytes'] and not always) or site in rules.get('keep', []) or path.suffix == '.json':
             continue
-        name = rules.get('names', {}).get(site, path.name)
-        if name in names:
-            raise SystemExit(f'Asset name {name} is used by {names[name]} and {site}; add a names entry')
-        names[name] = site
+        base_name = rules.get('names', {}).get(site, path.name)
+        digest = sha(path)
+        base = Path(base_name)
+        name = f'{base.stem}--sha256-{digest}{base.suffix}'
+        if len(name.encode('utf-8')) > 255 or base.name != base_name:
+            raise SystemExit(f'Asset base name must be a short plain filename: {base_name}')
+        if name in names and names[name] != (digest, size):
+            raise SystemExit(f'Immutable asset name collision: {name}')
+        names[name] = (digest, size)
         url = f'https://github.com/{repo}/releases/download/{rules["release"]}/{urllib.parse.quote(name)}'
-        entries.append(dict(site=site, name=name, url=url, bytes=size, sha256=sha(path)))
+        entries.append(dict(site=site, name=name, displayName=base_name, url=url, bytes=size, sha256=digest))
     return entries
 
 
@@ -92,6 +98,35 @@ def api(method, url, token, data=None, kind='application/json'):
     return json.loads(body) if body else None
 
 
+def remote_sha(url):
+    """Verify a public release asset when GitHub does not return a digest. No token is forwarded."""
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != 'https' or parsed.hostname != 'github.com':
+        raise SystemExit('Missing or unexpected public release download URL')
+    h = hashlib.sha256()
+    size = 0
+    with urllib.request.urlopen(url, timeout=600) as response:
+        for block in iter(lambda: response.read(1 << 20), b''):
+            h.update(block)
+            size += len(block)
+    return h.hexdigest(), size
+
+
+def verify_asset(asset, entry):
+    """A same-size file is insufficient evidence of identity; require the complete SHA-256."""
+    if asset.get('size') != entry['bytes']:
+        raise SystemExit(f'Immutable asset size conflict: {entry["name"]}; existing file preserved')
+    digest = asset.get('digest')
+    expected = 'sha256:' + entry['sha256']
+    if not digest:
+        digest, size = remote_sha(asset.get('browser_download_url', ''))
+        if size != entry['bytes']:
+            raise SystemExit(f'Immutable asset download size conflict: {entry["name"]}')
+        digest = 'sha256:' + digest
+    if digest != expected:
+        raise SystemExit(f'Immutable asset hash conflict: {entry["name"]}; existing file preserved')
+
+
 def upload(entries, rules, repo, token):
     root = f'https://api.github.com/repos/{repo}'
     tag = rules['release']
@@ -102,7 +137,7 @@ def upload(entries, rules, repo, token):
             raise
         release = api('POST', f'{root}/releases', token, json.dumps(dict(
             tag_name=tag, name='Download store', make_latest='false',
-            body='Large downloads for the Street Design Studio site. Managed by pipeline/asset_store.py.')).encode())
+            body='Versioned downloads for Street Design Studio. Earlier assets are preserved.')).encode())
     assets, page = [], 1
     while True:
         batch = api('GET', f'{root}/releases/{release["id"]}/assets?per_page=100&page={page}', token)
@@ -111,22 +146,24 @@ def upload(entries, rules, repo, token):
             break
         page += 1
     current = {a['name']: a for a in assets}
+    new_names = {e['name'] for e in entries} - current.keys()
+    if len(assets) + len(new_names) > 1000:
+        raise SystemExit('This release would exceed 1000 assets. Configure a new versioned release tag; '
+                         'no existing assets were deleted.')
     target = release['upload_url'].split('{')[0]
     sent = 0
     for e in entries:
         have = current.get(e['name'])
-        if have and have.get('digest') == 'sha256:' + e['sha256']:
-            continue
-        if have and not have.get('digest') and have['size'] == e['bytes']:
-            continue
-        temp = 'incoming-' + e['sha256'][:12] + '-' + e['name']
-        if temp in current:
-            api('DELETE', f'{root}/releases/assets/{current[temp]["id"]}', token)
-        data = (DIST / e['site']).read_bytes()
-        new = api('POST', f'{target}?name={urllib.parse.quote(temp)}', token, data, 'application/octet-stream')
         if have:
-            api('DELETE', f'{root}/releases/assets/{have["id"]}', token)
-        api('PATCH', f'{root}/releases/assets/{new["id"]}', token, json.dumps({'name': e['name']}).encode())
+            verify_asset(have, e)
+            continue
+        data = (DIST / e['site']).read_bytes()
+        if len(data) != e['bytes'] or hashlib.sha256(data).hexdigest() != e['sha256']:
+            raise SystemExit(f'Source changed after planning: {e["site"]}; nothing uploaded for it')
+        # Upload directly under its immutable name. Never DELETE, PATCH, or rename an older asset.
+        new = api('POST', f'{target}?name={urllib.parse.quote(e["name"])}', token, data, 'application/octet-stream')
+        verify_asset(new, e)
+        current[e['name']] = new
         sent += 1
         print(f'  uploaded {e["name"]} ({e["bytes"]:,} bytes)')
     return sent
