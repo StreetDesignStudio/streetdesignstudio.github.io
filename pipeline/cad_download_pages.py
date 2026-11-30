@@ -287,6 +287,7 @@ def write_pages(root, lookup, release):
     listed={designation_key(r['blockName']) for r in records}
     extra=[r for r in supplemental if designation_key(r['blockName']) not in listed]   # standard-face blocks drawn to the standard: listed with the rest
     for r in sorted(extra,key=lambda r:sort_key(r['blockName'])):
+        r['description']=sign_descriptions.DESCRIPTIONS.get(r['code']) or r.get('description')   # hand-written words win
         text=' '.join([r['code'],r['blockName'],*r.get('aliases',[]),str(r.get('description',''))])
         attrs={'id':mark(r),'data-code':r['code'],'data-width':r['width'],'data-height':r['height'],'data-availability':'dwg','data-query':text,
                'data-keys':'|'.join(designation_key(a) for a in [r['code'],*r.get('aliases',[])]),'data-source':'','data-sources':'',
