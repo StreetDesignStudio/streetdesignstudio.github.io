@@ -145,8 +145,7 @@ tableOfContents: false
 
 def card(rec):
     names = ' '.join([rec['descriptor'],*rec['keywords']]).lower()
-    aliases = ' data-aliases="R6-1R|R6-1L"' if rec['code']=='R6-1' else ''
-    return (f'<a class="scard" href="/signs/{rec["slug"]}/" data-code="{rec["code"]}"{aliases} '
+    return (f'<a class="scard" href="/signs/{rec["slug"]}/" data-code="{rec["code"]}" '
             f'data-name="{escape(names,quote=True)}" data-cat="regulatory" data-ca="{rec["ca_status"]}">'
             f'<span class="simg"><img loading="lazy" src="{rec["svg"]}" alt="{escape(rec["code"])} {escape(rec["name"])}"></span>'
             f'<span class="scode">{rec["code"]}</span><span class="sname">{escape(rec["descriptor"])}</span></a>')
