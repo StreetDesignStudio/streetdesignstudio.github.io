@@ -211,6 +211,8 @@ from design_blocks import build as build_design_blocks
 build_design_blocks(root, look)
 from declutter import build as declutter
 declutter(root)
+from basemap_page import build as build_basemap_page
+build_basemap_page(root)          # CAD Store: existing-conditions base map template and rules
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
 from agency_homes import build as one_home_per_agency

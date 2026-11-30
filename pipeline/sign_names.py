@@ -70,9 +70,20 @@ def identity(rec):
     return handed(renamed().get(raw, raw))                   # every drawing of a renamed sign takes its name
 
 
+HAND = re.compile(r'\((L|R)T?\)|-(L|R)$|(?<=[0-9])-(L|R)(?=\()')
+
+
 def handed(code):
-    """W1-4(LT), W1-4(L) and W1-4L are one sign: the left-hand face."""
-    return re.sub(r'\(([LR])T?\)$', r'\1', code)
+    """One spelling for a left- or right-hand sign: the hand is a plain L or R right after the sign number,
+    before any (CA) or (MOD) tag. W1-4(LT), W1-4(L) and W1-4L are all W1-4L; SW24-2(CA)(L) is SW24-2L(CA);
+    R3-7(LT)(MOD) is R3-7L(MOD); OM3-L is OM3L."""
+    hit = HAND.search(code)
+    if not hit:
+        return code
+    hand = next(g for g in hit.groups() if g)
+    rest = code[:hit.start()] + code[hit.end():]
+    head, paren, tail = rest.partition('(')
+    return head + hand + paren + tail
 
 
 _renamed = None
@@ -167,7 +178,7 @@ def all_names():
         _names, owner = {}, {}
         for key in dict.fromkeys(keep.values()):
             rec = by_id[key]
-            name = named.get(key) or (identity(rec) if identity(rec).startswith('R2-1(') else base_name(rec['code']))
+            name = handed(named.get(key) or (identity(rec) if identity(rec).startswith('R2-1(') else base_name(rec['code'])))
             if name in owner:
                 raise ValueError(f'Sign blocks {owner[name]} and {key} are different signs named {name}: '
                                  f'add a name for one of them to {OVERRIDES}')

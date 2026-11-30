@@ -32,6 +32,9 @@ SOURCE_LABEL = re.compile(r'^(CAL-|O[RWBDE]\d|OB[RW]|NLU-|FTP-|MOT-|NWZ|SP-\d|SS
 for r in rows:
     if SOURCE_LABEL.search(r['blockName']):
         fails.append(f'{r["id"]}: {r["blockName"]} carries a source label, not a sign name')
+for r in rows:                       # one hand spelling: W1-4L, SW24-2L(CA), never W1-4(LT), W1-4(L) or OM3-L
+    if sign_names.handed(r['blockName']) != r['blockName']:
+        fails.append(f'{r["id"]}: {r["blockName"]} should be {sign_names.handed(r["blockName"])}')
 for line in fails[:30]:
     print('FAIL', line)
 if fails:

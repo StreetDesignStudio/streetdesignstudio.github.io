@@ -37,9 +37,12 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   Faces that came out blank or solid (yellow CA faces, logo panels) are left out.
 - Traced faces are one solid HATCH with every ring as a path, simplified to 1.2 px of the 1000 px trace
   (about 0.1% of the sign): drawings are about a third of their first size and look the same.
-- Hand: `sign_names.handed()` makes W1-4(LT), W1-4(L) and W1-4L one sign, so plan-set drawings of a handed
-  sign fold into the standard one (1,523 blocks). `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
-  the CAD Store lists them with the native drawings (`data-face="standard"`). 1,523 blocks in all.
+- Hand: one rule for every handed sign. A plain L or R goes right after the sign number, before (CA) or (MOD):
+  W1-4L, SW24-2L(CA), R3-7L(MOD), OM3L, R61-19L(CA)(MOD). `sign_names.handed()` turns (L), (LT), -L and
+  (CA)(L) into that form, and `identity()` uses it, so plan-set drawings of a handed sign fold into the
+  standard one. `check_sign_names.py` fails on any block name the rule would still change. Old spellings stay
+  searchable through the record codes. `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()`
+  publishes them and the CAD Store lists them with the native drawings (`data-face="standard"`). 1,522 blocks.
 - Master DWG: `/tmp/master/rebuild.py` lays the contact sheet out by `sign_names.group`; re-encode, read back
   with both readers, `zstd --patch-from` into `names-master.patch.zst`, and pin the new hash in `MASTER_NAMES`.
 - Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`
@@ -322,6 +325,22 @@ may report findings.
   white area is 7.1 ft2 (printed 9; checked on four dimensions instead).
 - Caltrans and LA-area CAD symbol libraries are MicroStation DGN v8 and .cel; cadkit reads them.
   ODA File Converter does not read DGN.
+
+## Existing-conditions base map kit (2026-11-30)
+
+- Rule book `data/reference/basemap/rules.json` (ids S, Q, G, M, I, P, D, L, R; HALT or FLAG; auto or process;
+  each rule links its site source). `basemap_page.py` writes it to /cad/base-map/ on every build.
+- Layer map `data/reference/basemap/layer-map.json`: one layer per drawn type, NOPLOT and NOPLOT-REVIEW never plot.
+  A partial base map keeps its own layers (L1); the map names a layer only when the drawing has none for that type.
+- Template: `python3 pipeline/basemap_template.py MARKING_DWG_DIR` (the built site's downloads/markings/cad)
+  writes `public/downloads/cad-tools/BASEMAP-EXISTING.dwt`: feet, R2000, line types, ROMANS, the layers and the
+  68 legend blocks. Encoded with ODA File Converter, because LibreDWG drops the no-plot flag; read back by both readers.
+- Checker: `python3 pipeline/basemap_check.py DRAWING [--layers MAP] [--flags]` (MAP: a copy of the layer map
+  pointed at the drawing's own layers) reads the DWG through LibreDWG, checks tags
+  (XDATA app SSS_BASEMAP: source, confidence H/M/L, role), entity types, elevations, curb deflections and
+  kinks, gaps and overruns, centerline ends, stop line angles, offsets on the 0.5 ft grid and legend centering.
+  Exit 1 on any HALT; `--flags` writes squares and notes on NOPLOT-REVIEW. `test_basemap_check.py` plants
+  15 faults and runs in CI.
 
 ## Still open
 

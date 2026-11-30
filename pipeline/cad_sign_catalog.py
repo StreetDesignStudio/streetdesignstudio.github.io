@@ -101,6 +101,8 @@ def category(key):
 CHART = {'Regulatory': 'regulatory', 'Warning': 'warning', 'Object markers': 'warning', 'School': 'school',
          'Temporary traffic control': 'ttc', 'Guide and route markers': 'guide'}
 _standard = None
+_codes = {}          # published name -> designation keys of the catalog codes it covers
+HANDED_NAME = re.compile(r'(.*[0-9][A-Z]*?)([LR])(\(.*\))?')
 
 
 def standard_name(key, row):
@@ -115,10 +117,30 @@ def standard_name(key, row):
                 continue
             for alias in [rec['code'], *(rec.get('aliases') or [])]:
                 _standard.setdefault(designation_key(alias), name)
+                if alias != name and designation_key(sign_names.handed(alias)) == designation_key(name):
+                    _codes.setdefault(name, []).append(designation_key(alias))   # W1-4L was written W1-4(L)
     for alias in [key, *row.get('aliases', [])]:
         if designation_key(alias) in _standard:
             return _standard[designation_key(alias)]
     return None
+
+
+def name_key(named, pool):
+    """The designation a published name stands for in pool: its own key, or the way the catalog wrote the same
+    handed sign (R61-19R(CA)(MOD) stands for R61-19(CA)(MOD)(RT), OM3L for OM3-L)."""
+    key = designation_key(named)
+    if key in pool:
+        return key
+    for code in _codes.get(named, ()):
+        if code in pool:
+            return code
+    hit = HANDED_NAME.fullmatch(named)
+    if hit:
+        base, hand, rest = hit[1], hit[2], hit[3] or ''
+        for form in (f'{base}({hand}){rest}', f'{base}({hand}T){rest}', f'{base}{rest}({hand})', f'{base}{rest}({hand}T)'):
+            if designation_key(form) in pool:
+                return designation_key(form)
+    return key
 
 
 def collect():
@@ -184,8 +206,8 @@ def collect():
     for key,row in sorted(entries.items()):
         if official.get(key) or key in withdrawn:continue
         named = standard_name(key,row)
-        if named and designation_key(named) in withdrawn:continue
-        target = designation_key(named) if named else key
+        if named and name_key(named,withdrawn) in withdrawn:continue
+        target = name_key(named,known) if named else key
         if target==key or target==declared.get(key):continue
         if target in official or target in entries:fold[key]=target
         elif not declared.get(key) and canon.setdefault(target,key)!=key:fold[key]=canon[target]
@@ -199,7 +221,7 @@ def collect():
         row['withdrawal'] = notice['source'] if key in withdrawn else ''
         row['baseWithdrawal'] = notice['source'] if base!=key and base in withdrawn else ''
         named = None if row['official'] or row['withdrawal'] else standard_name(key, row)
-        if named and designation_key(named) in withdrawn:named = None   # a code on the deletion notice stays as the plans wrote it
+        if named and name_key(named,withdrawn) in withdrawn:named = None   # a code on the deletion notice stays as the plans wrote it
         if named:
             if named:
                 row['code'] = named                  # the drawing's standard name, never a source library label

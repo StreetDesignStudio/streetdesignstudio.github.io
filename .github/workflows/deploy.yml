@@ -121,6 +121,7 @@ jobs:
           python pipeline/check_duplicates.py
           python pipeline/check_headings.py
           python pipeline/test_sign_cart.py
+          python pipeline/test_basemap_check.py
       - name: Move media to the storage shards
         env:
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
