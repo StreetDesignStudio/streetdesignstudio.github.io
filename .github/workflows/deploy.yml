@@ -85,6 +85,7 @@ jobs:
           cache: npm
       - name: Build the site
         run: |
+          python -m py_compile pipeline/publish_map_review.py pipeline/test_unified_map_browser.py
           npm ci
           npm run build
       - name: Verify JS syntax, internal links, and bike citations
