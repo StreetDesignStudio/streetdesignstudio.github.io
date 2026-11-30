@@ -228,6 +228,7 @@ from sign_descriptions import apply as describe_signs
 describe_signs(root, PUBLIC)
 from sign_completeness import finish as audit_sign_completeness
 audit_sign_completeness(root, look)
+save(PUBLIC/"lookup.json", look)
 from heading_order import build as order_headings
 order_headings(root)
 from canonical_sheets import build as one_home_per_sheet

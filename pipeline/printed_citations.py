@@ -34,6 +34,51 @@ def plain(value):
     return ' '.join(unescape(re.sub('<[^>]+>', '', value)).split())
 
 
+def reviewed_rules(name):
+    file = Path('data/reference')/f'printed-urls-{name}.json'
+    rules = json.loads(file.read_text())
+    if len({row['match'] for row in rules}) != len(rules):
+        raise ValueError('Duplicate printed citation in '+file.name)
+    return rules
+
+
+def active_rules(name):
+    """Keep every reviewed spelling unless its source proves it is excluded-only.
+
+    Municipal citation records remain in the archive. An excluded source-page
+    citation is optional only when that exact PDF/page contains the spelling and
+    no selected municipal page contains it. Missing provenance and unmatched
+    spellings stay mandatory, so scope cannot hide a broken correction rule.
+    """
+    rules = reviewed_rules(name)
+    if name != 'regional':
+        return rules
+    from municipal_scope import source_records, selection
+    sources = [(record, set(selection(record))) for record in source_records()]
+
+    def excluded_only(row):
+        base, _, fragment = row.get('source', '').partition('#')
+        page = re.fullmatch(r'page=(\d+)', fragment)
+        if page is None:
+            return False
+        number = int(page[1])
+        pattern = re.compile(spelling(row['match']), re.S)
+        proven = False
+        for record, selected in sources:
+            if record['source'].partition('#')[0] != base or not 1 <= number <= record['pages']:
+                continue
+            if number in selected:
+                return False
+            if pattern.search(record['texts'][number-1]):
+                proven = True
+        if not proven:
+            return False
+        return not any(pattern.search(record['texts'][number-1])
+                       for record, selected in sources for number in selected)
+
+    return [row for row in rules if not excluded_only(row)]
+
+
 def repair(root, details=()):
     totals = Counter()
     by_page = defaultdict(lambda: defaultdict(list))
@@ -41,9 +86,7 @@ def repair(root, details=()):
         route=urlsplit(record['url']).path.removeprefix('/').strip('/')
         by_page[route][' '.join(record['description'].split())].append(record)
     for name, directories in DIRECTORIES.items():
-        file = Path('data/reference')/f'printed-urls-{name}.json'
-        rules = sorted(json.loads(file.read_text()), key=lambda r:-len(r['match']))
-        if len({r['match'] for r in rules})!=len(rules):raise ValueError('Duplicate printed citation in '+file.name)
+        rules = sorted(active_rules(name), key=lambda r:-len(r['match']))
         # Match in text only. Existing source provenance, nested links, HTML attributes,
         # and previously repaired addresses retain their original markup.
         markers={sha256(row['match'].encode()).hexdigest()[:12]:row for row in rules}

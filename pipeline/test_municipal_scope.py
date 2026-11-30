@@ -2,7 +2,9 @@
 No image rendering, network downloads, archive edits, or full Astro build.
 """
 from copy import deepcopy
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -93,9 +95,69 @@ class MunicipalScope(unittest.TestCase):
         self.assertEqual(len({(row['publication_key'],row['pdf_page']) for row in rows}), 4311)
         self.assertEqual(len(scope.counts()), 23)
 
+    def test_printed_citation_scope_preserves_archive_and_active_rules(self):
+        import printed_citations as citations
+        file = scope.ROOT/'data/reference/printed-urls-regional.json'
+        before = file.read_bytes()
+        archived = citations.reviewed_rules('regional')
+        active = citations.active_rules('regional')
+        self.assertEqual((len(archived), len(active)), (23, 21))
+        excluded = [row for row in archived if row not in active]
+        self.assertEqual({row['source'].split('#')[1] for row in excluded}, {'page=10','page=16'})
+        record = self.records['a796eca97cad']
+        selected = set(scope.selection(record))
+        for row in excluded:
+            self.assertEqual(row['source'].split('#')[0], record['source'])
+            pattern = re.compile(citations.spelling(row['match']), re.S)
+            pages = {number for number,text in enumerate(record['texts'],1) if pattern.search(text)}
+            self.assertTrue(pages)
+            self.assertTrue(pages.isdisjoint(selected))
+        for name in ('guides','mobility'):
+            self.assertEqual(citations.active_rules(name), citations.reviewed_rules(name))
+        self.assertEqual(file.read_bytes(), before)
+
+    def test_printed_citation_exclusions_require_exact_source_proof(self):
+        import printed_citations as citations
+        rule = citations.reviewed_rules('regional')[0]
+        unknown_source = 'https://example.invalid/unreviewed.pdf#page=10'
+        variants = [
+            {**rule, 'source':unknown_source},
+            {**rule, 'source':rule['source'].split('#')[0]+'#page=188'},
+            {**rule, 'source':rule['source'].split('#')[0]+'#page=85'},
+            {**rule, 'match':'https://example.invalid/missing-correction'},
+        ]
+        for row in variants:
+            with self.subTest(rule=row), patch.object(citations,'reviewed_rules',return_value=[row]):
+                self.assertEqual(citations.active_rules('regional'), [row])
+        # Even a proven excluded-page citation remains mandatory if its same
+        # spelling occurs on any selected page elsewhere in the source archive.
+        record = deepcopy(self.records['a796eca97cad'])
+        record['texts'][84] += '\n'+rule['match']+'\n'
+        with patch.object(citations,'reviewed_rules',return_value=[rule]), patch.object(scope,'source_records',return_value=[record]):
+            self.assertEqual(citations.active_rules('regional'), [rule])
+
+    def test_printed_citation_gates_still_reject_missing_or_inactive_citations(self):
+        import printed_citations as citations
+        import check_printed_citations as citation_check
+        directories = {'regional':('regions',)}
+        with tempfile.TemporaryDirectory(prefix='street-design-citations-') as temporary:
+            root = Path(temporary)
+            with patch.object(citations,'DIRECTORIES',directories), patch.object(citation_check,'DIRECTORIES',directories):
+                with self.assertRaisesRegex(ValueError,'Printed citation absent from regional source'):
+                    citations.repair(root)
+                with self.assertRaisesRegex(ValueError,'Missing published citations'):
+                    citation_check.check(root)
+                excluded = citations.reviewed_rules('regional')[0]
+                marker = hashlib.sha256(excluded['match'].encode()).hexdigest()[:12]
+                (root/'leaked.html').write_text(f'<a data-printed-ref="{marker}">Excluded citation</a>')
+                with self.assertRaisesRegex(ValueError,'Inactive or unreviewed published citation'):
+                    citation_check.check(root)
+
     def test_real_reader_and_search_share_scope_and_titles(self):
         import regional_reader
         import search_catalog
+        import printed_citations as citations
+        import check_printed_citations as citation_check
         previous = Path.cwd()
         archive = scope.ROOT/'data/reference/regional/catalog.json.gz'
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
@@ -111,6 +173,20 @@ class MunicipalScope(unittest.TestCase):
                 os.chdir(temp)
                 with patch.object(regional_reader,'prepare',return_value=scope.active_records()), patch.object(regional_reader,'thumb',return_value=''):
                     regional_reader.build(docs,lookup,details)
+                directories = {'regional':('regions',)}
+                with patch.object(citations,'DIRECTORIES',directories), patch.object(citation_check,'DIRECTORIES',directories):
+                    repaired = citations.repair(docs,details)
+                    self.assertEqual({match for name,match in repaired}, {row['match'] for row in citations.active_rules('regional')})
+                    rendered = temp/'rendered-citations'
+                    for page in docs.rglob('*.md'):
+                        body = page.read_text()
+                        if 'data-printed-ref=' not in body:continue
+                        output = rendered/page.relative_to(docs).with_suffix('.html')
+                        output.parent.mkdir(parents=True,exist_ok=True)
+                        output.write_text(body)
+                    with redirect_stdout(io.StringIO()) as audit:
+                        citation_check.check(rendered)
+                    self.assertIn('21 reviewed citation spellings',audit.getvalue())
                 riverside = (docs/'regions/city-of-riverside/a796eca97cad/index.md').read_text()
                 self.assertIn('id="p-85"',riverside)
                 self.assertIn('id="p-200"',riverside)

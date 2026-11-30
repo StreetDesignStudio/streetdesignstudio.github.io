@@ -1,6 +1,7 @@
 """Check navigation and reference access on phone, desktop and wide desktop."""
 import json
 import os
+from pathlib import Path
 from urllib.parse import unquote, urlencode, urlsplit
 
 from selenium import webdriver
@@ -9,6 +10,18 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from test_atlas_browser import BASE, DIST, serve_build
+
+
+SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
+
+
+def capture_review(driver, name):
+    """Keep screenshots of existing assertions without changing the test outcome."""
+    try:
+        SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+        driver.save_screenshot(str(SCREENSHOTS / name))
+    except Exception as error:
+        print("Could not save navigation review screenshot:", name, error)
 
 
 PAGES = {
@@ -64,6 +77,10 @@ def verify_header(driver, page, scope=None):
             return failures;
         """)
         assert not bounds, (width, scope, bounds)
+        if width in (320, 390, 1440):
+            device = "mobile" if width < 800 else "desktop"
+            mode = scope.lower().replace(" ", "-") if scope else "global"
+            capture_review(driver, f"{device}{width}-settings-{mode}.png")
         settings.send_keys(Keys.ESCAPE)
 
 
@@ -219,6 +236,7 @@ def verify_reading_preferences(driver, base):
     choose("scale", "125")
     wait.until(lambda d: scan.rect["width"] > smaller * 1.5)
     assert driver.execute_script("return document.documentElement.scrollWidth") <= 1921
+    capture_review(driver, "desktop1920-reading-wide-focus-125.png")
     settings().find_element(By.TAG_NAME, "summary").send_keys(Keys.ESCAPE)
     slider = driver.find_element(By.CSS_SELECTOR, '.sheet-controls .reader-size input[type="range"]')
     slider.send_keys(Keys.HOME)
@@ -234,6 +252,7 @@ def verify_reading_preferences(driver, base):
     }
     assert driver.find_element(By.CSS_SELECTOR, '.sheet-controls button[aria-pressed="true"]').text == "Fit page"
     assert driver.find_element(By.CSS_SELECTOR, ".sidebar").is_displayed()
+    capture_review(driver, "desktop1920-reading-reset.png")
 
     driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
         "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True,
@@ -245,12 +264,14 @@ def verify_reading_preferences(driver, base):
         actual = driver.execute_script("return getComputedStyle(arguments[0]).gridTemplateColumns.split(' ').length", grid)
         assert actual == int(columns), (columns, actual)
         assert driver.execute_script("return document.documentElement.scrollWidth") <= 391
+    capture_review(driver, "mobile390-reading-three-columns.png")
     choose("panels", "focus")
     assert not any(item.is_displayed() for item in driver.find_elements(By.CSS_SELECTOR,
         "mobile-starlight-toc,button.sl-menu-button"))
     settings().find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
     assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readergrid") == "auto"
     assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "auto"
+    capture_review(driver, "mobile390-reading-reset.png")
 
 
 def verify_agency_exit(driver, base):

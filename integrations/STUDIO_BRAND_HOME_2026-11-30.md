@@ -30,12 +30,14 @@ Fitz provides the source SVG paths and direct PDF rasterization. Icon exports ar
 - A single clear title and search field, with suggested example searches.
 - Standards, Map and CAD Store entry cards, followed by frequently used reference and tool links.
 - The existing static county diagram and municipality form, alongside direct agency-library links.
-- An expandable full agency directory, eight topic links, three illustrated CAD categories and source/help links.
+- Twelve equally sized agency cards, ordered by relevance, with larger marks and short labels; eight topic links, three illustrated CAD categories and source/help links.
 - The existing recently viewed references hook.
 
 `src/components/Header.astro` uses the supplied wordmark, with the supplied reverse version in dark mode. Primary destinations are Standards, Map, CAD Store and Tools. Browse exposes the full reference/manual/place navigation. Agency and reading preferences retain their existing controls. At narrow document widths the brand uses the exact small symbol to preserve room for the sidebar button; an active agency remains named in the header.
 
 `src/styles/studio.css` is a separate final override sheet, imported by the integration owner after `density.css`. It uses the existing F&P slate, emerald, jade, pale green, cream and blue tokens. Layouts adapt across mobile, tablet and desktop widths; motion follows the reduced-motion preference. The homepage retains a static geographic diagram and does not initialize the map application.
+
+`src/styles/agency-cards.css` follows the studio overrides and bounds the twelve-card agency grid. `pipeline/agency_names.py` supplies short interface names and full agency-profile names while preserving publisher aliases and stable routes. The final normalized lookup is saved after agency labels and sign completeness are processed, so quick search and full search share the same names.
 
 ## Preserved contracts
 
