@@ -261,7 +261,8 @@ def collect():
             uses=Counter({g['use']:0 for g in drawing['evidence']})
             for group in drawing['evidence']:uses[group['use']]+=group['count']
             drawing['uses']=dict(uses)
-    return sorted(entries.values(),key=lambda r:r['key'])
+    from sign_completeness import attach_native_faces
+    return attach_native_faces(sorted(entries.values(),key=lambda r:r['key']))
 
 
 def figures(row):
@@ -295,6 +296,15 @@ def observed_section(rows):
         art = figures(row)
         if art:
             out.append(art)
+        else:
+            out.append('<p class="sign-face-status">The source records this designation but does not supply an exact sign face.</p>')
+            references=[]
+            for drawing in row['drawings']:
+                sheets=sorted({sheet for group in drawing.get('evidence',[]) for sheet in group.get('layouts',[])})
+                label=drawing['name']+(' · '+', '.join(sheets) if sheets else '')
+                references.append('<a href="'+escape(drawing['url'],quote=True)+'">'+escape(label)+'</a>')
+            if references:
+                out.append('<p class="sign-source-callouts">Source callouts: '+'; '.join(references)+'</p>')
         terms = {w['text'] for drawing in row['drawings'] for w in drawing['wording']}
         if terms and (len(terms) > 1 or row['code'].casefold() != next(iter(terms)).casefold()):
             out.append('<details class="sign-guidance"><summary>Sign wording</summary><ul>' +
@@ -320,6 +330,8 @@ def update_chart(path,rows):
         if images:
             asset=escape(BASE+images[0]['image'],quote=True)
             thumb=f'<span class="simg"><img loading="lazy" src="{asset}" alt=""></span>'
+        else:
+            thumb='<span class="simg sign-face-status">Face not supplied</span>'
         aliases=' '.join(row['aliases'])
         descriptor=(row['baseOfficial'] or {}).get('descriptor','')
         display_code=escape(re.sub(r'\s*\(MOD\)\s*-?\s*(bicycle|pedestrian)\b',

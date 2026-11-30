@@ -33,7 +33,9 @@
   }
   const sheetKey = 'sss-sheet-size-v1';
   const saved = read(sheetKey, null);
-  let preference = saved === 'fit' || (Number.isInteger(saved) && saved >= 10 && saved <= 100) ? saved : null;
+  let preference = saved === 'fit' || (Number.isInteger(saved) && saved >= 10 && saved <= 150) ? saved : null;
+  const globalSize=window.SSSDisplay?.getState().scale;
+  if(globalSize)preference=globalSize==='fit'?'fit':Number(globalSize);
   const groups = [];
   const allScans = [...article.querySelectorAll('figure.dfig img, figure.mfig a > img, figure.type-example a > img, .sdetail-img img.sheet')].filter(
     img => !img.closest('.vibe-hero, .sheet-strip, .sgrid, .thumbgrid, .mgrid') && !/\/vibes\/|\/photo[-/]/i.test(img.src)
@@ -49,6 +51,7 @@
   function setSize(value, controls) {
     preference = value;
     save(sheetKey, value);
+    window.SSSDisplay?.set('scale',String(value));
     for (const update of groups) update();
     // Shrinking a sheet while its toolbar is pinned can move the end of the deck
     // above the header. Keep the control the reader just used within reach.
@@ -72,7 +75,7 @@
     controls.setAttribute('role','group');
     controls.setAttribute('aria-label','Sheet display size');
     const label = make('span', 'size-label', 'Sheet size');
-    const slider = range('Sheet size in percent of available width', 10, 100, 1);
+    const slider = range('Sheet size in percent of available width', 10, 150, 1);
     const output = make('span', 'size-value');
     output.setAttribute('aria-hidden', 'true');
     const fit = button('Fit page', 'Fit the entire original sheet on screen');
@@ -118,6 +121,11 @@
     },true);
     if (deck) toolbar.addEventListener('click', () => requestAnimationFrame(update));
   }
+  window.addEventListener('sss:display-change',event=>{
+    const value=event.detail.state.scale;
+    preference=value==='fit'?'fit':Number(value);
+    for(const update of groups)update();
+  });
 
   const filter = article.querySelector('.sfilter');
   const sign = Boolean(filter?.querySelector('#sq'));
@@ -185,6 +193,11 @@
   category.onchange = draw;
   slider.oninput = () => change(Number(slider.value)-1);
   reset.onclick = () => change(standard);
+  window.addEventListener('sss:display-change',event=>{
+    if(!event.detail.reset)return;
+    for(const key of Object.keys(sizes))delete sizes[key];
+    draw();
+  });
   draw();
 })();
 // Share the available viewport between the source and its real, wrapping toolbars.

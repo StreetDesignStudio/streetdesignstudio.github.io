@@ -8,9 +8,28 @@ import time
 from multiprocessing import get_context
 from pathlib import Path
 from urllib.request import Request, urlopen
+from municipal_scope import active_records
 
 CATALOG = Path('data/reference/regional/catalog.json.gz')
 ASSETS = Path('public/regional-sheets')
+
+def render_records(records):
+    """Use one process on constrained hosts; retain the existing parallel default."""
+    configured = os.environ.get('SSS_RENDER_WORKERS')
+    try:
+        workers = int(configured) if configured is not None else min(5, os.cpu_count() or 1)
+    except ValueError as err:
+        raise ValueError('SSS_RENDER_WORKERS must be a positive integer') from err
+    if workers < 1:
+        raise ValueError('SSS_RENDER_WORKERS must be a positive integer')
+    if workers == 1:
+        for record in records:
+            render(record)
+        return
+    # Concurrent PyMuPDF documents require separate processes, not threads.
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(mp_context=get_context('fork'), max_workers=workers) as pool:
+        list(pool.map(render, records))
 
 def render(reg):
     import pymupdf
@@ -18,7 +37,8 @@ def render(reg):
     key = reg['key']
     target = ASSETS/key
     marker = target/'.digest'
-    if marker.exists() and marker.read_text()==reg['sha256'] and len(list(target.glob('*.avif')))==reg['pages']:
+    pages = reg['active_pages']
+    if marker.exists() and marker.read_text()==reg['sha256'] and all((target/f'{i}.avif').is_file() for i in pages):
         return
     cache = Path('.regional-cache')/(key+'.pdf')
     cache.parent.mkdir(exist_ok=True)
@@ -36,7 +56,8 @@ def render(reg):
     target.mkdir(exist_ok=True,parents=True)
     with pymupdf.open(cache) as doc:
         assert len(doc)==reg['pages']
-        for i,page in enumerate(doc,1):
+        for i in pages:
+            page=doc[i-1]
             scale=1440/max(page.rect.width,page.rect.height)
             pix=page.get_pixmap(matrix=pymupdf.Matrix(scale,scale),alpha=False)
             Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(target/f'{i}.avif','AVIF',quality=43,speed=8,max_threads=1)
@@ -45,6 +66,7 @@ def render(reg):
 def prepare():
     import shutil
     import tempfile
+    records = active_records()  # Review the exact source edition before publishing any sheets.
     for bank in ('anaheim', 'sheets'):
         parts = sorted((CATALOG.parent/bank).glob('part-*'))
         if parts:
@@ -54,10 +76,5 @@ def prepare():
                         shutil.copyfileobj(stream, joined)
                 with zipfile.ZipFile(joined) as archive:
                     archive.extractall(ASSETS)
-    with gzip.open(CATALOG,'rt',encoding='utf-8') as f: records=json.load(f)
-    records.extend(json.loads(Path("data/reference/atlas/county-publications.json").read_text()))
-    # PyMuPDF documents must be handled by separate processes.
-    from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(mp_context=get_context('fork'), max_workers=min(5,os.cpu_count() or 1)) as pool:
-        list(pool.map(render,records))
+    render_records(records)
     return records

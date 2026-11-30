@@ -6,6 +6,7 @@ import re
 
 from current_catalog import BASE, PUBLIC, save
 from manual_art import ART, SHEET_COUNTS
+from municipal_scope import is_active_url
 
 CITIES = {'burbank','pasadena','long-beach','palmdale','torrance','gardena','glendora','santa-monica','west-hollywood','culver-city'}
 SCOPES = {'boe':'LA BOE','ladot':'LADOT','ca-mutcd':'CA MUTCD','mutcd':'Federal MUTCD',
@@ -29,7 +30,7 @@ def scope_for(url):
 def build(root,lookup,details):
     records = {}
     def add(url,title,key=''):
-        if not url.startswith(BASE+'/') or '/s/' in url:
+        if not url.startswith(BASE+'/') or '/s/' in url or not is_active_url(url):
             return
         record = records.setdefault(url,[unescape(title),scope_for(url),[]])
         if key and key not in record[2]: record[2].append(key)
@@ -64,6 +65,8 @@ def build(root,lookup,details):
         slug=path.relative_to(root).with_suffix('').as_posix().removesuffix('/index')
         if slug in ('index','search','ask'):continue
         url=f'{BASE}/{slug}/'
+        if not is_active_url(url):
+            raise ValueError(f'Excluded municipal publication remains in the active page tree: {slug}')
         body=path.read_text()
         title=re.search(r'^title:\s*(.+)$',body,re.M)
         if not title:continue

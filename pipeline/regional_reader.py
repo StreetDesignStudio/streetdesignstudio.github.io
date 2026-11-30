@@ -5,6 +5,7 @@ from pathlib import Path
 import json,re
 from current_catalog import BASE
 from render_regionals import prepare
+from municipal_scope import active_sheets, publication_title
 
 def slug(name): return re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
 def write(root,route,title,body,description=None):
@@ -24,9 +25,9 @@ TOPIC_WORDS=[('typical street sections',r'typical (street |road )?section|arteri
     ('curbs and gutters',r'curb|gutter'),('curb ramps',r'curb ramp|\bramps?\b'),('driveways',r'driveway'),
     ('sidewalks',r'sidewalk|parkway'),('medians',r'median'),('intersections',r'intersection|corner|cul-de-sac'),
     ('street lights',r'street ?light|luminaire|electrolier'),('traffic signals',r'signal|loop|detector'),
-    ('signs and striping',r'striping|pavement marking|\bsigns?\b'),('drainage',r'catch basin|storm|drain|culvert'),
-    ('manholes and utilities',r'manhole|valve|water|sewer|utility'),('pavement',r'pavement|asphalt|concrete slab|trench'),
-    ('bikeways',r'bike|bicycle'),('trees and landscaping',r'\btrees?\b|landscap|planting'),('fences and walls',r'fence|wall|railing|barrier'),
+    ('signs and striping',r'striping|pavement marking|\bsigns?\b'),('curb and sidewalk drainage',r'curb outlet|curb drain|gutter depression|sidewalk drain'),
+    ('street utility coordination',r'utility location|utility placement|manhole.*curb.*conflict'),('pavement and street restoration',r'pavement|asphalt|street trench|trench.*repair|trench.*resurfac|pothole'),
+    ('bikeways',r'bike|bicycle'),('trees and landscaping',r'\btrees?\b|landscap|planting'),('roadside barriers',r'guardrail|protective railing|barrier'),
     ('traffic control',r'traffic control|detour|barricade|\bcones?\b|\btcp')]
 
 def summary(name,title,labels):
@@ -46,30 +47,32 @@ def subject(record):
         ('Signs and markings',r'sign|striping|marking|lane line|center ?line|turn pocket|turn lane|legend|stop bar|pavement marker'),
         ('Parking and access',r'parking|driveway|loading|truck dock'),
     ]
-    return next((label for label,pattern in groups if re.search(pattern,title)), 'Public works and street design')
+    return next((label for label,pattern in groups if re.search(pattern,title)), 'Street design and construction')
 
 NUMBER=re.compile(r'^(?:Std\.? )?([A-Z]{0,3}-?\d[\w.\-]*)\s*(?:·|-)\s+(.+)$')
 
 
-def thumb(key):
+def thumb(key, page=1):
     """A small preview of a publication's first sheet for the drawing index."""
-    src=Path('public/regional-sheets')/key/'1.avif'
-    out=Path('public/thumbs/regional')/(key+'.webp')
+    src=Path('public/regional-sheets')/key/(str(page)+'.avif')
+    filename=key+(f'-p{page}' if page != 1 else '')+'.webp'
+    out=Path('public/thumbs/regional')/filename
     if src.exists() and not out.exists():
         from PIL import Image
         out.parent.mkdir(parents=True,exist_ok=True)
         with Image.open(src) as im:
             im.thumbnail((360,360))
             im.convert('RGB').save(out,'WEBP',quality=78)
-    return f'{BASE}/thumbs/regional/{key}.webp' if out.exists() else ''
+    return f'{BASE}/thumbs/regional/{filename}' if out.exists() else ''
 
 
 def index_row(name,d,url,about,labels):
     """The publication as a row of the Detail and Drawing Index, so every agency sheet is found from one place."""
-    m=NUMBER.match(d['title'])
-    num,title=(m[1],m[2]) if m else ('',d['title'])
+    display_title=publication_title(d)
+    m=NUMBER.match(display_title)
+    num,title=(m[1],m[2]) if m else ('',display_title)
     return dict(src=name+' Std. Plans' if m else name+' publications',sg=name,type='Standard drawing' if m else 'Publication',
-                num=num,title=title,url=url,img=thumb(d['key']),sheets=d['pages'],topics=[],
+                num=num,title=title,url=url,img=thumb(d['key'],d['active_pages'][0]),sheets=d['active_page_count'],topics=[],
                 sum=about,description=about,kw=' '.join(l for l in labels if l)[:400])
 
 
@@ -84,7 +87,6 @@ def source_menu(root,names):
 def build(root,lookup,details=None):
     docs=prepare()
     from topic_reader import PATTERNS
-    titles=json.loads(Path('data/reference/atlas/regional-sheet-titles.json').read_text())
     notes_path=Path('data/reference/atlas/regional-sheet-notes.json')
     notes=json.loads(notes_path.read_text()) if notes_path.exists() else {}
     patterns={k:re.compile(v,re.I) for k,v in PATTERNS.items()}
@@ -116,23 +118,24 @@ def build(root,lookup,details=None):
                 last_subject=subject(d)
                 lines+=['','### '+last_subject,'']
             route='regions/'+key+'/'+d['key'];url=BASE+'/'+route+'/'
-            title=d['title'];count=d['pages']
+            title=publication_title(d)
             lines.append(f'- [{escape(title)}]({url})')
-            labels=[sheet_label(titles.get(d['key'],{}).get(str(i),l)) for i,l in enumerate(d['labels'],1)]
+            sheets=list(active_sheets(d))
+            labels=[label for _,label,_ in sheets]
             about=summary(name,title,labels)
             body=[f'<header class="reg-head"><p class="reg-about detail-description">{escape(about)}</p></header>',
-                  f'<p class="reg-credit">{escape(name)} · <a href="{escape(d["source"])}">Publisher PDF</a></p>',
-                  '<div class="reg-controls" hidden><button type="button" data-step="-1">← Previous</button><label>Page <select aria-label="Select sheet"></select></label><button type="button" data-step="1">Next →</button><button type="button" class="reg-overview" aria-expanded="false">Sheet grid</button></div><div class="reg-contact" hidden></div>']
-            for i,(label,txt) in enumerate(zip(labels,d['texts'],strict=True),1):
+                  f'<p class="reg-credit">{escape(name)} · {len(sheets)} street-design sheets · <a href="{escape(d["source"])}">Complete publisher PDF</a></p>',
+                  '<div class="reg-controls" hidden><button type="button" data-step="-1">← Previous</button><label>Sheet <select aria-label="Select sheet"></select></label><button type="button" data-step="1">Next →</button><button type="button" class="reg-overview" aria-expanded="false">Sheet grid</button></div><div class="reg-contact" hidden></div>']
+            for i,label,txt in sheets:
                 note=notes.get(d['key'],{}).get(str(i),'')
                 img=f'{BASE}/regional-sheets/{d["key"]}/{i}.avif'
-                heading=f'Page {i}'+(' · '+label[:110] if label else '')
-                body.append(f'<section class="reg-page" id="p-{i}" data-label="{escape(heading,quote=True)}"><h2>{escape(heading)}</h2>'+(f'<p class="reg-desc">{escape(note)}</p>' if note else '')+f'<a href="{img}" class="reg-scan" data-title="{escape(title,quote=True)}, page {i}">Open full sheet image</a><p><a href="{url}#p-{i}">Link to this page</a> · <a href="{escape(d["source"])}#page={i}">Publisher PDF, page {i}</a></p>')
+                heading=label+f' · PDF page {i}'
+                body.append(f'<section class="reg-page" id="p-{i}" data-label="{escape(heading,quote=True)}" data-sheet-title="{escape(label,quote=True)}" data-pdf-page="{i}"><h2>{escape(heading)}</h2>'+(f'<p class="reg-desc">{escape(note)}</p>' if note else '')+f'<a href="{img}" class="reg-scan" data-title="{escape(label,quote=True)}, PDF page {i}">Open full sheet image</a><p><a href="{url}#p-{i}">Link to this sheet</a> · <a href="{escape(d["source"])}#page={i}">Publisher PDF, page {i}</a></p>')
                 if txt:body.append('<div class="search-text" hidden>'+escape(txt)+'</div>')
                 body.append('</section>')
                 ref=url+'#p-'+str(i)
-                listing=[name+' · '+(heading if label else title+' · p. '+str(i)),ref]
-                lookup.setdefault(name+' '+(label[:100] if label else title+' p. '+str(i)),[]).append(listing)
+                listing=[name+' · '+heading,ref]
+                lookup.setdefault(name+' '+label,[]).append(listing)
                 for topic,pattern in patterns.items():
                     if pattern.search(txt):lookup.setdefault(name+' · '+topic,[]).append(listing)
             write(root,route,name+' · '+title,'\n'.join(body),about)

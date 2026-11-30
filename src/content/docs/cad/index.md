@@ -37,6 +37,7 @@ tableOfContents: false
 | File | Use |
 |---|---|
 | [ARCH-D-SHEET.dwt](/downloads/cad-tools/ARCH-D-SHEET.dwt) | 24 x 36 in sheet template (feet) with the standard layers, NOPLOT and a title strip |
+| [BASEMAP-EXISTING.dwt](/downloads/cad-tools/BASEMAP-EXISTING.dwt) | Existing-conditions base map template (feet): base map layers, no-plot layers, striping line types and legend blocks. [Rules](/cad/base-map/) |
 | [PLAN-BLACK.ctb](/downloads/cad-tools/PLAN-BLACK.ctb) | Plot style: every color plots black |
 | [STRIPING-PLAN.lin](/downloads/cad-tools/STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
 | [SIGNAL-PLAN.lin](/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |

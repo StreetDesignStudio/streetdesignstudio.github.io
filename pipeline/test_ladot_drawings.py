@@ -86,6 +86,12 @@ with TemporaryDirectory() as temp:
                 driver.get(base+'ladot/'+key+'/')
                 query=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'[data-drawing-index] input'))
                 query.send_keys(code)
+                assert 'drawings match' in driver.find_element(By.CSS_SELECTOR,'[data-drawing-index] [role=status]').text
+                selected_url=driver.current_url
+                driver.find_element(By.CSS_SELECTOR,'[data-clear-drawings]').click()
+                assert query.get_attribute('value')=='' and driver.current_url==selected_url
+                assert 'drawing' in driver.find_element(By.CSS_SELECTOR,'[data-drawing-index] [role=status]').text
+                query.send_keys(code)
                 link=driver.find_element(By.CSS_SELECTOR,'[data-drawing-index] li:not([hidden]) a')
                 assert link.get_attribute('href').endswith('/'+key+'-'+slug+'/#sheet-1')
                 driver.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",link)

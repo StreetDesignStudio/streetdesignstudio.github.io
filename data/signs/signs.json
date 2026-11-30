@@ -12841,10 +12841,180 @@
   "code": "R3-12",
   "name": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted)",
   "category": "Regulatory Signs",
+  "page_label": "2-94",
+  "pdf_page": 122,
+  "colors": "LEGEND \u2014 WHITE (RETROREFLECTIVE) BACKGROUND \u2014 BLACK LOWER SECTION COLORS: LEGEND, BORDER \u2014 BLACK BACKGROUND \u2014 WHITE (RETROREFLECTIVE)",
+  "caption": "PREFERENTIAL LANE AHEAD - HIGH-OCCUPANCY VEHICLES (POST-MOUNTED)",
+  "legend_ocr": "HOV 2 LANE AHEAD",
+  "dims": [
+   [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "L"
+   ],
+   [
+    "30",
+    "42",
+    "0.5",
+    "0.75",
+    "6.625",
+    "6.125",
+    "4.5",
+    "4",
+    "D",
+    "3.5",
+    "5.75",
+    "VAR"
+   ],
+   [
+    "36",
+    "60",
+    "0.625",
+    "0.875",
+    "9.125",
+    "8.5",
+    "6.5",
+    "6",
+    "D",
+    "5",
+    "7.875",
+    "VAR"
+   ],
+   [
+    "48",
+    "84",
+    "0.75",
+    "1.25",
+    "13.75",
+    "13",
+    "8.625",
+    "8",
+    "D",
+    "7",
+    "10.625",
+    "VAR"
+   ],
+   [
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X"
+   ],
+   [
+    "10.007",
+    "3",
+    "5.925",
+    "6.444",
+    "6.443",
+    "8.606",
+    "8.605",
+    "2.5",
+    "5",
+    "0.75",
+    "1.875"
+   ],
+   [
+    "15.011",
+    "4",
+    "8.888",
+    "9.666",
+    "9.665",
+    "12.909",
+    "12.908",
+    "3.5",
+    "7",
+    "1.125",
+    "2.25"
+   ],
+   [
+    "20.014",
+    "6",
+    "11.850",
+    "12.887",
+    "12.887",
+    "17.211",
+    "17.211",
+    "5.5",
+    "11",
+    "1.75",
+    "3"
+   ]
+  ],
+  "svg": "/signs/R3-12.svg",
+  "aspect": 0.718,
+  "source": "FHWA SHS 2024, Releases 1-4",
+  "sheets": [],
+  "series": "R3",
+  "series_name": "Movement prohibition and lane control",
+  "slug": "r3-12",
+  "descriptor": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted) regulatory sign",
+  "keywords": [
+   "r3-12",
+   "preferential lane ahead - high-occupancy vehicles (post-mounted)",
+   "hov 2+ lane ahead",
+   "regulatory sign",
+   "movement prohibition and lane control",
+   "white",
+   "black"
+  ],
+  "ca_status": "ca",
+  "mentions": [
+   {
+    "manual": "CA MUTCD 2026",
+    "num": "2G.06",
+    "title": "Preferential Lane Advance Signs (R3-12, R3-12e, R3-12f, R3-15, R3-15a, and R3-15d)",
+    "url": "/ca-mutcd/2g/#2g06"
+   },
+   {
+    "manual": "CA MUTCD 2026",
+    "num": "2G.102(CA)",
+    "title": "Regulatory Signs for Preferential Lanes at Metered On-Ramps",
+    "url": "/ca-mutcd/2g/#2g102ca"
+   },
+   {
+    "manual": "MUTCD 11E R1",
+    "num": "2G.06",
+    "title": "Preferential Lane Advance Signs (R3-12, R3-12e, R3-12f, R3-15, R3-15a, and R3-15d)",
+    "url": "/mutcd/2g/#2g06"
+   }
+  ],
+  "source_sha256": "b1a9091e78eeb8a3605cc1041ba403c34048d1a2182265f3027eb864c922b3ff",
+  "printed_code": "R3-12",
+  "pdf_pages": [
+   122
+  ],
+  "sheet_codes": [
+   "R3-12"
+  ],
+  "sheet_page_labels": [
+   "2-94"
+  ],
+  "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=122",
+  "faceLegend": "HOV 2+ LANE AHEAD"
+ },
+ {
+  "code": "R3-12e",
+  "name": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted)",
+  "category": "Regulatory Signs",
   "page_label": "2-99",
   "pdf_page": 127,
   "colors": "LEGEND \u2014 WHITE (RETROREFLECTIVE) BACKGROUND \u2014 BLACK LOWER SECTION COLORS: LEGEND, BORDER \u2014 BLACK BACKGROUND \u2014 WHITE (RETROREFLECTIVE)",
-  "caption": "",
+  "caption": "PREFERENTIAL LANE AHEAD- HIGH-OCCUPANCY VEHICLES (POST-MOUNTED)",
   "legend_ocr": "LEFT LANE HOV 2 ONLY I/ MILE",
   "dims": [
    [
@@ -13021,28 +13191,20 @@
     "3"
    ]
   ],
-  "svg": "/signs/R3-12.svg",
+  "svg": "/signs/R3-12e.svg",
   "aspect": 0.718,
   "source": "FHWA SHS 2024, Releases 1-4",
   "sheets": [],
   "series": "R3",
   "series_name": "Movement prohibition and lane control",
-  "slug": "r3-12",
+  "slug": "r3-12e",
   "descriptor": "Preferential Lane Ahead - High-Occupancy Vehicles (post-mounted) regulatory sign",
   "keywords": [
-   "r3-12",
-   "preferential lane ahead",
-   "high-occupancy vehicles (post-mounted)",
-   "left",
-   "lane",
-   "hov",
-   "only",
-   "mile",
+   "r3-12e",
+   "preferential lane ahead - high-occupancy vehicles (post-mounted)",
+   "left lane \u00b7 hov 2+ only \u00b7 1/2 mile",
    "regulatory sign",
    "movement prohibition and lane control",
-   "lane use",
-   "turn restriction",
-   "intersection",
    "white",
    "black"
   ],
@@ -13055,18 +13217,25 @@
     "url": "/ca-mutcd/2g/#2g06"
    },
    {
-    "manual": "CA MUTCD 2026",
-    "num": "2G.102(CA)",
-    "title": "Regulatory Signs for Preferential Lanes at Metered On-Ramps",
-    "url": "/ca-mutcd/2g/#2g102ca"
-   },
-   {
     "manual": "MUTCD 11E R1",
     "num": "2G.06",
     "title": "Preferential Lane Advance Signs (R3-12, R3-12e, R3-12f, R3-15, R3-15a, and R3-15d)",
     "url": "/mutcd/2g/#2g06"
    }
-  ]
+  ],
+  "source_sha256": "b1a9091e78eeb8a3605cc1041ba403c34048d1a2182265f3027eb864c922b3ff",
+  "printed_code": "R3-12e",
+  "pdf_pages": [
+   127
+  ],
+  "sheet_codes": [
+   "R3-12e"
+  ],
+  "sheet_page_labels": [
+   "2-99"
+  ],
+  "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=127",
+  "faceLegend": "LEFT LANE \u00b7 HOV 2+ ONLY \u00b7 1/2 MILE"
  },
  {
   "code": "R3-12f",
@@ -26117,14 +26286,61 @@
  },
  {
   "code": "R6-1",
-  "name": "",
+  "name": "One way",
   "category": "Regulatory Signs",
-  "page_label": "",
-  "pdf_page": 242,
-  "colors": "LEGEND, BACKGROUND \u2014 BLACK ARROW, BORDER \u2014 WHITE (RETROREFLECTIVE) R6-1, Sheet 1 of 2 2024 Edition R6-1L ONE WAY",
-  "caption": "",
+  "page_label": "2-209-1",
+  "pdf_page": 241,
+  "colors": "LEGEND, BACKGROUND \u2014 BLACK ARROW, BORDER \u2014 WHITE (RETROREFLECTIVE) R6-1, Sheet 1 of 2 2024 Edition R6-1R ONE WAY",
+  "caption": "ONE WAY",
   "legend_ocr": "",
   "dims": [
+   [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "J"
+   ],
+   [
+    "36",
+    "12",
+    "0.5",
+    "1.25",
+    "2.125",
+    "0.625",
+    "4",
+    "D",
+    "3",
+    "1.25"
+   ],
+   [
+    "48",
+    "18",
+    "0.75",
+    "1.875",
+    "3.625",
+    "1",
+    "5",
+    "D",
+    "3.5",
+    "2.5"
+   ],
+   [
+    "72",
+    "24",
+    "1",
+    "2.5",
+    "4.25",
+    "1.25",
+    "8",
+    "D",
+    "6",
+    "2.5"
+   ],
    [
     "K",
     "L",
@@ -26173,17 +26389,20 @@
   "svg": "/signs/R6-1__Sheet_1_of_2.svg",
   "aspect": 2.939,
   "source": "FHWA SHS 2024, Releases 1-4",
-  "sheets": [],
+  "sheets": [
+   "/signs/R6-1__Sheet_2_of_2.svg"
+  ],
   "series": "R6",
   "series_name": "One way and divided highway",
   "slug": "r6-1",
-  "descriptor": "Regulatory sign",
+  "descriptor": "One way regulatory sign",
   "keywords": [
    "r6-1",
+   "one way",
+   "r6-1r",
+   "r6-1l",
    "regulatory sign",
    "one way and divided highway",
-   "one way",
-   "circulation",
    "white",
    "black"
   ],
@@ -26267,7 +26486,23 @@
     "title": "Roundabout Circulation Plaque (R6-5P)",
     "url": "/mutcd/2b/#2b51"
    }
-  ]
+  ],
+  "source_sha256": "b1a9091e78eeb8a3605cc1041ba403c34048d1a2182265f3027eb864c922b3ff",
+  "printed_code": "R6-1R",
+  "pdf_pages": [
+   241,
+   242
+  ],
+  "sheet_codes": [
+   "R6-1R",
+   "R6-1L"
+  ],
+  "sheet_page_labels": [
+   "2-209-1",
+   "2-209-2"
+  ],
+  "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=241",
+  "faceLegend": "ONE WAY"
  },
  {
   "code": "R6-2",

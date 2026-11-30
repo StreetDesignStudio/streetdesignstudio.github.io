@@ -130,7 +130,10 @@ def chart_tiles(content,by_url):
             card=card.replace(old[0],attribute,1) if old else card.replace(' href=',attribute+' href=',1)
         choices=by_url.get(url)
         if choices:seen.update(r['id'] for r in choices)
-        if 'data-variant="1"' in card:      # the chart shows each sign once; variants stay on the sign page
+        if ('data-variant="1"' in card and choices
+                and all(redirects.get(r['signUrl'],r['signUrl']) != url for r in choices)):
+            # Collapse only aliases of a drawing available on its canonical card.
+            # Distinct handed, legend and modified faces remain directly available.
             own=re.search(r' data-aliases="([^"]*)"',card)
             dropped[url.split('#')[0]].update(set(unescape(own[1]).split('|')) if own else set())
             return ''
@@ -144,16 +147,24 @@ def chart_tiles(content,by_url):
         if url in aliases and main.get('preview'):
             card=re.sub(r'(<span class="simg"><img[^>]*? src=")[^"]+',lambda m:m[1]+ESC(BASE+main['preview']),card,count=1)
         card=card.replace('class="scard','data-dwg="1" class="scard',1)
-        if 'class="simg"' not in card and main.get('preview'):
+        if not re.search(r'<span class="simg[^\"]*">\s*<img\b',card) and main.get('preview'):
             art=f'<span class="simg"><img loading="lazy" decoding="async" src="{BASE}{ESC(main["preview"])}" alt=""></span>'
-            card=card.replace('><span','>'+art+'<span',1)
+            if re.search(r'<span class="simg[^\"]*">.*?</span>',card,re.S):
+                card=re.sub(r'<span class="simg[^\"]*">.*?</span>',lambda _:art,card,count=1,flags=re.S)
+            else:
+                card=card.replace('><span','>'+art+'<span',1)
         if not main.get('description') and main.get('historicalLegend') and isinstance(main['historicalLegend'],str):
             legend='<span class="sname">'+ESC(main['historicalLegend'])+'</span>'
             if 'class="sname"' in card:
                 card=re.sub(r'<span class="sname">[^<]*</span>',lambda _:legend,card)
             else:
                 card=card.replace('</a>',legend+'</a>')
-        alt=''      # other drawings of the same sign stay on its sign page; their codes still find this card
+        alt=''
+        if len(choices)>1:
+            extra=''.join('<label class="sign-check"><input type="checkbox" data-cart-select="'+ESC(r['id'])+
+                          '" aria-label="Select '+ESC(r['blockName'])+'"><span>'+ESC(r['blockName'])+
+                          (' · '+ESC(format_size(r)) if format_size(r) else '')+'</span></label>' for r in choices[1:])
+            alt='<details class="sign-variants"><summary>'+str(len(choices)-1)+' more variants</summary>'+extra+'</details>'
         same[url].update(a for r in choices[1:] for a in [r['code'],*r['aliases']])
         return '<div class="sign-tile">'+card+'<div class="sign-tile-pick">'+checkbox(main)+alt+'</div></div>'
     content=re.sub(r'<a class="scard[^"]*"[^>]*>[\s\S]*?</a>',tile,content)

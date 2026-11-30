@@ -240,7 +240,7 @@ async function start(){
     const other=section('County and regional references','Check these for county work or interagency coordination. The municipal boundary does not establish who maintains a street.');
     other.append(sources(countyKeys));
     const regional=Object.values(profiles).filter(p=>p.county===city.county&&['Transit agency','Regional agency','Regional standards'].includes(p.kind));
-    for(const p of regional)other.append(link(p.fullName||p.name,p.home));
+    for(const p of regional)other.append(link(p.name,p.home));
     const context=node('details',null,'atlas-more');context.append(node('summary','County, regional and statewide references'));
     context.append(other);
     const statewide=section('State and federal references');statewide.append(sources(['caltrans','fhwa']));context.append(statewide);
@@ -259,7 +259,7 @@ async function start(){
     cartography?.select('');
     const panel=$('context');panel.replaceChildren();
     const local=cities.filter(p=>inScope(p)&&(!county||p.county===county.county));
-    summary(issuer?.fullName||issuer?.name||(county?county.name+' County':'Southern California'),
+    summary(issuer?.name||(county?county.name+' County':'Southern California'),
       issuer?'Standards from this issuing agency.':county?local.length+' incorporated municipalities. Choose a city for its standards.':local.length+' municipalities across seven counties. Choose a city on the map or in the list.');
     if(!county&&!issuer){
       const region=section('Browse by county');

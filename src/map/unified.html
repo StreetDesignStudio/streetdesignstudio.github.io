@@ -1,0 +1,64 @@
+<div class="unified-map not-content" data-unified-map data-site-base="%%BASE%%/" data-inventory-base="https://streetdesignstudio.github.io/streetdesign-map-data/">
+  <div class="um-place-controls">
+    <label>County<select id="atlas-county"><option value="">All seven counties</option></select></label>
+    <label>Municipality<select id="atlas-city"><option value="">Choose a city</option></select></label>
+    <label>Standards topic<select id="atlas-topic"><option value="">All topics</option></select></label>
+  </div>
+  <div id="atlas-inspector" class="um-search-row">
+    <form class="atlas-search" role="search" aria-label="Find a map location">
+      <label class="um-sr-only" for="atlas-query">City, street, intersection or transit stop</label>
+      <input id="atlas-query" type="search" placeholder="City, street, intersection or transit stop" autocomplete="off">
+      <button type="submit">Find</button>
+      <button id="atlas-clear-search" type="button" aria-label="Clear location search">Clear</button>
+    </form>
+    <label class="um-inspect"><input id="atlas-inspect" type="checkbox">Inspect a street</label>
+    <label class="um-base-picker">Basemap<select id="atlas-basemap"><option value="local">Minimal</option><option value="street">Street · OSM</option><option value="aerial">Aerial · USGS</option></select></label>
+    <a href="%%BASE%%/map/data/">Sources &amp; downloads</a>
+    <button id="map-reset" type="button" title="Reset place, layers, year and camera; keep your sketch">Reset map</button>
+  </div>
+  <div id="atlas-results" class="um-search-results" aria-live="polite"></div>
+  <p id="map-status" class="um-status" role="status" hidden></p>
+  <div class="um-workspace">
+    <div id="atlas-map" class="um-canvas" aria-label="Southern California street map"></div>
+    <aside id="panel" class="um-layer-panel" aria-label="Map layers">
+      <button id="fold" type="button" class="um-panel-toggle" aria-expanded="true" aria-controls="map-layer-body">Close layers</button>
+      <div id="map-layer-body" class="um-layer-body">
+        <div class="um-layer-search">
+          <label class="um-sr-only" for="map-layer-filter">Filter geometry and street data layers</label>
+          <input id="map-layer-filter" type="search" placeholder="Find a layer…" autocomplete="off" aria-describedby="map-layer-filter-status">
+          <div class="chips um-layer-actions"><button id="map-layer-filter-clear" type="button">Clear search</button><button id="map-clear-layers" type="button">Clear layers</button></div>
+          <p id="map-layer-filter-status" class="key1" role="status" hidden></p>
+        </div>
+        <div id="legend" hidden></div>
+        <details class="sec" data-layer-family="reference" open><summary>Base map geometry</summary>
+          <p class="key1">Source geometry with its own vintage and coverage. The street-data year filter does not apply.</p>
+          <div id="reference-groups"><p class="foot">Checking reference layers…</p></div>
+        </details>
+        <details class="sec" data-layer-family="street"><summary>Street data</summary>
+          <div class="views" id="views" aria-label="Street data views"></div>
+          <div id="data-groups"><p class="foot">Loading the source catalog…</p></div>
+          <label class="since">Observation/inventory year <select id="since" aria-label="Earliest street data year"></select> onward</label>
+          <button id="since-reset" type="button">Reset year</button>
+        </details>
+        <details class="sec"><summary>Place &amp; context</summary>
+          <div class="um-context-checks"><label><input id="atlas-boundaries" type="checkbox" checked>Municipal boundaries</label><label><input id="atlas-highways" type="checkbox">State highways</label><label><input id="atlas-stops" type="checkbox">Published transit stops</label></div>
+          <p id="transit-owner" class="key1">Transit controls show one source at a time. Selecting one turns off the other stop overlay.</p>
+        </details>
+        <details class="sec"><summary>Sketch &amp; export</summary><div class="chips"><button id="sketch-draw" type="button" aria-pressed="false">Draw line</button><button id="sketch-undo" type="button">Undo vertex</button><button id="sketch-clear" type="button">Clear sketch</button><button id="sketch-export" type="button">GeoJSON</button></div><p id="sketch-status" class="key1">Loading sketch tools…</p><a href="%%BASE%%/map/concept/">Open concept export</a></details>
+        <p class="foot">Source snapshots have different dates and coverage. <a href="%%BASE%%/map/data/">View source details and full downloads.</a></p>
+      </div>
+    </aside>
+    <div class="um-map-actions"><button id="map-place" type="button">Place &amp; standards</button><button id="report-btn" type="button" hidden>Summarize view</button></div>
+    <aside id="card" class="um-detail-panel" aria-label="Selected map record" hidden>
+      <div class="um-card-header"><div role="tablist" aria-label="Selection details"><button id="record-tab" type="button" role="tab" data-card-tab="record" aria-selected="false" disabled>Record</button><button type="button" role="tab" data-card-tab="context" aria-selected="true">Place &amp; standards</button></div><button id="map-clear-selection" type="button" aria-label="Clear selected record and location">Clear</button><button id="close" class="ghost" type="button" aria-label="Close selection">×</button></div>
+      <div id="card-body" role="tabpanel" hidden></div>
+      <div id="atlas-report" role="tabpanel"><div id="atlas-summary"><h2>Southern California</h2><p>Choose a municipality for standards or inspect a street for nearby records.</p></div><div id="atlas-context" aria-live="polite"></div></div>
+    </aside>
+  </div>
+  <p id="atlas-layer-status" class="um-layer-status" role="status"></p>
+  <p class="um-footer">Municipal boundaries provide jurisdiction context. Road ownership, traffic records, and derived engineering geometry retain their source limitations. <a href="%%BASE%%/regions/">Browse agency standards</a>.</p>
+  <noscript><p>The map needs JavaScript. <a href="%%BASE%%/regions/">Browse municipal and agency standards</a> or <a href="%%BASE%%/map/data/">open source downloads</a>.</p></noscript>
+</div>
+<link rel="stylesheet" href="%%BASE%%/vendor/map/maplibre-gl.css">
+<link rel="stylesheet" href="%%BASE%%/js/map/unified.css">
+<script type="module" src="%%BASE%%/js/map/main.js"></script>

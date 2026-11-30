@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "purpose": "Prevent duplicate overlays while preserving every original source dataset and identifier",
+  "sign_inventory": {
+    "active": false,
+    "reason": "Deferred from the active web map at Adrian's direction on 2026-11-30",
+    "deferred_layer_ids": ["ladot_stop_yield", "osm_control"],
+    "implementation": "The route does not import inventory.js or inventory-config.js and requests no sign artwork, scanned sign records, county sign source or Mapillary sources. The LADOT stop/yield sign inventory and mixed OSM traffic-control inventory are excluded from active controls, catalog map links, URL restoration and tile loading. All 22 original street-data source definitions, metadata and hosted archives remain preserved; 20 sources are active on the map.",
+    "legacy_code_query": "Ignored and preserved as an unrelated query parameter",
+    "intersection_control": "The LADOT and County signal-only sources remain active. Stop/yield observations and the mixed OSM source remain archived for later work."
+  },
+  "county_signals": {
+    "display_owner": "registry:county_signals",
+    "suppressed_display": "agency.pmtiles source-layer signals",
+    "implementation": "The unified inventory adapter does not create the legacy signals display layer or control. The registry county_signals control is the sole renderer.",
+    "raw_source_preserved": true
+  },
+  "transit_stops": {
+    "strategy": "Explicit mutually exclusive display owners over the whole map",
+    "owners": ["atlas:stops", "registry:transit_stops"],
+    "default_owner": null,
+    "selection_rule": "The most recently enabled stop source becomes the owner and disables the other overlay before its next viewport refresh.",
+    "mask_scope": "whole map",
+    "spatial_dedupe": false,
+    "reason": "Proximity does not establish that two agency stop records describe the same platform or operator. Dataset ownership prevents duplicate overlays without deleting or coalescing source records.",
+    "raw_source_preserved": true,
+    "inspection_note": "Point identification may still report attributed nearby stop records even when their display overlay is off. These are contextual records, not duplicate rendered symbols."
+  },
+  "engineering_references": {
+    "date_rule": "Display sourceDate exactly as published, independently of the observation-year filter",
+    "unpublished_tiles": "Disabled checkbox; source/download links remain accessible",
+    "raw_source_preserved": true
+  }
+}

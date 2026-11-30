@@ -108,12 +108,12 @@ def mark(key, name, size=''):
 
 def strip(modes, keys):
     return '<div class="agency-strip">' + ''.join(
-        f'<a href="{escape(modes[k]["home"])}">{mark(k, modes[k]["name"], "small")}<span>{escape(modes[k]["name"])}</span></a>'
+        f'<a href="{escape(modes[k]["home"])}" title="{escape(modes[k].get("fullName", modes[k]["name"]), quote=True)}">{mark(k, modes[k]["name"], "small")}<span>{escape(modes[k]["name"])}</span></a>'
         for k in keys if k in modes) + '</div>'
 
 
 HOME = ['caltrans', 'fhwa', 'u-s-access-board', 'ladot', 'la-boe', 'la-metro', 'los-angeles-county-public-works',
-        'octa', 'mts', 'omnitrans', 'riverside-transit', 'gold-coast', 'ictc', 'long-beach', 'pasadena', 'glendora']
+        'octa', 'mts', 'omnitrans', 'riverside-transit', 'sandag']
 
 
 def build(root):

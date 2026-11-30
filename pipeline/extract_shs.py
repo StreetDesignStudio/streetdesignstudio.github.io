@@ -8,20 +8,30 @@ Outputs:
   public/signs/<code>.svg
   data/signs/shs.json   [{code, name, category, page_label, colors, dims, svg, source}]
 
-Usage: python3 -I pipeline/extract_shs.py SHS.pdf REPO_ROOT [SOURCE_LABEL]
+Usage: python3 pipeline/extract_shs.py SHS.pdf REPO_ROOT [SOURCE_LABEL] [--pages 122,127,241,242]
 """
-import json, os, re, sys
+import argparse, json, os, re, sys
 import pymupdf
+from shs_bookmarks import REVIEWED_PAGES, REVIEWED_SHA256, code_pages, merge_selected_records, source_digest
 
-SRC, ROOT = sys.argv[1], sys.argv[2]
-LABEL = sys.argv[3] if len(sys.argv) > 3 else "FHWA Standard Highway Signs, 2024 Edition"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('pdf')
+parser.add_argument('root')
+parser.add_argument('label', nargs='?', default='FHWA Standard Highway Signs, 2024 Edition')
+parser.add_argument('--pages', help='Import only these original PDF page numbers; retain all other existing records')
+args = parser.parse_args()
+SRC, ROOT, LABEL = args.pdf, args.root, args.label
+selected = {int(value) for value in args.pages.split(',')} if args.pages else None
 doc = pymupdf.open(SRC)
-os.makedirs(f"{ROOT}/public/signs", exist_ok=True)
-os.makedirs(f"{ROOT}/data/signs", exist_ok=True)
+digest = source_digest(SRC)
 
 # ------------------------------------------------------------------ names and categories from the table of contents
 toc = doc.get_toc()
-code_page = {t[1].strip(): t[2] for t in toc if t[0] == 1 and re.match(r"^[A-Z]{1,3}\d", t[1].strip())}
+code_page = code_pages(doc, digest)
+if selected and not selected <= set(code_page.values()):
+    raise ValueError('Requested SHS pages have no verified bookmark: '+repr(sorted(selected-set(code_page.values()))))
+os.makedirs(f"{ROOT}/public/signs", exist_ok=True)
+os.makedirs(f"{ROOT}/data/signs", exist_ok=True)
 cat_ranges = [(t[1], t[2]) for t in toc if t[0] == 2]
 names, cats = {}, {}
 toc_last = min(code_page.values()) - 1 if code_page else 21
@@ -119,6 +129,8 @@ def colors_text(page):
 
 signs = []
 for code, page in sorted(code_page.items(), key=lambda kv: kv[1]):
+    if selected is not None and page not in selected:
+        continue
     pg = doc[page - 1]
     draws = pg.get_drawings()
     fills = [p for p in draws if p.get("fill") is not None and p["type"] in ("f", "fs")]
@@ -152,9 +164,11 @@ for code, page in sorted(code_page.items(), key=lambda kv: kv[1]):
     svg = rec[0].get_svg_image(text_as_path=True)
     # official caption printed under the drawing: "<code>" then "<UPPERCASE NAME>"
     caption = ""
+    base_code = code.split(',')[0].strip()
+    printed_code = REVIEWED_PAGES[page][2] if digest == REVIEWED_SHA256 and page in REVIEWED_PAGES else base_code
     lines = [l.strip() for l in pg.get_text().splitlines() if l.strip()]
     for i, l in enumerate(lines[:-1]):
-        if l == code.split(",")[0].strip() and re.match(r"^[A-Z0-9 ,'/&()\-.:]+$", lines[i + 1]) and not lines[i + 1].startswith("COLORS"):
+        if l == printed_code and re.match(r"^[A-Z0-9 ,'/&()\-.:]+$", lines[i + 1]) and not lines[i + 1].startswith("COLORS"):
             caption = lines[i + 1]
             break
     # OCR the legend from a clean render
@@ -173,13 +187,13 @@ for code, page in sorted(code_page.items(), key=lambda kv: kv[1]):
     with open(f"{ROOT}/public/signs/{fname}.svg", "w") as fh:
         fh.write(svg)
     label = ""
-    m = re.search(r"\n\s*(\d+-\d+)\s*\n?\s*$", pg.get_text())
+    m = re.search(r"\n\s*(\d+-\d+(?:-\d+)?)\s*\n?\s*$", pg.get_text())
     if m:
         label = m.group(1)
     signs.append({
         "code": code,
-        "name": names.get(code, ""),
-        "category": cats.get(code) or "",
+        "name": names.get(code) or names.get(base_code, ""),
+        "category": cats.get(code) or cats.get(base_code) or "",
         "page_label": label,
         "pdf_page": page,
         "colors": colors_text(pg),
@@ -189,11 +203,18 @@ for code, page in sorted(code_page.items(), key=lambda kv: kv[1]):
         "svg": f"/signs/{fname}.svg",
         "aspect": round(bbox.width / bbox.height, 3),
         "source": LABEL,
+        "source_sha256": digest,
+        "printed_code": printed_code,
     })
 
 out_path = f"{ROOT}/data/signs/shs.json"
 existing = []
 if os.path.exists(out_path):
-    existing = [s for s in json.load(open(out_path)) if s["source"] != LABEL]
-json.dump(existing + signs, open(out_path, "w"), indent=1)
+    existing = json.load(open(out_path))
+if selected is not None:
+    missing = selected-{s['pdf_page'] for s in signs}
+    if missing:
+        raise ValueError('Selected SHS pages produced no artwork: '+repr(sorted(missing)))
+signs = merge_selected_records(existing, signs, LABEL, selected) if selected is not None else [s for s in existing if s['source']!=LABEL]+signs
+json.dump(signs, open(out_path, "w"), indent=1)
 print("signs", len(signs), "named", sum(1 for s in signs if s["name"]), "categorized", sum(1 for s in signs if s["category"]))

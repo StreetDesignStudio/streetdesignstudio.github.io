@@ -1,6 +1,7 @@
 """Check navigation and reference access on phone, desktop and wide desktop."""
 import json
 import os
+from pathlib import Path
 from urllib.parse import unquote, urlencode, urlsplit
 
 from selenium import webdriver
@@ -9,6 +10,18 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from test_atlas_browser import BASE, DIST, serve_build
+
+
+SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
+
+
+def capture_review(driver, name):
+    """Keep screenshots of existing assertions without changing the test outcome."""
+    try:
+        SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+        driver.save_screenshot(str(SCREENSHOTS / name))
+    except Exception as error:
+        print("Could not save navigation review screenshot:", name, error)
 
 
 PAGES = {
@@ -49,6 +62,26 @@ def verify_header(driver, page, scope=None):
         if scope:
             label = driver.find_element(By.CSS_SELECTOR, "[data-workspace-name]")
             assert label.text == scope and label.rect["width"] > 20, (width, scope)
+        settings = driver.find_element(By.CSS_SELECTOR, "header .settings-menu > summary")
+        settings.click()
+        bounds = driver.execute_script("""
+            const panel=document.querySelector('header .settings-menu .nav-dropdown');
+            const p=panel.getBoundingClientRect();
+            const failures=[];
+            if(p.left<0 || p.right>innerWidth+1 || p.bottom>innerHeight+1) failures.push(['panel',p.toJSON()]);
+            for(const select of panel.querySelectorAll('select')){
+                const r=select.getBoundingClientRect();
+                if(r.left<p.left || r.right>p.right || select.scrollWidth>select.clientWidth+1)
+                    failures.push([select.id||select.dataset.pref,r.toJSON()]);
+            }
+            return failures;
+        """)
+        assert not bounds, (width, scope, bounds)
+        if width in (320, 390, 1440):
+            device = "mobile" if width < 800 else "desktop"
+            mode = scope.lower().replace(" ", "-") if scope else "global"
+            capture_review(driver, f"{device}{width}-settings-{mode}.png")
+        settings.send_keys(Keys.ESCAPE)
 
 
 def verify_layout(driver, base):
@@ -164,6 +197,102 @@ def verify_cad_faces(driver, base):
         assert caption.text.strip() and "MOD" in caption.text.upper(), (key, caption.text)
 
 
+def verify_reading_preferences(driver, base):
+    """Exercise the visible controls and measure their effects, not just saved attributes."""
+    wait = WebDriverWait(driver, 10)
+
+    def settings():
+        menu = driver.find_element(By.CSS_SELECTOR, "header .settings-menu")
+        if not menu.get_property("open"):
+            menu.find_element(By.TAG_NAME, "summary").click()
+        return menu
+
+    def choose(key, value):
+        Select(settings().find_element(By.CSS_SELECTOR, f'select[data-pref="{key}"]')).select_by_value(value)
+        wait.until(lambda d: d.find_element(By.TAG_NAME, "html").get_attribute("data-reader" + key) == value)
+        driver.execute_async_script("requestAnimationFrame(() => requestAnimationFrame(arguments[0]))")
+
+    def width():
+        return driver.execute_script("return document.querySelector('.main-pane .sl-container').getBoundingClientRect().width")
+
+    driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+        "width": 1920, "height": 1080, "deviceScaleFactor": 1, "mobile": False,
+    })
+    driver.get(base + "details/ladot/mpp-531-s-481-0/")
+    choose("panels", "focus")
+    assert not any(item.is_displayed() for item in driver.find_elements(By.CSS_SELECTOR,
+        ".sidebar,.right-sidebar-container,mobile-starlight-toc,button.sl-menu-button"))
+    choose("width", "narrow")
+    narrow = width()
+    choose("width", "wide")
+    wide = width()
+    assert wide > narrow + 150, (narrow, wide)
+    choose("scale", "75")
+    settings().find_element(By.TAG_NAME, "summary").send_keys(Keys.ESCAPE)
+    scan = driver.find_element(By.CSS_SELECTOR, ".sheet-frame:not([hidden]) img.sized-scan")
+    driver.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})", scan)
+    wait.until(lambda d: scan.get_property("naturalWidth") > 0)
+    smaller = scan.rect["width"]
+    choose("scale", "125")
+    wait.until(lambda d: scan.rect["width"] > smaller * 1.5)
+    assert driver.execute_script("return document.documentElement.scrollWidth") <= 1921
+    capture_review(driver, "desktop1920-reading-wide-focus-125.png")
+    settings().find_element(By.TAG_NAME, "summary").send_keys(Keys.ESCAPE)
+    slider = driver.find_element(By.CSS_SELECTOR, '.sheet-controls .reader-size input[type="range"]')
+    slider.send_keys(Keys.HOME)
+    wait.until(lambda d: d.find_element(By.TAG_NAME, "html").get_attribute("data-readerscale") == "10")
+    assert Select(settings().find_element(By.CSS_SELECTOR, '[data-pref="scale"]')).first_selected_option.text == "10% width"
+    driver.refresh()
+    wait.until(lambda d: d.find_element(By.TAG_NAME, "html").get_attribute("data-readerscale") == "10")
+    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerwidth") == "wide"
+    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "focus"
+    settings().find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
+    assert driver.execute_script("return window.SSSDisplay.getState()") == {
+        "width": "auto", "panels": "auto", "grid": "auto", "scale": "fit",
+    }
+    assert driver.find_element(By.CSS_SELECTOR, '.sheet-controls button[aria-pressed="true"]').text == "Fit page"
+    assert driver.find_element(By.CSS_SELECTOR, ".sidebar").is_displayed()
+    capture_review(driver, "desktop1920-reading-reset.png")
+
+    driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+        "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True,
+    })
+    driver.get(base + "signs/")
+    grid = driver.find_element(By.CSS_SELECTOR, ".sgrid")
+    for columns in ("1", "2", "3"):
+        choose("grid", columns)
+        actual = driver.execute_script("return getComputedStyle(arguments[0]).gridTemplateColumns.split(' ').length", grid)
+        assert actual == int(columns), (columns, actual)
+        assert driver.execute_script("return document.documentElement.scrollWidth") <= 391
+    capture_review(driver, "mobile390-reading-three-columns.png")
+    choose("panels", "focus")
+    assert not any(item.is_displayed() for item in driver.find_elements(By.CSS_SELECTOR,
+        "mobile-starlight-toc,button.sl-menu-button"))
+    settings().find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
+    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readergrid") == "auto"
+    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "auto"
+    capture_review(driver, "mobile390-reading-reset.png")
+
+
+def verify_agency_exit(driver, base):
+    wait = WebDriverWait(driver, 10)
+    driver.find_element(By.CSS_SELECTOR, "header .settings-menu > summary").click()
+    exit_button = driver.find_element(By.CSS_SELECTOR, "[data-exit-agency]")
+    assert exit_button.text == "Exit Pasadena Mode"
+    driver.find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
+    assert driver.execute_script("return localStorage.getItem('standards-agency')") == "pasadena"
+    exit_button.click()
+    wait.until(lambda d: urlsplit(d.current_url).path == urlsplit(base).path)
+    assert not driver.find_element(By.TAG_NAME, "html").get_attribute("data-agency-mode")
+    assert driver.execute_script("return localStorage.getItem('standards-agency')") is None
+    driver.get(base + "regions/pasadena/?agency=pasadena")
+    wait.until(lambda d: d.find_element(By.TAG_NAME, "html").get_attribute("data-agency-mode") == "pasadena")
+    driver.find_element(By.CSS_SELECTOR, "header [data-global-home]").click()
+    wait.until(lambda d: d.current_url == base)
+    assert driver.execute_script("return localStorage.getItem('standards-agency')") is None
+    assert driver.find_element(By.CSS_SELECTOR, ".studio-home").is_displayed()
+
+
 if __name__ == "__main__":
     options = webdriver.ChromeOptions()
     for flag in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage"):
@@ -175,6 +304,8 @@ if __name__ == "__main__":
         verify_layout(browser, origin)
         verify_sign_routes(browser, origin)
         verify_cad_faces(browser, origin)
+        verify_reading_preferences(browser, origin)
         verify_menus(browser, origin)
         verify_header(browser, origin + "details/pasadena/pasadena-std-plans-s-709/", "Pasadena")
-    print("Verified reference navigation at 390, 1440 and 1920 pixels.")
+        verify_agency_exit(browser, origin)
+    print("Verified navigation, bounded settings, reading preferences and agency exit at phone, tablet and desktop widths.")

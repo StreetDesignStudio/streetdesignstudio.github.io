@@ -23,9 +23,10 @@ Pushing to `main` deploys to GitHub Pages.
 
 ### Storage (room past the 1 GB Pages limit)
 
-GitHub Pages serves at most 1 GB per site, so the build splits it in two:
-- **Main site** (this repo, the StreetDesignStudio organization site, served from the root): pages, scripts, data and thumbnails.
-- **Media shards**: figures, sheet images, publication PDFs and every download, each set served by its own sibling repo in the organization as a project site under the same domain (streetdesignstudio.github.io/streetdesign-media-1/, streetdesign-media-2/). `data/reference/storage.json` maps folders to repos. After the tests, `pipeline/media_shards.py` moves those folders out of `dist/`, rewrites every link and checks each shard's size. On `main` it publishes each changed shard as a single commit on its `gh-pages` branch (secret `MEDIA_TOKEN`: contents and pages write on the media repos), then deploys the main site once the shards serve the new files. To add space, create another repo in the organization and move a folder to it in `storage.json`.
+GitHub Pages serves at most 1 GB per site. The configured layout uses:
+- **Main site** (this repository): the StreetDesignStudio organization site, served from the root, with pages, scripts, data and thumbnails.
+- **Media shards**: figures, sheet images, publication PDFs and downloads, served by `streetdesignstudio.github.io/streetdesign-media-1/` and `streetdesign-media-2/`. `data/reference/storage.json` maps folders to repositories. After the tests, `pipeline/media_shards.py` prepares the split build and checks each shard's size. On `main` it publishes a normal fast-forward commit on `gh-pages`, retaining earlier paths and Git history. The main site deploys only after every changed shard serves its new manifest. `MEDIA_TOKEN` needs the media repositories' contents and Pages permissions.
+- **Download-store fallback**: when media shards are not configured, `pipeline/asset_store.py` moves eligible large downloads to immutable, content-hashed release assets. Earlier assets remain available. Missing `MEDIA_TOKEN` retains the real unsplit media payload, which must pass the size budget.
 
 Old drzkid96.github.io/SoCal-Super-Standards/ links forward to the same page here.
 

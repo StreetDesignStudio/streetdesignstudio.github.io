@@ -181,6 +181,7 @@
   issuer.value=window.SSSAgency?.active||params.get('issuer')||'';issuer.disabled=!!window.SSSAgency?.active;
   issuer.onchange=()=>{clearTimeout(timer);run();};
   const matching=form.elements.match, suggestions=document.getElementById('query-guesses');
+  const clear=document.getElementById('standards-clear');
   matching.value=params.get('match')||'all';
   const vocabulary=['accessible parking','bus stop','bus boarding island','bicycle lane','California MUTCD','crosswalk','curb ramp','delineator','driveway','intersection','pavement marking','pedestrian refuge','protected intersection','traffic signal','transit signal priority','turn pocket','yield line'];
   const closeWord=(a,b)=>{let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1]));row=next;}return row[b.length];};
@@ -228,8 +229,11 @@
   }
   async function run(restore = null) {
     const id = ++generation, q = input.value.trim(), scope = source.value;
-    const dest=new URL(urlFor(q,scope),location.origin);if(issuer.value&&!issuer.disabled)dest.searchParams.set('issuer',issuer.value);if(matching.value!=='all')dest.searchParams.set('match',matching.value);history.replaceState({...history.state, searchReturn:null},'',dest);
-    results.replaceChildren(); more.hidden=true; seen=new Set(); index=0;
+    const dest=new URL(location.href);
+    for(const [key,value] of Object.entries({q,source:scope,issuer:issuer.disabled?'':issuer.value,match:matching.value==='all'?'':matching.value}))value?dest.searchParams.set(key,value):dest.searchParams.delete(key);
+    history.replaceState({...history.state, searchReturn:null},'',dest);
+    results.replaceChildren(); more.hidden=true; seen=new Set(); index=0;ready=[];pages=[];
+    if(clear)clear.disabled=!(q||scope||(!issuer.disabled&&issuer.value)||matching.value!=='all');
     if (!q) { status.textContent='Enter a drawing number, section, or design question.'; return; }
     status.textContent='Searching…';
     const matches = direct(q,scope,250,matching.value,issuer.value);
@@ -257,6 +261,14 @@
   input.addEventListener('input', () => { generation++; clearTimeout(timer); more.hidden=true; timer=setTimeout(run,160); });
   source.addEventListener('change', () => {clearTimeout(timer); run();});
   form.addEventListener('submit', e => {e.preventDefault(); clearTimeout(timer); run();});
+  clear?.addEventListener('click',()=>{
+    clearTimeout(timer);input.value='';source.value='';issuer.value=window.SSSAgency?.active||'';matching.value='all';suggestions.replaceChildren();run();input.focus();
+  });
+  input.addEventListener('search',()=>{clearTimeout(timer);run();});
+  window.addEventListener('popstate',()=>{
+    const values=new URLSearchParams(location.search);input.value=values.get('q')||'';source.value=values.get('source')||'';
+    issuer.value=window.SSSAgency?.active||values.get('issuer')||'';matching.value=values.get('match')||'all';clearTimeout(timer);complete();run();
+  });
   more.addEventListener('click', () => append(generation));
   results.addEventListener('click', event => {
     const link = event.target.closest('a');

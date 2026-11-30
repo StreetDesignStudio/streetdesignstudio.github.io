@@ -51,6 +51,7 @@
   origin.value=params.get('origin')||'';if(!origin.value)origin.selectedIndex=0;
   let category=buttons.find(b=>b.dataset.f===params.get('cat'))?.dataset.f||'all';
   const toolbar=document.getElementById('sfilter'),filters=document.getElementById('sign-filter-options');
+  const clear=document.createElement('button');clear.type='button';clear.id='sign-clear';clear.textContent='Clear filters';clear.className='ai-btn ghost';toolbar.append(clear);
   if(status.checked||origin.value||category!=='all')filters.open=true;
   toolbar.hidden=false;
   function run(){
@@ -78,6 +79,7 @@
     for(const b of buttons){const on=b.dataset.f===category;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
     count.textContent=visible===rows.length?visible.toLocaleString()+' records':visible.toLocaleString()+' of '+rows.length.toLocaleString();
     const active=Number(Boolean(origin.value))+Number(status.checked)+Number(category!=='all');
+    clear.disabled=!input.value&&!active;
     filters.querySelector('summary').textContent=active?'Filters ('+active+')':'Filters';
     const url=new URL(location.href);
     for(const [name,value] of Object.entries({q:input.value.trim(),cat:category==='all'?'':category,ca:status.checked?'1':'',origin:origin.value})){
@@ -87,6 +89,12 @@
   }
   for(const b of buttons)b.addEventListener('click',()=>{category=b.dataset.f;run();});
   input.addEventListener('input',run);origin.addEventListener('change',run);status.addEventListener('change',run);
+  input.addEventListener('search',run);
+  clear.addEventListener('click',()=>{input.value='';origin.value='';status.checked=false;category='all';filters.open=false;run();input.focus();});
+  window.addEventListener('popstate',()=>{
+    const values=new URLSearchParams(location.search);input.value=values.get('q')||'';status.checked=values.get('ca')==='1';origin.value=values.get('origin')||'';
+    if(!origin.value)origin.selectedIndex=0;category=buttons.find(button=>button.dataset.f===values.get('cat'))?.dataset.f||'all';run();
+  });
   dwgOnly?.addEventListener('change',()=>{origin.value=dwgOnly.checked?'dwg':'';run();});
   run();
 })();
