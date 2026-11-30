@@ -71,7 +71,7 @@
 
   // ---- 2. sections that open and close ------------------------------------------------------------
   const headingOf = el => el.matches('h2') ? el : el.matches('.sl-heading-wrapper') ? el.querySelector(':scope > h2') : null;
-  const KEEP_OPEN = '.sss-ms-wrap, .publication, .operator-book, .reg-controls, .lt-filter, .agency-browser, .calc, canvas, .dx, .legend-frame';
+  const KEEP_OPEN = '.sss-ms-wrap, .publication, .operator-book, .reg-controls, .agency-browser, .calc, canvas, .dx, .legend-frame';
   const sections = [];
   const long = document.documentElement.scrollHeight > innerHeight * 2.2;      // measured before anything closes
   const reading = Boolean(article.querySelector('.reading-pages'));          // a page-by-page reading stays open
@@ -124,14 +124,14 @@
   addEventListener('hashchange', () => reveal(decodeURIComponent(location.hash.slice(1))));
   addEventListener('beforeprint', () => sections.forEach(s => { s.details.open = true; }));
   // a search or category filter on the page opens every section that still has matches
-  const pageFilter = article.querySelector('#sq, #mq');
+  const pageFilter = article.querySelector('#sq, #mq, #ltq');
   if (pageFilter && sections.length) {
     const sync = () => requestAnimationFrame(() => {
       // The chart's deferred script can restore its input after sliders.js runs.
       // Read the URL too, so an initial filtered link never hides matches inside
       // a section that was collapsed before the input acquired its query.
       const params = new URLSearchParams(location.search);
-      const busy = Boolean(pageFilter.value.trim()) || ['q', 'cat', 'ca', 'origin'].some(key => params.get(key));
+      const busy = Boolean(pageFilter.value.trim()) || ['q', 'cat', 'ca', 'origin', 'fn', 'col', 'sp', 'ty'].some(key => params.get(key));
       root.toggleAttribute('data-slide-off', busy);
       if (busy) sections.forEach(s => { s.details.open = true; });
     });
