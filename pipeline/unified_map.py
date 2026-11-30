@@ -10,7 +10,7 @@ from pathlib import Path
 import shutil
 import zipfile
 
-BASE = '/SoCal-Super-Standards'
+from current_catalog import BASE
 REFERENCE = Path('data/reference/map')
 PUBLIC = Path('public/data')
 PRODUCER = 'https://drzkid96.github.io/fp-sign-inventory/'
