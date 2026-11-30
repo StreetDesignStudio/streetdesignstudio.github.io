@@ -175,6 +175,36 @@ def capture_support_pages(browser, base):
                 "width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 800})
             assert len(browser.find_elements(By.TAG_NAME, "h1")) == 1
             assert browser.execute_script("return document.documentElement.scrollWidth<=innerWidth+1"), (route, width)
+            if name == "sources-downloads":
+                wait.until(lambda d: d.execute_script("return document.querySelectorAll('table.catalog-records').length>=2"))
+                browser.execute_script("""
+                  for(const table of document.querySelectorAll('table.catalog-records'))
+                    for(let parent=table.parentElement;parent;parent=parent.parentElement)
+                      if(parent.tagName==='DETAILS')parent.open=true;
+                """)
+                if width == 390:
+                    wait.until(lambda d: d.execute_script("return getComputedStyle(document.querySelector('#street-data-catalog td')).display==='grid'"))
+                    layout = browser.execute_script("""
+                      const tables=[...document.querySelectorAll('table.catalog-records')];
+                      const problems=[],downloadLinks=[...document.querySelectorAll('#street-data-catalog tbody td:last-child a')];
+                      for(const table of tables){
+                        const headers=[...table.tHead.rows[0].cells];
+                        if(getComputedStyle(table.tHead).display==='none')problems.push('native headers removed');
+                        for(const row of table.tBodies[0].rows)for(const [index,cell] of [...row.cells].entries()){
+                          const value=cell.querySelector('.catalog-cell-value'),label=cell.querySelector('.catalog-cell-label');
+                          const box=cell.getBoundingClientRect();
+                          if(!value||!label||label.getAttribute('aria-hidden')!=='true'
+                            ||cell.getAttribute('headers')!==headers[index].id)problems.push('missing cell/header association');
+                          if(!value||value.scrollWidth>value.clientWidth+1||cell.scrollWidth>cell.clientWidth+1
+                            ||box.width<=0||box.left<0||box.right>innerWidth+1)problems.push('cell content overflow');
+                          for(const link of cell.querySelectorAll('a'))for(const rect of link.getClientRects())
+                            if(rect.left<box.left-1||rect.right>box.right+1||rect.right>innerWidth+1)
+                              problems.push('link outside its record');
+                        }
+                      }
+                      return {tables:tables.length,downloads:downloadLinks.length,problems};
+                    """)
+                    assert layout["tables"] >= 2 and layout["downloads"] > 0 and not layout["problems"], layout
             capture(browser, label + "-" + name + ".png", full_page=False,
                     scroll_to=selector if name == "sources-downloads" else None)
     browser.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})

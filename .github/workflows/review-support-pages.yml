@@ -1,4 +1,4 @@
-name: Review Sources and CAD from existing build
+name: Review Sources and CAD with current catalog files
 
 on:
   push:
@@ -47,6 +47,22 @@ jobs:
                 artifact.workflow_run?.head_sha !== head) {
               throw new Error('The requested source build does not match.');
             }
+            const overlayCommit = 'd2b39815a0ac429c7f665f4d45d9429d185962fe';
+            const sourceOverlays = [
+              {repositoryPath:'public/js/map/catalog.js',sitePath:'js/map/catalog.js',
+               gitBlobSha:'7cf2fc8d552245094473c264261b7db1d1ff27f2',
+               sha256:'8c5912b5b944269ff45ae4a1a3557b70879d99b2d4ae65d2d75195758bf75229',bytes:6165},
+              {repositoryPath:'public/js/map/catalog.css',sitePath:'js/map/catalog.css',
+               gitBlobSha:'51069c482d192f965349e0e83cabd1248c998007',
+               sha256:'b16bfc90f8ff84345f4e6d0c09ee7293c9531c3c49a730aa7c7cf4504363cabd',bytes:1817}
+            ];
+            for (const file of sourceOverlays) {
+              const {data: source} = await github.rest.repos.getContent({
+                ...repo, path:file.repositoryPath, ref:overlayCommit
+              });
+              if (source.type !== 'file' || source.sha !== file.gitBlobSha || source.size !== file.bytes)
+                throw new Error('Catalog source overlay does not match its commit.');
+            }
             fs.writeFileSync(process.env.MAP_REVIEW_PROVENANCE_FILE,
               JSON.stringify({
                 workflowRun: run.id,
@@ -60,6 +76,9 @@ jobs:
                 artifactDigest: artifact.digest,
                 digestEvidence: 'GitHub artifact metadata',
                 reviewToolsCommit: context.sha,
+                sourceOverlayCommit: overlayCommit,
+                sourceOverlays,
+                renderingMethod: 'Saved Pages build plus exact public catalog source files; not a new full build',
                 reviewScope: 'Sources and CAD layout only',
                 geometryVerification: 'not performed'
               }, null, 2) + '\n', {flag: 'wx'});
@@ -98,6 +117,40 @@ jobs:
               archive.extractall(destination, members=members, filter="data")
           assert (destination / "map/data/index.html").is_file()
           assert (destination / "cad/base-map/index.html").is_file()
+          PY
+
+      - name: Apply exact catalog files to the fresh review copy
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          provenance = json.loads(Path("support-review-provenance.json").read_text())
+          expected = {
+              ("public/js/map/catalog.js", "js/map/catalog.js"),
+              ("public/js/map/catalog.css", "js/map/catalog.css"),
+          }
+          assert {(row["repositoryPath"], row["sitePath"]) for row in provenance["sourceOverlays"]} == expected
+          for row in provenance["sourceOverlays"]:
+              data = Path(row["repositoryPath"]).read_bytes()
+              git_sha = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+              digest = hashlib.sha256(data).hexdigest()
+              assert git_sha == row["gitBlobSha"] and digest == row["sha256"] and len(data) == row["bytes"]
+              target = Path("dist") / row["sitePath"]
+              if target.exists():
+                  old = target.read_bytes()
+                  row["baseAssetSha256"] = hashlib.sha256(old).hexdigest()
+                  row["baseAssetBytes"] = len(old)
+              else:
+                  row["baseAssetSha256"] = None
+                  row["baseAssetBytes"] = 0
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
+          with Path("support-review-provenance-with-overlays.json").open("x") as output:
+              json.dump(provenance, output, indent=2)
+              output.write("\n")
+          print("Applied two exact catalog files to a fresh review copy; original artifact retained.")
           PY
 
       - name: Capture Sources and CAD only
@@ -146,7 +199,7 @@ jobs:
           PY
 
       - name: Record bounded data-host responses
-        if: always() && steps.source.outcome == 'success'
+        if: false
         run: |
           python - <<'PY'
           import json
@@ -173,4 +226,5 @@ jobs:
           MAP_REVIEW_HEAD: f341c2651afdaed697194e18e2483c2762dac4c1
           MAP_REVIEW_OUTCOME: partial-support-only
           MAP_SUPPORT_CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
+          MAP_REVIEW_PROVENANCE_FILE: support-review-provenance-with-overlays.json
         run: python pipeline/publish_map_review.py

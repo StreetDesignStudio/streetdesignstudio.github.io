@@ -136,6 +136,10 @@ def main():
             "supportCaptureOutcome": capture_outcome,
             "geometryVerification": "not performed",
         })
+        if provenance.get("sourceOverlayCommit"):
+            manifest["sourceOverlayCommit"] = provenance["sourceOverlayCommit"]
+            manifest["sourceOverlays"] = provenance["sourceOverlays"]
+            manifest["renderingMethod"] = provenance["renderingMethod"]
     blob("manifest.json", (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     lines = [
         "# Unified map rendered review", "",
@@ -156,6 +160,12 @@ def main():
             "[Capture workflow](https://github.com/" + repo + "/actions/runs/" + run + ")",
             " · [Image manifest](manifest.json)", "",
         ]
+    if provenance and provenance.get("sourceOverlayCommit"):
+        lines.extend([
+            "Catalog source overlay: " + provenance["sourceOverlayCommit"] + ".",
+            provenance["renderingMethod"] + ".",
+            "Exact overlay paths, Git blob SHAs, SHA-256 values and sizes are in the image manifest.", "",
+        ])
     lines.extend("- [" + row["file"] + "](" + row["file"] + ")" for row in records)
     lines.extend(["", "This new branch adds review images to the tested source tree. Earlier branches and outputs are retained.", ""])
     blob("README.md", "\n".join(lines).encode("utf-8"))
