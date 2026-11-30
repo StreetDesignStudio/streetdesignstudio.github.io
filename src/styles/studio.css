@@ -243,11 +243,13 @@ body:has(.studio-home) main h1 {
   .studio-home .ql-samples { gap: .35rem; }
   .studio-home .ql-samples button { padding: .22rem .45rem; }
   .studio-home .studio-journeys { grid-template-columns: 1fr; gap: .6rem; }
-  .studio-home .studio-journey { grid-template-columns: minmax(0,1fr) auto; padding: 1rem; gap: .4rem .8rem; }
+  /* Compact workspace links keep the phone landing within its three-screen budget. */
+  .studio-home .studio-journey { grid-template-columns: minmax(0,1fr) auto; padding: .75rem 1rem; gap: .35rem .75rem; }
+  .studio-home .studio-journey-icon,
+  .studio-home .studio-journey-description { display: none; }
   .studio-home .studio-journey-label { font-size: .72rem; }
-  .studio-home .studio-journey > strong { font-size: 1.25rem; }
-  .studio-home .studio-journey-description { font-size: .83rem; max-width: none; }
-  .studio-home .studio-journey-link { padding-top: .35rem; font-size: .81rem; }
+  .studio-home .studio-journey > strong { grid-column: 1; font-size: 1.25rem; }
+  .studio-home .studio-journey-link { grid-column: 2; grid-row: 1 / 3; align-self: center; padding: 0; gap: 0; font-size: 0; }
   .studio-home .studio-shortcuts { padding: .8rem 0 1.25rem; gap: .35rem; }
   .studio-home .studio-shortcuts > span { flex-basis: 100%; margin-bottom: .1rem; }
   .studio-home .studio-shortcuts > a { font-size: .75rem; padding: .3rem .5rem; }

@@ -206,7 +206,11 @@
         group.append(new Option(label,row.page));count++;
         matchingRows.push(row);
       }
-      if(selected && [...list.options].some(o=>o.value===String(selected.page)))list.value=selected.page;
+      if(selected && matchingRows.includes(selected))list.value=selected.page;
+      else if(count){
+        const prompt=new Option('Choose a matching page','');prompt.disabled=true;
+        list.prepend(prompt);list.value='';
+      }
       status.textContent=query?count+' of '+rows.length+' pages match':'Page '+(selected?.page||rows[0].page)+' of '+rows.length;
       list.disabled=!count;
       clear.disabled=!filter.value;
@@ -214,7 +218,9 @@
       prev.disabled=selectedIndex<=0;next.disabled=selectedIndex<0||selectedIndex===matchingRows.length-1;
     }
     function go(row){if(!row)return;location.hash='p'+row.page;}
-    filter.oninput=()=>{options();if(list.options.length && ![...list.options].some(o=>o.value===String(selected?.page)))go(rows.find(r=>String(r.page)===list.value));};
+    // Filtering narrows the choices; only an explicit page choice navigates.
+    // Keep the displayed source page and its URL intact while a query is typed or cleared.
+    filter.oninput=options;
     filter.addEventListener('search',()=>filter.oninput());
     clear.onclick=()=>{filter.value='';options();filter.focus();};
     list.onchange=()=>go(rows.find(r=>String(r.page)===list.value));

@@ -185,10 +185,11 @@ Details grouped by line and gap geometry.
       if(ok)n++;
     }});
     $('ltn').textContent=n+' of '+rows.length+' details';
-    const u=new URLSearchParams();
+    const url=new URL(location.href),u=url.searchParams;
+    ['q','fn','col','sp','ty'].forEach(key=>u.delete(key));
     if($('ltq').value.trim()) u.set('q',$('ltq').value.trim());
     if(fn) u.set('fn',fn); if(c) u.set('col',c); if(sp) u.set('sp',sp); if(ty) u.set('ty',ty);
-    history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash);
+    history.replaceState(history.state,'',url);
   }}
   const p=new URLSearchParams(location.search);
   if(p.get('q')) $('ltq').value=p.get('q');
