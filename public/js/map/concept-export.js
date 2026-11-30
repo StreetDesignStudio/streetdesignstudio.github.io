@@ -7,6 +7,7 @@ if (panel) {
   const geoButton = find('geojson'), projectButton = find('project');
   let current = null;
   const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+  const featureWord = count => count === 1 ? 'feature' : 'features';
 
   function status(text, error = false) {
     message.textContent = text;
@@ -16,6 +17,7 @@ if (panel) {
     const collection = validateSketch(input), summary = summarizeSketch(collection);
     current = collection;
     find('count').textContent = summary.featureCount.toLocaleString();
+    find('count-label').textContent = featureWord(summary.featureCount);
     find('vertices').textContent = summary.coordinatePositions.toLocaleString();
     find('length').textContent = number.format(summary.horizontalLengthFeet);
     find('bounds').textContent = summary.boundingBox ? summary.boundingBox.map(n => n.toFixed(6)).join(', ') : 'No geometry';
@@ -29,7 +31,7 @@ if (panel) {
       rows.append(row);
     });
     geoButton.disabled = projectButton.disabled = summary.featureCount === 0;
-    status(summary.featureCount ? `${source}: ${summary.featureCount.toLocaleString()} features ready to export${summary.featureCount > 100 ? ' (first 100 shown)' : ''}.`
+    status(summary.featureCount ? `${source}: ${summary.featureCount.toLocaleString()} ${featureWord(summary.featureCount)} ready to export${summary.featureCount > 100 ? ' (first 100 shown)' : ''}.`
       : 'The saved sketch is empty. Draw geometry on the map, then load it here.');
   }
   function loadSketch() {
@@ -52,7 +54,7 @@ if (panel) {
       const link = document.createElement('a'); link.href = url; link.download = `${stem}--${stamp}.${kind === 'geojson' ? 'geojson' : 'json'}`;
       document.body.append(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status(`Prepared ${kind === 'geojson' ? 'GeoJSON' : 'concept JSON'} download with ${current.features.length.toLocaleString()} features.`);
+      status(`Prepared ${kind === 'geojson' ? 'GeoJSON' : 'concept JSON'} download with ${current.features.length.toLocaleString()} ${featureWord(current.features.length)}.`);
     } catch (error) { status(error.message, true); }
   }
   find('load').addEventListener('click', loadSketch);

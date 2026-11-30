@@ -261,9 +261,25 @@ def run(browser, base):
     # The free concept bridge consumes the same saved GeoJSON sketch.
     browser.execute_script("localStorage.setItem('sss-map-sketch-v1',JSON.stringify({type:'FeatureCollection',features:[{type:'Feature',id:'test-corridor',geometry:{type:'LineString',coordinates:[[-118.15,34.14],[-118.14,34.14]]},properties:{kind:'user_sketch'}}]}))")
     browser.get(base + "map/concept/")
-    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-concept-export] button:not([disabled])'))
+    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-concept-geojson]:not([disabled])'))
+    assert browser.find_element(By.CSS_SELECTOR, '[data-concept-count-label]').text == 'feature'
+    assert '1 feature ready to export.' in browser.find_element(By.CSS_SELECTOR, '[data-concept-status]').text
     for width, height, label in ((1440, 900, "desktop1440"), (390, 844, "mobile390")):
         browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 800})
+        layout = browser.execute_script("""
+          const wrapper=document.querySelector('.concept-table'),table=wrapper.querySelector('table'),cells=[...table.querySelectorAll('th,td')];
+          const cards=[...document.querySelectorAll('.concept-summary > div')].map(el=>el.getBoundingClientRect().top);
+          const buttons=[document.querySelector('[data-concept-geojson]'),document.querySelector('[data-concept-project]')].map(el=>el.getBoundingClientRect().top);
+          return {page:document.documentElement.scrollWidth,viewport:innerWidth,wrapper:wrapper.clientWidth,
+            wrapperScroll:wrapper.scrollWidth,table:table.getBoundingClientRect().width,
+            headers:table.querySelectorAll('th').length,overflow:cells.map(el=>el.scrollWidth-el.clientWidth),cards,buttons};
+        """)
+        assert layout['page'] <= layout['viewport'] + 1, layout
+        assert layout['headers'] == 4 and layout['table'] <= layout['wrapper'] + 1, layout
+        assert layout['wrapperScroll'] <= layout['wrapper'] + 1 and max(layout['overflow']) <= 1, layout
+        if width == 1440:
+            assert max(layout['cards']) - min(layout['cards']) <= 1, layout
+            assert max(layout['buttons']) - min(layout['buttons']) <= 1, layout
         capture(browser, label + "-concept.png")
     requests = browser.execute_script("return performance.getEntriesByType('resource').map(x=>x.name)")
     assert not any(any(host in url for host in ("maps.googleapis.com", "tile.googleapis.com", "places.googleapis.com", "maps.gstatic.com")) for url in requests)
