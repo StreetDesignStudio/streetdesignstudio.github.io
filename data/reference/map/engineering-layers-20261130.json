@@ -1,0 +1,2552 @@
+{
+  "snapshot": "2026-11-30",
+  "total_layers": 35,
+  "total_feature_rows": 5787745,
+  "layers": [
+    {
+      "layer": "curb_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 1664509,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "LA BOE",
+      "meaning": "Mapped 0.5-foot curb strips; both faces and end caps remain in polygons",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "sidewalk_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 1030760,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "LA BOE",
+      "meaning": "Sidewalk, Drive-Sidewalk and Ramp surface inventory; subtype retained",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "alley_sidewalk_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 14539,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "LA BOE",
+      "meaning": "Mapped alley-sidewalk surface areas",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "driveway_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 379548,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "LA BOE",
+      "meaning": "Mapped driveway surface footprints",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "parkway_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 676277,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "LA BOE",
+      "meaning": "Mapped parkway surface areas",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "pavement_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 154,
+      "fid_column": "fid",
+      "stage": "cleaned source",
+      "source": "Culver MapServer 35 + 36",
+      "meaning": "154 EOP areas; 141 Culver and 13 broader West LA",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "clean_stat",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_dft2",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "ramp_inventory",
+      "geometry_type": "MultiPoint",
+      "crs": "EPSG:2229",
+      "features": 91759,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "LA BOE",
+      "meaning": "Corner inventory centroids; HASRAMP yes/no, no measured ramp outline",
+      "field_count": 16,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "sidewalk_inventory_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 12,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "NavigateLA 329",
+      "meaning": "Administrative inventory areas",
+      "field_count": 16,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "sidewalk_compliance_parcels",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 7025,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "NavigateLA 328",
+      "meaning": "7,025 source rows, 7,017 unique OIDs; use FID to retain row identity",
+      "field_count": 16,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "street_centerlines",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 85206,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "City LA Street Information 36",
+      "meaning": "City street centerlines used in drafting-side classification",
+      "field_count": 16,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "block_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 756,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Culver MapServer 53",
+      "meaning": "Block reference areas; not pavement surfaces; two repaired polygons",
+      "field_count": 16,
+      "fields": [
+        {
+          "name": "src_code",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_oid",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_feat",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "asset_id",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pind",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "subtype",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "has_ramp",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "shared_drv",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "length_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "notes",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "created_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "modified_ms",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "src_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "src_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "osm_kerbs",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 1965,
+      "fid_column": "fid",
+      "stage": "source overlay",
+      "source": "OpenStreetMap",
+      "meaning": "Volunteer-tagged kerb ways, retained separately under ODbL",
+      "field_count": 14,
+      "fields": [
+        {
+          "name": "id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "osm_type",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "osm_id",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_version",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_timestamp",
+          "dtype": "datetime64[ms]",
+          "ogr_type": "OFTDateTime"
+        },
+        {
+          "name": "area_highway",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "highway",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "feature_group",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "surface",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "kerb",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tags_json",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geometry_valid",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "osm_transport_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 1672,
+      "fid_column": "fid",
+      "stage": "source overlay",
+      "source": "OpenStreetMap",
+      "meaning": "Mixed pedestrian/cycle, island and vehicle areas; inspect surface tags",
+      "field_count": 14,
+      "fields": [
+        {
+          "name": "id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "osm_type",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "osm_id",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_version",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_timestamp",
+          "dtype": "datetime64[ms]",
+          "ogr_type": "OFTDateTime"
+        },
+        {
+          "name": "area_highway",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "highway",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "feature_group",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "name",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "surface",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "kerb",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tags_json",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geometry_valid",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "curb_other_boundary",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 55129,
+      "fid_column": "fid",
+      "stage": "derived diagnostic",
+      "source": "LA BOE curb areas",
+      "meaning": "Opposite-side curb boundaries; no global network QA claim",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "source_n",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "curb_face_review",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 41450,
+      "fid_column": "fid",
+      "stage": "derived review",
+      "source": "LA BOE curb areas",
+      "meaning": "Unclassified/conflicting/end-cap fragments; CAD review layer OFF",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "source_n",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "curb_face",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 42904,
+      "fid_column": "fid",
+      "stage": "derived pre-CAD",
+      "source": "LA BOE curb areas + land/road context",
+      "meaning": "Inferred street-facing side; globally noded/joined, before CAD fitting",
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "sidewalk_other_boundary",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 161571,
+      "fid_column": "fid",
+      "stage": "derived diagnostic",
+      "source": "LA BOE sidewalk areas",
+      "meaning": "Other sidewalk boundary fragments; no global network QA claim",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "source_n",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "back_sidewalk_review",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 230007,
+      "fid_column": "fid",
+      "stage": "derived review",
+      "source": "LA BOE sidewalk areas",
+      "meaning": "Uncertain rear-edge candidates; CAD review layer OFF",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "source_n",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "back_sidewalk",
+      "geometry_type": "LineString",
+      "crs": "EPSG:2229",
+      "features": 97827,
+      "fid_column": "fid",
+      "stage": "derived pre-CAD",
+      "source": "LA BOE sidewalk areas + curb/road context",
+      "meaning": "Inferred rear boundary; globally noded/joined, before CAD fitting",
+      "field_count": 4,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "confidence",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "method",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "driveway_x",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 357842,
+      "fid_column": "fid",
+      "stage": "derived symbol",
+      "source": "LA BOE driveway areas",
+      "meaning": "Two diagonals per bowtie; 35,375 OBB approximations retain review=1",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "sym_basis",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_ratio",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "review",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "driveway_sides",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 357842,
+      "fid_column": "fid",
+      "stage": "derived symbol",
+      "source": "LA BOE driveway areas",
+      "meaning": "Two side legs for the same 357,842 bowties",
+      "field_count": 6,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "sym_basis",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "area_ratio",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "review",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "geom_role",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "driveway_symbol_review",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 21706,
+      "fid_column": "fid",
+      "stage": "derived review",
+      "source": "LA BOE driveway areas",
+      "meaning": "Complex footprints retained as review outlines; CAD layer OFF",
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "feature_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "tile_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "reason",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "county_street_centerlines",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 384782,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "LA County CAMS",
+      "meaning": "Addressing/cartographic centerlines; not measured road edges or routing network",
+      "field_count": 41,
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "FullName",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Type",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Elevation",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Surface",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Status",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "DrivingDir",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "From_L",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "From_R",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "To_L",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "To_R",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Parity_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Parity_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPreDir",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPreMod",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPreType",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StArticle",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StName",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPostType",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPostDir",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "StPostMod",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Zip_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Zip_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "LCity_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "LCity_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PCity1_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PCity1_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PCity2_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PCity2_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NameCat_L",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NameCat_R",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Accuracy",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Jurisdiction",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Source",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "SourceID",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "UpdateDate",
+          "dtype": "datetime64[ms]",
+          "ogr_type": "OFTDateTime"
+        },
+        {
+          "name": "MSAG_LCity",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "MSAG_RCity",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "MSAG_LESN",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "MSAG_RESN",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Shape__Length",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "city_boundaries",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 281,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "LA County DPW",
+      "meaning": "281 land parts representing 88 incorporated cities plus unincorporated county",
+      "field_count": 13,
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "CITY_NAME",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "CITY_LABEL",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "ABBR",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "OF_AREA_SM",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "CITY_TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "FEAT_TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "COLOR_EGIS",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "URL",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PHONE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "SHAPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "SHAPE.AREA",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "SHAPE.LEN",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "pasadena_curb_markings",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 280,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Pasadena CurbMarking",
+      "meaning": "Specific-plan pilot curb colors; partial inventory",
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "OBJECTID",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "CURB_COLOR",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "CURB_LENGTH",
+          "dtype": "int16",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "PARKING_TIME_LIMIT",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "CURB_ADDRESS",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "noaa_lidar_tile_index",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 13810,
+      "fid_column": "fid",
+      "stage": "index only",
+      "source": "NOAA LARIAC 2015–2016",
+      "meaning": "13,810 tile footprints and URLs; no point-cloud payload",
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "filename",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "srs",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "url",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "noaa_dem_tile_index",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 13810,
+      "fid_column": "fid",
+      "stage": "index only",
+      "source": "NOAA LARIAC 2015–2016",
+      "meaning": "13,810 tile footprints and URLs; no DEM payload",
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "location",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "url",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "missionid",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "culver_source_centerlines",
+      "geometry_type": "MultiLineString",
+      "crs": "EPSG:2229",
+      "features": 44448,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Culver OpenGISData2025 archive",
+      "meaning": "Original archive centerlines; coverage extends beyond city boundary",
+      "field_count": 22,
+      "fields": [
+        {
+          "name": "RECNUM",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "L_F_ADD",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "L_T_ADD",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "R_F_ADD",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "R_T_ADD",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PREFIX",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "PRETYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NAME",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "SUFFIX",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "FCC",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "ZIPL",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "ZIPR",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Shape_Leng",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Size",
+          "dtype": "int32",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "Location",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "ST_NAME",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "ST_TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "L_VENUE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "R_VENUE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "JOIN_ID",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "Shape_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "culver_freeway_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 2,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Culver OpenGISData2025 archive",
+      "meaning": "Two freeway areas; one geometry repaired in final master",
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "Shape_Leng",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Shape_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Shape_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "culver_water_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 3,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Culver OpenGISData2025 archive",
+      "meaning": "Waterbody reference polygons",
+      "field_count": 8,
+      "fields": [
+        {
+          "name": "NAME_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NAMEA_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NAME1_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NAME2_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "NAME3_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "SUFF_ALF",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Shape_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Shape_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "culver_state_park_areas",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 1,
+      "fid_column": "fid",
+      "stage": "source context",
+      "source": "Culver OpenGISData2025 archive",
+      "meaning": "State-park reference polygon",
+      "field_count": 5,
+      "fields": [
+        {
+          "name": "FLOOD",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "Cnt_FLOOD",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "Sum_Area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Shape_area",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "Shape_len",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "coverage_main_city_counts",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 89,
+      "fid_column": "fid",
+      "stage": "coverage QA",
+      "source": "Derived actual intersections",
+      "meaning": "89 municipal/unincorporated groups; main feature-family counts",
+      "field_count": 18,
+      "fields": [
+        {
+          "name": "CITY_NAME",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "CITY_TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "curbs_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "curbs_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "sidewalks_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "sidewalks_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "alley_sidewalks_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "alley_sidewalks_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "driveways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "driveways_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "parkways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "parkways_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "culver_eop_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "culver_eop_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_kerbs_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "osm_kerbs_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "osm_transport_areas_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "osm_transport_areas_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "coverage_main_grid",
+      "geometry_type": "Polygon",
+      "crs": "EPSG:2229",
+      "features": 4845,
+      "fid_column": "fid",
+      "stage": "coverage QA",
+      "source": "Derived actual intersections",
+      "meaning": "4,845 county-land grid cells, width 5,000 feet",
+      "field_count": 12,
+      "fields": [
+        {
+          "name": "grid_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "origin_x_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "origin_y_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "grid_width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "curbs_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "sidewalks_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "alley_sidewalks_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "driveways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "parkways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "culver_eop_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "osm_kerbs_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "osm_transport_areas_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "coverage_context_city_counts",
+      "geometry_type": "MultiPolygon",
+      "crs": "EPSG:2229",
+      "features": 89,
+      "fid_column": "fid",
+      "stage": "coverage QA",
+      "source": "Derived actual intersections",
+      "meaning": "89 groups; county road, Pasadena marking and freeway counts",
+      "field_count": 8,
+      "fields": [
+        {
+          "name": "CITY_NAME",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "CITY_TYPE",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "county_roads_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "county_roads_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "pasadena_markings_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pasadena_markings_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        },
+        {
+          "name": "culver_freeways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "culver_freeways_present",
+          "dtype": "bool",
+          "ogr_type": "OFTInteger"
+        }
+      ],
+      "all_geometries_valid": true
+    },
+    {
+      "layer": "coverage_context_grid",
+      "geometry_type": "Polygon",
+      "crs": "EPSG:2229",
+      "features": 4845,
+      "fid_column": "fid",
+      "stage": "coverage QA",
+      "source": "Derived actual intersections",
+      "meaning": "4,845 grid cells; context-layer presence/counts",
+      "field_count": 7,
+      "fields": [
+        {
+          "name": "grid_id",
+          "dtype": "object",
+          "ogr_type": "OFTString"
+        },
+        {
+          "name": "origin_x_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "origin_y_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "grid_width_ft",
+          "dtype": "float64",
+          "ogr_type": "OFTReal"
+        },
+        {
+          "name": "county_roads_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "pasadena_markings_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        },
+        {
+          "name": "culver_freeways_features",
+          "dtype": "int64",
+          "ogr_type": "OFTInteger64"
+        }
+      ],
+      "all_geometries_valid": true
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "snapshot": "2026-11-30",
+  "archive": "https://drive.google.com/drive/folders/15DBra5RvMdSdIzpQ-QcapfUHKpjrBO_G",
+  "access": "Project archive; Google Drive permissions apply",
+  "files": [
+    {
+      "name": "la_driveway_symbols_shp_epsg2229_2026-11-30.zip",
+      "bytes": 78901963,
+      "sha256": "7cc6312d976bb2d36cc2326244d11201535fc6d050f41cb74b147b875495ed86",
+      "url": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
+    },
+    {
+      "name": "la_driveway_symbols_cad_epsg2229_2026-11-30.zip",
+      "bytes": 65331467,
+      "sha256": "f2becaee95306b8fb2a7b678d4fa4f3e3cc9dc092ee2bf574ae941ef63b78c87",
+      "url": "https://drive.google.com/file/d/14QzHXsfY_YyaTrYe1EcyS0qKyxJxUGyi/view?usp=drivesdk"
+    },
+    {
+      "name": "pasadena_curb_markings_shp.zip",
+      "bytes": 16399,
+      "sha256": "474c9ee9da926f7240a3f9918ce7e620f08a748b2cb2b4b66a978f0045faee18",
+      "url": "https://drive.google.com/file/d/1rgbcLUETVTgvgC8w6UWSF8iB8xG34hil/view?usp=drivesdk"
+    },
+    {
+      "name": "alley_sidewalk_areas_shp.zip",
+      "bytes": 1864833,
+      "sha256": "0c72211fdee29bf441beb7fd241f1db1d5f1e66b55baf48d1cc8d629c057dc30",
+      "url": "https://drive.google.com/file/d/1kEDO5XlmIES_HtS6IAXBuq8Rv1Yc2DED/view?usp=drivesdk"
+    },
+    {
+      "name": "noaa_lidar_tile_index_shp.zip",
+      "bytes": 1018235,
+      "sha256": "eb99148b1d1e987e98ce32039fce18bf31beac99c748a116bb6bb86c145e4a58",
+      "url": "https://drive.google.com/file/d/1Jayrjn4m7LSP16aM0RhxGrsYqi1uXBqI/view?usp=drivesdk"
+    },
+    {
+      "name": "noaa_dem_tile_index_shp.zip",
+      "bytes": 878448,
+      "sha256": "47f259123a46cd2f1f93e72af7d924a4a491588c8fdb4a7f25b88c6098ec3a89",
+      "url": "https://drive.google.com/file/d/1X5oHC5hP9sP2hxQeoBaVc63W2okEFIcw/view?usp=drivesdk"
+    },
+    {
+      "name": "pavement_areas_shp.zip",
+      "bytes": 3755511,
+      "sha256": "ab691687035a954eeedd0d1b26fb5a6153f5ef7abbd8d970892b11164dc5c11c",
+      "url": "https://drive.google.com/file/d/1z3g0PwbjcRa7_QGHEkLrzYjKylPavJ_I/view?usp=drivesdk"
+    },
+    {
+      "name": "city_boundaries_shp.zip",
+      "bytes": 3483612,
+      "sha256": "03aa1113d4358f1e7923c0178bdc25e7bcb226df8f2bdc6ab3a212a3f2158641",
+      "url": "https://drive.google.com/file/d/1rTBsk7G0CngRr98wV_ll175GWoYu3fp9/view?usp=drivesdk"
+    },
+    {
+      "name": "sidewalk_inventory_areas_shp.zip",
+      "bytes": 11541,
+      "sha256": "0081f25c6a57dd6abfcd20c8b0d83cb3455eccd3c57e6c164aa002f87276ac3e",
+      "url": "https://drive.google.com/file/d/1duR-KTNmMRWEwSQBy50pZG3ZeydBpt7U/view?usp=drivesdk"
+    },
+    {
+      "name": "ramp_inventory_shp.zip",
+      "bytes": 3780760,
+      "sha256": "7d6be0152c04d386689dceffffca26d1bb98ecc454e728fe9112e58307d72400",
+      "url": "https://drive.google.com/file/d/1AqL5fcSUSQOQM2dGDCZNkql43MnX3dcL/view?usp=drivesdk"
+    },
+    {
+      "name": "culver_state_park_areas_shp.zip",
+      "bytes": 7757,
+      "sha256": "ba53f047b10c3c283332c37c496999f1140bd86cf72c8c5abe6400634468c09e",
+      "url": "https://drive.google.com/file/d/1Q4ueMwBQoHVfCht6Uo4TY9W481B0o17N/view?usp=drivesdk"
+    },
+    {
+      "name": "culver_freeway_areas_shp.zip",
+      "bytes": 37635,
+      "sha256": "c83571fa898a9fdd9dd8081e6ac3cdaa4ab86f212c31b9bdc2e0a65e165218dd",
+      "url": "https://drive.google.com/file/d/1sJQoJMelDniuqTpRjNpkUAkWWa-EqMPi/view?usp=drivesdk"
+    },
+    {
+      "name": "sidewalk_compliance_parcels_shp.zip",
+      "bytes": 1085322,
+      "sha256": "07c9fcbf55a41440ea2bf38a5f67ffaf3aa51015b76808e3e95b848987630fc3",
+      "url": "https://drive.google.com/file/d/1O26p9n6onR37IMfIGjK1rKB3rsZcOirA/view?usp=drivesdk"
+    },
+    {
+      "name": "culver_water_areas_shp.zip",
+      "bytes": 14047,
+      "sha256": "a67e66603f1c62877f69c7bbf02996c4108928530ea3f423b8373b081754f936",
+      "url": "https://drive.google.com/file/d/1uGjaCIH_Y4ExdxPegAEb42CkSKcftB1d/view?usp=drivesdk"
+    },
+    {
+      "name": "cad_shp_export_toolkit_2026-11-30.zip",
+      "bytes": 24469,
+      "sha256": "f23b6568a928cdb1d2bf208f6eb047862453d52f6364bbdc74c6db6f05670ebe",
+      "url": "https://drive.google.com/file/d/1cT801ymy8egHtacA7rb78Jh7Sbz8e3BK/view?usp=drivesdk"
+    },
+    {
+      "name": "osm_transport_areas_shp.zip",
+      "bytes": 412194,
+      "sha256": "41c6d174aa2dcbe17d811eae22e2b4db6f27a17e5b34d958c2a383150de0792b",
+      "url": "https://drive.google.com/file/d/1XB1fS68EkuTVLNb6iw96gYm7k6oO2ayL/view?usp=drivesdk"
+    },
+    {
+      "name": "osm_kerbs_shp.zip",
+      "bytes": 352768,
+      "sha256": "c0971a22299508585a44132e9bac763642609e8f76933443ba715b315b1c08fe",
+      "url": "https://drive.google.com/file/d/1EsLNRmxLg7ilP8N30iSL7iDoLZUnE7WW/view?usp=drivesdk"
+    },
+    {
+      "name": "block_areas_shp.zip",
+      "bytes": 510292,
+      "sha256": "af63b7e9e60306ca128b624da691e9fc3d6293a9612b2d00ea3f1b5875923270",
+      "url": "https://drive.google.com/file/d/13h28OETRbMHFK8B6Aicqr5XvBIm2cUiu/view?usp=drivesdk"
+    },
+    {
+      "name": "parkway_areas_shp.zip",
+      "bytes": 87033272,
+      "sha256": "9e29b43b77c64b8782480154e0b9c06eed7f95ade997db1db296b6d98a96f726",
+      "url": "https://drive.google.com/file/d/1vuRk5CH5MY3_iQ9gqHvi5_e5znmZadYT/view?usp=drivesdk"
+    },
+    {
+      "name": "county_street_centerlines_shp.zip",
+      "bytes": 79913521,
+      "sha256": "dae467bccd47a8177cfd75992b12185ef9027a2813d7b40a80bf9baece79c1f2",
+      "url": "https://drive.google.com/file/d/1NDQB22PSQnPPrRtguFY6_fSkKH44n32R/view?usp=drivesdk"
+    },
+    {
+      "name": "driveway_areas_shp.zip",
+      "bytes": 44717055,
+      "sha256": "947e412febd56ff88b322e21fd059daf3ad8a223b49c5350f6a085cea5ac1783",
+      "url": "https://drive.google.com/file/d/1Bvb26jJT6twyZCPnBXnvl0C8wlnqQ-7z/view?usp=drivesdk"
+    },
+    {
+      "name": "curb_areas_shp.zip.part002of003",
+      "bytes": 92274688,
+      "sha256": "72cb6c895ece4f3afd6c7ea68905f2b0c08fd4a9359104cbcbd210c7ed6ccc5f",
+      "url": "https://drive.google.com/file/d/1H2qFIjdhUYdApZhOMNLy-7rIJEjypoTm/view?usp=drivesdk"
+    },
+    {
+      "name": "curb_areas_shp.zip.part001of003",
+      "bytes": 92274688,
+      "sha256": "6fd823abf73d0d138b24d5289eb5deeedd2b9e3c11ce1f6a916afce8d82d1088",
+      "url": "https://drive.google.com/file/d/17RN9LNchw2bNQQEC0E6jVmX9o5EP86gB/view?usp=drivesdk"
+    },
+    {
+      "name": "curb_areas_shp.zip.part003of003",
+      "bytes": 31984090,
+      "sha256": "e1c50bf739fe7d9d3dcbeaf47cb1e7d331e317b7226fcad2302f01adf8b35af7",
+      "url": "https://drive.google.com/file/d/14Irak8qUNPC40d9WuQ8_XE5gdato3WXU/view?usp=drivesdk"
+    },
+    {
+      "name": "curb_areas_shp.zip.transport.json",
+      "bytes": 872,
+      "sha256": "6798e01bfee7d8701ee793d5f3322f85015274c961c2559d1cd00b8929f0f7c2",
+      "url": "https://drive.google.com/file/d/1Yf_RYqS331Z0pzF_UJi7cGq8T4OsBKkk/view?usp=drivesdk"
+    },
+    {
+      "name": "sidewalk_areas_shp.zip.part002of002",
+      "bytes": 59546846,
+      "sha256": "4dd5e1d499bd12a93a449486e01c426ae9a23180f100c34e695be81ee5c1ce9d",
+      "url": "https://drive.google.com/file/d/16HWM8s6viluXPgaU2GuRB-1Q5SEbVP6o/view?usp=drivesdk"
+    },
+    {
+      "name": "sidewalk_areas_shp.zip.transport.json",
+      "bytes": 705,
+      "sha256": "e260e6c4a0e79368efcf0ff9e6259c1cb1780d61ada1cd826f6cf1c827dcb587",
+      "url": "https://drive.google.com/file/d/1RqdXb5TdpSXiS3AImaes6Wv4akv3aiUt/view?usp=drivesdk"
+    },
+    {
+      "name": "sidewalk_areas_shp.zip.part001of002",
+      "bytes": 92274688,
+      "sha256": "8aad4636379821a4759570d4c014628d041550e62aed21cf9bf3348ef0fcf3a6",
+      "url": "https://drive.google.com/file/d/1ENNDhG6uXA7DrJcT4V7Cuw8z_0GdR7uO/view?usp=drivesdk"
+    },
+    {
+      "name": "TRANSPORT_README_v2.txt",
+      "bytes": 2397,
+      "sha256": "9507c6633049cd12846b1aedb8de76c878bf4cb9e579971c4f7e1ac8e8eb73f2",
+      "url": "https://drive.google.com/file/d/1rTk2eUK0OcSYRdUDAd1Y25GXBlWuRsF7/view?usp=drivesdk"
+    },
+    {
+      "name": "la_access_ramp_inventory_cad_epsg2229_2026-11-30.zip",
+      "bytes": 2457692,
+      "sha256": "f6cd19a21e4750b2ba1c86770faba9a2d6a5cb0cd1e69d5e67ed2a3caa053aeb",
+      "url": "https://drive.google.com/file/d/1t8KaJYaJgKcp1Jfac1_HAg3rqHPDgq5c/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part002of011",
+      "bytes": 92274688,
+      "sha256": "5ba73e6e6408a91afa0d5c55c72641f21fcf1322ab51491d63278a5d747aec97",
+      "url": "https://drive.google.com/file/d/1PhCNRS7WFSUAdexnqmiBqrCtQSUGjbe8/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part003of011",
+      "bytes": 92274688,
+      "sha256": "b9219eeffd5a95e921269bd755b9769fe9ef356d6e5833a379cfb001f596befb",
+      "url": "https://drive.google.com/file/d/1CPOIlYVQekCVrzm25AT2WK1TTsQ_U5sy/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part004of011",
+      "bytes": 92274688,
+      "sha256": "4ce3efc935f6381b3b8c4519481b5373b47a1c56cf03d4b6d6f686540adfa4df",
+      "url": "https://drive.google.com/file/d/1-4EKm5Pj5ROHURrm-WJgPYiAgrkbqCee/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part001of011",
+      "bytes": 92274688,
+      "sha256": "350c04e497b252f31908cf4a8d67a4e3a47664f0aa0f764ea18d74342b78648b",
+      "url": "https://drive.google.com/file/d/13zxxphUrvY8UNI8kQ5Nw0-Lc30lAt7xb/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part005of011",
+      "bytes": 92274688,
+      "sha256": "0d20511ab03114e8804f812e470c31576f86f1035851b55378082e5184c5bab7",
+      "url": "https://drive.google.com/file/d/1DXshAZklCUKnr2qNxpl47i8glIIidxCW/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part007of011",
+      "bytes": 92274688,
+      "sha256": "09964902cb804673b3eca3762ddc869e6a4385ce301eb1bc30250634f1da4bdb",
+      "url": "https://drive.google.com/file/d/1gFYd8vaxCR4hZbmqhfAkbwzKMvY3dr5F/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.transport.json",
+      "bytes": 2724,
+      "sha256": "1eb39551ad61456c245edff3776649e21cdd34c36e89cdae6f61e7b03b85a0e3",
+      "url": "https://drive.google.com/file/d/10KzA7UF67cyDqgHfi3IYph8XR4lkDbti/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part008of011",
+      "bytes": 92274688,
+      "sha256": "72f14e4e121ab11d0ba11b5b0a59862d3db7992fb17ecc60e5b87765d8ef0630",
+      "url": "https://drive.google.com/file/d/1acTnLTHV_JFN5EvfLkL3WuWz4WuJsmW5/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part006of011",
+      "bytes": 92274688,
+      "sha256": "22f2d4dc4ae8a0c80ddf607e52a497cecdb51c4f1631b854b7f92bda472efd88",
+      "url": "https://drive.google.com/file/d/19CZKLxvZMy0E3n3zHz8u4gOIYi7_-5ac/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part011of011",
+      "bytes": 75047650,
+      "sha256": "24c6fedaa22dd049ce007a943578bf09a57c861d62edfdc7a5c41e3da097c390",
+      "url": "https://drive.google.com/file/d/11cIIS0skqnoaNACvQvX0UlMCGEQOMDEU/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part009of011",
+      "bytes": 92274688,
+      "sha256": "4cae75392ffe28ee2ac45163af4605a18996b12a0f0a2457d7897d61445a9299",
+      "url": "https://drive.google.com/file/d/1rOrL5vpaygQ9-LYbJRLEZtTkq-Zm-Jrg/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_COUNTY_AVAILABLE_BASEMAP_GIS_MASTER_2026-11-30.zip.part010of011",
+      "bytes": 92274688,
+      "sha256": "ee1b508b3e806da2b03c65d0f46f91046eb08c9b465d00b733764fb8c9d8e65b",
+      "url": "https://drive.google.com/file/d/123xmwZLgBCNbSJutHw3gkHZLGB99tA7b/view?usp=drivesdk"
+    },
+    {
+      "name": "la_curb_faces_shp_epsg2229_2026-11-30.zip",
+      "bytes": 61261933,
+      "sha256": "08943edc06884d50e98320bf01984128b69c90a91c3d8b63ec3a6f978478800d",
+      "url": "https://drive.google.com/file/d/1njocExj348JPv8sVnyCkC-OnDc0MGG4C/view?usp=drivesdk"
+    },
+    {
+      "name": "la_curb_faces_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 46448640,
+      "sha256": "d61200ecbe5086a739e9cfc724538914329c529936e04bd1b3c7bd313ef22419",
+      "url": "https://drive.google.com/file/d/1jUEMVauUXmQdFpCQxtgGmnlc77yUooWh/view?usp=drivesdk"
+    },
+    {
+      "name": "la_back_of_sidewalk_shp_epsg2229_2026-11-30.zip",
+      "bytes": 58679720,
+      "sha256": "f4f4aa5c4d62db2b37549fa70c31c800452ddcd3300425d4371c0a147885637b",
+      "url": "https://drive.google.com/file/d/1tnc8aPf2hFYQKJYlfSbvoPg2CX5yAs0V/view?usp=drivesdk"
+    },
+    {
+      "name": "la_driveway_symbols_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 65333765,
+      "sha256": "301045e5f681256892d06a8c5904a6d35be600d8d2d20898a1f384e7905d8c29",
+      "url": "https://drive.google.com/file/d/13o9faEyPVomDyQbsdkmPs6QE1PR20sCs/view?usp=drivesdk"
+    },
+    {
+      "name": "la_back_of_sidewalk_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 47720129,
+      "sha256": "f8f0296e3c4234ba18f562e43721788a7f1011e10df83aa29353ae412e19baa2",
+      "url": "https://drive.google.com/file/d/1tuF1Cq4XGtLRAXV_l1Kx_PVQ1eQ4JIEX/view?usp=drivesdk"
+    },
+    {
+      "name": "la_county_street_centerlines_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 43887500,
+      "sha256": "c215904bf30e40e71b9712a7d2d2ffaaa93b283b17070cdb87c6900945bbaecd",
+      "url": "https://drive.google.com/file/d/1K6VYdZGDpLj4FnvL0ldFDwNsBfHm4akP/view?usp=drivesdk"
+    },
+    {
+      "name": "la_county_street_centerlines_shp_epsg2229_2026-11-30.zip",
+      "bytes": 41758633,
+      "sha256": "cca19bcf34b50f12fc67b7aad6d8ddcd19a7ab531ccc450db8c12d5d15bda2c0",
+      "url": "https://drive.google.com/file/d/1lVjYfzqtLBXJVVAiJCWUwHa8IBB6FGe5/view?usp=drivesdk"
+    },
+    {
+      "name": "la_parkway_boundaries_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 57590345,
+      "sha256": "6f5b977f1c282b074d2adc55fe52298bb6cda965e7f5d220dd6a6f0451bc065a",
+      "url": "https://drive.google.com/file/d/14Fp--4k6fMQiqsNmoXwyV03ObpR5JOZa/view?usp=drivesdk"
+    },
+    {
+      "name": "la_parkway_boundaries_shp_epsg2229_2026-11-30.zip",
+      "bytes": 63895052,
+      "sha256": "58867249bc172b36b161233616e8db377482b65cb9f06335ceada9f63321d061",
+      "url": "https://drive.google.com/file/d/1giGKKbIAimXlQnn1pSXDJXp25gN2XXOc/view?usp=drivesdk"
+    },
+    {
+      "name": "cad_shp_export_toolkit_2026-11-30_v2.zip",
+      "bytes": 29620,
+      "sha256": "610cba3cc06ef88aa44beda64b7c325226ae3577331a00d0214f42beb708da6e",
+      "url": "https://drive.google.com/file/d/1AfHa1uys_vG9UPVdDNaU7C4294Wea3dB/view?usp=drivesdk"
+    },
+    {
+      "name": "la_alley_sidewalk_boundaries_shp_epsg2229_2026-11-30.zip",
+      "bytes": 1522255,
+      "sha256": "8aca3aff36c902053c208e3c48cc7edb3b3f74946c9b74551fa3255a84841701",
+      "url": "https://drive.google.com/file/d/1H7qiLbpJF6mwkMQgG47jVxQfInbABGvP/view?usp=drivesdk"
+    },
+    {
+      "name": "la_pasadena_curb_markings_shp_epsg2229_2026-11-30.zip",
+      "bytes": 23370,
+      "sha256": "6e6caa06a658c86a57a4de32237f7da3a5c131678f0cd184009cebf3cb7896c5",
+      "url": "https://drive.google.com/file/d/1hSEV2l-bdVTiMCYL1LENkwYuh4Gay-d7/view?usp=drivesdk"
+    },
+    {
+      "name": "la_pavement_boundaries_shp_epsg2229_2026-11-30.zip",
+      "bytes": 4202589,
+      "sha256": "888446983f7cebdd4da7cd318a26a4306e642d2d58a0ac403dbdc6d33fd05c79",
+      "url": "https://drive.google.com/file/d/1ApLDy1ld_yy59qfHbZu3rVp-d9izID73/view?usp=drivesdk"
+    },
+    {
+      "name": "la_osm_kerbs_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 449339,
+      "sha256": "483f2bab81cfc22d6a064f4ba17fd32f8ca954cd8d4526225b20249c4f22c166",
+      "url": "https://drive.google.com/file/d/1-k-oe5mhpBC-ThpJgIqwKf_yS69SHzqd/view?usp=drivesdk"
+    },
+    {
+      "name": "la_osm_kerbs_shp_epsg2229_2026-11-30.zip",
+      "bytes": 361872,
+      "sha256": "7b0e59decfdeac6b869a23703d539535203162a799841e0fb30c19aeb8a2cee0",
+      "url": "https://drive.google.com/file/d/1Y-_KTYz2Kps_noaE9WomPPa99Tu-lHpu/view?usp=drivesdk"
+    },
+    {
+      "name": "la_pasadena_curb_markings_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 29199,
+      "sha256": "fc3045bf9788d52ab13f0e53b8d7206d9387853d1ed17eff84e02fa6abc37c22",
+      "url": "https://drive.google.com/file/d/1QLc1NS4WLgsSiQAfOLSJKTh9QLi_P10s/view?usp=drivesdk"
+    },
+    {
+      "name": "la_pavement_boundaries_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 4572936,
+      "sha256": "b1815360c6c6a66afe0a4c30326977e5458b632dcf6acd263855f64691649b38",
+      "url": "https://drive.google.com/file/d/1dqJbBwiMvE8CtF6MKcguc-YJILPb1LHe/view?usp=drivesdk"
+    },
+    {
+      "name": "la_alley_sidewalk_boundaries_cad_epsg2229_2026-11-30_v2.zip",
+      "bytes": 1344934,
+      "sha256": "325079f6c81488b5ccac87b33e67d5feb45a53191cac04418a57309a67a3a7c3",
+      "url": "https://drive.google.com/file/d/1AkkRJT5yPEwxc-RnBPAe4oSwL9zeJ2_O/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_BASEMAP_README_QA_2026-11-30_v2.zip",
+      "bytes": 12543577,
+      "sha256": "24b450442e5475da2dfe0eec3374f0659c9a63338edf59173a982526ac27b986",
+      "url": "https://drive.google.com/file/d/1lR54lVYjm0OwU0iTlo3ueAoS3gfThVdr/view?usp=drivesdk"
+    },
+    {
+      "name": "LA_BASEMAP_INTEGRATION_TOOLS_2026-11-30_v1.zip",
+      "bytes": 1737790,
+      "sha256": "d3e9f286a8d3976de71a4f5f87d9efc77711147e88c7fc92d39b8d4c5f96e87c",
+      "url": "https://drive.google.com/file/d/1Tqs7TSUu_jXu2ER_xMLNdMM0AnV0yXnA/view?usp=drivesdk"
+    },
+    {
+      "name": "DELIVERY_FILE_LEDGER_2026-11-30_v012.json",
+      "bytes": 94294,
+      "sha256": "b44d4fca662f69be005572e4543cec1657e4cc88bc3352aaf612dda2fc269104",
+      "url": "https://drive.google.com/file/d/132nEcWDVDbZ5l8G3PaDHBMZZqK1FZN5s/view?usp=drivesdk"
+    }
+  ]
+}

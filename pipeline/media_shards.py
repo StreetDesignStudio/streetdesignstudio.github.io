@@ -7,17 +7,22 @@ repo and the folders it serves.
 
 After the site is built and tested:
   python pipeline/media_shards.py            # move the folders into media/<repo>/, rewrite every link, check
+  python pipeline/media_shards.py --plan     # validate that layout without credentials in an isolated build copy
   python pipeline/media_shards.py --deploy   # also publish each changed shard to its repo (gh-pages branch)
 
 Links are rewritten in every text file of dist/ (and gzipped JSON):
   /SoCal-Super-Standards/figs/ladot/p1.webp  ->  /sss-media-1/figs/ladot/p1.webp
   "/figs/ladot/p1.webp" in data files (joined to the base by a page script)  ->  "/../sss-media-1/figs/ladot/p1.webp"
 Stylesheet selectors such as a[href*="/figs/ca-mutcd/"] match by substring and keep working unchanged.
-Deploys need MEDIA_TOKEN (contents: write on the media repos). Each shard is pushed as a single
-commit, so the media repos never grow history. The main site deploys only after every shard serves
-its new manifest.
+Deploys need MEDIA_TOKEN scoped to the media repos. Contents: write publishes revisions; Pages: read
+checks a site already configured by an administrator. First-time automatic Pages setup additionally
+needs Pages: write and Administration: write. Each changed shard gets a normal fast-forward commit;
+earlier history and files absent from the new build are retained. Stable media paths may receive new
+content, with prior content retained in Git history. The main site deploys only after every shard
+serves its new manifest. No force pushes or destructive asset pruning are performed.
 """
 import argparse
+import base64
 import gzip
 import hashlib
 import json
@@ -26,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -46,10 +52,13 @@ def size_mb(n):
 
 def split(rules):
     """Move each shard's folders out of dist/ and return {repo: (bytes, files)}."""
-    shutil.rmtree(MEDIA, ignore_errors=True)
+    if MEDIA.exists() and any(MEDIA.iterdir()):
+        raise SystemExit(f'{MEDIA} is not empty; use fresh staging rather than deleting earlier output')
+    MEDIA.mkdir(parents=True, exist_ok=True)
     totals = {}
     for repo, prefixes in rules['shards'].items():
         root = MEDIA / repo
+        root.mkdir(parents=True, exist_ok=False)
         n = files = 0
         for prefix in prefixes:
             src = DIST / prefix
@@ -133,18 +142,25 @@ def check(rules, totals):
         sys.exit(1)
 
 
-def manifest(repo):
-    """Content digest of a shard, written into the shard so a deploy can tell when Pages serves it."""
-    root = MEDIA / repo
+def site_files(root):
+    """Files served by Pages; a local Git database is never part of the payload or digest."""
+    return sorted(p for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+
+
+def manifest(repo, root=None):
+    """Stable content digest, including the generated landing files but excluding Git internals."""
+    root = root or MEDIA / repo
+    (root / '.nojekyll').write_text('')
+    (root / 'index.html').write_text(f'<!doctype html><meta charset="utf-8"><title>{repo}</title>'
+                                     f'<meta http-equiv="refresh" content="0; url=/SoCal-Super-Standards/">')
     h = hashlib.sha256()
-    for f in sorted(p for p in root.rglob('*') if p.is_file() and p.name != MANIFEST):
+    for f in site_files(root):
+        if f.relative_to(root).as_posix() == MANIFEST:
+            continue
         h.update(f.relative_to(root).as_posix().encode())
         h.update(hashlib.sha256(f.read_bytes()).digest())
     digest = h.hexdigest()
     (root / MANIFEST).write_text(json.dumps({'digest': digest}))
-    (root / '.nojekyll').write_text('')
-    (root / 'index.html').write_text(f'<!doctype html><meta charset="utf-8"><title>{repo}</title>'
-                                     f'<meta http-equiv="refresh" content="0; url=/SoCal-Super-Standards/">')
     return digest
 
 
@@ -171,25 +187,87 @@ def enable_pages(owner, repo, token):
     print(f'{repo}: Pages turned on (gh-pages)')
 
 
+def git_environment(token):
+    """Provide credentials through environment configuration, never a URL or stored Git config."""
+    env = dict(os.environ)
+    for name in ('GIT_TRACE', 'GIT_TRACE_CURL', 'GIT_CURL_VERBOSE', 'GIT_TRACE_PACKET', 'GIT_TRACE2',
+                 'GIT_TRACE2_EVENT', 'GIT_TRACE2_PERF'):
+        env.pop(name, None)
+    auth = base64.b64encode(('x-access-token:' + token).encode()).decode()
+    env.update(GIT_TERMINAL_PROMPT='0', GIT_CONFIG_COUNT='1',
+               GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',
+               GIT_CONFIG_VALUE_0='AUTHORIZATION: basic ' + auth)
+    return env
+
+
+def publish_revision(repo, rules, git_env=None, remote_url=None, work_parent=None):
+    """Overlay the new build on the latest published branch, retain old paths, and fast-forward only.
+
+    remote_url/work_parent are injectable for isolated local Git tests. A racing writer causes a
+    normal non-fast-forward rejection. The caller can rerun from fresh staging; it must not force.
+    """
+    staged = MEDIA / repo
+    work = Path(tempfile.mkdtemp(prefix='sss-media-publish-', dir=work_parent))
+    remote = remote_url or f'https://github.com/{rules["owner"]}/{repo}.git'
+    git = ['git', '-C', str(work), '-c', 'user.name=github-actions', '-c', 'user.email=actions@github.com']
+
+    def run(*args, check=True):
+        return subprocess.run(git + list(args), env=git_env, check=check, capture_output=True, text=True)
+
+    run('init', '-q', '-b', 'gh-pages')
+    run('remote', 'add', 'origin', remote)
+    remote_head = run('ls-remote', '--exit-code', '--heads', 'origin', 'gh-pages', check=False)
+    if remote_head.returncode not in (0, 2):
+        raise RuntimeError(f'{repo}: cannot read existing gh-pages branch; nothing overwritten')
+    parent = None
+    if remote_head.returncode == 0:
+        run('fetch', '-q', '--depth=1', 'origin', 'gh-pages')
+        run('checkout', '-q', '-B', 'gh-pages', 'FETCH_HEAD')
+        parent = run('rev-parse', 'HEAD').stdout.strip()
+    # Retain files no longer present in the latest build. Never reset or clear the published tree.
+    for src in site_files(staged):
+        rel = src.relative_to(staged)
+        dst = work / rel
+        if src.is_symlink() or dst.is_symlink() or not dst.resolve().is_relative_to(work.resolve()):
+            raise SystemExit(f'{repo}: unsafe media path {rel}; existing branch preserved')
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+    digest = manifest(repo, work)
+    size = sum(p.stat().st_size for p in site_files(work))
+    if size > rules['limitBytes']:
+        raise SystemExit(f'{repo}: retained published files plus new content use {size:,} bytes, above '
+                         f'{rules["limitBytes"]:,}; add a shard instead of pruning earlier output')
+    if size > rules['warnBytes']:
+        print(f'::warning::{repo}: retained + new payload is {size_mb(size)}; add a shard before the limit')
+    run('add', '-A')
+    changed = run('diff', '--cached', '--quiet', check=False).returncode
+    if changed not in (0, 1):
+        raise RuntimeError(f'{repo}: cannot inspect staged media changes')
+    if changed:
+        run('commit', '-q', '-m', f'Media {digest[:12]}')
+        # Explicit refspec, without --force or a leading +. Remote history cannot be rewritten.
+        run('push', '-q', 'origin', 'HEAD:refs/heads/gh-pages')
+    head = run('rev-parse', 'HEAD').stdout.strip()
+    return dict(digest=digest, changed=bool(changed), commit=head, parent=parent,
+                bytes=size, work=str(work))
+
+
 def deploy(rules):
     token = os.environ['MEDIA_TOKEN']
     owner = rules['owner']
     pending = {}
+    env = git_environment(token)
     for repo in rules['shards']:
-        digest = manifest(repo)
-        if served(owner, repo) == digest:
+        staged_digest = manifest(repo)
+        if served(owner, repo) == staged_digest:
             print(f'{repo}: unchanged')
             continue
-        root = MEDIA / repo
-        git = ['git', '-C', str(root), '-c', 'user.name=github-actions', '-c', 'user.email=actions@github.com']
-        subprocess.run(['git', 'init', '-q', '-b', 'gh-pages', str(root)], check=True)
-        subprocess.run(git + ['add', '-A'], check=True)
-        subprocess.run(git + ['commit', '-q', '-m', f'Media {digest[:12]}'], check=True)
-        url = f'https://x-access-token:{token}@github.com/{owner}/{repo}.git'
-        subprocess.run(git + ['push', '-q', '--force', url, 'gh-pages'], check=True)
+        revision = publish_revision(repo, rules, git_env=env)
         enable_pages(owner, repo, token)
-        pending[repo] = digest
-        print(f'{repo}: pushed {digest[:12]}')
+        if served(owner, repo) != revision['digest']:
+            pending[repo] = revision['digest']
+        print(f'{repo}: {"published" if revision["changed"] else "retained"} '
+              f'{revision["commit"][:12]}, {size_mb(revision["bytes"])} including retained files')
     deadline = time.time() + 900
     while pending and time.time() < deadline:
         time.sleep(20)
@@ -202,14 +280,19 @@ def deploy(rules):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--deploy', action='store_true')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--deploy', action='store_true')
+    mode.add_argument('--plan', action='store_true',
+                      help='Split and validate an isolated dist copy without credentials; never publish or claim live shards')
     a = ap.parse_args()
     rules = json.loads(RULES.read_text())
-    if not os.environ.get('MEDIA_TOKEN'):
+    if not os.environ.get('MEDIA_TOKEN') and not a.plan:
         # until the media repos and their token exist, the site keeps every file on its own Pages site;
         # pull requests do the same so their size budget matches what main will publish
         print('::warning::MEDIA_TOKEN is not set: media stays on the main site (see data/reference/storage.json)')
         sys.exit(0)
+    if a.plan:
+        print('PLAN ONLY: validating this isolated build layout; no repository or live-site changes')
     totals = split(rules)
     print(rewrite_dist(rules), 'files relinked')
     check(rules, totals)
