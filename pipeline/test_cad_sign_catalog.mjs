@@ -42,7 +42,7 @@ for(const record of rows){
     const cards=[...chart.matchAll(/<a [^>]*class="scard"[^>]*>/g)].map(m=>m[0]).filter(tag=>tag.includes('data-code="'+code+'"'));
     assert.equal(cards.length,1,'One chart card for '+code);
     assert.ok(cards[0].match(/data-aliases="([^"]*)"/)?.[1].split('|').includes(record.code),'Missing source alias '+record.code);
-  }else if(!chart.includes('href="'+escaped(record.url)+'"')){
+  }else if(!record.folded&&!chart.includes('href="'+escaped(record.url)+'"')){   // a folded drawing is listed on its sign's page
     const cards=[...chart.matchAll(/<a [^>]*class="scard[^"]*"[^>]*>/g)].filter(([tag])=>
       tag.match(/data-aliases="([^"]*)"/)?.[1].split('|').includes(escaped(record.code)));
     assert.equal(cards.length,1,'One chart card for directional alias '+record.code);
@@ -53,7 +53,7 @@ for(const record of rows){
     const first=hits[0];
     assert.ok(first,alias+' has no exact results');
     if(record.withdrawal)assert.equal(first.tag,'Retired',alias+' must show its withdrawal');
-    else assert.equal(first.url,record.url,alias+' must lead to its own record');
+    else assert.equal(first.url.split('#')[0],record.url.split('#')[0],alias+' must lead to the page that holds its record');   // a folded drawing sits on its sign's page
     assert.ok(hits.some(r=>r.url===record.url),alias+' is missing the drawing record');
   }
 }

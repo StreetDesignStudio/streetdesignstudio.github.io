@@ -197,7 +197,39 @@ def rename(rec):
     return name
 
 
+GROUPS = ['Regulatory', 'Warning', 'School', 'Temporary traffic control', 'Guide and route markers', 'Object markers']
+_WORDS = [
+    ('Temporary traffic control', r'WORK|LANE-CLOSED|SHOULDER-CLOSED|SIDEWALK-CLOS|DETOUR|BRIDGE-CONSTRUCTION|TRAFFIC-CHANGE|FLAGGER|PCMS|ON SIDEWALK'),
+    ('School', r'SCHOOL|ASSEMBLY-'),
+    ('Object markers', r'CHEVRON|DOT-MARKER'),
+    ('Guide and route markers', r'CITY-HALL|MALIBU|COMMUNITY|ELWERT|STEAD-BLVD|ADOPT-A|SPONSOR|NEIGHBORHOOD|NEVADA|FLORIDA|'
+                                r'ROUTE-SHIELD|TRANSIT-STOP|GUIDE|WAYFINDING|DISTRICT|SQUARE|NEIGHBORHOOD WATCH|COURTYARD|TYPE G MARKER'),
+    ('Warning', r'ABRUPT|CONGESTION|^SLOW$|^TRUCKS$|CALMED|MERGE|STAY-IN|DIVIDED|BIKE-RAIL|LANE-SHIFT|LIGHT-RAIL|^XING$|'
+                r'DIAMOND|-AHEAD$|^HILL$|SLIPPERY|ON-ROADWAY|SHARE-THE-ROAD'),
+]
+
+
+def group(name):
+    """The sign type a designer looks for, from the sign's name. Every sign has one; there is no catch-all."""
+    n = name.upper()
+    if re.match(r'(W2[0-3]|CW|G20)', n):
+        return 'Temporary traffic control'
+    for prefix, kind in [('OM', 'Object markers'), ('SR', 'School'), ('SW', 'School'), ('SC', 'School'), ('S', 'School'),
+                         ('EM', 'Guide and route markers'), ('R', 'Regulatory'), ('W', 'Warning'),
+                         ('M', 'Guide and route markers'), ('D', 'Guide and route markers'), ('G', 'Guide and route markers'),
+                         ('I', 'Guide and route markers'), ('E', 'Guide and route markers')]:
+        if re.match(prefix + r'-?\d', n):
+            return kind
+    for kind, pattern in _WORDS:
+        if re.search(pattern, n):
+            return kind
+    return 'Regulatory'                       # parking, turn, lane, yield-to-pedestrian and plaque legends
+
+
 def file_path(file, name):
-    """The download path of a record: its folders, then the block name."""
+    """The download path of a record: its sign type folder, any size folder, then the block name."""
     from pathlib import PurePosixPath
-    return '/'.join([*PurePosixPath(file).parts[:-1], name + '.dwg'])
+    parts = list(PurePosixPath(file).parts[:-1])
+    if len(parts) > 1:
+        parts[1] = re.sub(r'[^a-z0-9]+', '-', group(name).lower()).strip('-')
+    return '/'.join([*parts, name + '.dwg'])

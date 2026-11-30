@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 from current_catalog import BASE, PUBLIC, read, save
+import sign_names
 
 SOURCE = Path('data/reference/plan-examples')
 PLAN = BASE + '/ladot/plan-reference/'
@@ -97,6 +98,29 @@ def category(key):
     return 'regulatory'
 
 
+CHART = {'Regulatory': 'regulatory', 'Warning': 'warning', 'Object markers': 'warning', 'School': 'school',
+         'Temporary traffic control': 'ttc', 'Guide and route markers': 'guide'}
+_standard = None
+
+
+def standard_name(key, row):
+    """The published block name for a plan designation, through every code and alias its drawings carried."""
+    global _standard
+    if _standard is None:
+        _standard = {}
+        names, keep = sign_names.all_names(), sign_names.keepers()
+        for rec in sign_names.catalog():
+            name = names.get(keep.get(rec['id']))
+            if not name:
+                continue
+            for alias in [rec['code'], *(rec.get('aliases') or [])]:
+                _standard.setdefault(designation_key(alias), name)
+    for alias in [key, *row.get('aliases', [])]:
+        if designation_key(alias) in _standard:
+            return _standard[designation_key(alias)]
+    return None
+
+
 def collect():
     official = {designation_key(k):v for k,v in read(PUBLIC/'signs-index.json').items()}
     notice = read(PUBLIC/'retired.json')
@@ -155,22 +179,38 @@ def collect():
             source = asset['drawing']
             row['drawings'].setdefault(source,dict(source=source,name=source_name(source),url=source_route(source)+'#'+callout_id(source,asset['code'])))
     known = set(official)|set(withdrawn)|set(entries)
+    # one sign, one record: a drawing whose standard name is another record's sign becomes a variant of that record
+    fold, canon = {}, {}
+    for key,row in sorted(entries.items()):
+        if official.get(key) or key in withdrawn:continue
+        named = standard_name(key,row)
+        if named and designation_key(named) in withdrawn:continue
+        target = designation_key(named) if named else key
+        if target==key or target==declared.get(key):continue
+        if target in official or target in entries:fold[key]=target
+        elif not declared.get(key) and canon.setdefault(target,key)!=key:fold[key]=canon[target]
     routes = {}
     for key,row in entries.items():
-        base = declared.get(key) or base_key(key,known)
+        base = fold.get(key) or declared.get(key) or base_key(key,known)
         row['base'] = base
         row['modified'] = bool(re.search(r'(?:^|-)MOD(?:-|$)',key))
         row['official'] = official.get(key)
         row['baseOfficial'] = official.get(base) if base!=key else None
         row['withdrawal'] = notice['source'] if key in withdrawn else ''
         row['baseWithdrawal'] = notice['source'] if base!=key and base in withdrawn else ''
-        row['category'] = 'local' if row.get('kind') or key.startswith('SS') or not re.match(r'^(?:[A-Z]+-?\d|OM)',key) else category(key)
+        named = None if row['official'] or row['withdrawal'] else standard_name(key, row)
+        if named and designation_key(named) in withdrawn:named = None   # a code on the deletion notice stays as the plans wrote it
+        if named:
+            if named:
+                row['code'] = named                  # the drawing's standard name, never a source library label
+                if row['modified'] and 'MOD' not in named:row['code'] = named+' (MOD)'
+        row['category'] = category(key) if row['official'] else CHART.get(sign_names.group(row['code'] or key), 'regulatory')
         row['status'] = ('Withdrawn in California' if row['withdrawal'] else 'Catalog sign' if row['official']
                          else 'Modified plan designation' if row['modified'] else 'Plan variant' if base!=key else 'Plan designation')
         if row['official']:row['code'] = row['official']['code']
         elif row['modified'] and '-MOD' in key:
             row['code'] = re.sub(r'-mod(?=$|-)', ' (MOD)', row['code'], flags=re.I)
-        if row['code'] not in row['aliases']:row['aliases'].append(row['code'])
+        if row['code'] not in row['aliases'] and key not in fold:row['aliases'].append(row['code'])   # a folded drawing is found through the record it joined
         if row['official']:url = row['official']['url']
         elif row['baseOfficial']:url = row['baseOfficial']['url']+'#plan-'+slug(key)
         else:
@@ -190,6 +230,27 @@ def collect():
         parent=row['url'].split('#')[0].rstrip('/').rsplit('/',1)[-1]
         owner=next((r for k,r in entries.items() if '#' in row['url'] and 'plan-'+slug(k)==parent and '#' in r['url']),None)
         if owner:row['url']=owner['url'].split('#')[0]+'#plan-'+slug(key)
+    for key,target in fold.items():                   # folded drawings sit on the page that holds their sign
+        entries[key]['folded']=True
+        if target in entries:entries[key]['url']=entries[target]['url'].split('#')[0]+'#plan-'+slug(key)
+    gone={BASE+f'/signs/plan-{slug(key)}/':entries[key]['url'].split('#')[0] for key in fold}
+    for key,row in entries.items():                   # and their own variants follow them
+        page=row['url'].split('#')[0]
+        if page in gone and gone[page]!=page:row['url']=gone[page]+'#plan-'+slug(key)
+    pages=defaultdict(list)                            # a plan page with no record of its own takes its sign's page, or its first drawing heads it
+    for key,row in sorted(entries.items()):pages[row['url'].split('#')[0]].append(key)
+    for page,keys in pages.items():
+        if '/signs/plan-' not in page or any('#' not in entries[k]['url'] for k in keys):continue
+        owner=next((r for k,r in entries.items() if page==BASE+'/signs/plan-'+slug(k)+'/' or page==BASE+'/signs/plan-'+slug(r.get('base') or '')+'/' and k==r.get('base')),None)
+        home=owner['url'].split('#')[0] if owner and owner['url'].split('#')[0]!=page else None
+        if not home and owner is None:
+            named=[r for r in entries.values() if r['url'].split('#')[0]!=page and designation_key(r['code'])==designation_key(entries[keys[0]]['code']) and '#' not in r['url']]
+            home=named[0]['url'] if named else None
+        for i,k in enumerate(keys):
+            entries[k]['url']=(home+'#plan-'+slug(k)) if home else (page if i==0 else page+'#plan-'+slug(k))
+    for key in fold:                                  # the folded drawing's old page sends readers to its sign
+        target=entries[key]['url'].removeprefix(BASE)
+        if target.split('#')[0]!=f'/signs/plan-{slug(key)}/':MOVED[f'/signs/plan-{slug(key)}/']=target
     for key,row in entries.items():
         for drawing in row['drawings']:
             drawing['detailTitles']={k:detail_titles[k] for k in drawing.get('details',[])}
@@ -354,7 +415,7 @@ def update_chart(path,rows):
   </div></details>
   <span id="scount" class="scount" role="status"></span>
 </div>
-<noscript><nav aria-label="Sign categories"><a href="#regulatory">Regulatory</a> · <a href="#warning">Warning</a> · <a href="#school">School</a> · <a href="#ttc">Temporary traffic control</a> · <a href="#guide">Guide</a> · <a href="#local">Local callouts</a></nav></noscript>
+<noscript><nav aria-label="Sign categories"><a href="#regulatory">Regulatory</a> · <a href="#warning">Warning</a> · <a href="#school">School</a> · <a href="#ttc">Temporary traffic control</a> · <a href="#guide">Guide</a></nav></noscript>
 """
     a=page.index('<div class="srcbar">')
     b=page.index('<h2 id="regulatory"',a)

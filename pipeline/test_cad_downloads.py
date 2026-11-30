@@ -12,8 +12,12 @@ dist=Path('dist')
 folder=dist/'downloads/sign-blocks'
 manifest=json.loads((folder/'manifest.json').read_text())
 browser=html.parse(str(dist/'signs/cad/index.html'))
-cards=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]/li[@data-availability="dwg"]')
+cards=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]/li[@data-availability="dwg"][not(@data-face)]')
 assert len(cards)==len(manifest['records'])>0
+faces=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]/li[@data-face="standard"]')
+for card in faces:                                # standard-face blocks listed with the rest download their own drawing
+    href=card.xpath('.//a[@download]/@href')[0]
+    assert (dist/unquote(href.removeprefix(BASE+'/'))).is_file(),href
 assert len({c.get('id') for c in cards})==len(cards)
 def local_asset(file):
     return BASE+'/downloads/sign-blocks/'+quote(file)

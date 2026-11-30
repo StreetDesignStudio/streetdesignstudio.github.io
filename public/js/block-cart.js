@@ -178,9 +178,25 @@
       }
       note.classList.remove('bc-error');
       for (const b of acts) b.disabled = false;
-      preview.innerHTML = G().svg(made);
+      preview.innerHTML = G().svg(made, frame());
       name.textContent = made.name;
       note.textContent = made.note;
+    }
+    // the drawing area holds the largest block the fields allow, so every change shows at true relative size
+    let frameKind = '', frameBox = null;
+    function frame() {
+      if (frameKind === pick.value) return frameBox;
+      frameKind = pick.value; frameBox = null;
+      const big = {...G().defaults(pick.value)};
+      for (const [k, , type, , range] of G().families[pick.value].fields) if (type === 'number' && k !== 'skew') big[k] = range[1];
+      try { frameBox = G().make(pick.value, big).bounds; } catch (error) { frameBox = null; }
+      const base = G().make(pick.value, G().defaults(pick.value)).bounds;
+      if (frameBox) {                                   // no more than one and a half times the default, so small blocks stay readable
+        const limit = 1.5 * Math.max(base[2] - base[0], base[3] - base[1], 1);
+        frameBox = [Math.max(frameBox[0], base[0] - limit), Math.max(frameBox[1], base[1] - limit),
+                    Math.min(frameBox[2], base[2] + limit), Math.min(frameBox[3], base[3] + limit)];
+      }
+      return frameBox;
     }
     function fields() {
       params = G().defaults(pick.value);
