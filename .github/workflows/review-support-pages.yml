@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   review:
-    if: github.repository == 'drzkid96/SoCal-Super-Standards'
+    if: github.repository_id == '1459317847'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -85,6 +85,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
+          repository: StreetDesignStudio/streetdesignstudio.github.io
           artifact-ids: '15405879034'
           run-id: '46477883731'
           github-token: ${{ github.token }}
