@@ -90,7 +90,7 @@ jobs:
       - name: Verify JS syntax, internal links, and bike citations
         run: |
           node pipeline/test_calculations.mjs
-          for f in public/js/*.js public/js/atlas/*.js; do node --check "$f"; done
+          for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do node --check "$f"; done
           python3 -I pipeline/check_links.py
           python3 -I pipeline/check_link_targets.py
           python3 -I pipeline/check_sign_names.py
@@ -109,18 +109,29 @@ jobs:
           node pipeline/test_block_cart.mjs
           node pipeline/test_sign_import.mjs
           node pipeline/test_sign_legend_pdf.mjs
+          node pipeline/test_concept_geometry.mjs
+          node pipeline/test_unified_map_policies.mjs
+          python pipeline/test_storage_preservation.py
           python pipeline/test_cad_downloads.py
-          python -m pip install selenium ezdxf
+          python -m pip install selenium ezdxf 'shapely>=2,<3'
+          python pipeline/test_basemap_check.py
           python pipeline/test_sheet_viewer.py
           python pipeline/test_publication_viewport.py
           python pipeline/test_ladot_drawings.py
-          python pipeline/test_atlas_browser.py
+          python pipeline/test_unified_map_browser.py
           python pipeline/test_site_navigation.py
           python pipeline/check_landings.py
           python pipeline/check_sign_names.py
           python pipeline/check_duplicates.py
           python pipeline/check_headings.py
           python pipeline/test_sign_cart.py
+      - name: Preserve rendered map review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-map-visual-review
+          path: artifacts/unified-map/
+          if-no-files-found: ignore
       - name: Move media to the storage shards
         env:
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}

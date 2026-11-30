@@ -50,7 +50,7 @@ SECTIONS={
  'caltrans':('Caltrans publications','State highway design, standard plans, and California traffic control guidance.','green'),
  'fhwa':('Federal Highway Administration','Federal transportation guidance and evaluation resources.','blue'),
  'ada':('Accessibility guidance','U.S. Access Board · accessible routes and facility elements','violet'),
- 'map':('Municipalities','Choose a municipality to find its standards, issuing agencies, and official city website. Select a street for roadway and transit records.','teal'),
+ 'map':('Street map','Mapped geometry, street data and municipal standards in one map.','teal'),
  'sources':('Source directory','Browse issuing organizations and source publications.','blue'),
  'keywords':('Keyword index','Find a subject and follow it to its reference.','teal'),
  'search':('Standards search','Find an identifier, a publication, or wording across the site.','teal'),
@@ -201,7 +201,7 @@ def prepare(root,look):
     for term in ('municipal standards map','city map','browse by municipality','standards map'):
         look[term]=[['Municipal standards map · cities, agencies and standards',route('map')]]
     # The map is a shared lookup surface, never an authority for project requirements.
-    write(root,'map','Municipal standards map',Path('src/map/atlas.html').read_text().replace('%%BASE%%',BASE))
+    write(root,'map','Street map',Path('src/map/unified.html').read_text().replace('%%BASE%%',BASE))
     write(root,'map/data','Geographic data and downloads',data_page(profiles))
     return profiles
 
@@ -245,8 +245,9 @@ def profile_body(p,profiles):
     return '\n\n'.join(sections)
 
 def data_page(profiles):
+    from unified_map import data_catalog
     m=read(API/'layers.json')
-    rows=['Source snapshots use longitude and latitude in WGS 84. The map queries compressed SQLite databases in a browser worker. Download the same databases for desktop analysis.',
+    rows=[data_catalog(), 'Regional source snapshots use longitude and latitude in WGS 84. Download the same geographic databases for desktop analysis.',
           '## Municipalities and standards',
           anchor(BASE+'/api/v2/index.json','API v2 manifest')+' · '+anchor(BASE+'/api/v2/places.json','City and county identifiers and municipal websites')+' · '+
           anchor(BASE+'/api/v2/profiles.json','Jurisdiction and publication directory')+' · '+anchor(BASE+'/api/v2/db/site.sqlite.gz','Download the standards index (SQLite, gzip)'),

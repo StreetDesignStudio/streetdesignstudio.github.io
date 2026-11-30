@@ -124,7 +124,9 @@ export default defineConfig({
           { label: 'Bikeway comparison', link: '/bulletins/bikeway-design-comparison/' },
           { label: 'LADOT curb paint', link: '/ladot/curb-paint/' },
           { label: 'Sign legend from plan sheets', link: '/signs/?import=1' },
-          { label: 'Municipal standards map', link: '/map/' },
+          { label: 'Street map', link: '/map/' },
+          { label: 'Map sources and downloads', link: '/map/data/' },
+          { label: 'Concept geometry export', link: '/map/concept/' },
         ] },
         { label: 'Agencies', collapsed: true, items: [
           { label: 'Agencies by county', link: '/regions/' },

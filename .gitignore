@@ -40,3 +40,9 @@ public/vendor/atlas/
 /public/downloads/cad-tools/DYNBUILD.zip
 /public/downloads/ladot-cad/
 /public/thumbs/regional/
+/public/vendor/map/
+/public/signs/map-icons/
+/public/data/basemap-layers.json
+/public/data/engineering-downloads.json
+/public/data/engineering-layers.json
+/public/data/street-layer-snapshot.json
