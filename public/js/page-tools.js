@@ -127,9 +127,16 @@
   const pageFilter = article.querySelector('#sq, #mq');
   if (pageFilter && sections.length) {
     const sync = () => requestAnimationFrame(() => {
-      if (root.hasAttribute('data-slide-off')) sections.forEach(s => { s.details.open = true; });
+      // The chart's deferred script can restore its input after sliders.js runs.
+      // Read the URL too, so an initial filtered link never hides matches inside
+      // a section that was collapsed before the input acquired its query.
+      const params = new URLSearchParams(location.search);
+      const busy = Boolean(pageFilter.value.trim()) || ['q', 'cat', 'ca', 'origin'].some(key => params.get(key));
+      root.toggleAttribute('data-slide-off', busy);
+      if (busy) sections.forEach(s => { s.details.open = true; });
     });
-    article.addEventListener('input', sync); article.addEventListener('change', sync); article.addEventListener('click', sync);
+    article.addEventListener('input', sync); article.addEventListener('change', sync); article.addEventListener('click', sync); article.addEventListener('search', sync);
+    addEventListener('popstate', sync);
     sync();
   }
 

@@ -82,7 +82,8 @@ jobs:
           path: |
             src/content/docs/boe/street-design
             public/data/boe-sections.json
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: fhwa_cache
         with:
           path: .fhwa-releases
           key: fhwa-layouts-${{ hashFiles('pipeline/render_fhwa_sheets.py', 'pipeline/fhwa_release_art.py', 'data/reference/fhwa-release5-artwork.json', 'data/reference/fhwa-layouts-5-6.json') }}
@@ -92,6 +93,12 @@ jobs:
         run: |
           python -m pip install pymupdf pillow
           python pipeline/render_fhwa_sheets.py .fhwa-releases
+      - name: Save verified FHWA source cache
+        if: steps.fhwa_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .fhwa-releases
+          key: ${{ steps.fhwa_cache.outputs.cache-primary-key }}
       - uses: actions/cache@v4
         with:
           path: .manual-art
@@ -154,29 +161,39 @@ jobs:
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser
         run: |
-          node pipeline/test_atlas_worker.mjs
-          node pipeline/test_location_search.mjs
-          node pipeline/test_cad_sign_catalog.mjs
-          node pipeline/test_block_cart.mjs
-          node pipeline/test_sign_import.mjs
-          node pipeline/test_sign_legend_pdf.mjs
-          node pipeline/test_concept_geometry.mjs
-          node pipeline/test_unified_map_policies.mjs
-          python pipeline/test_storage_preservation.py
-          python pipeline/test_cad_downloads.py
-          python -m pip install selenium ezdxf 'shapely>=2,<3'
-          python pipeline/check_sign_artwork.py --browser
-          python pipeline/test_basemap_check.py
-          python pipeline/test_sheet_viewer.py
-          python pipeline/test_publication_viewport.py
-          python pipeline/test_ladot_drawings.py
-          python pipeline/test_unified_map_browser.py
-          python pipeline/test_site_navigation.py
-          python pipeline/check_landings.py
-          python pipeline/check_sign_names.py
-          python pipeline/check_duplicates.py
-          python pipeline/check_headings.py
-          python pipeline/test_sign_cart.py
+          failed=0
+          check() {
+            if "$@"; then
+              return 0
+            else
+              echo "::error::Verification failed: $*"
+              failed=1
+            fi
+          }
+          check node pipeline/test_atlas_worker.mjs
+          check node pipeline/test_location_search.mjs
+          check node pipeline/test_cad_sign_catalog.mjs
+          check node pipeline/test_block_cart.mjs
+          check node pipeline/test_sign_import.mjs
+          check node pipeline/test_sign_legend_pdf.mjs
+          check node pipeline/test_concept_geometry.mjs
+          check node pipeline/test_unified_map_policies.mjs
+          check python pipeline/test_storage_preservation.py
+          check python pipeline/test_cad_downloads.py
+          check python -m pip install selenium ezdxf 'shapely>=2,<3'
+          check python pipeline/check_sign_artwork.py --browser
+          check python pipeline/test_basemap_check.py
+          check python pipeline/test_sheet_viewer.py
+          check python pipeline/test_publication_viewport.py
+          check python pipeline/test_ladot_drawings.py
+          check python pipeline/test_unified_map_browser.py
+          check python pipeline/test_site_navigation.py
+          check python pipeline/check_landings.py
+          check python pipeline/check_sign_names.py
+          check python pipeline/check_duplicates.py
+          check python pipeline/check_headings.py
+          check python pipeline/test_sign_cart.py
+          exit "$failed"
       - name: Preserve rendered map review images
         if: always()
         uses: actions/upload-artifact@v4
