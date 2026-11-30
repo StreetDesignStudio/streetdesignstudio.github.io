@@ -66,13 +66,13 @@ def build(converter):
             doc = ezdxf.new('R2000');doc.units=1
             curves = contourpy.contour_generator(z=np.pad(ink.astype(float),1),fill_type='OuterOffset')
             polys,cuts = curves.filled(.5,2)
+            hatch=doc.modelspace().add_hatch(color=7)        # one solid fill; rings alternate by nesting (odd parity)
             for poly,offsets in zip(polys,cuts):
-                hatch=doc.modelspace().add_hatch(color=7)
                 for i,(a,b) in enumerate(zip(offsets,offsets[1:])):
                     points=[((px-.5)*w/width-w/2,h/2-(py-.5)*h/height) for px,py in poly[a:b]]
-                    path=VectorPath(points);path.simplify_threshold=min(w/width,h/height)*.5;loop=path.cleaned(simplify=True).vertices[:-1]
-                    if len(loop)>3:hatch.paths.add_polyline_path(loop[:-1],is_closed=True,flags=int(i==0))
-                if not hatch.paths:doc.modelspace().delete_entity(hatch)
+                    path=VectorPath(points);path.simplify_threshold=min(w/width,h/height)*1.2;loop=path.cleaned(simplify=True).vertices[:-1]
+                    if len(loop)>3:hatch.paths.add_polyline_path([(round(x,3),round(y,3)) for x,y in loop[:-1]],is_closed=True,flags=int(i==0))
+            if not hatch.paths:doc.modelspace().delete_entity(hatch)
             dxf=Path(temp)/'sign.dxf';dwg=dxf.with_suffix('.dwg');doc.saveas(dxf)
             subprocess.run([converter,'-y','-o',str(dwg),str(dxf)],check=True,capture_output=True)
             pairs=list(zip(*[iter(dxf.read_text().splitlines())]*2));tags=[]
