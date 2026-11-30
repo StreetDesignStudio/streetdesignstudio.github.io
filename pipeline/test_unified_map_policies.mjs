@@ -11,7 +11,7 @@ import {createMunicipalLayers} from '../public/js/map/municipal-layers.js';
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const snapshot=JSON.parse(await read('data/reference/map/street-layer-snapshot-20261130.json'));
 const references=JSON.parse(await read('data/reference/map/basemap-layers-20261130.json')).layers;
-const base='https://drzkid96.github.io/SoCal-Super-Standards/';
+const base='https://streetdesignstudio.github.io/';
 const index={'r1-1':{icon:1},'r2-1':{icon:1},'w13-1p':{icon:1},'r10-15ca':{icon:1},'om1-1':{icon:1}};
 function locationFixture(href){
   globalThis.location=new URL(href);const calls=[];
@@ -48,8 +48,8 @@ test('reference defaults apply only when r is omitted, while explicit all-off su
 });
 test('producer data and canonical SSS art resolve to their distinct owners',()=>{
   locationFixture(base+'map/');
-  const urls=createURLs({dataset:{siteBase:'/SoCal-Super-Standards/',inventoryBase:'https://drzkid96.github.io/fp-sign-inventory/',iconBase:'/SoCal-Super-Standards/signs/map-icons/2026-11-30/'}});
-  assert.equal(urls.dataURL('data/layers/county_signals.pmtiles'),'https://drzkid96.github.io/fp-sign-inventory/data/layers/county_signals.pmtiles');
+  const urls=createURLs({dataset:{siteBase:'/',inventoryBase:'https://streetdesignstudio.github.io/streetdesign-map-data/',iconBase:'/signs/map-icons/2026-11-30/'}});
+  assert.equal(urls.dataURL('data/layers/county_signals.pmtiles'),'https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/county_signals.pmtiles');
   assert.equal(urls.iconURL('r1-1.png'),base+'signs/map-icons/2026-11-30/r1-1.png');
   assert.equal(urls.catalogURL('county_signals'),base+'map/data/#county_signals');
 });

@@ -19,10 +19,9 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 with TemporaryDirectory() as temp:
-    (Path(temp)/'SoCal-Super-Standards').symlink_to(Path('dist').resolve(), target_is_directory=True)
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=temp))
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(Path('dist').resolve())))
     Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/SoCal-Super-Standards/'
+    base=f'http://127.0.0.1:{server.server_port}/'
     options=webdriver.ChromeOptions()
     if os.environ.get('CHROME_BIN'):
         options.binary_location=os.environ['CHROME_BIN']

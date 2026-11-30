@@ -19,4 +19,4 @@ pagefind: false
 <p id="standards-status" role="status" aria-live="polite"></p>
 <ol id="standards-results" aria-label="Search results"></ol>
 <button id="standards-more" type="button" hidden>Show more results</button>
-<noscript>Search needs JavaScript. Browse the <a href="/SoCal-Super-Standards/keywords/">keyword index</a> or the <a href="/SoCal-Super-Standards/sources/">source directory</a>.</noscript>
+<noscript>Search needs JavaScript. Browse the <a href="/keywords/">keyword index</a> or the <a href="/sources/">source directory</a>.</noscript>

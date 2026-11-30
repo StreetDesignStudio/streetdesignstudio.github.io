@@ -13,9 +13,11 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parent
 PIPELINE = ROOT if (ROOT / 'asset_store.py').is_file() else ROOT / 'pipeline'
+sys.path.insert(0, str(PIPELINE))
+from current_catalog import BASE as SITE_BASE
 RUNS = Path(tempfile.mkdtemp(prefix='sss-storage-tests-'))
 catalog = types.ModuleType('current_catalog')
-catalog.BASE = '/SoCal-Super-Standards'
+catalog.BASE = SITE_BASE
 sys.modules['current_catalog'] = catalog
 
 
@@ -233,12 +235,50 @@ class MediaPreservation(unittest.TestCase):
         self.assertEqual(marker.read_text(), 'keep')
 
 
+class MediaLinkRewriting(unittest.TestCase):
+    def test_root_and_project_links_preserve_external_and_already_sharded_urls(self):
+        rules = {'shards': {'streetdesign-media-1': ['figs/']}}
+        for base in ('', '/SoCal-Super-Standards'):
+            with self.subTest(base=base), mock.patch.object(media, 'BASE', base):
+                rewrite = media.rewriter(rules)
+                original = json.dumps({'local': base + '/figs/example.svg',
+                    'external': 'https://example.org' + base + '/figs/example.svg',
+                    'published': '/streetdesign-media-1/figs/example.svg'})
+                expected = json.loads(original)
+                expected['local'] = '/streetdesign-media-1/figs/example.svg'
+                rewritten = rewrite(original, True)
+                self.assertEqual(json.loads(rewritten), expected)
+                self.assertEqual(rewrite(rewritten, True), rewritten)
+
+    def test_root_build_rewrites_json_and_gzip_without_false_stale_paths(self):
+        import gzip
+        with tempfile.TemporaryDirectory(prefix='root-links-', dir=RUNS) as temp:
+            work = Path(temp)
+            dist, staging = work / 'dist', work / 'media'
+            (dist / 'figs').mkdir(parents=True)
+            (dist / 'figs/example.svg').write_text('<svg/>')
+            original = '{"image":"/figs/example.svg","source":"https://example.org/figs/example.svg"}'
+            (dist / 'catalog.json').write_text(original)
+            (dist / 'catalog.json.gz').write_bytes(gzip.compress(original.encode()))
+            rules = {'shards': {'streetdesign-media-1': ['figs/']},
+                     'limitBytes': 100000, 'warnBytes': 90000}
+            with mock.patch.object(media, 'BASE', ''), mock.patch.object(media, 'DIST', dist), \
+                 mock.patch.object(media, 'MEDIA', staging):
+                totals = media.split(rules)
+                self.assertEqual(media.rewrite_dist(rules), 2)
+                media.check(rules, totals)
+            expected = {'image': '/streetdesign-media-1/figs/example.svg',
+                        'source': 'https://example.org/figs/example.svg'}
+            self.assertEqual(json.loads((dist / 'catalog.json').read_text()), expected)
+            self.assertEqual(json.loads(gzip.decompress((dist / 'catalog.json.gz').read_bytes())), expected)
+
+
 class PlanMode(unittest.TestCase):
     def setUp(self):
         self.work = Path(tempfile.mkdtemp(prefix='plan-', dir=RUNS))
         (self.work / 'dist/figs').mkdir(parents=True)
         (self.work / 'dist/figs/example.svg').write_text('<svg/>')
-        (self.work / 'dist/index.html').write_text('<img src="/SoCal-Super-Standards/figs/example.svg">')
+        (self.work / 'dist/index.html').write_text(f'<img src="{SITE_BASE}/figs/example.svg">')
         (self.work / 'data/reference').mkdir(parents=True)
         (self.work / 'data/reference/storage.json').write_text(json.dumps({
             'owner': 'example', 'shards': {'sss-media-test': ['figs/']},

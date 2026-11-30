@@ -1,5 +1,5 @@
 /* Full downloads use the producer's published pointer, never viewport tile counts. */
-const producer='https://drzkid96.github.io/fp-sign-inventory/';
+const producer='https://streetdesignstudio.github.io/streetdesign-map-data/';
 const table=document.querySelector('#street-data-catalog tbody');
 const status=document.querySelector('#street-catalog-status');
 const combined=document.querySelector('#combined-download-status');

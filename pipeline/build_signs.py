@@ -14,7 +14,7 @@ from collections import OrderedDict, defaultdict
 import pymupdf
 
 CAPDF, ROOT = sys.argv[1], sys.argv[2]
-BASE = os.environ.get("SITE_BASE", "/SoCal-Super-Standards")
+BASE = os.environ.get("SITE_BASE", "")
 raw = json.load(open(f"{ROOT}/data/signs/shs.json"))
 SIZES = json.load(open(f"{ROOT}/data/signs/ca_sizes.json")) if os.path.exists(f"{ROOT}/data/signs/ca_sizes.json") else {}
 _have = {r["code"].split(",")[0].strip() for r in raw}

@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 PUBLIC = Path('public/data')
 STATUS = '/bulletins/standards-status/#deleted-california-signs'
 
@@ -103,7 +103,7 @@ def figure_page_titles(details):
 def prepare(root, lookup, deletions):
     routes = route_map(deletions)
     stale = {BASE+key for key in routes}
-    old_paths = re.compile('|'.join(re.escape(u) for u in sorted(stale, key=len, reverse=True)) + r'(?:#[\w.-]+)?')
+    old_paths = re.compile(r'(?<![\w/.:-])(?:' + '|'.join(re.escape(u) for u in sorted(stale, key=len, reverse=True)) + r')(?:#[\w.-]+)?')
     notice = deletions['source']
 
     def update_link(match):

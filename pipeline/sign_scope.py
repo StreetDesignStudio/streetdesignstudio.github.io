@@ -9,7 +9,7 @@ from pathlib import Path
 
 LIST = Path('data/reference/sign-pages-removed.json')
 REDIRECTS = Path('.standards/redirects.json')
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 
 
 def removed():

@@ -1,7 +1,7 @@
 // Mount reference checks and engineering calculators when the reader opens them.
 (() => {
   if(window.SSSAgency?.active && !location.pathname.endsWith('/tools/')) return;
-  const BASE = '/SoCal-Super-Standards';
+  const BASE = '';
   const TAB_KEY = 'sss-panel-tab';
   const ls = { get: (k, d = '') => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -220,7 +220,7 @@
     if (button) return button.dataset.citation + new URL(button.dataset.url, location.href).href;
     const h1 = (document.querySelector('h1')?.innerText || document.title).trim();
     const date = [...document.querySelectorAll('.sl-markdown-content td, .sl-markdown-content p')].map((e) => e.innerText).join(' ').match(/\b(?:dated|Date[d:]?)\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})/i);
-    return `${h1}${date ? ` (sheet dated ${date[1]})` : ''}. SoCal Super Standards, accessed ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. ${location.href}`;
+    return `${h1}${date ? ` (sheet dated ${date[1]})` : ''}. Street Design Studio, accessed ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. ${location.href}`;
   }
 
   window.__ready(async () => {

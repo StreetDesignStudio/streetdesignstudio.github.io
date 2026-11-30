@@ -11,7 +11,7 @@ tableOfContents:
 <span id="at-a-glance"></span>
 <table class="curb-key"><thead><tr><th scope="col">Curb color</th><th scope="col">Permitted use</th><th scope="col">Default hours</th></tr></thead><tbody><tr><th scope="row"><span class="curb-chip" style="--chip:#b73328" aria-hidden="true"></span>Red</th><td><b>No stopping</b><span>A bus may stop at its designated bus stop.</span></td><td>All hours</td></tr><tr><th scope="row"><span class="curb-chip" style="--chip:#dfab08" aria-hidden="true"></span>Yellow</th><td><b>Commercial loading</b><span>Active freight loading up to 30 min. Passenger loading up to 5 min.</span></td><td>Mon–Sat, 7 am–6 pm</td></tr><tr><th scope="row"><span class="curb-chip" style="--chip:#fff" aria-hidden="true"></span>White</th><td><b>Passenger loading</b><span>Up to 5 min, or 10 min where posted.</span></td><td>All hours</td></tr><tr><th scope="row"><span class="curb-chip" style="--chip:#328253" aria-hidden="true"></span>Green</th><td><b>Short-term parking</b><span>Use the posted or stenciled limit, generally 15 or 30 min.</span></td><td>Mon–Sat, 8 am–6 pm</td></tr><tr><th scope="row"><span class="curb-chip" style="--chip:#266aad" aria-hidden="true"></span>Blue</th><td><b>Accessible parking</b><span>A qualifying disabled placard or license plate is required.</span></td><td>All hours</td></tr></tbody></table>
 
-<nav class="topic-tasks curb-tasks" aria-label="Curb design tasks"><a href="#where-red-curb-goes">Check clearance distances</a><a href="#rcalc">Calculate sight distance</a><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/#sheet-2">Open S-481.0, sheet 2</a></nav>
+<nav class="topic-tasks curb-tasks" aria-label="Curb design tasks"><a href="#where-red-curb-goes">Check clearance distances</a><a href="#rcalc">Calculate sight distance</a><a href="/details/ladot/mpp-531-s-481-0/#sheet-2">Open S-481.0, sheet 2</a></nav>
 
 <details class="curb-fine"><summary>Zone exceptions, stencils and code sections</summary><div><strong>Red curb: no stopping</strong><p><b>Rule:</b> no stopping, standing or parking at any time, attended or not. A bus may stop where the red zone is marked or signed as a bus stop. <span class="cite">CVC 21458(a)(1); LAMC 80.56(e)4</span></p>
 <p><b>Hours:</b> 24 hours, 7 days, unless signs limit the hours. <span class="cite">LAMC 80.56(e)4; LADOT</span></p>
@@ -32,7 +32,7 @@ tableOfContents:
 - Signs can add restrictions to any colored curb, and those restrictions apply whatever the curb color. Official signs in the standard colors may be used instead of paint. <span class="cite">LADOT; LAMC 80.56(f)5</span>
 - In California, curb markings are used mainly for parking regulation, not for delineating traffic. Where curb markings are used without signs, a word marking on the curb (such as NO PARKING) is the guidance. <span class="cite">CA MUTCD 2026 Section 3B.18</span>
 
-<p><a href="/SoCal-Super-Standards/s/ca/3B.18/">CA MUTCD 3B.18 Curb Markings for Parking Regulations</a> &middot; <a href="/SoCal-Super-Standards/markings/#cat-curb">Curb colors in the Marking Library</a></p>
+<p><a href="/s/ca/3B.18/">CA MUTCD 3B.18 Curb Markings for Parking Regulations</a> &middot; <a href="/markings/#cat-curb">Curb colors in the Marking Library</a></p>
 
 ## Where red curb goes
 
@@ -51,7 +51,7 @@ tableOfContents:
 
 ## LADOT design practice for red curb
 
-<div class="curb-examples"><figure class="curb-example"><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/#sheet-2"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0109.webp" alt="Red Curb · Standard — LADOT S-481.0 Sheet 2" /></a><figcaption><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/#sheet-2">Standard approach · S-481.0 sheet 2</a></figcaption></figure><figure class="curb-example"><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/#sheet-3"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0110.webp" alt="Red Curb · Bulb-Out — LADOT S-481.0 Sheet 3" /></a><figcaption><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/#sheet-3">Curb extension · S-481.0 sheet 3</a></figcaption></figure></div>
+<div class="curb-examples"><figure class="curb-example"><a href="/details/ladot/mpp-531-s-481-0/#sheet-2"><img loading="lazy" src="/thumbs/figs/ladot/mpp-531/p0109.webp" alt="Red Curb · Standard — LADOT S-481.0 Sheet 2" /></a><figcaption><a href="/details/ladot/mpp-531-s-481-0/#sheet-2">Standard approach · S-481.0 sheet 2</a></figcaption></figure><figure class="curb-example"><a href="/details/ladot/mpp-531-s-481-0/#sheet-3"><img loading="lazy" src="/thumbs/figs/ladot/mpp-531/p0110.webp" alt="Red Curb · Bulb-Out — LADOT S-481.0 Sheet 3" /></a><figcaption><a href="/details/ladot/mpp-531-s-481-0/#sheet-3">Curb extension · S-481.0 sheet 3</a></figcaption></figure></div>
 
 - **Sight distance to pedestrian crossings (S-481.0, sheet 2).** LADOT practice is <b>50 ft minimum</b> of red curb on arterial approaches to side streets, measured from the side street curb line prolongation. Use the longer calculated distance A where it exceeds 50 ft. See the calculator below. <span class="cite">MPP 531 S-481.0 sheet 2, per MPP Sec. 342</span>
 - **Before added right-turn-only lanes narrower than 18 ft.** Use <b>80 ft</b> of red curb, so drivers can enter the lane unobstructed. Where that badly cuts curb parking, use no less than <b>40 ft</b>. <span class="cite">LADOT design guidance (Parking Standards file, p. 44)</span>
@@ -64,7 +64,7 @@ tableOfContents:
 - **Bus bulbs and in-lane stops.** Red curb is shown at bus bulbs with Class IV bike lanes. <span class="cite">Supplemental Street Design Guide, bus bulb details</span>
 - **Policy reference.** LADOT MPP Section 342, *Guidelines for Red Curb* (2023), governs red curb. The site doesn't hold a copy of MPP 342; ask LADOT for the current version.
 
-<p><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-481-0/">Open S-481.0 Traffic Controls for Marked Crosswalks on Uncontrolled Approaches (all sheets)</a></p>
+<p><a href="/details/ladot/mpp-531-s-481-0/">Open S-481.0 Traffic Controls for Marked Crosswalks on Uncontrolled Approaches (all sheets)</a></p>
 
 ## Red curb sight distance calculator (S-481.0)
 
@@ -98,7 +98,7 @@ v.addEventListener('change',run);s.addEventListener('change',run);w.addEventList
 
 ## Plans and CAD (LADOT drafting standards)
 
-<div class="curb-examples"><figure class="curb-example"><a href="/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a90b/"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0022.webp" alt="Blue Curb · ADA — Caltrans 2026 A90B" /></a><figcaption><a href="/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a90b/">Accessible on-street parking · A90B</a></figcaption></figure><figure class="curb-example"><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-404-1/#sheet-1"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0044.webp" alt="Parking Stalls — LADOT S-404.1" /></a><figcaption><a href="/SoCal-Super-Standards/details/ladot/mpp-531-s-404-1/#sheet-1">Parking stalls · S-404.1</a></figcaption></figure></div>
+<div class="curb-examples"><figure class="curb-example"><a href="/details/caltrans/caltrans-std-plans-2026-a90b/"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0022.webp" alt="Blue Curb · ADA — Caltrans 2026 A90B" /></a><figcaption><a href="/details/caltrans/caltrans-std-plans-2026-a90b/">Accessible on-street parking · A90B</a></figcaption></figure><figure class="curb-example"><a href="/details/ladot/mpp-531-s-404-1/#sheet-1"><img loading="lazy" src="/thumbs/figs/ladot/mpp-531/p0044.webp" alt="Parking Stalls — LADOT S-404.1" /></a><figcaption><a href="/details/ladot/mpp-531-s-404-1/#sheet-1">Parking stalls · S-404.1</a></figcaption></figure></div>
 
 LADOT's drafting standards set layers for curb work.
 
@@ -107,12 +107,12 @@ LADOT's drafting standards set layers for curb work.
 | Red curb | P-CURB, green (3), continuous | E-CURB, red (1), continuous | R-REMOVE, red (1), solid |
 | Concrete curb | P-CURB (11) | E-CURB, cyan (4) | R-REMOVAL, red (1) |
 
-<p><a href="/SoCal-Super-Standards/ladot/cad-standards/01-pages-1-17/#p8">LADOT CAD Standards, page 8</a> &middot; <a href="/SoCal-Super-Standards/topics/curb-parking-loading/">Curb, parking and loading topic</a></p>
+<p><a href="/ladot/cad-standards/01-pages-1-17/#p8">LADOT CAD Standards, page 8</a> &middot; <a href="/topics/curb-parking-loading/">Curb, parking and loading topic</a></p>
 
 ## Other cities in this library
 
-- **Burbank:** parking stall striping, bay widths and driveway standards are BT-400 to BT-407 and BT-452. <a href="/SoCal-Super-Standards/details/burbank/burbank-std-plans-bt-400/">Burbank BT-400</a>
-- **Pasadena:** parking tee installation is S-704. <a href="/SoCal-Super-Standards/details/pasadena/pasadena-std-plans-s-704/">Pasadena S-704</a>
+- **Burbank:** parking stall striping, bay widths and driveway standards are BT-400 to BT-407 and BT-452. <a href="/details/burbank/burbank-std-plans-bt-400/">Burbank BT-400</a>
+- **Pasadena:** parking tee installation is S-704. <a href="/details/pasadena/pasadena-std-plans-s-704/">Pasadena S-704</a>
 
 <details class="curb-fine" id="sources"><summary>Official references</summary><ul>
 <li><a href="https://ladot.lacity.gov/residents/colored-curb-zones">LADOT colored curb zones</a></li>

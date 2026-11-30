@@ -17,7 +17,7 @@ boe_folder=root/'boe/street-design'
 if not BOE_CATALOG.exists() or len(list(boe_folder.glob('*.md'))) <= 1:
  restore_boe(boe_folder)
 ref=Path('data/reference')
-base='/SoCal-Super-Standards'
+base=''
 urls=json.loads((ref/'ca-chapter-urls.json').read_text())
 def revision_text(style, text):
  value=html.escape(text.strip())

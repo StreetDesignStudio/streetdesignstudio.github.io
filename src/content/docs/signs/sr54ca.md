@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/sr54ca.webp" alt="SR54(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/sr54ca.webp" alt="SR54(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">SR54(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Double Fine Zone regulatory sign</dd>
 <dt>Legend</dt><dd>DOUBLE FINE ZONE</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-sr54">SR54 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-sr54">SR54 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-3(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=SR54%28CA%29">LA County street map</a></dd>
@@ -31,4 +31,4 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b25">CA MUTCD 2026 &sect;2B.25</a> Higher Fines Signs and Plaque (R2-6P, R2-10, and R2-11)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li><li><a href="/SoCal-Super-Standards/ca-mutcd/6g/#6g103ca">CA MUTCD 2026 &sect;6G.103(CA)</a> Moving Lane Closure Signs (W23-1 and SC10(CA), SC11(CA), SC13(CA), SC15(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b25">CA MUTCD 2026 &sect;2B.25</a> Higher Fines Signs and Plaque (R2-6P, R2-10, and R2-11)</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li><li><a href="/ca-mutcd/6g/#6g103ca">CA MUTCD 2026 &sect;6G.103(CA)</a> Moving Lane Closure Signs (W23-1 and SC10(CA), SC11(CA), SC13(CA), SC15(CA))</li></ul>

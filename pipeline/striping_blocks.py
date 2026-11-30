@@ -98,7 +98,7 @@ def write_block(code, parts, length, libredwg):
 def linetypes():
     """AutoCAD .lin entries (feet) for each broken stripe; a pattern that starts with a gap keeps its phase."""
     lines = [';; Caltrans 2026 striping details as AutoCAD linetypes. Units: feet (set LTSCALE 1 in feet drawings).',
-             ';; Source: SoCal Super Standards striping database, from Caltrans 2026 Standard Plans A20.']
+             ';; Source: Street Design Studio striping database, from Caltrans 2026 Standard Plans A20.']
     for rec in D:
         for n, r in enumerate(x for x in rec.get('rows') or [] if x.get('pat')):
             on, off, phase = r['pat']

@@ -14,8 +14,8 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path('dist')
-BASE = '/SoCal-Super-Standards/'
-ORIGIN = 'https://drzkid96.github.io'
+BASE = '/'
+ORIGIN = 'https://streetdesignstudio.github.io'
 # pages whose lists are drawn by script (the checker reads the HTML only), and indexes whose link text quotes a figure
 SCRIPTED = {BASE + 'bulletins/standards-status/'}
 QUOTING = {BASE + 'keywords/'}
@@ -71,7 +71,7 @@ def main(show_all=False):
             if not label or len(label) > 120:
                 continue
             full = urlsplit(urljoin(ORIGIN + route, unescape(href)))
-            if full.netloc != 'drzkid96.github.io' or not full.path.startswith(BASE):
+            if full.netloc != 'streetdesignstudio.github.io' or not full.path.startswith(BASE):
                 continue
             dest = unquote(full.path)
             if dest.endswith('.html'):

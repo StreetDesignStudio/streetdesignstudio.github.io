@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r49ca.webp" alt="R49(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r49ca.webp" alt="R49(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R49(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>No Ped Crossing Use Crosswalk Wa regulatory sign</dd>
 <dt>Legend</dt><dd>NO PED CROSSING USE CROSSWALK WA</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r49">R49 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r49">R49 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-12(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R49%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b57">CA MUTCD 2026 &sect;2B.57</a> Pedestrian Crossing Signs (R9-2 and R9-3)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b57">CA MUTCD 2026 &sect;2B.57</a> Pedestrian Crossing Signs (R9-2 and R9-3)</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/curb-parking-loading/">Curb, parking and loading zones</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/SoCal-Super-Standards/keywords/#c-crosswalk">crosswalk</a></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/topics/striping-intersections/">Lane lines, striping and intersection markings</a> <a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a> <a class="kchip tchip" href="/topics/curb-parking-loading/">Curb, parking and loading zones</a></dd></div><div><dt>Keyword Index</dt><dd><a class="kchip" href="/keywords/#c-crosswalk">crosswalk</a></dd></div></dl></section>
 <!-- /rel-sign -->

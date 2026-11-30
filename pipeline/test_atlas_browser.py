@@ -17,7 +17,7 @@ from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
-BASE = "/SoCal-Super-Standards/"
+BASE = "/"
 CITY_COUNTS = {"025": 7, "037": 88, "059": 34, "065": 28, "071": 24, "073": 18, "111": 10}
 PASADENA = "0656000"
 ANAHEIM = "0602000"
@@ -31,13 +31,9 @@ def serve_build():
             pass
 
     with TemporaryDirectory() as root:
-        prefix = BASE.strip("/")
-        if prefix:
-            (Path(root) / prefix).symlink_to(DIST, target_is_directory=True)
-            directory = root
-        else:
-            directory = str(DIST)
-        handler = partial(QuietHandler, directory=directory)
+        if BASE.strip("/"):
+            (Path(root) / BASE.strip("/")).symlink_to(DIST, target_is_directory=True)
+        handler = partial(QuietHandler, directory=root if BASE.strip("/") else str(Path(DIST).resolve()))
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()

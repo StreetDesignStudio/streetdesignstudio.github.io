@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 3 (page 74)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0074.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0074.webp" alt="S-70.4A sheet 1"></a><figcaption>Red Book S-70.4A, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/05-pages-65-80/#p74">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0074.webp"><img loading="lazy" src="/figs/ladot/red-book/p0074.webp" alt="S-70.4A sheet 1"></a><figcaption>Red Book S-70.4A, sheet 1. <a href="/ladot/red-book/05-pages-65-80/#p74">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Saw cut loops (octagonal or circular) to be used for existing installations only.</li>
@@ -34,7 +34,7 @@ tableOfContents: false
 
 ### Sheet 2 of 3 (page 75)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0075.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0075.webp" alt="S-70.4A sheet 2"></a><figcaption>Red Book S-70.4A, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/05-pages-65-80/#p75">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0075.webp"><img loading="lazy" src="/figs/ladot/red-book/p0075.webp" alt="S-70.4A sheet 2"></a><figcaption>Red Book S-70.4A, sheet 2. <a href="/ladot/red-book/05-pages-65-80/#p75">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">Notes (new track, embedded)</h5>
 <ol class="dwg-notes">
@@ -55,7 +55,7 @@ tableOfContents: false
 
 ### Sheet 3 of 3 (page 76)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0076.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0076.webp" alt="S-70.4A sheet 3"></a><figcaption>Red Book S-70.4A, sheet 3. <a href="/SoCal-Super-Standards/ladot/red-book/05-pages-65-80/#p76">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0076.webp"><img loading="lazy" src="/figs/ladot/red-book/p0076.webp" alt="S-70.4A sheet 3"></a><figcaption>Red Book S-70.4A, sheet 3. <a href="/ladot/red-book/05-pages-65-80/#p76">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Splices shall only be made in the handhole.</li>
@@ -64,4 +64,4 @@ tableOfContents: false
 <div class="dwg-callouts"><strong>Callouts:</strong> 3/4&quot; O.D. asphalt rubber filled hydraulic hose. 3/8&quot; O.D. asphalt rubber filled hydraulic hose to Type A Handhole. CVCC tee. Expansion joint. Twisted tail. Twisted clockwise (at least 2 turns per ft.) into a pair. Ballast, PCC or hot AC to match adjacent roadbed material. Precast reinforced concrete box. Conduit to termination pullbox. 2&quot; Schedule 80 PVC (30&quot; deep). Clean, crushed rock sump. Loop sealant. Cables of shielded loop conductor pairs. Portland cement concrete. 3&quot; min. around the handhole. Cast iron frame and cover.</div>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-70-1e/"><b>S-70.1E</b> Preformed Loop Installation<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-70-1d/"><b>S-70.1D</b> Bicycle Detector<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-70-1a/"><b>S-70.1A</b> Inductive Loop Installation<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Detection and communications:</b> <a href="/SoCal-Super-Standards/keywords/#c-loop">loop detector</a> &middot; <b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-pullbox">pull box</a>, <a href="/SoCal-Super-Standards/keywords/#c-conduit">conduit</a> &middot; <b>Rail crossings:</b> <a href="/SoCal-Super-Standards/keywords/#c-lrt">light rail</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-70-1e/"><b>S-70.1E</b> Preformed Loop Installation<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-70-1d/"><b>S-70.1D</b> Bicycle Detector<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-70-1a/"><b>S-70.1A</b> Inductive Loop Installation<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Detection and communications:</b> <a href="/keywords/#c-loop">loop detector</a> &middot; <b>Electrical and lighting:</b> <a href="/keywords/#c-pullbox">pull box</a>, <a href="/keywords/#c-conduit">conduit</a> &middot; <b>Rail crossings:</b> <a href="/keywords/#c-lrt">light rail</a></dd></div></dl></section>

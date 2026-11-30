@@ -10,7 +10,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/curb_face.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/curb_face.pmtiles",
           "sourceLayer": "curb_face",
           "minzoom": 13,
           "maxzoom": 17,
@@ -33,7 +33,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -57,7 +57,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/back_sidewalk.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/back_sidewalk.pmtiles",
           "sourceLayer": "back_sidewalk",
           "minzoom": 14,
           "maxzoom": 17,
@@ -80,7 +80,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -104,7 +104,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/driveway_x.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_x.pmtiles",
           "sourceLayer": "driveway_x",
           "minzoom": 15,
           "maxzoom": 17,
@@ -119,7 +119,7 @@
           "width": 1.2
         },
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/driveway_sides.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_sides.pmtiles",
           "sourceLayer": "driveway_sides",
           "minzoom": 15,
           "maxzoom": 17,
@@ -144,7 +144,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -168,7 +168,7 @@
       "geom": "point",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/ramp_inventory.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/ramp_inventory.pmtiles",
           "sourceLayer": "ramp_inventory",
           "minzoom": 13,
           "maxzoom": 16,
@@ -191,7 +191,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -211,7 +211,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
           "sourceLayer": "alley_sidewalk_areas",
           "minzoom": 14,
           "maxzoom": 17,
@@ -234,7 +234,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -254,7 +254,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
           "sourceLayer": "county_street_centerlines",
           "minzoom": 8,
           "maxzoom": 15,
@@ -269,7 +269,7 @@
           "width": 0.75
         },
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
           "sourceLayer": "county_street_centerlines",
           "minzoom": 8,
           "maxzoom": 15,
@@ -316,7 +316,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/pavement_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pavement_areas.pmtiles",
           "sourceLayer": "pavement_areas",
           "minzoom": 11,
           "maxzoom": 16,
@@ -359,7 +359,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/block_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/block_areas.pmtiles",
           "sourceLayer": "block_areas",
           "minzoom": 11,
           "maxzoom": 15,
@@ -402,7 +402,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
           "sourceLayer": "culver_freeway_areas",
           "minzoom": 11,
           "maxzoom": 15,
@@ -445,7 +445,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_water_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_water_areas.pmtiles",
           "sourceLayer": "culver_water_areas",
           "minzoom": 9,
           "maxzoom": 14,
@@ -488,7 +488,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
           "sourceLayer": "culver_state_park_areas",
           "minzoom": 9,
           "maxzoom": 14,
@@ -531,7 +531,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/osm_kerbs.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_kerbs.pmtiles",
           "sourceLayer": "osm_kerbs",
           "minzoom": 13,
           "maxzoom": 17,
@@ -579,7 +579,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
           "sourceLayer": "osm_transport_areas",
           "minzoom": 12,
           "maxzoom": 16,
@@ -627,7 +627,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
           "sourceLayer": "pasadena_curb_markings",
           "minzoom": 13,
           "maxzoom": 17,
@@ -673,7 +673,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
           "sourceLayer": "sidewalk_inventory_areas",
           "minzoom": 13,
           "maxzoom": 16,
@@ -718,7 +718,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
           "sourceLayer": "sidewalk_compliance_parcels",
           "minzoom": 13,
           "maxzoom": 16,
@@ -763,7 +763,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
           "sourceLayer": "noaa_lidar_tile_index",
           "minzoom": 9,
           "maxzoom": 13,
@@ -786,7 +786,7 @@
         "name": "NOAA LARIAC LiDAR",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -808,7 +808,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
           "sourceLayer": "noaa_dem_tile_index",
           "minzoom": 9,
           "maxzoom": 13,
@@ -831,7 +831,7 @@
         "name": "NOAA LARIAC DEM",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -853,7 +853,7 @@
       "geom": "polygon",
       "tiles": [
         {
-          "url": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
           "sourceLayer": "coverage_main_grid",
           "minzoom": 8,
           "maxzoom": 12,
@@ -898,14 +898,17 @@
     "driveways"
   ],
   "publication": {
-    "manifest": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/manifest.json",
-    "verification": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/publication-verified-20261130.json",
+    "manifest": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/manifest.json",
     "bytes": 297361420,
     "archives": 21,
     "sourceLayers": 20,
     "themes": 19,
-    "hostingCommit": "f16579f5997cafe0bdfba5582df908f3eb7552dc",
-    "hostingWorkflowRun": 46462322323,
-    "liveRangesVerified": true
+    "sourceVerification": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/publication-verified-20261130.json",
+    "sourceHostingCommit": "f16579f5997cafe0bdfba5582df908f3eb7552dc",
+    "sourceHostingWorkflowRun": 46462322323,
+    "sourceLiveRangesVerified": true,
+    "verification": "https://streetdesignstudio.github.io/streetdesign-map-data/data/publication-verified-20261130.json",
+    "hostingRepository": "StreetDesignStudio/streetdesign-map-data",
+    "liveRangesVerified": false
   }
 }

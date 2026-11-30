@@ -1,6 +1,6 @@
 /* Shared title, identifier, and full-text retrieval for the site and reference drawer. */
 (() => {
-  const base = '/SoCal-Super-Standards';
+  const base = '';
   const clean = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const compact = s => clean(s).replace(/ /g, '');
   // Hyphens distinguish California designations, e.g. G1-4(CA) and G14(CA).

@@ -6,7 +6,7 @@ Writes src/content/docs/bulletins/*.md, adds "Bulletin" entries to public/data/d
 """
 import html, json, os, re
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 CHECKED = "November 18, 2026"
 esc = lambda t: html.escape(str(t), quote=False)
 OUT = "src/content/docs/bulletins"

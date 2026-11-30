@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 2 (page 103)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0103.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0103.webp" alt="S-92.4 sheet 1"></a><figcaption>Red Book S-92.4, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p103">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0103.webp"><img loading="lazy" src="/figs/ladot/red-book/p0103.webp" alt="S-92.4 sheet 1"></a><figcaption>Red Book S-92.4, sheet 1. <a href="/ladot/red-book/07-pages-97-112/#p103">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <div class="dwg-callouts"><strong>Callouts:</strong> Sign arm 8XX-Strong pipe (max. sign weight = 750#). Post 8XX-Strong pipe. 5&#x27;X12&#x27; CMS (max.). 1&quot; conduit to T. S. (traffic signal) pull box. Cast in drilled hole, 36&quot; O.D. See Section A-A for reinforcing. Continuous 3/4&quot; bar, see Note 1 (Details A and B).</div>
 <p>The numbered notes referenced (Note 1) are not on this sheet and continue on sheet 2 of 2.</p>
@@ -26,7 +26,7 @@ tableOfContents: false
 
 ### Sheet 2 of 2 (page 104)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0104.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0104.webp" alt="S-92.4 sheet 2"></a><figcaption>Red Book S-92.4, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p104">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0104.webp"><img loading="lazy" src="/figs/ladot/red-book/p0104.webp" alt="S-92.4 sheet 2"></a><figcaption>Red Book S-92.4, sheet 2. <a href="/ladot/red-book/07-pages-97-112/#p104">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>Specifications. Design: 2001 American Association of State Highway and Transportation Officials (AASHTO) Standard Specifications for structural supports for Highway Signs, Luminaires, and Traffic Signals. Wind velocity: 85 miles per hour (MPH).</p>
 <h5 class="dwg-sub">General notes</h5>
@@ -42,4 +42,4 @@ tableOfContents: false
 <p>Detail callouts: Foundation concrete shall be 560-C-3250 (see reinf. in Sec. A-A).</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-92-2/"><b>S-92.2</b> 34&#x27; Cantilever Sign Standard and Foundation Details<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-99-0/"><b>S-99.0</b> Overhead Sign Structure Standard Drawings, Monotube Cantilever Sign<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-92-3/"><b>S-92.3</b> 22&#x27; Cantilever Sign Standard Detail<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-pullbox">pull box</a> &middot; <b>Poles, foundations and structures:</b> <a href="/SoCal-Super-Standards/keywords/#c-found">foundation</a>, <a href="/SoCal-Super-Standards/keywords/#c-overhead">overhead sign structure</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-92-2/"><b>S-92.2</b> 34&#x27; Cantilever Sign Standard and Foundation Details<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-99-0/"><b>S-99.0</b> Overhead Sign Structure Standard Drawings, Monotube Cantilever Sign<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-92-3/"><b>S-92.3</b> 22&#x27; Cantilever Sign Standard Detail<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/keywords/#c-pullbox">pull box</a> &middot; <b>Poles, foundations and structures:</b> <a href="/keywords/#c-found">foundation</a>, <a href="/keywords/#c-overhead">overhead sign structure</a></dd></div></dl></section>

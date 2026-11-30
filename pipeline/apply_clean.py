@@ -9,7 +9,7 @@ import glob, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from apply_clean_util import clean_notes, notes_html
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = html.escape
 U = {}
 for f in sorted(glob.glob("data/clean/*.json")):

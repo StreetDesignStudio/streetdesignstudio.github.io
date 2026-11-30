@@ -45,18 +45,19 @@ const cityAgencyDocs = [
 const ladotDocs = ladotCfg.map(doc => ({ label: doc.short, link: `/${doc.slug}/` }));
 
 export default defineConfig({
-  site: 'https://drzkid96.github.io',
-  base: '/SoCal-Super-Standards',
+  site: 'https://streetdesignstudio.github.io',
   trailingSlash: 'always',
-  redirects: Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('.standards/redirects.json','utf8'))).map(([from, to]) => [from, '/SoCal-Super-Standards'+to])),
+  redirects: Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('.standards/redirects.json','utf8'))).map(([from, to]) => [from, ''+to])),
   integrations: [
     { name: 'article-citations', hooks: { 'astro:build:done': ({ dir }) => {
       execFileSync('python3', ['pipeline/link_citations.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
       execFileSync('python3', ['pipeline/optimize_reader_media.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
     } } },
     starlight({
-      title: 'SoCal Super Standards',
-      description: 'Southern California transportation standards. Browse by municipality, issuing agency, guide, design topic or drawing number.',
+      title: 'Street Design Studio',
+      logo: { src: './src/assets/logo.svg', alt: '' },
+      favicon: '/favicon.svg',
+      description: 'Southern California transportation design standards hub. Browse by municipality, issuing agency, guide, design topic or drawing number.',
       customCss: [
         '@fontsource/albert-sans/400.css',
         '@fontsource/albert-sans/500.css',
@@ -71,7 +72,6 @@ export default defineConfig({
         './src/styles/shell.css',
         './src/styles/density.css',
       ],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/drzkid96/SoCal-Super-Standards' }],
       lastUpdated: false,
       components: {
         Header: './src/components/Header.astro',
@@ -81,17 +81,22 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       head: [
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/jurisdiction.js?v=' + scriptVersion('jurisdiction'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/search.js?v=' + scriptVersion('search'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/site.js?v=' + scriptVersion('site'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/reference-tools.js?v=' + scriptVersion('reference-tools'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/sheets.js?v=' + scriptVersion('sheets'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/recent-pages.js?v=' + scriptVersion('recent-pages'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/reader-size.js?v=' + scriptVersion('reader-size'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/sliders.js?v=' + scriptVersion('sliders'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/page-tools.js?v=' + scriptVersion('page-tools'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/calculations.js?v=' + scriptVersion('calculations'), defer: true } },
-        { tag: 'script', attrs: { src: '/SoCal-Super-Standards/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#00574A' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'Street Design Studio' } },
+        { tag: 'script', attrs: { src: '/js/jurisdiction.js?v=' + scriptVersion('jurisdiction'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/search.js?v=' + scriptVersion('search'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/site.js?v=' + scriptVersion('site'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/reference-tools.js?v=' + scriptVersion('reference-tools'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/sheets.js?v=' + scriptVersion('sheets'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/recent-pages.js?v=' + scriptVersion('recent-pages'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/reader-size.js?v=' + scriptVersion('reader-size'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/sliders.js?v=' + scriptVersion('sliders'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/page-tools.js?v=' + scriptVersion('page-tools'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/calculations.js?v=' + scriptVersion('calculations'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
       ],
       routeMiddleware: './src/lib/boe-navigation.ts',
       pagination: true,

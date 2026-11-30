@@ -15,7 +15,7 @@ tableOfContents: false
 
 ## Sheet
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0112.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0112.webp" alt="S-77.8A sheet 1"></a><figcaption>Red Book S-77.8A, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p112">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0112.webp"><img loading="lazy" src="/figs/ladot/red-book/p0112.webp" alt="S-77.8A sheet 1"></a><figcaption>Red Book S-77.8A, sheet 1. <a href="/ladot/red-book/07-pages-97-112/#p112">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">The width dimension, &quot;A&quot;, should be 5&quot; typical (TYP.) and the corner radius dimension, &quot;R&quot;, should be 2&quot; TYP. The backplate shall have a nominal thickness of 1/8&quot;. All outside and inside edges shall be formed with a 1/2&quot; to 5/8&quot; flange (inside dimension), turned away from the front surface.</li>
@@ -27,4 +27,4 @@ tableOfContents: false
 <p>Callout: 2-inch yellow retroreflective strip.</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/SoCal-Super-Standards/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/SoCal-Super-Standards/keywords/#c-signal">traffic signal</a>, <a href="/SoCal-Super-Standards/keywords/#c-sighead">signal head</a>, <a href="/SoCal-Super-Standards/keywords/#c-backplate">backplate</a> &middot; <b>Intersection and street geometry:</b> <a href="/SoCal-Super-Standards/keywords/#c-radius">curb radius</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/keywords/#c-signal">traffic signal</a>, <a href="/keywords/#c-sighead">signal head</a>, <a href="/keywords/#c-backplate">backplate</a> &middot; <b>Intersection and street geometry:</b> <a href="/keywords/#c-radius">curb radius</a></dd></div></dl></section>

@@ -16,7 +16,7 @@ import re
 from html import escape, unescape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 PUBLIC = Path('public')
 # published drawings and manual pages; photographs and maps are pictures, not sheets
 SHEET_SOURCES = {'ladot', 'caltrans', 'burbank', 'pasadena', 'culver-city', 'long-beach', 'torrance', 'palmdale', 'gardena',

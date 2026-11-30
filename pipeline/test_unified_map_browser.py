@@ -107,8 +107,10 @@ def diagnose_reference_http(manifest):
         parsed = urlsplit(url)
         report = {"sourceLayer": tile["sourceLayer"], "requested": parsed.netloc + parsed.path}
         try:
-            if parsed.scheme != "https":
-                raise ValueError("Expected HTTPS reference archive")
+            if (parsed.scheme != "https" or parsed.netloc != "streetdesignstudio.github.io"
+                    or not parsed.path.startswith("/streetdesign-map-data/data/basemap/2026-11-30/")
+                    or not parsed.path.endswith(".pmtiles")):
+                raise ValueError("Unexpected reference archive host or path")
             request = urllib.request.Request(url, headers={"Range": "bytes=0-126", "User-Agent": "SSS-map-review"})
             try:
                 response = urllib.request.urlopen(request, timeout=10)
@@ -130,7 +132,7 @@ def capture_browser_diagnostics(browser):
     def archive_path(url):
         parsed = urlsplit(url)
         return (parsed.netloc + parsed.path
-                if parsed.netloc == "drzkid96.github.io" and parsed.path.startswith("/fp-sign-inventory/")
+                if parsed.netloc == "streetdesignstudio.github.io" and parsed.path.startswith("/streetdesign-map-data/")
                 and parsed.path.endswith(".pmtiles") else None)
 
     requests, network = {}, []
@@ -312,7 +314,7 @@ def run(browser, base):
 
     # A failed live catalog uses the bundled snapshot and preserves saved choices.
     browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS + [
-        "*fp-sign-inventory/data/layers.json*", "*fp-sign-inventory/data/layers/index.json*",
+        "*streetdesign-map-data/data/layers.json*", "*streetdesign-map-data/data/layers/index.json*",
     ]})
 
     # Legacy sign queries are harmless; shared parameters and camera hashes survive changes.

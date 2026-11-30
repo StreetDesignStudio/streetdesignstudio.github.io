@@ -6,7 +6,7 @@ tableOfContents: false
 
 <div id="sign-import-root" data-auto-import></div>
 <noscript>Enable JavaScript to read a PDF or screenshot in this browser.</noscript>
-<link rel="stylesheet" href="/SoCal-Super-Standards/js/sign-import.css">
-<script type="module" src="/SoCal-Super-Standards/js/sign-import.mjs"></script>
-<script defer src="/SoCal-Super-Standards/js/sign-cart-zip.js"></script>
-<script defer src="/SoCal-Super-Standards/js/sign-cart.js"></script>
+<link rel="stylesheet" href="/js/sign-import.css">
+<script type="module" src="/js/sign-import.mjs"></script>
+<script defer src="/js/sign-cart-zip.js"></script>
+<script defer src="/js/sign-cart.js"></script>

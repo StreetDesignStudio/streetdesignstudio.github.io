@@ -4,21 +4,21 @@ description: Sign, pavement marking, signal and survey blocks as DWG, block edit
 tableOfContents: false
 ---
 
-<link rel="stylesheet" href="/SoCal-Super-Standards/js/block-cart.css">
-<script src="/SoCal-Super-Standards/js/pavement-alphabet.js" defer></script>
-<script src="/SoCal-Super-Standards/js/block-generators.js" defer></script>
-<script src="/SoCal-Super-Standards/js/block-cart.js" defer></script>
+<link rel="stylesheet" href="/js/block-cart.css">
+<script src="/js/pavement-alphabet.js" defer></script>
+<script src="/js/block-generators.js" defer></script>
+<script src="/js/block-cart.js" defer></script>
 
 <p class="landing-lede">Every block is an AutoCAD 2000 DWG that opens in any release. Pick blocks from a library, add them to the cart, and download one drawing with all of them.</p>
 
 <h2 id="libraries">1 · Pick blocks</h2>
 
 <div class="cad-hub-grid">
-<a class="cad-hub-card" href="/SoCal-Super-Standards/signs/cad/"><img src="/SoCal-Super-Standards/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Legend-cell blocks in FHWA lettering, a legend builder and a PDF sign chart</span></a>
-<a class="cad-hub-card" href="/SoCal-Super-Standards/markings/cad/"><img src="/SoCal-Super-Standards/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans arrows, words, symbols and crosswalks at true size, with proposed, existing and remove states</span></a>
-<a class="cad-hub-card" href="/SoCal-Super-Standards/signals/cad/"><img src="/SoCal-Super-Standards/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal and survey blocks</strong><span>Caltrans ES-1 electrical symbols, LA signal plan blocks and survey symbols</span></a>
-<a class="cad-hub-card" href="/SoCal-Super-Standards/markings/line-types/#cad-line-types"><img src="/SoCal-Super-Standards/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Line types</strong><span>Striping, signal and utility line type packages for long runs</span></a>
-<a class="cad-hub-card" href="/SoCal-Super-Standards/details/?agency=LADOT"><img src="/SoCal-Super-Standards/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>LADOT standard drawings</strong><span>Every MPP 531, MPP 521 and Red Book drawing as a DWG, one layout per sheet</span></a>
+<a class="cad-hub-card" href="/signs/cad/"><img src="/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Legend-cell blocks in FHWA lettering, a legend builder and a PDF sign chart</span></a>
+<a class="cad-hub-card" href="/markings/cad/"><img src="/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans arrows, words, symbols and crosswalks at true size, with proposed, existing and remove states</span></a>
+<a class="cad-hub-card" href="/signals/cad/"><img src="/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal and survey blocks</strong><span>Caltrans ES-1 electrical symbols, LA signal plan blocks and survey symbols</span></a>
+<a class="cad-hub-card" href="/markings/line-types/#cad-line-types"><img src="/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Line types</strong><span>Striping, signal and utility line type packages for long runs</span></a>
+<a class="cad-hub-card" href="/details/?agency=LADOT"><img src="/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>LADOT standard drawings</strong><span>Every MPP 531, MPP 521 and Red Book drawing as a DWG, one layout per sheet</span></a>
 </div>
 
 <h2 id="make">2 · Make a custom block</h2>
@@ -26,7 +26,7 @@ tableOfContents: false
 <div class="cad-make">
 <button type="button" data-block-editor="pavetext"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>
 <button type="button" data-block-editor="crosswalk"><strong>Crosswalks and bike crossings</strong><span>Crosswalks, green bike crossings, green panels and limit lines to your dimensions</span></button>
-<a href="/SoCal-Super-Standards/signs/?cart=1"><strong>Sign legend</strong><span>A plan legend table from the signs you select, in sign-code order</span></a>
+<a href="/signs/?cart=1"><strong>Sign legend</strong><span>A plan legend table from the signs you select, in sign-code order</span></a>
 <button type="button" onclick="window.SSSBlockCart&&SSSBlockCart.open()"><strong>Block cart</strong><span>One drawing with every block you added, a sheet per group at your plan scale</span></button>
 </div>
 
@@ -36,12 +36,12 @@ tableOfContents: false
 
 | File | Use |
 |---|---|
-| [ARCH-D-SHEET.dwt](/SoCal-Super-Standards/downloads/cad-tools/ARCH-D-SHEET.dwt) | 24 x 36 in sheet template (feet) with the standard layers, NOPLOT and a title strip |
-| [BASEMAP-EXISTING.dwt](../downloads/cad-tools/BASEMAP-EXISTING.dwt) | Existing-conditions base map template (feet): base map layers, no-plot layers, striping line types and legend blocks. [Rules](base-map/) |
-| [PLAN-BLACK.ctb](/SoCal-Super-Standards/downloads/cad-tools/PLAN-BLACK.ctb) | Plot style: every color plots black |
-| [STRIPING-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
-| [SIGNAL-PLAN.lin](/SoCal-Super-Standards/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
-| [SURVEY-UTILITY.lin](/SoCal-Super-Standards/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
+| [ARCH-D-SHEET.dwt](/downloads/cad-tools/ARCH-D-SHEET.dwt) | 24 x 36 in sheet template (feet) with the standard layers, NOPLOT and a title strip |
+| [BASEMAP-EXISTING.dwt](/downloads/cad-tools/BASEMAP-EXISTING.dwt) | Existing-conditions base map template (feet): base map layers, no-plot layers, striping line types and legend blocks. [Rules](/cad/base-map/) |
+| [PLAN-BLACK.ctb](/downloads/cad-tools/PLAN-BLACK.ctb) | Plot style: every color plots black |
+| [STRIPING-PLAN.lin](/downloads/cad-tools/STRIPING-PLAN.lin) | Striping line types: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet |
+| [SIGNAL-PLAN.lin](/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal line types: conduit, remove conduit and equipment, substructure, abandon, in feet |
+| [SURVEY-UTILITY.lin](/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey line types: painted and plain utilities, fences, slopes, edge of pavement, in plotted inches |
 
 <h2 id="howto">4 · Use in AutoCAD</h2>
 
@@ -65,6 +65,6 @@ tableOfContents: false
 | Red-colored pavement | RGB 157, 71, 58 (#9D473A), index 13 · FHWA Interim Approval IA-22, center of the daytime color box |
 | Non-plotting frames | NOPLOT (plot off) around every colored field hatch |
 
-Sources: [FHWA IA-14](https://mutcd.fhwa.dot.gov/resources/interim_approval/ia14) · [FHWA IA-22](https://mutcd.fhwa.dot.gov/resources/interim_approval/ia22/index.htm) · [CA MUTCD Chapter 3H](/SoCal-Super-Standards/ca-mutcd/3h/)
+Sources: [FHWA IA-14](https://mutcd.fhwa.dot.gov/resources/interim_approval/ia14) · [FHWA IA-22](https://mutcd.fhwa.dot.gov/resources/interim_approval/ia22/index.htm) · [CA MUTCD Chapter 3H](/ca-mutcd/3h/)
 
 </details>

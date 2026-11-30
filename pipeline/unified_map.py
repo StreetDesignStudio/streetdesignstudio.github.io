@@ -13,7 +13,7 @@ import zipfile
 from current_catalog import BASE
 REFERENCE = Path('data/reference/map')
 PUBLIC = Path('public/data')
-PRODUCER = 'https://drzkid96.github.io/fp-sign-inventory/'
+PRODUCER = 'https://streetdesignstudio.github.io/streetdesign-map-data/'
 
 
 def read(path):
@@ -114,6 +114,7 @@ def data_catalog():
         'The source date describes the observation or inventory; a retrieval date describes when a copy was obtained.',
         link(BASE+'/map/', 'Open the street map')+' · '+link(BASE+'/map/concept/', 'Export a concept sketch')+' · '+link(BASE+'/cad/base-map/', 'Existing-conditions CAD kit'),
         '## Street data',
+        'The street-data tiles are public. Full layer exports and the combined GeoPackage in the project GitHub release require repository access.',
         '<p id="street-catalog-status" role="status">Saved inventory: 30 November 2026. Checking published updates…</p>',
         '<p>Measurements are limited to 2021 onward. Inventories retain the publisher’s update or retrieval date. '
         'Transit feeds are retrieved schedules; their published service periods can already have ended. '

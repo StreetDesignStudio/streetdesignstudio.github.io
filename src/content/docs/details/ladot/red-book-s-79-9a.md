@@ -15,7 +15,7 @@ tableOfContents: false
 
 ## Sheet
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0095.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0095.webp" alt="S-79.9A sheet 1"></a><figcaption>Red Book S-79.9A, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/06-pages-81-96/#p95">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0095.webp"><img loading="lazy" src="/figs/ladot/red-book/p0095.webp" alt="S-79.9A sheet 1"></a><figcaption>Red Book S-79.9A, sheet 1. <a href="/ladot/red-book/06-pages-81-96/#p95">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">NOTES</h5>
 <ol class="dwg-notes">
@@ -30,4 +30,4 @@ tableOfContents: false
 <div class="dwg-callouts"><strong>Callouts:</strong> 100 amps load center. Circuit breakers. 2-3&quot; conduits. Cabinet opening 10&quot;. Front view (inside cabinet). Side view.</div>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-52-1-3/"><b>S-52.1.3</b> Foundation, Type F-332<span>Red Book</span></a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-cabinet">controller cabinet</a>, <a href="/SoCal-Super-Standards/keywords/#c-service">electrical service</a> &middot; <b>Poles, foundations and structures:</b> <a href="/SoCal-Super-Standards/keywords/#c-pole">signal standard</a>, <a href="/SoCal-Super-Standards/keywords/#c-found">foundation</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-52-1-3/"><b>S-52.1.3</b> Foundation, Type F-332<span>Red Book</span></a></dd></div><div><dt>Index entries</dt><dd><b>Electrical and lighting:</b> <a href="/keywords/#c-cabinet">controller cabinet</a>, <a href="/keywords/#c-service">electrical service</a> &middot; <b>Poles, foundations and structures:</b> <a href="/keywords/#c-pole">signal standard</a>, <a href="/keywords/#c-found">foundation</a></dd></div></dl></section>

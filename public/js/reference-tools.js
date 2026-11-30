@@ -1,6 +1,6 @@
 (() => {
-  const base='/SoCal-Super-Standards', article=document.querySelector('.sl-markdown-content');
-  if(!article || /^\/SoCal-Super-Standards\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas]') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
+  const base='', article=document.querySelector('.sl-markdown-content');
+  if(!article || /^\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas]') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
   const heading=document.querySelector('h1')?.textContent.trim() || document.title.split('|')[0];
   const manual=location.pathname.includes('/ca-mutcd/')?'Caltrans · California MUTCD 2026':location.pathname.includes('/mutcd/')?'FHWA · MUTCD 11th Edition Revision 1':'';
   const title=manual ? manual+' · '+heading : heading;
@@ -76,7 +76,7 @@
   async function imagePage(pdf,src){const c=await picture(src),data=await bytes(c,'image/jpeg'),img=await pdf.embedJpg(await data.arrayBuffer());const scale=792/Math.max(c.width,c.height);pdf.addPage([c.width*scale,c.height*scale]).drawImage(img,{x:0,y:0,width:c.width*scale,height:c.height*scale});}
   async function single(src,name){const pdf=await (await library()).PDFDocument.create();await imagePage(pdf,src);save(await pdf.save(),name,'application/pdf');}
   const publisher=article.querySelector('.reg-credit a')?.href || (operator?article.querySelector('a[href^="https://"]')?.href:null);
-  const citation=(label,url)=>[label,...(publisher?['Publisher '+publisher]:[]),'SoCal Super Standards','Accessed '+new Date().toISOString().slice(0,10),url].join('. ');
+  const citation=(label,url)=>[label,...(publisher?['Publisher '+publisher]:[]),'Street Design Studio','Accessed '+new Date().toISOString().slice(0,10),url].join('. ');
   function figureLabel(fig,im,index){
     const caption=fig.querySelector('figcaption')?.cloneNode(true);
     if(caption){
@@ -375,7 +375,7 @@
   const offersDwg=article.querySelector('a[href$=".dwg"],a[href*=".dwg?"],[data-primary-cad],.block-card,.cad-library');
   if(offersDwg)for(const b of [...top.querySelectorAll('button')])if(/PDF$/.test(b.textContent.trim()))b.remove();
   if(article.querySelector('.mcat-sec,.sseries,.cad-hub-grid,.design-tools,.home-tasks,.block-grid,.cad-library')||
-     (!book&&/^\/SoCal-Super-Standards\/[^/]+\/$/.test(location.pathname)))top.remove();
+     (!book&&/^\/[^/]+\/$/.test(location.pathname)))top.remove();
   const singleSign=article.querySelector('.sdetail-img > .sign-art:only-child .figure-actions');
   if(singleSign){
     singleSign.append(...top.children);top.remove();

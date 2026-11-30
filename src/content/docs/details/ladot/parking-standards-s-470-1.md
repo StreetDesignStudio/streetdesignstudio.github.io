@@ -17,15 +17,15 @@ tableOfContents: false
 
 ### Sheet 1 of 8 (page 78)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0078.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0078.webp" alt="S-470-1 sheet 1"></a><figcaption>Parking Standards S-470-1, sheet 1. <a href="/SoCal-Super-Standards/ladot/parking/04-pages-61-80/#p78">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0078.webp"><img loading="lazy" src="/figs/ladot/parking/p0078.webp" alt="S-470-1 sheet 1"></a><figcaption>Parking Standards S-470-1, sheet 1. <a href="/ladot/parking/04-pages-61-80/#p78">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 2 of 8 (page 79)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0079.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0079.webp" alt="S-470-1 sheet 2"></a><figcaption>Parking Standards S-470-1, sheet 2. <a href="/SoCal-Super-Standards/ladot/parking/04-pages-61-80/#p79">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0079.webp"><img loading="lazy" src="/figs/ladot/parking/p0079.webp" alt="S-470-1 sheet 2"></a><figcaption>Parking Standards S-470-1, sheet 2. <a href="/ladot/parking/04-pages-61-80/#p79">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 3 of 8 (page 80)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0080.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0080.webp" alt="S-470-1 sheet 3"></a><figcaption>Parking Standards S-470-1, sheet 3. <a href="/SoCal-Super-Standards/ladot/parking/04-pages-61-80/#p80">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0080.webp"><img loading="lazy" src="/figs/ladot/parking/p0080.webp" alt="S-470-1 sheet 3"></a><figcaption>Parking Standards S-470-1, sheet 3. <a href="/ladot/parking/04-pages-61-80/#p80">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <div class="dwg-callouts"><strong>Note:</strong> For fire truck clearance, no obstruction taller than 6&quot; shall be permitted within 3 ft. of the curb. On-street parking shall be prohibited. (This note applies to the cul-de-sac.)</div>
 <p>Labels and callouts: OTHER PUBLIC RIGHTS-OF-WAY; SHARED STREET; PEDESTRIAN WALKWAY; ONE-WAY SERVICE ROAD; BI-DIRECTIONAL SERVICE ROAD; ARTERIAL STREET; CUL-DE-SAC; TRANSITIONAL EXTENSIONS; STANDARD FLARE SECTION (PLAN VIEW); ALLEYS; STANDARD TURNING AREA (PLAN VIEW); MINIMUM TURNING AREA (PLAN VIEW); STANDARD CUT CORNERS FOR 90 degree INTERSECTION (PLAN VIEW); STANDARD CROSS-SECTION (PLAN VIEW); P.I. of PL (point of intersection of property line); R=25&#x27;; 30X; 150&#x27;; MAY BE UNSYMMETRICAL; Red wood header or join existing (EX) concrete at property line (PL).</p>
@@ -33,7 +33,7 @@ tableOfContents: false
 
 ### Sheet 4 of 8 (page 81)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0081.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0081.webp" alt="S-470-1 sheet 4"></a><figcaption>Parking Standards S-470-1, sheet 4. <a href="/SoCal-Super-Standards/ladot/parking/05-pages-81-100/#p81">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0081.webp"><img loading="lazy" src="/figs/ladot/parking/p0081.webp" alt="S-470-1 sheet 4"></a><figcaption>Parking Standards S-470-1, sheet 4. <a href="/ladot/parking/05-pages-81-100/#p81">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">NOTES</h5>
 <ol class="dwg-notes">
@@ -59,15 +59,15 @@ tableOfContents: false
 
 ### Sheet 5 of 8 (page 130)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0130.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0130.webp" alt="S-470-1 sheet 5"></a><figcaption>Parking Standards S-470-1, sheet 5. <a href="/SoCal-Super-Standards/ladot/parking/07-pages-121-140/#p130">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0130.webp"><img loading="lazy" src="/figs/ladot/parking/p0130.webp" alt="S-470-1 sheet 5"></a><figcaption>Parking Standards S-470-1, sheet 5. <a href="/ladot/parking/07-pages-121-140/#p130">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 6 of 8 (page 131)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0131.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0131.webp" alt="S-470-1 sheet 6"></a><figcaption>Parking Standards S-470-1, sheet 6. <a href="/SoCal-Super-Standards/ladot/parking/07-pages-121-140/#p131">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0131.webp"><img loading="lazy" src="/figs/ladot/parking/p0131.webp" alt="S-470-1 sheet 6"></a><figcaption>Parking Standards S-470-1, sheet 6. <a href="/ladot/parking/07-pages-121-140/#p131">Open in the document</a>.</figcaption></figure>
 
 ### Sheet 7 of 8 (page 132)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0132.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0132.webp" alt="S-470-1 sheet 7"></a><figcaption>Parking Standards S-470-1, sheet 7. <a href="/SoCal-Super-Standards/ladot/parking/07-pages-121-140/#p132">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0132.webp"><img loading="lazy" src="/figs/ladot/parking/p0132.webp" alt="S-470-1 sheet 7"></a><figcaption>Parking Standards S-470-1, sheet 7. <a href="/ladot/parking/07-pages-121-140/#p132">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <div class="dwg-callouts"><strong>Note:</strong> For fire truck clearance, no obstruction taller than 6&quot; shall be permitted within 3 ft. of the curb. On-street parking shall be prohibited. (This note applies to the cul-de-sac.)</div>
 <p>Labels and callouts: OTHER PUBLIC RIGHTS-OF-WAY; SHARED STREET; PEDESTRIAN WALKWAY; ONE-WAY SERVICE ROAD; BI-DIRECTIONAL SERVICE ROAD; ARTERIAL STREET; CUL-DE-SAC; TRANSITIONAL EXTENSIONS; STANDARD FLARE SECTION (PLAN VIEW); ALLEYS; STANDARD TURNING AREA (PLAN VIEW); MINIMUM TURNING AREA (PLAN VIEW); STANDARD CUT CORNERS FOR 90 degree INTERSECTION (PLAN VIEW); STANDARD CROSS-SECTION (PLAN VIEW); P.I. of PL (point of intersection of property line); R=25&#x27;; 30X; 150&#x27;; MAY BE UNSYMMETRICAL; Red wood header or join existing (EX) concrete at property line (PL).</p>
@@ -75,7 +75,7 @@ tableOfContents: false
 
 ### Sheet 8 of 8 (page 133)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/parking/p0133.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/parking/p0133.webp" alt="S-470-1 sheet 8"></a><figcaption>Parking Standards S-470-1, sheet 8. <a href="/SoCal-Super-Standards/ladot/parking/07-pages-121-140/#p133">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/parking/p0133.webp"><img loading="lazy" src="/figs/ladot/parking/p0133.webp" alt="S-470-1 sheet 8"></a><figcaption>Parking Standards S-470-1, sheet 8. <a href="/ladot/parking/07-pages-121-140/#p133">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">NOTES</h5>
 <ol class="dwg-notes">
@@ -99,4 +99,4 @@ tableOfContents: false
 </ol>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Similar at other agencies</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/burbank/burbank-std-plans-bt-406/"><b>BT-406</b> Driveway Transitions<span>Burbank Std. Plans</span></a></dd></div><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/SoCal-Super-Standards/bulletins/caltrans-dib-90/"><b>DIB 90</b> Diverging Diamond Interchange<span>Caltrans bulletins</span></a><a class="xchip" href="/SoCal-Super-Standards/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Index entries</dt><dd><b>Pedestrians and accessibility:</b> <a href="/SoCal-Super-Standards/keywords/#c-sidewalk">sidewalk</a> &middot; <b>Intersection and street geometry:</b> <a href="/SoCal-Super-Standards/keywords/#c-driveway">driveway</a>, <a href="/SoCal-Super-Standards/keywords/#c-xsection">street cross-section</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Similar at other agencies</dt><dd><a class="xchip" href="/details/burbank/burbank-std-plans-bt-406/"><b>BT-406</b> Driveway Transitions<span>Burbank Std. Plans</span></a></dd></div><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/bulletins/caltrans-dib-90/"><b>DIB 90</b> Diverging Diamond Interchange<span>Caltrans bulletins</span></a><a class="xchip" href="/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Index entries</dt><dd><b>Pedestrians and accessibility:</b> <a href="/keywords/#c-sidewalk">sidewalk</a> &middot; <b>Intersection and street geometry:</b> <a href="/keywords/#c-driveway">driveway</a>, <a href="/keywords/#c-xsection">street cross-section</a></dd></div></dl></section>

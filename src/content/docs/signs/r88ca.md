@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r88ca.webp" alt="R88(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r88ca.webp" alt="R88(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R88(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Left Lan E Do Not Stop regulatory sign</dd>
 <dt>Legend</dt><dd>LEFT LAN E DO NOT STOP</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r88">R88 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r88">R88 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2G-1(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R88%28CA%29">LA County street map</a></dd>
@@ -31,4 +31,4 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2g/#2g03">CA MUTCD 2026 &sect;2G.03</a> Regulatory Signs for Preferential Lanes – General</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2g/#2g102ca">CA MUTCD 2026 &sect;2G.102(CA)</a> Regulatory Signs for Preferential Lanes at Metered On-Ramps</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2g/#2g03">CA MUTCD 2026 &sect;2G.03</a> Regulatory Signs for Preferential Lanes – General</li><li><a href="/ca-mutcd/2g/#2g102ca">CA MUTCD 2026 &sect;2G.102(CA)</a> Regulatory Signs for Preferential Lanes at Metered On-Ramps</li></ul>

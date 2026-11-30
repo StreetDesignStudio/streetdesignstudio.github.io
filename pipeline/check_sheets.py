@@ -11,7 +11,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 dist = Path('dist')
 fails = []
 details = json.loads((dist / 'data/details.json').read_text())

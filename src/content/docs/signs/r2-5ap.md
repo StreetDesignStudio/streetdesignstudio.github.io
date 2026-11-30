@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/R2-5aP.svg" alt="R2-5aP"></div>
+<div class="sdetail-img"><img src="/signs/R2-5aP.svg" alt="R2-5aP"></div>
 <div class="sdetail-info">
 <p class="scode-big">R2-5aP</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Citywide plaque</dd>
 <dt>Legend</dt><dd>CITYWIDE (PLAQUE)</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r2">R2 &middot; Speed limits</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r2">R2 &middot; Speed limits</a></dd>
 <dt>Colors</dt><dd>LEGEND, BORDER — BLACK BACKGROUND — WHITE (RETROREFLECTIVE)</dd>
 <dt>Source</dt><dd>FHWA SHS 2024, Releases 1-4, page 2-29</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R2-5aP">LA County street map</a></dd>
@@ -33,8 +33,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li><li><a href="/SoCal-Super-Standards/mutcd/2b/#2b21">MUTCD 11E R1 &sect;2B.21</a> Speed Limit Sign (R2-1)</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li><li><a href="/mutcd/2b/#2b21">MUTCD 11E R1 &sect;2B.21</a> Speed Limit Sign (R2-1)</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/r2-5p/"><img loading="lazy" src="/SoCal-Super-Standards/signs/R2-5P.svg" alt="R2-5P"><span><b>R2-5P</b> Unless Otherwise Posted plaque</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r2-5bp/"><img loading="lazy" src="/SoCal-Super-Standards/signs/R2-5bP.svg" alt="R2-5bP"><span><b>R2-5bP</b> Neighborhood plaque</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/r2-5cp/"><img loading="lazy" src="/SoCal-Super-Standards/signs/R2-5cP.svg" alt="R2-5cP"><span><b>R2-5cP</b> Residential plaque</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/r2-5p/"><img loading="lazy" src="/signs/R2-5P.svg" alt="R2-5P"><span><b>R2-5P</b> Unless Otherwise Posted plaque</span></a><a class="rsign" href="/signs/r2-5bp/"><img loading="lazy" src="/signs/R2-5bP.svg" alt="R2-5bP"><span><b>R2-5bP</b> Neighborhood plaque</span></a><a class="rsign" href="/signs/r2-5cp/"><img loading="lazy" src="/signs/R2-5cP.svg" alt="R2-5cP"><span><b>R2-5cP</b> Residential plaque</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

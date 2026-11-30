@@ -7,7 +7,7 @@ import re
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Markings'),
             ('signals/cad', 'Signals and survey'),
             ('markings/line-types', 'Line types', 'cad-line-types'), ('cad/base-map', 'Base map'),

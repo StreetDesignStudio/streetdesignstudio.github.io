@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 6 (page 124)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0124.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0124.webp" alt="S-70.3A sheet 1"></a><figcaption>Red Book S-70.3A, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p124">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0124.webp"><img loading="lazy" src="/figs/ladot/red-book/p0124.webp" alt="S-70.3A sheet 1"></a><figcaption>Red Book S-70.3A, sheet 1. <a href="/ladot/red-book/08-pages-113-128/#p124">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1"><strong>This drawing depicts a two sensor configuration.</strong> Each sensor can accomodate up to two loops.</li>
@@ -29,7 +29,7 @@ tableOfContents: false
 
 ### Sheet 2 of 6 (page 125)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0125.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0125.webp" alt="S-70.3A sheet 2"></a><figcaption>Red Book S-70.3A, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p125">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0125.webp"><img loading="lazy" src="/figs/ladot/red-book/p0125.webp" alt="S-70.3A sheet 2"></a><figcaption>Red Book S-70.3A, sheet 2. <a href="/ladot/red-book/08-pages-113-128/#p125">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Install C20 harness and panel on rack above C2 panel.</li>
@@ -39,7 +39,7 @@ tableOfContents: false
 
 ### Sheet 3 of 6 (page 126)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0126.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0126.webp" alt="S-70.3A sheet 3"></a><figcaption>Red Book S-70.3A, sheet 3. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p126">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0126.webp"><img loading="lazy" src="/figs/ladot/red-book/p0126.webp" alt="S-70.3A sheet 3"></a><figcaption>Red Book S-70.3A, sheet 3. <a href="/ladot/red-book/08-pages-113-128/#p126">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Connect 2070 cable end to the 2070 C21S port.</li>
@@ -51,7 +51,7 @@ tableOfContents: false
 
 ### Sheet 4 of 6 (page 127)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0127.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0127.webp" alt="S-70.3A sheet 4"></a><figcaption>Red Book S-70.3A, sheet 4. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p127">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0127.webp"><img loading="lazy" src="/figs/ladot/red-book/p0127.webp" alt="S-70.3A sheet 4"></a><figcaption>Red Book S-70.3A, sheet 4. <a href="/ladot/red-book/08-pages-113-128/#p127">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">All connections shall be soldered.</li>
@@ -62,7 +62,7 @@ tableOfContents: false
 
 ### Sheet 5 of 6 (page 128)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0128.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0128.webp" alt="S-70.3A sheet 5"></a><figcaption>Red Book S-70.3A, sheet 5. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p128">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0128.webp"><img loading="lazy" src="/figs/ladot/red-book/p0128.webp" alt="S-70.3A sheet 5"></a><figcaption>Red Book S-70.3A, sheet 5. <a href="/ladot/red-book/08-pages-113-128/#p128">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1"><strong>Callouts: Length = 1 ft.</strong> (each leg). #22 AWG stranded 5 conductor cable (length = 3 ft.). DB9 male to 283LA sensor J1 port. DB9 male to 2070 controller C21S port.</li>
@@ -72,7 +72,7 @@ tableOfContents: false
 
 ### Sheet 6 of 6 (page 129)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0129.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0129.webp" alt="S-70.3A sheet 6"></a><figcaption>Red Book S-70.3A, sheet 6. <a href="/SoCal-Super-Standards/ladot/red-book/09-pages-129-130/#p129">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0129.webp"><img loading="lazy" src="/figs/ladot/red-book/p0129.webp" alt="S-70.3A sheet 6"></a><figcaption>Red Book S-70.3A, sheet 6. <a href="/ladot/red-book/09-pages-129-130/#p129">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Provide two (2) 1/4&quot; mounting holes centered 0.325&quot; from top and bottom edges.</li>
@@ -81,4 +81,4 @@ tableOfContents: false
 <div class="dwg-callouts"><strong>Callouts:</strong> 1/2&quot; radius corner. 8-position single barrier strip. 6-position dual barrier strip. To CTB-1. 0.125 (1/8&quot;) white aluminum panel. 1/4&quot; mounting hole (see note 1). C20 harness (length = 6 ft). To 2070 controller (C20S port).</div>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-70-1f/"><b>S-70.1F</b> Transit Priority Loop<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-75-5-3/"><b>S-75.5.3</b> Type M Controller Cabinet<span>Red Book</span></a></dd></div><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/SoCal-Super-Standards/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a><a class="xchip" href="/SoCal-Super-Standards/bulletins/caltrans-dib-82-06/"><b>DIB 82-06</b> Pedestrian Accessibility Guidelines for Highway Projects (with…<span>Caltrans bulletins</span></a><a class="xchip" href="/SoCal-Super-Standards/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/SoCal-Super-Standards/keywords/#c-signal">traffic signal</a> &middot; <b>Transit:</b> <a href="/SoCal-Super-Standards/keywords/#c-tsp">transit signal priority</a> &middot; <b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-cabinet">controller cabinet</a> &middot; <b>Detection and communications:</b> <a href="/SoCal-Super-Standards/keywords/#c-loop">loop detector</a>, <a href="/SoCal-Super-Standards/keywords/#c-comms">signal communications</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-70-1f/"><b>S-70.1F</b> Transit Priority Loop<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-75-5-3/"><b>S-75.5.3</b> Type M Controller Cabinet<span>Red Book</span></a></dd></div><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a><a class="xchip" href="/bulletins/caltrans-dib-82-06/"><b>DIB 82-06</b> Pedestrian Accessibility Guidelines for Highway Projects (with…<span>Caltrans bulletins</span></a><a class="xchip" href="/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/keywords/#c-signal">traffic signal</a> &middot; <b>Transit:</b> <a href="/keywords/#c-tsp">transit signal priority</a> &middot; <b>Electrical and lighting:</b> <a href="/keywords/#c-cabinet">controller cabinet</a> &middot; <b>Detection and communications:</b> <a href="/keywords/#c-loop">loop detector</a>, <a href="/keywords/#c-comms">signal communications</a></dd></div></dl></section>

@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 REDIRECTS = Path('.standards/redirects.json')
 MODES = Path('public/data/agency-modes.json')
 SHELF = '## Publications and drawings'
@@ -57,7 +57,7 @@ def build(root):
     (root / 'agencies' / 'index.md').unlink(missing_ok=True)
     moved['/agencies/'] = '/regions/'
     moved['/ask/'] = '/search/'                   # the old ask page held one line pointing to search
-    pattern = re.compile('(' + re.escape(BASE) + ')(' + '|'.join(re.escape(k) for k in moved) + r')(?=["\')#?\s<]|$)', re.M)
+    pattern = re.compile(r'(?<![\w/.:-])(' + re.escape(BASE) + ')(' + '|'.join(re.escape(k) for k in moved) + r')(?=["\')#?\s<]|$)', re.M)
     for page in root.rglob('*.md*'):
         text = page.read_text()
         new = pattern.sub(lambda m: m[1] + moved[m[2]], text)
