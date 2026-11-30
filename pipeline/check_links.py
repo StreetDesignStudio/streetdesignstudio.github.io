@@ -8,7 +8,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 root = Path('dist')
 base = '/'
-origin = 'https://drzkid96.github.io'
+origin = 'https://streetdesignstudio.github.io'
 pages = sorted(root.rglob('*.html'))
 if not pages: raise SystemExit('Build the site before checking links.')
 ids, refs = {}, defaultdict(set)
@@ -19,7 +19,7 @@ for path in pages:
     for url in set(re.findall(r'\s(?:href|src)="([^"]+)"', body)):
         if url.startswith(('https:', 'http:')) and not url.startswith(origin+base):continue
         full = urlsplit(urljoin(origin+source, unescape(url)))
-        if full.netloc == 'drzkid96.github.io' and full.path.startswith(base):
+        if full.netloc == 'streetdesignstudio.github.io' and full.path.startswith(base):
             refs[(unquote(full.path),unquote(full.fragment))].add(source)
 for name in ('details','lookup','checks','previews','signs-index'):
     for url in set(re.findall(r'"('+base+r'[^"]*)"',(root/f'data/{name}.json').read_text())):

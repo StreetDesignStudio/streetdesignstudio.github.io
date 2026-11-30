@@ -1,7 +1,7 @@
 """Media shards: room to grow past the 1 GB GitHub Pages limit.
 
 Every repo of the same owner can publish its own Pages site on the same address
-(drzkid96.github.io/<repo>/), so images and PDFs served from a sibling site load like local files
+(streetdesignstudio.github.io/<repo>/), so images and PDFs served from a sibling site load like local files
 (same origin: no CORS, page scripts can fetch them). data/reference/storage.json names each media
 repo and the folders it serves.
 

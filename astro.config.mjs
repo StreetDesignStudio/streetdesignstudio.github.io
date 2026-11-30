@@ -45,7 +45,7 @@ const cityAgencyDocs = [
 const ladotDocs = ladotCfg.map(doc => ({ label: doc.short, link: `/${doc.slug}/` }));
 
 export default defineConfig({
-  site: 'https://drzkid96.github.io',
+  site: 'https://streetdesignstudio.github.io',
   trailingSlash: 'always',
   redirects: Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync('.standards/redirects.json','utf8'))).map(([from, to]) => [from, ''+to])),
   integrations: [
