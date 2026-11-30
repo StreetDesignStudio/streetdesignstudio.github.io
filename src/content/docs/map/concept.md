@@ -6,7 +6,7 @@ tableOfContents: false
 
 <p class="landing-lede">Carry a map sketch into your next project. Draw geometry on the map, then export its coordinates, feature IDs and source properties here.</p>
 
-<p><a href="/SoCal-Super-Standards/map/">← Return to the map</a></p>
+<p><a href="../">← Return to the map</a></p>
 
 <section class="concept-export not-content" data-concept-export aria-label="Street concept export">
   <div class="concept-actions">
@@ -36,7 +36,7 @@ Lengths are horizontal spherical estimates in international feet. Polygon measur
 
 The sketch stays in your browser. Imports and exports on this page do not call a map provider or upload geometry.
 
-<script type="module" src="/SoCal-Super-Standards/js/map/concept-export.js"></script>
+<script type="module" src="../../js/map/concept-export.js"></script>
 <style>
   .concept-export { display: grid; gap: 1rem; min-width: 0; border: 1px solid var(--sl-color-gray-5); border-radius: .7rem; padding: 1.1rem; }
   .concept-export, .concept-export * { box-sizing: border-box; }
