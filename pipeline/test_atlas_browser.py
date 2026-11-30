@@ -31,8 +31,9 @@ def serve_build():
             pass
 
     with TemporaryDirectory() as root:
-        (Path(root) / BASE.strip("/")).symlink_to(DIST, target_is_directory=True)
-        handler = partial(QuietHandler, directory=root)
+        if BASE.strip("/"):
+            (Path(root) / BASE.strip("/")).symlink_to(DIST, target_is_directory=True)
+        handler = partial(QuietHandler, directory=root if BASE.strip("/") else str(Path(DIST).resolve()))
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
