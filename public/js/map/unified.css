@@ -43,6 +43,8 @@ html:has(.unified-map) .sl-menu-button{display:none}
 .um-layer-search{position:sticky;top:-.55rem;z-index:2;background:var(--um-paper);padding:.2rem 0 .5rem;margin-bottom:.2rem}
 .um-layer-search input[type=search]{width:100%;font-size:.85rem;min-height:2.5rem}
 .um-layer-search .key1{margin:.35rem 0 0}
+.um-layer-actions{margin-top:.4rem}.um-layer-actions button,#since-reset{font-size:.75rem}
+.um-search-row .atlas-search input{min-width:0}
 .um-layer-panel.folded{width:auto}.um-layer-panel.folded .um-layer-body{display:none}
 .um-map-actions{position:absolute;z-index:3;top:.65rem;left:20.15rem;display:flex;gap:.35rem;flex-wrap:wrap;max-width:calc(100% - 43rem)}
 .um-layer-panel.folded~.um-map-actions{left:6.5rem;max-width:calc(100% - 30rem)}

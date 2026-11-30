@@ -4,12 +4,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {validateStyleMin} from '@maplibre/maplibre-gl-style-spec';
-import {setQuery,hasCameraHash,createURLs,contextState,referenceState} from '../public/js/map/state.js';
-import {safeHTTPURL,featureSelection,signRecordKey,signFaceDescriptor,referenceTileSets,referenceSource,referenceStyleLayer,streetStyleLayers} from '../public/js/map/data-utils.js';
+import * as pmtiles from 'pmtiles';
+import {setQuery,hasCameraHash,createURLs,contextState,referenceState,resetMapURL} from '../public/js/map/state.js';
+import {safeHTTPURL,featureSelection,signRecordKey,signFaceDescriptor,referenceTileSets,referenceSource,referenceStyleLayer,streetStyleLayers,activeStreetLayers} from '../public/js/map/data-utils.js';
 import {createMunicipalLayers} from '../public/js/map/municipal-layers.js';
+import {createRangeSource,prepareArchive} from '../public/js/map/range-source.js';
 
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const snapshot=JSON.parse(await read('data/reference/map/street-layer-snapshot-20261130.json'));
+const displayPolicy=JSON.parse(await read('public/js/map/display-policy.json'));
 const references=JSON.parse(await read('data/reference/map/basemap-layers-20261130.json')).layers;
 const base='https://streetdesignstudio.github.io/';
 const index={'r1-1':{icon:1},'r2-1':{icon:1},'w13-1p':{icon:1},'r10-15ca':{icon:1},'om1-1':{icon:1}};
@@ -29,6 +32,14 @@ test('query writes preserve unrelated parameters, query escaping, history state,
 });
 test('camera detection ignores ordinary page anchors',()=>{
   assert.equal(hasCameraHash('#17/34.14/-118.15/0/0'),true);assert.equal(hasCameraHash('#curbs'),false);assert.equal(hasCameraHash(''),false);
+});
+test('map reset clears owned filters and camera while retaining agency mode and unrelated parameters',()=>{
+  const url=resetMapURL(base+'map/?agency=pasadena&retained=one%20two&code=R1-1&city=0656000&county=06037&issuer=ladot&topic=crosswalks&lat=34.1&lon=-118.1&z=17&l=county_signals&r=none&since=2024&b=aerial&stops=atlas&highways=1&boundaries=0&inspect=1#17/34.1/-118.1');
+  assert.deepEqual([...url.searchParams.keys()],['agency','retained','code']);
+  assert.equal(url.searchParams.get('retained'),'one two');assert.equal(url.hash,'');
+  assert.deepEqual(contextState(url.searchParams),{basemap:'local',stops:false,highways:false,boundaries:true,inspect:false});
+  assert.deepEqual(referenceState(url.searchParams,['curbs','driveways']),['curbs','driveways']);
+  assert.equal(resetMapURL(base+'map/?since=2024#sources').hash,'#sources');
 });
 test('saved explicit context controls restore with deterministic, exclusive transit ownership',()=>{
   assert.deepEqual(contextState(new URLSearchParams()),{basemap:'local',stops:false,highways:false,boundaries:true,inspect:false});
@@ -56,6 +67,52 @@ test('producer data and canonical SSS art resolve to their distinct owners',()=>
 test('source links accept only HTTP(S) and resolve producer-relative files',()=>{
   assert.equal(safeHTTPURL('javascript:alert(1)',base),null);assert.equal(safeHTTPURL('data:text/html,test',base),null);
   assert.equal(safeHTTPURL('',base),null);assert.equal(safeHTTPURL('../a.gpkg',base+'data/'),base+'a.gpkg');
+});
+test('a stalled archive range is aborted and retried with unchanged byte range and ETag',async()=>{
+  const requests=[],retries=[],bytes=new Uint8Array([80,77,84,105]).buffer;
+  const source=createRangeSource({getKey:()=>base+'archive.pmtiles',getBytes(offset,length,signal,etag){
+    requests.push({offset,length,signal,etag});
+    return requests.length===1?new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true})):Promise.resolve({data:bytes,etag});
+  }},{timeoutMs:10,retryDelayMs:0,onRetry:event=>retries.push(event)});
+  const result=await source.getBytes(127,4,undefined,'"source-v1"');
+  assert.equal(result.data,bytes);assert.equal(result.etag,'"source-v1"');assert.equal(requests.length,2);
+  assert.ok(requests[0].signal.aborted);assert.equal(requests[1].signal.aborted,false);
+  assert.ok(requests.every(request=>request.offset===127&&request.length===4&&request.etag==='"source-v1"'));
+  assert.equal(retries.length,1);assert.equal(retries[0].reason,'TimeoutError');source.destroy();
+});
+test('map cancellation is immediate and never starts a retry',async()=>{
+  let requests=0,retries=0;const controller=new AbortController();
+  const source=createRangeSource({getKey:()=>base+'archive.pmtiles',getBytes(offset,length,signal){
+    requests++;return new Promise((resolve,reject)=>{if(signal.aborted)reject(signal.reason);else signal.addEventListener('abort',()=>reject(signal.reason),{once:true});});
+  }},{retryDelayMs:0,onRetry:()=>retries++});
+  const pending=source.getBytes(0,127,controller.signal);controller.abort();
+  await assert.rejects(pending,{name:'AbortError'});assert.ok(requests<=1);assert.equal(retries,0);source.destroy();
+});
+test('archive retries are bounded and missing archives fail without retry',async()=>{
+  for(const [message,expected] of [['Bad response code: 503',3],['Bad response code: 404',1]]){
+    let requests=0;const source=createRangeSource({getKey:()=>base+'archive.pmtiles',async getBytes(){requests++;throw Error(message);}},{retryDelayMs:0});
+    await assert.rejects(source.getBytes(0,127),{message});assert.equal(requests,expected);source.destroy();
+  }
+});
+test('native FetchSource range validation and response metadata survive a transport retry',async()=>{
+  const original=globalThis.fetch,calls=[];
+  globalThis.fetch=async(url,options)=>{
+    calls.push({url,range:new Headers(options.headers).get('range')});
+    if(calls.length===1)throw new TypeError('Failed to fetch');
+    return new Response(new Uint8Array([1,2,3,4]),{status:206,headers:{'Content-Length':'4','Content-Range':'bytes 12-15/127',ETag:'"fixture"','Cache-Control':'max-age=600'}});
+  };
+  try{
+    const source=createRangeSource(new pmtiles.FetchSource(base+'archive.pmtiles'),{retryDelayMs:0});
+    const result=await source.getBytes(12,4,undefined,'"fixture"');
+    assert.deepEqual([...new Uint8Array(result.data)],[1,2,3,4]);assert.equal(result.etag,'"fixture"');assert.equal(result.cacheControl,'max-age=600');
+    assert.deepEqual(calls,[{url:base+'archive.pmtiles',range:'bytes=12-15'},{url:base+'archive.pmtiles',range:'bytes=12-15'}]);source.destroy();
+  }finally{globalThis.fetch=original;}
+});
+test('archive registration is lazy and preserves the canonical source key',()=>{
+  const protocol=new pmtiles.Protocol(),url=base+'archive.pmtiles';
+  const archive=prepareArchive(protocol,pmtiles,url);
+  assert.equal(archive.source.getKey(),url);assert.equal(protocol.get(url),archive);
+  assert.equal(prepareArchive(protocol,pmtiles,url),archive);archive.source.destroy();
 });
 test('selected source geometry, IDs, attributes, and provenance survive GeoJSON serialization',()=>{
   const f={id:'source-7',geometry:{type:'LineString',coordinates:[[-118,34],[-118.01,34.02]]},properties:{id:29,year:2022,name:'Source street'}};
@@ -102,7 +159,19 @@ test('all 19 reference themes preserve their own vintage and validate all geomet
     assert.equal(JSON.stringify(layer).includes('year'),false,spec.id);
   }
 });
-test('all 22 registry layers reference their actual source-layer IDs and valid MapLibre styles',()=>{
+test('20 active street layers exclude signs while all 22 source definitions and metadata remain intact',()=>{
+  const original=JSON.stringify(snapshot),active=activeStreetLayers(snapshot.registry,displayPolicy);
+  assert.deepEqual(displayPolicy.sign_inventory.deferred_layer_ids,['ladot_stop_yield','osm_control']);
+  assert.equal(active.length,20);assert.equal(snapshot.registry.layers.length,22);
+  for(const id of displayPolicy.sign_inventory.deferred_layer_ids){
+    assert.equal(active.some(layer=>layer.id===id),false);
+    assert.ok(snapshot.registry.layers.find(layer=>layer.id===id));assert.ok(snapshot.index[id].tiles);
+  }
+  for(const id of ['ladot_signals','county_signals'])assert.ok(active.find(layer=>layer.id===id));
+  assert.equal(JSON.stringify(snapshot),original);
+  for(const policy of [null,{}, {sign_inventory:{deferred_layer_ids:[]}}])assert.throws(()=>activeStreetLayers(snapshot.registry,policy));
+});
+test('all 22 archived registry layers reference their actual source-layer IDs and valid MapLibre styles',()=>{
   assert.equal(snapshot.registry.layers.length,22);
   const ids=new Set();
   for(const spec of snapshot.registry.layers){

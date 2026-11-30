@@ -6,6 +6,7 @@ import pymupdf
 from current_catalog import BASE,save
 from regional_reader import write,slug
 from publisher_urls import transcript
+from agency_names import names_for
 
 def build(root,lookup):
     api=Path('public/api/v1');api.mkdir(exist_ok=True,parents=True)
@@ -25,9 +26,10 @@ def build(root,lookup):
        'riverside-transit':'Review stop placement, passenger amenities and the interface with the public right-of-way.'
     }
     for key,name,county,title,source in editions:
+        short, full = names_for(key, name)
         route='transit/'+key;url=BASE+'/'+route+'/';pdf=folder/(key+'.pdf')
         countyurl=BASE+'/regions/#county-'+slug(county)
-        intro.append(f'<a class="operator-entry" href="{url}"><strong>{escape(name)}</strong><span>{escape(title)}</span><small>{escape(county)} County</small></a>')
+        intro.append(f'<a class="operator-entry" href="{url}"><strong>{escape(short)}</strong><span>{escape(title)}</span><small>{escape(county)} County</small></a>')
         publisher=f'[Publisher edition]({source})'
         if key=='riverside-transit':
             publisher=f'[August 2015 publisher PDF]({source}) · [RTA publications catalog](https://www.riversidetransit.com/index.php/news-a-publications/publications)'
@@ -62,7 +64,7 @@ def build(root,lookup):
         else:
             body+=['','## Publisher edition','',f'[Read the complete {name} publication]({source}).']
 
-        write(root,route,name+' · '+title,'\n\n'.join(body))
+        write(root,route,full+' · '+title,'\n\n'.join(body))
         lookup[name+' transit guide']=[[name+' · '+title,url]]
         if key not in modes:modes[key]={'name':name,'roots':[],'home':url}
         modes[key]['roots'].append('/'+route+'/')
@@ -177,12 +179,6 @@ def home_page(place):
         'Browse the municipal standards map →', 'Explore the map').replace('>Select city</option>', '>Choose a city</option>')
     samples=''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
         ('S-481.0','S-481.0'), ('R3-17','R3-17'), ('Bikeways','Bikeways'), ('Pasadena','Pasadena')])
-    authorities=''.join(f'<a href="{BASE}/{url}"><strong>{name}</strong><span>{description}</span>{home_icon("arrow")}</a>' for name,url,description in [
-        ('Caltrans','regions/caltrans/','State standards and California MUTCD'),
-        ('LADOT','regions/ladot/','Signing, striping and traffic signals'),
-        ('LA Bureau of Engineering','regions/la-boe/','Street geometry and public improvements'),
-        ('Transit agencies','transit/','Stops, boarding and operations'),
-    ])
     topics=''.join(f'<a href="{BASE}/topics/{slug}/">{name}{home_icon("arrow")}</a>' for name,slug in [
         ('Bikeways','bikeways'), ('Crosswalks','crosswalks'), ('Accessibility','accessibility'),
         ('Striping & intersections','striping-intersections'), ('Signals','signals'),
@@ -208,8 +204,7 @@ template: splash
 {home_tasks()}
 <section class="studio-place" aria-labelledby="studio-place-title">
 <div class="studio-section-heading"><div><p class="studio-kicker">Jurisdictions &amp; agencies</p><h2 id="studio-place-title">Start with the place.</h2></div><a href="{BASE}/regions/">All agencies{home_icon('arrow')}</a></div>
-<div class="studio-place-grid">{place}<section class="studio-authorities" aria-label="Frequently used agency libraries">{authorities}</section></div>
-<details class="studio-agency-directory"><summary>Browse agency libraries</summary><!--home-agencies--></details>
+<div class="studio-place-grid">{place}<!--home-agencies--></div>
 </section>
 <div class="studio-resource-grid"><section class="studio-topics" aria-labelledby="studio-topics-title"><div class="studio-section-heading"><div><p class="studio-kicker">Design guidance</p><h2 id="studio-topics-title">Work through a design.</h2></div><a href="{BASE}/topics/">All topics{home_icon('arrow')}</a></div><nav aria-label="Design topics">{topics}</nav><a class="studio-governing-link" href="{BASE}/bulletins/standards-status/">Which standard governs?{home_icon('arrow')}</a></section>{home_cad()}</div>
 <section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>

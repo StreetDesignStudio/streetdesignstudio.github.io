@@ -5,7 +5,9 @@ if (panel) {
   const find = key => panel.querySelector(`[data-concept-${key}]`);
   const message = find('status'), rows = find('rows'), name = find('name');
   const geoButton = find('geojson'), projectButton = find('project');
-  let current = null;
+  let current = null, generation = 0;
+  const clearButton=document.createElement('button');clearButton.type='button';clearButton.className='ai-btn ghost';clearButton.dataset.conceptClear='';clearButton.textContent='Clear selection';
+  find('load').after(clearButton);
   const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
   const featureWord = count => count === 1 ? 'feature' : 'features';
 
@@ -35,6 +37,7 @@ if (panel) {
       : 'The saved sketch is empty. Draw geometry on the map, then load it here.');
   }
   function loadSketch() {
+    generation++;
     try {
       const live = window.SSSMap?.getSketch?.();
       const input = live || JSON.parse(localStorage.getItem('sss-map-sketch-v1') || 'null');
@@ -58,14 +61,20 @@ if (panel) {
     } catch (error) { status(error.message, true); }
   }
   find('load').addEventListener('click', loadSketch);
+  clearButton.addEventListener('click',()=>{
+    generation++;display({type:'FeatureCollection',features:[]},'Export selection');name.value='Street concept sketch';find('file').value='';
+    status('Selection cleared. Load your saved map sketch or import a file.');
+  });
   find('file').addEventListener('change', async event => {
     const file = event.target.files?.[0]; if (!file) return;
+    const ticket=++generation;
     try {
       if (file.size > 25 * 1024 * 1024) throw new Error('Choose a sketch file smaller than 25 MiB.');
       const input = JSON.parse(await file.text());
+      if(ticket!==generation)return;
       display(input.geometry?.type === 'FeatureCollection' && input.schema === 'sss.street-concept.sketch.v1' ? input.geometry : input, file.name);
       name.value = input.schema === 'sss.street-concept.sketch.v1' && typeof input.name === 'string' ? input.name : file.name.replace(/\.(?:geojson|json)$/i, '');
-    } catch (error) { status(error.message, true); }
+    } catch (error) { if(ticket===generation)status(error.message, true); }
   });
   geoButton.addEventListener('click', () => download('geojson'));
   projectButton.addEventListener('click', () => download('project'));

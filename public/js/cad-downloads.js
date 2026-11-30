@@ -47,7 +47,7 @@
     const kind = form.elements.namedItem('kind').value;
     const active = [source,size,kind].filter(Boolean).length;
     filters.querySelector('summary').textContent = active ? 'Filters ('+active+')' : 'Filters';
-    clear.hidden = !active && !input;
+    clear.hidden = false;clear.disabled = !active && !input && page === 1;clear.textContent='Clear filters';
     const matches = (exact ? [...exact] : rows).filter(row =>
       (!dimensions || [[row.dataset.width,row.dataset.height],[row.dataset.publishedWidth,row.dataset.publishedHeight]]
         .some(([w,h])=>Number(w)===Number(dimensions[2]) && Number(h)===Number(dimensions[3]))) &&
@@ -92,7 +92,9 @@
   form.elements.namedItem('q').addEventListener('input', filter);
   form.addEventListener('change', event => {if (event.target.tagName==='SELECT') filter();});
   form.addEventListener('submit', event => {event.preventDefault(); filter();});
-  form.addEventListener('reset', () => requestAnimationFrame(filter));
+  form.addEventListener('reset', event => {
+    event.preventDefault();for(const field of fields)form.elements.namedItem(field).value='';filters.open=false;filter();form.elements.namedItem('q').focus();
+  });
   function turn(direction) {
     page += direction;
     render({updateURL: true});

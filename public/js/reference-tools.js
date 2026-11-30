@@ -1,6 +1,6 @@
 (() => {
   const base='', article=document.querySelector('.sl-markdown-content');
-  if(!article || /^\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas]') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
+  if(!article || /^\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas], [data-unified-map]') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
   const heading=document.querySelector('h1')?.textContent.trim() || document.title.split('|')[0];
   const manual=location.pathname.includes('/ca-mutcd/')?'Caltrans · California MUTCD 2026':location.pathname.includes('/mutcd/')?'FHWA · MUTCD 11th Edition Revision 1':'';
   const title=manual ? manual+' · '+heading : heading;
@@ -31,6 +31,7 @@
     const filter=drawingIndex.querySelector('input'), rows=[...drawingIndex.querySelectorAll('li')], count=drawingIndex.querySelector('[role=status]');
     const compactCode=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
     const expand=drawingIndex.querySelector('[data-expand-drawings]');let expanded=false;
+    const clear=document.createElement('button');clear.type='button';clear.textContent='Clear search';clear.dataset.clearDrawings='';filter.after(clear);
     filter.hidden=false;
     function match(){
       const q=filter.value.trim().toLowerCase(), code=/^s[\s-]*\d+(?:[.\s-]\d+)*[a-z]?$/i.test(q);
@@ -41,10 +42,14 @@
         if(!row.hidden){n++;if(!q && !expanded && n>8)row.hidden=true;}
       });
       expand.hidden=Boolean(q)||n<=8;expand.textContent=expanded?'Show fewer drawings':'Show all '+n+' drawings';
-      count.textContent=n+' drawing'+(n===1?'':'s');
+      const shown=rows.filter(row=>!row.hidden).length;
+      count.textContent=q?n+' of '+rows.length+' drawings match':shown===n?n+' drawing'+(n===1?'':'s'):shown+' of '+n+' drawings shown';
+      clear.disabled=!filter.value&&!expanded;
     }
     expand.onclick=()=>{expanded=!expanded;match();};match();
     filter.oninput=match;
+    filter.addEventListener('search',match);
+    clear.onclick=()=>{filter.value='';expanded=false;match();filter.focus();};
     filter.onkeydown=event=>{if(event.key==='Enter' && rows.filter(r=>!r.hidden).length===1)rows.find(r=>!r.hidden).querySelector('a').click();};
   }
   const drawingHeader=article.querySelector('.dwg-head[data-native-pdf]');
@@ -174,9 +179,10 @@
     const rows=await fetch(base+'/data/publications/'+publication.dataset.publication+'.json').then(check).then(r=>r.json());
     const controls=create('div');controls.className='publication-controls';
     const filter=create('input');filter.type='search';filter.placeholder='Find a sheet or drawing';filter.ariaLabel='Find a sheet or drawing';
+    const clear=create('button','Clear search');clear.type='button';clear.dataset.publicationClear='';
     const list=create('select');list.ariaLabel='Publication contents';
     const prev=create('button','Previous'),next=create('button','Next'),status=create('span');
-    status.setAttribute('role','status');controls.append(filter,list,prev,next,status);
+    status.setAttribute('role','status');controls.append(filter,clear,list,prev,next,status);
     const frame=create('section');frame.className='publication-window';frame.tabIndex=0;frame.ariaLabel='Selected source page';
     publication.append(controls,frame,top);
     const zoom=create('select');zoom.ariaLabel='Source page zoom';for(const size of [100,150,200])zoom.add(new Option(size+'%',size));
@@ -184,12 +190,12 @@
     controls.append(zoom);
     const local=publication.dataset.nativePdf;
     const disclosure=publication.closest('.ladot-manual-pages');
-    let selected,sequence=0,loadedPath,cached;
+    let selected,sequence=0,loadedPath,cached,matchingRows=[];
     const drawingOf=row=>row.drawings?.length===1?row.drawings[0]:null;
     function options(){
       const query=filter.value.toLowerCase().trim(),tokens=query.split(/\s+/);
       const exactDrawing=query && rows.some(row=>row.drawings?.some(d=>d[0].toLowerCase()===query));
-      list.replaceChildren();let group,groupName=null,count=0;
+      list.replaceChildren();matchingRows=[];let group,groupName=null,count=0;
       for(const row of rows){
         const drawing=drawingOf(row);
         const label=row.page+' · '+row.title+(drawing && drawing[2]>1?' · '+(row.sheetLabel||'Sheet '+drawing[1]+' of '+drawing[2]):'');
@@ -198,15 +204,21 @@
         const groupLabel=drawing && drawing[2]>1?drawing[0]+' · '+drawing[2]+' sheets':row.chapter;
         if(groupLabel!==groupName){groupName=groupLabel;group=groupLabel?create('optgroup'):list;if(groupLabel){group.label=groupLabel;list.append(group);}}
         group.append(new Option(label,row.page));count++;
+        matchingRows.push(row);
       }
       if(selected && [...list.options].some(o=>o.value===String(selected.page)))list.value=selected.page;
-      status.textContent=filter.value?count+' matching pages':'Page '+(selected?.page||rows[0].page)+' of '+rows.length;
+      status.textContent=query?count+' of '+rows.length+' pages match':'Page '+(selected?.page||rows[0].page)+' of '+rows.length;
       list.disabled=!count;
+      clear.disabled=!filter.value;
+      const selectedIndex=matchingRows.indexOf(selected);
+      prev.disabled=selectedIndex<=0;next.disabled=selectedIndex<0||selectedIndex===matchingRows.length-1;
     }
     function go(row){if(!row)return;location.hash='p'+row.page;}
     filter.oninput=()=>{options();if(list.options.length && ![...list.options].some(o=>o.value===String(selected?.page)))go(rows.find(r=>String(r.page)===list.value));};
+    filter.addEventListener('search',()=>filter.oninput());
+    clear.onclick=()=>{filter.value='';options();filter.focus();};
     list.onchange=()=>go(rows.find(r=>String(r.page)===list.value));
-    prev.onclick=()=>go(rows[rows.indexOf(selected)-1]);next.onclick=()=>go(rows[rows.indexOf(selected)+1]);
+    prev.onclick=()=>go(matchingRows[matchingRows.indexOf(selected)-1]);next.onclick=()=>go(matchingRows[matchingRows.indexOf(selected)+1]);
     async function draw(){
       const ticket=++sequence;
       const hash=location.hash.slice(1),pageHash=/^(?:p|publication-p)(\d+)(?:-fig(\d+))?$/.exec(hash);
@@ -216,7 +228,6 @@
       const row=selected;options();
       if(disclosure && (pageHash || tablePage)){disclosure.open=true;requestAnimationFrame(()=>disclosure.scrollIntoView({block:'start'}));}
       if(disclosure && !disclosure.open)return;
-      prev.disabled=row===rows[0];next.disabled=row===rows.at(-1);
       if(loadedPath!==row.path){loadedPath=row.path;cached=fetchArticle(row.path);}
       let source;try{source=await cached;}catch(error){if(ticket===sequence){loadedPath=null;frame.textContent='Source page unavailable. Select the page again to retry.';}return;}
       if(ticket!==sequence)return;

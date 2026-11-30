@@ -1,5 +1,28 @@
 window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f()));
 
+// These catalogs already own their filtering; clear through the same input event.
+window.__ready(() => {
+  for (const [ids, keys] of [
+    [['mq'], ['q']], [['kq'], ['q']], [['dwq'], ['q']],
+    [['ltq','ltfn','ltcol','ltsp','ltty'], ['q','fn','col','sp','ty']],
+    [['gbf-q'], ['q']], [['boe-filter'], ['q']],
+  ]) {
+    const fields=ids.map(id=>document.getElementById(id));if(fields.some(field=>!field))continue;
+    const button=document.createElement('button');button.type='button';button.id=ids[0]+'-clear';button.className='ai-btn ghost filter-clear';
+    button.textContent=fields.length>1?'Clear filters':'Clear search';if(fields.length>1)fields[0].parentElement.append(button);else fields[0].after(button);
+    const sync=()=>{button.disabled=!fields.some(field=>field.value);};
+    button.addEventListener('click',()=>{
+      const url=new URL(location.href),state=history.state;
+      for(const field of fields)field.value='';
+      fields[0].dispatchEvent(new Event('input',{bubbles:true}));
+      for(const key of keys)url.searchParams.delete(key);
+      history.replaceState(state,'',url);sync();fields[0].focus();
+    });
+    for(const field of fields){field.addEventListener('input',sync);field.addEventListener('change',sync);}
+    sync();
+  }
+});
+
 // Hover / focus previews for sign codes (a.sref), page previews, back-to-top, reading progress, and navigation helpers.
 (() => {
   const tip = document.createElement('div');
@@ -50,7 +73,8 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     if (!PV) await loadPV();
     if (pvCur !== a || busy()) return;
     const here = location.pathname.slice(BASEP.length) + location.hash;
-    const e = PV[k[0]] || PV[k[1]];
+    const signVariant = k[0].startsWith('/signs/') && k[0].includes('#plan-');
+    const e = PV[k[0]] || (signVariant ? null : PV[k[1]]);
     if (!e || !e.i.length || k[0] === here) return;
     const many = e.i.length > 1;
     ptip.className = 'pv-tip' + (many ? ' many' + (e.i.length > 4 ? ' nine' : '') : '');
@@ -364,8 +388,8 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
       const nf = $('dx-noFed').checked;
       const sort = $('dx-sort') ? $('dx-sort').value : 'rel';
 
-      const anyFilter = !!(rawQ.trim() || sg || src || ty || tp || nf);
-      if ($('dx-reset')) $('dx-reset').hidden = !anyFilter;
+      const anyFilter = !!(rawQ.trim() || sg || src || ty || tp || nf || sort !== 'rel');
+      if ($('dx-reset')) { $('dx-reset').hidden = false; $('dx-reset').disabled = !anyFilter; }
 
       // Show matched glossary concepts so engineers see synonym expansion at work
       const chips = $('dx-chips');
@@ -405,13 +429,14 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
       $('dx-count').textContent = `${list.length.toLocaleString()} of ${all.length.toLocaleString()} details`;
       $('dx-more').hidden = shown >= list.length;
 
-      const u = new URLSearchParams();
+      const u = new URLSearchParams(location.search);
+      for (const key of ['q','sg','src','type','topic','sort','noFed']) u.delete(key);
       for (const [k, id] of [['q', 'dx-q'], ['sg', 'dx-sg'], ['src', 'dx-src'], ['type', 'dx-type'], ['topic', 'dx-topic']]) {
         if ($(id) && $(id).value) u.set(k, $(id).value);
       }
       if (sort && sort !== 'rel') u.set('sort', sort);
       if (nf) u.set('noFed', '1');
-      history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+      history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
     }
 
     $('dx-sg').addEventListener('change', () => { populateSrcs($('dx-sg').value); run(); });
@@ -425,6 +450,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
         $('dx-noFed').checked = false;
         populateSrcs('');
         run();
+        $('dx-q').focus();
       };
     }
     $('dx-more').onclick = () => run(false);

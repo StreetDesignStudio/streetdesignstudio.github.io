@@ -238,7 +238,7 @@ async function start(){
     const other=section('County and regional references','Check these for county work or interagency coordination. The municipal boundary does not establish who maintains a street.');
     other.append(sources(countyKeys));
     const regional=Object.values(profiles).filter(p=>p.county===city.county&&['Transit agency','Regional agency','Regional standards'].includes(p.kind));
-    for(const p of regional)other.append(link(p.fullName||p.name,p.home));
+    for(const p of regional)other.append(link(p.name,p.home));
     const context=node('details',null,'atlas-more');context.append(node('summary','County, regional and statewide references'));
     context.append(other);
     const statewide=section('State and federal references');statewide.append(sources(['caltrans','fhwa']));context.append(statewide);
@@ -257,7 +257,7 @@ async function start(){
     cartography?.select('');
     const panel=$('context');panel.replaceChildren();
     const local=cities.filter(p=>inScope(p)&&(!county||p.county===county.county));
-    summary(issuer?.fullName||issuer?.name||(county?county.name+' County':'Southern California'),
+    summary(issuer?.name||(county?county.name+' County':'Southern California'),
       issuer?'Standards from this issuing agency.':county?local.length+' incorporated municipalities. Choose a city for its standards.':local.length+' municipalities across seven counties. Choose a city on the map or in the list.');
     if(!county&&!issuer){
       const region=section('Browse by county');
@@ -394,6 +394,11 @@ async function start(){
   const allowedCounty=code=>!scopedIssuer?.county||scopedIssuer.county===code;
   const listId='atlas-location-suggestions',suggestions=node('datalist');
   suggestions.id=listId;searchInput.setAttribute('list',listId);searchForm.append(suggestions);
+  function clearSearch(focus=false){
+    findTicket++;searchInput.value='';suggestions.replaceChildren();resultPanel.replaceChildren();resultPanel.removeAttribute('aria-busy');
+    if(focus)searchInput.focus();
+  }
+  $('clear-search').onclick=()=>clearSearch(true);
   searchInput.addEventListener('input',()=>{
     findTicket++;resultPanel.replaceChildren();resultPanel.removeAttribute('aria-busy');
     const value=searchInput.value,pieces=value.split(','),partial=pieces.pop().trim(),prefix=pieces.length?pieces.join(',')+', ':'';
@@ -535,8 +540,8 @@ async function start(){
     areaURL({county:code});ctx.setQuery({inspect:null});overview(counties.find(c=>c.county===code),scopedIssuer);
   }
   let firstRestore=true;
-  function restoreArea(){
-    const u=new URL(location.href),args=u.searchParams,hasCamera=firstRestore?ctx.initialCameraHash:ctx.hasCameraHash();firstRestore=false;
+  function restoreArea(forceMove=false){
+    const u=new URL(location.href),args=u.searchParams,hasCamera=!forceMove&&(firstRestore?ctx.initialCameraHash:ctx.hasCameraHash());firstRestore=false;
     topicSelect.value=args.get('topic')||'';
     const x=parseFloat(args.get('lon')),y=parseFloat(args.get('lat'));
     if(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=180&&Math.abs(y)<=90){
@@ -560,6 +565,8 @@ async function start(){
     }
   }
   function restore(){restoreArea();restoreControls();}
+  function reset(){clearSearch();clearPoint();restoreArea(true);restoreControls();}
+  function clearSelection(){ctx.setQuery({lat:null,lon:null,z:null,inspect:null});clearSearch();restore();}
   if(map){
     cartography=createMunicipalLayers({map,maplibre:ctx.maplibre,places,counties,outline,overview:municipalities,land,boundaries,allowed:inScope,
       onCity:showMunicipality,onCounty:code=>{if(scopedIssuer?.place||scopedIssuer?.county&&scopedIssuer.county!==code)return;countySelect.value=code;selectCounty();},
@@ -589,7 +596,7 @@ async function start(){
   restore();
   $('boundaries').onchange=()=>{cartography?.setVisible($('boundaries').checked);ctx.setQuery({boundaries:$('boundaries').checked?null:'0'});};
   $('inspect').onchange=()=>ctx.setQuery({inspect:$('inspect').checked?'1':null});
-  return {restore,restoreControls,choose,search:findLocation,showMunicipality,
+  return {restore,restoreControls,reset,clearSelection,clearSearch,choose,search:findLocation,showMunicipality,
     getCityIds:()=>cartography?.getCityIds()||[],
     hitTest(e){if(!map)return false;const stop=map.getLayer('atlas-stops')&&map.queryRenderedFeatures(e.point,{layers:['atlas-stops']})[0];if(stop){choose(...stop.geometry.coordinates,stop.properties.name,false);return true;}return cartography?.hitTest(e)||false;},
     destroy(){clearTimeout(timer);locationTicket++;findTicket++;layerTicket++;worker?.terminate();cartography?.destroy();if(pin)pin.remove();map?.off('moveend',refreshLayers);}

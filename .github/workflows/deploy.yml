@@ -145,6 +145,7 @@ jobs:
           python3 pipeline/check_declutter.py
           python3 pipeline/check_printed_citations.py
           python3 -I pipeline/check_bike_refs.py
+          python pipeline/test_municipal_scope.py
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
       - name: Test desktop and mobile sheet navigation and municipal map
@@ -162,6 +163,7 @@ jobs:
           python pipeline/test_storage_preservation.py
           python pipeline/test_cad_downloads.py
           python -m pip install selenium ezdxf 'shapely>=2,<3'
+          python pipeline/check_sign_artwork.py --browser
           python pipeline/test_basemap_check.py
           python pipeline/test_sheet_viewer.py
           python pipeline/test_publication_viewport.py

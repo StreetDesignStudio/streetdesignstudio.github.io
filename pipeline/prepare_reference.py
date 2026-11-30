@@ -178,7 +178,7 @@ for manual,other in [('mutcd','ca-mutcd'),('ca-mutcd','mutcd')]:
         lines.append(f'- [{code} · {chapter["title"]}]({base}/{manual}/{code.lower()}/)')
     path.write_text('\n'.join(lines)+'\n')
 from sign_scope import apply as scope_signs
-scope_signs(root, look)          # signs with no published size or drawing details are not published
+scope_signs(root, look)          # keep source references even when fabrication dimensions are unavailable
 from cad_sign_catalog import build as build_cad_sign_catalog
 build_cad_sign_catalog(root,look)
 from cad_blocks.web_entities import SOURCE as cad_entity_source, source_parts as cad_entity_parts, hydrate as hydrate_cad_entities
@@ -191,6 +191,8 @@ build_plan_examples(root, look)
 save(PUBLIC/"lookup.json",look)
 from workbench import build as build_workbench
 build_workbench(root,look)
+from agency_names import normalize_agency_modes, standardize_agency_labels
+normalize_agency_modes()
 from atlas_site import prepare as prepare_atlas, finish as finish_atlas
 atlas_profiles=prepare_atlas(root,look)
 from unified_map import prepare as prepare_unified_map
@@ -221,8 +223,11 @@ from agency_homes import build as one_home_per_agency
 one_home_per_agency(root)
 from agency_identity import build as agency_marks
 agency_marks(root)
+standardize_agency_labels(root, look)
 from sign_descriptions import apply as describe_signs
 describe_signs(root, PUBLIC)
+from sign_completeness import finish as audit_sign_completeness
+audit_sign_completeness(root, look)
 from heading_order import build as order_headings
 order_headings(root)
 from canonical_sheets import build as one_home_per_sheet

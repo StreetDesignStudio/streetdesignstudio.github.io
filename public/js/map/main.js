@@ -1,8 +1,9 @@
-import {createURLs,setQuery,hasCameraHash} from './state.js';
+import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
 import {createDataLayers} from './layers.js';
 import {createMunicipal} from './municipal.js';
 import {createReferenceLayers} from './reference-layers.js';
 import {setupLayerFilter} from './layer-filter.js';
+import {prepareArchive} from './range-source.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -14,7 +15,9 @@ async function start(){
   const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
   let map,municipal,layers,references,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
   const disposers=[];
+  const rangeSources=new Set();
   const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
+  app.rangeRequests={retries:0,timeouts:0};
   function message(text){status.textContent=text;status.hidden=!text;}
   function foldLayers(folded){$('#panel').classList.toggle('folded',folded);$('#fold').textContent=folded?'Layers':'Close layers';$('#fold').setAttribute('aria-expanded',String(!folded));}
   $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
@@ -32,12 +35,26 @@ async function start(){
   });
   $('#close').onclick=()=>{$('#card').hidden=true;$('#map-place').focus();};
   $('#map-place').onclick=()=>showContext();
+  function stopDrawing(){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}
   const onEscape=event=>{if(event.key==='Escape'){if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
   root.addEventListener('keydown',onEscape);disposers.push(()=>root.removeEventListener('keydown',onEscape));
   function setSelection(feature){selection=feature&&clone(feature);if(feature?.geometry?.type==='Point')locationPoint=feature.geometry.coordinates.slice();}
   function noteLocation(x,y){locationPoint=[x,y];}
   function selectPoint(x,y){noteLocation(x,y);map?.getSource('sss-selection')?.setData({type:'Feature',geometry:{type:'Point',coordinates:[x,y]},properties:{}});}
   function clearSelection(){selection=null;locationPoint=null;map?.getSource('sss-selection')?.setData(empty());$('#record-tab').disabled=true;$('#card-body').replaceChildren();}
+  $('#map-clear-selection').onclick=()=>{municipal?.clearSelection();clearSelection();$('#card').hidden=true;$('#map-place').focus();};
+  $('#map-clear-layers').onclick=()=>{
+    setQuery({l:null,r:'none',stops:null,highways:null});restoring=true;
+    try{layers?.setState([]);references?.setState([]);municipal?.restoreControls();}finally{restoring=false;}
+  };
+  $('#map-reset').onclick=()=>{
+    history.pushState(history.state,'',resetMapURL(location.href));restoring=true;
+    try{
+      stopDrawing();clearSelection();layers?.setState([]);references?.restore();municipal?.reset();
+      const field=$('#map-layer-filter');field.value='';field.dispatchEvent(new Event('input'));
+      $('#card').hidden=true;message('Map reset. Your saved sketch is available under Sketch & export.');
+    }finally{restoring=false;}
+  };
   const writeQuery=(values,options)=>restoring?new URL(location.href):setQuery(values,options);
   const ctx={root,...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
     dataVersion:'20261130',
@@ -59,6 +76,10 @@ async function start(){
     await script(urls.siteURL('vendor/map/maplibre-gl.js'));
     await script(urls.siteURL('vendor/map/pmtiles.js'));
     const maplibre=window.maplibregl,protocol=new window.pmtiles.Protocol();maplibre.addProtocol('pmtiles',protocol.tile);
+    ctx.prepareArchive=url=>{
+      const archive=prepareArchive(protocol,window.pmtiles,url,{onRetry:({reason})=>{app.rangeRequests.retries++;if(reason==='TimeoutError')app.rangeRequests.timeouts++;}});
+      rangeSources.add(archive.source);return archive;
+    };
     map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e8eff0'}}]},
       center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:true});
     app.map=map;ctx.map=map;ctx.maplibre=maplibre;
@@ -97,7 +118,7 @@ async function start(){
     app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
   }catch(error){
     console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
-    for(const dispose of disposers.splice(0))dispose();map?.remove();map=null;app.map=null;
+    for(const dispose of disposers.splice(0))dispose();for(const source of rangeSources)source.destroy();rangeSources.clear();map?.remove();map=null;app.map=null;
     $('#atlas-map').textContent='Interactive map unavailable';ctx.map=null;
     municipal=await createMunicipal(ctx);app.controllers.municipal=municipal;app.ready=true;root.dataset.ready='fallback';
     restoring=false;
@@ -118,7 +139,7 @@ async function start(){
   function updateSketch(){
     sketch=points.length?{type:'FeatureCollection',features:[{type:'Feature',id:'sketch-1',geometry:points.length===1?{type:'Point',coordinates:points[0]}:{type:'LineString',coordinates:points.slice()},properties:{kind:'user_sketch',source:'User-drawn map sketch',crs:'EPSG:4326',accuracy:'Unmeasured sketch'}}]}:empty();
     map?.getSource('sss-sketch')?.setData(sketch);
-    try{localStorage.setItem('sss-map-sketch-v1',JSON.stringify(sketch));}catch{}
+    try{if(points.length)localStorage.setItem('sss-map-sketch-v1',JSON.stringify(sketch));else localStorage.removeItem('sss-map-sketch-v1');}catch{}
     window.dispatchEvent(new CustomEvent('sss:map-sketch',{detail:clone(sketch)}));
     $('#sketch-status').textContent=points.length?points.length+' vertices · unmeasured sketch':'Click Draw line, then click the map. Finish before inspecting features.';
   }
@@ -130,10 +151,10 @@ async function start(){
     updateSketch();
     $('#sketch-draw').onclick=()=>{drawing=!drawing;$('#sketch-draw').textContent=drawing?'Finish line':'Draw line';$('#sketch-draw').setAttribute('aria-pressed',String(drawing));map.getCanvas().style.cursor=drawing?'crosshair':'';};
     $('#sketch-undo').onclick=()=>{points.pop();updateSketch();};
-    $('#sketch-clear').onclick=()=>{points=[];updateSketch();};
+    $('#sketch-clear').onclick=()=>{stopDrawing();points=[];updateSketch();};
     $('#sketch-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sketch,null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='sss-map-sketch.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   }
-  app.destroy=()=>{if(destroyed)return;destroyed=true;for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();map?.remove();};
+  app.destroy=()=>{if(destroyed)return;destroyed=true;for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
   window.addEventListener('pagehide',event=>{if(!event.persisted)app.destroy();},{once:true});
 }
 start().catch(error=>{console.error(error);if(root){const status=root.querySelector('#map-status');status.hidden=false;status.textContent='The map could not initialize. Open Sources and downloads or browse the municipal standards directory.';}});

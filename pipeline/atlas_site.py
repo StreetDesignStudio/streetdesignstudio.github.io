@@ -99,12 +99,12 @@ def prepare(root,look):
     location_by_name={slug(v['name']):v for v in places if v['kind']=='city'}
     operators={row[0]:row for row in editions}
     registry=defaultdict(list)
-    with gzip.open('data/reference/regional/catalog.json.gz','rt') as f:regional=json.load(f)
-    regional+=read('data/reference/atlas/county-publications.json')
+    from municipal_scope import active_records, publication_title
+    regional=active_records()
     for row in regional:
-        key=slug(row['agency']); title=row['title']
+        key=slug(row['agency']); title=publication_title(row)
         if row['source'].endswith('BikewaysConnectivityStudy_September2025Presentation.pdf'):title='Bikeways Connectivity Study · September 2025 webinar'
-        registry[key].append(dict(title=title,url=route('regions/'+key+'/'+row['key']),source=row['source'],pages=row['pages'],kind='Publication'))
+        registry[key].append(dict(title=title,url=route('regions/'+key+'/'+row['key']),source=row['source'],pages=row['active_page_count'],source_pages=row['pages'],kind='Publication'))
     for key,name,county,title,url in editions:
         local=Path('public/transit-publications')/(key+'.pdf')
         import pymupdf
@@ -139,13 +139,13 @@ def prepare(root,look):
         if not registry[key]:raise ValueError('Missing publication for '+key)
         official=OFFICIAL.get(key) or next((r['source'] for r in registry[key] if r.get('source')),None)
         if not official:raise ValueError('Missing official source for '+key)
-        profiles[key]=dict(key=key,name=name,fullName=TITLES.get(key,name),kind=typ,county=county,
+        profiles[key]=dict(key=key,name=name,fullName=mode.get('fullName',TITLES.get(key,name)),aliases=mode.get('aliases',[name]),kind=typ,county=county,
                            place=place['id'] if place else None,home=mode['home'],official=official,publications=registry[key])
     for key,p in profiles.items():
         if key in NATIONAL:related=[k for k in NATIONAL if k!=key]
         else:related=[k for k,q in profiles.items() if k!=key and q['county']==p['county'] and (q['kind']=='County public works' or k in operators or q['place'] and q['place']==p['place'])]
         p['related']=sorted(related)
-        write(root,'regions/'+key,p['name'],profile_body(p,profiles))
+        write(root,'regions/'+key,p['fullName'],profile_body(p,profiles))
         look.setdefault(p['fullName'],[]).append([p['name']+' · jurisdiction profile',p['home']])
     save(API/'profiles.json',profiles)
     save(API/'operator-aliases.json',OPERATORS)
@@ -240,7 +240,7 @@ def profile_body(p,profiles):
               '## Publications and drawings',shelves,'## Find a reference',
               f'<div class="agency-browser" data-agency="{key}"><label><span class="sr-only">Search this collection</span><input type="search" aria-label="Search this collection" placeholder="Drawing number, title, or subject"></label><button type="button">Browse all references</button><div role="status" aria-live="polite"></div><ul></ul></div>',
               '## Project coordination',leads[p['kind']],'<div class="authority-related">'+''.join(anchor(profiles[k]['home'],profiles[k]['name']) for k in p['related'])+'</div>',
-              '## Publisher and coverage',anchor(p['official'],name+' publisher website')+' · '+anchor(route('map/data'),'Geographic sources and coverage'),
+              '## Publisher and coverage',anchor(p['official'],p['fullName']+' website')+' · '+anchor(route('map/data'),'Geographic sources and coverage'),
               f'<span hidden data-pagefind-filter="agency:{key}"></span>']
     return '\n\n'.join(sections)
 

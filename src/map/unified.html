@@ -9,10 +9,12 @@
       <label class="um-sr-only" for="atlas-query">City, street, intersection or transit stop</label>
       <input id="atlas-query" type="search" placeholder="City, street, intersection or transit stop" autocomplete="off">
       <button type="submit">Find</button>
+      <button id="atlas-clear-search" type="button" aria-label="Clear location search">Clear</button>
     </form>
     <label class="um-inspect"><input id="atlas-inspect" type="checkbox">Inspect a street</label>
     <label class="um-base-picker">Basemap<select id="atlas-basemap"><option value="local">Minimal</option><option value="street">Street · OSM</option><option value="aerial">Aerial · USGS</option></select></label>
     <a href="%%BASE%%/map/data/">Sources &amp; downloads</a>
+    <button id="map-reset" type="button" title="Reset place, layers, year and camera; keep your sketch">Reset map</button>
   </div>
   <div id="atlas-results" class="um-search-results" aria-live="polite"></div>
   <p id="map-status" class="um-status" role="status" hidden></p>
@@ -24,6 +26,7 @@
         <div class="um-layer-search">
           <label class="um-sr-only" for="map-layer-filter">Filter geometry and street data layers</label>
           <input id="map-layer-filter" type="search" placeholder="Find a layer…" autocomplete="off" aria-describedby="map-layer-filter-status">
+          <div class="chips um-layer-actions"><button id="map-layer-filter-clear" type="button">Clear search</button><button id="map-clear-layers" type="button">Clear layers</button></div>
           <p id="map-layer-filter-status" class="key1" role="status" hidden></p>
         </div>
         <div id="legend" hidden></div>
@@ -35,6 +38,7 @@
           <div class="views" id="views" aria-label="Street data views"></div>
           <div id="data-groups"><p class="foot">Loading the source catalog…</p></div>
           <label class="since">Observation/inventory year <select id="since" aria-label="Earliest street data year"></select> onward</label>
+          <button id="since-reset" type="button">Reset year</button>
         </details>
         <details class="sec"><summary>Place &amp; context</summary>
           <div class="um-context-checks"><label><input id="atlas-boundaries" type="checkbox" checked>Municipal boundaries</label><label><input id="atlas-highways" type="checkbox">State highways</label><label><input id="atlas-stops" type="checkbox">Published transit stops</label></div>
@@ -46,7 +50,7 @@
     </aside>
     <div class="um-map-actions"><button id="map-place" type="button">Place &amp; standards</button><button id="report-btn" type="button" hidden>Summarize view</button></div>
     <aside id="card" class="um-detail-panel" aria-label="Selected map record" hidden>
-      <div class="um-card-header"><div role="tablist" aria-label="Selection details"><button id="record-tab" type="button" role="tab" data-card-tab="record" aria-selected="false" disabled>Record</button><button type="button" role="tab" data-card-tab="context" aria-selected="true">Place &amp; standards</button></div><button id="close" class="ghost" type="button" aria-label="Close selection">×</button></div>
+      <div class="um-card-header"><div role="tablist" aria-label="Selection details"><button id="record-tab" type="button" role="tab" data-card-tab="record" aria-selected="false" disabled>Record</button><button type="button" role="tab" data-card-tab="context" aria-selected="true">Place &amp; standards</button></div><button id="map-clear-selection" type="button" aria-label="Clear selected record and location">Clear</button><button id="close" class="ghost" type="button" aria-label="Close selection">×</button></div>
       <div id="card-body" role="tabpanel" hidden></div>
       <div id="atlas-report" role="tabpanel"><div id="atlas-summary"><h2>Southern California</h2><p>Choose a municipality for standards or inspect a street for nearby records.</p></div><div id="atlas-context" aria-live="polite"></div></div>
     </aside>

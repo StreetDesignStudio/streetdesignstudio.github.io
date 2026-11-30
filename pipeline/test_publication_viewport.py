@@ -30,6 +30,17 @@ def verify(driver, origin):
     WebDriverWait(driver, 15).until(lambda _: driver.find_element(By.CSS_SELECTOR, '.publication-paper').text)
     desktop = geometry()
     assert desktop['height'] > 700 and 0 <= 1264 - desktop['bottom'] < 32, desktop
+    contents = driver.find_element(By.CSS_SELECTOR, '[aria-label="Publication contents"]')
+    selected_page = Select(contents).first_selected_option.get_attribute('value')
+    selected_url = driver.current_url
+    query = driver.find_element(By.CSS_SELECTOR, '.publication-controls input[type=search]')
+    query.send_keys('no-such-source-page-12345')
+    assert not contents.is_enabled()
+    assert '0 of ' in driver.find_element(By.CSS_SELECTOR, '.publication-controls [role=status]').text
+    driver.find_element(By.CSS_SELECTOR, '[data-publication-clear]').click()
+    assert query.get_attribute('value') == '' and contents.is_enabled()
+    assert Select(contents).first_selected_option.get_attribute('value') == selected_page
+    assert driver.current_url == selected_url
     zoom = Select(driver.find_element(By.CSS_SELECTOR, '[aria-label="Source page zoom"]'))
     zoom.select_by_visible_text('200%')
     enlarged = geometry()
@@ -53,4 +64,4 @@ if __name__ == '__main__':
         options.binary_location = os.environ['CHROME_BIN']
     with serve_build() as origin, webdriver.Chrome(options=options) as browser:
         verify(browser, origin)
-    print('Verified the STEP reading viewport, source zoom and export controls at four sizes.')
+    print('Verified the STEP reading viewport, filter clearing without losing the selected source page, source zoom and export controls at four sizes.')

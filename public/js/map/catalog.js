@@ -1,4 +1,5 @@
 /* Full downloads use the producer's published pointer, never viewport tile counts. */
+import {activeStreetLayers} from './data-utils.js';
 const producer='https://streetdesignstudio.github.io/streetdesign-map-data/';
 const table=document.querySelector('#street-data-catalog tbody');
 const status=document.querySelector('#street-catalog-status');
@@ -45,13 +46,14 @@ function decorateCatalogs(){
 
 async function update(){
   if(!table||!status)return;
-  const [registry,index,publication]=await Promise.allSettled([json('data/layers.json'),json('data/layers/index.json'),json('data/layers/publication.json')]);
-  if(registry.status!=='fulfilled'||index.status!=='fulfilled'){
+  const [registry,index,publication,policy]=await Promise.allSettled([json('data/layers.json'),json('data/layers/index.json'),json('data/layers/publication.json'),fetch(new URL('./display-policy.json',import.meta.url),{signal:AbortSignal.timeout(12000)}).then(response=>{if(!response.ok)throw Error('Display policy unavailable');return response.json();})]);
+  if(registry.status!=='fulfilled'||index.status!=='fulfilled'||policy.status!=='fulfilled'){
     status.textContent='Live source catalog unavailable. The saved 30 November 2026 inventory and its downloads remain below.';
     return;
   }
   const records=index.value,fragment=document.createDocumentFragment();let retained=0;
-  for(const spec of registry.value.layers){
+  const activeLayers=activeStreetLayers(registry.value,policy.value);
+  for(const spec of activeLayers){
     const record=records[spec.id]||{},row=node('tr');row.id=spec.id;
     const name=node('td');name.append(anchor('../?l='+encodeURIComponent(spec.id),spec.title));
     const count=node('td',Number.isFinite(record.count)?record.count.toLocaleString():'Unreported');
@@ -69,7 +71,7 @@ async function update(){
   }
   table.replaceChildren(fragment);
   decorateCatalogs();
-  status.textContent=registry.value.layers.length+' published layer definitions'+(retained?' · '+retained+' retained after a failed refresh':'')+'. Source and processing dates are shown separately.';
+  status.textContent=activeLayers.length+' active map layers · '+registry.value.layers.length+' preserved source datasets'+(retained?' · '+retained+' retained after a failed refresh':'')+'. Source and processing dates are shown separately.';
   if(publication.status==='fulfilled'&&combined){
     const p=publication.value,c=p.combined||{};
     const ready=['complete','complete_with_retained'].includes(c.status)&&http(c.url)&&c.layer_count>0;

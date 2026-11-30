@@ -33,7 +33,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -80,7 +80,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -144,7 +144,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -191,12 +191,13 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
-        "shp": "https://drive.google.com/file/d/1AqL5fcSUSQOQM2dGDCZNkql43MnX3dcL/view?usp=drivesdk"
+        "shp": "https://drive.google.com/file/d/1AqL5fcSUSQOQM2dGDCZNkql43MnX3dcL/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1t8KaJYaJgKcp1Jfac1_HAg3rqHPDgq5c/view?usp=drivesdk"
       },
       "count": 91759,
       "countUnit": "features",
@@ -234,12 +235,13 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
-        "shp": "https://drive.google.com/file/d/1kEDO5XlmIES_HtS6IAXBuq8Rv1Yc2DED/view?usp=drivesdk"
+        "shp": "https://drive.google.com/file/d/1kEDO5XlmIES_HtS6IAXBuq8Rv1Yc2DED/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1AkkRJT5yPEwxc-RnBPAe4oSwL9zeJ2_O/view?usp=drivesdk"
       },
       "count": 14539,
       "countUnit": "features",
@@ -344,7 +346,8 @@
       "coverage": "Culver City and available West Los Angeles coverage",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
-        "shp": "https://drive.google.com/file/d/1z3g0PwbjcRa7_QGHEkLrzYjKylPavJ_I/view?usp=drivesdk"
+        "shp": "https://drive.google.com/file/d/1z3g0PwbjcRa7_QGHEkLrzYjKylPavJ_I/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1dqJbBwiMvE8CtF6MKcguc-YJILPb1LHe/view?usp=drivesdk"
       },
       "count": 154,
       "countUnit": "features",
@@ -559,7 +562,8 @@
       "coverage": "Sparse, voluntarily mapped features in the County study area",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
-        "shp": "https://drive.google.com/file/d/1EsLNRmxLg7ilP8N30iSL7iDoLZUnE7WW/view?usp=drivesdk"
+        "shp": "https://drive.google.com/file/d/1EsLNRmxLg7ilP8N30iSL7iDoLZUnE7WW/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1-k-oe5mhpBC-ThpJgIqwKf_yS69SHzqd/view?usp=drivesdk"
       },
       "count": 1965,
       "countUnit": "features",
@@ -786,7 +790,7 @@
         "name": "NOAA LARIAC LiDAR",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -831,7 +835,7 @@
         "name": "NOAA LARIAC DEM",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {

@@ -18,6 +18,8 @@
 .sign-check input{appearance:auto;accent-color:var(--sl-color-text-accent);width:1rem;height:1rem;flex:none;margin:0!important}
 .sign-variants{font-size:.73rem;margin:.15rem 0 0!important;text-align:start}.sign-variants summary{cursor:pointer;color:var(--sl-color-text-accent)}
 .sign-variants .sign-check{align-items:start;padding-block:.22rem}.sign-variants .sign-check input{margin-top:.06rem!important}
+.scard .sign-face-status{font-size:.72rem;line-height:1.3;color:var(--sl-color-gray-2);padding:.5rem;box-sizing:border-box}
+.sign-source-callouts{font-size:.85rem;overflow-wrap:anywhere}
 .cad-file-action{display:flex;flex-wrap:wrap;justify-content:end;align-items:center;gap:.4rem}.cad-file-action>*{margin:0!important}
 .sign-chart-back{font-weight:600;font-size:.85rem}
 @media(max-width:40rem){.cad-file-action{flex-direction:column;align-items:end;gap:.12rem}.sign-cart-dialog{padding:.75rem}}

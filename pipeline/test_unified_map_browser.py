@@ -29,6 +29,58 @@ PAID_PROVIDER_BLOCKS = [
 ]
 SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
 REFERENCE_SOURCE_LAYERS = ("curb_face", "back_sidewalk", "driveway_x", "driveway_sides")
+DEFERRED_SIGN_LAYERS = ("ladot_stop_yield", "osm_control")
+
+
+def assert_deferred_sign_layers(browser):
+    state = browser.execute_script("""
+      const ids=arguments[0],ctl=window.SSSMap.controllers.layers,map=window.SSSMap.map;
+      return {specs:Object.keys(ctl.specs),active:ctl.getState(),
+        controls:ids.filter(id=>document.querySelector('[data-dl="'+id+'"]')),
+        sources:ids.filter(id=>map.getSource('dl-'+id)),
+        requests:performance.getEntriesByType('resource').map(entry=>entry.name)
+          .filter(url=>ids.some(id=>url.includes('/data/layers/'+id+'.pmtiles')))};
+    """, list(DEFERRED_SIGN_LAYERS))
+    assert len(state["specs"]) == 20, state
+    assert {"ladot_signals", "county_signals"}.issubset(state["specs"]), state
+    assert not set(DEFERRED_SIGN_LAYERS).intersection(state["specs"] + state["active"]), state
+    assert not state["controls"] and not state["sources"] and not state["requests"], state
+
+
+def check_catalog_clear_controls(browser, base):
+    wait = WebDriverWait(browser, 45)
+    cases = [
+        ("search/?q=curb&source=LADOT&issuer=pasadena&match=titles", "#standards-clear",
+         ["standards-query", "standards-source", "issuer-filter", "match-style"], ["", "", "", "all"], ["q", "source", "issuer", "match"]),
+        ("signs/?q=R1-1&origin=dwg&cat=regulatory&ca=1", "#sign-clear", ["sq", "sorigin"], ["", ""], ["q", "origin", "cat", "ca"]),
+        ("markings/?q=Detail+22", "#mq-clear", ["mq"], [""], ["q"]),
+        ("markings/line-types/?q=yellow&col=Yellow&ty=solid", "#ltq-clear",
+         ["ltq", "ltfn", "ltcol", "ltsp", "ltty"], ["", "", "", "", ""], ["q", "fn", "col", "sp", "ty"]),
+        ("details/?q=curb&sort=num&noFed=1", "#dx-reset",
+         ["dx-q", "dx-sg", "dx-src", "dx-type", "dx-topic", "dx-sort"], ["", "", "", "", "", "rel"], ["q", "sg", "src", "type", "topic", "sort", "noFed"]),
+        ("signs/cad/?q=R1-1", ".cad-find button[type=reset]", [], [], ["q", "source", "size", "kind", "page"]),
+    ]
+    for route, selector, ids, expected, keys in cases:
+        browser.get(base + route + "&retained=reset-test")
+        button = wait.until(lambda d: next((el for el in d.find_elements(By.CSS_SELECTOR, selector)
+                                           if el.is_displayed() and el.is_enabled()), False))
+        browser.execute_script("arguments[0].scrollIntoView({block:'center'})", button)
+        button.click()
+        values = browser.execute_script("return arguments[0].map(id=>document.getElementById(id).value)", ids)
+        assert values == expected, (route, values)
+        query_values = parse_qs(urlsplit(browser.current_url).query)
+        assert not set(keys).intersection(query_values) and query_values.get("retained") == ["reset-test"], (route, query_values)
+        if route.startswith("search/"):
+            assert not browser.find_elements(By.CSS_SELECTOR, "#standards-results li")
+            assert not browser.find_element(By.ID, "standards-more").is_displayed()
+        elif route.startswith("signs/?"):
+            assert not browser.find_element(By.ID, "sca").is_selected()
+            assert not browser.find_elements(By.CSS_SELECTOR, ".scard[hidden]")
+        elif route.startswith("details/"):
+            assert not browser.find_element(By.ID, "dx-noFed").is_selected()
+        elif route.startswith("signs/cad/"):
+            assert browser.execute_script("return [...document.querySelector('.cad-find').elements].filter(el=>el.matches('input,select')).every(el=>!el.value)")
+    print("Verified clear controls reset search, sign, marking, line-type, detail and CAD filters and their owned URL state.")
 
 
 def capture(browser, name, *, full_page=True, scroll_to=None):
@@ -94,7 +146,7 @@ def reference_render_state(browser):
           id,loaded:map.isSourceLoaded(id),url:style.sources[id].url})),
         statuses:[...document.querySelectorAll('.um-reference-row')].filter(row=>row.querySelector('input')?.checked)
           .map(row=>({id:row.querySelector('input').dataset.refLayer,text:row.querySelector('[data-ref-status]').textContent})),
-        errors:window.__sssMapErrors||[]};
+        errors:window.__sssMapErrors||[],rangeRequests:window.SSSMap.rangeRequests};
     """, list(REFERENCE_SOURCE_LAYERS))
 
 
@@ -180,6 +232,8 @@ def capture_support_pages(browser, base):
             assert browser.execute_script("return document.documentElement.scrollWidth<=innerWidth+1"), (route, width)
             if name == "sources-downloads":
                 wait.until(lambda d: d.execute_script("return document.querySelectorAll('table.catalog-records').length>=2"))
+                catalog_ids = browser.execute_script("return [...document.querySelectorAll('#street-data-catalog tbody tr')].map(row=>row.id)")
+                assert len(catalog_ids) == 20 and not set(DEFERRED_SIGN_LAYERS).intersection(catalog_ids), catalog_ids
                 browser.execute_script("""
                   for(const table of document.querySelectorAll('table.catalog-records'))
                     for(let parent=table.parentElement;parent;parent=parent.parentElement)
@@ -250,10 +304,11 @@ def run(browser, base):
     install_map_diagnostics(browser)
     capture_support_pages(browser, base)
     browser.set_window_size(1600, 1000)
-    browser.get(base + "map/")
+    browser.get(base + "map/?l=" + ",".join(DEFERRED_SIGN_LAYERS))
     wait.until(lambda d: d.execute_script("return !!window.SSSMap"))
     assert browser.execute_script("return window.SSSMap.ready || document.querySelector('[data-unified-map]').inert")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready === true"))
+    assert_deferred_sign_layers(browser)
     assert browser.execute_script("const root=document.querySelector('[data-unified-map]');return !root.inert && root.getAttribute('aria-busy')==='false'")
     assert choices(browser, "city") == {p["id"] for p in cities}
     assert choices(browser, "county") == set(CITY_COUNTS)
@@ -283,9 +338,8 @@ def run(browser, base):
     layer_filter.clear()
     layer_filter.send_keys("no-such-layer-123")
     assert "No matching layers" in browser.find_element(By.ID, "map-layer-filter-status").text
-    layer_filter.clear()
-    # WebDriver clear does not consistently emit an input event across Chrome versions.
-    layer_filter.send_keys(" ")
+    browser.find_element(By.ID, "map-layer-filter-clear").click()
+    assert layer_filter.get_attribute("value") == ""
     assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="curbs"]').is_displayed()
     browser.get(base + "map/?r=none")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
@@ -332,11 +386,12 @@ def run(browser, base):
     ]})
 
     # Legacy sign queries are harmless; shared parameters and camera hashes survive changes.
-    browser.get(base + "map/?city=" + PASADENA + "&topic=crosswalks&code=R1-1&l=lacity_adt,transit_routes&retained=test#15/34.14764/-118.14765")
+    browser.get(base + "map/?city=" + PASADENA + "&topic=crosswalks&code=R1-1&l=lacity_adt,transit_routes,ladot_stop_yield,osm_control&retained=test#15/34.14764/-118.14765")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
     assert browser.execute_script("return window.SSSMap.controllers.layers.catalogSource") == "snapshot"
     assert query(browser, "code") == "R1-1" and query(browser, "retained") == "test"
-    assert set(query(browser, "l").split(",")) == {"lacity_adt", "transit_routes"}
+    assert set(query(browser, "l").split(",")) == {"lacity_adt", "transit_routes", *DEFERRED_SIGN_LAYERS}
+    assert_deferred_sign_layers(browser)
     assert browser.execute_script("return Math.abs(window.SSSMap.map.getCenter().lng+118.14765)<.001")
     layer_state = browser.execute_script("""
       const ctl=window.SSSMap.controllers.layers;
@@ -353,11 +408,19 @@ def run(browser, base):
     assert changed_query.get("code") == ["R1-1"] and changed_query.get("retained") == ["test"], layer_state
     browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
 
-    specs = browser.execute_script("return Object.keys(window.SSSMap.controllers.layers.specs)")
-    assert len(specs) == 22, specs
-    # The retained data source is labeled; the full-download completeness claim is not hidden.
-    if browser.execute_script("return window.SSSMap.controllers.layers.index.osm_control.error"):
-        assert "retained" in browser.find_element(By.CSS_SELECTOR, '[data-dl="osm_control"]').get_attribute("textContent")
+    # Old shared links, direct control calls and history restoration cannot load deferred signs.
+    browser.execute_script("""
+      const ctl=window.SSSMap.controllers.layers;
+      for(const id of arguments[0]){ctl.setVisible(id,true);ctl.ensure(id);}
+      window.__sssBeforeDeferredHistory=location.href;
+      const url=new URL(location.href);url.searchParams.set('l','county_signals,'+arguments[0].join(','));
+      history.replaceState(history.state,'',url);dispatchEvent(new PopStateEvent('popstate'));
+    """, list(DEFERRED_SIGN_LAYERS))
+    assert_deferred_sign_layers(browser)
+    assert browser.execute_script("return window.SSSMap.controllers.layers.getState()") == ["county_signals"]
+    browser.execute_script("history.replaceState(history.state,'',window.__sssBeforeDeferredHistory);dispatchEvent(new PopStateEvent('popstate'));delete window.__sssBeforeDeferredHistory")
+    # Archived metadata remains available even though its display controls are deferred.
+    assert browser.execute_script("return arguments[0].every(id=>window.SSSMap.controllers.layers.index[id]?.count>0)", list(DEFERRED_SIGN_LAYERS))
     assert not browser.execute_script("return window.SSSMap.map.getLayer('signals')")
     browser.execute_script("window.SSSMap.controllers.layers.setVisible('transit_stops',true)")
     assert not browser.find_element(By.ID, "atlas-stops").is_selected()
@@ -387,6 +450,9 @@ def run(browser, base):
     assert selected["sss"]["layer_id"] == "glendale_adt"
     browser.find_element(By.CSS_SELECTOR, '[data-card-tab="context"]').click()
     assert browser.execute_script("return window.SSSMap.getSelection().geometry.type") == "LineString"
+    browser.find_element(By.ID, "map-clear-selection").click()
+    assert browser.execute_script("return window.SSSMap.getSelection()") is None
+    assert not browser.find_element(By.ID, "card").is_displayed()
 
     # Engineering source dates are independent of the street-data year filter.
     refs = browser.execute_script("return [...window.SSSMap.controllers.references.specs.values()].map(s=>({id:s.id,date:s.sourceDate,ready:s.status!=='download-only'&&!!s.tiles}))")
@@ -397,6 +463,22 @@ def run(browser, base):
     assert browser.execute_script("return window.SSSMap.controllers.references.specs.get('curbs').sourceDate") == next(row["date"] for row in refs if row["id"] == "curbs")
     for row in refs:
         assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="'+row["id"]+'"]').is_enabled() == row["ready"]
+    browser.find_element(By.ID, "since-reset").click()
+    assert query(browser, "since") is None
+    assert Select(browser.find_element(By.ID, "since")).first_selected_option == Select(browser.find_element(By.ID, "since")).options[0]
+    browser.find_element(By.ID, "map-clear-layers").click()
+    assert browser.execute_script("return window.SSSMap.controllers.layers.getState()") == []
+    assert browser.execute_script("return window.SSSMap.controllers.references.getState()") == []
+    assert query(browser, "r") == "none"
+    browser.find_element(By.ID, "map-reset").click()
+    assert browser.execute_script("return window.SSSMap.controllers.layers.getState()") == []
+    assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
+    assert all(query(browser, key) is None for key in ("city", "county", "topic", "l", "r", "since", "b", "lat", "lon", "inspect"))
+    assert query(browser, "retained") == "test"
+    assert Select(browser.find_element(By.ID, "atlas-basemap")).first_selected_option.get_attribute("value") == "local"
+    assert not browser.find_element(By.ID, "atlas-stops").is_selected()
+    assert not browser.find_element(By.ID, "atlas-highways").is_selected()
+    assert not browser.find_elements(By.CSS_SELECTOR, "#views .on")
 
     # Existing local worker search and point identification remain on the common map.
     browser.get(base + "map/?city=" + PASADENA)
@@ -410,6 +492,9 @@ def run(browser, base):
     assert "ownership" in browser.find_element(By.ID, "atlas-context").text.lower()
     assert abs(float(query(browser, "lat")) - 34.14764) < .001
     assert abs(float(query(browser, "lon")) + 118.14765) < .001
+    browser.find_element(By.ID, "atlas-clear-search").click()
+    assert field.get_attribute("value") == ""
+    assert not browser.find_element(By.ID, "atlas-results").text
 
     # A source or rendering failure leaves municipal text and links usable.
     browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS + ["*/api/v2/boundaries/*", "*/api/v2/municipalities.geojson"]})
@@ -471,6 +556,13 @@ def run(browser, base):
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-concept-geojson]:not([disabled])'))
     assert browser.find_element(By.CSS_SELECTOR, '[data-concept-count-label]').text == 'feature'
     assert '1 feature ready to export.' in browser.find_element(By.CSS_SELECTOR, '[data-concept-status]').text
+    saved_sketch = browser.execute_script("return localStorage.getItem('sss-map-sketch-v1')")
+    browser.find_element(By.CSS_SELECTOR, '[data-concept-clear]').click()
+    assert not browser.find_element(By.CSS_SELECTOR, '[data-concept-geojson]').is_enabled()
+    assert browser.find_element(By.CSS_SELECTOR, '[data-concept-count]').text == '0'
+    assert browser.execute_script("return localStorage.getItem('sss-map-sketch-v1')") == saved_sketch
+    browser.find_element(By.CSS_SELECTOR, '[data-concept-load]').click()
+    assert browser.find_element(By.CSS_SELECTOR, '[data-concept-geojson]').is_enabled()
     for width, height, label in ((1440, 900, "desktop1440"), (390, 844, "mobile390")):
         browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 800})
         layout = browser.execute_script("""
@@ -490,6 +582,8 @@ def run(browser, base):
         capture(browser, label + "-concept.png")
     requests = browser.execute_script("return performance.getEntriesByType('resource').map(x=>x.name)")
     assert not any(any(host in url for host in ("maps.googleapis.com", "tile.googleapis.com", "places.googleapis.com", "maps.gstatic.com")) for url in requests)
+    browser.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})
+    check_catalog_clear_controls(browser, base)
     print("Verified one native map without sign-inventory loading, municipal standards/search, saved street-layer links, source feature selection, reference date separation, display ownership, responsive layout, failure fallback, and concept bridge.")
 
 

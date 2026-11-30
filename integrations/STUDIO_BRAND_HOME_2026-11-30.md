@@ -4,11 +4,11 @@ Prepared in the shared `recovery/followup` checkout. These changes do not alter 
 
 ## Source artwork
 
-The selected Wide-S logo is extracted from the supplied `Street-Design-Studio-Wide-S.pdf`, SHA-256:
+The selected Wide-S logo is extracted from the latest supplied `Street-Design-Studio-Wide-S(2).pdf`, SHA-256:
 
-`cc4e2417f7cc111ebc508298fe484b02547c041a9933ba1b28117ef7f2b64c09`
+`75050f2168e088cd417959aa9ae9e7d442edc976e2c320397e56935a88ddedc1`
 
-The working source was `/workspace/scratch/7020bb05aef7/Street-Design-Studio-Wide-S.pdf`.
+The exact 43,447-byte source is preserved at `integrations/brand/Street-Design-Studio-Wide-S.pdf`. Run `python3 integrations/brand/extract.py` to reproduce the six SVG assets and four icon files. The source supersedes the earlier 18,486-byte PDF (`cc4e2417f7cc111ebc508298fe484b02547c041a9933ba1b28117ef7f2b64c09`).
 
 The PDF contains vector paths and embedded Albert Sans. The delivered SVGs preserve its drawing paths, stroke widths, dash arrays and letter outlines. There is no visual approximation or retyped wordmark.
 
@@ -21,7 +21,7 @@ The PDF contains vector paths and embedded Albert Sans. The delivered SVGs prese
 | `public/favicon.ico` | Small-size original rendered at 16, 32, 48 and 64 pixels. |
 | `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png` | Primary original rendered at 180, 192 and 512 pixels. |
 
-Fitz provided the source SVG paths and PDF rasterization. Normal and reversed wordmarks were rendered and visually compared with the supplied page. The site continues to load the existing Albert Sans font packages.
+Fitz provides the source SVG paths and direct PDF rasterization. Icon exports are rendered from the PDF, because MuPDF's SVG import incorrectly drops dash arrays and would turn the road centerline solid. Sharp/librsvg previews confirm that the delivered SVGs preserve the dashed centerline. Normal and reversed wordmarks were visually compared with the supplied page. The site continues to load the existing Albert Sans font packages.
 
 ## Implementation
 
@@ -67,3 +67,14 @@ The local `/usr/bin/chromium` is a wrapper whose target binary is absent, so no 
 Run `pipeline/test_site_navigation.py` for the required 320, 390, 768, 1440 and 1920-pixel header cases, including active agency mode and sidebar pages. On mobile the expected keyboard order is home brand, Browse, Search, Settings. Check homepage height at 390 pixels with `pipeline/check_landings.py`, and visually inspect the generated county diagram, quick-search results and dark mode in the integrated build.
 
 The Standards journey currently enters the existing `/guides/` collection. Topic and agency routes are available directly on the same screen. A separate future standards hub can replace that destination without changing the homepage structure.
+
+## Settings and agency-mode repair
+
+- Native selects and labels now shrink within the bounded settings panel. The panel scrolls vertically within the viewport and uses fixed inset bounds on narrow screens.
+- Display preferences initialize independently of the agency catalog and tolerate unavailable storage. Explicit reading widths override inherited page widths; focus mode hides document navigation at phone and desktop widths; selected figure columns apply to the actual gallery grids.
+- Header sheet sizing and the in-document slider share one state. Fit page and Full width have distinct meanings, 10–150% custom sizes persist, and enlarged sheets scroll inside their own frame.
+- Reset view restores adaptive width, shown navigation, automatic columns, Fit page, and default card sizes while preserving the agency selection and search state.
+- Home returns to the global homepage and clears agency mode. Settings includes an explicit `Exit [short agency name] Mode` button and a separate agency-standards link. All-agency browsing clears mode explicitly.
+- Agency collection search now has a Clear search action, including stale-request protection.
+
+Focused JavaScript state tests cover startup, persistence, migration, invalid and blocked storage, custom sizes, scoped reset, global Home, and agency Exit. The Header compiles without diagnostics; JavaScript, CSS and Python tests parse. `pipeline/test_site_navigation.py` now checks panel/select bounds at 320, 390, 768, 1440 and 1920 pixels, measured reading-width changes, sheet resizing and toolbar synchronization, mobile figure columns, reset, and agency exit. Browser execution remains an integrated CI gate.

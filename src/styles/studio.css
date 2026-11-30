@@ -290,3 +290,79 @@ body:has(.studio-home) main h1 {
   .studio-header .studio-brand { width: 12rem; }
   .studio-home .studio-journey { break-inside: avoid; }
 }
+
+/* Native selects must shrink within the settings panel, including long agency names. */
+header.header > .studio-header { border-bottom: 0; min-width: 0; }
+.studio-header .settings-menu { min-width: 0; }
+.studio-header .settings-menu > .nav-dropdown {
+  box-sizing: border-box; width: min(20rem, calc(100vw - 1.3rem)); min-width: 0;
+  max-width: calc(100vw - 1.3rem); padding: .65rem; overflow-x: hidden;
+  max-height: calc(100dvh - var(--sl-nav-height) - 1.25rem); overscroll-behavior: contain;
+}
+.studio-header .settings-menu .nav-dropdown label {
+  display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%;
+  gap: .3rem; margin: .2rem .2rem .75rem;
+}
+.studio-header .settings-menu .nav-dropdown select {
+  box-sizing: border-box; display: block; width: 100%; min-width: 0; max-width: 100%;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding: .5rem .6rem;
+}
+.studio-header .settings-menu .nav-dropdown :is(a,button) {
+  min-width: 0; max-width: 100%; box-sizing: border-box; white-space: normal;
+}
+.studio-header .settings-menu [data-exit-agency] {
+  margin-block: .2rem .45rem; border: 1px solid var(--studio-accent);
+  color: var(--studio-accent); font-weight: 650;
+}
+.studio-header .settings-menu [data-reset-view] {
+  margin-top: .3rem; background: var(--studio-soft); font-weight: 600;
+}
+.studio-header .settings-feedback { margin: .4rem .2rem 0; font-size: .76rem; line-height: 1.4; }
+.studio-header .settings-feedback:empty { display: none; }
+.studio-header .nav-dropdown [hidden] { display: none !important; }
+@media (max-width: 40rem) {
+  .studio-header .settings-menu > .nav-dropdown { width: auto; max-width: none; }
+}
+
+/* Explicit reading choices override page-specific inherited width tokens. */
+@media screen {
+  :root[data-readerwidth='narrow'] body:not(:has([data-unified-map])),
+  :root[data-readerwidth='narrow'] body:not(:has([data-unified-map])) .main-pane { --sl-content-width: 48rem; }
+  :root[data-readerwidth='wide'] body:not(:has([data-unified-map])),
+  :root[data-readerwidth='wide'] body:not(:has([data-unified-map])) .main-pane { --sl-content-width: 100rem; }
+  :root:is([data-readerwidth='narrow'],[data-readerwidth='wide']) body:not(:has([data-unified-map])) main .sl-container {
+    width: 100%; max-width: var(--sl-content-width); min-width: 0;
+  }
+  :root[data-readerpanels='focus'] { --sl-mobile-toc-height: 0rem; }
+  :root[data-readerpanels='focus'] :is(.sidebar,.right-sidebar-container,mobile-starlight-toc,button.sl-menu-button) { display: none; }
+  :root[data-readerpanels='focus'] .main-frame { padding-inline-start: 0; }
+  :root[data-readerpanels='focus'] .main-pane { width: 100%; --sl-content-margin-inline: auto; }
+  :root[data-readerpanels='focus'] header.header { padding-inline-end: var(--sl-nav-pad-x); }
+
+  :root[data-readergrid='1'] { --chosen-cols: 1; }
+  :root[data-readergrid='2'] { --chosen-cols: 2; }
+  :root[data-readergrid='3'] { --chosen-cols: 3; }
+  :root:is([data-readergrid='1'],[data-readergrid='2'],[data-readergrid='3']) .sl-markdown-content :is(.inline-examples,.vis-strip,.project-gallery,.sgrid,.mgrid,.mfig-grid,.thumbgrid,.type-gallery,.block-grid,.guide-list,.authority-books,.agency-cards,.plan-faces),
+  :root:is([data-readergrid='1'],[data-readergrid='2'],[data-readergrid='3']) .sl-markdown-content .slide-wrap:not(.open) > .slide-row {
+    display: grid; grid-template-columns: repeat(var(--chosen-cols),minmax(0,1fr)); overflow: visible; gap: .65rem;
+  }
+  :root:is([data-readergrid='1'],[data-readergrid='2'],[data-readergrid='3']) .sl-markdown-content :is(.slide-row,.inline-examples,.project-gallery,.mfig-grid,.type-gallery) > * {
+    min-width: 0; max-width: 100%; width: auto; grid-column: auto; margin: 0;
+  }
+  :root:is([data-readergrid='1'],[data-readergrid='2'],[data-readergrid='3']) .slide-bar { display: none; }
+
+  /* Zoom stays inside the figure's own scroll area rather than widening the page. */
+  :root[data-readerscale]:not([data-readerscale='fit']) .sl-markdown-content :is(.dfig,.mfig,.reading-example,.type-example) > a:has(> img),
+  :root[data-readerscale]:not([data-readerscale='fit']) .sl-markdown-content :is(.reg-scan,.operator-book) {
+    display: block; max-width: 100%; min-width: 0; overflow-x: auto;
+  }
+  :root[data-readerscale]:not([data-readerscale='fit']) .sl-markdown-content :is(.sheet-frame,.sdetail-img):has(> img.sized-scan) { overflow-x: auto; }
+  :root[data-readerscale]:not([data-readerscale='fit']) .sl-markdown-content :is(.dfig,.mfig,.reading-example,.type-example) > a > img,
+  :root[data-readerscale]:not([data-readerscale='fit']) .sl-markdown-content :is(.reg-scan img,.operator-book > img,img.sized-scan) {
+    width: var(--reader-sheet-width) !important; max-width: none !important;
+    height: auto !important; max-height: none !important; object-fit: contain;
+  }
+  :root[data-readerscale='fit'] .sl-markdown-content .reg-scan img {
+    width: 100%; max-width: 100%; height: auto; max-height: var(--reader-window-height,70dvh); object-fit: contain;
+  }
+}

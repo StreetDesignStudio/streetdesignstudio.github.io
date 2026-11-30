@@ -24,6 +24,13 @@ def link(url, label):
     return '<a href="' + escape(str(url), quote=True) + '">' + escape(str(label)) + '</a>'
 
 
+def active_street_layers(snapshot):
+    """The display policy defers sign layers without changing the source archive."""
+    policy = read(Path('public/js/map/display-policy.json'))
+    deferred = set(policy['sign_inventory']['deferred_layer_ids'])
+    return [layer for layer in snapshot['registry']['layers'] if layer['id'] not in deferred]
+
+
 def prepare(root, lookup):
     vendor = Path('public/vendor/map')
     vendor.mkdir(parents=True, exist_ok=True)
@@ -47,7 +54,7 @@ def prepare(root, lookup):
     ]:
         shutil.copyfile(REFERENCE / source, PUBLIC / name)
     snapshot = read(PUBLIC / 'street-layer-snapshot.json')
-    for row in snapshot['registry']['layers']:
+    for row in active_street_layers(snapshot):
         lookup.setdefault(row['title'], []).append([row['title']+' · map layer', BASE+'/map/?l='+row['id']])
     for row in read(PUBLIC / 'basemap-layers.json')['layers']:
         lookup.setdefault(row['name'], []).append([row['name']+' · reference geometry', BASE+'/map/?r='+row['id']])
@@ -96,10 +103,68 @@ def prepare_sign_inventory_reference(root, lookup):
     write(root, 'signs/mapped-faces', 'Mapped sign faces', '\n\n'.join(rows))
 
 
+def engineering_download_catalog(archive):
+    """Expose current verified products while retaining the complete archive ledger."""
+    files = {item['name']: item for item in archive['files']}
+    stamp = archive['snapshot']
+
+    def current(name):
+        # Prefer the corrected v2 package where it exists; never hide or rewrite
+        # earlier files in the source inventory. The ramp POINT kit remains v1.
+        choices = [name[:-4] + '_v2.zip', name] if name.endswith('.zip') else [name]
+        for candidate in choices:
+            if candidate in files:
+                return files[candidate]
+        raise ValueError('Verified engineering download is missing: ' + name)
+
+    cad = [(label, current(f'la_{slug}_cad_epsg2229_{stamp}.zip')) for label, slug in [
+        ('Curb faces', 'curb_faces'),
+        ('Back of sidewalk', 'back_of_sidewalk'),
+        ('Driveway symbols', 'driveway_symbols'),
+        ('Parkway boundaries', 'parkway_boundaries'),
+        ('Alley sidewalk boundaries', 'alley_sidewalk_boundaries'),
+        ('Pavement boundaries', 'pavement_boundaries'),
+        ('County street centerlines', 'county_street_centerlines'),
+        ('OSM mapped kerbs', 'osm_kerbs'),
+        ('Pasadena curb markings', 'pasadena_curb_markings'),
+        ('Access-ramp inventory points', 'access_ramp_inventory'),
+    ]]
+    support = [(label, current(name)) for label, name in [
+        ('QA and source documentation', f'LA_BASEMAP_README_QA_{stamp}.zip'),
+        ('CAD and shapefile export toolkit', f'cad_shp_export_toolkit_{stamp}.zip'),
+        ('Integration tools', f'LA_BASEMAP_INTEGRATION_TOOLS_{stamp}_v1.zip'),
+        ('Transport restore instructions', 'TRANSPORT_README_v2.txt'),
+        ('Delivery file ledger', f'DELIVERY_FILE_LEDGER_{stamp}_v012.json'),
+    ]]
+
+    def table(identifier, caption, entries):
+        rows = ['<div class="table-wrapper"><table id="'+identifier+'"><caption>'+escape(caption)+'</caption>'
+                '<thead><tr><th scope="col">Package</th><th scope="col">Download</th><th scope="col">Size</th></tr></thead><tbody>']
+        for label, item in entries:
+            size = item['bytes']
+            size_text = f'{size / 1048576:.2f} MiB' if size >= 1048576 else f'{size / 1024:.1f} KiB'
+            rows.append('<tr><td>'+escape(label)+'</td><td>'+link(item['url'], item['name'])+'</td>'
+                        '<td>'+size_text+'</td></tr>')
+        return ''.join(rows)+'</tbody></table></div>'
+
+    return '\n\n'.join([
+        '### Current CAD packages',
+        'These links select the current v2 bundles where available. The access-ramp package is the separately verified POINT export; '
+        'its inventory includes records that report no ramp. Earlier versions, original source snapshots and all checksums remain in the '
+        +link(BASE+'/data/engineering-downloads.json', 'complete file manifest')+'.',
+        table('engineering-cad-downloads', 'Current CAD packages · EPSG:2229, US survey feet', cad),
+        '### QA, source records and tools',
+        table('engineering-support-downloads', 'Documentation and tools for the engineering archive', support),
+    ])
+
+
 def data_catalog():
     snapshot = read(REFERENCE / 'street-layer-snapshot-20261130.json')
     archive = read(REFERENCE / 'engineering-downloads-20261130.json')
     engineering = read(REFERENCE / 'engineering-layers-20261130.json')
+    web = read(REFERENCE / 'basemap-layers-20261130.json')['layers']
+    active = active_street_layers(snapshot)
+    archived_count = len(snapshot['registry']['layers'])
     publication = snapshot.get('publication', {})
     combined = publication.get('combined', {})
     if combined.get('status') in ('complete', 'complete_with_retained') and combined.get('url'):
@@ -114,6 +179,9 @@ def data_catalog():
         'The source date describes the observation or inventory; a retrieval date describes when a copy was obtained.',
         link(BASE+'/map/', 'Open the street map')+' · '+link(BASE+'/map/concept/', 'Export a concept sketch')+' · '+link(BASE+'/cad/base-map/', 'Existing-conditions CAD kit'),
         '## Street data',
+        str(len(active))+' street-data sources are available in the active map. The published source archive retains all '
+        +str(archived_count)+' sources, including the deferred sign and mixed traffic-control layers. '
+        'Those deferred records remain available in the complete archive and are not displayed on the map.',
         'The street-data tiles are public. Full layer exports and the combined GeoPackage in the project GitHub release require repository access.',
         '<p id="street-catalog-status" role="status">Saved inventory: 30 November 2026. Checking published updates…</p>',
         '<p>Measurements are limited to 2021 onward. Inventories retain the publisher’s update or retrieval date. '
@@ -121,14 +189,18 @@ def data_catalog():
         'An unsuccessful refresh retains the last verified layer with its original date.</p>',
         '<div class="table-wrapper"><table id="street-data-catalog"><thead><tr><th>Layer</th><th>Records</th><th>Source / state</th><th>Downloads</th></tr></thead><tbody>',
     ]
-    for layer in snapshot['registry']['layers']:
+    for layer in active:
         item = snapshot['index'].get(layer['id'], {})
         downloads = ' · '.join(link(url, name) for name, url in item.get('files', {}).items())
         source = layer['source']
         source_url = source['url'] if source['url'].startswith('http') else PRODUCER + source['url']
         state = 'Retained after failed refresh' if item.get('error') else 'Saved source snapshot'
+        source_date = item.get('as_of') or ', '.join(sorted(item.get('years', {}))) or 'Unreported'
+        date_note = ' · '+item['as_of_note'] if item.get('as_of_note') else ''
+        processing = '<br>Processed '+escape(item['built']) if item.get('built') else ''
         rows.append('<tr id="'+layer['id']+'"><td>'+link(BASE+'/map/?l='+layer['id'],layer['title'])+'</td>'
-                    '<td>'+format(item.get('count',0),',')+'</td><td>'+link(source_url,source['name'])+'<br>'+state+'</td><td>'+downloads+'</td></tr>')
+                    '<td>'+format(item.get('count',0),',')+'</td><td>'+link(source_url,source['name'])+'<br>Source date: '
+                    +escape(source_date+date_note)+processing+'<br>'+state+'</td><td>'+downloads+'</td></tr>')
     rows += ['</tbody></table></div>',
         '<p id="combined-download-status">'+combined_text+'</p>',
         '## LA basemap geometry and engineering downloads',
@@ -142,9 +214,14 @@ def data_catalog():
         'in EPSG:2229, US survey feet. Drive permissions apply to the project archive. '
         'Large ZIPs are split into numbered transport parts; the included restore tool verifies their checksums. '
         'The web tiles are display geometry. Use the original CAD/SHP for drafting and the GeoPackage for analysis.',
+        'The web subset has '+str(len({name for layer in web for name in layer['sourceLayers']}))+' logical source layers in '
+        +str(len(web))+' display themes and '+str(sum(len(layer['tiles']) for layer in web))+' PMTiles archives. '
+        'These counts describe the display subset, separately from the 35-layer GIS master. The two driveway geometry roles share one display theme.',
         'Joined curb and back-of-sidewalk lines preserve the source within documented tolerances. '
         'Accepted arcs have bounded fit and tangent error; driveway X symbols represent simple footprints or flagged oriented-box approximations. '
         'Review fragments and complex driveways remain separate. Topology checks do not establish survey accuracy or new field conditions.',
+        engineering_download_catalog(archive),
+        '### GIS master layers',
         '| Dataset | Geometry | Rows | Role / source |', '|---|---|---:|---|',
     ]
     for layer in engineering['layers']:

@@ -4,9 +4,10 @@
   "sign_inventory": {
     "active": false,
     "reason": "Deferred from the active web map at Adrian's direction on 2026-11-30",
-    "implementation": "The route does not import inventory.js or inventory-config.js and requests no sign artwork, scanned sign records, county sign source or Mapillary sources. Existing modules and source archives remain available for later work.",
+    "deferred_layer_ids": ["ladot_stop_yield", "osm_control"],
+    "implementation": "The route does not import inventory.js or inventory-config.js and requests no sign artwork, scanned sign records, county sign source or Mapillary sources. The LADOT stop/yield sign inventory and mixed OSM traffic-control inventory are excluded from active controls, catalog map links, URL restoration and tile loading. All 22 original street-data source definitions, metadata and hosted archives remain preserved; 20 sources are active on the map.",
     "legacy_code_query": "Ignored and preserved as an unrelated query parameter",
-    "intersection_control": "The 22 street-data sources retain their traffic-control records, including County signals and stop/yield observations."
+    "intersection_control": "The LADOT and County signal-only sources remain active. Stop/yield observations and the mixed OSM source remain archived for later work."
   },
   "county_signals": {
     "display_owner": "registry:county_signals",

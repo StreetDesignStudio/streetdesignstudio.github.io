@@ -27,6 +27,7 @@ export async function createReferenceLayers(ctx) {
       const ids=[];
       for(const [part,tiles] of tileSets(spec).entries()){
        const source='reference-'+id+'-'+part;
+       ctx.prepareArchive?.(safeURL(tiles.url,ctx.siteBase));
        map.addSource(source,referenceSource(tiles,ctx.siteBase));
        for(const [i,sourceLayer] of [].concat(tiles.sourceLayer).entries()){
         const layerId=source+'-'+i,layer=referenceStyleLayer(spec,tiles,source,sourceLayer,layerId);

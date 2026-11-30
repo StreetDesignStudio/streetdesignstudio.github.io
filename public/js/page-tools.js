@@ -29,6 +29,7 @@
     const input = make('input');
     input.type = 'search'; input.placeholder = 'Filter files by name, code or type'; input.setAttribute('aria-label', 'Filter files');
     const count = make('span', 'dl-count');
+    const clear = make('button', 'ai-btn ghost', 'Clear filters');clear.type='button';
     bar.append(input);
     let chosen = '';
     const chips = make('span', 'dl-types');
@@ -38,7 +39,7 @@
       b.onclick = () => { chosen = b.dataset.type; for (const c of chips.children) c.setAttribute('aria-pressed', String(c === b)); run(); };
       chips.append(b);
     }
-    bar.append(chips, count);
+    bar.append(chips, count, clear);
     const first = top(links[0]);
     const firstHeading = [...article.children].find(el => el.matches('h2, .sl-heading-wrapper, section'));
     const anchor = firstHeading && (firstHeading.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) ? firstHeading : first;
@@ -52,6 +53,7 @@
         if (ok) shown++;
       }
       const busy = Boolean(words.length || chosen);
+      clear.disabled=!busy;
       count.textContent = busy ? shown + ' of ' + items.size + ' files' : items.size + ' files';
       root.toggleAttribute('data-slide-off', busy);
       for (const sec of article.querySelectorAll('details.page-sec')) {
@@ -61,6 +63,8 @@
       }
     }
     input.addEventListener('input', run);
+    input.addEventListener('search', run);
+    clear.addEventListener('click',()=>{input.value='';chosen='';for(const button of chips.children)button.setAttribute('aria-pressed',String(!button.dataset.type));run();input.focus();});
     files = {run};
     run();
   }
@@ -173,16 +177,26 @@
     const smaller = make('button', 'page-size', '−'), larger = make('button', 'page-size', '+');
     smaller.type = larger.type = 'button';
     smaller.setAttribute('aria-label', 'Smaller cards'); larger.setAttribute('aria-label', 'Larger cards');
+    const explicitColumns=()=>['1','2','3'].includes(root.dataset.readergrid);
+    const gridEnabled=()=>Boolean(prefs.grid)||explicitColumns();
     const apply = () => {
-      root.toggleAttribute('data-grid', Boolean(prefs.grid));
-      grid.textContent = prefs.grid ? 'Rows' : 'Grid';
-      grid.title = prefs.grid ? 'Show each group as one sliding row' : 'Show every card';
+      root.toggleAttribute('data-grid', gridEnabled());
+      grid.textContent = gridEnabled() ? 'Rows' : 'Grid';
+      grid.title = gridEnabled() ? 'Show each group as one sliding row' : 'Show every card';
       root.style.setProperty('--card-scale', String(size));
       smaller.disabled = size === sizes[0]; larger.disabled = size === sizes.at(-1);
     };
-    grid.onclick = () => { prefs.grid = !prefs.grid; save('sss-layout', prefs); apply(); };
+    grid.onclick = () => {
+      const enabled=!gridEnabled();
+      if(!enabled&&explicitColumns())window.SSSDisplay?.set('grid','auto');
+      prefs.grid=enabled;save('sss-layout',prefs);apply();
+    };
     const step = d => { size = sizes[Math.min(sizes.length - 1, Math.max(0, sizes.indexOf(size) + d))]; prefs.scale = size; save('sss-layout', prefs); apply(); };
     smaller.onclick = () => step(-1); larger.onclick = () => step(1);
+    window.addEventListener('sss:display-change',event=>{
+      if(event.detail.reset){for(const key of Object.keys(prefs))delete prefs[key];size=1;}
+      apply();
+    });
     apply();
     const group = make('span', 'page-size-group');
     group.append(make('span', 'page-size-label', 'Cards'), smaller, larger);

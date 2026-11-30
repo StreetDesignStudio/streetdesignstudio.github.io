@@ -1,7 +1,7 @@
 /* Data layers (volumes, turning counts, speeds, walk and bike, intersection control, transit, parking), built from
    data/layers.json and data/layers/index.json. A layer added to the registry shows up here with no code change.
    Sources load only when a layer is first turned on. */
-import {safeHTTPURL,featureSelection,streetStyleLayers} from './data-utils.js';
+import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};
@@ -20,12 +20,17 @@ export async function createDataLayers(ctx) {
     const get = (u, d) => fetch(ctx.dataURL(u) + V,{signal:AbortSignal.timeout(20000)}).then(r => r.ok ? r.json() : d).catch(() => d);
     const validRegistry = value => !!value && Array.isArray(value.layers) && value.layers.length > 0 && Array.isArray(value.groups) && typeof value.since === 'string';
     const validIndex = value => !!value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length > 0;
-    [REG, IDX] = await Promise.all([get('data/layers.json', null), get('data/layers/index.json', {})]);
+    let displayPolicy;
+    [REG, IDX, displayPolicy] = await Promise.all([get('data/layers.json', null), get('data/layers/index.json', {}), get(ctx.siteURL('js/map/display-policy.json'), null)]);
     if (!validRegistry(REG) || !validIndex(IDX)) {
       const saved = await get(ctx.siteURL('data/street-layer-snapshot.json'), null);
       if (validRegistry(saved?.registry) && validIndex(saved?.index)) {
         REG = saved.registry; IDX = saved.index; catalogSource = 'snapshot';
       } else { REG = null; IDX = {}; catalogSource = 'unavailable'; }
+    }
+    if (REG) {
+      try { REG = {...REG, layers:activeStreetLayers(REG, displayPolicy)}; }
+      catch { REG = null; catalogSource = 'unavailable'; }
     }
     if (!REG) { $('#data-groups').textContent='Street inventory catalog unavailable. Retry this page or use Sources and downloads.'; return; }
     SINCE_Y = +REG.since.slice(0, 4);
@@ -33,16 +38,17 @@ export async function createDataLayers(ctx) {
     for (const l of REG.layers) SPEC[l.id] = l;
     const groups = REG.groups.map(g => ({g, ls: REG.layers.filter(l => l.group === g.id)})).filter(x => x.ls.length);
     $('#views').innerHTML = groups.map(({g, ls}) => `<button data-view="${g.id}" ${ls.some(ready) ? '' : 'disabled'}><i style="--c:${g.color}"></i>${esc(g.title)}</button>`).join('')
-      + '<button data-view="" class="clear">Clear</button>';
+      + '<button data-view="" class="clear">Clear street data</button>';
     const catalogNotice = catalogSource === 'snapshot' ? '<p class="note-x stale" role="status">Using the saved street-data catalog. The live catalog is unavailable.</p>' : '';
     box.innerHTML = catalogNotice + groups.map(({g, ls}) => `<details data-g="${g.id}"><summary><i style="--c:${g.color}"></i>${esc(g.title.toUpperCase())}<span class="n"></span></summary><div class="chips">${ls.map(l => { const s = IDX[l.id] || {};
       const n = ready(l) ? ` <small>${s.count.toLocaleString()}${s.error?' · retained':''}</small>` : ''; 
       return `<button data-dl="${l.id}" ${ready(l) ? '' : 'disabled'} title="${esc(s.error?'Retained earlier tiles; latest refresh failed: '+s.error:ready(l)?l.source.name:s.skipped||'Not built yet')}"><i class="${l.geom === 'line' ? 'ln' : l.geom === 'polygon' ? 'sq' : ''}" style="--c:${g.color}"></i>${esc(l.title)}${n}</button>`; }).join('')}</div></details>`).join('');
     const yrs = []; for (let y = SINCE_Y; y <= new Date().getFullYear(); y++) yrs.push(y);
     $('#since').innerHTML = yrs.map(y => `<option value="${y}">${y}</option>`).join('');
-    function restoreYear(){const requested=Number(new URL(location.href).searchParams.get('since'));SINCE_Y=yrs.includes(requested)?requested:yrs[0];$('#since').value=String(SINCE_Y);for(const id in IDS)filter(id);}
+    function restoreYear(){const requested=Number(new URL(location.href).searchParams.get('since'));SINCE_Y=yrs.includes(requested)?requested:yrs[0];$('#since').value=String(SINCE_Y);if($('#since-reset'))$('#since-reset').disabled=SINCE_Y===yrs[0];for(const id in IDS)filter(id);}
     restoreYear();
-    $('#since').onchange = () => { SINCE_Y = +$('#since').value; for (const id in IDS) filter(id);ctx.setQuery({since:SINCE_Y===yrs[0]?null:SINCE_Y}); };
+    $('#since').onchange = () => { SINCE_Y = +$('#since').value; for (const id in IDS) filter(id);ctx.setQuery({since:SINCE_Y===yrs[0]?null:SINCE_Y});if($('#since-reset'))$('#since-reset').disabled=SINCE_Y===yrs[0]; };
+    if($('#since-reset'))$('#since-reset').onclick=()=>{$('#since').value=String(yrs[0]);$('#since').dispatchEvent(new Event('change'));};
     restoreDateFilter=restoreYear;
     box.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => { if (!b.disabled) set(b.dataset.dl, !b.classList.contains('on')); });
     $('#views').querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
@@ -66,7 +72,9 @@ export async function createDataLayers(ctx) {
   const clickable = () => Object.values(IDS).flat().filter(id => !id.endsWith('-lbl') && !id.endsWith('-edge') && map.getLayoutProperty(id, 'visibility') === 'visible');
 
   function set(id, v) {
+    if (!SPEC[id]) return;
     const b = root.querySelector(`[data-dl="${id}"]`); if (!b || b.disabled) return;
+    $('#views')?.querySelectorAll('[data-view]').forEach(button=>button.classList.remove('on'));
     b.classList.toggle('on', v); if (v) ensure(id); if(id==='transit_stops')ctx.claimTransit('registry:transit_stops',v);
     (IDS[id] || []).forEach(x => map.setLayoutProperty(x, 'visibility', v ? 'visible' : 'none'));
     root.querySelectorAll('#data-groups details').forEach(d => { const n = d.querySelectorAll('[data-dl].on').length; d.querySelector('.n').textContent = n ? ` · ${n} on` : ''; });
@@ -75,9 +83,10 @@ export async function createDataLayers(ctx) {
     if(!restoring){const on=REG.layers.filter(l=>isOn(l.id)).map(l=>l.id);ctx.setQuery({l:on.length?on.join(','):null});}
   }
   function ensure(id) {
-    if (IDS[id]) return;
+    if (IDS[id] || !SPEC[id] || !ready(SPEC[id])) return;
     const l = SPEC[id], s = IDX[id], g = REG.groups.find(x => x.id === l.group);
     const before = map.getLayer('sss-overlay-anchor') ? 'sss-overlay-anchor' : undefined;
+    ctx.prepareArchive?.(ctx.dataURL(s.tiles));
     map.addSource('dl-' + id, {type: 'vector', url: 'pmtiles://' + ctx.dataURL(s.tiles)});
     const ids=[];
     for(const layer of streetStyleLayers(l,g)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}

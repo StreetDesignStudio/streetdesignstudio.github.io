@@ -72,6 +72,7 @@ export default defineConfig({
         './src/styles/shell.css',
         './src/styles/density.css',
         './src/styles/studio.css',
+        './src/styles/agency-cards.css',
       ],
       lastUpdated: false,
       components: {
@@ -143,7 +144,7 @@ export default defineConfig({
             { label: 'LADOT home', link: '/regions/ladot/' },
             ...ladotDocs,
           ] },
-          { label: 'LA Bureau of Engineering', collapsed: true, items: [
+          { label: 'LA BOE', collapsed: true, items: [
             { label: 'LA BOE home', link: '/regions/la-boe/' },
             { label: 'Street Design Manual', link: '/boe/street-design/' },
           ] },

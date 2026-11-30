@@ -6,6 +6,12 @@ export function setQuery(values,{push=false}={}) {
   return url;
 }
 export function hasCameraHash(hash=location.hash){return /^#(?:[0-9]+(?:\.[0-9]+)?)\/-?[0-9]+(?:\.[0-9]+)?\/-?[0-9]+(?:\.[0-9]+)?(?:\/|$)/.test(hash);}
+export function resetMapURL(href) {
+  const url=new URL(href);
+  for(const key of ['city','county','issuer','topic','lat','lon','z','l','r','since','b','stops','highways','boundaries','inspect'])url.searchParams.delete(key);
+  if(hasCameraHash(url.hash))url.hash='';
+  return url;
+}
 export function contextState(params) {
   return {
     basemap:['local','street','aerial'].includes(params.get('b'))?params.get('b'):'local',

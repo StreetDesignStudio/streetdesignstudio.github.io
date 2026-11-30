@@ -1,6 +1,16 @@
 /* Shared, provider-independent data policies. These functions do not read browser state. */
 export const cityName=place=>place.name.startsWith('San Buenaventura')?'Ventura (San Buenaventura)':place.name;
 
+/* Keep display scope separate from the unchanged producer registry and index. */
+export function activeStreetLayers(registry, policy) {
+  const deferred = policy?.sign_inventory?.deferred_layer_ids;
+  if (!Array.isArray(deferred) || !deferred.length || deferred.some(id => typeof id !== 'string' || !id)) {
+    throw new Error('Street layer display policy is unavailable');
+  }
+  const excluded = new Set(deferred);
+  return registry.layers.filter(layer => !excluded.has(layer.id));
+}
+
 export function safeHTTPURL(value, base) {
   if (typeof value !== 'string' || !value.trim()) return null;
   try {
