@@ -52,3 +52,5 @@ See [Standards status](/SoCal-Super-Standards/bulletins/standards-status/) for w
 - MUTCD 2009 Edition was replaced by the 11th Edition (effective January 18, 2024).
 - LADOT MPP 531 of 06/23/2022 was replaced by the 02/2023 edition, and the 2028 Games Corridors Design Guide of 09/2025 by the 06/2026 print. Neither older version is on this site.
 - Signs on Caltrans' CA MUTCD 2026 Deleted CA Sign Specification List (July 1, 2026) are excluded from the Sign Library. Older LADOT drawings that still cite deleted signs are flagged in the Checks panel. See [Standards status](/SoCal-Super-Standards/bulletins/standards-status/).
+
+Agency marks come from each agency's own publications and website, or from public-domain seals on [Wikimedia Commons](https://commons.wikimedia.org/). They identify the issuing agency only. This site is independent and is not affiliated with any agency.
