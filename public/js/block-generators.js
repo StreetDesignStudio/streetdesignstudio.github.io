@@ -182,13 +182,23 @@
     return {...built, params: p, kind, bounds: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
       label: families[kind].label, note: families[kind].note};
   }
-  function svg(made) {
-    const [x0, y0, x1, y1] = made.bounds, pad = 0.08 * Math.max(x1 - x0, y1 - y0, 1);
-    const vb = [x0 - pad, -(y1 + pad), x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map(v => n(v)).join(' ');
+  // frame: a fixed drawing area in feet, so a bigger block draws bigger; a scale bar and the overall size say how big.
+  function svg(made, frame) {
+    const b = made.bounds, f = frame || b;
+    let [x0, y0, x1, y1] = [Math.min(f[0], b[0]), Math.min(f[1], b[1]), Math.max(f[2], b[2]), Math.max(f[3], b[3])];
+    const want = 1.6 * (y1 - y0);                       // the preview box is wide: widen tall frames so text and bars stay legible
+    if (x1 - x0 < want) { const c = (x0 + x1) / 2; x0 = c - want / 2; x1 = c + want / 2; }
+    const span = Math.max((x1 - x0) / 1.6, y1 - y0, 1), pad = 0.08 * span, foot = 0.2 * span;
+    const r1 = v => String(Math.round(v * 10) / 10);
+    const vb = [x0 - pad, -(y1 + pad), x1 - x0 + 2 * pad, y1 - y0 + 2 * pad + foot].map(v => n(v)).join(' ');
+    const nice = [1, 2, 5, 10, 20, 50, 100].find(v => v >= (x1 - x0) / 6) || 100, ty = -(y0 - pad) + foot * 0.45, th = foot * 0.36;
+    const scale = `<g fill="#555" font-family="system-ui,sans-serif" font-size="${n(th)}"><rect x="${n(x0)}" y="${n(ty)}" width="${n(nice)}" height="${n(th * 0.25)}"/>` +
+      `<text x="${n(x0 + nice + th * 0.4)}" y="${n(ty + th * 0.3)}">${nice} ft</text>` +
+      `<text x="${n(x1)}" y="${n(ty + th * 0.3)}" text-anchor="end">${r1(b[2] - b[0])} × ${r1(b[3] - b[1])} ft</text></g>`;
     const poly = (pts, fill) => `<polygon points="${pts.map(([x, y]) => n(x) + ',' + n(-y)).join(' ')}" fill="${fill}"/>`;
     const ring = s => s.rings.map(r => 'M' + r.map(([x, y]) => n(x) + ' ' + n(-y)).join('L') + 'Z').join('');
     const body = made.shapes.map(s => s.rings ? `<path d="${ring(s)}" fill="#111" fill-rule="evenodd"/>` : s.pts ? poly(s.pts, '#3c9002') : poly(s, '#111')).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${made.label} preview">${body}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${made.label} preview">${body}${scale}</svg>`;
   }
   // Swap solid green fields in any block for the LADOT dots hatch at plan scale.
   function dotsFor(text) {

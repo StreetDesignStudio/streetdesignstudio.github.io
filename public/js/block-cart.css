@@ -31,9 +31,9 @@
 .bc-editor::backdrop{background:rgb(0 0 0/.35)}
 .bc-editor-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;margin:.6rem 0}
 .bc-preview{height:16rem;display:grid;place-items:center;background:#fff;border:1px solid var(--sl-color-gray-6);border-radius:.45rem;padding:.6rem}
-.bc-preview svg{max-width:100%;max-height:100%}
+.bc-preview svg{width:100%;height:100%;max-width:100%;max-height:100%}
 .bc-made{font-weight:600;margin:.4rem 0 0}.bc-note{font-size:.8rem;color:#7d3c6b;margin:.2rem 0 0}
-@media(max-width:40rem){.bc-editor-body{grid-template-columns:1fr}.bc-launch{right:.7rem;bottom:.7rem}}
+@media(max-width:40rem){.bc-editor-body{grid-template-columns:1fr}.bc-editor-body>div:last-child{order:-1;position:sticky;top:-1rem;z-index:2;background:var(--sl-color-bg);padding-block:.3rem}.bc-editor-body .bc-preview{height:11rem}.bc-editor-body>div:last-child .bc-note{display:none}.bc-launch{right:.7rem;bottom:.7rem}}
 .sl-markdown-content .block-card figcaption .block-actions{display:flex;gap:.6rem;align-items:center;margin-top:auto}
 .sl-markdown-content .block-card button[data-block-add]{flex:1;padding:.3rem .4rem;border:1px solid #24553d;border-radius:.3rem;background:none;color:#24553d;font:600 .78rem/1.2 inherit;cursor:pointer}
 .sl-markdown-content .block-card button[data-block-add][aria-pressed="true"]{background:#24553d;color:#fff}

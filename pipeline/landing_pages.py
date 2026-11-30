@@ -43,10 +43,10 @@ def add_cad_tabs(root):
 
 
 CATEGORY_LABELS = {
-    'cat-lines': 'Striping details', 'cat-arrows': 'Arrows', 'cat-words': 'Words and symbols',
+    'cat-lines': 'Longitudinal lines and striping', 'cat-arrows': 'Arrows', 'cat-words': 'Words and symbols',
     'cat-crosswalks': 'Crosswalks', 'cat-applications': 'Lane-use examples', 'cat-bike': 'Bicycle markings',
     'cat-color': 'Colored pavement', 'cat-curb': 'Curb paint', 'cat-parking': 'Parking stalls',
-    'cat-calming': 'Raised crossings and calming', 'cat-local': 'Other local standards',
+    'cat-calming': 'Raised crossings and calming',
 }
 
 
@@ -94,7 +94,7 @@ def markings_landing(root):
 
 
 SIGN_GROUPS = [('regulatory', 'Regulatory'), ('warning', 'Warning'), ('school', 'School'),
-               ('ttc', 'Temporary traffic control'), ('guide', 'Guide'), ('local', 'Local callouts')]
+               ('ttc', 'Temporary traffic control'), ('guide', 'Guide')]
 
 
 def signs_landing(root):

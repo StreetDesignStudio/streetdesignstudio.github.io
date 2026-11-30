@@ -24,6 +24,24 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
 - Faces are scaled to fit 0.92 x 0.86 in, centered at (0.5125, 0.745). Units: plotted inches.
 - Output: `data/reference/sign-cells.zip`; publishing swaps these in by record id.
 
+### Groups, standard-face blocks and descriptions (2026-11-29)
+
+- Six groups only, from `sign_names.GROUPS`: Regulatory, Warning, School, Temporary traffic control, Guide and
+  route markers, Object markers. `sign_names.group(name)` sorts every block; there is no catch-all group on any
+  page, filter or DWG catalog. Download folders and the master catalog headings follow these groups.
+- Standard-face blocks: `build_additional_signs.py` draws common signs that had no drawing (ranked by plan and
+  manual use, California status, at most 48 in) from the SHS chart into `additional-sign-blocks.zip`
+  (118 records). `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
+  the CAD Store lists them with the native drawings (`data-face="standard"`). 927 blocks in all.
+- Master DWG: `/tmp/master/rebuild.py` lays the contact sheet out by `sign_names.group`; re-encode, read back
+  with both readers, `zstd --patch-from` into `names-master.patch.zst`, and pin the new hash in `MASTER_NAMES`.
+- Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`
+  (`sign_descriptions.py`, also written into sign pages and the chart), then the base code, then the group.
+- One sign, one record: a plan drawing whose standard name is another record's sign folds into that record as
+  a variant on its page (`cad_sign_catalog.collect`, `fold`), with a redirect from its old page.
+  `check_duplicates.py` fails if two chart records share a name. Codes on the CA deletion notice keep the
+  wording the plans used.
+
 ### Sign lettering: `reletter_signs.py`, `chart_faces.py`, `fhwa_alphabets.py`, `sign_spelling.py`
 
 - Faces whose chart artwork matches (aspect, overlap, same words and numbers on a re-read) are rebuilt
@@ -201,6 +219,9 @@ Order after any block change: builder(s) → `cad_normalize.py` → `block_libra
 - After any sign face change, rebuild `DYNAMIC-SOURCE.dwg` (`dynamic_source.py`): sign states are read from
   the published sign drawings.
 - Browser-combined blocks are AutoCAD 2000 and static; the script reinserts the originals for grips.
+- Editor preview: a fixed frame per family (default extents up to 1.5 times, widened to the box's aspect), a
+  scale bar and the overall size, so changing a dimension visibly changes the drawing. On phones the preview
+  sits first and stays in view while fields change.
 
 ## Dynamic families: `dynamic_families.py`, `dynamic_source.py` and `DYNBUILD.lsp` (v6, plan revision 2)
 

@@ -22,6 +22,8 @@ pages = [r for r in rows if '/signs/plan-' in r['url'] and '#' not in r['url']]
 same = Counter(' '.join(w for w in re.findall(r'[A-Z]+', r['key']) if w not in ('UNNUMBERED', 'CUSTOM', 'SIGN'))
                for r in pages if not re.search(r'\d', r['key']))
 fails += [f'{n} sign pages for the uncoded sign {name}' for name, n in same.items() if n > 1]
+shown = Counter(r['code'] for r in rows if '#' not in r['url'])
+fails += [f'{n} sign records named {code}' for code, n in shown.items() if n > 1]
 fails += [f'posted speed {r["code"]} has its own sign page' for r in pages if re.fullmatch(r'R2-1[1-9][05]', r['key'])]
 details = json.loads(Path('dist/data/details.json').read_text())
 figure_pages = [r for r in details if r.get('type') == 'Figure page']

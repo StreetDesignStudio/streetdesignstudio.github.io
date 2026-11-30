@@ -12,7 +12,9 @@ from cad_sign_catalog import LIBRARIES, designation_key, slug
 from cad_block_package import PUBLIC as BLOCK_FILES, dump, hydrate, family_of
 
 SIZED, UNSIZED = 'Published size', 'Size not published'
-FAMILIES = ['Regulatory', 'Warning', 'School', 'Temporary traffic control', 'Guide', 'Object markers', 'Local and other']
+import sign_names
+import sign_descriptions
+FAMILIES = sign_names.GROUPS
 from current_catalog import BASE
 import sign_cart_ui as cart
 
@@ -123,6 +125,30 @@ def data_row(rec, units, standalone=False):
                  f'<img loading="lazy" decoding="async" width="84" height="72" src="{ESC(url)}" alt=""></a>')
     return preview+body+'<div class="cad-file-action">'+checkbox_for_details(rec)+download(rec['file'],'DWG',rec['bytes'])+'</div>'
 
+HANDS={'L':'left','R':'right','LT':'left','RT':'right','UP':'up arrow','L-R':'left and right arrows','DARK':'reverse colors'}
+
+
+def describe(name,official):
+    """Words for a sign block with none: the catalog name of its base code, or its own name read as words."""
+    import sign_descriptions
+    base=re.sub(r'(\([^)]*\))+$','',name)
+    base=re.sub(r'-WITH-PLAQUE$','',base)
+    std=official.get(designation_key(base)) or official.get(designation_key(re.sub(r'[LR]$','',base)))
+    words=[HANDS.get(q,q.lower().replace('-',' ')) for q in re.findall(r'\(([^)]*)\)',name) if q not in ('CA',)]
+    own=sign_descriptions.DESCRIPTIONS.get(designation_key(base)) or sign_descriptions.DESCRIPTIONS.get(base)
+    if own:
+        text=own
+    elif std and not sign_descriptions.generic(std.get('descriptor')):
+        text=std['descriptor']
+    elif re.match(r'[A-Z]{1,2}\d',name):
+        text=sign_names.group(name).rstrip('s').replace('Guide and route marker','Guide')+' sign'
+    else:
+        text=re.sub(r'\s+',' ',name.replace('-',' ')).capitalize()
+        words=[]
+    if name.endswith('-WITH-PLAQUE'):words.append('with plaque')
+    return text+(' ('+', '.join(words)+')' if words else '')
+
+
 def checkbox_for_details(rec):
     return (f'<label class="sign-check sign-row-check"><input type="checkbox" data-cart-select="{ESC(rec["id"])}" '
             f'aria-label="Select {ESC(rec["code"])} · {ESC(cart.variant(rec))} · {ESC(cart.format_size(rec))}"><span>Select</span></label>')
@@ -189,7 +215,9 @@ def write_pages(root, lookup, release):
         rec['matchStatus']=kind
         if std and not rec.get('description'):
             title=std.get('descriptor','')
-            rec['description']=title
+            rec['description']='' if sign_descriptions.generic(title) else title
+        if not (rec.get('description') or '').strip() or sign_descriptions.generic(rec.get('description')):
+            rec['description']=describe(rec['blockName'],official)
         aliases=rec.get('aliases') or []
         rec['aliases']=list(dict.fromkeys([rec['code'],*aliases,*(plan['aliases'] if plan else [])]))
         by_url[url].append(rec);by_code[key].append(rec)
@@ -251,11 +279,21 @@ def write_pages(root, lookup, release):
         text=' '.join([r['code'],r['blockName'],*r['aliases'],str(r.get('description','')),str(source(r)),str(r.get('sizeStatus','')),str(r.get('geometryStatus',''))])
         attrs={'id':mark(r),'data-code':r['code'],'data-width':r['width'],'data-height':r['height'],'data-availability':'dwg','data-query':text,'data-keys':'|'.join(designation_key(a) for a in r['aliases']),
                'data-source':'','data-sources':'','data-status':SIZED if r.get('sizeStatus')!='Reference size unknown' else UNSIZED,
-               'data-kind':family_of(r)}
+               'data-kind':sign_names.group(r['blockName'])}
         if r.get('publishedSides'):
             attrs['data-published-width'],attrs['data-published-height']=r['publishedSides'][:2]
         props=' '.join(f'{k}="{ESC(v)}"' for k,v in attrs.items())
         rows.append(f'<li {props}>'+data_row(r,units)+'</li>')
+    listed={designation_key(r['blockName']) for r in records}
+    extra=[r for r in supplemental if designation_key(r['blockName']) not in listed]   # standard-face blocks drawn to the standard: listed with the rest
+    for r in sorted(extra,key=lambda r:sort_key(r['blockName'])):
+        text=' '.join([r['code'],r['blockName'],*r.get('aliases',[]),str(r.get('description',''))])
+        attrs={'id':mark(r),'data-code':r['code'],'data-width':r['width'],'data-height':r['height'],'data-availability':'dwg','data-query':text,
+               'data-keys':'|'.join(designation_key(a) for a in [r['code'],*r.get('aliases',[])]),'data-source':'','data-sources':'',
+               'data-status':SIZED if r.get('sizeStatus')!='Reference size unknown' else UNSIZED,'data-kind':sign_names.group(r['blockName']),'data-face':'standard'}
+        props=' '.join(f'{k}="{ESC(v)}"' for k,v in attrs.items())
+        rows.append(f'<li {props}>'+data_row(r,units)+'</li>')
+    count+=len(extra)
     reference=release.get('standardReference')
     example_files=[('LADOT-SIGN-LEGEND-EXAMPLE.zip','Two-sign legend'),('LADOT-SIGN-LEGEND-THREE-TABLES.zip','Three-table legend'),
                    ('LADOT-SIGN-LEGEND-IMPORTED-SHEETS.zip','Legend from imported sheets')]
@@ -269,7 +307,7 @@ def write_pages(root, lookup, release):
           download(release['bundle'],'All individual drawings · ZIP',release['bundleBytes'],'SOCAL-SIGN-BLOCKS.zip'))
     controls=(f'<form class="cad-find" hidden><label>Search blocks<input type="search" name="q" placeholder="Sign code, description or size (24 × 24)"></label>'
               '<details class="cad-filter-options"><summary>Filters</summary><div class="cad-filter-grid">'
-              f'<label>Sign type<select name="kind"><option value="">All types</option>{"".join(f"<option>{ESC(f)}</option>" for f in FAMILIES if any(family_of(r)==f for r in records))}</select></label>'
+              f'<label>Sign type<select name="kind"><option value="">All types</option>{"".join(f"<option>{ESC(f)}</option>" for f in FAMILIES if any(sign_names.group(r["blockName"])==f for r in records))}</select></label>'
               f'<label>Size<select name="size"><option value="">All signs</option><option>{SIZED}</option><option>{UNSIZED}</option></select></label>'
               '<input type="hidden" name="source" value="">'
               '</div></details><button type="reset" hidden>Clear</button></form>')

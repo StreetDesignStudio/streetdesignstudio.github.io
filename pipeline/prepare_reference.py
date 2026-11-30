@@ -215,6 +215,8 @@ from agency_homes import build as one_home_per_agency
 one_home_per_agency(root)
 from agency_identity import build as agency_marks
 agency_marks(root)
+from sign_descriptions import apply as describe_signs
+describe_signs(root, PUBLIC)
 from heading_order import build as order_headings
 order_headings(root)
 from canonical_sheets import build as one_home_per_sheet

@@ -20,9 +20,9 @@ def tidy(n):
         x = x.replace("Ft)", "ft)").replace("(L)", "(L)")
         out.append(x)
     return " ".join(out).replace("Arrow Right Lane Drop Arrow", "Arrow (Right Lane Drop)")
-CAT = [("lines", "Longitudinal lines (Caltrans striping details)"), ("arrows", "Arrows"), ("words", "Words and symbols"),
+CAT = [("lines", "Longitudinal lines and striping"), ("arrows", "Arrows"), ("words", "Words and symbols"),
        ("crosswalks", "Crosswalks"), ("applications", "Application examples (arrows and lane use)"), ("bike", "Bicycle markings"), ("color", "Colored pavement"), ("curb", "Curb paint (CVC 21458)"),
-       ("parking", "Parking stalls"), ("calming", "Raised crossings and traffic calming"), ("local", "Other local agency marking standards")]
+       ("parking", "Parking stalls"), ("calming", "Raised crossings and traffic calming")]
 def cat_of(i):
     if i.get("cat"):
         return i["cat"]
@@ -83,12 +83,19 @@ det = json.load(open("public/data/details.json"))
 LRX = re.compile(r"marking|striping|arrow|crosswalk|stop bar|limit line|stop pavement|centerline|turn lane|path|stop\b|school xing|raised pavement marker|bicycle|lane line|transition|parking tee|stall", re.I)
 # LADOT: every marking drawing joins the category it belongs to, after the Caltrans cards
 from ladot_markings import ladot_cards, LADOT_GUIDANCE
+def local_cat(title):
+    """Each agency marking drawing joins the category its title names; striping is the rest."""
+    for cat, pattern in (("crosswalks", r"crosswalk|school xing|ped"), ("bike", r"bicycle|bike|path"), ("parking", r"parking|stall|tee"),
+                         ("arrows", r"arrow"), ("calming", r"hump|raised crossing|speed table|calming"), ("words", r"stop pavement|legend|word")):
+        if re.search(pattern, title, re.I):
+            return cat
+    return "lines"
 ladot = ladot_cards(det)
 for d in det:
     if d.get("sg") == "LADOT":
         continue
     if d["type"] == "Standard drawing" and d["sg"] != "MUTCD" and LRX.search(d["title"]):
-        cards["local"].append(f'<div class="mcard" data-q="{esc((d["num"] + " " + d["title"] + " " + d["src"]).lower())} local"><a class="mimg" href="{d["url"]}"><img loading="lazy" src="{d["img"]}" alt=""></a><div class="mbody"><b>{esc(d["num"])}</b> {esc(d["title"])}<div class="msrc">{esc(d["src"])}{(" &middot; " + esc(d["date"])) if d.get("date") else ""}</div></div></div>')
+        cards[local_cat(d["title"])].append(f'<div class="mcard" data-q="{esc((d["num"] + " " + d["title"] + " " + d["src"]).lower())} local"><a class="mimg" href="{d["url"]}"><img loading="lazy" src="{d["img"]}" alt=""></a><div class="mbody"><b>{esc(d["num"])}</b> {esc(d["title"])}<div class="msrc">{esc(d["src"])}{(" &middot; " + esc(d["date"])) if d.get("date") else ""}</div></div></div>')
 def ladot_block(k):
     rows = ladot.get(k, [])
     guide = LADOT_GUIDANCE.get(k, [])

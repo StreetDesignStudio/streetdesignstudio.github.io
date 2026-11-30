@@ -29,11 +29,11 @@ MASTER_LETTERING = {'file': 'lettering-master.patch.zst',
 
 
 # One drawing per sign under the naming standard (sign_names.py): retired drawings removed, definitions
-# renamed, and the contact sheet laid out again by family in code order. Re-encoded with LibreDWG and read
+# renamed, and the contact sheet laid out again by sign group (sign_names.GROUPS) in code order. Re-encoded with LibreDWG and read
 # back by LibreDWG and libdxfrw.
 MASTER_NAMES = {'file': 'names-master.patch.zst',
                 'from': '0fb9eda213b8e2376d9af787ee7e1aea87c9e58f340b5f5a073126612a02e05d',
-                'to': 'bc3d368c83d230895c4bcdeb23c91a4ed20daf0da7b835965e903f77ee3e73c7'}
+                'to': '8d82c9f77c8e3f4e0f977b55756ba9b539da4a36eabe251cfeeea59a2fc661c2'}
 
 
 def sha(data):
