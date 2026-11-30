@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      MAP_REVIEW_PROVENANCE_FILE: ${{ runner.temp }}/support-review-provenance.json
+      MAP_REVIEW_PROVENANCE_FILE: support-review-provenance.json
 
     steps:
       - uses: actions/checkout@v4
