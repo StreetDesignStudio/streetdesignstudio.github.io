@@ -102,6 +102,7 @@ jobs:
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
       - name: Test desktop and mobile sheet navigation and municipal map
+        id: map_browser
         run: |
           node pipeline/test_atlas_worker.mjs
           node pipeline/test_location_search.mjs
@@ -132,6 +133,13 @@ jobs:
           name: unified-map-visual-review
           path: artifacts/unified-map/
           if-no-files-found: ignore
+      - name: Preserve map images in a new review branch
+        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAP_REVIEW_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          MAP_REVIEW_OUTCOME: ${{ steps.map_browser.outcome }}
+        run: python pipeline/publish_map_review.py
       - name: Move media to the storage shards
         env:
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
