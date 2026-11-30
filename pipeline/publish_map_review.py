@@ -17,6 +17,8 @@ EXPECTED = (
     "desktop1440-map-context.png", "desktop1440-engineering-layers.png",
     "mobile390-map-context.png", "mobile390-engineering-layers.png",
     "desktop1440-concept.png", "mobile390-concept.png",
+    "desktop1440-sources-downloads.png", "mobile390-sources-downloads.png",
+    "desktop1440-cad-base-map.png", "mobile390-cad-base-map.png",
 )
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +41,7 @@ def main():
         images.append((name, data, width, height))
     outcome = os.environ.get("MAP_REVIEW_OUTCOME", "unknown")
     if outcome == "success" and {item[0] for item in images} != set(EXPECTED):
-        raise RuntimeError("A successful browser gate must produce all six review images.")
+        raise RuntimeError("A successful browser gate must produce all ten review images.")
     if not images:
         print("No rendered map review images were produced.")
         return

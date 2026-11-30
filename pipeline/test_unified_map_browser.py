@@ -8,6 +8,8 @@ import json
 import os
 import base64
 import math
+import urllib.error
+import urllib.request
 from collections import Counter
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -26,21 +28,26 @@ PAID_PROVIDER_BLOCKS = [
     "*maps.google.com/maps/api/*",
 ]
 SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
+REFERENCE_SOURCE_LAYERS = ("curb_face", "back_sidewalk", "driveway_x", "driveway_sides")
 
 
-def capture(browser, name):
+def capture(browser, name, *, full_page=True, scroll_to=None):
     """Save review evidence from this existing CI browser; never start another runtime."""
     SCREENSHOTS.mkdir(parents=True, exist_ok=True)
     browser.execute_async_script("""
-      window.scrollTo(0,0);
-      const done=arguments[0],map=window.SSSMap?.map;
+      const target=arguments[0]&&document.querySelector(arguments[0]);
+      window.scrollTo(0,target?Math.max(0,target.getBoundingClientRect().top+scrollY-100):0);
+      const done=arguments[1],map=window.SSSMap?.map;
       const settled=new Promise(resolve=>{
         if(!map||map.loaded())return resolve();
         const finish=()=>{map.off('idle',finish);clearTimeout(timer);resolve();};
         const timer=setTimeout(finish,5000);map.once('idle',finish);
       });
       Promise.all([document.fonts.ready,settled]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(done)));
-    """)
+    """, scroll_to)
+    if not full_page:
+        browser.save_screenshot(str(SCREENSHOTS / name))
+        return
     size = browser.execute_cdp_cmd("Page.getLayoutMetrics", {}).get("cssContentSize")
     if size:
         result = browser.execute_cdp_cmd("Page.captureScreenshot", {
@@ -51,6 +58,126 @@ def capture(browser, name):
         (SCREENSHOTS / name).write_bytes(base64.b64decode(result["data"]))
     else:
         browser.save_screenshot(str(SCREENSHOTS / name))
+
+
+def install_map_diagnostics(browser):
+    # Observe source errors during startup, before the public ready flag.
+    browser.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {"source": """
+      window.__sssMapErrors=[];
+      const watch=setInterval(()=>{
+        const map=window.SSSMap?.map;if(!map)return;
+        clearInterval(watch);
+        map.on('error',event=>{
+          window.__sssMapErrors.push({sourceId:event.sourceId||null,
+            message:String(event.error?.message||event.error||'Map error').slice(0,1000),
+            status:event.error?.status||null});
+          if(window.__sssMapErrors.length>40)window.__sssMapErrors.shift();
+        });
+      },10);
+      setTimeout(()=>clearInterval(watch),45000);
+    """})
+
+
+def reference_render_state(browser):
+    return browser.execute_script("""
+      const map=window.SSSMap?.map;if(!map)return {map:null};
+      const required=arguments[0],style=map.getStyle();
+      const layers=style.layers.filter(layer=>String(layer.source||'').startsWith('reference-')
+        &&required.includes(layer['source-layer']));
+      const counts=Object.fromEntries(required.map(id=>[id,0]));
+      if(layers.length)for(const feature of map.queryRenderedFeatures({layers:layers.map(layer=>layer.id)}))
+        if(Object.hasOwn(counts,feature.sourceLayer))counts[feature.sourceLayer]++;
+      return {counts,zoom:map.getZoom(),center:map.getCenter().toArray(),
+        active:window.SSSMap.controllers.references?.getState(),
+        layers:layers.map(layer=>({id:layer.id,sourceLayer:layer['source-layer'],visibility:layer.layout?.visibility})),
+        sources:Object.keys(style.sources).filter(id=>id.startsWith('reference-')).map(id=>({
+          id,loaded:map.isSourceLoaded(id),url:style.sources[id].url})),
+        statuses:[...document.querySelectorAll('.um-reference-row')].filter(row=>row.querySelector('input')?.checked)
+          .map(row=>({id:row.querySelector('input').dataset.refLayer,text:row.querySelector('[data-ref-status]').textContent})),
+        errors:window.__sssMapErrors||[]};
+    """, list(REFERENCE_SOURCE_LAYERS))
+
+
+def diagnose_reference_http(manifest):
+    # Unauthenticated, bounded range probes; never retrieve an archive or print its body.
+    tiles = [tile for row in manifest["layers"] if row["id"] in {"curbs", "back_sidewalk", "driveways"}
+             for tile in row.get("tiles", [])]
+    for tile in tiles[:4]:
+        url = tile["url"]
+        parsed = urlsplit(url)
+        report = {"sourceLayer": tile["sourceLayer"], "requested": parsed.netloc + parsed.path}
+        try:
+            if parsed.scheme != "https":
+                raise ValueError("Expected HTTPS reference archive")
+            request = urllib.request.Request(url, headers={"Range": "bytes=0-126", "User-Agent": "SSS-map-review"})
+            try:
+                response = urllib.request.urlopen(request, timeout=10)
+            except urllib.error.HTTPError as error:
+                response = error
+            with response:
+                data = response.read(16 * 1024)
+                final = urlsplit(response.geturl())
+                report.update({"status": response.status, "final": final.netloc + final.path,
+                    "contentRange": response.headers.get("Content-Range"),
+                    "allowOrigin": response.headers.get("Access-Control-Allow-Origin"),
+                    "bytesRead": len(data), "magic": "PMTiles" if data.startswith(b"PMTiles") else "not PMTiles"})
+        except Exception as error:
+            report["error"] = type(error).__name__ + ": " + str(error)[:200]
+        print("Reference HTTP diagnostic:", json.dumps(report, sort_keys=True))
+
+
+def capture_browser_diagnostics(browser):
+    def archive_path(url):
+        parsed = urlsplit(url)
+        return (parsed.netloc + parsed.path
+                if parsed.netloc == "drzkid96.github.io" and parsed.path.startswith("/fp-sign-inventory/")
+                and parsed.path.endswith(".pmtiles") else None)
+
+    requests, network = {}, []
+    for entry in browser.get_log("performance"):
+        message = json.loads(entry["message"])["message"]
+        method, params = message.get("method"), message.get("params", {})
+        if method == "Network.requestWillBeSent":
+            path = archive_path(params.get("request", {}).get("url", ""))
+            if path:
+                requests[params["requestId"]] = path
+        elif method == "Network.responseReceived":
+            response = params.get("response", {})
+            path = archive_path(response.get("url", ""))
+            if path:
+                headers = {key.lower(): value for key, value in response.get("headers", {}).items()}
+                network.append({"event": "response", "archive": path, "status": response.get("status"),
+                    "contentRange": headers.get("content-range"), "allowOrigin": headers.get("access-control-allow-origin")})
+        elif method == "Network.loadingFailed" and params.get("requestId") in requests:
+            network.append({"event": "failure", "archive": requests[params["requestId"]],
+                "error": params.get("errorText"), "blockedReason": params.get("blockedReason"),
+                "corsError": params.get("corsErrorStatus")})
+    console = [{**entry, "message": entry.get("message", "")[:1500]} for entry in browser.get_log("browser")[-20:]]
+    report = {"url": browser.current_url, "reference": reference_render_state(browser),
+              "console": console, "referenceNetwork": network[-40:]}
+    SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+    (SCREENSHOTS / "failure-diagnostics.json").write_text(json.dumps(report, indent=2))
+    print("Browser failure diagnostics:", json.dumps(report, sort_keys=True))
+
+
+def capture_support_pages(browser, base):
+    wait = WebDriverWait(browser, 45)
+    for route, name, selector in (
+        ("map/data/", "sources-downloads", "#street-data-catalog"),
+        ("cad/base-map/", "cad-base-map", 'a[href$="/BASEMAP-EXISTING.dwt"]'),
+    ):
+        browser.get(base + route)
+        wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, selector))
+        if name == "sources-downloads":
+            wait.until(lambda d: "checking" not in d.find_element(By.ID, "street-catalog-status").text.lower())
+        for width, height, label in ((1440, 900, "desktop1440"), (390, 844, "mobile390")):
+            browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+                "width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 800})
+            assert len(browser.find_elements(By.TAG_NAME, "h1")) == 1
+            assert browser.execute_script("return document.documentElement.scrollWidth<=innerWidth+1"), (route, width)
+            capture(browser, label + "-" + name + ".png", full_page=False,
+                    scroll_to=selector if name == "sources-downloads" else None)
+    browser.execute_cdp_cmd("Emulation.clearDeviceMetricsOverride", {})
 
 
 def choices(browser, name):
@@ -87,6 +214,8 @@ def run(browser, base):
     assert Counter(p["county"] for p in cities) == CITY_COUNTS
     browser.execute_cdp_cmd("Network.enable", {})
     browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
+    install_map_diagnostics(browser)
+    capture_support_pages(browser, base)
     browser.set_window_size(1600, 1000)
     browser.get(base + "map/")
     wait.until(lambda d: d.execute_script("return !!window.SSSMap"))
@@ -274,9 +403,20 @@ def run(browser, base):
             browser.find_element(By.ID, "close").click()
             browser.execute_script("""
               for(const section of document.querySelectorAll('.unified-map details.sec'))section.open=false;
-              window.SSSMap.map.jumpTo({center:[-118.25,34.05],zoom:16.5});
+              window.SSSMap.map.jumpTo({center:[-118.3379079,34.0668511],zoom:18});
             """)
             open_layer_section(browser, "Base map geometry")
+            for layer_id in ("curbs", "back_sidewalk", "driveways"):
+                assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="'+layer_id+'"]').is_selected()
+            if width == 390:
+                browser.find_element(By.ID, "fold").click()
+            try:
+                wait.until(lambda d: all(count > 0 for count in reference_render_state(d)["counts"].values()))
+            except Exception:
+                print("Required reference geometry did not render:", json.dumps(reference_render_state(browser), sort_keys=True))
+                diagnose_reference_http(reference_manifest)
+                raise
+            print("Rendered reference geometry:", json.dumps(reference_render_state(browser)["counts"], sort_keys=True))
             capture(browser, label + "-engineering-layers.png")
 
     # The free concept bridge consumes the same saved GeoJSON sketch.
@@ -309,6 +449,7 @@ def run(browser, base):
 
 if __name__ == "__main__":
     options = webdriver.ChromeOptions()
+    options.set_capability("goog:loggingPrefs", {"browser": "ALL", "performance": "ALL"})
     for flag in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"):
         options.add_argument(flag)
     if os.environ.get("CHROME_BIN"):
@@ -317,6 +458,10 @@ if __name__ == "__main__":
         try:
             run(browser, site)
         except Exception:
+            try:
+                capture_browser_diagnostics(browser)
+            except Exception as diagnostic_error:
+                print("Could not collect browser diagnostics:", diagnostic_error)
             try:
                 capture(browser, "failure-current-page.png")
             except Exception as screenshot_error:
