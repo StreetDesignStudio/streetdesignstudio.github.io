@@ -57,6 +57,25 @@ def main():
         raise RuntimeError("Expected exact commit identifiers")
     if not run.isdecimal() or not attempt.isdecimal():
         raise RuntimeError("Expected numeric workflow identifiers")
+    provenance = None
+    provenance_path = os.environ.get("MAP_REVIEW_PROVENANCE_FILE")
+    if provenance_path:
+        source = Path(provenance_path)
+        if source.is_symlink() or not source.is_file() or source.stat().st_size > 20000:
+            raise RuntimeError("Invalid reused-build provenance file")
+        provenance = json.loads(source.read_text())
+        if outcome != "partial-support-only" or provenance.get("reviewToolsCommit") != tested:
+            raise RuntimeError("Unexpected partial-review provenance")
+        if provenance.get("headCommit") != head or not re.fullmatch(r"[0-9a-f]{40}", provenance.get("testedCommit", "")):
+            raise RuntimeError("Rendered build commit mismatch")
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", provenance.get("artifactDigest", "")):
+            raise RuntimeError("Missing source artifact digest")
+        if provenance.get("reviewScope") != "Sources and CAD layout only" or provenance.get("geometryVerification") != "not performed":
+            raise RuntimeError("Unexpected support-review scope")
+        capture_outcome = os.environ["MAP_SUPPORT_CAPTURE_OUTCOME"]
+        support_names = {name for name in EXPECTED if name.endswith(("-sources-downloads.png", "-cad-base-map.png"))}
+        if capture_outcome == "success" and {item[0] for item in images} != support_names:
+            raise RuntimeError("Support capture success requires exactly four support images")
     token = os.environ["GITHUB_TOKEN"]
     api_root = "https://api.github.com/repos/" + repo
     branch = "review/unified-map-" + run + "-" + attempt
@@ -107,6 +126,16 @@ def main():
         "workflowAttempt": int(attempt), "browserGateOutcome": outcome,
         "branch": branch, "images": records,
     }
+    if provenance:
+        manifest.update({
+            "testedCommit": provenance["testedCommit"],
+            "headCommit": provenance["headCommit"],
+            "reviewToolsCommit": tested,
+            "renderedBuild": provenance,
+            "reviewScope": "Sources and CAD layout only",
+            "supportCaptureOutcome": capture_outcome,
+            "geometryVerification": "not performed",
+        })
     blob("manifest.json", (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
     lines = [
         "# Unified map rendered review", "",
@@ -115,6 +144,18 @@ def main():
         "[Workflow run](https://github.com/" + repo + "/actions/runs/" + run + ")",
         " · [Image manifest](manifest.json)", "",
     ]
+    if provenance:
+        lines = [
+            "# Sources and CAD rendered review", "",
+            "Rendered build head: " + head + ".",
+            "Rendered build checkout: " + provenance["testedCommit"] + ".",
+            "Review tools checkout: " + tested + ".", "",
+            "[Reused source build](" + provenance["workflowUrl"] + "), attempt " + str(provenance["workflowAttempt"]) + ".",
+            "Scope: Sources and CAD layout only. Geometry was not tested.",
+            "Support capture outcome: **" + capture_outcome + "**. Overall browser gate: **partial-support-only**.", "",
+            "[Capture workflow](https://github.com/" + repo + "/actions/runs/" + run + ")",
+            " · [Image manifest](manifest.json)", "",
+        ]
     lines.extend("- [" + row["file"] + "](" + row["file"] + ")" for row in records)
     lines.extend(["", "This new branch adds review images to the tested source tree. Earlier branches and outputs are retained.", ""])
     blob("README.md", "\n".join(lines).encode("utf-8"))
