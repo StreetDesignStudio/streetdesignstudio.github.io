@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 2 (page 145)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0145.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0145.webp" alt="Detail 700 sheet 1"></a><figcaption>Supp. Street Design Guide Detail 700, sheet 1. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/09-pages-145-162/#p145">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0145.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0145.webp" alt="Detail 700 sheet 1"></a><figcaption>Supp. Street Design Guide Detail 700, sheet 1. <a href="/ladot/supplemental-street-design-guide/09-pages-145-162/#p145">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Landscaping requires Streets-LA review and approval. Plantings and trees must not inhibit intersection sight distances by ensuring a clear zone of visibility between 36 inches high and 80 inches high from the pavement elevation.</li>
@@ -31,7 +31,7 @@ tableOfContents: false
 
 ### Sheet 2 of 2 (page 146)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0146.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/supplemental-street-design-guide/p0146.webp" alt="Detail 700 sheet 2"></a><figcaption>Supp. Street Design Guide Detail 700, sheet 2. <a href="/SoCal-Super-Standards/ladot/supplemental-street-design-guide/09-pages-145-162/#p146">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/supplemental-street-design-guide/p0146.webp"><img loading="lazy" src="/figs/ladot/supplemental-street-design-guide/p0146.webp" alt="Detail 700 sheet 2"></a><figcaption>Supp. Street Design Guide Detail 700, sheet 2. <a href="/ladot/supplemental-street-design-guide/09-pages-145-162/#p146">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1"><strong>Use dimension schedule as a design guide.</strong> Final dimensions to be determined by the Engineer.</li>
@@ -42,4 +42,4 @@ tableOfContents: false
 <p>Labels: offset (5.5 ft MAX), see Note 3. Center island. Optional truck apron. Opening width varies 16 ft to 20 ft, see Note 3 and 4.</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/speed-and-calming/">Speed limits, speed zones and traffic calming</a></dd></div><div><dt>Index entries</dt><dd><b>Pavement markings:</b> <a href="/SoCal-Super-Standards/keywords/#c-rpm">raised pavement marker</a> &middot; <b>Intersection and street geometry:</b> <a href="/SoCal-Super-Standards/keywords/#c-roundabout">roundabout</a>, <a href="/SoCal-Super-Standards/keywords/#c-truckapron">truck apron</a>, <a href="/SoCal-Super-Standards/keywords/#c-sightdist">sight distance</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/speed-and-calming/">Speed limits, speed zones and traffic calming</a></dd></div><div><dt>Index entries</dt><dd><b>Pavement markings:</b> <a href="/keywords/#c-rpm">raised pavement marker</a> &middot; <b>Intersection and street geometry:</b> <a href="/keywords/#c-roundabout">roundabout</a>, <a href="/keywords/#c-truckapron">truck apron</a>, <a href="/keywords/#c-sightdist">sight distance</a></dd></div></dl></section>

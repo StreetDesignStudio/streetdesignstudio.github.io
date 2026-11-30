@@ -10,7 +10,7 @@ import csv, io, json
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 PLAN = json.load(open('data/reference/dynamic-plan.json'))
 ROUTE = {f.stem: r for r in ('markings', 'signals') for f in Path(f'public/downloads/{r}/cad').glob('*.dwg')}
 E = lambda t: escape(str(t), quote=True)

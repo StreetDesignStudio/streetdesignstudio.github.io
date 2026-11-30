@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import re
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 FHWA = 'https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/'
 CATALOG = Path('data/reference/fhwa-layouts-5-6.json')
 

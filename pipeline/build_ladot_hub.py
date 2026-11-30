@@ -1,7 +1,7 @@
 """LADOT hub page: documents, a combined standard-drawing index across all LADOT documents, sign back-links."""
 import json, os, re, html, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 cfg = json.load(open(f"{ROOT}/pipeline/config/ladot.json"))
 docs = [json.load(open(f"{ROOT}/data/docs/{c['slug'].replace('/', '__')}.json")) | {"cfg": c} for c in cfg]
 esc = lambda t: html.escape(str(t), quote=False)

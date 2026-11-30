@@ -4,7 +4,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
-const root=fileURLToPath(new URL('../',import.meta.url)), base='/SoCal-Super-Standards';
+const root=fileURLToPath(new URL('../',import.meta.url)), base='';
 const read=rel=>readFile(path.join(root,rel),'utf8');
 const json=async rel=>JSON.parse(await read(rel));
 const rows=await json('public/data/plan-signs.json');

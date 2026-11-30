@@ -38,7 +38,7 @@ def repair(root, details=()):
     totals = Counter()
     by_page = defaultdict(lambda: defaultdict(list))
     for record in details:
-        route=urlsplit(record['url']).path.removeprefix('/SoCal-Super-Standards/').strip('/')
+        route=urlsplit(record['url']).path.removeprefix('/').strip('/')
         by_page[route][' '.join(record['description'].split())].append(record)
     for name, directories in DIRECTORIES.items():
         file = Path('data/reference')/f'printed-urls-{name}.json'

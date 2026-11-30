@@ -1,7 +1,7 @@
 """Pavement Marking Library: a standardized chart of Caltrans striping details, arrows, words and symbols,
 crosswalks, bicycle markings, colored pavement and curb paint, plus local agency marking standards."""
 import json, re, html, os, glob
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 items = json.load(open("data/markings/items.json"))
 figs = json.load(open("data/ca-mutcd/figures.json"))

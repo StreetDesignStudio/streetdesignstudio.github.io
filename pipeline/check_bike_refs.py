@@ -42,7 +42,7 @@ for path in targets:
     txt = open(path).read()
 
     # Check all embedded local images exist under public/
-    for m in re.finditer(r'src="/SoCal-Super-Standards/(figs/[^"]+)"', txt):
+    for m in re.finditer(r'src="/(figs/[^"]+)"', txt):
         fp = os.path.join("public", m.group(1))
         if not os.path.exists(fp):
             errors.append(f"{path}: missing figure image {fp}")

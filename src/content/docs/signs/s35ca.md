@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/s35ca.webp" alt="S35(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/s35ca.webp" alt="S35(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">S35(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Please Don’T Drink And Drive school sign</dd>
 <dt>Legend</dt><dd>PLEASE DON’T DRINK AND DRIVE</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#school">School Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-s35">S35 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#school">School Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-s35">S35 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2M-101(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=S35%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2m/#2m10">CA MUTCD 2026 &sect;2M.10</a> Memorial or Dedication Signing</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2m/#2m104ca">CA MUTCD 2026 &sect;2M.104(CA)</a> Historic Bridge Signs (S29(CA), S29-1(CA) and S29-2(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2m/#2m10">CA MUTCD 2026 &sect;2M.10</a> Memorial or Dedication Signing</li><li><a href="/ca-mutcd/2m/#2m104ca">CA MUTCD 2026 &sect;2M.104(CA)</a> Historic Bridge Signs (S29(CA), S29-1(CA) and S29-2(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/s35-1pca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/s35-1pca.webp" alt="S35-1P(CA)"><span><b>S35-1P(CA)</b> In Memory Of John &amp; Jane Doe school sign</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/s35-2pca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/s35-2pca.webp" alt="S35-2P(CA)"><span><b>S35-2P(CA)</b> In Memory Of John &amp; Jane Doe Mary Smith…</span></a><a class="rsign" href="/SoCal-Super-Standards/signs/s35-3pca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/s35-3pca.webp" alt="S35-3P(CA)"><span><b>S35-3P(CA)</b> In Memory Of John &amp; Jane Doe Mary Smith Paul…</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/s35-1pca/"><img loading="lazy" src="/signs/ca/s35-1pca.webp" alt="S35-1P(CA)"><span><b>S35-1P(CA)</b> In Memory Of John &amp; Jane Doe school sign</span></a><a class="rsign" href="/signs/s35-2pca/"><img loading="lazy" src="/signs/ca/s35-2pca.webp" alt="S35-2P(CA)"><span><b>S35-2P(CA)</b> In Memory Of John &amp; Jane Doe Mary Smith…</span></a><a class="rsign" href="/signs/s35-3pca/"><img loading="lazy" src="/signs/ca/s35-3pca.webp" alt="S35-3P(CA)"><span><b>S35-3P(CA)</b> In Memory Of John &amp; Jane Doe Mary Smith Paul…</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

@@ -1,6 +1,6 @@
 ;; SIGNAL-PLAN
 ;; Signal and electrical line types from LA plan sets (Westwood TS-1, 2025). Units: feet, true length. LTSCALE 1 and PSLTSCALE 0, as on the source sheet.
-;; SoCal Super Standards. Load with LINETYPE > Load > File.
+;; Street Design Studio. Load with LINETYPE > Load > File.
 
 *SIGCOND,Existing signal conduit
 A,12,-1,1,-1

@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 
-BASE='/SoCal-Super-Standards/'
+BASE='/'
 ROOT=Path('dist')
 API=ROOT/'api/v2'
 

@@ -86,7 +86,7 @@ def build(converter):
             buf=io.BytesIO();image.save(buf,'WEBP',lossless=True)
             archive.writestr(file,native);archive.writestr(preview[1:],buf.getvalue());archive.writestr('geometry/'+key+'.dxf.gz',geom)
             geometry[key]=dict(name=code,sha256=sha256(geom).hexdigest(),bytes=len(geom),entities=len(doc.modelspace()),bounds=[-w/2,-h/2,w/2,h/2])
-            records.append(dict(id=key,code=code,blockName=code,file=file,width=w,height=h,sizeStatus=status,aliases=[code],signUrl='/SoCal-Super-Standards/signs/'+r['slug']+'/',sourceDrawing='official-standard',preview=preview,sha256=sha256(native).hexdigest(),bytes=len(native),description=r['name'] or r.get('descriptor') or code,matchStatus='From issued artwork'))
+            records.append(dict(id=key,code=code,blockName=code,file=file,width=w,height=h,sizeStatus=status,aliases=[code],signUrl='/signs/'+r['slug']+'/',sourceDrawing='official-standard',preview=preview,sha256=sha256(native).hexdigest(),bytes=len(native),description=r['name'] or r.get('descriptor') or code,matchStatus='From issued artwork'))
         archive.writestr('records.json',json.dumps(records));archive.writestr('geometry.json',json.dumps(geometry))
 
 

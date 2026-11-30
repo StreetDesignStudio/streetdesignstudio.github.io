@@ -10,7 +10,7 @@ import re
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 MODES = Path('public/data/agency-modes.json')
 
 # key: (image, source of the mark)

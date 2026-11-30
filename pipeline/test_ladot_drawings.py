@@ -61,9 +61,9 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
 with TemporaryDirectory() as temp:
-    files=Path(temp);(files/'SoCal-Super-Standards').symlink_to(dist.resolve(),target_is_directory=True)
+    files=Path(temp)
     download=files/'downloads';download.mkdir()
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=temp))
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(Path('dist').resolve())))
     Thread(target=server.serve_forever,daemon=True).start()
     base=f'http://127.0.0.1:{server.server_port}'+BASE+'/'
     opts=webdriver.ChromeOptions()

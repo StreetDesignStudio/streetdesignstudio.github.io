@@ -1,6 +1,6 @@
 ;; SURVEY-UTILITY
 ;; Survey and utility line types from the Westwood topographic survey and plan base (2025). Units: plotted inches, PSLTSCALE 1 and MSLTSCALE 1. Text elements use the STANDARD style.
-;; SoCal Super Standards. Load with LINETYPE > Load > File.
+;; Street Design Studio. Load with LINETYPE > Load > File.
 
 *ELECTRIC-LINE,----E----E----E----E----
 A,0.1,-0.05,0.1,-0.05,0.1,-0.08,["E",STANDARD,S=0.08,R=0,X=0,Y=-0.04],-0.13,0.1,-0.05

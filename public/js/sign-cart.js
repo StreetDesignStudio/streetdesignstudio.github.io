@@ -1,7 +1,7 @@
 /* One ordered legend per plan sheet; a native block can occur on several sheets. */
 (() => {
   if (window.SSSSignCart) return;
-  const base='/SoCal-Super-Standards', key='sss-sign-legends-v2', manual='@manual';
+  const base='', key='sss-sign-legends-v2', manual='@manual';
   const shell=document.querySelector('[data-sign-cart]'), pick=name=>shell?.querySelector('['+name+']');
   const dialog=pick('data-cart-dialog'), count=pick('data-cart-count'), open=pick('data-cart-open');
   const items=pick('data-cart-items'), status=pick('data-cart-status'), clear=pick('data-cart-clear'), download=pick('data-cart-download');

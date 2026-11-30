@@ -17,7 +17,7 @@ from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
-BASE = "/SoCal-Super-Standards/"
+BASE = "/"
 CITY_COUNTS = {"025": 7, "037": 88, "059": 34, "065": 28, "071": 24, "073": 18, "111": 10}
 PASADENA = "0656000"
 ANAHEIM = "0602000"

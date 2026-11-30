@@ -2,7 +2,7 @@
    combined DWG library (sheet frames per group, title, scale, labels) plus the original files. */
 (() => {
   if (window.SSSBlockCart) return;
-  const base = '/SoCal-Super-Standards', key = 'sss-block-cart-v1', signKey = 'sss-sign-legends-v2';
+  const base = '', key = 'sss-block-cart-v1', signKey = 'sss-sign-legends-v2';
   const G = () => window.SSSBlockGenerators;
   const el = (tag, attrs = {}, ...kids) => {
     const node = document.createElement(tag);

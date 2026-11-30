@@ -7,7 +7,7 @@ Pages about signs or markings get a set of up to 9 images; other pages up to 4. 
 """
 import glob, json, os, re
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 ROOT = "src/content/docs"
 IMG_RE = re.compile(r'(?:data-svg|src)="(' + re.escape(BASE) + r'/[^"]+\.(?:svg|webp|png|jpe?g))"|!\[[^\]]*\]\((' + re.escape(BASE) + r'/[^)\s]+\.(?:svg|webp|png|jpe?g))\)', re.I)
 SETPAGE = re.compile(r"^(signs|markings)/|curb-paint|line-types|keywords", re.I)

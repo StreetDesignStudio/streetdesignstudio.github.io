@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r36ca.webp" alt="R36(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r36ca.webp" alt="R36(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R36(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Commercial Vehicles 5 Over Tons Prohibited regulatory sign</dd>
 <dt>Legend</dt><dd>COMMERCIAL VEHICLES 5 OVER TONS PROHIBITED</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r36">R36 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r36">R36 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-30</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R36%28CA%29">LA County street map</a></dd>
@@ -31,4 +31,4 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b64">CA MUTCD 2026 &sect;2B.64</a> Weight Limit Signs (R12-1 through R12-7)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b64">CA MUTCD 2026 &sect;2B.64</a> Weight Limit Signs (R12-1 through R12-7)</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>

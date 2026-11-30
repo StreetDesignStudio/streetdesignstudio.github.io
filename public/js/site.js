@@ -25,7 +25,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
   document.addEventListener('scroll', hide, { passive: true });
 
   // Page previews for every internal link: one image, or a set for sign and marking pages.
-  const BASEP = '/SoCal-Super-Standards';
+  const BASEP = '';
   const ptip = document.createElement('div');
   ptip.className = 'pv-tip';
   window.__ready(() => document.body.appendChild(ptip));
@@ -139,7 +139,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
 
 /* ---------- unified quick lookup: numbers, signs, concepts, bulletins, topics & tools ---------- */
 (function () {
-  const BASE = '/SoCal-Super-Standards';
+  const BASE = '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const search = raw => window.SSSSearch.direct(raw);
 
@@ -278,7 +278,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
 
 /* ---------- detail and drawing index ---------- */
 (function () {
-  const BASE = '/SoCal-Super-Standards';
+  const BASE = '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const alnum = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 

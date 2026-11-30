@@ -22,7 +22,7 @@ for page in args.site.rglob('*.html'):
         url=urldefrag(unescape(raw))[0]
         host=urlsplit(url).hostname or ''
         if args.host and host not in args.host:continue
-        if host.endswith(('.gov','.org','.edu','.com','.us','.net')) and host!='drzkid96.github.io':
+        if host.endswith(('.gov','.org','.edu','.com','.us','.net')) and host!='streetdesign.studio':
             destinations[url].add(str(page.relative_to(args.site)))
 if not destinations:raise SystemExit('Build the site before auditing links.')
 

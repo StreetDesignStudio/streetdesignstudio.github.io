@@ -189,7 +189,7 @@
       text(`${count} sign placement${count === 1 ? '' : 's'} · ${list.length} table${list.length === 1 ? '' : 's'} · ${layout.columns} x ${layout.rows} cells per table`, margin, size[1] - margin - 0.55, 9, false);
       text(`SHEET ${sheet + 1} OF ${sheets}`, size[0] - margin, size[1] - margin - 0.3, 11, true, 'right');
       ops.push(`0.6 w ${pt(margin)} ${pt(size[1] - margin - header + 0.08)} m ${pt(size[0] - margin)} ${pt(size[1] - margin - header + 0.08)} l S`);
-      text(`SoCal Super Standards · sign faces from the published DWG blocks · ${stamp}`, margin, margin - 0.05, 7, false);
+      text(`Street Design Studio · sign faces from the published DWG blocks · ${stamp}`, margin, margin - 0.05, 7, false);
       list.slice(sheet * perPage, sheet * perPage + perPage).forEach((table, n) => {
         const left = margin + (n % perRow) * (tw + gap), top = size[1] - margin - header - Math.floor(n / perRow) * (th + gap);
         text(table.title, left + tw / 2, top - tableTitle + 0.1, Math.min(10, (tw * 72) / (table.title.length * 0.6)), true, 'center');

@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/s22ca.webp" alt="S22(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/s22ca.webp" alt="S22(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">S22(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign school sign</dd>
 <dt>Legend</dt><dd>NO LOITERING, CAMPING, VENDING OR PARKING OF VEHICLES 30 FEET OR LONGER</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#school">School Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-s22">S22 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#school">School Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-s22">S22 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-106(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=S22%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2m/#2m104ca">CA MUTCD 2026 &sect;2M.104(CA)</a> Historic Bridge Signs (S29(CA), S29-1(CA) and S29-2(CA))</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2m/#2m104ca">CA MUTCD 2026 &sect;2M.104(CA)</a> Historic Bridge Signs (S29(CA), S29-1(CA) and S29-2(CA))</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/s22-1ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/s22-1ca.webp" alt="S22-1(CA)"><span><b>S22-1(CA)</b> Vehicle Inspection Only No Loitering Or…</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/s22-1ca/"><img loading="lazy" src="/signs/ca/s22-1ca.webp" alt="S22-1(CA)"><span><b>S22-1(CA)</b> Vehicle Inspection Only No Loitering Or…</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

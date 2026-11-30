@@ -36,7 +36,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=22",
       "sizeNote": "30 × 30 in blank",
       "visualObservation": "White STOP legend on dark octagon.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r1-1",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r1-1",
       "drawnWidth": 29.96168,
       "drawnHeight": 29.96165,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
@@ -76,7 +76,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=23",
       "sizeNote": "36 in sides  •  36 × 31.177 in upright",
       "visualObservation": "Virtual corners establish the 36 in side. Rounded physical corners sit inside that frame.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r1-2",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r1-2",
       "drawnWidth": 33.17765,
       "drawnHeight": 29.28839,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
@@ -116,7 +116,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=591",
       "sizeNote": "30 in sides  •  42.426 × 42.426 in upright",
       "visualObservation": "Bicycle faces left; both wheel openings are visible.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-w11-1",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-w11-1",
       "drawnWidth": 42.41642,
       "drawnHeight": 42.41537,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=379"
@@ -156,7 +156,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=70",
       "sizeNote": "24 × 24 in blank",
       "visualObservation": "Left-turn arrow, ring and diagonal slash all present.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r3-2",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r3-2",
       "drawnWidth": 24.00371,
       "drawnHeight": 23.99776,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
@@ -196,7 +196,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=222",
       "sizeNote": "30 × 30 in blank",
       "visualObservation": "White horizontal bar and two rows of reversed text.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r5-1",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r5-1",
       "drawnWidth": 29.9598,
       "drawnHeight": 29.9508,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=290"
@@ -236,7 +236,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=41",
       "sizeNote": "24 × 30 in blank",
       "visualObservation": "The published example displays 50. Numerals vary with the posted speed.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r2-1",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r2-1",
       "drawnWidth": 23.83593,
       "drawnHeight": 29.99194,
       "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
@@ -274,10 +274,10 @@
         }
       },
       "reference": "Pico source drawing geometry before monochrome block reconstruction",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/cad-signs/pico-r61-19-ca-mod-lt-142451a.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/cad-signs/pico-r61-19-ca-mod-lt-142451a.webp",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Two left-turn arrows and two ONLY legends.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-pico-r61-19-ca-mod-lt-142451a",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-pico-r61-19-ca-mod-lt-142451a",
       "drawnWidth": 1.0,
       "drawnHeight": 1.0
     },
@@ -314,10 +314,10 @@
         }
       },
       "reference": "Pico source drawing geometry before monochrome block reconstruction",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/cad-signs/pico-r61-19-ca-mod-rt-14251d8.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/cad-signs/pico-r61-19-ca-mod-rt-14251d8.webp",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Two right-turn arrows and two ONLY legends.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-pico-r61-19-ca-mod-rt-14251d8",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-pico-r61-19-ca-mod-rt-14251d8",
       "drawnWidth": 1.0,
       "drawnHeight": 1.0
     },
@@ -354,10 +354,10 @@
         }
       },
       "reference": "Pico source drawing geometry before monochrome block reconstruction",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/cad-signs/pico-r61-34-ca-mod-142525d.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/cad-signs/pico-r61-34-ca-mod-142525d.webp",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Left only, left or through, and through only.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-pico-r61-34-ca-mod-142525d",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-pico-r61-34-ca-mod-142525d",
       "drawnWidth": 1.0,
       "drawnHeight": 0.68502
     },
@@ -393,10 +393,10 @@
         }
       },
       "reference": "Pico source drawing geometry before monochrome block reconstruction",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/cad-signs/pico-w16-mod-13a3e86.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/cad-signs/pico-w16-mod-13a3e86.webp",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Pedestrian and both downward-pointing arrows appear in one block.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-pico-w16-mod-13a3e86",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-pico-w16-mod-13a3e86",
       "drawnWidth": 1.0,
       "drawnHeight": 1.16666
     },
@@ -433,10 +433,10 @@
         }
       },
       "reference": "Pico source drawing geometry before monochrome block reconstruction",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/cad-signs/pico-sign-b-b04ac9.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/cad-signs/pico-sign-b-b04ac9.webp",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "7AM TO 9AM and 4PM TO 7PM; weekend exception and transit-bus exemption.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-pico-sign-b-b04ac9",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-pico-sign-b-b04ac9",
       "drawnWidth": 1.0,
       "drawnHeight": 1.49358
     },
@@ -473,7 +473,7 @@
       "referenceUrl": "https://api.army.mil/e2/c/downloads/2026/04/08/543b0be6/tea-pamphlet-55-17-2.pdf#page=165",
       "sizeNote": "24 × 30 in  •  printed plan dimension",
       "visualObservation": "Plan calls for 25 at 24 × 30 in; original numeral entity says 30. Army reference supplies the illustrated 25.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-3346-signs-1-13-10980d1",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-3346-signs-1-13-10980d1",
       "drawnWidth": 24.00492,
       "drawnHeight": 29.9
     },
@@ -513,7 +513,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "12 × 18 in upright",
       "visualObservation": "The upper sign has the accessibility symbol and PARKING ONLY. The separate fine plaque is excluded.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r99-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r99-ca",
       "drawnWidth": 12.00253,
       "drawnHeight": 17.98161
     },
@@ -553,7 +553,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "12 × 24 in upright",
       "visualObservation": "The combined plaque retains MINIMUM FINE $250 below the parking legend.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-r99c-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-r99c-ca",
       "drawnWidth": 11.99546,
       "drawnHeight": 23.97678
     },
@@ -591,7 +591,7 @@
         }
       },
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-sc3-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-sc3-ca",
       "visualObservation": "Left pane contains an upward arrow; the right pane reads DETOUR."
     },
     {
@@ -630,7 +630,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "36 × 72 in upright",
       "visualObservation": "SCHOOL and posted 25 remain legible above WHEN CHILDREN ARE PRESENT.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-sr4-1-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-sr4-1-ca",
       "drawnWidth": 35.94864,
       "drawnHeight": 71.94521
     },
@@ -670,7 +670,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "36 × 48 in upright",
       "visualObservation": "Two pedestrians above the SCHOOL legend.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-sw24-1-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-sw24-1-ca",
       "drawnWidth": 34.29187,
       "drawnHeight": 47.98967
     },
@@ -710,7 +710,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "30 × 42 in upright",
       "visualObservation": "Two pedestrians above a diagonal down-left arrow.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-sw24-2-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-sw24-2-ca",
       "drawnWidth": 29.99683,
       "drawnHeight": 41.97897,
       "faceSheetSizesInches": [
@@ -767,7 +767,7 @@
         }
       },
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-sw24-3-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-sw24-3-ca",
       "visualObservation": "Two pedestrians above the AHEAD legend.",
       "faceSheetSizesInches": [
         [
@@ -823,7 +823,7 @@
         }
       },
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-w31-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-w31-ca",
       "visualObservation": "The diamond contains the single word END."
     },
     {
@@ -860,7 +860,7 @@
         }
       },
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-w73a-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-w73a-ca",
       "visualObservation": "Three lines read RIGHT LANE / TURNS RIGHT / AHEAD."
     },
     {
@@ -899,7 +899,7 @@
       "reference": "Caltrans California sign specification sheet, cropped from original PDF",
       "sizeNote": "50.9117 × 50.9117 in upright",
       "visualObservation": "Four lines read THRU / TRAFFIC / MERGE / LEFT.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-w74-ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-w74-ca",
       "drawnWidth": 50.89313,
       "drawnHeight": 50.89731
     },
@@ -926,7 +926,7 @@
       "sourceFile": "individual/Temporary traffic control/M4-9b(LT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "M4-9bL",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-m4-9b-left",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-m4-9b-left",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1177,7 +1177,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=754",
       "sizeNote": "30 × 24 in upright",
       "visualObservation": "The pedestrian and lettering keep their original orientation. The arrow points left.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-m4-9b-left",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-m4-9b-left",
       "drawnWidth": 29.96878,
       "drawnHeight": 23.99853
     },
@@ -1204,7 +1204,7 @@
       "sourceFile": "individual/Temporary traffic control/M4-9b(RT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "M4-9bR",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-m4-9b-right",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-m4-9b-right",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1300,7 +1300,7 @@
       "sourceFile": "individual/Regulatory/R9-11(LT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R9-11L",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r9-11-left",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r9-11-left",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1366,7 +1366,7 @@
       "sourceFile": "individual/Regulatory/R9-11(RT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R9-11R",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r9-11-right",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r9-11-right",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1412,7 +1412,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=699",
       "sizeNote": "24 × 18 in upright",
       "visualObservation": "Original CROSS HERE lettering remains upright below the right arrow.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r9-11-right",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-r9-11-right",
       "drawnWidth": 23.97356,
       "drawnHeight": 17.99794
     },
@@ -1439,7 +1439,7 @@
       "sourceFile": "individual/Warning/W1-6(LT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "W1-6L",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-w1-6-left",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-w1-6-left",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1555,7 +1555,7 @@
       "sourceFile": "individual/Warning/W9-1(RT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "W9-1R",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-w9-1-right",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-w9-1-right",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1581,7 +1581,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=554",
       "sizeNote": "50.9117 × 50.9117 in upright",
       "visualObservation": "The issuer prints RIGHT / LANE / ENDS on this directional face.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-w9-1-right",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-w9-1-right",
       "drawnWidth": 50.46822,
       "drawnHeight": 50.46953
     },
@@ -1608,7 +1608,7 @@
       "sourceFile": "individual/Regulatory/R3-5(R).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R3-5R",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r3-5-r",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r3-5-r",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1739,7 +1739,7 @@
       "sourceFile": "individual/Regulatory/R3-6(LT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R3-6L",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r3-6-left",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r3-6-left",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1805,7 +1805,7 @@
       "sourceFile": "individual/Regulatory/R3-7(L).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R3-7L",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r3-7-l",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r3-7-l",
       "sourceObservations": [
         {
           "source": "3346-signs-1-13",
@@ -1851,7 +1851,7 @@
       "sourceFile": "individual/Regulatory/R3-7(RT).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R3-7R",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r3-7-right",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r3-7-right",
       "sourceObservations": [
         {
           "source": "pico",
@@ -1947,7 +1947,7 @@
       "sourceFile": "individual/Regulatory/R6-1(R).dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R6-1R",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r6-1-r",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r6-1-r",
       "sourceObservations": [
         {
           "source": "3346-signs-14-15",
@@ -1998,7 +1998,7 @@
       "sourceFile": "individual/Regulatory/R6-1-left.dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
       "foil": "R6-1L",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-r6-1-left",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-r6-1-left",
       "sourceObservations": [
         {
           "source": "pico",
@@ -2169,7 +2169,7 @@
       "sourceFile": "individual/Guide/D9-13A.dwg",
       "sourceDocument": "FHWA Standard Highway Signs, 2004, Guide Signs",
       "foil": "D9-13a HOSPITAL",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-d9-13a",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-d9-13a",
       "sourceObservations": [
         {
           "source": "pico",
@@ -2195,7 +2195,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/guide.pdf#page=74",
       "sizeNote": "24 × 12 in upright",
       "visualObservation": "The archived blue HOSPITAL word sign retains its original white letter outlines.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-d9-13a",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-d9-13a",
       "drawnWidth": 23.98803,
       "drawnHeight": 11.98491
     },
@@ -2222,7 +2222,7 @@
       "sourceFile": "individual/Guide/G96(CA).dwg",
       "sourceDocument": "Caltrans historic sign specification G96, Light Rail Station",
       "foil": "G96(CA) Light Rail Station",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-g96ca",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-g96ca",
       "sourceObservations": [
         {
           "source": "pico",
@@ -2268,7 +2268,7 @@
       "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/g/f0018941-g96-a11y.pdf#page=1",
       "sizeNote": "24 × 24 in upright",
       "visualObservation": "Withdrawn California sign. The agency sheet gives a 24 × 24 in conventional option.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-g96ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-g96ca",
       "drawnWidth": 23.97504,
       "drawnHeight": 23.9729
     },
@@ -2295,7 +2295,7 @@
       "sourceFile": "individual/Warning/W48(2)(CA).dwg",
       "sourceDocument": "Caltrans historic W48 Number of Tracks plaque specification",
       "foil": "W48(2)(CA) · 2 TRACKS",
-      "url": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-w48-2ca",
+      "url": "https://streetdesign.studio/signs/cad/#block-official-callout-w48-2ca",
       "sourceObservations": [
         {
           "source": "pico",
@@ -2318,10 +2318,10 @@
         }
       },
       "reference": "Caltrans specification, FHWA specification or original plan crop",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/figs/plan-examples/sign-192.webp",
+      "referenceUrl": "https://streetdesign.studio/figs/plan-examples/sign-192.webp",
       "sizeNote": "30 × 24 in upright",
       "visualObservation": "Both Pico leaders specify 2. The Caltrans sheet permits numerals 2 through 6.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-official-callout-w48-2ca",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-official-callout-w48-2ca",
       "drawnWidth": 29.96242,
       "drawnHeight": 23.95928
     },
@@ -2357,7 +2357,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/guide.pdf#page=47",
       "sizeNote": "21 × 15 in",
       "visualObservation": "Original JCT contours are centered inside the border. The J descender now clears the frame.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-m2-1-11f90",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-m2-1-11f90",
       "drawnWidth": 20.24934,
       "drawnHeight": 14.25349
     },
@@ -2390,10 +2390,10 @@
         }
       },
       "reference": "Original MUTCD CAD-library face and its label handle 11F95",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "referenceUrl": "https://streetdesign.studio/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Reopened DWG now shows the full reverse-field left arrow behind DETOUR.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-m4-10l-11f95",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-m4-10l-11f95",
       "drawnWidth": 1.0,
       "drawnHeight": 0.33688
     },
@@ -2426,10 +2426,10 @@
         }
       },
       "reference": "Original MUTCD CAD-library face and its label handle 11F96",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "referenceUrl": "https://streetdesign.studio/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
       "sizeNote": "1 in reference width  •  physical size unverified",
       "visualObservation": "Reopened DWG now shows the full reverse-field right arrow behind DETOUR.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-m4-10r-11f96",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-m4-10r-11f96",
       "drawnWidth": 1.0,
       "drawnHeight": 0.33688
     },
@@ -2462,10 +2462,10 @@
         }
       },
       "reference": "Original MUTCD CAD-library face and its label handle 1097E",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "referenceUrl": "https://streetdesign.studio/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
       "sizeNote": "36 × 12 in",
       "visualObservation": "Source shaft and arrowhead restored around the original ONE WAY legend.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-r6-1l-1097e",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-r6-1l-1097e",
       "drawnWidth": 35.01566,
       "drawnHeight": 11.02567
     },
@@ -2498,10 +2498,10 @@
         }
       },
       "reference": "Original MUTCD CAD-library face and its label handle 10991",
-      "referenceUrl": "https://drzkid96.github.io/SoCal-Super-Standards/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "referenceUrl": "https://streetdesign.studio/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
       "sizeNote": "36 × 12 in",
       "visualObservation": "Source shaft and arrowhead restored around the original ONE WAY legend.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-r6-1r-10991",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-r6-1r-10991",
       "drawnWidth": 35.01566,
       "drawnHeight": 11.02567
     },
@@ -2537,7 +2537,7 @@
       "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=52",
       "sizeNote": "24 × 18 in",
       "visualObservation": "Source figure and percentage symbol were superimposed. The restored spacing follows FHWA’s published 9% GRADE / 7 MILES.",
-      "recordUrl": "https://drzkid96.github.io/SoCal-Super-Standards/signs/cad/#block-mutcd-sheet-w7-3b-114a5",
+      "recordUrl": "https://streetdesign.studio/signs/cad/#block-mutcd-sheet-w7-3b-114a5",
       "drawnWidth": 24.0,
       "drawnHeight": 18.00008
     }

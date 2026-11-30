@@ -4,7 +4,7 @@ from pathlib import Path
 from time import sleep
 from urllib.request import Request, urlopen
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 DIRECTORY = Path('public/figs/santa-monica/ttcp')
 CACHE = Path('.santa-monica-art')
 DOCUMENTS = {
@@ -21,7 +21,7 @@ def obtain(name, url, pages):
             if cached.exists():
                 data = cached.read_bytes()
             else:
-                with urlopen(Request(url, headers={'User-Agent': 'SoCal-Super-Standards'}), timeout=25) as reply:
+                with urlopen(Request(url, headers={'User-Agent': 'Street-Design-Studio'}), timeout=25) as reply:
                     data = reply.read()
             with fitz.open(stream=data, filetype='pdf') as document:
                 if len(document) != pages:

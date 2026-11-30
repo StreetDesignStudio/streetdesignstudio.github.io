@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 REDIRECTS = Path('.standards/redirects.json')
 MODES = Path('public/data/agency-modes.json')
 SHELF = '## Publications and drawings'

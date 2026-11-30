@@ -8,7 +8,7 @@ from pathlib import Path
 import json
 import re
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 OUT = Path('public/figs/shs')
 FILE = '2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf'
 DIGEST = 'b1a9091e78eeb8a3605cc1041ba403c34048d1a2182265f3027eb864c922b3ff'

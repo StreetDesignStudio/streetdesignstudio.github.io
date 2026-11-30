@@ -16,7 +16,7 @@ from lxml import etree, html
 
 ORIGIN = 'https://completestreetdesignmanual.engineering.lacity.gov'
 START = ORIGIN + '/e-100-introduction-and-general-information'
-BASE = '/SoCal-Super-Standards/boe/street-design'
+BASE = '/boe/street-design'
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'src/content/docs/boe/street-design'
 EXCLUDE = re.compile(r'retaining walls?|bulkheads?|slope stability|structural pavement|pavement structural|structural section|side slopes|soil mechanics|bridge structural|foundation design', re.I)

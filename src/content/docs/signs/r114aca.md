@@ -5,15 +5,15 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r114aca.webp" alt="R114A(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r114aca.webp" alt="R114A(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R114A(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>4 Hour Electric Vehicle Charging 8 AM to 6 PM regulatory sign</dd>
 <dt>Legend</dt><dd>4 HOUR ELECTRIC VEHICLE CHARGING 8 AM TO 6 PM</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r114">R114 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r114">R114 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-25(CA)</dd>
 <dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R114A%28CA%29">LA County street map</a></dd>
@@ -31,8 +31,8 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li></ul>
 
 <!-- rel-sign -->
-<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/SoCal-Super-Standards/signs/r114ca/"><img loading="lazy" src="/SoCal-Super-Standards/signs/ca/r114ca.webp" alt="R114(CA)"><span><b>R114(CA)</b> 4 Hour EV Charging 8 AM to 6 PM regulatory sign</span></a></div></dd></div></dl></section>
+<section class="xidx-wrap rel-sign" data-pagefind-weight="2"><h2 id="related-signs-and-drawings">Related signs, drawings and topics</h2><dl class="xidx"><div><dt>Related signs &amp; plaques</dt><dd><div class="rsign-grid"><a class="rsign" href="/signs/r114ca/"><img loading="lazy" src="/signs/ca/r114ca.webp" alt="R114(CA)"><span><b>R114(CA)</b> 4 Hour EV Charging 8 AM to 6 PM regulatory sign</span></a></div></dd></div></dl></section>
 <!-- /rel-sign -->

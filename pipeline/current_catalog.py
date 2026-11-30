@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 PUBLIC = Path('public/data')
 STATUS = '/bulletins/standards-status/#deleted-california-signs'
 

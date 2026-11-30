@@ -102,7 +102,7 @@ def upload(entries, rules, repo, token):
             raise
         release = api('POST', f'{root}/releases', token, json.dumps(dict(
             tag_name=tag, name='Download store', make_latest='false',
-            body='Large downloads for the SoCal Super Standards site. Managed by pipeline/asset_store.py.')).encode())
+            body='Large downloads for the Street Design Studio site. Managed by pipeline/asset_store.py.')).encode())
     assets, page = [], 1
     while True:
         batch = api('GET', f'{root}/releases/{release["id"]}/assets?per_page=100&page={page}', token)

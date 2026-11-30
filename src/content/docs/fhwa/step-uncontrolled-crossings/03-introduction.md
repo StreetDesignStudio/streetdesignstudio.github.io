@@ -6,9 +6,9 @@ sidebar:
 ---
 
 <div class="mgrid">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp" alt="LADOT S-481.0" /></a><figcaption><strong>LADOT S-481.0</strong><br><small>Uncontrolled crosswalk signing & yield lines</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 A24F" /></a><figcaption><strong>Caltrans 2026 A24F</strong><br><small>Continental crosswalk & yield-line markings</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0117.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0117.webp" alt="LADOT S-483.1" /></a><figcaption><strong>LADOT S-483.1</strong><br><small>Raised crosswalk vertical deflection</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/figs/ladot/mpp-531/p0108.webp" alt="LADOT S-481.0" /></a><figcaption><strong>LADOT S-481.0</strong><br><small>Uncontrolled crosswalk signing & yield lines</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 A24F" /></a><figcaption><strong>Caltrans 2026 A24F</strong><br><small>Continental crosswalk & yield-line markings</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/ladot/mpp-531/p0117.webp"><img loading="lazy" src="/figs/ladot/mpp-531/p0117.webp" alt="LADOT S-483.1" /></a><figcaption><strong>LADOT S-483.1</strong><br><small>Raised crosswalk vertical deflection</small></figcaption></figure>
 </div>
 
 

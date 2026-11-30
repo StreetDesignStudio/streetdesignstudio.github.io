@@ -12,7 +12,7 @@ from pathlib import Path
 import pymupdf
 from index_pdf_sources import horizontal_strokes, span_runs, SECTION, PN
 
-BASE='/SoCal-Super-Standards'
+BASE=''
 DOCS=Path('src/content/docs/ca-mutcd')
 INDEX=Path('data/ca-mutcd/sections.json')
 LABELS={'Standard':'std','Guidance':'gui','Support':'sup','Option':'opt'}

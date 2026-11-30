@@ -117,7 +117,7 @@ sidebar:
 
 ### Page 174 - 6.3 Advance Yield Markings
 
-<div class="pmeta">MUTCD: <a href="/SoCal-Super-Standards/s/ca/3B.16/">Section 3B.16</a> &middot; Topics: crosswalks, bikeways, signals, parking-curb, signs, intersections</div>
+<div class="pmeta">MUTCD: <a href="/s/ca/3B.16/">Section 3B.16</a> &middot; Topics: crosswalks, bikeways, signals, parking-curb, signs, intersections</div>
 <div class="dtext"><p>166</p>
 <p>6. INTERSECTIONS AND CROSSINGS Complete Streets Design Guide</p>
 <h4>6.3 Advance Yield Markings</h4>
@@ -135,7 +135,7 @@ sidebar:
 <p>•• Typically, the preferred setback for effectiveness in advance of crosswalks is 30’. This setback provides a driver sufficient sight lines to see a crossing pedestrian when vehicles are present or stopped in adjacent lanes.</p>
 <p>•• Engineering judgment should determine the exact placement of advance yield markings by considering context-specific variables such as vehicle speeds, traffic controls, roadway width, on-street parking, nearby land uses with vulnerable populations, the demand for vehicle-queuing space, and the potential for visual confusion.</p>
 <h4>References</h4>
-<p><a href="/SoCal-Super-Standards/s/ca/3B.16/">Section 3B.16</a> of the MUTCD</p>
+<p><a href="/s/ca/3B.16/">Section 3B.16</a> of the MUTCD</p>
 <p>LA County Model Design Manual for Living Streets</p>
 <p>FHWA PedSafe -- http://www.pedbikesafe.org/PEDSAFE/ countermeasures_detail.cfm?CM_NUM=13</p>
 <p>Back to Table of Contents</p></div>
@@ -145,7 +145,7 @@ sidebar:
 
 ### Page 175 - 6.4 Raised Crosswalk
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0175.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0175.webp" alt="Complete Streets DG page 175 6.4 Raised Crosswalk"></a><figcaption>Complete Streets DG, page 175.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0175.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0175.webp" alt="Complete Streets DG page 175 6.4 Raised Crosswalk"></a><figcaption>Complete Streets DG, page 175.</figcaption></figure>
 <div class="dtext"><p>167</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <h4>6.4 Raised Crosswalk</h4>
@@ -168,7 +168,7 @@ sidebar:
 
 ### Page 176 - Considerations
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0176.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0176.webp" alt="Complete Streets DG page 176 Considerations"></a><figcaption>Complete Streets DG, page 176.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0176.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0176.webp" alt="Complete Streets DG page 176 Considerations"></a><figcaption>Complete Streets DG, page 176.</figcaption></figure>
 <div class="dtext"><p>168</p>
 <p>6. INTERSECTIONS AND CROSSINGS Complete Streets Design Guide</p>
 <h4>Considerations</h4>
@@ -221,7 +221,7 @@ sidebar:
 
 ### Page 178 - Design Guidance
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0178.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0178.webp" alt="Complete Streets DG page 178 Design Guidance"></a><figcaption>Complete Streets DG, page 178.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0178.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0178.webp" alt="Complete Streets DG page 178 Design Guidance"></a><figcaption>Complete Streets DG, page 178.</figcaption></figure>
 <div class="dtext"><p>170</p>
 <p>6. INTERSECTIONS AND CROSSINGS Complete Streets Design Guide</p>
 <h4>Design Guidance</h4>
@@ -382,7 +382,7 @@ sidebar:
 
 ### Page 185 - Considerations
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0185.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0185.webp" alt="Complete Streets DG page 185 Considerations"></a><figcaption>Complete Streets DG, page 185.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0185.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0185.webp" alt="Complete Streets DG page 185 Considerations"></a><figcaption>Complete Streets DG, page 185.</figcaption></figure>
 <div class="dtext"><p>177</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <p>•• Crossing refuge islands should be considered where crossing distances are greater than 50’.</p>
@@ -476,7 +476,7 @@ sidebar:
 
 ### Page 189 - Physical Enhancements - Bicycle
 
-<div class="pmeta">Signs: <a class="sref" href="/SoCal-Super-Standards/signs/r4-4/" data-svg="/SoCal-Super-Standards/signs/R4-4.svg">R4-4</a> &middot; Topics: bikeways, transit, intersections</div>
+<div class="pmeta">Signs: <a class="sref" href="/signs/r4-4/" data-svg="/signs/R4-4.svg">R4-4</a> &middot; Topics: bikeways, transit, intersections</div>
 <div class="dtext"><p>181</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <h4>Physical Enhancements - Bicycle</h4>
@@ -485,7 +485,7 @@ sidebar:
 <p>•• Consider the use of green paint or thermoplastic treatments to increase the visibility of conflict areas (e.g., intersection approaches, driveways, and transitional zones).</p>
 <p>•• Apply dashed white lines (4” wide, 2’ long) in the merging area at least 50’ before the intersection or 100’ if along a high speed/volume roadway.</p>
 <p>•• Bicycle lane pocket and through lane (next to a vehicular right turn pocket) should be 4’ minimum but 6’ preferred.</p>
-<p>•• Include signage (MUTCD <a class="sref" href="/SoCal-Super-Standards/signs/r4-4/" data-svg="/SoCal-Super-Standards/signs/R4-4.svg">R4-4</a>) signifying merging of bike lane and vehicle.</p>
+<p>•• Include signage (MUTCD <a class="sref" href="/signs/r4-4/" data-svg="/signs/R4-4.svg">R4-4</a>) signifying merging of bike lane and vehicle.</p>
 <p>•• Include signage (MUTCD R3.7R) to force vehicle in right- turn lane to turn right.</p>
 <p>Back to Table of Contents</p></div>
 
@@ -494,7 +494,7 @@ sidebar:
 
 ### Page 190 - Physical Enhancements - Bicycle
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0190.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0190.webp" alt="Complete Streets DG page 190 Physical Enhancements - Bicycle"></a><figcaption>Complete Streets DG, page 190.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0190.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0190.webp" alt="Complete Streets DG page 190 Physical Enhancements - Bicycle"></a><figcaption>Complete Streets DG, page 190.</figcaption></figure>
 <div class="dtext"><p>182</p>
 <p>6. INTERSECTIONS AND CROSSINGS  Complete Streets Design Guide</p>
 <h4>Physical Enhancements - Bicycle</h4>
@@ -514,7 +514,7 @@ sidebar:
 
 ### Page 191 - 6.11 Bicycle Pavement Markings through an Intersection
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0191.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0191.webp" alt="Complete Streets DG page 191 6.11 Bicycle Pavement Markings through an Intersection"></a><figcaption>Complete Streets DG, page 191.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0191.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0191.webp" alt="Complete Streets DG page 191 6.11 Bicycle Pavement Markings through an Intersection"></a><figcaption>Complete Streets DG, page 191.</figcaption></figure>
 <div class="dtext"><p>183</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <h4>6.11 Bicycle Pavement Markings through an Intersection</h4>
@@ -539,7 +539,7 @@ sidebar:
 
 ### Page 192 - Design Guidance
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0192.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0192.webp" alt="Complete Streets DG page 192 Design Guidance"></a><figcaption>Complete Streets DG, page 192.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0192.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0192.webp" alt="Complete Streets DG page 192 Design Guidance"></a><figcaption>Complete Streets DG, page 192.</figcaption></figure>
 <div class="dtext"><p>184</p>
 <p>6. INTERSECTIONS AND CROSSINGS  Complete Streets Design Guide</p>
 <h4>Design Guidance</h4>
@@ -604,7 +604,7 @@ sidebar:
 
 ### Page 195 - Benefits
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0195.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0195.webp" alt="Complete Streets DG page 195 Benefits"></a><figcaption>Complete Streets DG, page 195.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0195.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0195.webp" alt="Complete Streets DG page 195 Benefits"></a><figcaption>Complete Streets DG, page 195.</figcaption></figure>
 <div class="dtext"><p>187</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <h4>Benefits</h4>
@@ -681,7 +681,7 @@ sidebar:
 
 ### Page 198 - 6.15 Diverter
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0198.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0198.webp" alt="Complete Streets DG page 198 6.15 Diverter"></a><figcaption>Complete Streets DG, page 198.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0198.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0198.webp" alt="Complete Streets DG page 198 6.15 Diverter"></a><figcaption>Complete Streets DG, page 198.</figcaption></figure>
 <div class="dtext"><p>190</p>
 <p>6. INTERSECTIONS AND CROSSINGS Complete Streets Design Guide</p>
 <p>Diverters increase accessibility of local streets for bicyclists.</p>
@@ -845,7 +845,7 @@ sidebar:
 
 ### Page 205 - References
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0205.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0205.webp" alt="Complete Streets DG page 205 References"></a><figcaption>Complete Streets DG, page 205.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0205.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0205.webp" alt="Complete Streets DG page 205 References"></a><figcaption>Complete Streets DG, page 205.</figcaption></figure>
 <div class="dtext"><p>197</p>
 <p>Complete Streets Design Guide  6. INTERSECTIONS AND CROSSINGS</p>
 <p>•• Clear sight lines between crosswalks and approaching traffic should be provided.</p>
@@ -863,7 +863,7 @@ sidebar:
 
 ### Page 206 - Applications
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0206.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0206.webp" alt="Complete Streets DG page 206 Applications"></a><figcaption>Complete Streets DG, page 206.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0206.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0206.webp" alt="Complete Streets DG page 206 Applications"></a><figcaption>Complete Streets DG, page 206.</figcaption></figure>
 <div class="dtext"><p>198</p>
 <p>6. INTERSECTIONS AND CROSSINGS  Complete Streets Design Guide</p>
 <h4>Applications</h4>
@@ -1133,13 +1133,13 @@ sidebar:
 
 ### Page 218 - Design Guidance
 
-<div class="pmeta">Signs: <a class="sref" href="/SoCal-Super-Standards/signs/r10-10b/" data-svg="/SoCal-Super-Standards/signs/R10-10b__Sheet_1_of_2.svg">R10-10b</a> &middot; Topics: bikeways, signals, parking-curb, signs, intersections</div>
+<div class="pmeta">Signs: <a class="sref" href="/signs/r10-10b/" data-svg="/signs/R10-10b__Sheet_1_of_2.svg">R10-10b</a> &middot; Topics: bikeways, signals, parking-curb, signs, intersections</div>
 <div class="dtext"><p>210</p>
 <p>6. INTERSECTIONS AND CROSSINGS Complete Streets Design Guide</p>
 <h4>Design Guidance</h4>
 <p>•• See FHWA’s “Interim Approval for Optional Use of a Bicycle Signal Face (IA-16)” for comprehensive design recommendations.</p>
 <p>•• Bicycle signal heads typically use standard three-lens signal heads in green, yellow, and red with a stencil of a bicycle.</p>
-<p>•• A Bicycle Signal (<a class="sref" href="/SoCal-Super-Standards/signs/r10-10b/" data-svg="/SoCal-Super-Standards/signs/R10-10b__Sheet_1_of_2.svg">R10-10b</a>) sign shall be installed immediately adjacent to every bicycle signal face that is intended to control only bicyclists, including signal faces that are comprised of all bicycle symbol signal indications, all arrow signal indications, and every combination thereof.</p>
+<p>•• A Bicycle Signal (<a class="sref" href="/signs/r10-10b/" data-svg="/signs/R10-10b__Sheet_1_of_2.svg">R10-10b</a>) sign shall be installed immediately adjacent to every bicycle signal face that is intended to control only bicyclists, including signal faces that are comprised of all bicycle symbol signal indications, all arrow signal indications, and every combination thereof.</p>
 <p>•• The purpose of the sign is to inform any motor vehicle drivers who can also see the signal face that these signal indications are intended only for bicyclists.</p>
 <h4>References</h4>
 <p>See CA MUTCD Sections 4C.102 (Bicycle Signal Warrant) and 4D.104 (Bicycle Signals)</p>
@@ -1267,17 +1267,17 @@ sidebar:
 
 ### Page 224
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0224.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0224.webp" alt="Complete Streets DG page 224 "></a><figcaption>Complete Streets DG, page 224.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0224.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0224.webp" alt="Complete Streets DG page 224 "></a><figcaption>Complete Streets DG, page 224.</figcaption></figure>
 
 
 <span id="p225" class="anchor"></span>
 
 ### Page 225 - Complete Streets Design Guide: Chapter 7, Off-Street Non-Vehicular Treatments and Strategies (Section Divider)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0225.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0225.webp" alt="Complete Streets DG page 225 "></a><figcaption>Complete Streets DG, page 225.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0225.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0225.webp" alt="Complete Streets DG page 225 "></a><figcaption>Complete Streets DG, page 225.</figcaption></figure>
 
 <span id="p226" class="anchor"></span>
 
 ### Page 226
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/complete-streets/p0226.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/complete-streets/p0226.webp" alt="Complete Streets DG page 226 "></a><figcaption>Complete Streets DG, page 226.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/complete-streets/p0226.webp"><img loading="lazy" src="/figs/ladot/complete-streets/p0226.webp" alt="Complete Streets DG page 226 "></a><figcaption>Complete Streets DG, page 226.</figcaption></figure>

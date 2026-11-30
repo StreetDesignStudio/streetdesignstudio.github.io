@@ -1,4 +1,4 @@
-"""Sophisticated indexing for SoCal Super Standards.
+"""Sophisticated indexing for Street Design Studio.
 
 1. Tags every indexed item (drawings, figures, tables, markings, line types, design-guide pages, signs) with
    concepts from the domain thesaurus (pipeline/glossary.py), expanding search keywords with synonyms.
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glossary import LIST, CATS
 from topics_def import T
 
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=True)
 nk = lambda t: re.sub(r"(?<=[a-z])(es|s)$", "", re.sub(r"[^a-z0-9]+", "", t.lower()))
 slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")

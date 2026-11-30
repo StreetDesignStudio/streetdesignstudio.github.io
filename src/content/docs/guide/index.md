@@ -4,9 +4,9 @@ description: Four ways in, matched to how traffic engineering work actually happ
 ---
 
 <div class="mgrid">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/county/la-county-planning.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/county/la-county-planning-small.webp" alt="LA County Jurisdictions" /></a><figcaption><strong>Los Angeles County cities and supervisorial districts</strong> · LA County Planning, revised July 2026. <a href="https://planning.lacounty.gov/wp-content/uploads/2026/08/Sup_Dist_2026_Countywide_reduced.pdf">Original county map (PDF)</a> · <a href="https://planning.lacounty.gov/maps-and-gis/map-catalog/">Map catalog</a></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="Caltrans 2026 Plans" /></a><figcaption><strong>Caltrans 2026 Plans</strong><br><small>Full-resolution in-tab lightbox viewer</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp" alt="LADOT original sheets" /></a><figcaption><strong>LADOT original sheets</strong><br><small>Original scan with sheet notes and title block</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/county/la-county-planning.webp"><img loading="lazy" src="/figs/county/la-county-planning-small.webp" alt="LA County Jurisdictions" /></a><figcaption><strong>Los Angeles County cities and supervisorial districts</strong> · LA County Planning, revised July 2026. <a href="https://planning.lacounty.gov/wp-content/uploads/2026/08/Sup_Dist_2026_Countywide_reduced.pdf">Original county map (PDF)</a> · <a href="https://planning.lacounty.gov/maps-and-gis/map-catalog/">Map catalog</a></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="Caltrans 2026 Plans" /></a><figcaption><strong>Caltrans 2026 Plans</strong><br><small>Full-resolution in-tab lightbox viewer</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/figs/ladot/mpp-531/p0108.webp" alt="LADOT original sheets" /></a><figcaption><strong>LADOT original sheets</strong><br><small>Original scan with sheet notes and title block</small></figcaption></figure>
 </div>
 
 ## Four ways in

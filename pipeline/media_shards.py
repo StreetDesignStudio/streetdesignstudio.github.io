@@ -1,7 +1,7 @@
 """Media shards: room to grow past the 1 GB GitHub Pages limit.
 
 Every repo of the same owner can publish its own Pages site on the same address
-(drzkid96.github.io/<repo>/), so images and PDFs served from a sibling site load like local files
+(streetdesign.studio/<repo>/), so images and PDFs served from a sibling site load like local files
 (same origin: no CORS, page scripts can fetch them). data/reference/storage.json names each media
 repo and the folders it serves.
 
@@ -10,8 +10,8 @@ After the site is built and tested:
   python pipeline/media_shards.py --deploy   # also publish each changed shard to its repo (gh-pages branch)
 
 Links are rewritten in every text file of dist/ (and gzipped JSON):
-  /SoCal-Super-Standards/figs/ladot/p1.webp  ->  /sss-media-1/figs/ladot/p1.webp
-  "/figs/ladot/p1.webp" in data files (joined to the base by a page script)  ->  "/../sss-media-1/figs/ladot/p1.webp"
+  /figs/ladot/p1.webp  ->  /streetdesign-media-1/figs/ladot/p1.webp
+  The same applies to data files read by page scripts.
 Stylesheet selectors such as a[href*="/figs/ca-mutcd/"] match by substring and keep working unchanged.
 Deploys need MEDIA_TOKEN (contents: write on the media repos). Each shard is pushed as a single
 commit, so the media repos never grow history. The main site deploys only after every shard serves
@@ -66,18 +66,22 @@ def split(rules):
 
 
 def rewriter(rules):
-    pairs = [(prefix, repo) for repo, prefixes in rules['shards'].items() for prefix in prefixes]
-    based = [(BASE + '/' + p, '/' + r + '/' + p) for p, r in pairs]
-    bare = re.compile(r'(?<=["\'(])/(' + '|'.join(re.escape(p) for p, _ in pairs) + ')')
-    owner = {p: r for p, r in pairs}
+    """Relink root-relative paths of moved folders to the shard that now serves them.
+
+    The site is served from the root of its domain and every shard is a project site under the same
+    domain, so /figs/ladot/p1.webp becomes /streetdesign-media-1/figs/ladot/p1.webp in pages and data
+    files alike. A path only counts when it starts a link (not when it sits inside another URL)."""
+    owner = {p: r for r, ps in rules['shards'].items() for p in ps}
+    path = moved_path(rules)
 
     def rewrite(text, data=False):
-        for old, new in based:
-            if old in text:
-                text = text.replace(old, new)
-        # base-less paths appear only in data files; stylesheets match them as substrings, so they stay
-        return bare.sub(lambda m: '/../' + owner[m[1]] + '/' + m[1], text) if data else text
+        return path.sub(lambda m: '/' + owner[m[1]] + '/' + m[1], text)
     return rewrite
+
+
+def moved_path(rules):
+    prefixes = sorted((p for ps in rules['shards'].values() for p in ps), key=len, reverse=True)
+    return re.compile(r'(?<![\w.:/%-])' + re.escape(BASE) + '/(' + '|'.join(map(re.escape, prefixes)) + ')')
 
 
 def rewrite_dist(rules):
@@ -103,17 +107,16 @@ def rewrite_dist(rules):
 
 def check(rules, totals):
     fails = []
-    stale = [BASE + '/' + p for ps in rules['shards'].values() for p in ps]
+    stale = moved_path(rules)
     refs = re.compile(r'/(?:\.\./)?(' + '|'.join(map(re.escape, rules['shards'])) + r')/([^"\'()\s?#<>]+)')
     missing = set()
     for f in DIST.rglob('*'):
         if not f.is_file() or f.suffix not in TEXT:
             continue
         text = f.read_text(errors='ignore')
-        for s in stale:
-            if s in text:
-                fails.append(f'{f}: still links {s}')
-                break
+        s = stale.search(text)
+        if s:
+            fails.append(f'{f}: still links {s[0]}')
         for m in refs.finditer(text):
             target = MEDIA / m[1] / m[2]
             if not (target.is_file() or (m[2].endswith('/') and target.is_dir())):   # a folder a viewer pages through
@@ -144,7 +147,7 @@ def manifest(repo):
     (root / MANIFEST).write_text(json.dumps({'digest': digest}))
     (root / '.nojekyll').write_text('')
     (root / 'index.html').write_text(f'<!doctype html><meta charset="utf-8"><title>{repo}</title>'
-                                     f'<meta http-equiv="refresh" content="0; url=/SoCal-Super-Standards/">')
+                                     f'<meta http-equiv="refresh" content="0; url=/">')
     return digest
 
 
