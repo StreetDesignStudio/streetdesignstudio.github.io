@@ -1,0 +1,35 @@
+/* The source catalog keeps native column headers; narrow screens show labeled records. */
+table.catalog-records :is(th,td){vertical-align:middle}
+table.catalog-records .catalog-cell-label{display:none}
+table.catalog-records .catalog-cell-value{display:contents;margin:0}
+
+@media(max-width:40rem){
+  table.catalog-records{
+    display:block;width:100%;max-width:100%;min-width:0;overflow:visible;
+    border-collapse:separate;border-spacing:0;
+  }
+  table.catalog-records thead{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  table.catalog-records tbody{display:grid;gap:.75rem;width:100%;min-width:0}
+  table.catalog-records tbody tr{
+    display:block;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:.75rem;
+    border:1px solid var(--sl-color-gray-5);border-radius:.5rem;
+  }
+  table.catalog-records tbody td{
+    display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.25rem .75rem;align-items:center;
+    box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;padding:.5rem 0;border:0;
+    text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:.875rem;line-height:1.5;
+  }
+  table.catalog-records tbody td+td{border-top:1px solid var(--sl-color-gray-6)}
+  table.catalog-records tbody td:first-child{padding-top:0}
+  table.catalog-records tbody td:last-child{padding-bottom:0}
+  table.catalog-records :is(.catalog-cell-label,.catalog-cell-value){
+    display:block;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;
+  }
+  table.catalog-records .catalog-cell-label{font-weight:600}
+  table.catalog-records .catalog-cell-value :is(a,p,small,span){
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  }
+}

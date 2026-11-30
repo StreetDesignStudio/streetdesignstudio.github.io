@@ -7,6 +7,42 @@ const http=value=>{if(typeof value!=='string'||!value.trim())return null;try{con
 const node=(tag,text)=>{const element=document.createElement(tag);if(text!==undefined)element.textContent=text;return element;};
 function anchor(url,label){const element=node('a',label);element.href=url;return element;}
 async function json(path){const response=await fetch(producer+path,{signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('Source response '+response.status);return response.json();}
+
+function decorateCatalogs(){
+  const scope=table?.closest('.sl-markdown-content')||table?.closest('main');
+  if(!scope)return;
+  scope.querySelectorAll('table').forEach((catalog,tableIndex)=>{
+    const headers=[...(catalog.tHead?.rows[0]?.cells||[])];
+    if(!headers.length||catalog.tHead.rows.length!==1)return;
+    catalog.classList.add('catalog-records');catalog.setAttribute('role','table');
+    catalog.tHead.setAttribute('role','rowgroup');
+    catalog.tHead.rows[0].setAttribute('role','row');
+    headers.forEach((header,column)=>{
+      if(!header.id)header.id='map-catalog-'+tableIndex+'-column-'+column;
+      header.setAttribute('role','columnheader');header.setAttribute('scope','col');
+    });
+    for(const body of catalog.tBodies){
+      body.setAttribute('role','rowgroup');
+      for(const row of body.rows){
+        if(row.cells.length!==headers.length)continue;
+        row.setAttribute('role','row');
+        [...row.cells].forEach((cell,column)=>{
+          cell.setAttribute('role','cell');cell.setAttribute('headers',headers[column].id);
+          let value=cell.querySelector(':scope > .catalog-cell-value');
+          if(!value){
+            value=node('div');value.className='catalog-cell-value';
+            while(cell.firstChild)value.append(cell.firstChild);
+            cell.append(value);
+          }
+          let label=cell.querySelector(':scope > .catalog-cell-label');
+          if(!label){label=node('span');label.className='catalog-cell-label';label.setAttribute('aria-hidden','true');cell.prepend(label);}
+          label.textContent=headers[column].textContent.trim().replace(/\s+/g,' ');
+        });
+      }
+    }
+  });
+}
+
 async function update(){
   if(!table||!status)return;
   const [registry,index,publication]=await Promise.allSettled([json('data/layers.json'),json('data/layers/index.json'),json('data/layers/publication.json')]);
@@ -32,6 +68,7 @@ async function update(){
     row.append(name,count,source,downloads);fragment.append(row);
   }
   table.replaceChildren(fragment);
+  decorateCatalogs();
   status.textContent=registry.value.layers.length+' published layer definitions'+(retained?' · '+retained+' retained after a failed refresh':'')+'. Source and processing dates are shown separately.';
   if(publication.status==='fulfilled'&&combined){
     const p=publication.value,c=p.combined||{};
@@ -45,5 +82,12 @@ async function update(){
     }else combined.textContent='Combined download unavailable: the latest publication did not verify every required layer. Individual verified downloads remain available.';
     if(http(p.report_url))combined.append(' ',anchor(p.report_url,'Completeness report'));
   }
+}
+if(table){
+  if(!document.getElementById('map-catalog-style')){
+    const stylesheet=node('link');stylesheet.id='map-catalog-style';stylesheet.rel='stylesheet';
+    stylesheet.href=new URL('./catalog.css',import.meta.url).href;document.head.append(stylesheet);
+  }
+  decorateCatalogs();
 }
 update().catch(()=>{if(status)status.textContent='The saved source catalog remains available; live updates could not be read.';});
