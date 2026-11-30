@@ -1,0 +1,84 @@
+{
+  "schema": "sss.map-review.v1",
+  "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+  "headCommit": "d553dc28e6a358bce182abe3003a415fd08eae77",
+  "testedCommit": "311aa94146a47b979316e84517d22be31562e8f8",
+  "workflowRun": 46514067373,
+  "workflowAttempt": 1,
+  "browserGateOutcome": "failure",
+  "branch": "review/unified-map-46514067373-1",
+  "images": [
+    {
+      "file": "desktop1440-home.png",
+      "path": "artifacts/map-review/46514067373-1/desktop1440-home.png",
+      "bytes": 228195,
+      "sha256": "1b6903187ab34acf792f6aefada47e7bbfa4cc11e837f726aa55e9f83de8497f",
+      "gitBlobSha": "29602883bf2ec74a8d457ee4ce4128ad6a74aa7d",
+      "width": 1425,
+      "height": 1710
+    },
+    {
+      "file": "mobile390-home.png",
+      "path": "artifacts/map-review/46514067373-1/mobile390-home.png",
+      "bytes": 190597,
+      "sha256": "d45b8372ebe211e15a4ae1bec7d1b48d66e784627df27fb9cf93fc7ed364b005",
+      "gitBlobSha": "1182980d394eb3bd10007a9f9101224e9288d173",
+      "width": 390,
+      "height": 2592
+    },
+    {
+      "file": "mobile390-map-context.png",
+      "path": "artifacts/map-review/46514067373-1/mobile390-map-context.png",
+      "bytes": 98236,
+      "sha256": "baff5699af1baa0e24f0eb291a51e252aff8e42918843a9547639b699b927d17",
+      "gitBlobSha": "4b3e132b90876d462729a6bfb671f5508d262541",
+      "width": 390,
+      "height": 1202
+    },
+    {
+      "file": "desktop1440-sources-downloads.png",
+      "path": "artifacts/map-review/46514067373-1/desktop1440-sources-downloads.png",
+      "bytes": 178439,
+      "sha256": "dfbb463ca169cf2d42bd9d2f34852ec365a05e705a9272d5f453b3b089effa5c",
+      "gitBlobSha": "1fbcc68eb9a8233aa0486e75ff21ccab7e083d52",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-sources-downloads.png",
+      "path": "artifacts/map-review/46514067373-1/mobile390-sources-downloads.png",
+      "bytes": 71511,
+      "sha256": "631d18b5579a26033a8201d3458a7e47530c4ccd2bd89e5d1ed97a7628b9eb50",
+      "gitBlobSha": "21f81c869734cd680a6cea81e5b712d21e9038f0",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "desktop1440-cad-base-map.png",
+      "path": "artifacts/map-review/46514067373-1/desktop1440-cad-base-map.png",
+      "bytes": 159129,
+      "sha256": "41b800023dd70a69b73c54bb0c4557ad64b7ce2016aaa4badb8ec6e7d3391bfc",
+      "gitBlobSha": "ae27c63a0f96e75c6f6a6fabe4a2558ffd021a88",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-cad-base-map.png",
+      "path": "artifacts/map-review/46514067373-1/mobile390-cad-base-map.png",
+      "bytes": 84118,
+      "sha256": "ede8142057ac4bc70999f439997b3972b27390c8155809c5dcec5483625a5bde",
+      "gitBlobSha": "e24c5265737552f90564d44af90a55907c0c0ef1",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "failure-current-page.png",
+      "path": "artifacts/map-review/46514067373-1/failure-current-page.png",
+      "bytes": 58782,
+      "sha256": "efc5443feee64fbc2174b06e52d1f4d945a7ea3a48e11a9f9295de03efacdabd",
+      "gitBlobSha": "ccf085ca14f9a50a8438c9894f019234ea3f3eb3",
+      "width": 390,
+      "height": 1202
+    }
+  ]
+}
