@@ -33,7 +33,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery · digitized 2017",
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -80,7 +80,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery · digitized 2017",
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -144,7 +144,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery · digitized 2017",
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -191,7 +191,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery · digitized 2017",
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -234,7 +234,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery · digitized 2017",
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -786,7 +786,7 @@
         "name": "NOAA LARIAC LiDAR",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
       },
-      "sourceDate": "2015–2016 collection; see individual tile metadata",
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -831,7 +831,7 @@
         "name": "NOAA LARIAC DEM",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
       },
-      "sourceDate": "2015–2016 collection; see individual tile metadata",
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -907,8 +907,11 @@
     "sourceHostingCommit": "f16579f5997cafe0bdfba5582df908f3eb7552dc",
     "sourceHostingWorkflowRun": 46462322323,
     "sourceLiveRangesVerified": true,
-    "verification": "https://streetdesignstudio.github.io/streetdesign-map-data/data/publication-verified-20261130.json",
+    "verification": "https://streetdesignstudio.github.io/streetdesign-map-data/data/verification/20261130-46512416417-1.json",
     "hostingRepository": "StreetDesignStudio/streetdesign-map-data",
-    "liveRangesVerified": false
+    "liveRangesVerified": true,
+    "hostingCommit": "5b7af4eee8599c331f15cee252167110666bc515",
+    "hostingWorkflowRun": 46512416417,
+    "verifiedAt": "2026-11-30T21:04:12.414994+00:00"
   }
 }
