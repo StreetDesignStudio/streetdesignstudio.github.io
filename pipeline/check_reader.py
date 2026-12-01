@@ -99,16 +99,36 @@ for page in (dist / 'details' / 'ladot').rglob('index.html'):
         assert heading.text_content().startswith(label), page
         assert heading.getnext() == sheet, (page, sheet.get('id'))
 
-# Both the desktop and phone outlines must lead to the actual imported headings.
+# Original concept panels are separate from the publisher's imported outline.
+def boe_source_headings(article, url):
+    headings = article.xpath('.//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6][normalize-space()]')
+    panels = article.xpath('./section[contains(concat(" ",normalize-space(@class)," ")," studio-visual-related ")]')
+    assert len(panels) <= 1, (url, 'duplicate original illustration panel')
+    for panel in panels:
+        assert panel.get('aria-labelledby') == 'design-illustrations' and panel.get('data-pagefind-ignore') is not None, url
+        own = panel.xpath('.//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6]')
+        assert [(h.tag, h.get('id'), h.text_content().strip()) for h in own] == [
+            ('h2', 'design-illustrations', 'Concept illustrations')], (url, 'unexpected original panel headings')
+        assert panel.xpath('./p[@class="studio-visual-context"][starts-with(normalize-space(.),"Original examples to explain the street.")]'), url
+        cards = panel.xpath('.//figure[@data-illustration-id]')
+        assert 1 <= len(cards) <= 4 and all(card.xpath('.//img[@loading="lazy"][@alt][@src]') for card in cards), url
+        # The integration appends this panel after the complete source passage.
+        assert not any(isinstance(sibling.tag, str) for sibling in panel.itersiblings()), url
+        headings.remove(own[0])
+    return headings, len(panels)
+
+
+# Both desktop and phone outlines must exactly match the imported headings.
 manual_pages = read('.standards/boe-navigation.json')
-boe_heading_count = 0
+boe_heading_count = boe_illustration_panels = 0
 for url, manual_page in manual_pages.items():
     page = dist / url.removeprefix(BASE).strip('/') / 'index.html'
     doc = html.parse(str(page))
     sidebar = doc.xpath('//*[@id="starlight__sidebar"]')[0]
     current = sidebar.xpath('.//a[@aria-current="page"]/@href')
     assert current == [url], (url, current)
-    actual = doc.xpath('//*[contains(concat(" ",@class," "), " sl-markdown-content ")]//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6][normalize-space()]')
+    article = doc.xpath('//*[contains(concat(" ",@class," "), " sl-markdown-content ")]')[0]
+    actual, original_panels = boe_source_headings(article, url)
     expected_ids = [h['slug'] for h in manual_page['headings']]
     assert [el.get('id') for el in actual] == expected_ids, (url, expected_ids, [el.get('id') for el in actual])
     assert not doc.xpath('//*[contains(@class,"sl-markdown-content")]//img[not(normalize-space(@src))]'), url
@@ -116,8 +136,10 @@ for url, manual_page in manual_pages.items():
         links = doc.xpath(f'//{menu}//a/@href')
         assert [href for href in links if href != '#_top'] == ['#'+el.get('id') for el in actual], (url, menu)
     boe_heading_count += len(actual)
+    boe_illustration_panels += original_panels
 assert set(sidebar.xpath('.//a/@href')) >= set(manual_pages)
 print(f'{boe_heading_count} BOE headings and both navigation menus verified on {len(manual_pages)} pages.')
+print(f'{boe_illustration_panels} original illustration panels verified separately from publisher headings.')
 
 # The left navigation is scoped to the current publication and works without JavaScript.
 for edition in ('ca-mutcd', 'mutcd'):

@@ -385,22 +385,31 @@ def home_banner(root, rows):
     text = strip_previous(path.read_text())
     banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
     start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
-    block = (start + '<section class="studio-visual-home" aria-labelledby="studio-visual-home-title">'
-             '<div class="studio-visual-home-copy"><p class="studio-visual-eyebrow">Design in view</p>'
-             '<h2 id="studio-visual-home-title">See the street.<br />Understand the detail.</h2>'
-             '<p>500 original sections, plans and illustrations for the decisions behind a better street.</p>'
-             '<a class="studio-visual-primary" href="/illustrations/">Explore the visual library</a></div>'
+    block = (start + '<a class="studio-visual-home" href="/illustrations/" '
+             'aria-label="Explore 500 original street design illustrations">'
              f'<img src="{banner["src"]}" width="{banner["width"]}" height="{banner["height"]}" '
              f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
-             '</section>' + end)
-    # Preserve the successful search-first workflow. The illustrated band comes
-    # after search and workspaces, and before the geographic directory.
-    marker = '<section class="studio-place"'
-    if marker in text:
-        text = text.replace(marker, block + '\n' + marker, 1)
+             '<span class="studio-visual-home-copy"><strong>500 design illustrations</strong>'
+             '<span>Explore the library <span aria-hidden="true">&rarr;</span></span></span>'
+             '</a>' + end)
+    # The image belongs in the existing intro, not in a second full-height hero.
+    # Keep the original copy outside the markers so reruns restore it unchanged.
+    intro = re.search(r'(<div class="studio-intro">.*?)(</div>)', text, re.S)
+    if intro:
+        text = text[:intro.start()] + intro[1] + block + intro[2] + text[intro.end():]
     else:
         text += '\n\n' + block + '\n'
     path.write_text(text)
+
+
+def library_launcher(rows):
+    banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
+    return (START + '\n<aside class="studio-visual-launcher" aria-label="Design illustrations">'
+            '<a href="/illustrations/">'
+            f'<img src="{banner["thumb"]}" width="480" height="200" alt="" loading="lazy" decoding="async" />'
+            '<span><strong>Explore 500 design illustrations</strong>'
+            '<span>Street sections, plans and details <span aria-hidden="true">&rarr;</span></span></span>'
+            '</a></aside>\n' + END)
 
 
 def build(root):
@@ -419,6 +428,11 @@ def build(root):
         # unrelated panel even though the new manifest correctly omits it.
         if START in path.read_text() or MDX_START in path.read_text():
             path.write_text(text)
+        if route == 'topics':
+            # This directory is already a compact overview. Its launcher opens
+            # the collection without repeating a four-image article panel.
+            path.write_text(text.rstrip() + '\n\n' + library_launcher(rows) + '\n')
+            continue
         topics = topic_match(route, title)
         if not topics:
             continue
