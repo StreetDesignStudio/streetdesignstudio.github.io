@@ -99,6 +99,10 @@ class Fragment:
     """Slice visible text, retaining balanced inline markup around each slice."""
 
     def __init__(self, source):
+        # PDF extraction can leave invisible C0 controls (e.g. U+0008 after
+        # ACTIVITY LOG in LADOT's guide). lxml rejects these when copying text
+        # into XML nodes; retain printable text and valid tab/newline spacing.
+        source = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', source)
         self.root = html.fragment_fromstring(source, create_parent='div')
         self.ranges = {}
         self.text_ranges = {}

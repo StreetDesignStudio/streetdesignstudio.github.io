@@ -1,6 +1,6 @@
 (() => {
   const base='', article=document.querySelector('.sl-markdown-content');
-  if(!article || /^\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas], [data-unified-map]') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
+  if(!article || /^\/signs(?:\/cad)?\/?$/.test(location.pathname) || article.querySelector('[data-atlas], [data-unified-map], .studio-visual-library') || location.pathname===base+'/' || location.pathname===base+'/search/')return;
   const heading=document.querySelector('h1')?.textContent.trim() || document.title.split('|')[0];
   const manual=location.pathname.includes('/ca-mutcd/')?'Caltrans · California MUTCD 2026':location.pathname.includes('/mutcd/')?'FHWA · MUTCD 11th Edition Revision 1':'';
   const title=manual ? manual+' · '+heading : heading;
@@ -95,6 +95,7 @@
     return im.alt || 'Figure '+(index+1);
   }
   function figureTools(fig,i){
+    if(fig.matches('.studio-visual-card'))return;
     const im=fig.querySelector('img');if(!im||fig.querySelector('.reference-actions'))return;
     const orig=im.closest('a')?.href;const src=orig&&/\.(webp|avif|png|jpe?g|svg)(?:\?|$)/i.test(orig)?orig:im.src;
     if(!src)return;
@@ -163,7 +164,7 @@
       if(reset){serial++;wrapper.replaceChildren();index=pick.selectedIndex;}const epoch=serial,at=index;if(at>=chapters.length)return;
       loading=true;more.disabled=true;const [name,path]=chapters[at];
       try{const original=await fetchArticle(path);if(!original||epoch!==serial)return;
-        original.querySelectorAll('.book-reader,.reference-actions,[data-pagefind-filter]').forEach(el=>el.remove());
+        original.querySelectorAll('.book-reader,.reference-actions,.studio-visual-related,[data-pagefind-filter]').forEach(el=>el.remove());
         const section=create('section');section.dataset.chapterUrl=base+'/'+path+'/';section.className='continuous-chapter';
         const h=create('h2'),a=create('a',name);a.href=base+'/'+path+'/';h.append(a);section.append(h);
         original.querySelectorAll('a[href^="#"]').forEach(a=>a.href=base+'/'+path+'/'+a.getAttribute('href'));
@@ -254,7 +255,7 @@
         let node=anchor;while(node.parentElement!==source)node=node.parentElement;
         for(let sibling=node.nextElementSibling;sibling;sibling=sibling.nextElementSibling){
           if(sibling.matches('[id^="p"].anchor')||sibling.querySelector('span.anchor[id^="p"]'))break;
-          if(sibling.tagName==='H3' || sibling.matches('.book-reader'))continue;
+          if(sibling.tagName==='H3' || sibling.matches('.book-reader,.studio-visual-related'))continue;
           block.append(sibling.cloneNode(true));
         }
       }
@@ -295,7 +296,7 @@
     window.addEventListener('hashchange',draw);await draw();
     for(const link of publication.querySelectorAll('[data-reader-shortcut]'))link.href='#p'+link.dataset.readerShortcut;
   }
-  function clean(root){const n=root.cloneNode(true);n.querySelectorAll('script,style,nav,button,select,input,.plan-source-alias,.plan-finder,.ladot-page-targets,.drawing-explanation>summary,.reference-actions,.book-reader,.sec-toc,.reg-controls,.reg-contact,.export-tools,.operator-book,[data-pagefind-filter]').forEach(e=>e.remove());return n;}
+  function clean(root){const n=root.cloneNode(true);n.querySelectorAll('script,style,nav,button,select,input,.studio-visual-related,.plan-source-alias,.plan-finder,.ladot-page-targets,.drawing-explanation>summary,.reference-actions,.book-reader,.sec-toc,.reg-controls,.reg-contact,.export-tools,.operator-book,[data-pagefind-filter]').forEach(e=>e.remove());return n;}
   // Reflow the article text into printable pages, preserving headings, figure order and table rows.
   async function addArticle(pdf,root,heading){
     const n=clean(root),c=document.createElement('canvas');c.width=1200;c.height=1553;const ctx=c.getContext('2d');let y=0;
@@ -384,7 +385,7 @@
       const b=toolbar(meta||anchor.parentElement);b.classList.add('section-actions');
       if(!meta)anchor.after(b);
       button(b,'Copy section citation',()=>{const link=new URL(location.pathname,location.origin);const marker=anchor.previousElementSibling;link.hash=(marker?.matches('.anchor')?marker:marker?.querySelector('.anchor'))?.id||h.id;return navigator.clipboard.writeText(citation(title+' · '+h.textContent,link.href));});
-      button(b,'Section PDF',()=>{const node=create('div');for(let e=(meta||b).nextElementSibling;e&&!e.matches('h2,.anchor,.sl-heading-wrapper:has(h2)');e=e.nextElementSibling)node.append(e.cloneNode(true));return exportDocs(false,{label:h.textContent,node});});}
+      button(b,'Section PDF',()=>{const node=create('div');for(let e=(meta||b).nextElementSibling;e&&!e.matches('h2,.anchor,.sl-heading-wrapper:has(h2),.studio-visual-related');e=e.nextElementSibling)node.append(e.cloneNode(true));return exportDocs(false,{label:h.textContent,node});});}
     enhance(article);
   }
   button(top,'Copy citation',()=>navigator.clipboard.writeText(citation(title+(operator?' · page '+operator.querySelector('input').value:''),location.href)));

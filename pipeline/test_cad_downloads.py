@@ -8,19 +8,63 @@ from zipfile import ZipFile
 from lxml import html
 from current_catalog import BASE
 
+
+def local_asset(file):
+    return BASE+'/downloads/sign-blocks/'+quote(file)
+
+
+def drawing_rows(browser, records, extra, options):
+    catalogs=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]')
+    assert len(catalogs)==1
+    catalog=catalogs[0]
+    rows=catalog.xpath('.//li[@data-availability="dwg"]')
+    by_id={}
+    for row in rows:
+        # A grouped parent's descendant controls belong to its versions, not
+        # the parent drawing. Require every row's own selection and download.
+        ids=row.xpath('./div[@class="cad-file-action"]//input[@type="checkbox"]/@data-cart-select')
+        assert len(ids)==1 and ids[0] not in by_id, (row.get('id'), ids)
+        by_id[ids[0]]=row
+    assert len({row.get('id') for row in rows})==len(rows)
+    expected={record['id']:record for record in records+extra}
+    assert set(by_id)==set(expected), ('Missing or extra drawing rows', set(expected)-set(by_id), set(by_id)-set(expected))
+    native_ids={record['id'] for record in records}
+    assert {key for key,row in by_id.items() if not row.get('data-face')}==native_ids
+    destinations={record['id']:record['signUrl'] for record in options}
+    for key,row in by_id.items():
+        record=expected[key]
+        assert row.get('data-code')==record['code'] and row.get('hidden') is None, key
+        assert row.xpath('./div[@class="cad-file-action"]/a[@download]/@href')==[local_asset(record['file'])], key
+        # Published options include canonical routes for consolidated aliases.
+        assert row.xpath('./div/strong[@class="cad-code"]/a/@href')==[destinations[key]], key
+        if key not in native_ids:assert row.get('data-face')=='standard', key
+    # All consolidated versions remain reachable through one native disclosure
+    # below the canonical R5-2 row, retaining their individual record controls.
+    groups=catalog.xpath('.//details[@data-truck-versions="1"]')
+    assert len(groups)==1
+    group=groups[0]
+    parent=group.getparent()
+    assert parent.getparent()==catalog and parent.get('data-code')=='R5-2'
+    assert group.get('hidden') is None and len(group.xpath('./summary[normalize-space()]'))==1
+    versions=group.xpath('./ul/li[@data-cad-version="1"]')
+    truck_ids={key for key,record in expected.items()
+               if record['signUrl'].startswith(BASE+'/signs/r5-2/#')}
+    assert set(versions)=={by_id[key] for key in truck_ids}
+    assert {row for row in rows if row.getparent()!=catalog}==set(versions)
+    return [by_id[record['id']] for record in records], [by_id[record['id']] for record in extra]
+
+
 dist=Path('dist')
 folder=dist/'downloads/sign-blocks'
 manifest=json.loads((folder/'manifest.json').read_text())
+extra=json.loads((dist/'data/plan-face-options.json').read_text())
+options=json.loads((dist/'data/sign-block-options.json').read_text())
 browser=html.parse(str(dist/'signs/cad/index.html'))
-cards=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]/li[@data-availability="dwg"][not(@data-face)]')
-assert len(cards)==len(manifest['records'])>0
-faces=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]/li[@data-face="standard"]')
+assert manifest['records']
+cards,faces=drawing_rows(browser,manifest['records'],extra,options)
 for card in faces:                                # standard-face blocks listed with the rest download their own drawing
-    href=card.xpath('.//a[@download]/@href')[0]
+    href=card.xpath('./div[@class="cad-file-action"]/a[@download]/@href')[0]
     assert (dist/unquote(href.removeprefix(BASE+'/'))).is_file(),href
-assert len({c.get('id') for c in cards})==len(cards)
-def local_asset(file):
-    return BASE+'/downloads/sign-blocks/'+quote(file)
 master=manifest['master']
 packed=manifest['bundle']
 assert browser.xpath('//div[@class="cad-bulk"]/a/@href')==[local_asset(master),local_asset(packed)]
@@ -32,7 +76,7 @@ def verify(file,n,expected,drawing=True):
     return data
 verify(master,manifest['masterBytes'],manifest['masterSha256'])
 verify(packed,manifest['bundleBytes'],manifest['bundleSha256'],False)
-files={c.xpath('.//a[@download]/@href')[0]:c for c in cards}
+files={c.xpath('./div[@class="cad-file-action"]/a[@download]/@href')[0]:c for c in cards}
 pages={}
 with ZipFile(folder/packed) as z:
     assert z.testzip() is None
@@ -48,7 +92,7 @@ with ZipFile(folder/packed) as z:
             href=record['currentArtworkUrl']
             assert card.xpath('.//a[@href=$href]',href=href) and href.startswith(BASE+'/signs/cad/#')
             assert browser.xpath('//*[@id=$id]',id=href.partition('#')[2])
-        url=card.xpath('.//strong[@class="cad-code"]/a/@href')[0]
+        url=card.xpath('./div/strong[@class="cad-code"]/a/@href')[0]
         assert url==record['signUrl']
         target=urlsplit(url)
         if target.path not in pages:
@@ -86,7 +130,6 @@ with ZipFile(folder/packed) as z:
 chart=html.parse(str(dist/'signs/index.html'))
 assert chart.xpath('//a[@href=$url]',url=BASE+'/signs/cad/')
 assert chart.xpath('//*[@id="sorigin"]//option[@value="dwg"]')
-extra=json.loads((dist/'data/plan-face-options.json').read_text())
 for row in extra: verify(row['file'],row['bytes'],row['sha256'])
 native_ids={r['id'] for r in manifest['records']+extra}
 chart_ids=set(chart.xpath('//input[@type="checkbox"]/@data-cart-select'))
@@ -95,7 +138,6 @@ chart_aliases={a.upper() for v in chart.xpath('//a[contains(@class,"scard")]/@da
 for r in manifest['records']+extra:      # other drawings and plan variants are picked on their sign page, which the chart links
     if r['id'] not in chart_ids:assert r['code'].upper().startswith('R2-1') or r['code'].upper() in chart_aliases,r['code']
 assert not chart.xpath('//input[@data-cart-select]/ancestor::a'),'Checkboxes must sit outside the sign detail links'
-options=json.loads((dist/'data/sign-block-options.json').read_text())
 assert {r['id']:(r['file'],r['sha256']) for r in options}=={r['id']:(r['file'],r['sha256']) for r in manifest['records']+extra}
 for view in (browser,chart):
     assert len(view.xpath('//dialog[@data-cart-dialog]'))==1
@@ -104,7 +146,7 @@ text=browser.getroot().text_content()
 for meta in ('Source and size evidence','Size evidence','File checksums','Source record only','CAD evidence','Reopened after DWG conversion'):
     assert meta not in text,meta
 assert not browser.xpath('//*[contains(@class,"cad-evidence")]')
-print(f'Verified {len(cards)} native DWG downloads, master, ZIP, SHA-256, sign routes and variant anchors.')
+print(f'Verified {len(cards)} native DWG downloads and {len(faces)} plan-face downloads, including grouped versions; master, ZIP, SHA-256, sign routes and variant anchors.')
 
 # Check the image served by every sign card, including cards without a DWG.
 from PIL import Image
