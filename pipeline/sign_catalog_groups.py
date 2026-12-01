@@ -1,4 +1,5 @@
 """One browse entry per canonical sign page, retaining every source and drawing."""
+import json
 import re
 from collections import defaultdict
 from copy import deepcopy
@@ -282,6 +283,20 @@ def coalesce_sign_cards(page, canonical_codes=None, drawing_options=None, canoni
                     unit.getparent().remove(unit)
                 continue
             primary = min(real, key=lambda a: (a.get('href') != url, a.get('data-ca') == 'plan'))
+            # Keep the actual modified face and destination available when the
+            # chart filter selects it instead of the family's issued design.
+            modified = []
+            for card in real:
+                if card.get('data-mod') != '1':
+                    continue
+                image = card.xpath('.//img[@src]')[0]
+                labels = {name: next((span.text_content() for span in card.iter('span')
+                                    if _class(span, name)), '') for name in ('scode', 'sname')}
+                modified.append(dict(href=card.get('href'), code=card.get('data-code', ''),
+                                     label=labels['scode'], name=labels['sname'],
+                                     image=image.get('src'), alt=image.get('alt', '')))
+            if modified:
+                primary.set('data-mod-records', json.dumps(modified, ensure_ascii=False, separators=(',', ':')))
             aliases = dict.fromkeys(value for card in members
                                     for value in [card.get('data-code', ''),
                                                   *card.get('data-aliases', '').split('|')] if value)

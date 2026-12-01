@@ -54,8 +54,16 @@
  .studio-comparison-picker{display:block;padding:.7rem;font-size:.875rem}
  .studio-comparison-picker select{display:block;width:100%;margin-top:.4rem}
  .sl-markdown-content .studio-inline-figure figcaption{padding:.75rem}
- .studio-home .studio-intro:has(>.studio-visual-home){display:block}
- .sl-markdown-content .studio-visual-home{height:8rem}
+ .studio-home .studio-intro:has(>.studio-visual-home){display:block;margin-top:.5rem}
+ .sl-markdown-content .studio-visual-home{height:6rem}
+ /* Keep the integrated image within the homepage's existing phone footprint. */
+ .studio-home .studio-search{margin:.75rem 0}
+ .studio-home .studio-journey{padding-block:.5rem}
+ .studio-home .studio-shortcuts{padding-bottom:.75rem}
+ .studio-home .studio-place{padding-top:.75rem}
+ .studio-home .studio-section-heading{margin-bottom:.6rem}
+ .studio-home .studio-resource-grid{margin-top:1rem;padding-block:.75rem;gap:1rem}
+ .studio-home .studio-home-footer{padding-top:.75rem}
  .studio-visual-home-copy{min-width:11rem;padding:.8rem}
  .studio-visual-home-copy>strong{font-size:1.1rem}
  .studio-visual-home-copy>span{font-size:.875rem}

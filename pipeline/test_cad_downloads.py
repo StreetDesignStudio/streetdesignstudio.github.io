@@ -1,5 +1,6 @@
 """Check the deployed master, collection, every native drawing and its sign page."""
 from hashlib import sha256
+from collections import defaultdict
 import json
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -38,19 +39,29 @@ def drawing_rows(browser, records, extra, options):
         # Published options include canonical routes for consolidated aliases.
         assert row.xpath('./div/strong[@class="cad-code"]/a/@href')==[destinations[key]], key
         if key not in native_ids:assert row.get('data-face')=='standard', key
-    # All consolidated versions remain reachable through one native disclosure
-    # below the canonical R5-2 row, retaining their individual record controls.
-    groups=catalog.xpath('.//details[@data-truck-versions="1"]')
-    assert len(groups)==1
-    group=groups[0]
-    parent=group.getparent()
-    assert parent.getparent()==catalog and parent.get('data-code')=='R5-2'
-    assert group.get('hidden') is None and len(group.xpath('./summary[normalize-space()]'))==1
-    versions=group.xpath('./ul/li[@data-cad-version="1"]')
-    truck_ids={key for key,record in expected.items()
-               if record['signUrl'].startswith(BASE+'/signs/r5-2/#')}
-    assert set(versions)=={by_id[key] for key in truck_ids}
-    assert {row for row in rows if row.getparent()!=catalog}==set(versions)
+    # Every canonical sign family has one browse row. Its exact native records
+    # retain their own controls and downloads in a single direct disclosure.
+    families=defaultdict(set)
+    for key in expected:
+        families[destinations[key].split('#',1)[0]].add(key)
+    parents=catalog.xpath('./li[@data-availability="dwg"]')
+    assert len(parents)==len(families)
+    assert {row.get('data-sign-family') for row in parents}==set(families)
+    nested=set()
+    for parent in parents:
+        family=parent.get('data-sign-family')
+        own=parent.xpath('./div[@class="cad-file-action"]//input/@data-cart-select')[0]
+        assert own in families[family],family
+        groups=parent.xpath('./details[@data-sign-versions="1"]')
+        assert len(groups)==int(len(families[family])>1),family
+        versions=[]
+        if groups:
+            group=groups[0]
+            assert group.get('hidden') is None and len(group.xpath('./summary[normalize-space()]'))==1,family
+            versions=group.xpath('./ul/li[@data-cad-version="1"]')
+        assert set(versions)=={by_id[key] for key in families[family]-{own}},family
+        nested.update(versions)
+    assert {row for row in rows if row.getparent()!=catalog}==nested
     return [by_id[record['id']] for record in records], [by_id[record['id']] for record in extra]
 
 
@@ -167,7 +178,15 @@ for url in chart.xpath('//a[@data-code]//img/@src'):
             picture.load()
 codes=chart.xpath('//h3[@id="series-r1"]/following-sibling::div[1]//a/@data-code')
 assert codes.index('R1-2')<codes.index('R1-3')<codes.index('R1-4')<codes.index('R1-10P'),codes
-speeds=chart.xpath('(//h3[@id="series-r2"])[1]/following-sibling::div[1]//a/@data-code')
-speeds=speeds[:speeds.index('R2-2')]
-assert speeds==[f'R2-1({n})' for n in range(15,60,5)],speeds
-print(f'Decoded {len(checked)} sign-chart images and verified R1 and posted-speed ordering.')
+speed_cards=chart.xpath('(//h3[@id="series-r2"])[1]/following-sibling::div[1]//a[contains(@class,"scard") and @data-code="R2-1"]')
+assert len(speed_cards)==1,'Posted speeds must share one canonical family card'
+speed_choices=speed_cards[0].getparent().xpath('.//input/@data-cart-select')
+expected_speeds={row['id']:row for row in options if row['signUrl'].split('#',1)[0]==BASE+'/signs/r2-1/'}
+assert len(speed_choices)==len(set(speed_choices)) and set(speed_choices)==set(expected_speeds)
+source_speeds={row['id']:row['blockName'] for row in manifest['records']+extra
+               if row['signUrl'].split('#',1)[0]==BASE+'/signs/r2-1/'}
+assert {key:row['code'] for key,row in expected_speeds.items()}==source_speeds
+assert set(source_speeds.values())<=set(speed_cards[0].get('data-aliases','').split('|'))
+for control in speed_cards[0].getparent().xpath('.//input[@data-cart-select]'):
+    assert source_speeds[control.get('data-cart-select')] in control.get('aria-label','')
+print(f'Decoded {len(checked)} sign-chart images and verified R1 ordering and every posted-speed choice.')

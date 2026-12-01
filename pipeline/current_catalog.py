@@ -156,10 +156,15 @@ def prepare(root, lookup, deletions):
     for key in list(signs):
         if signs[key]['code'] in deletions['codes']:
             del signs[key]
+    from sign_releases import release_previews
+    release_artwork = release_previews()
     for row in read('data/reference/fhwa-layouts-5-6.json'):
         code = row['code']
         slug = re.sub('[^a-z0-9-]+','-',code.lower()).strip('-')
-        signs[code.upper()] = dict(code=code, descriptor=row['name'], url=f'{BASE}/signs/{slug}/', ca='unverified')
+        url = f'{BASE}/signs/{slug}/'
+        # The legacy svg field also carries raster previews of issued layouts.
+        signs[code.upper()] = dict(code=code, descriptor=row['name'], url=url,
+                                  svg=release_artwork[url]['i'][0], ca='unverified')
     save(PUBLIC/'signs-index.json', {k.upper():v for k,v in signs.items()})
     save(Path('.standards/redirects.json'), routes)
 

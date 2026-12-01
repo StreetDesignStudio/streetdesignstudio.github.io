@@ -38,6 +38,10 @@
     const row={card,codes:codes.map(compact),words:(card.dataset.name||'').toLowerCase(),
       group:card.closest('.sseries'),category:card.dataset.cat,california:card.dataset.ca==='ca',
       origins:new Set(['cad','plan','mod','dwg'].filter(id=>card.dataset[id]==='1'))};
+    row.modified=JSON.parse(card.dataset.modRecords||'[]');
+    row.image=card.querySelector('.simg img');row.label=card.querySelector('.scode');row.name=card.querySelector('.sname');
+    row.canonical={href:card.getAttribute('href'),image:row.image?.getAttribute('src'),
+      alt:row.image?.getAttribute('alt')||'',label:row.label?.innerHTML,name:row.name?.innerHTML};
     for(const id of new Set(codes.map(key))){
       if(!exactRows.has(id))exactRows.set(id,[]);
       exactRows.get(id).push(row);
@@ -54,6 +58,17 @@
   const clear=document.createElement('button');clear.type='button';clear.id='sign-clear';clear.textContent='Clear filters';clear.className='ai-btn ghost';toolbar.append(clear);
   if(status.checked||origin.value||category!=='all')filters.open=true;
   toolbar.hidden=false;
+  function showRecord(row,kind,exact,terms){
+    const precise=row.modified.find(record=>key(record.code)===exact);
+    const selected=kind==='mod'?(precise||row.modified.find(record=>terms.every(({word,compactWord})=>
+      record.name.toLowerCase().includes(word)||compact(record.code).includes(compactWord)))||row.modified[0]):precise;
+    const record=selected||row.canonical;
+    if(row.shown===record)return;
+    row.shown=record;row.card.setAttribute('href',record.href);
+    if(row.image&&record.image){row.image.setAttribute('src',record.image);row.image.setAttribute('alt',record.alt);}
+    if(row.label){if(selected)row.label.textContent=record.label||record.code;else row.label.innerHTML=record.label;}
+    if(row.name){if(selected)row.name.textContent=record.name;else row.name.innerHTML=record.name;}
+  }
   function run(){
     const phrase=input.value.trim().toLowerCase(), exact=key(phrase);
     const terms=phrase.split(/\s+/).filter(Boolean).map(word=>({word,compactWord:compact(word)}));
@@ -68,7 +83,7 @@
       const match=strict?strict.has(row):eligible(row)&&terms.every(({word,compactWord})=>
         row.words.includes(word)||(compactWord.length>=2&&row.codes.some(code=>code.includes(compactWord))));
       setHidden(row.card,!match);
-      if(match){visible++;groups.add(row.group);categories.set(row.category,(categories.get(row.category)||0)+1);}
+      if(match){showRecord(row,kind,exact,terms);visible++;groups.add(row.group);categories.set(row.category,(categories.get(row.category)||0)+1);}
     }
     for(const section of sections)setHidden(section,!groups.has(section));
     for(const heading of headings){
