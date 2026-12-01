@@ -347,10 +347,10 @@ def write_pages(root, lookup, release):
     chart.write_text((content[:start]+actions+'\n'+content[start:]).replace('title: Sign Library','title: Sign chart',1))
     cart.write_options(records+supplemental)
     from sign_catalog_groups import collapse_sign_versions
-    for page in (root/'signs').rglob('*.md'):
-        text = page.read_text()
+    for sign_page in (root/'signs').rglob('*.md'):
+        text = sign_page.read_text()
         if 'Sign variants' in text:
-            page.write_text(collapse_sign_versions(text))
+            sign_page.write_text(collapse_sign_versions(text))
     for query in ('CAD sign downloads','CAD sign blocks','DWG sign library','sign block library','master sign drawing'):
         lookup.setdefault(query.upper(),[]).insert(0,['Sign blocks',CATALOG])
     return records
