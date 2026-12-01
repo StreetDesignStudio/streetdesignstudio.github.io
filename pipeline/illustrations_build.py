@@ -7,6 +7,8 @@ their source code or captions. Thumbnails never count as additional figures.
 from __future__ import annotations
 import hashlib
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
 import sys
@@ -21,7 +23,8 @@ def _fingerprint():
     paths = [ROOT / 'pipeline' / name for name in GENERATORS]
     paths += sorted((ROOT / 'pipeline').glob('illustrations_guidance_*.py'))
     paths += [Path(__file__), DATA / 'bundles/manifest.json',
-              DATA / 'bundles/source-allowlist.json']
+              DATA / 'bundles/source-allowlist.json',
+              ROOT / 'pipeline/illustration_sources.py']
     paths += sorted((ROOT / 'src/content/docs').rglob('*.md'))
     paths += sorted((ROOT / 'data/reference/provisions').glob('*.json'))
     paths += [ROOT / 'data/reference/ca-chapter-urls.json']
@@ -55,11 +58,16 @@ def prepare_artwork():
             path = ROOT / member['path']
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(payload)
-    for name in GENERATORS:
+    def run_generator(name):
         path = ROOT / 'pipeline' / name
         if not path.is_file():
             raise RuntimeError(f'Missing figure generator: {name}')
         subprocess.run([sys.executable, str(path)], cwd=ROOT, check=True)
+    # Families write separate manifests and directories. Render independent
+    # families together while keeping source hydration and aggregation ordered.
+    with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
+        list(pool.map(run_generator, GENERATORS[:3]))
+    run_generator(GENERATORS[3])
     outputs = {}
     count = 0
     for name in ('banners', 'sections', 'plans', 'details', 'guidance'):

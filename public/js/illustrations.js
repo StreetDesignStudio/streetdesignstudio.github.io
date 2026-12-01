@@ -49,12 +49,57 @@
       if(parent.tagName==='DETAILS') parent.open=true;
     }
   }
-  for (const group of document.querySelectorAll('[data-illustration-group]')) {
-    const selector = group.querySelector('[data-illustration-select]');
-    if (!selector) continue;
-    selectCase(group, selector.value);
-    selector.addEventListener('change', () => selectCase(group, selector.value));
+  function groupIds(figure) {
+    const group=figure?.closest('[data-illustration-group]');
+    return group ? Array.from(group.querySelectorAll('[data-illustration-id]'))
+      .map(node=>node.dataset.illustrationId).filter(id=>byId.has(id)) : [];
   }
+  function setImageURL(id, figure) {
+    const url=new URL(location.href);
+    const page=figure?.closest('.publication-window')?.dataset.publicationPage;
+    url.searchParams.set('image',id);
+    // The reader needs its page anchor when this URL is reloaded. The query
+    // identifies the figure; its DOM ID remains unchanged inside that page.
+    if(page) url.hash='p'+page;
+    else if(!/^#(?:p|publication-p)\d+(?:-fig\d+)?$/.test(url.hash)) url.hash='illustration-'+id;
+    history.replaceState(null,'',url);
+  }
+  function enhanceFigures(root) {
+    const groups = [...(root.matches?.('[data-illustration-group]') ? [root] : []),
+                    ...root.querySelectorAll('[data-illustration-group]')];
+    for (const group of groups) {
+      const selector = group.querySelector('[data-illustration-select]');
+      if (selector && group.dataset.enhanced !== 'true') selectCase(group, selector.value);
+    }
+    const id=dialog?.open ? modalIds[modalIndex] :
+      (new URLSearchParams(location.search).get('image') ||
+       (location.hash.startsWith('#illustration-') ? decodeURIComponent(location.hash.slice(14)) : ''));
+    if(!id) return;
+    const figures=[...(root.matches?.('[data-illustration-id]') ? [root] : []),
+                   ...root.querySelectorAll('[data-illustration-id]')];
+    const figure=figures.find(node=>node.dataset.illustrationId===id);
+    if(!figure) return;
+    revealFigure(figure);
+    if(dialog?.open) {
+      const ids=groupIds(figure);
+      if(ids.includes(id)) {modalIds=ids;modalIndex=ids.indexOf(id);}
+      for(const key of ['previous','next']) dialog.querySelector('[data-action="'+key+'"]').disabled=modalIds.length<2;
+      if(!returnFocus || returnFocus===document.body || !returnFocus.isConnected) returnFocus=figure.querySelector('a');
+      setImageURL(id,figure);
+    }
+  }
+  enhanceFigures(document);
+  document.addEventListener('change', event => {
+    const selector = event.target.closest?.('[data-illustration-select]');
+    if(selector) selectCase(selector.closest('[data-illustration-group]'),selector.value);
+  });
+  // Publication readers append fetched pages after initial load. Enhance those
+  // comparisons too, without attaching duplicate listeners or stacking cases.
+  new MutationObserver(records => {
+    for(const record of records) for(const node of record.addedNodes) {
+      if(node.nodeType===Node.ELEMENT_NODE) enhanceFigures(node);
+    }
+  }).observe(document.body,{childList:true,subtree:true});
   const fragmentId = location.hash.startsWith('#illustration-') ? decodeURIComponent(location.hash.slice(14)) : '';
   const requested = params.get('image') || fragmentId;
   if (requested) {
@@ -103,7 +148,9 @@
       document.body.style.overflow = previousOverflow;
       if (lastURL) {
         const url = new URL(lastURL, location.origin);
-        if(url.hash.startsWith('#illustration-')) url.hash='illustration-'+modalIds[modalIndex];
+        const page=figureFor(modalIds[modalIndex])?.closest('.publication-window')?.dataset.publicationPage;
+        if(page) url.hash='p'+page;
+        else if(url.hash.startsWith('#illustration-')) url.hash='illustration-'+modalIds[modalIndex];
         history.replaceState(null,'',url.pathname+url.search+url.hash);
       }
       if (returnFocus?.isConnected && !returnFocus.closest('[hidden]')) returnFocus.focus({preventScroll:true});
@@ -148,9 +195,7 @@
     });
     links.append(copy);caption.append(links);
     caption.append(el('small','','Illustrative example. Dimensions apply to the drawn allocation. '+(row.credit||'')),status);
-    const url=new URL(location.href);
-    url.searchParams.set('image',row.id);url.hash='illustration-'+row.id;
-    history.replaceState(null,'',url);
+    setImageURL(row.id,figure);
   }
   async function open(id, trigger) {
     await data();

@@ -1,182 +1,105 @@
 {
-  "images": 500,
-  "full_image_bytes": 30818820,
-  "thumbnail_bytes": 5616850,
-  "contact_sheets_reviewed": {
-    "sections": 6,
-    "plans": 15,
-    "details": 5
+  "schema_version": 2,
+  "images": 1000,
+  "additional_source_figures": 500,
+  "existing_collection": {
+    "figures": 500,
+    "regenerated": 496,
+    "preserved_finished_artwork": 4
   },
-  "representative_full_size_review": true,
-  "sections": {
-    "status": "PASS",
-    "image_count": 180,
-    "full_size_files": 180,
-    "thumbnail_files": 180,
-    "thumbnail_width_px": 480,
-    "full_size_bytes_total": 10731954,
-    "thumbnail_bytes_total": 2076496,
-    "full_size_bytes_mean": 59622,
-    "full_size_bytes_max": 102856,
-    "files_over_150KB": 0,
-    "scene_only_hash_duplicates": [],
-    "dimension_sum_errors": [],
-    "distinct_curated_families": 45,
-    "contact_sheets_inspected": [
-      "sections-contact-01.jpg",
-      "sections-contact-02.jpg",
-      "sections-contact-03.jpg",
-      "sections-contact-04.jpg",
-      "sections-contact-05.jpg",
-      "sections-contact-06.jpg"
-    ],
-    "representative_full_size_checks": [
-      "bus island",
-      "transit shelter",
-      "bicycle rack",
-      "parklet",
-      "lane diet",
-      "shared bicycle boulevard",
-      "wide boulevard",
-      "shared park path",
-      "temporary walking and cycling"
-    ],
-    "substantive_fixes": [
-      "Same58-foot roadway across all four lane-diet allocations",
-      "Same56-foot roadway across parking-reallocation alternatives",
-      "Bus center-island example explicitly assumes left-door buses",
-      "Shelter and rack actually shown where named",
-      "Bicycle-boulevard shared lanes show cyclists",
-      "Planting footprints fit their allocated bands",
-      "Foot marks use supported Albert Sans glyphs"
-    ],
-    "categories": {
-      "Street sections": 33,
-      "Bikeways": 37,
-      "Traffic calming": 12,
-      "Transit": 24,
-      "Curb and parking": 24,
-      "Walking and accessibility": 30,
-      "Street context": 16,
-      "Markings and operations": 4
+  "unique_pixel_hashes": 1000,
+  "full_image_bytes": 62115944,
+  "thumbnail_bytes": 11233502,
+  "sets": {
+    "sections": {
+      "figures": 180,
+      "full_image_bytes": 11319286,
+      "thumbnail_bytes": 2160480
+    },
+    "plans": {
+      "figures": 180,
+      "full_image_bytes": 11570782,
+      "thumbnail_bytes": 2116826
+    },
+    "details": {
+      "figures": 138,
+      "full_image_bytes": 8400882,
+      "thumbnail_bytes": 1419568
+    },
+    "banners": {
+      "figures": 2,
+      "full_image_bytes": 280856,
+      "thumbnail_bytes": 37518
+    },
+    "guidance-signals": {
+      "figures": 200,
+      "full_image_bytes": 10842512,
+      "thumbnail_bytes": 2112034
+    },
+    "guidance-operations": {
+      "figures": 125,
+      "full_image_bytes": 7241668,
+      "thumbnail_bytes": 1294142
+    },
+    "guidance-streets": {
+      "figures": 175,
+      "full_image_bytes": 12459958,
+      "thumbnail_bytes": 2092934
     }
   },
-  "plans": {
-    "count": 180,
-    "families": 36,
-    "unique_titles": 180,
-    "unique_plot_crops": 180,
-    "full_bytes": 11416942,
-    "thumbnail_bytes": 2086016,
-    "all_topics_resolved": true,
-    "issues": []
+  "local_integration": {
+    "article_pages": 84,
+    "inline_placements": 1098,
+    "unique_inline_images": 1000,
+    "unplaced_images": [],
+    "skipped_source_placements": []
   },
-  "plan_geometry": {
-    "images": 180,
-    "vehicle_crosswalk_pairs_checked": 286,
-    "vehicle_approach_pairs_checked": 107,
-    "annotation_anchors_checked": 540,
-    "issues": []
+  "exact_prepared_source_checks": {
+    "signals": {
+      "figures": 200,
+      "placements": 298,
+      "issues": []
+    },
+    "operations": {
+      "figures": 125,
+      "placements": 125,
+      "issues": []
+    },
+    "streets": {
+      "figures": 175,
+      "placements": 175,
+      "issues": []
+    },
+    "source_pages": 72
   },
-  "details": {
-    "images": 138,
-    "families": 30,
-    "axonometric": 40,
-    "detail": 98,
-    "full_bytes": 8389068,
-    "thumb_bytes": 1416820,
-    "largest_bytes": 76128,
-    "dimensions_verified": true,
-    "asset_bounds_issues": [],
-    "duplicate_scene_crops": [],
-    "text_boxes": 3299,
-    "source_asset_ids": [
-      "FP-004",
-      "FP-005",
-      "FP-046",
-      "FP-050",
-      "FP-056",
-      "FP-065",
-      "FP-072",
-      "FP-075",
-      "FP-076",
-      "FP-096",
-      "FP-097",
-      "FP-099",
-      "FP-101",
-      "FP-105",
-      "FP-110",
-      "FP-116",
-      "FP-126",
-      "FP-132",
-      "FP-134",
-      "FP-140",
-      "FP-160",
-      "FP-167",
-      "FP-176",
-      "FP-213",
-      "FP-221",
-      "FP-222",
-      "bench",
-      "bike-rack",
-      "bldg-storefronts",
-      "box-truck",
-      "bus-40",
-      "bus-60",
-      "bus-shelter",
-      "bus-stop-sign",
-      "cafe-set",
-      "cyclist",
-      "delivery-van",
-      "fire-hydrant",
-      "grasses",
-      "hedge",
-      "ped-light",
-      "person",
-      "pickup",
-      "qb-barricade",
-      "qb-bollard",
-      "qb-bus-platform",
-      "qb-cone",
-      "qb-flex-post",
-      "qb-modular-curb",
-      "qb-planter-concrete",
-      "qb-planter-wood",
-      "school-bus",
-      "sedan-blue",
-      "sedan-white",
-      "taco-truck",
-      "trash-can",
-      "tree-jacaranda",
-      "tree-street",
-      "vendor-cart"
+  "visual_review": {
+    "contact_sheets_reviewed": {
+      "sections": 6,
+      "plans": 15,
+      "details": 5,
+      "signals_signs_school_rail": 10,
+      "markings_work_zones": 7,
+      "complete_streets": 15
+    },
+    "replacement_contact_sheets_reviewed": 2,
+    "targeted_correction_sheets_reviewed": 1,
+    "review_method": "Complete collection reviewed on contact sheets; suspect drawings and corrected examples inspected at full resolution. Source-gap screening uses prepared agency text and original Complete Streets source visuals.",
+    "material_repairs": [
+      "Replaced cosmetic variants with distinct geometry, allocation, access or operating conditions.",
+      "Aligned the school sidewalk tree, labeled zones and numbered callouts.",
+      "Corrected pavement-legend reading direction, crosswalk bars and traffic arrows.",
+      "Preserved fixed 58-foot and 56-foot roadway totals in allocation comparisons.",
+      "Distinguished California pedestrian-countdown rules from federal wording.",
+      "Corrected active signal indications, tactile arrows, median paths and marker proportions.",
+      "Replaced 24 Complete Streets source-diagram redraws with missing clause explanations.",
+      "Excluded 52 operations drafts with source-figure references and one repeated marker geometry.",
+      "Corrected reverse-in parking, drainage paths, utility clearance and crossing alignment."
     ]
   },
-  "clean_source_runtime": {
-    "status": "PASS",
-    "restore": {
-      "kind": "source",
-      "files_restored": 131,
-      "files_already_present": 0,
-      "bundles_verified": 3
-    },
-    "packaged_source_files": 131,
-    "restored_catalog_rows": 97,
-    "restored_catalog_views": 118,
-    "rendered_in_memory": {
-      "sections": 178,
-      "section_flagships": 2,
-      "plans": 180,
-      "details": 138
-    },
-    "total_rendered": 498,
-    "unique_image_inputs": 120,
-    "unique_font_inputs": 4,
-    "outside_checkout_image_or_font_reads": 0,
-    "encoded_output_images": 0,
-    "elapsed_seconds": 34.74,
-    "error": null,
-    "created_utc": "2026-12-01T05:12:41.346624+00:00"
+  "validation_scope": {
+    "local_assets": "All 1000 full images and thumbnails verified for dimensions, unique titles, unique IDs and unique pixels.",
+    "local_integration": "Actual integration builder exercised against prepared source text with already-rendered artwork.",
+    "deployment_gates": "The release workflow performs a clean rendering and site build, link and source checks, the complete illustration gate, and desktop/mobile browser regression tests before deployment."
   },
-  "scope": "Original concept illustrations. Exact dimensions are authored geometry; source references supply context, not approval of every illustrated allocation."
+  "scope": "Original explanatory diagrams accompany their cited guidance. Concept dimensions describe the drawing; the linked publisher text retains governing conditions and exceptions."
 }

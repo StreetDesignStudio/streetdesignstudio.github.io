@@ -1,7 +1,8 @@
 """Build the three source-specific diagram sets and merge their exact placements."""
 from pathlib import Path
-import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import subprocess
 import sys
 
@@ -10,10 +11,13 @@ SETS = ('signals', 'operations', 'streets')
 
 
 def main():
-    rows = []
-    for name in SETS:
+    def render_set(name):
         subprocess.run([sys.executable, str(ROOT / 'pipeline' / f'illustrations_guidance_{name}.py')],
                        cwd=ROOT, check=True)
+    with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
+        list(pool.map(render_set, SETS))
+    rows = []
+    for name in SETS:
         payload = json.loads((ROOT / 'data/illustrations' / f'guidance-{name}.json').read_text())
         rows.extend(payload if isinstance(payload, list) else payload.get('images', []))
     ids = set()

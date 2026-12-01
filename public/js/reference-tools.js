@@ -95,6 +95,7 @@
     return im.alt || 'Figure '+(index+1);
   }
   function figureTools(fig,i){
+    if(fig.matches('[data-illustration-id]'))return;
     if(fig.matches('.studio-visual-card'))return;
     const im=fig.querySelector('img');if(!im||fig.querySelector('.reference-actions'))return;
     const orig=im.closest('a')?.href;const src=orig&&/\.(webp|avif|png|jpe?g|svg)(?:\?|$)/i.test(orig)?orig:im.src;
@@ -169,6 +170,10 @@
         const h=create('h2'),a=create('a',name);a.href=base+'/'+path+'/';h.append(a);section.append(h);
         original.querySelectorAll('a[href^="#"]').forEach(a=>a.href=base+'/'+path+'/'+a.getAttribute('href'));
         original.querySelectorAll('[id]').forEach(el=>el.id=path.replaceAll('/','-')+'-'+el.id);
+        original.querySelectorAll('[data-illustration-select]').forEach(select=>{
+          const figures=select.closest('[data-illustration-group]')?.querySelector('.studio-comparison-figures');
+          if(figures)select.setAttribute('aria-controls',figures.id);
+        });
         section.append(...original.childNodes);wrapper.append(section);index++;enhance(section);
         more.hidden=index>=chapters.length;
       }finally{if(epoch===serial){loading=false;more.disabled=false;}}
@@ -191,7 +196,7 @@
     controls.append(zoom);
     const local=publication.dataset.nativePdf;
     const disclosure=publication.closest('.ladot-manual-pages');
-    let selected,sequence=0,loadedPath,cached,matchingRows=[];
+    let selected,sequence=0,loadedPath,cached,matchingRows=[],illustrationIndex;
     const drawingOf=row=>row.drawings?.length===1?row.drawings[0]:null;
     function options(){
       const query=filter.value.toLowerCase().trim(),tokens=query.split(/\s+/);
@@ -231,9 +236,26 @@
       const hash=location.hash.slice(1),pageHash=/^(?:p|publication-p)(\d+)(?:-fig(\d+))?$/.exec(hash);
       const tablePage=(publication.dataset.tablePages||'').split(' ').find(pair=>pair.split('=')[0]===hash)?.split('=')[1];
       const pageNo=Number(pageHash?.[1]||tablePage);
-      selected=rows.find(r=>r.page===pageNo)||rows[0];
+      let imagePage;
+      const imageId=new URLSearchParams(location.search).get('image') || (hash.startsWith('illustration-')?decodeURIComponent(hash.slice(13)):'');
+      if(imageId && !pageNo) {
+        try {
+          illustrationIndex ||= fetch(base+'/data/design-illustrations.json').then(check).then(r=>r.json());
+          const image=(await illustrationIndex).images.find(r=>r.id===imageId);
+          for(const target of image?.source_placements||[]) {
+            if(!/^p\d+$/.test(target.anchor||''))continue;
+            imagePage=rows.find(r=>r.page===Number(target.anchor.slice(1)) &&
+              r.path.replace(/^\/+|\/+$/g,'')===target.page.split(/[?#]/)[0].replace(/^\/+|\/+$/g,''));
+            if(imagePage)break;
+          }
+        } catch(error) {illustrationIndex=null;}
+      }
+      if(ticket!==sequence)return;
+      selected=rows.find(r=>r.page===pageNo)||imagePage||rows[0];
       const row=selected;options();
-      if(disclosure && (pageHash || tablePage)){disclosure.open=true;requestAnimationFrame(()=>disclosure.scrollIntoView({block:'start'}));}
+      frame.dataset.publicationPage=String(row.page);
+      if(imagePage){const url=new URL(location.href);url.searchParams.set('image',imageId);url.hash='p'+row.page;history.replaceState(null,'',url);}
+      if(disclosure && (pageHash || tablePage || imagePage)){disclosure.open=true;requestAnimationFrame(()=>disclosure.scrollIntoView({block:'start'}));}
       if(disclosure && !disclosure.open)return;
       if(loadedPath!==row.path){loadedPath=row.path;cached=fetchArticle(row.path);}
       let source;try{source=await cached;}catch(error){if(ticket===sequence){loadedPath=null;frame.textContent='Source page unavailable. Select the page again to retry.';}return;}
@@ -273,7 +295,7 @@
       }
       frame.replaceChildren(block);frame.scrollTo(0,0);
       if(disclosure)article.classList.add('ladot-reader-loaded');
-      frame.querySelectorAll('figure').forEach((fig,i)=>{fig.id='publication-p'+row.page+'-fig'+(i+1);if(local)fig.dataset.nativePage=row.page;figureTools(fig,i);});
+      frame.querySelectorAll('figure:not([data-illustration-id])').forEach((fig,i)=>{fig.id='publication-p'+row.page+'-fig'+(i+1);if(local)fig.dataset.nativePage=row.page;figureTools(fig,i);});
       if(pageHash?.[2])frame.querySelector('#publication-p'+row.page+'-fig'+pageHash[2])?.scrollIntoView({block:'nearest'});
     }
     button(top,'Page PDF',()=>local?nativeSheets(local,[selected.page],title+' PAGE '+selected.page):selected.image?single(selected.image,title+' PAGE '+selected.page):exportDocs(false,{label:'Page '+selected.page,node:frame}));

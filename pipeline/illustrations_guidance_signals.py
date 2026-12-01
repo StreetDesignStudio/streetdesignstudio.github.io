@@ -7,6 +7,10 @@ from pathlib import Path
 from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont
 import argparse,html,json,math,re,hashlib,textwrap
+try:
+ from .illustration_sources import prepared_manual
+except ImportError:
+ from illustration_sources import prepared_manual
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public/illustrations/guidance-signals'
 ART=ROOT/'artifacts/illustrations'
@@ -100,6 +104,13 @@ def label_list(d,items,x=1040,y=300,width=320):
   d.rounded_rectangle((x,y+5,x+9,y+47),4,fill=P['jade' if i%2==0 else 'blue'])
   y=wrap(d,x+24,y,line,width-24,26,'ink',i==0)+34
 
+def bottom_notes(d,items):
+ """Two short notes below geometry, with a reserved margin above the footer."""
+ d.rectangle((60,792,1380,888),fill='white')
+ for i,line in enumerate(items[:2]):
+  x=80+i*660;d.rounded_rectangle((x,802,x+8,847),4,fill=P['jade' if i==0 else 'blue'])
+  wrap(d,x+22,798,line,610,23,'ink',i==0,gap=4)
+
 def intersection(d,r):
  cx,cy=620,505;w=115
  d.rectangle((cx-w,250,cx+w,780),fill=P['gray']);d.rectangle((340,cy-w,945,cy+w),fill=P['gray'])
@@ -151,7 +162,10 @@ def timeline(d,r):
    w=(x1-x0)*weight/total;d.rectangle((x,y,x+w-3,y+64),fill=P[col]);
    n=24
    while font(n,'SemiBold').getlength(lab)>w-15 and n>16:n-=1
-   text(d,x+w/2,y+32,lab,n,'white' if col in ('jade','red','ink','blue') else 'ink',True,'mm');x+=w
+   tc='white' if col in ('jade','red','ink','blue') else 'ink'
+   if font(n,'SemiBold').getlength(lab)>w-15:wrap(d,x+7,y+9,lab,w-14,18,tc,True,gap=2)
+   else:text(d,x+w/2,y+32,lab,n,tc,True,'mm')
+   x+=w
   d.line((x0,y+75,x1,y+75),fill=P['muted'],width=1)
  arr(d,[(x0,y0+len(rows)*rh+15),(x1,y0+len(rows)*rh+15)],'muted',3,14)
  text(d,(x0+x1)/2,y0+len(rows)*rh+43,r.get('axis','Sequence only; interval lengths are not to scale'),22,'muted',anchor='mm')
@@ -170,7 +184,13 @@ def elevation(d,r):
   if mode=='horizontal':
    colors=r.get('colors',['red','yellow','green']);n=len(colors);ww=145*n;xx=720-ww/2
    d.rounded_rectangle((xx,385,xx+ww,555),16,fill=P['ink'])
-   for i,col in enumerate(colors):d.ellipse((xx+26+145*i,410,xx+120+145*i,504),fill=P[col])
+   for i,col in enumerate(colors):
+    sx=xx+73+145*i;lit='light' if col=='green' else col
+    d.ellipse((sx-47,410,sx+47,504),fill='#153C43' if r.get('arrows') else P[lit])
+    if r.get('arrows'):arr(d,[(sx+31,457),(sx-31,457)],lit,12,22)
+    if i==r.get('flash_index'):
+     for ang in range(0,360,45):
+      dx,dy=math.cos(math.radians(ang)),math.sin(math.radians(ang));d.line((sx+54*dx,457+54*dy,sx+65*dx,457+65*dy),fill=P['yellow'],width=4)
    arr(d,[(xx,620),(xx+ww,620)],'muted',4);text(d,720,655,'Left to right',26,'muted',anchor='mm');label_list(d,r['labels'],110,280,1190)
   elif mode=='backplate':
    d.rectangle((565,260,875,695),fill=P['yellow'] if r.get('border') else P['ink']);d.rectangle((580,275,860,680),fill=P['ink']);signal(d,720,480,'GREEN',scale=1.35)
@@ -202,24 +222,24 @@ def aps(d,r):
  for x,y in [(330,704),(1030,345)]:
   d.ellipse((x-13,y-13,x+13,y+13),fill=P['muted']);d.rounded_rectangle((x-35,y-65,x+35,y+15),8,fill=P['ink']);arr(d,[(x,y-5),(x,y-48)] if y>500 else [(x,y-48),(x,y-5)],'white',5,12)
  person(d,470,700,'ink',1.05)
- arr(d,[(470,670),(470,370)],'jade',11)
+ if mode!='median':arr(d,[(470,670),(470,370)],'jade',11)
  if mode in ('arrow','contrast'):arr(d,[(330,704),(330,638)],'light',7,17);dash(d,(330,625),(470,625),'blue',3)
  if mode in ('sound','beacon','locator','close','median','channels'):
   pulse(d,1030,345,'blue',1.7);pulse(d,330,700,'blue',.8)
  if mode=='median':
-  d.rectangle((150,497,1260,553),fill=P['pale']);d.ellipse((570,502,594,526),fill=P['ink']);arr(d,[(470,670),(470,580)],'jade',9);text(d,680,522,'Refuge + actuator',25,'ink',True,'mm')
+  d.rectangle((150,497,1260,553),fill=P['pale']);d.ellipse((570,502,594,526),fill=P['ink']);arr(d,[(470,670),(470,548)],'jade',9);text(d,800,522,'Refuge + actuator',25,'ink',True,'mm')
  if mode=='close':
   d.rounded_rectangle((240,670,295,745),8,fill=P['ink']);arr(d,[(255,708),(283,708)],'white',5,12);dim(d,(270,810),(330,810),'<10 ft')
  if mode=='beacon':dim(d,(1120,280),(1120,390),'7–10 ft high');text(d,1030,250,'Far end speaker',27,'ink',True,'mm')
  if mode=='locator':d.ellipse((210,585,450,825),outline=P['blue'],width=3);text(d,145,550,'6–12 ft or building line',25,'blue',True)
  if mode=='contrast':
   d.rounded_rectangle((1070,690,1280,800),12,fill=P['ink']);arr(d,[(1110,745),(1240,745)],'white',12,24)
- label_list(d,r['labels'],70,245,1170)
+ label_list(d,r['labels'],70,245,840)
 
 def wave(d,r):
- rows=r['waves'];x0=265;width=1050;y0=350
+ rows=r['waves'];x0=265;width=1050;y0=300 if len(rows)>2 else 350;rowgap=125 if len(rows)>2 else 145
  for i,(name,values) in enumerate(rows):
-  y=y0+i*145;wrap(d,70,y+20,name,170,25,'ink',True);total=sum(w for on,w in values);x=x0;pts=[]
+  y=y0+i*rowgap;wrap(d,70,y+20,name,170,25,'ink',True);total=sum(w for on,w in values);x=x0;pts=[]
   for on,w in values:
    z=x+width*w/total;yy=y+(0 if on else 65)
    if pts:pts.append((x,yy))
@@ -261,14 +281,14 @@ def rail(d,r):
  for yy in range(425,540,25):d.line((xtrack-85,yy,xtrack-85,yy+12),fill='white',width=8)
  if r.get('zone')=='storage':dim(d,(xtrack+85,745),(stopx,745),'Clear storage distance')
  elif r.get('zone')=='track':dim(d,(xtrack-85,745),(xtrack+85,745),'Minimum track clearance distance')
- elif r.get('zone')=='clear':arr(d,[(xtrack-180,480),(1250,480)],'jade',13);signal(d,1130,330,'GREEN',scale=.55)
+ elif r.get('zone')=='clear':arr(d,[(xtrack-180,480),(1250,480)],'jade',13);signal(d,1130,330,'GREEN ARROW' if r.get('left_turn') else 'GREEN',scale=.55)
  elif r.get('zone')=='detector':d.rectangle((730,445,820,515),outline=P['jade'],width=4);dash(d,(775,440),(1130,330),'jade',3)
  elif r.get('zone')=='turn':arr(d,[(1050,795),(1050,620),(805,620)],'red',10)
  elif r.get('zone')=='parallel':
   d.rectangle((1140,250,1280,810),fill=P['gray']);arr(d,[(1210,780),(1210,275)],'jade',11)
  if r.get('left_turn'):arr(d,[(805,480),(1030,480),(1085,435),(1085,260)],'jade',11)
  if r.get('train'):d.rounded_rectangle((xtrack-20,275,xtrack+20,400),8,fill=P['red']);arr(d,[(xtrack,300),(xtrack,410)],'red',8)
- label_list(d,r['labels'],80,245,1200)
+ bottom_notes(d,r['labels'])
 
 def bottleneck(d,r):
  d.rectangle((100,400,1340,700),fill=P['gray']);d.rectangle((510,400,930,475),fill=P['cream']);d.rectangle((510,625,930,700),fill=P['cream'])
@@ -278,7 +298,7 @@ def bottleneck(d,r):
  if r.get('prohibited'):
   d.line((600,475,830,625),fill=P['red'],width=14);d.line((600,625,830,475),fill=P['red'],width=14)
  dim(d,(510,750),(930,750),r.get('dimension','Entire one-lane section'))
- label_list(d,r['labels'],95,235,1100)
+ bottom_notes(d,r['labels'])
 
 def ramp(d,r):
  d.polygon([(240,800),(530,800),(1050,380),(850,290)],fill=P['gray']);d.polygon([(700,250),(915,250),(1340,800),(1125,800)],fill=P['gray'])
@@ -351,6 +371,274 @@ def inroad(d,r):
  label_list(d,r['labels'],95,260,1190)
  dim(d,(620,790),(820,790),'Lights outside the crossing lines')
 
+def signface(d,box,lines=(),color='emerald',shape='rect',n=31):
+ """Schematic sign face; explanatory lettering is not a fabrication template."""
+ x0,y0,x1,y1=box;cx=(x0+x1)/2;cy=(y0+y1)/2;col=P[color]
+ if shape=='stop':
+  rad=min(x1-x0,y1-y0)/2;pts=[(cx+rad*math.cos(math.radians(22.5+i*45)),cy+rad*math.sin(math.radians(22.5+i*45))) for i in range(8)];d.polygon(pts,fill=P['red']);inner=[(cx+(x-cx)*.94,cy+(y-cy)*.94) for x,y in pts];d.line(inner+[inner[0]],fill='white',width=max(2,int(rad*.015)));text(d,cx,cy,'STOP',int(rad*.42),'white',True,'mm');return pts
+ if shape=='yield':
+  d.polygon([(x0,y0),(x1,y0),(cx,y1)],fill=P['red']);m=(x1-x0)*.17;d.polygon([(x0+m,y0+m*.65),(x1-m,y0+m*.65),(cx,y1-m*1.5)],fill='white');text(d,cx,cy-12,'YIELD',n,'red',True,'mm');return
+ if shape=='warning':d.polygon([(cx,y0),(x1,cy),(cx,y1),(x0,cy)],fill=P['yellow'],outline=P['ink'])
+ else:
+  d.rounded_rectangle(box,16,fill=col,outline=P['ink'],width=3)
+  d.rounded_rectangle((x0+9,y0+9,x1-9,y1-9),11,outline=P['white' if color in ('emerald','ink') else 'ink'],width=3)
+ tc='white' if color in ('emerald','ink') else 'ink'
+ for i,line in enumerate(lines):
+  yy=cy+(i-(len(lines)-1)/2)*(n+13)
+  if line in ('→','←','↓','↑'):
+   dr={'→':(1,0),'←':(-1,0),'↓':(0,1),'↑':(0,-1)}[line];arr(d,[(cx-28*dr[0],yy-28*dr[1]),(cx+28*dr[0],yy+28*dr[1])],tc,5,13);continue
+  if '→' in line:
+   text(d,cx-25,yy,line.replace('→','').strip(),n,tc,True,'mm');arr(d,[(cx+30,yy),(cx+65,yy)],tc,4,10);continue
+  nn=n
+  while font(nn,'SemiBold').getlength(line)>x1-x0-32 and nn>14:nn-=1
+  text(d,cx,yy,line,nn,tc,True,'mm')
+
+def signpost(d,x,y,lines=(),color='emerald',w=150,h=90,shape='rect'):
+ d.line((x,y+h/2,x,y+h/2+80),fill=P['muted'],width=8);signface(d,(x-w/2,y-h/2,x+w/2,y+h/2),lines,color,shape,24)
+
+def signs_typography(d,r):
+ mode=r['mode']
+ if mode=='horizontal':
+  signface(d,(180,370,900,640),['READ LEFT TO RIGHT'],n=39);arr(d,[(220,720),(860,720)],'jade',9);text(d,540,760,'Horizontal reading direction',27,'emerald',True,'mm')
+  d.line((1030,385,1030,640),fill=P['red'],width=5);text(d,1030,335,'No stacked words',24,'red',True,'mm')
+  for i,word in enumerate(['R','E','A','D']):text(d,1085,400+i*58,word,38,'muted',True,'mm')
+ elif mode=='case':
+  baseline=645;cap=220;loop=165
+  for x in (430,580):d.rectangle((x,baseline-cap,x+35,baseline),fill=P['ink'])
+  d.rectangle((430,baseline-cap/2-18,615,baseline-cap/2+18),fill=P['ink'])
+  glyph=Image.new('RGBA',(180,loop));gd=ImageDraw.Draw(glyph)
+  gd.line((0,0,180,loop),fill=P['jade'],width=30);gd.line((180,0,0,loop),fill=P['jade'],width=30);d._image.paste(glyph,(775,baseline-loop),glyph)
+  dash(d,(340,baseline-cap),(1050,baseline-cap),'muted',2);dash(d,(340,baseline-loop),(1050,baseline-loop),'muted',2);d.line((340,baseline,1050,baseline),fill=P['muted'],width=3)
+  dim(d,(360,baseline-cap),(360,baseline),'H');dim(d,(1040,baseline-loop),(1040,baseline),'3/4 H');text(d,720,755,'Nominal loop height excludes ascenders and descenders.',26,'emerald',anchor='mm')
+ elif mode=='stretch':
+  for x,w in [(350,130),(900,230)]:
+   d.rectangle((x,415,x+30,650),fill=P['ink']);d.rectangle((x+w-30,415,x+w,650),fill=P['ink']);d.rectangle((x,515,x+w,545),fill=P['ink'])
+  dim(d,(350,710),(480,710),'Standard form');dim(d,(900,710),(1130,710),'Stretched width');d.line((865,390,1165,675),fill=P['red'],width=9);d.line((865,675,1165,390),fill=P['red'],width=9)
+ elif mode=='fraction':
+  for glyph,x,y in [('1',500,400),('2',780,490)]:
+   ft=font(230,'SemiBold');bb=ft.getbbox(glyph);layer=Image.new('RGBA',(bb[2]-bb[0],bb[3]-bb[1]));ImageDraw.Draw(layer).text((-bb[0],-bb[1]),glyph,font=ft,fill=P['ink']);layer=layer.resize((round(layer.width*180/layer.height),180),Image.Resampling.LANCZOS);d._image.paste(layer,(x,y),layer)
+  d.line((635,670,750,400),fill=P['ink'],width=16);dim(d,(990,400),(990,670),'Overall height = 1.5 H');dim(d,(420,400),(420,580),'H')
+  text(d,720,760,'Numerator and denominator align with the ends of the solidus.',26,'emerald',anchor='mm')
+ elif mode=='border':
+  for x,clr in [(200,'white'),(800,'emerald')]:
+   d.rectangle((x-18,352,x+398,678),fill=P['cream']);box=(x,370,x+380,660);d.rounded_rectangle(box,25,fill=P[clr],outline=P['muted'],width=2)
+   ins=18 if clr=='white' else 0;d.rounded_rectangle((x+ins,370+ins,x+380-ins,660-ins),25-ins//2,outline=P['ink' if clr=='white' else 'white'],width=10)
+   text(d,x+190,515,'LEGEND',39,'ink' if clr=='white' else 'white',True,'mm')
+  text(d,390,725,'Dark border: inset from edge',26,'emerald',True,'mm');text(d,990,725,'Light border: extends to edge',26,'emerald',True,'mm')
+ elif mode=='mirror':
+  for x,sgn in [(350,1),(1000,-1)]:
+   signface(d,(x-170,325,x+170,665),color='yellow',shape='warning');layer=Image.new('RGBA',(260,220));bike(ImageDraw.Draw(layer),130,140,'ink',2.1)
+   if sgn<0:layer=layer.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+   d._image.paste(layer,(x-130,380),layer)
+   arr(d,[(x-sgn*100,735),(x+sgn*100,735)],'jade',10)
+  text(d,720,800,'Orientation can follow the movement being communicated.',26,'emerald',anchor='mm')
+ bottom_notes(d,r.get('labels',[]))
+
+def sign_leds(d,r):
+ mode=r['mode']
+ if mode=='pitch':
+  d.rectangle((370,350,1010,660),fill=P['ink']);d.rectangle((425,405,955,605),fill=P['white'])
+  for xx in range(445,951,50):
+   for yy in (430,480,530,580):d.ellipse((xx-8,yy-8,xx+8,yy+8),fill=P['yellow'])
+  dim(d,(445,725),(495,725),'Pitch ≤20 mm');dim(d,(1110,472),(1110,488),'LED diameter ≤1/4 in')
+ elif mode=='outline':
+  pts=signface(d,(480,285,960,765),shape='stop')
+  for i,(x,y) in enumerate(pts):
+   nxt=pts[(i+1)%8]
+   for t in (0,.5):
+    xx=720+((x+(nxt[0]-x)*t)-720)*.95;yy=525+((y+(nxt[1]-y)*t)-525)*.95;d.ellipse((xx-7,yy-7,xx+7,yy+7),fill='white')
+ elif mode=='dimming':
+  signface(d,(460,360,980,680),['LEGEND'],n=65);d.ellipse((1000,320,1040,360),fill=P['ink']);arr(d,[(1020,350),(1020,515),(970,515)],'blue',6)
+  d.ellipse((210,320,275,385),fill=P['yellow']);d.ellipse((1170,320,1235,385),fill=P['ink']);d.ellipse((1190,305,1250,365),fill='white')
+  for x,rad in [(260,12),(1180,6)]:
+   for j in range(4):d.ellipse((x-rad,475+j*45-rad,x+rad,475+j*45+rad),fill=P['jade'])
+  text(d,260,720,'Brighter ambient',24,'emerald',True,'mm');text(d,1180,720,'Lower ambient',24,'emerald',True,'mm');text(d,1020,285,'Automatic sensor',24,'blue',True,'mm')
+ bottom_notes(d,r.get('labels',[]))
+
+def sign_orientation(d,r):
+ mode=r['mode']
+ if mode=='grade':
+  d.polygon([(120,700),(1260,440),(1260,760),(120,760)],fill=P['gray']);d.line((120,700,1260,440),fill=P['ink'],width=4)
+  car(d,300,630,'blue',True);d.line((1060,484,1060,280),fill=P['muted'],width=9)
+  d.line((1005,275,1065,425),fill=P['jade'],width=17);dash(d,(1060,245),(1060,440),'muted',3);arr(d,[(330,620),(1030,350)],'blue',5)
+  text(d,1155,310,'Face may tilt',26,'emerald',True,'mm')
+ elif mode=='far':
+  d.rectangle((120,600,1320,770),fill=P['gray']);arr(d,[(200,690),(1250,690)],'jade',9);car(d,320,650,'blue',True)
+  d.line((1035,300,1185,465),fill=P['emerald'],width=20);arr(d,[(350,650),(1105,385)],'blue',5);dim(d,(1230,440),(1230,600),'30 ft or more')
+  text(d,900,280,'Face turned toward the road',26,'emerald',True,'mm')
+ else:
+  pts=[(120,730),(480,730),(760,600),(1050,350),(1300,350)];d.line(pts,fill=P['gray'],width=150,joint='curve');car(d,400,700,'blue',True);arr(d,[(250,730),(460,730),(720,610),(960,400)],'jade',9)
+  d.line((955,460,1070,595),fill=P['emerald'],width=20);arr(d,[(430,690),(1010,520)],'blue',5);dash(d,(1010,520),(1240,520),'muted',2)
+  text(d,1050,690,'Aim to the approaching driver',26,'emerald',True,'mm')
+ bottom_notes(d,r['labels'])
+
+def sign_support(d,r):
+ mode=r['mode']
+ if mode in ('overhead','bridge','median'):
+  d.rectangle((130,590,1310,780),fill=P['gray'])
+  if mode=='median':
+   for xx in (410,1030):dash(d,(xx,595),(xx,780),'white',5)
+   for xx in (270,550):arr(d,[(xx,620),(xx,745)],'jade',8)
+   for xx in (890,1170):arr(d,[(xx,745),(xx,620)],'jade',8)
+  else:
+   for xx in (450,780,1110):dash(d,(xx,595),(xx,780),'white',5);arr(d,[(xx-160,745),(xx-160,620)],'jade',8)
+  if mode=='median':
+   d.rectangle((690,590,750,780),fill=P['cream']);dim(d,(690,755),(750,755),'Median ≤12 ft');d.line((145,590,145,290,1295,290,1295,590),fill=P['muted'],width=17)
+   signface(d,(315,315,610,485),['Direction A']);signface(d,(825,315,1120,485),['Direction B'])
+  elif mode=='bridge':
+   d.rectangle((100,270,1340,350),fill=P['muted']);d.line((190,350,190,590),fill=P['muted'],width=38);d.line((1250,350,1250,590),fill=P['muted'],width=38);signface(d,(560,350,1000,530),['NEXT EXIT'])
+  else:
+   d.line((170,590,170,270,1270,270,1270,590),fill=P['muted'],width=17)
+   for i,lab in enumerate(['Lane A','Lane B','Lane C']):signface(d,(290+i*330,320,560+i*330,495),[lab]);arr(d,[(425+i*330,505),(425+i*330,555)],'jade',7)
+ elif mode=='solar':
+  d.line((715,360,715,780),fill=P['muted'],width=15);signface(d,(525,400,905,780),shape='stop');d.polygon([(520,255),(870,255),(915,350),(565,350)],fill=P['blue'],outline=P['ink'])
+  for i in range(1,5):d.line((520+i*70,255,565+i*70,350),fill='white',width=2)
+  d.line((715,350,715,400),fill=P['muted'],width=15);dim(d,(1040,350),(1040,400),'Keep outline unobscured')
+ elif mode=='offset':
+  d.rectangle((120,650,750,760),fill=P['gray']);d.rectangle((750,650,950,760),fill=P['cream']);d.line((950,650,950,770),fill=P['ink'],width=4);d.line((1200,650,1200,330),fill=P['muted'],width=12);signface(d,(1060,320,1340,500),['GUIDE'])
+  dim(d,(950,590),(1200,590),'6 ft minimum');dim(d,(750,765),(1200,765),'10 ft from lane where practicable');text(d,845,705,'Shoulder',24,'muted',True,'mm')
+ elif mode=='gore':
+  d.polygon([(120,750),(580,750),(1100,350),(900,260),(560,550),(120,550)],fill=P['gray']);d.polygon([(120,550),(1320,550),(1320,750),(120,750)],fill=P['gray']);d.polygon([(680,525),(1090,525),(1160,390)],fill=P['cream'])
+  d.line((980,470,980,290),fill=P['ink'],width=18);signface(d,(850,260,1110,385),['GUIDE']);d.line((860,260,1120,510),fill=P['red'],width=10);d.line((860,510,1120,260),fill=P['red'],width=10)
+  arr(d,[(200,655),(1250,655)],'jade',9);arr(d,[(450,630),(1000,350)],'blue',9)
+ bottom_notes(d,r['labels'])
+
+def sign_optics(d,r):
+ mode=r['mode'];d.rectangle((100,690,1340,800),fill=P['gray']);car(d,260,705,'blue',True);signface(d,(990,345,1260,595),['SIGN'],n=56);d.line((1125,595,1125,690),fill=P['muted'],width=10)
+ if mode=='retro':
+  arr(d,[(295,690),(1020,520)],'yellow',7);arr(d,[(1010,490),(305,660)],'blue',7);text(d,690,470,'Light returns toward its source',26,'emerald',True,'mm')
+ elif mode=='streetlight':
+  d.line((650,690,650,280,790,280),fill=P['muted'],width=10);d.polygon([(775,300),(570,685),(1030,685)],fill=P['cream']);d.ellipse((750,275,820,300),fill=P['yellow']);arr(d,[(785,315),(840,650)],'yellow',6);text(d,660,755,'Road lighting',26,'muted',True,'mm');arr(d,[(1135,295),(1135,350)],'blue',8);text(d,1110,260,'Sign illumination is separate',25,'blue',True,'mm')
+ elif mode=='legibility':
+  arr(d,[(305,680),(1060,500)],'blue',5);dim(d,(300,765),(1125,765),'30 ft of legibility per 1 in of letter height');dim(d,(1270,440),(1270,500),'Letter height')
+ bottom_notes(d,r['labels'])
+
+def control_plan(d,r):
+ mode=r['mode'];cx,cy=720,525;w=115
+ d.rectangle((160,cy-w,1280,cy+w),fill=P['gray']);d.rectangle((cx-w,265,cx+w,780),fill=P['gray'])
+ for a,b in [((160,cy),(cx-w,cy)),((cx+w,cy),(1280,cy)),((cx,265),(cx,cy-w)),((cx,cy+w),(cx,780))]:dash(d,a,b,'yellow',3)
+ if mode=='speed':
+  arr(d,[(205,580),(1250,580)],'jade',10);signpost(d,450,365,shape='stop',w=140,h=140);d.line((370,280,530,450),fill=P['red'],width=8);d.line((370,450,530,280),fill=P['red'],width=8);text(d,1100,330,'Use speed-management design',24,'emerald',True,'mm')
+ elif mode=='channel':
+  turn=[(785,770),(870,680),(1010,595),(1250,580)];d.line(turn,fill=P['gray'],width=110,joint='curve');d.polygon([(840,655),(1020,655),(840,475)],fill=P['cream'],outline=P['muted']);arr(d,turn,'jade',10);signpost(d,1050,730,shape='yield',w=130,h=120)
+  signal(d,620,320,'GREEN',scale=.45);arr(d,[(745,765),(745,300)],'blue',8)
+ elif mode=='mixed':
+  signpost(d,900,715,shape='stop',w=130,h=130);signpost(d,540,330,shape='yield',w=130,h=120);arr(d,[(770,760),(770,285)],'jade',8);arr(d,[(665,280),(665,750)],'blue',8);d.line((570,390,870,650),fill=P['red'],width=12);d.line((570,650,870,390),fill=P['red'],width=12)
+ elif mode in ('minor','sight','allway'):
+  signpost(d,900,715,shape='stop',w=130,h=130);car(d,775,720);d.line((730,660,825,660),fill='white',width=8)
+  if mode=='minor':
+   for xx in range(610,835,35):d.rectangle((xx,635,xx+20,655),fill='white')
+   arr(d,[(625,645),(820,645)],'blue',6);person(d,600,660,'blue',.65);text(d,1010,310,'School walking route',26,'blue',True,'mm')
+  else:
+   d.rectangle((350,645,605,780),fill=P['muted']);dash(d,(775,675),(250,580),'red',4);dash(d,(775,675),(1200,580),'blue',4);text(d,360,740,'Sight obstruction',23,'white',True,'mm')
+   if mode=='allway':signpost(d,490,710,shape='stop',w=120,h=120);signpost(d,1030,330,shape='stop',w=120,h=120);signpost(d,550,330,shape='stop',w=120,h=120)
+   else:arr(d,[(775,735),(775,680)],'red',8)
+  if mode=='allway':arr(d,[(180,580),(555,580)],'red',8);arr(d,[(1240,470),(885,470)],'red',8)
+  else:arr(d,[(180,580),(1240,580)],'jade',8)
+ elif mode=='turnall':
+  arr(d,[(775,765),(775,615),(840,580),(1250,580)],'jade',11);arr(d,[(665,765),(665,615),(750,550),(1250,550)],'jade',9);d.rectangle((605,265,835,410),fill='white')
+  d.line((720,640,720,780),fill=P['gray'],width=7);dash(d,(720,640),(720,780),'white',3)
+  signface(d,(1000,285,1320,405),['ALL TRAFFIC','→'],color='white',n=27)
+ bottom_notes(d,r['labels'])
+
+def markerface(d,x,y,mode='right',w=100,h=300):
+ box=(x-w/2,y-h/2,x+w/2,y+h/2);d.rectangle(box,fill=P['yellow'])
+ # Clip diagonal bars exactly to the rectangular marker.
+ for offset in range(-int(w+h),int(w+h),76):
+  if mode=='both':
+   d.polygon([(x-w,y+offset+w),(x,y+offset),(x+w,y+offset+w),(x+w,y+offset+w+37),(x,y+offset+37),(x-w,y+offset+w+37)],fill=P['ink'])
+  else:d.polygon([(x-w,y+offset-w),(x+w,y+offset+w),(x+w,y+offset+w+37),(x-w,y+offset-w+37)],fill=P['ink'])
+ # Side masks restore the bounding box after diagonal strokes.
+
+def object_marker(d,r):
+ mode=r['mode']
+ if mode in ('right','both'):
+  d.rectangle((640,380,1320,765),fill=P['gray']);d.rectangle((900,520,1030,650),fill=P['muted'])
+  layer=Image.new('RGB',(140,340),'white');g=ImageDraw.Draw(layer);markerface(g,70,170,mode,100,300);layer=layer.crop((20,20,120,320));layer=layer.resize((140,420));d._image.paste(layer,(290,280))
+  arr(d,[(680,625),(830,625),(875,710),(1070,710),(1120,625),(1280,625)],'jade',11)
+  if mode=='both':arr(d,[(680,625),(825,625),(875,455),(1070,455),(1120,625)],'blue',10)
+  text(d,360,720,'Marker face',27,'emerald',True,'mm');text(d,990,330,'Traffic path in plan',27,'emerald',True,'mm')
+ elif mode=='edge':
+  d.rectangle((120,520,1320,770),fill=P['gray']);d.rectangle((730,290,1110,520),fill=P['muted']);d.rectangle((725,395,785,515),fill=P['yellow']);d.line((110,520,1320,520),fill=P['ink'],width=4)
+  dash(d,(700,515),(1240,515),'blue',4);arr(d,[(200,680),(1240,680)],'jade',9);text(d,1010,380,'Obstruction',28,'white',True,'mm')
+ elif mode=='terminal':
+  d.rectangle((120,610,1320,770),fill=P['gray']);d.polygon([(400,490),(1220,380),(1230,440),(410,550)],fill=P['muted']);d.polygon([(330,480),(420,485),(430,560),(330,565)],fill=P['yellow'],outline=P['ink'])
+  for y in (495,525):d.line((335,y,420,y+35),fill=P['ink'],width=13)
+  arr(d,[(170,700),(1250,700)],'jade',10);text(d,850,500,'Marker conforms to the terminal face',26,'emerald',True,'mm')
+ else:
+  d.rectangle((100,705,1340,780),fill=P['gray']);d.line((730,710,730,340),fill=P['muted'],width=13);d.polygon([(730,340),(840,450),(730,560),(620,450)],fill=P['red']);dim(d,(975,560),(975,705),'4 ft minimum');text(d,405,735,'Near traveled-way edge',25,'ink',True,'mm')
+ bottom_notes(d,r['labels'])
+
+def sign_road_sequence(d,r):
+ mode=r['mode'];d.rectangle((120,540,1320,745),fill=P['gray']);dash(d,(120,640),(1320,640),'white',4);arr(d,[(180,690),(1250,690)],'jade',9);car(d,210,595,'blue',True)
+ if mode=='clutter':
+  for x in (440,570,700):signpost(d,x,420,['MESSAGE'],w=150,h=100)
+  for x in (1040,1240):signpost(d,x,420,['NEXT'],w=150,h=100)
+  dim(d,(440,765),(700,765),'Competing reading tasks');dim(d,(1040,765),(1240,765),'Space messages')
+ elif mode=='warning':
+  signpost(d,450,380,['!'],color='yellow',shape='warning',w=180,h=180);d.polygon([(1100,540),(1200,540),(1250,745),(1150,745)],fill=P['cream']);arr(d,[(470,595),(1030,595),(1140,675)],'blue',8)
+  for x,lab in [(420,'Detect'),(650,'Recognize'),(880,'Decide'),(1110,'Respond')]:text(d,x,765,lab,26,'emerald',True,'mm')
+ elif mode in ('advance','confirm'):
+  ix=920 if mode=='advance' else 550;d.rectangle((ix-70,300,ix+70,820),fill=P['gray']);d.rectangle((ix-70,640,ix+70,745),fill=P['gray'])
+  if mode=='advance':
+   signpost(d,620,390,['ROUTE','←'],w=170,h=160);arr(d,[(300,690),(870,690),(975,625),(975,320)],'blue',10);d.line((330,455,330,540),fill=P['muted'],width=70);dim(d,(620,765),(920,765),'No intervening intersection')
+  else:signpost(d,1050,390,['NORTH','ROUTE'],w=175,h=160);dim(d,(620,765),(1050,765),'25–200 ft beyond far curb')
+ elif mode=='diversion':
+  d.polygon([(950,540),(1120,540),(1310,325),(1190,240)],fill=P['gray']);signpost(d,480,350,['CONGESTION','USE ALTERNATE'],color='ink',w=360,h=180);arr(d,[(480,690),(730,690),(880,595),(1030,595),(1240,330)],'blue',11);dim(d,(480,765),(1030,765),'Provide distance for lane choice')
+ elif mode=='cmsmultiple':
+  signpost(d,550,340,['ONE SIGN','MAY SEQUENCE'],color='ink',w=340,h=165);signpost(d,1120,340,['STATIC MESSAGE'],color='ink',w=310,h=165);arr(d,[(250,595),(550,425)],'blue',4);arr(d,[(250,595),(1120,425)],'blue',4);text(d,830,765,'Both visible: one sequential message at a time',26,'emerald',True,'mm')
+ bottom_notes(d,r['labels'])
+
+def guide_layout(d,r):
+ mode=r['mode']
+ if mode=='destinations':
+  signface(d,(260,300,1160,760),[])
+  for i,lab in enumerate(['City A','Route B','Street C']):text(d,710,370+i*85,lab,54,'white',True,'mm');text(d,190,370+i*85,str(i+1),31,'blue',True,'mm')
+  arr(d,[(650,665),(775,665)],'white',12);text(d,1240,665,'Action',26,'emerald',True,'mm')
+ elif mode=='spacing':
+  caps=[];Hcap=80
+  for lab in ('LINE A','LINE B'):
+   ft=font(140,'SemiBold');bb=ft.getbbox(lab);im=Image.new('RGBA',(bb[2]-bb[0],bb[3]-bb[1]));ImageDraw.Draw(im).text((-bb[0],-bb[1]),lab,font=ft,fill='white');im=im.resize((round(im.width*Hcap/im.height),Hcap),Image.Resampling.LANCZOS);caps.append(im)
+  longest=max(im.width for im in caps);left=440;right=left+longest+160;top=320
+  signface(d,(left-15,top-15,right+15,top+395),[])
+  for i,im in enumerate(caps):d._image.paste(im,(left+80+(longest-im.width)//2,top+80+i*140),im)
+  dim(d,(right+55,top),(right+55,top+80),'Top margin ≈ H');dim(d,(right+55,top+160),(right+55,top+220),'Interline ≈ 3/4 H');dim(d,(left,755),(left+80,755),'H');text(d,left-20,755,'Side margin',24,'emerald',True,'ra')
+ elif mode=='multisigns':
+  d.line((150,760,150,300,1290,300,1290,760),fill=P['muted'],width=16)
+  for i,lab in enumerate(['Street A','Street B','Street C']):signface(d,(200+i*365,350,515+i*365,610),[lab,'↓'],n=37)
+  text(d,720,740,'One destination per sign; three in this display',28,'emerald',True,'mm')
+ bottom_notes(d,r['labels'])
+
+def cms_display(d,r):
+ mode=r['mode']
+ if mode=='distance':
+  d.rectangle((100,610,1340,760),fill=P['gray']);car(d,220,650,'blue',True);signpost(d,1200,365,['MESSAGE'],color='ink',w=260,h=140)
+  for x in (230,700,850):d.line((x,550,x,770),fill=P['blue'],width=3)
+  dim(d,(230,765),(1200,765),'Visible from 1/2 mile');dim(d,(700,510),(1200,510),'800 ft daylight legibility');dim(d,(850,565),(1200,565),'600 ft nighttime legibility')
+  text(d,430,350,'Guidance for speed limits ≥55 mph',28,'emerald',True,'mm')
+ else:
+  signface(d,(110,330,660,655),['CRASH AHEAD','LEFT LANE CLOSED'],color='ink',n=37);signface(d,(780,330,1330,655),['CRASH AHEAD','MERGE RIGHT'],color='ink',n=37)
+  arr(d,[(585,730),(850,730)],'blue',7);arr(d,[(850,770),(585,770)],'jade',7);text(d,390,280,'Phase 1',28,'emerald',True,'mm');text(d,1060,280,'Phase 2',28,'emerald',True,'mm')
+ bottom_notes(d,r['labels'])
+
+def school_control(d,r):
+ mode=r['mode']
+ if mode=='paddle':
+  for x,lab in [(410,'Face A'),(1040,'Face B')]:
+   d.line((x,530,x,780),fill=P['muted'],width=14);signface(d,(x-170,300,x+170,640),shape='stop');text(d,x,270,lab,28,'emerald',True,'mm')
+ else:
+  d.rectangle((120,420,1320,710),fill=P['gray'])
+  for yy in range(435,700,40):d.rectangle((680,yy,820,yy+22),fill='white')
+  for y in (420,710):d.line((120,y,1320,y),fill=P['muted'],width=4)
+  person(d,750,360,'blue',.8);person(d,790,350,'blue',.65)
+  if mode=='sight':
+   car(d,280,625,'blue',True);d.polygon([(320,620),(735,390),(800,390)],fill=P['pale']);dash(d,(320,620),(750,390),'blue',5);car(d,650,440,'muted',True);d.line((595,405,705,475),fill=P['red'],width=8);d.line((595,475,705,405),fill=P['red'],width=8)
+   text(d,400,300,'Keep parked or waiting vehicles out of the sight line',24,'emerald',True,'mm')
+  else:
+   person(d,610,590,'ink',1.7);d.polygon([(585,560),(630,560),(637,607),(580,607)],fill=P['light']);d.line((587,575,631,575),fill='white',width=7);d.line((650,530,650,615),fill=P['muted'],width=6);signface(d,(604,455,696,547),shape='stop')
+   car(d,360,625,'blue',True);car(d,1120,500,'blue',True);arr(d,[(350,625),(545,625)],'red',10);arr(d,[(1130,500),(940,500)],'red',10);arr(d,[(750,390),(750,760)],'jade',9)
+ bottom_notes(d,r['labels'])
+
 def render(r):
  im=Image.new('RGB',(W,H),'white');d=ImageDraw.Draw(im)
  text(d,66,38,'STREET DESIGN STUDIO',20,'emerald',True);text(d,1374,38,r['edition']+' • '+r['section'].upper()[:-2]+'.'+r['section'][-2:],20,'emerald',True,'ra')
@@ -359,15 +647,15 @@ def render(r):
  assert n>=29,(title,n)
  text(d,66,87,title,n,'ink',True);end=wrap(d,68,151,r['description'],1300,25)
  assert end<=230,(title,end)
- {'intersection':intersection,'sequence':sequence,'timing':timeline,'elevation':elevation,'aps':aps,'wave':wave,'lanes':lanes,'rail':rail,'bottleneck':bottleneck,'ramp':ramp,'visibility':visibility,'beacon':beacon,'bicycle_placement':bicycle_placement,'bicycle_sign':bicycle_sign,'inroad':inroad}[r['type']](d,r)
+ {'intersection':intersection,'sequence':sequence,'timing':timeline,'elevation':elevation,'aps':aps,'wave':wave,'lanes':lanes,'rail':rail,'bottleneck':bottleneck,'ramp':ramp,'visibility':visibility,'beacon':beacon,'bicycle_placement':bicycle_placement,'bicycle_sign':bicycle_sign,'inroad':inroad,'signs_typography':signs_typography,'sign_leds':sign_leds,'sign_orientation':sign_orientation,'sign_support':sign_support,'sign_optics':sign_optics,'control_plan':control_plan,'object_marker':object_marker,'sign_road_sequence':sign_road_sequence,'guide_layout':guide_layout,'cms_display':cms_display,'school_control':school_control}[r['type']](d,r)
  d.line((65,895,1375,895),fill=P['gray'],width=2);text(d,66,918,'Explanatory schematic • Read the linked provision for requirements and exceptions',20,'muted');text(d,1374,918,r['section'].upper()[:-2]+'.'+r['section'][-2:],20,'emerald',True,'ra')
  return im
 
 @lru_cache(None)
 def section_text(agency,anchor):
- page=anchor[:-2];s=(ROOT/f'src/content/docs/{agency}/{page}.md').read_text()
+ page=anchor[:-2];s=prepared_manual(ROOT,agency,page)
  start=re.search(r'<span id="'+anchor+r'" class="anchor"></span>',s);assert start,(agency,anchor)
- tail=s[start.end():];end=re.search(r'<span id="[48][a-z]\d+" class="anchor"></span>|<h2 id="figures-tables"',tail);raw=tail[:end.start()] if end else tail
+ tail=s[start.end():];end=re.search(r'<span id="\d+[a-z]\d+" class="anchor"></span>|<h2 id="figures-tables"',tail);raw=tail[:end.start()] if end else tail
  assert not re.search(r'<img|<figure|\bFigures?\b',raw,re.I),(agency,anchor,'has source figure')
  clean=html.unescape(re.sub('<[^>]+>',' ',raw));clean=re.sub(r'\s+',' ',clean).strip();return raw,clean
 RECIPES=[]
@@ -433,7 +721,7 @@ def recipes():
  add('4e02','Twelve-inch signal indications shall be used for all arrow','Arrow signal indications use 12-inch lenses','elevation','All vehicular arrow signal indications use the 12-inch nominal diameter.',mode='diameter',sizes=[12],symbol='arrow',labels=['12-inch arrow indication','The size requirement applies to all vehicular arrows.'])
  add('4e02','Four-inch signal indications shall only be used','Four-inch lenses belong to the bicycle exception','elevation','The smallest nominal indication is limited to the bicycle-signal application described in 4H.07.',mode='diameter',sizes=[4,8,12],labels=['Nominal indication sizes','Four-inch use is restricted; it is not a general vehicle-lens option.'])
  add('4e05','red signal indications shall be located to the left','Horizontal signal: red indications stay left','elevation','In a horizontal face, red indications are located to the left of yellow and green indications.',mode='horizontal',colors=['red','yellow','green'],labels=['Red before yellow and green','This graphic shows a basic three-section arrangement.'])
- add('4e05','to the right of the signal section that displays a steady yellow','Horizontal flashing-yellow arrow position','elevation','Except for the stated three-section exceptions, the flashing-yellow section lies right of the steady-yellow section.',mode='horizontal',colors=['red','yellow','yellow','green'],labels=['Separate steady and flashing yellow positions','Read the specific three-section exceptions in the source.'])
+ add('4e05','to the right of the signal section that displays a steady yellow','Horizontal flashing-yellow arrow position','elevation','Except for the stated three-section exceptions, the flashing-yellow section lies right of the steady-yellow section.',mode='horizontal',colors=['red','yellow','yellow','green'],arrows=True,flash_index=2,labels=['Separate steady and flashing yellow positions','Positions shown together for comparison; indications do not illuminate together.'])
  add('4f17','exclusive function of the yellow change interval','Yellow warns; red clearance provides separation','timing','Yellow terminates the movement. A red clearance interval, when used, adds time before conflicting users are released.',rows=[('Ending movement',[('Green',4,'jade'),('Yellow',2,'yellow'),('Red',2,'red')]),('Conflicting users',[('Red',4,'red'),('Red',2,'red'),('Red clearance',2,'red')])],note='Conflicting release follows the required clearance; this is not a timing calculation.')
  add('4f17','shall not vary on a cycle-by-cycle basis','Keep yellow constant within a timing plan','timing','Yellow duration does not vary cycle by cycle within the same timing plan.',rows=[('Cycle A',[('Green',4,'jade'),('Same yellow',2,'yellow'),('Red',2,'red')]),('Cycle B',[('Green',4,'jade'),('Same yellow',2,'yellow'),('Red',2,'red')])])
  add('4f17','predicted to violate the red signal indication','Detection may extend red clearance','timing','The source permits extending red clearance for a detected vehicle predicted to violate red.',rows=[('Normal clearance',[('Yellow',2,'yellow'),('Red',2,'red'),('Next green',4,'jade')]),('Predicted violator',[('Yellow',2,'yellow'),('Red + extension',4,'red'),('Next green',2,'jade')])],note='The additional interval delays conflicting release; it does not shorten the yellow interval.')
@@ -545,6 +833,57 @@ def recipes():
  add('4r02','above the center of each toll plaza lane','Toll lanes use centered lane-control displays','lanes','Where toll lanes sometimes close, a lane-use control display above each lane communicates its open or closed status.',states=['GREEN','RED','GREEN'],canopy=True,note='A canopy-mounted display also follows the canopy-clearance exception.')
 
  # RECIPES_INSERT
+ # Additional sign placement and school-control clauses without source figures.
+ add('2a08','all word messages shall be aligned horizontally','Word messages follow a horizontal reading path','signs_typography','Except for the stated exceptions, sign words read horizontally from left to right.',mode='horizontal',labels=['A single horizontal reading direction','Lettering here is schematic; use the Standard Alphabets for actual signs.'])
+ add('2a08','nominal loop height of the lower-case letters shall be','Mixed-case names: the nominal loop-height ratio','signs_typography','Outside the Chapter 2E exception, the lower-case nominal loop height is three-quarters of the initial upper-case height.',mode='case',labels=['H is the initial upper-case letter height','The geometric example illustrates the ratio, not a fabrication alphabet.'])
+ add('2a08','shall not be stretched, compressed, warped','Preserve the standard letter form','signs_typography','Standard Alphabet letter forms are not stretched, compressed, warped, or otherwise manipulated to fit a sign.',mode='stretch',labels=['Changing width distorts the letter form','Use the permitted layout methods instead of horizontal scaling.'])
+ add('2a08','1 inch of letter height per 30 feet','Letter height and legibility distance','sign_optics','The guidance uses at least one inch of letter height per 30 feet of required legibility distance.',mode='legibility',labels=['A minimum design ratio, not a promise of visibility','Actual sign design and the approaching driver still affect legibility.'])
+ add('2a08','1.5 times the height of an individual numeral','A fraction has its own measured overall height','signs_typography','The diagonal numerator, denominator, and solidus produce an overall fraction height of 1.5 times an individual numeral height.',mode='fraction',labels=['Measure the complete fraction from top to bottom','The numerator and denominator each have height H.'])
+ add('2a09','mirror images of these symbols may be used','Mirror a symbol when it clarifies movement','signs_typography','A mirror image of a standard symbol may be used when the reverse orientation better communicates the direction of movement.',mode='mirror',labels=['The movement direction can justify a mirrored symbol','Preserve the recognizable standard symbol design.'])
+ add('2a10','A dark border on a light background','Light and dark sign borders meet the edge differently','signs_typography','Guidance sets a dark border in from a light sign edge, while a light border extends to the edge of a dark sign.',mode='border',labels=['The border reinforces the sign shape','Use the source dimensions and the applicable standard sign layout.'])
+ add('2a12','maximum pitch of 20 millimeters','LED legend detail: pitch and diameter','sign_leds','LEDs used for a legend or symbol have a maximum 20-millimeter pitch and maximum one-quarter-inch diameter.',mode='pitch',labels=['Keep the points within the legend or symbol stroke','This enlarged detail separates LED pitch from individual LED diameter.'])
+ add('2a12','all LED units shall flash simultaneously','Sign LEDs flash as one outline','wave','When sign LEDs flash, all units flash simultaneously at a steady 50 to 60 times per minute; chasing patterns are prohibited.',waves=[('Top edge',[(1,1),(0,1)]*3),('Side edges',[(1,1),(0,1)]*3),('Bottom edge',[(1,1),(0,1)]*3)],dimension='50–60 flashes per minute; all edges synchronized',note='The ON fraction is schematic here; this provision establishes synchronization and repetition rate.')
+ add('2a12','flashing LED units shall operate continuously','STOP and YIELD LEDs are continuously operating','timing','When flashing LEDs are used in STOP or YIELD signs, they operate continuously and are not actuated by an arriving user.',rows=[('Traffic present',[('No arrival',3,'gray'),('Arrival',2,'blue'),('After arrival',3,'gray')]),('Sign LED flash',[('Operating',3,'jade'),('Operating',2,'jade'),('Operating',3,'jade')])],axis='Continuous operation across demand conditions; not a flash-duty diagram')
+ add('2a12','at least one LED unit shall be placed along each edge','LEDs preserve every corner and edge of the sign','sign_leds','An edge-enhanced sign includes an LED at every corner and at least one on each edge, with approximately equal spacing along each side.',mode='outline',labels=['Each corner and each side remain recognizable','The geometric pattern shows the minimum outline principle.'])
+ add('2a12','capability to be dimmed automatically','Automatic LED dimming preserves the legend','sign_leds','Sign LEDs must be capable of automatic dimming so their brightness does not reduce visibility of the sign legend.',mode='dimming',labels=['Ambient-light or timing control can adjust LED output','No universal brightness value is implied by these symbolic dot sizes.'])
+ add('2a14','some degree of lane-use control is desirable','Overhead signs connect guidance to approach lanes','sign_support','Overhead signs are recommended where lane-use guidance is desirable or roadside space is unavailable, as well as on freeways and expressways.',mode='overhead',labels=['Place the message over the movement it explains','Generic lane labels illustrate the relationship, not a standard sign face.'])
+ add('2a14','Over-crossing structures may be used to support overhead signs','An overcrossing can carry the sign','sign_support','The source permits using an overcrossing to support overhead signs where the structure provides a suitable viewing position.',mode='bridge',labels=['The existing crossing structure can provide the support','Structural design and sign visibility remain project-specific.'])
+ add('2a17','direction of approaching traffic rather than by the roadway edge','Aim a curve-side sign toward approaching traffic','sign_orientation','On a curve, the approach direction determines the sign orientation rather than the road edge at the sign itself.',mode='curve',labels=['Use the approaching driver’s view','The road-edge tangent at the sign can point in a different direction.'])
+ add('2a17','sign faces may be tilted forward or back','A grade can justify tilting the sign face','sign_orientation','On a grade, the sign face may tilt forward or backward from vertical to improve its viewing angle.',mode='grade',labels=['Tilt follows the viewing geometry on the grade','This schematic does not prescribe a universal installation angle.'])
+ add('2a17','30 feet or more from the pavement edge','A sign far from the road turns toward the approach','sign_orientation','The guidance turns a sign toward the road when it is 30 feet or more from the pavement edge.',mode='far',labels=['Large lateral separation changes the viewing angle','The dimension identifies the source condition, not a preferred setback.'])
+ add('2a18','not to obscure the shape of the sign','Solar equipment leaves the sign outline visible','sign_support','Equipment on a sign support, including solar panels, must preserve sign-shape visibility and the installation’s crashworthy performance.',mode='solar',labels=['Keep the distinctive sign shape unobscured','Crashworthiness covers the entire mounted assembly, including equipment.'])
+ add('2a20','adequate spacing between installations','Sign spacing lets drivers process successive messages','sign_road_sequence','Sign clutter occurs when installations do not leave enough spacing for orderly processing of their messages.',mode='clutter',labels=['Review the existing sequence when adding a sign','Spacing and message load are evaluated together; no universal spacing is shown.'])
+ add('2a21','shall be retroreflective or illuminated','Retroreflection returns headlamp light toward the driver','sign_optics','Unless a specific exception applies, regulatory, warning, guide signs, and object markers are retroreflective or illuminated for nighttime recognition.',mode='retro',labels=['Incoming headlamp light and returned light are separate paths','Maintain the required shape and similar color in daytime and nighttime viewing.'])
+ add('2a21','shall not be considered to be satisfied by street or highway lighting','Road lighting does not satisfy sign illumination','sign_optics','Street or highway lighting by itself does not satisfy the source requirement for sign illumination.',mode='streetlight',labels=['Lighting the pavement and lighting the sign are different tasks','A sign can meet the requirement by suitable retroreflection or illumination.'])
+ add('2b06','YIELD or STOP signs shall not be used for speed control','STOP and YIELD control right of way, not speed','control_plan','STOP and YIELD signs are not used as speed-control devices; their role is to assign right of way.',mode='speed',labels=['Do not add a stop simply to interrupt a straight route','Choose appropriate speed-management treatments for a speed problem.'])
+ add('2b06','channelized turn lane is separated from the adjacent travel lanes','A separated unsignalized turn can use its own control','control_plan','The stated exception permits STOP or YIELD control for an island-separated turn lane that is not itself signal controlled.',mode='channel',labels=['The island separates the turn from signal-controlled lanes','The exception applies to the turn lane’s actual control, not every channelized turn.'])
+ add('2b06','shall not be installed on different approaches to the same unsignalized intersection','Do not mix STOP and YIELD on conflicting approaches','control_plan','STOP and YIELD signs are not mixed on conflicting or opposing approaches of one unsignalized intersection, apart from the stated exceptions.',mode='mixed',labels=['Conflicting or opposing approaches receive consistent control','The limited exceptions remain in the linked provision.'])
+ add('2b06','upon restoration of power is a flashing red signal indication','A temporary outage STOP needs a controlled return','sequence','A manually placed outage STOP requires restoration first to flashing red and removal of the sign before normal stop-and-go signal operation resumes.',states=[('DARK','Outage: portable STOP'),('FLASH RED','Power restored: flash red'),('RED','Remove STOP; restore cycle'),('GREEN','Normal operation resumes')],note='Apply the required signal-transition clearance; the diagram does not set a transition duration.')
+ add('2b07','established pedestrian crossing activity or school walking routes','Crossing activity helps identify the minor approach','control_plan','When otherwise comparable roads intersect, guidance considers controlling the direction that conflicts most with established walking routes.',mode='minor',labels=['Pedestrian activity is part of the control decision','This is one source factor, not an automatic warrant for the illustrated stop.'])
+ add('2b11','requires road users to stop in order to adequately observe','A stop can create a usable observation position','control_plan','Restricted visibility that requires stopping to observe through traffic is a condition for considering minor-road stop control.',mode='sight',labels=['Check the view from the actual stopped position','The source calls for engineering judgment; no sight-distance value is invented.'])
+ add('2b14','after stopping, cannot see conflicting traffic','All-way control can address a view still blocked after stopping','control_plan','An engineering study may support all-way stop control when the stopped minor-road driver still cannot see enough to turn or cross the uncontrolled major road.',mode='allway',labels=['The stopped position alone does not resolve the sight restriction','The source identifies a study-based option, not an automatic installation rule.'])
+ add('2b44','all traffic on the approach to the intersection must turn','An ALL TRAFFIC instruction applies to the approach','control_plan','The ALL TRAFFIC sign may communicate an approach-wide turn when other stated signs do not adequately convey the permitted direction.',mode='turnall',labels=['Every lane on this approach makes the indicated turn','The sign is not a substitute for Keep Right or Keep Left.'])
+ add('2c04','detection, recognition, decision, and reaction','A warning sign needs distance for perception and response','sign_road_sequence','Warning placement gives road users time to detect the sign, recognize it, decide, and respond to the condition.',mode='warning',labels=['The response must fit before the condition','Use the source placement table with engineering judgment and actual visibility.'])
+ add('2c71','sloped down at an angle of 45 degrees toward the side','Type 3 stripes slope down toward the passing side','object_marker','For a one-side passage, the alternating Type 3 stripes slope down at 45 degrees toward the side on which traffic passes.',mode='right',labels=['The enlarged marker slopes down toward the right','The adjacent plan shows a route to the obstruction’s right.'])
+ add('2c71','shall form chevrons that point upwards','An obstruction passable on either side uses upward chevrons','object_marker','Where traffic may pass on either side, the Type 3 marker stripes form upward-pointing chevrons.',mode='both',labels=['Both paths remain available around the obstruction','The chevron apex points upward on the marker face.'])
+ add('2c72','installed in line with the closest edge of the obstruction','Align the marker with the near edge of the obstruction','object_marker','For an adjacent-road obstruction, guidance aligns the marker edge nearest the road user with the nearest edge of the obstruction.',mode='edge',labels=['The marker does not suggest more lateral clearance than exists','Type 2 or Type 3 applies here; Type 1 and Type 4 do not.'])
+ add('2c72','directly affixed, without a substrate','A terminal marker conforms to the terminal face','object_marker','At a guardrail or crash-cushion approach end, the marker should resemble Type 3 and be affixed directly without a separate substrate.',mode='terminal',labels=['Mark the approach face that the driver encounters','The marker generally follows the size and shape of that face.'])
+ add('2c73','minimum mounting height','End-of-road Type 4 marker mounting height','object_marker','The bottom of an end-of-road Type 4 marker is at least four feet above the elevation of the near edge of the traveled way.',mode='end',labels=['Measure to the bottom of the marker','Use the near traveled-way elevation as the vertical reference.'])
+ add('2d06','no more than three lines of destinations','Keep conventional-road destination legends compact','guide_layout','Guidance generally limits a conventional-road guide sign to three destination lines, with action or distance information added as appropriate.',mode='destinations',labels=['Count place, route, street, and cardinal-direction destination lines','Generic names illustrate the count; the arrow conveys the action.'])
+ add('2d31','shall not be placed where there is an intersection between it','No intervening intersection after an advance-turn assembly','sign_road_sequence','An assembly using an Advance Turn Arrow plaque is not placed with another intersection between it and the designated turn.',mode='advance',labels=['The indicated turn must be the next relevant intersection','Allow space beyond a preceding intersection that could be mistaken for the turn.'])
+ add('2d33','25 to 200 feet beyond the far shoulder or curb line','Confirm the route beyond the intersected road','sign_road_sequence','Guidance locates a confirming route assembly 25 to 200 feet beyond the far shoulder or curb of the intersected highway.',mode='confirm',labels=['Measure beyond the far edge of the crossing road','The confirming assembly identifies the route after the decision.'])
+ add('2e13','Interline spacing of upper-case letters','Guide-sign spaces are related to letter height','guide_layout','Guidance relates interline spacing to three-quarters of adjacent upper-case heights and the edge margins to the adjacent or largest letter height.',mode='spacing',labels=['H refers to the applicable upper-case letter height','This proportion diagram does not replace Standard Highway Signs layout details.'])
+ add('2e15','to a total of three in the display','Limit destinations across a shared overhead display','guide_layout','For two or three guide signs on the same supports, guidance limits destinations or street names to one per sign or three in the display.',mode='multisigns',labels=['Consider the combined display, not each panel in isolation','The generic three-panel example shows one destination per panel.'])
+ add('2e20','minimum lateral offset outside the usable roadway shoulder','Freeway-sign offset starts outside the usable shoulder','sign_support','Unless shielded by a rigid barrier, the minimum lateral offset is six feet outside the usable shoulder; guidance also addresses distance from the nearest lane.',mode='offset',labels=['The six-foot shoulder clearance is a standard','Ten feet from the nearest lane is guidance where practicable; clear-zone provisions also apply.'])
+ add('2e20','median is 12 feet or less in width','A narrow median can favor a full-span sign support','sign_support','Where an expressway median is twelve feet or less, guidance calls for considering a span across both roadways without a center support.',mode='median',labels=['The narrow median changes the support arrangement','The source asks for consideration; the schematic is not a structural design.'])
+ add('2e20','shall not be installed in gores','Keep non-crashworthy overhead supports out of unshielded gores','sign_support','Butterfly and other non-crashworthy overhead supports are prohibited in gores or other unshielded clear-zone locations.',mode='gore',labels=['The gore is not an available unprotected foundation location','Place or protect the complete support under the applicable roadside criteria.'])
+ add('2l03','visible from ½ mile','CMS visibility and message legibility are different distances','cms_display','For speed limits of 55 mph or higher, guidance calls for half-mile visibility and message legibility of at least 800 feet by day and 600 feet at night.',mode='distance',labels=['Seeing the device occurs before reading its message','Adverse conditions call for less information and consideration of one phase.'])
+ add('2l05','Each phase shall be understood by itself','Two CMS phases each make sense on their own','cms_display','A CMS message has no more than two phases, each understandable alone; the message keeps its meaning regardless of reading order.',mode='phases',labels=['Each illustrative phase names the condition and useful instruction','The example is a layout explanation, not a prescribed incident message.'])
+ add('2l05','only one sign shall display a sequential message','Only one visible CMS sequences at a time','sign_road_sequence','When more than one CMS is visible, only one displays a sequential message at a time, apart from the stated booth-lane exception.',mode='cmsmultiple',labels=['Two visible devices create one combined reading task','Static information can remain on the other visible sign.'])
+ add('2l08','sufficiently upstream of major diversion decision points','Place a diversion message before the lane-choice decision','sign_road_sequence','A permanent CMS should precede a major diversion point by enough distance for road users to change lanes toward the selected destination.',mode='diversion',labels=['The message precedes the lane-choice maneuver','Avoid already demanding merge, weave, and guide-sign locations.'])
+ add('7b07','blocking pedestrians’ views, and drivers’ views of pedestrians','School parking controls preserve the crossing sight line','school_control','School parking and stopping signs may prevent parked or waiting vehicles from blocking the mutual view between pedestrians and drivers.',mode='sight',labels=['The waiting vehicle can hide a smaller child','Use the actual school traffic plan and local curb regulations.'])
+ add('7d02','all vehicular traffic must stop','The crossing guard creates a stopped-traffic gap','school_control','At an opportune time, the adult crossing guard stands in the roadway with a STOP paddle to indicate that pedestrians are about to use or are using the crossing.',mode='guard',labels=['Both approaching vehicle directions stop for the crossing','The guard creates a sufficient gap rather than directing traffic as an officer.'])
+ add('7d02','both sides shall be a STOP face','A school crossing paddle says STOP on both sides','school_control','The adult crossing guard’s paddle follows the referenced paddle provisions except that both faces display STOP.',mode='paddle',labels=['Both approaching directions see a STOP face','During darkness the paddle is retroreflective or illuminated.'])
  return RECIPES
 
 def main():
@@ -556,13 +895,18 @@ def main():
   if signature in signatures:raise AssertionError(('Duplicate visual mechanism',r['id']))
   signatures.add(signature);im=render(r);filename=r['id']+'.webp';im.save(OUT/filename,'WEBP',quality=88,method=5);thumb=im.copy();thumb.thumbnail((480,480));thumb.save(OUT/'thumbs'/filename,'WEBP',quality=84,method=5)
   topics=['signals'];
+  if r['section'].startswith('2'):topics=['street-name-and-guide-signs']
+  if r['section'].startswith('2b'):topics+=['striping-intersections']
+  if r['section'].startswith('7'):topics=['school-zones','crosswalks']
   if r['section'].startswith(('4h','4a05')):topics+=['bikeways']
   if r['section'].startswith(('4k','4i','4a06')):topics+=['accessibility','crosswalks']
   if r['section'].startswith('8'):topics+=['rail-crossings']
-  rows.append(dict(id=r['id'],title=r['title'],description=r['description'],alt=r['description'],category='Signal operation',view='detail',src='/illustrations/guidance-signals/'+filename,thumb='/illustrations/guidance-signals/thumbs/'+filename,width=W,height=H,topics=topics,keywords=[r['section'],r['title']],related=[p['page']+'#'+p['anchor'] for p in r['source_placements']],source_urls=['https://dot.ca.gov/programs/safety-programs/camutcd' if r['agency']=='ca-mutcd' else 'https://mutcd.fhwa.dot.gov/kno_11th_Edition.htm'],concept=True,source_placements=r['source_placements']))
+  category='Signs and school control' if r['section'].startswith(('2','7')) else 'Signal operation'
+  view='plan' if r['type'] in ('intersection','rail','bottleneck','ramp','aps','inroad','control_plan','sign_road_sequence','school_control') and r.get('mode')!='paddle' else 'detail'
+  rows.append(dict(id=r['id'],title=r['title'],description=r['description'],alt=r['description'],category=category,view=view,src='/illustrations/guidance-signals/'+filename,thumb='/illustrations/guidance-signals/thumbs/'+filename,width=W,height=H,topics=topics,keywords=[r['section'],r['title']],related=[p['page']+'#'+p['anchor'] for p in r['source_placements']],source_urls=['https://dot.ca.gov/programs/safety-programs/camutcd' if r['agency']=='ca-mutcd' else 'https://mutcd.fhwa.dot.gov/kno_11th_Edition.htm'],concept=True,source_placements=r['source_placements']))
  (ROOT/'data/illustrations/guidance-signals.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
  for off in range(0,len(rows),20):
-  sheet=Image.new('RGB',(1920,5*330+65),P['cream']);d=ImageDraw.Draw(sheet);text(d,20,20,f'Signal explanatory diagrams {off+1}–{min(off+20,len(rows))}',26,'ink',True)
+  sheet=Image.new('RGB',(1920,5*330+65),P['cream']);d=ImageDraw.Draw(sheet);text(d,20,20,f'Signals and signing: explanatory diagrams {off+1}–{min(off+20,len(rows))}',26,'ink',True)
   for i,row in enumerate(rows[off:off+20]):
    x=i%4*480;y=65+i//4*330;im=Image.open(ROOT/'public'/row['src'].lstrip('/'));im.thumbnail((472,315));sheet.paste(im,(x+4,y))
   sheet.save(ART/f'guidance-signals-contact-{off//20+1:02d}.jpg',quality=91)

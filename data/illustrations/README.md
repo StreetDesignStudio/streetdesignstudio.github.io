@@ -11,15 +11,16 @@ added beside unillustrated guidance passages.
 | Plans | 180 | `plans.json` | `pipeline/illustrations_plans.py` |
 | Details | 138 | `details.json` | `pipeline/illustrations_details.py` |
 | Illustrated banners | 2 | `banners.json` | Preserved finished artwork |
-| Signal and rail guidance | 150 | `guidance-signals.json` | `pipeline/illustrations_guidance_signals.py` |
-| Markings and temporary traffic control | 175 | `guidance-operations.json` | `pipeline/illustrations_guidance_operations.py` |
+| Signals, signs, school and rail guidance | 200 | `guidance-signals.json` | `pipeline/illustrations_guidance_signals.py` |
+| Markings and temporary traffic control | 125 | `guidance-operations.json` | `pipeline/illustrations_guidance_operations.py` |
 | Complete Streets guidance | 175 | `guidance-streets.json` | `pipeline/illustrations_guidance_streets.py` |
 
-`guidance.json` combines the three new sets. Each added figure identifies the
-source page, section anchor, placement passage and official source URL. Source
-sections already containing publisher artwork or references to figures are
-excluded when authoring the new set. Generic keyword matches never place a
-figure in an agency document.
+The generated `guidance.json` combines the three committed sets. Each added figure identifies the
+source page, section anchor, placement passage and official source URL.
+Passages already explained by publisher figures are not redrawn. Placement
+checks reject indexed artwork and numbered figure references; review of the
+original guide also identifies diagrams absent from the site's image index.
+Generic keyword matches never place a figure in an agency document.
 
 ## Placement and interaction
 

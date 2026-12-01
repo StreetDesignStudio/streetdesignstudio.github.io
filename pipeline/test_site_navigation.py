@@ -323,6 +323,54 @@ def verify_inline_figures(driver, base):
         wait.until(lambda d: not dialog.is_displayed())
         assert driver.switch_to.active_element.is_displayed()
         assert urlsplit(driver.current_url).fragment == selected
+    # The publication reader fetches and inserts source pages after JS startup.
+    # Those comparisons must initialize too, without a stack of all cases.
+    street = next(r for r in manifest['images'] if r['id'] == 'guidance-street-entry-clear-route')
+    anchor = street['source_placements'][0]['anchor']
+    driver.get(base + 'ladot/complete-streets/#' + anchor)
+    picker = wait.until(lambda d: next((el for el in d.find_elements(By.CSS_SELECTOR,
+        '.publication-window [data-illustration-select]') if el.is_displayed()), False))
+    group = picker.find_element(By.XPATH, 'ancestor::div[@data-illustration-group][1]')
+    assert len([f for f in group.find_elements(By.CSS_SELECTOR, '[data-illustration-id]') if f.is_displayed()]) == 1
+    choice = Select(picker).options[-1].get_attribute('value')
+    Select(picker).select_by_value(choice)
+    active = group.find_element(By.CSS_SELECTOR, '[data-illustration-id="' + choice + '"]')
+    assert active.is_displayed()
+    assert not active.find_elements(By.CSS_SELECTOR, '.reference-actions'), 'Duplicate publisher figure toolbar'
+    # Force the reader page to arrive after the image manifest. The bookmarked
+    # alternative must then join its comparison, including Next and close focus.
+    source_path = street['source_placements'][0]['page']
+    delay = driver.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument', {'source': '''
+        const originalFetch = window.fetch;
+        window.fetch = (input, ...args) => {
+            const path = new URL(typeof input === 'string' ? input : input.url, location.href).pathname;
+            if (path === ''' + json.dumps(source_path) + ''') {
+                return new Promise(resolve => setTimeout(resolve, 1000)).then(() => originalFetch(input, ...args));
+            }
+            return originalFetch(input, ...args);
+        };
+    '''})['identifier']
+    try:
+        for fragment in (anchor, 'illustration-' + choice):
+            driver.get(base + 'ladot/complete-streets/?' + urlencode({'image': choice}) + '#' + fragment)
+            dialog = wait.until(lambda d: next((el for el in d.find_elements(By.CSS_SELECTOR,
+                'dialog.studio-visual-dialog[open]') if el.is_displayed()), False))
+            active = wait.until(lambda d: next((el for el in d.find_elements(By.CSS_SELECTOR,
+                '.publication-window [data-illustration-id="' + choice + '"]') if el.is_displayed()), False))
+            group = active.find_element(By.XPATH, 'ancestor::div[@data-illustration-group][1]')
+            assert group.find_element(By.CSS_SELECTOR, '[data-illustration-select]').get_attribute('value') == choice
+            wait.until(lambda d: dialog.find_element(By.CSS_SELECTOR, '[data-action="next"]').is_enabled())
+            assert urlsplit(driver.current_url).fragment == anchor, 'Image bookmark lost the reader page'
+            dialog.find_element(By.CSS_SELECTOR, '[data-action="next"]').click()
+            shown_id = driver.execute_script('return new URL(location.href).searchParams.get("image")')
+            assert shown_id != choice
+            dialog.find_element(By.CSS_SELECTOR, '[data-action="close"]').click()
+            wait.until(lambda d: not dialog.is_displayed())
+            assert urlsplit(driver.current_url).fragment == anchor
+            wait.until(lambda d: d.switch_to.active_element.get_attribute('data-illustration-open') == shown_id)
+            assert group.find_element(By.CSS_SELECTOR, '[data-illustration-id="' + shown_id + '"]').is_displayed()
+    finally:
+        driver.execute_cdp_cmd('Page.removeScriptToEvaluateOnNewDocument', {'identifier': delay})
     driver.get(base + 'illustrations/?' + urlencode({'image': row['id']}))
     wait.until(lambda d: urlsplit(d.current_url).path == urlsplit(base + row['context_url'].lstrip('/')).path)
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, 'dialog.studio-visual-dialog[open]'))

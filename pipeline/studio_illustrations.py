@@ -499,10 +499,18 @@ def find_target(text, target):
                         if normalized(m[1]).replace(' ', '-') == anchor), None)
         if not hit:
             return None
-        start, end = section_bounds(text, hit.start())
-        following = re.search(r'^#{2,6}\s+[^\n]+', text[hit.end():], re.M)
-        if following and following.start() < 120:
-            start, end = section_bounds(text, hit.end() + following.start())
+        if re.fullmatch(r'p\d+', anchor):
+            # Imported publication pages contain their own H4/H5 headings.
+            # Their stable page anchor owns all of those subsections, ending
+            # at the next page, rather than ending at the first inner heading.
+            start = hit.start()
+            following = re.search(r'<span\b[^>]*\bid=["\']p\d+["\']', text[hit.end():])
+            end = hit.end() + following.start() if following else len(text)
+        else:
+            start, end = section_bounds(text, hit.start())
+            following = re.search(r'^#{2,6}\s+[^\n]+', text[hit.end():], re.M)
+            if following and following.start() < 120:
+                start, end = section_bounds(text, hit.end() + following.start())
     candidates = list(re.finditer(r'<p\b[^>]*>.*?</p>', text[start:end], re.S | re.I))
     if phrase:
         candidates = [m for m in candidates if normalized(phrase) in normalized(plain(m[0]))]
@@ -513,7 +521,7 @@ def find_target(text, target):
         return None
     chosen = candidates[0]
     pos = start + chosen.end()
-    bounds = section_bounds(text, start + chosen.start())
+    bounds = (start, end) if anchor else section_bounds(text, start + chosen.start())
     if existing_figure(text, *bounds):
         return None
     boundary = safe_boundary(text, pos)
