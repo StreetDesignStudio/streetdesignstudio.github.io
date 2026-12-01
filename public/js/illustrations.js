@@ -48,6 +48,9 @@
     for(let parent=figure.parentElement;parent;parent=parent.parentElement) {
       if(parent.tagName==='DETAILS') parent.open=true;
     }
+    // A fetched reader figure can arrive below the viewport after the modal
+    // locks page scrolling. Keep its selected case visible for return focus.
+    if(dialog?.open) figure.scrollIntoView({block:'center',behavior:'instant'});
   }
   function groupIds(figure) {
     const group=figure?.closest('[data-illustration-group]');
