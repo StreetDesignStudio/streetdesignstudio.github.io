@@ -10,9 +10,9 @@ import hashlib
 import html
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/illustrations'
@@ -145,16 +145,18 @@ NON_DESIGN_SUBJECT = re.compile(
 
 
 def load_collection():
-    from illustration_bundles import restore
-    restore(kind='rendered')
+    from illustrations_build import prepare_artwork
+    prepare_artwork()
     rows = []
-    for family in ('banners', 'sections', 'plans', 'details'):
+    for family in ('banners', 'sections', 'plans', 'details', 'guidance'):
         path = DATA / (family + '.json')
+        if family == 'guidance' and not path.exists():
+            continue
         payload = json.loads(path.read_text())
         if isinstance(payload, dict):
             payload = payload.get('images', payload.get('items', []))
         rows.extend(payload)
-    assert len(rows) == 500, f'Expected 500 distinct illustrations, found {len(rows)}'
+    assert len(rows) >= 500, f'Expected at least 500 distinct illustrations, found {len(rows)}'
     ids, images = set(), set()
     for row in rows:
         assert row['id'] not in ids, f'Duplicate illustration ID: {row["id"]}'
@@ -173,6 +175,9 @@ def load_collection():
         images.add(digest)
         row['sha256'] = digest
         row['bytes'] = (PUBLIC / row['src'].lstrip('/')).stat().st_size
+        row['src_url'] = row['src'] + '?v=' + digest[:12]
+        thumb_digest = hashlib.sha256((PUBLIC / row['thumb'].lstrip('/')).read_bytes()).hexdigest()
+        row['thumb_url'] = row['thumb'] + '?v=' + thumb_digest[:12]
         row.setdefault('credit', 'Original composition using the supplied F&P street assets and their multiview supplements.')
         row['keywords'] = list(dict.fromkeys(row.get('keywords', [])))
         row['source_urls'] = [s for s in row.get('source_urls', []) if s.startswith('https://')]
@@ -183,25 +188,13 @@ def attrs(value):
     return html.escape(str(value), quote=True)
 
 
-def card(row, compact=False):
-    cls = 'studio-visual-card' + (' studio-visual-card-compact' if compact else '')
-    return (f'<figure class="{cls}" data-illustration-id="{attrs(row["id"])}">'
-            f'<a class="studio-visual-image" href="{attrs(row["src"])}" data-illustration-open="{attrs(row["id"])}" '
-            f'aria-label="Open illustration: {attrs(row["title"])}">'
-            f'<img src="{attrs(row["thumb"])}" srcset="{attrs(row["thumb"])} 480w, {attrs(row["src"])} {row["width"]}w" '
-            'sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 600px" '
-            f'data-full-src="{attrs(row["src"])}" '
-            f'width="{row["width"]}" height="{row["height"]}" alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
-            f'<figcaption><span class="studio-visual-kind">{VIEW_NAMES[row["view"]]}</span>'
-            f'<strong>{html.escape(row["title"])}</strong>'
-            + ('' if compact else f'<p>{html.escape(row["description"])}</p>')
-            + f'<a href="/illustrations/?image={quote(row["id"])}" data-illustration-open="{attrs(row["id"])}">View illustration</a>'
-            '</figcaption></figure>')
-
-
 def strip_previous(text):
     for start, end in ((START, END), (MDX_START, MDX_END)):
-        text = re.sub(re.escape(start) + r'.*?' + re.escape(end) + r'\s*', '', text, flags=re.S)
+        # Remove exactly the whitespace inserted by marked(), preserving the
+        # source's own paragraph and heading boundaries on repeat builds.
+        text = re.sub(r'\n\n' + re.escape(start) + r'.*?' + re.escape(end) + r'\n\n', '', text, flags=re.S)
+        # Preserve blank lines: adjacent Markdown headings must remain headings.
+        text = re.sub(re.escape(start) + r'.*?' + re.escape(end), '', text, flags=re.S)
     return text
 
 
@@ -338,42 +331,218 @@ def select_images(rows, route, title, topics, usage):
     return selected
 
 
+def asset_url(row, field):
+    return row.get(field + '_url', row[field])
+
+
+def card(row, compact=False, hidden=False):
+    full, thumb = asset_url(row, 'src'), asset_url(row, 'thumb')
+    return (f'<figure class="studio-inline-figure" id="illustration-{attrs(row["id"])}" '
+            f'data-illustration-id="{attrs(row["id"])}"' + (' hidden' if hidden else '') + '>'
+            f'<a class="studio-visual-image" href="{attrs(full)}" data-illustration-open="{attrs(row["id"])}" '
+            f'aria-label="Enlarge: {attrs(row["title"])}">'
+            f'<img src="{attrs(thumb)}" srcset="{attrs(thumb)} 480w, {attrs(full)} {row["width"]}w" '
+            'sizes="(max-width: 640px) 94vw, (max-width: 1100px) 80vw, 800px" '
+            f'data-full-src="{attrs(full)}" width="{row["width"]}" height="{row["height"]}" '
+            f'alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
+            f'<figcaption><strong>{html.escape(row["title"])}</strong>'
+            f'<p>{html.escape(row["description"])}</p>'
+            '<span class="studio-figure-caption-meta">Illustrative example · '
+            + VIEW_NAMES[row['view']] + '</span></figcaption></figure>')
+
+
+def plain(value):
+    value = re.sub(r'<[^>]*>', ' ', value)
+    value = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', value)
+    return html.unescape(re.sub(r'\s+', ' ', value)).strip()
+
+
+def family_key(row):
+    value = (row.get('family_label') or row.get('family') or row.get('recipe', {}).get('family')
+             or (row.get('keywords') or [row['title']])[0])
+    value = re.sub(r'^(?:axo|section|plan)-', '', value)
+    return normalized(value)
+
+
+FAMILY_LABELS = {
+    'parking protected bike': 'Parking-protected bikeways',
+    'parking protected bikeway': 'Parking-protected bikeways',
+    'boarding island': 'Transit boarding islands', 'transit boarding island': 'Transit boarding islands',
+    'boarding': 'Transit boarding islands', 'boarding access': 'Boarding access',
+    'curb loading': 'Loading zones', 'loading': 'Loading zones',
+    'curb extension': 'Curb extensions', 'curb extensions': 'Curb extensions',
+    'pedestrian refuge': 'Pedestrian refuge islands', 'refuges': 'Pedestrian refuge islands',
+    'two way cycle track': 'Two-way cycle tracks',
+    'buffered bike lane': 'Buffered bike lanes', 'neighborhood greenway': 'Neighborhood greenways',
+    'school frontage': 'School frontages', 'sidewalk zones': 'Sidewalk zones',
+    'daylighting': 'Crosswalk visibility', 'corner visibility': 'Corner visibility',
+    'make every foot work': 'A 60-foot street allocation',
+    'measure the space people can ride': 'Usable bicycle operating space',
+    'rideable': 'Usable bicycle operating space', 'passing': 'Bicycle passing space',
+    'doors': 'Door opening and access space', 'profiles': 'Vertical traffic calming',
+    'marking meaning': 'Marking patterns and meaning', 'vehicles': 'Vehicle operating space',
+    'pinchpoints': 'Pedestrian pinch points', 'waiting': 'Pedestrian waiting space',
+    'transitions': 'Bikeway transitions', 'side streets': 'Side street crossings',
+    'drainage': 'Bikeway drainage', 'rack access': 'Bicycle rack access',
+    'bikeparking': 'Bicycle parking', 'furniture': 'Sidewalk furniture',
+    'separation': 'Bikeway separation', 'planting': 'Planting and pedestrian clearance',
+    'maintenance': 'Bikeway maintenance access', 'frontage': 'Frontage access',
+}
+
+
+def family_label(row):
+    key = family_key(row)
+    return FAMILY_LABELS.get(key, key[:1].upper() + key[1:])
+
+
+def home_topic(row):
+    key = family_key(row)
+    rules = (
+        (r'temporary|work zone', 'temporary-traffic-control'),
+        (r'school', 'school-zones'), (r'rail', 'rail-crossings'),
+        (r'transit|boarding|bus|stop amenities', 'transit'),
+        (r'crossing|crosswalk|refuge|curb extension|daylighting|corner visibility', 'crosswalks'),
+        (r'calm|hump|cushion|chicane|diverter|profile', 'speed-and-calming'),
+        (r'lane allocation|lane use|turn lane|turn pocket|one way allocation|vehicle|marking meaning|four lane', 'striping-intersections'),
+        (r'signal|waiting', 'signals'),
+        (r'loading|passenger|parking reallocation|curbside public|door|parklet', 'curb-parking-loading'),
+        (r'bike|bicycle|cycle|rideable|passing|greenway|rack|separation|drainage', 'bikeways'),
+        (r'sidewalk|walking|frontage|pedestrian|planting|furniture|path|trail|promenade|pinchpoint|ramp|public realm', 'accessibility'),
+    )
+    for pattern, topic in rules:
+        if re.search(pattern, key):
+            return topic
+    return row['topics'][0]
+
+
+def marked(path, block):
+    start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
+    return '\n\n' + start + '\n' + block + '\n' + end + '\n\n'
+
+
+def comparison(rows, group_id):
+    options = ''.join(f'<option value="{attrs(row["id"])}">{html.escape(row["title"])}</option>' for row in rows)
+    control = (f'<label class="studio-comparison-picker">Compare layouts<select data-illustration-select '
+               f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 else ''
+    # All cases remain accessible without JavaScript. The installed selector
+    # then shows one complete diagram at a time without repeated page height.
+    return (f'<div class="studio-inline-comparison" id="{attrs(group_id)}" data-illustration-group>'
+            + control + f'<div id="{attrs(group_id)}-figures" class="studio-comparison-figures">'
+            + ''.join(card(row) for row in rows) + '</div></div>')
+
+
+def section_bounds(text, position):
+    headings = list(re.finditer(r'^#{2,6}\s+[^\n]+$|<h[2-6]\b[^>]*>.*?</h[2-6]>', text, re.M))
+    before = [m.start() for m in headings if m.start() <= position]
+    after = [m.start() for m in headings if m.start() > position]
+    return (before[-1] if before else 0, after[0] if after else len(text))
+
+
+def existing_figure(text, start, end):
+    return bool(re.search(r'<(?:figure|img)\b|!\[[^]]*\]\(', text[start:end], re.I))
+
+
+def safe_boundary(text, endpoint):
+    """Lift a paragraph boundary out of lists, tables and source provision boxes."""
+    tokens = list(re.finditer(r'<(/?)([a-z][a-z0-9]*)\b[^>]*>', text, re.I))
+    stack = []
+    void = {'img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'embed'}
+    for token in tokens:
+        if token.start() >= endpoint:
+            break
+        tag = token[2].lower()
+        if token[1]:
+            if tag in stack:
+                stack = stack[:len(stack) - 1 - stack[::-1].index(tag)]
+        elif tag not in void and not token[0].endswith('/>'):
+            stack.append(tag)
+    # Explanations must remain outside official Standard/Guidance/Support
+    # containers, and must not split tables, list items, or links.
+    if not stack:
+        return endpoint
+    keep = {'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'div', 'p', 'a', 'summary'}
+    protected = [i for i, tag in enumerate(stack) if tag in keep]
+    if not protected:
+        return endpoint
+    target_depth = min(protected)
+    for token in tokens:
+        if token.start() < endpoint:
+            continue
+        tag = token[2].lower()
+        if token[1] and tag in stack:
+            stack = stack[:len(stack) - 1 - stack[::-1].index(tag)]
+            if len(stack) <= target_depth:
+                return token.end()
+        elif not token[1] and tag not in void and not token[0].endswith('/>'):
+            stack.append(tag)
+    return None
+
+
+def explicit_targets(row):
+    values = row.get('source_placements', row.get('target_placements', []))
+    if not values and row.get('source_page'):
+        values = [{'page': row['source_page'], 'anchor': row.get('source_anchor', ''),
+                   'match': row.get('source_match', '')}]
+    return [({'page': value} if isinstance(value, str) else value) for value in values]
+
+
+def find_target(text, target):
+    anchor = target.get('anchor') or urlsplit(target['page']).fragment
+    phrase = target.get('match', '')
+    start, end = 0, len(text)
+    if anchor:
+        hit = re.search(r'\bid=["\']' + re.escape(anchor) + r'["\']', text)
+        if not hit:
+            hit = next((m for m in re.finditer(r'^#{2,6}\s+([^\n]+)$', text, re.M)
+                        if normalized(m[1]).replace(' ', '-') == anchor), None)
+        if not hit:
+            return None
+        start, end = section_bounds(text, hit.start())
+        following = re.search(r'^#{2,6}\s+[^\n]+', text[hit.end():], re.M)
+        if following and following.start() < 120:
+            start, end = section_bounds(text, hit.end() + following.start())
+    candidates = list(re.finditer(r'<p\b[^>]*>.*?</p>', text[start:end], re.S | re.I))
+    if phrase:
+        candidates = [m for m in candidates if normalized(phrase) in normalized(plain(m[0]))]
+    if not candidates:
+        candidates = [m for m in re.finditer(r'(?m)^(?![#<|>*\-\d])[A-Za-z][^\n]*(?:\n(?!\n|[#<|>*])[A-Za-z][^\n]*)*', text[start:end])
+                      if len(plain(m[0])) > 35 and (not phrase or normalized(phrase) in normalized(plain(m[0])))]
+    if not candidates:
+        return None
+    chosen = candidates[0]
+    pos = start + chosen.end()
+    bounds = section_bounds(text, start + chosen.start())
+    if existing_figure(text, *bounds):
+        return None
+    boundary = safe_boundary(text, pos)
+    return boundary if boundary is not None and boundary <= bounds[1] else None
+
+
+def reorder_topic(text):
+    # Move whole H2 sections only; never cut at a phrase inside source text.
+    facility = re.search(r'^## Facility types and applications\s*$', text, re.M)
+    governing = re.search(r'^## Governing sections and agency guidance\s*$', text, re.M)
+    drawings = re.search(r'^## Drawings by agency\s*$', text, re.M)
+    if facility and governing and drawings and facility.start() < governing.start() < drawings.start():
+        return (text[:facility.start()] + text[governing.start():drawings.start()].rstrip() + '\n\n'
+                + text[facility.start():governing.start()].rstrip() + '\n\n' + text[drawings.start():])
+    return text
+
+
 def collection_page(root, rows, revision):
-    categories = sorted(set(r['category'] for r in rows))
-    options = ''.join(f'<option value="{attrs(c)}">{html.escape(c)}</option>' for c in categories)
-    views = ''.join(f'<option value="{k}">{v}</option>' for k, v in VIEW_NAMES.items())
-    # Lead with an intentionally mixed selection, not a block of similar views.
-    by_view = {v: [r for r in rows if r['view'] == v] for v in VIEW_NAMES}
-    featured = []
-    for i in range(10):
-        for view in ('section', 'plan', 'detail', 'axonometric', 'perspective'):
-            if i < len(by_view[view]):
-                featured.append(by_view[view][i])
-    featured = featured[:24]
     page = root / 'illustrations/index.md'
     page.parent.mkdir(parents=True, exist_ok=True)
-    page.write_text('''---
-title: Street design, illustrated.
-description: Explore 500 original street sections, plan views and detail illustrations. Find the image that explains your design question.
+    page.write_text("""---
+title: Street design topics
+description: Follow each design illustration to its explanation and governing guidance.
 template: splash
 ---
 
-<div class="studio-visual-library" data-illustration-gallery data-manifest="/data/design-illustrations.json?v=''' + revision + '''">
-<div class="studio-visual-intro"><p class="studio-visual-eyebrow">500 original illustrations</p><p>See how the street fits together. Explore lane allocations, crossing treatments, bikeways, transit stops and the details between them.</p></div>
-<form class="studio-visual-filters" role="search" aria-label="Filter design illustrations">
-<label class="studio-visual-query">Find an illustration<input type="search" name="q" placeholder="Try door buffer, curb extension or bus stop" autocomplete="off" /></label>
-<label>Design topic<select name="category"><option value="">All topics</option>''' + options + '''</select></label>
-<label>View<select name="view"><option value="">All views</option>''' + views + '''</select></label>
-<button type="reset">Clear filters</button>
-</form>
-<div class="studio-visual-results"><p data-illustration-count role="status" aria-live="polite">500 illustrations</p><button type="button" data-clear-topic hidden></button></div>
-<div class="studio-visual-grid" data-illustration-grid>''' + ''.join(card(r) for r in featured) + '''</div>
-<div class="studio-visual-empty" data-illustration-empty hidden><h2>No matching illustrations</h2><p>Try a broader word or clear the filters.</p><button type="button" data-reset-illustrations>Clear filters</button></div>
-<nav class="studio-visual-pages" aria-label="Illustration pages"><button type="button" data-visual-prev disabled>Previous</button><span data-visual-page>Page 1</span><button type="button" data-visual-next>Next</button></nav>
-<p class="studio-visual-status" data-visual-status role="status" aria-live="polite"></p>
-<aside class="studio-visual-note"><strong>Original concept illustrations</strong><p>Dimensions show the example illustrated. Use the linked agency guidance for project requirements. Official sheets and source figures remain in their reference pages.</p><p>Compositions use the supplied F&amp;P street assets and their multiview supplements. NACTO references inform the design explanations.</p></aside>
+<div data-illustration-redirect data-manifest="/data/design-illustrations.json?v=""" + revision + """">
+<p><a href="/topics/">Continue to street design topics</a></p>
+<noscript><meta http-equiv="refresh" content="0; url=/topics/" /></noscript>
 </div>
-''')
+""")
 
 
 def home_banner(root, rows):
@@ -384,92 +553,121 @@ def home_banner(root, rows):
         return
     text = strip_previous(path.read_text())
     banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
-    start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
-    block = (start + '<a class="studio-visual-home" href="/illustrations/" '
-             'aria-label="Explore 500 original street design illustrations">'
-             f'<img src="{banner["src"]}" width="{banner["width"]}" height="{banner["height"]}" '
-             f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
-             '<span class="studio-visual-home-copy"><strong>500 design illustrations</strong>'
-             '<span>Explore the library <span aria-hidden="true">&rarr;</span></span></span>'
-             '</a>' + end)
-    # The image belongs in the existing intro, not in a second full-height hero.
-    # Keep the original copy outside the markers so reruns restore it unchanged.
+    block = marked(path, '<a class="studio-visual-home" href="/topics/" aria-label="Explore street design topics">'
+                   f'<img src="{attrs(asset_url(banner, "src"))}" width="{banner["width"]}" height="{banner["height"]}" '
+                   f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
+                   '<span class="studio-visual-home-copy"><strong>Design the whole street</strong>'
+                   '<span>Explore design topics</span></span></a>')
     intro = re.search(r'(<div class="studio-intro">.*?)(</div>)', text, re.S)
     if intro:
         text = text[:intro.start()] + intro[1] + block + intro[2] + text[intro.end():]
     else:
-        text += '\n\n' + block + '\n'
+        text += block
     path.write_text(text)
-
-
-def library_launcher(rows):
-    banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
-    return (START + '\n<aside class="studio-visual-launcher" aria-label="Design illustrations">'
-            '<a href="/illustrations/">'
-            f'<img src="{banner["thumb"]}" width="480" height="200" alt="" loading="lazy" decoding="async" />'
-            '<span><strong>Explore 500 design illustrations</strong>'
-            '<span>Street sections, plans and details <span aria-hidden="true">&rarr;</span></span></span>'
-            '</a></aside>\n' + END)
 
 
 def build(root):
     root = Path(root)
     rows = load_collection()
-    usage, placements = Counter(), []
-    # Feature precise flagships early, then distribute specific variants.
-    pages = list(root.rglob('*.md')) + list(root.rglob('*.mdx'))
-    pages.sort(key=lambda p: (0 if '/bulletins/' in str(p) else 1, str(p)))
-    for path in pages:
+    usage, placements, skipped = Counter(), [], []
+    pages = {}
+    for path in sorted(list(root.rglob('*.md')) + list(root.rglob('*.mdx'))):
         route, text, title = page_identity(path, root)
-        if not route or route == 'illustrations' or route.startswith('illustrations/'):
+        if route == 'illustrations' or route.startswith('illustrations/'):
             continue
-        # A repeated integration pass must also remove a previous panel when a
-        # page no longer has an eligible image. Skipping it would retain the old
-        # unrelated panel even though the new manifest correctly omits it.
-        if START in path.read_text() or MDX_START in path.read_text():
-            path.write_text(text)
-        if route == 'topics':
-            # This directory is already a compact overview. Its launcher opens
-            # the collection without repeating a four-image article panel.
-            path.write_text(text.rstrip() + '\n\n' + library_launcher(rows) + '\n')
-            continue
-        topics = topic_match(route, title)
-        if not topics:
-            continue
-        selected = select_images(rows, route, title, topics, usage)
-        if not selected:
-            continue
-        for row in selected:
-            usage[row['id']] += 1
-        topic = topics[0]
-        start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
-        block = (start + '\n<section class="studio-visual-related" aria-labelledby="design-illustrations" data-pagefind-ignore>'
-                 '<div class="studio-visual-section-heading"><div><p class="studio-visual-eyebrow">Explore the design</p>'
-                 '<h2 id="design-illustrations">Concept illustrations</h2></div>'
-                 f'<a href="/illustrations/?topic={quote(topic)}">All {html.escape(SOURCE_NAMES[topic].lower())} illustrations</a></div>'
-                 '<p class="studio-visual-context">Original examples to explain the street. Dimensions apply to the illustration; project requirements come from the cited guidance.</p>'
-                 '<div class="studio-visual-grid studio-visual-inline">' + ''.join(card(r, True) for r in selected)
-                 + '</div></section>\n' + end)
-        # Append outside source passages and agency sheet controls.
-        path.write_text(text.rstrip() + '\n\n' + block + '\n')
-        placements.append({'page': '/' + route + '/', 'topics': topics, 'images': [r['id'] for r in selected]})
+        if route.startswith('topics/'):
+            text = reorder_topic(text)
+        pages[route] = {'path': path, 'text': text, 'title': title, 'inserts': defaultdict(list)}
+
+    def record(row, route, group=None):
+        usage[row['id']] += 1
+        placements.append({'page': ('/' + route + '/') if route else '/', 'topics': row['topics'], 'images': [row['id']],
+                           'anchor': 'illustration-' + row['id'], 'group': group})
+
+    # Only exact placements can add a diagram to agency guidance.
     for row in rows:
-        row['placements'] = [p['page'] for p in placements if row['id'] in p['images']]
-    data = {'version': 1, 'count': len(rows), 'topics': SOURCE_NAMES, 'views': VIEW_NAMES, 'images': rows}
+        placed_routes = set()
+        for target in explicit_targets(row):
+            route = urlsplit(target['page']).path.strip('/')
+            if route in placed_routes:
+                continue
+            page = pages.get(route)
+            if not page:
+                skipped.append({'image': row['id'], 'page': route, 'reason': 'target page absent'})
+                continue
+            boundary = find_target(page['text'], target)
+            if boundary is None:
+                skipped.append({'image': row['id'], 'page': route, 'reason': 'no unillustrated matching passage'})
+                continue
+            page['inserts'][boundary].append(row)
+            record(row, route)
+            placed_routes.add(route)
+
+    # The primary topic owns each treatment explanation and its comparisons.
+    groups = defaultdict(list)
+    for row in rows:
+        if row['id'].startswith('banner-') or explicit_targets(row):
+            continue
+        groups[(home_topic(row), family_label(row))].append(row)
+    for topic in SOURCE_NAMES:
+        route = 'topics/' + topic
+        page = pages.get(route)
+        if not page:
+            continue
+        blocks = []
+        for (group_topic, label), family_rows in sorted(groups.items()):
+            if group_topic != topic:
+                continue
+            group_id = 'treatment-' + normalized(label).replace(' ', '-')
+            blocks.append('<h3 id="' + attrs(group_id) + '-heading">' + html.escape(label) + '</h3>'
+                          + '<p class="studio-treatment-explanation">' + html.escape(family_rows[0]['description']) + '</p>'
+                          + comparison(family_rows, group_id))
+            for row in family_rows:
+                record(row, route, group_id)
+        if topic == 'bikeways':
+            banner = next((r for r in rows if r['id'] == 'banner-protected-bikeway-street-view'), None)
+            if banner:
+                blocks.append(comparison([banner], 'treatment-protected-bikeway-street-view'))
+                record(banner, route, 'treatment-protected-bikeway-street-view')
+        if blocks:
+            location = re.search(r'^## Drawings by agency\s*$', page['text'], re.M)
+            endpoint = location.start() if location else len(page['text'])
+            page['inserts'][endpoint].append(''.join(blocks))
+
+    for route, page in pages.items():
+        text = page['text']
+        for endpoint, content in sorted(page['inserts'].items(), reverse=True):
+            diagrams = [row for row in content if isinstance(row, dict)]
+            blocks = [item for item in content if isinstance(item, str)]
+            if diagrams:
+                blocks.append(comparison(diagrams, 'passage-' + diagrams[0]['id']))
+            text = text[:endpoint] + marked(page['path'], ''.join(blocks)) + text[endpoint:]
+        if text != page['path'].read_text():
+            page['path'].write_text(text)
+    home_banner(root, rows)
+    banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
+    record(banner, '')
+    for row in rows:
+        row['placements'] = list(dict.fromkeys(p['page'] for p in placements if row['id'] in p['images']))
+        row['context_url'] = (row['placements'][0] if row['placements'] else '/topics/' + home_topic(row) + '/')
+        if row['placements'] and not row['id'].startswith('banner-complete'):
+            row['context_url'] += '?image=' + quote(row['id']) + '#illustration-' + row['id']
+    data = {'version': 2, 'count': len(rows), 'topics': SOURCE_NAMES, 'views': VIEW_NAMES, 'images': rows}
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     revision = hashlib.sha256(encoded.encode()).hexdigest()[:12]
     (PUBLIC / 'data').mkdir(exist_ok=True)
     (PUBLIC / 'data/design-illustrations.json').write_text(encoded + '\n')
     collection_page(root, rows, revision)
-    home_banner(root, rows)
-    stats = {'count': len(rows), 'article_pages': len(placements), 'inline_placements': sum(usage.values()),
-             'unique_inline_images': len(usage), 'full_image_bytes': sum(r['bytes'] for r in rows),
+    page_count = len({p['page'] for p in placements})
+    stats = {'count': len(rows), 'article_pages': page_count, 'inline_placements': sum(usage.values()),
+             'unique_inline_images': len(usage), 'unplaced_images': [r['id'] for r in rows if not r['placements']],
+             'full_image_bytes': sum(r['bytes'] for r in rows), 'skipped_source_placements': skipped,
              'categories': dict(Counter(r['category'] for r in rows)), 'views': dict(Counter(r['view'] for r in rows)),
              'placements': placements, 'revision': revision}
     report = ROOT / 'artifacts/illustrations/integration.json'
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(stats, indent=2) + '\n')
-    print(f'Original illustrations: {len(rows)} images; {len(placements)} reference pages; {sum(usage.values())} inline placements')
+    print(f'Original illustrations: {len(rows)} images; {page_count} reference pages; {sum(usage.values())} inline placements')
     return stats
 
 

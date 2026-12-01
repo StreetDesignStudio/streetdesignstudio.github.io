@@ -109,7 +109,6 @@ export default defineConfig({
         { label: 'Find', items: [
           { label: 'Search all standards', link: '/search/' },
           { label: 'Drawings and details', link: '/details/' },
-          { label: 'Design illustrations', link: '/illustrations/' },
           { label: 'Signs', link: '/signs/' },
           { label: 'Pavement markings', link: '/markings/' },
           { label: 'Keyword index', link: '/keywords/' },

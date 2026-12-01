@@ -112,7 +112,7 @@
   {
     "id": "section-neighborhood-street-two-sided-parking",
     "title": "Neighborhood street: two-sided parking",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two 7-foot parking lanes frame a 20-foot, two-way carriageway, with 6-foot walks outside the curbs.",
     "alt": "Neighborhood street: two-sided parking. Illustrative section, 46 feet total shown. 6-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -170,8 +170,8 @@
   {
     "id": "section-neighborhood-street-one-sided-parking-and-trees",
     "title": "Neighborhood street: one-sided parking and trees",
-    "description": "A complete allocation from one street edge to the other.",
-    "alt": "Neighborhood street: one-sided parking and trees. Illustrative section, 50 feet total shown. 6-foot walk, 4-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 5-foot furnish, 8-foot walk.",
+    "description": "One parking edge leaves room for separate furnishing bands and an 8-foot walk on the opposite side.",
+    "alt": "Neighborhood street: one-sided parking and trees. Illustrative section, 50 feet total shown. 6-foot walk, 4-foot trees, 7-foot parking, 10-foot travel, 10-foot travel, 5-foot trees, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
     "src": "/illustrations/sections/section-neighborhood-street-one-sided-parking-and-trees.webp",
@@ -184,9 +184,9 @@
     "keywords": [
       "Neighborhood street",
       "One-sided parking and trees",
-      "furnish",
       "parking",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -200,7 +200,7 @@
           "width_ft": 6.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 4.0
         },
         {
@@ -216,7 +216,7 @@
           "width_ft": 10.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 5.0
         },
         {
@@ -233,7 +233,7 @@
   {
     "id": "section-neighborhood-street-wider-walking-space",
     "title": "Neighborhood street: wider walking space",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two 10-foot walking routes and 3-foot frontage zones keep sidewalk activity outside the travel lanes.",
     "alt": "Neighborhood street: wider walking space. Illustrative section, 53 feet total shown. 3-foot frontage, 10-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 10-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -296,7 +296,7 @@
   {
     "id": "section-neighborhood-street-planted-center",
     "title": "Neighborhood street: planted center",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 6-foot planted center divides opposing traffic while retaining parking at both curbs.",
     "alt": "Neighborhood street: planted center. Illustrative section, 52 feet total shown. 6-foot walk, 7-foot parking, 10-foot travel, 6-foot median, 10-foot travel, 7-foot parking, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -359,7 +359,7 @@
   {
     "id": "section-main-street-storefront-and-furnishing-zones",
     "title": "Main street: storefront and furnishing zones",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Frontage, clear walking and furnishing bands each have their own space beside the parking lanes.",
     "alt": "Main street: storefront and furnishing zones. Illustrative section, 68 feet total shown. 4-foot frontage, 8-foot walk, 5-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot furnish, 8-foot walk, 4-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -435,7 +435,7 @@
   {
     "id": "section-main-street-parklet-and-loading",
     "title": "Main street: parklet and loading",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "An 8-foot parklet and an 8-foot loading bay provide different curb uses on opposite sides.",
     "alt": "Main street: parklet and loading. Illustrative section, 66 feet total shown. 4-foot frontage, 10-foot walk, 8-foot parklet, 10-foot travel, 10-foot travel, 8-foot loading, 4-foot furnish, 8-foot walk, 4-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -508,7 +508,7 @@
   {
     "id": "section-main-street-center-turn-access",
     "title": "Main street: center turn access",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 10-foot center turn lane serves access while parking and sidewalk activity remain outside through traffic.",
     "alt": "Main street: center turn access. Illustrative section, 74 feet total shown. 3-foot frontage, 8-foot walk, 4-foot furnish, 7-foot parking, 10-foot travel, 10-foot turn lane, 10-foot travel, 7-foot parking, 4-foot furnish, 8-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -589,7 +589,7 @@
   {
     "id": "section-main-street-one-way-pair-with-a-loading-side",
     "title": "Main street: one-way pair with a loading side",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Both through lanes operate in one direction, with a 9-foot loading bay beside the storefront edge.",
     "alt": "Main street: one-way pair with a loading side. Illustrative section, 65 feet total shown. 4-foot frontage, 10-foot walk, 9-foot loading, 11-foot travel, 11-foot travel, 6-foot furnish, 10-foot walk, 4-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -657,7 +657,7 @@
   {
     "id": "section-neighborhood-collector-planting-on-both-sides",
     "title": "Neighborhood collector: planting on both sides",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Planting separates both 6-foot walks from curbside parking; the two travel lanes remain 10 feet each.",
     "alt": "Neighborhood collector: planting on both sides. Illustrative section, 56 feet total shown. 6-foot walk, 5-foot planting, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot planting, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -726,7 +726,7 @@
   {
     "id": "section-neighborhood-collector-walking-priority-on-one-side",
     "title": "Neighborhood collector: walking priority on one side",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 12-foot walk and 4-foot furnishing band prioritize one frontage while retaining parking across the street.",
     "alt": "Neighborhood collector: walking priority on one side. Illustrative section, 54 feet total shown. 12-foot walk, 4-foot furnish, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot planting, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -792,7 +792,7 @@
   {
     "id": "section-neighborhood-collector-conventional-bicycle-lanes",
     "title": "Neighborhood collector: conventional bicycle lanes",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two 6-foot bicycle lanes run between parked vehicles and through traffic; no separate door buffer is shown.",
     "alt": "Neighborhood collector: conventional bicycle lanes. Illustrative section, 66 feet total shown. 6-foot walk, 4-foot furnish, 7-foot parking, 6-foot bike lane, 10-foot travel, 10-foot travel, 6-foot bike lane, 7-foot parking, 4-foot furnish, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -872,7 +872,7 @@
   {
     "id": "section-neighborhood-collector-wide-central-planting",
     "title": "Neighborhood collector: wide central planting",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 12-foot landscape median replaces center roadway space; this midblock section does not show a crossing.",
     "alt": "Neighborhood collector: wide central planting. Illustrative section, 52 feet total shown. 6-foot walk, 4-foot furnish, 10-foot travel, 12-foot median, 10-foot travel, 4-foot furnish, 6-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -935,7 +935,7 @@
   {
     "id": "section-commercial-avenue-four-travel-lanes-and-parking",
     "title": "Commercial avenue: four travel lanes and parking",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Four 10-foot through lanes and two 7-foot parking lanes form the roadway between 8-foot sidewalks.",
     "alt": "Commercial avenue: four travel lanes and parking. Illustrative section, 70 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -1001,7 +1001,7 @@
   {
     "id": "section-commercial-avenue-four-lanes-with-a-planted-median",
     "title": "Commercial avenue: four lanes with a planted median",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "An 8-foot planted median divides four travel lanes; furnishing space sits outside the roadway.",
     "alt": "Commercial avenue: four lanes with a planted median. Illustrative section, 72 feet total shown. 8-foot walk, 4-foot furnish, 10-foot travel, 10-foot travel, 8-foot median, 10-foot travel, 10-foot travel, 4-foot furnish, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -1072,7 +1072,7 @@
   {
     "id": "section-commercial-avenue-loading-outside-the-through-lanes",
     "title": "Commercial avenue: loading outside the through lanes",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two 9-foot loading bays sit outside four 11-foot through lanes, preserving a dedicated delivery space.",
     "alt": "Commercial avenue: loading outside the through lanes. Illustrative section, 94 feet total shown. 3-foot frontage, 10-foot walk, 9-foot loading, 11-foot travel, 11-foot travel, 6-foot median, 11-foot travel, 11-foot travel, 9-foot loading, 10-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -1152,7 +1152,7 @@
   {
     "id": "section-commercial-avenue-one-bus-lane-in-each-direction",
     "title": "Commercial avenue: one bus lane in each direction",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Each direction has an 11-foot bus lane and a 10-foot general lane; parking occupies the outer curb space.",
     "alt": "Commercial avenue: one bus lane in each direction. Illustrative section, 76 feet total shown. 10-foot walk, 7-foot parking, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 7-foot parking, 10-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -1221,7 +1221,7 @@
   {
     "id": "section-conventional-bike-lane-parking-on-both-sides",
     "title": "Conventional bike lane: parking on both sides",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Each 6-foot bicycle lane sits directly beside 7-foot parking; usable width and door exposure need separate review.",
     "alt": "Conventional bike lane: parking on both sides. Illustrative section, 60 feet total shown. 7-foot walk, 7-foot parking, 6-foot bike lane, 10-foot travel, 10-foot travel, 6-foot bike lane, 7-foot parking, 7-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1290,7 +1290,7 @@
   {
     "id": "section-conventional-bike-lane-parking-on-one-side",
     "title": "Conventional bike lane: parking on one side",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Parking remains on one side, while a furnishing band and wider walk occupy the opposite edge.",
     "alt": "Conventional bike lane: parking on one side. Illustrative section, 59 feet total shown. 7-foot walk, 7-foot parking, 6-foot bike lane, 10-foot travel, 10-foot travel, 6-foot bike lane, 5-foot furnish, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1360,7 +1360,7 @@
   {
     "id": "section-conventional-bike-lane-curbside-lanes-without-parking",
     "title": "Conventional bike lane: curbside lanes without parking",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "The 7-foot bicycle lanes run beside the curbs, without parked vehicles between riders and sidewalks.",
     "alt": "Conventional bike lane: curbside lanes without parking. Illustrative section, 50 feet total shown. 8-foot walk, 7-foot bike lane, 10-foot travel, 10-foot travel, 7-foot bike lane, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1418,7 +1418,7 @@
   {
     "id": "section-conventional-bike-lane-bicycle-lanes-around-a-turn-lane",
     "title": "Conventional bike lane: bicycle lanes around a turn lane",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 10-foot center turn lane serves access between through lanes; the bicycle lanes remain beside parking.",
     "alt": "Conventional bike lane: bicycle lanes around a turn lane. Illustrative section, 68 feet total shown. 6-foot walk, 7-foot parking, 6-foot bike lane, 10-foot travel, 10-foot turn lane, 10-foot travel, 6-foot bike lane, 7-foot parking, 6-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1492,7 +1492,7 @@
   {
     "id": "section-buffered-bike-lane-traffic-side-buffer",
     "title": "Buffered bike lane: traffic-side buffer",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Each 7-foot bicycle lane has a 3-foot painted buffer against moving traffic; parking is absent.",
     "alt": "Buffered bike lane: traffic-side buffer. Illustrative section, 56 feet total shown. 8-foot walk, 7-foot bike lane, 3-foot buffer, 10-foot travel, 10-foot travel, 3-foot buffer, 7-foot bike lane, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1559,7 +1559,7 @@
   {
     "id": "section-buffered-bike-lane-door-buffer-beside-parking",
     "title": "Buffered bike lane: door buffer beside parking",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 3-foot buffer separates each bicycle lane from parked-car doors; no traffic-side buffer is shown.",
     "alt": "Buffered bike lane: door buffer beside parking. Illustrative section, 70 feet total shown. 8-foot walk, 7-foot parking, 3-foot buffer, 7-foot bike lane, 10-foot travel, 10-foot travel, 7-foot bike lane, 3-foot buffer, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1637,7 +1637,7 @@
   {
     "id": "section-buffered-bike-lane-buffer-on-both-edges",
     "title": "Buffered bike lane: buffer on both edges",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Each bicycle lane has a 3-foot door buffer and a separate 3-foot traffic-side buffer.",
     "alt": "Buffered bike lane: buffer on both edges. Illustrative section, 76 feet total shown. 8-foot walk, 7-foot parking, 3-foot buffer, 7-foot bike lane, 3-foot buffer, 10-foot travel, 10-foot travel, 3-foot buffer, 7-foot bike lane, 3-foot buffer, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1723,7 +1723,7 @@
   {
     "id": "section-buffered-bike-lane-buffered-pair-around-a-median",
     "title": "Buffered bike lane: buffered pair around a median",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A planted median divides traffic while 3-foot painted buffers separate the bicycle lanes from moving vehicles.",
     "alt": "Buffered bike lane: buffered pair around a median. Illustrative section, 62 feet total shown. 7-foot walk, 7-foot bike lane, 3-foot buffer, 10-foot travel, 8-foot median, 10-foot travel, 3-foot buffer, 7-foot bike lane, 7-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1795,7 +1795,7 @@
   {
     "id": "section-parking-protected-bikeway-balanced-neighborhood-section",
     "title": "Parking-protected bikeway: balanced neighborhood section",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 3-foot buffer separates each 8-foot bicycle zone from parked vehicles; parking shields riders from traffic.",
     "alt": "Parking-protected bikeway: balanced neighborhood section. Illustrative section, 72 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1873,7 +1873,7 @@
   {
     "id": "section-parking-protected-bikeway-wide-bicycle-zones-and-a-median",
     "title": "Parking-protected bikeway: wide bicycle zones and a median",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Two 10-foot bicycle zones add riding space, while an 8-foot median separates opposing traffic.",
     "alt": "Parking-protected bikeway: wide bicycle zones and a median. Illustrative section, 84 feet total shown. 8-foot walk, 10-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 8-foot median, 10-foot travel, 7-foot parking, 3-foot buffer, 10-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -1956,7 +1956,7 @@
   {
     "id": "section-parking-protected-bikeway-one-loading-edge",
     "title": "Parking-protected bikeway: one loading edge",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 4-foot transfer buffer separates the loading bay from one bikeway; the opposite side retains parking.",
     "alt": "Parking-protected bikeway: one loading edge. Illustrative section, 79 feet total shown. 9-foot walk, 8-foot bike zone, 4-foot buffer, 9-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 9-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2035,8 +2035,8 @@
   {
     "id": "section-parking-protected-bikeway-tree-zones-outside-the-bikeways",
     "title": "Parking-protected bikeway: tree zones outside the bikeways",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
-    "alt": "Parking-protected bikeway: tree zones outside the bikeways. Illustrative section, 86 feet total shown. 3-foot frontage, 7-foot walk, 5-foot furnish, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 5-foot furnish, 7-foot walk, 3-foot frontage.",
+    "description": "Tree bands sit on the sidewalk side of the bikeways, while buffers separate cycling from parked cars.",
+    "alt": "Parking-protected bikeway: tree zones outside the bikeways. Illustrative section, 86 feet total shown. 3-foot frontage, 7-foot walk, 5-foot trees, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 5-foot trees, 7-foot walk, 3-foot frontage.",
     "category": "Bikeways",
     "view": "section",
     "src": "/illustrations/sections/section-parking-protected-bikeway-tree-zones-outside-the-bikeways.webp",
@@ -2053,9 +2053,9 @@
       "bike zone",
       "buffer",
       "frontage",
-      "furnish",
       "parking",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -2074,7 +2074,7 @@
           "width_ft": 7.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 5.0
         },
         {
@@ -2110,7 +2110,7 @@
           "width_ft": 8.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 5.0
         },
         {
@@ -2131,7 +2131,7 @@
   {
     "id": "section-curb-separated-bikeway-low-curb-separation",
     "title": "Curb-separated bikeway: low curb separation",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Low, 2-foot separators divide both 8-foot bicycle zones from moving traffic; no parking is shown.",
     "alt": "Curb-separated bikeway: low curb separation. Illustrative section, 56 feet total shown. 8-foot walk, 8-foot bike zone, 2-foot separator, 10-foot travel, 10-foot travel, 2-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2198,7 +2198,7 @@
   {
     "id": "section-curb-separated-bikeway-two-planted-separators",
     "title": "Curb-separated bikeway: two planted separators",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Two 5-foot planted strips provide physical separation between the bicycle zones and the travel lanes.",
     "alt": "Curb-separated bikeway: two planted separators. Illustrative section, 62 feet total shown. 8-foot walk, 8-foot bike zone, 5-foot plant buffer, 10-foot travel, 10-foot travel, 5-foot plant buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2265,7 +2265,7 @@
   {
     "id": "section-curb-separated-bikeway-one-way-street-with-protected-bikes",
     "title": "Curb-separated bikeway: one-way street with protected bikes",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "One protected bikeway serves a street with two same-direction travel lanes and parking on the opposite curb.",
     "alt": "Curb-separated bikeway: one-way street with protected bikes. Illustrative section, 61 feet total shown. 8-foot walk, 4-foot furnish, 8-foot bike zone, 2-foot separator, 11-foot travel, 11-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2336,7 +2336,7 @@
   {
     "id": "section-curb-separated-bikeway-center-median-and-curb-protection",
     "title": "Curb-separated bikeway: center median and curb protection",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Three-foot curb separators protect the bikeways, and an 8-foot median divides opposing traffic.",
     "alt": "Curb-separated bikeway: center median and curb protection. Illustrative section, 66 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 10-foot travel, 8-foot median, 10-foot travel, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2408,7 +2408,7 @@
   {
     "id": "section-raised-bikeway-separate-walking-and-cycling-bands",
     "title": "Raised bikeway: separate walking and cycling bands",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "The raised bicycle bands and walking routes have separate allocations, with curb separation beside traffic.",
     "alt": "Raised bikeway: separate walking and cycling bands. Illustrative section, 62 feet total shown. 3-foot frontage, 8-foot walk, 8-foot raised bike, 2-foot separator, 10-foot travel, 10-foot travel, 2-foot separator, 8-foot raised bike, 8-foot walk, 3-foot frontage.",
     "category": "Bikeways",
     "view": "section",
@@ -2486,7 +2486,7 @@
   {
     "id": "section-raised-bikeway-planting-between-users",
     "title": "Raised bikeway: planting between users",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Four-foot planting bands distinguish walking from cycling; low separators also divide the bikeways from traffic.",
     "alt": "Raised bikeway: planting between users. Illustrative section, 64 feet total shown. 8-foot walk, 4-foot furnish, 8-foot raised bike, 2-foot separator, 10-foot travel, 10-foot travel, 2-foot separator, 8-foot raised bike, 4-foot furnish, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2564,7 +2564,7 @@
   {
     "id": "section-raised-bikeway-raised-track-beside-parking",
     "title": "Raised bikeway: raised track beside parking",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Raised bikeways sit behind parking, with 3-foot buffers between riders and the parked vehicles.",
     "alt": "Raised bikeway: raised track beside parking. Illustrative section, 72 feet total shown. 8-foot walk, 8-foot raised bike, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot raised bike, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2644,7 +2644,7 @@
   {
     "id": "section-raised-bikeway-one-raised-track-with-loading",
     "title": "Raised bikeway: one raised track with loading",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "An 8-foot raised bikeway passes behind loading, with a 4-foot buffer for separation and transfer.",
     "alt": "Raised bikeway: one raised track with loading. Illustrative section, 73 feet total shown. 3-foot frontage, 10-foot walk, 8-foot raised bike, 4-foot buffer, 9-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2722,7 +2722,7 @@
   {
     "id": "section-two-way-cycle-track-single-side-protected-track",
     "title": "Two-way cycle track: single-side protected track",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 14-foot track carries both cycling directions behind a 3-foot separator on one street edge.",
     "alt": "Two-way cycle track: single-side protected track. Illustrative section, 60 feet total shown. 8-foot walk, 14-foot 2-way bike, 3-foot separator, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2788,7 +2788,7 @@
   {
     "id": "section-two-way-cycle-track-track-behind-parking",
     "title": "Two-way cycle track: track behind parking",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Parking sits outside the 14-foot two-way track, with a 3-foot buffer between riders and parked vehicles.",
     "alt": "Two-way cycle track: track behind parking. Illustrative section, 67 feet total shown. 8-foot walk, 14-foot 2-way bike, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2858,7 +2858,7 @@
   {
     "id": "section-two-way-cycle-track-track-with-planted-separation",
     "title": "Two-way cycle track: track with planted separation",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 6-foot planted strip separates the 16-foot two-way track from traffic; sidewalk furnishing stays outside cycling.",
     "alt": "Two-way cycle track: track with planted separation. Illustrative section, 68 feet total shown. 8-foot walk, 4-foot furnish, 16-foot 2-way bike, 6-foot plant buffer, 11-foot travel, 11-foot travel, 4-foot furnish, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -2926,7 +2926,7 @@
   {
     "id": "section-two-way-cycle-track-track-on-a-one-way-street",
     "title": "Two-way cycle track: track on a one-way street",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "The bicycle track remains two-way while both motor-vehicle lanes operate in the same direction.",
     "alt": "Two-way cycle track: track on a one-way street. Illustrative section, 75 feet total shown. 3-foot frontage, 8-foot walk, 14-foot 2-way bike, 3-foot buffer, 7-foot parking, 11-foot travel, 11-foot travel, 8-foot loading, 10-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -3002,7 +3002,7 @@
   {
     "id": "section-wide-bicycle-corridor-passing-space-on-both-sides",
     "title": "Wide bicycle corridor: passing space on both sides",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Each 12-foot bicycle zone provides additional passing space behind a 4-foot planted separator.",
     "alt": "Wide bicycle corridor: passing space on both sides. Illustrative section, 68 feet total shown. 8-foot walk, 12-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot travel, 4-foot plant buffer, 12-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -3069,7 +3069,7 @@
   {
     "id": "section-wide-bicycle-corridor-freight-bike-space-beside-loading",
     "title": "Wide bicycle corridor: freight bike space beside loading",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 12-foot bicycle zone and 5-foot transfer buffer accommodate a loading edge; the opposite bikeway is 10 feet.",
     "alt": "Wide bicycle corridor: freight bike space beside loading. Illustrative section, 87 feet total shown. 10-foot walk, 12-foot bike zone, 5-foot buffer, 10-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 3-foot buffer, 10-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -3148,7 +3148,7 @@
   {
     "id": "section-wide-bicycle-corridor-two-way-track-and-walk-promenade",
     "title": "Wide bicycle corridor: two-way track and walk promenade",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 12-foot walking promenade and an 18-foot two-way track provide separate routes along one frontage.",
     "alt": "Wide bicycle corridor: two-way track and walk promenade. Illustrative section, 78 feet total shown. 12-foot walk path, 5-foot furnish, 18-foot 2-way bike, 6-foot plant buffer, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -3220,7 +3220,7 @@
   {
     "id": "section-wide-bicycle-corridor-parallel-tracks-around-a-planted-center",
     "title": "Wide bicycle corridor: parallel tracks around a planted center",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Two 10-foot bicycle zones sit outside traffic; a separate 10-foot median divides the motor-vehicle directions.",
     "alt": "Wide bicycle corridor: parallel tracks around a planted center. Illustrative section, 74 feet total shown. 8-foot walk, 10-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot median, 10-foot travel, 4-foot plant buffer, 10-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -3292,7 +3292,7 @@
   {
     "id": "section-bicycle-boulevard-shared-carriageway-with-parking",
     "title": "Bicycle boulevard: shared carriageway with parking",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "Bicycles and motor vehicles share each 10-foot lane; parking and furnishing bands remain at both edges.",
     "alt": "Bicycle boulevard: shared carriageway with parking. Illustrative section, 56 feet total shown. 7-foot walk, 4-foot furnish, 7-foot parking, 10-foot shared lane, 10-foot shared lane, 7-foot parking, 4-foot furnish, 7-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -3363,7 +3363,7 @@
   {
     "id": "section-bicycle-boulevard-planting-replaces-one-parking-lane",
     "title": "Bicycle boulevard: planting replaces one parking lane",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "An 8-foot planting strip occupies one curb edge while the opposite side retains a 7-foot parking lane.",
     "alt": "Bicycle boulevard: planting replaces one parking lane. Illustrative section, 51 feet total shown. 7-foot walk, 7-foot parking, 10-foot shared lane, 10-foot shared lane, 8-foot planting, 9-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -3426,7 +3426,7 @@
   {
     "id": "section-bicycle-boulevard-central-planted-segment",
     "title": "Bicycle boulevard: central planted segment",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "A 10-foot median divides the shared lanes; the section represents a midblock segment, not a crossing layout.",
     "alt": "Bicycle boulevard: central planted segment. Illustrative section, 54 feet total shown. 8-foot walk, 4-foot furnish, 10-foot shared lane, 10-foot median, 10-foot shared lane, 4-foot furnish, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -3491,7 +3491,7 @@
   {
     "id": "section-bicycle-boulevard-loading-retained-near-shops",
     "title": "Bicycle boulevard: loading retained near shops",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "An 8-foot loading bay serves shops outside the shared travel lanes, with parking on the opposite side.",
     "alt": "Bicycle boulevard: loading retained near shops. Illustrative section, 59 feet total shown. 3-foot frontage, 9-foot walk, 8-foot loading, 10-foot shared lane, 10-foot shared lane, 7-foot parking, 4-foot furnish, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -3564,7 +3564,7 @@
   {
     "id": "section-transit-avenue-curbside-bus-lanes",
     "title": "Transit avenue: curbside bus lanes",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Each direction has an 11-foot curbside bus lane and a separate 10-foot general travel lane.",
     "alt": "Transit avenue: curbside bus lanes. Illustrative section, 62 feet total shown. 10-foot walk, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3622,7 +3622,7 @@
   {
     "id": "section-transit-avenue-bus-lanes-and-parking",
     "title": "Transit avenue: bus lanes and parking",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Parking sits between the sidewalk and each bus lane; boarding access requires a stop-specific treatment.",
     "alt": "Transit avenue: bus lanes and parking. Illustrative section, 72 feet total shown. 8-foot walk, 7-foot parking, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 7-foot parking, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3691,7 +3691,7 @@
   {
     "id": "section-transit-avenue-bus-lanes-around-a-central-median",
     "title": "Transit avenue: bus lanes around a central median",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "An 8-foot median divides directions while curbside bus lanes remain outside the general travel lanes.",
     "alt": "Transit avenue: bus lanes around a central median. Illustrative section, 70 feet total shown. 10-foot walk, 11-foot bus lane, 10-foot travel, 8-foot median, 10-foot travel, 11-foot bus lane, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3754,7 +3754,7 @@
   {
     "id": "section-transit-avenue-bus-lanes-with-protected-bikes",
     "title": "Transit avenue: bus lanes with protected bikes",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Protected bicycle zones run outside the bus lanes, with 3-foot separators between riders and buses.",
     "alt": "Transit avenue: bus lanes with protected bikes. Illustrative section, 80 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3832,7 +3832,7 @@
   {
     "id": "section-boarding-island-bikeway-behind-the-island",
     "title": "Boarding island: bikeway behind the island",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "The bikeways pass behind 9-foot boarding islands, so buses stop beside the islands without crossing bicycle lanes.",
     "alt": "Boarding island: bikeway behind the island. Illustrative section, 92 feet total shown. 8-foot walk, 8-foot bike zone, 9-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 9-foot boarding, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3912,7 +3912,7 @@
   {
     "id": "section-boarding-island-one-island-and-opposite-parking",
     "title": "Boarding island: one island and opposite parking",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "One 10-foot boarding island serves the bus side; a parking buffer protects the opposite bikeway.",
     "alt": "Boarding island: one island and opposite parking. Illustrative section, 87 feet total shown. 10-foot walk, 8-foot bike zone, 10-foot boarding, 11-foot bus lane, 11-foot travel, 11-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -3996,7 +3996,7 @@
   {
     "id": "section-boarding-island-wide-waiting-space",
     "title": "Boarding island: wide waiting space",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Two 12-foot islands provide wider waiting space, with the bicycle routes behind them and a center median.",
     "alt": "Boarding island: wide waiting space. Illustrative section, 104 feet total shown. 8-foot walk, 8-foot bike zone, 12-foot boarding, 11-foot bus lane, 10-foot travel, 6-foot median, 10-foot travel, 11-foot bus lane, 12-foot boarding, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4081,7 +4081,7 @@
   {
     "id": "section-boarding-island-one-way-transit-street",
     "title": "Boarding island: one-way transit street",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "A bikeway runs behind a 10-foot island on a one-way street with one bus lane and one general lane.",
     "alt": "Boarding island: one-way transit street. Illustrative section, 69 feet total shown. 10-foot walk, 8-foot bike zone, 10-foot boarding, 11-foot bus lane, 11-foot travel, 9-foot loading, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4152,7 +4152,7 @@
   {
     "id": "section-center-running-transit-paired-bus-lanes",
     "title": "Center-running transit: paired bus lanes",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Two center bus lanes sit between the general lanes; this running section does not include a station platform.",
     "alt": "Center-running transit: paired bus lanes. Illustrative section, 74 feet total shown. 8-foot walk, 7-foot parking, 11-foot travel, 11-foot bus lane, 11-foot bus lane, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4221,7 +4221,7 @@
   {
     "id": "section-center-running-transit-island-for-left-door-buses",
     "title": "Center-running transit: island for left-door buses",
-    "description": "The central boarding island assumes compatible buses with doors on the left.",
+    "description": "The central 12-foot island assumes buses with left-side passenger doors; conventional right-door buses need another layout.",
     "alt": "Center-running transit: island for left-door buses. Illustrative section, 94 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot travel, 11-foot bus lane, 12-foot boarding, 11-foot bus lane, 11-foot travel, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4304,7 +4304,7 @@
   {
     "id": "section-center-running-transit-side-platforms-at-center-lanes",
     "title": "Center-running transit: side platforms at center lanes",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Two 10-foot side platforms sit outside the center bus lanes, supporting boarding at the right side of each bus.",
     "alt": "Center-running transit: side platforms at center lanes. Illustrative section, 80 feet total shown. 8-foot walk, 11-foot travel, 10-foot boarding, 11-foot bus lane, 11-foot bus lane, 10-foot boarding, 11-foot travel, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4371,7 +4371,7 @@
   {
     "id": "section-center-running-transit-planting-beside-a-transit-median",
     "title": "Center-running transit: planting beside a transit median",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Four-foot planted strips separate the center busway from general traffic; the bikeways remain at the outer edges.",
     "alt": "Center-running transit: planting beside a transit median. Illustrative section, 90 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot travel, 4-foot plant buffer, 11-foot bus lane, 11-foot bus lane, 4-foot plant buffer, 11-foot travel, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4458,7 +4458,7 @@
   {
     "id": "section-transit-stop-edge-sidewalk-boarding-zone",
     "title": "Transit stop edge: sidewalk boarding zone",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "A 10-foot boarding zone sits beside the bus lane while an 8-foot clear walking route remains behind it.",
     "alt": "Transit stop edge: sidewalk boarding zone. Illustrative section, 68 feet total shown. 4-foot frontage, 8-foot walk, 10-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4531,7 +4531,7 @@
   {
     "id": "section-transit-stop-edge-shelter-and-walking-zone",
     "title": "Transit stop edge: shelter and walking zone",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Separate furnishing and boarding bands keep shelter activity outside the 8-foot walking route.",
     "alt": "Transit stop edge: shelter and walking zone. Illustrative section, 71 feet total shown. 4-foot frontage, 8-foot walk, 5-foot furnish, 8-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4609,7 +4609,7 @@
   {
     "id": "section-transit-stop-edge-bikeway-and-boarding-platform",
     "title": "Transit stop edge: bikeway and boarding platform",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "The bicycle route passes behind a 10-foot boarding platform; pedestrian crossings of the bikeway need a plan detail.",
     "alt": "Transit stop edge: bikeway and boarding platform. Illustrative section, 70 feet total shown. 3-foot frontage, 8-foot walk, 8-foot bike zone, 10-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4682,7 +4682,7 @@
   {
     "id": "section-transit-stop-edge-expanded-waiting-area-at-shops",
     "title": "Transit stop edge: expanded waiting area at shops",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "A 12-foot boarding zone and 10-foot walk provide separate waiting and movement space at the commercial frontage.",
     "alt": "Transit stop edge: expanded waiting area at shops. Illustrative section, 71 feet total shown. 5-foot frontage, 10-foot walk, 12-foot boarding, 11-foot bus lane, 11-foot travel, 9-foot loading, 10-foot walk, 3-foot frontage.",
     "category": "Transit",
     "view": "section",
@@ -4755,7 +4755,7 @@
   {
     "id": "section-light-rail-avenue-rail-in-a-central-reservation",
     "title": "Light rail avenue: rail in a central reservation",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "The paired rail tracks occupy a central reservation, with planted strips separating them from general traffic.",
     "alt": "Light rail avenue: rail in a central reservation. Illustrative section, 74 feet total shown. 10-foot walk, 11-foot travel, 4-foot plant buffer, 12-foot rail, 12-foot rail, 4-foot plant buffer, 11-foot travel, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4824,7 +4824,7 @@
   {
     "id": "section-light-rail-avenue-center-platform-and-bike-lanes",
     "title": "Light rail avenue: center platform and bike lanes",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "A 14-foot island lies between the tracks; the rail vehicles must support boarding from that side.",
     "alt": "Light rail avenue: center platform and bike lanes. Illustrative section, 98 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot travel, 12-foot rail, 14-foot boarding, 12-foot rail, 11-foot travel, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4909,7 +4909,7 @@
   {
     "id": "section-light-rail-avenue-side-boarding-platforms",
     "title": "Light rail avenue: side boarding platforms",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Two 10-foot side platforms serve the rail tracks, with one general travel lane outside each platform.",
     "alt": "Light rail avenue: side boarding platforms. Illustrative section, 82 feet total shown. 8-foot walk, 11-foot travel, 10-foot boarding, 12-foot rail, 12-foot rail, 10-foot boarding, 11-foot travel, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -4978,7 +4978,7 @@
   {
     "id": "section-light-rail-avenue-rail-and-parallel-shared-path",
     "title": "Light rail avenue: rail and parallel shared path",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "The railway and adjacent road each carry opposing directions; a separate shared path runs beyond the planted buffer.",
     "alt": "Light rail avenue: rail and parallel shared path. Illustrative section, 82 feet total shown. 16-foot shared path, 6-foot plant buffer, 12-foot rail, 12-foot rail, 6-foot plant buffer, 11-foot travel, 11-foot travel, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -5050,7 +5050,7 @@
   {
     "id": "section-four-lane-to-three-lane-concept-existing-four-lane-allocation",
     "title": "Four-lane to three-lane concept: existing four-lane allocation",
-    "description": "Same 58-foot roadway and 8-foot sidewalks in all four allocations.",
+    "description": "The 58-foot roadway contains four 11-foot through lanes and two 7-foot parking lanes; sidewalks add 16 feet.",
     "alt": "Four-lane to three-lane concept: existing four-lane allocation. Illustrative section, 74 feet total shown. 8-foot walk, 7-foot parking, 11-foot travel, 11-foot travel, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -5120,7 +5120,7 @@
   {
     "id": "section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes",
     "title": "Four-lane to three-lane concept: center turn lane with bike lanes",
-    "description": "Same 58-foot roadway and 8-foot sidewalks in all four allocations.",
+    "description": "Within the same 58-foot roadway, two through lanes flank a 12-foot turn lane and two 6-foot bicycle lanes.",
     "alt": "Four-lane to three-lane concept: center turn lane with bike lanes. Illustrative section, 74 feet total shown. 8-foot walk, 7-foot parking, 6-foot bike lane, 10-foot travel, 12-foot turn lane, 10-foot travel, 6-foot bike lane, 7-foot parking, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -5196,7 +5196,7 @@
   {
     "id": "section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge",
     "title": "Four-lane to three-lane concept: protected bikes and one parking edge",
-    "description": "Same 58-foot roadway and 8-foot sidewalks in all four allocations.",
+    "description": "The same 58-foot roadway retains one parking edge, a center turn lane and protected bicycle zones on both sides.",
     "alt": "Four-lane to three-lane concept: protected bikes and one parking edge. Illustrative section, 74 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot turn lane, 10-foot travel, 2-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -5278,7 +5278,7 @@
   {
     "id": "section-four-lane-to-three-lane-concept-planted-median-segment",
     "title": "Four-lane to three-lane concept: planted median segment",
-    "description": "Same 58-foot roadway and 8-foot sidewalks in all four allocations.",
+    "description": "The same 58-foot roadway has two travel lanes, a 14-foot median and bicycle zones with planted separation.",
     "alt": "Four-lane to three-lane concept: planted median segment. Illustrative section, 74 feet total shown. 8-foot walk, 8-foot bike zone, 4-foot plant buffer, 10-foot travel, 14-foot median, 10-foot travel, 4-foot plant buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -5352,7 +5352,7 @@
   {
     "id": "section-parking-reallocation-parking-both-curbs",
     "title": "Parking reallocation: parking both curbs",
-    "description": "Same 56-foot roadway, with sidewalks and frontage outside that width.",
+    "description": "The 56-foot roadway contains four 10-foot travel lanes and two 8-foot parking lanes; walks and frontage are outside it.",
     "alt": "Parking reallocation: parking both curbs. Illustrative section, 80 feet total shown. 4-foot frontage, 8-foot walk, 8-foot parking, 10-foot travel, 10-foot travel, 10-foot travel, 10-foot travel, 8-foot parking, 8-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -5429,7 +5429,7 @@
   {
     "id": "section-parking-reallocation-bikeway-and-three-travel-lanes",
     "title": "Parking reallocation: bikeway and three travel lanes",
-    "description": "Same 56-foot roadway, with sidewalks and frontage outside that width.",
+    "description": "Within the same 56-foot roadway, a 14-foot two-way track replaces one parking edge and part of the travel allocation.",
     "alt": "Parking reallocation: bikeway and three travel lanes. Illustrative section, 80 feet total shown. 4-foot frontage, 8-foot walk, 14-foot 2-way bike, 3-foot separator, 10-foot travel, 10-foot travel, 11-foot travel, 8-foot parking, 8-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -5508,7 +5508,7 @@
   {
     "id": "section-parking-reallocation-protected-bikes-and-a-median",
     "title": "Parking reallocation: protected bikes and a median",
-    "description": "Same 56-foot roadway, with sidewalks and frontage outside that width.",
+    "description": "The same 56-foot roadway has two travel lanes, a planted median and protected bicycle zones without parking.",
     "alt": "Parking reallocation: protected bikes and a median. Illustrative section, 80 feet total shown. 4-foot frontage, 8-foot walk, 9-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot median, 10-foot travel, 4-foot plant buffer, 9-foot bike zone, 8-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -5591,7 +5591,7 @@
   {
     "id": "section-parking-reallocation-parklet-and-a-bicycle-edge",
     "title": "Parking reallocation: parklet and a bicycle edge",
-    "description": "Same 56-foot roadway, with sidewalks and frontage outside that width.",
+    "description": "The same 56-foot roadway combines an 8-foot parklet, a turn lane, one parking edge and one buffered bicycle zone.",
     "alt": "Parking reallocation: parklet and a bicycle edge. Illustrative section, 80 feet total shown. 4-foot frontage, 8-foot walk, 8-foot parklet, 10-foot travel, 11-foot turn lane, 10-foot travel, 7-foot parking, 3-foot buffer, 7-foot bike zone, 8-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -5676,8 +5676,8 @@
   {
     "id": "section-sidewalk-zones-storefront-walking-and-trees",
     "title": "Sidewalk zones: storefront walking and trees",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
-    "alt": "Sidewalk zones: storefront walking and trees. Illustrative section, 76 feet total shown. 5-foot frontage, 10-foot walk, 6-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 6-foot furnish, 10-foot walk, 5-foot frontage.",
+    "description": "Ten-foot walks lie between 5-foot frontage zones and 6-foot tree bands, keeping the pedestrian route distinct.",
+    "alt": "Sidewalk zones: storefront walking and trees. Illustrative section, 76 feet total shown. 5-foot frontage, 10-foot walk, 6-foot trees, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 6-foot trees, 10-foot walk, 5-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
     "src": "/illustrations/sections/section-sidewalk-zones-storefront-walking-and-trees.webp",
@@ -5692,9 +5692,9 @@
       "Sidewalk zones",
       "Storefront walking and trees",
       "frontage",
-      "furnish",
       "parking",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -5713,7 +5713,7 @@
           "width_ft": 10.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 6.0
         },
         {
@@ -5733,7 +5733,7 @@
           "width_ft": 7.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 6.0
         },
         {
@@ -5754,7 +5754,7 @@
   {
     "id": "section-sidewalk-zones-clear-route-outside-caf-frontage",
     "title": "Sidewalk zones: clear route outside café frontage",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Eight-foot frontage bands hold sidewalk activity outside the 8-foot clear walking routes and furnishing zones.",
     "alt": "Sidewalk zones: clear route outside café frontage. Illustrative section, 76 feet total shown. 8-foot frontage, 8-foot walk, 5-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot furnish, 8-foot walk, 8-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -5832,8 +5832,8 @@
   {
     "id": "section-sidewalk-zones-tree-strip-against-the-curb",
     "title": "Sidewalk zones: tree strip against the curb",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
-    "alt": "Sidewalk zones: tree strip against the curb. Illustrative section, 56 feet total shown. 3-foot frontage, 8-foot walk, 7-foot planting, 10-foot travel, 10-foot travel, 7-foot planting, 8-foot walk, 3-foot frontage.",
+    "description": "Seven-foot tree strips separate both walking routes from the carriageway; no parking lane is shown.",
+    "alt": "Sidewalk zones: tree strip against the curb. Illustrative section, 56 feet total shown. 3-foot frontage, 8-foot walk, 7-foot trees, 10-foot travel, 10-foot travel, 7-foot trees, 8-foot walk, 3-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
     "src": "/illustrations/sections/section-sidewalk-zones-tree-strip-against-the-curb.webp",
@@ -5847,8 +5847,8 @@
       "Sidewalk zones",
       "Tree strip against the curb",
       "frontage",
-      "planting",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -5866,7 +5866,7 @@
           "width_ft": 8.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 7.0
         },
         {
@@ -5878,7 +5878,7 @@
           "width_ft": 10.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 7.0
         },
         {
@@ -5899,7 +5899,7 @@
   {
     "id": "section-sidewalk-zones-walk-and-furniture-at-transit",
     "title": "Sidewalk zones: walk and furniture at transit",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Walking, furniture and boarding each have a separate band on the transit side of the street.",
     "alt": "Sidewalk zones: walk and furniture at transit. Illustrative section, 65 feet total shown. 4-foot frontage, 10-foot walk, 6-foot furnish, 9-foot boarding, 11-foot bus lane, 11-foot travel, 10-foot walk, 4-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -5970,8 +5970,8 @@
   {
     "id": "section-neighborhood-walking-edge-detached-sidewalk-and-tree-strip",
     "title": "Neighborhood walking edge: detached sidewalk and tree strip",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
-    "alt": "Neighborhood walking edge: detached sidewalk and tree strip. Illustrative section, 68 feet total shown. 3-foot frontage, 6-foot walk, 8-foot planting, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot planting, 6-foot walk, 3-foot frontage.",
+    "description": "Eight-foot tree strips separate the walking routes from parked vehicles; frontage space remains behind the sidewalks.",
+    "alt": "Neighborhood walking edge: detached sidewalk and tree strip. Illustrative section, 68 feet total shown. 3-foot frontage, 6-foot walk, 8-foot trees, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot trees, 6-foot walk, 3-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
     "src": "/illustrations/sections/section-neighborhood-walking-edge-detached-sidewalk-and-tree-strip.webp",
@@ -5988,8 +5988,8 @@
       "Detached sidewalk and tree strip",
       "frontage",
       "parking",
-      "planting",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -6009,7 +6009,7 @@
           "width_ft": 6.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 8.0
         },
         {
@@ -6029,7 +6029,7 @@
           "width_ft": 7.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 8.0
         },
         {
@@ -6050,7 +6050,7 @@
   {
     "id": "section-neighborhood-walking-edge-attached-sidewalk-and-parking",
     "title": "Neighborhood walking edge: attached sidewalk and parking",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "The 8-foot walking routes meet the parking curb directly, with frontage zones behind them.",
     "alt": "Neighborhood walking edge: attached sidewalk and parking. Illustrative section, 56 feet total shown. 3-foot frontage, 8-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk, 3-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6121,7 +6121,7 @@
   {
     "id": "section-neighborhood-walking-edge-wide-walking-space-without-parking",
     "title": "Neighborhood walking edge: wide walking space without parking",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Two 12-foot walking routes and planted curb strips occupy the edges, with no curbside parking lanes.",
     "alt": "Neighborhood walking edge: wide walking space without parking. Illustrative section, 62 feet total shown. 4-foot frontage, 12-foot walk, 5-foot planting, 10-foot travel, 10-foot travel, 5-foot planting, 12-foot walk, 4-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6190,7 +6190,7 @@
   {
     "id": "section-neighborhood-walking-edge-one-side-school-walking-priority",
     "title": "Neighborhood walking edge: one-side school walking priority",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 14-foot school-side walk, 6-foot furnishing band and 9-foot pickup bay separate walking, waiting and loading.",
     "alt": "Neighborhood walking edge: one-side school walking priority. Illustrative section, 70 feet total shown. 3-foot frontage, 14-foot walk, 6-foot furnish, 9-foot pick-up, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk, 3-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6267,7 +6267,7 @@
   {
     "id": "section-commercial-walking-edge-frontage-and-furniture-separated",
     "title": "Commercial walking edge: frontage and furniture separated",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Frontage and furnishing zones frame the 10-foot walks, while loading and parking occupy opposite curb edges.",
     "alt": "Commercial walking edge: frontage and furniture separated. Illustrative section, 77 feet total shown. 6-foot frontage, 10-foot walk, 6-foot furnish, 9-foot loading, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot furnish, 10-foot walk, 4-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6346,7 +6346,7 @@
   {
     "id": "section-commercial-walking-edge-parklets-within-curb-space",
     "title": "Commercial walking edge: parklets within curb space",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Two 10-foot parklets provide public space in the curb zone; the 10-foot walks remain continuous behind them.",
     "alt": "Commercial walking edge: parklets within curb space. Illustrative section, 68 feet total shown. 4-foot frontage, 10-foot walk, 10-foot parklet, 10-foot travel, 10-foot travel, 10-foot parklet, 10-foot walk, 4-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6415,7 +6415,7 @@
   {
     "id": "section-commercial-walking-edge-bicycle-parking-in-a-furnishing-band",
     "title": "Commercial walking edge: bicycle parking in a furnishing band",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Bicycle racks sit in 8-foot furnishing bands, outside the 9-foot clear walking routes.",
     "alt": "Commercial walking edge: bicycle parking in a furnishing band. Illustrative section, 76 feet total shown. 4-foot frontage, 9-foot walk, 8-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot furnish, 9-foot walk, 4-foot frontage.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6493,7 +6493,7 @@
   {
     "id": "section-commercial-walking-edge-pedestrian-space-beside-a-cycle-track",
     "title": "Commercial walking edge: pedestrian space beside a cycle track",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 12-foot walk and 16-foot two-way track provide separate pedestrian and cycling space along the commercial edge.",
     "alt": "Commercial walking edge: pedestrian space beside a cycle track. Illustrative section, 79 feet total shown. 5-foot frontage, 12-foot walk, 4-foot furnish, 16-foot 2-way bike, 5-foot plant buffer, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6571,7 +6571,7 @@
   {
     "id": "section-separated-shared-use-path-path-outside-a-planted-roadside",
     "title": "Separated shared-use path: path outside a planted roadside",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "An 8-foot planted strip separates the 14-foot shared path from two 11-foot travel lanes.",
     "alt": "Separated shared-use path: path outside a planted roadside. Illustrative section, 52 feet total shown. 14-foot shared path, 8-foot planting, 11-foot travel, 11-foot travel, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6628,7 +6628,7 @@
   {
     "id": "section-separated-shared-use-path-walking-separated-from-cycling",
     "title": "Separated shared-use path: walking separated from cycling",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "An 8-foot walk and a 14-foot two-way track separate users before the 8-foot roadside planting strip.",
     "alt": "Separated shared-use path: walking separated from cycling. Illustrative section, 64 feet total shown. 8-foot walk path, 4-foot furnish, 14-foot 2-way bike, 8-foot planting, 11-foot travel, 11-foot travel, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6695,7 +6695,7 @@
   {
     "id": "section-separated-shared-use-path-wide-path-and-recovery-space",
     "title": "Separated shared-use path: wide path and recovery space",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "An 18-foot shared path has planted space on both sides, including a 10-foot strip beside the roadway.",
     "alt": "Separated shared-use path: wide path and recovery space. Illustrative section, 68 feet total shown. 5-foot planting, 18-foot shared path, 10-foot planting, 11-foot travel, 11-foot travel, 5-foot planting, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6760,7 +6760,7 @@
   {
     "id": "section-separated-shared-use-path-path-beside-a-transit-corridor",
     "title": "Separated shared-use path: path beside a transit corridor",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A separate walk and two-way track run beside a bus-only corridor, with an 8-foot planted separation.",
     "alt": "Separated shared-use path: path beside a transit corridor. Illustrative section, 66 feet total shown. 8-foot walk path, 4-foot furnish, 14-foot 2-way bike, 8-foot plant buffer, 11-foot bus lane, 11-foot bus lane, 10-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6829,7 +6829,7 @@
   {
     "id": "section-park-trail-shared-path-between-planting",
     "title": "Park trail: shared path between planting",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "The 14-foot path is shared by walking and cycling, with 6-foot planting bands on both sides.",
     "alt": "Park trail: shared path between planting. Illustrative section, 26 feet total shown. 6-foot planting, 14-foot shared path, 6-foot planting.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6876,7 +6876,7 @@
   {
     "id": "section-park-trail-separate-walk-and-bike-routes",
     "title": "Park trail: separate walk and bike routes",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "An 8-foot walking route and 14-foot two-way cycle track are separated by a 4-foot furnishing band.",
     "alt": "Park trail: separate walk and bike routes. Illustrative section, 36 feet total shown. 5-foot planting, 8-foot walk path, 4-foot furnish, 14-foot 2-way bike, 5-foot planting.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6933,7 +6933,7 @@
   {
     "id": "section-park-trail-walking-cycling-and-jogging",
     "title": "Park trail: walking cycling and jogging",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Walking, two-way cycling and jogging each have a distinct route, with furnishing bands between uses.",
     "alt": "Park trail: walking cycling and jogging. Illustrative section, 46 feet total shown. 5-foot planting, 8-foot walk path, 4-foot furnish, 14-foot 2-way bike, 4-foot furnish, 6-foot jog path, 5-foot planting.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -6999,7 +6999,7 @@
   {
     "id": "section-park-trail-promenade-with-parallel-cycling",
     "title": "Park trail: promenade with parallel cycling",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 14-foot promenade and 18-foot two-way track create separate walking and cycling spaces through the park.",
     "alt": "Park trail: promenade with parallel cycling. Illustrative section, 50 feet total shown. 4-foot frontage, 14-foot walk path, 6-foot furnish, 18-foot 2-way bike, 8-foot planting.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -7057,7 +7057,7 @@
   {
     "id": "section-waterfront-promenade-walk-and-two-way-cycling",
     "title": "Waterfront promenade: walk and two-way cycling",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "A 16-foot walking promenade and 16-foot two-way track are separated by a 6-foot furnishing band.",
     "alt": "Waterfront promenade: walk and two-way cycling. Illustrative section, 48 feet total shown. 5-foot planting, 16-foot walk path, 6-foot furnish, 16-foot 2-way bike, 5-foot planting.",
     "category": "Street context",
     "view": "section",
@@ -7114,7 +7114,7 @@
   {
     "id": "section-waterfront-promenade-shared-promenade-with-planting",
     "title": "Waterfront promenade: shared promenade with planting",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "A 20-foot shared promenade and a separate 8-foot walk offer distinct routes on either side of the furnishing band.",
     "alt": "Waterfront promenade: shared promenade with planting. Illustrative section, 41 feet total shown. 5-foot frontage, 20-foot shared path, 8-foot furnish, 8-foot walk path.",
     "category": "Street context",
     "view": "section",
@@ -7167,7 +7167,7 @@
   {
     "id": "section-waterfront-promenade-promenade-beside-access-street",
     "title": "Waterfront promenade: promenade beside access street",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "The walking promenade and cycle track sit outside the planted separation from a local access street.",
     "alt": "Waterfront promenade: promenade beside access street. Illustrative section, 67 feet total shown. 14-foot walk path, 6-foot furnish, 16-foot 2-way bike, 6-foot plant buffer, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -7237,7 +7237,7 @@
   {
     "id": "section-waterfront-promenade-walking-edge-with-delivery-access",
     "title": "Waterfront promenade: walking edge with delivery access",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "The access street includes a 9-foot delivery bay; the promenade and cycle track stay behind planted separation.",
     "alt": "Waterfront promenade: walking edge with delivery access. Illustrative section, 70 feet total shown. 16-foot walk path, 6-foot furnish, 16-foot 2-way bike, 5-foot plant buffer, 10-foot service, 9-foot loading, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -7307,7 +7307,7 @@
   {
     "id": "section-central-median-narrow-planted-median",
     "title": "Central median: narrow planted median",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "The 4-foot planted median divides traffic but is not drawn as a pedestrian refuge or accessible crossing.",
     "alt": "Central median: narrow planted median. Illustrative section, 54 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 4-foot median, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -7372,7 +7372,7 @@
   {
     "id": "section-central-median-broad-landscape-median",
     "title": "Central median: broad landscape median",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 16-foot landscape median provides a broad planted center, while both curb parking lanes remain.",
     "alt": "Central median: broad landscape median. Illustrative section, 66 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 16-foot median, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -7437,7 +7437,7 @@
   {
     "id": "section-central-median-median-and-buffered-bikes",
     "title": "Central median: median and buffered bikes",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "The 10-foot median divides traffic; each 7-foot bicycle lane also has a 3-foot traffic-side buffer.",
     "alt": "Central median: median and buffered bikes. Illustrative section, 66 feet total shown. 8-foot walk, 7-foot bike lane, 3-foot buffer, 10-foot travel, 10-foot median, 10-foot travel, 3-foot buffer, 7-foot bike lane, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -7511,7 +7511,7 @@
   {
     "id": "section-central-median-median-between-bus-corridors",
     "title": "Central median: median between bus corridors",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 12-foot median divides the avenue, while bus lanes and protected bicycle zones occupy the outer roadway.",
     "alt": "Central median: median between bus corridors. Illustrative section, 92 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot bus lane, 10-foot travel, 12-foot median, 10-foot travel, 11-foot bus lane, 3-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -7596,7 +7596,7 @@
   {
     "id": "section-turn-lane-allocation-three-lane-collector",
     "title": "Turn-lane allocation: three-lane collector",
-    "description": "Make the lane arrangement and its adjacent uses easy to read.",
+    "description": "A 10-foot center turn lane lies between two through lanes, with parking at both curbs.",
     "alt": "Turn-lane allocation: three-lane collector. Illustrative section, 60 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 10-foot turn lane, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Markings and operations",
     "view": "section",
@@ -7661,7 +7661,7 @@
   {
     "id": "section-turn-lane-allocation-turn-lane-and-curb-bicycle-lanes",
     "title": "Turn-lane allocation: turn lane and curb bicycle lanes",
-    "description": "Make the lane arrangement and its adjacent uses easy to read.",
+    "description": "The center turn lane remains between through traffic while 7-foot bicycle lanes occupy the curb edges.",
     "alt": "Turn-lane allocation: turn lane and curb bicycle lanes. Illustrative section, 60 feet total shown. 8-foot walk, 7-foot bike lane, 10-foot travel, 10-foot turn lane, 10-foot travel, 7-foot bike lane, 8-foot walk.",
     "category": "Markings and operations",
     "view": "section",
@@ -7726,7 +7726,7 @@
   {
     "id": "section-turn-lane-allocation-turn-lane-with-loading",
     "title": "Turn-lane allocation: turn lane with loading",
-    "description": "Make the lane arrangement and its adjacent uses easy to read.",
+    "description": "An 11-foot center turn lane serves access, with separate 9-foot loading bays outside the through lanes.",
     "alt": "Turn-lane allocation: turn lane with loading. Illustrative section, 79 feet total shown. 4-foot frontage, 10-foot walk, 9-foot loading, 11-foot travel, 11-foot turn lane, 11-foot travel, 9-foot loading, 10-foot walk, 4-foot frontage.",
     "category": "Markings and operations",
     "view": "section",
@@ -7800,7 +7800,7 @@
   {
     "id": "section-turn-lane-allocation-turn-lane-and-wide-sidewalks",
     "title": "Turn-lane allocation: turn lane and wide sidewalks",
-    "description": "Make the lane arrangement and its adjacent uses easy to read.",
+    "description": "A center turn lane serves access while 12-foot walks and 5-foot furnishing bands occupy both street edges.",
     "alt": "Turn-lane allocation: turn lane and wide sidewalks. Illustrative section, 72 feet total shown. 4-foot frontage, 12-foot walk, 5-foot furnish, 10-foot travel, 10-foot turn lane, 10-foot travel, 5-foot furnish, 12-foot walk, 4-foot frontage.",
     "category": "Markings and operations",
     "view": "section",
@@ -7872,7 +7872,7 @@
   {
     "id": "section-curb-loading-delivery-zone-beside-walking-space",
     "title": "Curb loading: delivery zone beside walking space",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 10-foot loading bay sits beside the commercial walk, outside two 11-foot through lanes.",
     "alt": "Curb loading: delivery zone beside walking space. Illustrative section, 62 feet total shown. 5-foot frontage, 10-foot walk, 10-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -7936,7 +7936,7 @@
   {
     "id": "section-curb-loading-loading-outside-a-protected-bikeway",
     "title": "Curb loading: loading outside a protected bikeway",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 4-foot buffer separates the loading bay from an 8-foot protected bikeway behind it.",
     "alt": "Curb loading: loading outside a protected bikeway. Illustrative section, 68 feet total shown. 4-foot frontage, 10-foot walk, 8-foot bike zone, 4-foot buffer, 10-foot loading, 11-foot travel, 11-foot travel, 10-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8007,7 +8007,7 @@
   {
     "id": "section-curb-loading-loading-and-passenger-pick-up",
     "title": "Curb loading: loading and passenger pick-up",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "Delivery loading and passenger pickup use opposite curb edges, with 12-foot walks behind both bays.",
     "alt": "Curb loading: loading and passenger pick-up. Illustrative section, 75 feet total shown. 5-foot frontage, 12-foot walk, 10-foot loading, 11-foot travel, 11-foot travel, 9-foot pick-up, 12-foot walk, 5-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -8075,7 +8075,7 @@
   {
     "id": "section-curb-loading-one-way-loading-street",
     "title": "Curb loading: one-way loading street",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 10-foot loading bay serves two same-direction travel lanes, with parking and furnishings on the opposite side.",
     "alt": "Curb loading: one-way loading street. Illustrative section, 72 feet total shown. 4-foot frontage, 10-foot walk, 10-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 5-foot furnish, 10-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -8148,7 +8148,7 @@
   {
     "id": "section-passenger-pick-up-passenger-loading-at-one-curb",
     "title": "Passenger pick-up: passenger loading at one curb",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "The 9-foot pickup bay lies outside through traffic, beside a 12-foot walking route.",
     "alt": "Passenger pick-up: passenger loading at one curb. Illustrative section, 60 feet total shown. 4-foot frontage, 12-foot walk, 9-foot pick-up, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8214,7 +8214,7 @@
   {
     "id": "section-passenger-pick-up-passenger-loading-and-cycling",
     "title": "Passenger pick-up: passenger loading and cycling",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "The protected bicycle zone passes behind passenger pickup, with a separate 4-foot transfer buffer.",
     "alt": "Passenger pick-up: passenger loading and cycling. Illustrative section, 67 feet total shown. 4-foot frontage, 10-foot walk, 8-foot bike zone, 4-foot buffer, 9-foot pick-up, 11-foot travel, 11-foot travel, 10-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8287,7 +8287,7 @@
   {
     "id": "section-passenger-pick-up-two-passenger-loading-edges",
     "title": "Passenger pick-up: two passenger loading edges",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "Two 10-foot pickup bays serve opposite curb edges, with 12-foot walking routes behind them.",
     "alt": "Passenger pick-up: two passenger loading edges. Illustrative section, 74 feet total shown. 4-foot frontage, 12-foot walk, 10-foot pick-up, 11-foot travel, 11-foot travel, 10-foot pick-up, 12-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -8356,7 +8356,7 @@
   {
     "id": "section-passenger-pick-up-waiting-space-behind-a-bike-crossing",
     "title": "Passenger pick-up: waiting space behind a bike crossing",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 10-foot waiting island lies between the pickup bay and bikeway; pedestrian crossing connections need a plan detail.",
     "alt": "Passenger pick-up: waiting space behind a bike crossing. Illustrative section, 73 feet total shown. 4-foot frontage, 12-foot walk, 8-foot bike zone, 10-foot boarding, 9-foot pick-up, 11-foot travel, 11-foot travel, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8431,7 +8431,7 @@
   {
     "id": "section-school-frontage-wide-school-side-walking-route",
     "title": "School frontage: wide school-side walking route",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 14-foot walking route and separate furnishing band sit behind the pickup bay along the school frontage.",
     "alt": "School frontage: wide school-side walking route. Illustrative section, 69 feet total shown. 5-foot frontage, 14-foot walk, 6-foot furnish, 9-foot pick-up, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8504,7 +8504,7 @@
   {
     "id": "section-school-frontage-separate-bus-loading-lane",
     "title": "School frontage: separate bus loading lane",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 10-foot boarding band serves the school bus bay, keeping bus waiting outside the 14-foot walk.",
     "alt": "School frontage: separate bus loading lane. Illustrative section, 75 feet total shown. 5-foot frontage, 14-foot walk, 10-foot boarding, 11-foot school bus, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8579,7 +8579,7 @@
   {
     "id": "section-school-frontage-protected-student-bikeway",
     "title": "School frontage: protected student bikeway",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "The school-side bikeway is 10 feet wide with planted separation; the opposite track sits behind parking.",
     "alt": "School frontage: protected student bikeway. Illustrative section, 77 feet total shown. 4-foot frontage, 12-foot walk, 10-foot bike zone, 5-foot plant buffer, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -8663,7 +8663,7 @@
   {
     "id": "section-school-frontage-school-promenade-without-curb-parking",
     "title": "School frontage: school promenade without curb parking",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 16-foot school-side walk and furnishing bands occupy curb space without pickup or parking lanes.",
     "alt": "School frontage: school promenade without curb parking. Illustrative section, 68 feet total shown. 6-foot frontage, 16-foot walk, 6-foot furnish, 10-foot travel, 10-foot travel, 6-foot furnish, 10-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -8732,7 +8732,7 @@
   {
     "id": "section-school-bicycle-route-wide-paired-protected-zones",
     "title": "School bicycle route: wide paired protected zones",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Two 10-foot bicycle zones have 5-foot planted separation from traffic, beside 12-foot walking routes.",
     "alt": "School bicycle route: wide paired protected zones. Illustrative section, 74 feet total shown. 12-foot walk, 10-foot bike zone, 5-foot plant buffer, 10-foot travel, 10-foot travel, 5-foot plant buffer, 10-foot bike zone, 12-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -8801,7 +8801,7 @@
   {
     "id": "section-school-bicycle-route-one-two-way-school-track",
     "title": "School bicycle route: one two-way school track",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 16-foot two-way track concentrates both cycling directions along the school side, behind planted separation.",
     "alt": "School bicycle route: one two-way school track. Illustrative section, 73 feet total shown. 4-foot frontage, 12-foot walk, 16-foot 2-way bike, 6-foot plant buffer, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -8874,7 +8874,7 @@
   {
     "id": "section-school-bicycle-route-track-behind-the-school-bus-island",
     "title": "School bicycle route: track behind the school bus island",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "A 10-foot bikeway runs behind the 12-foot school bus island, keeping buses outside the bicycle route.",
     "alt": "School bicycle route: track behind the school bus island. Illustrative section, 80 feet total shown. 5-foot frontage, 12-foot walk, 10-foot bike zone, 12-foot boarding, 11-foot school bus, 10-foot travel, 10-foot travel, 10-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -8947,7 +8947,7 @@
   {
     "id": "section-school-bicycle-route-shared-school-access-path",
     "title": "School bicycle route: shared school access path",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "The 18-foot school access path shares walking and cycling space behind an 8-foot planted roadside strip.",
     "alt": "School bicycle route: shared school access path. Illustrative section, 67 feet total shown. 6-foot planting, 18-foot shared path, 8-foot planting, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -9015,7 +9015,7 @@
   {
     "id": "section-neighborhood-greenway-planted-curbside-bands",
     "title": "Neighborhood greenway: planted curbside bands",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "Eight-foot planted curb bands separate walking from two travel lanes; no parking lane is shown.",
     "alt": "Neighborhood greenway: planted curbside bands. Illustrative section, 52 feet total shown. 8-foot walk, 8-foot planting, 10-foot travel, 10-foot travel, 8-foot planting, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -9075,8 +9075,8 @@
   {
     "id": "section-neighborhood-greenway-protected-bikes-and-tree-bands",
     "title": "Neighborhood greenway: protected bikes and tree bands",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
-    "alt": "Neighborhood greenway: protected bikes and tree bands. Illustrative section, 72 feet total shown. 8-foot walk, 6-foot planting, 8-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot travel, 4-foot plant buffer, 8-foot bike zone, 6-foot planting, 8-foot walk.",
+    "description": "Protected bicycle zones sit between sidewalk tree bands and planted separators beside traffic.",
+    "alt": "Neighborhood greenway: protected bikes and tree bands. Illustrative section, 72 feet total shown. 8-foot walk, 6-foot trees, 8-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot travel, 4-foot plant buffer, 8-foot bike zone, 6-foot trees, 8-foot walk.",
     "category": "Street context",
     "view": "section",
     "src": "/illustrations/sections/section-neighborhood-greenway-protected-bikes-and-tree-bands.webp",
@@ -9092,8 +9092,8 @@
       "Protected bikes and tree bands",
       "bike zone",
       "plant buffer",
-      "planting",
       "travel",
+      "trees",
       "walk"
     ],
     "related": [
@@ -9108,7 +9108,7 @@
           "width_ft": 8.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 6.0
         },
         {
@@ -9136,7 +9136,7 @@
           "width_ft": 8.0
         },
         {
-          "label": "Planting",
+          "label": "Trees",
           "width_ft": 6.0
         },
         {
@@ -9153,7 +9153,7 @@
   {
     "id": "section-neighborhood-greenway-shared-paths-on-both-sides",
     "title": "Neighborhood greenway: shared paths on both sides",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "Fourteen-foot shared paths run on both sides, separated from traffic by 8-foot planted bands.",
     "alt": "Neighborhood greenway: shared paths on both sides. Illustrative section, 64 feet total shown. 14-foot shared path, 8-foot planting, 10-foot travel, 10-foot travel, 8-foot planting, 14-foot shared path.",
     "category": "Street context",
     "view": "section",
@@ -9213,7 +9213,7 @@
   {
     "id": "section-neighborhood-greenway-central-green-corridor",
     "title": "Neighborhood greenway: central green corridor",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "A 20-foot planted center divides the two travel directions, while parking remains at both curbs.",
     "alt": "Neighborhood greenway: central green corridor. Illustrative section, 70 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 20-foot median, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -9280,7 +9280,7 @@
   {
     "id": "section-boulevard-frontage-local-access-parallel-to-main-lanes",
     "title": "Boulevard frontage: local access parallel to main lanes",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "Local access lanes and parking sit outside planted separators from the four-lane main carriageway.",
     "alt": "Boulevard frontage: local access parallel to main lanes. Illustrative section, 120 feet total shown. 8-foot walk, 7-foot parking, 10-foot service, 8-foot plant buffer, 11-foot travel, 11-foot travel, 10-foot median, 11-foot travel, 11-foot travel, 8-foot plant buffer, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -9373,7 +9373,7 @@
   {
     "id": "section-boulevard-frontage-one-access-edge-becomes-a-cycle-route",
     "title": "Boulevard frontage: one access edge becomes a cycle route",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "One former access edge carries a two-way cycle track; the other retains a local access lane and parking.",
     "alt": "Boulevard frontage: one access edge becomes a cycle route. Illustrative section, 119 feet total shown. 8-foot walk, 16-foot 2-way bike, 8-foot plant buffer, 11-foot travel, 11-foot travel, 10-foot median, 11-foot travel, 11-foot travel, 8-foot plant buffer, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -9463,8 +9463,8 @@
   {
     "id": "section-boulevard-frontage-frontage-path-and-tree-band",
     "title": "Boulevard frontage: frontage path and tree band",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
-    "alt": "Boulevard frontage: frontage path and tree band. Illustrative section, 106 feet total shown. 10-foot walk path, 6-foot furnish, 16-foot 2-way bike, 8-foot plant buffer, 11-foot travel, 11-foot travel, 12-foot median, 11-foot travel, 11-foot travel, 10-foot walk.",
+    "description": "Separate walking, furnishing and two-way cycling bands serve one frontage outside the main roadway.",
+    "alt": "Boulevard frontage: frontage path and tree band. Illustrative section, 106 feet total shown. 10-foot walk path, 6-foot trees, 16-foot 2-way bike, 8-foot plant buffer, 11-foot travel, 11-foot travel, 12-foot median, 11-foot travel, 11-foot travel, 10-foot walk.",
     "category": "Street context",
     "view": "section",
     "src": "/illustrations/sections/section-boulevard-frontage-frontage-path-and-tree-band.webp",
@@ -9479,10 +9479,10 @@
       "Boulevard frontage",
       "Frontage path and tree band",
       "2-way bike",
-      "furnish",
       "median",
       "plant buffer",
       "travel",
+      "trees",
       "walk",
       "walk path"
     ],
@@ -9498,7 +9498,7 @@
           "width_ft": 10.0
         },
         {
-          "label": "Furnish",
+          "label": "Trees",
           "width_ft": 6.0
         },
         {
@@ -9543,7 +9543,7 @@
   {
     "id": "section-boulevard-frontage-transit-boulevard-with-local-access",
     "title": "Boulevard frontage: transit boulevard with local access",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "Local access lanes remain at the edges, while bus lanes provide priority beside the main general lanes.",
     "alt": "Boulevard frontage: transit boulevard with local access. Illustrative section, 120 feet total shown. 8-foot walk, 7-foot parking, 10-foot service, 8-foot plant buffer, 11-foot bus lane, 11-foot travel, 10-foot median, 11-foot travel, 11-foot bus lane, 8-foot plant buffer, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -9639,7 +9639,7 @@
   {
     "id": "section-one-way-street-one-through-lane-and-parking",
     "title": "One-way street: one through lane and parking",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "One 10-foot through lane operates in a single direction between the two parking lanes.",
     "alt": "One-way street: one through lane and parking. Illustrative section, 40 feet total shown. 8-foot walk, 7-foot parking, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -9695,7 +9695,7 @@
   {
     "id": "section-one-way-street-two-through-lanes-and-loading",
     "title": "One-way street: two through lanes and loading",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two same-direction through lanes pass a loading bay on one side and parking on the other.",
     "alt": "One-way street: two through lanes and loading. Illustrative section, 58 feet total shown. 10-foot walk, 9-foot loading, 11-foot travel, 11-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -9756,7 +9756,7 @@
   {
     "id": "section-one-way-street-protected-track-on-one-curb",
     "title": "One-way street: protected track on one curb",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "The protected bikeway follows the motor-vehicle direction behind a 3-foot separator on one curb.",
     "alt": "One-way street: protected track on one curb. Illustrative section, 58 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot travel, 11-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -9824,7 +9824,7 @@
   {
     "id": "section-one-way-street-two-way-bicycle-track-on-one-curb",
     "title": "One-way street: two-way bicycle track on one curb",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 16-foot track carries bicycles in both directions beside the single-direction motor-vehicle lane.",
     "alt": "One-way street: two-way bicycle track on one curb. Illustrative section, 58 feet total shown. 10-foot walk, 16-foot 2-way bike, 4-foot plant buffer, 11-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -9888,7 +9888,7 @@
   {
     "id": "section-service-street-loading-on-both-edges",
     "title": "Service street: loading on both edges",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "Two 10-foot loading bays occupy the curb edges, with two-way service traffic in the center.",
     "alt": "Service street: loading on both edges. Illustrative section, 56 feet total shown. 8-foot walk, 10-foot loading, 10-foot service, 10-foot service, 10-foot loading, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -9946,7 +9946,7 @@
   {
     "id": "section-service-street-one-delivery-edge-and-protected-path",
     "title": "Service street: one delivery edge and protected path",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "The shared path is behind a 5-foot planted separator; loading occupies the opposite service-street edge.",
     "alt": "Service street: one delivery edge and protected path. Illustrative section, 59 feet total shown. 14-foot shared path, 5-foot plant buffer, 11-foot service, 11-foot service, 10-foot loading, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -10008,7 +10008,7 @@
   {
     "id": "section-service-street-service-street-with-a-central-turn-lane",
     "title": "Service street: service street with a central turn lane",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "An 11-foot center turn lane serves access between the service lanes, with loading at both curbs.",
     "alt": "Service street: service street with a central turn lane. Illustrative section, 69 feet total shown. 8-foot walk, 10-foot loading, 11-foot service, 11-foot turn lane, 11-foot service, 10-foot loading, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -10071,7 +10071,7 @@
   {
     "id": "section-service-street-wide-walking-route-past-loading",
     "title": "Service street: wide walking route past loading",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 14-foot walking route passes the loading frontage while a 10-foot bay keeps deliveries outside service traffic.",
     "alt": "Service street: wide walking route past loading. Illustrative section, 65 feet total shown. 4-foot frontage, 14-foot walk, 10-foot loading, 11-foot service, 11-foot service, 7-foot parking, 8-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -10135,7 +10135,7 @@
   {
     "id": "section-compact-commercial-corridor-one-parking-edge-retained",
     "title": "Compact commercial corridor: one parking edge retained",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "One parking edge serves two 10-foot travel lanes, while 9-foot walks run along both frontages.",
     "alt": "Compact commercial corridor: one parking edge retained. Illustrative section, 51 feet total shown. 3-foot frontage, 9-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 9-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -10200,7 +10200,7 @@
   {
     "id": "section-compact-commercial-corridor-loading-replaces-parking",
     "title": "Compact commercial corridor: loading replaces parking",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 9-foot loading bay serves the commercial frontage, replacing the curb function otherwise assigned to parking.",
     "alt": "Compact commercial corridor: loading replaces parking. Illustrative section, 53 feet total shown. 3-foot frontage, 9-foot walk, 9-foot loading, 10-foot travel, 10-foot travel, 9-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -10265,7 +10265,7 @@
   {
     "id": "section-compact-commercial-corridor-single-side-two-way-bikeway",
     "title": "Compact commercial corridor: single-side two-way bikeway",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 14-foot two-way track occupies one street edge, separated from traffic by a 3-foot curb zone.",
     "alt": "Compact commercial corridor: single-side two-way bikeway. Illustrative section, 59 feet total shown. 3-foot frontage, 8-foot walk, 14-foot 2-way bike, 3-foot separator, 10-foot travel, 10-foot travel, 8-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -10337,7 +10337,7 @@
   {
     "id": "section-compact-commercial-corridor-bus-priority-on-a-one-way-street",
     "title": "Compact commercial corridor: bus priority on a one-way street",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "An 11-foot bus lane and 10-foot general lane operate in one direction, with loading on the opposite curb.",
     "alt": "Compact commercial corridor: bus priority on a one-way street. Illustrative section, 56 feet total shown. 3-foot frontage, 10-foot walk, 11-foot bus lane, 10-foot travel, 9-foot loading, 10-foot walk, 3-foot frontage.",
     "category": "Street sections",
     "view": "section",
@@ -10405,7 +10405,7 @@
   {
     "id": "section-quick-build-separation-painted-buffers-beside-the-bicycle-zones",
     "title": "Quick-build separation: painted buffers beside the bicycle zones",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Four-foot painted buffers separate the bicycle zones from traffic; paint alone provides no vertical protection.",
     "alt": "Quick-build separation: painted buffers beside the bicycle zones. Illustrative section, 60 feet total shown. 8-foot walk, 8-foot bike zone, 4-foot buffer, 10-foot travel, 10-foot travel, 4-foot buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -10472,7 +10472,7 @@
   {
     "id": "section-quick-build-separation-low-separators-inside-wide-buffers",
     "title": "Quick-build separation: low separators inside wide buffers",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Four-foot raised separator zones provide physical division between bicycles and moving traffic.",
     "alt": "Quick-build separation: low separators inside wide buffers. Illustrative section, 60 feet total shown. 8-foot walk, 8-foot bike zone, 4-foot separator, 10-foot travel, 10-foot travel, 4-foot separator, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -10539,7 +10539,7 @@
   {
     "id": "section-quick-build-separation-parking-and-planted-protection",
     "title": "Quick-build separation: parking and planted protection",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "Planted buffers separate the bikeways from parked vehicles, with the parking lanes outside the bicycle routes.",
     "alt": "Quick-build separation: parking and planted protection. Illustrative section, 74 feet total shown. 8-foot walk, 8-foot bike zone, 4-foot plant buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 4-foot plant buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -10617,7 +10617,7 @@
   {
     "id": "section-quick-build-separation-flexible-transition-to-a-boarding-island",
     "title": "Quick-build separation: flexible transition to a boarding island",
-    "description": "Read the bike space, separation and adjacent uses as distinct allocations.",
+    "description": "One bikeway passes behind a boarding island; the opposite edge uses parking and a buffer for separation.",
     "alt": "Quick-build separation: flexible transition to a boarding island. Illustrative section, 87 feet total shown. 10-foot walk, 8-foot bike zone, 10-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 10-foot walk.",
     "category": "Bikeways",
     "view": "section",
@@ -10699,7 +10699,7 @@
   {
     "id": "section-traffic-calmed-street-planting-reduces-carriageway-space",
     "title": "Traffic-calmed street: planting reduces carriageway space",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "Seven-foot planted curb bands frame a two-lane carriageway; the section shows the resulting space allocation.",
     "alt": "Traffic-calmed street: planting reduces carriageway space. Illustrative section, 50 feet total shown. 8-foot walk, 7-foot planting, 10-foot travel, 10-foot travel, 7-foot planting, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -10757,7 +10757,7 @@
   {
     "id": "section-traffic-calmed-street-a-wide-median-divides-directions",
     "title": "Traffic-calmed street: a wide median divides directions",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "A 14-foot median divides the travel directions, with 10-foot walks outside both curbs.",
     "alt": "Traffic-calmed street: a wide median divides directions. Illustrative section, 54 feet total shown. 10-foot walk, 10-foot travel, 14-foot median, 10-foot travel, 10-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -10811,7 +10811,7 @@
   {
     "id": "section-traffic-calmed-street-parking-pockets-with-wide-walking-edges",
     "title": "Traffic-calmed street: parking pockets with wide walking edges",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "Twelve-foot walks occupy both frontages while parking remains beside the two 10-foot travel lanes.",
     "alt": "Traffic-calmed street: parking pockets with wide walking edges. Illustrative section, 66 feet total shown. 4-foot frontage, 12-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 12-foot walk, 4-foot frontage.",
     "category": "Traffic calming",
     "view": "section",
@@ -10880,7 +10880,7 @@
   {
     "id": "section-traffic-calmed-street-cycling-space-replaces-excess-roadway",
     "title": "Traffic-calmed street: cycling space replaces excess roadway",
-    "description": "Compare the space assigned to moving vehicles, planting and people.",
+    "description": "Two 10-foot bicycle zones and 6-foot planted separators occupy the edges outside the two travel lanes.",
     "alt": "Traffic-calmed street: cycling space replaces excess roadway. Illustrative section, 68 feet total shown. 8-foot walk, 10-foot bike zone, 6-foot plant buffer, 10-foot travel, 10-foot travel, 6-foot plant buffer, 10-foot bike zone, 8-foot walk.",
     "category": "Traffic calming",
     "view": "section",
@@ -10949,7 +10949,7 @@
   {
     "id": "section-protected-path-at-a-road-edge-shared-path-behind-a-separator",
     "title": "Protected path at a road edge: shared path behind a separator",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 16-foot shared path lies behind 6 feet of planted separation from the roadway.",
     "alt": "Protected path at a road edge: shared path behind a separator. Illustrative section, 59 feet total shown. 16-foot shared path, 6-foot plant buffer, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11013,7 +11013,7 @@
   {
     "id": "section-protected-path-at-a-road-edge-walking-and-cycling-separated",
     "title": "Protected path at a road edge: walking and cycling separated",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Walking and cycling have separate routes before a 6-foot planted separator meets the roadway.",
     "alt": "Protected path at a road edge: walking and cycling separated. Illustrative section, 73 feet total shown. 10-foot walk path, 4-foot furnish, 16-foot 2-way bike, 6-foot plant buffer, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11087,7 +11087,7 @@
   {
     "id": "section-protected-path-at-a-road-edge-path-outside-a-bus-lane",
     "title": "Protected path at a road edge: path outside a bus lane",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "The shared path sits outside planted separation from a bus lane, keeping path users out of transit space.",
     "alt": "Protected path at a road edge: path outside a bus lane. Illustrative section, 74 feet total shown. 16-foot shared path, 6-foot plant buffer, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 10-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11155,7 +11155,7 @@
   {
     "id": "section-protected-path-at-a-road-edge-path-separated-from-loading",
     "title": "Protected path at a road edge: path separated from loading",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "The walking route and two-way track run behind planted separation from a 10-foot loading bay.",
     "alt": "Protected path at a road edge: path separated from loading. Illustrative section, 76 feet total shown. 10-foot walk path, 4-foot furnish, 16-foot 2-way bike, 6-foot plant buffer, 10-foot loading, 11-foot travel, 11-foot travel, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11229,7 +11229,7 @@
   {
     "id": "section-work-zone-continuity-temporary-walk-beside-a-work-area",
     "title": "Work-zone continuity: temporary walk beside a work area",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "An 8-foot temporary walking route lies between the work buffer and roadway separator.",
     "alt": "Work-zone continuity: temporary walk beside a work area. Illustrative section, 59 feet total shown. 10-foot work area, 3-foot work buffer, 8-foot walk, 3-foot separator, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11302,7 +11302,7 @@
   {
     "id": "section-work-zone-continuity-temporary-protected-bicycle-space",
     "title": "Work-zone continuity: temporary protected bicycle space",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Walking and cycling retain separate 8-foot bands alongside the work zone, behind a roadway separator.",
     "alt": "Work-zone continuity: temporary protected bicycle space. Illustrative section, 63 feet total shown. 12-foot work area, 4-foot work buffer, 8-foot walk, 8-foot bike zone, 3-foot separator, 10-foot travel, 10-foot travel, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11375,7 +11375,7 @@
   {
     "id": "section-work-zone-continuity-shared-temporary-route",
     "title": "Work-zone continuity: shared temporary route",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 14-foot temporary route shares walking and cycling space between the work buffer and roadway separator.",
     "alt": "Work-zone continuity: shared temporary route. Illustrative section, 63 feet total shown. 14-foot work area, 4-foot work buffer, 14-foot shared path, 3-foot separator, 10-foot travel, 10-foot travel, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11444,7 +11444,7 @@
   {
     "id": "section-work-zone-continuity-work-area-behind-a-maintained-sidewalk",
     "title": "Work-zone continuity: work area behind a maintained sidewalk",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "Work remains behind the sidewalk buffer, while a 10-foot walking route continues beside furnishing and parking.",
     "alt": "Work-zone continuity: work area behind a maintained sidewalk. Illustrative section, 71 feet total shown. 12-foot work area, 3-foot work buffer, 10-foot walk, 4-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -11521,7 +11521,7 @@
   {
     "id": "section-curbside-public-space-parklet-and-retained-parking",
     "title": "Curbside public space: parklet and retained parking",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A 10-foot parklet occupies one curb edge, with a continuous walk behind it and parking across the street.",
     "alt": "Curbside public space: parklet and retained parking. Illustrative section, 65 feet total shown. 4-foot frontage, 10-foot walk, 10-foot parklet, 10-foot travel, 10-foot travel, 7-foot parking, 10-foot walk, 4-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -11591,7 +11591,7 @@
   {
     "id": "section-curbside-public-space-public-space-on-both-sides",
     "title": "Curbside public space: public space on both sides",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "Ten-foot parklets occupy both curb edges, with separate 12-foot walking routes behind them.",
     "alt": "Curbside public space: public space on both sides. Illustrative section, 76 feet total shown. 6-foot frontage, 12-foot walk, 10-foot parklet, 10-foot travel, 10-foot travel, 10-foot parklet, 12-foot walk, 6-foot frontage.",
     "category": "Curb and parking",
     "view": "section",
@@ -11660,7 +11660,7 @@
   {
     "id": "section-curbside-public-space-bikeway-outside-a-planting-zone",
     "title": "Curbside public space: bikeway outside a planting zone",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "The bikeway lies outside the public-space band, with planted separation between riders and moving traffic.",
     "alt": "Curbside public space: bikeway outside a planting zone. Illustrative section, 68 feet total shown. 4-foot frontage, 12-foot walk, 10-foot parklet, 8-foot bike zone, 4-foot plant buffer, 10-foot travel, 10-foot travel, 10-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -11733,7 +11733,7 @@
   {
     "id": "section-curbside-public-space-planted-walking-edge-beside-a-path",
     "title": "Curbside public space: planted walking edge beside a path",
-    "description": "Show the curb function and the space it takes from the whole street.",
+    "description": "A walking route and shared path have a furnishing band between them, plus planted separation from traffic.",
     "alt": "Curbside public space: planted walking edge beside a path. Illustrative section, 74 feet total shown. 4-foot frontage, 12-foot walk path, 6-foot furnish, 16-foot shared path, 6-foot plant buffer, 10-foot travel, 10-foot travel, 10-foot walk.",
     "category": "Curb and parking",
     "view": "section",
@@ -11807,7 +11807,7 @@
   {
     "id": "section-neighborhood-access-corridor-shared-path-and-local-access",
     "title": "Neighborhood access corridor: shared path and local access",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "A 14-foot shared path sits behind planting from two-way local access traffic and opposite-side parking.",
     "alt": "Neighborhood access corridor: shared path and local access. Illustrative section, 55 feet total shown. 14-foot shared path, 6-foot planting, 10-foot service, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -11871,7 +11871,7 @@
   {
     "id": "section-neighborhood-access-corridor-two-way-track-and-delivery-space",
     "title": "Neighborhood access corridor: two-way track and delivery space",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "The two-way cycle track stays behind planted separation, while a delivery bay serves the opposite curb.",
     "alt": "Neighborhood access corridor: two-way track and delivery space. Illustrative section, 65 feet total shown. 8-foot walk, 14-foot 2-way bike, 5-foot plant buffer, 10-foot service, 10-foot service, 10-foot loading, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -11939,7 +11939,7 @@
   {
     "id": "section-neighborhood-access-corridor-broad-pedestrian-route-and-service-lane",
     "title": "Neighborhood access corridor: broad pedestrian route and service lane",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "A 16-foot walking route and furnishing band sit beside a single service lane and parking.",
     "alt": "Neighborhood access corridor: broad pedestrian route and service lane. Illustrative section, 47 feet total shown. 16-foot walk path, 6-foot furnish, 10-foot service, 7-foot parking, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -11999,7 +11999,7 @@
   {
     "id": "section-neighborhood-access-corridor-separated-walking-cycling-and-service",
     "title": "Neighborhood access corridor: separated walking cycling and service",
-    "description": "Coordinate walking, cycling, access and landscape space in one allocation.",
+    "description": "Walking, two-way cycling and a service lane each have separate allocations, with loading beside the service lane.",
     "alt": "Neighborhood access corridor: separated walking cycling and service. Illustrative section, 62 feet total shown. 10-foot walk path, 5-foot furnish, 14-foot 2-way bike, 5-foot plant buffer, 10-foot service, 10-foot loading, 8-foot walk.",
     "category": "Street context",
     "view": "section",
@@ -12069,7 +12069,7 @@
   {
     "id": "section-planted-transit-corridor-central-transit-with-landscape-edges",
     "title": "Planted transit corridor: central transit with landscape edges",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Two opposing bus lanes form the center; planted strips separate transit from the outer bicycle routes.",
     "alt": "Planted transit corridor: central transit with landscape edges. Illustrative section, 70 feet total shown. 10-foot walk, 8-foot bike zone, 6-foot plant buffer, 11-foot bus lane, 11-foot bus lane, 6-foot plant buffer, 8-foot bike zone, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -12138,7 +12138,7 @@
   {
     "id": "section-planted-transit-corridor-planted-separation-and-general-traffic",
     "title": "Planted transit corridor: planted separation and general traffic",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Each direction has a bus lane and general lane, with a center median and planted bikeway separation.",
     "alt": "Planted transit corridor: planted separation and general traffic. Illustrative section, 94 feet total shown. 8-foot walk, 8-foot bike zone, 5-foot plant buffer, 11-foot bus lane, 10-foot travel, 10-foot median, 10-foot travel, 11-foot bus lane, 5-foot plant buffer, 8-foot bike zone, 8-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -12221,7 +12221,7 @@
   {
     "id": "section-planted-transit-corridor-boarding-islands-in-a-green-corridor",
     "title": "Planted transit corridor: boarding islands in a green corridor",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Twelve-foot boarding islands serve opposing bus lanes, with bikeways behind them and an 8-foot center median.",
     "alt": "Planted transit corridor: boarding islands in a green corridor. Illustrative section, 90 feet total shown. 10-foot walk, 8-foot bike zone, 12-foot boarding, 11-foot bus lane, 8-foot median, 11-foot bus lane, 12-foot boarding, 8-foot bike zone, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -12295,7 +12295,7 @@
   {
     "id": "section-planted-transit-corridor-transit-and-parallel-walk-bike-path",
     "title": "Planted transit corridor: transit and parallel walk-bike path",
-    "description": "Keep movement, boarding and walking space visible in the same section.",
+    "description": "Walking and two-way cycling run beside the bus-only corridor, separated from buses by an 8-foot planted strip.",
     "alt": "Planted transit corridor: transit and parallel walk-bike path. Illustrative section, 78 feet total shown. 10-foot walk path, 4-foot furnish, 16-foot 2-way bike, 8-foot plant buffer, 11-foot bus lane, 11-foot bus lane, 8-foot plant buffer, 10-foot walk.",
     "category": "Transit",
     "view": "section",
@@ -12366,7 +12366,7 @@
   {
     "id": "section-industrial-street-wider-freight-travel-lanes",
     "title": "Industrial street: wider freight travel lanes",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Two 12-foot freight travel lanes run between 10-foot loading bays, with 8-foot walks outside the curbs.",
     "alt": "Industrial street: wider freight travel lanes. Illustrative section, 60 feet total shown. 8-foot walk, 10-foot loading, 12-foot travel, 12-foot travel, 10-foot loading, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -12426,7 +12426,7 @@
   {
     "id": "section-industrial-street-freight-access-with-a-protected-path",
     "title": "Industrial street: freight access with a protected path",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 16-foot shared path stays behind an 8-foot planted separator from freight traffic and opposite-side loading.",
     "alt": "Industrial street: freight access with a protected path. Illustrative section, 66 feet total shown. 16-foot shared path, 8-foot plant buffer, 12-foot travel, 12-foot travel, 10-foot loading, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -12488,7 +12488,7 @@
   {
     "id": "section-industrial-street-freight-turn-lane-and-cycle-track",
     "title": "Industrial street: freight turn lane and cycle track",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "A 12-foot freight turn lane serves access; the two-way cycle track stays behind planted separation.",
     "alt": "Industrial street: freight turn lane and cycle track. Illustrative section, 84 feet total shown. 8-foot walk, 16-foot 2-way bike, 6-foot plant buffer, 12-foot travel, 12-foot turn lane, 12-foot travel, 10-foot loading, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -12559,7 +12559,7 @@
   {
     "id": "section-industrial-street-separate-walking-and-cycling-by-loading",
     "title": "Industrial street: separate walking and cycling by loading",
-    "description": "A complete allocation from one street edge to the other.",
+    "description": "Walking and two-way cycling remain outside a planted separator from loading and the two freight travel lanes.",
     "alt": "Industrial street: separate walking and cycling by loading. Illustrative section, 77 feet total shown. 3-foot frontage, 10-foot walk, 16-foot 2-way bike, 6-foot plant buffer, 10-foot loading, 12-foot travel, 12-foot travel, 8-foot walk.",
     "category": "Street sections",
     "view": "section",
@@ -12630,7 +12630,7 @@
   {
     "id": "section-library-and-civic-frontage-wide-approach-and-passenger-loading",
     "title": "Library and civic frontage: wide approach and passenger loading",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 16-foot civic walking route and 6-foot furnishing band sit behind a 10-foot passenger loading bay.",
     "alt": "Library and civic frontage: wide approach and passenger loading. Illustrative section, 75 feet total shown. 6-foot frontage, 16-foot walk, 6-foot furnish, 10-foot pick-up, 10-foot travel, 10-foot travel, 7-foot parking, 10-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",
@@ -12701,7 +12701,7 @@
   {
     "id": "section-library-and-civic-frontage-civic-promenade-with-cycling",
     "title": "Library and civic frontage: civic promenade with cycling",
-    "description": "Separate the clear walking route from furniture, planting and other street uses.",
+    "description": "A 16-foot promenade and 16-foot two-way track provide separate walking and cycling access to the civic frontage.",
     "alt": "Library and civic frontage: civic promenade with cycling. Illustrative section, 80 feet total shown. 6-foot frontage, 16-foot walk path, 6-foot furnish, 16-foot 2-way bike, 6-foot plant buffer, 10-foot travel, 10-foot travel, 10-foot walk.",
     "category": "Walking and accessibility",
     "view": "section",

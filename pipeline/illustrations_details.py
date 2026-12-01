@@ -189,7 +189,7 @@ family('sidewalk-zones','Sidewalk zones','walk','accessibility','walk','detail',
 ('The sidewalk is more than a walking strip','Frontage, through movement, and street furniture each need an intentional place.',n('Frontage','Allow for building entries and activity.','Through zone','Keep the walking route continuous.','Furnishing zone','Locate trees and fixed objects together.'),{'scene':'basic','zones':[('Frontage',180),('Clear walking',460),('Furnishings',280)]}),
 ('A cafe changes the occupied frontage','Count chairs and people when testing the width left for walking.',n('Occupied chairs','Show the space used during service.','Clear walking','Measure outside occupied furniture.','Street edge','Keep fixed objects in a separate strip.'),{'scene':'cafe','zones':[('Dining',280),('Clear walking',390),('Furnishings',250)]}),
 ('A transit stop adds a waiting zone','People waiting for the bus need space alongside the sidewalk through route.',n('Waiting users','Show the queue at the stop.','Through movement','Keep a path past the waiting area.','Boarding link','Connect waiting to the bus doors.'),{'scene':'stop','zones':[('Frontage',140),('Clear walking',380),('Waiting',400)]}),
-('A school sidewalk needs group space','Family groups and strollers can occupy more of the frontage at arrival and dismissal.',n('Gathering','Provide a place to pause together.','Gate route','Keep the entrance connected.','Through walking','Preserve movement past the school.'),{'scene':'school','zones':[('Gathering',310),('Clear walking',390),('Trees',220)]}),
+('A school sidewalk needs group space','Waiting families, a continuous walking route, and planted space occupy three separate zones at arrival and dismissal.',n('Gathering','Keep waiting groups beside the walking route.','Clear walking','Preserve movement past the school.','Trees','Place trunks within the planted band.'),{'scene':'school','zones':[('Gathering',310),('Clear walking',390),('Trees',220)]}),
 ('A planted sidewalk still needs a direct route','Arrange planting so people do not have to weave around each tree opening.',n('Aligned planting','Keep openings in a consistent band.','Clear path','Avoid repeated pinch points.','Building access','Leave deliberate breaks at entries.'),{'scene':'plant','zones':[('Frontage',160),('Clear walking',430),('Planting',330)]})])
 family('pinchpoints','Clear sidewalk routes','walk','accessibility','walk','detail',[
 ('A pole can create a sidewalk pinch point','Measure clear space beside the pole, not to its centerline.',n('Object edge','Start clearance at the physical obstruction.','Usable passage','Check the remaining clear route.','Relocation option','Move equipment into the furniture band.'),{'obstacle':'FP-160','kind':'pole'}),
@@ -325,8 +325,13 @@ def planroad(c,x=140,y=345,w=900,h=355):
  c.rect((x,y,x+w,y+h),C['road'],r=6);c.rect((x,y-90,x+w,y),C['walk']);c.line((x,y,x+w,y),C['ink'],4)
  c.dash((x,y+h/2),(x+w,y+h/2),C['white'],5,38,28)
 
-def crossing(c,x,y,w=180,h=250):
- for xx in range(int(x),int(x+w),35):c.rect((xx,y,xx+19,y+h),C['white'])
+def crossing(c,x,y,w=180,h=250,travel='horizontal'):
+ # Continental bars run parallel to approaching traffic (MUTCD 3C.03).
+ # The default walking route crosses a horizontally oriented roadway.
+ if travel=='horizontal':
+  for yy in range(int(y)+4,int(y+h)-14,35):c.rect((x,yy,x+w,min(yy+19,y+h)),C['white'])
+ else:
+  for xx in range(int(x)+4,int(x+w)-14,35):c.rect((xx,y,min(xx+19,x+w),y+h),C['white'])
 
 def people(c,xs,y,h=150,ids=None):
  ids=ids or ['FP-046','FP-050','FP-056','FP-075']
@@ -340,7 +345,9 @@ def draw_sidewalk(c,p,i):
  scene=p['scene'];c.asset('FP-056' if scene=='basic' else 'FP-075',positions[1]-55,580,h=180);c.asset('FP-046',positions[1]+85,580,h=215)
  if scene=='cafe':c.asset('cafe-set',positions[0],580,w=180,view='front')
  elif scene=='stop':c.asset('FP-176',positions[2],580,h=265)
- elif scene=='school':people(c,[positions[0]-40,positions[0]+50],580,180,['FP-076','FP-065'])
+ elif scene=='school':
+  people(c,[positions[0]-40,positions[0]+50],580,180,['FP-076','FP-065'])
+  c.asset('FP-004',positions[2],580,h=310)
  elif scene=='plant':c.asset('FP-005',positions[2],580,h=340)
  else:c.asset('FP-004',positions[2],580,h=340)
  c.line((120,274,120,580),C['sand'],12);c.pill(260,266,'BUILDING EDGE');c.pill(970,266,'CURB EDGE')
@@ -581,7 +588,7 @@ def draw_side(c,p,i):
  c.rect((150,300,1100,500),C['walk']);c.rect((150,500,1100,790),C['road']);c.rect((475,280,775,790),C['road']);kind=p['kind']
  if kind in ['sidewalk','raised']:c.rect((475,350,775,480),C['walk']);c.line((475,350,775,350),C['ink'],3);c.line((475,480,775,480),C['ink'],3)
  else:
-  c.rect((475,300,550,500),C['walk'],r=15);c.rect((700,300,775,500),C['walk'],r=15);crossing(c,550,350,150,130)
+  c.rect((475,300,550,500),C['walk'],r=15);c.rect((700,300,775,500),C['walk'],r=15);crossing(c,550,350,150,130,travel='vertical')
  c.arrow((200,415),(1060,415),C['blue']);c.arrow((625,720),(625,515),C['green']);c.asset('person',350,440,h=65,view='top');c.asset('sedan-blue',625,740,h=200,view='top',rotate=90)
  if kind=='raised':
   for y in [332,490]:
@@ -695,13 +702,20 @@ def draw_axo(c,p,i):
   axo_arrow(c,(35,365),(675,365),C['blue']);axo_dot(c,365,255,1);axo_dot(c,600,365,2);axo_dot(c,65,310,3)
  elif family=='axo-boarding':
   band(c,130,240,C['walk']);band(c,240,320,C['green']);band(c,320,420,C['walk'])
-  for x in [190,215,240,265]:poly(c,[(x,240),(x+12,240),(x+12,320),(x,320)],C['white'])
+  for y in [243,269,295]:poly(c,[(190,y),(278,y),(278,y+12),(190,y+12)],C['white'])
   axo_obj(c,'bus-60' if mode=='long' else 'bus-40',370,105,w=500 if mode=='long' else 430)
   if mode=='shelter':axo_obj(c,'bus-shelter',480,180,h=180)
-  elif mode=='modular':axo_obj(c,'qb-bus-platform',400,190,w=420)
+  elif mode=='modular':
+   # Flat black modular deck; the old asset's chevrons do not represent a
+   # Vectorial platform. Show modules, boarding warning and access separately.
+   poly(c,[(135,140,7),(650,140,7),(650,225,7),(135,225,7)],C['ink'])
+   for x in range(150,650,35):axo_line(c,(x,140,7),(x,225,7),C['muted'],1)
+   poly(c,[(135,140,8),(650,140,8),(650,156,8),(135,156,8)],C['yellow'])
+   poly(c,[(135,140,0),(650,140,0),(650,140,7),(135,140,7)],C['red'])
+   poly(c,[(190,225,7),(278,225,7),(278,320,0),(190,320,0)],C['ink'])
   elif mode=='crossing':
    poly(c,[(170,240),(290,240),(290,320),(170,320)],C['bluepale'])
-   for x in [180,205,230,255,280]:poly(c,[(x,240),(x+12,240),(x+12,320),(x,320)],C['white'])
+   for y in [243,269,295]:poly(c,[(180,y),(290,y),(290,y+12),(180,y+12)],C['white'])
    axo_obj(c,'person',200,370,h=105);axo_obj(c,'person',140,380,h=100)
   elif mode=='long':
    axo_obj(c,'bench',580,185,w=125);axo_obj(c,'bus-stop-sign',90,185,h=130)

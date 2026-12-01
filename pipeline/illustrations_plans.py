@@ -174,6 +174,28 @@ class Plan:
         a=a.rotate(-90 if direction==1 else 90,expand=True,resample=Image.Resampling.BICUBIC)
         xx,yy=self.p(x,y);self.im.paste(a,(round(xx-a.width/2),round(yy-a.height/2)),a)
 
+    def pavement_word(self,word,x,y,direction=1,length=8,width=7):
+        """Draw a pavement word with its letter tops toward the travel direction.
+
+        Text is upright in a northbound reference frame before rotation. The
+        length is in the travel direction, rather than an ordinary map label.
+        """
+        f=font(72,"Bold")
+        box=f.getbbox(word)
+        a=Image.new("RGBA",(box[2]-box[0]+12,box[3]-box[1]+12),(0,0,0,0))
+        ImageDraw.Draw(a).text((6-box[0],6-box[1]),word,font=f,fill=C["white"])
+        a=a.resize((round(width*SCALE*SS),round(length*SCALE*SS)),Image.Resampling.LANCZOS)
+        a=a.rotate(-90 if direction==1 else 90,expand=True,resample=Image.Resampling.BICUBIC)
+        xx,yy=self.p(x,y);self.im.paste(a,(round(xx-a.width/2),round(yy-a.height/2)),a)
+        self.geometry.append(dict(kind="pavement_word",text=word,x=x,y=y,direction=direction,
+                                  letter_height_ft=length,word_width_ft=width))
+
+    def bus_lane_legend(self,x,y,direction=1):
+        # BUS is the first word encountered. 8 ft words and a 32 ft clear gap
+        # follow the supplied LADOT marking convention, with tops toward travel.
+        self.pavement_word("BUS",x,y,direction)
+        self.pavement_word("LANE",x+direction*40,y,direction)
+
     def bicycle(self,x,y,direction=1):
         # Riderless bicycle from the primary sharrow asset. FP-217 is deliberately
         # excluded because its historic rider silhouette is unsuitable here.
@@ -308,6 +330,7 @@ class Plan:
             self.ramp(x,y1,-1);self.ramp(x,y2,1)
         if stops:
             for cy,lw,d in self.lanes:
+                if cy+lw/2 <= y1 or cy-lw/2 >= y2:continue
                 sx=x-width/2-5 if d==1 else x+width/2+5
                 a,b=(sx-2,sx) if d==1 else (sx,sx+2)
                 self.rect(a,cy-lw/2+.5,b,cy+lw/2-.5,C["line"])
@@ -337,6 +360,7 @@ class Plan:
         self.features.append((n,x,y,title,body))
 
     def dimension(self,x1,y1,x2,y2,label):
+        self.geometry.append(dict(kind="dimension",x1=x1,y1=y1,x2=x2,y2=y2,length_ft=round(math.hypot(x2-x1,y2-y1),3),label=label))
         self.line([(x1,y1),(x2,y2)],C["slate"],.18)
         dx=x2-x1;dy=y2-y1;l=math.hypot(dx,dy)
         nx=-dy/l;ny=dx/l
@@ -424,6 +448,8 @@ def family_crosswalk(p,v):
     n,l,park,med=configs[v];p.street(n,l,park,median=med)
     x=[0,8,0,-8,0][v]
     p.crosswalk(x,width=12 if v==4 else 10)
+    width=12 if v==4 else 10
+    p.dimension(x-width/2,-p.half-8,x+width/2,-p.half-8,f"{width} ft crossing")
     if med:p.refuge(x,med,plant=v==3)
     p.traffic();p.parked(exclude=(x-20,x+20))
     p.person(x+1,-p.half-5);p.person(x-2,p.half+5)
@@ -433,7 +459,7 @@ def family_crosswalk(p,v):
 
 
 def family_curb_extension(p,v):
-    p.street(parking=8)
+    p.street(parking=8,median=8 if v==3 else 0)
     x=0;d=6 if v<3 else 7
     low=-p.half;high=p.half
     if v!=2:low=p.extension(x-12 if v==1 else x,-1,d,44 if v==4 else 36,planted=v==3,painted=v==4)
@@ -442,22 +468,30 @@ def family_curb_extension(p,v):
         # Offset curb bulbs frame a straight, unobstructed crossing.
         p.crosswalk(0,low,high)
     else:p.crosswalk(x,low,high)
+    if v==3:p.refuge(0,8)
     p.traffic();p.parked(exclude=(-30,30))
     p.feature(1,-12,low,"Shorter crossing","Curb extensions occupy the parking edge.")
-    p.feature(2,20,high,"Clear through lanes","The two 11 ft travel lanes remain continuous.")
+    p.feature(2,0 if v==3 else 20,0 if v==3 else high,"Median refuge" if v==3 else "Clear through lanes","The crossing also has a protected median waiting area." if v==3 else "The two 11 ft travel lanes remain continuous.")
     p.feature(3,44,p.half-4,"Defined curb use","Parking ends before the crossing area.")
 
 
 def family_refuge(p,v):
     med=[8,10,8,10,12][v];n=2 if v==1 else 1
-    p.street(n=n,median=med,lane=11 if n==2 else 12)
-    p.crosswalk(0,stops=True)
-    p.refuge(0,med,plant=v in [2,4])
+    p.street(n=n,median=med,lane=11 if n==2 else 12,parking=8 if v==2 else 0)
     if v==3:
-        p.rect(-5.7,-med/2,5.7,med/2,C["sidewalk"])
-        p.rect(-9,-med/2,1,0,C["white"]);p.rect(-1,0,9,med/2,C["white"])
+        p.crosswalk(-4,y1=-p.half,y2=-med/2,stops=True,ramps=False)
+        p.crosswalk(4,y1=med/2,y2=p.half,stops=True,ramps=False)
+        p.ramp(-4,-p.half,-1);p.ramp(4,p.half,1)
+    else:p.crosswalk(0,stops=True)
+    p.refuge(0,med,plant=v==4)
+    if v==3:
+        p.rect(-9,-med/2,9,med/2,C["white"])
+        p.rect(-8.5,-med/2,.5,-med/2+2,C["gold"])
+        p.rect(-.5,med/2-2,8.5,med/2,C["gold"])
         p.line([(-4,-med/2),(-4,0),(4,0),(4,med/2)],C["blue"],.6,dash=(1.4,1.2))
     p.traffic()
+    if v==2:p.parked(exclude=(-27,27))
+    p.dimension(52,-med/2,52,med/2,f"{med} ft median")
     p.feature(1,0,0,"Protected waiting area","A level opening separates the two crossing stages.")
     p.feature(2,22,0,"Visible island nose","The raised island begins outside the crossing.")
     p.feature(3,-28,med/2+5,"Approach alignment","Lane edges stay clear of the refuge area.")
@@ -471,11 +505,13 @@ def family_raised_crossing(p,v):
     length=[18,22,26,30,22][v]
     p.rect(-length/2,lo,length/2,hi,C["raised"])
     for sx,sgn in [(-length/2,-1),(length/2,1)]:
+        p.rect(min(sx,sx+sgn*5),lo,max(sx,sx+sgn*5),hi,C["gray"])
         for y in [-p.lane_w/2,p.lane_w/2]:
-            p.poly([(sx,y-3),(sx,y+3),(sx+sgn*5,y)],C["white"])
+            p.poly([(sx+sgn*5,y-3),(sx+sgn*5,y+3),(sx,y)],C["white"])
     p.crosswalk(0,lo,hi,stops=False,ramps=False)
     for s in [-1,1]:p.rect(-5,s*abs(lo) if s<0 else hi,-3,(s*abs(lo) if s<0 else hi)+.01,C["white"])
-    p.traffic();p.parked(exclude=(-28,28))
+    p.traffic(bus=v==2);p.parked(exclude=(-28,28))
+    p.dimension(-length/2,hi+10,length/2,hi+10,f"{length} ft table")
     p.feature(1,0,-3,"Level crossing table","The pedestrian path continues across the raised area.")
     p.feature(2,-length/2-3,6,"Vehicle ramp","Approaches transition up to the table.")
     p.feature(3,0,hi+4,"Connected sidewalk","Keep the pedestrian route and drainage coordinated.")
@@ -491,20 +527,30 @@ def family_school_frontage(p,v):
     p.crosswalk(cx,lo,hi)
     if v in [0,2]:
         loading_start=max(25,cx+28)
-        p.rect(loading_start,11,72,p.half,C["blue"])
-        p.label((loading_start+72)/2,15,"LOADING",13,C["white"])
+        p.rect(loading_start,-p.half if v==0 else 11,72,-11 if v==0 else p.half,C["blue"])
+        p.label((loading_start+72)/2,-15 if v==0 else 15,"LOADING",13,C["white"])
     elif v==1:
         p.rect(-72,11,-30,p.half,C["pale"])
         for x in [-64,-54,-44]:p.person(x,15)
     elif v==3:
-        p.planter(44,15,34,5);p.planter(-55,-15,20,5)
+        p.rect(10,-p.half,72,-11,C["road"])
+        p.line([(10,-p.half),(72,-p.half)],C["red"],.7)
+        p.car(43,-14,-1,"bus-40")
+        p.person(24,top-5);p.person(33,top-5)
     else:
         p.rect(-74,-p.half,-36,-11,C["jade"])
         p.bicycle(-54,-15,-1)
     for xx in [cx-5,cx+3,cx+9]:p.person(xx,top-6)
     p.car(-58,5.5,1);p.car(54,-5.5,-1,"sedan-white")
     p.feature(1,cx,lo,"Front-door crossing","The crossing aligns with the school frontage.")
-    p.feature(2,45,15,"Managed curb space","Loading, waiting, or bicycle space is kept distinct.")
+    fx,fy=[(48,-15),(-52,15),(59,15),(43,-14),(-54,-15)][v]
+    ft=["School-side pickup","Arrival waiting area","Opposite-side pickup","Bus arrival space","Bicycle arrival area"][v]
+    fb=["Passengers reach the school without crossing the street.",
+        "Waiting space occupies the curb edge, outside the travel lanes.",
+        "The marked crossing connects the pickup bay to the school.",
+        "The bus boards directly at the school-side curb.",
+        "Bicycle arrival space is separate from passenger loading."][v]
+    p.feature(2,fx,fy,ft,fb)
     p.feature(3,cx+13,top-6,"Waiting outside traffic","Sidewalk space supports arrival and dismissal.")
 
 
@@ -519,6 +565,8 @@ def family_accessible_crossing(p,v):
     if v==3:
         p.planter(19,hi+3,10,3);p.planter(-19,lo-3,10,3)
     p.traffic()
+    width=12 if v==1 else 10
+    p.dimension(-width/2,lo-10,width/2,lo-10,f"{width} ft crossing")
     p.feature(1,0,lo-4,"Aligned route","The crossing connects the two sidewalk approaches.")
     p.feature(2,3,hi+1,"Detectable warning","The warning band marks the roadway edge.")
     p.feature(3,0,0 if v==4 else hi+7,"Clear passage","Furniture and planting stay outside the route.")
@@ -614,7 +662,7 @@ def family_driveway(p,v):
 
 def family_two_way_bike(p,v):
     p.street(lane=11,parking=0,trees=False)
-    by=19;bw=[12,14,16,14,12][v];buffer=[4,5,4,6,5][v]
+    by=19;bw=[12,14,16,14,12][v];buffer=[4,5,4,10,5][v]
     p.rect(-79,11,79,11+buffer,C["sidewalk"])
     p.rect(-79,11+buffer,79,11+buffer+bw,C["jade"])
     p.rect(-79,11+buffer+bw,79,11+buffer+bw+9,C["sidewalk"])
@@ -626,16 +674,22 @@ def family_two_way_bike(p,v):
         p.rect(-gw/2,11,gw/2,11+buffer,C["road"])
         for x in range(-gw//2,gw//2,4):p.rect(x,11+buffer,x+2,11+buffer+bw,C["green"])
     if v==3:
-        p.rect(-17,11,17,11+buffer,C["sidewalk"]);p.planter(0,11+buffer/2,26,3)
+        p.rect(-28,11,28,11+buffer,C["sidewalk"],C["white"],radius=2)
+        p.rect(-24,11,24,13,C["gold"])
+        p.line([(-24,11),(24,11)],C["red"],.55)
+        p.crosswalk(17,11+buffer,11+buffer+bw,stops=False,ramps=False,width=8)
+        p.person(8,16);p.car(-1,6,1,"bus-40")
     if v==4:
         p.rect(-5,11,5,11+buffer,C["sidewalk"])
         p.crosswalk(0,stops=True,ramps=False)
         p.crosswalk(0,11+buffer,11+buffer+bw,stops=False,ramps=False)
     p.bicycle(-55,mid-bw/4,-1);p.bicycle(55,mid+bw/4,1)
     p.rider(-25,mid+bw/4,1);p.rider(25,mid-bw/4,-1)
-    p.car(-53,5.5,1);p.car(53,-5.5,-1)
+    if v!=3:p.car(-53,5.5,1)
+    p.car(53,-5.5,-1)
+    p.dimension(66,11+buffer,66,11+buffer+bw,f"{bw} ft bikeway")
     p.feature(1,-35,mid,"Two bicycle directions","The centerline separates opposing bicycle movements.")
-    p.feature(2,36,11+buffer/2,"Continuous separation","The buffer separates the cycle track from traffic.")
+    p.feature(2,0 if v==3 else 36,11+buffer/2,"Boarding island" if v==3 else "Continuous separation","The platform separates passengers from both bicycle directions." if v==3 else "The buffer separates the cycle track from traffic.")
     p.feature(3,0,mid if v in [1,2] else 11+buffer+bw+4,"Access coordination" if v in [1,2] else "Sidewalk alongside","Crossing points interrupt protection only where needed." if v in [1,2] else "Walking stays outside the two-way bicycle space.")
 
 
@@ -653,6 +707,7 @@ def family_bike_box(p,v):
         p.rect(-79,h-6,0,h,C["jade"]);p.bollards(-75,-8,h-6.8,12)
     p.bicycle(x-depth/2,5,1);p.bicycle(-40,h-3,1)
     p.rider(x-depth/2,10,1);p.car(-30,5.5,1);p.car(71 if v==3 else 58,-5.5,-1)
+    p.dimension(x-depth,-h-8,x,-h-8,f"{depth} ft box")
     p.feature(1,x-depth/2,4,"Bicycle waiting space","The box sits ahead of the motor-vehicle stop line.")
     p.feature(2,x-depth-2,9,"Set back vehicle queue","Drivers wait behind the bicycle space.")
     p.feature(3,x+10,-5,"Separate crosswalk","Pedestrian crossing space remains beyond the box.")
@@ -666,7 +721,9 @@ def family_two_stage_box(p,v):
     p.rect(bx-5,by-4,bx+7,by+5,C["jade"],C["white"],radius=.4)
     if v==1:p.rect(ix-23,-h-9,ix-11,-h,C["jade"],C["white"])
     if v==2:p.rect(bx+7,by-4,bx+13,by+5,C["sidewalk"])
-    if v==3:p.planter(bx+14,by,5,5)
+    if v==3:
+        p.rect(bx-5,by-4,bx+15,by+5,C["jade"],C["white"],radius=.4)
+        p.rider(bx+8,by,1)
     for s in [-1,1]:
         yy=s*(h-3);p.rect(-79,min(yy-3,yy+3),79,max(yy-3,yy+3),C["jade"])
         p.bicycle(-55 if s==1 else 55,yy,1 if s==1 else -1)
@@ -695,6 +752,7 @@ def family_bike_transition(p,v):
         p.rect(-8,21+offset/2,8,35,C["light"])
     p.bicycle(-55,17.5,1);p.bicycle(53,17.5+offset,1);p.rider(-35,17.5,1)
     p.car(-51,5.5,1);p.car(53,-5.5,-1)
+    p.dimension(-transition/2,32,transition/2,32,f"{transition} ft transition")
     p.geometry.append(dict(kind="bicycle_transition",clear_bicycle_width_ft=7,lateral_shift_ft=offset,transition_ft=transition))
     p.feature(1,-transition/2,17.5,"Gradual lateral shift","Both edges shift together, preserving the bicycle lane width.")
     p.feature(2,45,12.5+offset/2,"Protection begins","Separator space is introduced outside the riding path.")
@@ -705,9 +763,12 @@ def family_parking_protection(p,v):
     p.street(lane=11,parking=8,bike=7,buffer=3,trees=False)
     h=p.half;bc=h-3.5
     p.parked(exclude=(-20,20));p.traffic()
-    if v in [1,4]:
-        gap=16 if v==1 else 28
-        p.rect(-gap,11,gap,19,C["pale"]);p.planter(0,15,24 if v==1 else 44,5)
+    if v==1:
+        p.rect(-16,11,16,19,C["pale"]);p.planter(0,15,24,5)
+    if v==4:
+        p.rect(-22,11,22,19,C["sidewalk"],C["white"])
+        p.person(-7,15)
+        p.crosswalk(14,19,h,stops=False,ramps=False,width=8)
     if v==2:
         p.crosswalk(0,stops=True)
         p.rect(-5,19,5,22,C["white"])
@@ -731,6 +792,7 @@ def family_buffered_bike(p,v):
         p.rider(-15,11+buffer+2,1);p.rider(-15,11+buffer+6,1)
     else:p.rider(-24,11+buffer+bike/2,1)
     p.traffic()
+    p.dimension(65,11+buffer,65,11+buffer+bike,f"{bike} ft riding space")
     p.feature(1,0,11+buffer/2,"Separate buffer band","The buffer is additional to the usable bicycle lane.")
     p.feature(2,31,11+buffer+bike/2,"Clear riding space","The green lane stays free of posts and planters.")
     p.feature(3,-38,-5.5,"Predictable traffic edge","Through lanes remain continuous along the segment.")
@@ -744,6 +806,7 @@ def family_boarding_island(p,v):
     p.rect(-79,top,79,outer,C["jade"])
     p.rect(-length/2,h,length/2,top,C["sidewalk"],C["white"],radius=2)
     p.rect(-length/2+4,h,length/2-4,h+2,C["gold"])
+    p.line([(-length/2+3,h),(length/2-3,h)],C["red"],.55)
     if v in [1,3]:
         p.rect(-14,h+4,2,top-1,C["blue"]);p.label(-6,h+6,"SHELTER",11,C["white"])
     if v==2:p.planter(-length/2+10,h+island/2,9,3)
@@ -751,6 +814,7 @@ def family_boarding_island(p,v):
     p.crosswalk(accessx,top,outer,stops=False,ramps=False,width=8)
     p.car(0,6,1,"bus-40");p.car(56,-6,-1,"sedan-white")
     p.rider(-45,top+bike/2,1);p.person(10,h+5)
+    p.dimension(-length/2,outer+5,length/2,outer+5,f"{length} ft island")
     p.feature(1,0,h+4,"Boarding island","Passengers wait between the bus and the bikeway.")
     p.feature(2,-22,top+bike/2,"Bicycle bypass","The bicycle route passes behind the island.")
     p.feature(3,accessx,top+3,"Defined pedestrian access","A marked crossing connects sidewalk and platform.")
@@ -770,6 +834,7 @@ def family_curb_bus_stop(p,v):
     if v==2:p.crosswalk(-50,stops=True)
     if v==4:p.crosswalk(49,stops=True)
     p.person(13,h+4);p.person(20,h+5)
+    p.dimension(start,h+10,-start,h+10,f"{length} ft curb zone")
     p.feature(1,12,h,"Boarding edge","A clear curb face aligns with the bus doors.")
     p.feature(2,-27,16,"Bus approach space","The curbside stop stays free of parked vehicles.")
     p.feature(3,1,h+6,"Sidewalk access","Waiting and shelter space sit outside the through route.")
@@ -786,6 +851,7 @@ def family_bus_bulb(p,v):
     if v==2:p.crosswalk(length/2+11,stops=False)
     if v==3:p.crosswalk(-length/2-11,stops=False)
     p.person(15,15)
+    p.dimension(-length/2,h+8,length/2,h+8,f"{length} ft bulb")
     p.feature(1,4,15,"Extended boarding area","The sidewalk reaches the travel-lane edge.")
     p.feature(2,-15,6,"In-lane bus stop","The bus serves the stop without pulling into parking space.")
     p.feature(3,42,16,"Curb transition","Parking resumes outside the boarding area.")
@@ -794,8 +860,8 @@ def family_bus_bulb(p,v):
 def family_bus_priority(p,v):
     p.street(n=2,lane=12,trees=False,oneway=v==4)
     p.rect(-79,12,79,24,C["red"])
-    for x in [-44,29]:p.label(x,18,"BUS LANE",15,C["white"])
-    p.car(-13,18,1,"bus-40");p.car(-50,6,1,"sedan-blue");p.car(70 if v==1 else 52,-6,-1 if v!=4 else 1,"sedan-white")
+    p.bus_lane_legend(-68,18,1)
+    p.car(-2,18,1,"bus-40");p.car(-50,6,1,"sedan-blue");p.car(70 if v==1 else 52,-6,-1 if v!=4 else 1,"sedan-white")
     if v==0:
         p.line([(-79,12),(79,12)],C["white"],.4)
     elif v==1:
@@ -806,7 +872,7 @@ def family_bus_priority(p,v):
         p.rect(-12,24,30,31,C["sidewalk"]);p.rect(3,27,21,30,C["blue"])
     else:
         p.rect(-79,-24,79,-12,C["jade"]);p.bicycle(-40,-18,1)
-    p.feature(1,-30,18,"Dedicated transit space","The red lane makes the bus allocation easy to read.")
+    p.feature(1,-48,18,"Dedicated transit space","The red lane makes the bus allocation easy to read.")
     p.feature(2,45,12,"Approach coordination","Intersection and turning movements need a clear transition.")
     p.feature(3,-26,6,"Adjacent through lane","General traffic remains in a separate lane.")
 
@@ -825,6 +891,7 @@ def family_loading(p,v):
         p.crosswalk(-20,stops=True);p.person(27,24)
     p.car(-60,5.5,1);p.car(66 if v==3 else 56,-5.5,-1)
     for x in [-60,58]:p.car(x,-15,-1,"sedan-white")
+    p.dimension(a,30,b,30,f"{b-a} ft bay")
     p.feature(1,(a+b)/2,15,"Defined loading bay","The curb allocation is separate from the through lane.")
     p.feature(2,b+4,15,"Clear bay end","Keep the loading envelope distinct from nearby uses.")
     p.feature(3,(a+b)/2,25,"Direct sidewalk access","Deliveries and passengers connect to the frontage.")
@@ -851,6 +918,7 @@ def family_parklet(p,v):
         p.car(-47,5.5,1);p.car(66,-5.5,-1);p.mark("straight",-26,-5.5,-1);p.mark("straight",0,5.5,1)
     else:p.traffic()
     p.person(0,24)
+    p.dimension(-length/2,30,length/2,30,f"{length} ft parklet")
     p.feature(1,0,15,"Curbside public space","Seating occupies a defined portion of the parking edge.")
     p.feature(2,0,20,"Sidewalk connection","A direct opening connects the parklet to the sidewalk.")
     p.feature(3,length/2-2,15,"Protected ends","Planters frame the usable space and curb transitions.")
@@ -860,7 +928,7 @@ def family_daylighting(p,v):
     p.street(lane=11,parking=8,trees=False)
     x=[0,12,-12,0,8][v]
     if v!=4:p.crosswalk(x,stops=True)
-    clear=[22,28,34,40,30][v]
+    clear=[26,28,34,40,30][v]
     p.rect(x-clear,11,x-6,19,C["pale"])
     p.rect(x+6,-19,x+clear,-11,C["pale"])
     if v in [1,3]:
@@ -872,6 +940,7 @@ def family_daylighting(p,v):
     # Far parking deliberately does not enter either open approach.
     p.car(-63,15,1,"sedan-white");p.car(65,-15,-1,"sedan-white")
     p.car(-55,5.5,1);p.car(56,-5.5,-1)
+    p.dimension(x-clear,26,x-6,26,f"{clear-6} ft clear band")
     p.feature(1,x-clear/2,15,"Open crossing approach","The curb immediately before the crossing is kept clear.")
     p.feature(2,x,-p.half+3,"Visible pedestrian edge","Pedestrians can be seen before entering the crossing.")
     p.feature(3,63,-15,"Parking beyond the opening","The parking row begins outside the visibility area.")
@@ -918,24 +987,29 @@ def family_parallel_parking(p,v):
 
 
 def family_speed_hump(p,v):
-    p.street(lane=11,parking=8 if v in [1,4] else 0,trees=False)
+    p.street(lane=11,parking=8 if v in [1,4] else 0,bike=6 if v==2 else 0,buffer=2 if v==2 else 0,trees=False)
     centers=[0] if v!=3 else [-31,31]
     length=[12,14,16,12,14][v]
     for x in centers:
         p.rect(x-length/2,-11,x+length/2,11,C["gray"])
         for side in [-1,1]:
             for y in [-5.5,5.5]:p.poly([(x+side*length/2,y-3),(x+side*length/2,y+3),(x,y)],C["white"])
+    if v==1:p.parked(exclude=(-26,26))
     if v==2:
-        p.rect(-8,-p.half-8,8,-p.half-2,C["pale"]);p.planter(0,-p.half-5,10,3)
-    if v==4:p.parked(exclude=(-26,26))
+        p.rider(-29,16,1);p.bollards(-70,70,12,12)
+    if v==4:
+        p.crosswalk(35,stops=True);p.parked(exclude=(-26,52))
     p.car(-61,5.5,1);p.car(60,-5.5,-1)
+    p.dimension(centers[0]-length/2,-p.half-7,centers[0]+length/2,-p.half-7,f"{length} ft hump")
     p.feature(1,centers[0],-5.5,"Raised speed-control area","A short vertical treatment spans the through lanes.")
     p.feature(2,centers[0]-length/2,5.5,"Visible approach","Contrasting ramp marks show the treatment ahead.")
-    p.feature(3,0,p.half+4,"Sidewalk continuity","The pedestrian route remains outside the treatment.")
+    p.feature(3,0 if v!=4 else 35,16 if v==2 else 0 if v==4 else p.half+4,
+              "Level bicycle bypass" if v==2 else "Downstream crossing" if v==4 else "Sidewalk continuity",
+              "The bicycle lane passes outside the raised footprint." if v==2 else "The crossing is spatially separated from the speed hump." if v==4 else "The pedestrian route remains outside the treatment.")
 
 
 def family_speed_table(p,v):
-    p.street(lane=12 if v==2 else 11,parking=8 if v in [1,4] else 0,trees=False)
+    p.street(lane=12 if v==2 else 11,parking=8 if v in [1,4] else 0,bike=6 if v==3 else 0,buffer=2 if v==3 else 0,trees=False)
     length=[22,26,30,34,28][v];flat=length-12
     p.rect(-length/2,-p.n*p.lane_w,length/2,p.n*p.lane_w,C["gray"])
     p.rect(-flat/2,-p.lane_w,flat/2,p.lane_w,C["raised"])
@@ -943,8 +1017,9 @@ def family_speed_table(p,v):
         for yy in [-p.lane_w/2,p.lane_w/2]:p.poly([(side*length/2,yy-3),(side*length/2,yy+3),(side*flat/2,yy)],C["white"])
     if v in [2,4]:p.crosswalk(0,stops=False,ramps=False)
     if v==3:
-        p.planter(-27,-p.half-5,10,3);p.planter(27,p.half+5,10,3)
+        p.rider(-32,16,1);p.bollards(-70,70,12,12)
     p.car(-57,p.lane_w/2,1);p.car(57,-p.lane_w/2,-1);p.parked(exclude=(-length/2-10,length/2+10))
+    p.dimension(-length/2,-p.half-7,length/2,-p.half-7,f"{length} ft table")
     p.feature(1,0,-5,"Flat table area","A longer raised plateau extends between the ramps.")
     p.feature(2,-length/2+3,5,"Approach ramp","Vehicle paths transition onto the raised surface.")
     p.feature(3,0,p.half+4,"Coordinated street edge","Drainage and sidewalk interfaces are resolved together.")
@@ -960,6 +1035,7 @@ def family_speed_cushion(p,v):
             for side in [-1,1]:p.poly([(x+side*length/2,yy-wide/2+.6),(x+side*length/2,yy+wide/2-.6),(x,yy)],C["white"])
     p.car(-61,p.lane_w/2,1);p.car(60,-p.lane_w/2,-1,"sedan-white")
     if v==4:p.parked(exclude=(-26,26))
+    p.dimension(centers[0]-length/2,-p.half-7,centers[0]+length/2,-p.half-7,f"{length} ft cushion")
     p.feature(1,centers[0],p.lane_w/2,"Individual cushions","Separate raised elements lie within each travel lane.")
     p.feature(2,centers[0],0,"Continuous gaps","The cushion layout leaves longitudinal wheel-path gaps.")
     p.feature(3,-28,-p.lane_w/2,"Approach alignment","Vehicles approach each cushion along a clear lane path.")
@@ -1045,12 +1121,14 @@ def family_greenway(p,v):
     if v==2:
         p.extension(30,1,6,30);p.crosswalk(30,-19,13)
     if v==3:
-        p.planter(0,-16,22,4);p.planter(0,16,22,4)
+        p.rect(-3,-11,3,11,C["sidewalk"],C["white"])
+        p.rect(-3,2,3,9,C["jade"]);p.rect(-3,-9,3,-2,C["jade"])
+        p.ellipse(0,0,.4,.4,C["white"],C["slate"])
     if v==4:
         p.rect(-14,11,14,19,C["pale"])
         for x in [-8,0,8]:p.ellipse(x,15,.7,2,None,C["slate"],.2)
     p.feature(1,-22,5.5,"Shared neighborhood route","Riders use the local street rather than a separate bike lane.")
-    p.feature(2,0,p.half-3 if v in [0,2,4] else -15,"Context-specific treatment","Calming and curb use reinforce the route character.")
+    p.feature(2,30 if v==2 else 0,0 if v==3 else 5.5 if v==1 else p.half-3,"Bicycle-permeable filter" if v==3 else "Context-specific treatment","Bicycle openings retain the route while motor traffic turns back." if v==3 else "Calming and curb use reinforce the route character.")
     p.feature(3,45,-5.5,"Two-way local access","The concept retains access in both directions.")
 
 
@@ -1064,7 +1142,7 @@ def family_one_way(p,v):
         p.car(-45 if y>0 else 25,y,1,"sedan-blue" if y>0 else "sedan-white")
         p.mark("straight",30 if y>0 else -25,y,1)
     if v==2:
-        p.rect(-79,0,79,12,C["red"]);p.label(-36,6,"BUS LANE",14,C["white"]);p.car(20,6,1,"bus-40")
+        p.rect(-79,0,79,12,C["red"]);p.bus_lane_legend(-68,6,1);p.car(20,6,1,"bus-40")
     if v==3:
         # Contra-flow bicycle lane clearly marked with opposing direction.
         p.rect(-79,-p.half,79,-p.half+6,C["jade"])
@@ -1079,6 +1157,16 @@ def family_one_way(p,v):
 def family_temp_walkway(p,v):
     p.street(lane=11,parking=8,trees=False)
     length=[40,50,60,46,56][v];h=p.half
+    if v==1:
+        p.rect(-25,h,25,h+10,C["gray"])
+        for x in range(-25,25,5):p.line([(x,h),(min(x+8,25),h+8)],C["white"],.3)
+        p.crosswalk(-45,stops=True);p.crosswalk(45,stops=True)
+        p.line([(-65,h+6),(-45,h+6),(-45,-h-6),(45,-h-6),(45,h+6),(65,h+6)],C["blue"],.45,dash=(2,2))
+        p.person(0,-h-6);p.car(-70,5.5,1);p.car(70,-5.5,-1)
+        p.feature(1,0,h+5,"Closed sidewalk segment","Work occupies the original frontage route.")
+        p.feature(2,0,-h-6,"Opposite-sidewalk detour","The route uses the continuous sidewalk across the street.")
+        p.feature(3,45,0,"Two accessible crossings","Both ends connect through defined crossing locations.")
+        return
     p.rect(-length/2,h,length/2,h+10,C["gray"])
     for x in range(round(-length/2),round(length/2),5):p.line([(x,h),(min(x+8,length/2),h+8)],C["white"],.3)
     # Protected temporary sidewalk occupies the former parking strip.
@@ -1088,13 +1176,17 @@ def family_temp_walkway(p,v):
     p.poly([(-length/2-18,h+5),(-length/2-18,16),(-length/2-12,12),(-length/2-8,18),(-length/2-10,h+5)],C["pale"])
     p.poly([(length/2+18,h+5),(length/2+18,16),(length/2+12,12),(length/2+8,18),(length/2+10,h+5)],C["pale"])
     p.line([(-length/2-16,h+6),(-length/2-16,16),(0,15),(length/2+16,16),(length/2+16,h+6)],C["blue"],.45,dash=(2,2))
-    if v==2:p.rect(-8,12,8,18,C["white"])
-    if v==3:p.planter(length/2+26,h+5,8,3)
+    if v==2:
+        p.rect(-4,15,4,h+10,C["pale"])
+        p.line([(0,15),(0,h+10)],C["blue"],.45,dash=(2,2))
+    if v==3:
+        p.rect(-8,12,8,20,C["pale"])
+        p.dimension(-6,12,-6,20,"8 ft")
     if v==4:p.crosswalk(-length/2-22,stops=True)
     p.person(0,15);p.car(-71 if v==4 else -57,5.5,1);p.car(57,-5.5,-1)
-    p.feature(1,0,h+5,"Work area","The original sidewalk segment is unavailable.")
-    p.feature(2,0,15,"Protected walking route","A continuous temporary path uses the parking edge.")
-    p.feature(3,length/2+16,18,"Accessible transition","Both ends reconnect to the existing sidewalk.")
+    p.feature(1,-length/4 if v==2 else 0,h+5,"Work area","The original sidewalk segment is unavailable.")
+    p.feature(2,0,15,"Passing space" if v==3 else "Protected walking route","A local widening provides additional maneuvering space." if v==3 else "A continuous temporary path uses the parking edge.")
+    p.feature(3,0 if v==2 else length/2+16,h+7 if v==2 else 18,"Frontage access" if v==2 else "Accessible transition","A clear opening reconnects the temporary path to the entrance." if v==2 else "Both ends reconnect to the existing sidewalk.")
 
 
 def family_temp_bikeway(p,v):
@@ -1103,17 +1195,26 @@ def family_temp_bikeway(p,v):
     p.rect(-length/2,h,length/2,h+9,C["gray"])
     p.rect(-79,13,79,19,C["jade"])
     p.line([(-79,11.7),(79,11.7)],C["white"],.4)
-    p.bollards(-73,73,12,8 if v==1 else 12)
-    if v in [2,4]:
+    if v==1:
+        p.rect(-79,11,79,13,C["gray"],C["white"])
+        for x in range(-75,76,10):p.line([(x,11),(x,13)],C["white"],.25)
+    else:p.bollards(-73,73,12,12)
+    if v==2:
         p.rect(-9,11,9,13,C["road"])
         for x in range(-8,9,4):p.rect(x,13,x+2,19,C["green"])
+        p.rect(-9,19,9,40,C["light"])
     if v==3:
-        p.planter(-49,12,10,1.6);p.planter(50,12,10,1.6)
-    p.bicycle(-47,16,1);p.bicycle(50,16,1);p.rider(-15,16,1)
-    p.car(-53,5.5,1);p.car(53,-5.5,-1)
+        p.crosswalk(0,13,19,stops=False,ramps=False,width=8)
+        for yy in [14,16,18]:p.poly([(-15,yy-.7),(-15,yy+.7),(-13.5,yy)],C["white"])
+        p.person(0,24)
+    if v==4:
+        p.crosswalk(40,stops=True)
+        p.person(40,24)
+    p.bicycle(-47,16,1);p.bicycle(50,16,1);p.rider(-31 if v==3 else -15,16,1)
+    p.car(-53,5.5,1);p.car(63 if v==4 else 53,-5.5,-1)
     p.feature(1,-25,16,"Continuous bicycle route","The temporary lane remains in the street corridor.")
     p.feature(2,26,12,"Physical separation","Temporary separators stay outside the bicycle clear space.")
-    p.feature(3,0,h+5,"Work-zone edge","The work area and bicycle path remain distinct.")
+    p.feature(3,40 if v==4 else -18 if v==2 else 0,h+5,"Street crossing" if v==4 else "Pedestrian access" if v==3 else "Work-zone edge","The temporary route continues through the crossing approach." if v==4 else "A defined crossing connects pedestrians across the bikeway." if v==3 else "The work area and bicycle path remain distinct.")
 
 
 def family_lane_assignment(p,v):
@@ -1136,16 +1237,16 @@ FAMILIES = [
      ["Two-lane crossing","Crossing on a parking street","Multilane crossing with refuge","Planted-median crossing","Wide pedestrian crossing"],
      "Continental markings, aligned landings, and a readable approach.",["refuge"]),
     ("curb-extension","Walking and accessibility","crosswalks",family_curb_extension,
-     ["Paired curb extensions","Offset curb extensions","One-sided curb extension","Planted curb extensions","Painted curb extensions"],
+     ["Paired curb extensions","Offset curb extensions","One-sided curb extension","Curb extensions with median refuge","Painted curb extensions"],
      "Reassign the parking edge to make the crossing and waiting space visible.",["curb"]),
     ("pedestrian-refuge","Walking and accessibility","crosswalks",family_refuge,
-     ["Two-lane refuge island","Refuge on a four-lane street","Planted refuge noses","Offset refuge path","Broad median refuge"],
+     ["Two-lane refuge island","Refuge on a four-lane street","Refuge on a parking street","Offset refuge path","Broad median refuge"],
      "A protected median opening divides the pedestrian crossing into stages.",["refuge"]),
     ("raised-crossing","Traffic calming","speed-and-calming",family_raised_crossing,
      ["Compact raised crossing","Raised crossing with parking","Raised transit-street crossing","Extended crossing plateau","Raised crossing with curb bulbs"],
      "Show how a crossing table connects the sidewalk edges.",["table"]),
     ("school-frontage","Walking and accessibility","school-zones",family_school_frontage,
-     ["School crossing and loading","School arrival waiting space","Offset school loading zone","School frontage with planting","School bicycle arrival space"],
+     ["School-side passenger loading","School arrival waiting space","School pickup across the street","School-side bus arrival zone","School bicycle arrival space"],
      "Coordinate the school entrance, crossing, waiting area, and curb activity.",["curb"]),
     ("accessible-crossing","Walking and accessibility","accessibility",family_accessible_crossing,
      ["Aligned crossing landings","Broad accessible crossing","Curb bulbs and aligned ramps","Crossing with clear furniture zones","Accessible refuge connection"],
@@ -1163,19 +1264,19 @@ FAMILIES = [
      ["Narrow driveway across a bikeway","Two-way driveway across a bikeway","Commercial driveway crossing","Paired driveway crossings","Driveway with flared apron"],
      "Continue the bicycle and pedestrian routes across a driveway opening.",["bike"]),
     ("two-way-cycle-track","Bikeways","bikeways",family_two_way_bike,
-     ["Two-way cycle track at the curb","Cycle track at a local driveway","Wide cycle track access crossing","Planted cycle-track separation","Pedestrian crossing of a cycle track"],
+     ["Two-way cycle track at the curb","Cycle track at a local driveway","Wide cycle track access crossing","Two-way cycle track behind a boarding island","Pedestrian crossing of a cycle track"],
      "Show both bicycle directions and keep the adjacent walking route distinct.",["bike"]),
     ("bike-box","Bikeways","bikeways",family_bike_box,
      ["Single-approach bike box","Deep bicycle waiting box","Bike box across two lanes","Paired-direction bicycle box","Protected approach to a bike box"],
      "Place bicycle waiting space ahead of the motor-vehicle queue.",["bike"]),
     ("two-stage-turn","Bikeways","bikeways",family_two_stage_box,
-     ["Two-stage bicycle turn","Paired two-stage turn spaces","Turn box with refuge edge","Turn box with planted protection","Two-stage turn at a broad junction"],
+     ["Two-stage bicycle turn","Paired two-stage turn spaces","Turn box with refuge edge","Expanded two-stage bicycle queue","Two-stage turn at a broad junction"],
      "Explain the first crossing, reorientation, and second crossing as separate moves.",["bike"]),
     ("bikeway-transition","Bikeways","bikeways",family_bike_transition,
      ["Painted-to-buffered bikeway shift","Transition to post protection","Transition to planted separation","Long protected-bikeway transition","Bikeway transition at access"],
      "Keep a continuous bicycle path while the separation and alignment change.",["bike"]),
     ("parking-protected-bike","Bikeways","bikeways",family_parking_protection,
-     ["Parking-protected bicycle lane","Planted gap in the parking row","Crossing a parking-protected lane","Loading beside a protected lane","Long planted parking break"],
+     ["Parking-protected bicycle lane","Planted gap in the parking row","Crossing a parking-protected lane","Loading beside a protected lane","Passenger access island beside a bikeway"],
      "Distinguish the riding lane, door buffer, parking row, and travel lane.",["bike"]),
     ("buffered-bike-lane","Bikeways","bikeways",family_buffered_bike,
      ["Painted bicycle buffer","Bikeway with planted buffer","Post-separated bicycle lane","Wide one-way bicycle lane","Broad bikeway protection band"],
@@ -1208,10 +1309,10 @@ FAMILIES = [
      ["Marked parallel parking","Loading break in a parking row","Planted break in a parking row","Bicycle parking in the curb lane","Parking row at a crossing"],
      "Define the parking strip and give each curb break a clear purpose.",[]),
     ("speed-hump","Traffic calming","speed-and-calming",family_speed_hump,
-     ["Compact speed hump","Speed hump on a parking street","Speed hump with planted frontage","Paired speed humps","Speed hump between parking bays"],
+     ["Compact speed hump","Speed hump on a parking street","Speed hump with level bicycle bypasses","Paired speed humps","Speed hump before a crossing"],
      "Show the footprint and approach markings of a short raised treatment.",[]),
     ("speed-table","Traffic calming","speed-and-calming",family_speed_table,
-     ["Short speed table","Speed table with parking","Speed table with a crossing","Long planted speed-table setting","Crossing table between parking bays"],
+     ["Short speed table","Speed table with parking","Speed table with a crossing","Speed table with level bicycle bypasses","Crossing table between parking bays"],
      "A flat plateau lies between the vehicle approach ramps.",["table"]),
     ("speed-cushion","Traffic calming","speed-and-calming",family_speed_cushion,
      ["Paired lane cushions","Extended lane cushions","Cushions on wider lanes","Repeated cushion sequence","Cushions on a parking street"],
@@ -1226,16 +1327,16 @@ FAMILIES = [
      ["Diagonal neighborhood filter","Planted diagonal diverter","East-west motor-vehicle filter","North-south motor-vehicle filter","Filtered T-intersection"],
      "A physical filter changes driving routes while retaining a bicycle opening.",[]),
     ("neighborhood-greenway","Street context","bikeways",family_greenway,
-     ["Greenway with planted curb break","Greenway with speed cushions","Greenway crossing treatment","Greenway with planted street edges","Greenway with curbside bike parking"],
+     ["Greenway with planted curb break","Greenway with speed cushions","Greenway crossing treatment","Greenway with a modal filter","Greenway with curbside bike parking"],
      "Combine shared-lane bicycle travel with a specific neighborhood treatment.",[]),
     ("one-way-allocation","Markings and operations","striping-intersections",family_one_way,
      ["One-way street with parking","One-way protected-bikeway street","One-way street with bus priority","One-way street with contra-flow cycling","One-way street at a crossing"],
      "Make traffic direction and the allocation of the street edge unambiguous.",[]),
     ("temporary-walkway","Walking and accessibility","temporary-traffic-control",family_temp_walkway,
-     ["Short protected sidewalk bypass","Long protected sidewalk bypass","Sidewalk bypass with level insert","Bypass with planted end buffer","Sidewalk bypass at a crossing"],
+     ["Short protected sidewalk bypass","Detour using the opposite sidewalk","Sidewalk bypass with frontage access","Sidewalk bypass with passing space","Sidewalk bypass at a crossing"],
      "A protected temporary pedestrian route reconnects to both sidewalk ends.",[]),
     ("temporary-bikeway","Bikeways","temporary-traffic-control",family_temp_bikeway,
-     ["Temporary protected bicycle lane","Closely spaced temporary protection","Temporary bikeway at access","Temporary bikeway with planted ends","Work-zone bikeway access crossing"],
+     ["Temporary protected bicycle lane","Temporary bikeway with continuous barrier","Temporary bikeway at access","Temporary bikeway at pedestrian access","Temporary bikeway at a street crossing"],
      "Maintain a continuous bicycle route beside a defined work area.",[]),
     ("intersection-lane-use","Markings and operations","striping-intersections",family_lane_assignment,
      ["Left-turn and through lanes","Through and right-turn lanes","Shared-left and through lanes","Through and shared-right lanes","Separate left and right approaches"],
@@ -1272,6 +1373,16 @@ def render(spec):
     thumb.save(OUT/"thumbs"/path.name,"WEBP",quality=85,method=5)
     clean={k:v for k,v in spec.items() if not k.startswith("_") and k!="subtitle"}
     clean["recipe"]["geometry"]=p.geometry
+    clean["annotations"]=[dict(number=n,title=title,text=body,x_ft=x,y_ft=y)
+                          for n,x,y,title,body in p.features]
+    clean["description"]=(spec["title"]+". "+" ".join(body for _,_,_,_,body in p.features))
+    clean["alt"]=("Plan view: "+spec["title"]+". "+"; ".join(title for _,_,_,title,_ in p.features)+".")
+    assert [n for n,_,_,_,_ in p.features]==[1,2,3], spec["id"]
+    for _,x,y,_,_ in p.features:
+        px,py=p.p(x,y)
+        assert 46*SS<=px<=1184*SS and 172*SS<=py<=893*SS,(spec["id"],"callout outside drawing",x,y)
+    if spec["recipe"]["family"] in {"accessible-crossing","two-stage-turn","temporary-walkway"} or (spec["recipe"]["family"]=="pedestrian-refuge" and spec["recipe"]["variant"]==4):
+        clean["description"]+=" The blue dashed path is an explanatory overlay."
     clean["sha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
     clean["bytes"]=path.stat().st_size
     return clean,dict(id=spec["id"],text_boxes=len(p.text_bounds),features=len(p.features),vehicles=len(p.vehicles),geometry=p.geometry)

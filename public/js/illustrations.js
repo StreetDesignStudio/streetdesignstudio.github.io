@@ -1,21 +1,18 @@
-/* Accessible progressive enhancement for the original illustration collection. */
+/* Contextual street design figures and their accessible image viewer. */
 (() => {
   'use strict';
-  const library = document.querySelector('[data-illustration-gallery]');
-  const manifestURL = library?.dataset.manifest || '/data/design-illustrations.json';
-  let collectionPromise, images = [], byId = new Map(), dialog, returnFocus;
-  let modalIds = [], modalIndex = 0, lastURL;
-  let filtered = [], page = 1;
-  const pageSize = 24;
-  const viewNames = {section:'Section',plan:'Plan',detail:'Detail',axonometric:'Axonometric',perspective:'Street view'};
+  const redirect = document.querySelector('[data-illustration-redirect]');
+  const manifestURL = redirect?.dataset.manifest || '/data/design-illustrations.json';
   const params = new URLSearchParams(location.search);
-  let topic = params.get('topic') || '';
+  let collectionPromise, byId = new Map(), dialog, returnFocus, previousOverflow = '';
+  let modalIds = [], modalIndex = 0, lastURL = '';
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  const source = (row, key) => row[key + '_url'] || row[key];
   const safeLink = (url, text, external=false) => {
     const a = el('a', '', text);
     if (/^(https:\/\/|\/(?!\/))/.test(url)) a.href = url;
@@ -23,85 +20,56 @@
     return a;
   };
   function data() {
-    if (!collectionPromise) collectionPromise = fetch(manifestURL).then(response => {
-      if (!response.ok) throw new Error('The illustration library could not be loaded.');
+    if (!collectionPromise) collectionPromise = fetch(manifestURL, {cache:'no-cache'}).then(response => {
+      if (!response.ok) throw new Error('The illustration could not be loaded.');
       return response.json();
     }).then(payload => {
       if (!Array.isArray(payload.images)) throw new Error('The illustration index is unavailable.');
-      images = payload.images;
-      byId = new Map(images.map(row => [row.id, row]));
+      byId = new Map(payload.images.map(row => [row.id, row]));
       return payload;
     }).catch(error => { collectionPromise = null; throw error; });
     return collectionPromise;
   }
-  function makeCard(row) {
-    const figure = el('figure', 'studio-visual-card');
-    figure.dataset.illustrationId = row.id;
-    const a = safeLink(row.src, ''); a.className = 'studio-visual-image';
-    a.dataset.illustrationOpen = row.id;
-    a.setAttribute('aria-label', 'Open illustration: ' + row.title);
-    const img = el('img'); img.src = row.thumb; img.alt = row.alt;
-    img.srcset = row.thumb+' 480w, '+row.src+' '+row.width+'w';
-    img.sizes = '(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 420px';
-    img.width = row.width; img.height = row.height; img.loading = 'lazy'; img.decoding = 'async';
-    a.append(img);
-    const caption = el('figcaption');
-    caption.append(el('span', 'studio-visual-kind', viewNames[row.view] || row.view), el('strong', '', row.title), el('p', '', row.description));
-    const open = safeLink('/illustrations/?image=' + encodeURIComponent(row.id), 'View illustration');
-    open.dataset.illustrationOpen = row.id;
-    caption.append(open); figure.append(a, caption);
-    return figure;
+  function figureFor(id) {
+    return Array.from(document.querySelectorAll('[data-illustration-id]')).find(node => node.dataset.illustrationId === id);
   }
-  function updateURL() {
-    if (!library) return;
-    const form = library.querySelector('form');
-    const search = new URLSearchParams();
-    for (const name of ['q','category','view']) {
-      const value = form.elements[name].value.trim();
-      if (value) search.set(name, value);
+  function selectCase(group, id) {
+    if (!group) return;
+    const cases = Array.from(group.querySelectorAll('[data-illustration-id]'));
+    if (!cases.some(node => node.dataset.illustrationId === id)) return;
+    for (const node of cases) node.hidden = node.dataset.illustrationId !== id;
+    const selector = group.querySelector('[data-illustration-select]');
+    if (selector) selector.value = id;
+    group.dataset.enhanced = 'true';
+  }
+  function revealFigure(figure) {
+    if (!figure) return;
+    selectCase(figure.closest('[data-illustration-group]'),figure.dataset.illustrationId);
+    for(let parent=figure.parentElement;parent;parent=parent.parentElement) {
+      if(parent.tagName==='DETAILS') parent.open=true;
     }
-    if (topic) search.set('topic', topic);
-    if (page > 1) search.set('page', String(page));
-    history.replaceState(null, '', location.pathname + (search.size ? '?' + search : ''));
   }
-  function filter(reset=true) {
-    const form = library.querySelector('form');
-    const query = form.elements.q.value.toLowerCase().trim();
-    const words = query.split(/\s+/).filter(Boolean);
-    const category = form.elements.category.value, view = form.elements.view.value;
-    filtered = images.filter(row => {
-      if (category && row.category !== category) return false;
-      if (view && row.view !== view) return false;
-      if (topic && !row.topics?.includes(topic)) return false;
-      const hay = [row.title, row.description, row.category, row.view, ...(row.keywords || [])].join(' ').toLowerCase();
-      return words.every(word => hay.includes(word));
-    });
-    // Interleave visual types for the unfiltered overview. A family never
-    // monopolizes the first page simply because of manifest file order.
-    if (!query && !category && !view && !topic) {
-      const pools = Object.keys(viewNames).map(v => filtered.filter(row => row.view === v));
-      filtered = [];
-      for (let i=0; pools.some(pool => i < pool.length); i++) for (const pool of pools) if (pool[i]) filtered.push(pool[i]);
+  for (const group of document.querySelectorAll('[data-illustration-group]')) {
+    const selector = group.querySelector('[data-illustration-select]');
+    if (!selector) continue;
+    selectCase(group, selector.value);
+    selector.addEventListener('change', () => selectCase(group, selector.value));
+  }
+  const fragmentId = location.hash.startsWith('#illustration-') ? decodeURIComponent(location.hash.slice(14)) : '';
+  const requested = params.get('image') || fragmentId;
+  if (requested) {
+    const figure = figureFor(requested);
+    if (figure) {
+      revealFigure(figure);
+      requestAnimationFrame(() => figure.scrollIntoView({block:'center'}));
     }
-    if (reset) page = 1;
-    page = Math.min(Math.max(1,page),Math.max(1,Math.ceil(filtered.length/pageSize)));
-    render(); updateURL();
   }
-  function render() {
-    const grid = library.querySelector('[data-illustration-grid]');
-    grid.replaceChildren(...filtered.slice((page-1)*pageSize,page*pageSize).map(makeCard));
-    const totalPages = Math.max(1, Math.ceil(filtered.length/pageSize));
-    library.querySelector('[data-illustration-count]').textContent = filtered.length + (filtered.length === 1 ? ' illustration' : ' illustrations');
-    library.querySelector('[data-visual-page]').textContent = 'Page ' + page + ' of ' + totalPages;
-    library.querySelector('[data-visual-prev]').disabled = page <= 1;
-    library.querySelector('[data-visual-next]').disabled = page >= totalPages;
-    library.querySelector('[data-illustration-empty]').hidden = filtered.length > 0;
-    const chip = library.querySelector('[data-clear-topic]');
-    chip.hidden = !topic;
-    chip.textContent = topic ? 'Topic: ' + topic.replaceAll('-', ' ') + ' · Clear' : '';
-  }
-  function resetFilters() {
-    library.querySelector('form').reset(); topic = ''; filter();
+  if (redirect) {
+    data().then(() => {
+      const row = byId.get(params.get('image'));
+      location.replace(row?.context_url || '/topics/');
+    }).catch(() => { location.replace('/topics/'); });
+    return;
   }
   function buildDialog() {
     if (dialog) return;
@@ -118,69 +86,85 @@
           stage.dataset.zoom = stage.dataset.zoom === 'true' ? 'false' : 'true';
           button.textContent = stage.dataset.zoom === 'true' ? 'Fit image' : '100%';
           if(stage.dataset.zoom==='true') stage.focus({preventScroll:true});
-        } else {
+        } else if (modalIds.length) {
           modalIndex = (modalIndex + (key==='next'?1:-1) + modalIds.length) % modalIds.length;
           showCurrent();
         }
-      }); toolbar.append(button);
+      });
+      toolbar.append(button);
     }
     const stage=el('div','studio-visual-dialog-stage');
-    stage.tabIndex=0; stage.setAttribute('aria-label','Illustration; use arrow keys to pan at 100 percent zoom');
+    stage.tabIndex=0;
+    stage.setAttribute('aria-label','Illustration; use arrow keys to pan at 100 percent zoom');
     stage.append(el('img'));
-    const caption=el('div','studio-visual-dialog-caption');
-    dialog.append(toolbar,stage,caption); document.body.append(dialog);
+    dialog.append(toolbar,stage,el('div','studio-visual-dialog-caption'));
+    document.body.append(dialog);
     dialog.addEventListener('close', () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       if (lastURL) history.replaceState(null,'',lastURL);
-      returnFocus?.focus({preventScroll:true});
+      if (returnFocus?.isConnected && !returnFocus.closest('[hidden]')) returnFocus.focus({preventScroll:true});
+      else figureFor(modalIds[modalIndex])?.querySelector('a')?.focus({preventScroll:true});
     });
-    dialog.addEventListener('click',event=> { if(event.target===dialog) dialog.close(); });
-    dialog.addEventListener('keydown',event=> {
-      if (['ArrowLeft','ArrowRight'].includes(event.key)) {
-        const stage=dialog.querySelector('.studio-visual-dialog-stage');
-        if(stage.dataset.zoom==='true' && stage.contains(document.activeElement)) return;
-        event.preventDefault();
-        modalIndex = (modalIndex+(event.key==='ArrowRight'?1:-1)+modalIds.length)%modalIds.length;
-        showCurrent();
-      }
+    dialog.addEventListener('click', event => { if(event.target===dialog) dialog.close(); });
+    dialog.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key) || !modalIds.length) return;
+      const stage=dialog.querySelector('.studio-visual-dialog-stage');
+      if(stage.dataset.zoom==='true' && stage.contains(document.activeElement)) return;
+      event.preventDefault();
+      modalIndex = (modalIndex + (event.key==='ArrowRight'?1:-1) + modalIds.length) % modalIds.length;
+      showCurrent();
     });
   }
   function showCurrent() {
     const row=byId.get(modalIds[modalIndex]); if(!row) return;
+    const figure=figureFor(row.id);
+    revealFigure(figure);
     const stage=dialog.querySelector('.studio-visual-dialog-stage');
     stage.dataset.zoom='false'; stage.style.setProperty('--image-width',row.width+'px');
-    const image=stage.querySelector('img'); image.src=row.src; image.alt=row.alt; image.width=row.width; image.height=row.height;
+    const image=stage.querySelector('img');
+    image.src=source(row,'src'); image.alt=row.alt; image.width=row.width; image.height=row.height;
     stage.scrollTop=0;stage.scrollLeft=0;
     dialog.querySelector('[data-action="zoom"]').textContent='100%';
     dialog.querySelector('[data-action="previous"]').disabled=modalIds.length<2;
     dialog.querySelector('[data-action="next"]').disabled=modalIds.length<2;
     const caption=dialog.querySelector('.studio-visual-dialog-caption'); caption.replaceChildren();
-    const title=el('h2','',row.title);title.id='studio-visual-modal-title';
+    const title=el('h2','',row.title); title.id='studio-visual-modal-title';
     caption.append(title,el('p','',row.description));
     const links=el('div','studio-visual-dialog-links');
-    const download=safeLink(row.src,'Download image');download.download=row.id+'.webp';links.append(download);
-    for(const url of (row.related||[]).slice(0,2)) links.append(safeLink(url,'Read '+url.split('/').filter(Boolean).pop().replaceAll('-',' ')+' guidance'));
-    for(const [index,url] of (row.source_urls||[]).slice(0,2).entries()) links.append(safeLink(url,index?'Additional reference':'Design reference',true));
-    const copy=el('button','','Copy image link');copy.type='button';
-    const status=el('p','studio-visual-dialog-status','');status.setAttribute('role','status');
+    const download=safeLink(source(row,'src'),'Download image'); download.download=row.id+'.webp'; links.append(download);
+    const references = (row.source_urls||[]).slice(0,2);
+    references.forEach((url,index) => links.append(safeLink(url,index?'Additional reference':'Design reference',true)));
+    const copy=el('button','','Copy image link'); copy.type='button';
+    const status=el('p','studio-visual-dialog-status',''); status.setAttribute('role','status');
     copy.addEventListener('click',async()=> {
-      const url=new URL('/illustrations/',location.origin);url.searchParams.set('image',row.id);
+      const url=new URL(row.context_url || location.pathname, location.origin);
+      url.searchParams.set('image',row.id);url.hash='illustration-'+row.id;
       try{await navigator.clipboard.writeText(url.href);status.textContent='Image link copied.';}
       catch{status.replaceChildren(safeLink(url.href,'Open the link to this illustration'));}
-    });links.append(copy);caption.append(links);
-    caption.append(el('small','','Concept example. Dimensions apply to the illustrated allocation. '+(row.credit||'')),status);
-    if(library){const url=new URL(location.href);url.searchParams.set('image',row.id);history.replaceState(null,'',url);}
+    });
+    links.append(copy);caption.append(links);
+    caption.append(el('small','','Illustrative example. Dimensions apply to the drawn allocation. '+(row.credit||'')),status);
+    const url=new URL(location.href);
+    url.searchParams.set('image',row.id);url.hash='illustration-'+row.id;
+    history.replaceState(null,'',url);
   }
   async function open(id, trigger) {
     await data();
     if(!byId.has(id)) throw new Error('This illustration is not available.');
-    buildDialog();returnFocus=trigger||document.activeElement;
-    const group=trigger?.closest('.studio-visual-related');
-    modalIds=group?Array.from(group.querySelectorAll('[data-illustration-id]')).map(node=>node.dataset.illustrationId):
-      (filtered.length?filtered:images).map(row=>row.id);
+    const figure=figureFor(id);
+    revealFigure(figure);
+    buildDialog();
+    returnFocus=trigger || figure?.querySelector('a') || document.activeElement;
+    const group=(trigger || figure)?.closest('[data-illustration-group]');
+    modalIds = group ? Array.from(group.querySelectorAll('[data-illustration-id]')).map(node=>node.dataset.illustrationId).filter(key=>byId.has(key)) : [id];
     if(!modalIds.includes(id)) modalIds.unshift(id);
-    modalIndex=modalIds.indexOf(id);lastURL=location.pathname+location.search;
-    showCurrent();if(!dialog.open)dialog.showModal();document.body.style.overflow='hidden';
+    modalIndex=modalIds.indexOf(id);
+    const clean=new URL(location.href);clean.searchParams.delete('image');
+    lastURL=clean.pathname+clean.search+clean.hash;
+    if(!dialog.open) previousOverflow=document.body.style.overflow;
+    showCurrent();
+    if(!dialog.open)dialog.showModal();
+    document.body.style.overflow='hidden';
     dialog.querySelector('[data-action="close"]').focus();
   }
   document.addEventListener('click',event=> {
@@ -189,23 +173,12 @@
     event.preventDefault();event.stopImmediatePropagation();
     open(trigger.dataset.illustrationOpen,trigger).catch(()=>{location.href=trigger.href;});
   },true);
-  if(library){
-    const form=library.querySelector('form');
-    for(const name of ['q','category','view']) if(params.has(name))form.elements[name].value=params.get(name);
-    const requestedPage=Number(params.get('page'));
-    page=Number.isFinite(requestedPage)?Math.max(1,Math.floor(requestedPage)):1;
-    data().then(()=>{
-      filter(false);
-      form.addEventListener('submit',event=>{event.preventDefault();filter();});
-      form.addEventListener('input',()=>filter());
-      form.addEventListener('change',()=>filter());
-      form.addEventListener('reset',()=>{topic='';requestAnimationFrame(()=>filter());});
-      library.querySelector('[data-reset-illustrations]').addEventListener('click',resetFilters);
-      library.querySelector('[data-clear-topic]').addEventListener('click',()=>{topic='';filter();});
-      for(const [selector,delta] of [['[data-visual-prev]',-1],['[data-visual-next]',1]])library.querySelector(selector).addEventListener('click',()=>{
-        page+=delta;render();updateURL();library.querySelector('[data-illustration-count]').scrollIntoView({block:'start'});
-      });
-      if(params.get('image'))open(params.get('image')).catch(error=>{library.querySelector('[data-visual-status]').textContent=error.message;});
-    }).catch(error=>{library.querySelector('[data-visual-status]').textContent=error.message+' Please reload to try again.';});
-  }
+  // A copied link reveals the exact case before opening it, including when the
+  // page initially shows another member of the comparison.
+  if(params.get('image')) open(params.get('image')).catch(() => {});
+  window.addEventListener('hashchange', () => {
+    const id=location.hash.startsWith('#illustration-')?decodeURIComponent(location.hash.slice(14)):'';
+    const figure=id && figureFor(id);
+    if(figure) {revealFigure(figure);figure.scrollIntoView({block:'center'});}
+  });
 })();
