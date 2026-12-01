@@ -1,0 +1,44 @@
+[
+  {
+    "path": "js/sign-cart-worker.js",
+    "before": "      const response = await fetch(new URL(path, directory));",
+    "after": "      const url = record.downloadUrl ? new URL(record.downloadUrl, self.location.href) : new URL(path, directory);\n      if (url.origin !== self.location.origin || !url.pathname.endsWith('/' + 'downloads/sign-blocks/' + path) || url.search || url.hash) {\n        throw new Error('A selected drawing has an invalid download URL.');\n      }\n      const response = await fetch(url);",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/w20ca/index.html",
+    "before": "<a class=\"cad-download\" download href=\"/streetdesign-media-2/downloads/sign-blocks/individual/temporary-traffic-control/W20%28CA%29.dwg\">DWG <small>13 KB</small></a>",
+    "after": "<a class=\"cad-download\" download href=\"/downloads/sign-blocks/individual/temporary-traffic-control/W20%28CA%29.dwg\">DWG <small>36 KB</small></a>",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/w20ca/index.html",
+    "before": "class=\"cad-spec\">24 × 30 in",
+    "after": "class=\"cad-spec\">30 × 36 in",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/w20ca/index.html",
+    "before": "aria-label=\"Select W20(CA) · Issued layout · 24 × 30 in\"",
+    "after": "aria-label=\"Select W20(CA) · Issued layout · 30 × 36 in\"",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/w20aca/index.html",
+    "before": "<a class=\"cad-download\" download href=\"/streetdesign-media-2/downloads/sign-blocks/individual/temporary-traffic-control/W20A%28CA%29.dwg\">DWG <small>9 KB</small></a>",
+    "after": "<a class=\"cad-download\" download href=\"/downloads/sign-blocks/individual/temporary-traffic-control/W20A%28CA%29.dwg\">DWG <small>36 KB</small></a>",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/cad/index.html",
+    "before": "<li id=\"block-shs-w20-ca-12c6f6f897\" data-code=\"W20(CA)\" data-width=\"24\" data-height=\"30\" data-availability=\"dwg\" data-query=\"W20(CA) W20(CA) W20(CA) Weight Limit signs\" data-keys=\"W20CA|W20CA\" data-source=\"\" data-sources=\"\" data-status=\"Published size\" data-kind=\"Temporary traffic control\" data-face=\"standard\"><a class=\"cad-preview\" href=\"/figs/cad-blocks/shs-w20%28ca%29.webp\" aria-label=\"Open geometry preview for W20(CA)\"><img loading=\"lazy\" decoding=\"async\" width=\"84\" height=\"72\" src=\"/figs/cad-blocks/shs-w20%28ca%29.webp\" alt=\"\"></a><div><strong class=\"cad-code\"><a href=\"/signs/w20ca/\">W20(CA)</a></strong> <span class=\"cad-name\">Weight Limit signs</span><div class=\"cad-spec\">24 × 30 in</div></div><div class=\"cad-file-action\"><label class=\"sign-check sign-row-check\"><input type=\"checkbox\" data-cart-select=\"shs-w20(ca)\" aria-label=\"Select W20(CA) · Issued layout · 24 × 30 in\"><span>Select</span></label><a class=\"cad-download\" download href=\"/streetdesign-media-2/downloads/sign-blocks/individual/temporary-traffic-control/W20%28CA%29.dwg\">DWG <small>13 KB</small></a></div></li>",
+    "after": "<li id=\"block-shs-w20-ca-12c6f6f897\" data-code=\"W20(CA)\" data-width=\"30\" data-height=\"36\" data-availability=\"dwg\" data-query=\"W20(CA) W20(CA) W20(CA) Weight Limit signs\" data-keys=\"W20CA|W20CA\" data-source=\"\" data-sources=\"\" data-status=\"Published size\" data-kind=\"Temporary traffic control\" data-face=\"standard\"><a class=\"cad-preview\" href=\"/figs/cad-blocks/shs-w20%28ca%29.webp\" aria-label=\"Open geometry preview for W20(CA)\"><img loading=\"lazy\" decoding=\"async\" width=\"84\" height=\"72\" src=\"/figs/cad-blocks/shs-w20%28ca%29.webp\" alt=\"\"></a><div><strong class=\"cad-code\"><a href=\"/signs/w20ca/\">W20(CA)</a></strong> <span class=\"cad-name\">Weight Limit signs</span><div class=\"cad-spec\">30 × 36 in</div></div><div class=\"cad-file-action\"><label class=\"sign-check sign-row-check\"><input type=\"checkbox\" data-cart-select=\"shs-w20(ca)\" aria-label=\"Select W20(CA) · Issued layout · 30 × 36 in\"><span>Select</span></label><a class=\"cad-download\" download href=\"/downloads/sign-blocks/individual/temporary-traffic-control/W20%28CA%29.dwg\">DWG <small>36 KB</small></a></div></li>",
+    "expectedCount": 1
+  },
+  {
+    "path": "signs/cad/index.html",
+    "before": "<li id=\"block-shs-w20a-ca-2769da898c\" data-code=\"W20A(CA)\" data-width=\"30.0\" data-height=\"30.0\" data-availability=\"dwg\" data-query=\"W20A(CA) W20A(CA) W20A(CA) Weight Limit signs\" data-keys=\"W20ACA|W20ACA\" data-source=\"\" data-sources=\"\" data-status=\"Published size\" data-kind=\"Temporary traffic control\" data-face=\"standard\"><a class=\"cad-preview\" href=\"/figs/cad-blocks/shs-w20a%28ca%29.webp\" aria-label=\"Open geometry preview for W20A(CA)\"><img loading=\"lazy\" decoding=\"async\" width=\"84\" height=\"72\" src=\"/figs/cad-blocks/shs-w20a%28ca%29.webp\" alt=\"\"></a><div><strong class=\"cad-code\"><a href=\"/signs/w20aca/\">W20A(CA)</a></strong> <span class=\"cad-name\">Weight Limit signs</span><div class=\"cad-spec\">30 × 30 in</div></div><div class=\"cad-file-action\"><label class=\"sign-check sign-row-check\"><input type=\"checkbox\" data-cart-select=\"shs-w20a(ca)\" aria-label=\"Select W20A(CA) · Issued layout · 30 × 30 in\"><span>Select</span></label><a class=\"cad-download\" download href=\"/streetdesign-media-2/downloads/sign-blocks/individual/temporary-traffic-control/W20A%28CA%29.dwg\">DWG <small>9 KB</small></a></div></li>",
+    "after": "<li id=\"block-shs-w20a-ca-2769da898c\" data-code=\"W20A(CA)\" data-width=\"30.0\" data-height=\"30.0\" data-availability=\"dwg\" data-query=\"W20A(CA) W20A(CA) W20A(CA) Weight Limit signs\" data-keys=\"W20ACA|W20ACA\" data-source=\"\" data-sources=\"\" data-status=\"Published size\" data-kind=\"Temporary traffic control\" data-face=\"standard\"><a class=\"cad-preview\" href=\"/figs/cad-blocks/shs-w20a%28ca%29.webp\" aria-label=\"Open geometry preview for W20A(CA)\"><img loading=\"lazy\" decoding=\"async\" width=\"84\" height=\"72\" src=\"/figs/cad-blocks/shs-w20a%28ca%29.webp\" alt=\"\"></a><div><strong class=\"cad-code\"><a href=\"/signs/w20aca/\">W20A(CA)</a></strong> <span class=\"cad-name\">Weight Limit signs</span><div class=\"cad-spec\">30 × 30 in</div></div><div class=\"cad-file-action\"><label class=\"sign-check sign-row-check\"><input type=\"checkbox\" data-cart-select=\"shs-w20a(ca)\" aria-label=\"Select W20A(CA) · Issued layout · 30 × 30 in\"><span>Select</span></label><a class=\"cad-download\" download href=\"/downloads/sign-blocks/individual/temporary-traffic-control/W20A%28CA%29.dwg\">DWG <small>36 KB</small></a></div></li>",
+    "expectedCount": 1
+  }
+]

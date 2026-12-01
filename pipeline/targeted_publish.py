@@ -1,0 +1,543 @@
+"""Prepare a bounded release from the last successfully deployed Pages artifact.
+
+This is deliberately opt-in per release: an exact baseline commit, complete
+source-delta hashes, and explicit output operations are required. A missing
+artifact or any unaccounted-for change selects the normal build instead.
+No source import, media rendering, or external publication happens here.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+from html.parser import HTMLParser
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+
+MANIFEST = 'data/reference/targeted-release.json'
+WORKFLOW = '.github/workflows/deploy.yml'
+ARTIFACT_NAMES = {'github-pages', 'github-pages-targeted'}
+LIMIT = 1_000_000_000
+
+
+class FullBuildRequired(Exception):
+    """The focused release cannot prove it covers this entire change."""
+
+
+def require(ok, message):
+    if not ok:
+        raise FullBuildRequired(message)
+
+
+def digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def relative(value):
+    require(isinstance(value, str) and value and '\\' not in value,
+            'Invalid relative path')
+    path = PurePosixPath(value)
+    require(not path.is_absolute() and '..' not in path.parts and
+            str(path) == value and not any(ord(c) < 32 for c in value),
+            'Unsafe relative path')
+    return path
+
+
+def git(repo, *args, check=True):
+    result = subprocess.run(['git', '-C', str(repo), *args],
+                            capture_output=True, check=False)
+    if check:
+        require(result.returncode == 0, 'Git baseline verification failed')
+    return result
+
+
+def blob(repo, revision, path):
+    result = git(repo, 'show', f'{revision}:{path}', check=False)
+    return result.stdout if result.returncode == 0 else None
+
+
+def manifest_digest(manifest):
+    value = dict(manifest)
+    value.pop('checksum', None)
+    return digest(json.dumps(value, sort_keys=True, separators=(',', ':')).encode())
+
+
+def seal_manifest(repo, path):
+    """Hash an explicitly listed source delta; never auto-approve extra paths."""
+    manifest = json.loads(path.read_text())
+    base = manifest['baseline_commit']
+    require(re.fullmatch(r'[0-9a-f]{40}', base or '') is not None, 'Invalid baseline commit')
+    for source in manifest['changes']:
+        relative(source)
+        before = blob(repo, base, source)
+        after = '$manifest' if source == MANIFEST else digest((repo / source).read_bytes())
+        manifest['changes'][source] = {
+            'before': digest(before) if before is not None else None, 'after': after}
+    require(MANIFEST in manifest['changes'], 'Include the release manifest itself')
+    manifest['checksum'] = manifest_digest(manifest)
+    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+    return manifest
+
+
+def validate_manifest(repo, manifest, base, head, repository):
+    require(manifest.get('version') == 1, 'Unsupported release manifest')
+    require(manifest.get('repository') == repository, 'Repository mismatch')
+    require(re.fullmatch(r'[0-9a-f]{40}', base or '') is not None,
+            'Invalid baseline commit')
+    require(manifest.get('baseline_commit') == base, 'Deployed baseline changed')
+    require(git(repo, 'merge-base', '--is-ancestor', base, head,
+                check=False).returncode == 0, 'Baseline is not an ancestor')
+    require(manifest.get('checksum') == manifest_digest(manifest),
+            'Manifest checksum mismatch')
+    changes = manifest.get('changes', {})
+    require(isinstance(changes, dict) and changes, 'Missing source changes')
+    changed = git(repo, 'diff', '--name-only', '--no-renames', '-z', base, head).stdout
+    actual = {p.decode() for p in changed.split(b'\0') if p}
+    require(actual == set(changes), 'Source delta is not completely covered')
+    for path, hashes in changes.items():
+        relative(path)
+        before = blob(repo, base, path)
+        after = blob(repo, head, path)
+        require(isinstance(hashes, dict) and set(hashes) == {'before', 'after'},
+                'Invalid source hash entry')
+        require(hashes['before'] == (digest(before) if before is not None else None),
+                f'Baseline source hash mismatch: {path}')
+        require(after is not None, 'Source deletions require a full build')
+        if path == MANIFEST:
+            require(hashes['after'] == '$manifest' and
+                    json.loads(after) == manifest, 'Manifest content mismatch')
+        else:
+            require(hashes['after'] == digest(after), f'Source hash mismatch: {path}')
+        current = repo / path
+        require(current.is_file() and not current.is_symlink() and
+                current.read_bytes() == after, f'Checkout differs from commit: {path}')
+    require(MANIFEST in changes, 'A new explicit manifest is required')
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class GitHub:
+    def __init__(self, repository, token):
+        require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository or '')
+                is not None, 'Invalid repository')
+        self.repository = repository
+        self.root = f'https://api.github.com/repos/{repository}'
+        self.token = token
+
+    def request(self, path):
+        require(path.startswith('/') and not path.startswith('//'), 'Invalid API path')
+        return urllib.request.Request(self.root + path, headers={
+            'Accept': 'application/vnd.github+json',
+            'Authorization': f'Bearer {self.token}',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'StreetDesignStudio-targeted-release',
+        })
+
+    def get(self, path):
+        with urllib.request.urlopen(self.request(path), timeout=30) as response:
+            return json.load(response)
+
+    def download(self, artifact, target):
+        expected = artifact.get('digest', '')
+        require(re.fullmatch(r'sha256:[0-9a-f]{64}', expected or '') is not None,
+                'Artifact digest unavailable')
+        # Never forward the repository token to a signed storage URL.
+        opener = urllib.request.build_opener(NoRedirect)
+        try:
+            opener.open(self.request(f"/actions/artifacts/{artifact['id']}/zip"), timeout=30)
+        except urllib.error.HTTPError as response:
+            require(response.code == 302, 'Artifact download is unavailable')
+            location = response.headers.get('Location', '')
+        else:
+            raise FullBuildRequired('Expected a signed artifact download')
+        parsed = urllib.parse.urlparse(location)
+        require(parsed.scheme == 'https' and parsed.hostname and not parsed.username,
+                'Invalid artifact download URL')
+        count, checksum = 0, hashlib.sha256()
+        with urllib.request.urlopen(location, timeout=60) as response, target.open('wb') as out:
+            while chunk := response.read(1024 * 1024):
+                count += len(chunk)
+                require(count <= LIMIT + 100_000_000, 'Artifact download exceeds budget')
+                checksum.update(chunk)
+                out.write(chunk)
+        require(checksum.hexdigest() == expected.removeprefix('sha256:'),
+                'Downloaded artifact digest mismatch')
+
+
+def deployed_baseline(api, current_run):
+    runs = api.get('/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=30')
+    deployed = []
+    for run in runs.get('workflow_runs', []):
+        if (run.get('id') == current_run or run.get('head_branch') != 'main' or
+                run.get('event') not in {'push', 'workflow_dispatch'} or
+                run.get('conclusion') != 'success' or run.get('path') != WORKFLOW or
+                run.get('repository', {}).get('full_name') != api.repository or
+                run.get('head_repository', {}).get('full_name') != api.repository):
+            continue
+        jobs = api.get(f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
+        completed = [job['completed_at'] for job in jobs.get('jobs', [])
+                     if job.get('name') == 'deploy' and job.get('conclusion') == 'success'
+                     and job.get('completed_at')]
+        if completed:
+            deployed.append((max(completed), run))
+    require(deployed, 'No successful Pages deployment is available')
+    run = max(deployed, key=lambda item: item[0])[1]
+    artifacts = api.get(f"/actions/runs/{run['id']}/artifacts?per_page=100")
+    candidates = [a for a in artifacts.get('artifacts', []) if a.get('name') in ARTIFACT_NAMES]
+    require(len(candidates) == 1, 'Latest deployed artifact is missing or ambiguous')
+    artifact = candidates[0]
+    require(not artifact.get('expired', True), 'Latest deployed artifact expired')
+    require(datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) >
+            datetime.now(timezone.utc), 'Latest deployed artifact expired')
+    receipt = artifact.get('workflow_run', {})
+    require(receipt.get('id') == run['id'] and receipt.get('head_sha') == run['head_sha']
+            and receipt.get('repository_id') == run['repository']['id']
+            and receipt.get('head_repository_id') == run['repository']['id'],
+            'Artifact does not belong to the deployed repository and commit')
+    return run, artifact
+
+
+def unpack_artifact(archive, destination):
+    """Only regular files/directories; reject traversal, links, and oversized tarballs."""
+    with zipfile.ZipFile(archive) as zipped:
+        require(zipped.namelist() == ['artifact.tar'], 'Unexpected Pages archive layout')
+        entry = zipped.getinfo('artifact.tar')
+        require(entry.file_size <= LIMIT + 100_000_000, 'Pages archive exceeds budget')
+        with zipped.open(entry) as stream, tarfile.open(fileobj=stream, mode='r|*') as tar:
+            total, seen = 0, set()
+            for member in tar:
+                name = member.name.removeprefix('./').rstrip('/')
+                if not name or name == '.':
+                    continue
+                relative(name)
+                require(name not in seen, 'Duplicate archive path')
+                seen.add(name)
+                require(member.isfile() or member.isdir(), 'Links or special archive files')
+                target = destination / name
+                if member.isdir():
+                    target.mkdir(parents=True, exist_ok=True)
+                    continue
+                total += member.size
+                require(total <= LIMIT, 'Site exceeds size budget')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with tar.extractfile(member) as source, target.open('wb') as output:
+                    shutil.copyfileobj(source, output)
+    require((destination / 'index.html').is_file(), 'Pages artifact lacks its home page')
+
+
+class HTMLSignature(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.text, self.ids, self.hrefs, self.srcs, self.lists = [], Counter(), Counter(), Counter(), 0
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in {'script', 'style'}:
+            self.hidden += 1
+        if 'id' in attrs:
+            self.ids[attrs['id']] += 1
+        if tag == 'a' and 'href' in attrs:
+            self.hrefs[attrs['href']] += 1
+        if 'src' in attrs:
+            self.srcs[attrs['src']] += 1
+        if tag == 'ol' and 'ilist-explicit' in attrs.get('class', '').split():
+            self.lists += 1
+
+    def handle_endtag(self, tag):
+        if tag in {'script', 'style'}:
+            self.hidden = max(0, self.hidden - 1)
+
+    def handle_data(self, value):
+        if not self.hidden:
+            self.text.append(value)
+
+    def signature(self):
+        return re.sub(r'\s+', '', ''.join(self.text)), self.ids, self.hrefs
+
+
+def html_signature(html):
+    result = HTMLSignature()
+    result.feed(html)
+    return result
+
+
+def checked_source(repo, manifest, path):
+    relative(path)
+    require(path in manifest['changes'] and path != MANIFEST, 'Output source is not hash-bound')
+    source = repo / path
+    require(source.is_file() and not source.is_symlink(), 'Output source unavailable')
+    require(digest(source.read_bytes()) == manifest['changes'][path]['after'],
+            'Output source hash mismatch')
+    return source
+
+
+def apply_operations(repo, destination, manifest):
+    original_paths = {p.relative_to(destination).as_posix()
+                      for p in destination.rglob('*') if p.is_file()}
+    changes = {}
+
+    def write(path, data):
+        relative(path)
+        target = destination / path
+        before = digest(target.read_bytes()) if target.is_file() else None
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        if target.suffix == '.js':
+            syntax = subprocess.run(['node', '--check', str(target)], capture_output=True)
+            require(syntax.returncode == 0, 'Patched JavaScript syntax is invalid')
+        if path not in changes:
+            changes[path] = {'before': before}
+        changes[path]['after'] = digest(data)
+
+    operations = manifest.get('operations', [])
+    require(operations, 'No focused output operations')
+    for operation in operations:
+        kind = operation.get('type')
+        if kind == 'copy_public':
+            for path in operation['paths']:
+                require(path.startswith('public/'), 'Copy must come from public assets')
+                source = checked_source(repo, manifest, path)
+                write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'copy_files':
+            for item in operation['files']:
+                source = checked_source(repo, manifest, item['source'])
+                write(item['path'], source.read_bytes())
+        elif kind == 'replace_file':
+            source = checked_source(repo, manifest, operation['source'])
+            target = destination / relative(operation['path'])
+            require(target.is_file() and digest(target.read_bytes()) == operation['before'],
+                    'Replacement output baseline mismatch')
+            write(operation['path'], source.read_bytes())
+        elif kind == 'text_replacements':
+            source = checked_source(repo, manifest, operation['source'])
+            for patch in json.loads(source.read_text()):
+                path = str(relative(patch['path']))
+                target = destination / path
+                require(target.suffix in {'.html', '.css', '.js'} and target.is_file(),
+                        'Text output missing or unsupported')
+                old = target.read_text()
+                require(patch['before'] and patch['before'] != patch['after'] and
+                        old.count(patch['before']) == patch.get('expectedCount', patch.get('count', 1)),
+                        'Text fragment baseline mismatch')
+                write(path, old.replace(patch['before'], patch['after']).encode())
+        elif kind == 'json_patch':
+            source = checked_source(repo, manifest, operation['source'])
+            for patch in json.loads(source.read_text()):
+                path = str(relative(patch['path']))
+                target = destination / path
+                require(path.endswith('.json') and target.is_file(), 'JSON output missing')
+                data = json.loads(target.read_text())
+                for edit in patch.get('edits', [patch]):
+                    require(edit['pointer'].startswith('/') and edit['pointer'] != '/',
+                            'Invalid JSON pointer')
+                    parts = [p.replace('~1', '/').replace('~0', '~')
+                             for p in edit['pointer'].split('/')[1:]]
+                    parent = data
+                    for part in parts[:-1]:
+                        parent = parent[int(part)] if isinstance(parent, list) else parent[part]
+                    key = int(parts[-1]) if isinstance(parent, list) else parts[-1]
+                    require(parent[key] == edit['before'], 'JSON baseline value mismatch')
+                    if edit.get('remove') is True:
+                        del parent[key]
+                    else:
+                        parent[key] = edit['after']
+                write(path, (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode())
+        elif kind == 'legal_lists':
+            module = checked_source(repo, manifest, 'pipeline/inline_lists.py')
+            spec = importlib.util.spec_from_file_location('targeted_inline_lists', module)
+            formatter = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(formatter)
+            stylesheet = operation['stylesheet']
+            require(stylesheet == 'public/css/legal-lists.css', 'Unexpected list stylesheet')
+            css = checked_source(repo, manifest, stylesheet)
+            write(stylesheet.removeprefix('public/'), css.read_bytes())
+            required = set(operation['required_pages'])
+            require(set(operation.get('required_labels', {})) == required,
+                    'Required manual labels must be explicit')
+            changed_pages = set()
+            require(set(operation['roots']) <= {'ca-mutcd', 'mutcd'}, 'Unexpected manual root')
+            for root in operation['roots']:
+                for page in sorted((destination / root).rglob('*.html')):
+                    old = page.read_text()
+                    new = formatter.listify(old)
+                    if new == old:
+                        continue
+                    before, after = html_signature(old), html_signature(new)
+                    old_text = re.sub(r'\s+', '', formatter.visible_text(old))
+                    new_text = re.sub(r'\s+', '', formatter.visible_text(new))
+                    require(old_text == new_text and before.ids == after.ids and
+                            before.hrefs == after.hrefs,
+                            f'List text, numbering, or links changed: {page.relative_to(destination)}')
+                    require(formatter.listify(new) == new, 'List formatter is not idempotent')
+                    require(after.lists > before.lists, 'List transformation created no semantic lists')
+                    link = '<link rel="stylesheet" href="/css/legal-lists.css">'
+                    require(old.count('</head>') == 1, 'Manual HTML head is ambiguous')
+                    if link not in new:
+                        new = new.replace('</head>', link + '</head>', 1)
+                    path = page.relative_to(destination).as_posix()
+                    if path in required:
+                        labels = set(re.findall(r'<li\b[^>]*\bdata-marker="([^"]+)"', new))
+                        require(set(operation['required_labels'][path]) <= labels,
+                                'Required legal list labels are missing')
+                    write(path, new.encode())
+                    changed_pages.add(path)
+            require(required and required <= changed_pages, 'Required manual regressions were not repaired')
+        elif kind == 'r5_2_catalog':
+            module = checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
+            spec = importlib.util.spec_from_file_location('targeted_sign_groups', module)
+            grouping = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(grouping)
+            page = destination / 'signs/index.html'
+            old = page.read_text()
+            new = grouping.coalesce_truck_cards(old)
+
+            def cards(source):
+                truck, other = [], []
+                for match in grouping.CARD.finditer(source):
+                    attrs = grouping.Anchor(match.group()).attrs
+                    if re.search(r'/signs/r5-2/(?:#.*)?$', attrs.get('href', '')):
+                        truck.append(attrs)
+                    else:
+                        other.append(match.group())
+                return truck, other
+
+            old_truck, old_other = cards(old)
+            new_truck, new_other = cards(new)
+            require(len(old_truck) > 1 and len(new_truck) == 1 and old_other == new_other,
+                    'Truck grouping changed other sign cards or left duplicates')
+            aliases = {alias for attrs in old_truck
+                       for alias in [attrs.get('data-code', ''),
+                                     *attrs.get('data-aliases', '').split('|')] if alias}
+            require(aliases <= set(new_truck[0].get('data-aliases', '').split('|')),
+                    'Truck grouping lost a source alias')
+            require(grouping.coalesce_truck_cards(new) == new,
+                    'Truck grouping is not idempotent')
+            require(html_signature(old).ids == html_signature(new).ids,
+                    'Truck grouping removed an existing anchor')
+            write('signs/index.html', new.encode())
+        elif kind == 'r5_2_detail':
+            module = checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
+            spec = importlib.util.spec_from_file_location('targeted_sign_detail', module)
+            grouping = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(grouping)
+            page = destination / 'signs/r5-2/index.html'
+            old = page.read_text()
+            new = grouping.collapse_truck_versions(old)
+            before, after = html_signature(old), html_signature(new)
+            require(before.ids + Counter({'plan-versions': 1}) == after.ids and
+                    before.hrefs == after.hrefs and before.srcs == after.srcs,
+                    'Truck detail grouping changed source links, images, or anchors')
+            words = lambda parts: Counter(re.findall(r'\w+|[^\w\s]', ' '.join(parts)))
+            require(words(before.text) + words(['Plan versions and source records']) == words(after.text),
+                    'Truck detail grouping changed source text')
+            require(grouping.collapse_truck_versions(new) == new and
+                    '<details id="plan-versions"' in new,
+                    'Truck detail grouping is incomplete or not idempotent')
+            write('signs/r5-2/index.html', new.encode())
+        elif kind == 'r5_2_cad':
+            module = checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
+            spec = importlib.util.spec_from_file_location('targeted_cad_groups', module)
+            grouping = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(grouping)
+            page = destination / 'signs/cad/index.html'
+            old = page.read_text()
+            new = grouping.coalesce_truck_cad_rows(old)
+            before, after = html_signature(old), html_signature(new)
+            require(before.ids == after.ids and before.hrefs == after.hrefs and before.srcs == after.srcs,
+                    'Truck CAD grouping changed source links, images, or anchors')
+            require('data-truck-versions="1"' not in old and
+                    new.count('data-truck-versions="1"') == 1 and
+                    new.count('data-cad-version="1"') > 0,
+                    'Truck CAD grouping did not group source versions')
+            require(grouping.coalesce_truck_cad_rows(new) == new,
+                    'Truck CAD grouping is not idempotent')
+            rows = re.compile(r'<li\b[^>]*\bid="block-[^"]+"[^>]*>.*?</li>', re.S)
+            other = lambda html: [row for row in rows.findall(html)
+                                   if not re.search(r'href="/signs/r5-2/(?:#[^"]*)?"', row)]
+            require(other(old) == other(new), 'Truck CAD grouping changed unrelated CAD rows')
+            write('signs/cad/index.html', new.encode())
+        else:
+            raise FullBuildRequired('Unknown output operation')
+    final_paths = {p.relative_to(destination).as_posix()
+                   for p in destination.rglob('*') if p.is_file()}
+    require(original_paths <= final_paths, 'Release removed an existing output path')
+    require(changes, 'Focused release produced no changes')
+    require(sum(p.stat().st_size for p in destination.rglob('*') if p.is_file()) <= LIMIT,
+            'Focused release exceeds the site size budget')
+    return changes
+
+
+def prepare(repo, manifest_path, api, head, run_id, dist):
+    manifest = json.loads(manifest_path.read_text())
+    run, artifact = deployed_baseline(api, run_id)
+    validate_manifest(repo, manifest, run['head_sha'], head, api.repository)
+    require(api.get('/git/ref/heads/main')['object']['sha'] == head,
+            'A newer main commit exists')
+    with tempfile.TemporaryDirectory(prefix='targeted-pages-') as temporary:
+        temporary = Path(temporary)
+        archive, candidate = temporary / 'pages.zip', temporary / 'dist'
+        candidate.mkdir()
+        api.download(artifact, archive)
+        unpack_artifact(archive, candidate)
+        changes = apply_operations(repo, candidate, manifest)
+        require(not dist.exists(), 'Output directory already exists')
+        shutil.move(candidate, dist)
+    return {'baseline_run': run['id'], 'baseline_commit': run['head_sha'],
+            'artifact_id': artifact['id'], 'head_commit': head, 'outputs': changes}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest', default=MANIFEST)
+    parser.add_argument('--seal-manifest', action='store_true',
+                        help='Fill hashes for the already-listed local source changes; does not publish')
+    args = parser.parse_args()
+    mode, reason = 'full', 'No matching focused-release manifest'
+    repo = Path.cwd()
+    if args.seal_manifest:
+        seal_manifest(repo, repo / args.manifest)
+        print('Sealed explicit source hashes; review and commit the manifest with the change.')
+        return
+    try:
+        if (os.environ.get('FORCE_FULL', '').lower() != 'true' and
+                os.environ.get('GITHUB_REF') == 'refs/heads/main' and
+                (repo / args.manifest).is_file()):
+            api = GitHub(os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN'])
+            receipt = prepare(repo, repo / args.manifest, api, os.environ['GITHUB_SHA'],
+                              int(os.environ['GITHUB_RUN_ID']), repo / 'dist')
+            Path('targeted-release-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+            mode, reason = 'fast', f"Verified {len(receipt['outputs'])} changed outputs"
+    except FullBuildRequired as error:
+        reason = str(error)
+    except Exception as error:
+        # Network/API/data failures cannot publish a partial candidate. Do not
+        # echo exception URLs: signed download URLs may contain credentials.
+        reason = f'Focused release unavailable ({type(error).__name__})'
+    print(f'{mode}: {reason}')
+    if output := os.environ.get('GITHUB_OUTPUT'):
+        with open(output, 'a') as stream:
+            stream.write(f'mode={mode}\n')
+    if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(summary, 'a') as stream:
+            stream.write(f'## Publication path\n\n**{mode}** — {reason}\n')
+
+
+if __name__ == '__main__':
+    main()

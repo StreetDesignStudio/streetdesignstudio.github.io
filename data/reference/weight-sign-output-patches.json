@@ -1,0 +1,258 @@
+[
+  {
+    "path": "data/cad-sign-entities/index.json",
+    "pointer": "/shs-w20(ca)",
+    "before": {
+      "name": "W20(CA)",
+      "sha256": "eeee4d9b6cd9087138c7eebfe869072dc46d009145bd231822aacc49d34c8b3b",
+      "bytes": 3118,
+      "entities": 1,
+      "bounds": [
+        -12.0,
+        -15.0,
+        12.0,
+        15.0
+      ]
+    },
+    "after": {
+      "name": "W20(CA)",
+      "sha256": "ceed0b2c6ae6fab603d0cb13bcd6547f25ea2e4c906f6266b34952e2a9d7f76f",
+      "bytes": 9945,
+      "entities": 1,
+      "bounds": [
+        -15.0,
+        -18.0,
+        15.0,
+        18.0
+      ]
+    }
+  },
+  {
+    "path": "data/cad-sign-entities/index.json",
+    "pointer": "/shs-w20a(ca)",
+    "before": {
+      "name": "W20A(CA)",
+      "sha256": "f8601e18b32e2456e6a81d995ba68f0d8776e343bab41bdc3282fcf70014cb06",
+      "bytes": 1376,
+      "entities": 1,
+      "bounds": [
+        -15.0,
+        -15.0,
+        15.0,
+        15.0
+      ]
+    },
+    "after": {
+      "name": "W20A(CA)",
+      "sha256": "19fcb23c194570707a2b1eb0c6352aafa60e0840ea4dd9232c5b122f360d2e2c",
+      "bytes": 9579,
+      "entities": 1,
+      "bounds": [
+        -15.0,
+        -15.0,
+        15.0,
+        15.0
+      ]
+    }
+  },
+  {
+    "path": "data/sign-block-options.json",
+    "pointer": "/1344",
+    "before": {
+      "id": "shs-w20(ca)",
+      "code": "W20(CA)",
+      "name": "Weight Limit signs",
+      "blockName": "W20(CA)",
+      "file": "individual/temporary-traffic-control/W20(CA).dwg",
+      "width": 24,
+      "height": 30,
+      "sizeStatus": "published reference size",
+      "sizeLabel": "24 \u00d7 30 in",
+      "variant": "Issued layout",
+      "preview": "/figs/cad-blocks/shs-w20(ca).webp",
+      "aliases": [
+        "W20(CA)"
+      ],
+      "signUrl": "/signs/w20ca/",
+      "sha256": "08c9bf67949d45178887cb9b278d5f4747faa88027261df984e377d1aa937b47",
+      "bytes": 13678
+    },
+    "after": {
+      "id": "shs-w20(ca)",
+      "code": "W20(CA)",
+      "name": "Weight Limit signs",
+      "blockName": "W20(CA)",
+      "file": "individual/temporary-traffic-control/W20(CA).dwg",
+      "width": 30,
+      "height": 36,
+      "sizeStatus": "published reference size",
+      "sizeLabel": "30 \u00d7 36 in",
+      "variant": "Issued layout",
+      "preview": "/figs/cad-blocks/shs-w20(ca).webp",
+      "aliases": [
+        "W20(CA)"
+      ],
+      "signUrl": "/signs/w20ca/",
+      "sha256": "f0193f39cbc2ae45d7ae516bcc621709b5182ca768b4dd34e693032e9aaff53b",
+      "bytes": 37186,
+      "downloadUrl": "/downloads/sign-blocks/individual/temporary-traffic-control/W20(CA).dwg"
+    }
+  },
+  {
+    "path": "data/sign-block-options.json",
+    "pointer": "/1281",
+    "before": {
+      "id": "shs-w20a(ca)",
+      "code": "W20A(CA)",
+      "name": "Weight Limit signs",
+      "blockName": "W20A(CA)",
+      "file": "individual/temporary-traffic-control/W20A(CA).dwg",
+      "width": 30.0,
+      "height": 30.0,
+      "sizeStatus": "published reference size",
+      "sizeLabel": "30 \u00d7 30 in",
+      "variant": "Issued layout",
+      "preview": "/figs/cad-blocks/shs-w20a(ca).webp",
+      "aliases": [
+        "W20A(CA)"
+      ],
+      "signUrl": "/signs/w20aca/",
+      "sha256": "35f1ab176a4d6ae42b50ab1d4b51168d31a8dc83f16e1455cb06d5c1bb3b9908",
+      "bytes": 9611
+    },
+    "after": {
+      "id": "shs-w20a(ca)",
+      "code": "W20A(CA)",
+      "name": "Weight Limit signs",
+      "blockName": "W20A(CA)",
+      "file": "individual/temporary-traffic-control/W20A(CA).dwg",
+      "width": 30,
+      "height": 30,
+      "sizeStatus": "published reference size",
+      "sizeLabel": "30 \u00d7 30 in",
+      "variant": "Issued layout",
+      "preview": "/figs/cad-blocks/shs-w20a(ca).webp",
+      "aliases": [
+        "W20A(CA)"
+      ],
+      "signUrl": "/signs/w20aca/",
+      "sha256": "2143b070f561a59c361c60a35b754be78d28aab65a36c05a614a9adc2dd06636",
+      "bytes": 37041,
+      "downloadUrl": "/downloads/sign-blocks/individual/temporary-traffic-control/W20A(CA).dwg"
+    }
+  },
+  {
+    "path": "data/plan-face-options.json",
+    "pointer": "/611",
+    "before": {
+      "id": "shs-w20(ca)",
+      "code": "W20(CA)",
+      "blockName": "W20(CA)",
+      "file": "individual/temporary-traffic-control/W20(CA).dwg",
+      "width": 24,
+      "height": 30,
+      "sizeStatus": "published reference size",
+      "aliases": [
+        "W20(CA)"
+      ],
+      "signUrl": "/signs/w20ca/",
+      "sourceDrawing": "official-standard",
+      "preview": "/figs/cad-blocks/shs-w20(ca).webp",
+      "sha256": "08c9bf67949d45178887cb9b278d5f4747faa88027261df984e377d1aa937b47",
+      "bytes": 13678,
+      "description": "Weight Limit signs",
+      "matchStatus": "From issued artwork",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS"
+    },
+    "after": {
+      "id": "shs-w20(ca)",
+      "code": "W20(CA)",
+      "blockName": "W20(CA)",
+      "file": "individual/temporary-traffic-control/W20(CA).dwg",
+      "width": 30,
+      "height": 36,
+      "sizeStatus": "published reference size",
+      "aliases": [
+        "W20(CA)"
+      ],
+      "signUrl": "/signs/w20ca/",
+      "sourceDrawing": "official-standard",
+      "preview": "/figs/cad-blocks/shs-w20(ca).webp",
+      "sha256": "f0193f39cbc2ae45d7ae516bcc621709b5182ca768b4dd34e693032e9aaff53b",
+      "bytes": 37186,
+      "description": "Weight Limit signs",
+      "matchStatus": "From issued artwork",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "downloadUrl": "/downloads/sign-blocks/individual/temporary-traffic-control/W20(CA).dwg"
+    }
+  },
+  {
+    "path": "data/plan-face-options.json",
+    "pointer": "/548",
+    "before": {
+      "id": "shs-w20a(ca)",
+      "code": "W20A(CA)",
+      "blockName": "W20A(CA)",
+      "file": "individual/temporary-traffic-control/W20A(CA).dwg",
+      "width": 30.0,
+      "height": 30.0,
+      "sizeStatus": "published reference size",
+      "aliases": [
+        "W20A(CA)"
+      ],
+      "signUrl": "/signs/w20aca/",
+      "sourceDrawing": "official-standard",
+      "preview": "/figs/cad-blocks/shs-w20a(ca).webp",
+      "sha256": "35f1ab176a4d6ae42b50ab1d4b51168d31a8dc83f16e1455cb06d5c1bb3b9908",
+      "bytes": 9611,
+      "description": "Weight Limit signs",
+      "matchStatus": "From issued artwork",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS"
+    },
+    "after": {
+      "id": "shs-w20a(ca)",
+      "code": "W20A(CA)",
+      "blockName": "W20A(CA)",
+      "file": "individual/temporary-traffic-control/W20A(CA).dwg",
+      "width": 30,
+      "height": 30,
+      "sizeStatus": "published reference size",
+      "aliases": [
+        "W20A(CA)"
+      ],
+      "signUrl": "/signs/w20aca/",
+      "sourceDrawing": "official-standard",
+      "preview": "/figs/cad-blocks/shs-w20a(ca).webp",
+      "sha256": "2143b070f561a59c361c60a35b754be78d28aab65a36c05a614a9adc2dd06636",
+      "bytes": 37041,
+      "description": "Weight Limit signs",
+      "matchStatus": "From issued artwork",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "downloadUrl": "/downloads/sign-blocks/individual/temporary-traffic-control/W20A(CA).dwg"
+    }
+  }
+]

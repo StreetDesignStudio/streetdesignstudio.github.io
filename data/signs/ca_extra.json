@@ -2967,9 +2967,11 @@
   "dims": [],
   "svg": "/signs/ca/w20ca.webp",
   "aspect": 0.84,
-  "source": "CA MUTCD 2026, Figure 2C-6(CA)",
+  "source": "Caltrans sign chart, sheet 8 (2023)",
   "ca_only": true,
-  "section": "2C.102(CA)"
+  "section": "2C.102(CA)",
+  "artworkSource": "caltrans-sign-chart",
+  "sourceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/ca-sign-chart-2014-rev3-a11y.pdf#page=9"
  },
  {
   "code": "W20A(CA)",
@@ -2983,9 +2985,11 @@
   "dims": [],
   "svg": "/signs/ca/w20aca.webp",
   "aspect": 1.0,
-  "source": "CA MUTCD 2026, Figure 2C-6(CA)",
+  "source": "Caltrans sign chart, sheet 8 (2023)",
   "ca_only": true,
-  "section": "2C.102(CA)"
+  "section": "2C.102(CA)",
+  "artworkSource": "caltrans-sign-chart",
+  "sourceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/ca-sign-chart-2014-rev3-a11y.pdf#page=9"
  },
  {
   "code": "SW33(CA)",

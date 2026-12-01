@@ -59,7 +59,11 @@ async function selectedArchive(records, sheets, layout) {
       const index = next++;
       const record = records[index];
       const path = record.file.split('/').map(encodeURIComponent).join('/');
-      const response = await fetch(new URL(path, directory));
+      const url = record.downloadUrl ? new URL(record.downloadUrl, self.location.href) : new URL(path, directory);
+      if (url.origin !== self.location.origin || !url.pathname.endsWith('/' + 'downloads/sign-blocks/' + path) || url.search || url.hash) {
+        throw new Error('A selected drawing has an invalid download URL.');
+      }
+      const response = await fetch(url);
       if (!response.ok) throw new Error('Could not download '+record.code+'. Try again.');
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (bytes.length !== record.bytes || String.fromCharCode(...bytes.subarray(0, 6)) !== 'AC1015' ||

@@ -73,6 +73,8 @@ def write_options(records):
         options.append(dict(id=r['id'],code=code,name=r.get('description') or r['code'],blockName=r['blockName'],file=r['file'],width=r['width'],
                             height=r['height'],sizeStatus=r['sizeStatus'],sizeLabel=format_size(r),variant=variant(r),
                             preview=r.get('preview',''),aliases=r['aliases'],signUrl=r['signUrl'],sha256=r['sha256'],bytes=r['bytes']))
+        if r.get('downloadUrl'):
+            options[-1]['downloadUrl'] = r['downloadUrl']
     Path('public/data/sign-block-options.json').write_text(json.dumps(options,ensure_ascii=False,separators=(',',':'))+'\n')
 
 def chart_tiles(content,by_url):
