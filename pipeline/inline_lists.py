@@ -14,25 +14,62 @@ from lxml import etree, html
 
 
 PARA = re.compile(r'(<p\b[^>]*>)(.*?)(</p>)', re.S)
-DOT_NUMBER = re.compile(r'''(?<![\w./])(?P<label>\d+[a-z]?)\.(?!\d)(?=\s*[A-Za-z0-9“"('])''')
-DOT_UPPER = re.compile(r'''(?<![\w./])(?P<label>[A-Z])\.(?=\s*[A-Z0-9“"('])''')
-DOT_LOWER = re.compile(r'''(?<![\w./])(?P<label>[a-z])\.(?=\s*[A-Z“"('])''')
-PAREN_NUMBER = re.compile(r'''(?<!\w)\((?P<label>\d+)\)(?=\s*[A-Za-z0-9“"'])''')
-PAREN_LOWER = re.compile(r'''(?<!\w)\((?P<label>[a-z])\)(?=\s*[A-Za-z0-9“"'])''')
-PAREN_UPPER = re.compile(r'''(?<!\w)\((?P<label>[A-Z])\)(?=\s*[A-Za-z0-9“"'])''')
+DOT_NUMBER = re.compile(r'''(?<![\w./-])(?P<label>\d+[a-z]?)\s*\.(?=\s*[A-Za-z“"(']|\s+\d|\d{2,}[-–][A-Za-z])''')
+DOT_UPPER = re.compile(r'''(?<![\w./-])(?P<label>[A-Z]\d*)\.(?=\s*[A-Za-z0-9“"('])''')
+DOT_LOWER = re.compile(r'''(?<![\w./-])(?P<label>[a-z])\.(?=\s*[A-Za-z0-9“"('])''')
+PAREN_NUMBER = re.compile(r'''(?<!\w)\(\s*(?P<label>\d+)\s*\)(?=\s*[A-Za-z0-9“"'])''')
+PAREN_LOWER = re.compile(r'''(?<!\w)\(\s*(?P<label>[a-z])\s*\)(?=\s*[A-Za-z0-9“"'])''')
+PAREN_UPPER = re.compile(r'''(?<!\w)\(\s*(?P<label>[A-Z])\s*\)(?=\s*[A-Za-z0-9“"'])''')
+CLOSE_NUMBER = re.compile(r'''(?<![\w./(\-–—‑])(?P<label>\d+)\)(?=\s*[A-Za-z0-9“"'])''')
+CLOSE_LOWER = re.compile(r'''(?<![\w./(\-–—‑])(?P<label>[a-z])\)(?=\s*[A-Za-z0-9“"'])''')
+CLOSE_UPPER = re.compile(r'''(?<![\w./(\-–—‑])(?P<label>[A-Z])\)(?=\s*[A-Za-z0-9“"'])''')
 FAMILIES = (
     (DOT_NUMBER, 'number', 'dot'), (DOT_UPPER, 'upper', 'dot'),
     (DOT_LOWER, 'lower', 'dot'), (PAREN_NUMBER, 'number', 'paren'),
     (PAREN_LOWER, 'lower', 'paren'), (PAREN_UPPER, 'upper', 'paren'),
+    (CLOSE_NUMBER, 'number', 'close'), (CLOSE_LOWER, 'lower', 'close'),
+    (CLOSE_UPPER, 'upper', 'close'),
 )
+REFERENCE = re.compile(r'(?:\bsections?|\bsubsections?|\bsubdivisions?|\bparagraphs?|\bfigures?|\btables?|\bnotes?|\bsheets?|\bmethods?|\bitems?|§+)\s*(?:\d+(?:\.\d+)?\s*(?:,|and|or|through|to|–|-)\s*)*$', re.I)
+
+
+class LeafItemRanges(HTMLParser):
+    """Locate list items with inline content, leaving existing nested lists alone."""
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.source = source
+        self.lines = [0, *(m.end() for m in re.finditer('\n', source))]
+        self.stack, self.ranges = [], []
+        self.feed(source)
+
+    def position(self):
+        line, column = self.getpos()
+        return self.lines[line - 1] + column
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('ol', 'ul'):
+            for item in self.stack:
+                item['nested'] = True
+                item.setdefault('inline_end', self.position())
+        if tag == 'li':
+            self.stack.append(dict(start=self.position(), body=self.position() + len(self.get_starttag_text()),
+                                   attrs=dict(attrs), nested=False))
+
+    def handle_endtag(self, tag):
+        if tag == 'li' and self.stack:
+            item = self.stack.pop()
+            body_end = item.get('inline_end', self.position())
+            end = body_end if item['nested'] else self.source.find('>', self.position()) + 1
+            self.ranges.append((item['start'], item['body'], body_end, end, item['attrs'], item['nested']))
 
 
 class LegacyListRanges(HTMLParser):
     """Locate complete legacy list fragments without rewriting the full page."""
 
-    def __init__(self, source):
+    def __init__(self, source, include_explicit=False):
         super().__init__(convert_charrefs=False)
         self.source = source
+        self.include_explicit = include_explicit
         self.lines = [0]
         self.lines.extend(match.end() for match in re.finditer('\n', source))
         self.stack = []
@@ -46,7 +83,7 @@ class LegacyListRanges(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == 'ol':
             classes = dict(attrs).get('class', '').split()
-            legacy = 'ilist' in classes and 'ilist-explicit' not in classes
+            legacy = 'ilist' in classes and ('ilist-explicit' not in classes or self.include_explicit)
             self.stack.append((self.position(), legacy))
 
     def handle_endtag(self, tag):
@@ -130,6 +167,11 @@ class Fragment:
 
         walk(self.root)
         self.text = ''.join(pieces)
+        self.content_start = 0
+        for node in self.root.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," pn ") or @class="ilist-label"]'):
+            lo, hi = self.ranges[node]
+            if not self.text[:lo].strip():
+                self.content_start = hi
 
     def slice(self, start, end):
         def clip(value, bounds):
@@ -173,25 +215,32 @@ def find_run(text, start, end):
     choices = []
     for regex, kind, style in FAMILIES:
         matches = list(regex.finditer(text, start, end))
-        if kind == 'number' and style == 'dot':
+        matches = [match for match in matches if not REFERENCE.search(text[max(start, match.start() - 90):match.start()])]
+        if kind == 'number' and style == 'paren':
             matches = [match for match in matches if not re.search(
-                r'(?:\bsections?|\bparagraphs?|\bfigures?|\btables?|§+)\s*$',
-                text[max(start, match.start() - 32):match.start()], re.I)]
+                r'\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*$',
+                text[max(start, match.start()-25):match.start()], re.I)]
         first = '1' if kind == 'number' else 'A' if kind == 'upper' else 'a'
         for index, match in enumerate(matches):
-            if match['label'] != first:
-                continue
             prefix = text[start:match.start()].rstrip()
-            colon_led = not prefix or prefix.endswith(':')
+            colon_led = not prefix.strip() or prefix.endswith((':', ';', '—', '–', '-'))
+            sentence_led = prefix.endswith('.')
+            title = re.split(r'[.!?:]\s+', prefix.strip())[-1]
+            heading_led = (bool(re.fullmatch(r'[A-Z][A-Z0-9 .()/&-]{1,80}', title))
+                           or bool(re.fullmatch(r'(?:[A-Z][a-z]+|\d+)(?:\s+(?:[A-Z][a-z]+|\d+|for|of|and|the|in|to)){1,9}', title))
+                           or ':' in prefix and bool(re.fullmatch(r'[A-Z][a-z]+', title)))
+            conjunction_led = bool(re.search(r'[.;]\s*(?:and|or)\s*$', prefix))
+            if match['label'] != first and not (kind != 'number' and match['label'].startswith(first)) and prefix.strip() and not (colon_led or sentence_led):
+                continue
             # PDF legal clauses also use compact '(a)upon ... (b)upon ...'
             # without a colon. Spaced prose references '(a) of Section ...'
             # do not qualify for this additional entry point.
-            compact_clause = (style == 'paren' and kind != 'number'
-                              and match.end() < end and not text[match.end()].isspace())
-            if not colon_led and not compact_clause:
+            compact_clause = style == 'paren'
+            if not (colon_led or compact_clause or sentence_led or heading_led or conjunction_led):
                 continue
             run = []
-            current = 0
+            current = (int(re.match(r'\d+', match['label'])[0]) - 1 if kind == 'number'
+                       else ord(match['label'][0].lower()) - ord('a'))
             seen = set()
             for candidate in matches[index:]:
                 label = candidate['label']
@@ -199,14 +248,18 @@ def find_run(text, start, end):
                     parts = re.fullmatch(r'(\d+)([a-z]?)', label)
                     number, suffix = int(parts[1]), parts[2]
                 else:
-                    number, suffix = ord(label.lower()) - ord('a') + 1, ''
+                    number, suffix = ord(label[0].lower()) - ord('a') + 1, label[1:]
                 # An earlier reference to '(1)' must not absorb the real '(1)'.
-                if run and len(run) == 1 and label == first:
+                previous_text = text[run[-1].end:candidate.start()].strip() if run else ''
+                repeated_printed_letter = (kind != 'number' and style == 'dot' and run
+                                           and number == current and len(previous_text) > 2
+                                           and previous_text.endswith((';', '.')))
+                if run and len(run) == 1 and candidate.group() == run[0].label and not repeated_printed_letter:
                     break
                 sequential = number == current + 1
-                inserted = (kind == 'number' and style == 'dot'
+                inserted = (style == 'dot'
                             and number == current and (number, suffix) not in seen)
-                if not (sequential or inserted):
+                if not (sequential or inserted or repeated_printed_letter):
                     continue
                 if run:
                     content = text[run[-1].end:candidate.start()].strip()
@@ -242,8 +295,169 @@ def render_run(fragment, start, end, found):
     return intro, '<ol class="ilist ilist-explicit" role="list">' + ''.join(items) + '</ol>'
 
 
+def repair_leaf_items(source):
+    """Repair missed runs inside published explicit list items without double labels."""
+    for start, body_start, body_end, end, attrs, nested in sorted(LeafItemRanges(source).ranges, reverse=True):
+        fragment = Fragment(source[body_start:body_end])
+        offset = fragment.content_start
+        text_end = len(fragment.text)
+        trailing_intro = re.search(r'[.!?]\s+([^.!?]+:\s*)$', fragment.text) if nested else None
+        if trailing_intro:
+            text_end = trailing_intro.start(1)
+        suffix = fragment.slice(text_end, len(fragment.text))
+        # A partially published numbered list can hold later definitions inside
+        # one item. Promote an unambiguous continuation to sibling items.
+        number = re.fullmatch(r'(\d+)([a-z]?)\s*\.', attrs.get('data-marker', ''))
+        letter = re.fullmatch(r'([A-Za-z])\.', attrs.get('data-marker', ''))
+        continuation = None
+        if (number or letter) and not nested:
+            regex = DOT_NUMBER if number else DOT_UPPER if letter[1].isupper() else DOT_LOWER
+            for marker in regex.finditer(fragment.text, offset):
+                if number:
+                    parts = re.fullmatch(r'(\d+)([a-z]?)', marker['label'])
+                    adjacent = int(parts[1]) == int(number[1]) + 1 or (parts[1] == number[1] and parts[2] > number[2])
+                else:
+                    adjacent = len(marker['label']) == 1 and ord(marker['label']) == ord(letter[1]) + 1
+                if adjacent and not REFERENCE.search(fragment.text[max(offset, marker.start()-32):marker.start()]):
+                    found = find_run(fragment.text, marker.start(), len(fragment.text))
+                    # The current printed item plus its immediate successor
+                    # already establishes a sequence (e.g. published 7 → 8).
+                    if not found:
+                        value = int(parts[1]) if number else ord(marker['label'].lower()) - ord('a') + 1
+                        suffix = parts[2] if number else ''
+                        found = ([Marker(marker.start(), marker.end(), marker.group(), value, suffix)],
+                                 'number' if number else 'upper' if letter[1].isupper() else 'lower', 'dot')
+                    if found:
+                        continuation = marker.start(), found
+                        break
+        if continuation:
+            pos, found = continuation
+            _, listing = render_run(fragment, pos, len(fragment.text), found)
+            siblings = listing[listing.index('>') + 1:-5]
+            replacement = source[start:body_start] + fragment.slice(0, pos) + '</li>' + siblings
+        else:
+            found = find_run(fragment.text, offset, text_end)
+            if not found:
+                continue
+            intro, listing = render_run(fragment, 0, text_end, found)
+            replacement = source[start:body_start] + intro + listing + suffix + ('' if nested else '</li>')
+        source = source[:start] + replacement + source[end:]
+    return source
+
+
+def join_paragraph_items(source):
+    """Adjacent item paragraphs are one semantic list; keep each paragraph's ID."""
+    paragraphs = list(PARA.finditer(source))
+    changes = []
+    i = 0
+    while i < len(paragraphs):
+        group = []
+        family = None
+        current = None
+        j = i
+        while j < len(paragraphs):
+            match = paragraphs[j]
+            if group and source[paragraphs[j-1].end():match.start()].strip():
+                break
+            fragment = Fragment(match[2])
+            start = fragment.content_start
+            while start < len(fragment.text) and fragment.text[start].isspace():
+                start += 1
+            marker = next(((regex.match(fragment.text, start), kind, style)
+                           for regex, kind, style in FAMILIES if regex.match(fragment.text, start)), None)
+            if not marker:
+                break
+            item, kind, style = marker
+            value = int(item['label']) if item['label'].isdigit() else ord(item['label'].lower())-ord('a')+1 if len(item['label']) == 1 else None
+            if value is None or family is not None and ((kind, style) != family or value != current + 1):
+                break
+            group.append((match, fragment, item, value))
+            family, current = (kind, style), value
+            j += 1
+        if len(group) >= 2:
+            items = []
+            for match, fragment, marker, value in group:
+                label = fragment.slice(marker.start(), marker.end())
+                body = fragment.slice(0, marker.start()) + fragment.slice(marker.end(), len(fragment.text))
+                items.append(f'<li data-marker="{escape(marker.group(), quote=True)}" value="{value}"><span class="ilist-label">{label}</span>'
+                             + match[1] + body + match[3] + '</li>')
+            changes.append((group[0][0].start(), group[-1][0].end(), '<ol class="ilist ilist-explicit" role="list">' + ''.join(items) + '</ol>'))
+            i = j
+        else:
+            i += 1
+    for start, end, replacement in reversed(changes):
+        source = source[:start] + replacement + source[end:]
+    return source
+
+
+def original_page_extract(node):
+    """An explicitly linked original PDF text layer, not ordinary reader prose."""
+    identifier = node.get('id', '')
+    if node.tag != 'details' or not re.fullmatch(r'page-\d+', identifier):
+        return False
+    number = identifier[5:]
+    return bool(node.xpath('./p[@data-publisher-urls]') and any(
+        'Original PDF' in link.text_content() and link.get('href', '').endswith('#page=' + number)
+        for link in node.xpath('./a[@href]')))
+
+
+def repair_misnested_explicit(source):
+    """Recover a lettered list swallowed by an earlier numeric-list conversion.
+
+    A printed B. paragraph directly before a numeric list containing raw C./D.
+    identifies the lost outer sequence. Reparse those printed labels together;
+    leave lists carrying structural IDs alone rather than losing anchor identity.
+    """
+    for start, end in reversed(LegacyListRanges(source, include_explicit=True).ranges):
+        if 'ilist-explicit' not in source[start:source.find('>', start)]:
+            continue
+        previous = next((p for p in reversed(list(PARA.finditer(source, 0, start)))
+                         if not source[p.end():start].strip()), None)
+        if not previous:
+            continue
+        prefix = Fragment(previous[2])
+        marker = DOT_UPPER.match(prefix.text.lstrip())
+        if not marker or len(marker['label']) != 1 or marker['label'] == 'Z':
+            continue
+        root = html.fragment_fromstring(source[start:end], create_parent='div')
+        if root.xpath('.//ol[@id]|.//li[@id]') or any(len(group.xpath('./li')) < 2 for group in root.xpath('.//ol')):
+            continue
+        for label in root.xpath('.//span[@class="ilist-label"]'):
+            label.drop_tag()
+        expected = chr(ord(marker['label'])+1)
+        # Require two actual following outer labels, not one incidental initial.
+        plain = root.text_content()
+        if not (re.search(r'(?<![\w.])'+re.escape(expected)+r'\.\s*[A-Z]', plain)
+                and re.search(r'(?<![\w.])'+re.escape(chr(ord(expected)+1))+r'\.\s*[A-Z]', plain)):
+            continue
+        for node in reversed(root.xpath('.//ol|.//li')):
+            node.tail = ' ' + (node.tail or '')
+            node.drop_tag()
+        flattened = escape(root.text or '', quote=False) + ''.join(
+            etree.tostring(child, encoding='unicode', method='html') for child in root)
+        fragment = Fragment(previous[2] + ' ' + flattened)
+        found = find_run(fragment.text, fragment.content_start, len(fragment.text))
+        if not found or found[1] != 'upper':
+            continue
+        intro, listing = render_run(fragment, 0, len(fragment.text), found)
+        source = source[:previous.start()] + previous[1] + intro + previous[3] + listing + source[end:]
+    return source
+
+
 def listify(source):
     """Pure, idempotent transformer for source Markdown or rendered HTML."""
+    # OCR panels mix drawing labels, table columns and notes in reading-order
+    # guesses. Dot-leader contents extracts carry page references. Preserve both
+    # verbatim; their markers do not establish reliable prose list boundaries.
+    protected = []
+    def protect(match):
+        protected.append(match[0])
+        return f'<!--sds-protected-list-source-{len(protected)-1}-->'
+    source = re.sub(r'<details\b[^>]*class="[^"]*\bocr\b[^"]*"[^>]*>.*?</details>', protect, source, flags=re.S)
+    source = re.sub(r'<details\b[^>]*\bid="page-\d+"[^>]*>.*?</details>',
+                    lambda match: protect(match) if original_page_extract(html.fromstring(match[0])) else match[0], source, flags=re.S)
+    source = PARA.sub(lambda match: protect(match) if re.search(r'\.{6,}', match[2]) else match[0], source)
+    source = repair_misnested_explicit(source)
     # Previously published lists can stop at 99 and bury 31a./31b. inside
     # another li. Recover their printed counters before parsing the full run.
     for start, end in reversed(LegacyListRanges(source).ranges):
@@ -253,20 +467,24 @@ def listify(source):
             intro, listing = render_run(fragment, 0, len(fragment.text), found)
             source = source[:start] + intro + listing + source[end:]
 
+    source = join_paragraph_items(source)
     def paragraph(match):
         open_tag, body, close = match.groups()
         # Source spans often divide a marker from its first word: 1.<span>Term.
         # Only screen for punctuation here; actual markers use parsed text.
-        if not re.search(r'\d+[a-z]?[.)]|\([a-zA-Z]\)|\b[A-Za-z]\.', body):
+        if not re.search(r'\d+[a-z]?[.)]|\([a-zA-Z]\)|\b[A-Za-z][.)]', body):
             return match[0]
         fragment = Fragment(body)
-        found = find_run(fragment.text, 0, len(fragment.text))
+        found = find_run(fragment.text, fragment.content_start, len(fragment.text))
         if not found:
             return match[0]
         intro, listing = render_run(fragment, 0, len(fragment.text), found)
         return f'{open_tag}{intro}{close}{listing}'
 
-    return PARA.sub(paragraph, source)
+    source = repair_leaf_items(PARA.sub(paragraph, source))
+    for index, original in enumerate(protected):
+        source = source.replace(f'<!--sds-protected-list-source-{index}-->', original)
+    return source
 
 
 # Compound words broken across a PDF line keep a stray space; preserve

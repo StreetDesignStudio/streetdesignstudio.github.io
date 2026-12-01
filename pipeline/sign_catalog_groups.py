@@ -1,5 +1,7 @@
-"""Show a truck sign once in the chart while retaining its source aliases."""
+"""One browse entry per canonical sign page, retaining every source and drawing."""
 import re
+from collections import defaultdict
+from copy import deepcopy
 from html import escape
 from html.parser import HTMLParser
 
@@ -204,3 +206,210 @@ def coalesce_truck_cad_rows(page):
     for start, end, replacement in sorted(changes, reverse=True):
         page = page[:start] + replacement + page[end:]
     return page
+
+
+def _class(node, name):
+    return name in node.get('class', '').split()
+
+
+def _edit_reader(page, edit):
+    """Change only the reader body, retaining the document shell/front matter."""
+    from lxml import etree, html
+    bounds = MarkdownContentRange(page)
+    if bounds.start is not None and bounds.end is not None:
+        start, end = bounds.start, bounds.end
+    else:
+        front = re.match(r'\A---\n.*?\n---\s*\n', page, re.S)
+        start, end = (front.end() if front else 0), len(page)
+    root = html.fragment_fromstring(page[start:end], create_parent='div')
+    if not edit(root):
+        return page
+    body = escape(root.text or '', quote=False) + ''.join(
+        etree.tostring(child, encoding='unicode', method='html') for child in root)
+    return page[:start] + body + page[end:]
+
+
+def canonical_page(url):
+    """Use the existing source-backed route, never infer identity from a suffix."""
+    return url.split('#', 1)[0]
+
+
+def coalesce_sign_cards(page, canonical_codes=None, drawing_options=None, canonical_names=None):
+    """Group every canonical page; keep real drawings selectable and callouts linked.
+
+    A shared page is a browse family, not a declaration that its hands, legends,
+    posted values, dimensions, or historical drawings are interchangeable.
+    """
+    from lxml import etree
+    canonical_codes = canonical_codes or {}
+    canonical_names = canonical_names or {}
+    drawing_options = {row['id']: row for row in drawing_options or []}
+
+    def edit(root):
+        cards = [a for a in root.iter('a') if _class(a, 'scard')]
+        if not cards or all(a.get('data-sign-grouped') == '1' for a in cards):
+            return False
+        groups = defaultdict(list)
+        for card in cards:
+            groups[canonical_page(card.get('href', ''))].append(card)
+        omitted = []
+        for url, members in groups.items():
+            real = [card for card in members if card.xpath('.//img[@src]')]
+            units = {card: card.getparent() if _class(card.getparent(), 'sign-tile') else card
+                     for card in members}
+            controls = {}
+            for card in members:
+                for label in units[card].xpath('.//label[.//input[@data-cart-select]]'):
+                    ids = label.xpath('.//input/@data-cart-select')
+                    if len(ids) == 1:
+                        choice = deepcopy(label)
+                        option = drawing_options.get(ids[0])
+                        if option:
+                            text = ' · '.join(dict.fromkeys(str(value) for value in
+                                (option['blockName'], option.get('sizeLabel'), option.get('variant')) if value))
+                            spans = choice.xpath('./span')
+                            if spans:
+                                spans[0].clear()
+                                spans[0].text = text
+                            choice.xpath('.//input')[0].set('aria-label', 'Select ' + text)
+                        controls.setdefault(ids[0], choice)
+            if not real:
+                if controls:
+                    raise ValueError('Native drawing has no primary face: ' + url)
+                omitted.extend((card.get('href'), card.get('data-code') or card.text_content())
+                               for card in members)
+                for unit in dict.fromkeys(units.values()):
+                    unit.getparent().remove(unit)
+                continue
+            primary = min(real, key=lambda a: (a.get('href') != url, a.get('data-ca') == 'plan'))
+            aliases = dict.fromkeys(value for card in members
+                                    for value in [card.get('data-code', ''),
+                                                  *card.get('data-aliases', '').split('|')] if value)
+            primary.set('data-aliases', '|'.join(aliases))
+            primary.set('data-name', ' '.join(dict.fromkeys(
+                word for card in members for word in card.get('data-name', '').split())))
+            for flag in ('data-cad', 'data-plan', 'data-mod', 'data-dwg'):
+                if any(card.get(flag) == '1' for card in members):
+                    primary.set(flag, '1')
+            if any(card.get('data-ca') == 'ca' for card in members):
+                primary.set('data-ca', 'ca')
+            old_links = list(dict.fromkeys((card.get('href'), card.get('data-code', 'Source record'))
+                                          for card in members if card.get('href') != url))
+            primary.set('href', url)
+            primary.set('data-sign-grouped', '1')
+            primary.attrib.pop('data-variant', None)
+            if url in canonical_codes:
+                primary.set('data-code', canonical_codes[url])
+                labels = [span for span in primary.iter('span') if _class(span, 'scode')]
+                if labels:
+                    labels[0].clear()
+                    labels[0].set('class', 'scode')
+                    labels[0].text = canonical_codes[url]
+            if canonical_names.get(url):
+                labels = [span for span in primary.iter('span') if _class(span, 'sname')]
+                label = labels[0] if labels else etree.SubElement(primary, 'span')
+                label.clear()
+                label.set('class', 'sname')
+                label.text = canonical_names[url]
+            unit = units[primary]
+            parent, at = unit.getparent(), unit.getparent().index(unit)
+            fresh = etree.Element('div', {'class': 'sign-tile'})
+            fresh.append(deepcopy(primary))
+            if controls:
+                pick = etree.SubElement(fresh, 'div', {'class': 'sign-tile-pick'})
+                labels = list(controls.values())
+                pick.append(labels[0])
+                if len(labels) > 1:
+                    details = etree.SubElement(pick, 'details', {'class': 'sign-variants'})
+                    etree.SubElement(details, 'summary').text = f'{len(labels) - 1} more drawing choices'
+                    for label in labels[1:]:
+                        details.append(label)
+            if old_links:
+                details = etree.SubElement(fresh, 'details', {'class': 'sign-variants'})
+                etree.SubElement(details, 'summary').text = f'{len(old_links)} source records'
+                listing = etree.SubElement(details, 'ul')
+                for href, code in old_links:
+                    etree.SubElement(etree.SubElement(listing, 'li'), 'a', {'href': href}).text = code
+            parent.insert(at, fresh)
+            for old in dict.fromkeys(units.values()):
+                if old.getparent() is not None:
+                    old.getparent().remove(old)
+        if omitted:
+            details = etree.SubElement(root, 'details', {'class': 'sign-guidance', 'id': 'sign-source-records'})
+            etree.SubElement(details, 'summary').text = f'Source drawing references ({len(omitted)})'
+            listing = etree.SubElement(details, 'ul')
+            for href, code in dict.fromkeys(omitted):
+                etree.SubElement(etree.SubElement(listing, 'li'), 'a', {'href': href}).text = code
+        for heading in root.iter('h2'):
+            if not _class(heading, 'sgroup'):
+                continue
+            count = 0
+            for sibling in heading.itersiblings():
+                if sibling.tag == 'h2' and _class(sibling, 'sgroup'):
+                    break
+                count += sum(_class(a, 'scard') for a in sibling.iter('a'))
+            for span in heading.iter('span'):
+                if _class(span, 'count'):
+                    span.text = str(count)
+        return True
+    return _edit_reader(page, edit)
+
+
+def coalesce_cad_rows(page):
+    """One top-level CAD row per canonical page; all native rows remain intact."""
+    from lxml import etree
+
+    def edit(root):
+        rows = root.xpath('.//li[starts-with(@id,"block-")]')
+        top = [row for row in rows if not row.xpath('ancestor::li[starts-with(@id,"block-")]')]
+        if not rows or all(row.get('data-sign-family') for row in top):
+            return False
+        groups = defaultdict(list)
+        for row in rows:
+            links = row.xpath('.//a[starts-with(@href,"/signs/")]/@href')
+            if not links:
+                raise ValueError('CAD record has no canonical sign link: ' + row.get('id', ''))
+            groups[canonical_page(links[0])].append(row)
+        for url, members in groups.items():
+            primary = min(members, key=lambda row: (
+                not any(href == url for href in row.xpath('.//a/@href')),
+                row.get('data-face') != 'standard'))
+            copies = []
+            for row in members:
+                copy = deepcopy(row)
+                for old in copy.xpath('.//details[@data-truck-versions or @data-sign-versions]'):
+                    old.getparent().remove(old)
+                copies.append((row, copy))
+            fresh = next(copy for row, copy in copies if row is primary)
+            fresh.set('data-sign-family', url)
+            fresh.attrib.pop('data-cad-version', None)
+            for key in ('query', 'keys', 'sources'):
+                fresh.set('data-own-' + key, primary.get('data-' + key,
+                          primary.get('data-source', '') if key == 'sources' else ''))
+            for key in ('data-keys', 'data-sources'):
+                fresh.set(key, '|'.join(dict.fromkeys(value for row in members
+                           for value in row.get(key, row.get('data-source', '') if key == 'data-sources' else '').split('|') if value)))
+            fresh.set('data-query', ' '.join(dict.fromkeys(
+                word for row in members for word in row.get('data-query', '').split())))
+            variants = [copy for row, copy in copies if row is not primary]
+            if variants:
+                details = etree.SubElement(fresh, 'details', {'class': 'cad-more-local',
+                    'data-sign-versions': '1', 'style': 'grid-column:1/-1'})
+                etree.SubElement(details, 'summary').text = f'{len(variants)} more drawing choices'
+                listing = etree.SubElement(details, 'ul', {'role': 'list', 'style': 'list-style:none;margin:0;padding:0'})
+                for row in variants:
+                    row.set('data-cad-version', '1')
+                    row.set('class', (row.get('class', '') + ' cad-local-row').strip())
+                    listing.append(row)
+            parent, at = primary.getparent(), primary.getparent().index(primary)
+            parent.insert(at, fresh)
+            for row in members:
+                if row.getparent() is not None:
+                    row.getparent().remove(row)
+        return True
+    return _edit_reader(page, edit)
+
+
+def collapse_sign_versions(page):
+    """Use the same optional source-record group on every canonical sign page."""
+    return collapse_truck_versions(page)

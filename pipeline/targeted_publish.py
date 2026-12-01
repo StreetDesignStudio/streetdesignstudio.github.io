@@ -19,6 +19,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import urllib.error
@@ -288,6 +289,15 @@ def checked_source(repo, manifest, path):
     return source
 
 
+def release_module(repo, manifest, path, name):
+    source = checked_source(repo, manifest, path)
+    spec = importlib.util.spec_from_file_location(name, source)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 def apply_operations(repo, destination, manifest):
     original_paths = {p.relative_to(destination).as_posix()
                       for p in destination.rglob('*') if p.is_file()}
@@ -366,17 +376,46 @@ def apply_operations(repo, destination, manifest):
             spec.loader.exec_module(formatter)
             stylesheet = operation['stylesheet']
             require(stylesheet == 'public/css/legal-lists.css', 'Unexpected list stylesheet')
-            css = checked_source(repo, manifest, stylesheet)
-            write(stylesheet.removeprefix('public/'), css.read_bytes())
+            if stylesheet in manifest['changes']:
+                css = checked_source(repo, manifest, stylesheet)
+                write(stylesheet.removeprefix('public/'), css.read_bytes())
+            else:
+                css = destination / stylesheet.removeprefix('public/')
+                require(css.is_file() and css.read_bytes() ==
+                        blob(repo, manifest['baseline_commit'], stylesheet),
+                        'Existing list stylesheet differs from the deployed baseline source')
             required = set(operation['required_pages'])
             require(set(operation.get('required_labels', {})) == required,
                     'Required manual labels must be explicit')
             changed_pages = set()
-            require(set(operation['roots']) <= {'ca-mutcd', 'mutcd'}, 'Unexpected manual root')
-            for root in operation['roots']:
+            all_readers = operation.get('scope') == 'all_readers'
+            require(all_readers or set(operation['roots']) <= {'ca-mutcd', 'mutcd'},
+                    'Unexpected manual root')
+            grouping = release_module(repo, manifest, 'pipeline/sign_catalog_groups.py',
+                                      'targeted_reader_bounds') if all_readers else None
+            list_auditor = release_module(repo, manifest, 'pipeline/check_inline_lists.py',
+                                          'targeted_list_coverage') if all_readers else None
+            roots = ['.'] if all_readers else operation['roots']
+            scanned, candidate_classes = 0, Counter()
+            for root in roots:
                 for page in sorted((destination / root).rglob('*.html')):
                     old = page.read_text()
-                    new = formatter.listify(old)
+                    if all_readers:
+                        bounds = grouping.MarkdownContentRange(old)
+                        if bounds.start is None or bounds.end is None:
+                            continue
+                        reader = old[bounds.start:bounds.end]
+                        formatted_reader = formatter.listify(reader)
+                        audit = list_auditor.audit_document(page.relative_to(destination).as_posix(),
+                                                           formatted_reader, transform=False)
+                        require(not audit['errors'],
+                                f'Global list audit failed: {page.relative_to(destination)}: ' +
+                                ', '.join(audit['errors']))
+                        candidate_classes.update(row['status'] for row in audit['candidates'])
+                        new = old[:bounds.start] + formatted_reader + old[bounds.end:]
+                    else:
+                        new = formatter.listify(old)
+                    scanned += 1
                     if new == old:
                         continue
                     before, after = html_signature(old), html_signature(new)
@@ -385,8 +424,13 @@ def apply_operations(repo, destination, manifest):
                     require(old_text == new_text and before.ids == after.ids and
                             before.hrefs == after.hrefs,
                             f'List text, numbering, or links changed: {page.relative_to(destination)}')
-                    require(formatter.listify(new) == new, 'List formatter is not idempotent')
-                    require(after.lists > before.lists, 'List transformation created no semantic lists')
+                    repeated = (formatter.listify(formatted_reader) == formatted_reader
+                                if all_readers else formatter.listify(new) == new)
+                    require(repeated, 'List formatter is not idempotent')
+                    before_items = len(re.findall(r'<li\b[^>]*\bdata-marker=', old))
+                    after_items = len(re.findall(r'<li\b[^>]*\bdata-marker=', new))
+                    require(after.lists > before.lists or after_items > before_items,
+                            'List transformation created no semantic lists or items')
                     link = '<link rel="stylesheet" href="/css/legal-lists.css">'
                     require(old.count('</head>') == 1, 'Manual HTML head is ambiguous')
                     if link not in new:
@@ -399,6 +443,111 @@ def apply_operations(repo, destination, manifest):
                     write(path, new.encode())
                     changed_pages.add(path)
             require(required and required <= changed_pages, 'Required manual regressions were not repaired')
+            if all_readers:
+                require(scanned >= operation.get('minimum_readers', 1),
+                        'Global reader inventory is unexpectedly incomplete')
+                write('data/list-format-coverage.json', (json.dumps({
+                    'baselineCommit': manifest['baseline_commit'],
+                    'scope': 'Every published reader page',
+                    'readerPagesChecked': scanned,
+                    'changedPages': sorted(changed_pages),
+                    'changedPageCount': len(changed_pages),
+                    'classifiedSourcePatternsPreserved': dict(candidate_classes),
+                    'unclassifiedMarkerRuns': 0,
+                    'recognizedFlatListRuns': 0,
+                    'checks': ['visible wording and printed labels preserved',
+                               'IDs and links preserved', 'idempotent formatting',
+                               'every reader checked for residual marker runs'],
+                    'semanticReview': 'Pattern-based structural verification; no claim that every list boundary has been manually reviewed',
+                }, indent=2) + '\n').encode())
+        elif kind == 'global_sign_catalog':
+            from lxml import html
+            grouping = release_module(repo, manifest, 'pipeline/sign_catalog_groups.py',
+                                      'targeted_global_sign_groups')
+            index = json.loads((destination / 'data/signs-index.json').read_text())
+            plans = json.loads((destination / 'data/plan-signs.json').read_text())
+            options = json.loads((destination / 'data/sign-block-options.json').read_text())
+            canonical = {row['url'].split('#', 1)[0]: row['code'] for row in index.values()}
+            names = {row['url'].split('#', 1)[0]: row.get('descriptor', '') for row in index.values()}
+            for row in plans:
+                if '#' not in row['url']:
+                    canonical.setdefault(row['url'], row['code'])
+            chart = destination / 'signs/index.html'
+            old = chart.read_text()
+            new = grouping.coalesce_sign_cards(old, canonical_codes=canonical,
+                                              drawing_options=options, canonical_names=names)
+            before, after = html.fromstring(old), html.fromstring(new)
+            selector = './/a[contains(concat(" ",normalize-space(@class)," ")," scard ")]'
+            old_cards, cards = before.xpath(selector), after.xpath(selector)
+            paths = [a.get('href').split('#', 1)[0] for a in cards]
+            require(len(paths) == len(set(paths)), 'Duplicate primary sign entries remain')
+            require(all(a.xpath('.//img[@src and string-length(@src)>0]') for a in cards),
+                    'A primary sign card still lacks artwork')
+            selected = lambda tree: set(tree.xpath('.//*[@data-cart-select]/@data-cart-select'))
+            require(selected(before) == selected(after), 'Chart grouping lost a native sign choice')
+            require(set(before.xpath('.//@id')) <= set(after.xpath('.//@id')),
+                    'Chart grouping lost a page anchor')
+            require(grouping.coalesce_sign_cards(new, canonical_codes=canonical,
+                                                drawing_options=options, canonical_names=names) == new,
+                    'Global chart grouping is not idempotent')
+            require(len(cards) == operation['expected_chart_cards'],
+                    'Global chart inventory differs from reviewed result')
+            write('signs/index.html', new.encode())
+            cad = destination / 'signs/cad/index.html'
+            old = cad.read_text()
+            new = grouping.coalesce_cad_rows(old)
+            before, after = html_signature(old), html_signature(new)
+            require(before.ids == after.ids and before.hrefs == after.hrefs and before.srcs == after.srcs,
+                    'Global CAD grouping changed source links, images, or anchors')
+            old_tree, new_tree = html.fromstring(old), html.fromstring(new)
+            require(selected(old_tree) == selected(new_tree), 'CAD grouping lost a native sign choice')
+            rows = new_tree.xpath('.//ul[contains(concat(" ",normalize-space(@class)," ")," cad-records ")]/li')
+            require(len(rows) == operation['expected_cad_rows'],
+                    'Global CAD inventory differs from reviewed result')
+            require(grouping.coalesce_cad_rows(new) == new, 'Global CAD grouping is not idempotent')
+            write('signs/cad/index.html', new.encode())
+            details_checked, details_changed = 0, 0
+            for page in sorted((destination / 'signs').glob('*/index.html')):
+                if page.parent.name == 'cad':
+                    continue
+                old = page.read_text()
+                details_checked += 1
+                new = grouping.collapse_sign_versions(old)
+                if new == old:
+                    continue
+                before, after = html_signature(old), html_signature(new)
+                require(before.ids + Counter({'plan-versions': 1}) == after.ids and
+                        before.hrefs == after.hrefs and before.srcs == after.srcs,
+                        'Sign detail grouping changed links, images, or anchors')
+                words = lambda parts: Counter(re.findall(r'\w+|[^\w\s]', ' '.join(parts)))
+                require(words(before.text) + words(['Plan versions and source records']) == words(after.text),
+                        'Sign detail grouping changed source wording')
+                require(grouping.collapse_sign_versions(new) == new,
+                        'Sign detail grouping is not idempotent')
+                write(page.relative_to(destination).as_posix(), new.encode())
+                details_changed += 1
+            require(details_changed >= operation.get('minimum_detail_groups', 1),
+                    'Global sign detail grouping is unexpectedly incomplete')
+            write('data/sign-grouping-coverage.json', (json.dumps({
+                'baselineCommit': manifest['baseline_commit'],
+                'chartCardsBefore': len(old_cards), 'primaryChartCardsAfter': len(cards),
+                'primaryCardsWithoutArtwork': 0, 'duplicatePrimarySignPages': 0,
+                'nativeChoicesRetained': len(selected(old_tree)),
+                'cadTopLevelRowsAfter': len(rows), 'detailPagesChecked': details_checked,
+                'detailPagesGrouped': details_changed,
+            }, indent=2) + '\n').encode())
+            completeness = release_module(repo, manifest, 'pipeline/sign_completeness.py',
+                                          'targeted_global_sign_coverage')
+            evidence = json.loads(checked_source(repo, manifest, operation['verification_source']).read_text())
+            require(evidence.get('baselineCommit') == manifest['baseline_commit'],
+                    'Artwork audit evidence belongs to another deployment')
+            previous = json.loads((destination / 'data/sign-completeness.json').read_text())
+            receipt = completeness.refresh_public_receipt(
+                previous, chart.read_text(), cad.read_text(), index, plans, options,
+                verified_native_files=evidence.get('verifiedNativeFiles', 0),
+                verification_evidence=evidence)
+            require(not receipt['failures'], 'Global sign coverage has unresolved structural failures')
+            write('data/sign-completeness.json', (json.dumps(receipt, ensure_ascii=False, indent=2) + '\n').encode())
         elif kind == 'r5_2_catalog':
             module = checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
             spec = importlib.util.spec_from_file_location('targeted_sign_groups', module)

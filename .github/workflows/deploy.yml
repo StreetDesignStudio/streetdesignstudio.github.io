@@ -196,6 +196,7 @@ jobs:
           python3 pipeline/test_native_sign_identity.py
           python3 pipeline/test_truck_chart_choices.py
           python3 pipeline/test_inline_lists.py
+          python3 pipeline/check_inline_lists.py dist --already-rendered --report artifacts/list-format-audit.json
           python3 -I pipeline/check_ladot_markings.py
           python3 -I pipeline/check_sheets.py
           python3 pipeline/check_declutter.py

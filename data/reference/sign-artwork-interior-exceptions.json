@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "scope": "Only these exact, source-reviewed assets may have a uniform central inspection region. This does not certify unrelated artwork or every legend.",
+  "records": [
+    {
+      "asset": "figs/cad-blocks/shs-sg42-1(ca).webp",
+      "sha256": "18a9ccaeb3cb40ecb7972ddfcd267035cd15973aa52f8decff07a1d326bd3dae",
+      "code": "SG42-1(CA)",
+      "reason": "The publisher example leaves the business-logo positions empty. The FUEL heading, exit text where supplied, and arrows where supplied remain visible; no business logo is specified.",
+      "sourceReference": "CA MUTCD 2026, Figure 2J-1(CA); FUEL - EXIT 44",
+      "sourceAsset": "public/signs/ca/sg42-1ca.webp",
+      "sourceSha256": "97f613e0beb16f6148b3c30b438086ede2a5a155be96f69de2866ae31b9b8ba8"
+    },
+    {
+      "asset": "figs/cad-blocks/shs-sg42-10(ca).webp",
+      "sha256": "a601e2abb60730eef53a2b01847ea2ffb0d9cdb7044032514f390e1674ff676b",
+      "code": "SG42-10(CA)",
+      "reason": "The publisher example leaves the business-logo positions empty. The FUEL heading, exit text where supplied, and arrows where supplied remain visible; no business logo is specified.",
+      "sourceReference": "CA MUTCD 2026, Figure 2J-1(CA); FUEL - EXIT 44",
+      "sourceAsset": "public/signs/ca/sg42-10ca.webp",
+      "sourceSha256": "24620eadb62414a039a2d8da3ffa3bf0d109b8369f1a534756ff16d0f58f126a"
+    },
+    {
+      "asset": "figs/cad-blocks/shs-sg42-2(ca).webp",
+      "sha256": "f79763578206c1a80749ac56416f65fd095d25b0644dfde9b8f264b6de2db187",
+      "code": "SG42-2(CA)",
+      "reason": "The publisher example leaves the business-logo positions empty. The FUEL heading, exit text where supplied, and arrows where supplied remain visible; no business logo is specified.",
+      "sourceReference": "CA MUTCD 2026, Figure 2J-1(CA); FUEL - EXIT 44",
+      "sourceAsset": "public/signs/ca/sg42-2ca.webp",
+      "sourceSha256": "3aec7ebccfb2b398593434580f93182180696ad05aa974551fcbe1407f7b75bf"
+    },
+    {
+      "asset": "figs/cad-blocks/shs-sg42-4(ca).webp",
+      "sha256": "25bea839cafd80792f38ddb356869a91ebb4fc6b0b7a389977c05605a0336b1a",
+      "code": "SG42-4(CA)",
+      "reason": "The publisher example leaves the business-logo positions empty. The FUEL heading, exit text where supplied, and arrows where supplied remain visible; no business logo is specified.",
+      "sourceReference": "CA MUTCD 2026, Figure 2J-1(CA); FUEL",
+      "sourceAsset": "public/signs/ca/sg42-4ca.webp",
+      "sourceSha256": "d8cc1d41f5f220e2f6682bd30553aab9a58d2ea00ed0798e9271a26f810ecfa5"
+    },
+    {
+      "asset": "signs/OM2-2V.svg",
+      "sha256": "8affe6fb043e6706729a5b32faf2d704d55edad08701eb685fe33d4f87dff0a8",
+      "code": "OM2-2V",
+      "reason": "The issued Type 2 object marker is a solid yellow retroreflective panel with no interior legend.",
+      "sourceReference": "FHWA SHS 2024, Releases 1-4; OBJECT MARKER TYPE 2",
+      "sourceAsset": "public/signs/OM2-2V.svg",
+      "sourceSha256": "8affe6fb043e6706729a5b32faf2d704d55edad08701eb685fe33d4f87dff0a8"
+    },
+    {
+      "asset": "signs/OM2-2H.svg",
+      "sha256": "2400a7db628defa03234293ffeae4145540a667eeaed6af7a7b55c120b1ec32c",
+      "code": "OM2-2H",
+      "reason": "The issued Type 2 object marker is a solid yellow retroreflective panel with no interior legend.",
+      "sourceReference": "FHWA SHS 2024, Releases 1-4; OBJECT MARKER TYPE 2",
+      "sourceAsset": "public/signs/OM2-2H.svg",
+      "sourceSha256": "2400a7db628defa03234293ffeae4145540a667eeaed6af7a7b55c120b1ec32c"
+    }
+  ]
+}

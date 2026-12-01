@@ -1,7 +1,8 @@
 """Connect exact sign artwork and audit every published source record.
 
 A modified sign may use an exact matching native preview, never its base sign's
-face. Source-only callouts remain searchable with their missing artwork stated.
+face. Source-only callouts remain searchable as evidence, never as illustrated
+products in the primary sign chart.
 """
 import json
 from collections import defaultdict
@@ -11,6 +12,66 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import sign_names
+
+
+def missing_card_artwork(cards):
+    """A source-only status label does not satisfy the browse artwork gate."""
+    return [dict(code=card.get('data-code'), url=card.get('href')) for card in cards
+            if not any((image.get('src') or '').strip() for image in card.xpath('.//img[@src]'))]
+
+
+def coverage_ledger(index, plans, options, cards, verified_native_files=0):
+    """Keep source references, native integrity, and unresolved art separate."""
+    unresolved = [row for row in plans if row.get('faceStatus') == 'Source callout only']
+    blank = missing_card_artwork(cards)
+    return dict(
+        issued=dict(records=len(index), recordsWithArtworkReference=sum(bool(r.get('svg')) for r in index.values())),
+        plan=dict(records=len(plans), issuedReferenceRecords=sum(bool(r.get('official')) for r in plans),
+                  sourceArtworkRecords=sum(bool(r.get('art') or r.get('faces')) for r in plans if not r.get('official')),
+                  unresolvedSourceCallouts=len(unresolved)),
+        native=dict(options=len(options), optionsWithPreviewReference=sum(bool(r.get('preview')) for r in options),
+                    checksumVerifiedNativeFiles=verified_native_files),
+        browse=dict(cards=len(cards), cardsWithArtworkReference=len(cards)-len(blank), cardsWithoutArtwork=len(blank)),
+        sourceArtworkFullyResolved=not unresolved,
+        semantics=dict(status='Not established by file, checksum, or visible-pixel checks',
+                       correctLegendVerifiedByThisAudit=False))
+
+
+def refresh_public_receipt(previous, chart_html, cad_html, index, plans, options,
+                           verified_native_files=0, verification_evidence=None):
+    """Refresh a targeted publication receipt from both complete browse outputs.
+
+    This is pure: it neither downloads nor assumes that referenced bytes were
+    checked. The caller supplies the count and evidence for native checks.
+    """
+    from copy import deepcopy
+    from lxml import html
+    chart = html.fragment_fromstring(chart_html, create_parent=True)
+    cad = html.fragment_fromstring(cad_html, create_parent=True)
+    cards = chart.xpath('.//a[contains(concat(" ",normalize-space(@class)," ")," scard ")]')
+    blank = missing_card_artwork(cards)
+    expected_ids = {row['id'] for row in options}
+    chart_ids = set(chart.xpath('.//input[@data-cart-select]/@data-cart-select'))
+    cad_ids = set(cad.xpath('.//input[@data-cart-select]/@data-cart-select'))
+    assets = {unquote(urlsplit(value).path).lstrip('/') for card in cards
+              for value in card.xpath('.//img[@src]/@src') if value.strip()}
+    failures = [message for message in previous.get('failures', [])
+                if not message.startswith(('Primary sign card has no usable artwork:',
+                                           'Available sign has no chart face:'))]
+    failures.extend('Primary sign card has no usable artwork: ' + str(row['code']) for row in blank)
+    for surface, ids in [('chart', chart_ids), ('CAD Store', cad_ids)]:
+        failures.extend('Native variant unavailable from ' + surface + ': ' + key for key in sorted(expected_ids-ids))
+        failures.extend('Unknown native variant in ' + surface + ': ' + key for key in sorted(ids-expected_ids))
+    result = deepcopy(previous)
+    result.update(publishedSigns=len(index), chartCards=len(cards), chartArtworkFiles=len(assets),
+                  nativeSignOptions=len(options), directlySelectableNativeSigns=len(chart_ids),
+                  directlySelectableCADStoreSigns=len(cad_ids), cardsWithoutExactFace=blank,
+                  coverage=coverage_ledger(index, plans, options, cards, verified_native_files),
+                  failures=sorted(set(failures)))
+    result['coverage']['native']['CADStoreSelectableOptions'] = len(cad_ids)
+    if verification_evidence is not None:
+        result['verificationEvidence'] = deepcopy(verification_evidence)
+    return result
 
 
 def attach_native_faces(rows):
@@ -93,23 +154,21 @@ def finish(root, lookup, public=Path('public')):
         hits = lookup.get(code, [])
         if not any(url.split('#')[0] == rec['url'] for _, url in hits):
             failures.append('Sign code absent from lookup: ' + code)
-    unresolved_urls = {r['url'] for r in source_only}
     assets = set()
-    blank_cards = []
+    blank_cards = missing_card_artwork(cards)
+    failures.extend('Primary sign card has no usable artwork: ' + str(row['code']) for row in blank_cards)
     for card in cards:
         imgs = card.xpath('.//img[@src]')
-        if not imgs:
-            blank_cards.append(dict(code=card.get('data-code'), url=card.get('href')))
-            if card.get('href') not in unresolved_urls:
-                failures.append('Available sign has no chart face: ' + str(card.get('data-code')))
         for img in imgs:
-            assets.add(unquote(urlsplit(img.get('src')).path).lstrip('/'))
+            if (img.get('src') or '').strip():
+                assets.add(unquote(urlsplit(img.get('src')).path).lstrip('/'))
     for asset in sorted(assets):
         path = public / asset
         if not path.is_file() or not path.stat().st_size:
             failures.append('Sign artwork missing: ' + asset)
     options_file = data / 'sign-block-options.json'
     options = json.loads(options_file.read_text()) if options_file.is_file() else []
+    verified_native_files = 0
     for rec in options:
         for key, base in [('preview', public), ('file', public/'downloads/sign-blocks')]:
             value = rec.get(key)
@@ -120,6 +179,8 @@ def finish(root, lookup, public=Path('public')):
             payload = native.read_bytes()
             if len(payload) != rec['bytes'] or sha256(payload).hexdigest() != rec['sha256']:
                 failures.append('Native download checksum differs: ' + rec['id'])
+            else:
+                verified_native_files += 1
     selectable = set(chart.xpath('.//input[@data-cart-select]/@data-cart-select'))
     for rec in options:
         if rec['id'] not in selectable:
@@ -131,6 +192,7 @@ def finish(root, lookup, public=Path('public')):
                    chartArtworkFiles=len(assets), nativeSignOptions=len(options),
                    directlySelectableNativeSigns=len(selectable),
                    sourceOnlyCallouts=source_only, cardsWithoutExactFace=blank_cards,
+                   coverage=coverage_ledger(index, plans, options, cards, verified_native_files),
                    failures=sorted(set(failures)),
                    fhwaInventory=fhwa_inventory,
                    sourceCatalogSha256=sha256(Path('data/signs/signs.json').read_bytes()).hexdigest())
@@ -138,6 +200,7 @@ def finish(root, lookup, public=Path('public')):
     (data / 'sign-completeness.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')
     if failures:
         raise ValueError('Sign completeness audit failed:\n' + '\n'.join(sorted(set(failures))[:40]))
-    print(f'Sign completeness: {len(index)} issued references, {len(cards)} chart cards, '
-          f'{len(options)} native options; {len(source_only)} source-only callouts explicitly recorded.')
+    print(f'Sign coverage: {len(index)} issued references, {len(cards)} illustrated chart cards, '
+          f'{verified_native_files}/{len(options)} checksum-verified native options; '
+          f'{len(source_only)} source callouts still have no exact artwork.')
     return receipt

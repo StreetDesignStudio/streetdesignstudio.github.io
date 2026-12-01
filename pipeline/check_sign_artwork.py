@@ -1,9 +1,10 @@
 """Decode and render every chart/native-option preview; reject empty artwork.
 
-This checks visible drawing content, not whether a sign has words. An outlined
-blank panel is valid. Uniform or transparent bitmaps, invisible SVGs, missing
-files and zero-size drawings fail. Explicit source-only callouts remain honest
-placeholders and are checked against the completeness receipt.
+This checks files and visible drawing content; it does not establish that the
+legend or sign identity is correct. Uniform/transparent artwork and primary
+cards without an image fail. An outlined panel needs source-supported review
+before it can be called an intentional blank template. Source-only records are
+retained as evidence, never counted as usable illustrated browse entries.
 """
 from __future__ import annotations
 
@@ -47,9 +48,13 @@ async function inspect(job){
     const reference=[0,255].map(bg=>[0,1,2].map(c=>channel(0,bg,c)));
     let visible=0,opaque=0,different=0,left=info.width,top=info.height,right=-1,bottom=-1;
     const lo=[255,255,255],hi=[0,0,0];
+    const innerLo=[255,255,255],innerHi=[0,0,0];let innerPixels=0;
     for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++){
       const at=(y*info.width+x)*4;if(data[at+3]>=8)visible++;
       if(data[at+3]>=200){opaque++;for(let c=0;c<3;c++){lo[c]=Math.min(lo[c],data[at+c]);hi[c]=Math.max(hi[c],data[at+c]);}}
+      if(x>=info.width*.23&&x<info.width*.77&&y>=info.height*.23&&y<info.height*.77){
+        innerPixels++;for(let c=0;c<3;c++){const v=channel(at,255,c);innerLo[c]=Math.min(innerLo[c],v);innerHi[c]=Math.max(innerHi[c],v);}
+      }
       let contrast=0;
       for(const [i,bg] of [0,255].entries())for(let c=0;c<3;c++)contrast=Math.max(contrast,Math.abs(channel(at,bg,c)-reference[i][c]));
       if(contrast>=8){different++;left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);}
@@ -57,7 +62,8 @@ async function inspect(job){
     const bbox=right>=0?[left,top,right+1,bottom+1]:null;
     const colorSpan=Math.max(...hi.map((value,c)=>value-lo[c]));
     const uniform=opaque>=info.width*info.height*.98&&colorSpan<8;
-    const metrics={width:metadata.width,height:metadata.height,renderWidth:info.width,renderHeight:info.height,visiblePixels:visible,opaquePixels:opaque,opaqueColorSpan:colorSpan,contrastPixels:different,drawingBBox:bbox};
+    const interiorColorSpan=innerPixels?Math.max(...innerHi.map((value,c)=>value-innerLo[c])):0;
+    const metrics={width:metadata.width,height:metadata.height,renderWidth:info.width,renderHeight:info.height,visiblePixels:visible,opaquePixels:opaque,opaqueColorSpan:colorSpan,contrastPixels:different,drawingBBox:bbox,interiorColorSpan,interiorNeedsReview:interiorColorSpan<8,correctLegendVerified:false};
     if(uniform||!visible||different<8||!bbox||bbox[2]-bbox[0]<2||bbox[3]-bbox[1]<2)return {...job,...metrics,error:'No visible drawing content (transparent, uniform or zero-extent render)'};
     return {...job,...metrics};
   }catch(error){return {...job,error:String(error.message||error)};}
@@ -96,6 +102,11 @@ def pixel_metrics(image):
     result = dict(width=width, height=height, renderWidth=image.width,
                   renderHeight=image.height, visiblePixels=visible, opaquePixels=opaque, opaqueColorSpan=color_span,
                   contrastPixels=different, drawingBBox=bbox)
+    inner = Image.alpha_composite(Image.new('RGBA', image.size, 'white'), image).convert('RGB').crop(
+        (int(image.width*.23), int(image.height*.23), max(1, int(image.width*.77)), max(1, int(image.height*.77))))
+    interior_span = max(high-low for low, high in inner.getextrema())
+    result.update(interiorColorSpan=interior_span, interiorNeedsReview=interior_span < 8,
+                  correctLegendVerified=False)
     if uniform or not visible or different < 8 or not bbox or bbox[2] - bbox[0] < 2 or bbox[3] - bbox[1] < 2:
         result['error'] = 'No visible drawing content (transparent, uniform or zero-extent render)'
     return result
@@ -151,6 +162,31 @@ def local_asset(value):
     return path
 
 
+def classify_interiors(measured):
+    """Only a hash-bound, source-supported exception can approve a blank region."""
+    path = REPOSITORY / 'data/reference/sign-artwork-interior-exceptions.json'
+    spec = json.loads(path.read_text()) if path.is_file() else dict(records=[])
+    exceptions = {row['asset']: row for row in spec['records']}
+    reviewed, unresolved = [], []
+    for row in measured:
+        if not row.get('interiorNeedsReview') or row.get('error'):
+            continue
+        exception = exceptions.get(row['asset'].lstrip('/'))
+        source = REPOSITORY / exception['sourceAsset'] if exception else None
+        supported = (exception and exception['sha256'] == row['sha256'] and source.is_file()
+                     and sha256(source.read_bytes()).hexdigest() == exception['sourceSha256'])
+        item = dict(asset=row['asset'], references=row.get('references', []))
+        if supported:
+            item.update(reason=exception['reason'], sourceReference=exception['sourceReference'])
+            row['interiorReview'] = 'Source-supported blank region'
+            reviewed.append(item)
+        else:
+            item['reason'] = 'Uniform interior; confirm an intentional blank template against its source'
+            row['interiorReview'] = 'Unresolved'
+            unresolved.append(item)
+    return reviewed, unresolved
+
+
 def audit(public, chart_path):
     failures, references = [], defaultdict(list)
     receipt = json.loads((public / 'data/sign-completeness.json').read_text())
@@ -167,15 +203,18 @@ def audit(public, chart_path):
             failures.append(str(error))
 
     declared_placeholders = 0
+    blank_cards = []
     for card in cards:
         code, href = card.get('data-code', '(unnamed)'), card.get('href', '')
-        images = card.xpath('.//img[@src]/@src')
+        images = [value for value in card.xpath('.//img[@src]/@src') if value.strip()]
         if not images:
             status = card.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," sign-face-status ")]')
             if href not in source_only or not any(node.text_content().strip() for node in status):
                 failures.append('Chart face absent without a documented source-only placeholder: ' + code)
             else:
                 declared_placeholders += 1
+            blank_cards.append(dict(code=code, url=href))
+            failures.append('Primary sign card has no usable artwork: ' + code)
         for value in images:
             add(value, 'chart', code)
 
@@ -188,6 +227,29 @@ def audit(public, chart_path):
                 failures.append('Native option has no preview: ' + row['id'])
             else:
                 add(row['preview'], name, row['id'])
+
+    # Audit every registered face, including nested variants and hover images;
+    # a face does not escape the gate merely because it is absent from the grid.
+    issued = json.loads((public / 'data/signs-index.json').read_text())
+    plans = json.loads((public / 'data/plan-signs.json').read_text())
+    for code, row in issued.items():
+        if row.get('svg'):
+            add(row['svg'], 'issued reference', code)
+        else:
+            failures.append('Issued reference has no artwork asset: ' + code)
+    for row in plans:
+        for face in [*row.get('art', []), *row.get('faces', [])]:
+            if face.get('image'):
+                add(face['image'], 'plan source artwork', row['code'])
+    for route, entry in json.loads((public / 'data/previews.json').read_text()).items():
+        if route.startswith('/signs/'):
+            for value in entry.get('i', []):
+                add(value, 'sign hover', route)
+    active = {code.upper() for code in issued}
+    for row in json.loads((REPOSITORY / 'data/signs/signs.json').read_text()):
+        if row['code'].upper() in active:
+            for value in row.get('sheets', []):
+                add(value, 'issued secondary layout', row['code'])
 
     # Some issued layouts are present only in FHWA's vector archive. Check all
     # original face variants and layout previews, including those beyond the
@@ -218,8 +280,16 @@ def audit(public, chart_path):
         result['references'] = references[result['asset']]
         if result.get('error'):
             failures.append(result['asset'] + ': ' + result['error'])
-    return dict(schemaVersion=1, checkedAt=datetime.now(timezone.utc).isoformat(),
+    reviewed, review = classify_interiors(measured)
+    failures.extend('Sign interior lacks source-supported review: ' + row['asset'] for row in review)
+    return dict(schemaVersion=2, checkedAt=datetime.now(timezone.utc).isoformat(),
                 chartCards=len(cards), documentedSourceOnlyCards=declared_placeholders,
+                primaryCardsWithoutArtwork=blank_cards, unresolvedSourceCallouts=len(source_only),
+                usableBrowseCards=len(cards)-len(blank_cards),
+                verificationScope=dict(filesAndVisibleGeometry=True, correctLegendOrIdentity=False,
+                                       note='Pixel variation and successful decoding do not verify a legend, sign code, or source identity.'),
+                interiorReviewCandidates=review,
+                sourceSupportedBlankRegions=reviewed,
                 nativeOptionCounts=option_counts, uniqueArtworkFiles=len(references),
                 decodedArtworkFiles=len(measured), svgFiles=len(vectors), rasterFiles=len(rasters),
                 missingFiles=missing, failures=sorted(set(failures)),
@@ -229,7 +299,8 @@ def audit(public, chart_path):
 def self_test():
     outlined = Image.new('RGBA', (100, 80), 'white')
     ImageDraw.Draw(outlined).rounded_rectangle((5, 5, 94, 74), radius=5, outline='black', width=2)
-    assert 'error' not in pixel_metrics(outlined), 'A legitimate blank-panel outline must pass'
+    assert 'error' not in pixel_metrics(outlined), 'A panel outline has visible drawing content'
+    assert pixel_metrics(outlined)['interiorNeedsReview'], 'A blank interior must be flagged for source review'
     for image in [Image.new('RGBA', (100, 80), 'white'), Image.new('RGBA', (100, 80), (0, 0, 0, 0))]:
         assert 'error' in pixel_metrics(image), 'Uniform or transparent artwork must fail'
     with tempfile.TemporaryDirectory(prefix='sss-artwork-check-') as folder:
@@ -241,7 +312,7 @@ def self_test():
         assert 'error' not in results['outline.svg']
         assert 'error' not in results['large-outline.svg']
         assert 'error' in results['empty.svg']
-    print('Artwork detector self-check: blank panel outlines pass; uniform and transparent rasters/SVGs fail.')
+    print('Artwork detector self-check: outlines have visible geometry but require interior review; uniform/transparent artwork fails.')
 
 
 def main():
@@ -260,7 +331,9 @@ def main():
     args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(f"Sign artwork: {report['chartCards']} cards; {report['uniqueArtworkFiles']} distinct files; "
           f"{report['svgFiles']} rendered SVGs, {report['rasterFiles']} decoded rasters; "
-          f"{report['documentedSourceOnlyCards']} documented source-only cards; {len(report['failures'])} failures.")
+          f"{len(report['primaryCardsWithoutArtwork'])} primary cards without artwork; "
+          f"{len(report['interiorReviewCandidates'])} interior-review candidates; {len(report['failures'])} failures. "
+          'Legend and source identity are not inferred from pixel checks.')
     for failure in report['failures'][:40]:
         print('FAIL', failure)
     print('Full receipt:', args.report)

@@ -39,8 +39,10 @@ for(const record of rows){
   const legacySpeed=record.code.match(/^R2-1(\d{2})$/i);
   if(legacySpeed){
     const code='R2-1('+legacySpeed[1]+')';
-    const cards=[...chart.matchAll(/<a [^>]*class="scard"[^>]*>/g)].map(m=>m[0]).filter(tag=>tag.includes('data-code="'+code+'"'));
-    assert.equal(cards.length,1,'One chart card for '+code);
+    const cards=[...chart.matchAll(/<a [^>]*class="scard"[^>]*>/g)].map(m=>m[0]).filter(tag=>
+      tag.includes('href="'+record.url.split('#')[0]+'"') &&
+      tag.match(/data-aliases="([^"]*)"/)?.[1].split('|').includes(code));
+    assert.equal(cards.length,1,'One canonical chart card retains the posted-value choice '+code);
     assert.ok(cards[0].match(/data-aliases="([^"]*)"/)?.[1].split('|').includes(record.code),'Missing source alias '+record.code);
   }else if(!record.folded&&!chart.includes('href="'+escaped(record.url)+'"')){   // a folded drawing is listed on its sign's page
     const cards=[...chart.matchAll(/<a [^>]*class="scard[^"]*"[^>]*>/g)].filter(([tag])=>

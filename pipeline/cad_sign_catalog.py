@@ -439,8 +439,8 @@ def update_chart(path,rows):
         heading,content=m.groups()
         return re.sub(r'(<span class="count">)\d+(</span>)',lambda h:h[1]+str(content.count('class="scard"'))+h[2],heading)+content
     page=re.sub(r'(<h2 id="[^"]+" class="sgroup">.*?</h2>)(.*?)(?=<h2 id="[^"]+" class="sgroup"|<script)',recount,page,flags=re.S)
-    from sign_catalog_groups import coalesce_truck_cards
-    path.write_text(coalesce_truck_cards(page))
+    # Final browse grouping runs after every native choice has been attached.
+    path.write_text(page)
 
 
 def library_source_pages(root,rows,lookup):

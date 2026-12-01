@@ -17,6 +17,74 @@ def wording(source):
 
 
 class InlineListTests(unittest.TestCase):
+    def test_confirmed_global_marker_families(self):
+        examples = [
+            ('<p>AMBULANCE 1.24-hour service, seven days per week. 2.Staffed by two trained people. 3.Vehicular communications.</p>', ['1.', '2.', '3.']),
+            ('<p>APPRAISAL - (1) An estimate and opinion of value; or (2) A written statement of market value.</p>', ['(1)', '(2)']),
+            ('<p>Only if: a)The local agency requests the sign, and b)the local agency confirms the geometry.</p>', ['a)', 'b)']),
+            ('<p>Facilities qualify as follows. 1. Maximum distance from the highway. 2. Number of traffic control devices.</p>', ['1.', '2.']),
+            ('<p>1 . See Chapter 3E for pavement markings 2. Warning signs are not shown 3. Sign locations are approximate.</p>', ['1 .', '2.', '3.']),
+            ('<p>4. Additional signs may be required for drivers. 5. Additional signs are required on adjoining streets.</p>', ['4.', '5.']),
+            ('<p>Equipment Accessibility: Outdoor 1. Each platform must be accessible. 2. Projects must provide an aisle.</p>', ['1.', '2.']),
+            ('<p>Applications include: D.Where traffic speeds drop. E.Where queues occur. F.Where conditions change.</p>', ['D.', 'E.', 'F.']),
+            ('<p>Conditions: D. Number of approaches; E. Approach speeds; E. Sight distance; F. Crash experience.</p>', ['D.', 'E.', 'E.', 'F.']),
+        ]
+        for source, labels in examples:
+            with self.subTest(source=source):
+                rendered = listify(source)
+                self.assertEqual([li.get('data-marker') for li in document(rendered).xpath('./ol/li')], labels)
+                self.assertEqual(wording(source), wording(rendered))
+                self.assertEqual(rendered, listify(rendered))
+
+    def test_published_explicit_items_receive_nested_and_continued_lists(self):
+        source = ('<ol class="ilist ilist-explicit"><li data-marker="A." value="1">'
+                  '<span class="ilist-label">A.</span> AMBULANCE 1.24-hour service. 2.Staffed by trained people.</li></ol>'
+                  '<ol class="ilist ilist-explicit"><li data-marker="99." value="99">'
+                  '<span class="ilist-label">99.</span> HOV. 100.Highway. 101.Highway crossing.</li></ol>')
+        rendered = listify(source)
+        tree = document(rendered)
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol[1]/li/ol/li')], ['1.', '2.'])
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol[2]/li')], ['99.', '100.', '101.'])
+        self.assertEqual(wording(source), wording(rendered))
+        self.assertEqual(rendered, listify(rendered))
+        source = '<p>6. Keep the previous condition.</p><p>7. The guide signs should include ENTRANCE near the facility 8. Remove or cover existing lane signs.</p>'
+        rendered = listify(source)
+        self.assertEqual([li.get('data-marker') for li in document(rendered).xpath('./ol/li')], ['6.', '7.', '8.'])
+        self.assertEqual(wording(source), wording(rendered))
+        self.assertEqual(rendered, listify(rendered))
+
+    def test_adjacent_item_paragraphs_keep_ids_and_citations(self):
+        source = '<p id="n1">1. First condition with <a href="#source">source</a>.</p>\n<p id="n2">2. Second condition.</p>'
+        rendered = listify(source)
+        tree = document(rendered)
+        self.assertEqual(len(tree.xpath('./ol/li')), 2)
+        self.assertEqual(tree.xpath('.//p/@id'), ['n1', 'n2'])
+        self.assertEqual(tree.xpath('.//a/@href'), ['#source'])
+        self.assertEqual(wording(source), wording(rendered))
+        self.assertEqual(rendered, listify(rendered))
+
+    def test_ocr_and_contents_extracts_remain_verbatim(self):
+        source = '<details class="ocr"><summary>OCR</summary><p>NOTES: 1. Text COLUMN A 2. More text COLUMN B</p></details><p>1. First entry............12 2. Second entry............13</p>'
+        self.assertEqual(source, listify(source))
+        source = '<details id="page-12"><summary>p.12</summary><p data-publisher-urls>Headings: A. Extracted first section. B. Extracted second section.</p><a href="/source.pdf#page=12">Original PDF · p.12</a></details>'
+        self.assertEqual(source, listify(source))
+
+    def test_lettered_hierarchy_survives_old_numeric_nesting(self):
+        source = ('<p>B. Road user considerations:</p><ol class="ilist ilist-explicit">'
+                  '<li data-marker="1."><span class="ilist-label">1.</span> First condition.</li>'
+                  '<li data-marker="2."><span class="ilist-label">2.</span> Second condition. '
+                  'C. Guide road users with these principles: <ol class="ilist ilist-explicit">'
+                  '<li data-marker="1."><span class="ilist-label">1.</span> First principle.</li>'
+                  '<li data-marker="2."><span class="ilist-label">2.</span> Second principle. '
+                  'D. Inspect the work zone.</li></ol></li></ol>')
+        rendered = listify(source)
+        tree = document(rendered)
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol/li')], ['B.', 'C.', 'D.'])
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol/li[1]/ol/li')], ['1.', '2.'])
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol/li[2]/ol/li')], ['1.', '2.'])
+        self.assertEqual(wording(source), wording(rendered))
+        self.assertEqual(rendered, listify(rendered))
+
     def test_extracted_backspace_in_plain_description_does_not_fail(self):
         # Generated from data/docs/ladot__complete-streets.json pages[3].text.
         # The page number makes this prose pass the preliminary marker screen.
@@ -111,6 +179,13 @@ class InlineListTests(unittest.TestCase):
                   'inclusive, or subdivisions (a) and (b). See Section 1. A citation '
                   'remains prose.</p>')
         self.assertEqual(source, listify(source))
+        for source in [
+            '<p>Provide one (1) working day to inspect the first phase and two (2) working days for the final phase.</p>',
+            '<p>Use 1.5 feet at the first location and 2.5 feet at the second location.</p>',
+            '<p>Sign C: See Notes 6 and 8. One-Line Arrows. Sign D: See Notes 6, 7 and 9. Two-Line Arrows.</p>',
+            '<p>A single flagger uses Method 1) while another uses Method 2) at the opposite end.</p>',
+        ]:
+            self.assertEqual(source, listify(source))
 
     def test_lowercase_units_and_markers_split_across_spans(self):
         source = ('<p id="units">Meanings: 1.<span class="ca">ABC—First. 2.</span>'

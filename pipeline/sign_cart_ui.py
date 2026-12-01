@@ -27,7 +27,9 @@ def variant(rec):
 
 def checkbox(rec,descriptive=False):
     dims=format_size(rec)
-    label=' · '.join(filter(None,(dims,variant(rec)))) if descriptive or rec.get('variantLabel') else (dims or 'Select DWG')
+    speed=posted_speed(rec)
+    code=f'R2-1({speed})' if speed else rec['blockName']
+    label=' · '.join(filter(None,(code,dims,variant(rec)))) if descriptive or rec.get('variantLabel') else (dims or 'Select DWG')
     return (f'<label class="sign-check"><input type="checkbox" data-cart-select="{ESC(rec["id"])}" '
             f'aria-label="Select {ESC(rec["code"])} · {ESC(label)}">'
             f'<span>{ESC(label)}</span></label>')
@@ -78,13 +80,11 @@ def write_options(records):
     Path('public/data/sign-block-options.json').write_text(json.dumps(options,ensure_ascii=False,separators=(',',':'))+'\n')
 
 def chart_tiles(content,by_url):
-    # The chart coalesces R5-2 plan faces into its canonical card. Keep every
-    # native drawing selectable there without changing its detail-page URL.
-    by_url={url:list(records) for url,records in by_url.items()}
-    truck_url=BASE+'/signs/r5-2/'
-    truck_records={r['id']:r for url,records in by_url.items()
-                   if url.split('#',1)[0]==truck_url for r in records}
-    if truck_records:by_url[truck_url]=list(truck_records.values())
+    # Browse by canonical page while retaining individual drawing identities.
+    grouped=defaultdict(dict)
+    for url,records in by_url.items():
+        for rec in records:grouped[url.split('#',1)[0]][rec['id']]=rec
+    by_url={url:list(records.values()) for url,records in grouped.items()}
     seen=set()
     dropped=defaultdict(set)      # codes of plan variants left off the chart, by base sign page
     same=defaultdict(set)         # codes of other drawings on a card's own sign page
@@ -138,27 +138,25 @@ def chart_tiles(content,by_url):
             names=aliases[url]|(set(unescape(old[1]).split('|')) if old else set())
             attribute=' data-aliases="'+ESC('|'.join(sorted(names)))+'"'
             card=card.replace(old[0],attribute,1) if old else card.replace(' href=',attribute+' href=',1)
-        choices=by_url.get(url)
+        choices=by_url.get(url.split('#',1)[0])
         if choices:seen.update(r['id'] for r in choices)
-        if ('data-variant="1"' in card and choices
-                and all(redirects.get(r['signUrl'],r['signUrl']) != url for r in choices)):
-            # Collapse only aliases of a drawing available on its canonical card.
-            # Distinct handed, legend and modified faces remain directly available.
-            own=re.search(r' data-aliases="([^"]*)"',card)
-            dropped[url.split('#')[0]].update(set(unescape(own[1]).split('|')) if own else set())
-            return ''
         if not choices:return card
-        if url==BASE+'/signs/r2-1/':
-            return speed_tiles()
-        choices=[r for r in choices if not posted_speed(r)]
-        if not choices:return ''
+        own=re.search(r' data-aliases="([^"]*)"',card)
+        names=set(unescape(own[1]).split('|')) if own else set()
+        for rec in choices:
+            names.update([rec['code'],rec['blockName'],*rec['aliases']])
+            value=posted_speed(rec)
+            if value:names.add(f'R2-1({value})')
+        attribute=' data-aliases="'+ESC('|'.join(sorted(filter(None,names))))+'"'
+        card=card.replace(own[0],attribute,1) if own else card.replace(' href=',attribute+' href=',1)
         choices=sorted(choices,key=lambda r:(r['sourceDrawing']!='official-standard',r['sizeStatus']=='Reference size unknown',bool(r.get('observationIds')),r['id']))
         main=choices[0]
         if url in aliases and main.get('preview'):
             card=re.sub(r'(<span class="simg"><img[^>]*? src=")[^"]+',lambda m:m[1]+ESC(BASE+main['preview']),card,count=1)
         card=card.replace('class="scard','data-dwg="1" class="scard',1)
-        if not re.search(r'<span class="simg[^\"]*">\s*<img\b',card) and main.get('preview'):
-            art=f'<span class="simg"><img loading="lazy" decoding="async" src="{BASE}{ESC(main["preview"])}" alt=""></span>'
+        exact=next((r for r in choices if r['signUrl']==url and r.get('preview')),None)
+        if not re.search(r'<span class="simg[^\"]*">\s*<img\b',card) and exact:
+            art=f'<span class="simg"><img loading="lazy" decoding="async" src="{BASE}{ESC(exact["preview"])}" alt=""></span>'
             if re.search(r'<span class="simg[^\"]*">.*?</span>',card,re.S):
                 card=re.sub(r'<span class="simg[^\"]*">.*?</span>',lambda _:art,card,count=1,flags=re.S)
             else:
@@ -171,12 +169,10 @@ def chart_tiles(content,by_url):
                 card=card.replace('</a>',legend+'</a>')
         alt=''
         if len(choices)>1:
-            extra=''.join('<label class="sign-check"><input type="checkbox" data-cart-select="'+ESC(r['id'])+
-                          '" aria-label="Select '+ESC(r['blockName'])+'"><span>'+ESC(r['blockName'])+
-                          (' · '+ESC(format_size(r)) if format_size(r) else '')+'</span></label>' for r in choices[1:])
+            extra=''.join(checkbox(r,descriptive=True) for r in choices[1:])
             alt='<details class="sign-variants"><summary>'+str(len(choices)-1)+' more variants</summary>'+extra+'</details>'
         same[url].update(a for r in choices[1:] for a in [r['code'],*r['aliases']])
-        return '<div class="sign-tile">'+card+'<div class="sign-tile-pick">'+checkbox(main)+alt+'</div></div>'
+        return '<div class="sign-tile">'+card+'<div class="sign-tile-pick">'+checkbox(main,descriptive=len(choices)>1)+alt+'</div></div>'
     content=re.sub(r'<a class="scard[^"]*"[^>]*>[\s\S]*?</a>',tile,content)
     shown={a.upper() for m in re.finditer(r'<a [^>]*class="scard[^"]*"[^>]*data-aliases="([^"]*)"',content) for a in unescape(m[1]).split('|')}
     claimed={a.upper() for names in same.values() for a in names}
