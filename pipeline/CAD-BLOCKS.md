@@ -1,5 +1,11 @@
 # CAD blocks: how they are built
 
+## Current dynamic acceptance kit — v7 (November 30, 2026)
+
+Use `build-kit/dynamic/DYNBUILD-v7.zip` for the hardened authoring tools. It preserves the original source drawing, family map and all eighteen master drawings. The earlier `DYNBUILD.zip` remains archived unchanged. The new kit passed source review, syntax checks and 34 bounded helper checks; it is ready for the six desktop acceptance steps in `build-kit/dynamic/VALIDATION.md`. It does not contain a completed native dynamic library or an AutoCAD build log.
+
+`pipeline/package_dynamic_v7.py` can recover the exact verified v7 package from its pinned inputs. It requires the expected size, SHA-256 and Git blob identity before writing. The backend-only package workflow saves that artifact without changing the website's production branch. Native AutoCAD state, grip, action, units and undo acceptance remains required before publishing a finished library.
+
 Signs, pavement markings and signals. Every published static DWG is AutoCAD 2000 (AC1015), opens
 as block references (never loose geometry), and is read back by LibreDWG and LibreCAD libdxfrw
 before it is published. Dynamic blocks are AutoCAD 2018 (AC1032), written by ODA File Converter.

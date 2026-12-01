@@ -11,6 +11,7 @@
   python3 pipeline/dynamic_source.py ...    # write DYNAMIC-SOURCE.dwg (needs ODA File Converter)
 """
 import json
+import hashlib
 import re
 import zipfile
 from collections import OrderedDict
@@ -19,8 +20,10 @@ from pathlib import Path
 OUT = Path('data/reference/dynamic-families.json')
 PLAN = Path('data/reference/dynamic-plan.json')
 MASTERS = Path('data/reference/dynamic-masters.json')   # visibility states and parameters read from each -DYN master (LibreDWG)
-PACKAGE = Path('build-kit/dynamic/DYNBUILD.zip')
+PACKAGE = Path('build-kit/dynamic/DYNBUILD-v7.zip')
 LISP = Path('build-kit/dynamic/DYNBUILD.lsp')
+EXPORT_LISP = Path('build-kit/dynamic/CAD-TOOLS.lsp')
+VALIDATION = Path('build-kit/dynamic/VALIDATION.md')
 # Array blocks: drawn by dynamic_source.py from these dimensions (Caltrans Std. Plan A24F; the LA
 # plan crossing dash). Elements are (x0, y0, x1, y1) in feet. 'unit' repeats along the length grip at
 # 'spacing'; 'lines' run the full length and stretch with it; 'width' adds a width grip.
@@ -169,35 +172,60 @@ def write():
 
 
 SOURCE = Path('build-kit/dynamic/DYNAMIC-SOURCE.dwg')
-README = """Dynamic blocks (v6, plan revision 2)
+README = """Dynamic build kit v7 — ready for AutoCAD acceptance (plan revision 2)
 
-Build the library (once):
-1. Unzip everything into one folder (keep the masters folder beside the drawing).
-2. Open DYNAMIC-SOURCE.dwg in AutoCAD 2018 or later. APPLOAD DYNBUILD.lsp.
-3. Run DYNTEST (four sample families) or DYNBUILD (every family).
-4. DYNBUILD.log beside the drawing has a PASS or FAIL line per family.
-5. Save as DYNAMIC-LIBRARY.dwg and send it back with the log.
+This is a backend authoring kit, not a completed dynamic library.
+Windows AutoCAD 2018+ with Visual LISP/ActiveX and ObjectDBX is required.
+Read VALIDATION.md for the six native acceptance steps and tested limits.
 
-Swap a plan drawing:
-1. APPLOAD DYNBUILD.lsp in the plan drawing.
-2. Run DYNSWAP and pick DYNAMIC-LIBRARY.dwg once. Static blocks listed in DYNAMIC-FAMILY-MAP.csv
-   become the dynamic block at the same point, rotation, scale and layer, in the matching state.
-3. DYNSWAP.log lists anything not replaced. UNDO reverses the swap.
+1. Unzip into a new folder, keeping masters beside the drawing.
+2. Open a COPY of DYNAMIC-SOURCE.dwg; save as DYNAMIC-WORK-v7-001.dwg.
+3. APPLOAD DYNBUILD.lsp. Run DYNTEST (four samples), then DYNBUILD.
+4. Review every final PASS/FAIL and test native states, dimensions and grips.
+5. Only after acceptance, save a new versioned DYNAMIC-LIBRARY DWG and retain
+   DYNBUILD.log. No finished library or real AutoCAD pass is supplied here.
+
+DYNSWAP asks for the accepted library. It retains originals unless replacement
+state, flip, transform and supported display properties pass readback. Existing
+dynamic settings, attributes, non-default normals, true-color/transparency and
+unmapped dimensions are kept and logged rather than approximated.
+
+APPLOAD CAD-TOOLS.lsp to run DYNEXPORT from a saved drawing. It exports through
+an isolated ObjectDBX copy into new numbered DWG/CSV/log files; earlier output
+and the active source drawing remain untouched. COMPLETE requires both files.
+
+MANIFEST.json records every payload hash. Source DWG, map and all 18 masters are
+unchanged from v6. The earlier DYNBUILD.zip is preserved separately in Git.
 """
 
 
 def package(root=None):
-    """Zip the source drawing, the masters it extends, the routine, the family map and the steps."""
-    fams = json.loads(OUT.read_text())['families']
+    """Build a reproducible v7 kit; preserve the existing v6 ZIP and source bytes."""
+    root = Path(root or '.')
+    fams = json.loads((root / OUT).read_text())['families']
     masters = sorted({f['master_file'] for f in fams if f.get('master') and f['states']})
-    with zipfile.ZipFile(PACKAGE, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.write(SOURCE, SOURCE.name)
-        z.write(LISP, LISP.name)
-        z.write(MAP, MAP.name)
-        for m in masters:
-            z.write(Path('public/downloads') / m, 'masters/' + m.split('/')[-1])
-        z.writestr('README.txt', README.replace('\n', '\r\n'))
+    payload = {path.name: (root / path).read_bytes()
+               for path in (SOURCE, LISP, EXPORT_LISP, MAP, VALIDATION)}
+    for master in masters:
+        payload['masters/' + Path(master).name] = (root / 'public/downloads' / master).read_bytes()
+    payload['README.txt'] = README.replace('\n', '\r\n').encode('utf-8')
+    manifest = dict(version='7.0', status='ready for AutoCAD acceptance',
+                    completed_dynamic_library=False, plan_families=len(json.loads((root / PLAN).read_text())['families']),
+                    family_records=len(fams), build_families=sum(bool(f['states']) for f in fams),
+                    existing_master_records=sum(not f['states'] for f in fams), masters=len(masters),
+                    files=[dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                           for name, data in sorted(payload.items())])
+    payload['MANIFEST.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
+    target = root / PACKAGE
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for name, data in sorted(payload.items()):
+            entry = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            archive.writestr(entry, data)
     return len(fams)
+
 
 
 if __name__ == '__main__':
