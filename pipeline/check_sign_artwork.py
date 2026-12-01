@@ -103,6 +103,8 @@ def pixel_metrics(image):
 
 def raster_metrics(job):
     try:
+        from weight_sign_faces import check_asset
+        check_asset(job['path'])
         with Image.open(job['path']) as image:
             image.verify()
         with Image.open(job['path']) as image:

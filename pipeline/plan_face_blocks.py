@@ -29,6 +29,9 @@ def publish_pack(pack):
                 destination.parent.mkdir(parents=True,exist_ok=True)
                 data=speeds.read(str(n)+destination.suffix) if n else archive.read(member)
                 if destination.suffix=='.dwg':data=sign_cells.apply(row,data)
+                if destination.suffix=='.webp':
+                    from weight_sign_faces import preview
+                    data=preview(row,data)
                 destination.write_bytes(data)
             row['file']=web
         return rows
@@ -48,6 +51,8 @@ def publish_geometry():
     path.write_text(json.dumps(index,separators=(',',':')))
     from native_sign_identity import apply_geometry
     apply_geometry(folder)
+    from weight_sign_faces import apply_geometry as apply_weight_geometry
+    apply_weight_geometry(folder)
 
 def add_geometry(pack,folder,path):
     with ZipFile(pack) as archive:

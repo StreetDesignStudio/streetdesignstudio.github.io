@@ -285,6 +285,10 @@ def cells():
 
 def apply(rec, data):
     """Return the cell drawing for a record and record its size and checksum."""
+    from weight_sign_faces import apply_cell
+    corrected = apply_cell(rec)
+    if corrected is not None:
+        return corrected
     table, spec = cells()
     hit = table.get(rec['id'])
     if not hit:

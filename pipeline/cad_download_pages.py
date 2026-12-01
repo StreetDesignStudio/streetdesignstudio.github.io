@@ -327,7 +327,8 @@ def write_pages(root, lookup, release):
           f'<link rel="stylesheet" href="{BASE}/js/block-cart.css">\n<script src="{BASE}/js/pavement-alphabet.js" defer></script>\n<script src="{BASE}/js/block-generators.js" defer></script>\n'
           f'<script src="{BASE}/js/block-cart.js" defer></script>\n')
     index=root/'signs/cad/index.md';index.parent.mkdir(parents=True,exist_ok=True)
-    index.write_text('---\ntitle: Sign blocks\ntableOfContents: false\n---\n\n'+body)
+    from sign_catalog_groups import coalesce_truck_cad_rows
+    index.write_text(coalesce_truck_cad_rows('---\ntitle: Sign blocks\ntableOfContents: false\n---\n\n'+body))
     chart=root/'signs/index.md'
     content=chart.read_text()
     content=cart.chart_tiles(content,by_url)
@@ -340,6 +341,10 @@ def write_pages(root, lookup, release):
              +(f'<a href="{CATALOG}#legend-examples">Example legends</a>' if examples else '')+'</div></details></div>')
     chart.write_text((content[:start]+actions+'\n'+content[start:]).replace('title: Sign Library','title: Sign chart',1))
     cart.write_options(records+supplemental)
+    from sign_catalog_groups import collapse_truck_versions
+    truck = root/'signs/r5-2.md'
+    if truck.is_file():
+        truck.write_text(collapse_truck_versions(truck.read_text()))
     for query in ('CAD sign downloads','CAD sign blocks','DWG sign library','sign block library','master sign drawing'):
         lookup.setdefault(query.upper(),[]).insert(0,['Sign blocks',CATALOG])
     return records

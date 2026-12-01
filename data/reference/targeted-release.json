@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+  "baseline_commit": "0a63c1d251f360c5bdd04cfef6631b8d0256cae2",
+  "changes": {
+    ".github/workflows/deploy.yml": {
+      "before": "80b61da3b0867f0176f251ec44bb45f24b072e87476fa885fc0bfbbe0b7678b3",
+      "after": "d80ac5535d1ebe57eb06da66409c9e509e530e51a7b9edee17b1ade0a4e51794"
+    },
+    "data/reference/additional-sign-faces/W20(CA).png": {
+      "before": "cf83a9a1a12bc3675cb8b53b4652943d53e311eb1726844636e5530396302f48",
+      "after": "0e20b10c630d936ce63ef6ab0ff2fb1f1eb3cd0a88df7db8cde48b9c866fc9e5"
+    },
+    "data/reference/additional-sign-faces/W20A(CA).png": {
+      "before": null,
+      "after": "4cddf189f5220aa2ca593b5240f85190ff85ca6a8d5e59538c741dd848e85e4f"
+    },
+    "data/reference/additional-sign-sizes.json": {
+      "before": "05c546007a7fbd0cc1dc14b3ca86404321c40b83c6f3ef3d0521b32da4e781f8",
+      "after": "a02d8c32ae1dd1e44001428bb941e07d46cf6f9fb335588afb2c682bce63b2c0"
+    },
+    "data/reference/cad-standards/sign-standards.json.gz": {
+      "before": "9a17a69f2c2b1ee263714109bee34964d4ef7af84b900b7d6cd995107bfbee65",
+      "after": "9a6ba02d7af2c7b106b6ff078585bd2ed414a0a2cb76de5e408d051491bdea0e"
+    },
+    "data/reference/cad-standards/sources/caltrans-specifications.json": {
+      "before": "1eeed13cd9cfe6e97585e7205bf44fd84ba68bd915046bcc9a46fddf87b47502",
+      "after": "6de3dbcbc4f0a8fb67f5dbf8a572ab9bab9a0bf4f4541db2593758e10dcf7833"
+    },
+    "data/reference/targeted-release.json": {
+      "before": null,
+      "after": "$manifest"
+    },
+    "data/reference/weight-sign-faces.json": {
+      "before": null,
+      "after": "6128ed0969250b08976a62e4ccc9ec164e1b5aead2610a96a466c34dcff726e7"
+    },
+    "data/reference/weight-sign-faces/w20aca.dwg": {
+      "before": null,
+      "after": "2143b070f561a59c361c60a35b754be78d28aab65a36c05a614a9adc2dd06636"
+    },
+    "data/reference/weight-sign-faces/w20aca.dxf.gz": {
+      "before": null,
+      "after": "19fcb23c194570707a2b1eb0c6352aafa60e0840ea4dd9232c5b122f360d2e2c"
+    },
+    "data/reference/weight-sign-faces/w20aca.webp": {
+      "before": null,
+      "after": "931d6e0a0f8a4f39215028174a76ff6640165e0b0c7f5edcbcce87db35f0da55"
+    },
+    "data/reference/weight-sign-faces/w20ca.dwg": {
+      "before": null,
+      "after": "f0193f39cbc2ae45d7ae516bcc621709b5182ca768b4dd34e693032e9aaff53b"
+    },
+    "data/reference/weight-sign-faces/w20ca.dxf.gz": {
+      "before": null,
+      "after": "ceed0b2c6ae6fab603d0cb13bcd6547f25ea2e4c906f6266b34952e2a9d7f76f"
+    },
+    "data/reference/weight-sign-faces/w20ca.webp": {
+      "before": null,
+      "after": "96f2a7011f67de40c9d2629e089c7823e741c52c006fcff84a91dacc971ddde1"
+    },
+    "data/reference/weight-sign-output-patches.json": {
+      "before": null,
+      "after": "7721e0e9fea085b7852b604550fd2c8ceede833a7ebb6f7c29f8fb1e8ff002b3"
+    },
+    "data/signs/ca_extra.json": {
+      "before": "09cdada4c4b60abd9c1ff1e69b215ed71454278b829338fffd7cccbf23ee2ff2",
+      "after": "b66bf16d404a858c1e3a09b41e485ad513eecfa65fd4ff090663cac9eaf42329"
+    },
+    "pipeline/cad_download_pages.py": {
+      "before": "5e70b725c260a045912c9a12eff6d34b08ff589f690b5e37aac493e9a1d72319",
+      "after": "9d85020756fa8b6c245a239bbe7bfb61c10facaecd87c8138d32c600adc74f02"
+    },
+    "pipeline/cad_sign_catalog.py": {
+      "before": "6033b01b5b8e947300f3dff40753ea7088758773d7dfa6f044499293091778ba",
+      "after": "03954e7e368c46aff62284a6d079d8deb32e84aca25832ec1a4e06a87ac3a9fc"
+    },
+    "pipeline/check_sign_artwork.py": {
+      "before": "697f5534b87614aa07ac7763347eeb2a8286511a43da0f37def87a0e69d91e28",
+      "after": "401d5181b718dcc004fad6b325009112919e9fdf69d5bd057a231db55c76ac54"
+    },
+    "pipeline/extract_ca_signs.py": {
+      "before": "4ff00d1473fcf815cd9ced68fbf647abbb31d70ae8d37e37758977ee6abd901b",
+      "after": "76a0ed0c1f2a4489d912b8716068c370c13792de1c73b52af2c69fb13b0d6ca1"
+    },
+    "pipeline/inline_lists.py": {
+      "before": "025d2e10f4c3a6b1a7b9a6353d4c0e40207ef9d54fd349fd12a98ecdc808db00",
+      "after": "52a7fb9d07a9139b931ceddec5bcd7f6de7ba34d5d9f7de14584f691aa9a9a89"
+    },
+    "pipeline/plan_face_blocks.py": {
+      "before": "8c54311c880566204399bcc7530caf7d639b4322cfeb58535637fb70761007be",
+      "after": "df4c7be1b05283dda34941b4342732e2af4c029070a1f9fcb56a821ec9ede511"
+    },
+    "pipeline/sign_cart_ui.py": {
+      "before": "90eda701e5bad4485eda17561b3b73ab19b464452a6439657f1f401d92b4c325",
+      "after": "11bb389ca95391a5c5224a9dd6d71e054253d7dd6d621c9f2dad3ed4553bd93f"
+    },
+    "pipeline/sign_catalog_groups.py": {
+      "before": null,
+      "after": "e6540e32acb7e7ede5705021002ce39279e9fb00f633c692de658e69504b4512"
+    },
+    "pipeline/sign_cells.py": {
+      "before": "b81dfb4cdfe1185314117ee31c736004178f144b16483cd315c0eb4c5a103b32",
+      "after": "18e94586892659fefad28f891aae17743dcf64dc447f90a8fd8999c4f6c1038c"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": null,
+      "after": "f47ec7ba6b8053b271f5989c0d8a338cfe7232464c0b7efc8509719ce009285e"
+    },
+    "pipeline/test_inline_lists.py": {
+      "before": null,
+      "after": "cc7195910d786b71768f261e4c853173eaa3bdb5dcd666e330d17a076e84db0f"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": null,
+      "after": "fb4c3f70c5b733ee4dbd7456fa7857f223190aa11bd7c53986a6ff5ea4bc3ead"
+    },
+    "pipeline/test_weight_sign_faces.py": {
+      "before": null,
+      "after": "5ab26eec3e5045aa8ce200128c373c39317629fd81f016898bef2dc5199f6cb3"
+    },
+    "pipeline/weight_sign_faces.py": {
+      "before": null,
+      "after": "6c5d4361691e4d699800106275bcfe3625cc66fd4980f1948410f1bab1489e11"
+    },
+    "public/css/legal-lists.css": {
+      "before": null,
+      "after": "560ead54d4896148180ba8a157eaa803e16b756d3afff22ccb03dfb092cd5aeb"
+    },
+    "public/js/sign-cart-worker.js": {
+      "before": "cb97418f738a742869c842c81ef4d127df157b4f2779526fc0e3cd6f7bc38d58",
+      "after": "d4d0b046374c074ed62c809f255381917251088f1789586cc7f30ae81e0cf742"
+    },
+    "public/signs/ca/w20aca.webp": {
+      "before": "0f701a77d481086e4406768d295160eb49cf27dae4ef6bd7b04c477263bd9bfc",
+      "after": "52bd69f9f88e4defc26f9723fa6bfc3a3996d9c7f95bd42bb3b6c5f8595832c7"
+    },
+    "public/signs/ca/w20ca.webp": {
+      "before": "157de67d35d407da345da59c5354b76ba1205c70950479a50fc454621d847407",
+      "after": "ea0e15d8e58539d77b82033333c2246413131fe8ecf5c792198cac76160056ff"
+    },
+    "src/styles/site.css": {
+      "before": "053bbc37ec708b42af9291e21a4abd734d09014ea83308af7b1baa587eebc118",
+      "after": "481e309d2bb7cafb1f40ae1437628e6295f76d948cb5e5b8e5f24fef2697be3b"
+    },
+    "data/reference/weight-sign-text-patches.json": {
+      "before": null,
+      "after": "f333fa505418de4a802307bc7031eca6af5b75d384a09d9802fab4c45069c9c1"
+    },
+    "public/js/cad-downloads.js": {
+      "before": "827cc0b7c6c0e3e722d58089a2bdc7d57668c8a7607dbcef798cbb626881d4c7",
+      "after": "d6de79630af0a76653f00fde7e80fb63dd034a0b3537c6a369479017f27d319f"
+    }
+  },
+  "operations": [
+    {
+      "type": "legal_lists",
+      "roots": [
+        "ca-mutcd",
+        "mutcd"
+      ],
+      "stylesheet": "public/css/legal-lists.css",
+      "required_pages": [
+        "ca-mutcd/1c/index.html"
+      ],
+      "required_labels": {
+        "ca-mutcd/1c/index.html": [
+          "31a.",
+          "31b.",
+          "(1)",
+          "(2)",
+          "(3)",
+          "(4)",
+          "(a)",
+          "(b)"
+        ]
+      }
+    },
+    {
+      "type": "r5_2_catalog"
+    },
+    {
+      "type": "r5_2_detail"
+    },
+    {
+      "type": "r5_2_cad"
+    },
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/signs/ca/w20ca.webp",
+        "public/signs/ca/w20aca.webp"
+      ]
+    },
+    {
+      "type": "copy_files",
+      "files": [
+        {
+          "source": "data/reference/weight-sign-faces/w20ca.webp",
+          "path": "figs/cad-blocks/shs-w20(ca).webp"
+        },
+        {
+          "source": "data/reference/weight-sign-faces/w20ca.dwg",
+          "path": "downloads/sign-blocks/individual/temporary-traffic-control/W20(CA).dwg"
+        },
+        {
+          "source": "data/reference/weight-sign-faces/w20ca.dxf.gz",
+          "path": "data/cad-sign-entities/shs-w20(ca).dxf.gz"
+        },
+        {
+          "source": "data/reference/weight-sign-faces/w20aca.webp",
+          "path": "figs/cad-blocks/shs-w20a(ca).webp"
+        },
+        {
+          "source": "data/reference/weight-sign-faces/w20aca.dwg",
+          "path": "downloads/sign-blocks/individual/temporary-traffic-control/W20A(CA).dwg"
+        },
+        {
+          "source": "data/reference/weight-sign-faces/w20aca.dxf.gz",
+          "path": "data/cad-sign-entities/shs-w20a(ca).dxf.gz"
+        }
+      ]
+    },
+    {
+      "type": "json_patch",
+      "source": "data/reference/weight-sign-output-patches.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/weight-sign-text-patches.json"
+    },
+    {
+      "type": "replace_file",
+      "source": "public/js/cad-downloads.js",
+      "path": "js/cad-downloads.js",
+      "before": "827cc0b7c6c0e3e722d58089a2bdc7d57668c8a7607dbcef798cbb626881d4c7"
+    }
+  ],
+  "checksum": "b94786df843b7f308da366a96d3afcda3ba1dc5c99dc12c17c77fdcae2978e1a"
+}

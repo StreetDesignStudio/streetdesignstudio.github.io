@@ -9,6 +9,7 @@
   const clear = form.querySelector('button[type=reset]');
   const filters = form.querySelector('.cad-filter-options');
   const rows = [...library.querySelectorAll('.cad-records > li')];
+  const versions = new Map(rows.map(row => [row, [row, ...row.querySelectorAll('[data-cad-version]')]]));
   const pageSize = 36;
   const fields = ['q', 'source', 'size', 'kind'];
   const normalize = value => value.normalize('NFKD').toLowerCase().replace(/[–—−]/g, '-');
@@ -49,17 +50,21 @@
     filters.querySelector('summary').textContent = active ? 'Filters ('+active+')' : 'Filters';
     clear.hidden = false;clear.disabled = !active && !input && page === 1;clear.textContent='Clear filters';
     const matches = (exact ? [...exact] : rows).filter(row =>
-      (!dimensions || [[row.dataset.width,row.dataset.height],[row.dataset.publishedWidth,row.dataset.publishedHeight]]
-        .some(([w,h])=>Number(w)===Number(dimensions[2]) && Number(h)===Number(dimensions[3]))) &&
+      versions.get(row).some(item =>
+        (!dimensions || [[item.dataset.width,item.dataset.height],[item.dataset.publishedWidth,item.dataset.publishedHeight]]
+          .some(([w,h])=>Number(w)===Number(dimensions[2]) && Number(h)===Number(dimensions[3]))) &&
+        (!size || item.dataset.status === size)) &&
       (!source || sources.get(row).has(source)) &&
-      (!size || row.dataset.status === size) &&
       (!kind || row.dataset.kind === kind) &&
       (exact || tokens.every(term => index.get(row).includes(term)))
     );
     if (anchor && location.hash) {
       const target = document.getElementById(location.hash.slice(1));
-      const at = matches.indexOf(target);
+      const owner = target?.closest('.cad-records > li');
+      const at = matches.indexOf(owner);
       if (at !== -1) page = Math.floor(at / pageSize) + 1;
+      const details = target?.closest('details');
+      if (details) details.open = true;
     }
     const last = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.max(1, Math.min(last, page));

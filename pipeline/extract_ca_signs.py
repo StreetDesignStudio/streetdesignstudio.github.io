@@ -11,7 +11,7 @@ import pymupdf
 # The issuing agency's dedicated artwork supersedes composites in the manual.
 catalog_path = 'data/signs/ca_extra.json'
 issued = {r['code']: r for r in (json.load(open(catalog_path)) if os.path.exists(catalog_path) else [])
-          if r.get('artworkSource') == 'caltrans-specification'}
+          if r.get('artworkSource') in {'caltrans-specification', 'caltrans-sign-chart'}}
 
 SRC = sys.argv[1]
 src = pymupdf.open(SRC)
