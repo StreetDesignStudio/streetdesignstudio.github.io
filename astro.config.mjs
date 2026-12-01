@@ -73,6 +73,7 @@ export default defineConfig({
         './src/styles/density.css',
         './src/styles/studio.css',
         './src/styles/agency-cards.css',
+        './src/styles/illustrations.css',
       ],
       lastUpdated: false,
       components: {
@@ -99,6 +100,7 @@ export default defineConfig({
         { tag: 'script', attrs: { src: '/js/page-tools.js?v=' + scriptVersion('page-tools'), defer: true } },
         { tag: 'script', attrs: { src: '/js/calculations.js?v=' + scriptVersion('calculations'), defer: true } },
         { tag: 'script', attrs: { src: '/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/illustrations.js?v=' + scriptVersion('illustrations'), defer: true } },
       ],
       routeMiddleware: './src/lib/boe-navigation.ts',
       pagination: true,
@@ -107,6 +109,7 @@ export default defineConfig({
         { label: 'Find', items: [
           { label: 'Search all standards', link: '/search/' },
           { label: 'Drawings and details', link: '/details/' },
+          { label: 'Design illustrations', link: '/illustrations/' },
           { label: 'Signs', link: '/signs/' },
           { label: 'Pavement markings', link: '/markings/' },
           { label: 'Keyword index', link: '/keywords/' },

@@ -1,0 +1,794 @@
+{
+  "entries": [
+    {
+      "path": "data/illustrations/section-flagships/bike-zone-rideable-width.png",
+      "sha256": "554a7d38245f55f18a33963fb9bd9a03c0eedfd1ac4c708257e2dad7a63a22b9",
+      "size_bytes": 279895
+    },
+    {
+      "path": "data/illustrations/section-flagships/bike-zone-rideable-width.svg",
+      "sha256": "f71156d581a3a2e64bc96bf3d7107d910cb795dfea316f85966767e56a37ff00",
+      "size_bytes": 357733
+    },
+    {
+      "path": "data/illustrations/section-flagships/street-section-60ft.png",
+      "sha256": "697d0e1ffc6c2e3ce0f01dce897546fe317aacb82e547970c2d3fbcfea4a3edb",
+      "size_bytes": 261190
+    },
+    {
+      "path": "data/illustrations/section-flagships/street-section-60ft.svg",
+      "sha256": "f817a5da2aa5409b7784ada08c163ca860efcb5e96c4a9c0429e9034ac2a7c6d",
+      "size_bytes": 798450
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-Bold.ttf",
+      "sha256": "90e014da8a40fbfefa9a2d4ebe36da3ef63e060ad47a81459578add1ed3f093e",
+      "size_bytes": 47428
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-BoldItalic.ttf",
+      "sha256": "d2a584ad30fe42265510fc53b563becc70321674cb000d9db8f8c82e74b510b4",
+      "size_bytes": 52860
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-Italic.ttf",
+      "sha256": "ee0316398c04789e679a8c9deeba483d9587dba7b30f42ba51be2f2f5b3b90ee",
+      "size_bytes": 52868
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-Light.ttf",
+      "sha256": "1f50b1df51e885e9c21af2d5f6012b44e167cc78c66af4b8efd87733ac088968",
+      "size_bytes": 47552
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-Medium.ttf",
+      "sha256": "f319706ff233d4345b8314b80830243f63208a8d48485db5a85565170e34366a",
+      "size_bytes": 47492
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-Regular.ttf",
+      "sha256": "53a8cd67becf52f43b31e669865b970391fec6af2a0bddb446054821e4d76c65",
+      "size_bytes": 47504
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/AlbertSans-SemiBold.ttf",
+      "sha256": "4f073e442d4164c14f6ab9b6d3e1b023196137b8726a2866314fe340277e8672",
+      "size_bytes": 47468
+    },
+    {
+      "path": "data/illustrations/source-assets/fonts/OFL.txt",
+      "sha256": "49be320811c0c8b581da38e49009d978a9d7409eaebe4aab2e4d5cd6ecc1794b",
+      "size_bytes": 4483
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/01_Trees/FP-004_street-tree-small-15.png",
+      "sha256": "3d5e8717567350347294c4123b5f2392d04c2231c8320699d461ec8146d00549",
+      "size_bytes": 27719
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/01_Trees/FP-005_street-tree-medium-20.png",
+      "sha256": "e33225ad051f3ca32fd4087cbfc70df1fd15f4657615107fdf108448c7d5926b",
+      "size_bytes": 57086
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/01_Trees/FP-009_cedar-tree-small-15.png",
+      "sha256": "8bde6ba0471d2d082193f0e3ec187d7ba34ea936b0b2e175de72f32deb3df681",
+      "size_bytes": 26347
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-014_shrub-small-1.png",
+      "sha256": "519eb668f55b4a98a80a79aa610d8516791c64f44014b0081a63a539cbd32667",
+      "size_bytes": 54479
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-018_shrub-small-blue-flowers.png",
+      "sha256": "e418a0fab6d52feef0bb1da1afff1114393bf465b04560c3d94e3a707e186a58",
+      "size_bytes": 88619
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-023_grass-plain.png",
+      "sha256": "95ac783520baa2314fa9716816eb941ab9bf648adc6489b3868e49ed099a467c",
+      "size_bytes": 115278
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-027_flowers-white.png",
+      "sha256": "7d86938e073da537554e0e4d508c31897eef8646ae572946f483a95d01c8626b",
+      "size_bytes": 114730
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-040_agave-3.png",
+      "sha256": "29887175b227a0d60dbaac7d59db2e6551bff9aace8eb0a72af6c0543735a9db",
+      "size_bytes": 66555
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/02_Plants/FP-044_succulent-echeveria-2.png",
+      "sha256": "15bee0552e841cfb59a18387995ba6a2f96cc1b3541e84eb9d18d384b766009b",
+      "size_bytes": 80352
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-046_woman.png",
+      "sha256": "afd201a66277d7efa2d85fca69d96edc8f6e0844a80d2174698fc2468bb43787",
+      "size_bytes": 27433
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-048_man-elderly.png",
+      "sha256": "647eedd8ca460dd0b595eae8fea530f5b8ba1081de7aab334afa2bbdf2e512d6",
+      "size_bytes": 31557
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-050_man-with-coffee.png",
+      "sha256": "268d9618bae06567f892519b5b4420cbc4d0b099c710833046701fa477189cab",
+      "size_bytes": 31028
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-051_woman.png",
+      "sha256": "f5cdfbed59bb19c18865b61684122082fa7c728b6939d27962289a2e49c8e6fd",
+      "size_bytes": 26951
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-052_woman-with-coffee.png",
+      "sha256": "b80c4ae24a93021a27ea277178dbcc8bd55f36950fb36e87f8f14231c302281e",
+      "size_bytes": 32332
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-053_construction-worker.png",
+      "sha256": "5aeb757d7f2d46e008d46cff42b95a4b2892e6e8d3ef8b7af1c53ec74882e67f",
+      "size_bytes": 30344
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/03_People_Static/FP-056_man-wheelchair.png",
+      "sha256": "eede7c44ea57e2ba7f25ea97ec8e02076e5706952f218b886fcde2a2f1e41974",
+      "size_bytes": 60891
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-064_woman-with-portfolio.png",
+      "sha256": "89eaa731041c5a9eec27c2c7b041fa2d6511f59fc07697b5401397f8b8804ead",
+      "size_bytes": 29542
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-065_boy-with-backpack.png",
+      "sha256": "986229204ec6429f0acf8e750be3e7fecb89d03d58fd4ddf63644dc5eb3f011a",
+      "size_bytes": 31056
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-066_woman-farmers-market.png",
+      "sha256": "a27350359460d31720e91a994fd4351598dede5eb422dc1d492def33d53882df",
+      "size_bytes": 40275
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-068_man-with-grocery-bag.png",
+      "sha256": "b754982548cd7bd7147ab63d05ba1fe8fd3270428b6d0d9603813150daf48552",
+      "size_bytes": 29530
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-072_man-with-suitcase.png",
+      "sha256": "252f56d445f58e6b081dc4a9651d7844ef50df93e5bae4c57f2900ba5b1e17a4",
+      "size_bytes": 43851
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-074_woman-running.png",
+      "sha256": "04ea81451ea9b40eace5e64c678b08b10a18689e2e33dda516bb09fd5223f451",
+      "size_bytes": 30362
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-075_man-with-stroller.png",
+      "sha256": "1abc3c8552a04ab1d12c36c274575cca642af21f8953e3e2c54877b148b87e23",
+      "size_bytes": 57714
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-076_woman-with-child.png",
+      "sha256": "5bb3d353e8cc04462a2df8cf9096e54abcff12014d8da22761339a25ec886b49",
+      "size_bytes": 46759
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-078_woman-in-wheelchair.png",
+      "sha256": "b3848077080169736f260e48d6c58a74516307d46e3f83f4b0f68e8c9cacdd6f",
+      "size_bytes": 73580
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-079_girl.png",
+      "sha256": "5595b0e2ddd35807ade7555c099e4ef0487492a7f9529b5311f959156223dc7d",
+      "size_bytes": 30847
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/04_People_Moving/FP-081_woman-with-stroller.png",
+      "sha256": "925d3b9968e3fbb833f3e086c0ca462d48da561e57c15bbc2ecb1de8aaeb6461",
+      "size_bytes": 59270
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/06_People_Front_facing/FP-096_family.png",
+      "sha256": "05660fbeb6a68302526a8e492a274605ae1ea6a91b96e17ae96bb2d2a90a6fba",
+      "size_bytes": 68859
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-097_woman.png",
+      "sha256": "d79746fa7132ed1a7bc670b6c8d4d36381b267529b818168d327464eaed0d530",
+      "size_bytes": 42322
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-098_man.png",
+      "sha256": "4c5aa707e71d3d3256ce6722e947f150bfd2a118794603d4cc762de50ea09054",
+      "size_bytes": 41728
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-099_girl.png",
+      "sha256": "4595264968616d7568a5aaede87d494b07dac11c323d95f55779829dd6c6cd91",
+      "size_bytes": 35374
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-100_woman.png",
+      "sha256": "1391c23c6e453c33de5b5d13e9bc414688db9b3c0150a009a1cde44a745abb8c",
+      "size_bytes": 37135
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-101_man.png",
+      "sha256": "c8e157e4d4ac05bc5466e191060a436a01a9208c087150f0222c1d91a3c4dbf2",
+      "size_bytes": 37401
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-105_woman-with-child.png",
+      "sha256": "e575e328a7dfcd8e9f7e56500bd24ad2fb0e541db149ecdfbccd231b1b622e27",
+      "size_bytes": 44382
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-107_man.png",
+      "sha256": "a85f94e6931ed83df5f6456a27120c9afb0f70e4d132eca3cbe82cf71028c2ba",
+      "size_bytes": 38477
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-109_woman.png",
+      "sha256": "f57e9d755c3943bad3ab4783375f1ca57a88b56ea6c4e0b3a57b087ec0929870",
+      "size_bytes": 34381
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-110_man.png",
+      "sha256": "d6db08af961de56267f9666fd5f9f09b45f93409c0f2482253403f1867272fd0",
+      "size_bytes": 36465
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/09_Cyclists_Side_facing/FP-116_woman.png",
+      "sha256": "8546eb5d64c0d9befcf73bf6fb32b1d9e097d8101c2e932d1c0ff330e8a63e01",
+      "size_bytes": 104477
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/11_Trucks/FP-126_delivery-front.png",
+      "sha256": "0794949587d990187e83ef3c46bc30ae2cb288c197354fa235c8f83610b535e0",
+      "size_bytes": 18166
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-132_car-front.png",
+      "sha256": "a038a850a3e19a0b16b1af6fc5d647cfa218537296a9151a9c625c5986c022b8",
+      "size_bytes": 41878
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-133_car-back.png",
+      "sha256": "e18932c03554aefd7357c7488698daa961a7a279125e6fe21338dc335df01b34",
+      "size_bytes": 38126
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-134_car-front.png",
+      "sha256": "8fff76648a515a4733f80c31379597b516da143423d694408349c1e0e0561fbd",
+      "size_bytes": 40300
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-136_suv-front.png",
+      "sha256": "dde632d0f064c823f55e151a97a9f2c8372ea3fbc11c056dd1a75e27ff97c4be",
+      "size_bytes": 40614
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-137_suv-back.png",
+      "sha256": "19720d731c8c1db98ba6527e86df758beba849c59f4cd3402503c6fefecf09d1",
+      "size_bytes": 30467
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-138_pickup-truck-front.png",
+      "sha256": "dd13d9d6e507568f5060afa7fa14141e1aaca8436bb1eac40e3d80c67bb0fdc6",
+      "size_bytes": 40420
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/12_Vehicles/FP-139_pickup-truck-back.png",
+      "sha256": "6b09a8493a5de5796a930d646346c57bfc4d0b5651266c36bef6a8fe11fcd987",
+      "size_bytes": 26400
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-140_bus-front.png",
+      "sha256": "1a5f18d3e63b991c96db2d635fccb0a7ce19489a16fa6abd65032d61bb026360",
+      "size_bytes": 17719
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-141_bus-back.png",
+      "sha256": "f9804f77e42ccfb6e1b74904f68fbde97193c3fbb8f48f3f8612b55b8e59eccc",
+      "size_bytes": 16582
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-142_school-bus-front.png",
+      "sha256": "bbea31d44fad845770aa366205d116fcf6ef96fd5e2ebab0d9179bfd2aa7ded0",
+      "size_bytes": 26146
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-153_light-rail-front.png",
+      "sha256": "9da58de9c0bcd4e67c5790f6132504c79e8bb3b9f09bc6fc02e29d91671a2e5d",
+      "size_bytes": 19577
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-154_light-rail-back.png",
+      "sha256": "9420b09d99568b4d245f98892277b973c81451581ab09ea98eb3ab54a3b51573",
+      "size_bytes": 18726
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/14_Signs_Illumination_Signals/FP-160_decorative-streetlights.png",
+      "sha256": "90cf17e4fb5398a0741b2e4b1f15cc238397e00c4860eb6bf4a1b9f805493021",
+      "size_bytes": 14827
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/15_Street_Furniture/FP-167_bus-stop-lighting.png",
+      "sha256": "367d2acff81f5773ebc8dd9854a5b86a346d4248643430a923a62f0bfbeb9b70",
+      "size_bytes": 7722
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/15_Street_Furniture/FP-176_bus-stop-shelter.png",
+      "sha256": "03991e942acce6e281cd0560c0e8a2bf79ff6e643a0aec621c9e84efcd55ba8e",
+      "size_bytes": 10599
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/15_Street_Furniture/FP-177_bike-leaning-rail.png",
+      "sha256": "36718f862ea473e219cb68e2f66bb3dd6e7d82fbbc040603d7e5192685a282b6",
+      "size_bytes": 4898
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/15_Street_Furniture/FP-221_bus-schedule-short.png",
+      "sha256": "fbd67b8cd97b7910290e826546d19ce7a4b48806d877670c2fbd8c8a0f14e9bd",
+      "size_bytes": 18564
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/15_Street_Furniture/FP-222_bus-schedule-tall.png",
+      "sha256": "dab121618206ecd8786bca8ffa121824c4af4fd97b463375860c2478fdc0a3fb",
+      "size_bytes": 27636
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-186_traffic-cone.png",
+      "sha256": "6afe76a9ca9e3241d3799c60bb100b1292ad08c7b8034b811dff3530441bdb9f",
+      "size_bytes": 22123
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-211_turn-arrow-left.png",
+      "sha256": "aee1d74c281a6621620ba330511757caab871909630356c8c86391db4767acb9",
+      "size_bytes": 13917
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-212_turn-arrow-left-and-straight.png",
+      "sha256": "8ac6b4ee1444e0c473dd0f24ce8fea20f5db157fddb259f450d4a34b5aa6a267",
+      "size_bytes": 12177
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-213_turn-arrow-straight.png",
+      "sha256": "70fc251da798a6fa3fc96a8d0a846d00549b8ca58087e60d244cd06853c9d614",
+      "size_bytes": 6816
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-214_turn-arrow-right-and-straight.png",
+      "sha256": "fd59db55f785c390446546dcb5f9c316b5d3df2dcc9c5c1894f4160c077d47b6",
+      "size_bytes": 12286
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-215_turn-arrow-right.png",
+      "sha256": "b1360848eafe8fbb915b1071e1436b88646d9b0ac037471f67abfed2e5737db8",
+      "size_bytes": 14032
+    },
+    {
+      "path": "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-216_sharrow-symbol.png",
+      "sha256": "49d2e55e7c4f4106bca1109684a86fd72854a03c5db1320f3dc4f072731a2691",
+      "size_bytes": 30646
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bench__front.png",
+      "sha256": "b072775a0ef48b97de2250e28d3c3fa101bb4473ca3a50140627d6512d60e98a",
+      "size_bytes": 251
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bench__front34.png",
+      "sha256": "a00fad4b2f5da96e77123c41ebdedf4fe313a188678e64d569544c8a0c309c87",
+      "size_bytes": 4061
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bench__left.png",
+      "sha256": "59cab8a40626b54364d5ed78c9892d4b653a5be952cfed79dc623aa1b4cea56a",
+      "size_bytes": 352
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bike-rack__front34.png",
+      "sha256": "71c001e846c9165c86a005d8925e1e7cd06823f11a89c1120a4e5abea413840d",
+      "size_bytes": 2499
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bike-rack__rear34.png",
+      "sha256": "e76e53aea1dff6e36e86e1eb7065c2eb6357daaf281a12cea56fab46fd7fee4e",
+      "size_bytes": 2629
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bike-rack__top.png",
+      "sha256": "54f7a66346832b737170cf1ec2d11bf8c85b7e7445b14bee9567127f4274b5cc",
+      "size_bytes": 318
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bldg-storefronts__front34.png",
+      "sha256": "d809748aff9e06f3c9e736d10f3d92fee36e848a9db0d66821bd39dbbebfee77",
+      "size_bytes": 43687
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/box-truck__front34.png",
+      "sha256": "a047965e09dc708c73235b1a7cb34d28044263d7d07c42df89bb156b34522484",
+      "size_bytes": 18881
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/box-truck__top.png",
+      "sha256": "98690fcf9be58e4acecc5640e169524ea321e877a209d02dcc7d56d543ff528f",
+      "size_bytes": 1118
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-40__front34.png",
+      "sha256": "948d0fbec58d854cf8b08960a7235233f8a84dfb82d9c7bb1aa277b6473d745c",
+      "size_bytes": 24775
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-40__left.png",
+      "sha256": "a2c4166a75a90f0be596b0b4f8daccbae413c6537bc355c555e93ce978265815",
+      "size_bytes": 3806
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-40__top.png",
+      "sha256": "517223b5009314e6b10fc4ffc889d1be1dc93373aa497dcd97202208d8923ffa",
+      "size_bytes": 1219
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-60__front34.png",
+      "sha256": "9c6a9f6a4ef8b54e1ec6704c027bd0b6b1f41926baeec3bc8b40554cadcd3900",
+      "size_bytes": 31934
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-shelter__front34.png",
+      "sha256": "b49b98bdb168b8bf669de9ecc1eb09fe21354a023acf3296594d9ac119330bcb",
+      "size_bytes": 8369
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-shelter__top.png",
+      "sha256": "d58803fa7686ff41df0fdd3bf453460956ce7d8c1f12f09f1017427e09520a14",
+      "size_bytes": 452
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/bus-stop-sign__front34.png",
+      "sha256": "3ac09be42f584f21c042876e47269d8a4b04c61ff84220f8a65e03a09dbbfd8c",
+      "size_bytes": 2170
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/cafe-set__front.png",
+      "sha256": "1aa1718f2fe21431211aafae96f069acf019bce3be5c2e4170362fec0baf7157",
+      "size_bytes": 1781
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/cafe-set__front34.png",
+      "sha256": "d45876d599ea870e035d812a7366b07b1596b827c2370d893375d57bc918b9fc",
+      "size_bytes": 6237
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/cafe-set__top.png",
+      "sha256": "1bbb17b16b0f2f10c4f44e524e05dd9cff27c8cdecdabae12ec438822c414a8b",
+      "size_bytes": 1050
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/cyclist__front34.png",
+      "sha256": "4a045fc39267f697d035950b984a4c35efba5e4bcce739731b3827eb708c4afa",
+      "size_bytes": 6906
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/cyclist__top.png",
+      "sha256": "2faccc84b22f48183b58235c46670f809dcbff8a90d63588a8953988b673d5c5",
+      "size_bytes": 1164
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/delivery-van__front34.png",
+      "sha256": "32bb67f8bdc24811f35de9bd2cf77160fecb187657a98d6a499006f1f3736793",
+      "size_bytes": 19485
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/delivery-van__top.png",
+      "sha256": "12953cc4a5ba265c0559a2bcc7833bf42cf4eccbcc0fb572b105b4eecab7d8d1",
+      "size_bytes": 1010
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/fire-hydrant__front34.png",
+      "sha256": "b84a3d6e3dd02674c6160c6fd0e879dbf8f418fce752d5801755f06e9e501307",
+      "size_bytes": 1873
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/grasses__front34.png",
+      "sha256": "4b4ffab5453edc73748c287ca45b089c4d1774218d810f43b1a1bd598e46baf5",
+      "size_bytes": 6419
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/grasses__top.png",
+      "sha256": "60b4f3c3aef8923a4e1f9024244091564dff6c6485e072460f040b30f2300838",
+      "size_bytes": 6887
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/hedge__front34.png",
+      "sha256": "63c2a3d3fd7655dc9d2bff3c9525d1aa97d62a10b0472cc28a20ffc4442a8ba2",
+      "size_bytes": 7942
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/ped-light__front34.png",
+      "sha256": "76239cb69b7b04fc09e74fc0bda1c666e8f65e8925b204c67f240548a07763ef",
+      "size_bytes": 2361
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/person__front34.png",
+      "sha256": "ac79ccfa502156168b5ed22817ff45224e6244d8dcf9a8e2f4fbbc0fc8d7619d",
+      "size_bytes": 1650
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/person__top.png",
+      "sha256": "1c0494f4519d1dcd41ac76f985f0023e2cd2c9abb5df4cafdf2e2cf3b80b5e7d",
+      "size_bytes": 774
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/pickup__front34.png",
+      "sha256": "96a1c10ffbbf80aba26bf34c248667df1fc9d35e2159b8ff1f699c6cae21a05f",
+      "size_bytes": 18618
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-barricade__front34.png",
+      "sha256": "cfb4acbcb933516fe1ec5edcff5d266a52539ede91ebe65c59949aae50ec3c52",
+      "size_bytes": 10279
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-bollard__front34.png",
+      "sha256": "8943a9007e8703f2041d9fc7534292fa8351616d30cc979f0bcd4cb8727ab1e2",
+      "size_bytes": 923
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-bus-platform__front34.png",
+      "sha256": "cbf948189b328ed67c7c38e35fc6567ce410563baac9805106ea9b1b958431a6",
+      "size_bytes": 20533
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-cone__front34.png",
+      "sha256": "86af2aabb0ce31e96f453582adbb3ae1327d1619d287439146f6e399fd868b19",
+      "size_bytes": 2181
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-flex-post__front.png",
+      "sha256": "c666514db368b53abc4ca008d6174ac6f04654f20b39383ddeaf7722f6c02d1d",
+      "size_bytes": 422
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-flex-post__front34.png",
+      "sha256": "c51a9c3cfa7159a655428315aad73bf456722b3f5c1753061c9d8cc3f92d6b58",
+      "size_bytes": 1031
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-flex-post__top.png",
+      "sha256": "b54ecc300f2030cfa27119e8086196d8dc88c7bf42c52d1fb487ec12d81788af",
+      "size_bytes": 562
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-modular-curb__front34.png",
+      "sha256": "92d370477bdac7985ed516fe58b2c85d68140229ba5f4e56398a0c8730f2a3d0",
+      "size_bytes": 3871
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-planter-concrete__front34.png",
+      "sha256": "a5f82690c6e3333d0b8a461501bf92d1bc1cc949a03d19c0478c92aa70190b72",
+      "size_bytes": 8263
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/qb-planter-wood__front34.png",
+      "sha256": "30d56b56f765596773fc136ed33fa632c638856b5c280b153a98782a2fa45d4b",
+      "size_bytes": 7272
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/school-bus__front34.png",
+      "sha256": "0fea5fe8211d661a3b699be9190fa23b3c81c3ee735a8e3d44b48383b3fd2877",
+      "size_bytes": 21571
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/sedan-blue__front34.png",
+      "sha256": "268027242c945405e3cf72537ce9d7804b787abe27241362cbbbab4153cfa91d",
+      "size_bytes": 14866
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/sedan-blue__left.png",
+      "sha256": "dbf09a4119ba1803a9d5784baf6716406b201d639ccf79c267221a7ee2df35c7",
+      "size_bytes": 5345
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/sedan-blue__top.png",
+      "sha256": "6b7b549f7b0999cc2b9700c03b3a09a474beb95516b6962a25e01814b6e756c1",
+      "size_bytes": 1092
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/sedan-white__front34.png",
+      "sha256": "bb1ae9ebfcb5d9488cfdbcc5c0a8b87f264a3502aa29d83128e8bd5953e768a3",
+      "size_bytes": 13618
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/sedan-white__top.png",
+      "sha256": "ab76562f0c0618c809ea86fe1863b2244769981667857d4fc0adfe404cc324ba",
+      "size_bytes": 1083
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/taco-truck__front34.png",
+      "sha256": "4f04784546789b1c5b59d63d4b120ca273c010ec919dc1e6953db66d302ccc5b",
+      "size_bytes": 24155
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/trash-can__front34.png",
+      "sha256": "72b039a5943b38168f6382ff9d6347b26ae3b6f4c543bc97e681e8d366229a05",
+      "size_bytes": 1480
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/tree-jacaranda__front34.png",
+      "sha256": "f7cdc8755b2764eb38de1d748ff4ed113c63b9cbf63058c3ff75cd1c12e7ed42",
+      "size_bytes": 25016
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/tree-street__front34.png",
+      "sha256": "85daed36820865aadfb07d027abef708502b30df383a3823fec2bcf8c02f7928",
+      "size_bytes": 22893
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/tree-street__top.png",
+      "sha256": "d91d5be5041f4cd0ac75452a0cef89e0f6a1734245b3b9eb1e4aba085ae05089",
+      "size_bytes": 20288
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/vendor-cart__front34.png",
+      "sha256": "ede4b2707ed67b82cf051eab369781666ca852282e6ace42e79fbb210f1d31dc",
+      "size_bytes": 7516
+    },
+    {
+      "path": "data/illustrations/source-assets/multiview/vendor-cart__top.png",
+      "sha256": "e68a3bc0fa656aaabd75609b931bce9f27b2abe4470eae29fdf81101c426e68b",
+      "size_bytes": 428
+    },
+    {
+      "path": "data/illustrations/source-assets/source-catalog.json",
+      "sha256": "c369bdf92d2a70538e77a7f9e88562d368f43cb6117fbcace9504ff42942051a",
+      "size_bytes": 40489
+    }
+  ],
+  "files": [
+    "data/illustrations/section-flagships/bike-zone-rideable-width.png",
+    "data/illustrations/section-flagships/bike-zone-rideable-width.svg",
+    "data/illustrations/section-flagships/street-section-60ft.png",
+    "data/illustrations/section-flagships/street-section-60ft.svg",
+    "data/illustrations/source-assets/fonts/AlbertSans-Bold.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-BoldItalic.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-Italic.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-Light.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-Medium.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-Regular.ttf",
+    "data/illustrations/source-assets/fonts/AlbertSans-SemiBold.ttf",
+    "data/illustrations/source-assets/fonts/OFL.txt",
+    "data/illustrations/source-assets/fp/01_Trees/FP-004_street-tree-small-15.png",
+    "data/illustrations/source-assets/fp/01_Trees/FP-005_street-tree-medium-20.png",
+    "data/illustrations/source-assets/fp/01_Trees/FP-009_cedar-tree-small-15.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-014_shrub-small-1.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-018_shrub-small-blue-flowers.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-023_grass-plain.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-027_flowers-white.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-040_agave-3.png",
+    "data/illustrations/source-assets/fp/02_Plants/FP-044_succulent-echeveria-2.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-046_woman.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-048_man-elderly.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-050_man-with-coffee.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-051_woman.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-052_woman-with-coffee.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-053_construction-worker.png",
+    "data/illustrations/source-assets/fp/03_People_Static/FP-056_man-wheelchair.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-064_woman-with-portfolio.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-065_boy-with-backpack.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-066_woman-farmers-market.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-068_man-with-grocery-bag.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-072_man-with-suitcase.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-074_woman-running.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-075_man-with-stroller.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-076_woman-with-child.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-078_woman-in-wheelchair.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-079_girl.png",
+    "data/illustrations/source-assets/fp/04_People_Moving/FP-081_woman-with-stroller.png",
+    "data/illustrations/source-assets/fp/06_People_Front_facing/FP-096_family.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-097_woman.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-098_man.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-099_girl.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-100_woman.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-101_man.png",
+    "data/illustrations/source-assets/fp/07_Cyclists_Front_facing/FP-105_woman-with-child.png",
+    "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-107_man.png",
+    "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-109_woman.png",
+    "data/illustrations/source-assets/fp/08_Cyclists_Back_facing/FP-110_man.png",
+    "data/illustrations/source-assets/fp/09_Cyclists_Side_facing/FP-116_woman.png",
+    "data/illustrations/source-assets/fp/11_Trucks/FP-126_delivery-front.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-132_car-front.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-133_car-back.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-134_car-front.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-136_suv-front.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-137_suv-back.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-138_pickup-truck-front.png",
+    "data/illustrations/source-assets/fp/12_Vehicles/FP-139_pickup-truck-back.png",
+    "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-140_bus-front.png",
+    "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-141_bus-back.png",
+    "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-142_school-bus-front.png",
+    "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-153_light-rail-front.png",
+    "data/illustrations/source-assets/fp/13_Buses_Trains_Trolleys/FP-154_light-rail-back.png",
+    "data/illustrations/source-assets/fp/14_Signs_Illumination_Signals/FP-160_decorative-streetlights.png",
+    "data/illustrations/source-assets/fp/15_Street_Furniture/FP-167_bus-stop-lighting.png",
+    "data/illustrations/source-assets/fp/15_Street_Furniture/FP-176_bus-stop-shelter.png",
+    "data/illustrations/source-assets/fp/15_Street_Furniture/FP-177_bike-leaning-rail.png",
+    "data/illustrations/source-assets/fp/15_Street_Furniture/FP-221_bus-schedule-short.png",
+    "data/illustrations/source-assets/fp/15_Street_Furniture/FP-222_bus-schedule-tall.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-186_traffic-cone.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-211_turn-arrow-left.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-212_turn-arrow-left-and-straight.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-213_turn-arrow-straight.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-214_turn-arrow-right-and-straight.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-215_turn-arrow-right.png",
+    "data/illustrations/source-assets/fp/16_Street_and_Sidewalk/FP-216_sharrow-symbol.png",
+    "data/illustrations/source-assets/multiview/bench__front.png",
+    "data/illustrations/source-assets/multiview/bench__front34.png",
+    "data/illustrations/source-assets/multiview/bench__left.png",
+    "data/illustrations/source-assets/multiview/bike-rack__front34.png",
+    "data/illustrations/source-assets/multiview/bike-rack__rear34.png",
+    "data/illustrations/source-assets/multiview/bike-rack__top.png",
+    "data/illustrations/source-assets/multiview/bldg-storefronts__front34.png",
+    "data/illustrations/source-assets/multiview/box-truck__front34.png",
+    "data/illustrations/source-assets/multiview/box-truck__top.png",
+    "data/illustrations/source-assets/multiview/bus-40__front34.png",
+    "data/illustrations/source-assets/multiview/bus-40__left.png",
+    "data/illustrations/source-assets/multiview/bus-40__top.png",
+    "data/illustrations/source-assets/multiview/bus-60__front34.png",
+    "data/illustrations/source-assets/multiview/bus-shelter__front34.png",
+    "data/illustrations/source-assets/multiview/bus-shelter__top.png",
+    "data/illustrations/source-assets/multiview/bus-stop-sign__front34.png",
+    "data/illustrations/source-assets/multiview/cafe-set__front.png",
+    "data/illustrations/source-assets/multiview/cafe-set__front34.png",
+    "data/illustrations/source-assets/multiview/cafe-set__top.png",
+    "data/illustrations/source-assets/multiview/cyclist__front34.png",
+    "data/illustrations/source-assets/multiview/cyclist__top.png",
+    "data/illustrations/source-assets/multiview/delivery-van__front34.png",
+    "data/illustrations/source-assets/multiview/delivery-van__top.png",
+    "data/illustrations/source-assets/multiview/fire-hydrant__front34.png",
+    "data/illustrations/source-assets/multiview/grasses__front34.png",
+    "data/illustrations/source-assets/multiview/grasses__top.png",
+    "data/illustrations/source-assets/multiview/hedge__front34.png",
+    "data/illustrations/source-assets/multiview/ped-light__front34.png",
+    "data/illustrations/source-assets/multiview/person__front34.png",
+    "data/illustrations/source-assets/multiview/person__top.png",
+    "data/illustrations/source-assets/multiview/pickup__front34.png",
+    "data/illustrations/source-assets/multiview/qb-barricade__front34.png",
+    "data/illustrations/source-assets/multiview/qb-bollard__front34.png",
+    "data/illustrations/source-assets/multiview/qb-bus-platform__front34.png",
+    "data/illustrations/source-assets/multiview/qb-cone__front34.png",
+    "data/illustrations/source-assets/multiview/qb-flex-post__front.png",
+    "data/illustrations/source-assets/multiview/qb-flex-post__front34.png",
+    "data/illustrations/source-assets/multiview/qb-flex-post__top.png",
+    "data/illustrations/source-assets/multiview/qb-modular-curb__front34.png",
+    "data/illustrations/source-assets/multiview/qb-planter-concrete__front34.png",
+    "data/illustrations/source-assets/multiview/qb-planter-wood__front34.png",
+    "data/illustrations/source-assets/multiview/school-bus__front34.png",
+    "data/illustrations/source-assets/multiview/sedan-blue__front34.png",
+    "data/illustrations/source-assets/multiview/sedan-blue__left.png",
+    "data/illustrations/source-assets/multiview/sedan-blue__top.png",
+    "data/illustrations/source-assets/multiview/sedan-white__front34.png",
+    "data/illustrations/source-assets/multiview/sedan-white__top.png",
+    "data/illustrations/source-assets/multiview/taco-truck__front34.png",
+    "data/illustrations/source-assets/multiview/trash-can__front34.png",
+    "data/illustrations/source-assets/multiview/tree-jacaranda__front34.png",
+    "data/illustrations/source-assets/multiview/tree-street__front34.png",
+    "data/illustrations/source-assets/multiview/tree-street__top.png",
+    "data/illustrations/source-assets/multiview/vendor-cart__front34.png",
+    "data/illustrations/source-assets/multiview/vendor-cart__top.png",
+    "data/illustrations/source-assets/source-catalog.json"
+  ],
+  "format_version": 1,
+  "selection": "Traced runtime image dependencies, font/license files, pruned catalog, and authored flagship PNG/SVG pairs."
+}

@@ -78,6 +78,13 @@ def write_options(records):
     Path('public/data/sign-block-options.json').write_text(json.dumps(options,ensure_ascii=False,separators=(',',':'))+'\n')
 
 def chart_tiles(content,by_url):
+    # The chart coalesces R5-2 plan faces into its canonical card. Keep every
+    # native drawing selectable there without changing its detail-page URL.
+    by_url={url:list(records) for url,records in by_url.items()}
+    truck_url=BASE+'/signs/r5-2/'
+    truck_records={r['id']:r for url,records in by_url.items()
+                   if url.split('#',1)[0]==truck_url for r in records}
+    if truck_records:by_url[truck_url]=list(truck_records.values())
     seen=set()
     dropped=defaultdict(set)      # codes of plan variants left off the chart, by base sign page
     same=defaultdict(set)         # codes of other drawings on a card's own sign page

@@ -233,6 +233,8 @@ from heading_order import build as order_headings
 order_headings(root)
 from canonical_sheets import build as one_home_per_sheet
 one_home_per_sheet(root)
+from studio_illustrations import build as build_studio_illustrations
+build_studio_illustrations(root)
 from search_catalog import build as build_search_catalog
 build_search_catalog(root, look, current_details)
 finish_atlas(root,atlas_profiles)
