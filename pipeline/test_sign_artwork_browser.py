@@ -34,7 +34,14 @@ def verify(browser, base):
             By.CSS_SELECTOR, '.scard[data-code="' + code + '"]') if element.is_displayed()), False))
 
     def hover(element):
+        # Centering consecutive search links can leave the pointer stationary
+        # over the next link while the scroll handler clears its preview. Leave
+        # the links first, settle that scroll, then enter with a real pointer move.
+        away = ActionChains(browser)
+        away.w3c_actions.pointer_action.move_to_location(0, 0)
+        away.perform()
         browser.execute_script("arguments[0].scrollIntoView({block:'center',inline:'center',behavior:'instant'})", element)
+        browser.execute_async_script('const done=arguments[0];requestAnimationFrame(()=>requestAnimationFrame(()=>done()))')
         ActionChains(browser).move_to_element(element).perform()
 
     # Plan spellings now resolve to one canonical tile. Its native drawings
@@ -159,4 +166,15 @@ if __name__ == '__main__':
         except Exception:
             EVIDENCE.mkdir(parents=True, exist_ok=True)
             browser.save_screenshot(str(EVIDENCE / 'failure-sign-artwork.png'))
+            try:
+                state = browser.execute_script("""return {
+                    page:location.href,
+                    hovered:[...document.querySelectorAll('a:hover')].map(a=>({href:a.href,text:a.textContent})),
+                    previews:[...document.querySelectorAll('.pv-tip')].map(t=>({className:t.className,
+                      text:t.textContent,images:[...t.querySelectorAll('img')].map(i=>({src:i.src,complete:i.complete,width:i.naturalWidth,height:i.naturalHeight}))})),
+                    openDialogs:document.querySelectorAll('dialog[open],.sss-lb.open').length
+                }""")
+                (EVIDENCE / 'failure-sign-artwork.json').write_text(json.dumps(state, indent=2))
+            except Exception:
+                pass
             raise
