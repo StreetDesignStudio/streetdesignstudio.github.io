@@ -293,6 +293,41 @@ def verify_agency_exit(driver, base):
     assert driver.find_element(By.CSS_SELECTOR, ".studio-home").is_displayed()
 
 
+def verify_inline_figures(driver, base):
+    """A bookmarked hidden case must open, remain usable on phones and retain focus."""
+    manifest = json.loads((DIST / 'data/design-illustrations.json').read_text())
+    row = next(r for r in manifest['images'] if r['id'] == 'detail-a-school-sidewalk-needs-group-space')
+    wait = WebDriverWait(driver, 15)
+    for width, height in ((1440, 900), (390, 844)):
+        driver.execute_cdp_cmd('Emulation.setDeviceMetricsOverride', {
+            'width': width, 'height': height, 'deviceScaleFactor': 1, 'mobile': width < 500,
+        })
+        driver.get(base + row['context_url'].lstrip('/'))
+        dialog = wait.until(lambda d: next((el for el in d.find_elements(By.CSS_SELECTOR,
+            'dialog.studio-visual-dialog[open]') if el.is_displayed()), False))
+        image = dialog.find_element(By.CSS_SELECTOR, '.studio-visual-dialog-stage img')
+        wait.until(lambda d: image.get_property('naturalWidth') == row['width'])
+        assert dialog.find_element(By.TAG_NAME, 'h2').text == row['title']
+        figure = driver.find_element(By.ID, 'illustration-' + row['id'])
+        assert not figure.get_property('hidden'), 'Bookmarked alternative remains hidden'
+        assert driver.execute_script('return document.documentElement.scrollWidth') <= width + 1
+        assert dialog.rect['width'] <= width
+        capture_review(driver, f'figure-bookmark-{width}.png')
+        dialog.find_element(By.CSS_SELECTOR, '[data-action="next"]').click()
+        wait.until(lambda d: dialog.find_element(By.TAG_NAME, 'h2').text != row['title'])
+        selected = urlsplit(driver.current_url).fragment
+        dialog.find_element(By.CSS_SELECTOR, '[data-action="zoom"]').click()
+        assert dialog.find_element(By.CSS_SELECTOR, '.studio-visual-dialog-stage').get_attribute('data-zoom') == 'true'
+        assert driver.execute_script('return document.documentElement.scrollWidth') <= width + 1
+        dialog.find_element(By.CSS_SELECTOR, '[data-action="close"]').click()
+        wait.until(lambda d: not dialog.is_displayed())
+        assert driver.switch_to.active_element.is_displayed()
+        assert urlsplit(driver.current_url).fragment == selected
+    driver.get(base + 'illustrations/?' + urlencode({'image': row['id']}))
+    wait.until(lambda d: urlsplit(d.current_url).path == urlsplit(base + row['context_url'].lstrip('/')).path)
+    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, 'dialog.studio-visual-dialog[open]'))
+
+
 if __name__ == "__main__":
     options = webdriver.ChromeOptions()
     for flag in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage"):
@@ -308,4 +343,5 @@ if __name__ == "__main__":
         verify_menus(browser, origin)
         verify_header(browser, origin + "details/pasadena/pasadena-std-plans-s-709/", "Pasadena")
         verify_agency_exit(browser, origin)
+        verify_inline_figures(browser, origin)
     print("Verified navigation, bounded settings, reading preferences and agency exit at phone, tablet and desktop widths.")

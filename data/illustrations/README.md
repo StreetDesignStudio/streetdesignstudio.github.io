@@ -1,7 +1,9 @@
 # Street Design Studio illustration collection
 
-The collection contains **500 full-size illustrations** and **500 thumbnails**.
-Thumbnails are derivatives and are not counted as additional illustrations.
+The release contains **1,000 full-size illustrations** and **1,000 thumbnails**.
+Thumbnails are derivatives and do not count as additional figures. The original
+500 figures have been repaired, and 500 source-specific explanations have been
+added beside unillustrated guidance passages.
 
 | Set | Full-size images | Manifest | Generator |
 | --- | ---: | --- | --- |
@@ -9,161 +11,93 @@ Thumbnails are derivatives and are not counted as additional illustrations.
 | Plans | 180 | `plans.json` | `pipeline/illustrations_plans.py` |
 | Details | 138 | `details.json` | `pipeline/illustrations_details.py` |
 | Illustrated banners | 2 | `banners.json` | Preserved finished artwork |
+| Signal and rail guidance | 150 | `guidance-signals.json` | `pipeline/illustrations_guidance_signals.py` |
+| Markings and temporary traffic control | 175 | `guidance-operations.json` | `pipeline/illustrations_guidance_operations.py` |
+| Complete Streets guidance | 175 | `guidance-streets.json` | `pipeline/illustrations_guidance_streets.py` |
 
-The section set includes 178 generated sections and two authored flagship
-graphics. Their original PNGs and editable SVGs are retained as source inputs.
-The three Python generators build or copy 498 images. The two image-generated
-banners remain finished assets and are preserved by the rendered bundles.
+`guidance.json` combines the three new sets. Each added figure identifies the
+source page, section anchor, placement passage and official source URL. Source
+sections already containing publisher artwork or references to figures are
+excluded when authoring the new set. Generic keyword matches never place a
+figure in an agency document.
 
-## Repository transport and published URLs
+## Placement and interaction
 
-The repository stores the binary collection in deterministic ZIP archives under
-`data/illustrations/bundles/`. Every archive is **at most 2,000,000 bytes**. This
-keeps each upload practical for the GitHub connector while preserving every
-image as an ordinary published URL.
+Treatment comparisons belong inside the relevant topic explanation. Governing
+references precede those discussions. Source-specific diagrams follow their
+identified passages, outside the publisher's Standard, Guidance and Support
+containers. A comparison selector exposes related cases in place; every case
+remains available without JavaScript. Bookmarks reveal the selected case and
+its containing disclosure before opening the viewer.
 
-There are two independent groups:
+There is no standalone illustration gallery and no appended “Concept
+illustrations” panel. Legacy illustration links resolve to the figure's
+current article context. Image URLs include a digest of the rendered bytes so
+revised artwork replaces browser-cached versions at stable filenames.
 
-- **Rendered:** only files under `public/illustrations/`. This group contains
-  exactly 500 full WebPs and 500 WebP thumbnails.
-- **Source:** only the selected dependencies under
-  `data/illustrations/source-assets/` and the authored flagship files under
-  `data/illustrations/section-flagships/`.
+## Reproducible build
 
-`bundles/manifest.json` records each archive's SHA-256, size and kind, followed
-by every member's exact repository-relative path, SHA-256 and size.
-`bundles/source-allowlist.json` records the bounded source selection and its
-current hashes. Temporary contact sheets and QA screenshots are not packaged.
-
-Archives use stored entries with fixed timestamps, file modes, ordering and
-metadata. The images are already compressed. Avoiding an additional compression
-layer makes archive bytes reproducible without depending on a compressor
-version. Filenames include a hash prefix. Packing does not delete local source
-assets or old content-addressed archives.
-
-Hydrated asset directories are working copies. Track the generators, family
-manifests, recipes, bundle metadata and referenced ZIP archives. Restore the
-working copies during a clean build.
-
-## Normal site build
-
-Hydrate the rendered collection **before** loading its manifests or copying
-public files into the site output:
-
-```python
-from pipeline.illustration_bundles import restore
-
-restore(kind="rendered")
-```
-
-If `pipeline` is already on the Python import path, use
-`from illustration_bundles import restore` instead. The default repository root
-is resolved from the utility's location, so the caller's working directory does
-not determine the destination. An isolated checkout can pass `repo_root=...`.
-
-Equivalent command:
+A normal site build calls `pipeline/illustrations_build.py` through the
+reference preparation pipeline. It restores the selected source assets and the
+two finished banners, then renders the revised drawings from committed Python
+sources. Pillow and the bundled Albert Sans fonts are sufficient. No external
+rendering service or image-generation call is required during deployment.
 
 ```bash
-python3 pipeline/illustration_bundles.py restore rendered
-```
-
-A normal site build uses the finished image files. It does not need to run the
-illustration generators or restore the source group. Published images keep their
-individual `/illustrations/.../*.webp` URLs; browsers do not download ZIP files.
-
-## Restore behavior
-
-Restoration verifies the archive hash, exact member list, member hashes and
-permitted paths before installing files. It rejects traversal paths, symlinks,
-unexpected archive members, encrypted entries and special files.
-
-Only missing files are installed. An identical existing file is left untouched.
-A differing local file stops the operation before installation begins, with its
-path identified. Review and commit the edit, or move that file aside before
-retrying. The utility never silently replaces it. Atomic hard-link publication
-also prevents a file created concurrently from being overwritten.
-
-The utility requires only the Python standard library and a local filesystem
-that supports hard links. It makes no network calls.
-
-To verify committed archives without hydrating their contents:
-
-```bash
-python3 pipeline/illustration_bundles.py verify rendered
-python3 pipeline/illustration_bundles.py verify source
-```
-
-## Regenerate or revise the artwork
-
-Restore both groups first, preserving the two finished banners:
-
-```bash
-python3 pipeline/illustration_bundles.py restore rendered
-python3 pipeline/illustration_bundles.py restore source
-python3 pipeline/illustrations_sections.py
-python3 pipeline/illustrations_plans.py
-python3 pipeline/illustrations_details.py
-```
-
-The illustration generators use Pillow and the bundled Albert Sans files.
-Review the generated contact sheets in `artifacts/illustrations/` and the
-full-size drawings before replacing the committed transport archives. The two
-flagship SVGs keep editable labels and geometry with embedded artwork/fonts;
-their PNG inputs can be re-exported with a compatible SVG renderer when edited.
-
-After review, repack the approved bytes:
-
-```bash
-python3 pipeline/illustration_bundles.py pack source
-python3 pipeline/illustration_bundles.py pack rendered
-```
-
-Source packing reuses the committed allowlist by default. When the generators
-gain a new source dependency, trace the actual file reads, review the resulting
-bounded list, and provide it explicitly:
-
-```bash
-python3 pipeline/illustration_bundles.py pack source --allowlist artifacts/illustrations/source-usage.json
-```
-
-The allowlist accepts a `files` array of repository-relative paths. Source
-packing adds the supplied font/license files, pruned catalog and both flagship
-PNG/SVG pairs. It never defaults to publishing the entire supplied asset
-library. Keep the catalog limited to the selected image views and preserve the
-associated height/size metadata when adding a source.
-
-Commit the updated family manifests, recipes, generators, bundle manifest,
-source allowlist and referenced ZIPs together. After the normal site build, run:
-
-```bash
+python3 pipeline/illustrations_build.py
+npm run build
 python3 pipeline/check_illustrations.py dist
 ```
 
-That gate checks the 500-image count, dimensions, image uniqueness, thumbnails
-and website integration.
+A local build receipt caches only outputs whose SHA-256 hashes still match the
+current source fingerprint. The drawing manifests and public files are checked
+together. The deployment gate requires at least 1,000 unique full-size images,
+at least 500 exact source placements, complete inline integration, correct
+source anchors, valid thumbnails and content-versioned image URLs. It rejects
+unplaced figures and obsolete gallery panels.
 
-## Source selection and attribution
+## Source assets and archived artwork
 
-The packaged drawing sources contain **118 image views** represented by a
-pruned catalog of **97 records**: 64 supplied **F&P Custom** entries and 33
-supplied **Multi-view (FP style, model-generated)** entries. Only the views
-actually used by the generators are retained in the catalog. Unused local PNGs
-are not deleted and are not included in the source archives.
+The deterministic ZIP archives in `data/illustrations/bundles/` retain the
+original source selection and the original 500-image delivery. The rendered
+archives are a historical bootstrap, not the current release's final pixels.
+Only the two approved banners are copied from them during a normal build.
+Sections, plans, details and the additional guidance drawings are regenerated.
 
-The artwork uses the supplied F&P street assets and supplied multiview
-supplements. This repository does not assign those assets a new public license.
-Albert Sans retains its supplied **SIL Open Font License 1.1** file at
-`source-assets/fonts/OFL.txt`. No blanket Streetmix or CC-BY-SA attribution is
-applied to this selected source set.
+`bundles/manifest.json` records archive and member hashes. Every archive is at
+most 2,000,000 bytes. `bundles/source-allowlist.json` bounds the source selection;
+restoration verifies hashes, member lists and safe paths before installing any
+file. It does not silently replace edited source assets.
 
-## Meaning of the illustrations
+```bash
+python3 pipeline/illustration_bundles.py verify source
+python3 pipeline/illustration_bundles.py verify rendered
+python3 pipeline/illustration_bundles.py restore source
+```
 
-These are authored **illustrative concepts**, not issued agency standard sheets.
-Widths describe the allocations actually drawn. They are not a universal table
-of minima or an assertion of project compliance. The metadata's official source
-URLs provide the design references and context for each subject.
+The source collection contains 118 image views represented by 97 catalog
+records: 64 supplied F&P Custom entries and 33 supplied Multi-view (FP style,
+model-generated) entries. It also includes two authored flagship PNG/SVG pairs.
+The supplied assets receive no new public license. Albert Sans retains its SIL
+Open Font License 1.1 at `source-assets/fonts/OFL.txt`. Original guidance
+schematics do not claim to be agency-issued figures.
 
-Geometric comparisons keep their stated roadway allocation consistent. The
-lane-diet family holds a 58-foot roadway, and the parking-reallocation family
-holds a 56-foot roadway. Site-specific gutters, clearances, operating conditions,
-access needs and agency requirements must be resolved in an actual design.
+Contact sheets and full-size QA samples are generated in
+`artifacts/illustrations/`. Review substantive geometry, label placement,
+reading direction and source qualifications before releasing a change. Commit
+the generators, manifests and recipes together. Additional binary source
+dependencies require an explicitly reviewed allowlist and updated source
+archives; the entire asset library is never published by default.
+
+## Meaning of the drawings
+
+These are illustrative explanations, not issued standard sheets. Their source
+links preserve the governing wording, conditions and exceptions. Dimensions
+shown in concept comparisons describe the allocation drawn, not universal
+minima or a claim of project compliance. The lane-diet family holds a 58-foot
+roadway and the parking-reallocation family holds a 56-foot roadway.
+
+The revised families check that labeled features are visible, notes identify
+the drawn geometry, lane directions are consistent, and pavement legends face
+approaching traffic. Trees and other furniture occupy actual space. Differences
+between cases represent access, allocation, operation or design decisions.

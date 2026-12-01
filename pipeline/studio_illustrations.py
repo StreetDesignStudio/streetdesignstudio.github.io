@@ -422,7 +422,7 @@ def marked(path, block):
 
 def comparison(rows, group_id):
     options = ''.join(f'<option value="{attrs(row["id"])}">{html.escape(row["title"])}</option>' for row in rows)
-    control = (f'<label class="studio-comparison-picker">Compare layouts<select data-illustration-select '
+    control = (f'<label class="studio-comparison-picker">Explore examples<select data-illustration-select '
                f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 else ''
     # All cases remain accessible without JavaScript. The installed selector
     # then shows one complete diagram at a time without repeated page height.
@@ -439,7 +439,9 @@ def section_bounds(text, position):
 
 
 def existing_figure(text, start, end):
-    return bool(re.search(r'<(?:figure|img)\b|!\[[^]]*\]\(', text[start:end], re.I))
+    passage = text[start:end]
+    return bool(re.search(r'<(?:figure|img)\b|!\[[^]]*\]\(', passage, re.I)
+                or re.search(r'\bFigures?\s+\d', plain(passage), re.I))
 
 
 def safe_boundary(text, endpoint):

@@ -47,8 +47,9 @@ public/vendor/atlas/
 /public/data/engineering-layers.json
 /public/data/street-layer-snapshot.json
 
-# The illustration bundle manifest restores these individual image URLs at build time.
+# Reviewed generators build these individual image URLs from source archives.
 /public/illustrations/
 /public/data/design-illustrations.json
 /data/illustrations/source-assets/
 /data/illustrations/section-flagships/
+/artifacts/illustrations/

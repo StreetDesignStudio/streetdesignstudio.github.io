@@ -22,10 +22,9 @@ def _fingerprint():
     paths += sorted((ROOT / 'pipeline').glob('illustrations_guidance_*.py'))
     paths += [Path(__file__), DATA / 'bundles/manifest.json',
               DATA / 'bundles/source-allowlist.json']
-    paths += sorted((ROOT / 'src/content/docs').glob('mutcd/*.md'))
-    paths += sorted((ROOT / 'src/content/docs').glob('ca-mutcd/*.md'))
-    paths += sorted((ROOT / 'src/content/docs/ladot').rglob('*.md'))
-    paths += sorted((ROOT / 'src/content/docs/caltrans').rglob('*.md'))
+    paths += sorted((ROOT / 'src/content/docs').rglob('*.md'))
+    paths += sorted((ROOT / 'data/reference/provisions').glob('*.json'))
+    paths += [ROOT / 'data/reference/ca-chapter-urls.json']
     h = hashlib.sha256()
     for path in paths:
         h.update(str(path.relative_to(ROOT)).encode())

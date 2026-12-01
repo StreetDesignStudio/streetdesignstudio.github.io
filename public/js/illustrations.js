@@ -101,7 +101,11 @@
     document.body.append(dialog);
     dialog.addEventListener('close', () => {
       document.body.style.overflow = previousOverflow;
-      if (lastURL) history.replaceState(null,'',lastURL);
+      if (lastURL) {
+        const url = new URL(lastURL, location.origin);
+        if(url.hash.startsWith('#illustration-')) url.hash='illustration-'+modalIds[modalIndex];
+        history.replaceState(null,'',url.pathname+url.search+url.hash);
+      }
       if (returnFocus?.isConnected && !returnFocus.closest('[hidden]')) returnFocus.focus({preventScroll:true});
       else figureFor(modalIds[modalIndex])?.querySelector('a')?.focus({preventScroll:true});
     });
