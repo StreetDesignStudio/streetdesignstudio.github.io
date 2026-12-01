@@ -471,7 +471,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=163"
+    ],
     "concept": true,
     "recipe": {
       "family": "angled-parking",
@@ -538,7 +540,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=163"
+    ],
     "concept": true,
     "recipe": {
       "family": "angled-parking",
@@ -605,7 +609,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=163"
+    ],
     "concept": true,
     "recipe": {
       "family": "angled-parking",
@@ -672,7 +678,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=163"
+    ],
     "concept": true,
     "recipe": {
       "family": "angled-parking",
@@ -739,7 +747,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=163"
+    ],
     "concept": true,
     "recipe": {
       "family": "angled-parking",
@@ -2809,7 +2819,10 @@
     "related": [
       "/topics/transit/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "bus-priority-lane",
@@ -2894,7 +2907,10 @@
     "related": [
       "/topics/transit/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "bus-priority-lane",
@@ -2988,7 +3004,10 @@
     "related": [
       "/topics/transit/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "bus-priority-lane",
@@ -3073,7 +3092,10 @@
     "related": [
       "/topics/transit/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "bus-priority-lane",
@@ -3158,7 +3180,10 @@
     "related": [
       "/topics/transit/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "bus-priority-lane",
@@ -4443,7 +4468,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=164"
+    ],
     "concept": true,
     "recipe": {
       "family": "curb-loading",
@@ -4519,7 +4546,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=164"
+    ],
     "concept": true,
     "recipe": {
       "family": "curb-loading",
@@ -4595,7 +4624,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=164"
+    ],
     "concept": true,
     "recipe": {
       "family": "curb-loading",
@@ -4671,7 +4702,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=164"
+    ],
     "concept": true,
     "recipe": {
       "family": "curb-loading",
@@ -4756,7 +4789,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=164"
+    ],
     "concept": true,
     "recipe": {
       "family": "curb-loading",
@@ -6118,7 +6153,9 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "intersection-lane-use",
@@ -6194,7 +6231,9 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "intersection-lane-use",
@@ -6270,7 +6309,9 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "intersection-lane-use",
@@ -6346,7 +6387,9 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "intersection-lane-use",
@@ -6422,7 +6465,9 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "intersection-lane-use",
@@ -6498,7 +6543,11 @@
     "related": [
       "/topics/bikeways/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=25",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198",
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
     "concept": true,
     "recipe": {
       "family": "neighborhood-greenway",
@@ -6565,7 +6614,11 @@
     "related": [
       "/topics/bikeways/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=25",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198",
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
     "concept": true,
     "recipe": {
       "family": "neighborhood-greenway",
@@ -6632,7 +6685,11 @@
     "related": [
       "/topics/bikeways/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=25",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198",
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
     "concept": true,
     "recipe": {
       "family": "neighborhood-greenway",
@@ -6708,7 +6765,11 @@
     "related": [
       "/topics/bikeways/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=25",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198",
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
     "concept": true,
     "recipe": {
       "family": "neighborhood-greenway",
@@ -6775,7 +6836,11 @@
     "related": [
       "/topics/bikeways/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=25",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198",
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
     "concept": true,
     "recipe": {
       "family": "neighborhood-greenway",
@@ -6842,7 +6907,12 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=132",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=134",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "one-way-allocation",
@@ -6909,7 +6979,12 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=132",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=134",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "one-way-allocation",
@@ -6976,7 +7051,12 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=132",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=134",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "one-way-allocation",
@@ -7061,7 +7141,12 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=132",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=134",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "one-way-allocation",
@@ -7128,7 +7213,12 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=132",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=134",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=145",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "one-way-allocation",
@@ -7204,7 +7294,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "parallel-parking",
@@ -7271,7 +7363,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "parallel-parking",
@@ -7338,7 +7432,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "parallel-parking",
@@ -7405,7 +7501,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "parallel-parking",
@@ -7472,7 +7570,9 @@
     "related": [
       "/topics/curb-parking-loading/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "parallel-parking",
@@ -10769,7 +10869,10 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "speed-hump",
@@ -10845,7 +10948,10 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "speed-hump",
@@ -10921,7 +11027,10 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "speed-hump",
@@ -10997,7 +11106,10 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "speed-hump",
@@ -11073,7 +11185,10 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "speed-hump",
@@ -11566,7 +11681,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-bikeway",
@@ -11633,7 +11750,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-bikeway",
@@ -11700,7 +11819,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-bikeway",
@@ -11767,7 +11888,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-bikeway",
@@ -11843,7 +11966,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-bikeway",
@@ -11919,7 +12044,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-walkway",
@@ -11986,7 +12113,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-walkway",
@@ -12071,7 +12200,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-walkway",
@@ -12138,7 +12269,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-walkway",
@@ -12214,7 +12347,9 @@
     "related": [
       "/topics/temporary-traffic-control/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "temporary-walkway",
@@ -12290,7 +12425,9 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198"
+    ],
     "concept": true,
     "recipe": {
       "family": "traffic-diverter",
@@ -12357,7 +12494,9 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198"
+    ],
     "concept": true,
     "recipe": {
       "family": "traffic-diverter",
@@ -12424,7 +12563,9 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198"
+    ],
     "concept": true,
     "recipe": {
       "family": "traffic-diverter",
@@ -12491,7 +12632,9 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198"
+    ],
     "concept": true,
     "recipe": {
       "family": "traffic-diverter",
@@ -12558,7 +12701,9 @@
     "related": [
       "/topics/speed-and-calming/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=198"
+    ],
     "concept": true,
     "recipe": {
       "family": "traffic-diverter",
@@ -13070,7 +13215,10 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=159",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "turn-pocket",
@@ -13137,7 +13285,10 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=159",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "turn-pocket",
@@ -13204,7 +13355,10 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=159",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "turn-pocket",
@@ -13280,7 +13434,10 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=159",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "turn-pocket",
@@ -13347,7 +13504,10 @@
     "related": [
       "/topics/striping-intersections/"
     ],
-    "source_urls": [],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=159",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf"
+    ],
     "concept": true,
     "recipe": {
       "family": "turn-pocket",

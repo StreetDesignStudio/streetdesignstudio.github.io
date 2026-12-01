@@ -11,13 +11,13 @@ description: Four ways in, matched to how traffic engineering work actually happ
 
 ## Four ways in
 
-**1. You are designing a street element.** Open **Topics**. Each topic (crossings, bikeways, transit stops, signals, curbs, work zones and more) gathers the CA MUTCD 2026 provisions, the matching federal section, agency drawings, signs, bulletins and local project photos in one place.
+1. **You are designing a street element.** Open **Topics**. Each topic (crossings, bikeways, transit stops, signals, curbs, work zones and more) gathers the CA MUTCD 2026 provisions, the matching federal section, agency drawings, signs, bulletins and local project photos in one place.
 
-**2. You have a number or a term.** Type a drawing number (`S-481.0`), sign code (`R3-17`), section (`3C.05`), Caltrans detail (`Detail 22`), bulletin (`DIB 94`) or plain words (`red curb`) in the search box on the home page. Press <kbd>/</kbd> on a library page to filter it, or <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to search every page.
+2. **You have a number or a term.** Type a drawing number (`S-481.0`), sign code (`R3-17`), section (`3C.05`), Caltrans detail (`Detail 22`), bulletin (`DIB 94`) or plain words (`red curb`) in the search box on the home page. Press <kbd>/</kbd> on a library page to filter it, or <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to search every page.
 
-**3. You know where the project is.** Pick the city on the home page map or open **Agencies**. Each agency profile lists its manuals, standard plans and transit guidance, and names the other agencies that review work in the same place.
+3. **You know where the project is.** Pick the city on the home page map or open **Agencies**. Each agency profile lists its manuals, standard plans and transit guidance, and names the other agencies that review work in the same place.
 
-**4. You need CAD.** Open the **CAD Store**. Sign, pavement marking and signal blocks download as AutoCAD 2000 DWG files. Add blocks to the cart to get one drawing with all of them, or build pavement text and crosswalks to your dimensions.
+4. **You need CAD.** Open the **CAD Store**. Sign, pavement marking and signal blocks download as AutoCAD 2000 DWG files. Add blocks to the cart to get one drawing with all of them, or build pavement text and crosswalks to your dimensions.
 
 ## Finding a drawing
 
