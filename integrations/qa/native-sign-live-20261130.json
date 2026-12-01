@@ -1,0 +1,2787 @@
+{
+  "status": "PASS",
+  "verifiedAt": "2026-12-01T00:19:42.202564+00:00",
+  "headCommit": "7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+  "workflowRun": 46541305150,
+  "site": "https://streetdesignstudio.github.io",
+  "nativeOptions": 1526,
+  "coreManifestRecords": 733,
+  "allCoreOptionIdentityMetadataMatches": 733,
+  "directlySelectable": 1526,
+  "nativeOptionChecksumsPresent": 1526,
+  "approvedCorrectionManifestSha256": "22aac7868cc39e85b4770d526b0413f9f04dd49edd2e51b59f8937d1c07406b5",
+  "approvedCorrectionArchiveSha256": "628687e72820b3597d41a78f66106cd3d82ccf79800e1cf9c34df70ffc3e2c0a",
+  "approvedCorrectionMembersVerified": 24,
+  "approvedTargetRecordMetadataMatches": [
+    "official-r3-12",
+    "official-r3-12e",
+    "fp-signs-757b",
+    "mutcd-sheet-r3-12-106c6",
+    "official-r6-1"
+  ],
+  "nativeMetadata": [
+    {
+      "id": "official-r3-12",
+      "code": "R3-12",
+      "blockName": "R3-12",
+      "masterBlockName": "R3-12",
+      "file": "individual/regulatory/R3-12.dwg",
+      "width": 30.0,
+      "height": 42.0,
+      "sizeStatus": "published reference size",
+      "sizeBasis": "width-height",
+      "sourceDrawing": "official-standard",
+      "sourceHandle": "",
+      "sourceKind": "current issued sign artwork",
+      "geometryFingerprint": "28a6f0a062c36ff9ca3b3b7a87a6ceb2ab05103eb75b5562af2fafe29636449b",
+      "geometryStatus": "current issued artwork",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=122",
+      "referenceTitle": "FHWA SHS 2024, Releases 1-4",
+      "aliases": [
+        "R3-12"
+      ],
+      "historicalLegend": null,
+      "sourceImage": null,
+      "referenceAsset": "/signs/R3-12.svg",
+      "referenceSha256": "dc06b088c56b5ef1f442de39f57b37f8a4630cfbea38f61fa92c9f40fed7988a",
+      "observationIds": [],
+      "note": "Monochrome reconstruction of the FHWA p122 issued R3-12 face; nominal panel 30 × 42 inches. The former p127 face is separately labeled R3-12e.",
+      "basepoint": [
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "id": "official-r3-12",
+          "sourceDrawing": "official-standard",
+          "sourceHandle": "",
+          "space": "",
+          "code": "R3-12"
+        }
+      ],
+      "sizeReference": {
+        "publisher": "Caltrans",
+        "table": "2G-1",
+        "page": 709,
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709",
+        "designation": "R3-12, 12a, 12b, 12c, 12d, 12e",
+        "section": "2G.06 2G.07"
+      },
+      "sizeCondition": "preferential-managed-lanes / Conventional Road Single Lane",
+      "sha256": "19a76fd93c724750f6af5a4fcb1be2bf14f17be5019b1b4c6debb7a253fdebc7",
+      "bytes": 18707,
+      "solidHatches": 16,
+      "entityCount": 16,
+      "roundTrip": true,
+      "nominalPanelInches": [
+        30.0,
+        42.0
+      ],
+      "preview": "/figs/cad-blocks/official-r3-12.webp",
+      "standaloneModelspace": true,
+      "previewBytes": 6898,
+      "previewSha256": "e830e0af9dcabd60565051bd1b2c9df7ab0be4a393963588dbdb79e1a03eab74",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "sourceGeometrySha256": "28a6f0a062c36ff9ca3b3b7a87a6ceb2ab05103eb75b5562af2fafe29636449b",
+      "nativeIdentityCorrection": "static-sign-identity-20261130",
+      "roundTripProof": {
+        "readers": [
+          "LibreDWG",
+          "LibreCAD libdxfrw"
+        ],
+        "toleranceDrawingUnits": 0.001,
+        "insunits": 1,
+        "sourceDxfSha256": "c410cb8a2c565224cb4b8dd8a8eb27868d75a0afff1e30d95ba2c4c8c142ac1e"
+      },
+      "description": "HOV 2+ lane ahead",
+      "sourceLabels": [
+        "Issued sign reference"
+      ],
+      "supersedesNativeSha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da",
+      "sizeTableUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709",
+      "sourceLabel": "Issued sign reference",
+      "calloutSources": [],
+      "signUrl": "/signs/r3-12/",
+      "recordUrl": "/signs/cad/#block-official-r3-12",
+      "matchStatus": "From issued artwork",
+      "aliasSignUrls": []
+    },
+    {
+      "id": "official-r3-12e",
+      "code": "R3-12e",
+      "blockName": "R3-12E",
+      "masterBlockName": "R3-12E",
+      "file": "individual/regulatory/R3-12E.dwg",
+      "width": 30.0,
+      "height": 42.0,
+      "sizeStatus": "published reference size",
+      "sizeBasis": "width-height",
+      "sourceDrawing": "official-standard",
+      "sourceHandle": "",
+      "sourceKind": "current issued sign artwork",
+      "geometryFingerprint": "5abfdfca83293fcacc54e9fe28fa0b860d0ab28b0d1e9765315f4d2cc3abdbbe",
+      "geometryStatus": "current issued artwork",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=127",
+      "referenceTitle": "FHWA SHS 2024, Releases 1-4",
+      "aliases": [
+        "R3-12e"
+      ],
+      "historicalLegend": null,
+      "sourceImage": null,
+      "referenceAsset": "/signs/R3-12e.svg",
+      "referenceSha256": "8dba98776a9c2ce287c158f63b4439b473193d1cd606951d395b5d85d2b8949a",
+      "observationIds": [],
+      "note": "The unchanged p127 issued face formerly carried the R3-12 label. Reissued as R3-12e with corrected native block and caption labels; original source geometry is preserved exactly.",
+      "basepoint": [
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "id": "official-r3-12e",
+          "sourceDrawing": "official-standard",
+          "sourceHandle": "",
+          "space": "",
+          "code": "R3-12e"
+        }
+      ],
+      "sizeReference": {
+        "publisher": "Caltrans",
+        "table": "2G-1",
+        "page": 709,
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709",
+        "designation": "R3-12, 12a, 12b, 12c, 12d, 12e",
+        "section": "2G.06 2G.07"
+      },
+      "sizeCondition": "preferential-managed-lanes / Conventional Road Single Lane",
+      "sha256": "f455625cc65f3736c950d7bdbead9c02b61c6b01ba3695559996689c9c9b320e",
+      "bytes": 22631,
+      "solidHatches": 19,
+      "entityCount": 19,
+      "roundTrip": true,
+      "nominalPanelInches": [
+        30.0,
+        42.0
+      ],
+      "preview": "/figs/cad-blocks/official-r3-12e.webp",
+      "standaloneModelspace": true,
+      "sourceBlockSha256": "954758d103c57088b8e812f7cfeab1239c4d3011000f5f6b1445a3600443dbd7",
+      "previewBytes": 8716,
+      "previewSha256": "4389bde1ad4b9a2825f8d20a585d57ae425707fb0d672110db03971904878c8f",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "sizeTableUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709",
+      "sourceLabel": "Issued sign reference",
+      "sourceLabels": [
+        "Issued sign reference"
+      ],
+      "calloutSources": [],
+      "signUrl": "/signs/r3-12e/",
+      "recordUrl": "/signs/cad/#block-official-r3-12e",
+      "matchStatus": "From issued artwork",
+      "description": "Left lane HOV 2+ only, 1/2 mile",
+      "aliasSignUrls": [],
+      "sourceGeometrySha256": "2c63abb2af327614813ab24e5ba43800f364d9cbcbf00568295794a1a7838f9d",
+      "nativeIdentityCorrection": "static-sign-identity-20261130",
+      "roundTripProof": {
+        "readers": [
+          "LibreDWG",
+          "LibreCAD libdxfrw"
+        ],
+        "toleranceDrawingUnits": 0.001,
+        "insunits": 1,
+        "sourceDxfSha256": "2278eccc13cbb9bf4cae2688220c38da7c729d1b42f9574585095212fde3f05b"
+      },
+      "originalNativeRecord": {
+        "id": "official-r3-12",
+        "code": "R3-12",
+        "file": "individual/regulatory/R3-12.dwg",
+        "sha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da",
+        "sourceArchiveSha256": "ebf7bbcfd6aa88653c61e699813b5ac483bf3f68f710a494bbda30c587074c0d"
+      }
+    },
+    {
+      "id": "fp-signs-757b",
+      "code": "R3-12",
+      "blockName": "R3-12-HIST-FP",
+      "masterBlockName": "R3-12-HIST-FP",
+      "file": "individual/regulatory/size-unknown/R3-12-HIST-FP.dwg",
+      "width": 1.0,
+      "height": 1.4,
+      "sizeStatus": "Reference size unknown",
+      "sizeBasis": "Normalized to 1 inch face width; physical size unverified",
+      "sourceDrawing": "fp-signs",
+      "sourceHandle": "757B",
+      "sourceKind": "source-window",
+      "geometryFingerprint": "dd0dc5318ca48d7865a9100d9a7e0872f116ee25f47cc1219f9150d106de9b9a",
+      "geometryStatus": "documented historical source variant",
+      "sourceUrl": null,
+      "referenceTitle": null,
+      "aliases": [
+        "R3-12"
+      ],
+      "historicalLegend": "RESTRICTED LANE / diamond / ENDS",
+      "sourceImage": null,
+      "referenceAsset": null,
+      "referenceSha256": null,
+      "observationIds": [],
+      "note": "Historical source variant, not the current issued R3-12 or R3-12e face. Original source geometry retained; physical fabrication size is unverified.",
+      "basepoint": [
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "id": "fp-signs-757b",
+          "sourceDrawing": "fp-signs",
+          "sourceHandle": "757B",
+          "space": "Model",
+          "code": "R3-12"
+        }
+      ],
+      "sizeReference": null,
+      "sizeCondition": null,
+      "sha256": "f87d9d0e7031fe07998bda5c177c42bfd57075b33ff4de8d104426488cc4812e",
+      "bytes": 21346,
+      "solidHatches": 20,
+      "entityCount": 56,
+      "roundTrip": true,
+      "currentArtworkId": null,
+      "preview": "/figs/cad-blocks/fp-signs-757b.webp",
+      "standaloneModelspace": true,
+      "sourceBlockSha256": "1d9d6ace56908593a35b7967bb8c6ef5005d6d1828fb717a31fb7fb828d08900",
+      "previewBytes": 6206,
+      "previewSha256": "aefac15c29b138bb57cb90f9e2ba03dabba64d9c386d26722922501374323ae2",
+      "sourceBlockName": "R3-12 [FP sign library 2]",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "sourceGeometrySha256": "8ae4f7752959e7657271cd5dc1b37d357c54b98966b0dd053e8512707af8c368",
+      "nativeIdentityCorrection": "static-sign-identity-20261130",
+      "roundTripProof": {
+        "readers": [
+          "LibreDWG",
+          "LibreCAD libdxfrw"
+        ],
+        "toleranceDrawingUnits": 0.001,
+        "insunits": 1,
+        "sourceDxfSha256": "0b150f2bdb9feea12b6f3f66e5155cb5bfe5ef8e33990c400065cdaa179d3879"
+      },
+      "description": "Historical restricted-lane ENDS sign (FP library)",
+      "variantLabel": "Historical ENDS face · FP library",
+      "sourceLabel": "FP Signs library",
+      "sourceLabels": [
+        "FP Signs library"
+      ],
+      "calloutSources": [],
+      "signUrl": "/signs/r3-12/",
+      "recordUrl": "/signs/cad/#block-fp-signs-757b",
+      "matchStatus": "Documented source variant",
+      "aliasSignUrls": []
+    },
+    {
+      "id": "mutcd-sheet-r3-12-106c6",
+      "code": "R3-12",
+      "blockName": "R3-12-HIST-MUTCD",
+      "masterBlockName": "R3-12-HIST-MUTCD",
+      "file": "individual/regulatory/size-unknown/R3-12-HIST-MUTCD.dwg",
+      "width": 1.0,
+      "height": 1.4,
+      "sizeStatus": "Reference size unknown",
+      "sizeBasis": "Normalized to 1 inch face width; physical size unverified",
+      "sourceDrawing": "mutcd-standard-signs",
+      "sourceHandle": "106C6",
+      "sourceKind": "source-window",
+      "geometryFingerprint": "bb5cef3a9900ee9a718fc9b39057740c55bc67f165525b28a7c99b8b61a0a973",
+      "geometryStatus": "documented historical source variant",
+      "sourceUrl": null,
+      "referenceTitle": null,
+      "aliases": [
+        "R3-12"
+      ],
+      "historicalLegend": "RESTRICTED LANE / diamond / ENDS",
+      "sourceImage": null,
+      "referenceAsset": null,
+      "referenceSha256": null,
+      "observationIds": [],
+      "note": "Historical source variant, not the current issued R3-12 or R3-12e face. Original source geometry retained; physical fabrication size is unverified.",
+      "basepoint": [
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "id": "mutcd-sheet-r3-12-106c6",
+          "sourceDrawing": "mutcd-standard-signs",
+          "sourceHandle": "106C6",
+          "space": "Model",
+          "code": "R3-12"
+        }
+      ],
+      "sizeReference": null,
+      "sizeCondition": null,
+      "sha256": "2dd359810cd06419f945458f79056a7b6352940f7631664bceddc5e2444f7d46",
+      "bytes": 21280,
+      "solidHatches": 20,
+      "entityCount": 46,
+      "roundTrip": true,
+      "currentArtworkId": null,
+      "preview": "/figs/cad-blocks/mutcd-sheet-r3-12-106c6.webp",
+      "standaloneModelspace": true,
+      "sourceBlockSha256": "7099ca4951d8f466dda2ed8fd60c6f5db9360398bf504e61ac3660c1de56a643",
+      "previewBytes": 5682,
+      "previewSha256": "74f69f57799c6b954409db06001b074699ab03fa631a06e37c551e4c1b8a12ac",
+      "sourceBlockName": "R3-12 [MUTCD CAD library 3]",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "sourceGeometrySha256": "325a449f14f6f88ff7ceff0d0a751600441ffc97a99aa931e522b6fe0ac075f0",
+      "nativeIdentityCorrection": "static-sign-identity-20261130",
+      "roundTripProof": {
+        "readers": [
+          "LibreDWG",
+          "LibreCAD libdxfrw"
+        ],
+        "toleranceDrawingUnits": 0.001,
+        "insunits": 1,
+        "sourceDxfSha256": "697962a8e7321ebfd9faae36e7dfc95fbec77643bb2a1eece12e08c4b78972fd"
+      },
+      "description": "Historical restricted-lane ENDS sign (MUTCD drawing library)",
+      "variantLabel": "Historical ENDS face · MUTCD drawing library",
+      "sourceLabel": "MUTCD Standard Signs drawing library",
+      "sourceLabels": [
+        "MUTCD Standard Signs drawing library"
+      ],
+      "calloutSources": [],
+      "signUrl": "/signs/r3-12/",
+      "recordUrl": "/signs/cad/#block-mutcd-sheet-r3-12-106c6",
+      "matchStatus": "Documented source variant",
+      "aliasSignUrls": []
+    },
+    {
+      "id": "official-r6-1",
+      "code": "R6-1",
+      "blockName": "R6-1",
+      "masterBlockName": "R6-1",
+      "file": "individual/regulatory/R6-1.dwg",
+      "width": 36.0,
+      "height": 12.0,
+      "sizeStatus": "published reference size",
+      "sizeBasis": "width-height",
+      "sourceDrawing": "official-standard",
+      "sourceHandle": "",
+      "sourceKind": "current issued sign artwork",
+      "geometryFingerprint": "793cd9caaa07585f92191a9abfcaa565c6780769330fc4e3d234c088c78e8135",
+      "geometryStatus": "current issued artwork",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=242",
+      "referenceTitle": "FHWA SHS 2024, Releases 1-4",
+      "aliases": [
+        "R6-1"
+      ],
+      "historicalLegend": null,
+      "sourceImage": null,
+      "referenceAsset": "/signs/R6-1__Sheet_2_of_2.svg",
+      "referenceSha256": "96d67b86afbb304f3282f37ffec88d9ad1c4ec24c19c4d2a5d4245013c8bbaa7",
+      "observationIds": [],
+      "note": "Left-arrow R6-1 face from FHWA p242 (Sheet 2 of 2). Native geometry and file bytes are unchanged.",
+      "basepoint": [
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "id": "official-r6-1",
+          "sourceDrawing": "official-standard",
+          "sourceHandle": "",
+          "space": "",
+          "code": "R6-1"
+        },
+        {
+          "id": "callout-3346-signs-14-15-1033aa0",
+          "code": "R6-1",
+          "sourceDrawing": "3346-signs-14-15",
+          "sourceHandle": "1033AA0",
+          "space": "SS-14",
+          "rawLabel": "R6-1",
+          "evidenceKind": "multileader",
+          "relationship": "Plan designation; sign face supplied by issuer"
+        }
+      ],
+      "sizeReference": {
+        "publisher": "Caltrans",
+        "table": "2B-1",
+        "page": 290,
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=290",
+        "designation": "R6-1",
+        "section": "2B.49"
+      },
+      "sizeCondition": "general-roadway / Conventional Road Single Lane",
+      "sha256": "cefb346b29fdd2e0817ee9008b93d2cd80ac99797c0059e75c40c347f0eef8e6",
+      "bytes": 13359,
+      "solidHatches": 7,
+      "entityCount": 7,
+      "roundTrip": true,
+      "nominalPanelInches": [
+        36.0,
+        12.0
+      ],
+      "preview": "/figs/cad-blocks/official-r6-1.webp",
+      "standaloneModelspace": true,
+      "sourceBlockSha256": "a1da18ab9b5840c5414b5651eb2fbd93264b06d2be3b5b563b3867a2ea40c123",
+      "previewBytes": 4674,
+      "previewSha256": "d9608881c22f5a9835718a8c7ae94d3c5654c015878cde0af5d6d9fe30b1464a",
+      "format": "table cell",
+      "cell": [
+        1.025,
+        1.2
+      ],
+      "insertionPoint": "lower-left cell corner",
+      "codeText": "MTEXT ROMANS",
+      "description": "One way sign (left arrow)",
+      "variantLabel": "Left arrow · issued layout",
+      "direction": "left",
+      "nativeIdentityCorrection": "static-sign-identity-20261130",
+      "sizeTableUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=290",
+      "sourceLabel": "Issued sign reference",
+      "sourceLabels": [
+        "Issued sign reference"
+      ],
+      "calloutSources": [
+        "3346 signing sheets 14–15"
+      ],
+      "signUrl": "/signs/r6-1/",
+      "recordUrl": "/signs/cad/#block-official-r6-1",
+      "matchStatus": "From issued artwork",
+      "aliasSignUrls": []
+    }
+  ],
+  "completeness": {
+    "sourceSigns": 1469,
+    "publishedSigns": 1469,
+    "chartCards": 2071,
+    "chartArtworkFiles": 1989,
+    "nativeSignOptions": 1526,
+    "directlySelectableNativeSigns": 1526,
+    "sourceOnlyCallouts": [
+      {
+        "code": "15 MIN PARKING LIMIT",
+        "url": "/signs/plan-15minparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B0336B",
+              "110DA8D",
+              "13A2BDF"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "12EE330"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "1 HR PARKING LIMIT",
+        "url": "/signs/plan-1hrparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "1098B7C",
+              "1098EE8",
+              "1098F5E",
+              "109A44D"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "B032F9",
+              "B03348",
+              "B034C0",
+              "B03DEA"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095CAC",
+              "1095D22",
+              "1096028",
+              "109B89A"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "11014D4",
+              "12EF038",
+              "11D3061",
+              "1118FC0"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "2 HR PARKING LIMIT",
+        "url": "/signs/plan-2hrparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "1098F9C",
+              "1098F9D",
+              "109A86B",
+              "109A86C"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "B03339",
+              "B033AC",
+              "B03943",
+              "B03DDA"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095D60",
+              "1095D61",
+              "109BC6D",
+              "109BC6E"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "12EF03E",
+              "1118FD8",
+              "1118FE5",
+              "1118FF5"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "30 MIN PARKING LIMIT",
+        "url": "/signs/plan-30minparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B06F3F",
+              "B06F45",
+              "13A4557"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "4 HR PARKING LIMIT",
+        "url": "/signs/plan-4hrparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B06B81",
+              "B06BC5",
+              "B06C27",
+              "B06EE9"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "5 MIN PARKING LIMIT",
+        "url": "/signs/plan-5minparkinglimit/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B051C6",
+              "112145B",
+              "11DEA6D"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ASSEMBLY \"C\"(CA)(MOD)",
+        "url": "/signs/plan-assembly-c-ca/#plan-assembly-c-ca-mod",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "145847A"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "BUS ZONE",
+        "url": "/signs/plan-buszone/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "2631DB",
+              "2631F1",
+              "263201",
+              "263296"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "4C04D"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095C53",
+              "1095C54",
+              "1095C5D",
+              "1095CA2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "City Dockless Mobility Parking Sign",
+        "url": "/signs/plan-citydocklessmobilityparkingsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "107076E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "City Dockless Mobility Ride Safety Sign",
+        "url": "/signs/plan-citydocklessmobilityridesafetysign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "107076E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Cityline Bus Sign",
+        "url": "/signs/plan-citylinebussign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070D5F",
+              "1070E05",
+              "106FAAC",
+              "106FD36"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "C.L.Z.",
+        "url": "/signs/plan-clz/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B038C9",
+              "B03903",
+              "B03921",
+              "B03F9C"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1217890",
+              "11D58C8",
+              "12EEC3E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "COMMERCIAL LOADING ONLY",
+        "url": "/signs/plan-commercialloadingonly/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B06F43"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Courtyard District Sign",
+        "url": "/signs/plan-courtyarddistrictsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10442DE"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Custom City Dog Sign",
+        "url": "/signs/plan-customcitydogsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106FCAA"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Custom Wayfinding Sign",
+        "url": "/signs/plan-customwayfindingsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "105ABD7"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "DASH ZONE",
+        "url": "/signs/plan-dashzone/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B0523C",
+              "B057EE",
+              "112917B",
+              "112933C"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "E.V. CHARGING ONLY",
+        "url": "/signs/plan-e-v-chargingonly/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B06D73",
+              "1175ACB",
+              "13A7701"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Harper Avenue Historic District Sign",
+        "url": "/signs/plan-harperavenuehistoricdistrictsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106EFCC",
+              "106F01E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "M6-1(MOD)",
+        "url": "/signs/plan-m6-1/#plan-m6-1-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1069F36"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "M6-6(MOD)",
+        "url": "/signs/plan-m6-6/#plan-m6-6-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106EE59",
+              "10702E8",
+              "10703A3"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Neighborhood Watch Sign",
+        "url": "/signs/plan-neighborhoodwatchsign/",
+        "sources": [
+          "3346-signs-1-13",
+          "3346-signs-14-15"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070E81",
+              "1071C08",
+              "1071080",
+              "10710E7"
+            ]
+          },
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "10339D2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "NO PARKING (UNCODED)",
+        "url": "/signs/plan-noparking-uncoded/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "13A334B",
+              "13A3359",
+              "13A3A19",
+              "13A3A84"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "12EF013",
+              "12EF040"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "N.P.A.T.",
+        "url": "/signs/plan-npat/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B04405",
+              "B05E43",
+              "B063F4",
+              "B06452"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "4B7E9"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OM4-3(RED)",
+        "url": "/signs/om4-3/#plan-om4-3-red",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B04145",
+              "B04163"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "10EFD72"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OM4-3(CA)",
+        "url": "/signs/plan-om4-3ca/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "14252FE"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "On Sidewalk Sign",
+        "url": "/signs/plan-onsidewalksign/",
+        "sources": [
+          "3346-signs-14-15"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "10339F2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Parking Permit Sign",
+        "url": "/signs/plan-parkingpermitsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070E24",
+              "1070F75",
+              "1071080",
+              "107112D"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Parking Restrictions Warning Sign",
+        "url": "/signs/plan-parkingrestrictionswarningsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10709AF"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PASSENGER LOADING ONLY",
+        "url": "/signs/plan-passengerloadingonly/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "13A2BB5",
+              "13A76AD"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "12EE303",
+              "12EEC64"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PCMS \"A\"",
+        "url": "/signs/plan-pcms-a/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120ADF5"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1099025",
+              "109919A",
+              "109A8F4",
+              "109AA69"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095DE9",
+              "1095F5E",
+              "109BCA2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PCMS \"B\"",
+        "url": "/signs/plan-pcms-b/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "109919F",
+              "109AA6E"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095F63"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PCMS \"D\"",
+        "url": "/signs/plan-pcms-d/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120AF61"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1099117",
+              "10991BD",
+              "109A9E6",
+              "109AA8C"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095EDB",
+              "1095F81",
+              "109BD69"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PCMS \"F\"",
+        "url": "/signs/plan-pcms-f/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "10991C5",
+              "109AA94"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095F89"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Plummer Park Parking Sign",
+        "url": "/signs/plan-plummerparkparkingsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070EBA"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "P.L.Z.",
+        "url": "/signs/plan-plz/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "2631E5"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "B051C6",
+              "1120CA1",
+              "11DEA6D"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "P.M.Z.",
+        "url": "/signs/plan-pmz/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B032F9",
+              "B03339",
+              "B03348",
+              "B033AC"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "11014D4",
+              "12EEECF",
+              "12EF038",
+              "12EF03E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R-1",
+        "url": "/signs/plan-r-1/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106F9C3"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R1-5L",
+        "url": "/signs/r1-5/#plan-r1-5l",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "10F43EA",
+              "11A4D12",
+              "11A54E0",
+              "11A799A"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "10ECC23",
+              "1119168",
+              "11195A6"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R10-15(RT)",
+        "url": "/signs/r10-15/#plan-r10-15-right",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120AF41"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "10990FD",
+              "109A9CC",
+              "109E612",
+              "1208526"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "14237DC"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095EC1",
+              "109BD5A"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R3-1(RT)",
+        "url": "/signs/r3-1/#plan-r3-1-right",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "13C001"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R3-5(L)(MOD)",
+        "url": "/signs/r3-5/#plan-r3-5-l-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10707C2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R3-5(R)(MOD)",
+        "url": "/signs/r3-5/#plan-r3-5-r-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070FD8",
+              "106FA18",
+              "106FA22",
+              "107072A"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R3-9",
+        "url": "/signs/plan-r3-9/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "2632E2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R3-9bP(RT)",
+        "url": "/signs/plan-r3-9bp-right/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "2632E3"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R31(S)(CA)(MOD)",
+        "url": "/signs/r31ca/#plan-r31-sca-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106FFA4"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R32(CA)(MOD)",
+        "url": "/signs/r32ca/#plan-r32ca-mod",
+        "sources": [
+          "3346-signs-1-13",
+          "3346-signs-14-15"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106FE6A",
+              "1071906",
+              "1084059",
+              "1084570"
+            ]
+          },
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "1034D92"
+            ]
+          },
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "10339AD",
+              "10339B4",
+              "10339B8",
+              "10339BC"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R33(CA)(MOD)",
+        "url": "/signs/plan-r33ca/#plan-r33ca-mod",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "106FD86"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R49(CA)(R)",
+        "url": "/signs/r49ca/#plan-r49ca-r",
+        "sources": [
+          "3346-signs-14-15"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "1034DE1",
+              "1034E31"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R5-2(3)",
+        "url": "/signs/r5-2/#plan-r5-2-3",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10661CC"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R5-2(MOD)(6)",
+        "url": "/signs/r5-2/#plan-r5-2-mod-6",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10703FD",
+              "1070530",
+              "10708EC"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R5-6(MOD)",
+        "url": "/signs/r5-6/#plan-r5-6-mod",
+        "sources": [
+          "3346-signs-14-15"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "1033A68",
+              "1033A76"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R61-19(CA)(RT)",
+        "url": "/signs/r61-19ca/#plan-r61-19ca-right",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "10991AD",
+              "109AA7C"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095F71"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R9-3b",
+        "url": "/signs/r9-3/#plan-r9-3b",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "11A56F2",
+              "11A5702",
+              "13A3CE1",
+              "13A3D03"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "13BFD9",
+              "13C026",
+              "13C02A",
+              "13C02C"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R9-3bP(LT/RT)",
+        "url": "/signs/r9-3bp/#plan-r9-3bp-lt-rt",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120ACE2",
+              "120ACF4",
+              "120ACFA"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1098EF5",
+              "1098EF8",
+              "1098EF9",
+              "10991BF"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095CB9",
+              "1095CBC",
+              "1095CBD",
+              "1095F83"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "R99C",
+        "url": "/signs/plan-r99c/",
+        "sources": [
+          "geo",
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "geo",
+            "handles": [
+              "3938F",
+              "3942E"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "13A8DCE",
+              "13A90CF",
+              "13A9370",
+              "134FD50"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "11A9AE7"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Spaulding Square Sign",
+        "url": "/signs/plan-spauldingsquaresign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070720"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "SR60-3(CA)(MOD)",
+        "url": "/signs/plan-sr60-3ca-mod/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10713C7",
+              "10713D1"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "SW44",
+        "url": "/signs/plan-sw44/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "13A4B07"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "T.A.N.P.",
+        "url": "/signs/plan-tanp/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B0576A",
+              "B0576B",
+              "120858B",
+              "120858C"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "T.A.N.S.",
+        "url": "/signs/plan-tans/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "1092F1F",
+              "1098B7C",
+              "1098EE8",
+              "1098F5E"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "B032FD",
+              "B034C2",
+              "B03902",
+              "B062CD"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095CAC",
+              "1095D22",
+              "1096028",
+              "109B89A"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "12EF037",
+              "11D3062",
+              "1118FC4",
+              "111903E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "T.A.N.S.A.T.",
+        "url": "/signs/plan-tansat/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "263327",
+              "10991E0",
+              "109AAAF",
+              "109E662"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "B04E49",
+              "B0683A",
+              "B0683B",
+              "DFBC57"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1529F44"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "4D16B"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "2CB9CC",
+              "2CB9D5",
+              "1095FA4",
+              "109BDAA"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "110359C",
+              "11049CA",
+              "1095C9C",
+              "1095DA5"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TRANSIT BUSES EXEMPT",
+        "url": "/signs/plan-transitbusesexempt/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B04ACD",
+              "DFBAE9"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TRANSIT BUSES EXEMPTED",
+        "url": "/signs/plan-transitbusesexempted/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "13A3A9E"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TYPE G MARKER",
+        "url": "/signs/plan-typegmarker/",
+        "sources": [
+          "3346-title-details"
+        ],
+        "evidence": [
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103BA57",
+              "1040BCD"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TYPE N(CA)",
+        "url": "/signs/plan-typenca/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "2631E6",
+              "263220"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "2632E4",
+              "B03D8C",
+              "10F590E",
+              "10F245D"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TYPE P(LT)(CA)",
+        "url": "/signs/plan-typep-ltca/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120AF18"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "10990D9",
+              "109A9A8",
+              "109E5F3",
+              "1208511"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1425373"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095E9D",
+              "109BD3B"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TYPE P(RT)(CA)",
+        "url": "/signs/plan-typep-rtca/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120AE19",
+              "120AE30",
+              "120AEA8",
+              "120AF82"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "109902F",
+              "109903F",
+              "1099090",
+              "10990A1"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1425372"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095DF3",
+              "1095E03",
+              "1095E54",
+              "1095E65"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TYPE Q OBJECT MARKER",
+        "url": "/signs/plan-typeqobjectmarker/",
+        "sources": [
+          "3346-signs-1-13",
+          "3346-signs-14-15",
+          "3346-title-details"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10AD5D9"
+            ]
+          },
+          {
+            "source": "3346-signs-14-15",
+            "handles": [
+              "10354E1"
+            ]
+          },
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103B66B",
+              "103DC5C",
+              "103FF29",
+              "1040BC0"
+            ]
+          },
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103AE92",
+              "103B137",
+              "103DE93",
+              "103DEE9"
+            ]
+          },
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103DEF4",
+              "1040FE9"
+            ]
+          },
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103E1FD",
+              "10414D3"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Vehicle Speed Feedback Sign",
+        "url": "/signs/plan-vehiclespeedfeedbacksign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "1070D71",
+              "108B8C2",
+              "1071186",
+              "1071C47"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "W16-7L",
+        "url": "/signs/plan-w16-7/#plan-w16-7l",
+        "sources": [
+          "3346-title-details"
+        ],
+        "evidence": [
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "103DCC9",
+              "1040DBE",
+              "1042173"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "W16-7p(L/R)",
+        "url": "/signs/w16-7p/#plan-w16-7p-l-r",
+        "sources": [
+          "3346-title-details"
+        ],
+        "evidence": [
+          {
+            "source": "3346-title-details",
+            "handles": [
+              "1052B7A"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "W53(CA)",
+        "url": "/signs/plan-w53ca/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "120ACEA"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1098EF6",
+              "109A7C7",
+              "109E4BF",
+              "12083C5"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "1095CBA",
+              "109BC07"
+            ]
+          },
+          {
+            "source": "pico",
+            "handles": [
+              "13C0EE"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "W74(LT)",
+        "url": "/signs/plan-w74/#plan-w74-left",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "26332F"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "Watch Opposing Traffic Sign",
+        "url": "/signs/plan-watchopposingtrafficsign/",
+        "sources": [
+          "3346-signs-1-13"
+        ],
+        "evidence": [
+          {
+            "source": "3346-signs-1-13",
+            "handles": [
+              "10707C2"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ZERO EMISSION VEHICLE",
+        "url": "/signs/plan-zeroemissionvehicle/",
+        "sources": [
+          "pico"
+        ],
+        "evidence": [
+          {
+            "source": "pico",
+            "handles": [
+              "B06F42"
+            ]
+          }
+        ]
+      }
+    ],
+    "cardsWithoutExactFace": [
+      {
+        "code": "R1-5L",
+        "url": "/signs/r1-5/#plan-r1-5l"
+      },
+      {
+        "code": "R3-1(RT)",
+        "url": "/signs/r3-1/#plan-r3-1-right"
+      },
+      {
+        "code": "R3-5(L)(MOD)",
+        "url": "/signs/r3-5/#plan-r3-5-l-mod"
+      },
+      {
+        "code": "R3-5(R)(MOD)",
+        "url": "/signs/r3-5/#plan-r3-5-r-mod"
+      },
+      {
+        "code": "R3-9",
+        "url": "/signs/plan-r3-9/"
+      },
+      {
+        "code": "R3-9bP(RT)",
+        "url": "/signs/plan-r3-9bp-right/"
+      },
+      {
+        "code": "R5-2(3)",
+        "url": "/signs/r5-2/#plan-r5-2-3"
+      },
+      {
+        "code": "R5-2(MOD)(6)",
+        "url": "/signs/r5-2/#plan-r5-2-mod-6"
+      },
+      {
+        "code": "R5-6(MOD)",
+        "url": "/signs/r5-6/#plan-r5-6-mod"
+      },
+      {
+        "code": "R9-3b",
+        "url": "/signs/r9-3/#plan-r9-3b"
+      },
+      {
+        "code": "R9-3bP(LT/RT)",
+        "url": "/signs/r9-3bp/#plan-r9-3bp-lt-rt"
+      },
+      {
+        "code": "R10-15(RT)",
+        "url": "/signs/r10-15/#plan-r10-15-right"
+      },
+      {
+        "code": "R31(S)(CA)(MOD)",
+        "url": "/signs/r31ca/#plan-r31-sca-mod"
+      },
+      {
+        "code": "R32(CA)(MOD)",
+        "url": "/signs/r32ca/#plan-r32ca-mod"
+      },
+      {
+        "code": "R33(CA)(MOD)",
+        "url": "/signs/plan-r33ca/#plan-r33ca-mod"
+      },
+      {
+        "code": "R49(CA)(R)",
+        "url": "/signs/r49ca/#plan-r49ca-r"
+      },
+      {
+        "code": "R61-19(CA)(RT)",
+        "url": "/signs/r61-19ca/#plan-r61-19ca-right"
+      },
+      {
+        "code": "R99C",
+        "url": "/signs/plan-r99c/"
+      },
+      {
+        "code": "SR60-3(CA)(MOD)",
+        "url": "/signs/plan-sr60-3ca-mod/"
+      },
+      {
+        "code": "1 HR PARKING LIMIT",
+        "url": "/signs/plan-1hrparkinglimit/"
+      },
+      {
+        "code": "2 HR PARKING LIMIT",
+        "url": "/signs/plan-2hrparkinglimit/"
+      },
+      {
+        "code": "4 HR PARKING LIMIT",
+        "url": "/signs/plan-4hrparkinglimit/"
+      },
+      {
+        "code": "5 MIN PARKING LIMIT",
+        "url": "/signs/plan-5minparkinglimit/"
+      },
+      {
+        "code": "15 MIN PARKING LIMIT",
+        "url": "/signs/plan-15minparkinglimit/"
+      },
+      {
+        "code": "30 MIN PARKING LIMIT",
+        "url": "/signs/plan-30minparkinglimit/"
+      },
+      {
+        "code": "ASSEMBLY \"C\"(CA)(MOD)",
+        "url": "/signs/plan-assembly-c-ca/#plan-assembly-c-ca-mod"
+      },
+      {
+        "code": "BUS ZONE",
+        "url": "/signs/plan-buszone/"
+      },
+      {
+        "code": "C.L.Z.",
+        "url": "/signs/plan-clz/"
+      },
+      {
+        "code": "City Dockless Mobility Parking Sign",
+        "url": "/signs/plan-citydocklessmobilityparkingsign/"
+      },
+      {
+        "code": "City Dockless Mobility Ride Safety Sign",
+        "url": "/signs/plan-citydocklessmobilityridesafetysign/"
+      },
+      {
+        "code": "Cityline Bus Sign",
+        "url": "/signs/plan-citylinebussign/"
+      },
+      {
+        "code": "COMMERCIAL LOADING ONLY",
+        "url": "/signs/plan-commercialloadingonly/"
+      },
+      {
+        "code": "Custom City Dog Sign",
+        "url": "/signs/plan-customcitydogsign/"
+      },
+      {
+        "code": "DASH ZONE",
+        "url": "/signs/plan-dashzone/"
+      },
+      {
+        "code": "E.V. CHARGING ONLY",
+        "url": "/signs/plan-e-v-chargingonly/"
+      },
+      {
+        "code": "N.P.A.T.",
+        "url": "/signs/plan-npat/"
+      },
+      {
+        "code": "NO PARKING (UNCODED)",
+        "url": "/signs/plan-noparking-uncoded/"
+      },
+      {
+        "code": "P.L.Z.",
+        "url": "/signs/plan-plz/"
+      },
+      {
+        "code": "P.M.Z.",
+        "url": "/signs/plan-pmz/"
+      },
+      {
+        "code": "Parking Permit Sign",
+        "url": "/signs/plan-parkingpermitsign/"
+      },
+      {
+        "code": "Parking Restrictions Warning Sign",
+        "url": "/signs/plan-parkingrestrictionswarningsign/"
+      },
+      {
+        "code": "PASSENGER LOADING ONLY",
+        "url": "/signs/plan-passengerloadingonly/"
+      },
+      {
+        "code": "Plummer Park Parking Sign",
+        "url": "/signs/plan-plummerparkparkingsign/"
+      },
+      {
+        "code": "R-1",
+        "url": "/signs/plan-r-1/"
+      },
+      {
+        "code": "T.A.N.P.",
+        "url": "/signs/plan-tanp/"
+      },
+      {
+        "code": "T.A.N.S.",
+        "url": "/signs/plan-tans/"
+      },
+      {
+        "code": "T.A.N.S.A.T.",
+        "url": "/signs/plan-tansat/"
+      },
+      {
+        "code": "TRANSIT BUSES EXEMPT",
+        "url": "/signs/plan-transitbusesexempt/"
+      },
+      {
+        "code": "TRANSIT BUSES EXEMPTED",
+        "url": "/signs/plan-transitbusesexempted/"
+      },
+      {
+        "code": "TYPE N(CA)",
+        "url": "/signs/plan-typenca/"
+      },
+      {
+        "code": "TYPE P(LT)(CA)",
+        "url": "/signs/plan-typep-ltca/"
+      },
+      {
+        "code": "TYPE P(RT)(CA)",
+        "url": "/signs/plan-typep-rtca/"
+      },
+      {
+        "code": "TYPE Q OBJECT MARKER",
+        "url": "/signs/plan-typeqobjectmarker/"
+      },
+      {
+        "code": "Vehicle Speed Feedback Sign",
+        "url": "/signs/plan-vehiclespeedfeedbacksign/"
+      },
+      {
+        "code": "Watch Opposing Traffic Sign",
+        "url": "/signs/plan-watchopposingtrafficsign/"
+      },
+      {
+        "code": "ZERO EMISSION VEHICLE",
+        "url": "/signs/plan-zeroemissionvehicle/"
+      },
+      {
+        "code": "OM4-3(CA)",
+        "url": "/signs/plan-om4-3ca/"
+      },
+      {
+        "code": "OM4-3(RED)",
+        "url": "/signs/om4-3/#plan-om4-3-red"
+      },
+      {
+        "code": "W16-7L",
+        "url": "/signs/plan-w16-7/#plan-w16-7l"
+      },
+      {
+        "code": "W16-7p(L/R)",
+        "url": "/signs/w16-7p/#plan-w16-7p-l-r"
+      },
+      {
+        "code": "W74(LT)",
+        "url": "/signs/plan-w74/#plan-w74-left"
+      },
+      {
+        "code": "W53(CA)",
+        "url": "/signs/plan-w53ca/"
+      },
+      {
+        "code": "SW44",
+        "url": "/signs/plan-sw44/"
+      },
+      {
+        "code": "On Sidewalk Sign",
+        "url": "/signs/plan-onsidewalksign/"
+      },
+      {
+        "code": "PCMS \"A\"",
+        "url": "/signs/plan-pcms-a/"
+      },
+      {
+        "code": "PCMS \"B\"",
+        "url": "/signs/plan-pcms-b/"
+      },
+      {
+        "code": "PCMS \"D\"",
+        "url": "/signs/plan-pcms-d/"
+      },
+      {
+        "code": "PCMS \"F\"",
+        "url": "/signs/plan-pcms-f/"
+      },
+      {
+        "code": "Courtyard District Sign",
+        "url": "/signs/plan-courtyarddistrictsign/"
+      },
+      {
+        "code": "Custom Wayfinding Sign",
+        "url": "/signs/plan-customwayfindingsign/"
+      },
+      {
+        "code": "Harper Avenue Historic District Sign",
+        "url": "/signs/plan-harperavenuehistoricdistrictsign/"
+      },
+      {
+        "code": "M6-1(MOD)",
+        "url": "/signs/plan-m6-1/#plan-m6-1-mod"
+      },
+      {
+        "code": "M6-6(MOD)",
+        "url": "/signs/plan-m6-6/#plan-m6-6-mod"
+      },
+      {
+        "code": "Neighborhood Watch Sign",
+        "url": "/signs/plan-neighborhoodwatchsign/"
+      },
+      {
+        "code": "Spaulding Square Sign",
+        "url": "/signs/plan-spauldingsquaresign/"
+      },
+      {
+        "code": "TYPE G MARKER",
+        "url": "/signs/plan-typegmarker/"
+      }
+    ],
+    "failures": [],
+    "fhwaInventory": {
+      "source": {
+        "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/index.htm",
+        "reviewedDate": "2026-11-30",
+        "sha256": "a7f496193d476e84bf8553a157cadc4ba0b2b1895885580e6275dd390454da4e",
+        "bytes": 206392
+      },
+      "sourceRows": 1060,
+      "sourceCodes": 1059,
+      "directCodes": 1058,
+      "familyCodes": [
+        {
+          "code": "R3-8X",
+          "members": [
+            "R3-8xa",
+            "R3-8xb",
+            "R3-8xc"
+          ],
+          "urls": [
+            "/signs/r3-8xa/",
+            "/signs/r3-8xb/",
+            "/signs/r3-8xc/"
+          ]
+        }
+      ],
+      "failures": []
+    },
+    "sourceCatalogSha256": "4a56276fdbfbaf38e0f0d68417e3b28b497a65a051a0aa1c2fc114e2d927cbb9"
+  },
+  "chartFetch": {
+    "url": "https://streetdesignstudio.github.io/signs/?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "resolvedUrl": "https://streetdesignstudio.github.io/signs/?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "status": 200,
+    "bytes": 1344030,
+    "sha256": "168a8331d60cb9e4ec79459e2b550ece336adcbab14350bb8d9b795ec491c33e"
+  },
+  "completenessFetch": {
+    "url": "https://streetdesignstudio.github.io/data/sign-completeness.json?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "resolvedUrl": "https://streetdesignstudio.github.io/data/sign-completeness.json?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "status": 200,
+    "bytes": 39528,
+    "sha256": "9a42d9d6d7f7fc092e47b0b1ce7f3cb48c214e0993d5a2c99dbcdbb7f5766c44"
+  },
+  "archiveReceiptFetch": {
+    "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/receipt.json?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/receipt.json?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+    "status": 200,
+    "bytes": 1147,
+    "sha256": "a2e6bdb1fd96c084e0e3817941f409591b88c69dcd010c65a22ff6d9df89eba5"
+  },
+  "archiveReceipt": {
+    "release": "static-sign-identity-20261130",
+    "records": [
+      {
+        "id": "official-r3-12-before-correction",
+        "member": "archive/official-r3-12-before-correction.dwg",
+        "file": "archive/20261130/official-r3-12-before-correction.dwg",
+        "bytes": 22628,
+        "sha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da",
+        "originalCode": "R3-12",
+        "actualFace": "R3-12e",
+        "note": "Original mislabeled native cell, retained byte for byte for history. Use the corrected active R3-12e file for this issued face."
+      },
+      {
+        "id": "standards-reference-before-correction",
+        "member": "archive/original-standards-reference.zip",
+        "file": "archive/20261130/CA-FHWA-SIGN-STANDARDS-REFERENCE-before-correction.zip",
+        "bytes": 174454,
+        "sha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39",
+        "note": "Original reference archive retained byte for byte; corrected current copy fixes only R3-12, R3-12e and R6-1 source-face associations."
+      }
+    ],
+    "status": "Original superseded native files and references; excluded from current sign choices."
+  },
+  "verifiedAssets": [
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 18707,
+      "sha256": "19a76fd93c724750f6af5a4fcb1be2bf14f17be5019b1b4c6debb7a253fdebc7",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12.dwg",
+      "expectedBytes": 18707,
+      "expectedSha256": "19a76fd93c724750f6af5a4fcb1be2bf14f17be5019b1b4c6debb7a253fdebc7",
+      "basis": "approved correction metadata or approved unchanged R6 hash",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r3-12.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r3-12.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 6898,
+      "sha256": "e830e0af9dcabd60565051bd1b2c9df7ab0be4a393963588dbdb79e1a03eab74",
+      "path": "/figs/cad-blocks/official-r3-12.webp",
+      "expectedBytes": 6898,
+      "expectedSha256": "e830e0af9dcabd60565051bd1b2c9df7ab0be4a393963588dbdb79e1a03eab74",
+      "basis": "approved correction archive",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12E.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12E.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 22631,
+      "sha256": "f455625cc65f3736c950d7bdbead9c02b61c6b01ba3695559996689c9c9b320e",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R3-12E.dwg",
+      "expectedBytes": 22631,
+      "expectedSha256": "f455625cc65f3736c950d7bdbead9c02b61c6b01ba3695559996689c9c9b320e",
+      "basis": "approved correction metadata or approved unchanged R6 hash",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r3-12e.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r3-12e.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 8716,
+      "sha256": "4389bde1ad4b9a2825f8d20a585d57ae425707fb0d672110db03971904878c8f",
+      "path": "/figs/cad-blocks/official-r3-12e.webp",
+      "expectedBytes": 8716,
+      "expectedSha256": "4389bde1ad4b9a2825f8d20a585d57ae425707fb0d672110db03971904878c8f",
+      "basis": "approved correction archive",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-FP.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-FP.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 21346,
+      "sha256": "f87d9d0e7031fe07998bda5c177c42bfd57075b33ff4de8d104426488cc4812e",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-FP.dwg",
+      "expectedBytes": 21346,
+      "expectedSha256": "f87d9d0e7031fe07998bda5c177c42bfd57075b33ff4de8d104426488cc4812e",
+      "basis": "approved correction metadata or approved unchanged R6 hash",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/figs/cad-blocks/fp-signs-757b.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/figs/cad-blocks/fp-signs-757b.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 6206,
+      "sha256": "aefac15c29b138bb57cb90f9e2ba03dabba64d9c386d26722922501374323ae2",
+      "path": "/figs/cad-blocks/fp-signs-757b.webp",
+      "expectedBytes": 6206,
+      "expectedSha256": "aefac15c29b138bb57cb90f9e2ba03dabba64d9c386d26722922501374323ae2",
+      "basis": "approved correction archive",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-MUTCD.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-MUTCD.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 21280,
+      "sha256": "2dd359810cd06419f945458f79056a7b6352940f7631664bceddc5e2444f7d46",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/size-unknown/R3-12-HIST-MUTCD.dwg",
+      "expectedBytes": 21280,
+      "expectedSha256": "2dd359810cd06419f945458f79056a7b6352940f7631664bceddc5e2444f7d46",
+      "basis": "approved correction metadata or approved unchanged R6 hash",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/figs/cad-blocks/mutcd-sheet-r3-12-106c6.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/figs/cad-blocks/mutcd-sheet-r3-12-106c6.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 5682,
+      "sha256": "74f69f57799c6b954409db06001b074699ab03fa631a06e37c551e4c1b8a12ac",
+      "path": "/figs/cad-blocks/mutcd-sheet-r3-12-106c6.webp",
+      "expectedBytes": 5682,
+      "expectedSha256": "74f69f57799c6b954409db06001b074699ab03fa631a06e37c551e4c1b8a12ac",
+      "basis": "approved correction archive",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R6-1.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R6-1.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 13359,
+      "sha256": "cefb346b29fdd2e0817ee9008b93d2cd80ac99797c0059e75c40c347f0eef8e6",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/individual/regulatory/R6-1.dwg",
+      "expectedBytes": 13359,
+      "expectedSha256": "cefb346b29fdd2e0817ee9008b93d2cd80ac99797c0059e75c40c347f0eef8e6",
+      "basis": "approved correction metadata or approved unchanged R6 hash",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r6-1.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/figs/cad-blocks/official-r6-1.webp?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 4674,
+      "sha256": "d9608881c22f5a9835718a8c7ae94d3c5654c015878cde0af5d6d9fe30b1464a",
+      "path": "/figs/cad-blocks/official-r6-1.webp",
+      "expectedBytes": 4674,
+      "expectedSha256": "d9608881c22f5a9835718a8c7ae94d3c5654c015878cde0af5d6d9fe30b1464a",
+      "basis": "published manifest; CI preservation gate passed",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/signs/R3-12.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/signs/R3-12.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 7343,
+      "sha256": "dc06b088c56b5ef1f442de39f57b37f8a4630cfbea38f61fa92c9f40fed7988a",
+      "path": "/signs/R3-12.svg",
+      "expectedBytes": 7343,
+      "expectedSha256": "dc06b088c56b5ef1f442de39f57b37f8a4630cfbea38f61fa92c9f40fed7988a",
+      "basis": "pinned issued SVG source",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/signs/R3-12e.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/signs/R3-12e.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 10615,
+      "sha256": "8dba98776a9c2ce287c158f63b4439b473193d1cd606951d395b5d85d2b8949a",
+      "path": "/signs/R3-12e.svg",
+      "expectedBytes": 10615,
+      "expectedSha256": "8dba98776a9c2ce287c158f63b4439b473193d1cd606951d395b5d85d2b8949a",
+      "basis": "pinned issued SVG source",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/signs/R6-1__Sheet_2_of_2.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/signs/R6-1__Sheet_2_of_2.svg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 3837,
+      "sha256": "96d67b86afbb304f3282f37ffec88d9ad1c4ec24c19c4d2a5d4245013c8bbaa7",
+      "path": "/signs/R6-1__Sheet_2_of_2.svg",
+      "expectedBytes": 3837,
+      "expectedSha256": "96d67b86afbb304f3282f37ffec88d9ad1c4ec24c19c4d2a5d4245013c8bbaa7",
+      "basis": "pinned issued SVG source",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/official-r3-12-before-correction.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/official-r3-12-before-correction.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 22628,
+      "sha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/archive/20261130/official-r3-12-before-correction.dwg",
+      "expectedBytes": 22628,
+      "expectedSha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da",
+      "basis": "approved archived original",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/CA-FHWA-SIGN-STANDARDS-REFERENCE-before-correction.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/archive/20261130/CA-FHWA-SIGN-STANDARDS-REFERENCE-before-correction.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 174454,
+      "sha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/archive/20261130/CA-FHWA-SIGN-STANDARDS-REFERENCE-before-correction.zip",
+      "expectedBytes": 174454,
+      "expectedSha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39",
+      "basis": "approved archived original",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/CA-FHWA-SIGN-STANDARDS-REFERENCE.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/CA-FHWA-SIGN-STANDARDS-REFERENCE.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 193027,
+      "sha256": "b386284503a3279d20344c1bfd4c480d54f705998bc9f098a247e10a955f0e8c",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/CA-FHWA-SIGN-STANDARDS-REFERENCE.zip",
+      "expectedBytes": 193027,
+      "expectedSha256": "b386284503a3279d20344c1bfd4c480d54f705998bc9f098a247e10a955f0e8c",
+      "basis": "approved corrected reference archive",
+      "matchesExpected": true
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/master.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/master.dwg?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 19530948,
+      "sha256": "49c2e13a21df2f5d1980799b8ac692e6784d8b79f6ccca332f21d9676b238a5b",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/master.dwg",
+      "expectedBytes": 19530948,
+      "expectedSha256": "49c2e13a21df2f5d1980799b8ac692e6784d8b79f6ccca332f21d9676b238a5b",
+      "basis": "approved master drawing",
+      "matchesExpected": true,
+      "dwgHeader": "AC1015"
+    },
+    {
+      "url": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/blocks.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "resolvedUrl": "https://streetdesignstudio.github.io/streetdesign-media-2/downloads/sign-blocks/blocks.zip?verify=7fa50a47420b074421d6892113bf0c8ec4a3ba75",
+      "status": 200,
+      "bytes": 19308845,
+      "sha256": "d13c1a11246d0314c67842c9b5687716e1bd0d6469120b058fde872e2ba19b78",
+      "path": "/streetdesign-media-2/downloads/sign-blocks/blocks.zip",
+      "expectedBytes": 19308845,
+      "expectedSha256": "d13c1a11246d0314c67842c9b5687716e1bd0d6469120b058fde872e2ba19b78",
+      "basis": "final approved current bundle",
+      "matchesExpected": true
+    }
+  ],
+  "validationBoundary": "Public count/selectability checked for all1526; all733 core option file/size/hash/identity fields cross-checked with live native manifest. Five corrected/preserved records matched every pinned archive field. No unchanged individual files downloaded. CI independently passed all1526 checksums and ten native preservation tests."
+}
