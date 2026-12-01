@@ -1,0 +1,3728 @@
+[
+  {
+    "id": "detail-delineators-keep-the-bike-path-legible",
+    "title": "Delineators keep the bike path legible",
+    "description": "A flexible-post buffer makes the edge visible while keeping the riding space continuous.",
+    "alt": "Delineators keep the bike path legible. A flexible-post buffer makes the edge visible while keeping the riding space continuous.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-delineators-keep-the-bike-path-legible.webp",
+    "thumb": "/illustrations/details/thumbs/detail-delineators-keep-the-bike-path-legible.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway separation"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-separation",
+    "family_label": "Bikeway separation"
+  },
+  {
+    "id": "detail-low-curbs-define-a-protected-edge",
+    "title": "Low curbs define a protected edge",
+    "description": "Segmented low barriers give the bikeway a physical edge with openings for drainage.",
+    "alt": "Low curbs define a protected edge. Segmented low barriers give the bikeway a physical edge with openings for drainage.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-low-curbs-define-a-protected-edge.webp",
+    "thumb": "/illustrations/details/thumbs/detail-low-curbs-define-a-protected-edge.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway separation"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-separation",
+    "family_label": "Bikeway separation"
+  },
+  {
+    "id": "detail-planters-need-their-own-footprint",
+    "title": "Planters need their own footprint",
+    "description": "Planted separators occupy real space; the bike path must remain clear beside them.",
+    "alt": "Planters need their own footprint. Planted separators occupy real space; the bike path must remain clear beside them.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-planters-need-their-own-footprint.webp",
+    "thumb": "/illustrations/details/thumbs/detail-planters-need-their-own-footprint.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway separation"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-separation",
+    "family_label": "Bikeway separation"
+  },
+  {
+    "id": "detail-a-continuous-median-changes-access",
+    "title": "A continuous median changes access",
+    "description": "A constructed separator creates a continuous edge that also changes drainage and maintenance.",
+    "alt": "A continuous median changes access. A constructed separator creates a continuous edge that also changes drainage and maintenance.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-continuous-median-changes-access.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-continuous-median-changes-access.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway separation"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-separation",
+    "family_label": "Bikeway separation"
+  },
+  {
+    "id": "detail-parking-is-part-of-the-separator",
+    "title": "Parking is part of the separator",
+    "description": "Parked vehicles provide separation only when a separate door buffer protects the riding line.",
+    "alt": "Parking is part of the separator. Parked vehicles provide separation only when a separate door buffer protects the riding line.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-parking-is-part-of-the-separator.webp",
+    "thumb": "/illustrations/details/thumbs/detail-parking-is-part-of-the-separator.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway separation"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-separation",
+    "family_label": "Bikeway separation"
+  },
+  {
+    "id": "detail-street-trees-belong-beside-the-clear-path",
+    "title": "Street trees belong beside the clear path",
+    "description": "A furnishing strip keeps tree trunks and planting outside the continuous walking route.",
+    "alt": "Street trees belong beside the clear path. A furnishing strip keeps tree trunks and planting outside the continuous walking route.",
+    "category": "Walking and accessibility",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-street-trees-belong-beside-the-clear-path.webp",
+    "thumb": "/illustrations/details/thumbs/detail-street-trees-belong-beside-the-clear-path.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk organization"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-furniture",
+    "family_label": "Sidewalk organization"
+  },
+  {
+    "id": "detail-a-bench-needs-approach-space",
+    "title": "A bench needs approach space",
+    "description": "Place seating beside the through route with room to approach, stop, and leave.",
+    "alt": "A bench needs approach space. Place seating beside the through route with room to approach, stop, and leave.",
+    "category": "Walking and accessibility",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-bench-needs-approach-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bench-needs-approach-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk organization"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-furniture",
+    "family_label": "Sidewalk organization"
+  },
+  {
+    "id": "detail-lighting-can-share-the-furnishing-strip",
+    "title": "Lighting can share the furnishing strip",
+    "description": "Coordinate poles with trees and furniture so the pedestrian path stays legible.",
+    "alt": "Lighting can share the furnishing strip. Coordinate poles with trees and furniture so the pedestrian path stays legible.",
+    "category": "Walking and accessibility",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-lighting-can-share-the-furnishing-strip.webp",
+    "thumb": "/illustrations/details/thumbs/detail-lighting-can-share-the-furnishing-strip.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk organization"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-furniture",
+    "family_label": "Sidewalk organization"
+  },
+  {
+    "id": "detail-trash-collection-needs-a-stopping-place",
+    "title": "Trash collection needs a stopping place",
+    "description": "A receptacle should be easy to reach without narrowing the sidewalk through route.",
+    "alt": "Trash collection needs a stopping place. A receptacle should be easy to reach without narrowing the sidewalk through route.",
+    "category": "Walking and accessibility",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-trash-collection-needs-a-stopping-place.webp",
+    "thumb": "/illustrations/details/thumbs/detail-trash-collection-needs-a-stopping-place.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk organization"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-furniture",
+    "family_label": "Sidewalk organization"
+  },
+  {
+    "id": "detail-hydrants-need-an-open-working-area",
+    "title": "Hydrants need an open working area",
+    "description": "Treat the hydrant as an operational object with space around it, not leftover sidewalk furniture.",
+    "alt": "Hydrants need an open working area. Treat the hydrant as an operational object with space around it, not leftover sidewalk furniture.",
+    "category": "Walking and accessibility",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-hydrants-need-an-open-working-area.webp",
+    "thumb": "/illustrations/details/thumbs/detail-hydrants-need-an-open-working-area.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk organization"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-furniture",
+    "family_label": "Sidewalk organization"
+  },
+  {
+    "id": "detail-parallel-racks-beside-a-storefront",
+    "title": "Parallel racks beside a storefront",
+    "description": "A parallel arrangement keeps the bicycle footprint within a defined furniture strip.",
+    "alt": "Parallel racks beside a storefront. A parallel arrangement keeps the bicycle footprint within a defined furniture strip.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-parallel-racks-beside-a-storefront.webp",
+    "thumb": "/illustrations/details/thumbs/detail-parallel-racks-beside-a-storefront.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle parking placement"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "axo-bikeparking",
+    "family_label": "Bicycle parking placement"
+  },
+  {
+    "id": "detail-a-bike-corral-at-the-curb",
+    "title": "A bike corral at the curb",
+    "description": "An on-street corral can group bicycle parking while preserving a clear sidewalk.",
+    "alt": "A bike corral at the curb. An on-street corral can group bicycle parking while preserving a clear sidewalk.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-bike-corral-at-the-curb.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bike-corral-at-the-curb.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle parking placement"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "axo-bikeparking",
+    "family_label": "Bicycle parking placement"
+  },
+  {
+    "id": "detail-perpendicular-racks-need-aisle-space",
+    "title": "Perpendicular racks need aisle space",
+    "description": "A bank of racks uses depth efficiently only when users can roll bicycles into position.",
+    "alt": "Perpendicular racks need aisle space. A bank of racks uses depth efficiently only when users can roll bicycles into position.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-perpendicular-racks-need-aisle-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-perpendicular-racks-need-aisle-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle parking placement"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "axo-bikeparking",
+    "family_label": "Bicycle parking placement"
+  },
+  {
+    "id": "detail-cargo-bicycles-need-a-different-bay",
+    "title": "Cargo bicycles need a different bay",
+    "description": "A long bicycle may need an open-ended parking position and more maneuvering space.",
+    "alt": "Cargo bicycles need a different bay. A long bicycle may need an open-ended parking position and more maneuvering space.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-cargo-bicycles-need-a-different-bay.webp",
+    "thumb": "/illustrations/details/thumbs/detail-cargo-bicycles-need-a-different-bay.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle parking placement"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "axo-bikeparking",
+    "family_label": "Bicycle parking placement"
+  },
+  {
+    "id": "detail-bicycle-parking-can-support-a-bus-stop",
+    "title": "Bicycle parking can support a bus stop",
+    "description": "Place racks near the stop while protecting the boarding and waiting spaces.",
+    "alt": "Bicycle parking can support a bus stop. Place racks near the stop while protecting the boarding and waiting spaces.",
+    "category": "Bikeways",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-bicycle-parking-can-support-a-bus-stop.webp",
+    "thumb": "/illustrations/details/thumbs/detail-bicycle-parking-can-support-a-bus-stop.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle parking placement"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "axo-bikeparking",
+    "family_label": "Bicycle parking placement"
+  },
+  {
+    "id": "detail-a-boarding-island-separates-bus-and-bike-paths",
+    "title": "A boarding island separates bus and bike paths",
+    "description": "People cross the bikeway to an island where the bus serves the curb.",
+    "alt": "A boarding island separates bus and bike paths. People cross the bikeway to an island where the bus serves the curb.",
+    "category": "Transit",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-boarding-island-separates-bus-and-bike-paths.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-boarding-island-separates-bus-and-bike-paths.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "transit boarding islands"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "axo-boarding",
+    "family_label": "Transit boarding islands"
+  },
+  {
+    "id": "detail-a-shelter-belongs-outside-the-boarding-path",
+    "title": "A shelter belongs outside the boarding path",
+    "description": "Shelter placement must leave an open path between the island entrance and bus doors.",
+    "alt": "A shelter belongs outside the boarding path. Shelter placement must leave an open path between the island entrance and bus doors.",
+    "category": "Transit",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-shelter-belongs-outside-the-boarding-path.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-shelter-belongs-outside-the-boarding-path.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "transit boarding islands"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "axo-boarding",
+    "family_label": "Transit boarding islands"
+  },
+  {
+    "id": "detail-an-island-entrance-is-a-crossing",
+    "title": "An island entrance is a crossing",
+    "description": "Treat the access to a boarding island as a pedestrian crossing of the bikeway.",
+    "alt": "An island entrance is a crossing. Treat the access to a boarding island as a pedestrian crossing of the bikeway.",
+    "category": "Transit",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-an-island-entrance-is-a-crossing.webp",
+    "thumb": "/illustrations/details/thumbs/detail-an-island-entrance-is-a-crossing.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "transit boarding islands"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "axo-boarding",
+    "family_label": "Transit boarding islands"
+  },
+  {
+    "id": "detail-modular-platforms-still-need-usable-connections",
+    "title": "Modular platforms still need usable connections",
+    "description": "A modular platform is part of a continuous pedestrian route, not an isolated object.",
+    "alt": "Modular platforms still need usable connections. A modular platform is part of a continuous pedestrian route, not an isolated object.",
+    "category": "Transit",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-modular-platforms-still-need-usable-connections.webp",
+    "thumb": "/illustrations/details/thumbs/detail-modular-platforms-still-need-usable-connections.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "transit boarding islands"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "axo-boarding",
+    "family_label": "Transit boarding islands"
+  },
+  {
+    "id": "detail-a-long-island-can-serve-more-than-one-door",
+    "title": "A long island can serve more than one door",
+    "description": "The platform layout should follow how passengers use the doors, shelter, and exits.",
+    "alt": "A long island can serve more than one door. The platform layout should follow how passengers use the doors, shelter, and exits.",
+    "category": "Transit",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-long-island-can-serve-more-than-one-door.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-long-island-can-serve-more-than-one-door.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "transit boarding islands"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "axo-boarding",
+    "family_label": "Transit boarding islands"
+  },
+  {
+    "id": "detail-outdoor-dining-needs-a-clear-edge",
+    "title": "Outdoor dining needs a clear edge",
+    "description": "A dining area works best when its chairs and service zone stay outside the walking route.",
+    "alt": "Outdoor dining needs a clear edge. A dining area works best when its chairs and service zone stay outside the walking route.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-outdoor-dining-needs-a-clear-edge.webp",
+    "thumb": "/illustrations/details/thumbs/detail-outdoor-dining-needs-a-clear-edge.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "frontage and street life"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-frontage",
+    "family_label": "Frontage and street life"
+  },
+  {
+    "id": "detail-a-vendor-cart-needs-a-customer-zone",
+    "title": "A vendor cart needs a customer zone",
+    "description": "Plan for customers standing at the cart as well as the cart itself.",
+    "alt": "A vendor cart needs a customer zone. Plan for customers standing at the cart as well as the cart itself.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-vendor-cart-needs-a-customer-zone.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-vendor-cart-needs-a-customer-zone.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "frontage and street life"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-frontage",
+    "family_label": "Frontage and street life"
+  },
+  {
+    "id": "detail-storefront-doors-need-landing-space",
+    "title": "Storefront doors need landing space",
+    "description": "A clear entry zone lets people enter a building without colliding with sidewalk activity.",
+    "alt": "Storefront doors need landing space. A clear entry zone lets people enter a building without colliding with sidewalk activity.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-storefront-doors-need-landing-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-storefront-doors-need-landing-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "frontage and street life"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-frontage",
+    "family_label": "Frontage and street life"
+  },
+  {
+    "id": "detail-a-neighborhood-bench-can-face-the-street",
+    "title": "A neighborhood bench can face the street",
+    "description": "Small seating areas create places to pause while keeping everyday circulation clear.",
+    "alt": "A neighborhood bench can face the street. Small seating areas create places to pause while keeping everyday circulation clear.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-neighborhood-bench-can-face-the-street.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-neighborhood-bench-can-face-the-street.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "frontage and street life"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-frontage",
+    "family_label": "Frontage and street life"
+  },
+  {
+    "id": "detail-a-school-frontage-needs-waiting-space",
+    "title": "A school frontage needs waiting space",
+    "description": "A pickup frontage should distinguish waiting groups from the continuous pedestrian route.",
+    "alt": "A school frontage needs waiting space. A pickup frontage should distinguish waiting groups from the continuous pedestrian route.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-school-frontage-needs-waiting-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-school-frontage-needs-waiting-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "frontage and street life"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-frontage",
+    "family_label": "Frontage and street life"
+  },
+  {
+    "id": "detail-delivery-loading-needs-a-goods-route",
+    "title": "Delivery loading needs a goods route",
+    "description": "A loading space includes the vehicle, unloading area, and path to the receiving door.",
+    "alt": "Delivery loading needs a goods route. A loading space includes the vehicle, unloading area, and path to the receiving door.",
+    "category": "Curb and parking",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-delivery-loading-needs-a-goods-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-delivery-loading-needs-a-goods-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "curb loading functions"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "axo-loading",
+    "family_label": "Curb loading functions"
+  },
+  {
+    "id": "detail-passenger-pickup-needs-a-waiting-edge",
+    "title": "Passenger pickup needs a waiting edge",
+    "description": "Separate the passenger waiting space from both the travel lane and the sidewalk path.",
+    "alt": "Passenger pickup needs a waiting edge. Separate the passenger waiting space from both the travel lane and the sidewalk path.",
+    "category": "Curb and parking",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-passenger-pickup-needs-a-waiting-edge.webp",
+    "thumb": "/illustrations/details/thumbs/detail-passenger-pickup-needs-a-waiting-edge.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "curb loading functions"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "axo-loading",
+    "family_label": "Curb loading functions"
+  },
+  {
+    "id": "detail-a-truck-lift-gate-occupies-extra-space",
+    "title": "A truck lift gate occupies extra space",
+    "description": "The working area behind a delivery truck can be as important as the parking rectangle.",
+    "alt": "A truck lift gate occupies extra space. The working area behind a delivery truck can be as important as the parking rectangle.",
+    "category": "Curb and parking",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-truck-lift-gate-occupies-extra-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-truck-lift-gate-occupies-extra-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "curb loading functions"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "axo-loading",
+    "family_label": "Curb loading functions"
+  },
+  {
+    "id": "detail-a-service-stop-needs-room-to-work",
+    "title": "A service stop needs room to work",
+    "description": "Maintenance vehicles often need a work area beside the vehicle, not just a place to park.",
+    "alt": "A service stop needs room to work. Maintenance vehicles often need a work area beside the vehicle, not just a place to park.",
+    "category": "Curb and parking",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-service-stop-needs-room-to-work.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-service-stop-needs-room-to-work.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "curb loading functions"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "axo-loading",
+    "family_label": "Curb loading functions"
+  },
+  {
+    "id": "detail-a-food-truck-creates-a-sidewalk-queue",
+    "title": "A food truck creates a sidewalk queue",
+    "description": "A curbside food truck also creates ordering, collection, and waiting spaces.",
+    "alt": "A food truck creates a sidewalk queue. A curbside food truck also creates ordering, collection, and waiting spaces.",
+    "category": "Curb and parking",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-food-truck-creates-a-sidewalk-queue.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-food-truck-creates-a-sidewalk-queue.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "curb loading functions"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "axo-loading",
+    "family_label": "Curb loading functions"
+  },
+  {
+    "id": "detail-tree-wells-work-as-a-connected-strip",
+    "title": "Tree wells work as a connected strip",
+    "description": "A coordinated planting strip keeps repeated tree openings out of the pedestrian route.",
+    "alt": "Tree wells work as a connected strip. A coordinated planting strip keeps repeated tree openings out of the pedestrian route.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-tree-wells-work-as-a-connected-strip.webp",
+    "thumb": "/illustrations/details/thumbs/detail-tree-wells-work-as-a-connected-strip.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "planting and street edges"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-planting",
+    "family_label": "Planting and street edges"
+  },
+  {
+    "id": "detail-low-planting-can-preserve-crossing-views",
+    "title": "Low planting can preserve crossing views",
+    "description": "Choose and maintain planting so approaching users can see through the corner.",
+    "alt": "Low planting can preserve crossing views. Choose and maintain planting so approaching users can see through the corner.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-low-planting-can-preserve-crossing-views.webp",
+    "thumb": "/illustrations/details/thumbs/detail-low-planting-can-preserve-crossing-views.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "planting and street edges"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-planting",
+    "family_label": "Planting and street edges"
+  },
+  {
+    "id": "detail-large-planters-need-a-maintenance-approach",
+    "title": "Large planters need a maintenance approach",
+    "description": "Treat a planter as an object with a service side and a growing envelope.",
+    "alt": "Large planters need a maintenance approach. Treat a planter as an object with a service side and a growing envelope.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-large-planters-need-a-maintenance-approach.webp",
+    "thumb": "/illustrations/details/thumbs/detail-large-planters-need-a-maintenance-approach.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "planting and street edges"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-planting",
+    "family_label": "Planting and street edges"
+  },
+  {
+    "id": "detail-shade-trees-support-waiting-places",
+    "title": "Shade trees support waiting places",
+    "description": "Locate shade near where people actually wait while maintaining access to the seat.",
+    "alt": "Shade trees support waiting places. Locate shade near where people actually wait while maintaining access to the seat.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-shade-trees-support-waiting-places.webp",
+    "thumb": "/illustrations/details/thumbs/detail-shade-trees-support-waiting-places.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "planting and street edges"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-planting",
+    "family_label": "Planting and street edges"
+  },
+  {
+    "id": "detail-a-planting-edge-should-not-hide-an-entrance",
+    "title": "A planting edge should not hide an entrance",
+    "description": "Break the planting band where people need a clear connection to a building or crossing.",
+    "alt": "A planting edge should not hide an entrance. Break the planting band where people need a clear connection to a building or crossing.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-planting-edge-should-not-hide-an-entrance.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-planting-edge-should-not-hide-an-entrance.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "planting and street edges"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "axo-planting",
+    "family_label": "Planting and street edges"
+  },
+  {
+    "id": "detail-a-sweeper-needs-a-continuous-route",
+    "title": "A sweeper needs a continuous route",
+    "description": "A protected bikeway must admit the intended cleaning equipment along the full corridor.",
+    "alt": "A sweeper needs a continuous route. A protected bikeway must admit the intended cleaning equipment along the full corridor.",
+    "category": "Markings and operations",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-a-sweeper-needs-a-continuous-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-sweeper-needs-a-continuous-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "design for maintenance"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-maintenance",
+    "family_label": "Design for maintenance"
+  },
+  {
+    "id": "detail-separator-gaps-can-preserve-drainage",
+    "title": "Separator gaps can preserve drainage",
+    "description": "Openings between barriers should connect the pavement flow path to the drainage system.",
+    "alt": "Separator gaps can preserve drainage. Openings between barriers should connect the pavement flow path to the drainage system.",
+    "category": "Markings and operations",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-separator-gaps-can-preserve-drainage.webp",
+    "thumb": "/illustrations/details/thumbs/detail-separator-gaps-can-preserve-drainage.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "design for maintenance"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-maintenance",
+    "family_label": "Design for maintenance"
+  },
+  {
+    "id": "detail-removable-posts-create-a-managed-opening",
+    "title": "Removable posts create a managed opening",
+    "description": "An access opening needs a deliberate operating plan and a clear physical boundary.",
+    "alt": "Removable posts create a managed opening. An access opening needs a deliberate operating plan and a clear physical boundary.",
+    "category": "Markings and operations",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-removable-posts-create-a-managed-opening.webp",
+    "thumb": "/illustrations/details/thumbs/detail-removable-posts-create-a-managed-opening.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "design for maintenance"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-maintenance",
+    "family_label": "Design for maintenance"
+  },
+  {
+    "id": "detail-replacement-access-matters-for-planters",
+    "title": "Replacement access matters for planters",
+    "description": "Plan how a heavy separator can be repaired without dismantling the whole street edge.",
+    "alt": "Replacement access matters for planters. Plan how a heavy separator can be repaired without dismantling the whole street edge.",
+    "category": "Markings and operations",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-replacement-access-matters-for-planters.webp",
+    "thumb": "/illustrations/details/thumbs/detail-replacement-access-matters-for-planters.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "design for maintenance"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-maintenance",
+    "family_label": "Design for maintenance"
+  },
+  {
+    "id": "detail-markings-need-room-for-renewal",
+    "title": "Markings need room for renewal",
+    "description": "A maintenance layout should let crews reach the edge without trapping equipment in the bikeway.",
+    "alt": "Markings need room for renewal. A maintenance layout should let crews reach the edge without trapping equipment in the bikeway.",
+    "category": "Markings and operations",
+    "view": "axonometric",
+    "src": "/illustrations/details/detail-markings-need-room-for-renewal.webp",
+    "thumb": "/illustrations/details/thumbs/detail-markings-need-room-for-renewal.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "design for maintenance"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "axo-maintenance",
+    "family_label": "Design for maintenance"
+  },
+  {
+    "id": "detail-the-sidewalk-is-more-than-a-walking-strip",
+    "title": "The sidewalk is more than a walking strip",
+    "description": "Frontage, through movement, and street furniture each need an intentional place.",
+    "alt": "The sidewalk is more than a walking strip. Frontage, through movement, and street furniture each need an intentional place.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-sidewalk-is-more-than-a-walking-strip.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-sidewalk-is-more-than-a-walking-strip.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk zones"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "sidewalk-zones",
+    "family_label": "Sidewalk zones"
+  },
+  {
+    "id": "detail-a-cafe-changes-the-occupied-frontage",
+    "title": "A cafe changes the occupied frontage",
+    "description": "Count chairs and people when testing the width left for walking.",
+    "alt": "A cafe changes the occupied frontage. Count chairs and people when testing the width left for walking.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-cafe-changes-the-occupied-frontage.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-cafe-changes-the-occupied-frontage.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk zones"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "sidewalk-zones",
+    "family_label": "Sidewalk zones"
+  },
+  {
+    "id": "detail-a-transit-stop-adds-a-waiting-zone",
+    "title": "A transit stop adds a waiting zone",
+    "description": "People waiting for the bus need space alongside the sidewalk through route.",
+    "alt": "A transit stop adds a waiting zone. People waiting for the bus need space alongside the sidewalk through route.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-transit-stop-adds-a-waiting-zone.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-transit-stop-adds-a-waiting-zone.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk zones"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "sidewalk-zones",
+    "family_label": "Sidewalk zones"
+  },
+  {
+    "id": "detail-a-school-sidewalk-needs-group-space",
+    "title": "A school sidewalk needs group space",
+    "description": "Family groups and strollers can occupy more of the frontage at arrival and dismissal.",
+    "alt": "A school sidewalk needs group space. Family groups and strollers can occupy more of the frontage at arrival and dismissal.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-school-sidewalk-needs-group-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-school-sidewalk-needs-group-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk zones"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "sidewalk-zones",
+    "family_label": "Sidewalk zones"
+  },
+  {
+    "id": "detail-a-planted-sidewalk-still-needs-a-direct-route",
+    "title": "A planted sidewalk still needs a direct route",
+    "description": "Arrange planting so people do not have to weave around each tree opening.",
+    "alt": "A planted sidewalk still needs a direct route. Arrange planting so people do not have to weave around each tree opening.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-planted-sidewalk-still-needs-a-direct-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-planted-sidewalk-still-needs-a-direct-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "sidewalk zones"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "sidewalk-zones",
+    "family_label": "Sidewalk zones"
+  },
+  {
+    "id": "detail-a-pole-can-create-a-sidewalk-pinch-point",
+    "title": "A pole can create a sidewalk pinch point",
+    "description": "Measure clear space beside the pole, not to its centerline.",
+    "alt": "A pole can create a sidewalk pinch point. Measure clear space beside the pole, not to its centerline.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-pole-can-create-a-sidewalk-pinch-point.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-pole-can-create-a-sidewalk-pinch-point.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "clear sidewalk routes"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "pinchpoints",
+    "family_label": "Clear sidewalk routes"
+  },
+  {
+    "id": "detail-a-tree-opening-is-part-of-the-obstruction",
+    "title": "A tree opening is part of the obstruction",
+    "description": "A tree grate or open soil area changes the usable walking width.",
+    "alt": "A tree opening is part of the obstruction. A tree grate or open soil area changes the usable walking width.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-tree-opening-is-part-of-the-obstruction.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-tree-opening-is-part-of-the-obstruction.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "clear sidewalk routes"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "pinchpoints",
+    "family_label": "Clear sidewalk routes"
+  },
+  {
+    "id": "detail-a-shelter-has-walls-as-well-as-a-roof",
+    "title": "A shelter has walls as well as a roof",
+    "description": "Check the route around the shelter panels, seating, and waiting passengers.",
+    "alt": "A shelter has walls as well as a roof. Check the route around the shelter panels, seating, and waiting passengers.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-shelter-has-walls-as-well-as-a-roof.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-shelter-has-walls-as-well-as-a-roof.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "clear sidewalk routes"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "pinchpoints",
+    "family_label": "Clear sidewalk routes"
+  },
+  {
+    "id": "detail-an-open-door-can-borrow-sidewalk-space",
+    "title": "An open door can borrow sidewalk space",
+    "description": "A route that is clear when a door is closed may narrow during use.",
+    "alt": "An open door can borrow sidewalk space. A route that is clear when a door is closed may narrow during use.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-an-open-door-can-borrow-sidewalk-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-an-open-door-can-borrow-sidewalk-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "clear sidewalk routes"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "pinchpoints",
+    "family_label": "Clear sidewalk routes"
+  },
+  {
+    "id": "detail-a-temporary-queue-can-become-a-fixed-obstacle",
+    "title": "A temporary queue can become a fixed obstacle",
+    "description": "Show the people waiting at a storefront when checking sidewalk operations.",
+    "alt": "A temporary queue can become a fixed obstacle. Show the people waiting at a storefront when checking sidewalk operations.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-temporary-queue-can-become-a-fixed-obstacle.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-temporary-queue-can-become-a-fixed-obstacle.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "clear sidewalk routes"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "pinchpoints",
+    "family_label": "Clear sidewalk routes"
+  },
+  {
+    "id": "detail-painted-width-is-not-always-rideable-width",
+    "title": "Painted width is not always rideable width",
+    "description": "Separate the bike zone from gutters, edge effects, and vertical objects.",
+    "alt": "Painted width is not always rideable width. Separate the bike zone from gutters, edge effects, and vertical objects.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-painted-width-is-not-always-rideable-width.webp",
+    "thumb": "/illustrations/details/thumbs/detail-painted-width-is-not-always-rideable-width.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "rideable width"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "rideable",
+    "family_label": "Rideable width"
+  },
+  {
+    "id": "detail-a-curb-creates-an-edge-condition",
+    "title": "A curb creates an edge condition",
+    "description": "The usable riding line depends on the curb face and adjacent pavement.",
+    "alt": "A curb creates an edge condition. The usable riding line depends on the curb face and adjacent pavement.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-curb-creates-an-edge-condition.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-curb-creates-an-edge-condition.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "rideable width"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "rideable",
+    "family_label": "Rideable width"
+  },
+  {
+    "id": "detail-posts-belong-outside-the-usable-bike-path",
+    "title": "Posts belong outside the usable bike path",
+    "description": "The separator and its clearance consume buffer space, not riding space.",
+    "alt": "Posts belong outside the usable bike path. The separator and its clearance consume buffer space, not riding space.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-posts-belong-outside-the-usable-bike-path.webp",
+    "thumb": "/illustrations/details/thumbs/detail-posts-belong-outside-the-usable-bike-path.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "rideable width"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "rideable",
+    "family_label": "Rideable width"
+  },
+  {
+    "id": "detail-a-parked-door-changes-the-usable-edge",
+    "title": "A parked door changes the usable edge",
+    "description": "The parking-side buffer protects the riding line from opening doors.",
+    "alt": "A parked door changes the usable edge. The parking-side buffer protects the riding line from opening doors.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-parked-door-changes-the-usable-edge.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-parked-door-changes-the-usable-edge.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "rideable width"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "rideable",
+    "family_label": "Rideable width"
+  },
+  {
+    "id": "detail-a-rough-pavement-seam-can-reduce-usable-space",
+    "title": "A rough pavement seam can reduce usable space",
+    "description": "The design width should acknowledge real surface conditions.",
+    "alt": "A rough pavement seam can reduce usable space. The design width should acknowledge real surface conditions.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-rough-pavement-seam-can-reduce-usable-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-rough-pavement-seam-can-reduce-usable-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "rideable width"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "rideable",
+    "family_label": "Rideable width"
+  },
+  {
+    "id": "detail-passing-needs-more-than-one-bicycle-footprint",
+    "title": "Passing needs more than one bicycle footprint",
+    "description": "A rider moving past another needs room for both users and a comfortable gap.",
+    "alt": "Passing needs more than one bicycle footprint. A rider moving past another needs room for both users and a comfortable gap.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-passing-needs-more-than-one-bicycle-footprint.webp",
+    "thumb": "/illustrations/details/thumbs/detail-passing-needs-more-than-one-bicycle-footprint.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway operating space"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "passing",
+    "family_label": "Bikeway operating space"
+  },
+  {
+    "id": "detail-side-by-side-riding-is-a-design-use",
+    "title": "Side-by-side riding is a design use",
+    "description": "A comfortable bikeway can let people ride together without occupying the buffer.",
+    "alt": "Side-by-side riding is a design use. A comfortable bikeway can let people ride together without occupying the buffer.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-side-by-side-riding-is-a-design-use.webp",
+    "thumb": "/illustrations/details/thumbs/detail-side-by-side-riding-is-a-design-use.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway operating space"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "passing",
+    "family_label": "Bikeway operating space"
+  },
+  {
+    "id": "detail-a-child-and-adult-use-the-lane-together",
+    "title": "A child and adult use the lane together",
+    "description": "Family riding adds a meaningful side-by-side operating case.",
+    "alt": "A child and adult use the lane together. Family riding adds a meaningful side-by-side operating case.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-child-and-adult-use-the-lane-together.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-child-and-adult-use-the-lane-together.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway operating space"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "passing",
+    "family_label": "Bikeway operating space"
+  },
+  {
+    "id": "detail-a-cargo-cycle-changes-the-passing-case",
+    "title": "A cargo cycle changes the passing case",
+    "description": "A wider or longer cycle can govern the space needed to overtake.",
+    "alt": "A cargo cycle changes the passing case. A wider or longer cycle can govern the space needed to overtake.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-cargo-cycle-changes-the-passing-case.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-cargo-cycle-changes-the-passing-case.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway operating space"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "passing",
+    "family_label": "Bikeway operating space"
+  },
+  {
+    "id": "detail-opposing-riders-need-a-clear-meeting-space",
+    "title": "Opposing riders need a clear meeting space",
+    "description": "A two-way bikeway must handle two users meeting while keeping away from its edges.",
+    "alt": "Opposing riders need a clear meeting space. A two-way bikeway must handle two users meeting while keeping away from its edges.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-opposing-riders-need-a-clear-meeting-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-opposing-riders-need-a-clear-meeting-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway operating space"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "passing",
+    "family_label": "Bikeway operating space"
+  },
+  {
+    "id": "detail-the-passenger-door-faces-a-protected-bikeway",
+    "title": "The passenger door faces a protected bikeway",
+    "description": "A parking-protected lane needs a clear buffer between doors and riders.",
+    "alt": "The passenger door faces a protected bikeway. A parking-protected lane needs a clear buffer between doors and riders.",
+    "category": "Curb and parking",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-passenger-door-faces-a-protected-bikeway.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-passenger-door-faces-a-protected-bikeway.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "parking door envelopes"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "doors",
+    "family_label": "Parking door envelopes"
+  },
+  {
+    "id": "detail-the-driver-door-faces-moving-traffic",
+    "title": "The driver door faces moving traffic",
+    "description": "A parking layout also needs to acknowledge people entering from the traffic side.",
+    "alt": "The driver door faces moving traffic. A parking layout also needs to acknowledge people entering from the traffic side.",
+    "category": "Curb and parking",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-driver-door-faces-moving-traffic.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-driver-door-faces-moving-traffic.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "parking door envelopes"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "doors",
+    "family_label": "Parking door envelopes"
+  },
+  {
+    "id": "detail-a-loading-door-creates-a-working-space",
+    "title": "A loading door creates a working space",
+    "description": "A sliding or rear door may generate a loading operation beyond the vehicle body.",
+    "alt": "A loading door creates a working space. A sliding or rear door may generate a loading operation beyond the vehicle body.",
+    "category": "Curb and parking",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-loading-door-creates-a-working-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-loading-door-creates-a-working-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "parking door envelopes"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "doors",
+    "family_label": "Parking door envelopes"
+  },
+  {
+    "id": "detail-a-passenger-needs-space-after-the-door-opens",
+    "title": "A passenger needs space after the door opens",
+    "description": "Door clearance is only one part of the route between a parked car and sidewalk.",
+    "alt": "A passenger needs space after the door opens. Door clearance is only one part of the route between a parked car and sidewalk.",
+    "category": "Curb and parking",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-passenger-needs-space-after-the-door-opens.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-passenger-needs-space-after-the-door-opens.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "parking door envelopes"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "doors",
+    "family_label": "Parking door envelopes"
+  },
+  {
+    "id": "detail-parking-stalls-do-not-define-the-whole-curb-operation",
+    "title": "Parking stalls do not define the whole curb operation",
+    "description": "The useful footprint includes the car, doors, and people moving around it.",
+    "alt": "Parking stalls do not define the whole curb operation. The useful footprint includes the car, doors, and people moving around it.",
+    "category": "Curb and parking",
+    "view": "detail",
+    "src": "/illustrations/details/detail-parking-stalls-do-not-define-the-whole-curb-operation.webp",
+    "thumb": "/illustrations/details/thumbs/detail-parking-stalls-do-not-define-the-whole-curb-operation.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "parking door envelopes"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "doors",
+    "family_label": "Parking door envelopes"
+  },
+  {
+    "id": "detail-a-curb-extension-shortens-the-exposed-crossing",
+    "title": "A curb extension shortens the exposed crossing",
+    "description": "Extending the walking edge moves the waiting point past parked vehicles.",
+    "alt": "A curb extension shortens the exposed crossing. Extending the walking edge moves the waiting point past parked vehicles.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-curb-extension-shortens-the-exposed-crossing.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-curb-extension-shortens-the-exposed-crossing.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "curb extension details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/curb-extensions/"
+    ],
+    "concept": true,
+    "family": "curb-extensions",
+    "family_label": "Curb extension details"
+  },
+  {
+    "id": "detail-the-waiting-area-should-lead-into-the-crosswalk",
+    "title": "The waiting area should lead into the crosswalk",
+    "description": "Make the route from sidewalk to crossing direct and understandable.",
+    "alt": "The waiting area should lead into the crosswalk. Make the route from sidewalk to crossing direct and understandable.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-waiting-area-should-lead-into-the-crosswalk.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-waiting-area-should-lead-into-the-crosswalk.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "curb extension details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/curb-extensions/"
+    ],
+    "concept": true,
+    "family": "curb-extensions",
+    "family_label": "Curb extension details"
+  },
+  {
+    "id": "detail-a-curb-extension-needs-a-drainage-route",
+    "title": "A curb extension needs a drainage route",
+    "description": "The new edge must work with water moving along the original gutter.",
+    "alt": "A curb extension needs a drainage route. The new edge must work with water moving along the original gutter.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-curb-extension-needs-a-drainage-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-curb-extension-needs-a-drainage-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "curb extension details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/curb-extensions/"
+    ],
+    "concept": true,
+    "family": "curb-extensions",
+    "family_label": "Curb extension details"
+  },
+  {
+    "id": "detail-planting-should-support-the-corner-sightline",
+    "title": "Planting should support the corner sightline",
+    "description": "Use the extension without hiding the users who need to see each other.",
+    "alt": "Planting should support the corner sightline. Use the extension without hiding the users who need to see each other.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-planting-should-support-the-corner-sightline.webp",
+    "thumb": "/illustrations/details/thumbs/detail-planting-should-support-the-corner-sightline.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "curb extension details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/curb-extensions/"
+    ],
+    "concept": true,
+    "family": "curb-extensions",
+    "family_label": "Curb extension details"
+  },
+  {
+    "id": "detail-a-paint-and-post-extension-still-needs-a-clear-path",
+    "title": "A paint-and-post extension still needs a clear path",
+    "description": "A quick-build edge should make the waiting area and crossing route easy to read.",
+    "alt": "A paint-and-post extension still needs a clear path. A quick-build edge should make the waiting area and crossing route easy to read.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-paint-and-post-extension-still-needs-a-clear-path.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-paint-and-post-extension-still-needs-a-clear-path.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "curb extension details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/curb-extensions/"
+    ],
+    "concept": true,
+    "family": "curb-extensions",
+    "family_label": "Curb extension details"
+  },
+  {
+    "id": "detail-a-refuge-provides-a-place-between-traffic-streams",
+    "title": "A refuge provides a place between traffic streams",
+    "description": "The island separates a long crossing into distinct crossing movements.",
+    "alt": "A refuge provides a place between traffic streams. The island separates a long crossing into distinct crossing movements.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-refuge-provides-a-place-between-traffic-streams.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-refuge-provides-a-place-between-traffic-streams.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing refuge details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/pedestrian-safety-islands/"
+    ],
+    "concept": true,
+    "family": "refuges",
+    "family_label": "Crossing refuge details"
+  },
+  {
+    "id": "detail-a-staggered-refuge-changes-the-walking-route",
+    "title": "A staggered refuge changes the walking route",
+    "description": "An offset passage can orient people toward the next traffic approach.",
+    "alt": "A staggered refuge changes the walking route. An offset passage can orient people toward the next traffic approach.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-staggered-refuge-changes-the-walking-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-staggered-refuge-changes-the-walking-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing refuge details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/pedestrian-safety-islands/"
+    ],
+    "concept": true,
+    "family": "refuges",
+    "family_label": "Crossing refuge details"
+  },
+  {
+    "id": "detail-a-refuge-must-fit-more-than-one-person",
+    "title": "A refuge must fit more than one person",
+    "description": "Group arrivals change the waiting-space demand in the middle of a crossing.",
+    "alt": "A refuge must fit more than one person. Group arrivals change the waiting-space demand in the middle of a crossing.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-refuge-must-fit-more-than-one-person.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-refuge-must-fit-more-than-one-person.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing refuge details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/pedestrian-safety-islands/"
+    ],
+    "concept": true,
+    "family": "refuges",
+    "family_label": "Crossing refuge details"
+  },
+  {
+    "id": "detail-a-bicycle-needs-a-complete-waiting-footprint",
+    "title": "A bicycle needs a complete waiting footprint",
+    "description": "A refuge used by riders must hold the bicycle without projecting into traffic.",
+    "alt": "A bicycle needs a complete waiting footprint. A refuge used by riders must hold the bicycle without projecting into traffic.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-bicycle-needs-a-complete-waiting-footprint.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bicycle-needs-a-complete-waiting-footprint.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing refuge details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/pedestrian-safety-islands/"
+    ],
+    "concept": true,
+    "family": "refuges",
+    "family_label": "Crossing refuge details"
+  },
+  {
+    "id": "detail-a-refuge-opening-is-part-of-the-accessible-route",
+    "title": "A refuge opening is part of the accessible route",
+    "description": "The passage through an island needs continuity, clear space, and deliberate level changes.",
+    "alt": "A refuge opening is part of the accessible route. The passage through an island needs continuity, clear space, and deliberate level changes.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-refuge-opening-is-part-of-the-accessible-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-refuge-opening-is-part-of-the-accessible-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing refuge details"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/pedestrian-safety-islands/"
+    ],
+    "concept": true,
+    "family": "refuges",
+    "family_label": "Crossing refuge details"
+  },
+  {
+    "id": "detail-a-deployed-bus-ramp-needs-a-clear-landing",
+    "title": "A deployed bus ramp needs a clear landing",
+    "description": "The bus door, ramp, and platform space form one boarding movement.",
+    "alt": "A deployed bus ramp needs a clear landing. The bus door, ramp, and platform space form one boarding movement.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-deployed-bus-ramp-needs-a-clear-landing.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-deployed-bus-ramp-needs-a-clear-landing.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus boarding access"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "boarding-access",
+    "family_label": "Bus boarding access"
+  },
+  {
+    "id": "detail-a-front-door-queue-needs-an-exit-path",
+    "title": "A front-door queue needs an exit path",
+    "description": "Waiting passengers should not block those leaving the bus.",
+    "alt": "A front-door queue needs an exit path. Waiting passengers should not block those leaving the bus.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-front-door-queue-needs-an-exit-path.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-front-door-queue-needs-an-exit-path.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus boarding access"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "boarding-access",
+    "family_label": "Bus boarding access"
+  },
+  {
+    "id": "detail-rear-door-alighting-needs-usable-platform-space",
+    "title": "Rear-door alighting needs usable platform space",
+    "description": "Passengers leaving a rear door need a landing and a clear path onward.",
+    "alt": "Rear-door alighting needs usable platform space. Passengers leaving a rear door need a landing and a clear path onward.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-rear-door-alighting-needs-usable-platform-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-rear-door-alighting-needs-usable-platform-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus boarding access"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "boarding-access",
+    "family_label": "Bus boarding access"
+  },
+  {
+    "id": "detail-a-shelter-should-not-block-bus-door-access",
+    "title": "A shelter should not block bus-door access",
+    "description": "Coordinate the shelter panels and seating with the actual boarding path.",
+    "alt": "A shelter should not block bus-door access. Coordinate the shelter panels and seating with the actual boarding path.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-shelter-should-not-block-bus-door-access.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-shelter-should-not-block-bus-door-access.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus boarding access"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "boarding-access",
+    "family_label": "Bus boarding access"
+  },
+  {
+    "id": "detail-a-boarding-connection-crosses-the-bikeway",
+    "title": "A boarding connection crosses the bikeway",
+    "description": "Make the pedestrian route to an island evident to riders and passengers.",
+    "alt": "A boarding connection crosses the bikeway. Make the pedestrian route to an island evident to riders and passengers.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-boarding-connection-crosses-the-bikeway.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-boarding-connection-crosses-the-bikeway.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus boarding access"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "boarding-access",
+    "family_label": "Bus boarding access"
+  },
+  {
+    "id": "detail-a-shelter-provides-weather-protection",
+    "title": "A shelter provides weather protection",
+    "description": "Locate cover where people can wait without losing a clear boarding path.",
+    "alt": "A shelter provides weather protection. Locate cover where people can wait without losing a clear boarding path.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-shelter-provides-weather-protection.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-shelter-provides-weather-protection.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus stop elements"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/transit-streets/bus-stops/"
+    ],
+    "concept": true,
+    "family": "stop-amenities",
+    "family_label": "Bus stop elements"
+  },
+  {
+    "id": "detail-a-stop-sign-identifies-the-boarding-place",
+    "title": "A stop sign identifies the boarding place",
+    "description": "The stop marker should connect the service identity to a usable waiting location.",
+    "alt": "A stop sign identifies the boarding place. The stop marker should connect the service identity to a usable waiting location.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-stop-sign-identifies-the-boarding-place.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-stop-sign-identifies-the-boarding-place.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus stop elements"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/transit-streets/bus-stops/"
+    ],
+    "concept": true,
+    "family": "stop-amenities",
+    "family_label": "Bus stop elements"
+  },
+  {
+    "id": "detail-seating-supports-a-range-of-waiting-users",
+    "title": "Seating supports a range of waiting users",
+    "description": "A bench is useful when people can approach it and wait beside it.",
+    "alt": "Seating supports a range of waiting users. A bench is useful when people can approach it and wait beside it.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-seating-supports-a-range-of-waiting-users.webp",
+    "thumb": "/illustrations/details/thumbs/detail-seating-supports-a-range-of-waiting-users.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus stop elements"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/transit-streets/bus-stops/"
+    ],
+    "concept": true,
+    "family": "stop-amenities",
+    "family_label": "Bus stop elements"
+  },
+  {
+    "id": "detail-lighting-belongs-where-passengers-wait",
+    "title": "Lighting belongs where passengers wait",
+    "description": "Coordinate illumination with the stop, approach route, and information display.",
+    "alt": "Lighting belongs where passengers wait. Coordinate illumination with the stop, approach route, and information display.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-lighting-belongs-where-passengers-wait.webp",
+    "thumb": "/illustrations/details/thumbs/detail-lighting-belongs-where-passengers-wait.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus stop elements"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/transit-streets/bus-stops/"
+    ],
+    "concept": true,
+    "family": "stop-amenities",
+    "family_label": "Bus stop elements"
+  },
+  {
+    "id": "detail-a-bus-stop-needs-an-uncluttered-information-zone",
+    "title": "A bus stop needs an uncluttered information zone",
+    "description": "Group the stop sign and service information while protecting the waiting path.",
+    "alt": "A bus stop needs an uncluttered information zone. Group the stop sign and service information while protecting the waiting path.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-bus-stop-needs-an-uncluttered-information-zone.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bus-stop-needs-an-uncluttered-information-zone.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bus stop elements"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/transit-streets/bus-stops/"
+    ],
+    "concept": true,
+    "family": "stop-amenities",
+    "family_label": "Bus stop elements"
+  },
+  {
+    "id": "detail-a-perpendicular-ramp-joins-the-crossing-route",
+    "title": "A perpendicular ramp joins the crossing route",
+    "description": "Read the ramp as an approach, sloped transition, and street crossing connection.",
+    "alt": "A perpendicular ramp joins the crossing route. Read the ramp as an approach, sloped transition, and street crossing connection.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-perpendicular-ramp-joins-the-crossing-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-perpendicular-ramp-joins-the-crossing-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "curb ramp components"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "ramps",
+    "family_label": "Curb ramp components"
+  },
+  {
+    "id": "detail-a-parallel-ramp-lowers-the-sidewalk-route",
+    "title": "A parallel ramp lowers the sidewalk route",
+    "description": "A parallel arrangement brings the route down to a lower landing at the street edge.",
+    "alt": "A parallel ramp lowers the sidewalk route. A parallel arrangement brings the route down to a lower landing at the street edge.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-parallel-ramp-lowers-the-sidewalk-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-parallel-ramp-lowers-the-sidewalk-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "curb ramp components"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "ramps",
+    "family_label": "Curb ramp components"
+  },
+  {
+    "id": "detail-a-blended-transition-changes-the-entire-corner",
+    "title": "A blended transition changes the entire corner",
+    "description": "A broad transition needs clear cues for the edge between walking and vehicle space.",
+    "alt": "A blended transition changes the entire corner. A broad transition needs clear cues for the edge between walking and vehicle space.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-blended-transition-changes-the-entire-corner.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-blended-transition-changes-the-entire-corner.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "curb ramp components"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "ramps",
+    "family_label": "Curb ramp components"
+  },
+  {
+    "id": "detail-detectable-warnings-mark-a-boundary",
+    "title": "Detectable warnings mark a boundary",
+    "description": "The warning surface should communicate the street edge within a coherent crossing route.",
+    "alt": "Detectable warnings mark a boundary. The warning surface should communicate the street edge within a coherent crossing route.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-detectable-warnings-mark-a-boundary.webp",
+    "thumb": "/illustrations/details/thumbs/detail-detectable-warnings-mark-a-boundary.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "curb ramp components"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "ramps",
+    "family_label": "Curb ramp components"
+  },
+  {
+    "id": "detail-a-ramp-landing-is-usable-space",
+    "title": "A ramp landing is usable space",
+    "description": "The top or bottom of a ramp needs room to change direction and continue.",
+    "alt": "A ramp landing is usable space. The top or bottom of a ramp needs room to change direction and continue.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-ramp-landing-is-usable-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-ramp-landing-is-usable-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "curb ramp components"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "ramps",
+    "family_label": "Curb ramp components"
+  },
+  {
+    "id": "detail-a-parked-vehicle-can-hide-a-waiting-pedestrian",
+    "title": "A parked vehicle can hide a waiting pedestrian",
+    "description": "The approach sightline depends on objects between the driver and crossing.",
+    "alt": "A parked vehicle can hide a waiting pedestrian. The approach sightline depends on objects between the driver and crossing.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-parked-vehicle-can-hide-a-waiting-pedestrian.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-parked-vehicle-can-hide-a-waiting-pedestrian.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing visibility"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/"
+    ],
+    "concept": true,
+    "family": "daylighting",
+    "family_label": "Crossing visibility"
+  },
+  {
+    "id": "detail-low-planting-helps-keep-the-corner-visible",
+    "title": "Low planting helps keep the corner visible",
+    "description": "The planting selection should support the view between approaching users.",
+    "alt": "Low planting helps keep the corner visible. The planting selection should support the view between approaching users.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-low-planting-helps-keep-the-corner-visible.webp",
+    "thumb": "/illustrations/details/thumbs/detail-low-planting-helps-keep-the-corner-visible.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing visibility"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/"
+    ],
+    "concept": true,
+    "family": "daylighting",
+    "family_label": "Crossing visibility"
+  },
+  {
+    "id": "detail-a-clear-corner-helps-riders-see-pedestrians",
+    "title": "A clear corner helps riders see pedestrians",
+    "description": "People crossing a bikeway need to be visible before they enter the riding path.",
+    "alt": "A clear corner helps riders see pedestrians. People crossing a bikeway need to be visible before they enter the riding path.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-clear-corner-helps-riders-see-pedestrians.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-clear-corner-helps-riders-see-pedestrians.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing visibility"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/"
+    ],
+    "concept": true,
+    "family": "daylighting",
+    "family_label": "Crossing visibility"
+  },
+  {
+    "id": "detail-a-curb-extension-moves-the-waiting-point-forward",
+    "title": "A curb extension moves the waiting point forward",
+    "description": "A visible waiting position can improve the relationship between people crossing and drivers.",
+    "alt": "A curb extension moves the waiting point forward. A visible waiting position can improve the relationship between people crossing and drivers.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-curb-extension-moves-the-waiting-point-forward.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-curb-extension-moves-the-waiting-point-forward.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing visibility"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/"
+    ],
+    "concept": true,
+    "family": "daylighting",
+    "family_label": "Crossing visibility"
+  },
+  {
+    "id": "detail-street-furniture-can-block-a-useful-sightline",
+    "title": "Street furniture can block a useful sightline",
+    "description": "Signs, shelters, and cabinets need a visibility check as well as a space check.",
+    "alt": "Street furniture can block a useful sightline. Signs, shelters, and cabinets need a visibility check as well as a space check.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-street-furniture-can-block-a-useful-sightline.webp",
+    "thumb": "/illustrations/details/thumbs/detail-street-furniture-can-block-a-useful-sightline.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "crossing visibility"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/"
+    ],
+    "concept": true,
+    "family": "daylighting",
+    "family_label": "Crossing visibility"
+  },
+  {
+    "id": "detail-a-speed-hump-uses-a-continuous-rounded-profile",
+    "title": "A speed hump uses a continuous rounded profile",
+    "description": "The roadway rises and falls over a rounded vertical change.",
+    "alt": "A speed hump uses a continuous rounded profile. The roadway rises and falls over a rounded vertical change.",
+    "category": "Traffic calming",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-speed-hump-uses-a-continuous-rounded-profile.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-speed-hump-uses-a-continuous-rounded-profile.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "traffic calming profiles"
+    ],
+    "related": [
+      "/topics/speed-and-calming/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-hump/"
+    ],
+    "concept": true,
+    "family": "profiles",
+    "family_label": "Traffic calming profiles"
+  },
+  {
+    "id": "detail-a-speed-table-has-a-raised-flat-top",
+    "title": "A speed table has a raised flat top",
+    "description": "Two ramps connect a flat raised portion to the surrounding pavement.",
+    "alt": "A speed table has a raised flat top. Two ramps connect a flat raised portion to the surrounding pavement.",
+    "category": "Traffic calming",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-speed-table-has-a-raised-flat-top.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-speed-table-has-a-raised-flat-top.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "traffic calming profiles"
+    ],
+    "related": [
+      "/topics/speed-and-calming/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-table/"
+    ],
+    "concept": true,
+    "family": "profiles",
+    "family_label": "Traffic calming profiles"
+  },
+  {
+    "id": "detail-a-raised-crossing-combines-a-table-and-walking-route",
+    "title": "A raised crossing combines a table and walking route",
+    "description": "The raised surface carries a crossing through the roadway.",
+    "alt": "A raised crossing combines a table and walking route. The raised surface carries a crossing through the roadway.",
+    "category": "Traffic calming",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-raised-crossing-combines-a-table-and-walking-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-raised-crossing-combines-a-table-and-walking-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "traffic calming profiles"
+    ],
+    "related": [
+      "/topics/speed-and-calming/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-table/"
+    ],
+    "concept": true,
+    "family": "profiles",
+    "family_label": "Traffic calming profiles"
+  },
+  {
+    "id": "detail-a-speed-cushion-leaves-wheel-path-openings",
+    "title": "A speed cushion leaves wheel-path openings",
+    "description": "Separated raised elements create gaps that some wider vehicles can use.",
+    "alt": "A speed cushion leaves wheel-path openings. Separated raised elements create gaps that some wider vehicles can use.",
+    "category": "Traffic calming",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-speed-cushion-leaves-wheel-path-openings.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-speed-cushion-leaves-wheel-path-openings.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "traffic calming profiles"
+    ],
+    "related": [
+      "/topics/speed-and-calming/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-cushion/"
+    ],
+    "concept": true,
+    "family": "profiles",
+    "family_label": "Traffic calming profiles"
+  },
+  {
+    "id": "detail-a-raised-driveway-can-preserve-the-sidewalk-line",
+    "title": "A raised driveway can preserve the sidewalk line",
+    "description": "The pedestrian route continues while vehicles climb across the sidewalk edge.",
+    "alt": "A raised driveway can preserve the sidewalk line. The pedestrian route continues while vehicles climb across the sidewalk edge.",
+    "category": "Traffic calming",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-raised-driveway-can-preserve-the-sidewalk-line.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-raised-driveway-can-preserve-the-sidewalk-line.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "traffic calming profiles"
+    ],
+    "related": [
+      "/topics/speed-and-calming/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/vertical-speed-control-elements/speed-table/"
+    ],
+    "concept": true,
+    "family": "profiles",
+    "family_label": "Traffic calming profiles"
+  },
+  {
+    "id": "detail-a-bike-lane-line-separates-adjacent-functions",
+    "title": "A bike-lane line separates adjacent functions",
+    "description": "A lane line defines a boundary; it is not a physical separator.",
+    "alt": "A bike-lane line separates adjacent functions. A lane line defines a boundary; it is not a physical separator.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-bike-lane-line-separates-adjacent-functions.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bike-lane-line-separates-adjacent-functions.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "reading pavement markings"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "marking-meaning",
+    "family_label": "Reading pavement markings"
+  },
+  {
+    "id": "detail-a-buffer-is-space-with-its-own-purpose",
+    "title": "A buffer is space with its own purpose",
+    "description": "The area between lane edges can separate uses and hold vertical elements.",
+    "alt": "A buffer is space with its own purpose. The area between lane edges can separate uses and hold vertical elements.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-buffer-is-space-with-its-own-purpose.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-buffer-is-space-with-its-own-purpose.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "reading pavement markings"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "marking-meaning",
+    "family_label": "Reading pavement markings"
+  },
+  {
+    "id": "detail-green-pavement-highlights-the-bicycling-space",
+    "title": "Green pavement highlights the bicycling space",
+    "description": "Color can draw attention to where bicyclists travel or cross a conflict.",
+    "alt": "Green pavement highlights the bicycling space. Color can draw attention to where bicyclists travel or cross a conflict.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-green-pavement-highlights-the-bicycling-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-green-pavement-highlights-the-bicycling-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "reading pavement markings"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "marking-meaning",
+    "family_label": "Reading pavement markings"
+  },
+  {
+    "id": "detail-a-directional-arrow-explains-the-intended-movement",
+    "title": "A directional arrow explains the intended movement",
+    "description": "A clear arrow supports the lane assignment shown by the street geometry.",
+    "alt": "A directional arrow explains the intended movement. A clear arrow supports the lane assignment shown by the street geometry.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-directional-arrow-explains-the-intended-movement.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-directional-arrow-explains-the-intended-movement.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "reading pavement markings"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "marking-meaning",
+    "family_label": "Reading pavement markings"
+  },
+  {
+    "id": "detail-a-crosswalk-connects-two-walking-routes",
+    "title": "A crosswalk connects two walking routes",
+    "description": "The marked crossing works as part of a continuous pedestrian route.",
+    "alt": "A crosswalk connects two walking routes. The marked crossing works as part of a continuous pedestrian route.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-crosswalk-connects-two-walking-routes.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-crosswalk-connects-two-walking-routes.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "reading pavement markings"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "marking-meaning",
+    "family_label": "Reading pavement markings"
+  },
+  {
+    "id": "detail-the-island-entrance-is-the-main-crossing-point",
+    "title": "The island entrance is the main crossing point",
+    "description": "Concentrate the explanation on where passengers cross the bicycle route.",
+    "alt": "The island entrance is the main crossing point. Concentrate the explanation on where passengers cross the bicycle route.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-island-entrance-is-the-main-crossing-point.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-island-entrance-is-the-main-crossing-point.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bikes at transit stops"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "transit-conflicts",
+    "family_label": "Bikes at transit stops"
+  },
+  {
+    "id": "detail-a-waiting-queue-should-stay-off-the-bikeway",
+    "title": "A waiting queue should stay off the bikeway",
+    "description": "The passenger queue needs room beside the bicycle path.",
+    "alt": "A waiting queue should stay off the bikeway. The passenger queue needs room beside the bicycle path.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-waiting-queue-should-stay-off-the-bikeway.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-waiting-queue-should-stay-off-the-bikeway.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bikes at transit stops"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "transit-conflicts",
+    "family_label": "Bikes at transit stops"
+  },
+  {
+    "id": "detail-alighting-passengers-need-time-to-orient",
+    "title": "Alighting passengers need time to orient",
+    "description": "A platform gives people a place to step off before crossing the bikeway.",
+    "alt": "Alighting passengers need time to orient. A platform gives people a place to step off before crossing the bikeway.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-alighting-passengers-need-time-to-orient.webp",
+    "thumb": "/illustrations/details/thumbs/detail-alighting-passengers-need-time-to-orient.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bikes at transit stops"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "transit-conflicts",
+    "family_label": "Bikes at transit stops"
+  },
+  {
+    "id": "detail-the-bikeway-should-remain-obvious-behind-the-stop",
+    "title": "The bikeway should remain obvious behind the stop",
+    "description": "A coherent edge helps riders and passengers understand where bicycling continues.",
+    "alt": "The bikeway should remain obvious behind the stop. A coherent edge helps riders and passengers understand where bicycling continues.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-bikeway-should-remain-obvious-behind-the-stop.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-bikeway-should-remain-obvious-behind-the-stop.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bikes at transit stops"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "transit-conflicts",
+    "family_label": "Bikes at transit stops"
+  },
+  {
+    "id": "detail-a-shared-stop-area-needs-an-explicit-operating-story",
+    "title": "A shared stop area needs an explicit operating story",
+    "description": "Where users share space, the illustration should make the expected movement clear.",
+    "alt": "A shared stop area needs an explicit operating story. Where users share space, the illustration should make the expected movement clear.",
+    "category": "Transit",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-shared-stop-area-needs-an-explicit-operating-story.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-shared-stop-area-needs-an-explicit-operating-story.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "bikes at transit stops"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/transit-stops/boarding-islands/"
+    ],
+    "concept": true,
+    "family": "transit-conflicts",
+    "family_label": "Bikes at transit stops"
+  },
+  {
+    "id": "detail-the-parked-bicycle-is-larger-than-its-rack",
+    "title": "The parked bicycle is larger than its rack",
+    "description": "Test the full bicycle footprint when locating a rack.",
+    "alt": "The parked bicycle is larger than its rack. Test the full bicycle footprint when locating a rack.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-the-parked-bicycle-is-larger-than-its-rack.webp",
+    "thumb": "/illustrations/details/thumbs/detail-the-parked-bicycle-is-larger-than-its-rack.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle rack access"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "rack-access",
+    "family_label": "Bicycle rack access"
+  },
+  {
+    "id": "detail-a-rack-bank-needs-an-approach-aisle",
+    "title": "A rack bank needs an approach aisle",
+    "description": "Users need room to walk a bicycle into and out of parking.",
+    "alt": "A rack bank needs an approach aisle. Users need room to walk a bicycle into and out of parking.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-rack-bank-needs-an-approach-aisle.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-rack-bank-needs-an-approach-aisle.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle rack access"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "rack-access",
+    "family_label": "Bicycle rack access"
+  },
+  {
+    "id": "detail-a-cargo-bike-bay-needs-an-open-end",
+    "title": "A cargo-bike bay needs an open end",
+    "description": "A long cycle benefits from a straightforward roll-in and roll-out path.",
+    "alt": "A cargo-bike bay needs an open end. A long cycle benefits from a straightforward roll-in and roll-out path.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-cargo-bike-bay-needs-an-open-end.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-cargo-bike-bay-needs-an-open-end.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle rack access"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "rack-access",
+    "family_label": "Bicycle rack access"
+  },
+  {
+    "id": "detail-bike-parking-should-preserve-storefront-access",
+    "title": "Bike parking should preserve storefront access",
+    "description": "Rack positions should respect doorways and the people entering them.",
+    "alt": "Bike parking should preserve storefront access. Rack positions should respect doorways and the people entering them.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-bike-parking-should-preserve-storefront-access.webp",
+    "thumb": "/illustrations/details/thumbs/detail-bike-parking-should-preserve-storefront-access.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle rack access"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "rack-access",
+    "family_label": "Bicycle rack access"
+  },
+  {
+    "id": "detail-a-curbside-rack-needs-a-safe-approach",
+    "title": "A curbside rack needs a safe approach",
+    "description": "The route to a bike corral matters as much as the parking arrangement.",
+    "alt": "A curbside rack needs a safe approach. The route to a bike corral matters as much as the parking arrangement.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-curbside-rack-needs-a-safe-approach.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-curbside-rack-needs-a-safe-approach.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bicycle rack access"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/maintenance-and-operations/bike-and-scooter-parking/"
+    ],
+    "concept": true,
+    "family": "rack-access",
+    "family_label": "Bicycle rack access"
+  },
+  {
+    "id": "detail-a-crossing-begins-before-the-curb",
+    "title": "A crossing begins before the curb",
+    "description": "The sidewalk approach should lead naturally to the crossing location.",
+    "alt": "A crossing begins before the curb. The sidewalk approach should lead naturally to the crossing location.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-crossing-begins-before-the-curb.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-crossing-begins-before-the-curb.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "continuous crossing routes"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "crossing-path",
+    "family_label": "Continuous crossing routes"
+  },
+  {
+    "id": "detail-a-wide-crossing-serves-group-movement",
+    "title": "A wide crossing serves group movement",
+    "description": "Busy pedestrian arrivals need space through the whole crossing route.",
+    "alt": "A wide crossing serves group movement. Busy pedestrian arrivals need space through the whole crossing route.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-wide-crossing-serves-group-movement.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-wide-crossing-serves-group-movement.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "continuous crossing routes"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "crossing-path",
+    "family_label": "Continuous crossing routes"
+  },
+  {
+    "id": "detail-a-diagonal-desire-line-can-expose-a-layout-mismatch",
+    "title": "A diagonal desire line can expose a layout mismatch",
+    "description": "If the direct route differs from the designed route, show both during concept review.",
+    "alt": "A diagonal desire line can expose a layout mismatch. If the direct route differs from the designed route, show both during concept review.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-diagonal-desire-line-can-expose-a-layout-mismatch.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-diagonal-desire-line-can-expose-a-layout-mismatch.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "continuous crossing routes"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "crossing-path",
+    "family_label": "Continuous crossing routes"
+  },
+  {
+    "id": "detail-a-far-side-landing-should-stay-clear",
+    "title": "A far-side landing should stay clear",
+    "description": "The crossing destination needs room for people to leave the roadway.",
+    "alt": "A far-side landing should stay clear. The crossing destination needs room for people to leave the roadway.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-far-side-landing-should-stay-clear.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-far-side-landing-should-stay-clear.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "continuous crossing routes"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "crossing-path",
+    "family_label": "Continuous crossing routes"
+  },
+  {
+    "id": "detail-an-island-creates-a-two-stage-crossing-route",
+    "title": "An island creates a two-stage crossing route",
+    "description": "Each crossing segment needs its own clear approach and arrival space.",
+    "alt": "An island creates a two-stage crossing route. Each crossing segment needs its own clear approach and arrival space.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-an-island-creates-a-two-stage-crossing-route.webp",
+    "thumb": "/illustrations/details/thumbs/detail-an-island-creates-a-two-stage-crossing-route.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "continuous crossing routes"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "crossing-path",
+    "family_label": "Continuous crossing routes"
+  },
+  {
+    "id": "detail-a-raised-bikeway-needs-a-clear-entry-transition",
+    "title": "A raised bikeway needs a clear entry transition",
+    "description": "The change in level should preserve a smooth and legible bicycling route.",
+    "alt": "A raised bikeway needs a clear entry transition. The change in level should preserve a smooth and legible bicycling route.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-raised-bikeway-needs-a-clear-entry-transition.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-raised-bikeway-needs-a-clear-entry-transition.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "raised bikeway transitions"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "transitions",
+    "family_label": "Raised bikeway transitions"
+  },
+  {
+    "id": "detail-a-driveway-crossing-changes-the-bikeway-edge",
+    "title": "A driveway crossing changes the bikeway edge",
+    "description": "A bikeway across a driveway needs a continuous path and a clear vehicle crossing.",
+    "alt": "A driveway crossing changes the bikeway edge. A bikeway across a driveway needs a continuous path and a clear vehicle crossing.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-driveway-crossing-changes-the-bikeway-edge.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-driveway-crossing-changes-the-bikeway-edge.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "raised bikeway transitions"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "transitions",
+    "family_label": "Raised bikeway transitions"
+  },
+  {
+    "id": "detail-a-return-to-street-level-needs-a-smooth-connection",
+    "title": "A return to street level needs a smooth connection",
+    "description": "The raised facility should rejoin the street without a sudden pinch or ambiguous merge.",
+    "alt": "A return to street level needs a smooth connection. The raised facility should rejoin the street without a sudden pinch or ambiguous merge.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-return-to-street-level-needs-a-smooth-connection.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-return-to-street-level-needs-a-smooth-connection.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "raised bikeway transitions"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "transitions",
+    "family_label": "Raised bikeway transitions"
+  },
+  {
+    "id": "detail-a-continuous-sidewalk-carries-the-walking-line",
+    "title": "A continuous sidewalk carries the walking line",
+    "description": "The visual and physical sidewalk route continues across a minor entrance.",
+    "alt": "A continuous sidewalk carries the walking line. The visual and physical sidewalk route continues across a minor entrance.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-continuous-sidewalk-carries-the-walking-line.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-continuous-sidewalk-carries-the-walking-line.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "side-street crossings"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "side-streets",
+    "family_label": "Side-street crossings"
+  },
+  {
+    "id": "detail-a-raised-side-street-crossing-changes-vehicle-entry",
+    "title": "A raised side-street crossing changes vehicle entry",
+    "description": "The crossing surface marks a transition into the side street.",
+    "alt": "A raised side-street crossing changes vehicle entry. The crossing surface marks a transition into the side street.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-raised-side-street-crossing-changes-vehicle-entry.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-raised-side-street-crossing-changes-vehicle-entry.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "side-street crossings"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "side-streets",
+    "family_label": "Side-street crossings"
+  },
+  {
+    "id": "detail-a-tight-entrance-can-reduce-the-crossing-span",
+    "title": "A tight entrance can reduce the crossing span",
+    "description": "Corner geometry determines how much roadway a person must cross.",
+    "alt": "A tight entrance can reduce the crossing span. Corner geometry determines how much roadway a person must cross.",
+    "category": "Walking and accessibility",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-tight-entrance-can-reduce-the-crossing-span.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-tight-entrance-can-reduce-the-crossing-span.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "side-street crossings"
+    ],
+    "related": [
+      "/topics/crosswalks/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/crosswalks-and-crossings/crosswalks/"
+    ],
+    "concept": true,
+    "family": "side-streets",
+    "family_label": "Side-street crossings"
+  },
+  {
+    "id": "detail-a-separator-must-leave-a-route-for-water",
+    "title": "A separator must leave a route for water",
+    "description": "A barrier that blocks the gutter can move ponding into the riding space.",
+    "alt": "A separator must leave a route for water. A barrier that blocks the gutter can move ponding into the riding space.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-separator-must-leave-a-route-for-water.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-separator-must-leave-a-route-for-water.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway drainage details"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "drainage",
+    "family_label": "Bikeway drainage details"
+  },
+  {
+    "id": "detail-an-inlet-should-not-become-the-riding-line",
+    "title": "An inlet should not become the riding line",
+    "description": "Locate and detail drainage so the normal bicycle path remains smooth.",
+    "alt": "An inlet should not become the riding line. Locate and detail drainage so the normal bicycle path remains smooth.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-an-inlet-should-not-become-the-riding-line.webp",
+    "thumb": "/illustrations/details/thumbs/detail-an-inlet-should-not-become-the-riding-line.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway drainage details"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "drainage",
+    "family_label": "Bikeway drainage details"
+  },
+  {
+    "id": "detail-a-planted-buffer-needs-a-deliberate-inlet-opening",
+    "title": "A planted buffer needs a deliberate inlet opening",
+    "description": "Stormwater planting works through a planned connection from the roadway.",
+    "alt": "A planted buffer needs a deliberate inlet opening. Stormwater planting works through a planned connection from the roadway.",
+    "category": "Bikeways",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-planted-buffer-needs-a-deliberate-inlet-opening.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-planted-buffer-needs-a-deliberate-inlet-opening.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "bikeway drainage details"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "family": "drainage",
+    "family_label": "Bikeway drainage details"
+  },
+  {
+    "id": "detail-a-bus-is-wider-in-operation-than-its-body",
+    "title": "A bus is wider in operation than its body",
+    "description": "The illustration distinguishes the body, mirrors, and operating envelope.",
+    "alt": "A bus is wider in operation than its body. The illustration distinguishes the body, mirrors, and operating envelope.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-bus-is-wider-in-operation-than-its-body.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bus-is-wider-in-operation-than-its-body.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "vehicle operating envelopes"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "vehicles",
+    "family_label": "Vehicle operating envelopes"
+  },
+  {
+    "id": "detail-a-delivery-vehicle-needs-space-for-its-equipment",
+    "title": "A delivery vehicle needs space for its equipment",
+    "description": "Doors and mirrors change the space used by a working vehicle.",
+    "alt": "A delivery vehicle needs space for its equipment. Doors and mirrors change the space used by a working vehicle.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-delivery-vehicle-needs-space-for-its-equipment.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-delivery-vehicle-needs-space-for-its-equipment.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "vehicle operating envelopes"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "vehicles",
+    "family_label": "Vehicle operating envelopes"
+  },
+  {
+    "id": "detail-a-general-lane-is-an-allocation-of-street-space",
+    "title": "A general lane is an allocation of street space",
+    "description": "The lane boundary and vehicle footprint are different dimensions.",
+    "alt": "A general lane is an allocation of street space. The lane boundary and vehicle footprint are different dimensions.",
+    "category": "Markings and operations",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-general-lane-is-an-allocation-of-street-space.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-general-lane-is-an-allocation-of-street-space.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "vehicle operating envelopes"
+    ],
+    "related": [
+      "/topics/striping-intersections/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"
+    ],
+    "concept": true,
+    "family": "vehicles",
+    "family_label": "Vehicle operating envelopes"
+  },
+  {
+    "id": "detail-a-bicycle-queue-needs-space-before-the-crossing",
+    "title": "A bicycle queue needs space before the crossing",
+    "description": "A waiting area should keep stopped riders clear of the pedestrian route.",
+    "alt": "A bicycle queue needs space before the crossing. A waiting area should keep stopped riders clear of the pedestrian route.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-bicycle-queue-needs-space-before-the-crossing.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-bicycle-queue-needs-space-before-the-crossing.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "signalized waiting spaces"
+    ],
+    "related": [
+      "/topics/signals/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-safe-intersections/design-strategies-for-signalized-intersections/"
+    ],
+    "concept": true,
+    "family": "waiting",
+    "family_label": "Signalized waiting spaces"
+  },
+  {
+    "id": "detail-a-pedestrian-corner-holds-people-between-cycles",
+    "title": "A pedestrian corner holds people between cycles",
+    "description": "Signal timing and arrivals affect how many people occupy the waiting area.",
+    "alt": "A pedestrian corner holds people between cycles. Signal timing and arrivals affect how many people occupy the waiting area.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-pedestrian-corner-holds-people-between-cycles.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-pedestrian-corner-holds-people-between-cycles.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "signalized waiting spaces"
+    ],
+    "related": [
+      "/topics/signals/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-safe-intersections/design-strategies-for-signalized-intersections/"
+    ],
+    "concept": true,
+    "family": "waiting",
+    "family_label": "Signalized waiting spaces"
+  },
+  {
+    "id": "detail-a-refuge-queue-needs-a-clear-exit",
+    "title": "A refuge queue needs a clear exit",
+    "description": "A middle waiting space should accommodate arrivals while keeping the next crossing reachable.",
+    "alt": "A refuge queue needs a clear exit. A middle waiting space should accommodate arrivals while keeping the next crossing reachable.",
+    "category": "Intersections and crossings",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-refuge-queue-needs-a-clear-exit.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-refuge-queue-needs-a-clear-exit.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "signalized waiting spaces"
+    ],
+    "related": [
+      "/topics/signals/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-safe-intersections/design-strategies-for-signalized-intersections/"
+    ],
+    "concept": true,
+    "family": "waiting",
+    "family_label": "Signalized waiting spaces"
+  },
+  {
+    "id": "detail-a-dining-edge-should-contain-occupied-chairs",
+    "title": "A dining edge should contain occupied chairs",
+    "description": "Check the active dining footprint when assigning sidewalk space.",
+    "alt": "A dining edge should contain occupied chairs. Check the active dining footprint when assigning sidewalk space.",
+    "category": "Street context",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-dining-edge-should-contain-occupied-chairs.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-dining-edge-should-contain-occupied-chairs.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "public-realm circulation"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "public-realm",
+    "family_label": "Public-realm circulation"
+  },
+  {
+    "id": "detail-a-market-stall-needs-a-browsing-zone",
+    "title": "A market stall needs a browsing zone",
+    "description": "People looking at goods require space alongside the stall and walking route.",
+    "alt": "A market stall needs a browsing zone. People looking at goods require space alongside the stall and walking route.",
+    "category": "Street context",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-market-stall-needs-a-browsing-zone.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-market-stall-needs-a-browsing-zone.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "public-realm circulation"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "public-realm",
+    "family_label": "Public-realm circulation"
+  },
+  {
+    "id": "detail-a-doorway-queue-should-be-guided-into-a-waiting-zone",
+    "title": "A doorway queue should be guided into a waiting zone",
+    "description": "A clear queue location can preserve the route past a busy entrance.",
+    "alt": "A doorway queue should be guided into a waiting zone. A clear queue location can preserve the route past a busy entrance.",
+    "category": "Street context",
+    "view": "detail",
+    "src": "/illustrations/details/detail-a-doorway-queue-should-be-guided-into-a-waiting-zone.webp",
+    "thumb": "/illustrations/details/thumbs/detail-a-doorway-queue-should-be-guided-into-a-waiting-zone.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "public-realm circulation"
+    ],
+    "related": [
+      "/topics/accessibility/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-zones/"
+    ],
+    "concept": true,
+    "family": "public-realm",
+    "family_label": "Public-realm circulation"
+  }
+]

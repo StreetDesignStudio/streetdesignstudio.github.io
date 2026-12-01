@@ -516,7 +516,7 @@ window.__ready(() => {
     // 3. Keyboard shortcuts '[' (previous page) and ']' (next page)
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.querySelector('.sss-lb.open')) return;
+      if (document.querySelector('.sss-lb.open, dialog[open]')) return;
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       if (e.key === '[') {
@@ -664,9 +664,10 @@ window.__ready(() => {
     // Intercept clicks on any image link or standalone figure image inside main
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      if (e.target.closest('.sss-lb')) return;
+      if (e.target.closest('.sss-lb, dialog')) return;
       const a = e.target.closest('a[href]');
       if (a) {
+        if (a.hasAttribute('download')) return;
         const href = a.getAttribute('href') || '';
         if (IMG_EXT.test(href)) {
           e.preventDefault();
