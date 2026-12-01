@@ -101,5 +101,16 @@
     "local_integration": "Actual integration builder exercised against prepared source text with already-rendered artwork.",
     "deployment_gates": "The release workflow performs a clean rendering and site build, link and source checks, the complete illustration gate, and desktop/mobile browser regression tests before deployment."
   },
-  "scope": "Original explanatory diagrams accompany their cited guidance. Concept dimensions describe the drawing; the linked publisher text retains governing conditions and exceptions."
+  "scope": "Original explanatory diagrams accompany their cited guidance. Concept dimensions describe the drawing; the linked publisher text retains governing conditions and exceptions.",
+  "postprocessing_regressions": {
+    "exact_targets_after_list_formatting": 598,
+    "list_item_placements_restored": 71,
+    "introduction_and_list_placements_restored": 8,
+    "generic_editorial_cards_replaced": 2,
+    "placements_restored_by_replacing_generic_cards": 3,
+    "insertion_boundaries_outside_protected_content": 598,
+    "original_publisher_figure_exclusion": "PASS: native figures, images and numbered Figure references remain protected, including mixed generic/native controls.",
+    "homepage_mdx_compile": "PASS: actual Astro MDX plugin compiles the editorial-wrapper and standalone fallback cases.",
+    "homepage_repeat_build": "PASS: exactly one banner, identical repeat output, and original-source restoration."
+  }
 }

@@ -488,9 +488,8 @@ def explicit_targets(row):
     return [({'page': value} if isinstance(value, str) else value) for value in values]
 
 
-def find_target(text, target):
+def target_bounds(text, target):
     anchor = target.get('anchor') or urlsplit(target['page']).fragment
-    phrase = target.get('match', '')
     start, end = 0, len(text)
     if anchor:
         hit = re.search(r'\bid=["\']' + re.escape(anchor) + r'["\']', text)
@@ -511,7 +510,25 @@ def find_target(text, target):
             following = re.search(r'^#{2,6}\s+[^\n]+', text[hit.end():], re.M)
             if following and following.start() < 120:
                 start, end = section_bounds(text, hit.end() + following.start())
-    candidates = list(re.finditer(r'<p\b[^>]*>.*?</p>', text[start:end], re.S | re.I))
+    return start, end
+
+
+def find_target(text, target):
+    bounds = target_bounds(text, target)
+    if bounds is None:
+        return None
+    start, end = bounds
+    phrase = target.get('match', '')
+    anchor = target.get('anchor') or urlsplit(target['page']).fragment
+    # List normalization preserves the source wording, but moves some clauses
+    # into list items. An introduction and its immediately following list can
+    # also be the same original source paragraph. Keep exact phrase matching
+    # for all three forms, then lift the insertion outside the entire list.
+    candidates = list(re.finditer(r'<(?P<tag>p|li)\b[^>]*>.*?</(?P=tag)>',
+                                  text[start:end], re.S | re.I))
+    candidates += list(re.finditer(r'<p\b[^>]*>.*?</p>\s*<(?P<list>ol|ul)\b[^>]*>.*?</(?P=list)>',
+                                   text[start:end], re.S | re.I))
+    candidates.sort(key=lambda match: (match.start(), match.end()))
     if phrase:
         candidates = [m for m in candidates if normalized(phrase) in normalized(plain(m[0]))]
     if not candidates:
@@ -526,6 +543,26 @@ def find_target(text, target):
         return None
     boundary = safe_boundary(text, pos)
     return boundary if boundary is not None and boundary <= bounds[1] else None
+
+
+def replace_automatic_comparison(text, target):
+    """Retire a generic site-added card only when an exact source figure fits.
+
+    These cards come from visual_types.within_articles, not the publisher's
+    original page. Native figures, image tags and numbered Figure references
+    continue to block a new illustration through find_target().
+    """
+    bounds = target_bounds(text, target)
+    if bounds is None:
+        return text
+    start, end = bounds
+    passage = text[start:end]
+    replacement = re.sub(r'<figure class="type-example reading-example">.*?</figure>',
+                         '', passage, flags=re.S)
+    if replacement == passage:
+        return text
+    candidate = text[:start] + replacement + text[end:]
+    return candidate if find_target(candidate, target) is not None else text
 
 
 def reorder_topic(text):
@@ -563,16 +600,20 @@ def home_banner(root, rows):
         return
     text = strip_previous(path.read_text())
     banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
-    block = marked(path, '<a class="studio-visual-home" href="/topics/" aria-label="Explore street design topics">'
-                   f'<img src="{attrs(asset_url(banner, "src"))}" width="{banner["width"]}" height="{banner["height"]}" '
-                   f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
-                   '<span class="studio-visual-home-copy"><strong>Design the whole street</strong>'
-                   '<span>Explore design topics</span></span></a>')
+    link = ('<a class="studio-visual-home" href="/topics/" aria-label="Explore street design topics">'
+            f'<img src="{attrs(asset_url(banner, "src"))}" width="{banner["width"]}" height="{banner["height"]}" '
+            f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
+            '<span class="studio-visual-home-copy"><strong>Design the whole street</strong>'
+            '<span>Explore design topics</span></span></a>')
     intro = re.search(r'(<div class="studio-intro">.*?)(</div>)', text, re.S)
     if intro:
+        # This banner is inside an existing JSX element. Block-marker blank
+        # lines would end its MDX paragraph before the parent closing tag.
+        start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
+        block = start + link + end
         text = text[:intro.start()] + intro[1] + block + intro[2] + text[intro.end():]
     else:
-        text += block
+        text += marked(path, link)
     path.write_text(text)
 
 
@@ -593,6 +634,14 @@ def build(root):
         usage[row['id']] += 1
         placements.append({'page': ('/' + route + '/') if route else '/', 'topics': row['topics'], 'images': [row['id']],
                            'anchor': 'illustration-' + row['id'], 'group': group})
+
+    # Replace older generic editorial cards before calculating insertion
+    # offsets. The source-specific drawings retain the original-figure gate.
+    for row in rows:
+        for target in explicit_targets(row):
+            page = pages.get(urlsplit(target['page']).path.strip('/'))
+            if page:
+                page['text'] = replace_automatic_comparison(page['text'], target)
 
     # Only exact placements can add a diagram to agency guidance.
     for row in rows:
