@@ -1,0 +1,76 @@
+[
+  {
+    "id": "banner-complete-street-overview",
+    "title": "A street for everyday life",
+    "description": "An illustrated commercial street brings walking, bicycling, curbside parking and moving traffic into one view.",
+    "alt": "An illustrated commercial street brings walking, bicycling, curbside parking and moving traffic into one view.",
+    "category": "Street context",
+    "view": "axonometric",
+    "src": "/illustrations/banners/complete-street-overview.webp",
+    "thumb": "/illustrations/banners/thumbs/complete-street-overview.webp",
+    "width": 1944,
+    "height": 809,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "accessibility"
+    ],
+    "keywords": [
+      "protected bikeway",
+      "complete street",
+      "commercial street",
+      "street design",
+      "walking",
+      "parking protection",
+      "streetscape"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/",
+      "/guides/nacto-urban-street/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/"
+    ],
+    "concept": true,
+    "credit": "Original Street Design Studio concept illustration."
+  },
+  {
+    "id": "banner-protected-bikeway-street-view",
+    "title": "A protected bikeway at street level",
+    "description": "A street-level view makes the sequence of walking space, bikeway, buffer, parked cars and traffic easy to recognize.",
+    "alt": "A street-level view makes the sequence of walking space, bikeway, buffer, parked cars and traffic easy to recognize.",
+    "category": "Street context",
+    "view": "perspective",
+    "src": "/illustrations/banners/protected-bikeway-street-view.webp",
+    "thumb": "/illustrations/banners/thumbs/protected-bikeway-street-view.webp",
+    "width": 1944,
+    "height": 809,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "accessibility"
+    ],
+    "keywords": [
+      "protected bikeway",
+      "complete street",
+      "commercial street",
+      "street design",
+      "walking",
+      "parking protection",
+      "streetscape"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/",
+      "/guides/nacto-urban-street/"
+    ],
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/"
+    ],
+    "concept": true,
+    "credit": "Original Street Design Studio concept illustration."
+  }
+]

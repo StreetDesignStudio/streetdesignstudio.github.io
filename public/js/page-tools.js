@@ -3,7 +3,7 @@
 // card size). Runs after sliders.js.
 (() => {
   const article = document.querySelector('.sl-markdown-content');
-  if (!article || article.querySelector('.home-columns, .atlas, .standards-search, #standards-results')) return;
+  if (!article || article.querySelector('.home-columns, .atlas, .standards-search, #standards-results, .studio-visual-library')) return;
   const root = document.documentElement;
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -79,6 +79,11 @@
   const pending = [];
   for (const el of [...article.children]) {
     if (el.matches('.page-nav, .dl-filter')) continue;
+    if (el.matches('.studio-visual-related, .studio-visual-home')) {
+      current = null;
+      pending.length = 0;
+      continue;
+    }
     const h = headingOf(el);
     if (h || el.matches('section')) pending.length = 0;
     if (h) {

@@ -1,4 +1,4 @@
-"""Exercise exact R5 variant hovers and the restored OM2-2V route in Chrome."""
+"""Exercise grouped R5 choices, exact variant previews and the OM2-2V route."""
 import json
 import os
 from pathlib import Path
@@ -21,6 +21,7 @@ def verify(browser, base):
     previews = json.loads((DIST / 'data/previews.json').read_text())
     plans = json.loads((DIST / 'data/plan-signs.json').read_text())
     index = json.loads((DIST / 'data/signs-index.json').read_text())
+    options = json.loads((DIST / 'data/sign-block-options.json').read_text())
     rows = {row['code']: row for row in plans}
     codes = ('R5-2(MOD)(3)', 'R5-2(MOD)(6)')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
@@ -33,8 +34,62 @@ def verify(browser, base):
             By.CSS_SELECTOR, '.scard[data-code="' + code + '"]') if element.is_displayed()), False))
 
     def hover(element):
+        # Centering consecutive search links can leave the pointer stationary
+        # over the next link while the scroll handler clears its preview. Leave
+        # the links first, settle that scroll, then enter with a real pointer move.
+        away = ActionChains(browser)
+        away.w3c_actions.pointer_action.move_to_location(0, 0)
+        away.perform()
         browser.execute_script("arguments[0].scrollIntoView({block:'center',inline:'center',behavior:'instant'})", element)
+        browser.execute_async_script('const done=arguments[0];requestAnimationFrame(()=>requestAnimationFrame(()=>done()))')
         ActionChains(browser).move_to_element(element).perform()
+
+    # Plan spellings now resolve to one canonical tile. Its native drawings
+    # remain selectable; source-only designations remain searchable aliases.
+    canonical = card('R5-2')
+    assert len(browser.find_elements(By.CSS_SELECTOR, '.scard[href^="/signs/r5-2/"]')) == 1
+    assert urlsplit(canonical.get_attribute('href')).path == '/signs/r5-2/'
+    assert not urlsplit(canonical.get_attribute('href')).fragment
+    variants = [row for row in plans if row['url'].startswith('/signs/r5-2/#plan-')]
+    aliases = set(canonical.get_attribute('data-aliases').split('|'))
+    assert {row['code'] for row in variants} <= aliases, aliases
+    for row in variants:
+        assert not browser.find_elements(By.CSS_SELECTOR, '.scard[data-code="' + row['code'] + '"]'), row['code']
+    # Related official restrictions are separate signs, not R5-2 plan variants.
+    card('R5-2aP')
+    card('R5-2b')
+    tile = canonical.find_element(By.XPATH, '..')
+    choices = tile.find_elements(By.CSS_SELECTOR, 'input[data-cart-select]')
+    expected = {row['id'] for row in options if row['signUrl'].split('#')[0] == '/signs/r5-2/'}
+    assert len(expected) == 7, expected  # Issued base sign plus six native variants.
+    assert len(choices) == len(expected), [choice.get_attribute('data-cart-select') for choice in choices]
+    assert {choice.get_attribute('data-cart-select') for choice in choices} == expected
+    disclosure = tile.find_element(By.CSS_SELECTOR, 'details.sign-variants')
+    assert len(disclosure.find_elements(By.CSS_SELECTOR, 'input[data-cart-select]')) == 6
+    disclosure.find_element(By.TAG_NAME, 'summary').click()
+    wait.until(lambda driver: all(choice.is_displayed() and choice.is_enabled() for choice in choices))
+    for row in variants:
+        query = browser.find_element(By.ID, 'sq')
+        query.clear()
+        query.send_keys(row['code'])
+        wait.until(lambda driver: driver.execute_script(
+            "return [...document.querySelectorAll('.scard:not([hidden])')].map(card=>card.dataset.code)"
+        ) == ['R5-2'], message='Expected one canonical chart result for ' + row['code'])
+    browser.save_screenshot(str(EVIDENCE / 'desktop1440-sign-r5-2-grouped-variants.png'))
+
+    # Exact plan links still appear in site search even though the chart groups
+    # their tiles. Use those real links to retain the artwork/fallback checks.
+    browser.get(base + 'search/?q=R5&source=Signs')
+    wait.until(lambda driver: driver.find_elements(By.CSS_SELECTOR, '#standards-results a'))
+    required_urls = ['/signs/r5-2/', *(rows[code]['url'] for code in codes)]
+    def result_links(url):
+        return browser.find_elements(By.CSS_SELECTOR, '#standards-results a[href$="' + url + '"]')
+    while not all(result_links(url) for url in required_urls):
+        more = browser.find_element(By.ID, 'standards-more')
+        assert more.is_displayed(), ('Missing exact R5 search links', required_urls)
+        before = len(browser.find_elements(By.CSS_SELECTOR, '#standards-results a'))
+        more.click()
+        wait.until(lambda driver: len(driver.find_elements(By.CSS_SELECTOR, '#standards-results a')) > before or not more.is_displayed())
 
     for code in codes:
         row = rows[code]
@@ -48,9 +103,9 @@ def verify(browser, base):
         assert exact['i'] != base_preview, (code, 'Variant reused the complete base-sign preview')
 
         # A visible base tooltip must disappear when moving onto an unresolved variant.
-        hover(card('R5-2'))
+        hover(result_links('/signs/r5-2/')[0])
         wait.until(lambda driver: driver.find_elements(By.CSS_SELECTOR, '.pv-tip.on img'))
-        target = card(code)
+        target = result_links(url)[0]
         target_url = urlsplit(target.get_attribute('href'))
         assert target_url.path + '#' + target_url.fragment == url
         hover(target)
@@ -62,9 +117,20 @@ def verify(browser, base):
         else:
             browser.execute_async_script('const done=arguments[0];setTimeout(done,450)')
             assert not browser.find_elements(By.CSS_SELECTOR, '.pv-tip.on, .sref-tip.on'), code
-            assert target.find_element(By.CSS_SELECTOR, '.sign-face-status').text.strip(), (code, target.text)
         stem = re.sub('[^a-z0-9]+', '-', code.lower()).strip('-')
         browser.save_screenshot(str(EVIDENCE / ('desktop1440-sign-' + stem + '-hover.png')))
+
+    for code in codes:
+        url = rows[code]['url']
+        if previews[url]['i']:
+            continue
+        browser.get(base + url.lstrip('/'))
+        heading = wait.until(lambda driver: driver.find_element(By.ID, urlsplit(url).fragment))
+        versions = browser.find_element(By.ID, 'plan-versions')
+        if not versions.get_attribute('open'):
+            versions.find_element(By.TAG_NAME, 'summary').click()
+        status = heading.find_element(By.XPATH, 'following-sibling::*[1][self::p[@class="sign-face-status"]]')
+        assert status.is_displayed() and status.text.strip(), (code, status.text)
 
     restored = index['OM2-2V']['url']
     assert restored == '/signs/om2-2v/', restored
@@ -85,7 +151,7 @@ def verify(browser, base):
 
     browser.get(base + 'search/?q=OM2-2V')
     wait.until(lambda driver: driver.find_elements(By.CSS_SELECTOR, '#standards-results a[href$="/signs/om2-2v/"]'))
-    print('Verified exact R5 variant hovers (including no base fallback for source-only variants), loaded OM2-2V artwork, and chart/search reachability at desktop and phone widths.')
+    print('Verified one R5-2 chart card with six native variants and searchable aliases, exact variant hovers (including no base fallback for source-only variants), loaded OM2-2V artwork, and chart/search reachability at desktop and phone widths.')
 
 
 if __name__ == '__main__':
@@ -100,4 +166,15 @@ if __name__ == '__main__':
         except Exception:
             EVIDENCE.mkdir(parents=True, exist_ok=True)
             browser.save_screenshot(str(EVIDENCE / 'failure-sign-artwork.png'))
+            try:
+                state = browser.execute_script("""return {
+                    page:location.href,
+                    hovered:[...document.querySelectorAll('a:hover')].map(a=>({href:a.href,text:a.textContent})),
+                    previews:[...document.querySelectorAll('.pv-tip')].map(t=>({className:t.className,
+                      text:t.textContent,images:[...t.querySelectorAll('img')].map(i=>({src:i.src,complete:i.complete,width:i.naturalWidth,height:i.naturalHeight}))})),
+                    openDialogs:document.querySelectorAll('dialog[open],.sss-lb.open').length
+                }""")
+                (EVIDENCE / 'failure-sign-artwork.json').write_text(json.dumps(state, indent=2))
+            except Exception:
+                pass
             raise

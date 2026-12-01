@@ -17,6 +17,37 @@ def wording(source):
 
 
 class InlineListTests(unittest.TestCase):
+    def test_extracted_backspace_in_plain_description_does_not_fail(self):
+        # Generated from data/docs/ladot__complete-streets.json pages[3].text.
+        # The page number makes this prose pass the preliminary marker screen.
+        source = ('<p class="detail-description">Complete Streets DG illustrates “Date '
+                  'Amendment IV ACTIVITY LOG\x08 Complete Streets Design Guide” on page 4. '
+                  'The page preserves the surrounding source context, including its labels '
+                  'and any notes.</p>')
+        self.assertEqual(listify(source), source)
+
+    def test_pdf_controls_do_not_change_linked_legal_lists(self):
+        source = ('<p id="p03"><a class="pn" href="#p03">03</a> Requirements\x08:\n'
+                  '1.<span class="ca">First\x08 clause, and\t</span>'
+                  '2.<span class="ca">Second <del>old\x08 wording</del> clause: '
+                  '(a)First <a href="/reference#cvc235">CVC\x08 § 235</a> case; '
+                  '(b)Second case.</span></p>')
+        rendered = listify(source)
+        tree = document(rendered)
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol/li')],
+                         ['1.', '2.'])
+        self.assertEqual([li.get('data-marker') for li in tree.xpath('./ol/li[2]/ol/li')],
+                         ['(a)', '(b)'])
+        self.assertEqual([a.get('href') for a in tree.xpath('.//a')],
+                         ['#p03', '/reference#cvc235'])
+        self.assertEqual(tree.xpath('.//del')[0].text, 'old wording')
+        self.assertTrue(tree.xpath('.//li/span[@class="ca"]'))
+        self.assertNotIn('\x08', rendered)
+        self.assertIn('\t', rendered)
+        self.assertIn('\n', rendered)
+        self.assertEqual(wording(source.replace('\x08', '')), wording(rendered))
+        self.assertEqual(rendered, listify(rendered))
+
     def test_actual_business_definitions_and_three_digit_labels(self):
         source = (Path(__file__).resolve().parents[1]
                   / 'src/content/docs/ca-mutcd/1c.md').read_text()
