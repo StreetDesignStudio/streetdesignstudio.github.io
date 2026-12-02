@@ -87,6 +87,18 @@ def seal_manifest(repo, path):
         after = '$manifest' if source == MANIFEST else digest((repo / source).read_bytes())
         manifest['changes'][source] = {
             'before': digest(before) if before is not None else None, 'after': after}
+    # Subsequent figure releases reuse the reviewed renderer and earlier asset
+    # bundles. Bind those immutable inputs separately from the exact delta.
+    inputs = manifest.get('source_inputs', {})
+    require(isinstance(inputs, dict), 'Invalid immutable source inputs')
+    for source in inputs:
+        relative(source)
+        require(source not in manifest['changes'], 'Source input also appears in changes')
+        before = blob(repo, base, source)
+        current = repo / source
+        require(before is not None and current.is_file() and not current.is_symlink()
+                and current.read_bytes() == before, 'Immutable source differs from baseline')
+        inputs[source] = digest(before)
     require(MANIFEST in manifest['changes'], 'Include the release manifest itself')
     manifest['checksum'] = manifest_digest(manifest)
     path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
@@ -126,6 +138,17 @@ def validate_manifest(repo, manifest, base, head, repository):
         require(current.is_file() and not current.is_symlink() and
                 current.read_bytes() == after, f'Checkout differs from commit: {path}')
     require(MANIFEST in changes, 'A new explicit manifest is required')
+    inputs = manifest.get('source_inputs', {})
+    require(isinstance(inputs, dict), 'Invalid immutable source inputs')
+    for path, checksum in inputs.items():
+        relative(path)
+        require(path not in changes, 'Source input also appears in changes')
+        before, after = blob(repo, base, path), blob(repo, head, path)
+        require(before is not None and after == before and checksum == digest(before),
+                f'Immutable source hash mismatch: {path}')
+        current = repo / path
+        require(current.is_file() and not current.is_symlink() and
+                current.read_bytes() == before, f'Immutable source checkout differs: {path}')
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -284,10 +307,12 @@ def html_signature(html):
 
 def checked_source(repo, manifest, path):
     relative(path)
-    require(path in manifest['changes'] and path != MANIFEST, 'Output source is not hash-bound')
+    changed = manifest['changes'].get(path)
+    expected = changed['after'] if changed else manifest.get('source_inputs', {}).get(path)
+    require(expected is not None and path != MANIFEST, 'Output source is not hash-bound')
     source = repo / path
     require(source.is_file() and not source.is_symlink(), 'Output source unavailable')
-    require(digest(source.read_bytes()) == manifest['changes'][path]['after'],
+    require(digest(source.read_bytes()) == expected,
             'Output source hash mismatch')
     return source
 

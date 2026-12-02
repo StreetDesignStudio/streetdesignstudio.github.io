@@ -330,7 +330,8 @@ def asset_url(row, field):
 def card(row, compact=False, hidden=False):
     full, thumb = asset_url(row, 'src'), asset_url(row, 'thumb')
     source = row.get('source_urls', [''])[0]
-    citation = (' · <a href="'+attrs(source)+'">Official source</a>') if source else ''
+    source_label = html.escape(row.get('source_label', 'Official source'))
+    citation = (' · <a href="'+attrs(source)+'">'+source_label+'</a>') if source else ''
     vector = (' · <a href="'+attrs(row['vector'])+'" download>Download SVG</a>') if row.get('vector') else ''
     enlarge = (' · <a href="'+attrs(full)+'" data-illustration-open="'+attrs(row['id'])+'">Enlarge diagram</a>')
     qualifier = 'Dimensioned explanation' if row.get('dimensioned') else 'Illustrative example'
@@ -418,14 +419,21 @@ def marked(path, block):
 
 
 def comparison(rows, group_id):
+    dimensioned = all(row.get('dimensioned') for row in rows)
     options = ''.join(f'<option value="{attrs(row["id"])}">{html.escape(row["title"])}</option>' for row in rows)
     control = (f'<label class="studio-comparison-picker">Explore examples<select data-illustration-select '
-               f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 and not all(r.get('dimensioned') for r in rows) else ''
-    # All cases remain accessible without JavaScript. The installed selector
-    # then shows one complete diagram at a time without repeated page height.
+               f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 and not dimensioned else ''
+    # Distinct dimensioned details stay visible and can be linked individually.
+    # A short index makes a cluster beside a source table easy to navigate.
+    index = ''
+    if dimensioned and len(rows) >= 3:
+        links = ''.join(f'<li><a href="#illustration-{attrs(row["id"])}">'
+                        f'{html.escape(row["title"])}</a></li>' for row in rows)
+        index = ('<nav class="note-box studio-figure-index" aria-label="Dimensioned figures in this section">'
+                 f'<strong>{len(rows)} dimensioned figures in this section</strong><ul>{links}</ul></nav>')
     grouping = ' data-illustration-group' if control else ''
     return (f'<div class="studio-inline-comparison" id="{attrs(group_id)}"{grouping}>'
-            + control + f'<div id="{attrs(group_id)}-figures" class="studio-comparison-figures">'
+            + index + control + f'<div id="{attrs(group_id)}-figures" class="studio-comparison-figures">'
             + ''.join(card(row) for row in rows) + '</div></div>')
 
 
@@ -457,10 +465,11 @@ def safe_boundary(text, endpoint):
         elif tag not in void and not token[0].endswith('/>'):
             stack.append(tag)
     # Explanations must remain outside official Standard/Guidance/Support
-    # containers, and must not split tables, list items, or links.
+    # containers, and must not split tables, list items, or links. Imported
+    # source notes may be collapsed; their explanatory figures remain visible.
     if not stack:
         return endpoint
-    keep = {'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'div', 'p', 'a', 'summary'}
+    keep = {'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'div', 'p', 'a', 'summary', 'details'}
     protected = [i for i, tag in enumerate(stack) if tag in keep]
     if not protected:
         return endpoint

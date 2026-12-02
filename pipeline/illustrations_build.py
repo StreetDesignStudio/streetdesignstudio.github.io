@@ -10,7 +10,8 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/illustrations'
-GENERATORS=('illustration_curation.py','dimensioned_signals.py','dimensioned_operations.py','dimensioned_streets.py')
+GENERATORS=('illustration_curation.py','dimensioned_signals.py','dimensioned_operations.py','dimensioned_streets.py',
+            'dimensioned_lane_vehicle.py','dimensioned_lane_bikeway.py','dimensioned_lane_transit.py')
 
 
 def _fingerprint():

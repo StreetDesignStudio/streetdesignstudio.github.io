@@ -25,6 +25,7 @@ class ManifestTests(unittest.TestCase):
         self.command('config', 'user.name', 'Focused publication test')
         self.command('config', 'user.email', 'test@example.invalid')
         (self.repo / 'source.css').write_text('before')
+        (self.repo / 'retained.svg').write_text('reviewed retained artwork')
         self.commit('baseline')
         self.base = self.command('rev-parse', 'HEAD')
         (self.repo / 'source.css').write_text('after')
@@ -85,6 +86,37 @@ class ManifestTests(unittest.TestCase):
     def test_dirty_checkout_cannot_supply_output(self):
         (self.repo / 'source.css').write_text('not the committed bytes')
         with self.assertRaisesRegex(release.FullBuildRequired, 'Checkout differs'):
+            self.validate()
+
+    def commit_inputs(self, inputs):
+        self.manifest['source_inputs'] = inputs
+        self.manifest['checksum'] = release.manifest_digest(self.manifest)
+        (self.repo / release.MANIFEST).write_text(json.dumps(self.manifest))
+        self.commit('bind immutable release inputs')
+        self.head = self.command('rev-parse', 'HEAD')
+
+    def test_unchanged_reviewed_input_is_hash_bound(self):
+        self.commit_inputs({'retained.svg': release.digest(b'reviewed retained artwork')})
+        self.validate()
+        self.assertEqual(release.checked_source(self.repo, self.manifest, 'retained.svg'),
+                         self.repo / 'retained.svg')
+
+    def test_forged_immutable_input_hash_is_rejected(self):
+        self.commit_inputs({'retained.svg': '0' * 64})
+        with self.assertRaisesRegex(release.FullBuildRequired, 'Immutable source hash mismatch'):
+            self.validate()
+
+    def test_dirty_immutable_input_is_rejected(self):
+        self.commit_inputs({'retained.svg': release.digest(b'reviewed retained artwork')})
+        (self.repo / 'retained.svg').write_text('unreviewed replacement')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'Immutable source checkout differs'):
+            self.validate()
+        with self.assertRaisesRegex(release.FullBuildRequired, 'Output source hash mismatch'):
+            release.checked_source(self.repo, self.manifest, 'retained.svg')
+
+    def test_changed_source_cannot_be_declared_immutable(self):
+        self.commit_inputs({'source.css': release.digest(b'after')})
+        with self.assertRaisesRegex(release.FullBuildRequired, 'Source input also appears in changes'):
             self.validate()
 
 
@@ -372,6 +404,16 @@ class IllustrationReleaseTests(unittest.TestCase):
         catalog = json.loads(plan['writes'][illustration.CATALOG_PATH])
         self.assertEqual(catalog['images'][0]['placements'], ['/guidance/'])
         self.assertEqual(plan['coverage']['count'], 1)
+
+    def test_dimensioned_note_supplement_stays_outside_collapsed_source(self):
+        reader = ('<h2 id="sheet-7">Sheet 7</h2><figure>Official sheet</figure>'
+                  '<details class="ocr"><summary>Page notes</summary>'
+                  '<ol><li>The minimum width of shadow is 9 feet.</li></ol></details>'
+                  '<h2 id="next">Next section</h2>')
+        target = {'page': '/guidance/', 'anchor': 'sheet-7',
+                  'match': 'The minimum width of shadow is 9 feet.', 'supplement': True}
+        boundary = studio.find_target(reader, target)
+        self.assertEqual(boundary, reader.index('</details>') + len('</details>'))
 
     def test_missing_anchor_and_changed_baseline_fail_before_writing(self):
         self.new['source_placements'][0]['anchor'] = 'absent'

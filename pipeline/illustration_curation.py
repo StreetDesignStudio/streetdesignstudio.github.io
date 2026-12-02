@@ -9,7 +9,8 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/illustrations'
 LEGACY=('banners','sections','plans','details','guidance-signals','guidance-operations','guidance-streets')
-ACTIVE=('curated-legacy','dimensioned-signals','dimensioned-operations','dimensioned-streets')
+ACTIVE=('curated-legacy','dimensioned-signals','dimensioned-operations','dimensioned-streets',
+        'dimensioned-lane-vehicle','dimensioned-lane-bikeway','dimensioned-lane-transit')
 
 
 def audit():

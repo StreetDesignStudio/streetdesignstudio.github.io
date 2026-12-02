@@ -1,98 +1,104 @@
 {
-  "schema_version": 3,
-  "images": 94,
-  "new_dimensioned_figures": 66,
-  "new_measurement_lines": 184,
+  "schema_version": 4,
+  "images": 144,
+  "dimensioned_figures": 116,
+  "measurement_lines": 424,
   "retained_reviewed_figures": 28,
   "retired_figures": 972,
   "retired_axonometric_figures": 41,
   "views": {
-    "plan": 37,
-    "detail": 8,
-    "section": 30,
+    "plan": 65,
+    "detail": 9,
+    "section": 31,
     "elevation": 12,
-    "plan / section": 7
+    "plan / section": 27
   },
-  "dimensioned_families": {
-    "signals_signs_aps_and_rail": 24,
-    "streets_accessibility_and_transit": 23,
-    "markings_and_work_zones": 19
+  "previous_dimensioned_pass": {
+    "figures_added": 66,
+    "measurement_lines_added": 184,
+    "active_figures_after_pass": 94
   },
-  "selection_principle": "Keep figures that clarify a dimensional relationship or compare a meaningful allocation. Remove repetitive, decorative and axonometric supplemental artwork.",
-  "source_scope": "Original explanatory drawings accompany the specific cited provision. Requirements, recommendations, exceptions, reference datums and worked examples remain distinct.",
+  "lane_expansion": {
+    "figures_added": 50,
+    "measurement_lines_added": 240,
+    "family_counts": {
+      "vehicle_and_roadway": 20,
+      "bikeway_and_path": 18,
+      "transit_and_turning": 12
+    },
+    "source_placements": 59,
+    "source_pages": 11,
+    "lane_width_comparison_placements": 12,
+    "full_images": 50,
+    "editable_vectors": 50,
+    "thumbnails": 50,
+    "new_assets": 150,
+    "existing_assets_preserved": 254,
+    "source_corrections": 7
+  },
+  "selection_principle": "Draw distinct measurement boundaries, component allocations and conditional geometry. Keep original explanatory figures orthographic and source-specific.",
+  "source_scope": "Each new figure identifies source clauses, applicable publication and jurisdiction, rule status, and illustrative assumptions. National, State, City and project-specific criteria remain distinct.",
   "visual_review": {
-    "method": "All 66 new drawings reviewed on contact sheets and targeted full-size views; all 28 retained drawings reviewed individually during curation.",
+    "method": "All 50 additions reviewed on contact sheets; complex and corrected details inspected at full resolution, including all 12 transit figures. All image, vector, source-target and measurement metadata checks pass.",
+    "out_of_frame_text": 0,
+    "text_box_overlaps": 0,
     "corrections": [
-      "Measurement labels remain clear of dimension arrows and diagram geometry.",
-      "Yield triangle tips face approaching traffic.",
-      "Temporary passing spaces show the required square clear area.",
-      "Cone and tubular marker height includes the base.",
-      "Rumble-strip measurements include adhesive thickness and correct edge datums.",
-      "Unsupported fraction glyphs are rendered as readable fractions.",
-      "Signal, pushbutton and railroad offsets use the exact cited reference lines.",
-      "DIB 89 recommendations remain recommendations; curb-face and bikeway-edge offsets are distinct."
-    ],
-    "editable_vectors": 66
-  },
-  "prepared_release": {
-    "affected_page_whitelist": 92,
-    "placed_active_ids": 94,
-    "retired_asset_files": 1944,
-    "checks": [
-      "source and artifact hashes bound",
-      "exact reader route whitelist",
-      "publisher reader and shell bytes preserved",
-      "all active artwork placed beside exact guidance or topic comparison",
-      "all retired catalog assets removed",
-      "no retired references in HTML"
+      "Dimension endpoints coincide with controlling faces and deck edges.",
+      "Left-turn direction arrows follow the intended movement.",
+      "Lane labels remain separate from direction arrows and dimensions.",
+      "Cross-slope diagram explicitly labels 10× vertical exaggeration.",
+      "Side-by-side footer notes have a clear gutter.",
+      "Minimum, desirable, conditional and worked-example quantities remain labeled.",
+      "Source-note supplements sit outside collapsed OCR notes."
     ]
   },
-  "verification_scope": "All 94 active figures pass asset, pixel-uniqueness, source-link, placement and nesting checks. All 66 new drawings have been visually reviewed. The complete focused operation sequence and representative desktop/phone-width browser checks pass; publication independently verifies the exact deployed artifact.",
   "local_integration": {
-    "images": 94,
-    "additional_source_figures": 74,
-    "unique_pixel_hashes": 94,
-    "bytes": 8081978,
-    "reference_pages": 37,
-    "inline_placements": 98,
-    "unique_inline_images": 94,
+    "images": 144,
+    "additional_source_figures": 124,
+    "unique_pixel_hashes": 144,
+    "bytes": 12944758,
+    "reference_pages": 46,
+    "inline_placements": 157,
+    "unique_inline_images": 144,
     "views": {
-      "plan": 37,
-      "detail": 8,
-      "section": 30,
+      "plan": 65,
+      "detail": 9,
+      "section": 31,
       "elevation": 12,
-      "plan / section": 7
+      "plan / section": 27
     },
     "result": "PASS"
   },
   "focused_release_validation": {
-    "unit_tests_passed": 23,
-    "combined_operations": "PASS against the exact deployed artifact",
-    "main_site_fixture_bytes": 321083686,
+    "unit_tests_passed": 28,
+    "independent_integration_review": "No blockers; exact source-delta equality and immutable baseline/head/checkout verification retained.",
+    "combined_operations": "PASS against exact deployed artifact",
+    "baseline_commit": "482678407146cc6f8275952b5ade7fb0b7036cec",
+    "baseline_artifact_id": 15561550124,
+    "baseline_artifact_sha256": "fa085dd0110c27e857cb8777519747ec5ab9f7311ba762dc31c45fdeba030530",
+    "affected_page_whitelist": 47,
+    "candidate_bytes": 333644639,
+    "candidate_files": 19942,
     "indexed_pages_before": 2766,
     "indexed_pages_after": 2766,
-    "retired_search_chunks": 773,
-    "fixture_scope": "Exact downloaded GitHub Pages artifact, verified by SHA-256 before safe extraction. All artifact files retained except explicitly retired generated assets.",
-    "deployment_lookup": "Unfiltered recent runs with local success, workflow, repository and deploy-completion checks; avoids an observed stale status-filtered GitHub listing.",
-    "baseline_artifact_id": 15555339353,
-    "baseline_artifact_sha256": "1d73014fe086171a17f01fd09f197eae13d4ecaa915e98a22c9454c3852da581",
-    "viewer_script_pages": 2768
+    "all_existing_illustration_asset_bytes_preserved": true
   },
   "browser_review": {
     "desktop_pages": [
-      "/ca-mutcd/3c/",
-      "/ca-mutcd/4i/",
-      "/ada/curb-ramps/01-pages-1-19/",
-      "/bulletins/caltrans-dib-89-02/"
+      "/bulletins/lane-widths/"
     ],
     "phone_width_px": 390,
+    "phone_content_width_px": 375,
     "phone_pages": [
-      "/ca-mutcd/3c/",
-      "/ada/curb-ramps/01-pages-1-19/"
+      "/bulletins/lane-widths/",
+      "/guides/nacto-urban-bikeway/",
+      "/details/ladot/mpp-531-s-414-4/"
     ],
     "horizontal_overflow": false,
-    "enlarge_and_full_resolution_zoom": "PASS",
-    "source_and_svg_links": "PASS",
-    "reviewed_page_bytes_match_exact_release": true
+    "figure_index_navigation": "PASS",
+    "enlarge_and_full_resolution_zoom": "PASS, 1800 px native image width",
+    "source_and_svg_controls": "PASS",
+    "source_note_visibility": "PASS",
+    "reviewed_candidate_matches_release_operations": true
   }
 }
