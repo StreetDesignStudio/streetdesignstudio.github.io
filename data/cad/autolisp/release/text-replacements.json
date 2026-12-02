@@ -1,8 +1,8 @@
 [
   {
     "path": "cad/index.html",
-    "before": "<span>141 animated commands for",
-    "after": "<span>138 animated commands for",
+    "before": "<span>138 animated commands for",
+    "after": "<span>131 animated commands for",
     "expectedCount": 1
   }
 ]

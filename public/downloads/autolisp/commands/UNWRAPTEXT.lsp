@@ -23,7 +23,7 @@
   (if (null *rc:preview*)       (setq *rc:preview* T))
   (if (null *rc:mtextjust*)     (setq *rc:mtextjust* 5))
   (if (null *rc:deletesource*)  (setq *rc:deletesource* T))
-  (if (null *rc:height*)        (setq *rc:height* 3.5))
+  (if (null *rc:height*)        (setq *rc:height* (getvar "TEXTSIZE")))
   (if (null *rc:style*)         (setq *rc:style* (getvar "TEXTSTYLE")))
   (if (null *rc:maskoffset*)    (setq *rc:maskoffset* 1.33))
   (princ)

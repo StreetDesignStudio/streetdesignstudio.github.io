@@ -25,7 +25,7 @@
 
 (setq *RTG-RELABEL-TOL* 2.0)
 
-(setq *RTG-TEXT-HT*    3.5)
+(setq *RTG-TEXT-HT*    (getvar "TEXTSIZE"))
 
 (setq *RTG-FOOT-FAC*   0.9)
 

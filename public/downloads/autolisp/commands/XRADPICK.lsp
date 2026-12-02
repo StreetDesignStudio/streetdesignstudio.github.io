@@ -19,7 +19,7 @@
 
 (setq *RTG-OMIT-RADII* nil)
 
-(setq *RTG-TEXT-HT*    3.5)
+(setq *RTG-TEXT-HT*    (getvar "TEXTSIZE"))
 
 (setq *RTG-TEXT-STYLE* nil)
 
