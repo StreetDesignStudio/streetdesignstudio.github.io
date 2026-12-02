@@ -1,0 +1,310 @@
+{
+  "id": "BURBANK-BT-413-1",
+  "standard": "BT-413-1",
+  "title": "SIGN AND POST IN MEDIAN",
+  "source_page": 17,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_413_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0017.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-413-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-413-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-413-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-413-1.svg",
+  "text_count": 26,
+  "geometry_entities": 177,
+  "symbol_sources": [
+    "FHWA SHS 2024, Releases 1-4; W12-1; sheet 3-170; PDF page 614; public/signs/W12-1.svg",
+    "FHWA SHS 2024, Releases 1-4; R4-7; sheet 2-171; PDF page 202; public/signs/R4-7.svg"
+  ],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-413-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SIGN AND POST IN MEDIAN",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-413-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "MEDIAN SIGN ELEVATION",
+      "x": 4,
+      "y": 124,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "7' MINIMUM",
+      "x": 7.8,
+      "y": 69.5,
+      "height": 1.15,
+      "width": 47.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "4'",
+      "x": 14.8,
+      "y": 60.0,
+      "height": 1.15,
+      "width": 28.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "6\" MIN.",
+      "x": 28.9,
+      "y": 115.55,
+      "height": 1.08,
+      "width": 14.2,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6\" MIN.",
+      "x": 29.15,
+      "y": 84.75,
+      "height": 1.08,
+      "width": 14.7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "4\"",
+      "x": 34.8,
+      "y": 49.0,
+      "height": 1.05,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2'",
+      "x": 30.8,
+      "y": 44.0,
+      "height": 1.05,
+      "width": 16.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "SECURE SIGN WITH DRIVE RIVET",
+      "x": 62,
+      "y": 121,
+      "height": 1.05,
+      "width": 33,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "INSTALL W12-1 (24\" x 24\")\\POR R4-7 (24\" x 30\")*",
+      "x": 63,
+      "y": 113,
+      "height": 1.08,
+      "width": 32,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2\" x 2\" SQUARE POST\\P(12 GAGE)",
+      "x": 62,
+      "y": 100,
+      "height": 1.05,
+      "width": 31,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "INSTALL OM1-3 YELLOW\\POBJECT MARKER (24\" x 24\")*",
+      "x": 62,
+      "y": 88,
+      "height": 1.05,
+      "width": 32,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3/8\" HOLES. INSERT SIGN POST\\PAND FASTEN WITH RIVETS.",
+      "x": 63,
+      "y": 68,
+      "height": 1.03,
+      "width": 32,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EXIST. CONCRETE\\POR ASPHALT PAVING",
+      "x": 68,
+      "y": 61,
+      "height": 1.02,
+      "width": 26,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EX. CONCRETE CURB\\PAND GUTTER",
+      "x": 75,
+      "y": 55,
+      "height": 0.98,
+      "width": 21,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EX. ASPHALT\\PPAVING",
+      "x": 81,
+      "y": 40,
+      "height": 0.98,
+      "width": 15,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2-1/4\" x 2-1/4\" SQUARE HEAVY-DUTY\\PGALVANIZED ANCHOR SLEEVE\\P(TELESPAR OR EQUAL)",
+      "x": 61,
+      "y": 33,
+      "height": 1.02,
+      "width": 35,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "R4-7 ALTERNATIVE",
+      "x": 81,
+      "y": 71.5,
+      "height": 0.85,
+      "width": 24,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTES",
+      "x": 4,
+      "y": 25,
+      "height": 1.25,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "* IF MEDIAN WIDTH IS LESS THAN 3 FEET, USE R4-7 (18\" x 24\") SIGN AND OM3-L OBJECT MARKER.",
+      "x": 4,
+      "y": 22.1,
+      "height": 1.06,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ALL REGULATORY AND WARNING SIGNS SHALL BE MINIMUM 0.063 INCH THICK AND HAVE 3M HIGH INTENSITY PRISMATIC SHEETING (SERIES #3930) WITH 3M PREMIUM PROTECTIVE OVERLAY FILM (SERIES #1160).",
+      "x": 4,
+      "y": 19.669000000000004,
+      "height": 1.06,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    }
+  ],
+  "source_symbol_provenance": [
+    {
+      "designation": "W12-1",
+      "source": "FHWA SHS 2024, Releases 1-4",
+      "page_label": "3-170",
+      "pdf_page": 614,
+      "source_url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf",
+      "source_svg": "public/signs/W12-1.svg",
+      "svg_sha256": "bb9807e8f56b4ccb07db225455c932f4e4e441f009f0f4ab9f4614ec9a7a7f6f",
+      "contour_path_indices_zero_based": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "solid_path_indices_zero_based": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "method": "Publisher source contours, uniformly scaled; SVG display y-flip omitted for native CAD y-up coordinates. Curves sampled at a maximum source step of 12 SVG units, with at least 8 steps per curve. No freehand traffic arrows."
+    },
+    {
+      "designation": "R4-7",
+      "source": "FHWA SHS 2024, Releases 1-4",
+      "page_label": "2-171",
+      "pdf_page": 202,
+      "source_url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf",
+      "source_svg": "public/signs/R4-7.svg",
+      "svg_sha256": "c69bf1511908e90344f7b32d90d984a37418956b887275af3d46de107e179559",
+      "contour_path_indices_zero_based": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "solid_path_indices_zero_based": [
+        3,
+        4,
+        5
+      ],
+      "method": "Publisher source contours, uniformly scaled; SVG display y-flip omitted for native CAD y-up coordinates. Curves sampled at a maximum source step of 12 SVG units, with at least 8 steps per curve. No freehand traffic arrows."
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "published": "2026-12-01",
+  "sheets": 27,
+  "standards": 20,
+  "format": "AutoCAD R2000 / AC1015",
+  "units": "feet",
+  "scale": "Schematic / NTS; printed dimension labels control",
+  "font": "Albert Sans Regular (included, SIL Open Font License)",
+  "native_autocad_tested": false,
+  "source_index": "source-index.json",
+  "drawings": [
+    {
+      "id": "BURBANK-BT-400",
+      "standard": "BT-400",
+      "title": "Driveway and Turning Areas",
+      "source_page": 1,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_400_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-400.dwg",
+          "sha256": "6c59b7f6bf8d3b945193136a909e79b82ae63e93a70d6b18f60a3be800d2567e",
+          "bytes": 17574
+        },
+        "dxf": {
+          "name": "BURBANK-BT-400.dxf",
+          "sha256": "c21b0034aca7106493429ac27bdd66c4b60e994a3af6c994839c2f4cbb1cce48",
+          "bytes": 41903
+        },
+        "svg": {
+          "name": "BURBANK-BT-400.svg",
+          "sha256": "8ca096d44c8736ead4cfb8fc30764f82ab93f5f5faab41f3635029c0ae8a9457",
+          "bytes": 330339
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-401",
+      "standard": "BT-401",
+      "title": "Allowable Standard and Compact Parking Width Dimension",
+      "source_page": 2,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_401_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-401.dwg",
+          "sha256": "5483a2d9eb12f5ad355a234dd2ca27e7f09c46ecfdc4b82a724265cacc697297",
+          "bytes": 11414
+        },
+        "dxf": {
+          "name": "BURBANK-BT-401.dxf",
+          "sha256": "e1cee38d544f97f687adf6ac529e755a785c517d9dd1a669dcae33deb8cc5d47",
+          "bytes": 25795
+        },
+        "svg": {
+          "name": "BURBANK-BT-401.svg",
+          "sha256": "4e9b085e8694e6b677560447dc092c78549af82ed959cffa04718a432ea7aa53",
+          "bytes": 484743
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-402",
+      "standard": "BT-402",
+      "title": "General Parking Standards",
+      "source_page": 3,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_402_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-402.dwg",
+          "sha256": "7726aec0b0fe32c0f7d641ee9940c1ec4acafeb4c6b9de734bb693cb9f08b009",
+          "bytes": 10336
+        },
+        "dxf": {
+          "name": "BURBANK-BT-402.dxf",
+          "sha256": "64614070f3c14c5fa2030a3d591e2c88560af1f8bbf599b28797e787d8af6fe8",
+          "bytes": 23391
+        },
+        "svg": {
+          "name": "BURBANK-BT-402.svg",
+          "sha256": "5d960e75796876bb99ceee3b0f92471b30861a44492ab2f51d63525f547b94fc",
+          "bytes": 555096
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-403-S01",
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "source_page": 4,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 5,
+      "geometry_block": "BURBANK_BT_403_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-403-S01.dwg",
+          "sha256": "67bbb0c9d598a9cfc5726b2fedc8b55f1aaac6cce6f35ba4725a281a701a1ba7",
+          "bytes": 23338
+        },
+        "dxf": {
+          "name": "BURBANK-BT-403-S01.dxf",
+          "sha256": "386c4db002235ec190133641e1cd18829064a1b8db493de0c29d3108bad29cf4",
+          "bytes": 50126
+        },
+        "svg": {
+          "name": "BURBANK-BT-403-S01.svg",
+          "sha256": "fcf75532f3a3838a23770c0410a9ba6221dbdb27f1c956e9f87f40aefebfa4fb",
+          "bytes": 412004
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-403-S02",
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "source_page": 5,
+      "source_date": "06/01/1992",
+      "sheet": 2,
+      "sheets": 5,
+      "geometry_block": "BURBANK_BT_403_S02_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-403-S02.dwg",
+          "sha256": "93ce84881f1555b2860ac0ac791afd9ed869222fb63267e85aceb332f402f778",
+          "bytes": 23342
+        },
+        "dxf": {
+          "name": "BURBANK-BT-403-S02.dxf",
+          "sha256": "b218cfdc0cbde3b0935c3278060ec2a454aec98b21a17ed6cd6428ece14fa573",
+          "bytes": 50130
+        },
+        "svg": {
+          "name": "BURBANK-BT-403-S02.svg",
+          "sha256": "bdebbd28f24352d083a8b28322f1a0a00fdd278ee1ef819fafd0fad180c611ad",
+          "bytes": 418671
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-403-S03",
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "source_page": 6,
+      "source_date": "06/01/1992",
+      "sheet": 3,
+      "sheets": 5,
+      "geometry_block": "BURBANK_BT_403_S03_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-403-S03.dwg",
+          "sha256": "62c995baf3ba0c25dd9b165260e11423a9758a2af870ede23546b03361c9e389",
+          "bytes": 23342
+        },
+        "dxf": {
+          "name": "BURBANK-BT-403-S03.dxf",
+          "sha256": "f55baaab14544a51a5013370069f66c623241a43ac8ff91c44beff937b0b61c2",
+          "bytes": 50130
+        },
+        "svg": {
+          "name": "BURBANK-BT-403-S03.svg",
+          "sha256": "766dc9a9809059b0558f60b69dc2c6aaf56416df011cca56df365b64cbced077",
+          "bytes": 415647
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Published Table 3 cell at 65\u00b0 / 9'-4 inch stalls reads 58'-5 inch; retained exactly pending City clarification."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-403-S04",
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "source_page": 7,
+      "source_date": "06/01/1992",
+      "sheet": 4,
+      "sheets": 5,
+      "geometry_block": "BURBANK_BT_403_S04_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-403-S04.dwg",
+          "sha256": "7cc44f5046fdc004f96d7f7b928c14ef24024730920d5e8a604e62b0e8dcd16d",
+          "bytes": 23348
+        },
+        "dxf": {
+          "name": "BURBANK-BT-403-S04.dxf",
+          "sha256": "c5a4d9e706fdaed68e497caec78d4a58ac5e17de6d8ebb713526202d9f82648c",
+          "bytes": 50136
+        },
+        "svg": {
+          "name": "BURBANK-BT-403-S04.svg",
+          "sha256": "e4e03362c520d5d6ca5b93739c0f679b154c413820f4090448d51f30ae1c7cf8",
+          "bytes": 402734
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-403-S05",
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "source_page": 8,
+      "source_date": "06/01/1992",
+      "sheet": 5,
+      "sheets": 5,
+      "geometry_block": "BURBANK_BT_403_S05_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-403-S05.dwg",
+          "sha256": "b0ecfbbae26080e429a7ea72051a13a881f6a4f7696a29694c621cecf0ef5b7f",
+          "bytes": 18556
+        },
+        "dxf": {
+          "name": "BURBANK-BT-403-S05.dxf",
+          "sha256": "005c3b48e942f5a18477174bbd40914944e37247ffb69ec7e013f5c3e99d133b",
+          "bytes": 40832
+        },
+        "svg": {
+          "name": "BURBANK-BT-403-S05.svg",
+          "sha256": "7030ac48e25ae39bd2b73a9d4a5097119955e62fa8a3d670b1a554327fe5c074",
+          "bytes": 319559
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Published Table 5 omits the 77.5\u00b0 row; no interpolated row added.",
+        "Published one-way / single-loaded 32.5\u00b0 value 25'-6 inch retained exactly."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-404",
+      "standard": "BT-404",
+      "title": "Striping for Parking Stalls",
+      "source_page": 9,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_404_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-404.dwg",
+          "sha256": "da392b2e8f5a0b3a28a8ada0eb11f7a9aef7c11de9df2cc4984d5ae28ba37b4e",
+          "bytes": 14706
+        },
+        "dxf": {
+          "name": "BURBANK-BT-404.dxf",
+          "sha256": "461f98bebda106f0488ba91f3e1247d04d996ca6239e9cec640a1138628a012b",
+          "bytes": 37372
+        },
+        "svg": {
+          "name": "BURBANK-BT-404.svg",
+          "sha256": "09c86c4d30a757362454aa7e14274d6ee34a1417a171e23b594ca23c423203d2",
+          "bytes": 243550
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Clear dimensions 7 ft / 6 ft are between the inner stripes, not overall parking stall widths."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-405",
+      "standard": "BT-405",
+      "title": "Column Placement with Angle Parking",
+      "source_page": 10,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_405_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-405.dwg",
+          "sha256": "9f93e9481c42264176fea211c78f20a1c32e10e7518f4df97586b0b9dc01978e",
+          "bytes": 15473
+        },
+        "dxf": {
+          "name": "BURBANK-BT-405.dxf",
+          "sha256": "d417edf3a04fc9e0037c5fa1fae051b598f3357e41725ad7acfc3ea22eff3438",
+          "bytes": 42172
+        },
+        "svg": {
+          "name": "BURBANK-BT-405.svg",
+          "sha256": "4200c56f1bc1f25e3dfd127c633c7db6d8545a7f15cb0bfee3b49c46e4877376",
+          "bytes": 189597
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-406",
+      "standard": "BT-406",
+      "title": "Driveway Transitions",
+      "source_page": 11,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_406_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-406.dwg",
+          "sha256": "e88277875cad062e3c95c6a4c26f5464d8806d2797c2ffc14326afaafb935e0f",
+          "bytes": 26515
+        },
+        "dxf": {
+          "name": "BURBANK-BT-406.dxf",
+          "sha256": "2f2e9acd69a8046b0e48dfc8908afb58049caeaa85957f9dfdb5f097cdbdc8b6",
+          "bytes": 59756
+        },
+        "svg": {
+          "name": "BURBANK-BT-406.svg",
+          "sha256": "6a3694fcdcfd600bdc3bc7cb1b30954e3b1eee590f50464829d52b372b7fc7a6",
+          "bytes": 623320
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Source note 1 literally calls the 20% tangent slope a minimum; BT-401 separately states a 20% maximum driveway/ramp slope. Original wording preserved."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-407",
+      "standard": "BT-407",
+      "title": "Alley-Driveway Intersection Cutoff",
+      "source_page": 12,
+      "source_date": "06/01/1992",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_407_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-407.dwg",
+          "sha256": "7f4bdc07871cafe241d2d38acdc70e1ac048ef7c6a114ac59263fcf9c4ae1a3c",
+          "bytes": 11530
+        },
+        "dxf": {
+          "name": "BURBANK-BT-407.dxf",
+          "sha256": "0b3160789fc0176c86c06517df74e7c71217012e6deb38770cd9f73c458cce9d",
+          "bytes": 27801
+        },
+        "svg": {
+          "name": "BURBANK-BT-407.svg",
+          "sha256": "47522613db74cac764c2345967dc814ad7b7c61fbf7874b8a13832202d7f4c15",
+          "bytes": 147688
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-409A-1",
+      "standard": "BT-409A-1",
+      "title": "Controlled High Visibility Crosswalk",
+      "source_page": 13,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_409A_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-409A-1.dwg",
+          "sha256": "5cb46474e0d9cc379161db9ed341f5c786f85e59ca10878b18925683918c3a0f",
+          "bytes": 18533
+        },
+        "dxf": {
+          "name": "BURBANK-BT-409A-1.dxf",
+          "sha256": "59f68799dac997f28ed9e01b7c4fbec70c71c3c42597e7f5a99a9b9525d77799",
+          "bytes": 45532
+        },
+        "svg": {
+          "name": "BURBANK-BT-409A-1.svg",
+          "sha256": "6121818ded62713403a1ab7524c597d605a3b7ec9d1dea59df50fccde9985231",
+          "bytes": 351114
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-410-1",
+      "standard": "BT-410-1",
+      "title": "Pavement Turn Arrows",
+      "source_page": 14,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_410_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-410-1.dwg",
+          "sha256": "e968669b81656073d0aa2b8dcc7de4a1447c0f70d82949386227f6f9d4e13243",
+          "bytes": 51706
+        },
+        "dxf": {
+          "name": "BURBANK-BT-410-1.dxf",
+          "sha256": "a61b038b2abd2d77489cf4f820da9de0d153c06dde9f63088a30332a65f3592f",
+          "bytes": 150466
+        },
+        "svg": {
+          "name": "BURBANK-BT-410-1.svg",
+          "sha256": "613ff551ceaa2c209e84dece7eb55c879de6e59f4738521f5fac5bee6bc639b9",
+          "bytes": 297397
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-411-1",
+      "standard": "BT-411-1",
+      "title": "Stop Bar Detail",
+      "source_page": 15,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_411_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-411-1.dwg",
+          "sha256": "9b5d2c679f907297bfb4509de46e62dea6aee07f8e25dfd953deeb309e1cb493",
+          "bytes": 79714
+        },
+        "dxf": {
+          "name": "BURBANK-BT-411-1.dxf",
+          "sha256": "007f09b87c5eb5d57b24fc1686242fe89bdb3c0a6d0793851ab06043da7f2d6d",
+          "bytes": 234845
+        },
+        "svg": {
+          "name": "BURBANK-BT-411-1.svg",
+          "sha256": "7a5647faeef307e3f74e8c4d391ce0cd853269599eda37d58009271e6d256fa5",
+          "bytes": 339154
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-412-1",
+      "standard": "BT-412-1",
+      "title": "SIGN POST",
+      "source_page": 16,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_412_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-412-1.dwg",
+          "sha256": "721604454f457adc4db9d00d80695343959c5b440be266ee5b93a4bb1eb8c9ee",
+          "bytes": 19108
+        },
+        "dxf": {
+          "name": "BURBANK-BT-412-1.dxf",
+          "sha256": "5556c322bbdfade287baf53d9cfcb9f7b3feebc5503c205365f41b80fc3205fb",
+          "bytes": 47849
+        },
+        "svg": {
+          "name": "BURBANK-BT-412-1.svg",
+          "sha256": "d601df3a53a95beb4a9b57cf00da4fc6d59402379a46e1585360d88ad45fad61",
+          "bytes": 183070
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Original title block identifies BT-412-1. The current City index label says BT-412-2 while retaining the BT-412-1 PDF filename. This reconstruction follows the actual source sheet."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-413-1",
+      "standard": "BT-413-1",
+      "title": "SIGN AND POST IN MEDIAN",
+      "source_page": 17,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_413_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-413-1.dwg",
+          "sha256": "e859afd01329814315794586c1b3f94200b1e2cefa914d0a25c0a41485af9d93",
+          "bytes": 31936
+        },
+        "dxf": {
+          "name": "BURBANK-BT-413-1.dxf",
+          "sha256": "3035fd98552d847b52ffd48a677b756024725ed29a3100aa898db16ff793fbe2",
+          "bytes": 87674
+        },
+        "svg": {
+          "name": "BURBANK-BT-413-1.svg",
+          "sha256": "3403a17cc6d0a07c649fc710fc9afd95670bb62d5d2fdc50efee48c4984d46eb",
+          "bytes": 234932
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-414-S01",
+      "standard": "BT-414",
+      "title": "Standard 3-inch Speed Hump",
+      "source_page": 18,
+      "source_date": "12/21/2016",
+      "sheet": 1,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_414_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-414-S01.dwg",
+          "sha256": "9aeda1443897a0b3959412bb317eafc5c4bb4d9f916143252966868d90582c03",
+          "bytes": 85008
+        },
+        "dxf": {
+          "name": "BURBANK-BT-414-S01.dxf",
+          "sha256": "71135d9a0eb1fa6b4f835f57a88c425188d86d08c29d0352859f1ecd3c8424b4",
+          "bytes": 252400
+        },
+        "svg": {
+          "name": "BURBANK-BT-414-S01.svg",
+          "sha256": "6f07447ff15ad8281102ffd40f5fb65b0488d7a4e6a43ef019e2247b44a6cf5c",
+          "bytes": 331481
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Source advance-sign lateral dimension appears as 12 feet minimum; reproduced as printed and not interpreted as 12 inches. Confirm this original-sheet annotation before construction use."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-414-S02",
+      "standard": "BT-414",
+      "title": "Standard 3-inch Speed Hump",
+      "source_page": 19,
+      "source_date": "12/21/2016",
+      "sheet": 2,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_414_S02_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-414-S02.dwg",
+          "sha256": "cbadba5433551c74ec3d6fba63501318b7d53364da55f9520df51141cefdefde",
+          "bytes": 20654
+        },
+        "dxf": {
+          "name": "BURBANK-BT-414-S02.dxf",
+          "sha256": "627c1982d08615d6719018b5377b7d5ca5f01239ae8060085b41d9a0ec9dcb94",
+          "bytes": 50943
+        },
+        "svg": {
+          "name": "BURBANK-BT-414-S02.svg",
+          "sha256": "302be2bda267c0b29c40702d10479902ba4463a5f93e49ca1e59f0f2ca9203e0",
+          "bytes": 196150
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Original Section B-B labels its first nonzero ordinate 0.90 inch, followed by 0.92 inch. These printed values are preserved. The newer BT-417 and BT-418 sheets use 0.50 inch at the first station; do not silently substitute."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-415-1",
+      "standard": "BT-415-1",
+      "title": "BICYCLE DETECTOR",
+      "source_page": 20,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_415_1_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-415-1.dwg",
+          "sha256": "eefae78359e1e5ab11e0df3856d8979dc5e690915fca8fe56b88607a52e68a34",
+          "bytes": 54521
+        },
+        "dxf": {
+          "name": "BURBANK-BT-415-1.dxf",
+          "sha256": "2f595838a5795aba46bc8aa6e97c426af39e89feee8f6bef49151705747355b3",
+          "bytes": 149189
+        },
+        "svg": {
+          "name": "BURBANK-BT-415-1.svg",
+          "sha256": "67540d1b578dcbbce4f22ce83f249a8d2e34a6b3fe4ddd80d738ff31576cdc0a",
+          "bytes": 275507
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-416",
+      "standard": "BT-416",
+      "title": "BICYCLE MARKINGS",
+      "source_page": 21,
+      "source_date": "11/14/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_416_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-416.dwg",
+          "sha256": "3b9068c1f1212606462b48239ed07ceda3518c681787610f1fba202c3e484760",
+          "bytes": 169043
+        },
+        "dxf": {
+          "name": "BURBANK-BT-416.dxf",
+          "sha256": "61bd03e40f047925d6b09244b4125e05008403de150131ba2b6ed0a9307d0293",
+          "bytes": 507125
+        },
+        "svg": {
+          "name": "BURBANK-BT-416.svg",
+          "sha256": "acd4c017cca3c7f613ccaf1bdcc0af1be3743334e8616045e7d14905e5fc2101",
+          "bytes": 339035
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Original BT-416 table prints B = 1.5 feet for A = 14 to 16 feet. Retained exactly as shown; this apparent source anomaly requires City confirmation before project application."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-417-S01",
+      "standard": "BT-417",
+      "title": "Standard 3.0-inch Speed Cushion",
+      "source_page": 22,
+      "source_date": "REVISION 1 | 07/23/2025",
+      "sheet": 1,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_417_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-417-S01.dwg",
+          "sha256": "ddd1739e8ac1faf39835d01ff79fc196b4fda24495e803ea52f79d8ad54e7524",
+          "bytes": 72539
+        },
+        "dxf": {
+          "name": "BURBANK-BT-417-S01.dxf",
+          "sha256": "5cea0ecebc14764470570e71d783ffeab385d74f58eaadfbac6e202f54be5d92",
+          "bytes": 213356
+        },
+        "svg": {
+          "name": "BURBANK-BT-417-S01.svg",
+          "sha256": "58c550bc1f11269db0df0f55e5251037c9bcb22177521bcc2a7843d8be7b6954",
+          "bytes": 323352
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": []
+    },
+    {
+      "id": "BURBANK-BT-417-S02",
+      "standard": "BT-417",
+      "title": "Standard 3.0-inch Speed Cushion",
+      "source_page": 23,
+      "source_date": "REVISION 1 | 07/23/2025",
+      "sheet": 2,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_417_S02_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-417-S02.dwg",
+          "sha256": "7ce9030db2ec23c3c880553614c40b2dc31199c6f0f9e2cb17e03adbba5b4a0e",
+          "bytes": 22060
+        },
+        "dxf": {
+          "name": "BURBANK-BT-417-S02.dxf",
+          "sha256": "fc9962604ff73ac66fdbccfd85b6033e0737d3016e9f4ca8ade2ed33e45cd2cb",
+          "bytes": 54205
+        },
+        "svg": {
+          "name": "BURBANK-BT-417-S02.svg",
+          "sha256": "7d1b75af0047ee0109b383ab6b203dd7f8bf0506ed251590487ef136e03e314b",
+          "bytes": 203675
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Original geometry has a 6-foot-wide center cushion and two 1.5-foot gaps beside it. Prior site prose describing a gap on the centerline, or 6-foot-wide double-yellow markings, was incorrect and was not used."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-418-S01",
+      "standard": "BT-418",
+      "title": "Standard 3-inch Speed Table",
+      "source_page": 24,
+      "source_date": "07/23/2025",
+      "sheet": 1,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_418_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-418-S01.dwg",
+          "sha256": "4ae4a7308d5417137327e4fc16ece5d8902d938272895202cedc50912e184d30",
+          "bytes": 75252
+        },
+        "dxf": {
+          "name": "BURBANK-BT-418-S01.dxf",
+          "sha256": "a099fbe06586ce9476af0c553f960e9851af957d0df17e2d35d8666159515470",
+          "bytes": 220470
+        },
+        "svg": {
+          "name": "BURBANK-BT-418-S01.svg",
+          "sha256": "6282b446777cb758f066a382882171a3b96d40f371c42308bf1f31f796c85838",
+          "bytes": 332185
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "The original plan callout says \"THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT\" while general note 6 requires all markings to be thermoplastic. Both source instructions are retained in this reconstruction metadata; confirm material disposition with the City before construction. Original general-note numbering omits 5.",
+        "Original plan material callout: THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-418-S02",
+      "standard": "BT-418",
+      "title": "Standard 3-inch Speed Table",
+      "source_page": 25,
+      "source_date": "07/23/2025",
+      "sheet": 2,
+      "sheets": 2,
+      "geometry_block": "BURBANK_BT_418_S02_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-418-S02.dwg",
+          "sha256": "68d622072b8540dd0dbb4ecf63e560a21229c6129352618dd7464ec179307d7d",
+          "bytes": 22884
+        },
+        "dxf": {
+          "name": "BURBANK-BT-418-S02.dxf",
+          "sha256": "bddcc0e96bb7fd7d1e2ffcd1f222cf6a6271eb023f1c0240dd0348a8228a7163",
+          "bytes": 57775
+        },
+        "svg": {
+          "name": "BURBANK-BT-418-S02.svg",
+          "sha256": "2e80d238d2b99d878514c95579e09d12e9f861bd08b8b0808c8a5539f4a4927f",
+          "bytes": 199475
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "The original profile centerline is labeled \"CL OF ROADWAY\" although the cut runs longitudinally through the speed table. Geometry follows the dimensioned 6 ft ramp + 10 ft flat top + 6 ft ramp; no perpendicular roadway section was inferred."
+      ]
+    },
+    {
+      "id": "BURBANK-BT-452",
+      "standard": "BT-452",
+      "title": "Residential Driveway Access Guidelines",
+      "source_page": 26,
+      "source_date": "REV. 1 | 08/14/2006",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_BT_452_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-BT-452.dwg",
+          "sha256": "c5e47ea00c6ddd362b7dad95765125e231c98d5e9fd9953a771f96880fc2f00c",
+          "bytes": 18734
+        },
+        "dxf": {
+          "name": "BURBANK-BT-452.dxf",
+          "sha256": "1ddfa4780bf88f3bb514363897ee975813afedb081677178ab1385931b0df757",
+          "bytes": 47960
+        },
+        "svg": {
+          "name": "BURBANK-BT-452.svg",
+          "sha256": "0b4218ae5b37bef87cb97654f936b47b7539bc6394a681ccabd520f9b90af6ac",
+          "bytes": 140431
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Source BT-452 revision date is 08/14/2006; source approval signature/date are blank. No approval recreated."
+      ]
+    },
+    {
+      "id": "BURBANK-TC-REQ",
+      "standard": "TC-REQ",
+      "title": "General Traffic Requirements",
+      "source_page": 27,
+      "source_date": "03/19/2019",
+      "sheet": 1,
+      "sheets": 1,
+      "geometry_block": "BURBANK_TC_REQ_S01_GEOMETRY",
+      "units": "feet",
+      "scale": "Schematic / NTS; dimensions as noted",
+      "files": {
+        "dwg": {
+          "name": "BURBANK-TC-REQ.dwg",
+          "sha256": "fc8064f55f79f8681bd624351d04fbe8761b7c0b8c4dddae56e676aeefd83a9f",
+          "bytes": 11376
+        },
+        "dxf": {
+          "name": "BURBANK-TC-REQ.dxf",
+          "sha256": "cf4135d29302c257b5bf51521f5ee19251f2dcfcfac6df745c19b3b7e99be590",
+          "bytes": 23331
+        },
+        "svg": {
+          "name": "BURBANK-TC-REQ.svg",
+          "sha256": "63a541ec1b7013c7ec6b30a035da26c881fcf53d173205cc5133dc551e17b485",
+          "bytes": 1190923
+        }
+      },
+      "verification": "PASS: independent LibreDWG and libdxfrw reads, native MTEXT structure/alignment, complete geometry and source comparison",
+      "source_notes": [
+        "Historical contact information transcribed from the 03/19/2019 source; current contacts not reverified. TC-REQ is the site index label, not a printed standard drawing number."
+      ]
+    }
+  ]
+}

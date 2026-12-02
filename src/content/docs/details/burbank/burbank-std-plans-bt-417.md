@@ -9,7 +9,18 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Standard 3.0-inch Speed Cushion.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving standard 3.0-inch speed cushion.</p></div>
 
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 2</td><td><a href="/figs/burbank/standard-plans/p0022.webp">Original page 22</a></td><td>REVISION 1 | 07/23/2025</td><td><a href="/cad/burbank/BURBANK-BT-417-S01.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-417-S01.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-417-S01.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 2 of 2</td><td><a href="/figs/burbank/standard-plans/p0023.webp">Original page 23</a></td><td>REVISION 1 | 07/23/2025</td><td><a href="/cad/burbank/BURBANK-BT-417-S02.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-417-S02.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-417-S02.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>Original geometry has a 6-foot-wide center cushion and two 1.5-foot gaps beside it. Prior site prose describing a gap on the centerline, or 6-foot-wide double-yellow markings, was incorrect and was not used.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 <h2>Signs on this drawing</h2><div class="tsigns"><a class="tsign sref" href="/signs/w84ca/" data-svg="/signs/ca/w84ca.webp"><img loading="lazy" src="/signs/ca/w84ca.webp" alt="W84(CA)"><span><b>W84(CA)</b> Speed Humps Ahead warning sign</span></a></div>
 

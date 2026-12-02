@@ -235,6 +235,8 @@ from canonical_sheets import build as one_home_per_sheet
 one_home_per_sheet(root)
 from studio_illustrations import build as build_studio_illustrations
 build_studio_illustrations(root)
+from burbank_cad.site import build as build_burbank_cad_pages
+build_burbank_cad_pages(root)     # Preserve CAD links after reference-page transforms.
 from search_catalog import build as build_search_catalog
 build_search_catalog(root, look, current_details)
 finish_atlas(root,atlas_profiles)

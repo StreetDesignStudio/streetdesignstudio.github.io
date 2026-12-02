@@ -1,0 +1,109 @@
+{
+  "agency": "City of Burbank",
+  "checked": "2026-12-01",
+  "official_index": "https://www.burbankca.gov/web/public-works/standard-plans",
+  "reconstruction_scope": "27 original reference sheets across 20 Burbank traffic standard entries. Includes the signing/striping details and related parking, access and traffic-control sheets in the site collection.",
+  "sources": [
+    {
+      "standard": "BT-400",
+      "title": "Driveway and Turning Areas",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-400_driveway_n_turning_areas.pdf/c196f589-ebc9-2c5a-a079-17e867fe88e5?t=1618359336518"
+    },
+    {
+      "standard": "BT-401",
+      "title": "Compact Parking Standards",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-401_compact_parking_width_standard.pdf/34e9bc07-3664-7e6c-9ee4-134d60daec92?t=1618359334422"
+    },
+    {
+      "standard": "BT-402",
+      "title": "General Parking Standards",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-402_general_parking_standards.pdf/e55a0c3d-e545-248b-0160-2a5b80c3a0da?t=1618359334855"
+    },
+    {
+      "standard": "BT-403",
+      "title": "Parking Bay Widths",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-403_parking_bay_widths.pdf/72bc9b7c-fcef-a3c5-0c6a-36eb33a6aa71?t=1618358698693"
+    },
+    {
+      "standard": "BT-404",
+      "title": "Striping",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-404_striping-parking-stalls.pdf/00d18d38-9a43-4f67-7730-4cbc445fb0c5?t=1618358699270"
+    },
+    {
+      "standard": "BT-405",
+      "title": "Column Placement",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-405_column_placement.pdf/70ebf8fa-654f-b219-9613-d7104b374196?t=1618358699617"
+    },
+    {
+      "standard": "BT-406",
+      "title": "Driveway Transitions",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-406_driveway_transitions.pdf/56d7a657-1662-4bf2-ebe1-d0e593f8d88e?t=1618358700011"
+    },
+    {
+      "standard": "BT-407",
+      "title": "Alley-Driveway Cutoff",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-407_alley_driveway_cutoff.pdf/eebbf3b6-3c71-aff5-1f64-7d981f9791e4?t=1618358700468"
+    },
+    {
+      "standard": "BT-409A-1",
+      "title": "Controlled High Visibility Crosswalk",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-409A-1_controlled_high_visibility_crosswalk.pdf/4443019f-f11a-754a-5f97-da1b288b3eb3?t=1618358688145"
+    },
+    {
+      "standard": "BT-410-1",
+      "title": "Pavement Turn Arrows",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-410-1_pavement_turn_arrows.pdf/c238fc3f-3943-3629-d1fd-bfcd217a4dd4?t=1618358688768"
+    },
+    {
+      "standard": "BT-411-1",
+      "title": "Stop Bar Detail",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-411-1_stop_bar_detail.pdf/44c26da8-6fa9-3112-c7a8-5b79e8d15bdb?t=1618358689485"
+    },
+    {
+      "standard": "BT-412-1",
+      "title": "Sign Post",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-412-1_sign_post.pdf/fdba2f3d-7c3f-ff37-6af0-295235e1dbc9?t=1618358689987"
+    },
+    {
+      "standard": "BT-413-1",
+      "title": "Sign Post in Median",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-413-1_sign_post_in_median.pdf/ece2a7a4-7983-df0e-d31d-4807f8d13bc7?t=1618358690733"
+    },
+    {
+      "standard": "BT-414",
+      "title": "Speed Humps",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-414_speed_humps.pdf/b28f44a5-929e-15a7-0f17-7d65e4e7e050?t=1618358691570"
+    },
+    {
+      "standard": "BT-415-1",
+      "title": "Bike Detector",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-415-1_bike_detector.pdf/912d955e-ec5e-3756-54a8-201a2a1e31f9?t=1618358692274"
+    },
+    {
+      "standard": "BT-416",
+      "title": "Bicycle Marking",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-416_bicycle_markings.pdf/ae45364a-ddaf-2b4f-b44c-21c21a16f1c2?t=1618358692947"
+    },
+    {
+      "standard": "BT-417",
+      "title": "Speed Cushion",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/BT-417%2BStandard%2B3in%2BSpeed%2BCushion.pdf/daeba1dc-e2f3-5a77-14d8-3e87fc62b4e3?t=1654705402943"
+    },
+    {
+      "standard": "BT-418",
+      "title": "Speed Table",
+      "pdf": "https://www.burbankca.gov/documents/d/public-works/standard-3-0-speed-table_bt-418_signed-documents"
+    },
+    {
+      "standard": "BT-452",
+      "title": "Residential Driveway Access Guidelines",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/Driveway-access-standards.pdf/784ce91a-928f-65bc-11b7-11ec3ce31755?t=1618358693329"
+    },
+    {
+      "standard": "TC-REQ",
+      "title": "General Traffic Control Requirements",
+      "pdf": "https://www.burbankca.gov/documents/174714/1193377/trafficontrol_req.pdf/06ba5ec0-30b5-e159-a9c7-f78035457a87?t=1618358696921"
+    }
+  ],
+  "source_note": "Original City sheets and printed dimensions govern; this editable reconstruction carries no City seal, signature or new approval. The current online index says BT-412-2 while the linked source drawing reads BT-412-1; the reconstruction follows the source title block."
+}

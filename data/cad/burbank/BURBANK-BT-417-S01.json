@@ -1,0 +1,359 @@
+{
+  "id": "BURBANK-BT-417-S01",
+  "standard": "BT-417",
+  "title": "Standard 3.0-inch Speed Cushion",
+  "source_page": 22,
+  "source_date": "REVISION 1 | 07/23/2025",
+  "sheet": 1,
+  "sheets": 2,
+  "geometry_block": "BURBANK_BT_417_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0022.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-417/",
+  "dxf": "/cad/burbank/BURBANK-BT-417-S01.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-417-S01.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-417-S01.svg",
+  "text_count": 37,
+  "geometry_entities": 157,
+  "symbol_sources": [
+    "BURBANK-BUMP"
+  ],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-417",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Standard 3.0-inch Speed Cushion",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-417 | SHEET 1 OF 2 | REVISION 1 | 07/23/2025",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "12'",
+      "x": 27.0,
+      "y": 124.55,
+      "height": 0.95,
+      "width": 14,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "50'",
+      "x": 35.5,
+      "y": 124.55,
+      "height": 0.95,
+      "width": 11.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "250'-300' +/-",
+      "x": 46.0,
+      "y": 95.55,
+      "height": 0.95,
+      "width": 52,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'-125' +/-",
+      "x": 14.0,
+      "y": 91.05,
+      "height": 0.85,
+      "width": 20,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'-125' +/-",
+      "x": 87.0,
+      "y": 124.55,
+      "height": 0.72,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "W84(CA) + W13-1",
+      "x": 5,
+      "y": 87,
+      "height": 0.85,
+      "width": 31,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A20A DETAIL 21: 20' EXTENSION EACH END",
+      "x": 41,
+      "y": 88.5,
+      "height": 0.88,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "VARIES",
+      "x": 96,
+      "y": 110,
+      "height": 0.85,
+      "width": 14,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "ADVANCE SIGNS",
+      "x": 5,
+      "y": 82,
+      "height": 1.08,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SPEED\\PBUMPS\\PAHEAD",
+      "x": 17,
+      "y": 67,
+      "height": 0.92,
+      "width": 7.1,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "15",
+      "x": 17,
+      "y": 59.0,
+      "height": 1.65,
+      "width": 4,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "MPH",
+      "x": 17,
+      "y": 57.0,
+      "height": 0.8,
+      "width": 4,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "W84(CA) 30\" x 30\"\\PW13-1(15) 18\" x 18\"",
+      "x": 17,
+      "y": 48,
+      "height": 0.96,
+      "width": 28,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "MARKING DETAIL 1",
+      "x": 35,
+      "y": 82,
+      "height": 1.08,
+      "width": 29,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 47.0,
+      "y": 57.55,
+      "height": 0.9,
+      "width": 14.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 38.699999999999996,
+      "y": 63.0,
+      "height": 0.9,
+      "width": 14.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "12\" SOLID WHITE",
+      "x": 45.5,
+      "y": 70.5,
+      "height": 0.87,
+      "width": 24,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "16\" INNER TRIANGLE",
+      "x": 47,
+      "y": 52.0,
+      "height": 0.82,
+      "width": 25,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "MARKING DETAIL 2",
+      "x": 67,
+      "y": 82,
+      "height": 1.08,
+      "width": 29,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'-4\"",
+      "x": 80.0,
+      "y": 73.85,
+      "height": 0.9,
+      "width": 14.291666666666657,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 85.94583333333333,
+      "y": 64.0,
+      "height": 0.9,
+      "width": 17.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "4\" x 8\" SOURCE GRID",
+      "x": 80,
+      "y": 55.0,
+      "height": 0.82,
+      "width": 25,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "ADVANCE SIGN AHEAD OF FIRST CUSHION FROM EACH DIRECTION.",
+      "x": 5,
+      "y": 43,
+      "height": 0.88,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CONSTRUCTION AND GENERAL NOTES",
+      "x": 5,
+      "y": 39,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CONSTRUCTION: INSTALL CUSHION MARKING PER DETAIL 1 AND SHEET 2; INSTALL \"BUMP\" PER DETAIL 2.",
+      "x": 5,
+      "y": 35.5,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. SPEED CUSHIONS SHALL NOT BE PLACED OVER UTILITY MANHOLES, WATER VALVES, OR OTHER SUBSURFACE UTILITIES ACCESS FEATURES.",
+      "x": 5,
+      "y": 33.485,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. EDGE OF SPEED CUSHION SHALL BE MINIMUM 5 FEET FROM DRIVEWAY APRON.",
+      "x": 5,
+      "y": 29.489603999999996,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. WHENEVER POSSIBLE, SPEED CUSHIONS SHALL BE INSTALLED NEAR STREET LIGHTS.",
+      "x": 5,
+      "y": 27.474603999999992,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. FINISH GRADE OF ASPHALT MAY VARY BY 1/4\" (HIGHER OR LOWER).",
+      "x": 5,
+      "y": 25.459603999999988,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "5. ALL MARKINGS SHALL BE THERMOPLASTIC.",
+      "x": 5,
+      "y": 23.444603999999984,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6. ALL SIGNS SHALL BE INSTALLED PER BURBANK STANDARD PLAN BT-412-1.",
+      "x": 5,
+      "y": 21.42960399999998,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

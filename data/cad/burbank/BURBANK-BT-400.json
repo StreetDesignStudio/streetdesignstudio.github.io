@@ -1,0 +1,341 @@
+{
+  "id": "BURBANK-BT-400",
+  "standard": "BT-400",
+  "title": "Driveway and Turning Areas",
+  "source_page": 1,
+  "source_date": "06/01/1992",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_400_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0001.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-400/",
+  "dxf": "/cad/burbank/BURBANK-BT-400.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-400.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-400.svg",
+  "text_count": 35,
+  "geometry_entities": 89,
+  "symbol_sources": [
+    "CT-A24A-BIKE-LANE-ARROW"
+  ],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-400",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Driveway and Turning Areas",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-400 | SHEET 1 OF 1 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CIRCULATION DRIVEWAYS FOR VARIOUS PARKING ANGLES",
+      "x": 4,
+      "y": 124,
+      "height": 1.3,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ONE-WAY DRIVEWAY:",
+      "x": 4,
+      "y": 118,
+      "height": 1.05,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "13 ft MIN. for parking angles 45%%d-90%%d.",
+      "x": 4,
+      "y": 115.5825,
+      "height": 1.05,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "16 ft MIN. for parking angles 30%%d-44%%d.",
+      "x": 4,
+      "y": 111.274622,
+      "height": 1.05,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Increase driveway dimension by 10 ft for two-way traffic.",
+      "x": 4,
+      "y": 106.96674399999999,
+      "height": 1.05,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Bay width shall not be less than the applicable BT-403 table.",
+      "x": 4,
+      "y": 102.65886599999999,
+      "height": 1.05,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PROPERTY LINE",
+      "x": 61.5,
+      "y": 120.8,
+      "height": 1,
+      "width": 40,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "DRIVEWAY",
+      "x": 37.0,
+      "y": 98.55,
+      "height": 0.9,
+      "width": 16,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "R = 20 ft",
+      "x": 38,
+      "y": 114,
+      "height": 0.8,
+      "width": 14,
+      "align": "left",
+      "rotation": -40
+    },
+    {
+      "text": "BAY WIDTH",
+      "x": 93.8,
+      "y": 101.0,
+      "height": 0.9,
+      "width": 38,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "PARKING ANGLE",
+      "x": 75,
+      "y": 103,
+      "height": 0.8,
+      "width": 16,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "OBSTRUCTIONS ADJOINING STALLS",
+      "x": 4,
+      "y": 79,
+      "height": 1.2,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4 ft",
+      "x": 10.75,
+      "y": 74.55,
+      "height": 0.75,
+      "width": 11.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "8 ft",
+      "x": 22.0,
+      "y": 74.55,
+      "height": 0.75,
+      "width": 19.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "4 ft",
+      "x": 33.5,
+      "y": 74.55,
+      "height": 0.75,
+      "width": 12.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "2 ft",
+      "x": 39.25,
+      "y": 74.55,
+      "height": 0.75,
+      "width": 7.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "AISLE",
+      "x": 43,
+      "y": 61.5,
+      "height": 1,
+      "width": 14,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "BASIC STALL WIDTH",
+      "x": 3.3,
+      "y": 61.5,
+      "height": 0.8,
+      "width": 19,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "Standard space: 10 ft MIN. wide when a post or obstruction is in the hatched area on either or both sides.",
+      "x": 4,
+      "y": 48,
+      "height": 1.0,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "End stall: 11 ft MIN. wide, or extend the access aisle 3 ft beyond the bay.",
+      "x": 4,
+      "y": 44.14964,
+      "height": 1.0,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Compact spaces: minimums are 1 ft less.",
+      "x": 4,
+      "y": 40.299279999999996,
+      "height": 1.0,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "For parking angles below 75%%d, see BT-405.",
+      "x": 4,
+      "y": 38.24927999999999,
+      "height": 1.0,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CIRCULATION DRIVEWAY TURN",
+      "x": 53,
+      "y": 79,
+      "height": 1.2,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "R = 20 ft",
+      "x": 70,
+      "y": 51,
+      "height": 0.95,
+      "width": 17,
+      "align": "left",
+      "rotation": 45
+    },
+    {
+      "text": "10 ft MIN.",
+      "x": 47.8,
+      "y": 60.5,
+      "height": 0.85,
+      "width": 13,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "10 ft MIN.",
+      "x": 82.5,
+      "y": 29.55,
+      "height": 0.85,
+      "width": 13,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "ACCESS DRIVEWAY",
+      "x": 54,
+      "y": 70.5,
+      "height": 1.05,
+      "width": 38,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Access-turn diagram dimensions: 31 ft 7 in and 37 ft 8 in overall in both directions; 12 ft end offsets.",
+      "x": 53,
+      "y": 24,
+      "height": 1.0,
+      "width": 42,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Add 9 ft to drive for two-way traffic, more than 20 cars in a C zone, or more than 40 cars in an R or M zone.",
+      "x": 53,
+      "y": 20.349639999999997,
+      "height": 1.0,
+      "width": 42,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

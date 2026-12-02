@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "drawing": "BURBANK-BT-411-1",
+  "reader": "LibreDWG",
+  "method": "Render source DXF and a fresh decoder export of the delivered DWG with the same drawing renderer and Albert Sans font. Compare complete 1400 x 1960 PNG bytes.",
+  "pixel_dimensions": [
+    1400,
+    1960
+  ],
+  "source_and_dwg_reader_render_identical": true,
+  "png_sha256": "6b56004262194f8b9b7bd480e62a6b9a4e552def08426cddfc7f3e2dbf04dd0b",
+  "native_autocad_tested": false
+}

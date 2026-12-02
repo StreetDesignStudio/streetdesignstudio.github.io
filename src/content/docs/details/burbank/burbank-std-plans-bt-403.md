@@ -9,9 +9,21 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Parking Bay Widths.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving parking bay widths.</p></div>
 
-
-
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 5</td><td><a href="/figs/burbank/standard-plans/p0004.webp">Original page 4</a></td><td>06/01/1992</td><td><a href="/cad/burbank/BURBANK-BT-403-S01.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-403-S01.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-403-S01.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 2 of 5</td><td><a href="/figs/burbank/standard-plans/p0005.webp">Original page 5</a></td><td>06/01/1992</td><td><a href="/cad/burbank/BURBANK-BT-403-S02.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-403-S02.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-403-S02.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 3 of 5</td><td><a href="/figs/burbank/standard-plans/p0006.webp">Original page 6</a></td><td>06/01/1992</td><td><a href="/cad/burbank/BURBANK-BT-403-S03.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-403-S03.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-403-S03.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 4 of 5</td><td><a href="/figs/burbank/standard-plans/p0007.webp">Original page 7</a></td><td>06/01/1992</td><td><a href="/cad/burbank/BURBANK-BT-403-S04.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-403-S04.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-403-S04.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 5 of 5</td><td><a href="/figs/burbank/standard-plans/p0008.webp">Original page 8</a></td><td>06/01/1992</td><td><a href="/cad/burbank/BURBANK-BT-403-S05.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-403-S05.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-403-S05.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>Published Table 3 cell at 65° / 9&#x27;-4 inch stalls reads 58&#x27;-5 inch; retained exactly pending City clarification.</li><li>Published Table 5 omits the 77.5° row; no interpolated row added.</li><li>Published one-way / single-loaded 32.5° value 25&#x27;-6 inch retained exactly.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 ## Sheets
 

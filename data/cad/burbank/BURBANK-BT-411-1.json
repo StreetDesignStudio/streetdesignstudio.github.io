@@ -1,0 +1,474 @@
+{
+  "id": "BURBANK-BT-411-1",
+  "standard": "BT-411-1",
+  "title": "Stop Bar Detail",
+  "source_page": 15,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_411_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0015.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-411-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-411-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-411-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-411-1.svg",
+  "text_count": 48,
+  "geometry_entities": 102,
+  "symbol_sources": [
+    "CT-A24D-STOP",
+    "CT-A24A-TYPE-IV-L"
+  ],
+  "traffic_arrows": [
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        81.5,
+        84
+      ],
+      "height": 5,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    }
+  ],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-411-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Stop Bar Detail",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-411-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SINGLE LANE / UNMARKED",
+      "x": 4,
+      "y": 124,
+      "height": 1.05,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SINGLE LANE / MARKED",
+      "x": 37,
+      "y": 124,
+      "height": 1.05,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "MULTIPLE LANE",
+      "x": 70,
+      "y": 124,
+      "height": 1.05,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "C/L",
+      "x": 14.2,
+      "y": 122,
+      "height": 0.85,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 9.8,
+      "y": 104.0,
+      "height": 0.88,
+      "width": 12.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2'",
+      "x": 15.65826646624631,
+      "y": 92.15,
+      "height": 0.88,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 30,
+      "y": 91,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 10.2,
+      "y": 81,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "'A'",
+      "x": 29.8,
+      "y": 111.0,
+      "height": 0.9,
+      "width": 16,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "'B'",
+      "x": 27.3,
+      "y": 106.5,
+      "height": 0.82,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "BCR",
+      "x": 26.3,
+      "y": 99.3,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 20,
+      "y": 114,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "C/L",
+      "x": 46.2,
+      "y": 122,
+      "height": 0.85,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 58.8,
+      "y": 103.0,
+      "height": 0.88,
+      "width": 12.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2'",
+      "x": 47.65826646624631,
+      "y": 91.15,
+      "height": 0.88,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 62,
+      "y": 91,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 42.2,
+      "y": 81,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4'",
+      "x": 42.8,
+      "y": 110.0,
+      "height": 0.88,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2",
+      "x": 54,
+      "y": 119,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "C/L",
+      "x": 78.2,
+      "y": 122,
+      "height": 0.85,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 93.8,
+      "y": 103.0,
+      "height": 0.88,
+      "width": 12.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "5",
+      "x": 95,
+      "y": 90.5,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "'A'",
+      "x": 14.0,
+      "y": 64.8,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "'B'",
+      "x": 29.0,
+      "y": 64.8,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "15' TO 19'",
+      "x": 14.0,
+      "y": 60.4,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "-3'",
+      "x": 29.0,
+      "y": 60.4,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "20' TO 24'",
+      "x": 14.0,
+      "y": 56.0,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 29.0,
+      "y": 56.0,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25' TO 29'",
+      "x": 14.0,
+      "y": 51.6,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4.5'",
+      "x": 29.0,
+      "y": 51.6,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "30' TO 34'",
+      "x": 14.0,
+      "y": 47.2,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 29.0,
+      "y": 47.2,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35' TO 39'",
+      "x": 14.0,
+      "y": 42.8,
+      "height": 1.05,
+      "width": 17.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "12'",
+      "x": 29.0,
+      "y": 42.8,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "NOTES",
+      "x": 41,
+      "y": 68,
+      "height": 1.35,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. Install a solid white 12-inch stop line at distance 'B' from beginning of curb return (BCR), based on distance 'A'.",
+      "x": 41,
+      "y": 64,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. Install a solid white 12-inch stop line 4 feet from a marked crosswalk.",
+      "x": 41,
+      "y": 59.810618399999996,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. Install STOP marking 2 feet from the double yellow stripe and 8 feet from the stop line.",
+      "x": 41,
+      "y": 57.52961839999999,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. Install 50 feet of Detail 21 stripe per Caltrans Standard Plan A20A: up to the stop line at an unmarked crosswalk; up to the crosswalk at a marked crosswalk.",
+      "x": 41,
+      "y": 53.340236799999985,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "5. Install STOP marking centered in each lane and 8 feet from the stop line.",
+      "x": 41,
+      "y": 47.24247359999998,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Marked crosswalks: Burbank BT-409A-1. Pavement arrows: Burbank BT-410-1.",
+      "x": 41,
+      "y": 44.96147359999998,
+      "height": 1.06,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR = BEGINNING OF CURB RETURN",
+      "x": 5,
+      "y": 35.8,
+      "height": 1,
+      "width": 31,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

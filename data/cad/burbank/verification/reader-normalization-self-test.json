@@ -1,0 +1,194 @@
+{
+  "result": "PASS",
+  "normalization_used": "Comparison copies only: MTEXT group 50 is set to get_rotation(), with text_direction authoritative. Native MTEXT, source DXF, DWG and raw reader exports remain unchanged. Effective direction is checked before normalization.",
+  "identity_control": "PASS",
+  "corruption_controls": [
+    {
+      "corruption": "text_direction",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "FAIL",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": [
+          "('MODEL', '0', 'MTEXT') entity 0: MTEXT effective rotation: 29.999999999999996 -> 37.0",
+          "('MODEL', '0', 'MTEXT') entity 0: MTEXT effective text_direction vector"
+        ]
+      },
+      "unchanged_full_verifier": {
+        "result": "FAIL",
+        "returncode": 1,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "NOTE extents differ [(-13.186533479473212, -1.7105095820432972, 0.0), (25.040122050901783, 22.5, 0.0)] vs [(-11.771345710993149, -3.598798794514394, 0.0), (24.002380609050466, 24.638115486193016, 0.0)]",
+          "FAIL geometry ('MODEL', '0', 'MTEXT'): 1 of 1 differ, first: (0, 'text rotation')",
+          "RESULT FAIL"
+        ]
+      }
+    },
+    {
+      "corruption": "height",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "FAIL",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": [
+          "('MODEL', '0', 'MTEXT') entity 0: MTEXT char_height: 1.2 -> 1.45"
+        ]
+      },
+      "unchanged_full_verifier": {
+        "result": "FAIL",
+        "returncode": 1,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "NOTE extents differ [(-13.186533479473212, -1.7105095820432972, 0.0), (25.040122050901783, 22.5, 0.0)] vs [(-13.186533479473212, -2.3793657449689842, 0.0), (25.42628633661607, 22.5, 0.0)]",
+          "FAIL geometry ('MODEL', '0', 'MTEXT'): 1 of 1 differ, first: (0, 'text height 1.2 -> 1.45')",
+          "RESULT FAIL"
+        ]
+      }
+    },
+    {
+      "corruption": "text",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "FAIL",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": [
+          "('MODEL', '0', 'MTEXT') entity 0: MTEXT text content: '30%%d TEST\\\\PSECOND LINE' -> '30%%d TEST\\\\PSECOND LINE CORRUPTED'"
+        ]
+      },
+      "unchanged_full_verifier": {
+        "result": "FAIL",
+        "returncode": 1,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "FAIL geometry ('MODEL', '0', 'MTEXT'): 1 of 1 differ, first: (0, 'text content')",
+          "RESULT FAIL"
+        ]
+      }
+    },
+    {
+      "corruption": "block_line",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "PASS",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": []
+      },
+      "unchanged_full_verifier": {
+        "result": "FAIL",
+        "returncode": 1,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "FAIL block DETAIL_GEOMETRY: LINE line ends",
+          "RESULT FAIL"
+        ]
+      }
+    },
+    {
+      "corruption": "solid_vertex",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "FAIL",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": [
+          "('BLOCK:DETAIL_GEOMETRY', '0', 'SOLID') entity 0: SOLID vtx2: (0.0, 3.0, 0.0) -> (0.5, 3.25, 0.0)"
+        ]
+      },
+      "unchanged_full_verifier": {
+        "result": "PASS",
+        "returncode": 0,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "RESULT PASS"
+        ]
+      }
+    },
+    {
+      "corruption": "hatch_boundary",
+      "rejected": true,
+      "raw_rotation_unchanged": true,
+      "strict_checks": {
+        "result": "FAIL",
+        "checked_entities": {
+          "HATCH": 1,
+          "SOLID": 1,
+          "MTEXT": 1
+        },
+        "angle_tolerance_degrees": 0.0001,
+        "coordinate_tolerance": 0.001,
+        "scalar_tolerance": 1e-06,
+        "detail": [
+          "('BLOCK:DETAIL_GEOMETRY', '0', 'HATCH') entity 0: HATCH path 0 vertex/bulge 0: (6.0, 1.0, 0.0) -> (6.5, 1.0, 0.0)"
+        ]
+      },
+      "unchanged_full_verifier": {
+        "result": "PASS",
+        "returncode": 0,
+        "detail": [
+          "INSUNITS 2 -> 2",
+          "entities 2 -> 2 | layers 2 -> 2 | groups 2 | layouts 2 -> 2",
+          "  MODEL        0                        INSERT          1 ->     1",
+          "  MODEL        0                        MTEXT           1 ->     1",
+          "RESULT PASS"
+        ]
+      }
+    }
+  ],
+  "installed_verifier_sha256": "7e1a56e33e99871722d2d395d4262714f2844c4ff4938dcd63c6492af1f82b77",
+  "adapter_sha256": "f7aec90a01aec3f3d57d484eb6c607ae22a5576ff57e0b14fcd408d9207b64e7"
+}

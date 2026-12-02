@@ -9,9 +9,17 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for General Traffic Control Requirements (Rev. 8).</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving general traffic control requirements (rev. 8).</p></div>
 
-
-
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 1</td><td><a href="/figs/burbank/standard-plans/p0027.webp">Original page 27</a></td><td>03/19/2019</td><td><a href="/cad/burbank/BURBANK-TC-REQ.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-TC-REQ.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-TC-REQ.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>Historical contact information transcribed from the 03/19/2019 source; current contacts not reverified. TC-REQ is the site index label, not a printed standard drawing number.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 ## Sheet
 

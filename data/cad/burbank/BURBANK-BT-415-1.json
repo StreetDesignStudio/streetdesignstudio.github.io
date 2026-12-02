@@ -1,0 +1,699 @@
+{
+  "id": "BURBANK-BT-415-1",
+  "standard": "BT-415-1",
+  "title": "BICYCLE DETECTOR",
+  "source_page": 20,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_415_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0020.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-415-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-415-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-415-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-415-1.svg",
+  "text_count": 75,
+  "geometry_entities": 310,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-415-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BICYCLE DETECTOR",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-415-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CASE 1 | BICYCLE LANES",
+      "x": 5,
+      "y": 124,
+      "height": 1.35,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CASE 2 | VEHICLE LANES",
+      "x": 54,
+      "y": 124,
+      "height": 1.35,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1 2 3 4",
+      "x": 23.5,
+      "y": 97.9,
+      "height": 0.85,
+      "width": 10,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "TO PULLBOX",
+      "x": 23.5,
+      "y": 96,
+      "height": 0.82,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1 2 3 4",
+      "x": 72.5,
+      "y": 97.9,
+      "height": 0.85,
+      "width": 10,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "TO PULLBOX",
+      "x": 72.5,
+      "y": 96,
+      "height": 0.82,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "WINDING DETAILS",
+      "x": 50,
+      "y": 94,
+      "height": 1.02,
+      "width": 30,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "TWIST CLOCKWISE, AT LEAST 2 TURNS PER FOOT (TYP.)",
+      "x": 50,
+      "y": 91.7,
+      "height": 0.98,
+      "width": 88,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3'",
+      "x": 14.975,
+      "y": 79.14999999999999,
+      "height": 0.92,
+      "width": 11.95,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3'",
+      "x": 22.924999999999997,
+      "y": 79.14999999999999,
+      "height": 0.92,
+      "width": 11.95,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3'",
+      "x": 30.874999999999996,
+      "y": 79.14999999999999,
+      "height": 0.92,
+      "width": 11.949999999999996,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 36.175,
+      "y": 79.14999999999999,
+      "height": 0.92,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 12.325,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 14.975000000000001,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 17.625,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 28.225,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 30.875,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 33.525,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 36.175,
+      "y": 76.765,
+      "height": 0.77,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 20.400000000000002,
+      "y": 68.325,
+      "height": 0.74,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "1'",
+      "x": 20.400000000000002,
+      "y": 70.975,
+      "height": 0.74,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "1'",
+      "x": 20.400000000000002,
+      "y": 73.625,
+      "height": 0.74,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "3'",
+      "x": 38.42,
+      "y": 63.025,
+      "height": 0.9,
+      "width": 11.950000000000003,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "STOPLINE",
+      "x": 41,
+      "y": 79,
+      "height": 0.91,
+      "width": 9,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CURB FACE",
+      "x": 4,
+      "y": 55.3,
+      "height": 0.9,
+      "width": 18,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PULLBOX",
+      "x": 24,
+      "y": 52.5,
+      "height": 0.9,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "GUTTER",
+      "x": 41,
+      "y": 58.5,
+      "height": 0.88,
+      "width": 9,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 10,
+      "y": 61.8,
+      "height": 1.05,
+      "width": 1.8,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "A-A",
+      "x": 14,
+      "y": 69,
+      "height": 0.72,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "A-A",
+      "x": 35.5,
+      "y": 69,
+      "height": 0.72,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "D-D",
+      "x": 18,
+      "y": 63.8,
+      "height": 0.72,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "D-D",
+      "x": 31.6,
+      "y": 63.8,
+      "height": 0.72,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "E-E",
+      "x": 26,
+      "y": 60.8,
+      "height": 0.72,
+      "width": 6,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 61.87,
+      "y": 80.64999999999999,
+      "height": 0.9,
+      "width": 11.739999999999995,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "10'",
+      "x": 72.19,
+      "y": 80.64999999999999,
+      "height": 0.9,
+      "width": 16.900000000000006,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 82.50999999999999,
+      "y": 80.64999999999999,
+      "height": 0.9,
+      "width": 11.739999999999995,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 87.025,
+      "y": 80.64999999999999,
+      "height": 0.9,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "2'",
+      "x": 91.3,
+      "y": 76.43,
+      "height": 0.9,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "LANE LINE",
+      "x": 79,
+      "y": 84.5,
+      "height": 0.92,
+      "width": 16,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STOPLINE",
+      "x": 90,
+      "y": 74,
+      "height": 0.9,
+      "width": 9,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "GUTTER",
+      "x": 90,
+      "y": 60.8,
+      "height": 0.88,
+      "width": 9,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CURB FACE",
+      "x": 53,
+      "y": 54.3,
+      "height": 0.88,
+      "width": 17,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PULLBOX",
+      "x": 74,
+      "y": 51.8,
+      "height": 0.9,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 57,
+      "y": 62,
+      "height": 1.05,
+      "width": 1.8,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "C-C",
+      "x": 58.7,
+      "y": 66.2,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "A-A",
+      "x": 84,
+      "y": 65.8,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "B-B",
+      "x": 84.2,
+      "y": 71.5,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "D-D",
+      "x": 65.5,
+      "y": 63.5,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "D-D",
+      "x": 79.5,
+      "y": 63.5,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 45
+    },
+    {
+      "text": "E-E",
+      "x": 74,
+      "y": 61.5,
+      "height": 0.7,
+      "width": 6,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION A-A",
+      "x": 13.6,
+      "y": 32.2,
+      "height": 0.95,
+      "width": 15,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 3",
+      "x": 13.6,
+      "y": 47.35,
+      "height": 0.82,
+      "width": 7.199999999999999,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION B-B",
+      "x": 32.25,
+      "y": 32.2,
+      "height": 0.95,
+      "width": 15,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 4",
+      "x": 32.25,
+      "y": 47.35,
+      "height": 0.82,
+      "width": 8.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION C-C",
+      "x": 50.6,
+      "y": 32.2,
+      "height": 0.95,
+      "width": 15,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 3",
+      "x": 50.6,
+      "y": 47.35,
+      "height": 0.82,
+      "width": 7.200000000000003,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION D-D",
+      "x": 68.6,
+      "y": 32.2,
+      "height": 0.95,
+      "width": 15,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 3",
+      "x": 68.6,
+      "y": 47.35,
+      "height": 0.82,
+      "width": 7.200000000000003,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION E-E",
+      "x": 87.25,
+      "y": 32.2,
+      "height": 0.95,
+      "width": 15,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 4",
+      "x": 87.25,
+      "y": 47.35,
+      "height": 0.82,
+      "width": 8.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTE 2 (TYP.)",
+      "x": 6.8,
+      "y": 39.1,
+      "height": 0.82,
+      "width": 14.200000000000003,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "1/8\" MAX. BELOW SURFACE (TYP.)",
+      "x": 50,
+      "y": 49.5,
+      "height": 0.88,
+      "width": 70,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTES",
+      "x": 4,
+      "y": 28.5,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. CURB TERMINATION SHALL BE TYPE A PER CALTRANS STANDARD PLAN ES-5D.",
+      "x": 4,
+      "y": 26,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. SAWCUT DEPTH SHALL BE 3.5 INCHES TO 4 INCHES.",
+      "x": 4,
+      "y": 24.173000000000002,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. SAWCUT WIDTH SHALL BE 1/4 INCH TO 3/8 INCH.",
+      "x": 4,
+      "y": 22.346000000000004,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. SAWCUT WIDTH SHALL BE 1/2 INCH TO 5/8 INCH.",
+      "x": 4,
+      "y": 20.519000000000005,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "USE CASE 1 FOR BICYCLE LANES. USE CASE 2 FOR VEHICLE LANES.",
+      "x": 4,
+      "y": 18.692000000000007,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "LOOPS SHALL BE CENTERED IN LANE, UNLESS OTHERWISE NOTED.",
+      "x": 4,
+      "y": 16.86500000000001,
+      "height": 1.02,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

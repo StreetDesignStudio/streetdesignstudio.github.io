@@ -9,7 +9,16 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Sign and Post in Median.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving sign and post in median.</p></div>
 
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 1</td><td><a href="/figs/burbank/standard-plans/p0017.webp">Original page 17</a></td><td>11/14/2019</td><td><a href="/cad/burbank/BURBANK-BT-413-1.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-413-1.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-413-1.svg">SVG preview</a></td></tr>
+</tbody></table>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 <h2>Signs on this drawing</h2><div class="tsigns"><a class="tsign sref" href="/signs/om1-3/" data-svg="/signs/OM1-3.svg"><img loading="lazy" src="/signs/OM1-3.svg" alt="OM1-3"><span><b>OM1-3</b> Object Marker Type 1 marker</span></a><a class="tsign sref" href="/signs/r4-7/" data-svg="/signs/R4-7.svg"><img loading="lazy" src="/signs/R4-7.svg" alt="R4-7"><span><b>R4-7</b> Keep Right regulatory sign</span></a><a class="tsign sref" href="/signs/w12-1/" data-svg="/signs/W12-1.svg"><img loading="lazy" src="/signs/W12-1.svg" alt="W12-1"><span><b>W12-1</b> Double Arrow warning sign</span></a></div>
 

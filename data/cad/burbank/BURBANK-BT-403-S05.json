@@ -1,0 +1,1233 @@
+{
+  "id": "BURBANK-BT-403-S05",
+  "standard": "BT-403",
+  "title": "Parking Bay Widths",
+  "source_page": 8,
+  "source_date": "06/01/1992",
+  "sheet": 5,
+  "sheets": 5,
+  "geometry_block": "BURBANK_BT_403_S05_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0008.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-403/",
+  "dxf": "/cad/burbank/BURBANK-BT-403-S05.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-403-S05.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-403-S05.svg",
+  "text_count": 134,
+  "geometry_entities": 30,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Published Table 5 omits the 77.5\u00b0 row; no interpolated row added.",
+    "Published one-way / single-loaded 32.5\u00b0 value 25'-6 inch retained exactly."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-403",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Parking Bay Widths",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-403 | SHEET 5 OF 5 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "COMPACT CARS | TABLE 5",
+      "x": 5,
+      "y": 123,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STANDARD STALL WIDTH 7'-6\" | STANDARD STALL LENGTH 15'-0\"",
+      "x": 5,
+      "y": 118.5,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PARKING\\PANGLE",
+      "x": 11.0,
+      "y": 109.0,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "ONE-WAY\\PDOUBLE-LOADED",
+      "x": 26.75,
+      "y": 109.0,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "ONE-WAY\\PSINGLE-LOADED",
+      "x": 46.25,
+      "y": 109.0,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "TWO-WAY\\PDOUBLE-LOADED",
+      "x": 65.75,
+      "y": 109.0,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "TWO-WAY\\PSINGLE-LOADED",
+      "x": 85.25,
+      "y": 109.0,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "30",
+      "x": 11.0,
+      "y": 103.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-0\"",
+      "x": 26.75,
+      "y": 103.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "26'-0\"",
+      "x": 46.25,
+      "y": 103.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "48'-2\"",
+      "x": 65.75,
+      "y": 103.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "34'-0\"",
+      "x": 85.25,
+      "y": 103.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "32.5",
+      "x": 11.0,
+      "y": 99.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-11\"",
+      "x": 26.75,
+      "y": 99.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25'-6\"",
+      "x": 46.25,
+      "y": 99.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "49'-1\"",
+      "x": 65.75,
+      "y": 99.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "34'-5\"",
+      "x": 85.25,
+      "y": 99.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35",
+      "x": 11.0,
+      "y": 96.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "41'-10\"",
+      "x": 26.75,
+      "y": 96.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "26'-10\"",
+      "x": 46.25,
+      "y": 96.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "49'-10\"",
+      "x": 65.75,
+      "y": 96.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "34'-9\"",
+      "x": 85.25,
+      "y": 96.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37.5",
+      "x": 11.0,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "42'-7\"",
+      "x": 26.75,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "27'-3\"",
+      "x": 46.25,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'-6\"",
+      "x": 65.75,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35'-2\"",
+      "x": 85.25,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40",
+      "x": 11.0,
+      "y": 89.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "43'-2\"",
+      "x": 26.75,
+      "y": 89.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "27'-7\"",
+      "x": 46.25,
+      "y": 89.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'-11\"",
+      "x": 65.75,
+      "y": 89.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35'-6\"",
+      "x": 85.25,
+      "y": 89.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "42.5",
+      "x": 11.0,
+      "y": 85.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "43'-7\"",
+      "x": 26.75,
+      "y": 85.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "27'-10\"",
+      "x": 46.25,
+      "y": 85.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "51'-6\"",
+      "x": 65.75,
+      "y": 85.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35'-10\"",
+      "x": 85.25,
+      "y": 85.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "45",
+      "x": 11.0,
+      "y": 82.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "44'-4\"",
+      "x": 26.75,
+      "y": 82.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "28'-2\"",
+      "x": 46.25,
+      "y": 82.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52'-1\"",
+      "x": 65.75,
+      "y": 82.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "36'-3\"",
+      "x": 85.25,
+      "y": 82.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "47.5",
+      "x": 11.0,
+      "y": 78.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "45'-5\"",
+      "x": 26.75,
+      "y": 78.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "29'-0\"",
+      "x": 46.25,
+      "y": 78.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52'-7\"",
+      "x": 65.75,
+      "y": 78.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "36'-6\"",
+      "x": 85.25,
+      "y": 78.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50",
+      "x": 11.0,
+      "y": 75.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "46'-5\"",
+      "x": 26.75,
+      "y": 75.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "29'-10\"",
+      "x": 46.25,
+      "y": 75.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52'-11\"",
+      "x": 65.75,
+      "y": 75.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "36'-10\"",
+      "x": 85.25,
+      "y": 75.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52.5",
+      "x": 11.0,
+      "y": 71.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "47'-3\"",
+      "x": 26.75,
+      "y": 71.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "30'-6\"",
+      "x": 46.25,
+      "y": 71.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "53'-4\"",
+      "x": 65.75,
+      "y": 71.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37'-2\"",
+      "x": 85.25,
+      "y": 71.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55",
+      "x": 11.0,
+      "y": 68.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "48'-0\"",
+      "x": 26.75,
+      "y": 68.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "31'-3\"",
+      "x": 46.25,
+      "y": 68.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "53'-7\"",
+      "x": 65.75,
+      "y": 68.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37'-4\"",
+      "x": 85.25,
+      "y": 68.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "57.5",
+      "x": 11.0,
+      "y": 64.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "48'-7\"",
+      "x": 26.75,
+      "y": 64.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "31'-11\"",
+      "x": 46.25,
+      "y": 64.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "53'-10\"",
+      "x": 65.75,
+      "y": 64.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37'-8\"",
+      "x": 85.25,
+      "y": 64.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "60",
+      "x": 11.0,
+      "y": 61.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "49'-4\"",
+      "x": 26.75,
+      "y": 61.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "32'-8\"",
+      "x": 46.25,
+      "y": 61.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-1\"",
+      "x": 65.75,
+      "y": 61.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37'-11\"",
+      "x": 85.25,
+      "y": 61.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "62.5",
+      "x": 11.0,
+      "y": 57.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'-0\"",
+      "x": 26.75,
+      "y": 57.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "33'-4\"",
+      "x": 46.25,
+      "y": 57.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-3\"",
+      "x": 65.75,
+      "y": 57.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "38'-2\"",
+      "x": 85.25,
+      "y": 57.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "65",
+      "x": 11.0,
+      "y": 54.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'-9\"",
+      "x": 26.75,
+      "y": 54.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "33'-11\"",
+      "x": 46.25,
+      "y": 54.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-6\"",
+      "x": 65.75,
+      "y": 54.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "38'-5\"",
+      "x": 85.25,
+      "y": 54.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "67.5",
+      "x": 11.0,
+      "y": 50.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "51'-3\"",
+      "x": 26.75,
+      "y": 50.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "34'-7\"",
+      "x": 46.25,
+      "y": 50.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-8\"",
+      "x": 65.75,
+      "y": 50.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "38'-9\"",
+      "x": 85.25,
+      "y": 50.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "70",
+      "x": 11.0,
+      "y": 47.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "51'-10\"",
+      "x": 26.75,
+      "y": 47.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35'-3\"",
+      "x": 46.25,
+      "y": 47.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-9\"",
+      "x": 65.75,
+      "y": 47.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "38'-11\"",
+      "x": 85.25,
+      "y": 47.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "72.5",
+      "x": 11.0,
+      "y": 43.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52'-4\"",
+      "x": 26.75,
+      "y": 43.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35'-10\"",
+      "x": 46.25,
+      "y": 43.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-10\"",
+      "x": 65.75,
+      "y": 43.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-2\"",
+      "x": 85.25,
+      "y": 43.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "75",
+      "x": 11.0,
+      "y": 40.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "52'-10\"",
+      "x": 26.75,
+      "y": 40.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "36'-6\"",
+      "x": 46.25,
+      "y": 40.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-11\"",
+      "x": 65.75,
+      "y": 40.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-4\"",
+      "x": 85.25,
+      "y": 40.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "80",
+      "x": 11.0,
+      "y": 36.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "53'-11\"",
+      "x": 26.75,
+      "y": 36.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "37'-10\"",
+      "x": 46.25,
+      "y": 36.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-2\"",
+      "x": 65.75,
+      "y": 36.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-10\"",
+      "x": 85.25,
+      "y": 36.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "82.5",
+      "x": 11.0,
+      "y": 33.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-4\"",
+      "x": 26.75,
+      "y": 33.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "38'-4\"",
+      "x": 46.25,
+      "y": 33.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-3\"",
+      "x": 65.75,
+      "y": 33.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-11\"",
+      "x": 85.25,
+      "y": 33.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "85",
+      "x": 11.0,
+      "y": 29.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "54'-8\"",
+      "x": 26.75,
+      "y": 29.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-0\"",
+      "x": 46.25,
+      "y": 29.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-3\"",
+      "x": 65.75,
+      "y": 29.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-1\"",
+      "x": 85.25,
+      "y": 29.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "87.5",
+      "x": 11.0,
+      "y": 26.25,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-0\"",
+      "x": 26.75,
+      "y": 26.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "39'-8\"",
+      "x": 46.25,
+      "y": 26.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-3\"",
+      "x": 65.75,
+      "y": 26.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-2\"",
+      "x": 85.25,
+      "y": 26.25,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "90",
+      "x": 11.0,
+      "y": 22.75,
+      "height": 1.2,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-4\"",
+      "x": 26.75,
+      "y": 22.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-4",
+      "x": 46.25,
+      "y": 22.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "55'-4\"",
+      "x": 65.75,
+      "y": 22.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "40'-4\"",
+      "x": 85.25,
+      "y": 22.75,
+      "height": 1.2,
+      "width": 18.7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Values are parking bay widths. The original table does not list a 77.5%%d row.",
+      "x": 5,
+      "y": 16,
+      "height": 1.0,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

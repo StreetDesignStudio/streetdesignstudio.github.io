@@ -19,6 +19,11 @@ tableOfContents: false
 <a class="cad-hub-card" href="/signals/cad/"><img src="/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal and survey blocks</strong><span>Caltrans ES-1 electrical symbols, LA signal plan blocks and survey symbols</span></a>
 <a class="cad-hub-card" href="/markings/line-types/#cad-line-types"><img src="/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Line types</strong><span>Striping, signal and utility line type packages for long runs</span></a>
 <a class="cad-hub-card" href="/details/?agency=LADOT"><img src="/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>LADOT standard drawings</strong><span>Every MPP 531, MPP 521 and Red Book drawing as a DWG, one layout per sheet</span></a>
+
+<!-- burbank-cad:store:start -->
+<a class="cad-hub-card" href="/cad/burbank/"><img src="/cad/burbank/BURBANK-BT-404.svg" alt="" loading="lazy"><strong>Burbank standard details</strong><span>27 editable DWG and DXF sheets, with independent MTEXT and SVG previews; schematic / NTS</span></a>
+<!-- burbank-cad:store:end -->
+
 </div>
 
 <h2 id="make">2 · Make a custom block</h2>

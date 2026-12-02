@@ -9,9 +9,17 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Sign Post.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving sign post.</p></div>
 
-
-
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 1</td><td><a href="/figs/burbank/standard-plans/p0016.webp">Original page 16</a></td><td>11/14/2019</td><td><a href="/cad/burbank/BURBANK-BT-412-1.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-412-1.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-412-1.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>Original title block identifies BT-412-1. The current City index label says BT-412-2 while retaining the BT-412-1 PDF filename. This reconstruction follows the actual source sheet.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 ## Sheet
 

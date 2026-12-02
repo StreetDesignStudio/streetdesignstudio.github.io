@@ -9,7 +9,18 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Standard 3-inch Speed Hump.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving standard 3-inch speed hump.</p></div>
 
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 2</td><td><a href="/figs/burbank/standard-plans/p0018.webp">Original page 18</a></td><td>12/21/2016</td><td><a href="/cad/burbank/BURBANK-BT-414-S01.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-414-S01.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-414-S01.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 2 of 2</td><td><a href="/figs/burbank/standard-plans/p0019.webp">Original page 19</a></td><td>12/21/2016</td><td><a href="/cad/burbank/BURBANK-BT-414-S02.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-414-S02.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-414-S02.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>Source advance-sign lateral dimension appears as 12 feet minimum; reproduced as printed and not interpreted as 12 inches. Confirm this original-sheet annotation before construction use.</li><li>Original Section B-B labels its first nonzero ordinate 0.90 inch, followed by 0.92 inch. These printed values are preserved. The newer BT-417 and BT-418 sheets use 0.50 inch at the first station; do not silently substitute.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 <h2>Signs on this drawing</h2><div class="tsigns"><a class="tsign sref" href="/signs/w8-1/" data-svg="/signs/W8-1.svg"><img loading="lazy" src="/signs/W8-1.svg" alt="W8-1"><span><b>W8-1</b> Bump warning sign</span></a></div>
 

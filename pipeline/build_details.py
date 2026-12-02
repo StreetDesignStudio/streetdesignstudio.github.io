@@ -181,3 +181,7 @@ json.dump(look, open("public/data/lookup.json", "w"), separators=(",", ":"))
 json.dump([[c["short"], k, t, u] for c, k, t, s, u in dwg_pages], open("data/docs/drawing_pages.json", "w"))
 from collections import Counter
 print(len(items), Counter(i["type"] for i in items), "drawing pages", len(dwg_pages), "lookup keys", len(look))
+
+# Reattach editable Burbank CAD downloads after regenerating detail pages.
+from burbank_cad.site import build as build_burbank_cad_pages
+build_burbank_cad_pages()

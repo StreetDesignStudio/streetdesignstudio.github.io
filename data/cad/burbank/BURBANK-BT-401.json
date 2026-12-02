@@ -1,0 +1,402 @@
+{
+  "id": "BURBANK-BT-401",
+  "standard": "BT-401",
+  "title": "Allowable Standard and Compact Parking Width Dimension",
+  "source_page": 2,
+  "source_date": "06/01/1992",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_401_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0002.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-401/",
+  "dxf": "/cad/burbank/BURBANK-BT-401.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-401.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-401.svg",
+  "text_count": 42,
+  "geometry_entities": 14,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-401",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Allowable Standard and Compact Parking Width Dimension",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-401 | SHEET 1 OF 1 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PARKING ADJOINING AN ACCESS AISLE",
+      "x": 4,
+      "y": 124,
+      "height": 1.35,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CHART 1 | STANDARD CARS",
+      "x": 5,
+      "y": 119,
+      "height": 1.15,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CHART 2 | COMPACT CARS",
+      "x": 53,
+      "y": 119,
+      "height": 1.15,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BASIC STALL\\PWIDTH",
+      "x": 15.5,
+      "y": 110.5,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "ACCESS AISLE\\PWIDTH",
+      "x": 36.5,
+      "y": 110.5,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-6\"",
+      "x": 15.5,
+      "y": 104.8,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "27'-4\"",
+      "x": 36.5,
+      "y": 104.8,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-8\"",
+      "x": 15.5,
+      "y": 100.4,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "26'-8\"",
+      "x": 36.5,
+      "y": 100.4,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "9'-0\"",
+      "x": 15.5,
+      "y": 96.0,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25'-4\"",
+      "x": 36.5,
+      "y": 96.0,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "9'-4\"",
+      "x": 15.5,
+      "y": 91.6,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "24'-0\"",
+      "x": 36.5,
+      "y": 91.6,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "BASIC STALL\\PWIDTH",
+      "x": 63.5,
+      "y": 110.5,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "ACCESS AISLE\\PWIDTH",
+      "x": 84.5,
+      "y": 110.5,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "7'-6\"",
+      "x": 63.5,
+      "y": 104.8,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25'-4\"",
+      "x": 84.5,
+      "y": 104.8,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "7'-10\"",
+      "x": 63.5,
+      "y": 100.4,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "24'-0\"",
+      "x": 84.5,
+      "y": 100.4,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-2\"",
+      "x": 63.5,
+      "y": 96.0,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "22'-8\"",
+      "x": 84.5,
+      "y": 96.0,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-4\"",
+      "x": 63.5,
+      "y": 91.6,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "22'-0\"",
+      "x": 84.5,
+      "y": 91.6,
+      "height": 1.25,
+      "width": 20.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Where standard and compact automobile spaces share an access aisle, Chart No. 1 shall govern the minimum access aisle width.",
+      "x": 5,
+      "y": 85,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SPECIAL REQUIREMENTS",
+      "x": 5,
+      "y": 79.219568,
+      "height": 1.35,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "DRIVEWAY WIDTHS AND LOCATIONS",
+      "x": 5,
+      "y": 75.219568,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A. 10 ft minimum in all zones.",
+      "x": 5,
+      "y": 72.219568,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "B. 19 ft minimum when serving more than 40 cars in an R or M zone, or more than 20 cars in a C zone; alternatively, two 10-ft-minimum access driveways. Traffic Division approval for driveway location and size is required for every parking area or garage.",
+      "x": 5,
+      "y": 69.934568,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "DRIVEWAY SLOPES AND RAMPS | SEE BT-406",
+      "x": 5,
+      "y": 61.68877599999999,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A. Maximum driveway or ramp slope: 20%.",
+      "x": 5,
+      "y": 58.68877599999999,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "B. Maximum driveway or ramp cross slope: 10%.",
+      "x": 5,
+      "y": 56.50377599999999,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "C. Maximum parking stall slope in any direction: 5%.",
+      "x": 5,
+      "y": 54.318775999999986,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "D. Transition slopes are required when driveway or ramp slope exceeds 10%. Maximum gradient change is 10% in any 10-ft section, including the approach within the street right-of-way. For a driveway sloping up from the property line, the first 5 ft from the property line shall not exceed 10%.",
+      "x": 5,
+      "y": 52.13377599999998,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PARKING STALL LOCATION",
+      "x": 5,
+      "y": 43.98798399999998,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A. No stall shall require an automobile to back onto a major or secondary highway.",
+      "x": 5,
+      "y": 40.98798399999998,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "B. No automobile may back from a lot onto a street unless the parking area or garage and its driveway serve no more than two dwelling units.",
+      "x": 5,
+      "y": 38.70298399999999,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

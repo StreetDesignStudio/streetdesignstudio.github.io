@@ -1,0 +1,110 @@
+{
+  "source": "/workspace/scratch/394d49c0171f/site/public/cad/burbank/BURBANK-BT-418-S01.dxf",
+  "source_sha256": "a099fbe06586ce9476af0c553f960e9851af957d0df17e2d35d8666159515470",
+  "target": "/workspace/scratch/394d49c0171f/tmp/dwg-verified-set/BURBANK-BT-418-S01.dwg",
+  "version": "r2000",
+  "engine": "LibreDWG dxf2dwg",
+  "normalization_used": "Comparison copies only: MTEXT group 50 is set to get_rotation(), with text_direction authoritative. Native MTEXT, source DXF, DWG and raw reader exports remain unchanged. Effective direction is checked before normalization.",
+  "unchanged_installed_verifier": "/home/agent/.codex/skills/remote-skills/skill-6b038deb07248191b69b91735817ca87/scripts/verify_roundtrip.py",
+  "installed_verifier_sha256": "7e1a56e33e99871722d2d395d4262714f2844c4ff4938dcd63c6492af1f82b77",
+  "adapter_sha256": "f7aec90a01aec3f3d57d484eb6c607ae22a5576ff57e0b14fcd408d9207b64e7",
+  "result": "PASS",
+  "attempts": [
+    {
+      "mode": "strip",
+      "checks": {
+        "libredwg": {
+          "result": "PASS",
+          "decoder_returncode": 0,
+          "raw_reader_dxf_sha256": "2a402c56081c095b7f65d5d16765471913e17b70fa02756dd7f9962cd8e5891c",
+          "strict_native_entity_checks": {
+            "result": "PASS",
+            "checked_entities": {
+              "HATCH": 20,
+              "SOLID": 47,
+              "MTEXT": 38
+            },
+            "angle_tolerance_degrees": 0.0001,
+            "coordinate_tolerance": 0.001,
+            "scalar_tolerance": 1e-06,
+            "detail": []
+          },
+          "normalized_mtext_count": 38,
+          "unchanged_full_verifier": {
+            "result": "PASS",
+            "returncode": 0,
+            "detail": [
+              "INSUNITS 2 -> 2",
+              "entities 70 -> 70 | layers 9 -> 9 | groups 5 | layouts 2 -> 2",
+              "  MODEL        C-ANNO-DIMS              LINE           28 ->    28",
+              "  MODEL        C-ANNO-FRAME             LINE            2 ->     2",
+              "  MODEL        C-ANNO-FRAME             LWPOLYLINE      1 ->     1",
+              "  MODEL        C-ANNO-TEXT              MTEXT          38 ->    38",
+              "  MODEL        C-DETAIL-GEOM            INSERT          1 ->     1",
+              "RESULT PASS"
+            ]
+          },
+          "detail": [
+            "INSUNITS 2 -> 2",
+            "entities 70 -> 70 | layers 9 -> 9 | groups 5 | layouts 2 -> 2",
+            "RESULT PASS"
+          ]
+        },
+        "libdxfrw": {
+          "result": "PASS",
+          "decoder_returncode": 0,
+          "raw_reader_dxf_sha256": "b5f4d1c75adc87ade4f774c2f7a2d53a480fc53edb47c05e9d20040a54be049e",
+          "strict_native_entity_checks": {
+            "result": "PASS",
+            "checked_entities": {
+              "MTEXT": 38,
+              "HATCH": 20,
+              "SOLID": 47
+            },
+            "angle_tolerance_degrees": 0.0001,
+            "coordinate_tolerance": 0.001,
+            "scalar_tolerance": 1e-06,
+            "detail": []
+          },
+          "normalized_mtext_count": 38,
+          "unchanged_full_verifier": {
+            "result": "PASS",
+            "returncode": 0,
+            "detail": [
+              "INSUNITS 2 -> 2",
+              "entities 70 -> 70 | layers 9 -> 9 | groups 5 | layouts 2 -> 2 | flattened",
+              "  *            C-ANNO-DIMS              LINE           28 ->    28",
+              "  *            C-ANNO-FRAME             LINE            2 ->     2",
+              "  *            C-ANNO-FRAME             LWPOLYLINE      1 ->     1",
+              "  *            C-ANNO-TEXT              MTEXT          38 ->    38",
+              "  *            C-DETAIL-GEOM            INSERT          1 ->     1",
+              "RESULT PASS"
+            ]
+          },
+          "detail": [
+            "INSUNITS 2 -> 2",
+            "entities 70 -> 70 | layers 9 -> 9 | groups 5 | layouts 2 -> 2 | flattened",
+            "RESULT PASS"
+          ]
+        }
+      },
+      "prep": [
+        "source AC1015: audit fixed 0, errors 0",
+        "UNITS feet (kept)",
+        "strip: removed 0 unreferenced block(s) []; objects {}; post-audit fixed 0"
+      ],
+      "units": [
+        "UNITS feet (kept)"
+      ],
+      "encoder_warnings": [
+        "Warning: Unknown HEADER.DIMSTYLE ISO-25 dxf:3",
+        "Warning: Unknown HEADER.DIMSTYLE ISO-25 dxf:3"
+      ],
+      "dwg_header": "AC1015"
+    }
+  ],
+  "normalized_mtext_count": 38,
+  "mode_used": "strip",
+  "dwg_sha256": "4ae4a7308d5417137327e4fc16ece5d8902d938272895202cedc50912e184d30",
+  "source_unchanged": true
+}

@@ -9,9 +9,18 @@ tableOfContents: false
 
 <div class="dwg-summary"><p><strong>Overview:</strong> Standard Municipal engineering drawing detailing design geometry, dimensions, and field installation criteria for Standard 3-inch Speed Table.</p><p class="dwg-use"><strong>Typical Use Cases:</strong> Reference this sheet when preparing signing, striping, or civil right-of-way plan sets involving standard 3-inch speed table.</p></div>
 
-
-
-
+<!-- burbank-cad:detail:start -->
+<section class="burbank-cad-downloads" aria-labelledby="editable-cad">
+<h2 id="editable-cad">Editable CAD</h2>
+<p>One geometry block per sheet, with editable Albert Sans MTEXT outside the block. Schematic / NTS; dimension labels control. Drawing units are feet.</p>
+<table class="dwtab"><thead><tr><th scope="col">Sheet</th><th scope="col">Source</th><th scope="col">Source date</th><th scope="col">Download or preview</th></tr></thead><tbody>
+<tr><td>Sheet 1 of 2</td><td><a href="/figs/burbank/standard-plans/p0024.webp">Original page 24</a></td><td>07/23/2025</td><td><a href="/cad/burbank/BURBANK-BT-418-S01.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-418-S01.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-418-S01.svg">SVG preview</a></td></tr>
+<tr><td>Sheet 2 of 2</td><td><a href="/figs/burbank/standard-plans/p0025.webp">Original page 25</a></td><td>07/23/2025</td><td><a href="/cad/burbank/BURBANK-BT-418-S02.dwg" download>DWG</a> · <a href="/cad/burbank/BURBANK-BT-418-S02.dxf" download>DXF</a> · <a href="/cad/burbank/BURBANK-BT-418-S02.svg">SVG preview</a></td></tr>
+</tbody></table>
+<details><summary>Source notes retained in the CAD sheets</summary><ul><li>The original plan callout says &quot;THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT&quot; while general note 6 requires all markings to be thermoplastic. Both source instructions are retained in this reconstruction metadata; confirm material disposition with the City before construction. Original general-note numbering omits 5.</li><li>Original plan material callout: THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT.</li><li>The original profile centerline is labeled &quot;CL OF ROADWAY&quot; although the cut runs longitudinally through the speed table. Geometry follows the dimensioned 6 ft ramp + 10 ft flat top + 6 ft ramp; no perpendicular roadway section was inferred.</li></ul></details>
+<p><a href="/cad/burbank/">Browse all Burbank CAD details</a> · <a href="/cad/burbank/BURBANK-CAD-DETAILS.zip" download>Download all 27 sheets (ZIP)</a></p>
+</section>
+<!-- burbank-cad:detail:end -->
 
 ## Sheets
 

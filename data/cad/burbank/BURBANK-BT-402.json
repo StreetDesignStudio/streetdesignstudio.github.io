@@ -1,0 +1,294 @@
+{
+  "id": "BURBANK-BT-402",
+  "standard": "BT-402",
+  "title": "General Parking Standards",
+  "source_page": 3,
+  "source_date": "06/01/1992",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_402_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0003.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-402/",
+  "dxf": "/cad/burbank/BURBANK-BT-402.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-402.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-402.svg",
+  "text_count": 30,
+  "geometry_entities": 9,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-402",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "General Parking Standards",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-402 | SHEET 1 OF 1 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "GENERAL OFF-STREET PARKING STANDARDS",
+      "x": 5,
+      "y": 124,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "GENERAL PROVISIONS | PARKING SPACE DIMENSIONS | B.M.C. 31-1041",
+      "x": 5,
+      "y": 119,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "The following minimum parking space widths shall be provided:",
+      "x": 5,
+      "y": 114,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "USE",
+      "x": 39.0,
+      "y": 106.5,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "MINIMUM WIDTH",
+      "x": 84.0,
+      "y": 106.5,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Residential",
+      "x": 39.0,
+      "y": 101.75,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-6\"",
+      "x": 84.0,
+      "y": 101.75,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Retail and services commercial",
+      "x": 39.0,
+      "y": 97.25,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "9'-0\"",
+      "x": 84.0,
+      "y": 97.25,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Banks and savings and loan institutions",
+      "x": 39.0,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "9'-0\"",
+      "x": 84.0,
+      "y": 92.75,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Medical offices",
+      "x": 39.0,
+      "y": 88.25,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "9'-0\"",
+      "x": 84.0,
+      "y": 88.25,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Industrial",
+      "x": 39.0,
+      "y": 83.75,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-6\"",
+      "x": 84.0,
+      "y": 83.75,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "Offices",
+      "x": 39.0,
+      "y": 79.25,
+      "height": 1.2,
+      "width": 67.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'-6\"",
+      "x": 84.0,
+      "y": 79.25,
+      "height": 1.2,
+      "width": 21.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "The minimum width of parking spaces adjacent to walls, columns or other vertical obstructions shall be determined by standards established by the Public Works Director.",
+      "x": 5,
+      "y": 73,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Widths for uses not listed shall be determined by the Public Works Director. Every residential parking space shall maintain 7 ft of vertical clearance. Every commercial parking space shall maintain 8 ft 2 in of vertical clearance.",
+      "x": 5,
+      "y": 67.8565608,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Where banks, savings and loan institutions, and retail/service commercial uses are part of an office building or retail complex, the Public Works Director shall determine the number and location of spaces required to have a 9-ft minimum width.",
+      "x": 5,
+      "y": 60.5166824,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "For industrial and office uses, excluding medical offices, banks/savings and loan institutions, and retail commercial uses, 45% of all spaces may be small-car spaces when clearly marked and approved by the Public Works Director. Small-car spaces shall be at least 7 ft 6 in wide.",
+      "x": 5,
+      "y": 53.176804000000004,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "The Drachman Parking System, which discourages use of small-car spaces by large vehicles, may be used where possible.",
+      "x": 5,
+      "y": 45.83692560000001,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "The Public Works Director may authorize minor deviations to accommodate safe vehicle ingress and egress.",
+      "x": 5,
+      "y": 40.69348640000001,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Use BT-403 Tables 1-5 to determine overall parking space dimensions and aisle width.",
+      "x": 5,
+      "y": 37.746486400000016,
+      "height": 1.22,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

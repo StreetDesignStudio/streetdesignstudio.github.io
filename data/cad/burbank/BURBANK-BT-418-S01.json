@@ -1,0 +1,371 @@
+{
+  "id": "BURBANK-BT-418-S01",
+  "standard": "BT-418",
+  "title": "Standard 3-inch Speed Table",
+  "source_page": 24,
+  "source_date": "07/23/2025",
+  "sheet": 1,
+  "sheets": 2,
+  "geometry_block": "BURBANK_BT_418_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0024.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-418/",
+  "dxf": "/cad/burbank/BURBANK-BT-418-S01.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-418-S01.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-418-S01.svg",
+  "text_count": 38,
+  "geometry_entities": 209,
+  "symbol_sources": [
+    "BURBANK-BUMP"
+  ],
+  "traffic_arrows": [],
+  "review_notes": [
+    "The original plan callout says \"THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT\" while general note 6 requires all markings to be thermoplastic. Both source instructions are retained in this reconstruction metadata; confirm material disposition with the City before construction. Original general-note numbering omits 5.",
+    "Original plan material callout: THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-418",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Standard 3-inch Speed Table",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-418 | SHEET 1 OF 2 | 07/23/2025",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "22'",
+      "x": 28.0,
+      "y": 124.55,
+      "height": 0.95,
+      "width": 20,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "50'",
+      "x": 39.5,
+      "y": 124.55,
+      "height": 0.95,
+      "width": 11.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "250'-300' +/-",
+      "x": 44.0,
+      "y": 95.55,
+      "height": 0.95,
+      "width": 52,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'-125' +/-",
+      "x": 13.0,
+      "y": 91.05,
+      "height": 0.85,
+      "width": 18,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'-125' +/-",
+      "x": 89.0,
+      "y": 124.55,
+      "height": 0.72,
+      "width": 14,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "W84(CA) + W13-1",
+      "x": 5,
+      "y": 87,
+      "height": 0.85,
+      "width": 31,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A20A DETAIL 21: 20' EXTENSION EACH END",
+      "x": 41,
+      "y": 88.5,
+      "height": 0.88,
+      "width": 54,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "VARIES",
+      "x": 96,
+      "y": 110,
+      "height": 0.85,
+      "width": 14,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "A",
+      "x": 30.3,
+      "y": 97.2,
+      "height": 0.85,
+      "width": 4,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A",
+      "x": 30.3,
+      "y": 108,
+      "height": 0.85,
+      "width": 4,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ASPHALT SPEED TABLE; 8' BUMP LEGEND",
+      "x": 45,
+      "y": 85.5,
+      "height": 0.9,
+      "width": 50,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "MARKINGS: THERMOPLASTIC OR 2 COATS OF TRAFFIC PAINT",
+      "x": 5,
+      "y": 83.5,
+      "height": 0.85,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ADVANCE SIGNS",
+      "x": 5,
+      "y": 81,
+      "height": 1.12,
+      "width": 35,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SPEED\\PBUMPS\\PAHEAD",
+      "x": 17,
+      "y": 66,
+      "height": 0.92,
+      "width": 7.1,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "15",
+      "x": 17,
+      "y": 58.0,
+      "height": 1.65,
+      "width": 4,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "MPH",
+      "x": 17,
+      "y": 56.0,
+      "height": 0.8,
+      "width": 4,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "W84(CA) 30\" x 30\"\\PW13-1(15) 18\" x 18\"",
+      "x": 17,
+      "y": 45.5,
+      "height": 0.96,
+      "width": 28,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "AHEAD OF FIRST TABLE\\PFROM EACH DIRECTION",
+      "x": 5,
+      "y": 75.5,
+      "height": 0.85,
+      "width": 30,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION A-A",
+      "x": 52,
+      "y": 81,
+      "height": 1.12,
+      "width": 42,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6\" CURB | 18\" GUTTER | 12\" TAPER",
+      "x": 52,
+      "y": 77.5,
+      "height": 0.83,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A.C. 3/8\" MIX D2-AR-4000; 5.6% ASPHALT BINDER; PERFORMANCE GRADING PER CALTRANS. TACK COAT ON EXISTING AC.",
+      "x": 52,
+      "y": 64.5,
+      "height": 0.85,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "MARKING DETAIL 1",
+      "x": 36,
+      "y": 57,
+      "height": 1.0,
+      "width": 29,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6' x 6'; 12\" SOLID WHITE\\P16\" INNER TRIANGLE",
+      "x": 47,
+      "y": 40.8,
+      "height": 0.84,
+      "width": 29,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "MARKING DETAIL 2",
+      "x": 68,
+      "y": 57,
+      "height": 1.0,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'-4\" x 8'; 4\" x 8\" GRID",
+      "x": 81,
+      "y": 40.8,
+      "height": 0.84,
+      "width": 29,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "GENERAL NOTES",
+      "x": 5,
+      "y": 35,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. SPEED TABLES SHALL NOT BE PLACED OVER MANHOLES, WATER VALVES, ETC.",
+      "x": 5,
+      "y": 31.6,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. EDGE OF SPEED TABLE SHALL BE 5 FEET MINIMUM FROM EDGE OF DRIVEWAY.",
+      "x": 5,
+      "y": 29.465,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. WHENEVER POSSIBLE SPEED TABLES SHALL BE PLACED ADJACENT TO STREET LIGHTS.",
+      "x": 5,
+      "y": 27.33,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. FINISH GRADE OF ASPHALT MAY VARY BY 1/4\" (HIGHER OR LOWER).",
+      "x": 5,
+      "y": 25.194999999999997,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6. ALL MARKINGS SHALL BE THERMOPLASTIC.",
+      "x": 5,
+      "y": 23.059999999999995,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "7. ALL SIGNS SHALL BE INSTALLED PER BURBANK STANDARD PLAN BT-412-1.",
+      "x": 5,
+      "y": 20.924999999999994,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

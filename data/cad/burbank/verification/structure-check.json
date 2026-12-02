@@ -1,0 +1,510 @@
+{
+  "result": "PASS",
+  "sheets": [
+    {
+      "id": "BURBANK-BT-400",
+      "source_page": 1,
+      "geometry_block": "BURBANK_BT_400_S01_GEOMETRY",
+      "geometry_entities": 89,
+      "mtext_entities": 35,
+      "rotated_mtext": 6,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 49,
+        "MTEXT": 35
+      },
+      "dxf_sha256": "c21b0034aca7106493429ac27bdd66c4b60e994a3af6c994839c2f4cbb1cce48",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-401",
+      "source_page": 2,
+      "geometry_block": "BURBANK_BT_401_S01_GEOMETRY",
+      "geometry_entities": 14,
+      "mtext_entities": 42,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 42
+      },
+      "dxf_sha256": "e1cee38d544f97f687adf6ac529e755a785c517d9dd1a669dcae33deb8cc5d47",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-402",
+      "source_page": 3,
+      "geometry_block": "BURBANK_BT_402_S01_GEOMETRY",
+      "geometry_entities": 9,
+      "mtext_entities": 30,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 30
+      },
+      "dxf_sha256": "64614070f3c14c5fa2030a3d591e2c88560af1f8bbf599b28797e787d8af6fe8",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-403-S01",
+      "source_page": 4,
+      "geometry_block": "BURBANK_BT_403_S01_GEOMETRY",
+      "geometry_entities": 33,
+      "mtext_entities": 191,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 191
+      },
+      "dxf_sha256": "386c4db002235ec190133641e1cd18829064a1b8db493de0c29d3108bad29cf4",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-403-S02",
+      "source_page": 5,
+      "geometry_block": "BURBANK_BT_403_S02_GEOMETRY",
+      "geometry_entities": 33,
+      "mtext_entities": 191,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 191
+      },
+      "dxf_sha256": "b218cfdc0cbde3b0935c3278060ec2a454aec98b21a17ed6cd6428ece14fa573",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-403-S03",
+      "source_page": 6,
+      "geometry_block": "BURBANK_BT_403_S03_GEOMETRY",
+      "geometry_entities": 33,
+      "mtext_entities": 191,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 191
+      },
+      "dxf_sha256": "f55baaab14544a51a5013370069f66c623241a43ac8ff91c44beff937b0b61c2",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-403-S04",
+      "source_page": 7,
+      "geometry_block": "BURBANK_BT_403_S04_GEOMETRY",
+      "geometry_entities": 33,
+      "mtext_entities": 191,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 191
+      },
+      "dxf_sha256": "c5a4d9e706fdaed68e497caec78d4a58ac5e17de6d8ebb713526202d9f82648c",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-403-S05",
+      "source_page": 8,
+      "geometry_block": "BURBANK_BT_403_S05_GEOMETRY",
+      "geometry_entities": 30,
+      "mtext_entities": 134,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 134
+      },
+      "dxf_sha256": "005c3b48e942f5a18477174bbd40914944e37247ffb69ec7e013f5c3e99d133b",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-404",
+      "source_page": 9,
+      "geometry_block": "BURBANK_BT_404_S01_GEOMETRY",
+      "geometry_entities": 26,
+      "mtext_entities": 30,
+      "rotated_mtext": 10,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 72,
+        "MTEXT": 30,
+        "ARC": 2
+      },
+      "dxf_sha256": "461f98bebda106f0488ba91f3e1247d04d996ca6239e9cec640a1138628a012b",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-405",
+      "source_page": 10,
+      "geometry_block": "BURBANK_BT_405_S01_GEOMETRY",
+      "geometry_entities": 55,
+      "mtext_entities": 27,
+      "rotated_mtext": 12,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 62,
+        "MTEXT": 27
+      },
+      "dxf_sha256": "d417edf3a04fc9e0037c5fa1fae051b598f3357e41725ad7acfc3ea22eff3438",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-406",
+      "source_page": 11,
+      "geometry_block": "BURBANK_BT_406_S01_GEOMETRY",
+      "geometry_entities": 96,
+      "mtext_entities": 143,
+      "rotated_mtext": 2,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 42,
+        "MTEXT": 143
+      },
+      "dxf_sha256": "2f2e9acd69a8046b0e48dfc8908afb58049caeaa85957f9dfdb5f097cdbdc8b6",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-407",
+      "source_page": 12,
+      "geometry_block": "BURBANK_BT_407_S01_GEOMETRY",
+      "geometry_entities": 22,
+      "mtext_entities": 30,
+      "rotated_mtext": 1,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 2,
+        "LINE": 32,
+        "MTEXT": 30,
+        "SOLID": 1
+      },
+      "dxf_sha256": "0b3160789fc0176c86c06517df74e7c71217012e6deb38770cd9f73c458cce9d",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-409A-1",
+      "source_page": 13,
+      "geometry_block": "BURBANK_BT_409A_1_S01_GEOMETRY",
+      "geometry_entities": 77,
+      "mtext_entities": 40,
+      "rotated_mtext": 4,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 6,
+        "LINE": 34,
+        "MTEXT": 40,
+        "SOLID": 4
+      },
+      "dxf_sha256": "59f68799dac997f28ed9e01b7c4fbec70c71c3c42597e7f5a99a9b9525d77799",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-410-1",
+      "source_page": 14,
+      "geometry_block": "BURBANK_BT_410_1_S01_GEOMETRY",
+      "geometry_entities": 116,
+      "mtext_entities": 29,
+      "rotated_mtext": 6,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 8,
+        "LINE": 32,
+        "MTEXT": 29,
+        "CIRCLE": 5,
+        "SOLID": 7
+      },
+      "dxf_sha256": "a61b038b2abd2d77489cf4f820da9de0d153c06dde9f63088a30332a65f3592f",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-411-1",
+      "source_page": 15,
+      "geometry_block": "BURBANK_BT_411_1_S01_GEOMETRY",
+      "geometry_entities": 102,
+      "mtext_entities": 48,
+      "rotated_mtext": 6,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 11,
+        "LINE": 48,
+        "MTEXT": 48,
+        "CIRCLE": 7,
+        "SOLID": 9
+      },
+      "dxf_sha256": "007f09b87c5eb5d57b24fc1686242fe89bdb3c0a6d0793851ab06043da7f2d6d",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-412-1",
+      "source_page": 16,
+      "geometry_block": "BURBANK_BT_412_1_S01_GEOMETRY",
+      "geometry_entities": 144,
+      "mtext_entities": 21,
+      "rotated_mtext": 3,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 9,
+        "LINE": 28,
+        "MTEXT": 21,
+        "SOLID": 8
+      },
+      "dxf_sha256": "5556c322bbdfade287baf53d9cfcb9f7b3feebc5503c205365f41b80fc3205fb",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-413-1",
+      "source_page": 17,
+      "geometry_block": "BURBANK_BT_413_1_S01_GEOMETRY",
+      "geometry_entities": 177,
+      "mtext_entities": 26,
+      "rotated_mtext": 4,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 10,
+        "LINE": 33,
+        "MTEXT": 26,
+        "SOLID": 9
+      },
+      "dxf_sha256": "3035fd98552d847b52ffd48a677b756024725ed29a3100aa898db16ff793fbe2",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-414-S01",
+      "source_page": 18,
+      "geometry_block": "BURBANK_BT_414_S01_GEOMETRY",
+      "geometry_entities": 198,
+      "mtext_entities": 38,
+      "rotated_mtext": 2,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 2,
+        "LINE": 48,
+        "MTEXT": 38,
+        "SOLID": 1
+      },
+      "dxf_sha256": "71135d9a0eb1fa6b4f835f57a88c425188d86d08c29d0352859f1ecd3c8424b4",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-414-S02",
+      "source_page": 19,
+      "geometry_block": "BURBANK_BT_414_S02_GEOMETRY",
+      "geometry_entities": 94,
+      "mtext_entities": 59,
+      "rotated_mtext": 3,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 5,
+        "LINE": 76,
+        "MTEXT": 59,
+        "SOLID": 3
+      },
+      "dxf_sha256": "627c1982d08615d6719018b5377b7d5ca5f01239ae8060085b41d9a0ec9dcb94",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-415-1",
+      "source_page": 20,
+      "geometry_block": "BURBANK_BT_415_1_S01_GEOMETRY",
+      "geometry_entities": 310,
+      "mtext_entities": 75,
+      "rotated_mtext": 15,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 33,
+        "LINE": 132,
+        "MTEXT": 75,
+        "CIRCLE": 2,
+        "SOLID": 2
+      },
+      "dxf_sha256": "2f595838a5795aba46bc8aa6e97c426af39e89feee8f6bef49151705747355b3",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-416",
+      "source_page": 21,
+      "geometry_block": "BURBANK_BT_416_S01_GEOMETRY",
+      "geometry_entities": 165,
+      "mtext_entities": 84,
+      "rotated_mtext": 2,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 24,
+        "LINE": 99,
+        "MTEXT": 84,
+        "CIRCLE": 21,
+        "SOLID": 22
+      },
+      "dxf_sha256": "61bd03e40f047925d6b09244b4125e05008403de150131ba2b6ed0a9307d0293",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-417-S01",
+      "source_page": 22,
+      "geometry_block": "BURBANK_BT_417_S01_GEOMETRY",
+      "geometry_entities": 157,
+      "mtext_entities": 37,
+      "rotated_mtext": 3,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 2,
+        "LINE": 49,
+        "MTEXT": 37,
+        "SOLID": 1
+      },
+      "dxf_sha256": "5cea0ecebc14764470570e71d783ffeab385d74f58eaadfbac6e202f54be5d92",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-417-S02",
+      "source_page": 23,
+      "geometry_block": "BURBANK_BT_417_S02_GEOMETRY",
+      "geometry_entities": 122,
+      "mtext_entities": 62,
+      "rotated_mtext": 1,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 2,
+        "LINE": 76,
+        "MTEXT": 62
+      },
+      "dxf_sha256": "fc9962604ff73ac66fdbccfd85b6033e0737d3016e9f4ca8ade2ed33e45cd2cb",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-418-S01",
+      "source_page": 24,
+      "geometry_block": "BURBANK_BT_418_S01_GEOMETRY",
+      "geometry_entities": 209,
+      "mtext_entities": 38,
+      "rotated_mtext": 1,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 30,
+        "MTEXT": 38
+      },
+      "dxf_sha256": "a099fbe06586ce9476af0c553f960e9851af957d0df17e2d35d8666159515470",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-418-S02",
+      "source_page": 25,
+      "geometry_block": "BURBANK_BT_418_S02_GEOMETRY",
+      "geometry_entities": 129,
+      "mtext_entities": 59,
+      "rotated_mtext": 5,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 4,
+        "LINE": 71,
+        "MTEXT": 59,
+        "SOLID": 2
+      },
+      "dxf_sha256": "bddcc0e96bb7fd7d1e2ffcd1f222cf6a6271eb023f1c0240dd0348a8228a7163",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-BT-452",
+      "source_page": 26,
+      "geometry_block": "BURBANK_BT_452_S01_GEOMETRY",
+      "geometry_entities": 158,
+      "mtext_entities": 23,
+      "rotated_mtext": 4,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 2,
+        "LINE": 52,
+        "MTEXT": 23,
+        "SOLID": 1
+      },
+      "dxf_sha256": "1ddfa4780bf88f3bb514363897ee975813afedb081677178ab1385931b0df757",
+      "result": "PASS"
+    },
+    {
+      "id": "BURBANK-TC-REQ",
+      "source_page": 27,
+      "geometry_block": "BURBANK_TC_REQ_S01_GEOMETRY",
+      "geometry_entities": 0,
+      "mtext_entities": 22,
+      "rotated_mtext": 0,
+      "mtext_direct_in_modelspace": true,
+      "annotations_in_geometry_block": 0,
+      "types_in_modelspace": {
+        "INSERT": 1,
+        "LWPOLYLINE": 1,
+        "LINE": 2,
+        "MTEXT": 22
+      },
+      "dxf_sha256": "cf4135d29302c257b5bf51521f5ee19251f2dcfcfac6df745c19b3b7e99be590",
+      "result": "PASS"
+    }
+  ],
+  "failures": []
+}
