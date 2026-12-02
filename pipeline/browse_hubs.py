@@ -43,8 +43,8 @@ def frontmatter(path):
     return head+'\n---\n'+'\n'.join(filters)+'\n\n'
 
 
-def directory_pages(root):
-    guide=root/'guides/index.md'
+def guide_directory():
+    """Keep the small guide collections visible, independent of generic card sliders."""
     rows=[]
     for name, alias, description, items in GUIDE_GROUPS:
         links=[]
@@ -52,9 +52,19 @@ def directory_pages(root):
             image=(f'<img src="{BASE}/thumbs/figs/{thumbnail}.webp" alt="" width="72" height="54" loading="lazy">' if thumbnail else '')
             links.append(f'<a href="{BASE}/{path}/">{image}<span>{escape(title)}</span></a>')
         anchor=f'<span id="{alias}"></span>' if alias else ''
-        rows.append(f'<section>{anchor}<h2 id="{slug(name)}">{escape(name)}</h2><p>{description}</p><div class="guide-list">{"".join(links)}</div></section>')
+        rows.append(f'<section aria-labelledby="{slug(name)}">{anchor}<h2 id="{slug(name)}">{escape(name)}</h2><p>{description}</p><div class="guide-cards">{"".join(links)}</div></section>')
+    labels=('Standards and operators', 'Federal guidance', 'California design', 'National references')
+    jumps=''.join(f'<a href="#{slug(name)}">{label}<span>{len(items)}</span></a>'
+                  for label,(name,_,_,items) in zip(labels,GUIDE_GROUPS))
+    return ('<link rel="stylesheet" href="'+BASE+'/css/guide-directory.css">'
+            '<div class="guide-directory"><nav class="guide-jump-links" aria-label="Guide categories">'
+            +jumps+'</nav>'+''.join(rows)+'</div>')
+
+
+def directory_pages(root):
+    guide=root/'guides/index.md'
     head=re.sub(r'^title:.*$', 'title: Design guides', frontmatter(guide), flags=re.M)
-    guide.write_text(head+'<div class="guide-directory">'+''.join(rows)+'</div>\n')
+    guide.write_text(head+guide_directory()+'\n')
 
     topic=root/'topics/index.md'
     groups=json.loads(Path('data/topics.json').read_text())

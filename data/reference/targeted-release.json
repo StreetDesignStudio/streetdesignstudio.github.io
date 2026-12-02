@@ -1,139 +1,36 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "38edd036200ec0b253e4701c684461003232aba6",
+  "baseline_commit": "03f04da9f91d50ebd0b20264acd79b50e1902d6e",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "998f03620e528fc3fea74fb5ce9b2d3e60e8358f7869d74ae25093aa118fe2df",
-      "after": "a34759aa3509253db53c8a32b71f61057445dbbed82ead39f4784d4f4738d3f2"
+    "pipeline/browse_hubs.py": {
+      "before": "8da306d2f36f289cfd37f22352928c03bf3528007671e69587bcdefa14e3620e",
+      "after": "3a425a825262cd708fd2cb14c8a80370600d7d8043d900e78518e8062273f764"
     },
-    "data/reference/sign-artwork-interior-exceptions.json": {
+    "public/css/guide-directory.css": {
       "before": null,
-      "after": "002814a7792c60ac9016a5b22f691b6d360a806bc627408ebbe42466a315daf1"
+      "after": "818368902c8bc2606bdaac9ad78432f289ef4aa516dd8d6a675df73691e79d80"
     },
-    "data/reference/sign-audit-details.json.gz": {
+    "data/reference/guide-directory-release.json": {
       "before": null,
-      "after": "70efc8074d8f2325b63224fbd06c5962b141bbe7b0742206d50cdc92204e8718"
-    },
-    "data/reference/sign-audit-evidence.json": {
-      "before": null,
-      "after": "9dce8df10f723433c49579f3fe00ba4b9b29f9726438d0461e7bad3183bc91fe"
+      "after": "895ebb41fb2ee49fc3e7fcc0c51f3fd365c3530914effdc13301d16565cad47b"
     },
     "data/reference/targeted-release.json": {
-      "before": "56da67983dbff4880179ea8dcedd07cd23cc0856567c79d4b2f546622e1996a1",
+      "before": "e6d2e003e36a50c0f64ed71b3244981e0d420c4084fa2fd1fba0171aa682010b",
       "after": "$manifest"
-    },
-    "pipeline/cad_download_pages.py": {
-      "before": "9d85020756fa8b6c245a239bbe7bfb61c10facaecd87c8138d32c600adc74f02",
-      "after": "4043ae1af0c5268882e0d0c952c747b8fef8c827c56c579f6ed6b283f0d8adf3"
-    },
-    "pipeline/cad_sign_catalog.py": {
-      "before": "03954e7e368c46aff62284a6d079d8deb32e84aca25832ec1a4e06a87ac3a9fc",
-      "after": "d5d05afd888e924b55f42f985c4c08488557b5ac6ad47751cf88875ae17b4339"
-    },
-    "pipeline/check_inline_lists.py": {
-      "before": null,
-      "after": "b150b33bcaa1b8235b058bcba141e6bbff1838c4fc677b19fdafdf9463dfab38"
-    },
-    "pipeline/check_sign_artwork.py": {
-      "before": "401d5181b718dcc004fad6b325009112919e9fdf69d5bd057a231db55c76ac54",
-      "after": "43a869aa2a73b2bfc2bab2a84e8882a4fe06a69a535fedbd1a14fe5ce7ac1d31"
-    },
-    "pipeline/inline_lists.py": {
-      "before": "ee88da5e3b2ea2d29840b6105da20b570e55d899637b86a438236e99a776a5d7",
-      "after": "b0bbc11d7f9ae4ea49ca1b0ed544b173b110dad1ac5fd53ab53ee0e1970c5936"
-    },
-    "pipeline/sign_cart_ui.py": {
-      "before": "eda2b239c5a63a1209a111cea93dedd39d0e866747adc913b1a94047cb6c9943",
-      "after": "9b1dbdd3ae3cc7132b34a4fc817bb5493dbe2b1d0d3a5df9bd20d72269db8105"
-    },
-    "pipeline/sign_catalog_groups.py": {
-      "before": "e6540e32acb7e7ede5705021002ce39279e9fb00f633c692de658e69504b4512",
-      "after": "10004fae8831feaf2e07d9ad55ec57f0cdaa9f0602c609323707ea3453c77086"
-    },
-    "pipeline/sign_completeness.py": {
-      "before": "5b52f0ed14f032c14677562c492bbb58cb1ee2174cd365e5c183db390aa02ee4",
-      "after": "d84023a8f04d306be22e927fd6fc024837364ada5d0ef02ffcbc31ee3da4ceda"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "f47ec7ba6b8053b271f5989c0d8a338cfe7232464c0b7efc8509719ce009285e",
-      "after": "2f15c03e8c58cf79d48bff5dfe3b8c0557f9713528f8b8919b45b4c4f2eaa130"
-    },
-    "pipeline/test_cad_sign_catalog.mjs": {
-      "before": "5d08fe56143b18f9ca89be4b0a818dcbf6f83ed5285d6129cc6f5540ac76f307",
-      "after": "bcd7a60f9da9e8b7eee34edf4134b525a8ff0daa68108e6377995bf0c740eb8e"
-    },
-    "pipeline/test_inline_lists.py": {
-      "before": "9369bd309c6f2ac1cd4c42e2c95d5f93a08ffe16cfd05f76d6e51691d21e2a12",
-      "after": "8a950bbe2f87c3be8053e23fd3e0d1b5494db6824ea03631b8587de58f7d92a1"
-    },
-    "pipeline/test_sign_artwork_coverage.py": {
-      "before": null,
-      "after": "50576e86dc17da094a6471515f0fa743f30997eca9acbd7577331848abd01538"
-    },
-    "pipeline/test_sign_catalog_groups.py": {
-      "before": null,
-      "after": "5821a28f0e41944a1e762155bc010a892cf63956743169c7b03135f9591894d0"
-    },
-    "public/js/cad-downloads.js": {
-      "before": "d6de79630af0a76653f00fde7e80fb63dd034a0b3537c6a369479017f27d319f",
-      "after": "50aca146368f73d0521227f236ea30a73cb50053fec90b50a4627f71d0af8c1d"
     }
   },
   "operations": [
     {
-      "type": "legal_lists",
-      "scope": "all_readers",
-      "stylesheet": "public/css/legal-lists.css",
-      "minimum_readers": 1700,
-      "required_pages": [
-        "ca-mutcd/2i/index.html",
-        "ca-mutcd/a1/index.html",
-        "boe/street-design/e-120-definitions-9a38dde3/index.html",
-        "caltrans/la28-supplement/08-chapter-2g-preferential-and-managed-lane/index.html"
-      ],
-      "required_labels": {
-        "ca-mutcd/2i/index.html": [
-          "1.",
-          "2.",
-          "3.",
-          "4."
-        ],
-        "ca-mutcd/a1/index.html": [
-          "(1)",
-          "(2)",
-          "(a)",
-          "(b)"
-        ],
-        "boe/street-design/e-120-definitions-9a38dde3/index.html": [
-          "(1)",
-          "(2)",
-          "(a)",
-          "(b)",
-          "(c)"
-        ],
-        "caltrans/la28-supplement/08-chapter-2g-preferential-and-managed-lane/index.html": [
-          "1 .",
-          "4.",
-          "5.",
-          "7.",
-          "8."
-        ]
-      }
+      "type": "copy_public",
+      "paths": [
+        "public/css/guide-directory.css"
+      ]
     },
     {
-      "type": "global_sign_catalog",
-      "expected_chart_cards": 1757,
-      "expected_cad_rows": 1332,
-      "minimum_detail_groups": 1,
-      "verification_source": "data/reference/sign-audit-evidence.json"
-    },
-    {
-      "type": "replace_file",
-      "source": "public/js/cad-downloads.js",
-      "path": "js/cad-downloads.js",
-      "before": "d6de79630af0a76653f00fde7e80fb63dd034a0b3537c6a369479017f27d319f"
+      "type": "text_replacements",
+      "source": "data/reference/guide-directory-release.json"
     }
   ],
-  "checksum": "4c112c6fe944933eff0353a3779b839618930cb937d67760a0c2ae315c16078b"
+  "checksum": "bc45eaec783314edd1ea951770759a1b216895a876ff66d3bdce710bc4b49b1b"
 }
