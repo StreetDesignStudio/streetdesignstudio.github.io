@@ -66,13 +66,14 @@
     "result": "PASS"
   },
   "focused_release_validation": {
-    "unit_tests_passed": 22,
+    "unit_tests_passed": 23,
     "combined_operations": "PASS",
     "main_site_fixture_bytes": 319423717,
     "indexed_pages_before": 2766,
     "indexed_pages_after": 2766,
     "retired_search_chunks": 255,
-    "fixture_scope": "All local HTML retained; ten configured media-shard prefixes omitted without rewriting HTML. Publication verifies the exact deployed artifact independently."
+    "fixture_scope": "All local HTML retained; ten configured media-shard prefixes omitted without rewriting HTML. Publication verifies the exact deployed artifact independently.",
+    "deployment_lookup": "Unfiltered recent runs with local success, workflow, repository and deploy-completion checks; avoids an observed stale status-filtered GitHub listing."
   },
   "browser_review": {
     "desktop_pages": [

@@ -81,7 +81,7 @@
     },
     "data/illustrations/review.json": {
       "before": "fc26253b995e60668b50586bc80a31eb8abc63be67315aacde52f764fb43051a",
-      "after": "4c1e02fa41ab4e9089b18be59b59063d2b51dc8663b81ac083bb31c478df8fc9"
+      "after": "7c059a471316ee8aca2a64415e7035b4453d3114a199f60649d7c6599701ac48"
     },
     "data/reference/illustration-active-catalog.json": {
       "before": null,
@@ -153,11 +153,11 @@
     },
     "pipeline/targeted_publish.py": {
       "before": "2f15c03e8c58cf79d48bff5dfe3b8c0557f9713528f8b8919b45b4c4f2eaa130",
-      "after": "592506adc2a18a0ad0aeedcec7c9f284eb428445d438eae6545e674503e45d63"
+      "after": "dd7e5a3c2a7ed86097e2fe33e2a7d0561ff62afca756b30534c1b779b97fb212"
     },
     "pipeline/test_targeted_publish.py": {
       "before": "fb4c3f70c5b733ee4dbd7456fa7857f223190aa11bd7c53986a6ff5ea4bc3ead",
-      "after": "daff4d4aa93ff30f71cdc33aa649fe8f28becc843d9a687d40ba5f3747b30ac6"
+      "after": "f2c0e1f5b9ded6c7814c4adb4f6b707f3aba5cff7fd74c5ca80b0218602dd626"
     },
     "public/js/illustrations.js": {
       "before": "73fb8a358ff560f2eac7dd13f51f5f3045ae0571f890a5e3b2110db5f003d182",
@@ -196,5 +196,5 @@
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "2f06808f67d71daa8dba6795ef91d2c62ffb092b8ff207abac3fa09c05e3b7a1"
+  "checksum": "27e59a34e2e8be2453416d0a1c412a0fdcad3977d2b6332234bb07db9a302f67"
 }

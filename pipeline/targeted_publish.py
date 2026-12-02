@@ -182,7 +182,10 @@ class GitHub:
 
 
 def deployed_baseline(api, current_run):
-    runs = api.get('/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=30')
+    # GitHub's status-filtered listing can omit a recently successful run even
+    # when its detail and deploy job report success. Apply the checks below to
+    # the unfiltered collection so an older deployment cannot hide that run.
+    runs = api.get('/actions/runs?branch=main&per_page=30')
     deployed = []
     for run in runs.get('workflow_runs', []):
         if (run.get('id') == current_run or run.get('head_branch') != 'main' or

@@ -125,7 +125,7 @@ class ArtifactTests(unittest.TestCase):
             repository = 'owner/site'
 
             def get(self, path):
-                if '/workflows/' in path:
+                if path == '/actions/runs?branch=main&per_page=30':
                     return {'workflow_runs': [{
                         'id': 1, 'head_branch': 'main', 'head_sha': 'a' * 40,
                         'event': 'push', 'conclusion': 'success', 'path': release.WORKFLOW,
@@ -137,6 +137,60 @@ class ArtifactTests(unittest.TestCase):
 
         with self.assertRaisesRegex(release.FullBuildRequired, 'No successful Pages deployment'):
             release.deployed_baseline(API(), 2)
+
+    def test_unfiltered_discovery_uses_latest_successful_deployment(self):
+        def run(identifier, **overrides):
+            return dict({
+                'id': identifier, 'head_branch': 'main', 'head_sha': str(identifier) * 40,
+                'event': 'push', 'status': 'completed', 'conclusion': 'success',
+                'path': release.WORKFLOW,
+                'repository': {'id': 1, 'full_name': 'owner/site'},
+                'head_repository': {'id': 1, 'full_name': 'owner/site'},
+            }, **overrides)
+
+        old, latest = run(1), run(2)
+        responses = {
+            # Reproduce the observed API inconsistency: only the unfiltered
+            # collection includes the latest successful deployment.
+            '/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=30':
+                {'workflow_runs': [old]},
+            '/actions/runs?branch=main&per_page=30': {'workflow_runs': [
+                run(5), run(4, status='in_progress', conclusion=None),
+                run(3, path='.github/workflows/other.yml'), latest, old,
+            ]},
+        }
+        for value, completed in ((old, '2026-12-01T23:55:32Z'),
+                                 (latest, '2026-12-02T00:23:05Z')):
+            identifier = value['id']
+            responses[f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100'] = {
+                'jobs': [{'name': 'deploy', 'conclusion': 'success',
+                          'completed_at': completed}]}
+            responses[f'/actions/runs/{identifier}/artifacts?per_page=100'] = {
+                'artifacts': [{'id': identifier + 10, 'name': 'github-pages-targeted',
+                    'expired': False, 'expires_at': '2999-01-01T00:00:00Z',
+                    'workflow_run': {'id': identifier, 'head_sha': value['head_sha'],
+                                     'repository_id': 1, 'head_repository_id': 1}}]}
+
+        class API:
+            repository = 'owner/site'
+
+            def __init__(self):
+                self.requests = []
+
+            def get(self, path):
+                self.requests.append(path)
+                return responses[path]
+
+        api = API()
+        selected, artifact = release.deployed_baseline(api, 5)
+        self.assertEqual(selected['id'], latest['id'])
+        self.assertEqual(artifact['workflow_run']['head_sha'], latest['head_sha'])
+        self.assertEqual(api.requests, [
+            '/actions/runs?branch=main&per_page=30',
+            '/actions/runs/2/jobs?filter=latest&per_page=100',
+            '/actions/runs/1/jobs?filter=latest&per_page=100',
+            '/actions/runs/2/artifacts?per_page=100',
+        ])
 
 
 class OutputTests(unittest.TestCase):
