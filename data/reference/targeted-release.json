@@ -1,914 +1,175 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "707afec086a37b3606edc92e756ace50067788cc",
-  "purpose": "Publish 27 verified native Burbank DWG/DXF detail sheets with separate modelspace MTEXT, original-source links, individual downloads, a complete bundle and a CAD catalog.",
+  "baseline_commit": "cc0710110e93de025e265899125699e99b6b4b52",
+  "purpose": "Add the AutoLISP commands page to the CAD Store: eight LSP suites with guides and downloads, a CAD Store card and a Tools link.",
   "changes": {
-    "data/cad/burbank/BURBANK-BT-400.json": {
-      "before": null,
-      "after": "60fd39a423c3211902b4c56ac0ee19d91ce541798785a3a19656b492a4e1d95f"
-    },
-    "data/cad/burbank/BURBANK-BT-401.json": {
-      "before": null,
-      "after": "4d1a8561561f1f5e5f25b8159f79db861536ada5006d2a61b1936b81c764780c"
-    },
-    "data/cad/burbank/BURBANK-BT-402.json": {
-      "before": null,
-      "after": "a35b4a7dbc5e5f84b266cdae0b87544b2b6f06758da3c3dd926c6e3b0fa62dc6"
-    },
-    "data/cad/burbank/BURBANK-BT-403-S01.json": {
-      "before": null,
-      "after": "e9cee1be3091337ab2272c98106f50550a69458401e1dc91af6e024a8db3708d"
-    },
-    "data/cad/burbank/BURBANK-BT-403-S02.json": {
-      "before": null,
-      "after": "a8524842766ef0dfff40a2025a57ade79dd724355dcbb6b05f4fe8e1594719e9"
-    },
-    "data/cad/burbank/BURBANK-BT-403-S03.json": {
-      "before": null,
-      "after": "35ae9a5bf32edf299ba905e5fbafd473b1c20c258b407e8d0a89d493c0bcda01"
-    },
-    "data/cad/burbank/BURBANK-BT-403-S04.json": {
-      "before": null,
-      "after": "f28358e47c9311eb5503f0c9dc3be541fa2eb008f0ac8e6953ea0f59e0cb9656"
-    },
-    "data/cad/burbank/BURBANK-BT-403-S05.json": {
-      "before": null,
-      "after": "311e8f0754f369f2473c952dd4e8b77ace1d6e5c10f48b562905598c0ea90ac2"
-    },
-    "data/cad/burbank/BURBANK-BT-404.json": {
-      "before": null,
-      "after": "50a94c64fffd74d54ce86f88f4cbd9de8e16f7ab7c16fcea537aae89de0850c7"
-    },
-    "data/cad/burbank/BURBANK-BT-405.json": {
-      "before": null,
-      "after": "f5fdea725eb504717818c5601f9891893de0d4a77a3db0e0331136873a11dd1c"
-    },
-    "data/cad/burbank/BURBANK-BT-406.json": {
-      "before": null,
-      "after": "4b87d02225b1e9c6c988451c1f66143da39300bdbf617d633b4ce1206d824518"
-    },
-    "data/cad/burbank/BURBANK-BT-407.json": {
-      "before": null,
-      "after": "4ec1dd4b6de5ba0f0631385b823afad57af58ee02bb563b8de122c06479984f3"
-    },
-    "data/cad/burbank/BURBANK-BT-409A-1.json": {
-      "before": null,
-      "after": "9a570e4286ba1b525e788c5c3ed2c400f3f7e1ae71784924cb3769044311905e"
-    },
-    "data/cad/burbank/BURBANK-BT-410-1.json": {
-      "before": null,
-      "after": "9329d4b2cb41ae695aee72e54a25a1c16484f8a5be4b2c24c0657eb4a93b6be6"
-    },
-    "data/cad/burbank/BURBANK-BT-411-1.json": {
-      "before": null,
-      "after": "8c47fecb1f24c67c9b203bbdb7384b665cee9785ee0cf87089b43c81fdff646f"
-    },
-    "data/cad/burbank/BURBANK-BT-412-1.json": {
-      "before": null,
-      "after": "52fbf7f2867b5e0cf7bcc513b5f4de9c22b717ff5b5293a10c3f3cfea272a7a2"
-    },
-    "data/cad/burbank/BURBANK-BT-413-1.json": {
-      "before": null,
-      "after": "89e6ab92ea9dac0b0b99210c228997e0c618bf38ba41a5521e6b09520705ecf7"
-    },
-    "data/cad/burbank/BURBANK-BT-414-S01.json": {
-      "before": null,
-      "after": "19ff31b215f1d665f0cb2a0c3dd5a194ddd93e0e738f02a329841d96f874dda6"
-    },
-    "data/cad/burbank/BURBANK-BT-414-S02.json": {
-      "before": null,
-      "after": "130ad5f2e650800738a78eb34c9e9aa7017cac9fb206a8a35ab636586eba5ad7"
-    },
-    "data/cad/burbank/BURBANK-BT-415-1.json": {
-      "before": null,
-      "after": "235e2a1c4dea6e3b29f54a4bdb428da509b3c60d3587576033c787bfd663eecb"
-    },
-    "data/cad/burbank/BURBANK-BT-416.json": {
-      "before": null,
-      "after": "b0a252a129e62bbf1c5009074b590f002850adc4e9dfa2f7d935a6b029d293a5"
-    },
-    "data/cad/burbank/BURBANK-BT-417-S01.json": {
-      "before": null,
-      "after": "ef34dd11de60feb598f6d0da94befe9c2f10c45fd4b94e312cc0a9d3039b63e3"
-    },
-    "data/cad/burbank/BURBANK-BT-417-S02.json": {
-      "before": null,
-      "after": "945c4410b8658ffe860d7a48587b7e8cc1ff0cd7e795cda8580b36f882bd7e8f"
-    },
-    "data/cad/burbank/BURBANK-BT-418-S01.json": {
-      "before": null,
-      "after": "05076bd023fec1c17348363834fd1af711f9bb079f27009fafa55e37cb206347"
-    },
-    "data/cad/burbank/BURBANK-BT-418-S02.json": {
-      "before": null,
-      "after": "25317cb85a12bc128c9c51c32fd9a48d3b86eca2e6fcb0d3f943e0e4a5956bec"
-    },
-    "data/cad/burbank/BURBANK-BT-452.json": {
-      "before": null,
-      "after": "c85dfe3e4cd41b11cc4f8b9112bf808b01d8a17b95d3f46fa9e6c35ff8011610"
-    },
-    "data/cad/burbank/BURBANK-TC-REQ.json": {
-      "before": null,
-      "after": "f098e10702d6c1ec81f38d89dc3942311290880cac462eefa8432a34b19a1525"
-    },
-    "data/cad/burbank/release/catalog.html": {
-      "before": null,
-      "after": "bf8291eb85239eef85685a467e8f4849140d1534979ee74830f2e6df2c0032c2"
-    },
-    "data/cad/burbank/release/sitemap-0.xml": {
-      "before": null,
-      "after": "43db6a7bf493425a2a948de6a03dcfe54dc72fe327e4183e3d2db1120e2925df"
-    },
-    "data/cad/burbank/release/text-replacements.json": {
-      "before": null,
-      "after": "d7f92266bfef6569632f762642f9731af6ad8bcb05554b4135e28aaee7cc1125"
-    },
-    "data/cad/burbank/source-index.json": {
-      "before": null,
-      "after": "0c2f0302136475c28f9a644c0829c425b09fb76e3ef9cc462e0eadb8a1bd43e9"
-    },
-    "data/cad/burbank/structure-check.json": {
-      "before": null,
-      "after": "64d7591ef69c5934accd0016d4b2240fd4b241753d9ed56a3b51ab161a1775b3"
-    },
-    "data/cad/burbank/symbols/BURBANK-BUMP.dxf.gz": {
-      "before": null,
-      "after": "9e25de608cac13c19d7ec4f136f2543ce5de75c7c6669db12028a961844ca2fd"
-    },
-    "data/cad/burbank/symbols/BURBANK-BUMP.provenance.json": {
-      "before": null,
-      "after": "3dbfdbf1905c487cb5e97747ad5637c4f4c3e1c9f0bf9f6f7aea84fc0b254941"
-    },
-    "data/cad/burbank/symbols/CT-A24A-BIKE-LANE-ARROW.dxf.gz": {
-      "before": null,
-      "after": "88b69b39266a38939898085816e1a86437905b49c47a13aadb1bd023aaf57a7b"
-    },
-    "data/cad/burbank/symbols/CT-A24A-TYPE-IV-L.dxf.gz": {
-      "before": null,
-      "after": "95da637983036cfaf576c9e7c23d0abe2cd1d0a7ab49e1d2d162099e13a8157d"
-    },
-    "data/cad/burbank/symbols/CT-A24A-TYPE-IV-R.dxf.gz": {
-      "before": null,
-      "after": "8479fffeb4ec6c6985f8865fe4eb22c7c8ee7278e643137ff39439b0a13c6fb3"
-    },
-    "data/cad/burbank/symbols/CT-A24C-BIKE-SYMBOL-PERSON.dxf.gz": {
-      "before": null,
-      "after": "1ec1cc70386c378241c262fc3c83929cc10189ed58318b7a1911207fe1627aec"
-    },
-    "data/cad/burbank/symbols/CT-A24C-SHARROW.dxf.gz": {
-      "before": null,
-      "after": "983b9cc532cc7059e06b893b0bf977bee0fceece9adc95176c2f3a3060f4e008"
-    },
-    "data/cad/burbank/symbols/CT-A24D-COMPACT.dxf.gz": {
-      "before": null,
-      "after": "9da86e2b361833aa70d520de90537b71b9fadc7754625fc5e709dc09ac8d188b"
-    },
-    "data/cad/burbank/symbols/CT-A24D-PED.dxf.gz": {
-      "before": null,
-      "after": "343c4169e352ae4e1a38092ec7328bc3c3fecdffcde69257ed2fff35995e7e1d"
-    },
-    "data/cad/burbank/symbols/CT-A24D-STOP.dxf.gz": {
-      "before": null,
-      "after": "caa95f24a61aa377f6733552a5d7551705972737bb25f7e38974b197fa2df634"
-    },
-    "data/cad/burbank/symbols/CT-A24E-BUS.dxf.gz": {
-      "before": null,
-      "after": "c096709d3e8973c55bcfd3130b3887ed8f9b8776e20329c0039a9b25df4c5ca0"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-400.dwg-report.json": {
-      "before": null,
-      "after": "a5c8c19c7f83e5747e3cc77281a2759dba5bf609ea4fa5be2156234eb73fea5d"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-401.dwg-report.json": {
-      "before": null,
-      "after": "3df9fe8850e3628064bc434148e3d529a0e35ab6c5091c3412c4e37aa5f36a6a"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-402.dwg-report.json": {
-      "before": null,
-      "after": "73addc64979712e13ca307d2c58513f3bafd911ef5991f757d0067b5450a9473"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-403-S01.dwg-report.json": {
-      "before": null,
-      "after": "7d099712846d2c8b72611a4a71183e666d0a0614c3ff5c3079be417013b6ba76"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-403-S02.dwg-report.json": {
-      "before": null,
-      "after": "6b2c608507e81dec9feba543b34e4751d4885fae6a9f5414bfeb52b6ed8e1b9e"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-403-S03.dwg-report.json": {
-      "before": null,
-      "after": "ddc74baa8b1abfca7ca08e0467ec84eafde2005a7dbe95c10072dedf8bea4ce2"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-403-S04.dwg-report.json": {
-      "before": null,
-      "after": "5a66c5e1f42c899e1aa2c2f4789a59bdcfcd3c6751e82d75d580c345dda3f622"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-403-S05.dwg-report.json": {
-      "before": null,
-      "after": "0f32d1856d1f470383dd18493ce574cccf9fd6c987a61a0e0c1b491ddab737fe"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-404.dwg-report.json": {
-      "before": null,
-      "after": "286714be046de74d1b20dddf6ca7f49c9498308a479aee741851c8a42e72159c"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-405.dwg-report.json": {
-      "before": null,
-      "after": "342a699aee4ea55d8ac323600f49b4e6a113447d2bb09b4798024c2290034975"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-406.dwg-report.json": {
-      "before": null,
-      "after": "9c3e0a7f687a595e0bfe27b5a43fb376ad7fd5b779424b4d26aebf2dd2194f38"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-407.dwg-report.json": {
-      "before": null,
-      "after": "f0b6306a6825bd0918d90c792b031ba8dcac2c02c36e863426579f8c0c9c22f1"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-409A-1.dwg-report.json": {
-      "before": null,
-      "after": "22b97f43b28c86689a20291df4897ac3d9730f83a341beaa2a9b99e231d545f4"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-410-1.dwg-report.json": {
-      "before": null,
-      "after": "2ed0c6103d98dacc3eb671b75d8f5ee24a1a13fbaec895ab974e099088eab058"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-411-1.dwg-report.json": {
-      "before": null,
-      "after": "ad8d9219aa37091c2693764f66b0a4a36aee37e5ab9aba499e7d8218c66fca39"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-412-1.dwg-report.json": {
-      "before": null,
-      "after": "d7fa8c4245ac03c60218d97714722395e361e0899906e6ee741a8ab663391b9d"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-413-1.dwg-report.json": {
-      "before": null,
-      "after": "8b5afd9357ad4ebb42cd26c7bc0fd8b7f3aa9469e5f82c82d248124aa1ec90cd"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-414-S01.dwg-report.json": {
-      "before": null,
-      "after": "4f7262494f52ecb17420be5b035ac082d47d57d7c3825089438cd91e4a36f27a"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-414-S02.dwg-report.json": {
-      "before": null,
-      "after": "479fea446b907b40254cd76bec357c41563502291800e67fdb8a33847e225696"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-415-1.dwg-report.json": {
-      "before": null,
-      "after": "51119ac8bc6d6ac2958c4416642e140ad6386e719457962dd5b8054369083c9b"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-416.dwg-report.json": {
-      "before": null,
-      "after": "a5fd7386d6a6a2b3089762a96635a7664c0e782634ceb231c0a8b738cd09cde3"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-417-S01.dwg-report.json": {
-      "before": null,
-      "after": "17af4af0e42d945ccd87bc5d94d030362261d146678c2017c44fba321f4494d4"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-417-S02.dwg-report.json": {
-      "before": null,
-      "after": "ee9adf24b132914145bcf4aeb9135a7e56051fadd8a909f37750404c3beab0b6"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-418-S01.dwg-report.json": {
-      "before": null,
-      "after": "823bb3bb42ea66970afb1f29e108b721f79eaf970d59d7be9a453b8a3d782877"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-418-S02.dwg-report.json": {
-      "before": null,
-      "after": "4ac504a97e84b86c60e18233ba51b9ad47451f7e29d8410b4d797b6e41ff8117"
-    },
-    "data/cad/burbank/verification/BURBANK-BT-452.dwg-report.json": {
-      "before": null,
-      "after": "13d2983f0211f111aad51612a1c083381fbdc3cd4bffcefa2045fb5ec9c93304"
-    },
-    "data/cad/burbank/verification/BURBANK-TC-REQ.dwg-report.json": {
-      "before": null,
-      "after": "0c712f7e8207ff27d1799558ba11a505127833b914de22c6048432ec69148956"
-    },
-    "data/cad/burbank/verification/reader-normalization-self-test.json": {
-      "before": null,
-      "after": "389d9f310f5854aee414d85c282caacbfeff72a85bc1465f2de4458e9cd0bdf4"
-    },
-    "data/cad/burbank/verification/structure-check.json": {
-      "before": null,
-      "after": "64d7591ef69c5934accd0016d4b2240fd4b241753d9ed56a3b51ab161a1775b3"
-    },
-    "data/cad/burbank/verification/visual-roundtrip.json": {
-      "before": null,
-      "after": "1aeabb89f0e50d3c9f75d70d67721582ac301b5f2c21205bdd898607c87c35df"
-    },
-    "data/reference/pagefind-release.json": {
-      "before": "be7847e996929295d8e96c4ee2c3d59acc3665550bb3e8f4a4b88050421d08d9",
-      "after": "18eb563acead2c599729d79c72c6225234c7f9cd6ebbcfe1540ded6d93dfbbae"
-    },
-    "data/reference/targeted-release.json": {
-      "before": "ec406c073cd0e6775f7aafa8d19756ec65891be738ee5936582d10071a6d3e06",
-      "after": "$manifest"
-    },
-    "pipeline/build_details.py": {
-      "before": "7b7f89f7a5d78fdda958ba7803d6c2ec2fa158e104bc0b9e40904d1d1c4e7b85",
-      "after": "7082ea29781a5fdf3af9753358b9a77220111bca0a773f5c5c056263275d7b70"
-    },
-    "pipeline/burbank_cad/calming.py": {
-      "before": null,
-      "after": "115589125e0f647b8d365ba1b830d94a8a0e1fccfa05f2f4c8e3432371c393c3"
-    },
-    "pipeline/burbank_cad/common.py": {
-      "before": null,
-      "after": "1778dda39b37d82bcb70c83ed3478b9922cdf521ce6aa8bc9f72f6b0a74d005d"
-    },
-    "pipeline/burbank_cad/convert_verified.py": {
-      "before": null,
-      "after": "f7aec90a01aec3f3d57d484eb6c607ae22a5576ff57e0b14fcd408d9207b64e7"
-    },
-    "pipeline/burbank_cad/core.py": {
-      "before": null,
-      "after": "fca6f69d03eba6a9ad5e3d5384c9bf5ff8a9b0e6f8956fbc4820dcec5f1e9d70"
-    },
-    "pipeline/burbank_cad/package.py": {
-      "before": null,
-      "after": "f73a5d426ea77d52b707d7aeba6271528cb176be46ef58a3ccd55ce7acc6bdc2"
-    },
-    "pipeline/burbank_cad/parking.py": {
-      "before": null,
-      "after": "ffa409e4f11ce8d56b3f851bbf95f82f9cbd0da8a60fc47fe776167edc006f54"
-    },
-    "pipeline/burbank_cad/release.py": {
-      "before": null,
-      "after": "a9f4b5edd6de2e13aadea59c55b08af2ef8cc686e79156075cd7c58bd6fb4ba6"
-    },
-    "pipeline/burbank_cad/signs_bikes.py": {
-      "before": null,
-      "after": "fbd0cbe432c9b7a393cb2a8b05bf588809da887ddf951f383eaaff53e08c8ab7"
-    },
-    "pipeline/burbank_cad/site.py": {
-      "before": null,
-      "after": "58ec34260d5d48b9f4bc3a4e11cada0c6c273db36ab96190defc9d5f9b2be64f"
-    },
-    "pipeline/burbank_cad/validate.py": {
-      "before": null,
-      "after": "b32ac768b605d52f0850f41bcb77c001677790a328a09add9287b858132ffdfa"
-    },
-    "pipeline/prepare_reference.py": {
-      "before": "bbeb7b4fe0384598c943cb74460c51326beeeb0a8348abd14ec9f089da1eb7ca",
-      "after": "088b1c92460594a7648ba024f788992e7feb681500c5fc608b610629c5674b56"
-    },
-    "public/cad/burbank/BURBANK-BT-400.dwg": {
-      "before": null,
-      "after": "6c59b7f6bf8d3b945193136a909e79b82ae63e93a70d6b18f60a3be800d2567e"
-    },
-    "public/cad/burbank/BURBANK-BT-400.dxf": {
-      "before": null,
-      "after": "c21b0034aca7106493429ac27bdd66c4b60e994a3af6c994839c2f4cbb1cce48"
-    },
-    "public/cad/burbank/BURBANK-BT-400.svg": {
-      "before": null,
-      "after": "8ca096d44c8736ead4cfb8fc30764f82ab93f5f5faab41f3635029c0ae8a9457"
-    },
-    "public/cad/burbank/BURBANK-BT-401.dwg": {
-      "before": null,
-      "after": "5483a2d9eb12f5ad355a234dd2ca27e7f09c46ecfdc4b82a724265cacc697297"
-    },
-    "public/cad/burbank/BURBANK-BT-401.dxf": {
-      "before": null,
-      "after": "e1cee38d544f97f687adf6ac529e755a785c517d9dd1a669dcae33deb8cc5d47"
-    },
-    "public/cad/burbank/BURBANK-BT-401.svg": {
-      "before": null,
-      "after": "4e9b085e8694e6b677560447dc092c78549af82ed959cffa04718a432ea7aa53"
-    },
-    "public/cad/burbank/BURBANK-BT-402.dwg": {
-      "before": null,
-      "after": "7726aec0b0fe32c0f7d641ee9940c1ec4acafeb4c6b9de734bb693cb9f08b009"
-    },
-    "public/cad/burbank/BURBANK-BT-402.dxf": {
-      "before": null,
-      "after": "64614070f3c14c5fa2030a3d591e2c88560af1f8bbf599b28797e787d8af6fe8"
-    },
-    "public/cad/burbank/BURBANK-BT-402.svg": {
-      "before": null,
-      "after": "5d960e75796876bb99ceee3b0f92471b30861a44492ab2f51d63525f547b94fc"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S01.dwg": {
-      "before": null,
-      "after": "67bbb0c9d598a9cfc5726b2fedc8b55f1aaac6cce6f35ba4725a281a701a1ba7"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S01.dxf": {
-      "before": null,
-      "after": "386c4db002235ec190133641e1cd18829064a1b8db493de0c29d3108bad29cf4"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S01.svg": {
-      "before": null,
-      "after": "fcf75532f3a3838a23770c0410a9ba6221dbdb27f1c956e9f87f40aefebfa4fb"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S02.dwg": {
-      "before": null,
-      "after": "93ce84881f1555b2860ac0ac791afd9ed869222fb63267e85aceb332f402f778"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S02.dxf": {
-      "before": null,
-      "after": "b218cfdc0cbde3b0935c3278060ec2a454aec98b21a17ed6cd6428ece14fa573"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S02.svg": {
-      "before": null,
-      "after": "bdebbd28f24352d083a8b28322f1a0a00fdd278ee1ef819fafd0fad180c611ad"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S03.dwg": {
-      "before": null,
-      "after": "62c995baf3ba0c25dd9b165260e11423a9758a2af870ede23546b03361c9e389"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S03.dxf": {
-      "before": null,
-      "after": "f55baaab14544a51a5013370069f66c623241a43ac8ff91c44beff937b0b61c2"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S03.svg": {
-      "before": null,
-      "after": "766dc9a9809059b0558f60b69dc2c6aaf56416df011cca56df365b64cbced077"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S04.dwg": {
-      "before": null,
-      "after": "7cc44f5046fdc004f96d7f7b928c14ef24024730920d5e8a604e62b0e8dcd16d"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S04.dxf": {
-      "before": null,
-      "after": "c5a4d9e706fdaed68e497caec78d4a58ac5e17de6d8ebb713526202d9f82648c"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S04.svg": {
-      "before": null,
-      "after": "e4e03362c520d5d6ca5b93739c0f679b154c413820f4090448d51f30ae1c7cf8"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S05.dwg": {
-      "before": null,
-      "after": "b0ecfbbae26080e429a7ea72051a13a881f6a4f7696a29694c621cecf0ef5b7f"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S05.dxf": {
-      "before": null,
-      "after": "005c3b48e942f5a18477174bbd40914944e37247ffb69ec7e013f5c3e99d133b"
-    },
-    "public/cad/burbank/BURBANK-BT-403-S05.svg": {
-      "before": null,
-      "after": "7030ac48e25ae39bd2b73a9d4a5097119955e62fa8a3d670b1a554327fe5c074"
-    },
-    "public/cad/burbank/BURBANK-BT-404.dwg": {
-      "before": null,
-      "after": "da392b2e8f5a0b3a28a8ada0eb11f7a9aef7c11de9df2cc4984d5ae28ba37b4e"
-    },
-    "public/cad/burbank/BURBANK-BT-404.dxf": {
-      "before": null,
-      "after": "461f98bebda106f0488ba91f3e1247d04d996ca6239e9cec640a1138628a012b"
-    },
-    "public/cad/burbank/BURBANK-BT-404.svg": {
-      "before": null,
-      "after": "09c86c4d30a757362454aa7e14274d6ee34a1417a171e23b594ca23c423203d2"
-    },
-    "public/cad/burbank/BURBANK-BT-405.dwg": {
-      "before": null,
-      "after": "9f93e9481c42264176fea211c78f20a1c32e10e7518f4df97586b0b9dc01978e"
-    },
-    "public/cad/burbank/BURBANK-BT-405.dxf": {
-      "before": null,
-      "after": "d417edf3a04fc9e0037c5fa1fae051b598f3357e41725ad7acfc3ea22eff3438"
-    },
-    "public/cad/burbank/BURBANK-BT-405.svg": {
-      "before": null,
-      "after": "4200c56f1bc1f25e3dfd127c633c7db6d8545a7f15cb0bfee3b49c46e4877376"
-    },
-    "public/cad/burbank/BURBANK-BT-406.dwg": {
-      "before": null,
-      "after": "e88277875cad062e3c95c6a4c26f5464d8806d2797c2ffc14326afaafb935e0f"
-    },
-    "public/cad/burbank/BURBANK-BT-406.dxf": {
-      "before": null,
-      "after": "2f2e9acd69a8046b0e48dfc8908afb58049caeaa85957f9dfdb5f097cdbdc8b6"
-    },
-    "public/cad/burbank/BURBANK-BT-406.svg": {
-      "before": null,
-      "after": "6a3694fcdcfd600bdc3bc7cb1b30954e3b1eee590f50464829d52b372b7fc7a6"
-    },
-    "public/cad/burbank/BURBANK-BT-407.dwg": {
-      "before": null,
-      "after": "7f4bdc07871cafe241d2d38acdc70e1ac048ef7c6a114ac59263fcf9c4ae1a3c"
-    },
-    "public/cad/burbank/BURBANK-BT-407.dxf": {
-      "before": null,
-      "after": "0b3160789fc0176c86c06517df74e7c71217012e6deb38770cd9f73c458cce9d"
-    },
-    "public/cad/burbank/BURBANK-BT-407.svg": {
-      "before": null,
-      "after": "47522613db74cac764c2345967dc814ad7b7c61fbf7874b8a13832202d7f4c15"
-    },
-    "public/cad/burbank/BURBANK-BT-409A-1.dwg": {
-      "before": null,
-      "after": "5cb46474e0d9cc379161db9ed341f5c786f85e59ca10878b18925683918c3a0f"
-    },
-    "public/cad/burbank/BURBANK-BT-409A-1.dxf": {
-      "before": null,
-      "after": "59f68799dac997f28ed9e01b7c4fbec70c71c3c42597e7f5a99a9b9525d77799"
-    },
-    "public/cad/burbank/BURBANK-BT-409A-1.svg": {
-      "before": null,
-      "after": "6121818ded62713403a1ab7524c597d605a3b7ec9d1dea59df50fccde9985231"
-    },
-    "public/cad/burbank/BURBANK-BT-410-1.dwg": {
-      "before": null,
-      "after": "e968669b81656073d0aa2b8dcc7de4a1447c0f70d82949386227f6f9d4e13243"
-    },
-    "public/cad/burbank/BURBANK-BT-410-1.dxf": {
-      "before": null,
-      "after": "a61b038b2abd2d77489cf4f820da9de0d153c06dde9f63088a30332a65f3592f"
-    },
-    "public/cad/burbank/BURBANK-BT-410-1.svg": {
-      "before": null,
-      "after": "613ff551ceaa2c209e84dece7eb55c879de6e59f4738521f5fac5bee6bc639b9"
-    },
-    "public/cad/burbank/BURBANK-BT-411-1.dwg": {
-      "before": null,
-      "after": "9b5d2c679f907297bfb4509de46e62dea6aee07f8e25dfd953deeb309e1cb493"
-    },
-    "public/cad/burbank/BURBANK-BT-411-1.dxf": {
-      "before": null,
-      "after": "007f09b87c5eb5d57b24fc1686242fe89bdb3c0a6d0793851ab06043da7f2d6d"
-    },
-    "public/cad/burbank/BURBANK-BT-411-1.svg": {
-      "before": null,
-      "after": "7a5647faeef307e3f74e8c4d391ce0cd853269599eda37d58009271e6d256fa5"
-    },
-    "public/cad/burbank/BURBANK-BT-412-1.dwg": {
-      "before": null,
-      "after": "721604454f457adc4db9d00d80695343959c5b440be266ee5b93a4bb1eb8c9ee"
-    },
-    "public/cad/burbank/BURBANK-BT-412-1.dxf": {
-      "before": null,
-      "after": "5556c322bbdfade287baf53d9cfcb9f7b3feebc5503c205365f41b80fc3205fb"
-    },
-    "public/cad/burbank/BURBANK-BT-412-1.svg": {
-      "before": null,
-      "after": "d601df3a53a95beb4a9b57cf00da4fc6d59402379a46e1585360d88ad45fad61"
-    },
-    "public/cad/burbank/BURBANK-BT-413-1.dwg": {
-      "before": null,
-      "after": "e859afd01329814315794586c1b3f94200b1e2cefa914d0a25c0a41485af9d93"
-    },
-    "public/cad/burbank/BURBANK-BT-413-1.dxf": {
-      "before": null,
-      "after": "3035fd98552d847b52ffd48a677b756024725ed29a3100aa898db16ff793fbe2"
-    },
-    "public/cad/burbank/BURBANK-BT-413-1.svg": {
-      "before": null,
-      "after": "3403a17cc6d0a07c649fc710fc9afd95670bb62d5d2fdc50efee48c4984d46eb"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S01.dwg": {
-      "before": null,
-      "after": "9aeda1443897a0b3959412bb317eafc5c4bb4d9f916143252966868d90582c03"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S01.dxf": {
-      "before": null,
-      "after": "71135d9a0eb1fa6b4f835f57a88c425188d86d08c29d0352859f1ecd3c8424b4"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S01.svg": {
-      "before": null,
-      "after": "6f07447ff15ad8281102ffd40f5fb65b0488d7a4e6a43ef019e2247b44a6cf5c"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S02.dwg": {
-      "before": null,
-      "after": "cbadba5433551c74ec3d6fba63501318b7d53364da55f9520df51141cefdefde"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S02.dxf": {
-      "before": null,
-      "after": "627c1982d08615d6719018b5377b7d5ca5f01239ae8060085b41d9a0ec9dcb94"
-    },
-    "public/cad/burbank/BURBANK-BT-414-S02.svg": {
-      "before": null,
-      "after": "302be2bda267c0b29c40702d10479902ba4463a5f93e49ca1e59f0f2ca9203e0"
-    },
-    "public/cad/burbank/BURBANK-BT-415-1.dwg": {
-      "before": null,
-      "after": "eefae78359e1e5ab11e0df3856d8979dc5e690915fca8fe56b88607a52e68a34"
-    },
-    "public/cad/burbank/BURBANK-BT-415-1.dxf": {
-      "before": null,
-      "after": "2f595838a5795aba46bc8aa6e97c426af39e89feee8f6bef49151705747355b3"
-    },
-    "public/cad/burbank/BURBANK-BT-415-1.svg": {
-      "before": null,
-      "after": "67540d1b578dcbbce4f22ce83f249a8d2e34a6b3fe4ddd80d738ff31576cdc0a"
-    },
-    "public/cad/burbank/BURBANK-BT-416.dwg": {
-      "before": null,
-      "after": "3b9068c1f1212606462b48239ed07ceda3518c681787610f1fba202c3e484760"
-    },
-    "public/cad/burbank/BURBANK-BT-416.dxf": {
-      "before": null,
-      "after": "61bd03e40f047925d6b09244b4125e05008403de150131ba2b6ed0a9307d0293"
-    },
-    "public/cad/burbank/BURBANK-BT-416.svg": {
-      "before": null,
-      "after": "acd4c017cca3c7f613ccaf1bdcc0af1be3743334e8616045e7d14905e5fc2101"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S01.dwg": {
-      "before": null,
-      "after": "ddd1739e8ac1faf39835d01ff79fc196b4fda24495e803ea52f79d8ad54e7524"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S01.dxf": {
-      "before": null,
-      "after": "5cea0ecebc14764470570e71d783ffeab385d74f58eaadfbac6e202f54be5d92"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S01.svg": {
-      "before": null,
-      "after": "58c550bc1f11269db0df0f55e5251037c9bcb22177521bcc2a7843d8be7b6954"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S02.dwg": {
-      "before": null,
-      "after": "7ce9030db2ec23c3c880553614c40b2dc31199c6f0f9e2cb17e03adbba5b4a0e"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S02.dxf": {
-      "before": null,
-      "after": "fc9962604ff73ac66fdbccfd85b6033e0737d3016e9f4ca8ade2ed33e45cd2cb"
-    },
-    "public/cad/burbank/BURBANK-BT-417-S02.svg": {
-      "before": null,
-      "after": "7d1b75af0047ee0109b383ab6b203dd7f8bf0506ed251590487ef136e03e314b"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S01.dwg": {
-      "before": null,
-      "after": "4ae4a7308d5417137327e4fc16ece5d8902d938272895202cedc50912e184d30"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S01.dxf": {
-      "before": null,
-      "after": "a099fbe06586ce9476af0c553f960e9851af957d0df17e2d35d8666159515470"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S01.svg": {
-      "before": null,
-      "after": "6282b446777cb758f066a382882171a3b96d40f371c42308bf1f31f796c85838"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S02.dwg": {
-      "before": null,
-      "after": "68d622072b8540dd0dbb4ecf63e560a21229c6129352618dd7464ec179307d7d"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S02.dxf": {
-      "before": null,
-      "after": "bddcc0e96bb7fd7d1e2ffcd1f222cf6a6271eb023f1c0240dd0348a8228a7163"
-    },
-    "public/cad/burbank/BURBANK-BT-418-S02.svg": {
-      "before": null,
-      "after": "2e80d238d2b99d878514c95579e09d12e9f861bd08b8b0808c8a5539f4a4927f"
-    },
-    "public/cad/burbank/BURBANK-BT-452.dwg": {
-      "before": null,
-      "after": "c5e47ea00c6ddd362b7dad95765125e231c98d5e9fd9953a771f96880fc2f00c"
-    },
-    "public/cad/burbank/BURBANK-BT-452.dxf": {
-      "before": null,
-      "after": "1ddfa4780bf88f3bb514363897ee975813afedb081677178ab1385931b0df757"
-    },
-    "public/cad/burbank/BURBANK-BT-452.svg": {
-      "before": null,
-      "after": "0b4218ae5b37bef87cb97654f936b47b7539bc6394a681ccabd520f9b90af6ac"
-    },
-    "public/cad/burbank/BURBANK-CAD-DETAILS.zip": {
-      "before": null,
-      "after": "4bf2a995e060c1586789fb943b7d1896f6b5c67627b49473c5ceab2afe7c28c7"
-    },
-    "public/cad/burbank/BURBANK-TC-REQ.dwg": {
-      "before": null,
-      "after": "fc8064f55f79f8681bd624351d04fbe8761b7c0b8c4dddae56e676aeefd83a9f"
-    },
-    "public/cad/burbank/BURBANK-TC-REQ.dxf": {
-      "before": null,
-      "after": "cf4135d29302c257b5bf51521f5ee19251f2dcfcfac6df745c19b3b7e99be590"
-    },
-    "public/cad/burbank/BURBANK-TC-REQ.svg": {
-      "before": null,
-      "after": "63a541ec1b7013c7ec6b30a035da26c881fcf53d173205cc5133dc551e17b485"
-    },
-    "public/cad/burbank/README.txt": {
-      "before": null,
-      "after": "8c8ec6b9d4da65412f33d66bd8cdd3bf756305eccc5445ba3e09938d495922e1"
-    },
-    "public/cad/burbank/fonts/AlbertSans-Regular.ttf": {
-      "before": null,
-      "after": "53a8cd67becf52f43b31e669865b970391fec6af2a0bddb446054821e4d76c65"
-    },
-    "public/cad/burbank/fonts/OFL.txt": {
-      "before": null,
-      "after": "49be320811c0c8b581da38e49009d978a9d7409eaebe4aab2e4d5cd6ecc1794b"
-    },
-    "public/cad/burbank/manifest.json": {
-      "before": null,
-      "after": "7b115a6ef3575fbe6e6b3018a383b4a2c2a23e4c52a21f690736b3ab952ca038"
-    },
-    "public/cad/burbank/source-index.json": {
-      "before": null,
-      "after": "0c2f0302136475c28f9a644c0829c425b09fb76e3ef9cc462e0eadb8a1bd43e9"
-    },
-    "src/content/docs/burbank/standard-plans/index.md": {
-      "before": "a131b5f4823665c3b70391d472fb89151538e978c32e23ef2d0cec851aadc5f5",
-      "after": "a8e2863525c54966b463ec029ef617532d60602855aa76324fbea79d768776cc"
-    },
-    "src/content/docs/cad/burbank/index.md": {
-      "before": null,
-      "after": "ed07eb94c8a858b3703a7e236d7c3277e03c71d42a1d618a484dee59884d04a3"
+    "astro.config.mjs": {
+      "before": "d8e6bfd04535bd7b40ee41894ef19cc6d8dd44ee574e08e35441a31e5e8041b1",
+      "after": "df9dc0616ae11218a0af043b11d3d163000c821ead3f8b67c2d774edacf407b4"
     },
     "src/content/docs/cad/index.md": {
-      "before": "3be0da68bdd1ea3e1a3e43c3f74806f5127775aca14c83ee2c8467f899322466",
-      "after": "d04d7b39a5c060697035fdf2652d6932de1de98f8ed1fd6d750de3f9056d3bcb"
+      "before": "d04d7b39a5c060697035fdf2652d6932de1de98f8ed1fd6d750de3f9056d3bcb",
+      "after": "b3aa1aa1d536e88d581f0787eee659ad03a849120b9deb78b9c4ff009b836441"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-400.md": {
-      "before": "eca5c54af17f23011828a0f3a4e5e70b94daf38f607be256c00f3741696ee884",
-      "after": "8b6d326deddb40a2e73ec32bfd0fc3a2cc39cd1df502382c2d78d695f0ba91b7"
+    "src/content/docs/tools/index.md": {
+      "before": "84d40a181bcc43e466ff974a1fe0641e4931506872a3aa48d81387eb4c066f42",
+      "after": "2e48b0a5d3d7ab843c5f170b3c5af705e46f44dadb937202f9214542a05c4003"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-401.md": {
-      "before": "79f3bbf5435543b298903bfdb3537745c3e025ec651b68b87d75f615c39c4bd0",
-      "after": "566c3db15134d4e71ebf0eaeea2bc2a3d55005a634ebf5427a78f2caa1d8f5d6"
+    "src/content/docs/cad/autolisp.md": {
+      "before": null,
+      "after": "47937c8fd640516addf8f04db892232d2a3fa4415c55d7553e32df3be739e19c"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-402.md": {
-      "before": "a958ca77beb6bd2b743a339251898b949fead08cbf65b18403097539af7e46d4",
-      "after": "1009a3e739520f1e8418a19a39a3b7b572d6d8bd4544cc87eac0a2bdc238aca3"
+    "data/cad/autolisp/release/page.html": {
+      "before": null,
+      "after": "587b1ebea3c68b6dddb51f91090ad13fcb158369d3f5714878f44f4fd7f78007"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-403.md": {
-      "before": "46895f7121c417d0b54f568164830468527faa0edffe705284057dede8af99c5",
-      "after": "a5fac53f8428c26e36c622a8c238c446e67c770590bd0e908ea10236ab6ed50b"
+    "data/cad/autolisp/release/text-replacements.json": {
+      "before": null,
+      "after": "4c455f45c8561003bf16cdb3c7717631bfc5bb4a7c363d6e18c5c439e8c6b93c"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-404.md": {
-      "before": "8c65ef0f1d7ea75df8eaf7fc96315a53361ffd8ce825e340a2aba5450f918dfd",
-      "after": "012399232283e0577038332eda9ff0f874e3d9eb0790f6e275a1e5e83622ef19"
+    "data/cad/autolisp/release/sitemap-0.xml": {
+      "before": null,
+      "after": "14ab333dfda635141a2c371c22d8c7aa932a80a5636b8d63bb6d4880eabf118d"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-405.md": {
-      "before": "2ee1b11b214f01153bc28a53e3527bdab52017677288978f1be897efb4e52702",
-      "after": "e73cb86deefa7dcad040992ba919479cfffb92a36a8fe8312cd784fc820c2772"
+    "data/reference/pagefind-release.json": {
+      "before": "18eb563acead2c599729d79c72c6225234c7f9cd6ebbcfe1540ded6d93dfbbae",
+      "after": "c9d6c05a5cd711614b4b8225d3ad1463f5c2720e7e2ee506868232034e416175"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-406.md": {
-      "before": "2e4acef4c2a08673d1a757d0a8a0cd36b45b869bd12df7787dc8a80beb89a8c2",
-      "after": "d763ff2787d56aace27dd9d0472a336be9053e685b9a723fdd9f096d2fcef896"
+    "data/reference/targeted-release.json": {
+      "before": "43a1e8dce89345f3daace195481cc42c9514e62faba1fdb640ef3cc140a55279",
+      "after": "$manifest"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-407.md": {
-      "before": "e57a1167fffc82a67b8e09052e7c37180a5a76ad597b17108da4228536b4a2c7",
-      "after": "692b6fb69472fd93fae7743c6da102aec4cd13509995be35856959eab60c34f2"
+    "public/cad/autolisp/autolisp.svg": {
+      "before": null,
+      "after": "a6ad9f9a92df039ccdb98c985bc1ec98820ba51fce723cde60c0b55bfab2e162"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-409a-1.md": {
-      "before": "dc59fb2b642e486fe4360ee130c7bae09cea52e8c5979da2d659ce95f4a1287d",
-      "after": "da62eaffd9e991e84e407ad424c55ecb67d413e013f89970cad434b6db25301e"
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": null,
+      "after": "ee250d2d12769011d235d87f8489972c09fd5eeee117a1a1f2de7e0dff08b655"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-410-1.md": {
-      "before": "921a7458d297eb0af31c05dc0684d9b4dfd58709224a2fd03e717a007ccdcfa9",
-      "after": "1d408ece6af5ad4c05a856d8849985d86a21671400d1cf1ebf86aed43371c150"
+    "public/downloads/autolisp/EASYANNO.lsp": {
+      "before": null,
+      "after": "c76f6ae429ac23f6aa45168ae3ce93bb36fa6c5f9f0d4c9c1a5b8a28b5789f12"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-411-1.md": {
-      "before": "208a06cd4bb2dfc4c9d35c0ebc672ab30c17614fe9f2f9adf38fc273d8bc135a",
-      "after": "e9ac441f29984140ef877d9f36dcd8879e5e74495c0c25e7c8a581c38c7024e3"
+    "public/downloads/autolisp/EASYANNO.zip": {
+      "before": null,
+      "after": "0c0fc5e44b58142a243487ce0ffdaa5c4b1c7a056c6edb531c8be5a7f1fa34e0"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-412-1.md": {
-      "before": "229f1c356a1252cb8f0c20822dc98cfe503918e7e9d06aadfd38a98b92255169",
-      "after": "7dfefa2f8e97ef94b6ece0015d6ac8b011a2b3380f28180e9f010b22bb98a76d"
+    "public/downloads/autolisp/EASYCREATE.lsp": {
+      "before": null,
+      "after": "a31d8a6db8ed8982b04ffa4ff7b8088f066db5270650355c7492ca5db39a410a"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-413-1.md": {
-      "before": "21d886e6ec5dfab1932b6bc089b81f2bd2f2db421db76a9fd596d7290f1741f9",
-      "after": "c415d3685e27879c07815395773a0513de43370f48f4cda4cbee2f77a6b16254"
+    "public/downloads/autolisp/EASYCREATE.zip": {
+      "before": null,
+      "after": "9cd8723ba8feecc4617230ca8c5ce5fd189c32244bae12cf634384b785c893e0"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-414.md": {
-      "before": "903fcd4f72c2d1517c706074bec6294a2c714957d0e3b21f5694ac5c2ef9afae",
-      "after": "8d5f3481e13c0ae8d2b10a1aab28b3a2168d88de75a15b52db8bc4667c82a0f5"
+    "public/downloads/autolisp/EASYEDIT.lsp": {
+      "before": null,
+      "after": "a6c7ecd0304b63fc171170feed7ac8996f90e4caf63a72ad59b1e04f5f9782db"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-415-1.md": {
-      "before": "6bc070669af7fe735238df206fac46fd3c7219a687b211174b499c2e71fb45ca",
-      "after": "67de5886cb9840ccd22f20ff890a0ec11173eedbd66ba0162c0ecf6e2fe3f017"
+    "public/downloads/autolisp/EASYEDIT.zip": {
+      "before": null,
+      "after": "1f7a10917559bfdefd0d2ae5b97fc3e920c999361121cb3e1639d1202f5e2378"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-416.md": {
-      "before": "d240146b28ace3ac456e061b39b53e651f065d961fe239cc846ed8bfcad14b04",
-      "after": "013db1f366de555338ecae5e27aca2ab4358215b69a75b49803f36460cd87fcb"
+    "public/downloads/autolisp/EASYLAYER.lsp": {
+      "before": null,
+      "after": "600554605a7e73ade85926458a824d12d229585dc089aef6e834ea39da360a93"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-417.md": {
-      "before": "ae69a4dc36cb8f6a536f01227a054ac933a5e710b330a59c6cb4e115d43f6731",
-      "after": "c562d9ece64d9cb496d86af7bd63f4b06fa3040eef20409f57e3c05f0f5212b1"
+    "public/downloads/autolisp/EASYLAYER.zip": {
+      "before": null,
+      "after": "4400c73fe463582f9d8cdc9bd35a2e53f044e435f7aff269b5268028cb77a5b3"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-418.md": {
-      "before": "b3c5097689eb95dde4fb23de7a32d2c055e5ede4268ab5baa1c10d858ca62f19",
-      "after": "ecc101d7af090b394cdc1d68e9b45fd95d83f1b39387830978dc6c3471e61186"
+    "public/downloads/autolisp/EASYSELECT.lsp": {
+      "before": null,
+      "after": "341f37da7c94c583b901f9b6e8d1b0c1d73f1dd92e0e4909f8ce61b5397c3e13"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-bt-452.md": {
-      "before": "ceb03f4acd062e0ac2e0a1cafd34cff92cfd09e0dcadc59b8726cfd2dc707ee3",
-      "after": "01ff9dda9e8b86a2d8d2f54302e029c6f9fef4f23c04b3a98ba61982e6a88e95"
+    "public/downloads/autolisp/EASYSELECT.zip": {
+      "before": null,
+      "after": "84888fee13e5e5336140db04390df19ab34f674992dd53cd497b80dca7ed3cb2"
     },
-    "src/content/docs/details/burbank/burbank-std-plans-tc-req.md": {
-      "before": "04de25313b5c9c5393b9064bf71915a6b02f78351938daa1c2e9d8cd08ab9443",
-      "after": "84568885035430c37be561d4e28a737b50ae28944b3887b18276c352b41cc62d"
+    "public/downloads/autolisp/EASYTEXT.lsp": {
+      "before": null,
+      "after": "1e8b4e934eee9692d7414a7738268218e83ba8f5ef4a7acffdd6f224cc2fb388"
+    },
+    "public/downloads/autolisp/EASYTEXT.zip": {
+      "before": null,
+      "after": "49ff60df287101bbc6336fd93660d87486d6a8fe03a4a818e272bee3646f62b2"
+    },
+    "public/downloads/autolisp/EASYTRANSFORM.lsp": {
+      "before": null,
+      "after": "2676272063183360f0ac5d1a6a5fa8bd63c58cb00fef11a42f37997d1a893798"
+    },
+    "public/downloads/autolisp/EASYTRANSFORM.zip": {
+      "before": null,
+      "after": "54f6ebea8507435dece2c20202f6def1643afa1b54901dd516e7250a38abcacb"
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
+      "before": null,
+      "after": "0888673b356d6c7be411b092715d339758e28d83c02b200089a482cd6389b140"
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.zip": {
+      "before": null,
+      "after": "bdc4f1b981d1df1382703671b7b0bc1f288e427c670a656b75ebcbd87c85ca49"
+    },
+    "public/js/autolisp.css": {
+      "before": null,
+      "after": "b1f544af02e693eac9cc5c07b8a8dce33259acf1149257a8232997a08f6ab44d"
+    },
+    "public/js/autolisp.js": {
+      "before": null,
+      "after": "92fe90f819a1156d31c55a20fd74a86911d7cd38041ddd4f80bbb0d04eff5425"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/cad/burbank/BURBANK-BT-400.dwg",
-        "public/cad/burbank/BURBANK-BT-400.dxf",
-        "public/cad/burbank/BURBANK-BT-400.svg",
-        "public/cad/burbank/BURBANK-BT-401.dwg",
-        "public/cad/burbank/BURBANK-BT-401.dxf",
-        "public/cad/burbank/BURBANK-BT-401.svg",
-        "public/cad/burbank/BURBANK-BT-402.dwg",
-        "public/cad/burbank/BURBANK-BT-402.dxf",
-        "public/cad/burbank/BURBANK-BT-402.svg",
-        "public/cad/burbank/BURBANK-BT-403-S01.dwg",
-        "public/cad/burbank/BURBANK-BT-403-S01.dxf",
-        "public/cad/burbank/BURBANK-BT-403-S01.svg",
-        "public/cad/burbank/BURBANK-BT-403-S02.dwg",
-        "public/cad/burbank/BURBANK-BT-403-S02.dxf",
-        "public/cad/burbank/BURBANK-BT-403-S02.svg",
-        "public/cad/burbank/BURBANK-BT-403-S03.dwg",
-        "public/cad/burbank/BURBANK-BT-403-S03.dxf",
-        "public/cad/burbank/BURBANK-BT-403-S03.svg",
-        "public/cad/burbank/BURBANK-BT-403-S04.dwg",
-        "public/cad/burbank/BURBANK-BT-403-S04.dxf",
-        "public/cad/burbank/BURBANK-BT-403-S04.svg",
-        "public/cad/burbank/BURBANK-BT-403-S05.dwg",
-        "public/cad/burbank/BURBANK-BT-403-S05.dxf",
-        "public/cad/burbank/BURBANK-BT-403-S05.svg",
-        "public/cad/burbank/BURBANK-BT-404.dwg",
-        "public/cad/burbank/BURBANK-BT-404.dxf",
-        "public/cad/burbank/BURBANK-BT-404.svg",
-        "public/cad/burbank/BURBANK-BT-405.dwg",
-        "public/cad/burbank/BURBANK-BT-405.dxf",
-        "public/cad/burbank/BURBANK-BT-405.svg",
-        "public/cad/burbank/BURBANK-BT-406.dwg",
-        "public/cad/burbank/BURBANK-BT-406.dxf",
-        "public/cad/burbank/BURBANK-BT-406.svg",
-        "public/cad/burbank/BURBANK-BT-407.dwg",
-        "public/cad/burbank/BURBANK-BT-407.dxf",
-        "public/cad/burbank/BURBANK-BT-407.svg",
-        "public/cad/burbank/BURBANK-BT-409A-1.dwg",
-        "public/cad/burbank/BURBANK-BT-409A-1.dxf",
-        "public/cad/burbank/BURBANK-BT-409A-1.svg",
-        "public/cad/burbank/BURBANK-BT-410-1.dwg",
-        "public/cad/burbank/BURBANK-BT-410-1.dxf",
-        "public/cad/burbank/BURBANK-BT-410-1.svg",
-        "public/cad/burbank/BURBANK-BT-411-1.dwg",
-        "public/cad/burbank/BURBANK-BT-411-1.dxf",
-        "public/cad/burbank/BURBANK-BT-411-1.svg",
-        "public/cad/burbank/BURBANK-BT-412-1.dwg",
-        "public/cad/burbank/BURBANK-BT-412-1.dxf",
-        "public/cad/burbank/BURBANK-BT-412-1.svg",
-        "public/cad/burbank/BURBANK-BT-413-1.dwg",
-        "public/cad/burbank/BURBANK-BT-413-1.dxf",
-        "public/cad/burbank/BURBANK-BT-413-1.svg",
-        "public/cad/burbank/BURBANK-BT-414-S01.dwg",
-        "public/cad/burbank/BURBANK-BT-414-S01.dxf",
-        "public/cad/burbank/BURBANK-BT-414-S01.svg",
-        "public/cad/burbank/BURBANK-BT-414-S02.dwg",
-        "public/cad/burbank/BURBANK-BT-414-S02.dxf",
-        "public/cad/burbank/BURBANK-BT-414-S02.svg",
-        "public/cad/burbank/BURBANK-BT-415-1.dwg",
-        "public/cad/burbank/BURBANK-BT-415-1.dxf",
-        "public/cad/burbank/BURBANK-BT-415-1.svg",
-        "public/cad/burbank/BURBANK-BT-416.dwg",
-        "public/cad/burbank/BURBANK-BT-416.dxf",
-        "public/cad/burbank/BURBANK-BT-416.svg",
-        "public/cad/burbank/BURBANK-BT-417-S01.dwg",
-        "public/cad/burbank/BURBANK-BT-417-S01.dxf",
-        "public/cad/burbank/BURBANK-BT-417-S01.svg",
-        "public/cad/burbank/BURBANK-BT-417-S02.dwg",
-        "public/cad/burbank/BURBANK-BT-417-S02.dxf",
-        "public/cad/burbank/BURBANK-BT-417-S02.svg",
-        "public/cad/burbank/BURBANK-BT-418-S01.dwg",
-        "public/cad/burbank/BURBANK-BT-418-S01.dxf",
-        "public/cad/burbank/BURBANK-BT-418-S01.svg",
-        "public/cad/burbank/BURBANK-BT-418-S02.dwg",
-        "public/cad/burbank/BURBANK-BT-418-S02.dxf",
-        "public/cad/burbank/BURBANK-BT-418-S02.svg",
-        "public/cad/burbank/BURBANK-BT-452.dwg",
-        "public/cad/burbank/BURBANK-BT-452.dxf",
-        "public/cad/burbank/BURBANK-BT-452.svg",
-        "public/cad/burbank/BURBANK-CAD-DETAILS.zip",
-        "public/cad/burbank/BURBANK-TC-REQ.dwg",
-        "public/cad/burbank/BURBANK-TC-REQ.dxf",
-        "public/cad/burbank/BURBANK-TC-REQ.svg",
-        "public/cad/burbank/README.txt",
-        "public/cad/burbank/fonts/AlbertSans-Regular.ttf",
-        "public/cad/burbank/fonts/OFL.txt",
-        "public/cad/burbank/manifest.json",
-        "public/cad/burbank/source-index.json"
+        "public/cad/autolisp/autolisp.svg",
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYANNO.lsp",
+        "public/downloads/autolisp/EASYANNO.zip",
+        "public/downloads/autolisp/EASYCREATE.lsp",
+        "public/downloads/autolisp/EASYCREATE.zip",
+        "public/downloads/autolisp/EASYEDIT.lsp",
+        "public/downloads/autolisp/EASYEDIT.zip",
+        "public/downloads/autolisp/EASYLAYER.lsp",
+        "public/downloads/autolisp/EASYLAYER.zip",
+        "public/downloads/autolisp/EASYSELECT.lsp",
+        "public/downloads/autolisp/EASYSELECT.zip",
+        "public/downloads/autolisp/EASYTEXT.lsp",
+        "public/downloads/autolisp/EASYTEXT.zip",
+        "public/downloads/autolisp/EASYTRANSFORM.lsp",
+        "public/downloads/autolisp/EASYTRANSFORM.zip",
+        "public/downloads/autolisp/EASYWORKFLOW.lsp",
+        "public/downloads/autolisp/EASYWORKFLOW.zip",
+        "public/js/autolisp.css",
+        "public/js/autolisp.js"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/cad/burbank/release/text-replacements.json"
     },
     {
       "type": "copy_files",
       "files": [
         {
-          "source": "data/cad/burbank/release/catalog.html",
-          "path": "cad/burbank/index.html"
+          "source": "data/cad/autolisp/release/page.html",
+          "path": "cad/autolisp/index.html"
         }
       ]
     },
     {
+      "type": "text_replacements",
+      "source": "data/cad/autolisp/release/text-replacements.json"
+    },
+    {
       "type": "replace_file",
-      "source": "data/cad/burbank/release/sitemap-0.xml",
+      "source": "data/cad/autolisp/release/sitemap-0.xml",
       "path": "sitemap-0.xml",
-      "before": "d19ba6a529d5cb7c9b176eebd2fc16866b366ec19d6d0bcbc3e22278f7a59870"
+      "before": "43db6a7bf493425a2a948de6a03dcfe54dc72fe327e4183e3d2db1120e2925df"
     },
     {
       "type": "reindex_pagefind",
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "386f07a1c5bba20e8b25083bba26f7ec605eee2e43b4e636adf42be0fb131701"
+  "checksum": "11fa79e5d5b2507afcc1d5789df94688b6167a1e6c43f1532617843f437f6cb9"
 }

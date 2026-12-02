@@ -21,6 +21,7 @@
       });
       count.textContent=q?shown+' of '+total+' commands':total+' commands';
     }
+    var q0=new URLSearchParams(location.search).get('q');if(q0)box.value=q0;
     box.addEventListener('input',apply);
     if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}
     apply();

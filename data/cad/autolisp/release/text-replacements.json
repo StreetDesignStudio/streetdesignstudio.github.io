@@ -1,0 +1,14 @@
+[
+  {
+    "path": "cad/index.html",
+    "before": "<!-- burbank-cad:store:start -->",
+    "after": "<a class=\"cad-hub-card\" href=\"/cad/autolisp/\"><img src=\"/cad/autolisp/autolisp.svg\" alt=\"\" loading=\"lazy\"><strong>AutoLISP commands</strong><span>Eight suites, 153 commands for selecting, text, layers, linework, labels and drawing housekeeping</span></a>\n<!-- burbank-cad:store:start -->",
+    "expectedCount": 1
+  },
+  {
+    "path": "tools/index.html",
+    "before": "<a href=\"/signs/?import=1\"><b>Sign legend from plan sheets</b>",
+    "after": "<a href=\"/cad/autolisp/\"><b>AutoLISP commands</b><span>Eight suites of drafting commands, with a guide for each.</span></a>\n<a href=\"/signs/?import=1\"><b>Sign legend from plan sheets</b>",
+    "expectedCount": 1
+  }
+]
