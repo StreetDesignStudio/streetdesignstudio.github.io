@@ -10,7 +10,7 @@
 ;;; are saved, without opening the External References palette.
 ;;;
 ;;; Command: XRL
-;;; Also loads: XRLCONFIG (used by XRL)
+;;; Settings: XRLCONFIG (included in this file)
 ;;; From the EASYWORKFLOW suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -478,6 +478,8 @@
   (setvar "FILEDIA" old-filedia)
   (princ)
 )
+
+(defun c:XRLCFG () (c:XRLCONFIG))
 
 (princ "\nXRL loaded. Type XRL to run it.")
 (princ)

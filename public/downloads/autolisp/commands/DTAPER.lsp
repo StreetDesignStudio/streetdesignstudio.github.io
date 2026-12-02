@@ -5,6 +5,8 @@
 ;;; Use it: Place a single taper dimension directly.
 ;;;
 ;;; Command: DTAPER
+;;; Settings: DCCFG (included in this file)
+;;; Also loads: DCOMBO (used by DTAPER)
 ;;; From the EASYANNO suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -17,6 +19,45 @@
 (setq *dc-tolerance* 250.0)
 
 (setq *dc-arrow-block* "DIM-ARROW")
+
+(defun c:DCCFG (/ newval newtol run)
+  (princ "\n--- DCOMBO CONFIG ---")
+  (princ "\n  Offset    : dimension line distance from picked points")
+  (princ "\n  Tolerance : ratio >= this uses plain dim; < this tags TAPER")
+  (princ "\n---------------------")
+
+  (setq newval (getdist (strcat "\nOffset <" (rtos *dc-offset* 2 4) ">: ")))
+  (if newval (setq *dc-offset* newval))
+
+  (setq newtol (getreal (strcat "\nTaper tolerance ratio (N:1) <" (rtos *dc-tolerance* 2 1) ">: ")))
+  (if newtol (setq *dc-tolerance* newtol))
+
+  (princ (strcat "\n  Offset=" (rtos *dc-offset* 2 4)
+                 "  Tolerance=" (rtos *dc-tolerance* 2 1) ":1"))
+
+  (initget "Y N")
+  (setq run (getkword "\nRun DCOMBO now? [Y/N] <Y>: "))
+  (if (or (not run) (= run "Y")) (c:DCOMBO))
+  (princ)
+)
+
+(defun c:DCOMBO (/ result)
+  (while
+    (progn
+      (setq result (vl-catch-all-apply 'dc:place-one (list nil)))
+      (cond
+        ((vl-catch-all-error-p result)
+         (princ (strcat "\nDCOMBO error: " (vl-catch-all-error-message result)))
+         nil
+        )
+        ((= result 'cancelled) nil)
+        (result nil)
+        (t t)
+      )
+    )
+  )
+  (princ)
+)
 
 (defun c:DTAPER (/ result)
   (setq result (vl-catch-all-apply 'dc:place-one (list t)))

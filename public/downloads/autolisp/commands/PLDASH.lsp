@@ -7,6 +7,7 @@
 ;;; right or the dashes must be editable.
 ;;;
 ;;; Command: PLDASH
+;;; Settings: PLDASHCFG (included in this file)
 ;;; From the EASYCREATE suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -45,6 +46,11 @@
       )
     )
   )
+)
+
+(defun c:PLDASHCFG ( / )
+  (pldash:show-settings)
+  (princ)
 )
 
 (defun pldash:process-one (ent / eps total period k slack pad i

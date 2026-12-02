@@ -7,7 +7,7 @@
 ;;; APPLOAD every time.
 ;;;
 ;;; Command: LISPY   Aliases: RELOADLISP
-;;; Also loads: LISPYCFG (used by LISPY)
+;;; Settings: LISPYCFG (included in this file)
 ;;; From the EASYWORKFLOW suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).

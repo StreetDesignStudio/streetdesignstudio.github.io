@@ -7,7 +7,7 @@
 ;;; them one by one.
 ;;;
 ;;; Command: D2B
-;;; Also loads: D2BCFG (used by D2B)
+;;; Settings: D2BCFG (included in this file)
 ;;; From the EASYWORKFLOW suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).

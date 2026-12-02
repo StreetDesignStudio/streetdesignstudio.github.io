@@ -38,6 +38,8 @@ details.lisp-sec>summary .lisp-dot{width:.9rem;height:.9rem}
 .sl-markdown-content .lisp-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:auto 0 0;padding-top:.5rem;border-top:1px solid var(--sl-color-gray-5)}
 .lisp-suite-tag{font-size:.68rem;font-weight:700;letter-spacing:.1em;padding:.15rem .5rem;border-radius:999px;background:var(--sl-color-bg-sidebar);color:var(--sl-color-gray-2)}
 .lisp-foot a{font-weight:650;font-size:.86rem}
+.sl-markdown-content p.lisp-set{font-size:.82rem;line-height:1.4;padding:.45rem .6rem;border-left:3px solid var(--g);background:var(--sl-color-bg-sidebar);border-radius:.3rem}
+.lisp-set b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
 .lisp-card.lisp-target{box-shadow:0 0 0 3px var(--g)}
 .lisp-card.lisp-big{grid-column:1/-1}
 @media(min-width:56rem){.lisp-card.lisp-big{flex-direction:row}.lisp-card.lisp-big .lisp-pic{flex:1.5}.lisp-card.lisp-big .lisp-body{flex:1}}

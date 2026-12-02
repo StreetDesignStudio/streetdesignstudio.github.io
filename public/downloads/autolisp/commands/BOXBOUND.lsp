@@ -7,6 +7,7 @@
 ;;; clearance.
 ;;;
 ;;; Command: BOXBOUND
+;;; Settings: BOXBOUNDCFG (included in this file)
 ;;; From the EASYEDIT suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -30,6 +31,36 @@
     (trans framept 1 0)
     framept
   )
+)
+
+(defun bb:print-settings ( / )
+  (princ "\n--- BOXBOUND SETTINGS ---")
+  (princ (strcat "\n  M  Axis mode      : " *BB:MODE* "  (UCS/WCS)"))
+  (princ (strcat "\n  D  Default offset : " (rtos *BB:OFFSET* 2 3)))
+  (princ "\n  Q  Done")
+)
+
+(defun c:BOXBOUNDCFG ( / kw done newval)
+  (setq done nil)
+  (while (not done)
+    (bb:print-settings)
+    (initget "M D Q")
+    (setq kw (getkword "\nOption [M/D/Q] <Q>: "))
+    (cond
+      ((= kw "M")
+       (initget "UCS WCS")
+       (setq newval (getkword (strcat "\nAxis mode [UCS/WCS] <" *BB:MODE* ">: ")))
+       (if newval (setq *BB:MODE* newval))
+      )
+      ((= kw "D")
+       (initget 6)
+       (setq newval (getreal (strcat "\nDefault offset <" (rtos *BB:OFFSET* 2 3) ">: ")))
+       (if newval (setq *BB:OFFSET* newval))
+      )
+      ((or (null kw) (= kw "Q")) (setq done T))
+    )
+  )
+  (princ)
 )
 
 (defun bb-insert-wcs-extents (ent obj / doc srcarr copyresult tmpobj tmpent

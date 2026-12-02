@@ -8,6 +8,7 @@
 ;;; such as station ticks or stall lines.
 ;;;
 ;;; Command: GDL
+;;; Settings: GDLCFG (included in this file)
 ;;; From the EASYCREATE suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -124,6 +125,11 @@
       ((or (null kw) (= kw "Q")) (setq done T))
     )
   )
+)
+
+(defun c:GDLCFG ( / )
+  (gdl:show-settings)
+  (princ)
 )
 
 (defun gdl:doline (start end clr / dxf normal wp1 wp2 elev)

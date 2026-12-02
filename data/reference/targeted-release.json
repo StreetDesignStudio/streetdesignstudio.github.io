@@ -1,296 +1,760 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "4c7bbbbc20d8a4a88e2390ef0a30f9961654a197",
-  "purpose": "AutoLISP page: ten commands added (PLOUTLINE, BLKMRG, BLOCKCAPS, XRESETLAYERS, VP2NV, draw-order set).",
+  "baseline_commit": "29de31b791d6b1a3c09aea467d696ba7a7345dff",
+  "purpose": "AutoLISP page: settings commands packaged with their main command; clearer, calmer animations.",
   "changes": {
     "data/cad/autolisp/release/page.html": {
-      "before": "ab39ad14664a9b2c2f74a7a5ad34904f4db7c0d262bf2bd2be5a27e9dd4fac58",
-      "after": "6c0dcc394b4f2fb90759f850619431b7483f3278d9b22140745f463a661447b5"
+      "before": "6c0dcc394b4f2fb90759f850619431b7483f3278d9b22140745f463a661447b5",
+      "after": "e82cf344b8d6c55b530fb956c41db33244795fb41fccdd24cc7d5a6e315b12d8"
     },
     "data/cad/autolisp/release/text-replacements.json": {
-      "before": "2bff91336720e0db5b4d9aef08bb40bbdfdfeb0ae1d02056697047816a23472c",
-      "after": "b206f0931f9c16a8b9f064d9c35f0d66f17d0a661f0e28ef0b0a0c25228a3973"
+      "before": "b206f0931f9c16a8b9f064d9c35f0d66f17d0a661f0e28ef0b0a0c25228a3973",
+      "after": "3383930e88a06d0ccbf854202446cbbb37cd3b313acf0f35aec171206cb8dc6c"
     },
     "data/reference/pagefind-release.json": {
-      "before": "173d3f27f0326ac3840fa0203788ebc65efa6903ba2725349391877ce628cf65",
-      "after": "640ada818b834a67b75e4a949013608fc8d5ac72df7a072439b3a140cbdcf19c"
+      "before": "640ada818b834a67b75e4a949013608fc8d5ac72df7a072439b3a140cbdcf19c",
+      "after": "7dee11000073b573d6deb00c8ad351e7b899240ab2411e2c177bc2315e463b7c"
     },
     "data/reference/targeted-release.json": {
-      "before": "67b892c5b09c2163b8ca3e53cb67b1cc2b5e2d4931526ab12ee3ec3893737272",
+      "before": "fd91ee7a835c0bf3c0d8c848539500d5ba72666878d8d63d3a60e7ec62c0cd03",
       "after": "$manifest"
     },
     "public/cad/autolisp/ill/ANNOBSEL.svg": {
-      "before": "488808d2ee475b8d72908e4ae6efe7c8c7fad0a53640cc50dfa95d795c0ea6fb",
-      "after": "812ad57f170b7ad70ebcfb692717bd24c03dbc1e4636c5baaba249d57fee812a"
+      "before": "812ad57f170b7ad70ebcfb692717bd24c03dbc1e4636c5baaba249d57fee812a",
+      "after": "38c230e9b44bea912ef5d7a39539616769c8cc0b3fed42ca635977d3fa964354"
     },
     "public/cad/autolisp/ill/ANNOSEL.svg": {
-      "before": "5da5b1cdb34378b7ac879641a4c50c50361323d531d286293d4f0c36e5228fb3",
-      "after": "ffd9be2cf510f9c0f8e53edfeb4723c0db40fe4099fbb8a94e59e528e22ff6e1"
+      "before": "ffd9be2cf510f9c0f8e53edfeb4723c0db40fe4099fbb8a94e59e528e22ff6e1",
+      "after": "474b969e0d69f543a4e620acfef306c316084676ac4f664f5cc23cd5844cb4ad"
     },
     "public/cad/autolisp/ill/ANNOSELA.svg": {
-      "before": "5459cd4b5650d078bee364eb4c29c573492b3b8045e1e950ed708779323f4289",
-      "after": "0e438dcff4ed19346a9aa88d3d40c397b17359b71a661ce1827772e5b1e1dd01"
+      "before": "0e438dcff4ed19346a9aa88d3d40c397b17359b71a661ce1827772e5b1e1dd01",
+      "after": "6114e6849070dfd7d4530218b4c01064ab99a0f2b8528f6b938f4106c7cf6287"
     },
     "public/cad/autolisp/ill/ARCQSEL.svg": {
-      "before": "ba5d146cee952e015f712d44ff9ccc7ce291cf3d8bb518d79adfbaf2dc3dfca2",
-      "after": "5a9f9a8835bc4060e1179fc762306dbc60ee48e16f97d11fc29ae005a6af630a"
+      "before": "5a9f9a8835bc4060e1179fc762306dbc60ee48e16f97d11fc29ae005a6af630a",
+      "after": "d27e7941dbb3eec10ac44035290eace5ee1424010083fbbb34e0d0572df5662b"
     },
     "public/cad/autolisp/ill/ARCQSELA.svg": {
-      "before": "435c897ebd2c2c78f87c79813acb0498456be8ba6c2fabf94f847434bf66a60a",
-      "after": "10d0c9363ecb05e40de9ef64a745e1bcc6ee60338e7073832c22a86eed42889e"
+      "before": "10d0c9363ecb05e40de9ef64a745e1bcc6ee60338e7073832c22a86eed42889e",
+      "after": "768f5bd702a6d10568b1349ec566b323501db02910ffa4df5779be682d7b9e8a"
     },
     "public/cad/autolisp/ill/ARRAYQSELECT.svg": {
-      "before": "8f62d95def7246ccb0f3aa716ca8adf4e019ab592d74bc1140396e496e247142",
-      "after": "871402e5ef2b7869408c8b630df88378a9c84f9658a2ec3119ca92f4a244d728"
+      "before": "871402e5ef2b7869408c8b630df88378a9c84f9658a2ec3119ca92f4a244d728",
+      "after": "ec49d1a25a94ea180d11c02e552c9113ede02599aebcdd0cbb9bea16b2cc484f"
+    },
+    "public/cad/autolisp/ill/ATT2M.svg": {
+      "before": "52bc14ab9fa0df2db227909a27550d17edd1348e898506a9d33ecc4dda46b292",
+      "after": "0ee0ef8beff6d87835f267b40c5ad13598ea4c4d7efc2cb378cad40880674d2b"
+    },
+    "public/cad/autolisp/ill/BAC.svg": {
+      "before": "90ecf5b205ff5c659c71de3549c60b2ee072fa448ea66e4fee45ff9d9a9a2403",
+      "after": "f8aa9e2bdd6ced6a79e62e99fdb7654a82d4a9dd07981c54e6316837dbe78d12"
     },
     "public/cad/autolisp/ill/BDQSEL.svg": {
-      "before": "9cc52f41841625a41374047cd9aeee13da8b232d71ed6d90661cb4dcc97a0753",
-      "after": "5dc475dc3eb1043f124689e1c52fda71f7bd54d74fbfbf0d852fcff119827e10"
+      "before": "5dc475dc3eb1043f124689e1c52fda71f7bd54d74fbfbf0d852fcff119827e10",
+      "after": "6a1c96da327de8aacc22539e01bbc706b2d6c36ee520c82796fe59ec6402ffa5"
     },
     "public/cad/autolisp/ill/BLKMRG.svg": {
-      "before": null,
-      "after": "7108101a6b14949d3946d1a97c4e3a804e38344da16cb3d95c617795eed26850"
+      "before": "7108101a6b14949d3946d1a97c4e3a804e38344da16cb3d95c617795eed26850",
+      "after": "7dcc99f9dbcc9860a2a82996bb9f2cfd510e43f8379b75163cf649d639274999"
     },
     "public/cad/autolisp/ill/BLKXP.svg": {
-      "before": "ab16ee53992bda7a47cc575849423e2ae73822650eb52bd4df48748f7990cf10",
-      "after": "cb069f9205e23340cb2007e69507b6a7ef3d2385168acacb7999c7e603638965"
+      "before": "cb069f9205e23340cb2007e69507b6a7ef3d2385168acacb7999c7e603638965",
+      "after": "4210d5245436c55228cc3fdf77ac9eff773bd8d124904f9ce58a0cd22210a8c2"
+    },
+    "public/cad/autolisp/ill/BLKZERO.svg": {
+      "before": "7d76516536422a1fd995103496ba1d06a20c4f27dfc969b3c07ba3906d41a120",
+      "after": "62863fa5c2dbcc36d27ef2579b7a4c02d21fa33e82d3e0b7b58e9e19399376ff"
     },
     "public/cad/autolisp/ill/BLOCKCAPS.svg": {
-      "before": null,
-      "after": "2b957ad8b078240ad7b09bbf46c408e00948a2bdc751c223ab5e1804fad6e93c"
+      "before": "2b957ad8b078240ad7b09bbf46c408e00948a2bdc751c223ab5e1804fad6e93c",
+      "after": "5c342c91e16e6d71d5629bf705c7fb22e4bdd328b7e23e108c6153922bcce162"
+    },
+    "public/cad/autolisp/ill/BN0.svg": {
+      "before": "8e860b688b0a4fc447294f527b2a8405e07b8e592b0ccf8eb6af96d6dd815d51",
+      "after": "4f35ac8875d19a94c038a0691156042a52370d4bf524712926f813e85deeb934"
+    },
+    "public/cad/autolisp/ill/BOXBOUND.svg": {
+      "before": "d5a139d04f5c0421a1157f8a13231cfa996e5a6abe0b64044ba91c33429b3525",
+      "after": "8705df7bd355abe23dd2a21a254c94d07e5d83200e76358868415631fcd42639"
+    },
+    "public/cad/autolisp/ill/BOXBOUNDCFG.svg": {
+      "before": "ca2148ed6412c2f9b8517cc70247cf6b7a533df6e328f6dc03505ecdfe901f6f",
+      "after": null
+    },
+    "public/cad/autolisp/ill/BOXVIEW.svg": {
+      "before": "5f8d9567a82243804b713a478ba0d53be96bd15c9cfd9ca57c2351dcd67f11ad",
+      "after": "a124e3fbb916fde9a6925182645c05a2bb20195aab3412a97ee75061cb79c7cd"
     },
     "public/cad/autolisp/ill/BQSEL.svg": {
-      "before": "8fc7bd78ea48731432c9b98cbb30322ea5620646d6f2c03871c2766572a2546c",
-      "after": "4165432ada2edc5856ace0301fd73ac671699714c6e9db673b39576ce7d73d62"
+      "before": "4165432ada2edc5856ace0301fd73ac671699714c6e9db673b39576ce7d73d62",
+      "after": "5a963ba12287ef78626220f4d256fc15d3704d310782d7b9f288680154df14df"
     },
     "public/cad/autolisp/ill/BQSELA.svg": {
-      "before": "d68012cf25a830d3bbeaa9dbfa8b11ef69e90fe45b9f6eabbaafdcb545b94372",
-      "after": "9b917329acf65ad388676fd2cc6abb39c96a5ad71e8f9b1c5c0760d94a2c8673"
+      "before": "9b917329acf65ad388676fd2cc6abb39c96a5ad71e8f9b1c5c0760d94a2c8673",
+      "after": "51ba23b7327f4bc9431b4acac25eb1b225c06a6c5502d83d4f584a288c6d286b"
+    },
+    "public/cad/autolisp/ill/BRKALL.svg": {
+      "before": "30c89f3f2a3fbc5ab549ac592361342610740145d4cc5a5891900724f92b145b",
+      "after": "e0ee737dcdf64791efe8dee93e0bc0abcd50735049021e9e6d3e98fef8ad2b52"
+    },
+    "public/cad/autolisp/ill/BRKATANGLES.svg": {
+      "before": "c8ffe9d3923aa8982ccc6dc4d440ead7899b45e83c9a08e70bdac666e11dbf1e",
+      "after": "f4f60e6c93bcbc940feac81bebd96404711d7c8c7d2d752582db77a64547b9a3"
+    },
+    "public/cad/autolisp/ill/BRKSPINE.svg": {
+      "before": "91f1964dc3fe367555ff1a746cc03fbf632793b0961d156e21d67bb9a4677823",
+      "after": "48f562ecf56f181696e263769cda62cb172d450e50358129abd626d28c37a6d4"
+    },
+    "public/cad/autolisp/ill/CAPP.svg": {
+      "before": "0937005e7d2cb15e80a6d7157985ba6bfdbbde80b4fa1759c87725d9289bd04d",
+      "after": "489284486a462723d6a2ae020752eeba4205015c1dbf55af89f2d86b30572e37"
+    },
+    "public/cad/autolisp/ill/CB.svg": {
+      "before": "bcbd56af7b0f7deb91328a0de6cb2def4c096cab1b82a1ee69afd270b9bc6928",
+      "after": "91a4ab906d70a9893f75f99a9cc4524b84afda3eba2055940b5ac3480480c4ad"
+    },
+    "public/cad/autolisp/ill/CHORD.svg": {
+      "before": "bed51f3b12e26ef964de521f91955f94a023c014fe38dfaff49eedc05e1245c8",
+      "after": "a01bcc3573ff11fdf3f2b02a83066383f87e7cd2ea283ec6cf0d0608739c8990"
+    },
+    "public/cad/autolisp/ill/COLBBB.svg": {
+      "before": "f08da0c9ed1d463c5f773f22b29a29dc152d646003f9838cb5cc077c262279bd",
+      "after": "3e6b3b9e9f9aa3854999131d61798be355d506829174b6d94b0dc6d9dbe97776"
+    },
+    "public/cad/autolisp/ill/COPYINPLACE.svg": {
+      "before": "fb827d96435d6e38551ed78acbfb407eec12cbcdde0cf667133f7b6026588554",
+      "after": "c21a33d47224b0b3b1d28abad587bd5692f4c7d5476976b05c8f70ccb4c46d37"
+    },
+    "public/cad/autolisp/ill/CPLAN.svg": {
+      "before": "6f3002918c8d08c131bd2fa9e398dddc30802e7e35a0a7dc2c52bdc64ed334da",
+      "after": "73b36da7a07a3370040f5257c104594199a91b9d849f5d30b1fdcedba2e3c956"
+    },
+    "public/cad/autolisp/ill/CREP.svg": {
+      "before": "a50366f9bcbebf9d41d85a57e5d5d8610d5d01ce20325f3df8faf1d829b58898",
+      "after": "5edb725c94adc15d9cb3376aff714d3fdd5fc0b46d3dca739035f2b6cf60b9b4"
+    },
+    "public/cad/autolisp/ill/CURVEBREAK.svg": {
+      "before": "b9d61e904ce7fa2cd0c6e7cbc9fbbcea494e1aba56f9919c2756c7878689a203",
+      "after": "1566c1b881dd36fd3a27caa11ebcaee29ae0beb9005e18b36ddffac2aa5e25b7"
+    },
+    "public/cad/autolisp/ill/CURVETOSTRAIGHT.svg": {
+      "before": "abbb853823a5a70eab0163dfb02e6691dfadeb0238c76ccbadbdccd003998067",
+      "after": "f5eabd1c95fc73ca25b58a87fcfff859e49d6451dda1d8b61bee8c529edfacb1"
+    },
+    "public/cad/autolisp/ill/CWORLD.svg": {
+      "before": "06e0fc1757061b6478c39d0ef5f4ecaf3f8d9252218b14d2a468fcbd54a2d2ed",
+      "after": "8fde6af324a2eba2ee3da4e91d6e74df4afe48b4a1a4851e15706b96d8005930"
     },
     "public/cad/autolisp/ill/D2B.svg": {
-      "before": null,
-      "after": "25a32cc15c1d6931bfd96bc830ae2c2da02fbc2e87fe8c2fccb3565ef76b47af"
+      "before": "25a32cc15c1d6931bfd96bc830ae2c2da02fbc2e87fe8c2fccb3565ef76b47af",
+      "after": "3b6621f72d6f0fa7d513f744902ac9d6dcfd98cbeaa9d587f4739747f6390fb7"
     },
     "public/cad/autolisp/ill/D2BCFG.svg": {
-      "before": null,
-      "after": "b015181bf98c0db725319b5edc8c7551d60c794fc10104324c007601adef7da6"
+      "before": "b015181bf98c0db725319b5edc8c7551d60c794fc10104324c007601adef7da6",
+      "after": null
     },
     "public/cad/autolisp/ill/D2F.svg": {
-      "before": null,
-      "after": "27e279176fd24f614bff93f2a141aa417349221a51bb32e492a4498bd1e581b4"
+      "before": "27e279176fd24f614bff93f2a141aa417349221a51bb32e492a4498bd1e581b4",
+      "after": "7f77fff584b81fe95a59c2516d851cabae79a5f990061dff59f93cf183cb8a58"
+    },
+    "public/cad/autolisp/ill/DCCFG.svg": {
+      "before": "593b44e4af5f65dfd5269935827cbc944fc44193d9cfb435c530634a10a90138",
+      "after": null
+    },
+    "public/cad/autolisp/ill/DCOMBO.svg": {
+      "before": "21b47d5c4f370b5e256b71d6cad6f4977b949b3dbbd1de015cf964da82f95b78",
+      "after": "da34f3dc488ed3f297f72416126e06c02f0bfc9e571d3f0625bc244bb5965a4c"
     },
     "public/cad/autolisp/ill/DQSEL.svg": {
-      "before": "310e8097b4bf91aea33654d49f65163a6c3122a03796cd687c2fa3a22287a54c",
-      "after": "6810ebab1bdf1df7b568c27daee05713159e2d407e31a0ad509b795b7b2077c0"
+      "before": "6810ebab1bdf1df7b568c27daee05713159e2d407e31a0ad509b795b7b2077c0",
+      "after": "aec426c017552f171d5b4b39b69f10aeed61a9eb6a4bc59b05a974d8622fc736"
     },
     "public/cad/autolisp/ill/DQSELA.svg": {
-      "before": "264e37be9e667369adc29c16399b8ca6a5263cf90934b7ae24ee35fb2d30f9a5",
-      "after": "b1c6f25123e72675693960374fb9c80f739028bf73595233aab999525259584c"
+      "before": "b1c6f25123e72675693960374fb9c80f739028bf73595233aab999525259584c",
+      "after": "fba83a43f29b7d28c1303a3e34359c017b5dbcd5e7eebe9f89f10a49af3b0004"
+    },
+    "public/cad/autolisp/ill/DSTTREE.svg": {
+      "before": "a5b1a51457591be8aa7d2c4be93c14b05490d6b81d37f65481580019163f4a2e",
+      "after": "9b455984beea2ecb302772f64d4063905c73f8a2b1bdf76004e583c2b59b5d7d"
+    },
+    "public/cad/autolisp/ill/DTAPER.svg": {
+      "before": "de8a9bbe1d0a8f79a0fc10d97d6552de86ab94e2648a0ace46bf0fa806c35ffe",
+      "after": "6a035029316d79029d67ffb88432d9b2063220d5480117220cc5d7a4de2a1282"
+    },
+    "public/cad/autolisp/ill/DWY.svg": {
+      "before": "35b28f0642d9ff6e245d9e72f70ab13f67ebbd54eb714a470db5f688b3c2eb17",
+      "after": "0e97d3e527aed1a185ecaaab6252ee108fd2d3feb52ed1693d2d4b2da9496b07"
+    },
+    "public/cad/autolisp/ill/DYNROTBLOCK.svg": {
+      "before": "75b360fab6b9267a71b3448d60ec2d62ee7add546c41ee25ed1e23e1098c39b1",
+      "after": "200c138acc643bfcd092f106850662e729f217a949bf0c8e6b65cf9af2416bd6"
+    },
+    "public/cad/autolisp/ill/ENTDUMP.svg": {
+      "before": "834be380c1a895fecdd151f5dcd0d4ba450ef5d00ba9085b64b27c4337da257b",
+      "after": "ba74e105ca3f891624cffe211919f80cdbda0b94b51ccd474d00392add960794"
+    },
+    "public/cad/autolisp/ill/EXPLAYALL.svg": {
+      "before": "5e434f55a2c65f76eeac2b13b90ec8fdbaa80cf4f1c6fc3133ae4ba22d5840fc",
+      "after": "5336767fbc3134f91de978a647e8bee4aa62284ceaa42d92691972ec72a50c85"
+    },
+    "public/cad/autolisp/ill/EZBLKZERO.svg": {
+      "before": "725b2f62e22ef65406a74fc1ad6695eccfc76d66295dadf971ae7fa3de215242",
+      "after": "d94d39b904f61746d622cd4035d000a19d85f456ffb4ba85e8a4567a68950851"
     },
     "public/cad/autolisp/ill/FINDSEL.svg": {
-      "before": "50ecbdbf2649300a66b294c9e297f7e6a80ebea34e02343dafb89b329dd3e9fd",
-      "after": "a91acf5463c8abe009d46f5af003526b85a12d5e12cb96d43019971b869e1af5"
+      "before": "a91acf5463c8abe009d46f5af003526b85a12d5e12cb96d43019971b869e1af5",
+      "after": "2d0c75014788fd1c53ae646646cec7d221d0acad7377314d61dfbc88f1195a47"
+    },
+    "public/cad/autolisp/ill/FLAYFREEZE.svg": {
+      "before": "bd65ec4d537e0de636e3fcb7be8333ab103a3a93053aa08cfeda2e5846044e7d",
+      "after": "85efed4e5462bf751408faeff05658f1bf80104fe9c23e4eccf0284bf80a3a64"
+    },
+    "public/cad/autolisp/ill/FLAYRENAME.svg": {
+      "before": "f6332e3dd1dc74d124f6d654bfb4835e5c051d938268b01128d615d9cf1b479a",
+      "after": "629944c0aeb8f44a9d519366d0903b85d3cf460c346a93a9886b41775d3c671f"
+    },
+    "public/cad/autolisp/ill/FLAYTHAW.svg": {
+      "before": "119968fa3d34d1d5fc6265c9b24f1134f1144e434fa9d1037a890f70f1f53292",
+      "after": "fc6da8393536101371bb40dac0e306fcad03a351e007f0203048ef7287469377"
     },
     "public/cad/autolisp/ill/FQS.svg": {
-      "before": "59f7e820ac21ad83dfa4572c669bd41d2a5f2780a93b2ac2234ecdec8d8011b7",
-      "after": "dd542ca2ce92063191bea7d2caf8d80b6c846e4fa79315a339d3241fc3c65dbd"
+      "before": "dd542ca2ce92063191bea7d2caf8d80b6c846e4fa79315a339d3241fc3c65dbd",
+      "after": "e4dd20c79e0f7303b482d815c119649d2ac7dc3e745e20e53043db7a1446ebf7"
+    },
+    "public/cad/autolisp/ill/GDL.svg": {
+      "before": "6749fe127d9c1b96ff2bf3a80bc8b40278924949d2679bb03282a1354ebdbe47",
+      "after": "f78fbe8479534b58796649e1dc3590426f8abae3a00af02114ff1e0fbf51829d"
+    },
+    "public/cad/autolisp/ill/GDLCFG.svg": {
+      "before": "1275cca83271ae4b1d2658c4df0f5e3e0841bb6e506dfdc3a6128590fddf3cd9",
+      "after": null
     },
     "public/cad/autolisp/ill/GEOQSEL.svg": {
-      "before": "f8163d870ef417d3a55b83a29f77c78884a7ded3416baf9a91dc047894b384ac",
-      "after": "835b4a6a015b6595fc89c7124ef1999d575799fb2d7919e57b00f3519469184e"
+      "before": "835b4a6a015b6595fc89c7124ef1999d575799fb2d7919e57b00f3519469184e",
+      "after": "4e9f7c9fe30ec334ab41bf0399c778b2e5ba3f15077a5480d3322ec1a12af7ef"
     },
     "public/cad/autolisp/ill/GEOQSELA.svg": {
-      "before": "13510c7b9a1f5601b7cd10960a5041eda62e075e1b6145792fe441520bca78f9",
-      "after": "84ba0d054336dde134054f3e8c4ba1540512c48e641d0aae3f0d51835eca0ca9"
+      "before": "84ba0d054336dde134054f3e8c4ba1540512c48e641d0aae3f0d51835eca0ca9",
+      "after": "aa91034ddef351e18bbc13b1487c2896b2530b221bce616eba06d79a0cffd340"
+    },
+    "public/cad/autolisp/ill/GORE.svg": {
+      "before": "cba29bed1a7acf2af6d39bf8b4b4d56913a7d8866dc7a48d84742fd3aa61a965",
+      "after": "89ca568fda3df1f23ca825cd3656d5d5923232632049d23389dde267c1d89fd3"
+    },
+    "public/cad/autolisp/ill/GORECFG.svg": {
+      "before": "d7605cec0f16f079a8ab30d4d0b2a50ce45a7f800639f457d3468990fd9a089d",
+      "after": null
     },
     "public/cad/autolisp/ill/HPQSEL.svg": {
-      "before": "6afbe64944acfda7e4fdd697b9fbeb3d0c3d1fe9d763a7f0b4c2df3e47dfc632",
-      "after": "0e56c81c35aa1f7fe9ca9a50000ed3fff260b28c5aaa93e747da6f45351f9f07"
+      "before": "0e56c81c35aa1f7fe9ca9a50000ed3fff260b28c5aaa93e747da6f45351f9f07",
+      "after": "f3e7cee4b4bf674948ef3656b7921b3711b0968434a1e88941a587c109a80255"
     },
     "public/cad/autolisp/ill/HQSEL.svg": {
-      "before": "22db95c45ece42001c19e81c28ec5283b276ff4a03baafd5b6780401f6771d6a",
-      "after": "7bc597a9e3559ec37d9402a27e43444030fc82ebf3340a0d7dffc78c9d66efd6"
+      "before": "7bc597a9e3559ec37d9402a27e43444030fc82ebf3340a0d7dffc78c9d66efd6",
+      "after": "25e49dd6f13346dc1b838ae5b59ea60d4fa7a664d4c656c1b46f610c6624d6d1"
     },
     "public/cad/autolisp/ill/HQSELA.svg": {
-      "before": "76f687eed35453350cb6989c202f4a17a1b4bf964cfaf9efe29d12237d9e9553",
-      "after": "117af395d575163aa9ba81f62bf06d870a64e7b625c9b999f060dc1f581c169b"
+      "before": "117af395d575163aa9ba81f62bf06d870a64e7b625c9b999f060dc1f581c169b",
+      "after": "20fdfb217c8b134c2924fd83692fe1649f9ebfb6bdfefa988ed8ee3e083c52f5"
     },
     "public/cad/autolisp/ill/HSOLQSEL.svg": {
-      "before": "0103309433336182990cca6f7314a7df3866f12b3ad7da1b21959543ba7aca5d",
-      "after": "f24f25f68ccf8b848f7e712f571fd2bcc6d4e37ee508ad0e5159bbf4332c80a7"
+      "before": "f24f25f68ccf8b848f7e712f571fd2bcc6d4e37ee508ad0e5159bbf4332c80a7",
+      "after": "7abf5e703fa7007ab65cfe77a07b0f743c1731dddb23282cfd57139187ba83c1"
     },
     "public/cad/autolisp/ill/IMGD2B.svg": {
-      "before": null,
-      "after": "19b6cd2b06c8b4dd6f28c3882ae20c9c3eeccaf7647429e76b512a0733e1b91c"
+      "before": "19b6cd2b06c8b4dd6f28c3882ae20c9c3eeccaf7647429e76b512a0733e1b91c",
+      "after": "b409d365a8d6cdd2ec843ae434b420161b0c6e90fdd0bc3877322666ad96f946"
+    },
+    "public/cad/autolisp/ill/IMGSC.svg": {
+      "before": "6d67fc12dec758702714ecadd643d2e84df7804a6de54aedbb65fe9707dcaf64",
+      "after": "62cae1b6dd1923011b94632be548bbf47c9cbb668cc38fe5cf59632bc3d27633"
+    },
+    "public/cad/autolisp/ill/IMGSR.svg": {
+      "before": "fdf94d6fa2c002a782ee8247a166b7696c523d77c8900ced40a11010c531bc3d",
+      "after": "cbf72d0435bcec81e18e1572102d5d66a2f9585a5d10669bbdec31ae67ef86c5"
+    },
+    "public/cad/autolisp/ill/JOINRIGHTANGLES.svg": {
+      "before": "b1682e6de207a6fae4a9730b79721b387fbedd8ebd8de99eb75bb36c139aec1b",
+      "after": "34f101cef5ea8287fa896f9c80eb0280ccb0ae5f2e7fe0d88560910091ba3647"
     },
     "public/cad/autolisp/ill/LAYCB.svg": {
-      "before": "ceaff7830286c011d906b18c4ecfb9c4d3773986a44c6e08a014ee083467af38",
-      "after": "1afafe6d26f60608f4b30376469aece3b47522d057ecdaa6148a5905e5f3aef8"
+      "before": "1afafe6d26f60608f4b30376469aece3b47522d057ecdaa6148a5905e5f3aef8",
+      "after": "43ab847724423cf9803f6f9ad6b3f7795a14ed12e98c65efeca3c085ef1fa797"
+    },
+    "public/cad/autolisp/ill/LAYCFG.svg": {
+      "before": "7eabc713821950bf5aebeec349f7cf3991e0449b7d3be1584c7e359c3813dd2d",
+      "after": null
+    },
+    "public/cad/autolisp/ill/LCAPS.svg": {
+      "before": "392b8b07b89ba59a046a42efb1bd04c06018abe98197a677315669a3e089e8ee",
+      "after": "d60545e98886857761cbdde274add6f9c6e1c6b814dfde4ddd1aacf19cc4c5a8"
     },
     "public/cad/autolisp/ill/LENGTHQUICKSELECT.svg": {
-      "before": "19b7616fb3339e06afa6af0b595ace3c7a126749aa7e31a37f61c9aa588f8f76",
-      "after": "44a9bcbb99153ef6e3f90ca42ccf1d1c727c22b2e5ed524fec2c2db4d632c191"
+      "before": "44a9bcbb99153ef6e3f90ca42ccf1d1c727c22b2e5ed524fec2c2db4d632c191",
+      "after": "853829c7bbbefa29662032922e20e43e5e805b7219750c3d26f7218df5617fae"
     },
     "public/cad/autolisp/ill/LINQSEL.svg": {
-      "before": "ee27992f40b36ac8036d98a425c3a86c06ffe8686a4eb599988106a2fa8916b7",
-      "after": "79704eb3c697414a52b4b92e07ac3eb0d084fd5c43f199d134b93b7583bef191"
+      "before": "79704eb3c697414a52b4b92e07ac3eb0d084fd5c43f199d134b93b7583bef191",
+      "after": "570036844dc88169f85741e82113e3e2a764c4b7a13e580d4f9201d1db07f17d"
     },
     "public/cad/autolisp/ill/LINQSELA.svg": {
-      "before": "3a914ac1fd4abc3ca9def8a40890e83cdaa1858dca4fa3cb585f152f70091e64",
-      "after": "6c728903f08535826f9d8831cf23e6bc7a88232a7a0e1f4597a14ec0148f7e55"
+      "before": "6c728903f08535826f9d8831cf23e6bc7a88232a7a0e1f4597a14ec0148f7e55",
+      "after": "ee2a490f2b656d48d79e310453dc8d5c18004b660556edcfc198da7c02c43846"
+    },
+    "public/cad/autolisp/ill/LISPY.svg": {
+      "before": "a97f5b1f3f2a8047be7490f888e1808c8950d2489afc8623ade992efb2dab443",
+      "after": "c3c4f0cee1cf054c93e2473311cfeb8fc2e5f6a2cde39dbfd5c0856da265d1a9"
+    },
+    "public/cad/autolisp/ill/LISPYCFG.svg": {
+      "before": "bdd926b92da2563d672cd64dcb0e551cc2726559d7bbd43d04c99cdb9d17c079",
+      "after": null
     },
     "public/cad/autolisp/ill/LQSEL.svg": {
-      "before": "c02276df1d5c65a2abbf0ad77647a171f5295bad507cb2b704c17579b5bdf5cd",
-      "after": "2371c101b1b29d6437e059e346f8335e69ab49deb0c4049937cf437d1262e113"
+      "before": "2371c101b1b29d6437e059e346f8335e69ab49deb0c4049937cf437d1262e113",
+      "after": "19676c814df8c8269910a865978c78ccbe41efcfee1a099c3858deb922357465"
     },
     "public/cad/autolisp/ill/LQSELA.svg": {
-      "before": "ff18d41ce99c19a69c4b47a73e04f49dd48aa5efd442d2636a665dd478dc8a60",
-      "after": "bc1e39ed0eefd38c2498120e54ff23cffd5eb6c598fc4ffddf37323e2061e672"
+      "before": "bc1e39ed0eefd38c2498120e54ff23cffd5eb6c598fc4ffddf37323e2061e672",
+      "after": "623f984c2bc71e5bb64ec4f7219836d602bfbf0b9073191f6b117ffdd0b5f233"
+    },
+    "public/cad/autolisp/ill/MIDPOINTCONNECT.svg": {
+      "before": "d42b240236d6578eba6f6d71d63e811d4e6a95969c62e27156aa1b22b71af954",
+      "after": "aef493ba11a2f857f339340566ff610321ed968f7f3a48e03358692f97482618"
+    },
+    "public/cad/autolisp/ill/MPJ.svg": {
+      "before": "1c1d78b4c36eb4e455325007ae5884d211912d2108d73cc666faad2a344298b3",
+      "after": "c2331b0405c12d11fb2402e682ed2712354acc46ebeab3a3bff94b427bc7faa0"
+    },
+    "public/cad/autolisp/ill/MPJC.svg": {
+      "before": "63fcaaefcfa23b54996f66163563bb157fee2b6724b4775cff0a709db506b5aa",
+      "after": "3d1f3bd906d78fb6655dc8ad0082696aed89c696194a132f5e679e02386fc143"
+    },
+    "public/cad/autolisp/ill/MPM.svg": {
+      "before": "7d3f73209f8010eec82d14fda2b97c29b43b8f4f3a52f7e3ea33fc14709ca8ed",
+      "after": "9683f33f0fbca2dcb5d91d3f4a724c9c0b566ce3747d69b2232c7797ca9c2f7f"
+    },
+    "public/cad/autolisp/ill/MRROT.svg": {
+      "before": "8f72313eb6c3eaa8cde8c04444c65ee7fbdf440231c1a62f77e2ee760aa322f4",
+      "after": "44050beac3a0c56d29a5514e11ab0c4fccae0b7a00c27874f695f59ae49a8789"
+    },
+    "public/cad/autolisp/ill/MTEXT2MLEADER.svg": {
+      "before": "3f3879eb52ecd203ff2480e08a490d1c831d0d3a824b193d876100684686b20f",
+      "after": "dc0d6b57b37e42cb2073d4ba33ca4e93c33da22fcd5dba3d39a3da96219fca40"
+    },
+    "public/cad/autolisp/ill/MTFIT.svg": {
+      "before": "a65995bd7c64709bb4153f1d79ad679a06a7ea64c4a547e49cfeb88893b58006",
+      "after": "e13fbb2c36b15ae5e3c487accb7ee53765aa7718e27376304bcb584a2bf8b49c"
+    },
+    "public/cad/autolisp/ill/NEWLENGTH.svg": {
+      "before": "a020370bcd0fc3792e57cb4d5808f391ceabf219c92ba1c02fbee47f7d3e72ec",
+      "after": "69d7942a552f136f147ec108db11b7c41f46ccb92d65ee26a3df9bf75e8b3c10"
+    },
+    "public/cad/autolisp/ill/NOPLOTLAYFRZ.svg": {
+      "before": "8d43cd72d7fb6551b06ed0c91442f518e9fb74146880ff3c768cd226f7dc276e",
+      "after": "a45a42628f8790fecc5dc8d256563bf1f43b8df6e43df37e83d638685d310101"
+    },
+    "public/cad/autolisp/ill/PLDASH.svg": {
+      "before": "be35acbbab055ea26bea7f660fd8ea3b534ae191a260b164e70a244f5c62e3c0",
+      "after": "4442351d2074accd8684e14fe30cd7ac690a7699c61a2d0e43659c9f33c647d6"
+    },
+    "public/cad/autolisp/ill/PLDASHCFG.svg": {
+      "before": "2a15231246c27549b57971c93f9fed1e5ccc6b39b374988f43204deae253b8b4",
+      "after": null
+    },
+    "public/cad/autolisp/ill/PLDIVIDE.svg": {
+      "before": "fb62d4973754539ccdcda905c73f5a0b8183f9d763f4e8d3a7751df8f86b29eb",
+      "after": "eee1362d82691ce8d2579046f7d55c6ca74142598902d8304e9452888707ba8b"
+    },
+    "public/cad/autolisp/ill/PLNSPLIT.svg": {
+      "before": "cb384200c1f7e606ba0d63b650f913b1ca13a5a4ff933c83bc26827dda1d2f5c",
+      "after": "02626904063e0083203d495ec7968afee36c5f6601e251ea6978fb507771159b"
     },
     "public/cad/autolisp/ill/PLOUTLINE.svg": {
-      "before": null,
-      "after": "f92754a9f905b23d40df725dd48eecf69f45a312fd0a769550f5424d301d57b1"
+      "before": "f92754a9f905b23d40df725dd48eecf69f45a312fd0a769550f5424d301d57b1",
+      "after": "240a9803e060b3f29e7aabcf30958253e4f72f7df52c48518a67e39e5251ded2"
     },
     "public/cad/autolisp/ill/PLOUTLINECFG.svg": {
-      "before": null,
-      "after": "239c51732338d498b16605cb2d2d7d38e033f0b8608bc1236b8caa7d36b36f91"
+      "before": "239c51732338d498b16605cb2d2d7d38e033f0b8608bc1236b8caa7d36b36f91",
+      "after": null
     },
     "public/cad/autolisp/ill/PLQSEL.svg": {
-      "before": "65ea866470d644025ac8ba3300a05219298dfc5d6d01ac6a30201737c8c5979d",
-      "after": "d1695383042bbc0d6d1a1ab48f637ce7b39f7cd98828ce805641f2ceb8687487"
+      "before": "d1695383042bbc0d6d1a1ab48f637ce7b39f7cd98828ce805641f2ceb8687487",
+      "after": "df1fea173b4879174d93a9f5acb5c7c8267bf7347c14d74180f54e88716b4623"
     },
     "public/cad/autolisp/ill/PLQSELA.svg": {
-      "before": "59c6f19f169551a47701faed9ddeeefbccfe7df5ff012195680d8f55788f0baa",
-      "after": "392d8218014e7071fa592262c37ced1316441176b666a37ad2c21de4bf0f38e9"
+      "before": "392d8218014e7071fa592262c37ced1316441176b666a37ad2c21de4bf0f38e9",
+      "after": "977f43af9aa8f484f5a3b77c081ff7b9cd532dc8000242d9ee19aa1f7ee02608"
+    },
+    "public/cad/autolisp/ill/PLSPLIT.svg": {
+      "before": "5de94fe578d46027eeb1e626f67cf6aec92d2170807fabb13f821e6e9b32cd86",
+      "after": "d124b3fc30095fce9dbf48d622d05715d5a9097860e73aa02530218bfe01271f"
+    },
+    "public/cad/autolisp/ill/PSCTB.svg": {
+      "before": "80f52c8fd9db6b14efeb9a7d4bb1e13b7ce86cd727d777f63770a6097f9e5f1d",
+      "after": "ceace11b932894bfe91d5033898e9f412b5aafb7792c694b7546944e67a889e4"
+    },
+    "public/cad/autolisp/ill/PSFR.svg": {
+      "before": "8d90e0f7659765e2471c57867c551826b5b132ac538a1b7f3069769ba4e9649a",
+      "after": "144641f79da209d5f96619e4f54fb65623043c6f7ae85c78c01a2a0ea8a54f57"
     },
     "public/cad/autolisp/ill/QTYBASE.svg": {
-      "before": "ab58220671afb39c6cc3e382666dac3d86e3c206c04295352819e579a9ef60bd",
-      "after": "45eb13796d3969d63d9b97e331d2061193e4b1e287fcfad09ad14a1d304b252d"
+      "before": "45eb13796d3969d63d9b97e331d2061193e4b1e287fcfad09ad14a1d304b252d",
+      "after": "25338798592b8421e7562c50f667bde4eba993c7c633db03e2738d69006bb8f9"
     },
     "public/cad/autolisp/ill/QUICKMASK.svg": {
-      "before": "ed9809cee59bcddeb4374013dd03e04125ab0426a8162c83e9dc7355b1bcc488",
-      "after": "4f885b7289a083a3e9f172d82608644f65e5687457991f829203e5fcaedff1b3"
+      "before": "4f885b7289a083a3e9f172d82608644f65e5687457991f829203e5fcaedff1b3",
+      "after": "8e5f8a4c500708ac9c73b4e736dee7cd904de560044bce23bcb8545ec876530b"
+    },
+    "public/cad/autolisp/ill/RADCFG.svg": {
+      "before": "2a72a7ac95f8f53e1e57ff03a059bd20b417ebb677ecec2085ee5274293c4980",
+      "after": null
+    },
+    "public/cad/autolisp/ill/RADLEN.svg": {
+      "before": "28aa620d58168fab0d8e68513752c7adca404e2b250151a01cfcd147a7ed4da2",
+      "after": "a0a6cdcf651ca1af5293023d18f53b8fff68dcf2d23db4755811fe693c63bae1"
+    },
+    "public/cad/autolisp/ill/RADPICK.svg": {
+      "before": "1c5c7262339c4be04694061dde3564a47061afa4401dd08df32b921d96863e16",
+      "after": "b94b123472caa6f0fd545d3af0b08c5e95c1301ba682bae9ee7fa6ead93b192f"
+    },
+    "public/cad/autolisp/ill/RADTAG.svg": {
+      "before": "529bd8d1b61f4022795471e119c86077780198ecfb29c36f398f53ce6c508a46",
+      "after": "9817197bc19f3ca2f531a7a659924fdf7f302fa2fefd0e3bf383c8a32e0cbb8d"
+    },
+    "public/cad/autolisp/ill/RADTICK.svg": {
+      "before": "18fb20eab2f9ab3723c713e089bbedcf7eadf19e708caf9c64193b0ce4b483af",
+      "after": "882f6eb9a18e66c70dccec6f4fba7bb8e10ca37898f68ece88f391e323fd7cc5"
+    },
+    "public/cad/autolisp/ill/RB.svg": {
+      "before": "f7dbd732dab428dd706bd5b49b8309fc5ce778a58d6d8408209ba13ab786843b",
+      "after": "0115ac02ca51796812e255144c284edcc4845297e00f63a3da01b12c4cd495ec"
+    },
+    "public/cad/autolisp/ill/RCURVE.svg": {
+      "before": "7cc134c00eabab815716b2e8248d4316faae235f2ea809835194619790b2657e",
+      "after": "755a8e9ba99748178d288a1e30650cfc0cc57b07d746c9032c1998542f13540b"
+    },
+    "public/cad/autolisp/ill/RNDCAP.svg": {
+      "before": "8fc01a2fb6ecab50328b2336be9ecb06552ac9a341f9e002e390037856e69f26",
+      "after": "19c34d3ccfff9fa7e29f048b1aa318e760c621feb1e78b0d0e88e94d30830ac2"
+    },
+    "public/cad/autolisp/ill/RROT.svg": {
+      "before": "f39c052def8664b6eef5a8a0a19b325bf774c5288bb7b5c40b5a11385746a928",
+      "after": "27c519b894eaf6b1d188e0e70c7e69159f995f071244e16750c838bd70871a6a"
+    },
+    "public/cad/autolisp/ill/RSCALE.svg": {
+      "before": "e7856a5de710d57a8a871bdada4057ae0613553539a4bfb2819261084899b7ec",
+      "after": "1c707534cb709dffafa1776456ad6f0c790eefea7d466577bba97187bd24787c"
+    },
+    "public/cad/autolisp/ill/RTA.svg": {
+      "before": "98e648483a70e6bcb664a095435a6fac6145906ba8cefc65c61a2bbf0a05d0dd",
+      "after": "bd620fd56d2cb20db12684735a22e44301e308d11cfaf8b25427c637af9aeb41"
+    },
+    "public/cad/autolisp/ill/RTAX.svg": {
+      "before": "7ab5e9cf593c08546264679fb81e4de04cd909530a1c3aa9265350263cf42747",
+      "after": "4ee4df133017074cffc682978013c5d2091a9ac4197753373d8ead26a2a8cda7"
     },
     "public/cad/autolisp/ill/SELECTBYCOLOR.svg": {
-      "before": "c565362a37132fa0893cf13a6d649e05ff584f34adfd9ba3de3c3a99ab89968e",
-      "after": "21d132074ffd643006769db7ee0060ad9201748deb9514554a7d4195aa14c9ad"
+      "before": "21d132074ffd643006769db7ee0060ad9201748deb9514554a7d4195aa14c9ad",
+      "after": "5859b0058885440b22304de65b0aa1a4fd0b1c15e34f610dedd9b7ef4727531a"
     },
     "public/cad/autolisp/ill/SELECTBYLINETYPE.svg": {
-      "before": "e8bce656f1740a60b7c0da4f678b7f7e5e593d7b7c7d52d0da551a73a979a291",
-      "after": "66979bf85f141e1a6c719c3220a05f071452637743e0c317e014ba19a5fe0b56"
+      "before": "66979bf85f141e1a6c719c3220a05f071452637743e0c317e014ba19a5fe0b56",
+      "after": "aad57a12d7132681b63324daa061cf938032c4181b8df33bf989127cc628b6dd"
     },
     "public/cad/autolisp/ill/SELECTSIMILARBYCOLOR.svg": {
-      "before": "f9c2e0697ed7185b9bab8ede07363bbe822bd8b7eab531dbb46d033cd693c13b",
-      "after": "c953688981f6e82d607f912f587f31b5bdd2c5639d1f6f1bbbd3168d69f0328d"
+      "before": "c953688981f6e82d607f912f587f31b5bdd2c5639d1f6f1bbbd3168d69f0328d",
+      "after": "58aab0d35dfbbfd18f6926a967f562d379e5f5631cced80fdb79cca22af5da99"
+    },
+    "public/cad/autolisp/ill/SHARPCORNERS.svg": {
+      "before": "2433d09cc190ba49aa7b7cc6a30b7aa9ca330c755f719de5574aafbfb7a9ea8b",
+      "after": "ff33c088af08b11b464106be0ccb6de3f873a8443ab0f20f9fd060a4d997cd69"
+    },
+    "public/cad/autolisp/ill/SUPERBREAK.svg": {
+      "before": "0512de2153784d0e9da9221f64ee52faf0259bfe58ea02834fa37f9bbcda4319",
+      "after": "a3cd5a3ab2e37a0f847abbbdcb21a102465fb1ad18b2062e2dd309031cdabb16"
     },
     "public/cad/autolisp/ill/T2M.svg": {
-      "before": "5c305d01cdcb6434718b561c8f61459f5bc2808d5fd847b13a816487f821e659",
-      "after": "f4b031f7bd28af08a5505809ec5cfaa9192dd5bac071e54d8d1f3275ec061b4a"
+      "before": "f4b031f7bd28af08a5505809ec5cfaa9192dd5bac071e54d8d1f3275ec061b4a",
+      "after": "5bbacd3f8032aaab657270524e6c476227546dc02447395d3d074132754b9219"
+    },
+    "public/cad/autolisp/ill/TEXTFLIP.svg": {
+      "before": "6043c0f9ae73f4599f0067d9754ac125a78eb50174d2ea4cf5c8c60da7fbc7f1",
+      "after": "13691d680936195eb733c65db467ed978042a20dc5b68c721d9e54fb1a3762fc"
     },
     "public/cad/autolisp/ill/TQSEL.svg": {
-      "before": "217a70aa9a6a90a5fbfd8c59b525a6e621e82bbe84e21d3c4309a8b1118280b3",
-      "after": "773f6bbf79f4918800aeeb9444acba0750a648844a88a0889f6916d0f66564ce"
+      "before": "773f6bbf79f4918800aeeb9444acba0750a648844a88a0889f6916d0f66564ce",
+      "after": "93bddd65b5390df223c860aba796304f90519f075bd78d7caec5b2d374ba4950"
     },
     "public/cad/autolisp/ill/TQSELA.svg": {
-      "before": "521990bde7ba2b06230d80531c91126a556f10b11ad32c4767e89d86ce4c6b08",
-      "after": "5168d302e311b675cbc5e37a94a93e1b6a294218d18c94719d832a5bbb50b85c"
+      "before": "5168d302e311b675cbc5e37a94a93e1b6a294218d18c94719d832a5bbb50b85c",
+      "after": "878283a78f7294fe55daa32e775f417c5aca48cc3163b52c0afc44e2821cc284"
+    },
+    "public/cad/autolisp/ill/TWINOFFSET.svg": {
+      "before": "7f518d4ac9c265bb754241af42885939b7f24a1f92207bb492a3ff5da73cff33",
+      "after": "1a62f6297ec99c3c33e3b7f739a4d84bd89e72791e32b62006842c79e8028d74"
+    },
+    "public/cad/autolisp/ill/TXT2DIM.svg": {
+      "before": "8bd54a28526314fe0e3948b5e3598f47ccdd8e34d390e1d7d832ceeb026f525b",
+      "after": "e59620f3f238666509087006817d844e5d2ab016c75b74f135e7bd5ba5028722"
+    },
+    "public/cad/autolisp/ill/TXTLIST.svg": {
+      "before": "2f1ab1564643a9e9e9b7b4b5a4dc15d7cb8e496f3f732bfda302f6dd18930777",
+      "after": "aa920ff330eaef099364d81cb6d9921060be2ab39ab2a99a91f259ff105f25a4"
+    },
+    "public/cad/autolisp/ill/TXTMRG.svg": {
+      "before": "b943a7511e63bef1b00fe5e02364edd9715b2f101828405da58b14179eb5f503",
+      "after": "d552161c6827e748a455989e5d9130927a24e94018c075912251556607f1a52c"
+    },
+    "public/cad/autolisp/ill/TXTMRGCFG.svg": {
+      "before": "059ab60cc76cfa39a899969d7e76e8537c898c7f99f46cfbbc9521fcbae2d0c0",
+      "after": null
+    },
+    "public/cad/autolisp/ill/TXTMRGROT.svg": {
+      "before": "c36eeed3df1ed30ce0bfdab51ed1af0e5470a5ee0946cceca4fce6f7b7f11738",
+      "after": "a727b9edfa6f70a724e52164e1abd89be33d927c731a07dfb123a6a0222d6d59"
     },
     "public/cad/autolisp/ill/TYLSEL.svg": {
-      "before": "f3ac21c8378471a4776e86ffc0ecb7093551cdeac53c860621cee611ac95b189",
-      "after": "b4669b113800d726d3f48bbaeee602baab8f7267c999ea085f36db9ea6d04bb4"
+      "before": "b4669b113800d726d3f48bbaeee602baab8f7267c999ea085f36db9ea6d04bb4",
+      "after": "540a2e609fe7463d63aa92b0492eda97f7166ec8e7cd7118f8a0b1d0f5e3f462"
+    },
+    "public/cad/autolisp/ill/UNWRAPTEXT.svg": {
+      "before": "18a24d65f80383052cc8945c8bab1efd3fd63b1ba9e1de52c0a6083d8e2669ee",
+      "after": "0dc7aec42546607db40ef1d26dfde94bfaaed7c39cf5d6bf938b6e39193c313d"
     },
     "public/cad/autolisp/ill/VP2NV.svg": {
-      "before": null,
-      "after": "4513a13fee6bfea2c63b4088e956aea95d496e32002677b4ea4b05b7542a8957"
+      "before": "4513a13fee6bfea2c63b4088e956aea95d496e32002677b4ea4b05b7542a8957",
+      "after": "7fe16543704d876442736acf1aeb0d5dc25a28892aae9ea3d3aef812063fbb9a"
+    },
+    "public/cad/autolisp/ill/VP2PL.svg": {
+      "before": "e57e2e1bf58598a6aee989a0f69b561be93fab8def300b77f0b4013a6dea404b",
+      "after": "6a484d97ac2dd0ebf2e14f5893c4d7524ac9d77778707032f76fbe7b40a9400f"
+    },
+    "public/cad/autolisp/ill/VPL.svg": {
+      "before": "f8889d80b3ceb0901aff1a81a3e811c2de14a41b87c6cf8847f6147f05003cfc",
+      "after": "856d9737a63dfc9b99328ad4b16b14028cd8d37cfbbc472feea09aecc4b4f405"
+    },
+    "public/cad/autolisp/ill/VPLA.svg": {
+      "before": "d6b94f5a6169fac8fedfc47d60b236cf972c2865923e9b9c05c4cbabad2fad41",
+      "after": "acc13bee9b53b8088e9b588aae15cbbbddd42cce80581e5401e8d59b08cc278e"
     },
     "public/cad/autolisp/ill/VPLAYFRZ.svg": {
-      "before": "81d960dd8658ef91bc4cb6b089101382dfab5131c9aa0c3786518204c37f8e5f",
-      "after": "e282ae59c9350d34d381f0f78f9aed8bc8b3f8864320c09a52e60b44d51f750a"
+      "before": "e282ae59c9350d34d381f0f78f9aed8bc8b3f8864320c09a52e60b44d51f750a",
+      "after": "5ec1c87a92888952af6eea7af1c14a54261826baaa75f8d8357334d2b9324741"
     },
     "public/cad/autolisp/ill/VPLAYTHAWALL.svg": {
-      "before": "7cf0b1777803c099c5e48ad97d97a1d7826c335ecb12fa5695acd206ecf7c5b5",
-      "after": "a60906bc30dd1e1bc678842af8e2af4765d41e68cecbb7559b95a09bb349198e"
+      "before": "a60906bc30dd1e1bc678842af8e2af4765d41e68cecbb7559b95a09bb349198e",
+      "after": "56e7711f1d7646756a53275053fe30ff73a2bbd98a7a3f4925119a48322abc30"
     },
     "public/cad/autolisp/ill/VPLAYTHW.svg": {
-      "before": "977117f133121777760859697c093b8fb8862b57b51f6c27d4dd9aa8e62874cc",
-      "after": "9473c4935217e96a2564906fc579caca44f704ffb3706c5176ecb77591558df5"
+      "before": "9473c4935217e96a2564906fc579caca44f704ffb3706c5176ecb77591558df5",
+      "after": "753907039658e92591fbcb8ac61dc5f08867d76e3671738249afd5253731587d"
+    },
+    "public/cad/autolisp/ill/VPU.svg": {
+      "before": "dfd0475e8aee2d4b0887e17f022f02483b9b2d1a99613e783ae26bc53a580061",
+      "after": "243206e5501d413baa4b7f50a2802d384b0c656c872c2d524bd01dbae229215e"
+    },
+    "public/cad/autolisp/ill/VPUA.svg": {
+      "before": "879db639bb298ac3e1ae0145ff48f27bb4590e09fc430053fd69723494d224a9",
+      "after": "d807c077a6f5070da2fe7b120b59b962be88e66592f324ad26286cc1c8caaa42"
     },
     "public/cad/autolisp/ill/WQSEL.svg": {
-      "before": "434a11e311ee0071fa8a7453d17fe89b3ca346661a13eb13cdd910473b1db4cb",
-      "after": "c3cd7e43bd461bc625b947ea7ff16e50987aee559e4810d52a5683d3295288e1"
+      "before": "c3cd7e43bd461bc625b947ea7ff16e50987aee559e4810d52a5683d3295288e1",
+      "after": "a9d7ad9070719b54bff0c8c9b020d52f1be248850c4a0a2f0239846eb587c7ed"
+    },
+    "public/cad/autolisp/ill/XRADPICK.svg": {
+      "before": "83d2c8be4633e13e0132f530afa0f8f323c155645bd1d81700b598bead0d4a77",
+      "after": "adec73f5278a6ab5e5b6de3ee03bd881861ba375490f6a816d5cdfe7903e1811"
     },
     "public/cad/autolisp/ill/XRESETLAYERS.svg": {
-      "before": null,
-      "after": "31762ccaefacf0de63f20f1592af827f615daff5221c4ad8c71605221bff4417"
+      "before": "31762ccaefacf0de63f20f1592af827f615daff5221c4ad8c71605221bff4417",
+      "after": "6bd8546bb47c4ebf4ceb16b7eae881fe6cee0c05656fe322d02930400e85e857"
+    },
+    "public/cad/autolisp/ill/XRL.svg": {
+      "before": "74705840e95938d6a50d7b7e7c6ef29a02cefa2c9a8b989e654103672dc271a1",
+      "after": "7cc6cf021a181160edd5bf6eb8935809a63dcadb2eec1ffaef1b5940dff7b8de"
+    },
+    "public/cad/autolisp/ill/XRLA.svg": {
+      "before": "df9ece9c56c47e3b5cd5748c50ca2fc762daaad0fe2945550aae741c4afc4c3f",
+      "after": "6cb6bac0bd976fa16bac7f054ca6772f7e44dec1ca605486639824dd8e09aeda"
+    },
+    "public/cad/autolisp/ill/XRLCONFIG.svg": {
+      "before": "ba137e6b6d57b20598a3f392c0f38cc3cb245908d5b3b1b23e514cd919723cbd",
+      "after": null
     },
     "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "9f2fb6835f02cfec13e2b1a136c5048ae94b2b2a942b139139ae55143c863f9e",
-      "after": "38c653d522728799912fc7546e75e7136a5b1a2f352f296743e848810fd619ee"
+      "before": "38c653d522728799912fc7546e75e7136a5b1a2f352f296743e848810fd619ee",
+      "after": "713e6b177f60862bf41556b17732d0038868faea062c0be84a143d97ed79ef28"
     },
-    "public/downloads/autolisp/EASYEDIT.lsp": {
-      "before": "83625c1c0e24daffdd8fddfe2080089a7b948d183071659f479171de26ac463a",
-      "after": "93e6a03224c632fd176941049541701ff219e6f07475770ad1198919d48730b3"
+    "public/downloads/autolisp/EASYANNO.zip": {
+      "before": "b8869ef8a92736779dd940c1faea0edf12b03a1628dee88eebd84e611a4785ef",
+      "after": "1815dc85a14d8ff0fd407cc0b8ccc15295aa997855cc5de67668375cee32c143"
+    },
+    "public/downloads/autolisp/EASYCREATE.zip": {
+      "before": "781558eb0786629c91c20a825fdc3ce9c1a51f271d7f5be45ed2b23f5ae1d4e6",
+      "after": "5edf3b77aa8e9cbdd1238e7a9a10eb6a4280b13eb55b624a649660b4f1df83e4"
     },
     "public/downloads/autolisp/EASYEDIT.zip": {
-      "before": "26ad5c89dbc6b5fe744289bead7178e22be4919f3f30d8d0ec21d1cb80554a07",
-      "after": "bcafc23dc367361ea72e3a95da39a84ee74bf8c480b5861abcf77e4eb9848d33"
+      "before": "bcafc23dc367361ea72e3a95da39a84ee74bf8c480b5861abcf77e4eb9848d33",
+      "after": "09d2b178c2940edf1e1d21ccd9d6ffb203376044187b24d3d9463b3a865cbff1"
     },
-    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
-      "before": "7df0176bf370773505433cc8a457925b530327a4933fc8e1d8d88a5dc10244aa",
-      "after": "dc37559ef7ba6da9a34c1d08048b197a71d5d57851bee5c402ac5cf665bff4ea"
+    "public/downloads/autolisp/EASYLAYER.zip": {
+      "before": "44f92d0e1c720019ec9cb455e06ec2fe6e736d6e067aefe655722d30734db31e",
+      "after": "c95e7d09b4986592e91996617654ea37ffad57102b84e4f6a34f3dca45fe0264"
+    },
+    "public/downloads/autolisp/EASYSELECT.zip": {
+      "before": "a4000cb563184ff69307b1d193add9f967cb21a5ba55491204cdb3fae12a2d4a",
+      "after": "0c61abdc90bbb89cae8e266b97fd49de6edef4c7317174bfdfbc4fd52d00d37e"
+    },
+    "public/downloads/autolisp/EASYTEXT.zip": {
+      "before": "b2d616c09ea77263aca55ff11ed9fe4f9bfadc12393ab57d39cfd73a0b743523",
+      "after": "6d29ad26ee99bef3f4c36bd7b1667bcd5ab15d6c20e96f19a31bedd4f4ca28e0"
+    },
+    "public/downloads/autolisp/EASYTRANSFORM.zip": {
+      "before": "e135e6a7a260e80d6425c814cae613a7595776177e3be3120c1321bda12b02f5",
+      "after": "c3eb27fb8a01e3ebb2e3d9ed36b9a75af02f182c64a288e2bfea66dae3e3c4b1"
     },
     "public/downloads/autolisp/EASYWORKFLOW.zip": {
-      "before": "8855211ed0f0ef9314eb063211843e99986dd72c6800a958e86006403d6b86d0",
-      "after": "9822bb4bc9034537a5a92bacee36abe021693da33823ec3730eb8f8c7e57ddd6"
+      "before": "9822bb4bc9034537a5a92bacee36abe021693da33823ec3730eb8f8c7e57ddd6",
+      "after": "32772a659645051efc855d48570852ce7c0926195da189ae44d8caeb876dbfdf"
     },
-    "public/downloads/autolisp/commands/BLKMRG.lsp": {
-      "before": null,
-      "after": "ca6982446796c16340db1c9a01b55221cad9ed36a7afbad73cdd9b4eee102042"
+    "public/downloads/autolisp/commands/BOXBOUND.lsp": {
+      "before": "58f35825997e1b1289ee008711a55696a8e5dbea9fc2646172a67b1988406368",
+      "after": "46b9e61fa44671359d780ffc24f584f3f85919f3632211a4964bf2e8101b1045"
     },
-    "public/downloads/autolisp/commands/BLOCKCAPS.lsp": {
-      "before": null,
-      "after": "c816e021e8fc8279374bb765df59c49b82084614415d69f400e8b2c79aa12271"
+    "public/downloads/autolisp/commands/BOXBOUNDCFG.lsp": {
+      "before": "8f997e04e5ca8bf69fac3506311ca2b21221f20e93a8123c4a8d64b9e47e5845",
+      "after": null
     },
     "public/downloads/autolisp/commands/D2B.lsp": {
-      "before": null,
-      "after": "de579cab2f633c142996038d118b31c7d3c66f08ba24e786c089a40e45339129"
+      "before": "de579cab2f633c142996038d118b31c7d3c66f08ba24e786c089a40e45339129",
+      "after": "639f47ce9dd2b3f277c8ea9acb2e709625a8e4d0806cc439f6b38f88dc616b93"
     },
     "public/downloads/autolisp/commands/D2BCFG.lsp": {
-      "before": null,
-      "after": "25c24aac846297690e4a288b7a3664ad189bdb9626186f4d76f0e5703eade7aa"
+      "before": "25c24aac846297690e4a288b7a3664ad189bdb9626186f4d76f0e5703eade7aa",
+      "after": null
     },
     "public/downloads/autolisp/commands/D2F.lsp": {
-      "before": null,
-      "after": "8489b913e6cff2bbc3f37b638528511564cb501a20ee365050bba38bb9c90ef0"
+      "before": "8489b913e6cff2bbc3f37b638528511564cb501a20ee365050bba38bb9c90ef0",
+      "after": "a9e409167b2203a7bdeedeed072d4f4d57e26b7cfd134ac83f6c152f425d3b3f"
+    },
+    "public/downloads/autolisp/commands/DCCFG.lsp": {
+      "before": "7c104a4dcc1ae9682f6d4daf8c5306f99707e5c963e68a4792b1f2cc932a2d5a",
+      "after": null
+    },
+    "public/downloads/autolisp/commands/DCOMBO.lsp": {
+      "before": "baa4bc05875bb62ad52860597095bd6e87072c7874e2c6f9e7e7be1c630f392d",
+      "after": "f54788da7ac17c3f0b68a0f2dd9c01a085695f9261c2a7b4d199ed356454a514"
+    },
+    "public/downloads/autolisp/commands/DTAPER.lsp": {
+      "before": "7efcd8f9e776ebe7903098becfd04765e80b29bb22920a36fd0eb3fd99782558",
+      "after": "7d6335885d319b8ff979b186b98dc622afbc8491839772328c61d2d58ae5c519"
+    },
+    "public/downloads/autolisp/commands/GDL.lsp": {
+      "before": "6892c1c5cf320c37aa4851a60e3b783a4103bbd5ed2cf46dcd95ad5256d72c21",
+      "after": "efa99e6f4003eb906ccfec19ab3bbeb5f871444fb93369683eb71437ea26c86a"
+    },
+    "public/downloads/autolisp/commands/GDLCFG.lsp": {
+      "before": "f857a646114184cf6337d8cbef602a29682802316fe8d1c8213303a86909eaaf",
+      "after": null
+    },
+    "public/downloads/autolisp/commands/GORE.lsp": {
+      "before": "797073f43df972f9c2607a62663300e6200586c2481c85a16d80ac73d2f572f8",
+      "after": "965317d9380c94811bc9f29462c3b3255cdfc8efed9bf4beb1b2e7b411f29313"
+    },
+    "public/downloads/autolisp/commands/GORECFG.lsp": {
+      "before": "bf4e4c6ab7e2218fa0436c301ee0ee2ae578052e6b0db1c1984622da72f72aae",
+      "after": null
     },
     "public/downloads/autolisp/commands/IMGD2B.lsp": {
-      "before": null,
-      "after": "c74b7ccd6a04b09564948f11c859830256d1e338a7a5dd5595c4fe28256a8f3a"
+      "before": "c74b7ccd6a04b09564948f11c859830256d1e338a7a5dd5595c4fe28256a8f3a",
+      "after": "92aa9d67ff842146b65e027935b940b06181f09b4f24555cbd46995cdf09d176"
+    },
+    "public/downloads/autolisp/commands/LAYCFG.lsp": {
+      "before": "c6397030043cf07ec6eafba4aa578c5a978e96583c7a5aa1d2aca31b7f6e8c50",
+      "after": null
+    },
+    "public/downloads/autolisp/commands/LISPY.lsp": {
+      "before": "7aeadfcf5779b5cd98a783a6d7c7ba6b7c290db1940cbe6d18d8400790307d51",
+      "after": "fc05a5ad5375c3fee74304d13380205f70f66808c315c2277e732d5d767a544c"
+    },
+    "public/downloads/autolisp/commands/LISPYCFG.lsp": {
+      "before": "de856d722fee7b74d9efd3d9a4d7fe1a479bbe31ead56da2398c82dd2af96f66",
+      "after": null
+    },
+    "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp": {
+      "before": "33ce96f3316dc20d7ed8ca8852f4d0a36cbc2d249e94600eeadc640015340c50",
+      "after": "e7bc0d96942b45f4e74a48cddcb9e10aed3f3ea0b4c93e5b7e7cb63c793ac028"
+    },
+    "public/downloads/autolisp/commands/PLDASH.lsp": {
+      "before": "9c31759e79a747982b41c5da53bef8a9572dd7b8ede663c2db0479a9add0586f",
+      "after": "9ad9e523e78406f5c95c83612989dcec5fff49bde5a8fecf9c98eb57275782a4"
+    },
+    "public/downloads/autolisp/commands/PLDASHCFG.lsp": {
+      "before": "aad309a37ec096bce74a1ccc9b7bb8b8290f1cfb6faca51c558fe9afe997214e",
+      "after": null
     },
     "public/downloads/autolisp/commands/PLOUTLINE.lsp": {
-      "before": null,
-      "after": "59958bc9b920d3d1b3d0ea74bf11ed640ed27f9b92e23821916b8413eb638f12"
+      "before": "59958bc9b920d3d1b3d0ea74bf11ed640ed27f9b92e23821916b8413eb638f12",
+      "after": "2a6756627f935400170ab3baafbab3f4bfc8220c2b65dcdfb37f84eee01e943b"
     },
     "public/downloads/autolisp/commands/PLOUTLINECFG.lsp": {
-      "before": null,
-      "after": "4a989b65f200b82c2a0d1b7116834a69eab9a49daa0160adc7450d49529bd3ae"
+      "before": "4a989b65f200b82c2a0d1b7116834a69eab9a49daa0160adc7450d49529bd3ae",
+      "after": null
     },
-    "public/downloads/autolisp/commands/VP2NV.lsp": {
-      "before": null,
-      "after": "bdd36e4a39c66cda9d5b4bbfcddf2368586a980a254f420608c483163e234657"
+    "public/downloads/autolisp/commands/RADCFG.lsp": {
+      "before": "fbe1ef1dd8da2a256fe44367c2b721acb392c515d4986cf486263bf4677099ac",
+      "after": null
     },
-    "public/downloads/autolisp/commands/XRESETLAYERS.lsp": {
-      "before": null,
-      "after": "cb7bfde58ffb473fb0769a8268f03a33151340b1bb2058f2f9613dd0a91a008e"
+    "public/downloads/autolisp/commands/RADPICK.lsp": {
+      "before": "3d923061bf0f1792f8d43d656785374ccc711a57707e119bdbd594f56966f672",
+      "after": "b9012940b694ee174364e6ed86c61f3500ee0b33aa630daf3a50d5ae0b9c23ff"
+    },
+    "public/downloads/autolisp/commands/RADTAG.lsp": {
+      "before": "c187e0c3de210ecbb88019df6b382a814b0944f3190d5979bf12da3708ab4a1b",
+      "after": "b0664038eb14c3d91c9767fb45493a44a2233acc3f068d90a324c43f5cb3cff6"
+    },
+    "public/downloads/autolisp/commands/TXTMRG.lsp": {
+      "before": "3c75d6672968ea5bb24a0bf84c556e8aadafaa5d4c5cacb6078e18c9185e043e",
+      "after": "46f1814f940daf75e64311b6af5e8331e2f93fada26242f4a98c63732c2a65bc"
+    },
+    "public/downloads/autolisp/commands/TXTMRGCFG.lsp": {
+      "before": "e0fdd574c194e8e01652bc3bef0559a7e21b7b9e5eddd2dc63da6c53820edfb0",
+      "after": null
+    },
+    "public/downloads/autolisp/commands/TXTMRGROT.lsp": {
+      "before": "f0148415905c268d34f2277a355760ce826c6942658a1b00a77a411ce7911e06",
+      "after": "916d1dc6048a59da1a0dcb45cad20c160d237af78aecce10e8d94011c98ddea5"
+    },
+    "public/downloads/autolisp/commands/XRADPICK.lsp": {
+      "before": "9077d2e2fcdd5d55dac49d41aaa82090f5dec8ff0d696e9d4e8f5953e1400565",
+      "after": "23343211f7321f5c5b235f8a38393906da823f3be36c24e0075ffc62fb5d62ba"
+    },
+    "public/downloads/autolisp/commands/XRL.lsp": {
+      "before": "53060884000544e9ce5f2489a32995b4e7188f05a5f447886a3b649416141352",
+      "after": "1060325636b23ad1bb73164543ede45ee435324bed4370f75cc3896d0558aa9e"
+    },
+    "public/downloads/autolisp/commands/XRLA.lsp": {
+      "before": "30111017214d02b92cec1ac645d495568f49ef4e41aa4af37c8dfdd9fef87ecc",
+      "after": "70e888f3e59579391ba45da42412a16b584f76095e038e28d01a6dc52f2fc2de"
+    },
+    "public/downloads/autolisp/commands/XRLCONFIG.lsp": {
+      "before": "b292cb99cc268525ea5b6a72c1b4183cd7ab0484f4f36ecc941452a22a36863a",
+      "after": null
+    },
+    "public/js/autolisp.css": {
+      "before": "fa3087be151313dc8ebcb249ab25dd708e3c9858732c1c79cf3dc56b6a8f44da",
+      "after": "7cb49cb988329f033600fb6b630d2598f78ad062fd68f3d5c9f006baf66cba38"
     },
     "src/content/docs/cad/autolisp.md": {
-      "before": "21c24956944e75e692a9591c7c60b7aa7088edff061140f86aed6c78c5777058",
-      "after": "30b8ed008d6f8fe84c2bb93050be80ebe14ec05475b33927d660a55bee08c127"
+      "before": "30b8ed008d6f8fe84c2bb93050be80ebe14ec05475b33927d660a55bee08c127",
+      "after": "580f1ce804f573c0e59882b39e166c74b48005265924b1cca6daa56137d149ed"
     },
     "src/content/docs/cad/index.md": {
-      "before": "fcb5f63e579f80ede7b2f0ebd7c313ea3c529b43fa0a5760369f420b61dadd0e",
-      "after": "512e46242b8d4f83c3f86196d11935e2b25337c9f597a3beb127a6b477f8ec17"
+      "before": "512e46242b8d4f83c3f86196d11935e2b25337c9f597a3beb127a6b477f8ec17",
+      "after": "0c166c5c4f98d4fe0b5b8b0421beeeb6db5a30aa8815420f656daa0eeda57999"
     }
   },
   "operations": [
@@ -303,66 +767,158 @@
         "public/cad/autolisp/ill/ARCQSEL.svg",
         "public/cad/autolisp/ill/ARCQSELA.svg",
         "public/cad/autolisp/ill/ARRAYQSELECT.svg",
+        "public/cad/autolisp/ill/ATT2M.svg",
+        "public/cad/autolisp/ill/BAC.svg",
         "public/cad/autolisp/ill/BDQSEL.svg",
         "public/cad/autolisp/ill/BLKMRG.svg",
         "public/cad/autolisp/ill/BLKXP.svg",
+        "public/cad/autolisp/ill/BLKZERO.svg",
         "public/cad/autolisp/ill/BLOCKCAPS.svg",
+        "public/cad/autolisp/ill/BN0.svg",
+        "public/cad/autolisp/ill/BOXBOUND.svg",
+        "public/cad/autolisp/ill/BOXVIEW.svg",
         "public/cad/autolisp/ill/BQSEL.svg",
         "public/cad/autolisp/ill/BQSELA.svg",
+        "public/cad/autolisp/ill/BRKALL.svg",
+        "public/cad/autolisp/ill/BRKATANGLES.svg",
+        "public/cad/autolisp/ill/BRKSPINE.svg",
+        "public/cad/autolisp/ill/CAPP.svg",
+        "public/cad/autolisp/ill/CB.svg",
+        "public/cad/autolisp/ill/CHORD.svg",
+        "public/cad/autolisp/ill/COLBBB.svg",
+        "public/cad/autolisp/ill/COPYINPLACE.svg",
+        "public/cad/autolisp/ill/CPLAN.svg",
+        "public/cad/autolisp/ill/CREP.svg",
+        "public/cad/autolisp/ill/CURVEBREAK.svg",
+        "public/cad/autolisp/ill/CURVETOSTRAIGHT.svg",
+        "public/cad/autolisp/ill/CWORLD.svg",
         "public/cad/autolisp/ill/D2B.svg",
-        "public/cad/autolisp/ill/D2BCFG.svg",
         "public/cad/autolisp/ill/D2F.svg",
+        "public/cad/autolisp/ill/DCOMBO.svg",
         "public/cad/autolisp/ill/DQSEL.svg",
         "public/cad/autolisp/ill/DQSELA.svg",
+        "public/cad/autolisp/ill/DSTTREE.svg",
+        "public/cad/autolisp/ill/DTAPER.svg",
+        "public/cad/autolisp/ill/DWY.svg",
+        "public/cad/autolisp/ill/DYNROTBLOCK.svg",
+        "public/cad/autolisp/ill/ENTDUMP.svg",
+        "public/cad/autolisp/ill/EXPLAYALL.svg",
+        "public/cad/autolisp/ill/EZBLKZERO.svg",
         "public/cad/autolisp/ill/FINDSEL.svg",
+        "public/cad/autolisp/ill/FLAYFREEZE.svg",
+        "public/cad/autolisp/ill/FLAYRENAME.svg",
+        "public/cad/autolisp/ill/FLAYTHAW.svg",
         "public/cad/autolisp/ill/FQS.svg",
+        "public/cad/autolisp/ill/GDL.svg",
         "public/cad/autolisp/ill/GEOQSEL.svg",
         "public/cad/autolisp/ill/GEOQSELA.svg",
+        "public/cad/autolisp/ill/GORE.svg",
         "public/cad/autolisp/ill/HPQSEL.svg",
         "public/cad/autolisp/ill/HQSEL.svg",
         "public/cad/autolisp/ill/HQSELA.svg",
         "public/cad/autolisp/ill/HSOLQSEL.svg",
         "public/cad/autolisp/ill/IMGD2B.svg",
+        "public/cad/autolisp/ill/IMGSC.svg",
+        "public/cad/autolisp/ill/IMGSR.svg",
+        "public/cad/autolisp/ill/JOINRIGHTANGLES.svg",
         "public/cad/autolisp/ill/LAYCB.svg",
+        "public/cad/autolisp/ill/LCAPS.svg",
         "public/cad/autolisp/ill/LENGTHQUICKSELECT.svg",
         "public/cad/autolisp/ill/LINQSEL.svg",
         "public/cad/autolisp/ill/LINQSELA.svg",
+        "public/cad/autolisp/ill/LISPY.svg",
         "public/cad/autolisp/ill/LQSEL.svg",
         "public/cad/autolisp/ill/LQSELA.svg",
+        "public/cad/autolisp/ill/MIDPOINTCONNECT.svg",
+        "public/cad/autolisp/ill/MPJ.svg",
+        "public/cad/autolisp/ill/MPJC.svg",
+        "public/cad/autolisp/ill/MPM.svg",
+        "public/cad/autolisp/ill/MRROT.svg",
+        "public/cad/autolisp/ill/MTEXT2MLEADER.svg",
+        "public/cad/autolisp/ill/MTFIT.svg",
+        "public/cad/autolisp/ill/NEWLENGTH.svg",
+        "public/cad/autolisp/ill/NOPLOTLAYFRZ.svg",
+        "public/cad/autolisp/ill/PLDASH.svg",
+        "public/cad/autolisp/ill/PLDIVIDE.svg",
+        "public/cad/autolisp/ill/PLNSPLIT.svg",
         "public/cad/autolisp/ill/PLOUTLINE.svg",
-        "public/cad/autolisp/ill/PLOUTLINECFG.svg",
         "public/cad/autolisp/ill/PLQSEL.svg",
         "public/cad/autolisp/ill/PLQSELA.svg",
+        "public/cad/autolisp/ill/PLSPLIT.svg",
+        "public/cad/autolisp/ill/PSCTB.svg",
+        "public/cad/autolisp/ill/PSFR.svg",
         "public/cad/autolisp/ill/QTYBASE.svg",
         "public/cad/autolisp/ill/QUICKMASK.svg",
+        "public/cad/autolisp/ill/RADLEN.svg",
+        "public/cad/autolisp/ill/RADPICK.svg",
+        "public/cad/autolisp/ill/RADTAG.svg",
+        "public/cad/autolisp/ill/RADTICK.svg",
+        "public/cad/autolisp/ill/RB.svg",
+        "public/cad/autolisp/ill/RCURVE.svg",
+        "public/cad/autolisp/ill/RNDCAP.svg",
+        "public/cad/autolisp/ill/RROT.svg",
+        "public/cad/autolisp/ill/RSCALE.svg",
+        "public/cad/autolisp/ill/RTA.svg",
+        "public/cad/autolisp/ill/RTAX.svg",
         "public/cad/autolisp/ill/SELECTBYCOLOR.svg",
         "public/cad/autolisp/ill/SELECTBYLINETYPE.svg",
         "public/cad/autolisp/ill/SELECTSIMILARBYCOLOR.svg",
+        "public/cad/autolisp/ill/SHARPCORNERS.svg",
+        "public/cad/autolisp/ill/SUPERBREAK.svg",
         "public/cad/autolisp/ill/T2M.svg",
+        "public/cad/autolisp/ill/TEXTFLIP.svg",
         "public/cad/autolisp/ill/TQSEL.svg",
         "public/cad/autolisp/ill/TQSELA.svg",
+        "public/cad/autolisp/ill/TWINOFFSET.svg",
+        "public/cad/autolisp/ill/TXT2DIM.svg",
+        "public/cad/autolisp/ill/TXTLIST.svg",
+        "public/cad/autolisp/ill/TXTMRG.svg",
+        "public/cad/autolisp/ill/TXTMRGROT.svg",
         "public/cad/autolisp/ill/TYLSEL.svg",
+        "public/cad/autolisp/ill/UNWRAPTEXT.svg",
         "public/cad/autolisp/ill/VP2NV.svg",
+        "public/cad/autolisp/ill/VP2PL.svg",
+        "public/cad/autolisp/ill/VPL.svg",
+        "public/cad/autolisp/ill/VPLA.svg",
         "public/cad/autolisp/ill/VPLAYFRZ.svg",
         "public/cad/autolisp/ill/VPLAYTHAWALL.svg",
         "public/cad/autolisp/ill/VPLAYTHW.svg",
+        "public/cad/autolisp/ill/VPU.svg",
+        "public/cad/autolisp/ill/VPUA.svg",
         "public/cad/autolisp/ill/WQSEL.svg",
+        "public/cad/autolisp/ill/XRADPICK.svg",
         "public/cad/autolisp/ill/XRESETLAYERS.svg",
+        "public/cad/autolisp/ill/XRL.svg",
+        "public/cad/autolisp/ill/XRLA.svg",
         "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYEDIT.lsp",
+        "public/downloads/autolisp/EASYANNO.zip",
+        "public/downloads/autolisp/EASYCREATE.zip",
         "public/downloads/autolisp/EASYEDIT.zip",
-        "public/downloads/autolisp/EASYWORKFLOW.lsp",
+        "public/downloads/autolisp/EASYLAYER.zip",
+        "public/downloads/autolisp/EASYSELECT.zip",
+        "public/downloads/autolisp/EASYTEXT.zip",
+        "public/downloads/autolisp/EASYTRANSFORM.zip",
         "public/downloads/autolisp/EASYWORKFLOW.zip",
-        "public/downloads/autolisp/commands/BLKMRG.lsp",
-        "public/downloads/autolisp/commands/BLOCKCAPS.lsp",
+        "public/downloads/autolisp/commands/BOXBOUND.lsp",
         "public/downloads/autolisp/commands/D2B.lsp",
-        "public/downloads/autolisp/commands/D2BCFG.lsp",
         "public/downloads/autolisp/commands/D2F.lsp",
+        "public/downloads/autolisp/commands/DCOMBO.lsp",
+        "public/downloads/autolisp/commands/DTAPER.lsp",
+        "public/downloads/autolisp/commands/GDL.lsp",
+        "public/downloads/autolisp/commands/GORE.lsp",
         "public/downloads/autolisp/commands/IMGD2B.lsp",
+        "public/downloads/autolisp/commands/LISPY.lsp",
+        "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp",
+        "public/downloads/autolisp/commands/PLDASH.lsp",
         "public/downloads/autolisp/commands/PLOUTLINE.lsp",
-        "public/downloads/autolisp/commands/PLOUTLINECFG.lsp",
-        "public/downloads/autolisp/commands/VP2NV.lsp",
-        "public/downloads/autolisp/commands/XRESETLAYERS.lsp"
+        "public/downloads/autolisp/commands/RADPICK.lsp",
+        "public/downloads/autolisp/commands/RADTAG.lsp",
+        "public/downloads/autolisp/commands/TXTMRG.lsp",
+        "public/downloads/autolisp/commands/TXTMRGROT.lsp",
+        "public/downloads/autolisp/commands/XRADPICK.lsp",
+        "public/downloads/autolisp/commands/XRL.lsp",
+        "public/downloads/autolisp/commands/XRLA.lsp",
+        "public/js/autolisp.css"
       ]
     },
     {
@@ -379,9 +935,38 @@
       "source": "data/cad/autolisp/release/text-replacements.json"
     },
     {
+      "type": "retire_public",
+      "paths": [
+        "public/cad/autolisp/ill/BOXBOUNDCFG.svg",
+        "public/cad/autolisp/ill/D2BCFG.svg",
+        "public/cad/autolisp/ill/DCCFG.svg",
+        "public/cad/autolisp/ill/GDLCFG.svg",
+        "public/cad/autolisp/ill/GORECFG.svg",
+        "public/cad/autolisp/ill/LAYCFG.svg",
+        "public/cad/autolisp/ill/LISPYCFG.svg",
+        "public/cad/autolisp/ill/PLDASHCFG.svg",
+        "public/cad/autolisp/ill/PLOUTLINECFG.svg",
+        "public/cad/autolisp/ill/RADCFG.svg",
+        "public/cad/autolisp/ill/TXTMRGCFG.svg",
+        "public/cad/autolisp/ill/XRLCONFIG.svg",
+        "public/downloads/autolisp/commands/BOXBOUNDCFG.lsp",
+        "public/downloads/autolisp/commands/D2BCFG.lsp",
+        "public/downloads/autolisp/commands/DCCFG.lsp",
+        "public/downloads/autolisp/commands/GDLCFG.lsp",
+        "public/downloads/autolisp/commands/GORECFG.lsp",
+        "public/downloads/autolisp/commands/LAYCFG.lsp",
+        "public/downloads/autolisp/commands/LISPYCFG.lsp",
+        "public/downloads/autolisp/commands/PLDASHCFG.lsp",
+        "public/downloads/autolisp/commands/PLOUTLINECFG.lsp",
+        "public/downloads/autolisp/commands/RADCFG.lsp",
+        "public/downloads/autolisp/commands/TXTMRGCFG.lsp",
+        "public/downloads/autolisp/commands/XRLCONFIG.lsp"
+      ]
+    },
+    {
       "type": "reindex_pagefind",
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "d68094f9e7a96a1dc5b3e3d8c19f871f3a146e961b73223c3280d09475479ae9"
+  "checksum": "fd821a814e39170465c637c3bdf2bd3d03ff077f0c5489dfd62156cf432204d0"
 }

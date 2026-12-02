@@ -9,6 +9,7 @@
 ;;; submittal.
 ;;;
 ;;; Command: NOPLOTLAYFRZ   Aliases: NPLF
+;;; Settings: LAYCFG (included in this file)
 ;;; From the EASYLAYER suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -223,6 +224,41 @@
 )
 
 (defun EL:std-global-freeze-patterns () (EL:cfg-freeze))
+
+(defun EL:cfg-show ()
+  (princ "\n---------------- EASYLAYER SETTINGS ----------------")
+  (princ (strcat "\n  Freeze      : " (EL:cfg-text (EL:cfg-freeze))))
+  (princ (strcat "\n  NoplotOnly  : " (EL:cfg-text (EL:cfg-noplotonly))))
+  (princ "\n----------------------------------------------------")
+)
+
+(defun EL:cfg-ask (key label / s)
+  (setq s (getstring T (strcat "\n  " label " (Enter = keep, . = clear): ")))
+  (if (/= s "") (setenv key s))
+)
+
+(defun EL:cmd-LAYCFG ( / kw done)
+  (setq done nil)
+  (while (not done)
+    (EL:cfg-show)
+    (initget "Freeze Noplotonly Reset Done")
+    (setq kw (getkword "\n  [Freeze/Noplotonly/Reset/Done] <Done>: "))
+    (cond
+      ((or (null kw) (= kw "Done")) (setq done T))
+      ((= kw "Freeze")
+       (EL:cfg-ask "EasyLayerFreeze" "Layer patterns to freeze and set no-plot, comma separated"))
+      ((= kw "Noplotonly")
+       (EL:cfg-ask "EasyLayerNoPlotOnly" "Layer patterns to set no-plot but never freeze"))
+      ((= kw "Reset")
+       (foreach k '("EasyLayerFreeze" "EasyLayerNoPlotOnly") (setenv k ""))
+       (princ "\n  Settings reset to defaults.")
+      )
+    )
+  )
+  (princ)
+)
+
+(defun c:LAYCFG () (EL:guard 'EL:cmd-LAYCFG))
 
 (defun EL:guard (fn / *error* saved)
   (setq saved (mapcar (function (lambda (v) (cons v (getvar v)))) '("CMDECHO" "EXPERT" "OSMODE")))

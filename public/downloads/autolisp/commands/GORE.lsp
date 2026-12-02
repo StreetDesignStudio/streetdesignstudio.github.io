@@ -7,6 +7,7 @@
 ;;; that reach its edges.
 ;;;
 ;;; Command: GORE
+;;; Settings: GORECFG (included in this file)
 ;;; From the EASYCREATE suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -92,6 +93,11 @@
       )
     )
   )
+)
+
+(defun c:GORECFG ( / )
+  (gore:show-settings)
+  (princ)
 )
 
 (defun gore:build-specs (pt1 pt2 / ang tickang halflen total n k d midpt a b specs)

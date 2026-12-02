@@ -8,6 +8,7 @@
 ;;; outlines you can hatch, render or export.
 ;;;
 ;;; Command: PLOUTLINE   Aliases: PLO
+;;; Settings: PLOUTLINECFG (included in this file)
 ;;; From the EASYEDIT suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -131,6 +132,15 @@
     )
   )
   (setvar "CMDECHO" oldce)
+  (princ)
+)
+
+(defun c:PLOUTLINECFG ( / kw)
+  (if (not *PLO:erase*) (setq *PLO:erase* "Keep"))
+  (initget "Keep Erase")
+  (if (setq kw (getkword (strcat "\nAfter outlining, originals [Keep/Erase] <" *PLO:erase* ">: ")))
+    (setq *PLO:erase* kw))
+  (princ (strcat "\nPLOUTLINE originals: " *PLO:erase*))
   (princ)
 )
 

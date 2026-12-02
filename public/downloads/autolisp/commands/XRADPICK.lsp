@@ -7,7 +7,7 @@
 ;;; binding it.
 ;;;
 ;;; Command: XRADPICK
-;;; Also loads: RADCFG (used by XRADPICK)
+;;; Settings: RADCFG (included in this file)
 ;;; From the EASYANNO suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).

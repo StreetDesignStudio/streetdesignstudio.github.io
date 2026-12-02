@@ -7,7 +7,7 @@
 ;;; Use it: Label every curve radius on a plan in one pass.
 ;;;
 ;;; Command: RADTAG
-;;; Also loads: RADCFG (used by RADTAG)
+;;; Settings: RADCFG (included in this file)
 ;;; From the EASYANNO suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).

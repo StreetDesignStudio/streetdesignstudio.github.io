@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 302" role="img" font-family="'Albert Sans',Arial,Helvetica,sans-serif"><title>MRROT: Move, then rotate by reference</title><style>
-.B{animation:aB 8s infinite}.A{animation:aA 8s infinite}.K{animation:aK 8s infinite}
-.k1{animation:k1 8s infinite}.k2{animation:k2 8s infinite}.k3{animation:k3 8s infinite}.k4{animation:k4 8s infinite}.kc{animation:kc 8s infinite}
-.tc{animation:tc 8s infinite}.c1{animation:c1 8s infinite}.c2{animation:c2 8s infinite}.tp{animation:tp 8s infinite}.cur{animation:cur 8s infinite}.car{animation:car .8s infinite}
+.B{animation:aB 10s infinite}.A{animation:aA 10s infinite}.K{animation:aK 10s infinite}
+.k1{animation:k1 10s infinite}.k2{animation:k2 10s infinite}.k3{animation:k3 10s infinite}.k4{animation:k4 10s infinite}.kc{animation:kc 10s infinite}
+.tc{animation:tc 10s infinite}.c1{animation:c1 10s infinite}.c2{animation:c2 10s infinite}.tp{animation:tp 10s infinite}.cur{animation:cur 10s infinite}.car{animation:car .8s infinite}
 @keyframes aB{0%,46%{opacity:1}54%,93%{opacity:0}100%{opacity:1}}
 @keyframes aA{0%,48%{opacity:0}56%,93%{opacity:1}100%{opacity:0}}
 @keyframes aK{0%,11%{opacity:0}12%,48%{opacity:1}54%,100%{opacity:0}}

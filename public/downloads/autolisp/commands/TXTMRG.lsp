@@ -8,6 +8,7 @@
 ;;; masked paragraph.
 ;;;
 ;;; Command: TXTMRG   Aliases: TXTM, TEXTMERGE
+;;; Settings: TXTMRGCFG (included in this file)
 ;;; From the EASYTEXT suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
@@ -232,6 +233,26 @@
 
 (defun TXTMRG:defaults ()
   (if (null *txtmrg:delete*) (setq *txtmrg:delete* T))
+  (princ)
+)
+
+(defun c:TXTMRGCFG ( / kw)
+  (TXTMRG:defaults)
+  (princ "\n====================================")
+  (princ "\n   TXTMRG SETTINGS")
+  (princ "\n====================================")
+  (princ (strcat "\n  D  Sources after merge  [" (if *txtmrg:delete* "DELETE" "KEEP") "]"))
+  (princ "\n------------------------------------")
+  (princ "\n  Q  Done, return to command")
+  (princ "\n====================================")
+  (initget "D Q")
+  (setq kw (getkword "\nOption [D/Q] <Q>: "))
+  (cond
+    ((= kw "D")
+      (setq *txtmrg:delete* (not *txtmrg:delete*))
+      (princ (strcat "\n  TXTMRG sources after merge is now: " (if *txtmrg:delete* "DELETE" "KEEP")))
+    )
+  )
   (princ)
 )
 

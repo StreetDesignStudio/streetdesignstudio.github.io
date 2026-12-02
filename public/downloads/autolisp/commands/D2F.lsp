@@ -6,7 +6,7 @@
 ;;; Use it: Bring text and dimensions above everything else.
 ;;;
 ;;; Command: D2F
-;;; Also loads: D2BCFG (used by D2F)
+;;; Settings: D2BCFG (included in this file)
 ;;; From the EASYWORKFLOW suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).

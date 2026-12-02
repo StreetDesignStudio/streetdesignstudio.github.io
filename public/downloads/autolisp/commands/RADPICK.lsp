@@ -6,7 +6,7 @@
 ;;; Use it: Add one missing radius label after RADTAG.
 ;;;
 ;;; Command: RADPICK
-;;; Also loads: RADCFG (used by RADPICK)
+;;; Settings: RADCFG (included in this file)
 ;;; From the EASYANNO suite. Loading both this file and the suite is safe.
 ;;; Load with APPLOAD, or add the file to the Startup Suite.
 ;;; Requires full AutoCAD for Windows (Visual LISP and ActiveX).
