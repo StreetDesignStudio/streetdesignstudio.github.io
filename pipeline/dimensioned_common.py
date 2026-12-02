@@ -128,7 +128,9 @@ class Canvas:
         self.d.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=outline,width=round(width))
         self.svg.append(f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="{fill or "none"}" stroke="{outline or "none"}" stroke-width="{width:g}"/>')
 
-    def arrow(self,a,b,color=None,width=4,double=False):
+    def arrow(self,a,b,color=None,width=4,double=False,*,purpose=None):
+        if purpose not in {'dimension', 'leader', 'drainage', 'measurement'}:
+            raise ValueError('Generic arrow requires an explicit technical purpose; use mutcd_arrows for traffic or turn symbols')
         color=color or P['blue'];self.line([a,b],color,width)
         angle=math.atan2(b[1]-a[1],b[0]-a[0]);length=14
         def head(p,t):
@@ -142,7 +144,7 @@ class Canvas:
         if ref_y is not None:
             for x in (x1,x2):self.line([(x,ref_y),(x,y+(-10 if y<ref_y else 10))],P['muted'],2)
         for x in (x1,x2):self.line([(x,y-10),(x,y+10)],P['ink'],2)
-        self.arrow((x1,y),(x2,y),P['ink'],2,True)
+        self.arrow((x1,y),(x2,y),P['ink'],2,True,purpose='dimension')
         tw=font(30,True).getlength(label)
         # Keep the full measurement line visible even when the label is wider
         # than a short physical feature. The label sits above, never over it.
@@ -155,7 +157,7 @@ class Canvas:
         if ref_x is not None:
             for y in (y1,y2):self.line([(ref_x,y),(x+(-10 if x<ref_x else 10),y)],P['muted'],2)
         for y in (y1,y2):self.line([(x-10,y),(x+10,y)],P['ink'],2)
-        self.arrow((x,y1),(x,y2),P['ink'],2,True)
+        self.arrow((x,y1),(x,y2),P['ink'],2,True,purpose='dimension')
         xx=x+20 if label_side=='right' else x-20
         tw=font(30,True).getlength(label)
         left=xx if label_side=='right' else xx-tw
@@ -190,6 +192,9 @@ class Canvas:
                           +'</desc><defs><style>'+font_css()+'</style></defs><rect width="1800" height="1200" fill="#fff"/>'
                           +''.join(self.svg)+'</svg>')
         row=dict(row)
+        if getattr(self, 'traffic_arrows', None):
+            row['traffic_arrow_standard'] = 'MUTCD / CA MUTCD source contours only'
+            row['traffic_arrows'] = self.traffic_arrows
         row.update(width=W,height=H,concept=True,dimensioned=True,src='/'+full.relative_to(ROOT/'public').as_posix(),
                    thumb='/'+thumb.relative_to(ROOT/'public').as_posix(),vector='/'+vector.relative_to(ROOT/'public').as_posix(),
                    dimensions={'measurements':self.dimensions},sha256=hashlib.sha256(full.read_bytes()).hexdigest(),bytes=full.stat().st_size)

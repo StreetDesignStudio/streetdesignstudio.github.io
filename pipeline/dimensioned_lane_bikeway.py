@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 
 from dimensioned_common import Canvas, P, ROOT, write_manifest
+from mutcd_arrows import straight_arrow
 
 FAMILY = 'lane-bikeway'
 MPP = '/ladot/mpp-531/01-policies-and-procedures/'
@@ -90,7 +91,7 @@ def finish(c, r, note1, note2=''):
 
 
 def arrow_up(c, x, y, color=None):
-    c.arrow((x, y + 60), (x, y - 60), color or P['emerald'], 7)
+    straight_arrow(c, (x, y + 60), (x, y - 60), color=color or P['emerald'])
 
 
 def band(c, x1, x2, y1, y2, color, label='', size=28):
@@ -374,8 +375,8 @@ def nacto_twoway():
     band(c,x,x+13*s,y1,y2,P['pale'])
     middle=x+6.5*s
     c.line([(middle,y1),(middle,y2)],P['yellow'],6,(20,18))
-    c.arrow((x+3.25*s,670),(x+3.25*s,510),P['emerald'],7)
-    c.arrow((x+9.75*s,510),(x+9.75*s,670),P['emerald'],7)
+    straight_arrow(c, (x+3.25*s,670), (x+3.25*s,510), color=P['emerald'])
+    straight_arrow(c, (x+9.75*s,510), (x+9.75*s,670), color=P['emerald'])
     c.dim_h(x,x+13*s,290,'13 ft overall recommendation',ref_y=y1)
     c.dim_h(x,middle,370,'6.5 ft geometric half',ref_y=y1)
     c.dim_h(middle,x+13*s,370,'6.5 ft geometric half',ref_y=y1)
@@ -537,7 +538,7 @@ def hdm_parallel():
     c.dim_h(path,road,300,'13 ft edge-to-edge separation = 5 + 8',ref_y=y1)
     c.dim_h(path,shoulder,860,'5 ft < 10 ft: continuous-barrier provision applies',ref_y=y2)
     c.text(160,665,'Continuous\nbarrier',28,P['emerald'],True)
-    c.arrow((345,715),(path+2.7*s,715),P['emerald'],3)
+    c.arrow((345,715),(path+2.7*s,715),P['emerald'],3,purpose='leader')
     r=meta('hdm-parallel-road-datums',title,
         'The plan shows the path-to-roadway minimum as five feet plus the road shoulder, while the continuous-barrier trigger is measured from the road shoulder edge, not the vehicle traveled way.',
         'HDM','Index 1003.1(7) requires 5 ft plus the standard road shoulder between traveled ways. The unpaved separation excludes curbs and sidewalks. A separation under 10 ft from the shoulder edge calls for a continuous barrier; freeway clear-zone requirements also apply.',HDM_URL,'Separation from parallel street/highway',
@@ -564,7 +565,7 @@ def hdm_direction():
         if path==5:arrow_up(c,x+4.5*s,610)
         else:
             arrow_up(c,x+4*s,610)
-            c.arrow((x+8*s,550),(x+8*s,670),P['emerald'],7)
+            straight_arrow(c, (x+8*s,550), (x+8*s,670), color=P['emerald'])
         c.text(left+50,805,'Shoulders are not traveled way.',28,P['muted'],width=705)
     r=meta('hdm-direction-corridor-width',title,
         'Two plans distinguish the rare one-way five-foot path floor from the normal two-way eight-foot floor, then add the off-structure shoulders to expose the required surface footprint.',
@@ -595,8 +596,8 @@ def hdm_crossslope():
     c.text(560,480,'2% path cross slope',32,P['emerald'],True)
     c.text(315,735,'Path: 1%–2% source range',29,P['ink'],True)
     c.text(315,790,'Shoulders: 2%–5%, sloping away',29,P['ink'],True)
-    c.arrow((245,570),(170,607),P['blue'],5)
-    c.arrow((1130,715),(1230,765),P['blue'],5)
+    c.arrow((245,570),(170,607),P['blue'],5,purpose='drainage')
+    c.arrow((1130,715),(1230,765),P['blue'],5,purpose='drainage')
     c.text(315,890,'10 ft × 0.02 = 0.20 ft = 2.4 in     |     2 ft × 0.05 = 0.10 ft = 1.2 in',32,P['emerald'],True)
     r=meta('hdm-crossslope-elevation-budget',title,
         'An exaggerated section translates the path and shoulder percentages into inches of cross-section drop, while showing the shoulder on each side draining away from the traveled way.',

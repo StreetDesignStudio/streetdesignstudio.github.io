@@ -72,6 +72,51 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          405.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          376,
+          598,
+          434,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1327.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          1298,
+          598,
+          1356,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -139,8 +184,8 @@
         }
       ]
     },
-    "sha256": "36057cafee35e65c7c5257d8adf31550c88ab538dfe36930d23ca50bcce6c034",
-    "bytes": 111682,
+    "sha256": "e70f090c685feea0c3dc6d8d7efe72bc77cdb3ffe4545524c6bf02b99dfaee5c",
+    "bytes": 112978,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -207,6 +252,72 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          650,
+          576
+        ],
+        "length": 140,
+        "heading": 90,
+        "bounds": [
+          578,
+          521,
+          722,
+          631
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1450.0,
+          450.0
+        ],
+        "length": 130.0,
+        "heading": 270.0,
+        "bounds": [
+          1383,
+          425,
+          1517,
+          475
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          420.0,
+          675.0
+        ],
+        "length": 130.0,
+        "heading": 90.0,
+        "bounds": [
+          353,
+          650,
+          487,
+          700
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -246,8 +357,8 @@
         }
       ]
     },
-    "sha256": "e98129e559eadfdfb498cb9997bfe526edbcd3dc7c2164b893d9625f22423fd1",
-    "bytes": 115348,
+    "sha256": "289021604e28d01d0fee47c766f54e5f58f6fc876fc0b8d185f47409d24b25a0",
+    "bytes": 117418,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -321,6 +432,51 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          740,
+          540
+        ],
+        "length": 160,
+        "heading": 270,
+        "bounds": [
+          658,
+          477,
+          822,
+          603
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          910,
+          645
+        ],
+        "length": 160,
+        "heading": 90,
+        "bounds": [
+          828,
+          582,
+          992,
+          708
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -402,8 +558,8 @@
         }
       ]
     },
-    "sha256": "bc692bcab519a78de15fd6e4c6f3efed830dc67fc597f4b116e9816b6da90a5f",
-    "bytes": 94696,
+    "sha256": "dcf9d788a3b7b2d725c748e5f53cf4452d78f1c3150960bee2ce9b276c76839f",
+    "bytes": 97102,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -471,6 +627,51 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          350,
+          590
+        ],
+        "length": 180,
+        "heading": 270,
+        "bounds": [
+          258,
+          520,
+          442,
+          660
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          1430,
+          590
+        ],
+        "length": 180,
+        "heading": 90,
+        "bounds": [
+          1338,
+          520,
+          1522,
+          660
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -538,8 +739,8 @@
         }
       ]
     },
-    "sha256": "06bcce7842f9a423b5660bc80979f35bb438b91ef68b87c50e014a93073f13eb",
-    "bytes": 92850,
+    "sha256": "64980708be8e8114515e7dea6ca849e28d8897cbb9ab9af617659e99ed518629",
+    "bytes": 95536,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -607,6 +808,93 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          755,
+          520
+        ],
+        "length": 170,
+        "heading": 270,
+        "bounds": [
+          668,
+          454,
+          842,
+          586
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          755,
+          720
+        ],
+        "length": 170,
+        "heading": 90,
+        "bounds": [
+          668,
+          654,
+          842,
+          786
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1335.0,
+          350.0
+        ],
+        "length": 130.0,
+        "heading": 270.0,
+        "bounds": [
+          1268,
+          325,
+          1402,
+          375
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1320.0,
+          880.0
+        ],
+        "length": 130.0,
+        "heading": 90.0,
+        "bounds": [
+          1253,
+          855,
+          1387,
+          905
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -674,8 +962,8 @@
         }
       ]
     },
-    "sha256": "7731954b5f3e762d7850c7ccdeea49fde8215f8fe9a300d96775ce9a87c4a9e1",
-    "bytes": 85034,
+    "sha256": "3cfabf108b0fa06bd4c786bdd4ad3363b4fb106be4431b38ecba0037f9e66213",
+    "bytes": 88338,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -737,6 +1025,30 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          875.0,
+          560.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          783,
+          526,
+          967,
+          594
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -762,8 +1074,8 @@
         }
       ]
     },
-    "sha256": "a24b8031ca50a3d86cc15fedb7cb424466371d09e2707b56005d570568424e0d",
-    "bytes": 98738,
+    "sha256": "c8ee703642c19691c2f35d657884059ab3ed5d7ed163bdf7edcd8ab1a5037121",
+    "bytes": 99600,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -835,6 +1147,72 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          340,
+          675
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          274,
+          588,
+          406,
+          762
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          690.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          661,
+          598,
+          719,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1034.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          1005,
+          598,
+          1063,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -902,8 +1280,8 @@
         }
       ]
     },
-    "sha256": "e607afb5e7909fb41f44ca4ef7bfce32c3b7fe0c0a1901b7dda563a73caaeceb",
-    "bytes": 112958,
+    "sha256": "91812698200e0e7ebed8ce0045ea28392c79d8cb05dab8bc2138b28fa3bd8d37",
+    "bytes": 115214,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -976,6 +1354,51 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          633.747258045114,
+          596.252741954886
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          567,
+          509,
+          700,
+          684
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          752.541197284454,
+          477.458802715546
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          686,
+          390,
+          819,
+          565
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1057,8 +1480,8 @@
         }
       ]
     },
-    "sha256": "73d179f397687684fb44aa517d7b06cc35b85253ad81e8ca5bde926a40703c6f",
-    "bytes": 111424,
+    "sha256": "970f2483640b2fe915ef3f9d563f06f4ef6026b27444671c5244bc130e83f567",
+    "bytes": 118574,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -1280,6 +1703,51 @@
     },
     "recipe": "orthographic-measurement-detail",
     "source_label": "Source guide",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "right",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          1450,
+          747
+        ],
+        "length": 135,
+        "heading": 90,
+        "bounds": [
+          1380,
+          694,
+          1520,
+          800
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1290.0,
+          630.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          1198,
+          596,
+          1382,
+          664
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1347,8 +1815,8 @@
         }
       ]
     },
-    "sha256": "1896b13d6b0de1bf9d3926f4f3a70f3519e8e99a69495b64ea594c17373c44c3",
-    "bytes": 123866,
+    "sha256": "f78a2d78a9cde0f7d98d9ff23495291b080b3b12350881492607654edf9000c7",
+    "bytes": 128116,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -1421,6 +1889,30 @@
       "date": "2026-12-01"
     },
     "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          950.0,
+          530.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          858,
+          496,
+          1042,
+          564
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1474,8 +1966,8 @@
         }
       ]
     },
-    "sha256": "95d1ddeae48fbbaecf619ff960048b3b14c279402f834b16baaf6eaeaf42b4a1",
-    "bytes": 94660,
+    "sha256": "c60f95ac1d6ecdc32d1cbdeb20c52757ebf5b05c1f032de50984d6b6e4b0acff",
+    "bytes": 95438,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {

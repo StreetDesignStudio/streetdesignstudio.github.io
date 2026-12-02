@@ -17,6 +17,9 @@ GENERATORS=('illustration_curation.py','dimensioned_signals.py','dimensioned_ope
 def _fingerprint():
     paths=[ROOT/'pipeline'/name for name in GENERATORS]
     paths += [Path(__file__),ROOT/'pipeline/dimensioned_common.py',ROOT/'pipeline/illustration_sources.py',
+              ROOT/'pipeline/mutcd_arrows.py',DATA/'source-assets/mutcd-arrows.json',
+              ROOT/'pipeline/mutcd_sign_symbols.py',DATA/'source-assets/mutcd-w16-7p.json',
+              DATA/'source-assets/mutcd-w16-7p-21x15.svg',
               ROOT/'pipeline/illustrations_sections.py',ROOT/'pipeline/illustrations_guidance_signals.py',
               ROOT/'pipeline/illustrations_guidance_operations.py',DATA/'curation-audit.json',
               DATA/'bundles/manifest.json',DATA/'bundles/source-allowlist.json']

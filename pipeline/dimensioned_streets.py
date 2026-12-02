@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from dimensioned_common import Canvas, P, ROOT, write_manifest
+from mutcd_arrows import draw_arrow, straight_arrow
 
 OLD = {r['id']: r for r in json.loads((ROOT/'data/illustrations/guidance-streets.json').read_text())}
 ADA = '/ada/curb-ramps/01-pages-1-19/'
@@ -93,7 +94,7 @@ def callout(c, points, value, width=320):
 
 
 def lane_arrow(c, x, y, direction=1, length=100, color=None):
-    c.arrow((x-length/2*direction, y), (x+length/2*direction, y), color or P['emerald'], 5)
+    straight_arrow(c, (x-length/2*direction, y), (x+length/2*direction, y), color or P['emerald'])
 
 
 def bus(c, box, *, articulated=False):
@@ -150,8 +151,8 @@ def ada_clear_width():
     for y in (370,550,810):
         c.circle(257,y,13,P['ink']);c.circle(712,y,13,P['ink'])
     c.dim_h(270,700,600,'36 in min clear',ref_y=520)
-    c.arrow((485,805),(485,700),P['blue'],6)
-    c.arrow((485,460),(485,365),P['blue'],6)
+    straight_arrow(c, (485,805), (485,700), P['blue'])
+    straight_arrow(c, (485,460), (485,365), P['blue'])
     label(c,200,895,'Slab continues beyond the rails.',width=620)
     c.panel((930,220,1740,960),'SECTION / INSIDE-FACE MEASUREMENT')
     c.rect((1040,725,1650,790),P['cream'],P['muted'])
@@ -226,8 +227,8 @@ def ada_turning_landing():
     c.line([(520,940),(520,885),(980,885)],P['ink'],8)
     c.dim_h(230,730,325,'60 in min clear',ref_y=365)
     c.dim_v(365,865,140,'60 in min clear',ref_x=230)
-    c.arrow((450,920),(450,700),P['blue'],7)
-    c.arrow((450,700),(900,700),P['blue'],7)
+    draw_arrow(c, 475, 745, kind='right', length=225, heading=0, color=P['blue'])
+    straight_arrow(c, (780,735), (940,735), P['blue'])
     label(c,300,435,'CLEAR LANDING',color=P['emerald'],size=34)
     label(c,300,485,'Keep posts, rails and edge protection outside.',width=380)
     c.panel((1110,220,1740,960),'EXTENSION / SAME DIRECTION AS RUN')
@@ -237,7 +238,7 @@ def ada_turning_landing():
     c.dim_h(1340,1480,420,'12 in min',ref_y=580)
     label(c,1160,325,'Ramp run ends here',width=430)
     c.line([(1340,365),(1340,485)],P['muted'],2)
-    c.arrow((1190,715),(1510,715),P['blue'],6)
+    straight_arrow(c, (1190,715), (1510,715), P['blue'])
     label(c,1160,865,'To the start of the rail return.',width=520)
     clause='Intermediate landings between runs must be at least 60″ wide clear and 60″ long clear where ramps change direction (any change from linear).'
     r=metadata('ada-turning-landing-and-rail',title,'A 60-by-60-inch clear rectangle is kept free of rails and posts at a ramp direction change; an enlarged detail measures the 12-inch rail extension to the start of its return.',ADA,clause,ADA_URL,clause,'U.S. Access Board ADA Guide, Chapter 4',[
@@ -257,7 +258,7 @@ def curb_landing():
     c.poly([(720,550),(875,840),(720,840)],P['gray'],P['muted'])
     c.line([(150,840),(875,840)],P['ink'],6)
     c.dim_v(330,550,240,'4 ft min',ref_x=460)
-    c.arrow((590,740),(590,585),P['blue'],6)
+    straight_arrow(c, (590,740), (590,585), P['blue'])
     label(c,500,385,'LEVEL LANDING',color=P['emerald'])
     label(c,500,440,'≤ 2% in any direction',width=340)
     label(c,450,870,'CURB / STREET',color=P['muted'])
@@ -289,7 +290,7 @@ def gate_setback():
     c.line([(650,885),(1050,885)],P['ink'],12)
     c.rect((765,655,935,855),P['white'],P['muted'],3,radius=16)
     c.rect((785,800,915,830),P['blue'])
-    c.arrow((850,515),(850,590),P['emerald'],6)
+    straight_arrow(c, (850,515), (850,590), P['emerald'])
     c.dim_v(620,885,1150,'20 ft min',ref_x=1050)
     label(c,170,350,'STREET',color=P['white'])
     label(c,170,490,'CONTINUOUS SIDEWALK',color=P['emerald'])
@@ -315,8 +316,7 @@ def convenience_strip():
     label(c,200,365,'SIDEWALK',color=P['muted'])
     label(c,200,515,'PLANTING AREA',color=P['emerald'],size=36)
     label(c,185,720,'WALKABLE CONVENIENCE STRIP',color=P['emerald'])
-    c.arrow((330,865),(330,765),P['white'],5)
-    c.arrow((330,765),(180,765),P['emerald'],5)
+    draw_arrow(c, 800, 805, kind='left', length=140, heading=0, color=P['blue'])
     c.panel((1150,220,1740,960),'SECTION / STRIP AT BACK OF CURB')
     c.rect((1210,580,1390,750),P['pale'])
     c.rect((1390,580,1600,660),P['cream'],P['muted'])
@@ -344,7 +344,7 @@ def parking_meter():
     c.circle(910,495,23,P['emerald'])
     c.line([(910,495),(910,590)],P['muted'],2,dash=(10,7))
     c.dim_v(495,590,1010,'18–24 in',ref_x=910,label_side='left')
-    c.arrow((420,920),(750,920),P['white'],5)
+    straight_arrow(c, (830,885), (990,885), P['white'])
     label(c,360,875,'VEHICLE DIRECTION',color=P['white'])
     label(c,160,390,'AMENITY ZONE',color=P['emerald'])
     callout(c,[(910,495),(880,300),(620,300)],'Front end of the stall',width=380)
@@ -374,8 +374,8 @@ def pay_station():
     c.dim_h(220,870,615,'100 ft max: signs',ref_y=570)
     c.dim_h(870,1520,615,'100 ft max: signs',ref_y=570)
     label(c,625,430,'PAY STATION',color=P['emerald'])
-    c.arrow((640,485),(260,485),P['emerald'],4)
-    c.arrow((1090,485),(1480,485),P['emerald'],4)
+    straight_arrow(c, (640,485), (260,485), P['emerald'])
+    straight_arrow(c, (1090,485), (1480,485), P['emerald'])
     c.panel((60,700,870,960),'ACROSS THE CURB')
     c.rect((130,775,800,880),P['cream'])
     c.line([(130,880),(800,880)],P['ink'],5)
@@ -416,7 +416,7 @@ def parklet_edges():
     c.rect((440,805,850,835),P['pale'],P['emerald'],3)
     c.line([(130,805),(850,805)],P['emerald'],5)
     c.rect((440,885,850,925),P['road'])
-    c.arrow((590,870),(780,870),P['blue'],4)
+    c.arrow((590,870),(780,870),P['blue'],4,purpose='drainage')
     label(c,130,745,'Sidewalk',color=P['muted'])
     label(c,530,745,'Platform',color=P['emerald'])
     c.panel((980,700,1740,960),'TWO DETAILS THAT MUST WORK TOGETHER')
@@ -499,7 +499,7 @@ def boarding_area():
     c.dim_h(440,715,320,'60 in min (5 ft)',ref_y=340)
     c.dim_v(340,780,390,'96 in min (8 ft)',ref_x=440,label_side='left')
     label(c,455,425,'CLEAR AREA',color=P['emerald'],size=34)
-    c.arrow((690,730),(690,535),P['blue'],5)
+    straight_arrow(c, (680,735), (680,555), P['blue'])
     label(c,455,595,'Perpendicular to curb',width=220)
     c.panel((1070,220,1740,960),'SECTION / PERPENDICULAR SLOPE')
     c.poly([(1180,500),(1640,540),(1640,605),(1180,565)],P['cream'],P['muted'])
@@ -556,7 +556,7 @@ def dib_parking_clearances():
     c.rect((160,660,710,710),P['emerald']);c.rect((910,660,1060,710),P['emerald'])
     c.rect((1060,685,1620,735),P['emerald'])
     c.rect((710,630,910,750),P['pale'])
-    c.arrow((810,845),(810,380),P['blue'],6)
+    straight_arrow(c, (810,595), (810,415), P['blue'])
     c.dim_h(710,910,700,'5 ft min opening',ref_y=660)
     c.dim_v(630,750,450,'3 ft min',ref_x=580)
     c.dim_v(630,830,1490,'5 ft min',ref_x=1410,label_side='left')
@@ -694,8 +694,8 @@ def hdm_unpaved_crossing():
     c.dim_v(675,860,1190,'15 ft min paved',ref_x=1045)
     lane_arrow(c,415,595,1,260);lane_arrow(c,1390,595,-1,260)
     label(c,210,555,'PATH',color=P['emerald'],size=36)
-    c.arrow((880,360),(880,475),P['white'],6)
-    c.arrow((880,820),(880,705),P['white'],6)
+    straight_arrow(c, (880,360), (880,475), P['white'])
+    straight_arrow(c, (880,820), (880,705), P['white'])
     label(c,250,345,'UNPAVED ROAD / DRIVEWAY',color=P['muted'],width=390)
     callout(c,[(1045,330),(1360,310),(1390,310)],'Start of paving',width=280)
     callout(c,[(1045,515),(1370,460),(1400,460)],'Path edge',width=240)
@@ -717,8 +717,8 @@ def hdm_entry_obstacles():
         c.circle(x,575,25,P['orange'],P['ink'],3)
     c.dim_h(265,545,445,'5 ft min clear',ref_y=575)
     c.dim_h(595,875,445,'5 ft min clear',ref_y=575)
-    c.arrow((400,800),(400,650),P['blue'],6)
-    c.arrow((735,670),(735,815),P['blue'],6)
+    straight_arrow(c, (400,800), (400,650), P['blue'])
+    straight_arrow(c, (735,670), (735,815), P['blue'])
     label(c,280,305,'Two clear travel openings',size=34)
     label(c,210,890,'Measure object faces, not post centers.',width=740)
     c.panel((1100,220,1740,960),'ENTRY / INTERSECTION SETBACK')
@@ -727,7 +727,7 @@ def hdm_entry_obstacles():
     c.line([(1170,460),(1680,460)],P['ink'],5)
     c.circle(1375,765,25,P['orange'],P['ink'],3)
     c.dim_v(460,740,1590,'10–30 ft',ref_x=1400,label_side='left')
-    c.arrow((1375,535),(1375,675),P['blue'],6)
+    straight_arrow(c, (1375,535), (1375,675), P['blue'])
     label(c,1210,370,'CROSSING ROAD',color=P['white'])
     label(c,1180,835,'Straight approach to the obstacle.',width=480)
     r=metadata('hdm-path-entry-clear-openings',title,'Two plan details show five-foot clear face-to-face openings and the ten-to-thirty-foot setback from an intersection, with two directional travel openings through the obstacle line.',HDM,'Entry control bollards / posts',HDM_URL+'#page=16','Obstacles should be spaced to leave a minimum of 5 feet of clearance of paved area between obstacles (measured from face of obstacle to face of adjacent obstacle), positioned so an even number of bicycle travel lanes are created, and placed 10 to 30 feet back from an intersection.','Caltrans Highway Design Manual, Index 1003.1(17)',[
@@ -746,7 +746,7 @@ def drainage_slot():
     c.rect((150,480,1050,880),P['road'])
     c.line([(150,480),(1050,480)],P['ink'],6)
     c.poly([(310,590),(850,590),(960,785),(200,785)],P['pale'],P['emerald'],4)
-    c.arrow((210,535),(920,535),P['blue'],7)
+    c.arrow((210,535),(920,535),P['blue'],7,purpose='drainage')
     c.dim_v(480,590,650,'1–2 ft gap',ref_x=850)
     label(c,340,685,'EDGE ISLAND',color=P['emerald'],size=38)
     label(c,180,365,'SIDEWALK',color=P['muted'])

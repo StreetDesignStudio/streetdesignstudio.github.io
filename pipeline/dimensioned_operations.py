@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from lxml import html
 from dimensioned_common import Canvas, P, ROOT, write_manifest
+from mutcd_arrows import draw_arrow, straight_arrow
 from illustration_sources import prepared_manual
 
 
@@ -120,7 +121,7 @@ def build():
               ['3b19-p13','3b19-p05'],'crosswalks')
     for x,title in [(90,'Marked crosswalk'),(955,'No marked crosswalk')]:
         c.panel((x-20,235,x+755,950),title);road(c,(x+80,370,x+500,875))
-        c.arrow((x+290,820),(x+290,680),P['emerald'],7)
+        straight_arrow(c, (x+290,820), (x+290,680), P['emerald'])
         c.rect((x+80,640,x+500,670),P['ink'])
         c.text(x+100,890,'Approaching traffic',27)
     for y in (410,485):c.rect((170,y,590,y+18),P['emerald'])
@@ -149,7 +150,7 @@ def build():
     for x in range(235,1350,140):c.rect((x,300,x+65,435),P['white'])
     for x in range(260,1330,120):c.poly([(x,695),(x+60,695),(x+30,775)],P['white'])
     c.dim_v(435,695,1470,'20–50 ft',1390)
-    c.arrow((490,900),(490,805),P['emerald'],8);c.arrow((1080,900),(1080,805),P['emerald'],8)
+    straight_arrow(c, (490,900), (490,805), P['emerald']);straight_arrow(c, (1080,900), (1080,805), P['emerald'])
     c.callout([(1390,435),(1510,330)],'Near edge of crosswalk',180)
     c.text(290,545,'Yield line across the approach lanes',29,P['ink'],True)
     rows.append(finish(c,r,['SHOULD: when yield lines are used at a crosswalk across an uncontrolled multilane approach, place them 20–50 ft in advance.','Measure from the yield-line boundary facing the crossing to the nearest crosswalk edge. This is not the controlled-intersection 4-ft rule.']))
@@ -200,7 +201,7 @@ def build():
         c.rect((x-25,790,x+25,840),P['gray'],P['ink'],2);c.circle(x,810,10,P['orange'])
     c.dim_h(270,550,350,'60 in min',450);c.dim_v(450,730,620,'60 in min',550)
     c.dim_h(270,1270,940,'Passing spaces at least every 200 ft',730)
-    c.arrow((720,600),(1100,600),P['emerald'],7)
+    straight_arrow(c, (720,600), (1100,600), P['emerald'])
     c.callout([(1050,815),(1030,865)],'Bases remain outside the usable route',590)
     rows.append(finish(c,r,['SHOULD: maintain the existing width if practical. When60 in cannot be maintained continuously, provide60×60-in passing spaces at least every 200 ft.','The narrow connecting path is schematic; this plate does not establish a separate minimum route width or supersede applicable accessibility rules.']))
 
@@ -220,7 +221,7 @@ def build():
     c.line([(1120,335),(1120,845)],P['muted'],2,dash=(9,8))
     c.dim_h(1120,1250,590,'4 in max projection',495)
     c.dim_v(335,845,1580,'Below 7 ft',1250,label_side='left')
-    c.arrow((1320,790),(1490,790),P['emerald'],5)
+    straight_arrow(c, (1320,790), (1490,790), P['emerald'])
     rows.append(finish(c,r,['SHOULD: lower edging extends at least8 in above the walking surface with its bottom no more than2 in above it.','SHOULD: signs/devices mounted below7 ft above the temporary path project no more than4 in into the accessible facility.']))
 
     c,r=start('temporary-island-passage','Temporary island: section and clear pedestrian opening',
@@ -236,7 +237,7 @@ def build():
     c.rect((1460,390,1620,790),P['gray'],P['ink'],3,radius=18)
     c.rect((1170,390,1460,790),P['pale'])
     c.dim_h(1170,1460,875,'60 in min clear passage',790)
-    c.arrow((1315,740),(1315,440),P['emerald'],8)
+    straight_arrow(c, (1315,740), (1315,440), P['emerald'])
     c.text(1185,325,'Crossing route',28,P['emerald'],True)
     rows.append(finish(c,r,['SHOULD: island profile4 in high and at least12 in wide, with rounded or chamfered corners.','SHALL: at pedestrian crossings, shorten or open the island to provide at least60 in of clear passage.']))
 
@@ -292,8 +293,8 @@ def build():
     for x in (170,1630):c.line([(x,260),(x,915)],P['ink'],5)
     c.rect((170,260,490,915),P['pale']);c.rect((1310,260,1630,915),P['pale'])
     c.dim_h(170,490,340,'4 ft min clear',410);c.dim_h(1310,1630,340,'4 ft min clear',410)
-    c.arrow((320,800),(320,470),P['emerald'],6);c.arrow((1460,800),(1460,470),P['emerald'],6)
-    c.arrow((890,840),(890,735),P['muted'],7)
+    straight_arrow(c, (320,800), (320,470), P['emerald']);straight_arrow(c, (1460,800), (1460,470), P['emerald'])
+    straight_arrow(c, (890,840), (890,735), P['muted'])
     c.text(730,865,'Vehicle travel',27,P['ink'],True)
     rows.append(finish(c,r,['SHOULD NOT: use transverse rumble strips on roadways used by bicyclists unless a minimum4-ft clear path exists at each roadway edge or paved shoulder.','Both clear paths are outside the strip ends. The strip-array spacing shown is schematic and is not a separate spacing prescription.']))
 
@@ -305,7 +306,7 @@ def build():
     c.dim_v(450,590,1530,'More than 6 in',1460,label_side='left')
     c.callout([(700,450),(560,310)],'Original alignment',400)
     c.callout([(1460,610),(1200,875)],'Displaced end of strip',500)
-    c.arrow((300,800),(300,600),P['emerald'],6);c.text(140,850,'Direction of travel',27)
+    straight_arrow(c, (300,770), (300,570), P['emerald']);c.text(140,850,'Direction of travel',27)
     rows.append(finish(c,r,['SHALL: when a strip skews more than6 in from one end to the other, readjust it to the original placement.','The6-in value is end-to-end longitudinal displacement. It is not the lateral shift of the whole strip or the spacing between strips.']))
 
     c,r=start('work-beyond-traveled-way','Work offset: curb face and traveled-way edge differ',
@@ -314,7 +315,7 @@ def build():
         c.panel((x-20,240,x+750,945),title);road(c,(x+80,375,x+270,850))
         c.rect((x+480,430,x+670,820),P['orange'],P['ink'],2)
         c.text(x+495,500,'Work\nactivity',29,P['white'],True)
-        c.arrow((x+175,800),(x+175,465),P['emerald'],7)
+        straight_arrow(c, (x+175,800), (x+175,465), P['emerald'])
     c.rect((360,375,385,850),P['gray'],P['ink'],2)
     c.dim_h(360,570,340,'More than 2 ft',430)
     c.dim_h(1230,1440,340,'15 ft or more',430)

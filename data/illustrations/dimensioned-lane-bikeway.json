@@ -70,6 +70,51 @@
     },
     "recipe": "orthographic-measurement-detail",
     "supplement_reason": "Parallel plans distinguish the local curb-to-stripe dimension from asphalt outside an assumed gutter, so a stated six-foot lane is not mistaken for six feet outside the gutter.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          507.5,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          484,
+          538,
+          531,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1285.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1262,
+          538,
+          1308,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -151,8 +196,8 @@
         }
       ]
     },
-    "sha256": "fbad7a0f01aa7fe4cd93714a9f3f477fb065d024b05a814bc05a3b7c93dc0c18",
-    "bytes": 91060,
+    "sha256": "48672c2728477ceadb992c1f4186f1a7038bc50f3544b135ca0a5dae3384a6bb",
+    "bytes": 92068,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -651,6 +696,51 @@
     },
     "recipe": "orthographic-measurement-detail",
     "supplement_reason": "Equal-width plans show how the same seven-foot pavement allocation can be divided into a five-foot lane and two-foot buffer, making the source footnote an explicit space-allocation decision.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          452.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          429,
+          538,
+          475,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1245.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1222,
+          538,
+          1268,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -732,8 +822,8 @@
         }
       ]
     },
-    "sha256": "d26d2fcb3c11492cc7eab3d5e06c39e6542c0d647cc75b20caa444f5f4d0e946",
-    "bytes": 88348,
+    "sha256": "037c22f8f5df4d515d99135141c7742e27035c83998356248dd5ab3b4e4c4f7f",
+    "bytes": 89344,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -1343,6 +1433,51 @@
     },
     "recipe": "orthographic-measurement-detail",
     "supplement_reason": "The plan dimensions the full two-way facility and each equal directional half, explaining why the overall recommendation cannot be reinterpreted as independent preferred passing widths in both directions.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          531.25,
+          590.0
+        ],
+        "length": 160.0,
+        "heading": 0.0,
+        "bounds": [
+          501,
+          508,
+          562,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1213.75,
+          590.0
+        ],
+        "length": 160.0,
+        "heading": 180.0,
+        "bounds": [
+          1183,
+          508,
+          1244,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1396,8 +1531,8 @@
         }
       ]
     },
-    "sha256": "57e6c72a873c665a150d1e5eb9ef0e29583f73325ff51b41e6e2813bff412e90",
-    "bytes": 101856,
+    "sha256": "de1ea06a5c6006fedd9c651c8e598964d2e66891d869218ed079beb81b523dfc",
+    "bytes": 103474,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {
@@ -2351,6 +2486,72 @@
     },
     "recipe": "orthographic-measurement-detail",
     "supplement_reason": "Two plans distinguish the rare one-way five-foot path floor from the normal two-way eight-foot floor, then add the off-structure shoulders to expose the required surface footprint.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          462.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          439,
+          548,
+          486,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1233.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1210,
+          548,
+          1257,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1441.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 180.0,
+        "bounds": [
+          1418,
+          548,
+          1465,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -2474,8 +2675,8 @@
         }
       ]
     },
-    "sha256": "0a11dd0171244e4a068a4306bf13c740926ecf08f22ebfa77efd6d776d60ab85",
-    "bytes": 104940,
+    "sha256": "edd3522c8b5d33033be19f6c391f0fb9515e6eeb54bb9c01c85c4754662b0daa",
+    "bytes": 106554,
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
   {

@@ -11,6 +11,7 @@ from html import unescape
 from pathlib import Path
 
 from dimensioned_common import Canvas, P, ROOT, write_manifest
+from mutcd_arrows import straight_arrow
 
 DATE = '2026-12-01'
 MPP = '/ladot/mpp-531/01-policies-and-procedures/'
@@ -108,13 +109,18 @@ def plan(c,x,y,widths,labels,scale=35,h=190,kinds=None,directions=None,curbs=Fal
         fill={'travel':P['gray'],'parking':P['cream'],'shoulder':P['pale'],'gutter':P['blue'],
               'walk':P['cream'],'extra':P['pale'],'median':P['jade']}.get(kind,P['gray'])
         c.rect((a,y,b,y+h),fill,P['muted'],2)
+        lines=txt.split('\n') if txt else []
+        label_top=y+(42 if h<180 else 50)
         if txt:
-            lines=txt.split('\n')
-            for j,t in enumerate(lines):c.text((a+b)/2,y+58+j*32,t,26,P['white'] if kind=='median' else P['ink'],False,anchor='mt')
+            for j,t in enumerate(lines):c.text((a+b)/2,label_top+j*32,t,26,P['white'] if kind=='median' else P['ink'],False,anchor='mt')
         if directions and directions[i]:
             mid=(a+b)/2
-            if directions[i]>0:c.arrow((mid,y+h-28),(mid,y+h-65),P['emerald'],5)
-            else:c.arrow((mid,y+h-65),(mid,y+h-28),P['emerald'],5)
+            bottom=y+h-16
+            label_bottom=label_top+max(0,len(lines)-1)*32+28
+            arrow_length=min(72,max(28,bottom-label_bottom-10))
+            top=bottom-arrow_length
+            if directions[i]>0:straight_arrow(c,(mid,bottom),(mid,top),color=P['emerald'])
+            else:straight_arrow(c,(mid,top),(mid,bottom),color=P['emerald'])
     for i,xp in enumerate(coords):
         if i not in (0,len(coords)-1):c.line([(xp,y),(xp,y+h)],P['white'],5,dash=(22,17) if kinds[i-1]==kinds[i]=='travel' else None)
     if curbs:
@@ -148,7 +154,7 @@ def stripe_centers():
         c.line([(x,y1-25),(x,y2+25)],P['emerald'],2,dash=(12,10))
     c.dim_h(x1,x2,310,'10 ft nominal lane width',y1)
     c.dim_h(x1+18,x2-18,875,'9 ft 8 in unpainted gap',y2)
-    c.arrow((900,730),(900,495),P['emerald'],9)
+    straight_arrow(c,(900,730),(900,495),color=P['emerald'])
     c.text(900,750,'Travel direction',26,P['ink'],anchor='mt')
     leader(c,[(360,465),(130,465)],'Stripe center',180)
     leader(c,[(1440,465),(1505,465)],'Stripe center',200)
@@ -204,7 +210,7 @@ def edge_offset():
     c.dim_h(a,e,310,'11 ft lane — example',380)
     c.dim_h(e,p,850,'1 ft',740)
     c.dim_h(a,p,935,'12 ft total pavement interval',740)
-    c.text(690,515,'TRAVEL LANE',32,P['ink'],True,anchor='mt');c.arrow((690,680),(690,590),P['emerald'],7)
+    c.text(690,515,'TRAVEL LANE',32,P['ink'],True,anchor='mt');straight_arrow(c,(690,680),(690,590),color=P['emerald'])
     leader(c,[(p,450),(1340,450)],'Physical pavement edge',350)
     leader(c,[(e,650),(1340,650)],'Center of the edge line',350)
     return finish(c,row,'The 1 ft offset is to the pavement edge, not the edge of the paint.','Shoulder adequacy, drainage and roadside clearance require their own checks.')

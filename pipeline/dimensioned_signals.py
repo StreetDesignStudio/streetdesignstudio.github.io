@@ -14,9 +14,13 @@ from pathlib import Path
 from lxml import html
 
 try:
+    from .mutcd_sign_symbols import w16_7p
+    from .mutcd_arrows import draw_arrow, straight_arrow
     from .dimensioned_common import Canvas, P, ROOT, write_manifest, wrap
     from .illustration_sources import prepared_manual
 except ImportError:
+    from mutcd_sign_symbols import w16_7p
+    from mutcd_arrows import draw_arrow, straight_arrow
     from dimensioned_common import Canvas, P, ROOT, write_manifest, wrap
     from illustration_sources import prepared_manual
 
@@ -214,7 +218,7 @@ def bicycle_distance(c):
         c.text(360,y+106,'Supplemental',29,P['emerald'],True)
         c.text(x2-20,y+230,'Primary',29,P['emerald'],True)
         c.dim_h(240,primary['centers'][0][0],y+290,label,ref_y=y+190)
-        c.arrow((590,y+180),(900,y+180),P['emerald'],5)
+        straight_arrow(c, (590,y+180), (900,y+180), P['emerald'])
     foot(c,'Guidance applies when the primary face is more than 80 ft and up to 120 ft beyond the stop line. A Standard requires the supplemental near-side face when the distance exceeds 120 ft. These are different thresholds, not two mandatory minima.')
 
 
@@ -320,7 +324,7 @@ def pushbutton_height(c):
     c.circle(1110,530,32,P['muted'])
     c.rect((1080,492,1150,570),P['cream'],P['ink'],3)
     c.dim_h(1170,1660,680,'4 ft minimum clear',ref_y=570)
-    c.arrow((1410,850),(1410,395),P['emerald'],5)
+    straight_arrow(c, (1410,560), (1410,395), P['emerald'])
     c.text(1230,780,'Continuous PAR',30,P['emerald'],True)
     foot(c,'California Guidance: button height is approximately 3.5 ft and no more than 4 ft above the sidewalk; maintain at least 4 ft of continuous clear pedestrian access route (PAR). Locate the button outside the flared side of the curb ramp.')
 
@@ -333,8 +337,8 @@ def aps_spacing(c):
     for y in range(710,930,70):c.rect((550,y,750,y+38),P['white'])
     for x in range(1530,1690,65):c.rect((x,500,x+35,660),P['white'])
     for x in (650,1400):c.circle(x,600,30,P['emerald']);mark(c,x,600)
-    c.arrow((650,610),(650,660),P['emerald'],4)
-    c.arrow((1410,600),(1480,600),P['emerald'],4)
+    straight_arrow(c, (650,610), (650,660), P['emerald'])
+    straight_arrow(c, (1410,600), (1480,600), P['emerald'])
     c.dim_h(650,1400,400,'10 ft minimum recommended',ref_y=600)
     c.text(170,305,'Two buttons on the same corner',32,P['emerald'],True)
     c.text(540,535,'Crossing A',30,P['emerald'],True)
@@ -355,7 +359,7 @@ def phb_sight_zone(c):
     c.dim_h(240,1120,300,'100 ft minimum in advance',ref_y=485)
     c.dim_h(1220,1600,300,'20 ft min beyond',ref_y=485)
     c.text(310,395,'Keep parking and sight obstructions clear',31,P['emerald'],True)
-    c.arrow((300,685),(900,685),P['white'],6)
+    straight_arrow(c, (300,685), (900,685), P['white'])
     c.text(410,740,'Approach direction',31,P['white'],True)
     c.callout([(1120,585),(1030,900),(850,900)],'Near crosswalk edge',350)
     c.callout([(1220,585),(1360,900),(1350,900)],'Far edge',250)
@@ -391,8 +395,7 @@ def rrfb_mounting(c):
     c.dim_v(400,520,680,'Within 12 in',ref_x=900)
     c.text(685,850,'Option',30,P['emerald'],True)
     diamond(c,1470,460,130);rrfb(c,1360,590,220,50)
-    c.rect((1360,640,1580,730),P['yellow'],P['ink'],3)
-    c.arrow((1515,650),(1445,720),P['ink'],6)
+    w16_7p(c,1360,640,width=220,direction='left')
     c.text(1245,880,'Option',30,P['emerald'],True)
     foot(c,'General Guidance places a beacon housing at least 12 in outside the nearest sign or plaque edge. The RRFB Option allows the unit between the crossing sign and diagonal-arrow plaque, or within 12 in above the warning sign. These are explicit exceptions, not a 12 in minimum for RRFBs.')
 
@@ -535,13 +538,13 @@ def track_clearance(c):
     c.dim_v(333,808,220,'Track clearance',ref_x=500)
     mark(c,500,333);mark(c,500,808)
     a=(1100,533.333);b=(1116.44,434.69)
-    c.arrow(a,b,P['ink'],3,True)
+    c.arrow(a,b,P['ink'],3,True,purpose='dimension')
     c.dimensions.append({'axis':'normal-to-rail','points':[list(a),list(b)],'label':'6 ft perpendicular to farthest rail'})
     mark(c,*a);mark(c,*b)
     c.callout([b,(1300,340),(1310,340)],'6 ft measured perpendicular to farthest rail',380)
     c.callout([(500,333),(410,275),(80,275)],'Longer road distance at this edge',360)
     c.callout([(1200,808),(1320,820),(1320,820)],'Upstream edge of stop line',360)
-    c.arrow((1030,925),(1030,730),P['green'],6)
+    straight_arrow(c, (1030,940), (1030,830), P['green'])
     c.text(1260,670,'Direction of travel',28,P['emerald'],True,width=390)
     foot(c,'Support defines the distance: use the farther upstream edge of the stop line when no gate exists, and 6 ft perpendicular beyond the farthest rail. Choose the centerline or edge-line measurement that yields the longer highway distance. Downstream-intersection and exit-gate exceptions are in ¶02.')
 
@@ -551,7 +554,7 @@ def adjacent_rail(c):
     for x in (420,455,1120,1155):c.line([(x,295),(x,750)],P['ink'],8)
     for x in (455,1120):mark(c,x,390)
     c.dim_h(455,1120,300,'d: between the inside rails',ref_y=390)
-    c.arrow((600,530),(970,530),P['white'],6)
+    c.arrow((600,530),(970,530),P['white'],6,purpose='measurement')
     c.text(580,600,'Measure along the highway',31,P['white'],True)
     c.text(210,700,'Crossing A',30,P['emerald'],True)
     c.text(1180,700,'Crossing B',30,P['emerald'],True)

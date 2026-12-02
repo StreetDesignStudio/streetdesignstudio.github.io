@@ -100,5 +100,38 @@
     "source_and_svg_controls": "PASS",
     "source_note_visibility": "PASS",
     "reviewed_candidate_matches_release_operations": true
+  },
+  "mutcd_arrow_repair": {
+    "baseline_commit": "f35e3cc8087eb0c7e2455af8d71048dcfb39e1a3",
+    "baseline_artifact_id": 15564471310,
+    "baseline_artifact_sha256": "5e30725024d5a8c074dedd40b3bce996ff0b998a9cbf3bf43455c4058ea09a9a",
+    "revised_figures": 57,
+    "lane_and_movement_symbols": 121,
+    "exact_sign_plaques": 1,
+    "source_and_measurement_invariants": "PASS",
+    "active_figures": 144,
+    "measurement_lines": 424,
+    "source_placements": 157,
+    "standing_rule": "MUTCD / CA MUTCD source contours only; preserve proportions.",
+    "enforcement": "Shared source-based symbol renderer, explicit technical-purpose gate, pinned-source regression checks in deployment workflow.",
+    "unit_tests_passed": 36,
+    "visual_review": "All affected figures reviewed; symbol direction, legibility, lane fit and dimension/label clearance checked.",
+    "candidate_validation": {
+      "files": 19942,
+      "bytes": 333826660,
+      "indexed_pages_before": 2766,
+      "indexed_pages_after": 2766,
+      "exact_baseline_operations": "PASS"
+    },
+    "browser_review": {
+      "pages": [
+        "/details/ladot/mpp-531-s-414-4/",
+        "/bulletins/lane-widths/"
+      ],
+      "inline_turn_symbols": "PASS",
+      "enlarged_turn_symbols": "PASS",
+      "native_zoom_width_px": 1800,
+      "dimension_label_clearance": "PASS"
+    }
   }
 }

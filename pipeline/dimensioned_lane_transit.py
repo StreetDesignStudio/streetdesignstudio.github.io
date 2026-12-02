@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from PIL import Image, ImageDraw
 from dimensioned_common import Canvas, P, ROOT, write_manifest, font
+from mutcd_arrows import draw_arrow, straight_arrow
 
 MPP = '/ladot/mpp-531/01-policies-and-procedures/'
 DRAW = '/ladot/mpp-531/04-drawings-s-405-to-s-414-4/'
@@ -69,14 +70,16 @@ def leader(c,points,t,width=350,size=28):
     return c.text(x,y+12,t,size,P['ink'],width=width)
 
 
-def turn_arrow(c,x,y,direction=1,up=True,color=None):
-    tone=color or P['white'];dy=-55 if up else 55
-    c.line([(x-55*direction,y),(x+30*direction,y),(x+50*direction,y+dy*.35)],tone,7)
-    c.arrow((x+50*direction,y+dy*.35),(x+50*direction,y+dy),tone,7)
+def turn_arrow(c,x,y,direction=1,up=True,color=None,length=140):
+    """Place an unwarped CA MUTCD Type IV symbol in the traffic direction."""
+    kind='left' if up==(direction>0) else 'right'
+    draw_arrow(c,x,y,kind=kind,length=length,heading=90 if direction>0 else 270,
+               color=color or P['white'])
 
 
 def straight(c,x,y,direction=1,length=130,color=None):
-    c.arrow((x-length*.5*direction,y),(x+length*.5*direction,y),color or P['white'],6)
+    straight_arrow(c,(x-length*.5*direction,y),(x+length*.5*direction,y),
+                   color=color or P['white'])
 
 
 def dbl(c,pts,width=4,gap=9,color=None):
@@ -108,7 +111,7 @@ def bus_route_width():
         c.line([(floor,420),(floor,805)],P['orange'],3,dash=(12,8))
         c.dim_h(x,right,360,caption,ref_y=420)
         c.dim_h(x if feet==11 else floor,floor if feet==11 else right,875,'10 ft minimum',ref_y=805)
-        c.arrow((middle,730),(middle,625),P['emerald'],8)
+        straight_arrow(c,(middle,750),(middle,600),color=P['emerald'])
         c.text(middle,490,'MIXED' if feet==11 else 'BUS ONLY',34,P['emerald'],True,anchor='mt')
         label(c,x-95,925,'Orange dash shows the minimum-width alternative.',size=23,width=600)
         if feet==12:
@@ -184,7 +187,8 @@ def short_twltl():
     c.dim_h(x2,x3,345,'6 ft stripe',ref_y=450)
     c.dim_h(x0,x3,270,'30 ft absolute minimum',ref_y=430)
     c.dim_v(top,bottom,1410,'9 ft min',ref_x=x3,label_side='right')
-    turn_arrow(c,740,540,-1,False,P['emerald']);turn_arrow(c,910,645,1,True,P['emerald'])
+    turn_arrow(c,740,540,-1,False,P['emerald'],length=160)
+    turn_arrow(c,910,645,1,True,P['emerald'],length=160)
     label(c,470,805,'Stripe lengths run along the interior broken lines.',29,width=750,color=P['white'])
     label(c,190,925,'Width: 10 ft desirable / 9 ft minimum under MPP 531.',30,bold=True)
     clause='The absolute minimum length of a 2WLTL under constrained conditions is 30 feet (6 feet of interior stripe, 18 feet of gap and 6 feet of interior stripe).'
@@ -216,7 +220,8 @@ def back_to_back():
     c.dim_h(b,d,355,'40 ft reversal minimum',ref_y=505)
     c.dim_h(d,e,355,'15 ft storage',ref_y=505)
     c.dim_h(a,e,270,'70 ft minimum overall',ref_y=505)
-    turn_arrow(c,350,590,-1,False,P['emerald']);turn_arrow(c,1430,590,1,True,P['emerald'])
+    turn_arrow(c,350,590,-1,False,P['emerald'],length=180)
+    turn_arrow(c,1430,590,1,True,P['emerald'],length=180)
     for x in [b,d]:c.line([(x,400),(x,835)],P['muted'],2,dash=(9,9))
     label(c,610,860,'40 ft is the direction-changing segment.',32,bold=True)
     label(c,190,925,'15 + 40 + 15 = 70 ft',34,bold=True,color=P['emerald'])
@@ -241,7 +246,8 @@ def opposed_pockets():
     for y in [top,mid,bottom]:dbl(c,[(a,y),(b,y)],gap=6,width=3)
     for y in [top,bottom]:
         c.line([(150,y),(340,y)],P['white'],3,dash=(24,20));c.line([(1170,y),(1550,y)],P['white'],3,dash=(24,20))
-    turn_arrow(c,755,520,-1,False,P['emerald']);turn_arrow(c,755,720,1,True,P['emerald'])
+    turn_arrow(c,755,520,-1,False,P['emerald'],length=170)
+    turn_arrow(c,755,720,1,True,P['emerald'],length=170)
     straight(c,1335,350,-1);straight(c,1320,880,1)
     c.dim_h(a,b,345,'15 ft min length',ref_y=425)
     c.dim_v(top,mid,1040,'9 ft min',ref_x=b,label_side='right')
@@ -275,7 +281,7 @@ def taper_tangent():
     c.line([(a,315),(a,885)],P['orange'],3,dash=(12,9))
     c.line([(b,315),(b,885)],P['orange'],3,dash=(12,9))
     c.dim_h(a,b,290,'50 ft minimum tangent',ref_y=490)
-    c.arrow((710,560),(1040,560),P['emerald'],7)
+    straight_arrow(c,(765,560),(985,560),color=P['emerald'])
     label(c,695,690,'Parallel to roadway edge',31,bold=True,width=430)
     label(c,200,890,'First taper ends',30,bold=True)
     label(c,1210,890,'Second taper begins',30,bold=True)
@@ -307,7 +313,9 @@ def large_vehicle_lanes():
     label(c,213,475,'LEFT TURN',30,bold=True)
     label(c,565,475,'THROUGH',30,bold=True)
     label(c,900,475,'BUS ONLY',30,bold=True)
-    c.line([(340,740),(340,670),(300,625)],P['emerald'],7);c.arrow((300,625),(245,625),P['emerald'],7);c.arrow((690,730),(690,630),P['muted'],7);c.arrow((1034,730),(1034,630),P['emerald'],7)
+    draw_arrow(c,340,675,kind='left',length=170,heading=0,color=P['emerald'])
+    straight_arrow(c,(690,750),(690,600),color=P['muted'])
+    straight_arrow(c,(1034,750),(1034,600),color=P['emerald'])
     c.dim_h(x[0],x[-1],925,'32.5 ft shown = 11 + 10.5 + 11',ref_y=825)
     c.panel((1290,270,1740,960),'APPLY THE CONDITION')
     label(c,1320,350,'Transit-only lanes or high volumes of larger design vehicles.',31,width=380,bold=True)
@@ -340,13 +348,14 @@ def spi_width():
     c.dim_h(cx+radii[1],cx+radii[2],875,'14 ft',ref_y=cy)
     c.dim_h(cx+radii[0],cx+radii[2],960,'28 ft across two lanes',ref_y=cy)
     for r in [274,442]:
-        pts=[(cx+r*math.cos(math.radians(a)),cy+r*math.sin(math.radians(a))) for a in range(-27,-63,-1)]
-        c.line(pts,P['emerald'],5);c.arrow(pts[-2],pts[-1],P['emerald'],5)
+        draw_arrow(c,cx+r/math.sqrt(2),cy-r/math.sqrt(2),kind='left',
+                   length=170,heading=0,color=P['emerald'])
     c.panel((1120,260,1740,960),'THROUGH THE INTERSECTION')
     label(c,1150,350,'14 ft per left-turn lane',37,bold=True,width=540)
     label(c,1150,475,'Take the width perpendicular to the lane’s local direction.',31,width=520)
     label(c,1150,615,'Two shown lanes:\n14 + 14 = 28 ft',34,bold=True,width=520)
     label(c,1150,775,'Truck offtracking may require additional width.',31,width=520)
+    label(c,1150,885,'Lane-use symbols indicate movement. Placement is illustrative.',25,width=520)
     clause='The lane widths for left-turn lanes should be 14 feet through the intersection. Additional width may be required for truck off-tracking, see HDM Table 504.3.'
     r=meta('spi-curved-turn-width',title,'Two concentric schematic turn lanes have 14-foot width measured normal to their paths at both ends, and a derived 28-foot combined width. The drawing does not prescribe a turning radius.',
       [target('/bulletins/caltrans-dib-92/','Left-turn lanes through the intersection: 14 ft.','lane-width-section-34'),target('/bulletins/lane-widths/','14 ft left-turn lanes through the intersection','state-highway-cases-outside-dib-94')],
@@ -413,12 +422,21 @@ def bus_turn_crossing():
     c.dim_h(b,end,345,'100 ft solid to stop bar',ref_y=686)
     c.dim_h(a,end,270,'220 ft combined approach treatment',ref_y=530)
     c.dim_v(530,686,1690,'12 ft shown',ref_x=1610,label_side='left')
-    pts=[(230,465),(420,465),(610,535),(790,740),(1170,740)]
-    c.line(pts,P['orange'],7);c.arrow((1170,740),(1350,740),P['orange'],7)
-    c.arrow((1130,610),(1450,610),P['emerald'],8)
+    # A plain trajectory explains the crossing; lane-use symbols remain the
+    # verified CA MUTCD silhouettes, separate from this illustrative path.
+    pts=[(230,465),(380,465)]
+    for i in range(1,61):
+        t=i/60;u=1-t
+        pts.append((u**3*380+3*u*u*t*560+3*u*t*t*620+t**3*840,
+                    u**3*465+3*u*u*t*465+3*u*t*t*740+t**3*740))
+    pts.append((980,740))
+    c.line(pts,P['orange'],6)
+    draw_arrow(c,1450,747,kind='right',length=135,heading=90,color=P['white'])
+    straight_arrow(c,(1170,630),(1410,630),color=P['emerald'])
+    label(c,190,420,'Illustrative crossing path',24,color=P['white'])
     label(c,1085,440,'General-purpose lane',28,color=P['white'])
     label(c,1070,565,'Bus lane',29,bold=True,color=P['emerald'])
-    label(c,1070,770,'Right-turn pocket',27,color=P['white'])
+    label(c,1070,735,'Right-turn pocket',27,color=P['white'])
     leader(c,[(1610,775),(1570,865),(1310,865)],'Right-turn lane stop bar is the 100 ft datum.',width=370)
     label(c,180,890,'Both boundaries open over the same 120 ft.',30,bold=True,width=870)
     label(c,180,940,'Transverse scale enlarged for clarity; dimensions govern.',24,width=1000)
@@ -451,7 +469,7 @@ def offset_bulb():
     c.rect((225,665,610,755),P['gray'],P['muted'],2)
     label(c,275,690,'Parking allocation',27)
     label(c,895,690,'Bus bulb',31,bold=True)
-    c.arrow((780,530),(1120,530),P['emerald'],8)
+    straight_arrow(c,(830,530),(1070,530),color=P['emerald'])
     label(c,210,475,'Offset bus lane',31,bold=True,color=P['emerald'])
     c.dim_v(top,bus_edge,1485,'10 ft minimum',ref_x=1200,label_side='left')
     c.dim_v(bus_edge,curb,1485,'8 ft selected',ref_x=1200,label_side='left')

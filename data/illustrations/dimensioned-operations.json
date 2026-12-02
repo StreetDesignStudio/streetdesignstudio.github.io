@@ -584,6 +584,51 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          380.0,
+          750.0
+        ],
+        "length": 140.0,
+        "heading": 0.0,
+        "bounds": [
+          353,
+          678,
+          407,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1245.0,
+          750.0
+        ],
+        "length": 140.0,
+        "heading": 0.0,
+        "bounds": [
+          1218,
+          678,
+          1272,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -623,8 +668,8 @@
         }
       ]
     },
-    "sha256": "23ee81f6c1a4b4ac4d84a8afcad03c3cdc25eea2d9d2b4bb19970232613a6025",
-    "bytes": 80742,
+    "sha256": "c26571fbeaa8b72c922624225fc531b2ba362c7dca6a87d034e4ff8bf9f03651",
+    "bytes": 82072,
     "alt": "Stop-line setback: choose the correct reference. Controlled intersections · the nearest crosswalk line and intersecting traveled way are different datums.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -780,6 +825,51 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          490.0,
+          852.5
+        ],
+        "length": 95.0,
+        "heading": 0.0,
+        "bounds": [
+          471,
+          803,
+          509,
+          902
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1080.0,
+          852.5
+        ],
+        "length": 95.0,
+        "heading": 0.0,
+        "bounds": [
+          1061,
+          803,
+          1099,
+          902
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -805,8 +895,8 @@
         }
       ]
     },
-    "sha256": "5fd55f24fc0f27b78830434305aafcabbc97090db346f5ceb4b49da2e364db9b",
-    "bytes": 75190,
+    "sha256": "13b480c99a998363b68ebe92c29abf3413ce389f47f66326efc01f51600f44ba",
+    "bytes": 75962,
     "alt": "Advance yield line: measure to the near crosswalk edge. Uncontrolled multilane approach · 20–50-foot advance placement guidance.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -1285,6 +1375,30 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          910.0,
+          600.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          818,
+          566,
+          1002,
+          634
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1338,8 +1452,8 @@
         }
       ]
     },
-    "sha256": "fd7f61477e15f33500e90b2d0d21c8798ebe00b95efb366f14ea3ccd3529fea4",
-    "bytes": 85178,
+    "sha256": "30a9bf9740400568665aefa1c93d308828b3e676a849db236626f1b402562317",
+    "bytes": 86102,
     "alt": "Temporary pedestrian path: preserve the passing space. A clear 60×60-inch space must connect to the usable path without device bases intruding.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -1402,6 +1516,30 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1405.0,
+          790.0
+        ],
+        "length": 170.0,
+        "heading": 90.0,
+        "bounds": [
+          1318,
+          758,
+          1492,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1469,8 +1607,8 @@
         }
       ]
     },
-    "sha256": "5089e11313a6ed1b1b91913c109a3b3ae77a03972afc6b184f379b0e359ab168",
-    "bytes": 84378,
+    "sha256": "3cff8858ba64a92beaf4013fae2658e8bc64546ba5d28057eb602672c3d5128c",
+    "bytes": 85170,
     "alt": "Pedestrian edging and overhead projections. Temporary route · separate the near-ground cane-detection dimensions from upper-level obstructions.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -1532,6 +1670,30 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1315.0,
+          590.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1281,
+          498,
+          1349,
+          682
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -1585,8 +1747,8 @@
         }
       ]
     },
-    "sha256": "0bf97b216d588897d27b0e66b9671f88d2f4b715f2a1597d36174ae7cde2ccec",
-    "bytes": 80944,
+    "sha256": "fc68555d67fa7aa8f4f70c2266ad5f356efa6e502f4522ca8704db47da65ad5b",
+    "bytes": 81810,
     "alt": "Temporary island: section and clear pedestrian opening. The island profile and the opening through it control different dimensions.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -2056,6 +2218,72 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          320.0,
+          635.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          286,
+          543,
+          354,
+          727
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1460.0,
+          635.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1426,
+          543,
+          1494,
+          727
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          890.0,
+          787.5
+        ],
+        "length": 105.0,
+        "heading": 0.0,
+        "bounds": [
+          869,
+          733,
+          911,
+          842
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -2095,8 +2323,8 @@
         }
       ]
     },
-    "sha256": "b8876be3fcfe82c4f53c744b4472ea3444c70f99ae04fae18d866db8ae5bedb0",
-    "bytes": 73346,
+    "sha256": "259c4f7b8356c07e2af0cf08aab66f4b13e5fd1a405558c20ed34fd03ddf7e38",
+    "bytes": 75460,
     "alt": "Rumble strips: preserve clear paths at both roadway edges. Plan view · clear bicycle space is measured from the strip end to the usable roadway edge.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -2147,6 +2375,30 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          300.0,
+          670.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          266,
+          578,
+          334,
+          762
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -2186,8 +2438,8 @@
         }
       ]
     },
-    "sha256": "eea4dee87b021616ca826d7f47f62699d8eec1deea6bf5f9a62f32dcf7d07a60",
-    "bytes": 87288,
+    "sha256": "fbce3646919324a2b61ba0fd9f27c1c2ac3f3a417097991e19b0a7562e591583",
+    "bytes": 88226,
     "alt": "Rumble-strip skew: measure end-to-end displacement. A displacement greater than6 inches triggers realignment; measure along the direction of travel.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   },
@@ -2238,6 +2490,51 @@
     "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
     "rule_scope": "California MUTCD 2026",
     "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          265.0,
+          632.5
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          231,
+          540,
+          299,
+          725
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1135.0,
+          632.5
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1101,
+          540,
+          1169,
+          725
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
     "width": 1800,
     "height": 1200,
     "concept": true,
@@ -2277,8 +2574,8 @@
         }
       ]
     },
-    "sha256": "3df58ebedbcb66d2d25e9ec8cdb66fe48893dbe6cfec25c109a67d38f5133d35",
-    "bytes": 84662,
+    "sha256": "c36f09f90ea7c3973d3f318d09ac0e416190440d6cbd2f298416a7f8ccaa9552",
+    "bytes": 86346,
     "alt": "Work offset: curb face and traveled-way edge differ. Conditional advance-warning option · the activity must not interfere with normal traffic flow.",
     "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
   }

@@ -30,7 +30,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify focused publication safeguards
-        run: python -m unittest pipeline/test_targeted_publish.py
+        run: |
+          python -m pip install Pillow
+          python -m unittest pipeline/test_targeted_publish.py pipeline/test_mutcd_arrows.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |

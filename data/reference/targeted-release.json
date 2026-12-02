@@ -1,144 +1,209 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "482678407146cc6f8275952b5ade7fb0b7036cec",
-  "purpose": "Add 50 dimensioned lane-width and adjacent-space explanations; retain the reviewed 94-figure collection.",
+  "baseline_commit": "f35e3cc8087eb0c7e2455af8d71048dcfb39e1a3",
+  "purpose": "Replace custom traffic arrows with verified MUTCD contours and enforce the standing MUTCD-only rule.",
   "changes": {
-    "data/illustrations/dimensioned-lane-bikeway.json": {
+    ".github/workflows/deploy.yml": {
+      "before": "f3bd67abcc6bacc7f411ea4b3bf3537cecfa549d4dd034d348b378f391485b66",
+      "after": "2e4fc2d08d4fb1023c142da4a658bd3fd0ca03abdef90585eea42207b5cb7140"
+    },
+    "AGENTS.md": {
       "before": null,
-      "after": "d5b9cbf52f1153129c6963d8a3a0a0285e939367c4d732ee6936fb3f67b0357f"
+      "after": "293bec53633445afcd8f5b8d092a4aff283c6a292339f3b8f72ca2b8149d109a"
+    },
+    "data/illustrations/dimensioned-bundles/figures-01.zip": {
+      "before": "a2cff7f352ee0cf712787057ceab4e51f2f5bf64079494a54cb30cb7233682b5",
+      "after": "7183ddd390f46bc6aa6678009164f8146d2f0057cb1ae9555d8fe8323df6762d"
+    },
+    "data/illustrations/dimensioned-bundles/figures-02.zip": {
+      "before": "9043b2a103a9ff626a31810fc28c500c58f2cf809adfdf88ec9d328c99be64b9",
+      "after": "f0828f73eab636d40b01ea1707d30666d0cb0ca9a939cea96ae6ff7e792c3e37"
+    },
+    "data/illustrations/dimensioned-bundles/figures-03.zip": {
+      "before": "a0ee3f912c95d21136a39cddc969c17a80bec6664b7a170e2db7fb3016b4d26e",
+      "after": "7acd021b2ace10342e66a3145f4bb091d98cb5c04f0526ff7bce70275aaa3b12"
+    },
+    "data/illustrations/dimensioned-bundles/figures-04.zip": {
+      "before": "d33ce79d217200ed9ff007e4cd5f3c12f65f2e6a1140423e6613a51bbde046fa",
+      "after": "b9f0c674e3c86700d36997021b89055b2e399c2d47a3178c26dd2bdf839b2b09"
+    },
+    "data/illustrations/dimensioned-bundles/figures-05.zip": {
+      "before": "6f819ac936153b2df02e1b085c70740655d297e55a88cd1b4e4441c45a93becc",
+      "after": "ee03b9de0e702fb7925e55322984fec472980ee08cba12f14f71cbc5ed93af83"
+    },
+    "data/illustrations/dimensioned-bundles/figures-06.zip": {
+      "before": "6ba4bc0c3c25265f66d097f70ff4855e4b66ce216226fe3c21644fc9f019e644",
+      "after": "9ea3fdb599c02e9b820e51475ee6591402760c26e1861d74bab94650bf963a2a"
+    },
+    "data/illustrations/dimensioned-bundles/figures-07.zip": {
+      "before": "f0cb8d007458a73bafaeeb1e04d7983661aedd68d6a8b291156cf64ec8cefebc",
+      "after": "21bb468767b053d119b81308d2637a57fe97f57e48018daa1599327c1d4d3455"
+    },
+    "data/illustrations/dimensioned-bundles/figures-08.zip": {
+      "before": "ab4fb4791fa99f7c01214ee2403ae0a337cffd4c3663497c88b01f378f66214e",
+      "after": "240bd5ed72325d599bb50db695bfd2a87daa925513e133164d9ea90f4ecb9ccd"
+    },
+    "data/illustrations/dimensioned-bundles/figures-09.zip": {
+      "before": "9fb2354e7390eaba137f6b395b30a4bed54399b3344a02de966008d1a0946ea6",
+      "after": "c7e5a82ebe138464e0297abc75e5de86ef72d96332bb81df96174339eadc02c9"
+    },
+    "data/illustrations/dimensioned-bundles/figures-10.zip": {
+      "before": "0b68bc420b1bfe8c174c9bd70580f5855584a772816d73254ea91b2b84ab51bf",
+      "after": "6ef1fd7680ab446f4ded1c51974a1b130a4c702888ef86ebfefcc6944d35b764"
+    },
+    "data/illustrations/dimensioned-bundles/figures-11.zip": {
+      "before": "e7e3a56f0c1370ace4492790969192d30b2230b32aab43cc2089c5e612fb413a",
+      "after": "66aee6bc01cb122750b1276ca35c1b6c86cb3235ff3fb956fa2705caaf347c65"
+    },
+    "data/illustrations/dimensioned-bundles/figures-12.zip": {
+      "before": "12e72605ddf5e9b15b8126385d4d1d4c822f18daf5bd4a7acd9741e8b3f69cc1",
+      "after": "6ffb715ff8ea76b3ad06614e0133e5053d5ab69cc45fcf16b79845bb1a4cb0dc"
+    },
+    "data/illustrations/dimensioned-lane-bikeway.json": {
+      "before": "d5b9cbf52f1153129c6963d8a3a0a0285e939367c4d732ee6936fb3f67b0357f",
+      "after": "92c1e24dd18854d06c1f913d5ad2be6fd90a5461e2516c9db8f6035df1610c6b"
     },
     "data/illustrations/dimensioned-lane-transit.json": {
-      "before": null,
-      "after": "90c4a3ab5dcd15d1b10b5bd818bf54cd112c13deea43b4e72333a2449b78d047"
+      "before": "90c4a3ab5dcd15d1b10b5bd818bf54cd112c13deea43b4e72333a2449b78d047",
+      "after": "9cf0cfe7785075eaf487b5034c2e37b86682503826f4c294048747293fa7071f"
     },
     "data/illustrations/dimensioned-lane-vehicle.json": {
-      "before": null,
-      "after": "3ed5762a26be608a46235c0e56470cf2e936db8408019b138720f3c3bf56694f"
+      "before": "3ed5762a26be608a46235c0e56470cf2e936db8408019b138720f3c3bf56694f",
+      "after": "6808da5b74e7bf1355a2ce7536c90ff99103da9fe7eef1f785ee5e8f5ff23656"
+    },
+    "data/illustrations/dimensioned-operations.json": {
+      "before": "f05fcc2ff072cdbad4115b5d08576d125fb415524d449857306d87bf8adbd85d",
+      "after": "58ef6424ed32c3b3310f1063910c68e84b65bb65bee8c94b3f2fb138aa4cec50"
+    },
+    "data/illustrations/dimensioned-signals.json": {
+      "before": "a9991c539c7604bd85ac3cde934e4d6d36c1ae6784716865e2af97a9f3e2003a",
+      "after": "3b05a3f261b6885eac1d5a202c9a399b76f4fd7b79556ddad573acb4c5162ecc"
+    },
+    "data/illustrations/dimensioned-streets.json": {
+      "before": "15cd286c319d5b046565b881f3933705929fc083eea0b20d59fdf18fa04d4433",
+      "after": "d0e4a06aefed7f716691182abb8c5b14e3b8ca50439b371c71264847882a1d02"
     },
     "data/illustrations/lane-bundles/figures-01.zip": {
-      "before": null,
-      "after": "5af673dba0796fd114a3113b7240a5d0d0a81da8effd6a148cacb88ec5f6fcd9"
+      "before": "5af673dba0796fd114a3113b7240a5d0d0a81da8effd6a148cacb88ec5f6fcd9",
+      "after": "f234e80ebdd6eec5956829a43f16456ce962f027944315c4f59955274d6af1f0"
     },
     "data/illustrations/lane-bundles/figures-02.zip": {
-      "before": null,
-      "after": "1530d4a2dab74a643a4296fca9a06a23dd277880e7a3c5f94411c49a714489ab"
+      "before": "1530d4a2dab74a643a4296fca9a06a23dd277880e7a3c5f94411c49a714489ab",
+      "after": "b649a8cd4037315c07e6038c8fdd69ad05f93abb74d2a24d56817fa6c9586d43"
     },
     "data/illustrations/lane-bundles/figures-03.zip": {
-      "before": null,
-      "after": "7eb1e093b0b5f155eb4a0248e1bc7cb60ad938bbba8c9139f92ab8e45d48742d"
+      "before": "7eb1e093b0b5f155eb4a0248e1bc7cb60ad938bbba8c9139f92ab8e45d48742d",
+      "after": "7a7aa6ae064c4575ad57938ca8b8014a128927850d66f919b88a9cf5b8400ffe"
     },
     "data/illustrations/lane-bundles/figures-04.zip": {
-      "before": null,
-      "after": "ef67eb43f283eca9878f8232102bad1a611d21120a0f9e4da20ab30d55ee26b4"
+      "before": "ef67eb43f283eca9878f8232102bad1a611d21120a0f9e4da20ab30d55ee26b4",
+      "after": "48a265640879f77b76a5746fe12f8ff1941a5d38545b5488477f96da365fe5da"
     },
     "data/illustrations/lane-bundles/figures-05.zip": {
-      "before": null,
-      "after": "7c68cf1834d5f54672e5b312c8274f41faeb35e030ff96033d7ebbeec1eae96c"
+      "before": "7c68cf1834d5f54672e5b312c8274f41faeb35e030ff96033d7ebbeec1eae96c",
+      "after": "caeba784be3fb2cfb679d961b90e230881577019dbdf39a9120e6daec54c87f0"
     },
     "data/illustrations/lane-bundles/figures-06.zip": {
-      "before": null,
-      "after": "399744f037340f7d7c048e0bc91dcf152bd29a996df0416940ecdc9b78b2ef64"
+      "before": "399744f037340f7d7c048e0bc91dcf152bd29a996df0416940ecdc9b78b2ef64",
+      "after": "91e3c8fc4d04e0c920f9d8d602e49a0788404d9b5e175e725b3e002115211def"
     },
     "data/illustrations/lane-bundles/figures-07.zip": {
-      "before": null,
-      "after": "74ef883648e57c8ea4467447ee579980e28adcf1d05fee79498c9628233d0aa0"
+      "before": "74ef883648e57c8ea4467447ee579980e28adcf1d05fee79498c9628233d0aa0",
+      "after": "297cce7dba659f49cca9e72b3d0f900666724ce73d23947ef32b2de5836c2e3f"
     },
     "data/illustrations/lane-bundles/figures-08.zip": {
-      "before": null,
-      "after": "9317cc3962cda447d71fc114c9e4ac167b211816934222e8784325abb671ea21"
+      "before": "9317cc3962cda447d71fc114c9e4ac167b211816934222e8784325abb671ea21",
+      "after": "4f6dd9f30951e90076a05c5bc624732bbed5214a04ee486a65ef197a276235fb"
     },
     "data/illustrations/lane-bundles/figures-09.zip": {
-      "before": null,
-      "after": "f3436a428565165315fdc4f45dae2b63e5e9b686d1ad246f13e227c7176b412c"
+      "before": "f3436a428565165315fdc4f45dae2b63e5e9b686d1ad246f13e227c7176b412c",
+      "after": "4e22f85b26d7132d2b788ebd32619bb348d9783671879a615abf8924be978e7c"
     },
     "data/illustrations/review.json": {
-      "before": "36ca5fd509e0343f6a885a2f38b3a3d0236d401a083cdf6c3e0af1011b4c496d",
-      "after": "91ca8a30e48d0c932be3790d02c8d1009f3febd829367f08b6e87df5cdd205e5"
+      "before": "91ca8a30e48d0c932be3790d02c8d1009f3febd829367f08b6e87df5cdd205e5",
+      "after": "ad288b35e720b7dc23e7f374d7752c7927911e2f8c0391e2d3049b2eca36723a"
+    },
+    "data/illustrations/source-assets/mutcd-arrows.json": {
+      "before": null,
+      "after": "02559974500d3e8e23dceebc659d968e8a574c427b8e78d596da5f7378c8ea45"
+    },
+    "data/illustrations/source-assets/mutcd-w16-7p-21x15.svg": {
+      "before": null,
+      "after": "105f11eeb32cfb43b27e76c7489c284840301012ee526b7f602ca79f962492b8"
+    },
+    "data/illustrations/source-assets/mutcd-w16-7p.json": {
+      "before": null,
+      "after": "d1b699d85c82c6a45f0d0c1912ec00704409a40a20fa2f30a3dd1954b6a62fd6"
+    },
+    "data/reference/arrow-repair-curation.json": {
+      "before": null,
+      "after": "dd4541885ae2ec479d62f7496a09369007e0af1649930781df005829412c7cc8"
     },
     "data/reference/illustration-active-catalog.json": {
-      "before": "8c44dd9d53393d8bcd711a229a4b78627876864ca1012692ea4d04d262cd6288",
-      "after": "22ca4092dbbf57b09426add96e05799304cd278ec2cf63abf2d765e47962dde4"
+      "before": "22ca4092dbbf57b09426add96e05799304cd278ec2cf63abf2d765e47962dde4",
+      "after": "4cea9a12b28f075107b1faf68ab6dbd3734eab9b7db8658142d71746939eb047"
     },
     "data/reference/illustration-release.json": {
-      "before": "93623998e8c848f19ab5c5fff0c74bcadff6d9abd1578582d8914b6199d112ec",
-      "after": "45aa14bcfad9ab2f0a61f00f00d52081b61601245bb9cc9a91e663d28b363925"
-    },
-    "data/reference/lane-expansion-curation.json": {
-      "before": null,
-      "after": "3b2096cb22dd143e2003335551a7d4706a6a28f1d4327840f451d6f68dc2081f"
-    },
-    "data/reference/lane-source-corrections.json": {
-      "before": null,
-      "after": "dda8d919fe9f2a5dc979f9ed3b81210181f3b12e274c7ad6913bf1ac018a84f2"
+      "before": "45aa14bcfad9ab2f0a61f00f00d52081b61601245bb9cc9a91e663d28b363925",
+      "after": "d68ec419ae77ae3d3e6398f7527c9fd585cf3fc3714c98cfa95692a5bce09736"
     },
     "data/reference/pagefind-release.json": {
-      "before": "38fdb5e1295e849553fd048e5f0eb78df437eafd99331147022badc4d7ab7509",
-      "after": "c93ae8507dc40eca460213357164ea90e1b3095b2d31b2ed4400660dea019f55"
+      "before": "c93ae8507dc40eca460213357164ea90e1b3095b2d31b2ed4400660dea019f55",
+      "after": "be7847e996929295d8e96c4ee2c3d59acc3665550bb3e8f4a4b88050421d08d9"
     },
     "data/reference/targeted-release.json": {
-      "before": "2f5b11577716425af2f42492d60d8503ad16c65330460d2d962345ee446ec404",
+      "before": "37e59a53a3f3485495e26fcc0fed3ebf685e8ff20f94c263560888eb6070a2e6",
       "after": "$manifest"
     },
+    "pipeline/dimensioned_common.py": {
+      "before": "7b6cad66657c03cc91e169dbd80663ebff1ef7d5de8da3d1d2b691e94f4f5ef1",
+      "after": "072945308e0f51cc5f4c25435bf11561f187bf37be52d030694b73899d89abae"
+    },
     "pipeline/dimensioned_lane_bikeway.py": {
-      "before": null,
-      "after": "0bf5dca0472ebb0f27eea2d1bd94e236bc5b59ab4efb9e326bd2a1508f5d3349"
+      "before": "0bf5dca0472ebb0f27eea2d1bd94e236bc5b59ab4efb9e326bd2a1508f5d3349",
+      "after": "254163faf969b9af7cd893abb289bee238ac0917b13437609b1fcc8cc00b2408"
     },
     "pipeline/dimensioned_lane_transit.py": {
-      "before": null,
-      "after": "71ca21af4309fbd9f5fcfcb5432eb6d4e1ab7ee8c133afb3683503921b821de7"
+      "before": "71ca21af4309fbd9f5fcfcb5432eb6d4e1ab7ee8c133afb3683503921b821de7",
+      "after": "dd60c4a20eb8325313377d0ad9a4cc2da6a8c15b897394dc03de2b33eb370035"
     },
     "pipeline/dimensioned_lane_vehicle.py": {
-      "before": null,
-      "after": "9e20385119b6ba08ec3e18f082ec0aede19c6d269481f6efb7976584d2254656"
+      "before": "9e20385119b6ba08ec3e18f082ec0aede19c6d269481f6efb7976584d2254656",
+      "after": "86b69881b9f8d5664ed9a58372e497b95b5e7acd0f19f250680589177b2b7544"
     },
-    "pipeline/illustration_curation.py": {
-      "before": "7ba242bdcb7c051a440dc558e9f51d4fbb455560cdccd8991c98b6c2b9212555",
-      "after": "c16ab0f99ae65e0ba387db78d62008f5f481ab0efc88b6af7d4b94d6864b9fcb"
+    "pipeline/dimensioned_operations.py": {
+      "before": "e4a42550c4ab277a557ce17324ff2783a6290ccc8d25ca4851233e3d1341715e",
+      "after": "ec067ee224081dab61cf7a99aa3d22fc96a099e6c0775b72d54a348ad373ef9a"
+    },
+    "pipeline/dimensioned_signals.py": {
+      "before": "9025a62537f9189c6b6b8b9287b938c6eefc4aea66d21fba213e29f7be687c53",
+      "after": "44519ae49f4cd6e3ecafba9ad784c2752651d13157359b8f7418d745f0e1f25b"
+    },
+    "pipeline/dimensioned_streets.py": {
+      "before": "91d031ad817f120162d389de8701b0c050979d274d82a4ab5685045203a771c4",
+      "after": "51dd89759df27807b623ae13070a93e053536ebbca5fec6076a1a09793f82f0b"
     },
     "pipeline/illustrations_build.py": {
-      "before": "9e860da6a64828889ff60b0d962b138216c70159cc20874747382dcb8edd4ae4",
-      "after": "1b425b9dc7e6ad95ec6d98cb0ff47ed5b4f35d15b72bfc166b9bef4319f4de2b"
+      "before": "1b425b9dc7e6ad95ec6d98cb0ff47ed5b4f35d15b72bfc166b9bef4319f4de2b",
+      "after": "7ada5e76c5a6e01d7e84326a502f8a167d55040f71d39a59423ad335a140748b"
     },
-    "pipeline/studio_illustrations.py": {
-      "before": "13e54d8b39e288efba8a4b14ffbd3b7e3e525763632e9b8733710799fb0508eb",
-      "after": "4d325de93ab3c35819815ac0b0fbf95dc4dfbe7597901b5e490e9b11c8f59e89"
+    "pipeline/mutcd_arrows.py": {
+      "before": null,
+      "after": "35e242cadcb37da477df88c5c1624e5dd9e1e77029db505df78c74e86ffe2c9e"
     },
-    "pipeline/targeted_publish.py": {
-      "before": "dd7e5a3c2a7ed86097e2fe33e2a7d0561ff62afca756b30534c1b779b97fb212",
-      "after": "29ed4c8a99671232a58c35c3a8711d5d62914f803dfadcbc8d0bf93fa6888890"
+    "pipeline/mutcd_sign_symbols.py": {
+      "before": null,
+      "after": "d28c65fbd3b145c3bae8f6182f226947afc32dbcb1fe9d3d28ada7fd4bd7437b"
     },
-    "pipeline/test_targeted_publish.py": {
-      "before": "f2c0e1f5b9ded6c7814c4adb4f6b707f3aba5cff7fd74c5ca80b0218602dd626",
-      "after": "40638d2377369981cf67a55c0da771b1589510c2f890df1cb89892995d6eb8e6"
-    },
-    "src/content/docs/bulletins/caltrans-dib-79-04.md": {
-      "before": "3a141d2c91a134c86cf7c6aed213cd81f3625725e5c9dc9476aae45b59857136",
-      "after": "515756bac8be6f0cea87b29de5302193f1e133d1f9839ca2d495b0433c7fac6d"
-    },
-    "src/content/docs/bulletins/caltrans-dib-94.md": {
-      "before": "e248ec69bc5213fbcdbf2255f4de0545e6d834478a669665c31bb39c099c77a3",
-      "after": "ad2d2819c42bb1049e9ce64b93189e66ea5fdf5e6cfba05b759d8985b30ee6dd"
-    },
-    "src/content/docs/guides/nacto-urban-bikeway.md": {
-      "before": "5893a178462270608acea29a102afc4c9f865cb6d296fb13712cd5c6c259a4a3",
-      "after": "33b98b1206e635097c899bebb3bfb67d9968ca32931dafc915498c68eb5d38bd"
+    "pipeline/test_mutcd_arrows.py": {
+      "before": null,
+      "after": "81c8dafbf754027bae3af008ec1e73d8aff3267fd443a5d1d2703d532fa8f745"
     }
   },
   "source_inputs": {
     "pipeline/illustration_release.py": "cf03404e961d42733f6a476b00f5c6aff29d2a0080fd6cb5fd2f6051fd487fe7",
-    "data/illustrations/dimensioned-bundles/figures-01.zip": "a2cff7f352ee0cf712787057ceab4e51f2f5bf64079494a54cb30cb7233682b5",
-    "data/illustrations/dimensioned-bundles/figures-02.zip": "9043b2a103a9ff626a31810fc28c500c58f2cf809adfdf88ec9d328c99be64b9",
-    "data/illustrations/dimensioned-bundles/figures-03.zip": "a0ee3f912c95d21136a39cddc969c17a80bec6664b7a170e2db7fb3016b4d26e",
-    "data/illustrations/dimensioned-bundles/figures-04.zip": "d33ce79d217200ed9ff007e4cd5f3c12f65f2e6a1140423e6613a51bbde046fa",
-    "data/illustrations/dimensioned-bundles/figures-05.zip": "6f819ac936153b2df02e1b085c70740655d297e55a88cd1b4e4441c45a93becc",
-    "data/illustrations/dimensioned-bundles/figures-06.zip": "6ba4bc0c3c25265f66d097f70ff4855e4b66ce216226fe3c21644fc9f019e644",
-    "data/illustrations/dimensioned-bundles/figures-07.zip": "f0cb8d007458a73bafaeeb1e04d7983661aedd68d6a8b291156cf64ec8cefebc",
-    "data/illustrations/dimensioned-bundles/figures-08.zip": "ab4fb4791fa99f7c01214ee2403ae0a337cffd4c3663497c88b01f378f66214e",
-    "data/illustrations/dimensioned-bundles/figures-09.zip": "9fb2354e7390eaba137f6b395b30a4bed54399b3344a02de966008d1a0946ea6",
-    "data/illustrations/dimensioned-bundles/figures-10.zip": "0b68bc420b1bfe8c174c9bd70580f5855584a772816d73254ea91b2b84ab51bf",
-    "data/illustrations/dimensioned-bundles/figures-11.zip": "e7e3a56f0c1370ace4492790969192d30b2230b32aab43cc2089c5e612fb413a",
-    "data/illustrations/dimensioned-bundles/figures-12.zip": "12e72605ddf5e9b15b8126385d4d1d4c822f18daf5bd4a7acd9741e8b3f69cc1",
+    "pipeline/studio_illustrations.py": "4d325de93ab3c35819815ac0b0fbf95dc4dfbe7597901b5e490e9b11c8f59e89",
     "data/illustrations/dimensioned-bundles/figures-13.zip": "108a4171fc382403a9f1888384e51d5d37d8d5b08bdf9c73bcfdc94cd25c9602"
   },
   "operations": [
@@ -147,13 +212,9 @@
       "source": "data/reference/illustration-release.json"
     },
     {
-      "type": "text_replacements",
-      "source": "data/reference/lane-source-corrections.json"
-    },
-    {
       "type": "reindex_pagefind",
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "8f5e8344aa551aac7f42f2f7f78597484e481f186315338365eba613bce36609"
+  "checksum": "0e75bcca2a76eace75f1cbee3c73c5af05a2c80766534c09d9397abc042c3c2e"
 }
