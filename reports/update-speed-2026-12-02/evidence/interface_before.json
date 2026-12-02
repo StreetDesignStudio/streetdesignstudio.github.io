@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 911
+  },
+  "home": {
+    "heading_top": 112,
+    "heading_height": 62.765625,
+    "search_top": 266,
+    "tasks_top": 412.4375,
+    "tasks_height": 226.390625
+  },
+  "lane_widths": {
+    "heading_top": 99.171875,
+    "first_table_top": 332.28125,
+    "first_table_width": 1184,
+    "first_inline_figure_top": 1422.890625,
+    "bike_dimension_figure_top": 3589.578125,
+    "default_left_sidebar_width": 260,
+    "default_right_sidebar_width": 360.5
+  }
+}

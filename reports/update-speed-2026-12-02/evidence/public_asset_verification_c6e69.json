@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "method": "Read-only concurrent HTTPS GET of public assets, compared byte-for-byte by size and SHA-256 with git show at the deployed commit. Version query uses the expected hash prefix.",
+  "repository": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io",
+  "source_commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+  "started_at_utc": "2026-12-02T22:07:30.383214+00:00",
+  "finished_at_utc": "2026-12-02T22:07:35.074551+00:00",
+  "wall_seconds": 4.691354,
+  "concurrency": 4,
+  "request_timeout_seconds": 12,
+  "overall_deadline_seconds": 50,
+  "maximum_bytes_per_file": 2097152,
+  "manifest_public_asset_count": 1,
+  "verified_asset_count": 1,
+  "excluded_source_paths": [],
+  "all_verified_assets_match": true,
+  "downloaded_bytes": 8011,
+  "limitations": [
+    "HTTP byte verification does not prove browser interaction or completion of a user download."
+  ],
+  "assets": [
+    {
+      "source_path": "public/css/production-workflows.css",
+      "expected_sha256": "7d8ef0f29931586def89b8ddf3b2e567aa04d844d85b0f626ff013f531c99a2f",
+      "expected_bytes": 8011,
+      "url": "https://streetdesignstudio.github.io/css/production-workflows.css?v=7d8ef0f29931",
+      "http_status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "last_modified": "Wed, 02 Dec 2026 22:06:32 GMT",
+      "actual_sha256": "7d8ef0f29931586def89b8ddf3b2e567aa04d844d85b0f626ff013f531c99a2f",
+      "actual_bytes": 8011,
+      "match": true,
+      "wall_seconds": 4.690475
+    }
+  ]
+}

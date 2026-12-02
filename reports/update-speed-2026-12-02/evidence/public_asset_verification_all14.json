@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "source_commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+  "repository": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io",
+  "method": "Combine the 13 earlier unchanged-asset public GETs with the corrected CSS public GET; independently compare every observed body digest and size with Git source at the final commit. No repeated download of unchanged assets.",
+  "verified_asset_count": 14,
+  "all_assets_match_final_source": true,
+  "downloaded_bytes_across_both_checks": 176609,
+  "evidence_files": [
+    "public_asset_verification_b498.json",
+    "public_asset_verification_c6e69.json"
+  ],
+  "limitations": [
+    "Unchanged assets were observed before the CSS-only follow-up; their source bytes were verified unchanged at the final commit.",
+    "HTTP asset integrity does not prove operating-system completion of browser-triggered export downloads."
+  ],
+  "assets": [
+    {
+      "source_path": "public/js/autolisp.css",
+      "sha256": "05c693e59c4d7bcc4a8717d15899a3b0a1b3189bb1eddf678d410a6cdefb0859",
+      "bytes": 6432,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/autolisp.js",
+      "sha256": "63534f3341e987e14425ba6a612ddbc8c737112f193548f78d3b6d92ac66aa26",
+      "bytes": 4776,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/jurisdiction.js",
+      "sha256": "80051102d44b3a6b2099230e552b2b88656bac5505638ebfef4d6692857a580d",
+      "bytes": 14382,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/map/main.js",
+      "sha256": "424eaee64710654ff7fd2a74c6e798f74b11dc2d39ef9b15c3ad3fbcff244b0e",
+      "bytes": 15854,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/map/task-presets.js",
+      "sha256": "551231f620bb8b9b6ec050bb84cb6e48854560db8e97d63c17895e5be6f9214a",
+      "bytes": 3843,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/map/unified.css",
+      "sha256": "c6c03f65573c36ed7734f042de8dde6b92dda0311dffcfbf6dabf6ee485917bc",
+      "bytes": 16740,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/page-tools.js",
+      "sha256": "6f864faa135155dbb06df3f089ec7f67334fae16076c88306f415236417fd23d",
+      "bytes": 1046,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/panel.js",
+      "sha256": "ad45d6968c26dd7fcca4f3f54ba85340bc515697aede15c0fcdf7eadd0b46622",
+      "bytes": 20279,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/search.js",
+      "sha256": "e7eeac283ec82620970e29cb6fbd8393db76d7724b470536bc8e58742bb918da",
+      "bytes": 19232,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/sign-cart.css",
+      "sha256": "217e5df9bd54e0d6aaaf898f485ce906e4059dd407a703a244bd26016b5a47bc",
+      "bytes": 7727,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/sign-cart.js",
+      "sha256": "9b2d3e7b509b0fefe03914f50c44d13510fefd2b249d5a43a1fe1fa066b3432b",
+      "bytes": 15907,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/site.js",
+      "sha256": "ece73b237d956506226753562c7413e0ce2b6b0a8c2ea8bc589d82ee4bc37af6",
+      "bytes": 38777,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/js/sliders.js",
+      "sha256": "e1425c9b1e5a73300e959569e9366555bba7feb1ead57e7c11bb8a218f02d856",
+      "bytes": 3603,
+      "public_http_status": 200,
+      "http_observation_source_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "http_observation_finished_at_utc": "2026-12-02T22:01:20.570696+00:00",
+      "matches_final_commit": true
+    },
+    {
+      "source_path": "public/css/production-workflows.css",
+      "sha256": "7d8ef0f29931586def89b8ddf3b2e567aa04d844d85b0f626ff013f531c99a2f",
+      "bytes": 8011,
+      "public_http_status": 200,
+      "http_observation_source_commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+      "http_observation_finished_at_utc": "2026-12-02T22:07:35.074551+00:00",
+      "matches_final_commit": true
+    }
+  ]
+}

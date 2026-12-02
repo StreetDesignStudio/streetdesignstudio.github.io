@@ -1,0 +1,17 @@
+{
+  "old_files": 20327,
+  "new_files": 20329,
+  "changed_files": 2787,
+  "added_files": 890,
+  "retired_search_files": 888,
+  "html_files_before": 5015,
+  "html_files_after": 5015,
+  "protected_drawing_image_command_files": 9212,
+  "all_protected_bytes_unchanged": true,
+  "omitted_path_lists": {
+    "changed_paths": 2787,
+    "added_paths": 890,
+    "removed_paths": 888
+  },
+  "source_evidence_sha256": "d45e245883222f00184a7ff303cbaad4a332ad52c2c65587b38f9c5e473d3871"
+}

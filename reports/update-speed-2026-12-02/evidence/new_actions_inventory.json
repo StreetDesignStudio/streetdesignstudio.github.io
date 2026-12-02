@@ -1,0 +1,12 @@
+{
+  "artifact_id": 15653773500,
+  "archive_bytes": 250265934,
+  "archive_sha256": "156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+  "files": 20327,
+  "html_files": 5015,
+  "expanded_bytes": 386269853,
+  "inventory_sha256": "c77ee6633dc02fe938b85539ace773f597b7a4ab81363efb794f2b6ca7485ab1",
+  "all_published_files_unchanged": true,
+  "extraction_wall_seconds": 5.061878599000011,
+  "both_inventories_wall_seconds": 6.921426570999984
+}

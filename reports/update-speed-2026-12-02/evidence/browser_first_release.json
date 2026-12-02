@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reported_by": "Root production browser verification",
+  "production_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+  "phase": "first_revision_release",
+  "status": "partial_pass_css_preview_correction_pending",
+  "viewport": {
+    "width": 1920,
+    "height": 911
+  },
+  "home": {
+    "search_top": 147.390625,
+    "tasks_top": 260.8125,
+    "tasks_height": 159.359375,
+    "scroll_width": 1905,
+    "no_horizontal_overflow": true
+  },
+  "lane_widths": {
+    "first_table_top": 333.28125,
+    "heading_top": 95.1875,
+    "heading_height": 34.55,
+    "default_left_sidebar_width": 0,
+    "default_right_sidebar_width": 0,
+    "row_previews": 13,
+    "first_row_preview_top": 429.40625,
+    "first_row_preview_height": 226.86,
+    "first_table_height": 2794.53
+  },
+  "search": {
+    "autocomplete_first": "/bulletins/lane-widths/",
+    "autocomplete_second": "/bulletins/bikeway-design-comparison/",
+    "full_results_first": "/bulletins/lane-widths/",
+    "full_results_second": "/bulletins/bikeway-design-comparison/",
+    "passed": true
+  },
+  "autolisp": {
+    "mode_BQSELA_opens": true,
+    "settings_TXTMRGCFG_opens": true,
+    "conflicting_filter_cleared_by_deep_link": true,
+    "clear_filter_restores_prior_open_state": true,
+    "mobile_width": 390,
+    "mobile_target_fits": true,
+    "mobile_no_horizontal_overflow": true
+  },
+  "cad_store": {
+    "mobile_width": 390,
+    "autolisp_and_burbank_tabs_visible": true,
+    "tabs_top": 267.6,
+    "tabs_bottom": 299.8,
+    "no_horizontal_overflow": true
+  },
+  "open_issue": {
+    "description": "Generic caption/action styling makes the new lane-table previews too tall.",
+    "observed_preview_height_px": 226.86,
+    "observed_table_height_px": 2794.53,
+    "assigned_correction": "CSS-only compact preview styling; root will publish and remeasure.",
+    "status": "correction_in_progress"
+  },
+  "pending": [
+    "Corrected compact row previews",
+    "Map preset production interaction",
+    "First-click downloads and persistent save fallback",
+    "Final responsive layout/keyboard/anchor review",
+    "Final production asset/hash verification",
+    "Final browser acceptance elapsed time"
+  ]
+}

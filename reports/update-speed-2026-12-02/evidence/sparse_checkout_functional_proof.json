@@ -1,0 +1,20 @@
+{
+  "method": "Local shared-object clone of the existing verified official repository. Functional proof only; no network or CI speed claim.",
+  "head_sha": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+  "wall_seconds": 0.49091922200000226,
+  "checks": {
+    "full_history": true,
+    "history_commit_count": 322,
+    "verified_ancestor_shas": [
+      "9285de5a7801411bb0384fdb05afa80426c4fc22",
+      "0ef7ed55bf67ca382a06108b3f8e44495bb5b04b",
+      "29de31b791d6b1a3c09aea467d696ba7a7345dff"
+    ],
+    "checked_out_blobs_identical": true,
+    "checked_out_file_count": 283,
+    "pipeline_imports": true,
+    "working_tree_clean": true,
+    "working_tree_bytes": 3873013
+  },
+  "directory": "<benchmark-workspace>/local_sparse_functional_proof"
+}

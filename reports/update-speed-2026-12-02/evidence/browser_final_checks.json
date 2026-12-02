@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-02T22:07:25.832187+00:00",
+  "commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+  "stylesheet_version": "7d8ef0f29931",
+  "desktop": {
+    "viewport_width": 1920,
+    "viewport_height": 911,
+    "first_table_top_px": 333.28125,
+    "first_table_height_px": 1940.3125,
+    "first_row_diagram_top_px": 429.40625,
+    "first_row_diagram_width_px": 160,
+    "first_row_diagram_height_px": 131.6875,
+    "caption_height_px": 32.5,
+    "preview_actions_height_px": 0,
+    "caption_source_link_display": "inline",
+    "row_preview_count": 13,
+    "document_scroll_width_px": 1905
+  },
+  "first_release_regression": {
+    "first_table_height_px": 2794.53125,
+    "first_row_diagram_height_px": 226.859375
+  },
+  "mobile": {
+    "viewport_width": 390,
+    "viewport_height": 844,
+    "document_scroll_width_px": 375,
+    "table_client_width_px": 343,
+    "table_scroll_width_px": 600,
+    "first_row_diagram_height_px": 131.6875,
+    "page_horizontal_overflow": false,
+    "table_horizontal_scroll_is_contained": true
+  },
+  "diagram_enlargement": {
+    "opened_named_dialog": true,
+    "image_download_and_svg_links_present": true,
+    "dialog_closed_normally": true
+  },
+  "original_figure_deep_link": {
+    "id": "illustration-dimension-lane-bike-ladot-curb-gutter-datum",
+    "ancestor_gallery_opened": true,
+    "target_visible": true
+  },
+  "viewport_override_reset": true,
+  "delivered_url": "https://streetdesignstudio.github.io/",
+  "download_completion_limit": "Cart DWG/ZIP/PDF and map DWG reached ready states after deliberate clicks. OS download completion was not independently observed because the browser download-event monitor stalled; native file integrity tests are separate."
+}

@@ -1,0 +1,73 @@
+{
+  "pages": [
+    {
+      "path": "guide/index.html",
+      "before_bytes": 21993,
+      "after_bytes": 27232,
+      "original_anchors_retained": 9,
+      "original_figures_retained": 3,
+      "new_row_previews": 0
+    },
+    {
+      "path": "topics/accessibility/index.html",
+      "before_bytes": 47693,
+      "after_bytes": 49027,
+      "original_anchors_retained": 33,
+      "original_figures_retained": 11,
+      "new_row_previews": 0
+    },
+    {
+      "path": "topics/crosswalks/index.html",
+      "before_bytes": 54675,
+      "after_bytes": 55969,
+      "original_anchors_retained": 32,
+      "original_figures_retained": 12,
+      "new_row_previews": 0
+    },
+    {
+      "path": "topics/curb-parking-loading/index.html",
+      "before_bytes": 65553,
+      "after_bytes": 66869,
+      "original_anchors_retained": 39,
+      "original_figures_retained": 12,
+      "new_row_previews": 0
+    },
+    {
+      "path": "topics/transit/index.html",
+      "before_bytes": 76016,
+      "after_bytes": 77282,
+      "original_anchors_retained": 47,
+      "original_figures_retained": 20,
+      "new_row_previews": 0
+    },
+    {
+      "path": "bulletins/lane-widths/index.html",
+      "before_bytes": 56537,
+      "after_bytes": 69415,
+      "original_anchors_retained": 27,
+      "original_figures_retained": 19,
+      "new_row_previews": 13
+    }
+  ],
+  "checks": [
+    "Every patch matched once",
+    "All existing anchors retained without new duplicates",
+    "Every existing figure retained byte-for-byte",
+    "Every newly linked local page, image and fragment exists",
+    "Both tables retain every original cell and header byte-for-byte after removing preview markup",
+    "Table and gallery transforms are idempotent",
+    "Authored guide matches shared renderer and is idempotent",
+    "Four topic blocks exactly match generator output",
+    "Python syntax valid"
+  ],
+  "patch_count": 10,
+  "row_previews": 13,
+  "collapsed_dimensioned_groups": 3,
+  "new_local_references_resolved": 43,
+  "new_external_references_reused_from_verified_manifest": [
+    [
+      "bulletins/lane-widths/index.html",
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/signed-dib-93-evacuation-route-a11y.pdf"
+    ]
+  ]
+}

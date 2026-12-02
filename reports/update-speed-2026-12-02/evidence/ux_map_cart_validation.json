@@ -1,0 +1,44 @@
+{
+  "captured_at": "2026-12-02T21:17:49.537286+00:00",
+  "scope": "map task presets and cart download UX",
+  "full_build_run": false,
+  "published_by_this_agent": false,
+  "new_behavior_tests": {
+    "passed": 15,
+    "command": "node --test pipeline/test_map_task_presets.mjs pipeline/test_sign_cart_download.mjs"
+  },
+  "existing_regressions": {
+    "sign_cart_worker": "PASS: native DWG, ZIP, PDF, downloaded-file paths, integrity failures and bridge metadata",
+    "map_geometry": "PASS: 11 checks including 1 sq mile, all data limits, layer mapping and clipping",
+    "map_writer": "PASS: native round trips in US survey feet, feet and metres; invalid/oversize rejected"
+  },
+  "unavailable_tests": {
+    "map_cad_sources": "Dependency pmtiles not installed in this workspace",
+    "map_cad_context": "Dependency fflate not installed in this workspace",
+    "sign_cart_browser": "Existing Selenium test updated for one-click behavior; browser test not run by this agent"
+  },
+  "generator_parity": true,
+  "deterministic_html_patch": {
+    "path": "map/index.html",
+    "expectedCount": 1
+  },
+  "files_sha256": {
+    "public/js/map/main.js": "424eaee64710654ff7fd2a74c6e798f74b11dc2d39ef9b15c3ad3fbcff244b0e",
+    "public/js/map/task-presets.js": "551231f620bb8b9b6ec050bb84cb6e48854560db8e97d63c17895e5be6f9214a",
+    "public/js/map/unified.css": "c6c03f65573c36ed7734f042de8dde6b92dda0311dffcfbf6dabf6ee485917bc",
+    "public/js/sign-cart.js": "9b2d3e7b509b0fefe03914f50c44d13510fefd2b249d5a43a1fe1fa066b3432b",
+    "public/js/sign-cart.css": "217e5df9bd54e0d6aaaf898f485ce906e4059dd407a703a244bd26016b5a47bc",
+    "src/map/unified.html": "e4cce9df2193e2697bad9081d60b1837b87e16fa82b28a1cff2969d063f9048f",
+    "data/reference/ux-map-cart-patches.json": "423427edb848309f6e3703a04324e0ac3d70eafe96c74c8f24538a06d041d7ef",
+    "pipeline/test_map_task_presets.mjs": "efeb810d9714d48c9e0bfd8a98393bd53184dfebf0f29ee11f060e17f08d1f58",
+    "pipeline/test_sign_cart_download.mjs": "43431cbe19ca8b2d2dc8f91f5c5e35a405841d588a731ddeed9a70e0e6f3d7ba",
+    "pipeline/test_sign_cart.py": "c8ec7416162bd0342a44baf94693791e8f53a1afd9ed43199e74befb15260224"
+  },
+  "publisher_grouped_text_replacements": {
+    "tests_passed": 78,
+    "new_grouped_tests": 5,
+    "read_write_per_target": 1,
+    "hash_binding_preserved": true,
+    "bad_page_blocks_all_writes_in_operation": true
+  }
+}

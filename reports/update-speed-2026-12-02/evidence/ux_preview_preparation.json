@@ -1,0 +1,27 @@
+{
+  "prepared_at": "2026-12-02T21:25:31.311514+00:00",
+  "content_and_shell_seconds": 5.612048343999959,
+  "asset_cache_seconds": 2.155951671999901,
+  "changed_outputs_before_reindex": 2787,
+  "copied_public_assets": [
+    "public/css/production-workflows.css",
+    "public/js/autolisp.css",
+    "public/js/autolisp.js",
+    "public/js/jurisdiction.js",
+    "public/js/map/main.js",
+    "public/js/map/task-presets.js",
+    "public/js/map/unified.css",
+    "public/js/page-tools.js",
+    "public/js/panel.js",
+    "public/js/search.js",
+    "public/js/sign-cart.css",
+    "public/js/sign-cart.js",
+    "public/js/site.js",
+    "public/js/sliders.js"
+  ],
+  "asset_cache_groups": 4,
+  "source_changes": 46,
+  "search_reindex_seconds": 11.407977582000058,
+  "pagefind_changed_outputs": 1778,
+  "finished_at": "2026-12-02T21:26:47.851370+00:00"
+}

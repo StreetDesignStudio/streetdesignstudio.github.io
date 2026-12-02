@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "reported_by": "Root live production browser verification",
+  "production_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+  "status": "reported_checks_passed_compact_preview_correction_pending",
+  "sign_cart": {
+    "existing_selection_count": 8,
+    "first_dwg_click": {
+      "status": "ready",
+      "filename": "LADOT-SIGN-LEGEND.dwg",
+      "save_anchor_scheme": "blob:"
+    },
+    "repeat_dwg_click": {
+      "status": "immediately_ready"
+    },
+    "first_zip_click": {
+      "status": "ready",
+      "filename": "LADOT-SIGN-LEGEND.zip"
+    },
+    "first_pdf_click": {
+      "status": "ready",
+      "filename": "SIGN-LEGEND-CHART.pdf"
+    },
+    "javascript_errors_observed": 0,
+    "os_download_completion_verified": false,
+    "os_download_limitation": "The download-event monitor timed out at the connector layer and reset the browser runtime. Subsequent export clicks were checked through ready states and save links; completed OS files were not independently checked."
+  },
+  "tools": {
+    "engineering_calculators_lead": true,
+    "engineering_calculator_count": 4,
+    "quick_arithmetic_initially_collapsed": true,
+    "curb_ramp_check": {
+      "curb_height_inches": 9,
+      "slope_percent": 7.5,
+      "result_feet": 10,
+      "curb_height_restored_inches": 6
+    }
+  },
+  "map": {
+    "city_label": "Burbank",
+    "city_id": "0608954",
+    "location": {
+      "latitude": 34.18216,
+      "longitude": -118.32507
+    },
+    "selected_year": 2021,
+    "presets_tested": 3,
+    "city_location_year_and_camera_preserved": true,
+    "traffic_data_buttons_pressed": 8,
+    "curb_reference_checks": 6,
+    "manual_uncheck_reports": "Custom layer selection",
+    "oversize_area_square_miles": 66.6229,
+    "oversize_area_rejected": true,
+    "oversize_download_disabled": true,
+    "bounded_area_square_miles": 0.2602,
+    "bounded_area_ready": true,
+    "one_dwg_click": {
+      "generated": true,
+      "entities": 142,
+      "cad_layers": 5,
+      "displayed_size_MiB": 0.03
+    },
+    "javascript_errors_observed": 0,
+    "os_download_completion_verified": false
+  },
+  "guide": {
+    "task_workflows_rendered": 3,
+    "representative_assignments_rendered": 3,
+    "accessibility_decision_block_rendered": true,
+    "other_topic_guidance_browser_checked": false
+  },
+  "keyboard": {
+    "page_contents_enter_opens": true,
+    "page_contents_escape_closes": true,
+    "page_contents_focus_returns": true
+  },
+  "mobile_home": {
+    "viewport_width": 390,
+    "viewport_height": 844,
+    "task_cards": 3,
+    "task_card_width": 343,
+    "document_scroll_width": 375,
+    "no_horizontal_overflow": true
+  },
+  "remaining": [
+    "CSS-only compact-preview correction deployment and measurements",
+    "Final elapsed acceptance time"
+  ],
+  "limitations": [
+    "Prepared export status and a valid blob save anchor establish browser generation/save availability, not completion of an operating-system file transfer.",
+    "Subsequent export clicks after the monitoring-tool interruption were observed through ready states and save links; completed OS files were not independently checked.",
+    "Accessibility was checked live; the other three topic guidance pages have static/generator parity checks."
+  ],
+  "original_full_figure_deep_link": {
+    "fragment": "illustration-dimension-lane-bike-ladot-curb-gutter-datum",
+    "enclosing_gallery_automatically_opened": true,
+    "target_visible": true,
+    "title_correct": true
+  }
+}

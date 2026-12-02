@@ -1,0 +1,2321 @@
+{
+  "schema_version": 1,
+  "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+  "captured_at_utc": "2026-12-02T20:57:12.564Z",
+  "method": "Read-only GitHub REST workflow-run and latest-attempt job/step timestamps; no workflow was dispatched or rebuilt.",
+  "sources": [
+    {
+      "run_id": 46948042480,
+      "kind": "run",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46948042480"
+    },
+    {
+      "run_id": 46948042480,
+      "kind": "jobs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46948042480/jobs?filter=latest&per_page=100"
+    },
+    {
+      "run_id": 46935587516,
+      "kind": "run",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46935587516"
+    },
+    {
+      "run_id": 46935587516,
+      "kind": "jobs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46935587516/jobs?filter=latest&per_page=100"
+    },
+    {
+      "run_id": 46932930040,
+      "kind": "run",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46932930040"
+    },
+    {
+      "run_id": 46932930040,
+      "kind": "jobs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46932930040/jobs?filter=latest&per_page=100"
+    },
+    {
+      "run_id": 46968418537,
+      "kind": "run",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537"
+    },
+    {
+      "run_id": 46968418537,
+      "kind": "jobs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537/jobs?filter=latest&per_page=100"
+    },
+    {
+      "run_id": 46970979376,
+      "kind": "run",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46970979376"
+    },
+    {
+      "run_id": 46970979376,
+      "kind": "jobs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46970979376/jobs?filter=latest&per_page=100"
+    },
+    {
+      "run_id": 46970979376,
+      "kind": "deployment_job_logs",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/jobs/143785944642/logs"
+    },
+    {
+      "run_id": 46970979376,
+      "kind": "recovery_release",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/releases/tags/pages-recovery-46968418537-1-5a87cb894f24"
+    },
+    {
+      "run_id": 46970979376,
+      "kind": "recovery_release",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/releases/tags/pages-recovery-46970979376-1-9c58df89bfcc"
+    }
+  ],
+  "notes": [
+    "All three historical runs completed successfully through the targeted path; full build jobs were skipped.",
+    "These are incremental publications, but source operations differ. Treat cross-run timings as component observations, not a controlled before/after speedup.",
+    "GitHub step timestamps have second precision. Reported zero-second steps completed within that timestamp resolution.",
+    "Skipped build jobs expose completed_at earlier than started_at by one second. Their raw timestamps are preserved but they are excluded from processing sums.",
+    "source_commit_to_run_creation_proxy is the interval from the head commit timestamp, not an independently measured push or scheduler queue time.",
+    "The cart run registered 943 seconds after its source commit during the December 2 GitHub Actions incident. That external registration interval is separated from workflow processing.",
+    "The new backend's first durable-snapshot run bootstraps both the previous live baseline and its candidate. Its initial archive cost must be separated from routine follow-up publication.",
+    "Run 46968418537 is a backend-only, zero-public-file-change deployment. Its 124-second snapshot stage creates both the prior baseline archive and the candidate archive. It is cold bootstrap cost; do not treat it as routine one-candidate snapshot cost."
+  ],
+  "runs": [
+    {
+      "run_id": 46932930040,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46932930040",
+      "head_sha": "29de31b791d6b1a3c09aea467d696ba7a7345dff",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T17:20:43Z",
+      "run_started_at": "2026-12-02T17:20:43Z",
+      "updated_at": "2026-12-02T17:23:29Z",
+      "source_commit_timestamp": "2026-12-02T17:20:36Z",
+      "source_context": {
+        "baseline_commit": "4c7bbbbc20d8a4a88e2390ef0a30f9961654a197",
+        "purpose": "AutoLISP page: ten commands added (PLOUTLINE, BLKMRG, BLOCKCAPS, XRESETLAYERS, VP2NV, draw-order set).",
+        "source_paths": 72,
+        "operations": [
+          {
+            "type": "copy_public",
+            "explicit_path_count": 66,
+            "source": null
+          },
+          {
+            "type": "copy_files",
+            "explicit_path_count": 1,
+            "source": null
+          },
+          {
+            "type": "text_replacements",
+            "explicit_path_count": null,
+            "source": "data/cad/autolisp/release/text-replacements.json"
+          },
+          {
+            "type": "reindex_pagefind",
+            "explicit_path_count": null,
+            "source": "data/reference/pagefind-release.json"
+          }
+        ]
+      },
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 7,
+        "run_created_to_started": 0,
+        "run_started_to_first_job": 4,
+        "targeted_to_deploy_handoff": 6,
+        "job_processing_total": 155,
+        "registered_to_last_job_completed": 165,
+        "registered_to_run_updated": 166
+      },
+      "step_group_seconds": {
+        "job_setup": 3,
+        "checkout": 22,
+        "safeguards": 3,
+        "dependency_install": 2,
+        "incremental_prepare": 32,
+        "receipt_upload": 2,
+        "pages_artifact_upload": 11,
+        "job_cleanup": 0,
+        "publication_guard": 0,
+        "pages_publish": 75
+      },
+      "jobs": [
+        {
+          "id": 143646591019,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T17:20:47Z",
+          "completed_at": "2026-12-02T17:22:02Z",
+          "raw_wall_seconds": 75,
+          "wall_seconds": 75,
+          "unattributed_job_seconds": 2,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:20:47Z",
+              "completed_at": "2026-12-02T17:20:48Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "group": "checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:20:48Z",
+              "completed_at": "2026-12-02T17:21:10Z",
+              "wall_seconds": 22
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "group": "safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:21:10Z",
+              "completed_at": "2026-12-02T17:21:13Z",
+              "wall_seconds": 3
+            },
+            {
+              "number": 4,
+              "name": "Install focused HTML and pinned search dependencies",
+              "group": "dependency_install",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:21:13Z",
+              "completed_at": "2026-12-02T17:21:15Z",
+              "wall_seconds": 2
+            },
+            {
+              "number": 5,
+              "name": "Prepare an explicitly bounded release, or select the full build",
+              "group": "incremental_prepare",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:21:15Z",
+              "completed_at": "2026-12-02T17:21:47Z",
+              "wall_seconds": 32
+            },
+            {
+              "number": 6,
+              "name": "Preserve focused publication receipt",
+              "group": "receipt_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:21:47Z",
+              "completed_at": "2026-12-02T17:21:49Z",
+              "wall_seconds": 2
+            },
+            {
+              "number": 7,
+              "name": "Upload the focused Pages artifact",
+              "group": "pages_artifact_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:21:49Z",
+              "completed_at": "2026-12-02T17:22:00Z",
+              "wall_seconds": 11
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@v4",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:22:00Z",
+              "completed_at": "2026-12-02T17:22:00Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:22:00Z",
+              "completed_at": "2026-12-02T17:22:00Z",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143646918349,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T17:22:08Z",
+          "completed_at": "2026-12-02T17:23:28Z",
+          "raw_wall_seconds": 80,
+          "wall_seconds": 80,
+          "unattributed_job_seconds": 3,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:22:09Z",
+              "completed_at": "2026-12-02T17:22:11Z",
+              "wall_seconds": 2
+            },
+            {
+              "number": 2,
+              "name": "Require the current main commit before publishing",
+              "group": "publication_guard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:22:11Z",
+              "completed_at": "2026-12-02T17:22:11Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 3,
+              "name": "Run actions/deploy-pages@v4",
+              "group": "pages_publish",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:22:11Z",
+              "completed_at": "2026-12-02T17:23:26Z",
+              "wall_seconds": 75
+            },
+            {
+              "number": 4,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T17:23:26Z",
+              "completed_at": "2026-12-02T17:23:26Z",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143646918384,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T17:22:03Z",
+          "completed_at": "2026-12-02T17:22:02Z",
+          "raw_wall_seconds": -1,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ],
+      "incident_overlap": true
+    },
+    {
+      "run_id": 46935587516,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46935587516",
+      "head_sha": "0ef7ed55bf67ca382a06108b3f8e44495bb5b04b",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T18:05:42Z",
+      "run_started_at": "2026-12-02T18:05:42Z",
+      "updated_at": "2026-12-02T18:07:33Z",
+      "source_commit_timestamp": "2026-12-02T18:05:36Z",
+      "source_context": {
+        "baseline_commit": "29de31b791d6b1a3c09aea467d696ba7a7345dff",
+        "purpose": "AutoLISP page: settings commands packaged with their main command; clearer, calmer animations. Add bounded native DWG export to the street map, preserving map-to-CAD layer identity.",
+        "source_paths": 223,
+        "operations": [
+          {
+            "type": "copy_public",
+            "explicit_path_count": 158,
+            "source": null
+          },
+          {
+            "type": "copy_files",
+            "explicit_path_count": 1,
+            "source": null
+          },
+          {
+            "type": "text_replacements",
+            "explicit_path_count": null,
+            "source": "data/cad/autolisp/release/text-replacements.json"
+          },
+          {
+            "type": "retire_public",
+            "explicit_path_count": 24,
+            "source": null
+          },
+          {
+            "type": "copy_public",
+            "explicit_path_count": 22,
+            "source": null
+          },
+          {
+            "type": "text_replacements",
+            "explicit_path_count": null,
+            "source": "data/reference/map-cad-export-release.json"
+          },
+          {
+            "type": "reindex_pagefind",
+            "explicit_path_count": null,
+            "source": "data/reference/pagefind-release.json"
+          }
+        ]
+      },
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 6,
+        "run_created_to_started": 0,
+        "run_started_to_first_job": 3,
+        "targeted_to_deploy_handoff": 5,
+        "job_processing_total": 103,
+        "registered_to_last_job_completed": 111,
+        "registered_to_run_updated": 111
+      },
+      "step_group_seconds": {
+        "job_setup": 2,
+        "checkout": 28,
+        "safeguards": 3,
+        "dependency_install": 2,
+        "incremental_prepare": 38,
+        "receipt_upload": 1,
+        "pages_artifact_upload": 11,
+        "job_cleanup": 0,
+        "publication_guard": 1,
+        "pages_publish": 11
+      },
+      "jobs": [
+        {
+          "id": 143656254157,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T18:05:45Z",
+          "completed_at": "2026-12-02T18:07:13Z",
+          "raw_wall_seconds": 88,
+          "wall_seconds": 88,
+          "unattributed_job_seconds": 4,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:05:46Z",
+              "completed_at": "2026-12-02T18:05:47Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "group": "checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:05:47Z",
+              "completed_at": "2026-12-02T18:06:15Z",
+              "wall_seconds": 28
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "group": "safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:06:15Z",
+              "completed_at": "2026-12-02T18:06:18Z",
+              "wall_seconds": 3
+            },
+            {
+              "number": 4,
+              "name": "Install focused HTML and pinned search dependencies",
+              "group": "dependency_install",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:06:18Z",
+              "completed_at": "2026-12-02T18:06:20Z",
+              "wall_seconds": 2
+            },
+            {
+              "number": 5,
+              "name": "Prepare an explicitly bounded release, or select the full build",
+              "group": "incremental_prepare",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:06:20Z",
+              "completed_at": "2026-12-02T18:06:58Z",
+              "wall_seconds": 38
+            },
+            {
+              "number": 6,
+              "name": "Preserve focused publication receipt",
+              "group": "receipt_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:06:58Z",
+              "completed_at": "2026-12-02T18:06:59Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 7,
+              "name": "Upload the focused Pages artifact",
+              "group": "pages_artifact_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:06:59Z",
+              "completed_at": "2026-12-02T18:07:10Z",
+              "wall_seconds": 11
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@v4",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:10Z",
+              "completed_at": "2026-12-02T18:07:10Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:10Z",
+              "completed_at": "2026-12-02T18:07:10Z",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143656699912,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T18:07:18Z",
+          "completed_at": "2026-12-02T18:07:33Z",
+          "raw_wall_seconds": 15,
+          "wall_seconds": 15,
+          "unattributed_job_seconds": 2,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:18Z",
+              "completed_at": "2026-12-02T18:07:19Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Require the current main commit before publishing",
+              "group": "publication_guard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:19Z",
+              "completed_at": "2026-12-02T18:07:20Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 3,
+              "name": "Run actions/deploy-pages@v4",
+              "group": "pages_publish",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:20Z",
+              "completed_at": "2026-12-02T18:07:31Z",
+              "wall_seconds": 11
+            },
+            {
+              "number": 4,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T18:07:31Z",
+              "completed_at": "2026-12-02T18:07:31Z",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143656700155,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T18:07:14Z",
+          "completed_at": "2026-12-02T18:07:13Z",
+          "raw_wall_seconds": -1,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ],
+      "incident_overlap": true
+    },
+    {
+      "run_id": 46948042480,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46948042480",
+      "head_sha": "9285de5a7801411bb0384fdb05afa80426c4fc22",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T19:09:12Z",
+      "run_started_at": "2026-12-02T19:09:12Z",
+      "updated_at": "2026-12-02T19:13:47Z",
+      "source_commit_timestamp": "2026-12-02T18:53:29Z",
+      "source_context": {
+        "baseline_commit": "0ef7ed55bf67ca382a06108b3f8e44495bb5b04b",
+        "purpose": "Repair sign-cart native DWG and ZIP downloads after media relocation; retain an explicit Save link and protect the download path with regression coverage.",
+        "source_paths": 9,
+        "operations": [
+          {
+            "type": "copy_public",
+            "explicit_path_count": 5,
+            "source": null
+          }
+        ]
+      },
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 943,
+        "run_created_to_started": 0,
+        "run_started_to_first_job": 3,
+        "targeted_to_deploy_handoff": 6,
+        "job_processing_total": 264,
+        "registered_to_last_job_completed": 273,
+        "registered_to_run_updated": 275
+      },
+      "step_group_seconds": {
+        "job_setup": 2,
+        "checkout": 154,
+        "safeguards": 3,
+        "runtime_setup": 1,
+        "dependency_install": 1,
+        "incremental_prepare": 29,
+        "cart_regression": 0,
+        "receipt_upload": 1,
+        "pages_artifact_upload": 12,
+        "job_cleanup": 0,
+        "publication_guard": 1,
+        "pages_publish": 54
+      },
+      "jobs": [
+        {
+          "id": 143701603899,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T19:09:15Z",
+          "completed_at": "2026-12-02T19:12:40Z",
+          "raw_wall_seconds": 205,
+          "wall_seconds": 205,
+          "unattributed_job_seconds": 3,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:09:16Z",
+              "completed_at": "2026-12-02T19:09:17Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "group": "checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:09:17Z",
+              "completed_at": "2026-12-02T19:11:51Z",
+              "wall_seconds": 154
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "group": "safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:11:51Z",
+              "completed_at": "2026-12-02T19:11:54Z",
+              "wall_seconds": 3
+            },
+            {
+              "number": 4,
+              "name": "Run actions/setup-node@v4",
+              "group": "runtime_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:11:54Z",
+              "completed_at": "2026-12-02T19:11:55Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 5,
+              "name": "Install focused HTML and pinned search dependencies",
+              "group": "dependency_install",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:11:55Z",
+              "completed_at": "2026-12-02T19:11:56Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 6,
+              "name": "Prepare an explicitly bounded release, or select the full build",
+              "group": "incremental_prepare",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:11:56Z",
+              "completed_at": "2026-12-02T19:12:25Z",
+              "wall_seconds": 29
+            },
+            {
+              "number": 7,
+              "name": "Verify sign cart downloads and native DWG conversion",
+              "group": "cart_regression",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:25Z",
+              "completed_at": "2026-12-02T19:12:25Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 8,
+              "name": "Preserve focused publication receipt",
+              "group": "receipt_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:25Z",
+              "completed_at": "2026-12-02T19:12:26Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 9,
+              "name": "Upload the focused Pages artifact",
+              "group": "pages_artifact_upload",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:26Z",
+              "completed_at": "2026-12-02T19:12:38Z",
+              "wall_seconds": 12
+            },
+            {
+              "number": 17,
+              "name": "Post Run actions/setup-node@v4",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:38Z",
+              "completed_at": "2026-12-02T19:12:38Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@v4",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:38Z",
+              "completed_at": "2026-12-02T19:12:38Z",
+              "wall_seconds": 0
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:38Z",
+              "completed_at": "2026-12-02T19:12:38Z",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143704254394,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T19:12:41Z",
+          "completed_at": "2026-12-02T19:12:40Z",
+          "raw_wall_seconds": -1,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        },
+        {
+          "id": 143704256935,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T19:12:46Z",
+          "completed_at": "2026-12-02T19:13:45Z",
+          "raw_wall_seconds": 59,
+          "wall_seconds": 59,
+          "unattributed_job_seconds": 3,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "group": "job_setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:47Z",
+              "completed_at": "2026-12-02T19:12:48Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Require the current main commit before publishing",
+              "group": "publication_guard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:48Z",
+              "completed_at": "2026-12-02T19:12:49Z",
+              "wall_seconds": 1
+            },
+            {
+              "number": 3,
+              "name": "Run actions/deploy-pages@v4",
+              "group": "pages_publish",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:12:49Z",
+              "completed_at": "2026-12-02T19:13:43Z",
+              "wall_seconds": 54
+            },
+            {
+              "number": 4,
+              "name": "Complete job",
+              "group": "job_cleanup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T19:13:43Z",
+              "completed_at": "2026-12-02T19:13:43Z",
+              "wall_seconds": 0
+            }
+          ]
+        }
+      ],
+      "incident_overlap": true
+    },
+    {
+      "run_id": 46968418537,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537",
+      "head_sha": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T20:53:56Z",
+      "run_started_at": "2026-12-02T20:53:56Z",
+      "updated_at": "2026-12-02T20:58:16Z",
+      "source_commit_timestamp": "2026-12-02T20:53:49Z",
+      "source_context": {
+        "baseline_commit": "9285de5a7801411bb0384fdb05afa80426c4fc22",
+        "purpose": "Repair deployment recovery and full-build controls while preserving every existing published site file.",
+        "source_paths": 7,
+        "operations": [],
+        "backend_only": true
+      },
+      "cold_bootstrap": true,
+      "incident_overlap": false,
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 7,
+        "run_created_to_started": 0,
+        "run_started_to_first_job": 3,
+        "targeted_to_deploy_handoff": 5,
+        "job_processing_total": 250,
+        "registered_to_last_job_completed": 258,
+        "registered_to_run_updated": 260
+      },
+      "step_group_seconds": {
+        "job_setup": 6,
+        "checkout": 52,
+        "safeguards": 4,
+        "runtime_setup": 1,
+        "dependency_install": 1,
+        "incremental_prepare": 27,
+        "cart_regression": 0,
+        "receipt_upload": 1,
+        "pages_artifact_upload": 13,
+        "job_cleanup": 1,
+        "publication_guard": 2,
+        "durable_snapshot": 124,
+        "pages_publish": 12
+      },
+      "jobs": [
+        {
+          "id": 143775858307,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T20:53:59Z",
+          "completed_at": "2026-12-02T20:55:13Z",
+          "raw_wall_seconds": 74,
+          "wall_seconds": 74,
+          "unattributed_job_seconds": 3,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:53:59Z",
+              "completed_at": "2026-12-02T20:54:01Z",
+              "group": "job_setup",
+              "wall_seconds": 2
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:01Z",
+              "completed_at": "2026-12-02T20:54:23Z",
+              "group": "checkout",
+              "wall_seconds": 22
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:23Z",
+              "completed_at": "2026-12-02T20:54:27Z",
+              "group": "safeguards",
+              "wall_seconds": 4
+            },
+            {
+              "number": 4,
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:27Z",
+              "completed_at": "2026-12-02T20:54:28Z",
+              "group": "runtime_setup",
+              "wall_seconds": 1
+            },
+            {
+              "number": 5,
+              "name": "Check pull-request script syntax without building the site",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T20:54:28Z",
+              "completed_at": "2026-12-02T20:54:28Z",
+              "group": "safeguards",
+              "wall_seconds": 0
+            },
+            {
+              "number": 6,
+              "name": "Install focused HTML and pinned search dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:28Z",
+              "completed_at": "2026-12-02T20:54:29Z",
+              "group": "dependency_install",
+              "wall_seconds": 1
+            },
+            {
+              "number": 7,
+              "name": "Verify and prepare the requested publication path",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:29Z",
+              "completed_at": "2026-12-02T20:54:56Z",
+              "group": "incremental_prepare",
+              "wall_seconds": 27
+            },
+            {
+              "number": 8,
+              "name": "Verify sign cart downloads and native DWG conversion",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:56Z",
+              "completed_at": "2026-12-02T20:54:56Z",
+              "group": "cart_regression",
+              "wall_seconds": 0
+            },
+            {
+              "number": 9,
+              "name": "Preserve focused publication receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:56Z",
+              "completed_at": "2026-12-02T20:54:57Z",
+              "group": "receipt_upload",
+              "wall_seconds": 1
+            },
+            {
+              "number": 10,
+              "name": "Upload the focused Pages artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:54:57Z",
+              "completed_at": "2026-12-02T20:55:10Z",
+              "group": "pages_artifact_upload",
+              "wall_seconds": 13
+            },
+            {
+              "number": 19,
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:10Z",
+              "completed_at": "2026-12-02T20:55:10Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:10Z",
+              "completed_at": "2026-12-02T20:55:10Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:11Z",
+              "completed_at": "2026-12-02T20:55:11Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143776717235,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T20:55:18Z",
+          "completed_at": "2026-12-02T20:58:14Z",
+          "raw_wall_seconds": 176,
+          "wall_seconds": 176,
+          "unattributed_job_seconds": 3,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:19Z",
+              "completed_at": "2026-12-02T20:55:23Z",
+              "group": "job_setup",
+              "wall_seconds": 4
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:23Z",
+              "completed_at": "2026-12-02T20:55:53Z",
+              "group": "checkout",
+              "wall_seconds": 30
+            },
+            {
+              "number": 3,
+              "name": "Require the current main commit before archiving",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:53Z",
+              "completed_at": "2026-12-02T20:55:54Z",
+              "group": "publication_guard",
+              "wall_seconds": 1
+            },
+            {
+              "number": 4,
+              "name": "Preserve verified recovery snapshots before publication",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:55:54Z",
+              "completed_at": "2026-12-02T20:57:58Z",
+              "group": "durable_snapshot",
+              "wall_seconds": 124
+            },
+            {
+              "number": 5,
+              "name": "Require the current main commit before publishing",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:57:58Z",
+              "completed_at": "2026-12-02T20:57:59Z",
+              "group": "publication_guard",
+              "wall_seconds": 1
+            },
+            {
+              "number": 6,
+              "name": "Run actions/deploy-pages@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:57:59Z",
+              "completed_at": "2026-12-02T20:58:11Z",
+              "group": "pages_publish",
+              "wall_seconds": 12
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:58:11Z",
+              "completed_at": "2026-12-02T20:58:12Z",
+              "group": "job_cleanup",
+              "wall_seconds": 1
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T20:58:12Z",
+              "completed_at": "2026-12-02T20:58:12Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143776717581,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T20:55:14Z",
+          "completed_at": "2026-12-02T20:55:13Z",
+          "raw_wall_seconds": -1,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 46970979376,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46970979376",
+      "head_sha": "9c58df89bfcc1678681d7b61668b9f82fd6fb1c9",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T21:07:59Z",
+      "run_started_at": "2026-12-02T21:07:59Z",
+      "updated_at": "2026-12-02T21:10:23Z",
+      "source_commit_timestamp": "2026-12-02T21:07:54Z",
+      "source_context": {
+        "baseline_commit": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+        "purpose": "Reduce deployment checkout time while preserving the complete commit graph, recovery verification, and all published site files.",
+        "source_paths": 3,
+        "backend_only": true,
+        "operations": []
+      },
+      "cold_bootstrap": false,
+      "incident_overlap": false,
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 5,
+        "run_created_to_started": 0,
+        "run_started_to_first_job": 3,
+        "targeted_to_deploy_handoff": 12,
+        "job_processing_total": 128,
+        "registered_to_last_job_completed": 143,
+        "registered_to_run_updated": 144
+      },
+      "step_group_seconds": {
+        "job_setup": 3,
+        "checkout": 23,
+        "safeguards": 4,
+        "runtime_setup": 1,
+        "dependency_install": 1,
+        "incremental_prepare": 19,
+        "cart_regression": 0,
+        "receipt_upload": 1,
+        "pages_artifact_upload": 12,
+        "job_cleanup": 1,
+        "publication_guard": 0,
+        "durable_snapshot": 40,
+        "pages_publish": 17
+      },
+      "jobs": [
+        {
+          "id": 143785224325,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:08:02Z",
+          "completed_at": "2026-12-02T21:09:06Z",
+          "raw_wall_seconds": 64,
+          "wall_seconds": 64,
+          "unattributed_job_seconds": 4,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:03Z",
+              "completed_at": "2026-12-02T21:08:04Z",
+              "group": "job_setup",
+              "wall_seconds": 1
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:04Z",
+              "completed_at": "2026-12-02T21:08:24Z",
+              "group": "checkout",
+              "wall_seconds": 20
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:24Z",
+              "completed_at": "2026-12-02T21:08:28Z",
+              "group": "safeguards",
+              "wall_seconds": 4
+            },
+            {
+              "number": 4,
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:28Z",
+              "completed_at": "2026-12-02T21:08:29Z",
+              "group": "runtime_setup",
+              "wall_seconds": 1
+            },
+            {
+              "number": 5,
+              "name": "Check pull-request script syntax without building the site",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T21:08:29Z",
+              "completed_at": "2026-12-02T21:08:29Z",
+              "group": "safeguards",
+              "wall_seconds": 0
+            },
+            {
+              "number": 6,
+              "name": "Install focused HTML and pinned search dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:29Z",
+              "completed_at": "2026-12-02T21:08:30Z",
+              "group": "dependency_install",
+              "wall_seconds": 1
+            },
+            {
+              "number": 7,
+              "name": "Verify and prepare the requested publication path",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:30Z",
+              "completed_at": "2026-12-02T21:08:49Z",
+              "group": "incremental_prepare",
+              "wall_seconds": 19
+            },
+            {
+              "number": 8,
+              "name": "Verify sign cart downloads and native DWG conversion",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:49Z",
+              "completed_at": "2026-12-02T21:08:49Z",
+              "group": "cart_regression",
+              "wall_seconds": 0
+            },
+            {
+              "number": 9,
+              "name": "Preserve focused publication receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:49Z",
+              "completed_at": "2026-12-02T21:08:50Z",
+              "group": "receipt_upload",
+              "wall_seconds": 1
+            },
+            {
+              "number": 10,
+              "name": "Upload the focused Pages artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:08:50Z",
+              "completed_at": "2026-12-02T21:09:02Z",
+              "group": "pages_artifact_upload",
+              "wall_seconds": 12
+            },
+            {
+              "number": 19,
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:02Z",
+              "completed_at": "2026-12-02T21:09:02Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:02Z",
+              "completed_at": "2026-12-02T21:09:03Z",
+              "group": "job_cleanup",
+              "wall_seconds": 1
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:03Z",
+              "completed_at": "2026-12-02T21:09:03Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143785944642,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:09:18Z",
+          "completed_at": "2026-12-02T21:10:22Z",
+          "raw_wall_seconds": 64,
+          "wall_seconds": 64,
+          "unattributed_job_seconds": 2,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:18Z",
+              "completed_at": "2026-12-02T21:09:20Z",
+              "group": "job_setup",
+              "wall_seconds": 2
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:20Z",
+              "completed_at": "2026-12-02T21:09:23Z",
+              "group": "checkout",
+              "wall_seconds": 3
+            },
+            {
+              "number": 3,
+              "name": "Require the current main commit before archiving",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:23Z",
+              "completed_at": "2026-12-02T21:09:23Z",
+              "group": "publication_guard",
+              "wall_seconds": 0
+            },
+            {
+              "number": 4,
+              "name": "Preserve verified recovery snapshots before publication",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:09:23Z",
+              "completed_at": "2026-12-02T21:10:03Z",
+              "group": "durable_snapshot",
+              "wall_seconds": 40
+            },
+            {
+              "number": 5,
+              "name": "Require the current main commit before publishing",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:10:03Z",
+              "completed_at": "2026-12-02T21:10:03Z",
+              "group": "publication_guard",
+              "wall_seconds": 0
+            },
+            {
+              "number": 6,
+              "name": "Run actions/deploy-pages@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:10:03Z",
+              "completed_at": "2026-12-02T21:10:20Z",
+              "group": "pages_publish",
+              "wall_seconds": 17
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:10:20Z",
+              "completed_at": "2026-12-02T21:10:20Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:10:20Z",
+              "completed_at": "2026-12-02T21:10:20Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0
+            }
+          ]
+        },
+        {
+          "id": 143785945693,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:09:06Z",
+          "completed_at": "2026-12-02T21:09:06Z",
+          "raw_wall_seconds": 0,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ],
+      "publication_verification": {
+        "full_build_skipped": true,
+        "deploy_log_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46970979376/job/143785944642",
+        "deploy_log_file": "optimization_deploy_job.log",
+        "full_history_fetch_observed": true,
+        "fetch_depth": 0,
+        "sparse_checkout": "pipeline",
+        "actual_fetch_filter": "blob:none",
+        "verified_snapshot_tags": [
+          "pages-recovery-46968418537-1-5a87cb894f24",
+          "pages-recovery-46970979376-1-9c58df89bfcc"
+        ],
+        "baseline_release_id": 466882563,
+        "baseline_published_at": "2026-12-02T20:57:56Z",
+        "baseline_asset_updated_at": [
+          {
+            "id": 824071672,
+            "updated_at": "2026-12-02T20:57:53Z"
+          },
+          {
+            "id": 824069879,
+            "updated_at": "2026-12-02T20:57:42Z"
+          }
+        ],
+        "candidate_release_id": 466896018,
+        "candidate_published_at": "2026-12-02T21:10:01Z",
+        "pages_reported_success_at": "2026-12-02T21:10:20.5430429Z",
+        "interpretation": "The successful snapshot log verifies the prior-run baseline tag and this-run candidate tag. The prior-run release and its assets predate this run and retain prior-run modification timestamps; the candidate archive and receipt were created during this run."
+      }
+    },
+    {
+      "run_id": 46975228755,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46975228755",
+      "head_sha": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T21:31:21Z",
+      "run_started_at": "2026-12-02T21:31:21Z",
+      "updated_at": "2026-12-02T21:33:55Z",
+      "source_commit_timestamp": "2026-12-02T21:31:16Z",
+      "publication_request_timestamp": "2026-12-02T21:31:16Z",
+      "push_receipt_timestamp": "2026-12-02T21:31:18Z",
+      "source_context": {
+        "baseline_commit": "9c58df89bfcc1678681d7b61668b9f82fd6fb1c9",
+        "purpose": "Apply and time all fourteen production-workflow revisions without rebuilding source pages or CAD assets.",
+        "source_paths": 46,
+        "backend_only": false,
+        "operations": [
+          {
+            "type": "copy_public",
+            "paths": [
+              "public/css/production-workflows.css",
+              "public/js/autolisp.css",
+              "public/js/autolisp.js",
+              "public/js/jurisdiction.js",
+              "public/js/map/main.js",
+              "public/js/map/task-presets.js",
+              "public/js/map/unified.css",
+              "public/js/page-tools.js",
+              "public/js/panel.js",
+              "public/js/search.js",
+              "public/js/sign-cart.css",
+              "public/js/sign-cart.js",
+              "public/js/site.js",
+              "public/js/sliders.js"
+            ]
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-map-cart-patches.json"
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-search-lisp-patches.json"
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-guidance-patches.json"
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-shell-patches.json"
+          },
+          {
+            "type": "json_patch",
+            "source": "data/reference/ux-search-index-patches.json"
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-asset-cache-patches.json"
+          },
+          {
+            "type": "reindex_pagefind",
+            "source": "data/reference/pagefind-release.json"
+          }
+        ],
+        "copied_public_assets": 14,
+        "shell_patch_pages": 2770,
+        "editorial_patch_pages": 6,
+        "text_edits": 11810,
+        "pagefind_reindexed": true
+      },
+      "cold_bootstrap": false,
+      "incident_overlap": false,
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 5.0,
+        "push_receipt_to_run_creation": 3.0,
+        "run_created_to_started": 0.0,
+        "run_started_to_first_job": 3.0,
+        "targeted_to_deploy_handoff": 5.0,
+        "job_processing_total": 145.0,
+        "registered_to_last_job_completed": 153.0,
+        "registered_to_run_updated": 154.0,
+        "registered_to_pages_reported_success": 151.757027,
+        "publication_request_to_pages_reported_success": 156.757027,
+        "push_receipt_to_pages_reported_success": 154.757027,
+        "publication_request_to_last_job_completed": 158.0,
+        "push_receipt_to_last_job_completed": 156.0,
+        "revision_start_to_pages_reported_success": 1504.757027,
+        "revision_start_to_last_job_completed": 1506.0
+      },
+      "step_group_seconds": {
+        "job_setup": 2.0,
+        "checkout": 26.0,
+        "safeguards": 3.0,
+        "runtime_setup": 1.0,
+        "dependency_install": 2.0,
+        "incremental_prepare": 38.0,
+        "cart_regression": 0.0,
+        "receipt_upload": 2.0,
+        "pages_artifact_upload": 12.0,
+        "job_cleanup": 1.0,
+        "publication_guard": 1.0,
+        "durable_snapshot": 34.0,
+        "pages_publish": 16.0
+      },
+      "jobs": [
+        {
+          "id": 143800663755,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:31:24Z",
+          "completed_at": "2026-12-02T21:32:53Z",
+          "raw_wall_seconds": 89.0,
+          "wall_seconds": 89.0,
+          "unattributed_job_seconds": 5.0,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:25Z",
+              "completed_at": "2026-12-02T21:31:26Z",
+              "group": "job_setup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:26Z",
+              "completed_at": "2026-12-02T21:31:51Z",
+              "group": "checkout",
+              "wall_seconds": 25.0
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:51Z",
+              "completed_at": "2026-12-02T21:31:54Z",
+              "group": "safeguards",
+              "wall_seconds": 3.0
+            },
+            {
+              "number": 4,
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:54Z",
+              "completed_at": "2026-12-02T21:31:55Z",
+              "group": "runtime_setup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 5,
+              "name": "Check pull-request script syntax without building the site",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T21:31:55Z",
+              "completed_at": "2026-12-02T21:31:55Z",
+              "group": "safeguards",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 6,
+              "name": "Install focused HTML and pinned search dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:55Z",
+              "completed_at": "2026-12-02T21:31:57Z",
+              "group": "dependency_install",
+              "wall_seconds": 2.0
+            },
+            {
+              "number": 7,
+              "name": "Verify and prepare the requested publication path",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:31:57Z",
+              "completed_at": "2026-12-02T21:32:35Z",
+              "group": "incremental_prepare",
+              "wall_seconds": 38.0
+            },
+            {
+              "number": 8,
+              "name": "Verify sign cart downloads and native DWG conversion",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:35Z",
+              "completed_at": "2026-12-02T21:32:35Z",
+              "group": "cart_regression",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 9,
+              "name": "Preserve focused publication receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:35Z",
+              "completed_at": "2026-12-02T21:32:37Z",
+              "group": "receipt_upload",
+              "wall_seconds": 2.0
+            },
+            {
+              "number": 10,
+              "name": "Upload the focused Pages artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:37Z",
+              "completed_at": "2026-12-02T21:32:49Z",
+              "group": "pages_artifact_upload",
+              "wall_seconds": 12.0
+            },
+            {
+              "number": 19,
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:49Z",
+              "completed_at": "2026-12-02T21:32:49Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:49Z",
+              "completed_at": "2026-12-02T21:32:49Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:49Z",
+              "completed_at": "2026-12-02T21:32:49Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 143801645616,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:32:58Z",
+          "completed_at": "2026-12-02T21:33:54Z",
+          "raw_wall_seconds": 56.0,
+          "wall_seconds": 56.0,
+          "unattributed_job_seconds": 2.0,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:32:59Z",
+              "completed_at": "2026-12-02T21:33:00Z",
+              "group": "job_setup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:00Z",
+              "completed_at": "2026-12-02T21:33:01Z",
+              "group": "checkout",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 3,
+              "name": "Require the current main commit before archiving",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:01Z",
+              "completed_at": "2026-12-02T21:33:02Z",
+              "group": "publication_guard",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 4,
+              "name": "Preserve verified recovery snapshots before publication",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:02Z",
+              "completed_at": "2026-12-02T21:33:36Z",
+              "group": "durable_snapshot",
+              "wall_seconds": 34.0
+            },
+            {
+              "number": 5,
+              "name": "Require the current main commit before publishing",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:36Z",
+              "completed_at": "2026-12-02T21:33:36Z",
+              "group": "publication_guard",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 6,
+              "name": "Run actions/deploy-pages@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:36Z",
+              "completed_at": "2026-12-02T21:33:52Z",
+              "group": "pages_publish",
+              "wall_seconds": 16.0
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:52Z",
+              "completed_at": "2026-12-02T21:33:53Z",
+              "group": "job_cleanup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T21:33:53Z",
+              "completed_at": "2026-12-02T21:33:53Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 143801645850,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T21:32:53Z",
+          "completed_at": "2026-12-02T21:32:53Z",
+          "raw_wall_seconds": 0.0,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ],
+      "publication_verification": {
+        "full_build_skipped": true,
+        "deploy_log_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46975228755/job/143801645616",
+        "deploy_log_file": "ux_deploy_job.log",
+        "full_history_fetch_observed": true,
+        "fetch_depth": 0,
+        "sparse_checkout": "pipeline",
+        "actual_fetch_filter": "blob:none",
+        "verified_snapshot_tags": [
+          "pages-recovery-46970979376-1-9c58df89bfcc",
+          "pages-recovery-46975228755-1-b498acb3d205"
+        ],
+        "snapshots_verified_at": "2026-12-02T21:33:36.0470651Z",
+        "baseline_release_id": 466896018,
+        "baseline_published_at": "2026-12-02T21:10:01Z",
+        "baseline_assets": [
+          {
+            "id": 824112657,
+            "name": "pages-receipt-sha256-f38cb4cd247a20b6ae61956122989ca462d3e11a2c06ed06d8d7596caa4d4b4a.json",
+            "size": 486,
+            "digest": "sha256:f38cb4cd247a20b6ae61956122989ca462d3e11a2c06ed06d8d7596caa4d4b4a",
+            "updated_at": "2026-12-02T21:10:00Z"
+          },
+          {
+            "id": 824111909,
+            "name": "pages-sha256-21c439169ef34524564994b88d9aaba999880ba7d752315a0fd1fd9d664959c4.zip",
+            "size": 250267068,
+            "digest": "sha256:21c439169ef34524564994b88d9aaba999880ba7d752315a0fd1fd9d664959c4",
+            "updated_at": "2026-12-02T21:09:54Z"
+          }
+        ],
+        "candidate_release_id": 466922091,
+        "candidate_published_at": "2026-12-02T21:33:34Z",
+        "candidate_assets": [
+          {
+            "id": 824193936,
+            "name": "pages-receipt-sha256-dc776c6d076ace0d4fd0f8c328b91c40db8bae0444b3040b5867e923b2c782ef.json",
+            "size": 486,
+            "digest": "sha256:dc776c6d076ace0d4fd0f8c328b91c40db8bae0444b3040b5867e923b2c782ef",
+            "created_at": "2026-12-02T21:33:33Z",
+            "updated_at": "2026-12-02T21:33:33Z"
+          },
+          {
+            "id": 824193177,
+            "name": "pages-sha256-390e05040ac3ddf52d1daafcb4a056de85a25f056192f0c765ab53daa65d9a58.zip",
+            "size": 250415147,
+            "digest": "sha256:390e05040ac3ddf52d1daafcb4a056de85a25f056192f0c765ab53daa65d9a58",
+            "created_at": "2026-12-02T21:33:20Z",
+            "updated_at": "2026-12-02T21:33:27Z"
+          }
+        ],
+        "candidate_pages_artifact_id": 15656392406,
+        "pages_reported_success_at": "2026-12-02T21:33:52.7570279Z",
+        "interpretation": "The successful snapshot log verifies the prior baseline and this candidate. Prior release asset IDs, hashes, sizes and modification timestamps are unchanged from the optimized run; the new archive and receipt were created during this run. This content revision reindexed Pagefind and is not a same-input comparison with backend-only runs.",
+        "baseline_asset_metadata_unchanged": true
+      }
+    },
+    {
+      "run_id": 46981046750,
+      "url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46981046750",
+      "head_sha": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+      "run_attempt": 1,
+      "event": "push",
+      "path": ".github/workflows/deploy.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T22:03:55Z",
+      "run_started_at": "2026-12-02T22:03:55Z",
+      "updated_at": "2026-12-02T22:06:53Z",
+      "source_commit_timestamp": "2026-12-02T22:03:48Z",
+      "publication_request_timestamp": "2026-12-02T22:03:48Z",
+      "push_receipt_timestamp": "2026-12-02T22:03:53Z",
+      "source_context": {
+        "baseline_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
+        "purpose": "Compact lane-table preview captions and version the shared production stylesheet.",
+        "source_paths": 4,
+        "backend_only": false,
+        "operations": [
+          {
+            "type": "copy_public",
+            "paths": [
+              "public/css/production-workflows.css"
+            ]
+          },
+          {
+            "type": "text_replacements",
+            "source": "data/reference/ux-preview-css-cache-patches.json"
+          }
+        ],
+        "copied_public_assets": 1,
+        "shell_patch_pages": 2770,
+        "editorial_patch_pages": 0,
+        "text_edits": 2770,
+        "pagefind_reindexed": false
+      },
+      "cold_bootstrap": false,
+      "incident_overlap": false,
+      "timings_seconds": {
+        "source_commit_to_run_creation_proxy": 7.0,
+        "push_receipt_to_run_creation": 2.0,
+        "run_created_to_started": 0.0,
+        "run_started_to_first_job": 3.0,
+        "targeted_to_deploy_handoff": 5.0,
+        "job_processing_total": 169.0,
+        "registered_to_last_job_completed": 177.0,
+        "registered_to_run_updated": 178.0,
+        "registered_to_pages_reported_success": 174.381323,
+        "publication_request_to_pages_reported_success": 181.381323,
+        "push_receipt_to_pages_reported_success": 176.381323,
+        "publication_request_to_last_job_completed": 184.0,
+        "push_receipt_to_last_job_completed": 179.0,
+        "revision_start_to_pages_reported_success": 3481.381323,
+        "revision_start_to_last_job_completed": 3484.0
+      },
+      "step_group_seconds": {
+        "job_setup": 3.0,
+        "checkout": 25.0,
+        "safeguards": 4.0,
+        "runtime_setup": 1.0,
+        "dependency_install": 1.0,
+        "incremental_prepare": 20.0,
+        "cart_regression": 0.0,
+        "receipt_upload": 1.0,
+        "pages_artifact_upload": 12.0,
+        "job_cleanup": 0.0,
+        "publication_guard": 2.0,
+        "durable_snapshot": 64.0,
+        "pages_publish": 29.0
+      },
+      "jobs": [
+        {
+          "id": 143821874018,
+          "name": "targeted",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T22:03:58Z",
+          "completed_at": "2026-12-02T22:05:02Z",
+          "raw_wall_seconds": 64.0,
+          "wall_seconds": 64.0,
+          "unattributed_job_seconds": 3.0,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:03:59Z",
+              "completed_at": "2026-12-02T22:04:00Z",
+              "group": "job_setup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:00Z",
+              "completed_at": "2026-12-02T22:04:21Z",
+              "group": "checkout",
+              "wall_seconds": 21.0
+            },
+            {
+              "number": 3,
+              "name": "Verify focused publication safeguards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:21Z",
+              "completed_at": "2026-12-02T22:04:25Z",
+              "group": "safeguards",
+              "wall_seconds": 4.0
+            },
+            {
+              "number": 4,
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:25Z",
+              "completed_at": "2026-12-02T22:04:26Z",
+              "group": "runtime_setup",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 5,
+              "name": "Check pull-request script syntax without building the site",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-12-02T22:04:26Z",
+              "completed_at": "2026-12-02T22:04:26Z",
+              "group": "safeguards",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 6,
+              "name": "Install focused HTML and pinned search dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:26Z",
+              "completed_at": "2026-12-02T22:04:27Z",
+              "group": "dependency_install",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 7,
+              "name": "Verify and prepare the requested publication path",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:27Z",
+              "completed_at": "2026-12-02T22:04:47Z",
+              "group": "incremental_prepare",
+              "wall_seconds": 20.0
+            },
+            {
+              "number": 8,
+              "name": "Verify sign cart downloads and native DWG conversion",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:47Z",
+              "completed_at": "2026-12-02T22:04:47Z",
+              "group": "cart_regression",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 9,
+              "name": "Preserve focused publication receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:47Z",
+              "completed_at": "2026-12-02T22:04:48Z",
+              "group": "receipt_upload",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 10,
+              "name": "Upload the focused Pages artifact",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:04:48Z",
+              "completed_at": "2026-12-02T22:05:00Z",
+              "group": "pages_artifact_upload",
+              "wall_seconds": 12.0
+            },
+            {
+              "number": 19,
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:00Z",
+              "completed_at": "2026-12-02T22:05:00Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:00Z",
+              "completed_at": "2026-12-02T22:05:00Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:00Z",
+              "completed_at": "2026-12-02T22:05:00Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 143822588938,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T22:05:07Z",
+          "completed_at": "2026-12-02T22:06:52Z",
+          "raw_wall_seconds": 105.0,
+          "wall_seconds": 105.0,
+          "unattributed_job_seconds": 4.0,
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:08Z",
+              "completed_at": "2026-12-02T22:05:10Z",
+              "group": "job_setup",
+              "wall_seconds": 2.0
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:10Z",
+              "completed_at": "2026-12-02T22:05:14Z",
+              "group": "checkout",
+              "wall_seconds": 4.0
+            },
+            {
+              "number": 3,
+              "name": "Require the current main commit before archiving",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:14Z",
+              "completed_at": "2026-12-02T22:05:15Z",
+              "group": "publication_guard",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 4,
+              "name": "Preserve verified recovery snapshots before publication",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:05:15Z",
+              "completed_at": "2026-12-02T22:06:19Z",
+              "group": "durable_snapshot",
+              "wall_seconds": 64.0
+            },
+            {
+              "number": 5,
+              "name": "Require the current main commit before publishing",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:06:19Z",
+              "completed_at": "2026-12-02T22:06:20Z",
+              "group": "publication_guard",
+              "wall_seconds": 1.0
+            },
+            {
+              "number": 6,
+              "name": "Run actions/deploy-pages@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:06:20Z",
+              "completed_at": "2026-12-02T22:06:49Z",
+              "group": "pages_publish",
+              "wall_seconds": 29.0
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:06:49Z",
+              "completed_at": "2026-12-02T22:06:49Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-02T22:06:49Z",
+              "completed_at": "2026-12-02T22:06:49Z",
+              "group": "job_cleanup",
+              "wall_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "id": 143822589885,
+          "name": "build",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_attempt": 1,
+          "started_at": "2026-12-02T22:05:03Z",
+          "completed_at": "2026-12-02T22:05:02Z",
+          "raw_wall_seconds": -1.0,
+          "wall_seconds": null,
+          "unattributed_job_seconds": null,
+          "steps": []
+        }
+      ],
+      "publication_verification": {
+        "full_build_skipped": true,
+        "deploy_log_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46981046750/job/143822588938",
+        "deploy_log_file": "correction_deploy_job.log",
+        "full_history_fetch_observed": true,
+        "fetch_depth": 0,
+        "sparse_checkout": "pipeline",
+        "actual_fetch_filter": "blob:none",
+        "verified_snapshot_tags": [
+          "pages-recovery-46975228755-1-b498acb3d205",
+          "pages-recovery-46981046750-1-c6e69a08eb75"
+        ],
+        "snapshots_verified_at": "2026-12-02T22:06:19.8879881Z",
+        "baseline_release_id": 466922091,
+        "baseline_published_at": "2026-12-02T21:33:34Z",
+        "baseline_assets": [
+          {
+            "id": 824193936,
+            "name": "pages-receipt-sha256-dc776c6d076ace0d4fd0f8c328b91c40db8bae0444b3040b5867e923b2c782ef.json",
+            "size": 486,
+            "digest": "sha256:dc776c6d076ace0d4fd0f8c328b91c40db8bae0444b3040b5867e923b2c782ef",
+            "updated_at": "2026-12-02T21:33:33Z"
+          },
+          {
+            "id": 824193177,
+            "name": "pages-sha256-390e05040ac3ddf52d1daafcb4a056de85a25f056192f0c765ab53daa65d9a58.zip",
+            "size": 250415147,
+            "digest": "sha256:390e05040ac3ddf52d1daafcb4a056de85a25f056192f0c765ab53daa65d9a58",
+            "updated_at": "2026-12-02T21:33:27Z"
+          }
+        ],
+        "candidate_release_id": 466957461,
+        "candidate_published_at": "2026-12-02T22:06:17Z",
+        "candidate_assets": [
+          {
+            "id": 824312170,
+            "name": "pages-receipt-sha256-9167f63f33f710d955d1c983285f169249a18a7fdda95410bd3130bf03fecc97.json",
+            "size": 486,
+            "digest": "sha256:9167f63f33f710d955d1c983285f169249a18a7fdda95410bd3130bf03fecc97",
+            "created_at": "2026-12-02T22:06:14Z",
+            "updated_at": "2026-12-02T22:06:14Z"
+          },
+          {
+            "id": 824310253,
+            "name": "pages-sha256-92c3e61f2e0fd24ac084ec579afa7ede40f11f2f9445b9573b126b886861acdb.zip",
+            "size": 250438795,
+            "digest": "sha256:92c3e61f2e0fd24ac084ec579afa7ede40f11f2f9445b9573b126b886861acdb",
+            "created_at": "2026-12-02T22:05:50Z",
+            "updated_at": "2026-12-02T22:06:06Z"
+          }
+        ],
+        "candidate_pages_artifact_id": 15659428456,
+        "pages_reported_success_at": "2026-12-02T22:06:49.3813234Z",
+        "interpretation": "The successful snapshot log verifies the prior baseline and this candidate. Prior release asset IDs, hashes, sizes and modification timestamps are unchanged from the optimized run; the new archive and receipt were created during this run. This cosmetic correction changes one CSS asset and its URL on 2,770 HTML files, with no Pagefind reindex or full build.",
+        "baseline_asset_metadata_unchanged": true
+      }
+    }
+  ],
+  "historical_stage_summary": {
+    "checkout": {
+      "n": 3,
+      "min_seconds": 22,
+      "median_seconds": 28,
+      "max_seconds": 154
+    },
+    "incremental_prepare": {
+      "n": 3,
+      "min_seconds": 29,
+      "median_seconds": 32,
+      "max_seconds": 38
+    },
+    "pages_artifact_upload": {
+      "n": 3,
+      "min_seconds": 11,
+      "median_seconds": 11,
+      "max_seconds": 12
+    },
+    "pages_publish": {
+      "n": 3,
+      "min_seconds": 11,
+      "median_seconds": 54,
+      "max_seconds": 75
+    },
+    "safeguards": {
+      "n": 3,
+      "min_seconds": 3,
+      "median_seconds": 3,
+      "max_seconds": 3
+    }
+  },
+  "pending_runs": [],
+  "external_service_context": {
+    "name": "GitHub incident with Webhooks and Actions",
+    "url": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
+    "started_at": "2026-12-02T16:26:00Z",
+    "actions_fully_recovered_update_at": "2026-12-02T19:52:00Z",
+    "resolved_at": "2026-12-02T20:51:00Z",
+    "summary": "GitHub reported delays and missing workflow trigger events during this incident. Earlier push and pull request events could fail to start workflows and could not all be replayed automatically.",
+    "interpretation": "All three historical runs overlap the incident. The current repair run began after the resolved update. Commit timestamp to run creation is a proxy outside recorded processing, not a directly measured push or scheduler queue. These records cannot identify how much of a particular checkout or publication interval was caused by the incident."
+  },
+  "optimization_comparison": {
+    "baseline_run_id": 46968418537,
+    "optimized_run_id": 46970979376,
+    "workflow_change": "Only deployment job adds sparse-checkout: pipeline; fetch-depth: 0 is retained.",
+    "deployment_checkout_seconds": {
+      "before": 30,
+      "after": 3,
+      "reduction": 27,
+      "percent_reduction": 90
+    },
+    "observed_workflow_seconds": {
+      "before": 258,
+      "after": 143,
+      "reduction": 115
+    },
+    "snapshot_seconds": {
+      "before": 124,
+      "after": 40
+    },
+    "qualification": "This is one observed successful CI comparison. The first run archived two snapshots; the second reused the prior baseline and created one new candidate. The 115-second overall reduction must not be attributed solely to the checkout change."
+  },
+  "updated_at_utc": "2026-12-02T22:07:40.338981+00:00",
+  "revision_production_run_id": 46981046750,
+  "revision_first_production_run_id": 46975228755
+}

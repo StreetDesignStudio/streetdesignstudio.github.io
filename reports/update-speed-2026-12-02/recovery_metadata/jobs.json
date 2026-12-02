@@ -1,0 +1,256 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 143775858307,
+      "run_id": 46968418537,
+      "workflow_name": "Deploy to GitHub Pages",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvtsV88AAAAhebV-gw",
+      "head_sha": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/jobs/143775858307",
+      "html_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537/job/143775858307",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T20:53:57Z",
+      "started_at": "2026-12-02T20:53:59Z",
+      "completed_at": "2026-12-02T20:55:13Z",
+      "name": "targeted",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T20:53:59Z",
+          "completed_at": "2026-12-02T20:54:01Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T20:54:01Z",
+          "completed_at": "2026-12-02T20:54:23Z"
+        },
+        {
+          "name": "Verify focused publication safeguards",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T20:54:23Z",
+          "completed_at": "2026-12-02T20:54:27Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T20:54:27Z",
+          "completed_at": "2026-12-02T20:54:28Z"
+        },
+        {
+          "name": "Check pull-request script syntax without building the site",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-02T20:54:28Z",
+          "completed_at": "2026-12-02T20:54:28Z"
+        },
+        {
+          "name": "Install focused HTML and pinned search dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T20:54:28Z",
+          "completed_at": "2026-12-02T20:54:29Z"
+        },
+        {
+          "name": "Verify and prepare the requested publication path",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-02T20:54:29Z",
+          "completed_at": "2026-12-02T20:54:56Z"
+        },
+        {
+          "name": "Verify sign cart downloads and native DWG conversion",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-02T20:54:56Z",
+          "completed_at": "2026-12-02T20:54:56Z"
+        },
+        {
+          "name": "Preserve focused publication receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-02T20:54:56Z",
+          "completed_at": "2026-12-02T20:54:57Z"
+        },
+        {
+          "name": "Upload the focused Pages artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-02T20:54:57Z",
+          "completed_at": "2026-12-02T20:55:10Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-02T20:55:10Z",
+          "completed_at": "2026-12-02T20:55:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-02T20:55:10Z",
+          "completed_at": "2026-12-02T20:55:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-02T20:55:11Z",
+          "completed_at": "2026-12-02T20:55:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/check-runs/143775858307",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000146,
+      "runner_name": "GitHub Actions 1000000146",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143776717235,
+      "run_id": 46968418537,
+      "workflow_name": "Deploy to GitHub Pages",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvtsV88AAAAhecKZsw",
+      "head_sha": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/jobs/143776717235",
+      "html_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537/job/143776717235",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-02T20:55:14Z",
+      "started_at": "2026-12-02T20:55:18Z",
+      "completed_at": "2026-12-02T20:58:14Z",
+      "name": "deploy",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-02T20:55:19Z",
+          "completed_at": "2026-12-02T20:55:23Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-02T20:55:23Z",
+          "completed_at": "2026-12-02T20:55:53Z"
+        },
+        {
+          "name": "Require the current main commit before archiving",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-02T20:55:53Z",
+          "completed_at": "2026-12-02T20:55:54Z"
+        },
+        {
+          "name": "Preserve verified recovery snapshots before publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-02T20:55:54Z",
+          "completed_at": "2026-12-02T20:57:58Z"
+        },
+        {
+          "name": "Require the current main commit before publishing",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-02T20:57:58Z",
+          "completed_at": "2026-12-02T20:57:59Z"
+        },
+        {
+          "name": "Run actions/deploy-pages@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-02T20:57:59Z",
+          "completed_at": "2026-12-02T20:58:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-02T20:58:11Z",
+          "completed_at": "2026-12-02T20:58:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-02T20:58:12Z",
+          "completed_at": "2026-12-02T20:58:12Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/check-runs/143776717235",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000147,
+      "runner_name": "GitHub Actions 1000000147",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 143776717581,
+      "run_id": 46968418537,
+      "workflow_name": "Deploy to GitHub Pages",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvtsV88AAAAhecKbDQ",
+      "head_sha": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+      "url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/actions/jobs/143776717581",
+      "html_url": "https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/runs/46968418537/job/143776717581",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-02T20:55:14Z",
+      "started_at": "2026-12-02T20:55:14Z",
+      "completed_at": "2026-12-02T20:55:13Z",
+      "name": "build",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/StreetDesignStudio/streetdesignstudio.github.io/check-runs/143776717581",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

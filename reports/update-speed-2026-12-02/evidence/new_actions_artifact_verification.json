@@ -1,0 +1,8 @@
+{
+  "artifact_id": 15653773500,
+  "bytes": 250265934,
+  "sha256": "156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+  "proxy_download_seconds": 12.58314400800009,
+  "expected_match": true,
+  "limitation": "Single authenticated connector download; timing includes temporary proxy file transfer and is not comparable to direct Actions or GitHub runner transfer."
+}

@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-02T21:30:12.682184+00:00",
+  "finished_at": "2026-12-02T21:30:25.077560+00:00",
+  "baseline_copy_seconds": 2.451509413000167,
+  "complete_incremental_apply_seconds": 11.554920932000186,
+  "changed_output_paths": 4565,
+  "indexed_pages_before": 2768,
+  "indexed_pages_after": 2768,
+  "html_files_before": 5015,
+  "html_files_after": 5015,
+  "protected_files_unchanged": 9212,
+  "full_build_run": false
+}

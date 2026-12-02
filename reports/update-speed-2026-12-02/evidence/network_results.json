@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "kind": "network-read-only",
+  "started_at": "2026-12-02T21:04:08.894052+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "cache_control": "OS/filesystem caches uncontrolled; repeated trials may be warm",
+    "cpu_scope": "Python process CPU only; wall time includes child JavaScript syntax checks"
+  },
+  "arguments": {
+    "mode": "network",
+    "repo": "<source-checkout>",
+    "archive": "<inputs>/pages-baseline-9285de5a.zip",
+    "site": "<inputs>/backend-baseline-files",
+    "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+    "trials": 3,
+    "output": null,
+    "allow_network_read": true,
+    "max_network_bytes": 2000000000
+  },
+  "trials": [],
+  "summary": {},
+  "limitations": [
+    "Client transfer rates are not GitHub-hosted runner transfer rates.",
+    "No upload or publication is performed; CI timings provide those costs.",
+    "Anonymous API quotas can limit the lookup series; partial trials are reported honestly.",
+    "Forced-expiry trials replay freshly captured deployment evidence and override only expiry."
+  ],
+  "api_quota": {
+    "remaining": 0,
+    "reset": 1796246794
+  },
+  "stopped": {
+    "type": "RuntimeError",
+    "message": "API quota exhausted; no additional request was sent.",
+    "at": "2026-12-02T21:05:32.550631+00:00",
+    "api_quota": {
+      "remaining": 0,
+      "reset": 1796246794
+    }
+  },
+  "followup_verification": {
+    "report": "cached_recovery_results.json",
+    "kind": "cached-metadata-public-release-download",
+    "completed_at": "2026-12-02T21:10:38.544656+00:00",
+    "summary": {
+      "forced_expiry_selection_cached_metadata_public_receipt": {
+        "trials": 3,
+        "median_seconds": 7.237267916000064,
+        "min_seconds": 7.034841040999936,
+        "max_seconds": 10.659199594000029,
+        "median_cpu_seconds": 0.021116455000000034
+      },
+      "public_release_archive_transfer_and_digest": {
+        "trials": 3,
+        "median_seconds": 16.076155080999797,
+        "min_seconds": 15.360389307000105,
+        "max_seconds": 16.647503715000084,
+        "median_cpu_seconds": 1.4420219349999996,
+        "bytes_each_trial": [
+          250265934,
+          250265934,
+          250265934
+        ]
+      },
+      "recovered_archive_extraction": {
+        "trials": 1,
+        "median_seconds": 3.199802155999805,
+        "min_seconds": 3.199802155999805,
+        "max_seconds": 3.199802155999805,
+        "median_cpu_seconds": 3.1979901429999997
+      },
+      "recovered_full_file_inventory": {
+        "trials": 1,
+        "median_seconds": 1.3577554190001138,
+        "min_seconds": 1.3577554190001138,
+        "max_seconds": 1.3577554190001138,
+        "median_cpu_seconds": 1.3576117269999992
+      }
+    },
+    "recovery_inventory": {
+      "files": 20327,
+      "html_files": 5015,
+      "expanded_bytes": 386269853,
+      "inventory_sha256": "c77ee6633dc02fe938b85539ace773f597b7a4ab81363efb794f2b6ca7485ab1",
+      "all_published_files_unchanged": true,
+      "exact_new_actions_zip_match": true
+    },
+    "metadata_was_cached": true,
+    "live_discovery_benchmark_completed": false
+  }
+}

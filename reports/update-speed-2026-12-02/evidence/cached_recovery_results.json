@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "kind": "cached-metadata-public-release-download",
+  "started_at": "2026-12-02T21:09:17.000866+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "cache_control": "OS/filesystem caches uncontrolled; repeated trials may be warm",
+    "cpu_scope": "Python process CPU only; wall time includes child JavaScript syntax checks"
+  },
+  "arguments": {
+    "trials": 3,
+    "metadata": "recovery_metadata",
+    "max_network_bytes": 1700000000
+  },
+  "trials": [
+    {
+      "stage": "forced_expiry_selection_cached_metadata_public_receipt",
+      "trial": 1,
+      "wall_seconds": 10.659199594000029,
+      "cpu_seconds": 0.021350172,
+      "cached_metadata_reads": 4,
+      "public_asset_requests": [
+        {
+          "asset_id": 824071672,
+          "expected_bytes": 486
+        }
+      ],
+      "forced_expiry": true,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d"
+    },
+    {
+      "stage": "forced_expiry_selection_cached_metadata_public_receipt",
+      "trial": 2,
+      "wall_seconds": 7.237267916000064,
+      "cpu_seconds": 0.01404308999999998,
+      "cached_metadata_reads": 4,
+      "public_asset_requests": [
+        {
+          "asset_id": 824071672,
+          "expected_bytes": 486
+        }
+      ],
+      "forced_expiry": true,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d"
+    },
+    {
+      "stage": "forced_expiry_selection_cached_metadata_public_receipt",
+      "trial": 3,
+      "wall_seconds": 7.034841040999936,
+      "cpu_seconds": 0.021116455000000034,
+      "cached_metadata_reads": 4,
+      "public_asset_requests": [
+        {
+          "asset_id": 824071672,
+          "expected_bytes": 486
+        }
+      ],
+      "forced_expiry": true,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d"
+    },
+    {
+      "stage": "public_release_archive_transfer_and_digest",
+      "trial": 1,
+      "wall_seconds": 16.647503715000084,
+      "cpu_seconds": 1.21983875,
+      "bytes": 250265934,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+      "public_asset_requests": [
+        {
+          "asset_id": 824069879,
+          "expected_bytes": 250265934
+        }
+      ]
+    },
+    {
+      "stage": "recovered_archive_extraction",
+      "trial": 1,
+      "wall_seconds": 3.199802155999805,
+      "cpu_seconds": 3.1979901429999997
+    },
+    {
+      "stage": "recovered_full_file_inventory",
+      "trial": 1,
+      "wall_seconds": 1.3577554190001138,
+      "cpu_seconds": 1.3576117269999992,
+      "files": 20327
+    },
+    {
+      "stage": "public_release_archive_transfer_and_digest",
+      "trial": 2,
+      "wall_seconds": 15.360389307000105,
+      "cpu_seconds": 1.6135114379999997,
+      "bytes": 250265934,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+      "public_asset_requests": [
+        {
+          "asset_id": 824069879,
+          "expected_bytes": 250265934
+        }
+      ]
+    },
+    {
+      "stage": "public_release_archive_transfer_and_digest",
+      "trial": 3,
+      "wall_seconds": 16.076155080999797,
+      "cpu_seconds": 1.4420219349999996,
+      "bytes": 250265934,
+      "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+      "public_asset_requests": [
+        {
+          "asset_id": 824069879,
+          "expected_bytes": 250265934
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "forced_expiry_selection_cached_metadata_public_receipt": {
+      "trials": 3,
+      "median_seconds": 7.237267916000064,
+      "min_seconds": 7.034841040999936,
+      "max_seconds": 10.659199594000029,
+      "median_cpu_seconds": 0.021116455000000034
+    },
+    "public_release_archive_transfer_and_digest": {
+      "trials": 3,
+      "median_seconds": 16.076155080999797,
+      "min_seconds": 15.360389307000105,
+      "max_seconds": 16.647503715000084,
+      "median_cpu_seconds": 1.4420219349999996,
+      "bytes_each_trial": [
+        250265934,
+        250265934,
+        250265934
+      ]
+    },
+    "recovered_archive_extraction": {
+      "trials": 1,
+      "median_seconds": 3.199802155999805,
+      "min_seconds": 3.199802155999805,
+      "max_seconds": 3.199802155999805,
+      "median_cpu_seconds": 3.1979901429999997
+    },
+    "recovered_full_file_inventory": {
+      "trials": 1,
+      "median_seconds": 1.3577554190001138,
+      "min_seconds": 1.3577554190001138,
+      "max_seconds": 1.3577554190001138,
+      "median_cpu_seconds": 1.3576117269999992
+    }
+  },
+  "baseline": {
+    "source_commit": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+    "run_id": 46968418537,
+    "run_attempt": 1,
+    "deploy_job_id": 143776717235,
+    "artifact_id": 15653773500,
+    "archive_bytes": 250265934,
+    "archive_digest": "sha256:156f40938ddecd50cb541918451f7f84810de87c9e46c3d434791a2f1d10057d",
+    "snapshot_release_id": 466882563,
+    "snapshot_tag": "pages-recovery-46968418537-1-5a87cb894f24"
+  },
+  "limitations": [
+    "Production live deployment discovery was stopped by the anonymous API quota; no completed live lookup timing exists.",
+    "Successful deployment proof is supplied from previously verified connector metadata, not rediscovered within these trials.",
+    "Metadata reads use recorded connector responses; only the actual artifact expired flag is overridden.",
+    "Release assets are downloaded through their public GitHub download URL; this is not the authenticated API endpoint timing.",
+    "Client transfer performance is not GitHub-hosted runner performance; OS and service caches are uncontrolled."
+  ],
+  "metadata_sha256": {
+    "release": "26257f8c6d6fc4d5268b2594740360259034438fe39c45904b2cf55005fbbc1c",
+    "tag": "fcaa0d15401c4a0051cd25b73097ce3f041feda50ccad08914772fcfe9c74df3",
+    "run": "a9859326f2626a49d442cb4fa61627cf83e1715b7c05d5952394b84c3f5c7e6d",
+    "jobs": "73cfd0f4018c49d81795af212a637e629b86b6d6eb3dac40043b1df94731db08",
+    "artifacts": "6bb92a6b7be469003bcf1635ac5a822da1140b921618168df972ca3cbe836c5d"
+  },
+  "budget": {
+    "reserved_bytes": 750799260,
+    "maximum_bytes": 1700000000
+  },
+  "recovery_inventory": {
+    "files": 20327,
+    "html_files": 5015,
+    "expanded_bytes": 386269853,
+    "inventory_sha256": "c77ee6633dc02fe938b85539ace773f597b7a4ab81363efb794f2b6ca7485ab1",
+    "all_published_files_unchanged": true,
+    "exact_new_actions_zip_match": true
+  },
+  "completed_at": "2026-12-02T21:10:38.544656+00:00"
+}

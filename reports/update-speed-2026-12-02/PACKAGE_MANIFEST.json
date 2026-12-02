@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T22:11:55.412289+00:00",
+  "status": "final",
+  "payload_files": 36,
+  "payload_bytes": 451426,
+  "hash_scope": "All payload files below; excludes PACKAGE_MANIFEST.json and INVENTORY.md to avoid self-reference.",
+  "exclusions": [
+    "Downloaded ZIP archives and extracted site trees",
+    "Raw build, deployment, Git and browser logs",
+    "Full per-file inventories and changed-path lists",
+    "Signed URLs, credential values and absolute temporary paths",
+    "Repository checkouts, dependencies and bytecode caches"
+  ],
+  "source_history_notes": [
+    {
+      "file": "harnesses/verify_public_asset_hashes.py",
+      "first_check_source_sha256": "c1f9eca0e1c14783aa724bae99a5fe9e18dbcf658d08f782e3037bd9919faeb1",
+      "note": "After the first public-asset check, the source owner corrected only its limitations wording so exclusion text appears only when --exclude is supplied. Requests, timing and limits are unchanged. The current source is copied without further modification."
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 13295,
+      "sha256": "e52b8bbe354d494dafbe0c0c1eaa05270ec199cb53a4673d84ce07534a8ead9d",
+      "changes": [
+        {
+          "action": "New package guide; documents prerequisites, fixture identities, historical scope and omissions."
+        }
+      ]
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 29300,
+      "sha256": "6d9ddb6fcb329e902ae8d9128ca2eebc87fab24c32d94545a4e8c182dd46dd0a",
+      "source": "benchmark_work/final_report_draft.md",
+      "source_sha256": "6d9ddb6fcb329e902ae8d9128ca2eebc87fab24c32d94545a4e8c182dd46dd0a",
+      "changes": [
+        {
+          "action": "Renamed the final source report to REPORT.md for publication; content bytes are unchanged."
+        }
+      ]
+    },
+    {
+      "path": "benchmark_summary.json",
+      "bytes": 155897,
+      "sha256": "047798d06d69c9562e390f93a8cb25b36bf83da417353f775639a85879974ba8",
+      "source": "benchmark_work/benchmark_summary.json",
+      "source_sha256": "047798d06d69c9562e390f93a8cb25b36bf83da417353f775639a85879974ba8",
+      "changes": []
+    },
+    {
+      "path": "evidence/browser_final_checks.json",
+      "bytes": 1747,
+      "sha256": "e96f7477f9e3f1f749cd1d7403953dc7c7ba734153ed8438cdb9280b6d00fb4f",
+      "source": "benchmark_work/browser_final_checks.json",
+      "source_sha256": "e96f7477f9e3f1f749cd1d7403953dc7c7ba734153ed8438cdb9280b6d00fb4f",
+      "changes": []
+    },
+    {
+      "path": "evidence/browser_first_release.json",
+      "bytes": 2193,
+      "sha256": "8fe47d3150766b9310b03638727d06b6def23338f19f2f287ccc20027f16b122",
+      "source": "benchmark_work/browser_first_release.json",
+      "source_sha256": "8fe47d3150766b9310b03638727d06b6def23338f19f2f287ccc20027f16b122",
+      "changes": []
+    },
+    {
+      "path": "evidence/browser_workflow_checks.json",
+      "bytes": 3477,
+      "sha256": "90d21a362404685a73b75709bc3f4782638374cbc6874282eef9058dd682f0e2",
+      "source": "benchmark_work/browser_workflow_checks.json",
+      "source_sha256": "90d21a362404685a73b75709bc3f4782638374cbc6874282eef9058dd682f0e2",
+      "changes": []
+    },
+    {
+      "path": "evidence/cached_recovery_results.json",
+      "bytes": 6625,
+      "sha256": "7fee1f8c35930755136e451db4e35527a54bd4cd61f4ddd7fa111828fab8dc3d",
+      "source": "benchmark_work/cached_recovery_results.json",
+      "source_sha256": "2a52f6539b87e2a1b9716fd6ec6e4a57e58bc789be85e7d1f9adb785b5bc93fa",
+      "changes": [
+        {
+          "field": "$.arguments.metadata",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        }
+      ]
+    },
+    {
+      "path": "evidence/ci_history.json",
+      "bytes": 86171,
+      "sha256": "a6d1b0b7f950aff1a1e5ce1707e6789bc4dec0f3b1c9ee8399d25268bfed604a",
+      "source": "benchmark_work/ci_history.json",
+      "source_sha256": "a6d1b0b7f950aff1a1e5ce1707e6789bc4dec0f3b1c9ee8399d25268bfed604a",
+      "changes": []
+    },
+    {
+      "path": "evidence/compact_preview_rehearsal.json",
+      "bytes": 1669,
+      "sha256": "5a880fb5eef89b7bf61869585d20fb175d6a1cbd950818208116ce9bb8a39d76",
+      "source": "benchmark_work/compact_preview_rehearsal.json",
+      "source_sha256": "5a880fb5eef89b7bf61869585d20fb175d6a1cbd950818208116ce9bb8a39d76",
+      "changes": []
+    },
+    {
+      "path": "evidence/guidance_static_validation.json",
+      "bytes": 2228,
+      "sha256": "968c2686a0da6e5472dc8af77552722a4a9a0c49028c7ffbcd74e093bb26a94d",
+      "source": "benchmark_work/guidance_static_validation.json",
+      "source_sha256": "968c2686a0da6e5472dc8af77552722a4a9a0c49028c7ffbcd74e093bb26a94d",
+      "changes": []
+    },
+    {
+      "path": "evidence/interface_before.json",
+      "bytes": 505,
+      "sha256": "5bfc1738a1edda537ad069b7dcc133c1016e63942df005990e8b6f5ca51c73aa",
+      "source": "benchmark_work/interface_before.json",
+      "source_sha256": "5bfc1738a1edda537ad069b7dcc133c1016e63942df005990e8b6f5ca51c73aa",
+      "changes": []
+    },
+    {
+      "path": "evidence/local_results.json",
+      "bytes": 9796,
+      "sha256": "c1623389b4f5b94986738aec4ef96d73cdf226f05f58b40c04cad9d297a02d43",
+      "source": "benchmark_work/local_results.json",
+      "source_sha256": "2fd517e0cf537d21e0c17d005ca66428173aaea98486d6410d2ee80f7ef2f0e1",
+      "changes": [
+        {
+          "field": "$.arguments.repo",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.arguments.archive",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.arguments.site",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        }
+      ]
+    },
+    {
+      "path": "evidence/network_results.json",
+      "bytes": 3205,
+      "sha256": "3076b4ac5be71820f2b6f6c309791b7dee815682378bfe5a8122b1249a018ebf",
+      "source": "benchmark_work/network_results.json",
+      "source_sha256": "6db58c97295e355f76abc4b20637ef5982d9c063170a5d5585ee85d53c875d95",
+      "changes": [
+        {
+          "field": "$.arguments.repo",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.arguments.archive",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.arguments.site",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        }
+      ]
+    },
+    {
+      "path": "evidence/new_actions_artifact_verification.json",
+      "bytes": 381,
+      "sha256": "8291cc21ba9ef56bf880170e99fb31f0ae76c622d32e936436d221ec6df23245",
+      "source": "benchmark_work/new_actions_artifact_verification.json",
+      "source_sha256": "8291cc21ba9ef56bf880170e99fb31f0ae76c622d32e936436d221ec6df23245",
+      "changes": []
+    },
+    {
+      "path": "evidence/new_actions_inventory.json",
+      "bytes": 455,
+      "sha256": "c083c5245cd5d17ddbc568163f1fb8b48461b99e19676f534a9218f19adb7eaf",
+      "source": "benchmark_work/new_actions_inventory.json",
+      "source_sha256": "c083c5245cd5d17ddbc568163f1fb8b48461b99e19676f534a9218f19adb7eaf",
+      "changes": []
+    },
+    {
+      "path": "evidence/public_asset_verification_all14.json",
+      "bytes": 6479,
+      "sha256": "af45bd0a39001de36bf197dcfe8b486a0cc4f08041088b8859d571129c1d7fd1",
+      "source": "benchmark_work/public_asset_verification_all14.json",
+      "source_sha256": "af45bd0a39001de36bf197dcfe8b486a0cc4f08041088b8859d571129c1d7fd1",
+      "changes": []
+    },
+    {
+      "path": "evidence/public_asset_verification_b498.json",
+      "bytes": 8585,
+      "sha256": "83e4ac7b6b7e78fa4e7e4edfb943241a0c290de7d7a7e9000dc7bce3c210d165",
+      "source": "benchmark_work/public_asset_verification_b498.json",
+      "source_sha256": "83e4ac7b6b7e78fa4e7e4edfb943241a0c290de7d7a7e9000dc7bce3c210d165",
+      "changes": []
+    },
+    {
+      "path": "evidence/public_asset_verification_c6e69.json",
+      "bytes": 1526,
+      "sha256": "4f7ffe706ad18065abe36cd3324bb6bf76a9ef7e74b5158f4d17d26c1f9d7cef",
+      "source": "benchmark_work/public_asset_verification_c6e69.json",
+      "source_sha256": "4f7ffe706ad18065abe36cd3324bb6bf76a9ef7e74b5158f4d17d26c1f9d7cef",
+      "changes": []
+    },
+    {
+      "path": "evidence/sparse_checkout_functional_proof.json",
+      "bytes": 748,
+      "sha256": "e1c28fb2d538d4d907846e6761f3516f30fbbb2d4c050e1ae511700d77336776",
+      "source": "benchmark_work/sparse_checkout_functional_proof.json",
+      "source_sha256": "715f841210beb9f5691d0f91d35b76cec56441d7d3889874580c6cce7242cdb8",
+      "changes": [
+        {
+          "field": "$.directory",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        }
+      ]
+    },
+    {
+      "path": "evidence/sparse_checkout_trials.json",
+      "bytes": 5010,
+      "sha256": "e7658fa1c0c760e234515eeeb1d8100336701c5cd74e4e3b77e7f771322b6a3b",
+      "source": "benchmark_work/sparse_checkout_trials.json",
+      "source_sha256": "047bcdcd5e665b002e8d9af7606c90a15c265ce40b365d797b24bc57a57f91e1",
+      "changes": [
+        {
+          "field": "$.trials[0].directory",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.trials[0].stages[0].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[0].stages[1].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[0].stages[2].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[1].directory",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.trials[1].stages[0].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[1].stages[1].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[1].stages[2].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[2].directory",
+          "action": "Replaced absolute temporary path with a labeled relative placeholder."
+        },
+        {
+          "field": "$.trials[2].stages[0].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[2].stages[1].log",
+          "action": "Omitted path to an unbundled raw log."
+        },
+        {
+          "field": "$.trials[2].stages[2].log",
+          "action": "Omitted path to an unbundled raw log."
+        }
+      ]
+    },
+    {
+      "path": "evidence/ux_ci_measurement.json",
+      "bytes": 14373,
+      "sha256": "2c6187446472052a3eb2ff02596f2c6350ce09dde8de21909c7408fab3f28801",
+      "source": "benchmark_work/ux_ci_measurement.json",
+      "source_sha256": "2c6187446472052a3eb2ff02596f2c6350ce09dde8de21909c7408fab3f28801",
+      "changes": []
+    },
+    {
+      "path": "evidence/ux_correction_ci_measurement.json",
+      "bytes": 13241,
+      "sha256": "fb7ad2c92201fc264cde465702812caed13ea778016187ab487711c36b7946cc",
+      "source": "benchmark_work/ux_correction_ci_measurement.json",
+      "source_sha256": "fb7ad2c92201fc264cde465702812caed13ea778016187ab487711c36b7946cc",
+      "changes": []
+    },
+    {
+      "path": "evidence/ux_map_cart_validation.json",
+      "bytes": 2379,
+      "sha256": "95cd565497e315c5ed7bc7076a0c3bde93c0376c1a4cdaf8fb09ad25beb516e7",
+      "source": "benchmark_work/ux_map_cart_validation.json",
+      "source_sha256": "95cd565497e315c5ed7bc7076a0c3bde93c0376c1a4cdaf8fb09ad25beb516e7",
+      "changes": []
+    },
+    {
+      "path": "evidence/ux_preservation_summary.json",
+      "bytes": 475,
+      "sha256": "a11382e1da8a7194cd9673b62a4ef3f8a7af67a7cb6a0bbdf96b50f12f77fb4b",
+      "source": "benchmark_work/ux_preservation.json",
+      "source_sha256": "d45e245883222f00184a7ff303cbaad4a332ad52c2c65587b38f9c5e473d3871",
+      "changes": [
+        {
+          "action": "Counts-only derivative: omitted the three per-file path lists; preserved all original scalar results and recorded their list lengths and source digest."
+        }
+      ]
+    },
+    {
+      "path": "evidence/ux_preview_preparation.json",
+      "bytes": 844,
+      "sha256": "e4c6ce78eea8e05c7c1a6818c144c3c222af7a3b82b8a4f7ef111ab9da980dcf",
+      "source": "benchmark_work/ux_preview_preparation.json",
+      "source_sha256": "e4c6ce78eea8e05c7c1a6818c144c3c222af7a3b82b8a4f7ef111ab9da980dcf",
+      "changes": []
+    },
+    {
+      "path": "evidence/ux_release_rehearsal.json",
+      "bytes": 430,
+      "sha256": "f60672516431abe6d0e9a8b353f1c02b7ffc7ec1bc0152eb3dc22d8cd8120c80",
+      "source": "benchmark_work/ux_release_rehearsal.json",
+      "source_sha256": "f60672516431abe6d0e9a8b353f1c02b7ffc7ec1bc0152eb3dc22d8cd8120c80",
+      "changes": []
+    },
+    {
+      "path": "evidence/verified_recovery_receipt.json",
+      "bytes": 486,
+      "sha256": "a236a856f8f764af9880e6f29536976eefbb603813fe74a96ba0e0b698acf8b0",
+      "source": "benchmark_work/verified_recovery_receipt.json",
+      "source_sha256": "a236a856f8f764af9880e6f29536976eefbb603813fe74a96ba0e0b698acf8b0",
+      "changes": []
+    },
+    {
+      "path": "harnesses/benchmark_updates.py",
+      "bytes": 22420,
+      "sha256": "22bb346cbff8769ccf6c6fb74d4a1f95469690ef1cf826a122110da189cf8b53",
+      "source": "benchmark_work/benchmark_updates.py",
+      "source_sha256": "22bb346cbff8769ccf6c6fb74d4a1f95469690ef1cf826a122110da189cf8b53",
+      "changes": []
+    },
+    {
+      "path": "harnesses/cached_recovery_bench.py",
+      "bytes": 9621,
+      "sha256": "8c7a96d1f284039278083ebd81108845ddca068bd93fcb6b32ee9bb39b42ad21",
+      "source": "benchmark_work/cached_recovery_bench.py",
+      "source_sha256": "8c7a96d1f284039278083ebd81108845ddca068bd93fcb6b32ee9bb39b42ad21",
+      "changes": []
+    },
+    {
+      "path": "harnesses/sparse_checkout_bench.py",
+      "bytes": 9191,
+      "sha256": "b793c64035df0bc13eb24733418aac05c422e79b52fff8334ce107b6778d2a21",
+      "source": "benchmark_work/sparse_checkout_bench.py",
+      "source_sha256": "bc2228e6fab44b04d08735828d5118d38f27cb284124570c296339f7f1f224c5",
+      "changes": [
+        {
+          "action": "Changed only WORK and SOURCE defaults from absolute temporary paths to script-relative paths; benchmark commands, limits, timing, validation and fixed commit remain unchanged."
+        }
+      ]
+    },
+    {
+      "path": "harnesses/verify_public_asset_hashes.py",
+      "bytes": 4909,
+      "sha256": "c69d766db8ce26614e824338919ff50bd6c051ade8bd27053bc9215d2bf91b0c",
+      "source": "benchmark_work/verify_public_asset_hashes.py",
+      "source_sha256": "c69d766db8ce26614e824338919ff50bd6c051ade8bd27053bc9215d2bf91b0c",
+      "changes": []
+    },
+    {
+      "path": "recovery_metadata/artifacts.json",
+      "bytes": 881,
+      "sha256": "6bb92a6b7be469003bcf1635ac5a822da1140b921618168df972ca3cbe836c5d",
+      "source": "benchmark_work/recovery_metadata/artifacts.json",
+      "source_sha256": "6bb92a6b7be469003bcf1635ac5a822da1140b921618168df972ca3cbe836c5d",
+      "changes": []
+    },
+    {
+      "path": "recovery_metadata/jobs.json",
+      "bytes": 9218,
+      "sha256": "73cfd0f4018c49d81795af212a637e629b86b6d6eb3dac40043b1df94731db08",
+      "source": "benchmark_work/recovery_metadata/jobs.json",
+      "source_sha256": "73cfd0f4018c49d81795af212a637e629b86b6d6eb3dac40043b1df94731db08",
+      "changes": []
+    },
+    {
+      "path": "recovery_metadata/release.json",
+      "bytes": 7031,
+      "sha256": "26257f8c6d6fc4d5268b2594740360259034438fe39c45904b2cf55005fbbc1c",
+      "source": "benchmark_work/recovery_metadata/release.json",
+      "source_sha256": "26257f8c6d6fc4d5268b2594740360259034438fe39c45904b2cf55005fbbc1c",
+      "changes": []
+    },
+    {
+      "path": "recovery_metadata/run.json",
+      "bytes": 16081,
+      "sha256": "a9859326f2626a49d442cb4fa61627cf83e1715b7c05d5952394b84c3f5c7e6d",
+      "source": "benchmark_work/recovery_metadata/run.json",
+      "source_sha256": "a9859326f2626a49d442cb4fa61627cf83e1715b7c05d5952394b84c3f5c7e6d",
+      "changes": []
+    },
+    {
+      "path": "recovery_metadata/tag.json",
+      "bytes": 554,
+      "sha256": "fcaa0d15401c4a0051cd25b73097ce3f041feda50ccad08914772fcfe9c74df3",
+      "source": "benchmark_work/recovery_metadata/tag.json",
+      "source_sha256": "fcaa0d15401c4a0051cd25b73097ce3f041feda50ccad08914772fcfe9c74df3",
+      "changes": []
+    }
+  ]
+}
