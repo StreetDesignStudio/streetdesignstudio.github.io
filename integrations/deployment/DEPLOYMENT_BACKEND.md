@@ -132,6 +132,52 @@ recovery copies, and strengthens deployment identity and stale-run checks. It
 changes no public site files, hosting provider, permanent credentials, media
 configuration, or billing settings.
 
+## Update-speed measurements
+
+The repaired workflow's first production run spent 22 seconds checking out the
+source for preparation and another 30 seconds checking it out for deployment.
+Preparation itself took 27 seconds; the focused Pages upload took 13 seconds.
+Those are individual observed timings, not latency guarantees. This rollout
+also created both initial recovery snapshots, so its archive cost is not a
+normal single-update baseline.
+
+Five repeated local trials on the verified 250,266,957-byte baseline archive
+produced the following timings. They use a different machine and network from
+GitHub runners, so they isolate local work rather than predict deployment time.
+
+| Operation | Median seconds | Observed range |
+| --- | ---: | ---: |
+| Verify ZIP SHA-256 | 0.176 | 0.167–0.185 |
+| Safely extract the site | 3.661 | 3.317–3.956 |
+| Hash all 20,327 published files | 1.498 | 1.340–1.550 |
+| Apply a backend-only release | 1.729 | 1.636–2.005 |
+| Apply one public-asset change | 2.067 | 1.867–2.089 |
+| Apply five public-asset changes | 2.152 | 2.053–2.253 |
+
+All trials preserved the 5,015 HTML files and every file outside the explicit
+temporary fixture changes. The unchanged site contains 386,269,853 file bytes.
+
+The deployment job now uses a sparse checkout of `pipeline` while retaining
+`fetch-depth: 0`. The action fetches the full commit graph with a partial clone,
+then materializes the scripts needed to preserve and verify archives. It does
+not need the site's public assets or generated content in that second job.
+Source preparation keeps its complete checkout and all existing validation.
+
+Three fresh sparse checkouts against the official repository took 16.923,
+10.091, and 9.896 seconds in the benchmark workspace. Each fetched 3,243,899
+Git object bytes, preserved the complete 322-commit HEAD history at the tested
+revision, passed all three prior-baseline ancestry checks, imported both
+publication modules, and exactly matched all 283 checked-out Git blobs. These
+prove the smaller checkout preserves the required inputs; the production
+workflow supplies the separate runner timing measurement.
+
+The supported partial-clone and sparse-checkout behavior is implemented in
+[actions/checkout v4](https://github.com/actions/checkout/blob/v4/src/git-source-provider.ts).
+Commit ancestry, archive identity, output integrity, and stale-main checks
+remain required. Queue and registration delays are recorded separately from
+processing time when comparing later runs; historical incident-era timings are
+not treated as steady-state speedup measurements.
+
 ## Platform references
 
 - [Pages artifact inputs and retention](https://github.com/actions/upload-pages-artifact/blob/main/action.yml)

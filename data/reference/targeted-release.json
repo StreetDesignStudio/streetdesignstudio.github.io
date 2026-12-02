@@ -1,39 +1,23 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9285de5a7801411bb0384fdb05afa80426c4fc22",
-  "purpose": "Repair deployment recovery and full-build controls while preserving every existing published site file.",
+  "baseline_commit": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
+  "purpose": "Reduce deployment checkout time while preserving the complete commit graph, recovery verification, and all published site files.",
   "backend_only": true,
   "changes": {
     ".github/workflows/deploy.yml": {
-      "before": "4d7f20cc45ecd7f62e1c4aa664e1124654ed46d258a73a83a0cd9a1dfa39aa5b",
-      "after": "391865045401bf314de7d5db4a393d8fc19a31b76c23d074d334622e8d835659"
+      "before": "391865045401bf314de7d5db4a393d8fc19a31b76c23d074d334622e8d835659",
+      "after": "afe196ffdfc4f8b0b9dcbd18d8e9b13a33c7c58e2dab6be592b817a6c2475946"
     },
     "data/reference/targeted-release.json": {
-      "before": "b4521a8bcdb6cd8c0ed1fabb980dc4f920846d3115e4f3a2ca7d5ec96c711905",
+      "before": "957ed9a21f183bb76658964d2d8740663c72aa1a281c03fa1050d17fa403efc8",
       "after": "$manifest"
     },
     "integrations/deployment/DEPLOYMENT_BACKEND.md": {
-      "before": null,
-      "after": "fe2e4f3cd27f6f4dedd9e22bc9997d8977183a25c250cf31a9acb34c5e484181"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "554ce1fdb73c936da8192bf366191358157e446f180701b850a6bd8abc7c5fd7",
-      "after": "fc0cad8498df970e7b288aa0048aabd2a5be718a4935c5a1860439471a01877f"
-    },
-    "pipeline/test_targeted_publish.py": {
-      "before": "7a3e01a5288eb1cfb7389f3bfe7426f3b66e6e912b6bff6dd985244a5f43aaf0",
-      "after": "059dc35d1fa2576c8cdc929d5d97385fdfcb6fec8f81271f1b8ebceb72d35056"
-    },
-    "pipeline/pages_snapshot.py": {
-      "before": null,
-      "after": "05337b05fb6b5d3ed6219258228dc3ec8e204ec5bd96e926eccabfccfba19ee5"
-    },
-    "pipeline/test_pages_snapshot.py": {
-      "before": null,
-      "after": "c8f3a9b7a1417a4c924f5450516727a8e1b83d253fc206680f837835fbd0c7a4"
+      "before": "fe2e4f3cd27f6f4dedd9e22bc9997d8977183a25c250cf31a9acb34c5e484181",
+      "after": "81d279a4788250e238a90bb17b95235feee9502087088a44f836caa4151db325"
     }
   },
   "operations": [],
-  "checksum": "b9310eb45ffa5014442dd45bdb41fd6755e640d8507a40ce428249fa536a4bf5"
+  "checksum": "dbe4b184fe3f5a07e12bfa9a21b71756930f34f36481e91c2435b9094d8e91d8"
 }
