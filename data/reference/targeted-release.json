@@ -1,175 +1,25 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "cc0710110e93de025e265899125699e99b6b4b52",
-  "purpose": "Add the AutoLISP commands page to the CAD Store: eight LSP suites with guides and downloads, a CAD Store card and a Tools link.",
+  "baseline_commit": "4c93d5e190e5840006b7fdc8385b78f5db1b0a7b",
+  "purpose": "Tidy the AutoLISP card picture in the CAD Store.",
   "changes": {
-    "astro.config.mjs": {
-      "before": "d8e6bfd04535bd7b40ee41894ef19cc6d8dd44ee574e08e35441a31e5e8041b1",
-      "after": "df9dc0616ae11218a0af043b11d3d163000c821ead3f8b67c2d774edacf407b4"
-    },
-    "src/content/docs/cad/index.md": {
-      "before": "d04d7b39a5c060697035fdf2652d6932de1de98f8ed1fd6d750de3f9056d3bcb",
-      "after": "b3aa1aa1d536e88d581f0787eee659ad03a849120b9deb78b9c4ff009b836441"
-    },
-    "src/content/docs/tools/index.md": {
-      "before": "84d40a181bcc43e466ff974a1fe0641e4931506872a3aa48d81387eb4c066f42",
-      "after": "2e48b0a5d3d7ab843c5f170b3c5af705e46f44dadb937202f9214542a05c4003"
-    },
-    "src/content/docs/cad/autolisp.md": {
-      "before": null,
-      "after": "47937c8fd640516addf8f04db892232d2a3fa4415c55d7553e32df3be739e19c"
-    },
-    "data/cad/autolisp/release/page.html": {
-      "before": null,
-      "after": "587b1ebea3c68b6dddb51f91090ad13fcb158369d3f5714878f44f4fd7f78007"
-    },
-    "data/cad/autolisp/release/text-replacements.json": {
-      "before": null,
-      "after": "4c455f45c8561003bf16cdb3c7717631bfc5bb4a7c363d6e18c5c439e8c6b93c"
-    },
-    "data/cad/autolisp/release/sitemap-0.xml": {
-      "before": null,
-      "after": "14ab333dfda635141a2c371c22d8c7aa932a80a5636b8d63bb6d4880eabf118d"
-    },
-    "data/reference/pagefind-release.json": {
-      "before": "18eb563acead2c599729d79c72c6225234c7f9cd6ebbcfe1540ded6d93dfbbae",
-      "after": "c9d6c05a5cd711614b4b8225d3ad1463f5c2720e7e2ee506868232034e416175"
+    "public/cad/autolisp/autolisp.svg": {
+      "before": "a6ad9f9a92df039ccdb98c985bc1ec98820ba51fce723cde60c0b55bfab2e162",
+      "after": "1ec6c7e5ab8c2f7e4b77d0c461c2800411e1719229085ef62996768811de7ab9"
     },
     "data/reference/targeted-release.json": {
-      "before": "43a1e8dce89345f3daace195481cc42c9514e62faba1fdb640ef3cc140a55279",
+      "before": "00089fec38ee14653106a2514e4172bbf540c2b87bf3f349706ff54f685a8834",
       "after": "$manifest"
-    },
-    "public/cad/autolisp/autolisp.svg": {
-      "before": null,
-      "after": "a6ad9f9a92df039ccdb98c985bc1ec98820ba51fce723cde60c0b55bfab2e162"
-    },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": null,
-      "after": "ee250d2d12769011d235d87f8489972c09fd5eeee117a1a1f2de7e0dff08b655"
-    },
-    "public/downloads/autolisp/EASYANNO.lsp": {
-      "before": null,
-      "after": "c76f6ae429ac23f6aa45168ae3ce93bb36fa6c5f9f0d4c9c1a5b8a28b5789f12"
-    },
-    "public/downloads/autolisp/EASYANNO.zip": {
-      "before": null,
-      "after": "0c0fc5e44b58142a243487ce0ffdaa5c4b1c7a056c6edb531c8be5a7f1fa34e0"
-    },
-    "public/downloads/autolisp/EASYCREATE.lsp": {
-      "before": null,
-      "after": "a31d8a6db8ed8982b04ffa4ff7b8088f066db5270650355c7492ca5db39a410a"
-    },
-    "public/downloads/autolisp/EASYCREATE.zip": {
-      "before": null,
-      "after": "9cd8723ba8feecc4617230ca8c5ce5fd189c32244bae12cf634384b785c893e0"
-    },
-    "public/downloads/autolisp/EASYEDIT.lsp": {
-      "before": null,
-      "after": "a6c7ecd0304b63fc171170feed7ac8996f90e4caf63a72ad59b1e04f5f9782db"
-    },
-    "public/downloads/autolisp/EASYEDIT.zip": {
-      "before": null,
-      "after": "1f7a10917559bfdefd0d2ae5b97fc3e920c999361121cb3e1639d1202f5e2378"
-    },
-    "public/downloads/autolisp/EASYLAYER.lsp": {
-      "before": null,
-      "after": "600554605a7e73ade85926458a824d12d229585dc089aef6e834ea39da360a93"
-    },
-    "public/downloads/autolisp/EASYLAYER.zip": {
-      "before": null,
-      "after": "4400c73fe463582f9d8cdc9bd35a2e53f044e435f7aff269b5268028cb77a5b3"
-    },
-    "public/downloads/autolisp/EASYSELECT.lsp": {
-      "before": null,
-      "after": "341f37da7c94c583b901f9b6e8d1b0c1d73f1dd92e0e4909f8ce61b5397c3e13"
-    },
-    "public/downloads/autolisp/EASYSELECT.zip": {
-      "before": null,
-      "after": "84888fee13e5e5336140db04390df19ab34f674992dd53cd497b80dca7ed3cb2"
-    },
-    "public/downloads/autolisp/EASYTEXT.lsp": {
-      "before": null,
-      "after": "1e8b4e934eee9692d7414a7738268218e83ba8f5ef4a7acffdd6f224cc2fb388"
-    },
-    "public/downloads/autolisp/EASYTEXT.zip": {
-      "before": null,
-      "after": "49ff60df287101bbc6336fd93660d87486d6a8fe03a4a818e272bee3646f62b2"
-    },
-    "public/downloads/autolisp/EASYTRANSFORM.lsp": {
-      "before": null,
-      "after": "2676272063183360f0ac5d1a6a5fa8bd63c58cb00fef11a42f37997d1a893798"
-    },
-    "public/downloads/autolisp/EASYTRANSFORM.zip": {
-      "before": null,
-      "after": "54f6ebea8507435dece2c20202f6def1643afa1b54901dd516e7250a38abcacb"
-    },
-    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
-      "before": null,
-      "after": "0888673b356d6c7be411b092715d339758e28d83c02b200089a482cd6389b140"
-    },
-    "public/downloads/autolisp/EASYWORKFLOW.zip": {
-      "before": null,
-      "after": "bdc4f1b981d1df1382703671b7b0bc1f288e427c670a656b75ebcbd87c85ca49"
-    },
-    "public/js/autolisp.css": {
-      "before": null,
-      "after": "b1f544af02e693eac9cc5c07b8a8dce33259acf1149257a8232997a08f6ab44d"
-    },
-    "public/js/autolisp.js": {
-      "before": null,
-      "after": "92fe90f819a1156d31c55a20fd74a86911d7cd38041ddd4f80bbb0d04eff5425"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/cad/autolisp/autolisp.svg",
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYANNO.lsp",
-        "public/downloads/autolisp/EASYANNO.zip",
-        "public/downloads/autolisp/EASYCREATE.lsp",
-        "public/downloads/autolisp/EASYCREATE.zip",
-        "public/downloads/autolisp/EASYEDIT.lsp",
-        "public/downloads/autolisp/EASYEDIT.zip",
-        "public/downloads/autolisp/EASYLAYER.lsp",
-        "public/downloads/autolisp/EASYLAYER.zip",
-        "public/downloads/autolisp/EASYSELECT.lsp",
-        "public/downloads/autolisp/EASYSELECT.zip",
-        "public/downloads/autolisp/EASYTEXT.lsp",
-        "public/downloads/autolisp/EASYTEXT.zip",
-        "public/downloads/autolisp/EASYTRANSFORM.lsp",
-        "public/downloads/autolisp/EASYTRANSFORM.zip",
-        "public/downloads/autolisp/EASYWORKFLOW.lsp",
-        "public/downloads/autolisp/EASYWORKFLOW.zip",
-        "public/js/autolisp.css",
-        "public/js/autolisp.js"
+        "public/cad/autolisp/autolisp.svg"
       ]
-    },
-    {
-      "type": "copy_files",
-      "files": [
-        {
-          "source": "data/cad/autolisp/release/page.html",
-          "path": "cad/autolisp/index.html"
-        }
-      ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/cad/autolisp/release/text-replacements.json"
-    },
-    {
-      "type": "replace_file",
-      "source": "data/cad/autolisp/release/sitemap-0.xml",
-      "path": "sitemap-0.xml",
-      "before": "43db6a7bf493425a2a948de6a03dcfe54dc72fe327e4183e3d2db1120e2925df"
-    },
-    {
-      "type": "reindex_pagefind",
-      "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "11fa79e5d5b2507afcc1d5789df94688b6167a1e6c43f1532617843f437f6cb9"
+  "checksum": "bde4fa11d34006a5f96436c1c6286a6a6c086b97ee9e0bd5e139e94c31c6f0a9"
 }
