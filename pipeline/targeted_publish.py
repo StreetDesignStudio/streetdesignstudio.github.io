@@ -84,7 +84,13 @@ def seal_manifest(repo, path):
     for source in manifest['changes']:
         relative(source)
         before = blob(repo, base, source)
-        after = '$manifest' if source == MANIFEST else digest((repo / source).read_bytes())
+        current = repo / source
+        if source == MANIFEST:
+            after = '$manifest'
+        elif not current.exists():
+            after = None
+        else:
+            after = digest(current.read_bytes())
         manifest['changes'][source] = {
             'before': digest(before) if before is not None else None, 'after': after}
     # Subsequent figure releases reuse the reviewed renderer and earlier asset
@@ -117,6 +123,9 @@ def validate_manifest(repo, manifest, base, head, repository):
             'Manifest checksum mismatch')
     changes = manifest.get('changes', {})
     require(isinstance(changes, dict) and changes, 'Missing source changes')
+    retired = {path for operation in manifest.get('operations', [])
+               if operation.get('type') == 'retire_public'
+               for path in operation.get('paths', [])}
     changed = git(repo, 'diff', '--name-only', '--no-renames', '-z', base, head).stdout
     actual = {p.decode() for p in changed.split(b'\0') if p}
     require(actual == set(changes), 'Source delta is not completely covered')
@@ -128,7 +137,12 @@ def validate_manifest(repo, manifest, base, head, repository):
                 'Invalid source hash entry')
         require(hashes['before'] == (digest(before) if before is not None else None),
                 f'Baseline source hash mismatch: {path}')
-        require(after is not None, 'Source deletions require a full build')
+        if after is None:
+            # Only retired public downloads may leave the source tree in a
+            # focused release; anything else still needs a full build.
+            require(path in retired and hashes['after'] is None and
+                    not (repo / path).exists(), 'Source deletions require a full build')
+            continue
         if path == MANIFEST:
             require(hashes['after'] == '$manifest' and
                     json.loads(after) == manifest, 'Manifest content mismatch')
@@ -453,6 +467,14 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'retire_public':
+            for path in operation['paths']:
+                require(path.startswith('public/downloads/'),
+                        'Only public downloads can be retired')
+                entry = manifest['changes'].get(path)
+                require(entry is not None and entry['after'] is None and
+                        entry['before'] is not None, 'Retired download is not a listed deletion')
+                remove_generated(path.removeprefix('public/'), entry['before'], 'downloads')
         elif kind == 'copy_files':
             for item in operation['files']:
                 source = checked_source(repo, manifest, item['source'])

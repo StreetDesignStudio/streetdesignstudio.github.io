@@ -88,6 +88,49 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(release.FullBuildRequired, 'Checkout differs'):
             self.validate()
 
+    def delete_in_release(self, path, retire):
+        (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / path).write_text('old download')
+        self.commit('add download')
+        self.base = self.command('rev-parse', 'HEAD')
+        (self.repo / path).unlink()
+        self.manifest['baseline_commit'] = self.base
+        self.manifest['changes'] = {
+            path: {'before': release.digest(b'old download'), 'after': None},
+            release.MANIFEST: {'before': release.digest(
+                (self.repo / release.MANIFEST).read_bytes()), 'after': '$manifest'}}
+        self.manifest['operations'] = (
+            [{'type': 'retire_public', 'paths': [path]}] if retire else [])
+        self.manifest['checksum'] = release.manifest_digest(self.manifest)
+        (self.repo / release.MANIFEST).write_text(json.dumps(self.manifest))
+        self.commit('retire download')
+        self.head = self.command('rev-parse', 'HEAD')
+
+    def test_retired_public_download_may_be_deleted(self):
+        self.delete_in_release('public/downloads/old.lsp', retire=True)
+        self.validate()
+
+    def test_unretired_deletion_requires_full_build(self):
+        self.delete_in_release('public/downloads/old.lsp', retire=False)
+        with self.assertRaisesRegex(release.FullBuildRequired, 'Source deletions'):
+            self.validate()
+
+    def test_retire_removes_only_the_listed_deployed_download(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'downloads').mkdir()
+            (root / 'downloads' / 'old.lsp').write_text('old download')
+            (root / 'downloads' / 'kept.lsp').write_text('kept')
+            manifest = {'changes': {'public/downloads/old.lsp': {
+                'before': release.digest(b'old download'), 'after': None}},
+                'operations': [{'type': 'retire_public', 'paths': ['public/downloads/old.lsp']}]}
+            release.apply_operations(root, root, manifest)
+            self.assertFalse((root / 'downloads' / 'old.lsp').exists())
+            self.assertTrue((root / 'downloads' / 'kept.lsp').exists())
+            manifest['operations'] = [{'type': 'retire_public', 'paths': ['public/index.html']}]
+            with self.assertRaisesRegex(release.FullBuildRequired, 'Only public downloads'):
+                release.apply_operations(root, root, manifest)
+
     def commit_inputs(self, inputs):
         self.manifest['source_inputs'] = inputs
         self.manifest['checksum'] = release.manifest_digest(self.manifest)

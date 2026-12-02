@@ -27,8 +27,6 @@
 ;;;     RNDCAP [CAP] - Round cap between two ends
 ;;;   OFFSET AND OUTLINE
 ;;;     TWINOFFSET [TWOFF] - Parallel lines along a baseline
-;;;     DELOFFSET [DOFF] - Offset and delete the source
-;;;     DLOFFCFG - DELOFFSET layer setting
 ;;;     BOXBOUND - Offset box around a selection
 ;;;     BOXBOUNDCFG - BOXBOUND settings
 ;;;     VP2PL - Viewport boundary to polyline
@@ -3629,80 +3627,6 @@
 
 (setq *DLOFF-CLAYER-MODE* nil)
 
-(defun DLOFF:layer-fix (preent / e ed clyr n)
-  (setq clyr (getvar "CLAYER")
-        n    0
-        e    (if preent (entnext preent) (entnext)))
-  (while e
-    (setq ed (entget e))
-    (entmod
-      (if (assoc 8 ed)
-        (subst (cons 8 clyr) (assoc 8 ed) ed)
-        (append ed (list (cons 8 clyr)))
-      )
-    )
-    (entupd e)
-    (setq n (1+ n))
-    (setq e (entnext e))
-  )
-  n
-)
-
-(defun c:DLOFFCFG ( / kw)
-  (princ "\n====================================")
-  (princ "\n   DELOFFSET (DLOFF/DOFF) SETTINGS")
-  (princ "\n====================================")
-  (princ (strcat "\n  L  Final entity layer  ["
-                 (if *DLOFF-CLAYER-MODE* "CURRENT (CLAYER)" "ORIGINAL (source layer, native default)")
-                 "]"))
-  (princ "\n------------------------------------")
-  (princ "\n  Q  Done, return to command")
-  (princ "\n====================================")
-  (initget "L Q")
-  (setq kw (getkword "\nOption [L/Q] <Q>: "))
-  (cond
-    ((= kw "L")
-     (setq *DLOFF-CLAYER-MODE* (not *DLOFF-CLAYER-MODE*))
-     (princ (strcat "\n  Final entity layer is now: "
-                    (if *DLOFF-CLAYER-MODE* "CURRENT (CLAYER)" "ORIGINAL (source layer)")))
-    )
-  )
-  (princ)
-)
-
-(defun c:DELOFFSET ( / *error* pk preent n)
-  (defun *error* (msg)
-    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*")))
-      (princ (strcat "\nDELOFFSET error: " msg)))
-    (princ))
-
-  (initget "Settings")
-  (setq pk (getpoint (strcat "\nDELOFFSET  [layer: "
-                             (if *DLOFF-CLAYER-MODE* "CURRENT" "ORIGINAL")
-                             "]  Enter to begin, or S for settings: ")))
-  (while (and pk (= (type pk) 'STR) (= pk "Settings"))
-    (c:DLOFFCFG)
-    (initget "Settings")
-    (setq pk (getpoint (strcat "\nDELOFFSET  [layer: "
-                               (if *DLOFF-CLAYER-MODE* "CURRENT" "ORIGINAL")
-                               "]  Enter to begin, or S for settings: ")))
-  )
-
-  (princ "\nDELOFFSET: native OFFSET with Erase=Yes -- source deleted after each offset.")
-  (princ "\n  (Erase stays Yes for subsequent bare OFFSET commands this session -- toggle back via OFFSET's own Erase option if needed.)")
-
-  (setq preent (entlast))
-  (command "_.OFFSET" "_Erase" "_Yes")
-
-  (if *DLOFF-CLAYER-MODE*
-    (progn
-      (setq n (DLOFF:layer-fix preent))
-      (princ (strcat "\n  " (itoa n) " entity(ies) forced to CURRENT layer (" (getvar "CLAYER") ")."))
-    )
-  )
-  (princ)
-)
-
 (defun ee:doline (start end clr / dxf normal wp1 wp2 elev)
   (setq normal (trans '(0.0 0.0 1.0) 1 0 T))
   (setq wp1 (trans start 1 0))
@@ -5371,7 +5295,6 @@
 (defun c:MDPC () (c:MIDPOINTCONNECT))
 (defun c:CAP () (c:RNDCAP))
 (defun c:TWOFF () (c:TWINOFFSET))
-(defun c:DOFF () (c:DELOFFSET))
 (defun c:CIP () (c:COPYINPLACE))
 (defun c:B0 () (c:BLKZERO))
 (defun c:EZBZ () (c:EZBLKZERO))
@@ -5379,8 +5302,8 @@
 (defun c:BBB () (c:COLBBB))
 
 (defun c:EASYEDIT ( / cmds aliases kw n hit)
-  (setq cmds '("BRKALL" "BRKSPINE" "BAC" "BRKATANGLES" "CURVEBREAK" "SUPERBREAK" "PLSPLIT" "PLNSPLIT" "MPJ" "MPJC" "JOINRIGHTANGLES" "MPM" "SHARPCORNERS" "CURVETOSTRAIGHT" "NEWLENGTH" "PLDIVIDE" "CHORD" "MIDPOINTCONNECT" "RNDCAP" "TWINOFFSET" "DELOFFSET" "DLOFFCFG" "BOXBOUND" "BOXBOUNDCFG" "VP2PL" "COPYINPLACE" "BLKZERO" "EZBLKZERO" "BN0" "DYNROTBLOCK" "COLBBB" "CB" "RB" "BLKXP"))
-  (setq aliases '(("BRKA" . "BRKALL") ("BREAKALL" . "BRKALL") ("BRKSPN" . "BRKSPINE") ("BRKANG" . "BRKATANGLES") ("BREAKATANGLES" . "BRKATANGLES") ("CRVBRK" . "CURVEBREAK") ("SUPBRK" . "SUPERBREAK") ("JRA" . "JOINRIGHTANGLES") ("SHCRN" . "SHARPCORNERS") ("CR2S" . "CURVETOSTRAIGHT") ("PDIV" . "PLDIVIDE") ("MDPC" . "MIDPOINTCONNECT") ("CAP" . "RNDCAP") ("TWOFF" . "TWINOFFSET") ("DOFF" . "DELOFFSET") ("CIP" . "COPYINPLACE") ("B0" . "BLKZERO") ("EZBZ" . "EZBLKZERO") ("DRB" . "DYNROTBLOCK") ("BBB" . "COLBBB")))
+  (setq cmds '("BRKALL" "BRKSPINE" "BAC" "BRKATANGLES" "CURVEBREAK" "SUPERBREAK" "PLSPLIT" "PLNSPLIT" "MPJ" "MPJC" "JOINRIGHTANGLES" "MPM" "SHARPCORNERS" "CURVETOSTRAIGHT" "NEWLENGTH" "PLDIVIDE" "CHORD" "MIDPOINTCONNECT" "RNDCAP" "TWINOFFSET" "BOXBOUND" "BOXBOUNDCFG" "VP2PL" "COPYINPLACE" "BLKZERO" "EZBLKZERO" "BN0" "DYNROTBLOCK" "COLBBB" "CB" "RB" "BLKXP"))
+  (setq aliases '(("BRKA" . "BRKALL") ("BREAKALL" . "BRKALL") ("BRKSPN" . "BRKSPINE") ("BRKANG" . "BRKATANGLES") ("BREAKATANGLES" . "BRKATANGLES") ("CRVBRK" . "CURVEBREAK") ("SUPBRK" . "SUPERBREAK") ("JRA" . "JOINRIGHTANGLES") ("SHCRN" . "SHARPCORNERS") ("CR2S" . "CURVETOSTRAIGHT") ("PDIV" . "PLDIVIDE") ("MDPC" . "MIDPOINTCONNECT") ("CAP" . "RNDCAP") ("TWOFF" . "TWINOFFSET") ("CIP" . "COPYINPLACE") ("B0" . "BLKZERO") ("EZBZ" . "EZBLKZERO") ("DRB" . "DYNROTBLOCK") ("BBB" . "COLBBB")))
   (princ "\n==================================================================")
   (princ "\n EASYEDIT  |  GEOMETRY EDITING")
   (princ "\n==================================================================")
@@ -5407,21 +5330,19 @@
   (princ "\n   19  RNDCAP ........... Round cap between two ends")
   (princ "\n OFFSET AND OUTLINE")
   (princ "\n   20  TWINOFFSET ....... Parallel lines along a baseline")
-  (princ "\n   21  DELOFFSET ........ Offset and delete the source")
-  (princ "\n   22  DLOFFCFG ......... DELOFFSET layer setting")
-  (princ "\n   23  BOXBOUND ......... Offset box around a selection")
-  (princ "\n   24  BOXBOUNDCFG ...... BOXBOUND settings")
-  (princ "\n   25  VP2PL ............ Viewport boundary to polyline")
-  (princ "\n   26  COPYINPLACE ...... Copy in place to current layer")
+  (princ "\n   21  BOXBOUND ......... Offset box around a selection")
+  (princ "\n   22  BOXBOUNDCFG ...... BOXBOUND settings")
+  (princ "\n   23  VP2PL ............ Viewport boundary to polyline")
+  (princ "\n   24  COPYINPLACE ...... Copy in place to current layer")
   (princ "\n BLOCKS")
-  (princ "\n   27  BLKZERO .......... Block on layer 0, ByBlock color")
-  (princ "\n   28  EZBLKZERO ........ BLKZERO with an automatic base point")
-  (princ "\n   29  BN0 .............. Block on layer 0, keep colors")
-  (princ "\n   30  DYNROTBLOCK ...... Block with a rotation grip")
-  (princ "\n   31  COLBBB ........... Block contents to ByBlock color")
-  (princ "\n   32  CB ............... Copy a block as a new definition")
-  (princ "\n   33  RB ............... Rename one block reference")
-  (princ "\n   34  BLKXP ............ Explode blocks to fills and lines")
+  (princ "\n   25  BLKZERO .......... Block on layer 0, ByBlock color")
+  (princ "\n   26  EZBLKZERO ........ BLKZERO with an automatic base point")
+  (princ "\n   27  BN0 .............. Block on layer 0, keep colors")
+  (princ "\n   28  DYNROTBLOCK ...... Block with a rotation grip")
+  (princ "\n   29  COLBBB ........... Block contents to ByBlock color")
+  (princ "\n   30  CB ............... Copy a block as a new definition")
+  (princ "\n   31  RB ............... Rename one block reference")
+  (princ "\n   32  BLKXP ............ Explode blocks to fills and lines")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond

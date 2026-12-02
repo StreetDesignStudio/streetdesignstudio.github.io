@@ -1,8 +1,8 @@
 ;;; EASYWORKFLOW.lsp
 ;;;
-;;; Reload xrefs, clean up and save a drawing in one step, reset the
-;;; UCS and view, lock viewports, set plot styles, export layouts,
-;;; list a sheet set, export quantities and reload your LISP files.
+;;; Reload xrefs, reset the UCS and view, lock viewports, set plot
+;;; styles, export layouts, list a sheet set, export quantities and
+;;; reload your LISP files.
 ;;;
 ;;; COMMANDS (aliases in brackets)
 ;;;   XREFS
@@ -21,8 +21,7 @@
 ;;;     PSCTB - Assign a plot style to every layout
 ;;;     EXPLAYALL [ELA] - Export every layout to its own DWG
 ;;;     DSTTREE - Sheet set file tree
-;;;   DRAWING
-;;;     CLEANUP - Reload, clean layers, audit, purge
+;;;   QUANTITIES
 ;;;     QTYBASE - Quantity workbook from the drawing
 ;;;   LISP
 ;;;     LISPY [RELOADLISP] - Reload recently saved .lsp files
@@ -219,202 +218,6 @@
 
   (setvar "CMDECHO" old-cmdecho)
   (setvar "FILEDIA" old-filedia)
-  (princ)
-)
-
-(defun CLEANUP:list-diff (before after / result)
-  (setq result nil)
-  (foreach n before
-    (if (not (member n after))
-      (setq result (cons n result))
-    )
-  )
-  result
-)
-
-(defun CLEANUP:safe-count (obj / res)
-  (setq res (vl-catch-all-apply 'vla-get-Count (list obj)))
-  (if (vl-catch-all-error-p res) nil res)
-)
-
-(defun CLEANUP:run (/ old-cmdecho old-expert old-error doc
-                     layersBefore layersAfter purgedLayers dispLayers
-                     blocksBefore blocksAfter
-                     linetypesBefore linetypesAfter
-                     textstylesBefore textstylesAfter
-                     dimstylesBefore dimstylesAfter
-                     regappsBefore regappsAfter
-                     xrlmode xlist targets fnresult newlyfrozen newlynoplot
-                     xrlreloadresult xrlreloaded xrlskipped
-                     vpcandidates vpresult vpcount vpadded
-                     wkresult usresult prefixresult
-                     capsresult capsrenamed capsconflicts capsalready)
-
-  (setq old-cmdecho (getvar "CMDECHO"))
-  (setq old-expert  (getvar "EXPERT"))
-  (setq old-error   *error*)
-
-  (defun *error* (msg)
-    (setvar "CMDECHO" old-cmdecho)
-    (setvar "EXPERT" old-expert)
-    (setq *error* old-error)
-    (if (and msg
-             (/= msg "Function cancelled")
-             (/= msg "quit / exit abort"))
-      (princ (strcat "\nCLEANUP error: " msg))
-    )
-    (princ)
-  )
-
-  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
-
-  (setvar "EXPERT" 0)
-  (setvar "CMDECHO" 0)
-
-  (xra:saveall)
-
-  (setq xlist (xra:get-xref-list))
-  (setq targets xlist)
-  (setq xrlreloadresult (if targets (xra:reload-and-report targets) (list nil nil)))
-  (setq xrlreloaded (nth 0 xrlreloadresult))
-  (setq xrlskipped (nth 1 xrlreloadresult))
-
-  (command "_.QSAVE")
-
-  (setq wkresult (LAYCLN:merge-all doc))
-
-  (setq prefixresult (EL:prefix-merge-all doc))
-
-  (setq usresult (EL:letterkey-condense doc))
-
-  (setq capsresult (EL:capslayers doc))
-  (setq capsrenamed (nth 0 capsresult))
-  (setq capsconflicts (nth 1 capsresult))
-  (setq capsalready (nth 2 capsresult))
-
-  (setq fnresult (EL:freeze-noplot doc))
-  (setq newlyfrozen (nth 0 fnresult))
-  (setq newlynoplot (nth 1 fnresult))
-  (setq vpcandidates (nth 2 fnresult))
-
-  (setq vpresult (EL:vpfreeze-alllayouts vpcandidates))
-  (setq vpcount (nth 0 vpresult))
-  (setq vpadded (nth 1 vpresult))
-
-  (setq layersBefore     (EL:alllayers T))
-  (setq blocksBefore     (CLEANUP:safe-count (vla-get-Blocks doc)))
-  (setq linetypesBefore  (CLEANUP:safe-count (vla-get-Linetypes doc)))
-  (setq textstylesBefore (CLEANUP:safe-count (vla-get-TextStyles doc)))
-  (setq dimstylesBefore  (CLEANUP:safe-count (vla-get-DimStyles doc)))
-  (setq regappsBefore    (CLEANUP:safe-count (vla-get-RegisteredApplications doc)))
-
-  (command "_.AUDIT" "_Y")
-  (command "_.-PURGE" "_A" "*" "_N")
-
-  (setq layersAfter     (EL:alllayers T))
-  (setq blocksAfter     (CLEANUP:safe-count (vla-get-Blocks doc)))
-  (setq linetypesAfter  (CLEANUP:safe-count (vla-get-Linetypes doc)))
-  (setq textstylesAfter (CLEANUP:safe-count (vla-get-TextStyles doc)))
-  (setq dimstylesAfter  (CLEANUP:safe-count (vla-get-DimStyles doc)))
-  (setq regappsAfter    (CLEANUP:safe-count (vla-get-RegisteredApplications doc)))
-
-  (setq purgedLayers (CLEANUP:list-diff layersBefore layersAfter))
-  (setq dispLayers
-    (vl-remove-if '(lambda (n) (vl-string-search "$" n)) purgedLayers)
-  )
-
-  (setvar "CMDECHO" old-cmdecho)
-  (setvar "EXPERT" old-expert)
-  (setq *error* old-error)
-
-  (princ "\n--- CLEANUP SUMMARY ---")
-  (if targets
-    (progn
-      (princ (strcat "\nXrefs reloaded (" (itoa (length xrlreloaded)) " of " (itoa (length targets)) "):"))
-      (foreach n (vl-sort xrlreloaded '<) (princ (strcat "\n  " n)))
-      (if xrlskipped
-        (progn
-          (princ (strcat "\nXrefs SKIPPED/FAILED (" (itoa (length xrlskipped)) "):"))
-          (foreach n (vl-sort xrlskipped '<) (princ (strcat "\n  " n)))
-        )
-      )
-    )
-    (princ "\nXrefs reloaded: none matched")
-  )
-  (if capsrenamed
-    (progn
-      (princ (strcat "\nLayers uppercased (" (itoa (length capsrenamed)) "):"))
-      (foreach p capsrenamed (princ (strcat "\n  " (car p) " -> " (cdr p))))
-    )
-    (princ "\nLayers uppercased: none (all already uppercase)")
-  )
-  (if (> (nth 0 wkresult) 0)
-    (princ (strcat "\nWorking-layer merge: " (itoa (nth 0 wkresult)) " group(s) condensed -- "
-                   (itoa (nth 1 wkresult)) " layer(s) emptied, "
-                   (itoa (nth 2 wkresult)) " entit" (if (= (nth 2 wkresult) 1) "y" "ies") " moved."))
-    (princ "\nWorking-layer merge: nothing to condense.")
-  )
-  (if (> (nth 0 prefixresult) 0)
-    (princ (strcat "\nPrefix merge: " (itoa (nth 0 prefixresult)) " pair(s) merged -- "
-                   (itoa (nth 1 prefixresult)) " entit" (if (= (nth 1 prefixresult) 1) "y" "ies") " moved."))
-    (princ "\nPrefix merge: nothing to merge.")
-  )
-  (if (> (nth 0 usresult) 0)
-    (princ (strcat "\nLetter-key condense: " (itoa (nth 0 usresult)) " group(s) condensed -- "
-                   (itoa (nth 1 usresult)) " layer(s) emptied, "
-                   (itoa (nth 2 usresult)) " entit" (if (= (nth 2 usresult) 1) "y" "ies") " moved."))
-    (princ "\nLetter-key condense: nothing to condense.")
-  )
-  (if capsconflicts
-    (progn
-      (princ (strcat "\nLayers SKIPPED (name conflict/locked) (" (itoa (length capsconflicts)) "):"))
-      (foreach n capsconflicts (princ (strcat "\n  " n)))
-    )
-  )
-  (if newlyfrozen
-    (progn
-      (princ (strcat "\nLayers newly frozen (" (itoa (length newlyfrozen)) "):"))
-      (foreach n newlyfrozen (princ (strcat "\n  " n)))
-    )
-  )
-  (if newlynoplot
-    (progn
-      (princ (strcat "\nLayers newly set to NOPLOT (" (itoa (length newlynoplot)) "):"))
-      (foreach n newlynoplot (princ (strcat "\n  " n)))
-    )
-    (princ "\nLayers newly set to NOPLOT: none (all already NOPLOT)")
-  )
-  (if vpcandidates
-    (princ (strcat "\nViewport freeze: " (itoa (length vpcandidates))
-                   " standard-pattern layer(s); " (itoa vpadded)
-                   " freeze entr" (if (= vpadded 1) "y" "ies")
-                   " added across " (itoa vpcount) " viewport(s)."))
-    (princ "\nViewport freeze: no matching layers found.")
-  )
-  (princ (strcat "\nLayers purged: " (itoa (length purgedLayers))))
-  (if (and blocksBefore blocksAfter)
-    (princ (strcat "\nBlocks purged: " (itoa (- blocksBefore blocksAfter))))
-  )
-  (if (and linetypesBefore linetypesAfter)
-    (princ (strcat "\nLinetypes purged: " (itoa (- linetypesBefore linetypesAfter))))
-  )
-  (if (and textstylesBefore textstylesAfter)
-    (princ (strcat "\nText styles purged: " (itoa (- textstylesBefore textstylesAfter))))
-  )
-  (if (and dimstylesBefore dimstylesAfter)
-    (princ (strcat "\nDim styles purged: " (itoa (- dimstylesBefore dimstylesAfter))))
-  )
-  (if (and regappsBefore regappsAfter)
-    (princ (strcat "\nReg apps purged: " (itoa (- regappsBefore regappsAfter))))
-  )
-  (if dispLayers
-    (progn
-      (princ "\nLayers deleted ($ names excluded):")
-      (foreach n (vl-sort dispLayers '<) (princ (strcat "\n  " n)))
-    )
-    (princ "\nLayers deleted: none")
-  )
-  (princ "\n--- CLEANUP COMPLETE (saved after xref reload; layer-cleanup steps ran last, not re-saved) ---")
   (princ)
 )
 
@@ -1025,15 +828,6 @@
      )
      (setq DSTT:*out* nil)
     )
-  )
-  (princ)
-)
-
-(defun c:CLEANUP ()
-  (if (and EL:freeze-noplot LAYCLN:merge-all EL:letterkey-condense EL:capslayers
-           EL:vpfreeze-alllayouts EL:prefix-merge-all EL:alllayers)
-    (CLEANUP:run)
-    (princ "\nCLEANUP uses the layer tools in EASYLAYER. Load EASYLAYER.lsp, then run CLEANUP again.")
   )
   (princ)
 )
@@ -3631,7 +3425,7 @@
 (defun c:RELOADLISP () (c:LISPY))
 
 (defun c:EASYWORKFLOW ( / cmds aliases kw n hit)
-  (setq cmds '("XRL" "XRLA" "XRLCONFIG" "CPLAN" "CWORLD" "BOXVIEW" "VPL" "VPU" "VPLA" "VPUA" "PSCTB" "EXPLAYALL" "DSTTREE" "CLEANUP" "QTYBASE" "LISPY" "LISPYCFG"))
+  (setq cmds '("XRL" "XRLA" "XRLCONFIG" "CPLAN" "CWORLD" "BOXVIEW" "VPL" "VPU" "VPLA" "VPUA" "PSCTB" "EXPLAYALL" "DSTTREE" "QTYBASE" "LISPY" "LISPYCFG"))
   (setq aliases '(("XRLCFG" . "XRLCONFIG") ("CWCS" . "CWORLD") ("ELA" . "EXPLAYALL") ("RELOADLISP" . "LISPY")))
   (princ "\n==================================================================")
   (princ "\n EASYWORKFLOW  |  WORKFLOW TOOLS")
@@ -3652,12 +3446,11 @@
   (princ "\n   11  PSCTB ...... Assign a plot style to every layout")
   (princ "\n   12  EXPLAYALL .. Export every layout to its own DWG")
   (princ "\n   13  DSTTREE .... Sheet set file tree")
-  (princ "\n DRAWING")
-  (princ "\n   14  CLEANUP .... Reload, clean layers, audit, purge")
-  (princ "\n   15  QTYBASE .... Quantity workbook from the drawing")
+  (princ "\n QUANTITIES")
+  (princ "\n   14  QTYBASE .... Quantity workbook from the drawing")
   (princ "\n LISP")
-  (princ "\n   16  LISPY ...... Reload recently saved .lsp files")
-  (princ "\n   17  LISPYCFG ... LISPY settings")
+  (princ "\n   15  LISPY ...... Reload recently saved .lsp files")
+  (princ "\n   16  LISPYCFG ... LISPY settings")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond

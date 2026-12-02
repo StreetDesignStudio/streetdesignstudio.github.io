@@ -9,13 +9,10 @@
 ;;;     BQSEL [QSBLOCK, SELECTBYBLOCK] - Blocks by name
 ;;;     BQSELA - Every named block
 ;;;     BDQSEL [SELECTBYBLOCKSTATE] - Blocks by name and visibility state
-;;;     BDQSELA - Every block, any state
 ;;;     ARRAYQSELECT [ARYQS] - Associative arrays
 ;;;   ANNOTATION
 ;;;     TQSEL [TXTQSEL] - Text and MText
 ;;;     TQSELA - All text, all spaces
-;;;     MQSEL [MLQSEL] - Multileaders
-;;;     MQSELA - All multileaders
 ;;;     DQSEL [DIMSEL] - Dimensions, optional length filter
 ;;;     DQSELA - All dimensions
 ;;;     ANNOSEL [ANNOQSEL] - Text, MText, leaders, dimensions
@@ -35,8 +32,6 @@
 ;;;     PLQSELA - All polylines
 ;;;     LENGTHQUICKSELECT [SELECTBYLENGTH, QSLENGTH] - Lines and polylines by length
 ;;;     WQSEL [SELECTBYGLOBALWIDTH, THICKLINES] - Wide polylines by width
-;;;     THICKLINES1 [TL1] - Polylines exactly 1 wide
-;;;     THICKLINES2 [TL2] - Polylines exactly 2 wide
 ;;;   LAYERS
 ;;;     LQSEL [SELECTBYLAYER, LAYSEL] - Everything on picked layers
 ;;;     LQSELA - Everything on all layers
@@ -51,7 +46,6 @@
 ;;;     HQSELA - All hatches
 ;;;     HPQSEL [SELECTBYHATCHPATTERN, PATQSEL] - Hatches by pattern
 ;;;     HSOLQSEL [SOLHSEL] - Solid-fill hatches
-;;;     SELECTBYHATCHFILL - Hatches by fill, Enter for solid
 ;;;   INSPECT
 ;;;     ENTDUMP [EDMP] - List object data (read-only)
 ;;;
@@ -536,21 +530,6 @@
   (princ)
 )
 
-(defun c:BDQSELA ( / res ss total)
-  (setq res (ES:blk-sweep-select-all))
-  (setq ss (car res))
-  (setq total (sslength ss))
-  (if (> total 0)
-    (progn
-      (sssetfirst nil ss)
-      (princ (strcat "\nBDQSELA: " (itoa total) " instance(s) across " (itoa (cdr res))
-                     " block name(s) selected (all named blocks, any state)."))
-    )
-    (princ "\nBDQSELA: No named block instances found in this drawing.")
-  )
-  (princ)
-)
-
 (defun DQF:is-length-dim-p (edata / subtype)
   (setq subtype (logand (cdr (assoc 70 (append edata '((70 . 0))))) 7))
   (or (= subtype 0) (= subtype 1))
@@ -746,31 +725,6 @@
       (princ (strcat "\nTQSELA: " (itoa (sslength ss)) " TEXT/MTEXT entity(ies) selected (all space)."))
     )
     (princ "\nTQSELA: No TEXT/MTEXT entities found.")
-  )
-  (princ)
-)
-
-(defun c:MQSEL ( / ss pre wk)
-  (setq wk (ES:qsel-source '("MULTILEADER") '((0 . "MULTILEADER"))))
-  (setq ss (car wk) pre (cdr wk))
-  (if (and ss (> (sslength ss) 0))
-    (progn
-      (sssetfirst nil ss)
-      (princ (strcat "\n" (itoa (sslength ss)) " MULTILEADER(s) selected" (if pre " (from pre-selection)." ".")))
-    )
-    (princ (if pre "\nMQSEL: No MULTILEADER entities in pre-selection." "\nNo MULTILEADER entities found in drawing."))
-  )
-  (princ)
-)
-
-(defun c:MQSELA ( / ss)
-  (setq ss (ssget "_X" '((0 . "MULTILEADER"))))
-  (if (and ss (> (sslength ss) 0))
-    (progn
-      (sssetfirst nil ss)
-      (princ (strcat "\nMQSELA: " (itoa (sslength ss)) " MULTILEADER(s) selected (all, ignoring any pre-selection)."))
-    )
-    (princ "\nMQSELA: No MULTILEADER entities found in drawing.")
   )
   (princ)
 )
@@ -1954,59 +1908,6 @@
   (princ)
 )
 
-(defun TL:exact-width-select (targetw / ss i ent edata w found cnt)
-  (setq ss (ssadd))
-
-  (setq found (ssget "_X" '((0 . "LWPOLYLINE"))))
-  (if found
-    (progn
-      (setq i 0)
-      (repeat (sslength found)
-        (setq ent (ssname found i))
-        (setq edata (entget ent))
-        (setq w (cdr (assoc 43 edata)))
-        (if (and w (equal w targetw 1e-6) (TL:entity-visible-p edata)) (ssadd ent ss))
-        (setq i (1+ i))
-      )
-    )
-  )
-
-  (setq found (ssget "_X" '((0 . "POLYLINE"))))
-  (if found
-    (progn
-      (setq i 0)
-      (repeat (sslength found)
-        (setq ent (ssname found i))
-        (setq edata (entget ent))
-        (setq w (max (cond ((cdr (assoc 40 edata))) (T 0.0))
-                     (cond ((cdr (assoc 41 edata))) (T 0.0))
-                )
-        )
-        (if (and (equal w targetw 1e-6) (TL:entity-visible-p edata)) (ssadd ent ss))
-        (setq i (1+ i))
-      )
-    )
-  )
-
-  (setq cnt (sslength ss))
-  (if (= cnt 0)
-    (princ (strcat "\nNO VISIBLE POLYLINES WITH GLOBAL WIDTH = " (rtos targetw 2 4) " FOUND."))
-    (progn
-      (sssetfirst nil ss)
-      (princ (strcat "\n" (itoa cnt) " ENTITY(S) SELECTED."))
-    )
-  )
-  (princ)
-)
-
-(defun C:THICKLINES1 ()
-  (TL:exact-width-select 1.0)
-)
-
-(defun C:THICKLINES2 ()
-  (TL:exact-width-select 2.0)
-)
-
 (defun c:SELECTBYCOLOR ( / input inputU mode colornum ss ssout n i ent edata cval lname total)
   (princ "\n---------------------------------------------------------")
   (princ "\n SELECTBYCOLOR - AutoCAD Color Index (ACI) Reference")
@@ -2248,62 +2149,6 @@
       (princ (strcat "\nHSOLQSEL: " (itoa total) " solid-fill HATCH(es) selected."))
     )
     (princ "\nHSOLQSEL: No solid-fill (SOLID/_SOLID) HATCH entities found in drawing.")
-  )
-  (princ)
-)
-
-(defun c:SELECTBYHATCHFILL ( / tbl row entry inp nums n pats ss total)
-  (setq tbl (ES:hatch-scan))
-  (if (not tbl)
-    (princ "\nSELECTBYHATCHFILL: No HATCH entities found on visible layers.")
-    (progn
-      (princ "\n---------------------------------------------------------")
-      (princ "\n SELECTBYHATCHFILL - Hatch Patterns in Drawing (by frequency)")
-      (princ "\n---------------------------------------------------------")
-      (princ "\n  #   COUNT  PATTERN NAME")
-      (setq row 1)
-      (foreach entry tbl
-        (princ (strcat "\n  " (itoa row) "   " (itoa (cdr entry)) "     " (car entry)))
-        (setq row (1+ row))
-      )
-      (princ "\n---------------------------------------------------------")
-      (setq inp (ES:trim (getstring T "\nPattern number(s), comma-separated <SOLID>: ")))
-      (setq pats nil)
-      (cond
-        ((= inp "") (setq pats (list "SOLID" "_SOLID")))
-        ((setq nums (ES:parse-numlist inp (length tbl)))
-          (foreach n nums
-            (if (not (member (car (nth (1- n) tbl)) pats))
-              (setq pats (cons (car (nth (1- n) tbl)) pats))
-            )
-          )
-        )
-      )
-      (if pats
-        (progn
-          (setq ss (ES:hatch-sweep-select pats))
-          (setq total (sslength ss))
-          (cond
-            ((= total 0)
-              (if (= inp "")
-                (princ "\nSELECTBYHATCHFILL: No solid-fill (SOLID/_SOLID) HATCH entities found.")
-                (princ "\nSELECTBYHATCHFILL: No matching HATCH entities found.")
-              )
-            )
-            ((= inp "")
-              (sssetfirst nil ss)
-              (princ (strcat "\nSELECTBYHATCHFILL: " (itoa total) " solid-fill HATCH(es) selected."))
-            )
-            (T
-              (sssetfirst nil ss)
-              (princ (strcat "\nSELECTBYHATCHFILL: " (itoa total) " HATCH(es) across "
-                             (itoa (length pats)) " pattern(s) selected."))
-            )
-          )
-        )
-        (princ "\nSELECTBYHATCHFILL: Invalid entry.")
-      )
-    )
   )
   (princ)
 )
@@ -2986,7 +2831,6 @@
 (defun c:SELECTBYBLOCKSTATE () (c:BDQSEL))
 (defun c:ARYQS () (c:ARRAYQSELECT))
 (defun c:TXTQSEL () (c:TQSEL))
-(defun c:MLQSEL () (c:MQSEL))
 (defun c:DIMSEL () (c:DQSEL))
 (defun c:ANNOQSEL () (c:ANNOSEL))
 (defun c:ABSEL () (c:ANNOBSEL))
@@ -2998,8 +2842,6 @@
 (defun c:QSLENGTH () (c:LENGTHQUICKSELECT))
 (defun c:SELECTBYGLOBALWIDTH () (c:WQSEL))
 (defun c:THICKLINES () (c:WQSEL))
-(defun c:TL1 () (c:THICKLINES1))
-(defun c:TL2 () (c:THICKLINES2))
 (defun c:SELECTBYLAYER () (c:LQSEL))
 (defun c:LAYSEL () (c:LQSEL))
 (defun c:SELECTBYTYPELAYER () (c:TYLSEL))
@@ -3013,8 +2855,8 @@
 (defun c:EDMP () (c:ENTDUMP))
 
 (defun c:EASYSELECT ( / cmds aliases kw n hit)
-  (setq cmds '("BQSEL" "BQSELA" "BDQSEL" "BDQSELA" "ARRAYQSELECT" "TQSEL" "TQSELA" "MQSEL" "MQSELA" "DQSEL" "DQSELA" "ANNOSEL" "ANNOSELA" "ANNOBSEL" "FINDSEL" "FQS" "GEOQSEL" "GEOQSELA" "LINQSEL" "LINQSELA" "ARCQSEL" "ARCQSELA" "PLQSEL" "PLQSELA" "LENGTHQUICKSELECT" "WQSEL" "THICKLINES1" "THICKLINES2" "LQSEL" "LQSELA" "TYLSEL" "LAYCB" "SELECTBYCOLOR" "SELECTSIMILARBYCOLOR" "SELECTBYLINETYPE" "HQSEL" "HQSELA" "HPQSEL" "HSOLQSEL" "SELECTBYHATCHFILL" "ENTDUMP"))
-  (setq aliases '(("QSBLOCK" . "BQSEL") ("SELECTBYBLOCK" . "BQSEL") ("SELECTBYBLOCKSTATE" . "BDQSEL") ("ARYQS" . "ARRAYQSELECT") ("TXTQSEL" . "TQSEL") ("MLQSEL" . "MQSEL") ("DIMSEL" . "DQSEL") ("ANNOQSEL" . "ANNOSEL") ("ABSEL" . "ANNOBSEL") ("SELECTBYTEXT" . "FINDSEL") ("FSEL" . "FINDSEL") ("FINDQSELECT" . "FQS") ("GQSEL" . "GEOQSEL") ("SELECTBYLENGTH" . "LENGTHQUICKSELECT") ("QSLENGTH" . "LENGTHQUICKSELECT") ("SELECTBYGLOBALWIDTH" . "WQSEL") ("THICKLINES" . "WQSEL") ("TL1" . "THICKLINES1") ("TL2" . "THICKLINES2") ("SELECTBYLAYER" . "LQSEL") ("LAYSEL" . "LQSEL") ("SELECTBYTYPELAYER" . "TYLSEL") ("CLQS" . "SELECTBYCOLOR") ("SSBC" . "SELECTSIMILARBYCOLOR") ("LTQS" . "SELECTBYLINETYPE") ("HATCHQSEL" . "HQSEL") ("SELECTBYHATCHPATTERN" . "HPQSEL") ("PATQSEL" . "HPQSEL") ("SOLHSEL" . "HSOLQSEL") ("EDMP" . "ENTDUMP")))
+  (setq cmds '("BQSEL" "BQSELA" "BDQSEL" "ARRAYQSELECT" "TQSEL" "TQSELA" "DQSEL" "DQSELA" "ANNOSEL" "ANNOSELA" "ANNOBSEL" "FINDSEL" "FQS" "GEOQSEL" "GEOQSELA" "LINQSEL" "LINQSELA" "ARCQSEL" "ARCQSELA" "PLQSEL" "PLQSELA" "LENGTHQUICKSELECT" "WQSEL" "LQSEL" "LQSELA" "TYLSEL" "LAYCB" "SELECTBYCOLOR" "SELECTSIMILARBYCOLOR" "SELECTBYLINETYPE" "HQSEL" "HQSELA" "HPQSEL" "HSOLQSEL" "ENTDUMP"))
+  (setq aliases '(("QSBLOCK" . "BQSEL") ("SELECTBYBLOCK" . "BQSEL") ("SELECTBYBLOCKSTATE" . "BDQSEL") ("ARYQS" . "ARRAYQSELECT") ("TXTQSEL" . "TQSEL") ("DIMSEL" . "DQSEL") ("ANNOQSEL" . "ANNOSEL") ("ABSEL" . "ANNOBSEL") ("SELECTBYTEXT" . "FINDSEL") ("FSEL" . "FINDSEL") ("FINDQSELECT" . "FQS") ("GQSEL" . "GEOQSEL") ("SELECTBYLENGTH" . "LENGTHQUICKSELECT") ("QSLENGTH" . "LENGTHQUICKSELECT") ("SELECTBYGLOBALWIDTH" . "WQSEL") ("THICKLINES" . "WQSEL") ("SELECTBYLAYER" . "LQSEL") ("LAYSEL" . "LQSEL") ("SELECTBYTYPELAYER" . "TYLSEL") ("CLQS" . "SELECTBYCOLOR") ("SSBC" . "SELECTSIMILARBYCOLOR") ("LTQS" . "SELECTBYLINETYPE") ("HATCHQSEL" . "HQSEL") ("SELECTBYHATCHPATTERN" . "HPQSEL") ("PATQSEL" . "HPQSEL") ("SOLHSEL" . "HSOLQSEL") ("EDMP" . "ENTDUMP")))
   (princ "\n==================================================================")
   (princ "\n EASYSELECT  |  SELECTION TOOLS")
   (princ "\n==================================================================")
@@ -3022,51 +2864,45 @@
   (princ "\n    1  BQSEL ................. Blocks by name")
   (princ "\n    2  BQSELA ................ Every named block")
   (princ "\n    3  BDQSEL ................ Blocks by name and visibility state")
-  (princ "\n    4  BDQSELA ............... Every block, any state")
-  (princ "\n    5  ARRAYQSELECT .......... Associative arrays")
+  (princ "\n    4  ARRAYQSELECT .......... Associative arrays")
   (princ "\n ANNOTATION")
-  (princ "\n    6  TQSEL ................. Text and MText")
-  (princ "\n    7  TQSELA ................ All text, all spaces")
-  (princ "\n    8  MQSEL ................. Multileaders")
-  (princ "\n    9  MQSELA ................ All multileaders")
-  (princ "\n   10  DQSEL ................. Dimensions, optional length filter")
-  (princ "\n   11  DQSELA ................ All dimensions")
-  (princ "\n   12  ANNOSEL ............... Text, MText, leaders, dimensions")
-  (princ "\n   13  ANNOSELA .............. All annotation, no blocks")
-  (princ "\n   14  ANNOBSEL .............. Annotation plus blocks with text")
+  (princ "\n    5  TQSEL ................. Text and MText")
+  (princ "\n    6  TQSELA ................ All text, all spaces")
+  (princ "\n    7  DQSEL ................. Dimensions, optional length filter")
+  (princ "\n    8  DQSELA ................ All dimensions")
+  (princ "\n    9  ANNOSEL ............... Text, MText, leaders, dimensions")
+  (princ "\n   10  ANNOSELA .............. All annotation, no blocks")
+  (princ "\n   11  ANNOBSEL .............. Annotation plus blocks with text")
   (princ "\n TEXT SEARCH")
-  (princ "\n   15  FINDSEL ............... Find text by wildcard")
-  (princ "\n   16  FQS ................... Find text and zoom")
+  (princ "\n   12  FINDSEL ............... Find text by wildcard")
+  (princ "\n   13  FQS ................... Find text and zoom")
   (princ "\n GEOMETRY")
-  (princ "\n   17  GEOQSEL ............... Lines, arcs and polylines")
-  (princ "\n   18  GEOQSELA .............. All lines, arcs, polylines")
-  (princ "\n   19  LINQSEL ............... Lines only")
-  (princ "\n   20  LINQSELA .............. All lines")
-  (princ "\n   21  ARCQSEL ............... Arcs only")
-  (princ "\n   22  ARCQSELA .............. All arcs")
-  (princ "\n   23  PLQSEL ................ Polylines only")
-  (princ "\n   24  PLQSELA ............... All polylines")
-  (princ "\n   25  LENGTHQUICKSELECT ..... Lines and polylines by length")
-  (princ "\n   26  WQSEL ................. Wide polylines by width")
-  (princ "\n   27  THICKLINES1 ........... Polylines exactly 1 wide")
-  (princ "\n   28  THICKLINES2 ........... Polylines exactly 2 wide")
+  (princ "\n   14  GEOQSEL ............... Lines, arcs and polylines")
+  (princ "\n   15  GEOQSELA .............. All lines, arcs, polylines")
+  (princ "\n   16  LINQSEL ............... Lines only")
+  (princ "\n   17  LINQSELA .............. All lines")
+  (princ "\n   18  ARCQSEL ............... Arcs only")
+  (princ "\n   19  ARCQSELA .............. All arcs")
+  (princ "\n   20  PLQSEL ................ Polylines only")
+  (princ "\n   21  PLQSELA ............... All polylines")
+  (princ "\n   22  LENGTHQUICKSELECT ..... Lines and polylines by length")
+  (princ "\n   23  WQSEL ................. Wide polylines by width")
   (princ "\n LAYERS")
-  (princ "\n   29  LQSEL ................. Everything on picked layers")
-  (princ "\n   30  LQSELA ................ Everything on all layers")
-  (princ "\n   31  TYLSEL ................ Object type plus layer")
-  (princ "\n   32  LAYCB ................. Layers to clipboard")
+  (princ "\n   24  LQSEL ................. Everything on picked layers")
+  (princ "\n   25  LQSELA ................ Everything on all layers")
+  (princ "\n   26  TYLSEL ................ Object type plus layer")
+  (princ "\n   27  LAYCB ................. Layers to clipboard")
   (princ "\n PROPERTIES")
-  (princ "\n   33  SELECTBYCOLOR ......... By color number")
-  (princ "\n   34  SELECTSIMILARBYCOLOR .. Same color as picked")
-  (princ "\n   35  SELECTBYLINETYPE ...... By linetype")
+  (princ "\n   28  SELECTBYCOLOR ......... By color number")
+  (princ "\n   29  SELECTSIMILARBYCOLOR .. Same color as picked")
+  (princ "\n   30  SELECTBYLINETYPE ...... By linetype")
   (princ "\n HATCHES")
-  (princ "\n   36  HQSEL ................. Hatches")
-  (princ "\n   37  HQSELA ................ All hatches")
-  (princ "\n   38  HPQSEL ................ Hatches by pattern")
-  (princ "\n   39  HSOLQSEL .............. Solid-fill hatches")
-  (princ "\n   40  SELECTBYHATCHFILL ..... Hatches by fill, Enter for solid")
+  (princ "\n   31  HQSEL ................. Hatches")
+  (princ "\n   32  HQSELA ................ All hatches")
+  (princ "\n   33  HPQSEL ................ Hatches by pattern")
+  (princ "\n   34  HSOLQSEL .............. Solid-fill hatches")
   (princ "\n INSPECT")
-  (princ "\n   41  ENTDUMP ............... List object data (read-only)")
+  (princ "\n   35  ENTDUMP ............... List object data (read-only)")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond

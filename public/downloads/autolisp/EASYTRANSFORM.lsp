@@ -1,12 +1,10 @@
 ;;; EASYTRANSFORM.lsp
 ;;;
-;;; Scale, rotate and move by picked reference points, and scale
-;;; images or underlays to real-world size.
+;;; Move and align by picked reference points, and scale images or
+;;; underlays to real-world size.
 ;;;
 ;;; COMMANDS (aliases in brackets)
-;;;   SCALE AND ROTATE
-;;;     RSCALE [RSC] - Scale by reference
-;;;     RROT [RRT, RREF] - Rotate by reference
+;;;   MOVE AND ALIGN
 ;;;     MRROT [MRR] - Move, then rotate by reference
 ;;;   IMAGES
 ;;;     IMGSC [IMGSCALE] - Scale to real size from a known length
@@ -18,74 +16,6 @@
 ;;; Public domain (Unlicense). No warranty.
 
 (vl-load-com)
-
-(defun C:RSCALE ( / ss basept refpt *error*)
-
-  (defun *error* (msg)
-    (if (and msg (/= msg "Function cancelled") (/= msg "quit / exit abort"))
-      (princ (strcat "\nRSCALE error: " msg))
-    )
-    (princ)
-  )
-
-  (princ "\nRSCALE - scale by reference (2-pt or type new length).")
-
-  (setq ss (ssget))
-  (if (not ss)
-    (progn (princ "\nNo objects selected.") (princ))
-    (progn
-      (setq basept (getpoint "\nSpecify base point (scale centerpoint): "))
-      (if (not basept)
-        (progn (princ "\nCancelled.") (princ))
-        (progn
-          (setq refpt (getpoint basept "\nSpecify reference point (defines current distance): "))
-          (if (not refpt)
-            (progn (princ "\nCancelled.") (princ))
-            (progn
-              (command "_.SCALE" ss "" basept "_R" basept refpt pause)
-              (princ)
-            )
-          )
-        )
-      )
-    )
-  )
-  (princ)
-)
-
-(defun C:RROT ( / ss basept refpt *error*)
-
-  (defun *error* (msg)
-    (if (and msg (/= msg "Function cancelled") (/= msg "quit / exit abort"))
-      (princ (strcat "\nRROT error: " msg))
-    )
-    (princ)
-  )
-
-  (princ "\nRROT - rotate by reference (2-pt or type new angle).")
-
-  (setq ss (ssget))
-  (if (not ss)
-    (progn (princ "\nNo objects selected.") (princ))
-    (progn
-      (setq basept (getpoint "\nSpecify base point: "))
-      (if (not basept)
-        (progn (princ "\nCancelled.") (princ))
-        (progn
-          (setq refpt (getpoint basept "\nSpecify reference point (defines current angle): "))
-          (if (not refpt)
-            (progn (princ "\nCancelled.") (princ))
-            (progn
-              (command "_.ROTATE" ss "" basept "_R" basept refpt pause)
-              (princ)
-            )
-          )
-        )
-      )
-    )
-  )
-  (princ)
-)
 
 (defun C:MRROT ( / ss movefrom moveto refpt *error*)
 
@@ -333,25 +263,20 @@
   (princ)
 )
 
-(defun c:RSC () (c:RSCALE))
-(defun c:RRT () (c:RROT))
-(defun c:RREF () (c:RROT))
 (defun c:MRR () (c:MRROT))
 (defun c:IMGSCALE () (c:IMGSC))
 
 (defun c:EASYTRANSFORM ( / cmds aliases kw n hit)
-  (setq cmds '("RSCALE" "RROT" "MRROT" "IMGSC" "IMGSR"))
-  (setq aliases '(("RSC" . "RSCALE") ("RRT" . "RROT") ("RREF" . "RROT") ("MRR" . "MRROT") ("IMGSCALE" . "IMGSC")))
+  (setq cmds '("MRROT" "IMGSC" "IMGSR"))
+  (setq aliases '(("MRR" . "MRROT") ("IMGSCALE" . "IMGSC")))
   (princ "\n==================================================================")
   (princ "\n EASYTRANSFORM  |  TRANSFORM BY REFERENCE")
   (princ "\n==================================================================")
-  (princ "\n SCALE AND ROTATE")
-  (princ "\n    1  RSCALE .. Scale by reference")
-  (princ "\n    2  RROT .... Rotate by reference")
-  (princ "\n    3  MRROT ... Move, then rotate by reference")
+  (princ "\n MOVE AND ALIGN")
+  (princ "\n    1  MRROT .. Move, then rotate by reference")
   (princ "\n IMAGES")
-  (princ "\n    4  IMGSC ... Scale to real size from a known length")
-  (princ "\n    5  IMGSR ... Scale, then rotate north up")
+  (princ "\n    2  IMGSC .. Scale to real size from a known length")
+  (princ "\n    3  IMGSR .. Scale, then rotate north up")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond

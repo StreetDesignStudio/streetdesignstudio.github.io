@@ -1,11 +1,10 @@
 ;;; LAYCFG.lsp
 ;;;
-;;; Sets the freeze patterns, no-plot-only patterns, working-layer
-;;; pattern and preferred keeper, and the standard prefix used by
-;;; NOPLOTLAYFRZ and LAYCLN.
+;;; Sets the freeze patterns and no-plot-only patterns used by
+;;; NOPLOTLAYFRZ.
 ;;;
-;;; Use it: Set your office layer patterns once so NOPLOTLAYFRZ and
-;;; LAYCLN follow your standard.
+;;; Use it: Set your office layer patterns once so NOPLOTLAYFRZ
+;;; follows your standard.
 ;;;
 ;;; Command: LAYCFG
 ;;; From the EASYLAYER suite. Loading both this file and the suite is safe.
@@ -52,12 +51,6 @@
   (EL:cfg-split (EL:cfg-get "EasyLayerNoPlotOnly" "*LAYOUT*"))
 )
 
-(defun EL:cfg-work ()   (EL:cfg-get "EasyLayerWorkPattern" ""))
-
-(defun EL:cfg-keeper () (EL:cfg-get "EasyLayerWorkKeeper" ""))
-
-(defun EL:cfg-prefix () (EL:cfg-get "EasyLayerPrefix" ""))
-
 (defun EL:cfg-text (lst / s)
   (setq s "")
   (foreach p lst (setq s (if (= s "") p (strcat s "," p))))
@@ -68,43 +61,28 @@
   (princ "\n---------------- EASYLAYER SETTINGS ----------------")
   (princ (strcat "\n  Freeze      : " (EL:cfg-text (EL:cfg-freeze))))
   (princ (strcat "\n  NoplotOnly  : " (EL:cfg-text (EL:cfg-noplotonly))))
-  (princ (strcat "\n  Work layers : " (if (= (EL:cfg-work) "") "(off)" (EL:cfg-work))))
-  (princ (strcat "\n  Keeper      : " (if (= (EL:cfg-keeper) "") "(none)" (EL:cfg-keeper))))
-  (princ (strcat "\n  Prefix      : " (if (= (EL:cfg-prefix) "") "(off)" (EL:cfg-prefix))))
   (princ "\n----------------------------------------------------")
 )
 
 (defun EL:cfg-ask (key label / s)
   (setq s (getstring T (strcat "\n  " label " (Enter = keep, . = clear): ")))
-  (cond
-    ((= s "") nil)
-    (T (setenv key s))
-  )
+  (if (/= s "") (setenv key s))
 )
 
 (defun EL:cmd-LAYCFG ( / kw done)
   (setq done nil)
   (while (not done)
     (EL:cfg-show)
-    (initget "Freeze Noplotonly Work Keeper Prefix Reset Done")
-    (setq kw (getkword "\n  [Freeze/Noplotonly/Work/Keeper/Prefix/Reset/Done] <Done>: "))
+    (initget "Freeze Noplotonly Reset Done")
+    (setq kw (getkword "\n  [Freeze/Noplotonly/Reset/Done] <Done>: "))
     (cond
       ((or (null kw) (= kw "Done")) (setq done T))
       ((= kw "Freeze")
        (EL:cfg-ask "EasyLayerFreeze" "Layer patterns to freeze and set no-plot, comma separated"))
       ((= kw "Noplotonly")
        (EL:cfg-ask "EasyLayerNoPlotOnly" "Layer patterns to set no-plot but never freeze"))
-      ((= kw "Work")
-       (EL:cfg-ask "EasyLayerWorkPattern" "Working-layer pattern merged by LAYCLN, for example *_WORK-*"))
-      ((= kw "Keeper")
-       (EL:cfg-ask "EasyLayerWorkKeeper" "Preferred working layer to merge into"))
-      ((= kw "Prefix")
-       (EL:cfg-ask "EasyLayerPrefix" "Standard prefix: merges NAME into PREFIX-NAME"))
       ((= kw "Reset")
-       (foreach k '("EasyLayerFreeze" "EasyLayerNoPlotOnly" "EasyLayerWorkPattern"
-                    "EasyLayerWorkKeeper" "EasyLayerPrefix")
-         (setenv k "")
-       )
+       (foreach k '("EasyLayerFreeze" "EasyLayerNoPlotOnly") (setenv k ""))
        (princ "\n  Settings reset to defaults.")
       )
     )
