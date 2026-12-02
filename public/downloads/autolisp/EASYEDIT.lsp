@@ -31,6 +31,8 @@
 ;;;     BOXBOUNDCFG - BOXBOUND settings
 ;;;     VP2PL - Viewport boundary to polyline
 ;;;     COPYINPLACE [CIP] - Copy in place to current layer
+;;;     PLOUTLINE [PLO] - Outline wide polylines
+;;;     PLOUTLINECFG - PLOUTLINE settings
 ;;;   BLOCKS
 ;;;     BLKZERO [B0] - Block on layer 0, ByBlock color
 ;;;     EZBLKZERO [EZBZ] - BLKZERO with an automatic base point
@@ -40,6 +42,8 @@
 ;;;     CB - Copy a block as a new definition
 ;;;     RB - Rename one block reference
 ;;;     BLKXP - Explode blocks to fills and lines
+;;;     BLKMRG [BMRG] - Merge block references into one block
+;;;     BLOCKCAPS [BCAPS] - Block names in capitals
 ;;;
 ;;; Type EASYEDIT (or EASYED) for a numbered menu of every command.
 ;;; Load with APPLOAD, or add this file to the Startup Suite.
@@ -5267,6 +5271,204 @@
   (EE:blk-copyrename nil)
 )
 
+(defun PLO:verts (e / out p)
+  ;; vertices of a lightweight polyline as (point . bulge), in order
+  (setq out '() p nil)
+  (foreach g (entget e)
+    (cond
+      ((= (car g) 10)
+       (if p (setq out (cons (cons p 0.0) out)))
+       (setq p (cdr g)))
+      ((and (= (car g) 42) p)
+       (setq out (cons (cons p (cdr g)) out) p nil))
+    )
+  )
+  (if p (setq out (cons (cons p 0.0) out)))
+  (reverse out)
+)
+
+(defun PLO:reverse (vs / pts bs i out)
+  ;; reverse a vertex list; each bulge moves to the other end of its segment and flips sign
+  (setq pts (mapcar 'car vs) bs (mapcar 'cdr vs) i (1- (length vs)) out '())
+  (while (>= i 0)
+    (setq out (cons (cons (nth i pts) (if (> i 0) (- (nth (1- i) bs)) 0.0)) out))
+    (setq i (1- i))
+  )
+  (reverse out)
+)
+
+(defun PLO:maxwidth (e / w)
+  (setq w (cond ((cdr (assoc 43 (entget e)))) (0.0)))
+  (foreach g (entget e)
+    (if (and (member (car g) '(40 41)) (> (cdr g) w)) (setq w (cdr g)))
+  )
+  w
+)
+
+(defun PLO:offset (e d / r)
+  (setq r (vl-catch-all-apply 'vla-offset (list (vlax-ename->vla-object e) d)))
+  (if (vl-catch-all-error-p r)
+    nil
+    (mapcar 'vlax-vla-object->ename (vlax-safearray->list (vlax-variant-value r)))
+  )
+)
+
+(defun PLO:make (vs closed src / ed dxf)
+  (setq ed (entget src))
+  (setq dxf (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") (assoc 8 ed) '(100 . "AcDbPolyline")
+                  (cons 90 (length vs)) (cons 70 (if closed 1 0)) '(43 . 0.0)
+                  (cons 38 (cond ((cdr (assoc 38 ed))) (0.0)))))
+  (if (assoc 210 ed) (setq dxf (append dxf (list (assoc 210 ed)))))
+  (foreach v vs
+    (setq dxf (append dxf (list (cons 10 (list (car (car v)) (cadr (car v)))) (cons 42 (cdr v)))))
+  )
+  (entmakex dxf)
+)
+
+(defun PLO:outline (e h / closed a b va vb made)
+  (setq closed (= 1 (logand 1 (cdr (assoc 70 (entget e))))))
+  (setq a (PLO:offset e h) b (PLO:offset e (- h)))
+  (if (and a b)
+    (progn
+      (setq va (PLO:verts (car a)) vb (PLO:verts (car b)))
+      (foreach x (append a b) (entdel x))
+      (if closed
+        (setq made (list (PLO:make va T e) (PLO:make vb T e)))
+        (progn
+          ;; first side forward, end cap, second side reversed, end cap
+          (setq va (append (reverse (cdr (reverse va))) (list (cons (car (last va)) 0.0))))
+          (setq made (list (PLO:make (append va (PLO:reverse vb)) T e)))
+        )
+      )
+      (if (member nil made) nil made)
+    )
+    (progn (foreach x (append a b) (if x (entdel x))) nil)
+  )
+)
+
+(defun c:PLOUTLINE ( / *error* oldce ss i e w res ok bad doc)
+  (vl-load-com)
+  (setq oldce (getvar "CMDECHO") doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (defun *error* (msg)
+    (if oldce (setvar "CMDECHO" oldce))
+    (vla-EndUndoMark doc)
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
+      (princ (strcat "\nPLOUTLINE: " msg)))
+    (princ)
+  )
+  (setvar "CMDECHO" 0)
+  (if (not *PLO:erase*) (setq *PLO:erase* "Keep"))
+  (if (not (setq ss (ssget "_I" '((0 . "LWPOLYLINE")))))
+    (progn
+      (princ (strcat "\nSelect wide polylines [originals: " *PLO:erase* ", PLOUTLINECFG to change]: "))
+      (setq ss (ssget '((0 . "LWPOLYLINE"))))
+    )
+  )
+  (if ss
+    (progn
+      (vla-StartUndoMark doc)
+      (setq i 0 ok 0 bad 0)
+      (repeat (sslength ss)
+        (setq e (ssname ss i) w (PLO:maxwidth e))
+        (if (> w 0.0)
+          (progn
+            (setq res (vl-catch-all-apply 'PLO:outline (list e (/ w 2.0))))
+            (if (or (vl-catch-all-error-p res) (null res))
+              (setq bad (1+ bad))
+              (progn (setq ok (1+ ok)) (if (= *PLO:erase* "Erase") (entdel e))))
+          )
+          (setq bad (1+ bad))
+        )
+        (setq i (1+ i))
+      )
+      (vla-EndUndoMark doc)
+      (princ (strcat "\nPLOUTLINE: " (itoa ok) " outlined"
+                     (if (> bad 0) (strcat ", " (itoa bad) " skipped (no width or offset failed)") "") "."))
+    )
+  )
+  (setvar "CMDECHO" oldce)
+  (princ)
+)
+
+(defun c:PLOUTLINECFG ( / kw)
+  (if (not *PLO:erase*) (setq *PLO:erase* "Keep"))
+  (initget "Keep Erase")
+  (if (setq kw (getkword (strcat "\nAfter outlining, originals [Keep/Erase] <" *PLO:erase* ">: ")))
+    (setq *PLO:erase* kw))
+  (princ (strcat "\nPLOUTLINE originals: " *PLO:erase*))
+  (princ)
+)
+
+(if (not *BLKMRG-MODE*) (setq *BLKMRG-MODE* "Copy"))
+
+(defun BMG:explode (e / last new x)
+  (setq last (entlast))
+  (command "_.EXPLODE" e)
+  (setq x (if last (entnext last) (entnext)) new '())
+  (while x (setq new (cons x new) x (entnext x)))
+  (reverse new)
+)
+
+(defun c:BLKMRG ( / *error* oldce ss k lst base nm parts e bad)
+  (setq oldce (getvar "CMDECHO"))
+  (defun *error* (msg)
+    (if oldce (setvar "CMDECHO" oldce))
+    (command "_.UNDO" "_End")
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))) (princ (strcat "\nBLKMRG: " msg)))
+    (princ))
+  (setvar "CMDECHO" 0)
+  (setq ss (ssget "_I" '((0 . "INSERT"))))
+  (while (not ss)
+    (initget "Copy Replace")
+    (setq k (getkword (strcat "\nEnter to select block references, or [Copy/Replace] <select> (now " *BLKMRG-MODE* "): ")))
+    (if k
+      (setq *BLKMRG-MODE* k)
+      (if (not (setq ss (ssget '((0 . "INSERT"))))) (setq ss 'none))))
+  (cond
+    ((or (eq ss 'none) (< (sslength ss) 2)) (princ "\nBLKMRG: select two or more block references."))
+    (T
+     (setq lst '() k 0)
+     (repeat (sslength ss) (setq lst (cons (ssname ss k) lst) k (1+ k)))
+     (setq base (cdr (assoc 10 (entget (car lst)))))
+     (foreach e lst (if (< (car (cdr (assoc 10 (entget e)))) (car base)) (setq base (cdr (assoc 10 (entget e))))))
+     (while (or (null nm) (= nm "") (tblsearch "BLOCK" nm))
+       (if (and nm (/= nm "")) (princ (strcat "\n  " nm " already exists.")))
+       (setq nm (getstring T "\nName for the merged block: ")))
+     (command "_.UNDO" "_Begin")
+     (if (= *BLKMRG-MODE* "Copy") (command "_.COPY" ss "" "0,0,0" "0,0,0"))
+     (setq parts (ssadd))
+     (foreach e lst
+       (setq k (BMG:explode e))
+       (if k (foreach x k (ssadd x parts)) (setq bad T)))
+     (if (or bad (= (sslength parts) 0))
+       (princ "\nBLKMRG: a block could not be exploded. Use UNDO to restore the drawing.")
+       (progn
+         (command "_.-BLOCK" nm (trans base 0 1) parts "")
+         (command "_.-INSERT" nm (trans base 0 1) 1.0 1.0 0.0)
+         (princ (strcat "\nBLKMRG: block " nm " made from " (itoa (length lst)) " references and inserted in place"
+                        (if (= *BLKMRG-MODE* "Copy") ". The originals are kept." ". The originals were replaced.")))))
+     (command "_.UNDO" "_End")))
+  (setvar "CMDECHO" oldce)
+  (princ)
+)
+
+(defun c:BLOCKCAPS ( / blocks n up done skip)
+  (vl-load-com)
+  (setq blocks (vla-get-Blocks (vla-get-ActiveDocument (vlax-get-acad-object))) done 0 skip 0)
+  (vlax-for b blocks
+    (setq n (vla-get-Name b) up (strcase n))
+    (if (and (/= (substr n 1 1) "*")
+             (= :vlax-false (vla-get-IsXRef b))
+             (= :vlax-false (vla-get-IsLayout b))
+             (/= n up))
+      (if (vl-catch-all-error-p (vl-catch-all-apply 'vla-put-Name (list b up)))
+        (progn (setq skip (1+ skip)) (princ (strcat "\n  Skipped " n " (a block named " up " already exists).")))
+        (setq done (1+ done)))))
+  (princ (strcat "\nBLOCKCAPS: " (itoa done) " block name(s) changed to capitals"
+                 (if (> skip 0) (strcat ", " (itoa skip) " skipped.") ".")))
+  (princ)
+)
+
 (defun EE:guard (fn / *error* saved)
   (setq saved (mapcar (function (lambda (v) (cons v (getvar v)))) '("CMDECHO" "EXPERT" "OSMODE")))
   (defun *error* (msg)
@@ -5296,14 +5498,17 @@
 (defun c:CAP () (c:RNDCAP))
 (defun c:TWOFF () (c:TWINOFFSET))
 (defun c:CIP () (c:COPYINPLACE))
+(defun c:PLO () (c:PLOUTLINE))
 (defun c:B0 () (c:BLKZERO))
 (defun c:EZBZ () (c:EZBLKZERO))
 (defun c:DRB () (c:DYNROTBLOCK))
 (defun c:BBB () (c:COLBBB))
+(defun c:BMRG () (c:BLKMRG))
+(defun c:BCAPS () (c:BLOCKCAPS))
 
 (defun c:EASYEDIT ( / cmds aliases kw n hit)
-  (setq cmds '("BRKALL" "BRKSPINE" "BAC" "BRKATANGLES" "CURVEBREAK" "SUPERBREAK" "PLSPLIT" "PLNSPLIT" "MPJ" "MPJC" "JOINRIGHTANGLES" "MPM" "SHARPCORNERS" "CURVETOSTRAIGHT" "NEWLENGTH" "PLDIVIDE" "CHORD" "MIDPOINTCONNECT" "RNDCAP" "TWINOFFSET" "BOXBOUND" "BOXBOUNDCFG" "VP2PL" "COPYINPLACE" "BLKZERO" "EZBLKZERO" "BN0" "DYNROTBLOCK" "COLBBB" "CB" "RB" "BLKXP"))
-  (setq aliases '(("BRKA" . "BRKALL") ("BREAKALL" . "BRKALL") ("BRKSPN" . "BRKSPINE") ("BRKANG" . "BRKATANGLES") ("BREAKATANGLES" . "BRKATANGLES") ("CRVBRK" . "CURVEBREAK") ("SUPBRK" . "SUPERBREAK") ("JRA" . "JOINRIGHTANGLES") ("SHCRN" . "SHARPCORNERS") ("CR2S" . "CURVETOSTRAIGHT") ("PDIV" . "PLDIVIDE") ("MDPC" . "MIDPOINTCONNECT") ("CAP" . "RNDCAP") ("TWOFF" . "TWINOFFSET") ("CIP" . "COPYINPLACE") ("B0" . "BLKZERO") ("EZBZ" . "EZBLKZERO") ("DRB" . "DYNROTBLOCK") ("BBB" . "COLBBB")))
+  (setq cmds '("BRKALL" "BRKSPINE" "BAC" "BRKATANGLES" "CURVEBREAK" "SUPERBREAK" "PLSPLIT" "PLNSPLIT" "MPJ" "MPJC" "JOINRIGHTANGLES" "MPM" "SHARPCORNERS" "CURVETOSTRAIGHT" "NEWLENGTH" "PLDIVIDE" "CHORD" "MIDPOINTCONNECT" "RNDCAP" "TWINOFFSET" "BOXBOUND" "BOXBOUNDCFG" "VP2PL" "COPYINPLACE" "PLOUTLINE" "PLOUTLINECFG" "BLKZERO" "EZBLKZERO" "BN0" "DYNROTBLOCK" "COLBBB" "CB" "RB" "BLKXP" "BLKMRG" "BLOCKCAPS"))
+  (setq aliases '(("BRKA" . "BRKALL") ("BREAKALL" . "BRKALL") ("BRKSPN" . "BRKSPINE") ("BRKANG" . "BRKATANGLES") ("BREAKATANGLES" . "BRKATANGLES") ("CRVBRK" . "CURVEBREAK") ("SUPBRK" . "SUPERBREAK") ("JRA" . "JOINRIGHTANGLES") ("SHCRN" . "SHARPCORNERS") ("CR2S" . "CURVETOSTRAIGHT") ("PDIV" . "PLDIVIDE") ("MDPC" . "MIDPOINTCONNECT") ("CAP" . "RNDCAP") ("TWOFF" . "TWINOFFSET") ("CIP" . "COPYINPLACE") ("PLO" . "PLOUTLINE") ("B0" . "BLKZERO") ("EZBZ" . "EZBLKZERO") ("DRB" . "DYNROTBLOCK") ("BBB" . "COLBBB") ("BMRG" . "BLKMRG") ("BCAPS" . "BLOCKCAPS")))
   (princ "\n==================================================================")
   (princ "\n EASYEDIT  |  GEOMETRY EDITING")
   (princ "\n==================================================================")
@@ -5334,15 +5539,19 @@
   (princ "\n   22  BOXBOUNDCFG ...... BOXBOUND settings")
   (princ "\n   23  VP2PL ............ Viewport boundary to polyline")
   (princ "\n   24  COPYINPLACE ...... Copy in place to current layer")
+  (princ "\n   25  PLOUTLINE ........ Outline wide polylines")
+  (princ "\n   26  PLOUTLINECFG ..... PLOUTLINE settings")
   (princ "\n BLOCKS")
-  (princ "\n   25  BLKZERO .......... Block on layer 0, ByBlock color")
-  (princ "\n   26  EZBLKZERO ........ BLKZERO with an automatic base point")
-  (princ "\n   27  BN0 .............. Block on layer 0, keep colors")
-  (princ "\n   28  DYNROTBLOCK ...... Block with a rotation grip")
-  (princ "\n   29  COLBBB ........... Block contents to ByBlock color")
-  (princ "\n   30  CB ............... Copy a block as a new definition")
-  (princ "\n   31  RB ............... Rename one block reference")
-  (princ "\n   32  BLKXP ............ Explode blocks to fills and lines")
+  (princ "\n   27  BLKZERO .......... Block on layer 0, ByBlock color")
+  (princ "\n   28  EZBLKZERO ........ BLKZERO with an automatic base point")
+  (princ "\n   29  BN0 .............. Block on layer 0, keep colors")
+  (princ "\n   30  DYNROTBLOCK ...... Block with a rotation grip")
+  (princ "\n   31  COLBBB ........... Block contents to ByBlock color")
+  (princ "\n   32  CB ............... Copy a block as a new definition")
+  (princ "\n   33  RB ............... Rename one block reference")
+  (princ "\n   34  BLKXP ............ Explode blocks to fills and lines")
+  (princ "\n   35  BLKMRG ........... Merge block references into one block")
+  (princ "\n   36  BLOCKCAPS ........ Block names in capitals")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond

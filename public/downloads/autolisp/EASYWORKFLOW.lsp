@@ -1,14 +1,16 @@
 ;;; EASYWORKFLOW.lsp
 ;;;
-;;; Reload xrefs, reset the UCS and view, lock viewports, set plot
-;;; styles, export layouts, list a sheet set, export quantities and
-;;; reload your LISP files.
+;;; Reload xrefs, reset the UCS and view, save views from viewports,
+;;; lock viewports, set plot styles, control draw order, export
+;;; layouts, list a sheet set, export quantities and reload your LISP
+;;; files.
 ;;;
 ;;; COMMANDS (aliases in brackets)
 ;;;   XREFS
 ;;;     XRL - Reload xrefs
 ;;;     XRLA - Reload all xrefs, no prompt
 ;;;     XRLCONFIG [XRLCFG] - Xref reload settings
+;;;     XRESETLAYERS [XREFRESET] - Reload xrefs with their own layer settings
 ;;;   VIEW AND UCS
 ;;;     CPLAN - UCS by two points, plan view
 ;;;     CWORLD [CWCS] - World UCS, plan view
@@ -18,9 +20,15 @@
 ;;;     VPU - Unlock a viewport
 ;;;     VPLA - Lock all viewports
 ;;;     VPUA - Unlock all viewports
+;;;     VP2NV - Viewports to named views
 ;;;     PSCTB - Assign a plot style to every layout
 ;;;     EXPLAYALL [ELA] - Export every layout to its own DWG
 ;;;     DSTTREE - Sheet set file tree
+;;;   DRAW ORDER
+;;;     D2B - Send to back by type
+;;;     D2F - Bring to front by type
+;;;     D2BCFG - D2B and D2F filter
+;;;     IMGD2B - Images and underlays to back
 ;;;   QUANTITIES
 ;;;     QTYBASE - Quantity workbook from the drawing
 ;;;   LISP
@@ -917,6 +925,254 @@
       )
     )
   )
+  (princ)
+)
+
+(defun XRS:list ( / b out ss path)
+  (setq b (tblnext "BLOCK" T) out '())
+  (while b
+    (if (= 4 (logand 4 (cdr (assoc 70 b))))
+      (progn
+        (setq path (cdr (assoc 1 b)))
+        (if (and (setq ss (ssget "_X" (list '(0 . "INSERT") (cons 2 (cdr (assoc 2 b))))))
+                 (not (member (strcase (cond ((vl-filename-extension path)) (""))) '(".JPG" ".JPEG" ".PNG" ".TIF" ".TIFF" ".BMP" ".GIF" ".SID" ".ECW"))))
+          (setq out (cons (cdr (assoc 2 b)) out)))))
+    (setq b (tblnext "BLOCK")))
+  (reverse out)
+)
+
+(defun XRS:save-open (names / acad me docs i d p n)
+  (setq acad (vlax-get-acad-object) me (strcase (vla-get-FullName (vla-get-ActiveDocument acad)))
+        docs (vla-get-Documents acad) i 0 n 0 names (mapcar 'strcase names))
+  (repeat (vla-get-Count docs)
+    (setq d (vla-Item docs i) p (vl-catch-all-apply 'vla-get-FullName (list d)))
+    (if (and (not (vl-catch-all-error-p p)) (/= (strcase p) me)
+             (member (strcase (vl-filename-base p)) names)
+             (= :vlax-false (vla-get-Saved d)))
+      (if (not (vl-catch-all-error-p (vl-catch-all-apply 'vla-Save (list d)))) (setq n (1+ n))))
+    (setq i (1+ i)))
+  n
+)
+
+(defun c:XRESETLAYERS ( / *error* oldce oldvr xl n)
+  (vl-load-com)
+  (setq oldce (getvar "CMDECHO") oldvr (getvar "VISRETAIN"))
+  (defun *error* (msg)
+    (if oldce (setvar "CMDECHO" oldce))
+    (if oldvr (setvar "VISRETAIN" oldvr))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))) (princ (strcat "\nXRESETLAYERS: " msg)))
+    (princ))
+  (setvar "CMDECHO" 0)
+  (setq xl (XRS:list))
+  (if (null xl)
+    (princ "\nXRESETLAYERS: no attached xrefs to reload.")
+    (progn
+      (if (> (setq n (XRS:save-open xl)) 0) (princ (strcat "\n  Saved " (itoa n) " open xref drawing(s) first.")))
+      (setvar "VISRETAIN" 0)
+      (foreach x xl (command "._-XREF" "_Reload" x))
+      (setvar "VISRETAIN" oldvr)
+      (command "_.REGEN")
+      (princ (strcat "\nXRESETLAYERS: " (itoa (length xl)) " xref(s) reloaded with their own layer settings (color, linetype, freeze, plot)."))))
+  (setvar "CMDECHO" oldce)
+  (princ)
+)
+
+(defun VP2NV:clean (s) (vl-string-translate "\\/<>?\":;*|,=`" "______________" s))
+
+(defun VP2NV:sorted (lst)
+  ;; top to bottom, then left to right
+  (vl-sort lst
+    (function (lambda (a b / pa pb)
+      (setq pa (cdr (assoc 10 (entget a))) pb (cdr (assoc 10 (entget b))))
+      (if (equal (cadr pa) (cadr pb) 0.01) (< (car pa) (car pb)) (> (cadr pa) (cadr pb))))))
+)
+
+(defun c:VP2NV ( / *error* doc oldtab oldce oldfol made over views ucss ss i lst n name uname vo locked num)
+  (vl-load-com)
+  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object))
+        oldtab (getvar "CTAB") oldce (getvar "CMDECHO") oldfol (getvar "UCSFOLLOW") made 0 over 0)
+  (defun *error* (msg)
+    (if (> (getvar "CVPORT") 1) (command "_.PSPACE"))
+    (if oldtab (setvar "CTAB" oldtab))
+    (if oldce (setvar "CMDECHO" oldce))
+    (if oldfol (setvar "UCSFOLLOW" oldfol))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))) (princ (strcat "\nVP2NV: " msg)))
+    (princ))
+  (setvar "CMDECHO" 0)
+  (setvar "UCSFOLLOW" 0)
+  (vlax-for v (vla-get-Views doc) (setq views (cons (strcase (vla-get-Name v)) views)))
+  (vlax-for u (vla-get-UserCoordinateSystems doc) (setq ucss (cons (strcase (vla-get-Name u)) ucss)))
+  (vlax-for lay (vla-get-Layouts doc)
+    (if (/= (strcase (vla-get-Name lay)) "MODEL")
+      (progn
+        (setvar "CTAB" (vla-get-Name lay))
+        (if (> (getvar "CVPORT") 1) (command "_.PSPACE"))
+        (setq lst '())
+        (if (setq ss (ssget "_X" (list '(0 . "VIEWPORT") (cons 410 (vla-get-Name lay)))))
+          (progn
+            (setq i 0)
+            (repeat (sslength ss)
+              (if (/= 1 (cdr (assoc 69 (entget (ssname ss i))))) (setq lst (cons (ssname ss i) lst)))
+              (setq i (1+ i)))))
+        (setq lst (VP2NV:sorted lst) n 1)
+        (foreach vp lst
+          (setq name (VP2NV:clean (if (= (length lst) 1) (vla-get-Name lay) (strcat (vla-get-Name lay) "-" (itoa n))))
+                uname (VP2NV:clean (strcat "VP-" name)))
+          (if (/= 0 (cond ((cdr (assoc 68 (entget vp)))) (1)))
+            (progn
+              (if (member (strcase name) views) (progn (command "_.-VIEW" "_D" name) (setq over (1+ over))))
+              (if (member (strcase uname) ucss) (progn (command "_.UCS" "_W") (command "_.UCS" "_D" uname)))
+              (setq vo (vlax-ename->vla-object vp) locked (= :vlax-true (vla-get-DisplayLocked vo)))
+              (if locked (vla-put-DisplayLocked vo :vlax-false))
+              (setq num (cdr (assoc 69 (entget vp))))
+              (command "_.MSPACE")
+              (vl-catch-all-apply 'setvar (list "CVPORT" num))
+              (if (= (getvar "CVPORT") num)
+                (progn
+                  (command "_.UCS" "_V")
+                  (command "_.UCS" "_S" uname)
+                  (command "_.-VIEW" "_S" name)
+                  (setq views (cons (strcase name) views) ucss (cons (strcase uname) ucss) made (1+ made))
+                  (princ (strcat "\n  " name)))
+                (princ (strcat "\n  Skipped a viewport on " (vla-get-Name lay) " (could not be activated).")))
+              (command "_.PSPACE")
+              (if locked (vla-put-DisplayLocked vo :vlax-true))))
+          (setq n (1+ n))))))
+  (setvar "CTAB" oldtab)
+  (command "_.UCS" "_W")
+  (setvar "UCSFOLLOW" oldfol)
+  (setvar "CMDECHO" oldce)
+  (princ (strcat "\nVP2NV: " (itoa made) " named view(s) saved, each with a matching UCS named VP-<view>"
+                 (if (> over 0) (strcat ", " (itoa over) " replaced.") ".")))
+  (princ)
+)
+
+(if (not (boundp '*D2B-TYPES*)) (setq *D2B-TYPES* nil))
+
+(if (not (boundp '*D2B-INCXREF*)) (setq *D2B-INCXREF* nil))
+
+(if (not (boundp '*D2B-XWILD*)) (setq *D2B-XWILD* nil))
+
+(defun D2B:xrefblock-p (nm / bd)
+  (and (setq bd (tblsearch "BLOCK" nm)) (= 4 (logand 4 (cdr (assoc 70 bd)))))
+)
+
+(defun D2B:wild (nm wl / hit)
+  (if (null wl) T
+    (progn (foreach w wl (if (wcmatch (strcase nm) (strcase w)) (setq hit T))) hit))
+)
+
+(defun D2B:xref-hit (e / ed nm)
+  (setq ed (entget e))
+  (and (= (cdr (assoc 0 ed)) "INSERT") (setq nm (cdr (assoc 2 ed)))
+       (D2B:xrefblock-p nm) (D2B:wild nm *D2B-XWILD*))
+)
+
+(defun D2B:passes (e / tp)
+  (setq tp (cdr (assoc 0 (entget e))))
+  (or (and (null *D2B-TYPES*) (not *D2B-INCXREF*))
+      (and *D2B-TYPES* (member tp *D2B-TYPES*))
+      (and *D2B-INCXREF* (D2B:xref-hit e)))
+)
+
+(defun D2B:filter (ss / i out e)
+  (setq i 0 out (ssadd))
+  (repeat (sslength ss)
+    (setq e (ssname ss i))
+    (if (D2B:passes e) (ssadd e out))
+    (setq i (1+ i)))
+  (if (> (sslength out) 0) out nil)
+)
+
+(defun D2B:join (l / s)
+  (setq s "")
+  (foreach x l (setq s (strcat s (if (= s "") "" ",") x)))
+  s
+)
+
+(defun D2B:split (str / out cur ch i)
+  (setq out '() cur "" i 1)
+  (while (<= i (strlen str))
+    (setq ch (substr str i 1))
+    (if (= ch ",")
+      (progn (if (/= (vl-string-trim " " cur) "") (setq out (cons (vl-string-trim " " cur) out))) (setq cur ""))
+      (setq cur (strcat cur ch)))
+    (setq i (1+ i)))
+  (if (/= (vl-string-trim " " cur) "") (setq out (cons (vl-string-trim " " cur) out)))
+  (reverse out)
+)
+
+(defun D2B:run (dir label / *error* oldce ss k done fss)
+  (setq oldce (getvar "CMDECHO"))
+  (defun *error* (msg)
+    (if oldce (setvar "CMDECHO" oldce))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))) (princ (strcat "\n" label ": " msg)))
+    (princ))
+  (setvar "CMDECHO" 0)
+  (princ (strcat "\n" label ": types [" (if *D2B-TYPES* (D2B:join *D2B-TYPES*) "ALL") "]  xrefs "
+                 (if *D2B-INCXREF* (strcat "ON {" (if *D2B-XWILD* (D2B:join *D2B-XWILD*) "any") "}") "OFF")))
+  (setq ss (ssget "_I"))
+  (while (and (not ss) (not done))
+    (initget "All Settings")
+    (setq k (getkword "\nEnter to select objects, or [All/Settings] <select>: "))
+    (cond
+      ((= k "Settings") (c:D2BCFG))
+      ((= k "All") (setq ss (ssget "_X") done T))
+      (T (setq ss (ssget) done T)))
+  )
+  (cond
+    ((null ss) (princ (strcat "\n" label ": nothing selected.")))
+    ((null (setq fss (D2B:filter ss))) (princ (strcat "\n" label ": nothing in the selection matches the filter.")))
+    (T (command "_.DRAWORDER" fss "" dir)
+       (princ (strcat "\n" label ": " (itoa (sslength fss)) " object(s) to " (if (= dir "_Back") "back." "front.")))))
+  (setvar "CMDECHO" oldce)
+  (princ)
+)
+
+(defun c:D2B () (D2B:run "_Back" "D2B"))
+
+(defun c:D2F () (D2B:run "_Front" "D2F"))
+
+(defun c:D2BCFG ( / pick s)
+  (while
+    (progn
+      (princ "\n-- D2B and D2F filter --")
+      (princ (strcat "\n  1  Object types   [" (if *D2B-TYPES* (D2B:join *D2B-TYPES*) "ALL") "]"))
+      (princ (strcat "\n  2  Include xrefs  [" (if *D2B-INCXREF* "ON" "OFF") "]"))
+      (princ (strcat "\n  3  Xref names     [" (if *D2B-XWILD* (D2B:join *D2B-XWILD*) "any") "]"))
+      (setq pick (getint "\nEdit [1/2/3, -1 = reset, Enter = done]: "))
+      (cond
+        ((or (null pick) (= pick 0)) nil)
+        ((= pick -1) (setq *D2B-TYPES* nil *D2B-INCXREF* nil *D2B-XWILD* nil) T)
+        ((= pick 1)
+         (setq s (getstring T "\n  Object types, comma separated, for example HATCH,IMAGE (blank = all): "))
+         (setq *D2B-TYPES* (mapcar 'strcase (D2B:split s))) T)
+        ((= pick 2) (setq *D2B-INCXREF* (not *D2B-INCXREF*)) T)
+        ((= pick 3)
+         (setq s (getstring T "\n  Xref name wildcards, comma separated (blank = any): "))
+         (setq *D2B-XWILD* (D2B:split s)) T)
+        (T T)))
+  )
+  (princ)
+)
+
+(defun c:IMGD2B ( / *error* oldce ss i e tp out)
+  (setq oldce (getvar "CMDECHO"))
+  (defun *error* (msg) (if oldce (setvar "CMDECHO" oldce)) (princ))
+  (setvar "CMDECHO" 0)
+  (setq out (ssadd))
+  (if (setq ss (ssget "_X" '((0 . "IMAGE,OLE2FRAME,PDFUNDERLAY,DWFUNDERLAY,DGNUNDERLAY,INSERT"))))
+    (progn
+      (setq i 0)
+      (repeat (sslength ss)
+        (setq e (ssname ss i) tp (cdr (assoc 0 (entget e))))
+        (if (or (/= tp "INSERT") (and *D2B-INCXREF* (D2B:xref-hit e))) (ssadd e out))
+        (setq i (1+ i)))))
+  (if (> (sslength out) 0)
+    (progn (command "_.DRAWORDER" out "" "_Back")
+           (princ (strcat "\nIMGD2B: " (itoa (sslength out)) " image(s), underlay(s) and OLE object(s) sent to back.")))
+    (princ "\nIMGD2B: no images, underlays or OLE objects found."))
+  (setvar "CMDECHO" oldce)
   (princ)
 )
 
@@ -3420,37 +3676,45 @@
 )
 
 (defun c:XRLCFG () (c:XRLCONFIG))
+(defun c:XREFRESET () (c:XRESETLAYERS))
 (defun c:CWCS () (c:CWORLD))
 (defun c:ELA () (c:EXPLAYALL))
 (defun c:RELOADLISP () (c:LISPY))
 
 (defun c:EASYWORKFLOW ( / cmds aliases kw n hit)
-  (setq cmds '("XRL" "XRLA" "XRLCONFIG" "CPLAN" "CWORLD" "BOXVIEW" "VPL" "VPU" "VPLA" "VPUA" "PSCTB" "EXPLAYALL" "DSTTREE" "QTYBASE" "LISPY" "LISPYCFG"))
-  (setq aliases '(("XRLCFG" . "XRLCONFIG") ("CWCS" . "CWORLD") ("ELA" . "EXPLAYALL") ("RELOADLISP" . "LISPY")))
+  (setq cmds '("XRL" "XRLA" "XRLCONFIG" "XRESETLAYERS" "CPLAN" "CWORLD" "BOXVIEW" "VPL" "VPU" "VPLA" "VPUA" "VP2NV" "PSCTB" "EXPLAYALL" "DSTTREE" "D2B" "D2F" "D2BCFG" "IMGD2B" "QTYBASE" "LISPY" "LISPYCFG"))
+  (setq aliases '(("XRLCFG" . "XRLCONFIG") ("XREFRESET" . "XRESETLAYERS") ("CWCS" . "CWORLD") ("ELA" . "EXPLAYALL") ("RELOADLISP" . "LISPY")))
   (princ "\n==================================================================")
   (princ "\n EASYWORKFLOW  |  WORKFLOW TOOLS")
   (princ "\n==================================================================")
   (princ "\n XREFS")
-  (princ "\n    1  XRL ........ Reload xrefs")
-  (princ "\n    2  XRLA ....... Reload all xrefs, no prompt")
-  (princ "\n    3  XRLCONFIG .. Xref reload settings")
+  (princ "\n    1  XRL ........... Reload xrefs")
+  (princ "\n    2  XRLA .......... Reload all xrefs, no prompt")
+  (princ "\n    3  XRLCONFIG ..... Xref reload settings")
+  (princ "\n    4  XRESETLAYERS .. Reload xrefs with their own layer settings")
   (princ "\n VIEW AND UCS")
-  (princ "\n    4  CPLAN ...... UCS by two points, plan view")
-  (princ "\n    5  CWORLD ..... World UCS, plan view")
-  (princ "\n    6  BOXVIEW .... Named view from a rectangle")
+  (princ "\n    5  CPLAN ......... UCS by two points, plan view")
+  (princ "\n    6  CWORLD ........ World UCS, plan view")
+  (princ "\n    7  BOXVIEW ....... Named view from a rectangle")
   (princ "\n VIEWPORTS AND SHEETS")
-  (princ "\n    7  VPL ........ Lock a viewport")
-  (princ "\n    8  VPU ........ Unlock a viewport")
-  (princ "\n    9  VPLA ....... Lock all viewports")
-  (princ "\n   10  VPUA ....... Unlock all viewports")
-  (princ "\n   11  PSCTB ...... Assign a plot style to every layout")
-  (princ "\n   12  EXPLAYALL .. Export every layout to its own DWG")
-  (princ "\n   13  DSTTREE .... Sheet set file tree")
+  (princ "\n    8  VPL ........... Lock a viewport")
+  (princ "\n    9  VPU ........... Unlock a viewport")
+  (princ "\n   10  VPLA .......... Lock all viewports")
+  (princ "\n   11  VPUA .......... Unlock all viewports")
+  (princ "\n   12  VP2NV ......... Viewports to named views")
+  (princ "\n   13  PSCTB ......... Assign a plot style to every layout")
+  (princ "\n   14  EXPLAYALL ..... Export every layout to its own DWG")
+  (princ "\n   15  DSTTREE ....... Sheet set file tree")
+  (princ "\n DRAW ORDER")
+  (princ "\n   16  D2B ........... Send to back by type")
+  (princ "\n   17  D2F ........... Bring to front by type")
+  (princ "\n   18  D2BCFG ........ D2B and D2F filter")
+  (princ "\n   19  IMGD2B ........ Images and underlays to back")
   (princ "\n QUANTITIES")
-  (princ "\n   14  QTYBASE .... Quantity workbook from the drawing")
+  (princ "\n   20  QTYBASE ....... Quantity workbook from the drawing")
   (princ "\n LISP")
-  (princ "\n   15  LISPY ...... Reload recently saved .lsp files")
-  (princ "\n   16  LISPYCFG ... LISPY settings")
+  (princ "\n   21  LISPY ......... Reload recently saved .lsp files")
+  (princ "\n   22  LISPYCFG ...... LISPY settings")
   (princ "\n------------------------------------------------------------------")
   (setq kw (strcase (vl-string-trim " " (getstring "\nNumber or command name <exit>: "))))
   (cond
