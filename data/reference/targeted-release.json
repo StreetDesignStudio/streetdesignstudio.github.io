@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "29de31b791d6b1a3c09aea467d696ba7a7345dff",
-  "purpose": "AutoLISP page: settings commands packaged with their main command; clearer, calmer animations.",
+  "purpose": "AutoLISP page: settings commands packaged with their main command; clearer, calmer animations. Add bounded native DWG export to the street map, preserving map-to-CAD layer identity.",
   "changes": {
     "data/cad/autolisp/release/page.html": {
       "before": "6c0dcc394b4f2fb90759f850619431b7483f3278d9b22140745f463a661447b5",
@@ -755,6 +755,134 @@
     "src/content/docs/cad/index.md": {
       "before": "512e46242b8d4f83c3f86196d11935e2b25337c9f597a3beb127a6b477f8ec17",
       "after": "0c166c5c4f98d4fe0b5b8b0421beeeb6db5a30aa8815420f656daa0eeda57999"
+    },
+    "public/js/map/main.js": {
+      "before": "1c8a55658e7f0e228e7e3ec87a256ee4211b699338ad9587654c40d14a0aa8e9",
+      "after": "5d0361572520bc3dc5fa0adaf608121f80f713320119e8f184fbaf954a291f84"
+    },
+    "pipeline/map_cad_vendor.mjs": {
+      "before": null,
+      "after": "cc2b25750a037cd509ca89476da7c5f2c9735ef42056abe6b375308afe84fbb6"
+    },
+    "public/js/map/cad-source-snapshots.js": {
+      "before": null,
+      "after": "7fabbd0ebf4b9dc1ad299fc95d349107411830eac24626fe2b8993a035cf0d20"
+    },
+    "pipeline/test_map_cad_writer.mjs": {
+      "before": null,
+      "after": "0b2a45e5ea05a5a713e0ac219c8bd22b7c0ba3a1ccccd32a97af8e7213de056e"
+    },
+    "public/js/map/layers.js": {
+      "before": "90f18b9d445e577fb052d831ae6e44c8c0360d0c610b918bf0eb7f13e5d7eb4a",
+      "after": "746e9b32a2870bbcb1620998900d98aad1476414d4421e6058f2e7de1163486d"
+    },
+    "public/js/map/cad-export.css": {
+      "before": null,
+      "after": "22737ae7aff09f7f216323d5cdb822dad3db45b17a0ce635dd70c45386c0e28d"
+    },
+    "public/vendor/map-cad/mapbox-vector-tile-LICENSE.txt": {
+      "before": null,
+      "after": "de11b2b7d4af85d160347e7cbe734b5bc7b5beb5584281506bc1a5bc84b3aa3e"
+    },
+    "public/vendor/map-cad/ieee754-LICENSE.txt": {
+      "before": null,
+      "after": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    },
+    "src/map/unified.html": {
+      "before": "57be724d082516dad8c0a28f9c1bc644dc1d072f6a14e60488285ec54f29faa9",
+      "after": "10a88742226d0036644ca946b1b26ea6a408edd1aa036023e56cd2c80dcf44b6"
+    },
+    "public/js/map/cad-sources.js": {
+      "before": null,
+      "after": "9a76ffcb6b48caf8b28ce811256e1a80e8fcd50f7d3986490a2584ed4440cb8e"
+    },
+    "public/js/map/cad-geometry.js": {
+      "before": null,
+      "after": "d1417bcd66063e1cc988ccce293f78ef60ed7dec5a110bcdda90746cb8ded681"
+    },
+    "public/js/map/cad-writer.js": {
+      "before": null,
+      "after": "d0f455541544c459b876fe9357b60bebfe6a356266436c1367ab3822797ae3c1"
+    },
+    "public/js/map/cad-template.js": {
+      "before": null,
+      "after": "26dc6da3740df9534a5ba8fa2e68c3cc9ac1067dc4ea48300639cb4c592dee0e"
+    },
+    "integrations/mapping/MAP_DWG_EXPORT_2026-12-02.md": {
+      "before": null,
+      "after": "9c9dbde7fde9b5554785acc1118c62e2c5c1fff0f69de8e3fc9d4921d485b2f7"
+    },
+    "public/js/map/cad-export.js": {
+      "before": null,
+      "after": "8ddb792498dc4264c33c6fa047773f4ed36bdb4c12133a689d1f27d9ddcb297a"
+    },
+    "public/js/map/cad-export-worker.js": {
+      "before": null,
+      "after": "dfaebceb98dd89a48fc946c44ce91ce364295327dc1b8b20c8d947ffea8fae62"
+    },
+    "public/vendor/map-cad/fflate-LICENSE.txt": {
+      "before": null,
+      "after": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    "pipeline/test_map_cad_context.mjs": {
+      "before": null,
+      "after": "717c18674e9efa9f4866d66ce41e8f8ab390779508dd74722e9525aef92c5a47"
+    },
+    "public/js/map/municipal.js": {
+      "before": "7e17722f7f90b2463cb8b7de376e84248bbcf3619798c64eefc0f4e9661d5adc",
+      "after": "40c919b9f69c81314a6234a9f081499e88258fb12fea6ca52b03dd0d7b5fb7e1"
+    },
+    "public/js/map/reference-layers.js": {
+      "before": "3fddde7b190c6f2db8fa5a7f14cd815d0f43d242bc4ff0f03f290e71148fe8ce",
+      "after": "0f1187383449a7f37c589e0f5fa69292f9eaff8f5b11384b9b0a266af9c5314f"
+    },
+    "public/vendor/map-cad/readers.js": {
+      "before": null,
+      "after": "9b87afa3e894d50e5e72125f6083d308eed7d01dda69db9f9aaf3887724f83db"
+    },
+    "public/vendor/map-cad/mapbox-point-geometry-LICENSE.txt": {
+      "before": null,
+      "after": "dd21817f71dfddadd36108266c1f19c89e2d1f24e4e27ee5b6c34743462d8310"
+    },
+    "data/reference/map-cad-export-release.json": {
+      "before": null,
+      "after": "eb5646ad36aed8a68ccac90071d7ecbf46cf98946e399e948d530cb40d8dfcf6"
+    },
+    "pipeline/test_unified_map_policies.mjs": {
+      "before": "f3e1ec476fbd89442c495016db87af20a3eec34686ec1e2e9597183198ef2524",
+      "after": "17a8679e81a3c8cc3b9e7bfee0aed96a07d44876b614a5a01d9d2d738b9531ee"
+    },
+    "pipeline/test_map_cad_geometry.mjs": {
+      "before": null,
+      "after": "de426c79c20b4638b62e47c2f02cb7fb41359c42f91d4f13acdfa492fd8cad23"
+    },
+    "pipeline/test_map_cad_sources.mjs": {
+      "before": null,
+      "after": "0a24dc43a50e91edc1e49cd8e10d1a25e9461763376f52ab66ea6fec0c1a277b"
+    },
+    "public/js/atlas/worker.js": {
+      "before": "977f7c732025e675389075caa5d06a8279d2a038f8958364b0f07376e2765a8b",
+      "after": "f50be38263eaa256560d430d13552da18c41edfff205b6a39d5bf2f6f7f95026"
+    },
+    "public/vendor/map-cad/SOURCES.txt": {
+      "before": null,
+      "after": "e3ccd9e7a63ff77d6f2c11583151792ae1623d34cafd1e60499f5ce40269b7ba"
+    },
+    "public/vendor/map-cad/pbf-LICENSE.txt": {
+      "before": null,
+      "after": "5d081d1d4848771dfef5e445660f918aedefd6ae9bb02058a1f7db9cee6c0902"
+    },
+    "public/js/map/municipal-layers.js": {
+      "before": "3e3c652cf0c6ae8fc0c97f7220f9a1bf4148f523e4af079a6ac68681f9ed8c1d",
+      "after": "bc79f32a51a260b3dc8a231e29bd5c5ef8d8c55ac3c289c1002204c7e641ef04"
+    },
+    "pipeline/browser_cad/build_map_template.py": {
+      "before": null,
+      "after": "730c32c92aa4fb80b0e0d5ccfb021607cca731afd88099b109cdc20fab6354d3"
+    },
+    "public/vendor/map-cad/pmtiles-LICENSE.txt": {
+      "before": null,
+      "after": "0371c38f338835f7fc13ed71176f3d92144e22c8b736a31cced57adbbeb647b3"
     }
   },
   "operations": [
@@ -964,9 +1092,40 @@
       ]
     },
     {
+      "type": "copy_public",
+      "paths": [
+        "public/js/atlas/worker.js",
+        "public/js/map/cad-export-worker.js",
+        "public/js/map/cad-export.css",
+        "public/js/map/cad-export.js",
+        "public/js/map/cad-geometry.js",
+        "public/js/map/cad-source-snapshots.js",
+        "public/js/map/cad-sources.js",
+        "public/js/map/cad-template.js",
+        "public/js/map/cad-writer.js",
+        "public/js/map/layers.js",
+        "public/js/map/main.js",
+        "public/js/map/municipal-layers.js",
+        "public/js/map/municipal.js",
+        "public/js/map/reference-layers.js",
+        "public/vendor/map-cad/SOURCES.txt",
+        "public/vendor/map-cad/fflate-LICENSE.txt",
+        "public/vendor/map-cad/ieee754-LICENSE.txt",
+        "public/vendor/map-cad/mapbox-point-geometry-LICENSE.txt",
+        "public/vendor/map-cad/mapbox-vector-tile-LICENSE.txt",
+        "public/vendor/map-cad/pbf-LICENSE.txt",
+        "public/vendor/map-cad/pmtiles-LICENSE.txt",
+        "public/vendor/map-cad/readers.js"
+      ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/map-cad-export-release.json"
+    },
+    {
       "type": "reindex_pagefind",
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "fd821a814e39170465c637c3bdf2bd3d03ff077f0c5489dfd62156cf432204d0"
+  "checksum": "a42758919ab1aaac408a14bde669b48e4861b39aa6683b982d3e00e86ffcf619"
 }

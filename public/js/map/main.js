@@ -1,9 +1,10 @@
 import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js';
-import {createMunicipal} from './municipal.js';
-import {createReferenceLayers} from './reference-layers.js';
+import {createDataLayers} from './layers.js?v=20261202-cad';
+import {createMunicipal} from './municipal.js?v=20261202-cad';
+import {createReferenceLayers} from './reference-layers.js?v=20261202-cad';
 import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
+import {createCADExport} from './cad-export.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -13,7 +14,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 async function start(){
   if(!root)return;
   const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
-  let map,municipal,layers,references,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
+  let map,municipal,layers,references,cad,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
   const disposers=[];
   const rangeSources=new Set();
   const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
@@ -23,6 +24,7 @@ async function start(){
   $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
   foldLayers(innerWidth<760);
   function showPanel(kind){
+    cad?.hide();
     $('#card').hidden=false;$('#card-body').hidden=kind!=='record';$('#atlas-report').hidden=kind!=='context';
     root.querySelectorAll('[data-card-tab]').forEach(button=>{const active=button.dataset.cardTab===kind;button.classList.toggle('on',active);button.setAttribute('aria-selected',String(active));});
     if(innerWidth<760)foldLayers(true);
@@ -36,7 +38,7 @@ async function start(){
   $('#close').onclick=()=>{$('#card').hidden=true;$('#map-place').focus();};
   $('#map-place').onclick=()=>showContext();
   function stopDrawing(){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}
-  const onEscape=event=>{if(event.key==='Escape'){if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
+  const onEscape=event=>{if(event.key==='Escape'){if(cad?.escape())return;if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
   root.addEventListener('keydown',onEscape);disposers.push(()=>root.removeEventListener('keydown',onEscape));
   function setSelection(feature){selection=feature&&clone(feature);if(feature?.geometry?.type==='Point')locationPoint=feature.geometry.coordinates.slice();}
   function noteLocation(x,y){locationPoint=[x,y];}
@@ -50,7 +52,7 @@ async function start(){
   $('#map-reset').onclick=()=>{
     history.pushState(history.state,'',resetMapURL(location.href));restoring=true;
     try{
-      stopDrawing();clearSelection();layers?.setState([]);references?.restore();municipal?.reset();
+      cad?.reset();stopDrawing();clearSelection();layers?.setState([]);references?.restore();municipal?.reset();
       const field=$('#map-layer-filter');field.value='';field.dispatchEvent(new Event('input'));
       $('#card').hidden=true;message('Map reset. Your saved sketch is available under Sketch & export.');
     }finally{restoring=false;}
@@ -98,6 +100,7 @@ async function start(){
     map.on('error',onError);disposers.push(()=>map.off('error',onError));
     const observer=new ResizeObserver(()=>map.resize());observer.observe($('#atlas-map'));disposers.push(()=>observer.disconnect());
     const onClick=event=>{
+      if(cad?.hitTest(event))return;
       if(drawing){points.push([event.lngLat.lng,event.lngLat.lat]);updateSketch();return;}
       if($('#atlas-inspect').checked){municipal?.choose(event.lngLat.lng,event.lngLat.lat,'',false);return;}
       if(layers?.hitTest(event)||references?.hitTest(event))return;
@@ -111,6 +114,11 @@ async function start(){
       createReferenceLayers(ctx).then(value=>{references=value;app.controllers.references=value;})
     ]);
     for(const result of results)if(result.status==='rejected'){console.error('Map component unavailable',result.reason);message('Some map data is unavailable. Municipal references and source downloads remain available.');}
+    cad=createCADExport(ctx,{
+      getLayers:()=>[...(references?.getExportLayers()||[]),...(layers?.getExportLayers()||[])],
+      getContextLayers:(bounds,options)=>municipal?.getExportLayers(bounds,options)||{layers:[],transferBytes:0},
+      getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
+    });app.controllers.cad=cad;
     disposers.push(setupLayerFilter(root));
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
@@ -118,6 +126,7 @@ async function start(){
     app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
   }catch(error){
     console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
+    $('#map-cad-open').disabled=true;
     for(const dispose of disposers.splice(0))dispose();for(const source of rangeSources)source.destroy();rangeSources.clear();map?.remove();map=null;app.map=null;
     $('#atlas-map').textContent='Interactive map unavailable';ctx.map=null;
     municipal=await createMunicipal(ctx);app.controllers.municipal=municipal;app.ready=true;root.dataset.ready='fallback';
@@ -154,7 +163,7 @@ async function start(){
     $('#sketch-clear').onclick=()=>{stopDrawing();points=[];updateSketch();};
     $('#sketch-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sketch,null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='sss-map-sketch.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   }
-  app.destroy=()=>{if(destroyed)return;destroyed=true;for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
+  app.destroy=()=>{if(destroyed)return;destroyed=true;cad?.destroy();for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
   window.addEventListener('pagehide',event=>{if(!event.persisted)app.destroy();},{once:true});
 }
 start().catch(error=>{console.error(error);if(root){const status=root.querySelector('#map-status');status.hidden=false;status.textContent='The map could not initialize. Open Sources and downloads or browse the municipal standards directory.';}});

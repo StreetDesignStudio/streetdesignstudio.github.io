@@ -47,6 +47,11 @@ export async function createReferenceLayers(ctx) {
   restore();
   return {setVisible:set,setState,restore,specs,
     getState:()=>[...specs.values()].filter(s=>s.row.querySelector('input').checked).map(s=>s.id),
+    getExportLayers:()=>[...specs.values()].filter(s=>s.row.querySelector('input').checked).map(s=>({
+      id:'reference-'+s.id,name:s.name||s.title||s.id,color:s.color||'#00574A',
+      tiles:tileSets(s).map(t=>({...t,url:safeURL(t.url,ctx.siteBase)})),source:s.source,
+      sourceDate:s.sourceDate,geometryRole:'Generalized engineering reference map tiles'
+    })),
     hitTest(event){
       const ids=[...owned.values()].flat().filter(id=>map.getLayoutProperty(id,'visibility')==='visible');if(!ids.length)return false;
       const feature=map.queryRenderedFeatures([[event.point.x-5,event.point.y-5],[event.point.x+5,event.point.y+5]],{layers:ids})[0];if(!feature)return false;

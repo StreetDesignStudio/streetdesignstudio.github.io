@@ -3,6 +3,37 @@ importScripts('../../vendor/atlas/sql-wasm.js', '../../vendor/atlas/fflate.js');
 const api=new URL('../../api/v2/',self.location.href);
 const databases=new Map(), databaseLimit=9;
 let engineRequest,manifestRequest;
+let cadBudget=null;
+
+function cadLimit(message){const error=Error(message);error.code='CAD_DATA_LIMIT';throw error;}
+async function readCADBytes(response){
+  const budget=cadBudget,remaining=budget.maxBytes-budget.transferBytes;
+  const announced=Number(response.headers.get('content-length'));
+  if(Number.isFinite(announced)&&announced>remaining){await response.body?.cancel();cadLimit('The export exceeds its 64 MiB source-data limit. Choose fewer layers or a smaller area.');}
+  const reader=response.body?.getReader();if(!reader)throw Error('The browser could not stream a required context source.');
+  const chunks=[];let length=0;
+  try{
+    while(true){const {done,value}=await reader.read();if(done)break;
+      budget.transferBytes+=value.byteLength;
+      if(budget.transferBytes>budget.maxBytes)cadLimit('The export exceeds its 64 MiB source-data limit. Choose fewer layers or a smaller area.');
+      chunks.push(value);length+=value.byteLength;
+    }
+  }catch(error){await reader.cancel(error).catch(()=>{});throw error;}
+  finally{reader.releaseLock();}
+  const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+  return bytes;
+}
+function decodeCADBytes(bytes){
+  const budget=cadBudget;
+  const charge=length=>{budget.decodedBytes+=length;if(budget.decodedBytes>budget.maxDecodedBytes)cadLimit('The decoded context data exceeds its export limit. Choose fewer layers or a smaller area.');};
+  if(bytes[0]!==0x1f||bytes[1]!==0x8b){charge(bytes.length);return bytes;}
+  // Streaming inflation checks the decoded allowance before assembling a database.
+  const chunks=[];let length=0;
+  const unzip=new fflate.Gunzip(chunk=>{charge(chunk.length);chunks.push(chunk);length+=chunk.length;});
+  for(let offset=0;offset<bytes.length;offset+=16384)unzip.push(bytes.subarray(offset,Math.min(bytes.length,offset+16384)),offset+16384>=bytes.length);
+  const result=new Uint8Array(length);let offset=0;for(const chunk of chunks){result.set(chunk,offset);offset+=chunk.length;}
+  return result;
+}
 
 // A hosting service may return the gzip file or apply Content-Encoding itself.
 async function readAsset(file,decode){
@@ -16,11 +47,11 @@ async function readAsset(file,decode){
         permanent=response.status>=400&&response.status<500&&![408,429].includes(response.status);
         throw Error('HTTP '+response.status);
       }
-      let bytes=new Uint8Array(await response.arrayBuffer());
-      if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=fflate.gunzipSync(bytes);
+      let bytes=cadBudget?decodeCADBytes(await readCADBytes(response)):new Uint8Array(await response.arrayBuffer());
+      if(!cadBudget&&bytes[0]===0x1f&&bytes[1]===0x8b)bytes=fflate.gunzipSync(bytes);
       return decode(bytes);
     }catch(error){
-      if(permanent||attempt===1)throw Error(url.pathname+': '+error.message);
+      if(permanent||attempt===1||error.code==='CAD_DATA_LIMIT')throw Error(url.pathname+': '+error.message);
     }finally{clearTimeout(timeout);}
   }
 }
@@ -268,7 +299,7 @@ async function roadContext(layer,box,geo){
 }
 async function attemptLayer(unavailable,label,task){
   try{await task();}
-  catch{unavailable.add(label);}
+  catch(error){if(cadBudget)throw error;unavailable.add(label);}
 }
 async function identify({x,y,counties}){
   const m=await getManifest(),geo=metric(x,y),stopBox=geo.box(400),roadBox=geo.box(40);
@@ -328,7 +359,24 @@ async function visible({bounds,counties,zoom,stops,highways}){
   result.unavailable=[...unavailable].sort();
   return result;
 }
-const operations={search,onStreet,identify,visible};
+async function cadVisible(params){
+  const {maxBytes,maxDecodedBytes=96*1024*1024}=params;
+  if(cadBudget||!Number.isSafeInteger(maxBytes)||maxBytes<=0||maxBytes>64*1024*1024||
+    !Number.isSafeInteger(maxDecodedBytes)||maxDecodedBytes<=0||maxDecodedBytes>96*1024*1024)throw Error('Invalid context export data allowance.');
+  if(!Array.isArray(params.counties)||params.counties.length>7||!Array.isArray(params.bounds)||params.bounds.length!==4||!params.bounds.every(Number.isFinite))throw Error('Invalid context export selection.');
+  cadBudget={maxBytes,maxDecodedBytes,transferBytes:0,decodedBytes:0};
+  // This worker belongs to one export and is terminated by its caller. Retain
+  // the budget after failure so parallel reads cannot fall back to uncapped I/O.
+  const manifest=await getManifest();
+  for(const code of params.counties){
+    const county=manifest.countyLayers[code];
+    if(!county||typeof county.network?.file!=='string'||!county.network.file)throw Error('A required county network is missing from the context source. Retry the export.');
+  }
+  const result=await visible({...params,zoom:19});
+  if(result.limited||result.unavailable.length)throw Error('The context overlay is incomplete for this area. Choose a smaller area or turn off the affected transit/highway layer.');
+  return {...result,transferBytes:cadBudget.transferBytes,decodedBytes:cadBudget.decodedBytes};
+}
+const operations={search,onStreet,identify,visible,cadVisible};
 self.onmessage=async({data:{id,method,params}})=>{
   try{
     if(!Object.hasOwn(operations,method))throw Error('Unknown map operation');

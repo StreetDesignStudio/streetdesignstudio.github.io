@@ -9,6 +9,7 @@ import {setQuery,hasCameraHash,createURLs,contextState,referenceState,resetMapUR
 import {safeHTTPURL,featureSelection,signRecordKey,signFaceDescriptor,referenceTileSets,referenceSource,referenceStyleLayer,streetStyleLayers,activeStreetLayers} from '../public/js/map/data-utils.js';
 import {createMunicipalLayers} from '../public/js/map/municipal-layers.js';
 import {createRangeSource,prepareArchive} from '../public/js/map/range-source.js';
+import {createCADExport} from '../public/js/map/cad-export.js';
 
 const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
 const snapshot=JSON.parse(await read('data/reference/map/street-layer-snapshot-20261130.json'));
@@ -216,4 +217,37 @@ test('native route has one map constructor and no paid Google API or iframe boot
   assert.equal(/id:\s*['"]signals['"]/.test(inventory),false);assert.equal(/tag\(/.test(inventory),false);
   assert.equal(/import[^\n]*inventory|createInventory|controllers\.signs/.test(main),false);
   assert.equal(/id="(?:sign-chips|sign-code|sign-filter-form|ramp-photos|only|hint)"/.test(html),false);
+});
+
+test('switching away from DWG cancels selection and acquisition without stealing focus',async()=>{
+  const nodes=new Map(),focus=[];
+  const element=id=>{
+    if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,value:'EPSG:2229',classList:{toggle(){}},
+      setAttribute(){},replaceChildren(){},focus(){focus.push(id);}});
+    return nodes.get(id);
+  };
+  const root={querySelector:selector=>element(selector.slice(1)),addEventListener(){},removeEventListener(){}};
+  element('map-cad-open').disabled=true;
+  const map=new MapFixture(),canvas={style:{}};map.getCanvas=()=>canvas;
+  const previousDocument=globalThis.document;globalThis.document={createElement:()=>({})};
+  let signal,controller;
+  try{
+    controller=createCADExport({root,map,foldLayers(){}},{getLayers:()=>[{id:'curbs',name:'Curb faces',features:[]}],
+      getContextLayers:(_bounds,options)=>new Promise((resolve,reject)=>{signal=options.signal;signal.addEventListener('abort',()=>reject(signal.reason),{once:true});}),
+      getContextNames:()=>[],getSketch:()=>({features:[]}),stopDrawing(){}});
+    assert.equal(element('map-cad-open').disabled,false,'The export control becomes available only after initialization');
+    controller.open();element('cad-draw').onclick();
+    assert.equal(controller.hitTest({lngLat:{lng:-118.25,lat:34.05}}),true);
+    const focused=focus.length;controller.hide();
+    assert.equal(element('map-cad-panel').hidden,true);assert.equal(focus.length,focused);
+    assert.equal(controller.hitTest({lngLat:{lng:-118.249,lat:34.051}}),false,'Hidden tools must not capture subsequent map clicks');
+    controller.open();controller.setBounds([-118.25,34.05,-118.249,34.051]);
+    const pending=element('cad-download').onclick();
+    assert.equal(signal.aborted,false);assert.equal(element('cad-controls').disabled,true);
+    const beforeHide=focus.length;controller.hide();await pending;
+    assert.equal(signal.aborted,true);assert.equal(element('cad-controls').disabled,false);
+    assert.equal(element('map-cad-panel').hidden,true);assert.equal(focus.length,beforeHide);
+    const html=await read('src/map/unified.html');
+    assert.match(html,/<button\b[^>]*id="map-cad-open"[^>]*\bdisabled\b[^>]*>/,'The static/fallback map must not expose an inert export button');
+  }finally{controller?.destroy();if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
 });

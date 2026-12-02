@@ -76,6 +76,26 @@ export function createMunicipalLayers({map,maplibre,places,counties,outline,over
       if(county){onCounty(String(county.properties.county));return true;}return false;
     },
     getCityIds(){return [...shapes.keys()];},
+    async exportBoundaries(box,{loadBoundaries=boundaries,loadOutline=async()=>outline,signal}={}){
+      const relevant=counties.filter(c=>overlap(box,c.bbox));
+      const result=[];
+      for(const county of relevant){
+        signal?.throwIfAborted();
+        const data=await loadBoundaries(county.county);
+        if(data?.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('A required municipal boundary source is incomplete. Retry the export.');
+        const present=new Set(data.features.map(f=>f.properties?.id));
+        const expected=places.filter(p=>p.kind==='city'&&p.county===county.county&&allowed(p)&&overlap(box,p.bbox));
+        if(expected.some(p=>!present.has(p.id)))throw Error('A required municipality is missing from the boundary source. Retry the export.');
+        for(const f of data.features){const p=byId.get(f.properties?.id);if(p?.kind==='city'&&allowed(p)&&overlap(box,p.bbox))result.push(f);}
+      }
+      // County lines share the map's single Municipal boundaries control.
+      signal?.throwIfAborted();const fullOutline=await loadOutline();
+      if(fullOutline?.type!=='FeatureCollection'||!Array.isArray(fullOutline.features)||!fullOutline.features.length)throw Error('Required county boundary data is unavailable. Retry the export.');
+      const presentCounties=new Set(fullOutline.features.map(f=>String(f.properties?.county)));
+      if(relevant.some(c=>!presentCounties.has(String(c.county))))throw Error('A required county is missing from the boundary source. Retry the export.');
+      for(const feature of fullOutline.features)result.push(feature);
+      return result;
+    },
     destroy(){destroyed=true;map.off('moveend',update);clearLabels();}
   };
 }

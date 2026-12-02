@@ -2,6 +2,7 @@
    data/layers.json and data/layers/index.json. A layer added to the registry shows up here with no code change.
    Sources load only when a layer is first turned on. */
 import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js';
+import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};
@@ -9,7 +10,7 @@ export async function createDataLayers(ctx) {
   const empty={type:'FeatureCollection',features:[]};
   const $ = s => root.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const V = '?v=' + (ctx.dataVersion || 1);
-  let REG = null, IDX = {}, SINCE_Y = 2021, catalogSource = 'live'; const SPEC = {}, IDS = {}, BASEF = {};
+  let REG = null, IDX = {}, SINCE_Y = 2021, catalogSource = 'live', exportEdition=null; const SPEC = {}, IDS = {}, BASEF = {};
   const tpl = (t, p) => String(t || '').replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '').replace(/\s+/g, ' ').replace(/^\s*(and|at|to)\s+|\s+(and|at|to)\s*$/g, '').trim();
   const fmt = (v, f) => v === undefined || v === null || v === '' ? null : f === 'num' ? Number(v).toLocaleString() : f === 'mph' ? `${v} mph` : f === 'money' ? `$${Number(v).toFixed(2)}`
     : f === 'date' && +v > 1e11 ? new Date(+v).toISOString().slice(0, 10) : String(v);
@@ -33,6 +34,7 @@ export async function createDataLayers(ctx) {
       catch { REG = null; catalogSource = 'unavailable'; }
     }
     if (!REG) { $('#data-groups').textContent='Street inventory catalog unavailable. Retry this page or use Sources and downloads.'; return; }
+    exportEdition=await recognizeStreetCatalog(IDX);
     SINCE_Y = +REG.since.slice(0, 4);
     const box = $('#data-groups'); if (!box) return;
     for (const l of REG.layers) SPEC[l.id] = l;
@@ -170,6 +172,12 @@ export async function createDataLayers(ctx) {
   await init();
   return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,catalogSource,
     getState:()=>REG?REG.layers.filter(l=>isOn(l.id)).map(l=>l.id):[],
+    getExportLayers:()=>REG?REG.layers.filter(l=>isOn(l.id)&&ready(l)).map(l=>({
+      id:'street-'+l.id,name:l.title,color:REG.groups.find(g=>g.id===l.group)?.color||'#00574A',
+      tiles:[snapshotStreetTile({url:ctx.dataURL(IDX[l.id].tiles),sourceLayer:l.id},exportEdition)],since:SINCE_Y,
+      source:l.source,sourceDate:IDX[l.id].as_of||Object.keys(IDX[l.id].years||{}).join(', '),
+      geometryRole:'Published street-data map tiles'
+    })):[],
     setState(ids){restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}},
     report,destroy(){clearTimeout(hoverTimer);for(const args of ownedEvents)map.off(...args);}
   };

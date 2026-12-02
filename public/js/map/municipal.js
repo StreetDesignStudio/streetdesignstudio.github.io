@@ -1,7 +1,51 @@
 import {groupCrossingPoints,makePlaceSearch} from '../atlas/location-query.js';
-import {createMunicipalLayers} from './municipal-layers.js';
+import {createMunicipalLayers} from './municipal-layers.js?v=20261202-cad';
 import {contextState} from './state.js';
 import {safeHTTPURL,cityName} from './data-utils.js';
+
+const CAD_CONTEXT_BYTES=64*1024*1024,CAD_CONTEXT_DECODED=96*1024*1024;
+const cadCanceled=signal=>signal?.reason||new DOMException('Map export canceled','AbortError');
+
+/** Stream export-only JSON against the same byte allowance as the tile reader. */
+export async function readCADContextJSON(url,budget,{signal,fetcher=fetch}={}){
+  signal?.throwIfAborted();
+  const active=AbortSignal.any([signal,AbortSignal.timeout(15000)].filter(Boolean));
+  const response=await fetcher(url,{signal:active,credentials:'omit'});
+  if(!response.ok)throw Error('A required context source is unavailable (HTTP '+response.status+'). Retry the export.');
+  const remaining=budget.maxBytes-budget.transferBytes;
+  const announced=Number(response.headers.get('content-length'));
+  if(Number.isFinite(announced)&&announced>remaining){await response.body?.cancel();throw Error('The export exceeds its 64 MiB source-data limit. Choose fewer layers or a smaller area.');}
+  const reader=response.body?.getReader();if(!reader)throw Error('The browser could not stream a required context source.');
+  const chunks=[];let length=0;
+  try{
+    while(true){
+      active.throwIfAborted();const {done,value}=await reader.read();if(done)break;
+      budget.transferBytes+=value.byteLength;budget.decodedBytes+=value.byteLength;
+      if(budget.transferBytes>budget.maxBytes)throw Error('The export exceeds its 64 MiB source-data limit. Choose fewer layers or a smaller area.');
+      if(budget.decodedBytes>CAD_CONTEXT_DECODED)throw Error('The decoded context data is too large. Choose fewer layers or a smaller area.');
+      chunks.push(value);length+=value.byteLength;
+    }
+  }catch(error){await reader.cancel(error).catch(()=>{});throw error;}
+  finally{reader.releaseLock();}
+  const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/** An export owns its worker; canceling never disrupts normal map queries. */
+export function requestCADContext(url,params,{signal,WorkerClass=Worker}={}){
+  return new Promise((resolve,reject)=>{
+    if(signal?.aborted){reject(cadCanceled(signal));return;}
+    const worker=new WorkerClass(url);let done=false;
+    const finish=(error,value)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',cancel);worker.terminate();error?reject(error):resolve(value);};
+    const cancel=()=>finish(cadCanceled(signal));
+    const timer=setTimeout(()=>finish(Error('The context export timed out. Choose fewer layers or a smaller area.')),120000);
+    signal?.addEventListener('abort',cancel,{once:true});
+    worker.onerror=()=>finish(Error('The context export worker could not load. Reload this page and retry.'));
+    worker.onmessage=({data})=>{if(data.id===1)finish(data.error?Error(data.error):null,data.value);};
+    try{worker.postMessage({id:1,method:'cadVisible',params});}catch(error){finish(error);}
+  });
+}
+
 export async function createMunicipal(ctx) {
 const root=ctx.root;
 const base=new URL(ctx.siteBase,location.href).pathname.replace(/\/$/,''),api=ctx.atlasApiBase;
@@ -598,6 +642,58 @@ async function start(){
   $('inspect').onchange=()=>ctx.setQuery({inspect:$('inspect').checked?'1':null});
   return {restore,restoreControls,reset,clearSelection,clearSearch,choose,search:findLocation,showMunicipality,
     getCityIds:()=>cartography?.getCityIds()||[],
+    getExportLayerNames:()=>[
+      ...($('boundaries').checked?['Municipal boundaries']:[]),
+      ...($('highways').checked?['State highways']:[]),
+      ...($('stops').checked?['Published transit stops']:[])
+    ],
+    async getExportLayers(bounds,{signal,maxBytes=CAD_CONTEXT_BYTES}={}){
+      if(!Number.isSafeInteger(maxBytes)||maxBytes<=0||maxBytes>CAD_CONTEXT_BYTES)throw Error('Invalid context export data allowance.');
+      signal?.throwIfAborted();
+      const budget={maxBytes,transferBytes:0,decodedBytes:0};
+      const read=path=>readCADContextJSON(api+path,budget,{signal});
+      const output=[],stops=$('stops').checked,highways=$('highways').checked;
+      if($('boundaries').checked){
+        if(!cartography)throw Error('Municipal boundary data is unavailable. Retry the export.');
+        output.push({id:'context-boundaries',name:'Municipal boundaries',color:'#729587',
+          features:await cartography.exportBoundaries(bounds,{loadBoundaries:code=>read('boundaries/'+code+'.geojson'),loadOutline:()=>read('counties.geojson'),signal}),
+          source:{name:'Municipal atlas boundaries'},geometryRole:'Published municipal and county boundary linework'});
+      }
+      if(stops||highways){
+        const codes=counties.filter(p=>(!scopedIssuer?.county||p.county===scopedIssuer.county)&&nearBox(p.bbox,bounds)).map(p=>p.county);
+        const objects=await requestCADContext(base+'/js/atlas/worker.js?v=20261202-cad',{
+          bounds,counties:codes,zoom:19,stops,highways,maxBytes:budget.maxBytes-budget.transferBytes,
+          maxDecodedBytes:CAD_CONTEXT_DECODED-budget.decodedBytes
+        },{signal});
+        budget.transferBytes+=objects.transferBytes;budget.decodedBytes+=objects.decodedBytes;
+        if(!Number.isSafeInteger(budget.transferBytes)||budget.transferBytes>budget.maxBytes)throw Error('The context export exceeded its source-data allowance.');
+        if(objects.limited||objects.unavailable?.length)throw Error('The context overlay is incomplete for this area. Choose a smaller area or turn off the affected transit/highway layer.');
+        if(highways)output.push({id:'context-highways',name:'State highways',color:'#aa6044',source:{name:'Municipal atlas state highway network'},
+          features:objects.highways.map(h=>feature({type:'LineString',coordinates:h.line},{route:h.route}))});
+        if(stops){
+          let mapped={},exportAliases=aliases;
+          if(scopedIssuer?.kind==='Transit agency'){
+            exportAliases=await read('operator-aliases.json');
+            if(!exportAliases||Array.isArray(exportAliases)||typeof exportAliases!=='object'||!Object.keys(exportAliases).length||
+              !Object.hasOwn(exportAliases,scope)||Object.values(exportAliases).some(names=>!Array.isArray(names)||names.some(name=>typeof name!=='string')))throw Error('Required transit agency aliases are unavailable. Retry the export.');
+            // Always read the published stop/operator crosswalk for agency-scoped exports.
+            const index=await read('stop-operators.json');
+            if(!index?.stops||Array.isArray(index.stops)||typeof index.stops!=='object')throw Error('Required transit stop/operator records are unavailable. Retry the export.');
+            mapped=index.stops;
+          }
+          const exportOperator=name=>Object.keys(exportAliases).find(k=>[profiles[k]?.name,...exportAliases[k]].some(value=>norm(value)===norm(name)));
+          const filtered=objects.stops.filter(s=>{
+            const operators=Object.keys(mapped[String(s.source_id)]||{[s.agency]:true});
+            return (!scopedIssuer?.place||s.place===scopedIssuer.place)&&
+              (scopedIssuer?.kind!=='Transit agency'||operators.some(op=>exportOperator(op)===scope));
+          });
+          output.push({id:'context-stops',name:'Published transit stops',color:'#61477d',source:{name:'Municipal atlas transit stops'},
+            features:filtered.map(s=>feature({type:'Point',coordinates:[s.x,s.y]},{name:s.name,agency:s.agency,source_id:String(s.source_id)}))});
+        }
+      }
+      signal?.throwIfAborted();
+      return {layers:output,transferBytes:budget.transferBytes,decodedBytes:budget.decodedBytes};
+    },
     hitTest(e){if(!map)return false;const stop=map.getLayer('atlas-stops')&&map.queryRenderedFeatures(e.point,{layers:['atlas-stops']})[0];if(stop){choose(...stop.geometry.coordinates,stop.properties.name,false);return true;}return cartography?.hitTest(e)||false;},
     destroy(){clearTimeout(timer);locationTicket++;findTicket++;layerTicket++;worker?.terminate();cartography?.destroy();if(pin)pin.remove();map?.off('moveend',refreshLayers);}
   };
