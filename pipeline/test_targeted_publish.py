@@ -203,10 +203,13 @@ class ArtifactTests(unittest.TestCase):
                 if path == '/actions/runs?branch=main&per_page=30':
                     return {'workflow_runs': [{
                         'id': 1, 'head_branch': 'main', 'head_sha': 'a' * 40,
-                        'event': 'push', 'conclusion': 'success', 'path': release.WORKFLOW,
+                        'event': 'push', 'status': 'completed',
+                        'conclusion': 'success', 'path': release.WORKFLOW,
                         'repository': {'id': 1, 'full_name': self.repository},
                         'head_repository': {'id': 1, 'full_name': self.repository},
                     }]}
+                if path == '/deployments?environment=github-pages&per_page=30':
+                    return []
                 return {'jobs': [{'name': 'build', 'conclusion': 'success',
                                   'completed_at': '2026-01-01T00:00:00Z'}]}
 
@@ -233,12 +236,13 @@ class ArtifactTests(unittest.TestCase):
                 run(5), run(4, status='in_progress', conclusion=None),
                 run(3, path='.github/workflows/other.yml'), latest, old,
             ]},
+            '/deployments?environment=github-pages&per_page=30': [],
         }
         for value, completed in ((old, '2026-12-01T23:55:32Z'),
                                  (latest, '2026-12-02T00:23:05Z')):
             identifier = value['id']
             responses[f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100'] = {
-                'jobs': [{'name': 'deploy', 'conclusion': 'success',
+                'jobs': [{'name': 'deploy', 'status': 'completed', 'conclusion': 'success',
                           'completed_at': completed}]}
             responses[f'/actions/runs/{identifier}/artifacts?per_page=100'] = {
                 'artifacts': [{'id': identifier + 10, 'name': 'github-pages-targeted',
@@ -262,10 +266,189 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(artifact['workflow_run']['head_sha'], latest['head_sha'])
         self.assertEqual(api.requests, [
             '/actions/runs?branch=main&per_page=30',
+            '/deployments?environment=github-pages&per_page=30',
             '/actions/runs/2/jobs?filter=latest&per_page=100',
             '/actions/runs/1/jobs?filter=latest&per_page=100',
             '/actions/runs/2/artifacts?per_page=100',
         ])
+
+
+class DeploymentDiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.responses = {
+            '/actions/runs?branch=main&per_page=30': {'workflow_runs': []},
+            '/deployments?environment=github-pages&per_page=30': [],
+        }
+        self.requests = []
+        self.add_run(1, listed=True)
+
+    def add_run(self, identifier, *, listed=False):
+        run = {
+            'id': identifier, 'head_sha': f'{identifier:040x}', 'head_branch': 'main',
+            'event': 'push', 'status': 'completed', 'conclusion': 'success',
+            'path': release.WORKFLOW, 'repository': {'id': 1, 'full_name': 'owner/site'},
+            'head_repository': {'id': 1, 'full_name': 'owner/site'},
+        }
+        self.responses[f'/actions/runs/{identifier}'] = run
+        self.responses[f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100'] = {
+            'jobs': [{'id': identifier + 100, 'name': 'deploy', 'status': 'completed',
+                      'conclusion': 'success',
+                      'completed_at': f'2026-12-02T00:{identifier:02}:00Z'}]}
+        self.responses[f'/actions/runs/{identifier}/artifacts?per_page=100'] = {
+            'artifacts': [{'id': identifier + 200, 'name': 'github-pages-targeted',
+                          'expired': False, 'expires_at': '2999-01-01T00:00:00Z',
+                          'workflow_run': {'id': identifier, 'head_sha': run['head_sha'],
+                                           'repository_id': 1, 'head_repository_id': 1}}]}
+        if listed:
+            self.responses['/actions/runs?branch=main&per_page=30']['workflow_runs'].append(run)
+        return run
+
+    def add_deployment(self, identifier, *, state='success', url=None):
+        run = self.responses[f'/actions/runs/{identifier}']
+        record = {'id': identifier + 300, 'environment': 'github-pages', 'sha': run['head_sha']}
+        self.responses['/deployments?environment=github-pages&per_page=30'].append(record)
+        self.responses[f"/deployments/{record['id']}/statuses?per_page=100"] = [{
+            'state': state, 'created_at': f'2026-12-02T00:{identifier:02}:00Z',
+            'log_url': url or f'https://github.com/owner/site/actions/runs/{identifier}/job/{identifier + 100}',
+        }]
+        return record
+
+    def discover(self, current_run=9):
+        owner = self
+
+        class API:
+            repository = 'owner/site'
+
+            def get(self, path):
+                owner.requests.append(path)
+                return owner.responses[path]
+
+        return release.deployed_baseline(API(), current_run)
+
+    def test_pages_record_recovers_success_omitted_from_every_run_collection(self):
+        latest = self.add_run(2)
+        self.add_deployment(2)
+        selected, artifact = self.discover()
+        self.assertEqual(selected, latest)
+        self.assertEqual(artifact['workflow_run']['head_sha'], latest['head_sha'])
+        self.assertIn('/actions/runs/2', self.requests)
+        self.assertNotIn('/actions/runs/1/artifacts?per_page=100', self.requests)
+
+    def test_pages_record_refreshes_stale_collection_metadata(self):
+        latest = self.add_run(2)
+        self.responses['/actions/runs?branch=main&per_page=30']['workflow_runs'].append(
+            dict(latest, status='in_progress', conclusion=None))
+        self.add_deployment(2)
+        self.assertEqual(self.discover()[0]['id'], 2)
+
+    def test_failed_pending_and_current_runs_cannot_supersede_success(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        for identifier, state, status, conclusion in [
+            (3, 'failure', 'completed', 'failure'),
+            (4, 'in_progress', 'in_progress', None),
+        ]:
+            run = self.add_run(identifier, listed=True)
+            run.update(status=status, conclusion=conclusion)
+            self.add_deployment(identifier, state=state, url='https://foreign.invalid/untrusted')
+        self.add_run(9, listed=True)
+        self.add_deployment(9)
+        self.assertEqual(self.discover()[0]['id'], 2)
+        for identifier in (3, 4, 9):
+            self.assertNotIn(f'/actions/runs/{identifier}', self.requests)
+            self.assertNotIn(f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100', self.requests)
+
+    def test_successful_foreign_or_malformed_urls_fail_closed(self):
+        self.add_run(2)
+        record = self.add_deployment(2)
+        status = self.responses[f"/deployments/{record['id']}/statuses?per_page=100"][0]
+        for url in [
+            'https://github.com/other/site/actions/runs/2/job/102',
+            'https://github.com.evil.invalid/owner/site/actions/runs/2/job/102',
+            'http://github.com/owner/site/actions/runs/2/job/102',
+            'https://user@github.com/owner/site/actions/runs/2/job/102',
+            'https://github.com:443/owner/site/actions/runs/2/job/102',
+            'https://github.com/owner/site/actions/runs/2/job/102?extra=1',
+            'https://github.com/owner/site/actions/runs/2/job/102#fragment',
+            'https://github.com/owner/site/actions/runs/2',
+            'https://github.com/owner/site/actions/runs/0/job/102',
+            '',
+        ]:
+            with self.subTest(url=url):
+                status['log_url'] = url
+                with self.assertRaisesRegex(release.FullBuildRequired, 'unverifiable run URL'):
+                    self.discover()
+
+    def test_deployment_sha_must_match_verified_run(self):
+        self.add_run(2)
+        self.add_deployment(2)['sha'] = 'f' * 40
+        with self.assertRaisesRegex(release.FullBuildRequired, 'commit differs'):
+            self.discover()
+
+    def test_inactive_record_retains_its_verified_success(self):
+        self.add_run(2)
+        record = self.add_deployment(2)
+        self.responses[f"/deployments/{record['id']}/statuses?per_page=100"].insert(
+            0, {'state': 'inactive', 'created_at': '2026-12-02T01:00:00Z'})
+        self.assertEqual(self.discover()[0]['id'], 2)
+
+    def test_unresolved_newer_status_cannot_roll_back_to_an_older_artifact(self):
+        self.add_run(2)
+        record = self.add_deployment(2)
+        statuses = self.responses[f"/deployments/{record['id']}/statuses?per_page=100"]
+        for state in ('failure', 'error', 'in_progress'):
+            with self.subTest(state=state):
+                statuses.append({'state': state, 'created_at': '2026-12-02T01:00:00Z'})
+                with self.assertRaisesRegex(release.FullBuildRequired, 'unresolved newer status'):
+                    self.discover()
+                statuses.pop()
+
+    def test_discovered_run_keeps_all_workflow_identity_checks(self):
+        latest = self.add_run(2)
+        self.add_deployment(2)
+        for override in [
+            {'id': 7}, {'head_branch': 'other'}, {'event': 'pull_request'},
+            {'status': 'in_progress'}, {'conclusion': 'failure'},
+            {'path': '.github/workflows/other.yml'},
+            {'repository': {'id': 1, 'full_name': 'foreign/site'}},
+            {'head_repository': {'id': 1, 'full_name': 'foreign/site'}},
+        ]:
+            with self.subTest(override=override):
+                self.responses['/actions/runs/2'] = dict(latest, **override)
+                with self.assertRaisesRegex(release.FullBuildRequired, 'not eligible'):
+                    self.discover()
+
+    def test_status_must_link_an_actually_successful_deploy_job(self):
+        self.add_run(2)
+        record = self.add_deployment(2)
+        self.responses[f"/deployments/{record['id']}/statuses?per_page=100"][0]['log_url'] = (
+            'https://github.com/owner/site/actions/runs/2/job/999')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'successful deploy job'):
+            self.discover()
+        self.responses[f"/deployments/{record['id']}/statuses?per_page=100"][0]['log_url'] = (
+            'https://github.com/owner/site/actions/runs/2/job/102')
+        self.responses['/actions/runs/2/jobs?filter=latest&per_page=100']['jobs'][0]['conclusion'] = 'failure'
+        with self.assertRaisesRegex(release.FullBuildRequired, 'successful deploy job'):
+            self.discover()
+        job = self.responses['/actions/runs/2/jobs?filter=latest&per_page=100']['jobs'][0]
+        job.update(conclusion='success', status='in_progress')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'successful deploy job'):
+            self.discover()
+
+    def test_newest_deployment_cannot_fall_back_to_older_usable_artifact(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        path = '/actions/runs/2/artifacts?per_page=100'
+        artifact = self.responses[path]['artifacts'][0]
+        for artifacts, message in [
+            ([], 'missing or ambiguous'),
+            ([dict(artifact, expired=True)], 'expired'),
+            ([dict(artifact, workflow_run={'id': 1})], 'does not belong'),
+        ]:
+            with self.subTest(message=message):
+                self.responses[path] = {'artifacts': artifacts}
+                with self.assertRaisesRegex(release.FullBuildRequired, message):
+                    self.discover()
 
 
 class OutputTests(unittest.TestCase):

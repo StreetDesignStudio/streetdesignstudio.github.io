@@ -93,6 +93,9 @@ suites and the existing unified-map policy tests when changing this behavior.
 Publication uses the existing focused-release manifest, preserves the prior
 pending AutoLISP release, and versions the map entry and changed existing module
 imports to avoid stale browser modules immediately after deployment.
+Baseline discovery also verifies recent successful Pages deployment records when
+GitHub's workflow-run collection omits a deployment; the repository, workflow,
+deploy-job, commit and artifact checks remain mandatory.
 
 ## Verification scope
 

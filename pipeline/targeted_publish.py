@@ -219,22 +219,69 @@ class GitHub:
 
 
 def deployed_baseline(api, current_run):
-    # GitHub's status-filtered listing can omit a recently successful run even
-    # when its detail and deploy job report success. Apply the checks below to
-    # the unfiltered collection so an older deployment cannot hide that run.
+    # Both filtered and unfiltered run collections can omit a recent success.
+    # Pages deployment statuses provide another discovery path, never a
+    # substitute for verifying the workflow, successful deploy job or artifact.
     runs = api.get('/actions/runs?branch=main&per_page=30')
+    candidates = {run['id']: run for run in runs.get('workflow_runs', [])}
+
+    def eligible(run):
+        return (run.get('id') != current_run and run.get('head_branch') == 'main'
+                and run.get('event') in {'push', 'workflow_dispatch'}
+                and run.get('status') == 'completed' and run.get('conclusion') == 'success'
+                and run.get('path') == WORKFLOW
+                and run.get('repository', {}).get('full_name') == api.repository
+                and run.get('head_repository', {}).get('full_name') == api.repository)
+
+    records = api.get('/deployments?environment=github-pages&per_page=30')
+    require(isinstance(records, list), 'Invalid Pages deployment collection')
+    linked_jobs = {}
+    run_url = re.compile(r'https://github\.com/' + re.escape(api.repository)
+                         + r'/actions/runs/([1-9][0-9]*)/job/([1-9][0-9]*)')
+    for record in records:
+        if record.get('environment') != 'github-pages':
+            continue
+        identifier = record.get('id')
+        require(type(identifier) is int and identifier > 0, 'Invalid Pages deployment record')
+        statuses = api.get(f'/deployments/{identifier}/statuses?per_page=100')
+        require(isinstance(statuses, list), 'Invalid Pages deployment statuses')
+        successes = [status for status in statuses if status.get('state') == 'success']
+        if not successes:
+            continue
+        latest_status = max(statuses, key=lambda status: status.get('created_at', ''))
+        require(latest_status.get('state') in {'success', 'inactive'},
+                'Previously successful Pages deployment has an unresolved newer status')
+        for status in successes:
+            match = run_url.fullmatch(status.get('log_url') or '')
+            require(match is not None, 'Successful Pages deployment has an unverifiable run URL')
+            run_id, job_id = map(int, match.groups())
+            if run_id == current_run:
+                continue
+            if run_id not in linked_jobs:
+                run = api.get(f'/actions/runs/{run_id}')
+                require(run.get('id') == run_id and eligible(run),
+                        'Successful Pages deployment run is not eligible')
+                candidates[run_id] = run
+                linked_jobs[run_id] = set()
+            run = candidates[run_id]
+            require(re.fullmatch(r'[0-9a-f]{40}', record.get('sha') or '') is not None
+                    and record['sha'] == run.get('head_sha'),
+                    'Pages deployment commit differs from its workflow run')
+            linked_jobs[run_id].add(job_id)
+
     deployed = []
-    for run in runs.get('workflow_runs', []):
-        if (run.get('id') == current_run or run.get('head_branch') != 'main' or
-                run.get('event') not in {'push', 'workflow_dispatch'} or
-                run.get('conclusion') != 'success' or run.get('path') != WORKFLOW or
-                run.get('repository', {}).get('full_name') != api.repository or
-                run.get('head_repository', {}).get('full_name') != api.repository):
+    for run in candidates.values():
+        if not eligible(run):
             continue
         jobs = api.get(f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
-        completed = [job['completed_at'] for job in jobs.get('jobs', [])
-                     if job.get('name') == 'deploy' and job.get('conclusion') == 'success'
-                     and job.get('completed_at')]
+        successful = [job for job in jobs.get('jobs', [])
+                      if job.get('name') == 'deploy' and job.get('status') == 'completed'
+                      and job.get('conclusion') == 'success'
+                      and job.get('completed_at')]
+        if run['id'] in linked_jobs:
+            require(linked_jobs[run['id']] & {job.get('id') for job in successful},
+                    'Pages status does not identify a successful deploy job')
+        completed = [job['completed_at'] for job in successful]
         if completed:
             deployed.append((max(completed), run))
     require(deployed, 'No successful Pages deployment is available')

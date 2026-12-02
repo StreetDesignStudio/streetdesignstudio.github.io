@@ -23,6 +23,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      deployments: read
     outputs:
       mode: ${{ steps.prepare.outputs.mode }}
     steps:

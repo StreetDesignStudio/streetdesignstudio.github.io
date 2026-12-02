@@ -810,7 +810,7 @@
     },
     "integrations/mapping/MAP_DWG_EXPORT_2026-12-02.md": {
       "before": null,
-      "after": "9c9dbde7fde9b5554785acc1118c62e2c5c1fff0f69de8e3fc9d4921d485b2f7"
+      "after": "f09c488ed3591f733dd8efe29f664b5da1582f1a58c03e72f88e002c9b458409"
     },
     "public/js/map/cad-export.js": {
       "before": null,
@@ -883,6 +883,18 @@
     "public/vendor/map-cad/pmtiles-LICENSE.txt": {
       "before": null,
       "after": "0371c38f338835f7fc13ed71176f3d92144e22c8b736a31cced57adbbeb647b3"
+    },
+    ".github/workflows/deploy.yml": {
+      "before": "2e4fc2d08d4fb1023c142da4a658bd3fd0ca03abdef90585eea42207b5cb7140",
+      "after": "178d80663314d1f332a2a593ca0109381b6b2e702e0fde6faa42c32f0d701a71"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "32408e503dc22744c1ce0f426c7093e71411b3b46dce15eab0b7aee83787009c",
+      "after": "7ddc749b7b779595afd1d042fdcd8995ebf7e7dd5876ea3a6bba99803edd5e6f"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "3c9c163081afccb0a2aa4a9bb536091333c190036ee38f457638066ac6146021",
+      "after": "8d0b527a1b256d6fc091e86faf757f5895a82e98245071d8dababe4aaf5af887"
     }
   },
   "operations": [
@@ -1127,5 +1139,5 @@
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "a42758919ab1aaac408a14bde669b48e4861b39aa6683b982d3e00e86ffcf619"
+  "checksum": "36fbe7f9f2bc43badc19943ec7844c76454102c141095a820d1f68f8c9aab05c"
 }
