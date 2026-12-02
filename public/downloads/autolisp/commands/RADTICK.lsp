@@ -37,24 +37,6 @@
   (= (logand flags 88) 0)
 )
 
-(defun RTK:targetlayer ( / tbl nm lst)
-  (setq lst nil)
-  (setq tbl (tblnext "LAYER" T))
-  (while tbl
-    (setq nm (cdr (assoc 2 tbl)))
-    (if (and (not (vl-string-search "|" nm))
-             (= 0 (logand 1 (cdr (assoc 70 tbl))))
-             (wcmatch (strcase nm) "*-RAD*"))
-      (setq lst (cons nm lst))
-    )
-    (setq tbl (tblnext "LAYER"))
-  )
-  (if lst
-    (car (vl-sort lst '(lambda (a b) (< (strcase a) (strcase b)))))
-    nil
-  )
-)
-
 (defun RTK:tick (wpt ang / px py p1 p2 half)
   (setq half (* 0.5 *RADTICK-LEN*)
         px   (- (sin ang))
@@ -151,14 +133,8 @@
       (princ (strcat "\nRADTICK error: " msg)))
     (princ))
   (setq *RADTICK-PLACED* '())
-  (setq *RADTICK-LAYER* (RTK:targetlayer))
-  (princ
-    (if *RADTICK-LAYER*
-      (strcat "\n[RADTICK -- placing on layer \"" *RADTICK-LAYER* "\" (matched *-RAD*)]")
-      (strcat "\n[RADTICK -- no unfrozen non-xref *-RAD* layer found, placing on current layer \""
-              (getvar "CLAYER") "\"]")
-    )
-  )
+  (setq *RADTICK-LAYER* nil)
+  (princ (strcat "\n[RADTICK -- placing on current layer \"" (getvar "CLAYER") "\"]"))
 
   (setq ss (ssget "_I" '((0 . "LINE,LWPOLYLINE,POLYLINE,ARC"))))
   (if (null ss)

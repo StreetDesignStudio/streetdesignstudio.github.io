@@ -422,6 +422,9 @@ def prepare_pagefind(repo, destination, config):
     return {'writes': writes, 'removals': removals}
 
 
+RETIRABLE = ('downloads', 'cad/autolisp/ill')
+
+
 def apply_operations(repo, destination, manifest):
     original_paths = {p.relative_to(destination).as_posix()
                       for p in destination.rglob('*') if p.is_file()}
@@ -469,12 +472,12 @@ def apply_operations(repo, destination, manifest):
                 write(path.removeprefix('public/'), source.read_bytes())
         elif kind == 'retire_public':
             for path in operation['paths']:
-                require(path.startswith('public/downloads/'),
-                        'Only public downloads can be retired')
+                space = next((n for n in RETIRABLE if path.startswith('public/' + n + '/')), None)
+                require(space is not None, 'Only public downloads and command figures can be retired')
                 entry = manifest['changes'].get(path)
                 require(entry is not None and entry['after'] is None and
                         entry['before'] is not None, 'Retired download is not a listed deletion')
-                remove_generated(path.removeprefix('public/'), entry['before'], 'downloads')
+                remove_generated(path.removeprefix('public/'), entry['before'], space)
         elif kind == 'copy_files':
             for item in operation['files']:
                 source = checked_source(repo, manifest, item['source'])

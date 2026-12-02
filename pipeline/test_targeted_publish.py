@@ -128,7 +128,7 @@ class ManifestTests(unittest.TestCase):
             self.assertFalse((root / 'downloads' / 'old.lsp').exists())
             self.assertTrue((root / 'downloads' / 'kept.lsp').exists())
             manifest['operations'] = [{'type': 'retire_public', 'paths': ['public/index.html']}]
-            with self.assertRaisesRegex(release.FullBuildRequired, 'Only public downloads'):
+            with self.assertRaisesRegex(release.FullBuildRequired, 'Only public downloads and command figures'):
                 release.apply_operations(root, root, manifest)
 
     def commit_inputs(self, inputs):
