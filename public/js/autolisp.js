@@ -23,8 +23,21 @@
     }
     var q0=new URLSearchParams(location.search).get('q');if(q0)box.value=q0;
     box.addEventListener('input',apply);
-    if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}
+    function go(){
+      if(!location.hash)return;
+      var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;
+      var d=t.tagName==='DETAILS'?t:t.closest('details');
+      if(d){d.classList.remove('lisp-hidden');d.open=true;}
+      if(t.tagName==='TR'){
+        if(box.value){box.value='';apply();if(d)d.open=true;}
+        [].slice.call(document.querySelectorAll('.lisp-target')).forEach(function(r){r.classList.remove('lisp-target');});
+        t.classList.add('lisp-target');
+        setTimeout(function(){t.scrollIntoView({block:'center'});},30);
+      }
+    }
+    window.addEventListener('hashchange',go);
     apply();
+    go();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();

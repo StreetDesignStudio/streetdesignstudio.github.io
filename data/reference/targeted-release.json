@@ -1,25 +1,870 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "4c93d5e190e5840006b7fdc8385b78f5db1b0a7b",
-  "purpose": "Tidy the AutoLISP card picture in the CAD Store.",
+  "baseline_commit": "adf24ffceff4267a0f5684dc6b746f6a48d9a5c4",
+  "purpose": "AutoLISP page: most useful commands, a use for every command, and a download for each command on its own.",
   "changes": {
-    "public/cad/autolisp/autolisp.svg": {
-      "before": "a6ad9f9a92df039ccdb98c985bc1ec98820ba51fce723cde60c0b55bfab2e162",
-      "after": "1ec6c7e5ab8c2f7e4b77d0c461c2800411e1719229085ef62996768811de7ab9"
+    "data/cad/autolisp/release/page.html": {
+      "before": "587b1ebea3c68b6dddb51f91090ad13fcb158369d3f5714878f44f4fd7f78007",
+      "after": "d4ddc6bfbbe4e260a24984e91d0c3fd437afdc48a1117c9279c4ed191b7689c6"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "c9d6c05a5cd711614b4b8225d3ad1463f5c2720e7e2ee506868232034e416175",
+      "after": "7884a4faee04dee51c7007a6e0d6c8e4a654a48f810fa85f69fd821b9f75dae9"
     },
     "data/reference/targeted-release.json": {
-      "before": "00089fec38ee14653106a2514e4172bbf540c2b87bf3f349706ff54f685a8834",
+      "before": "c8c9971e844c69ef6a0f01b461623d34f8d505f84d6dec4116bf0fefb5d6ec84",
       "after": "$manifest"
+    },
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "ee250d2d12769011d235d87f8489972c09fd5eeee117a1a1f2de7e0dff08b655",
+      "after": "02ac7482943f910516d51f2f11de5d31c0cc5f6f98adc03c85cb969d180049fc"
+    },
+    "public/downloads/autolisp/EASYANNO.lsp": {
+      "before": "c76f6ae429ac23f6aa45168ae3ce93bb36fa6c5f9f0d4c9c1a5b8a28b5789f12",
+      "after": "b5673cb1f4b18a6ecc99ba95a657e8b889d7a61a2326078ad895ef0fb5a50ff0"
+    },
+    "public/downloads/autolisp/EASYANNO.zip": {
+      "before": "0c0fc5e44b58142a243487ce0ffdaa5c4b1c7a056c6edb531c8be5a7f1fa34e0",
+      "after": "d144a712364209626b4f0da66200be46103a741fdd1d50ef3ce171fd4e161d51"
+    },
+    "public/downloads/autolisp/EASYCREATE.zip": {
+      "before": "9cd8723ba8feecc4617230ca8c5ce5fd189c32244bae12cf634384b785c893e0",
+      "after": "b94cc0ffd38aade3c53889fde54afbbfe96644ce0c5bc77237bbe5e912ef5bfb"
+    },
+    "public/downloads/autolisp/EASYEDIT.zip": {
+      "before": "1f7a10917559bfdefd0d2ae5b97fc3e920c999361121cb3e1639d1202f5e2378",
+      "after": "5fd6974c8184a25a70ec31ce16972df7735edc92f7e714ab6669a38ef8a65b73"
+    },
+    "public/downloads/autolisp/EASYLAYER.zip": {
+      "before": "4400c73fe463582f9d8cdc9bd35a2e53f044e435f7aff269b5268028cb77a5b3",
+      "after": "a6558c80abfee713b970b40090c9560265eec2dc95fcc0885e6cb74013ce7baf"
+    },
+    "public/downloads/autolisp/EASYSELECT.zip": {
+      "before": "84888fee13e5e5336140db04390df19ab34f674992dd53cd497b80dca7ed3cb2",
+      "after": "a84e4e1a6ea8ffe713d8217252039d8f2dbfc0a427fe10653a847dba9698be39"
+    },
+    "public/downloads/autolisp/EASYTEXT.zip": {
+      "before": "49ff60df287101bbc6336fd93660d87486d6a8fe03a4a818e272bee3646f62b2",
+      "after": "7c308700b1703acfb8d6e33327967e4fce0e01b4aed30d3e37d67074de0bcc38"
+    },
+    "public/downloads/autolisp/EASYTRANSFORM.zip": {
+      "before": "54f6ebea8507435dece2c20202f6def1643afa1b54901dd516e7250a38abcacb",
+      "after": "2ea5a126e58773da72d3b90902a711ec227b05172c341d177dcbdd4a44bb4294"
+    },
+    "public/downloads/autolisp/EASYWORKFLOW.zip": {
+      "before": "bdc4f1b981d1df1382703671b7b0bc1f288e427c670a656b75ebcbd87c85ca49",
+      "after": "1c5559747d759500808d8003d8ea9d65cc401665429eaa78a55a4f483bf3479d"
+    },
+    "public/downloads/autolisp/commands/ANNOBSEL.lsp": {
+      "before": null,
+      "after": "a2f844602232e59ff73ab7404212d975d7d82b614efc9871735a06435930d50a"
+    },
+    "public/downloads/autolisp/commands/ANNOSEL.lsp": {
+      "before": null,
+      "after": "60ff457f4dadfd648f910f854764e818d5ba671ab60175cbcbe7c238aa982d47"
+    },
+    "public/downloads/autolisp/commands/ANNOSELA.lsp": {
+      "before": null,
+      "after": "5c5527ed7bfa5ae0aeb1b33f2615bed91122d75e2ff3a83dc93fb36b7f3ba868"
+    },
+    "public/downloads/autolisp/commands/ARCQSEL.lsp": {
+      "before": null,
+      "after": "7ed9b478b1e5bacd2c683e01cb1ecc6fb7e25200b15c3fcd3acdb04043a25f20"
+    },
+    "public/downloads/autolisp/commands/ARCQSELA.lsp": {
+      "before": null,
+      "after": "ce78876cdeea1d9416de988c38792d22d8185e366c425318187c78f8b0a69f57"
+    },
+    "public/downloads/autolisp/commands/ARRAYQSELECT.lsp": {
+      "before": null,
+      "after": "afbf01614ae90a59e0fc66d89911834e2d30abb38fcc3e99e0afea8087e48575"
+    },
+    "public/downloads/autolisp/commands/ATT2M.lsp": {
+      "before": null,
+      "after": "d089c597f3bdf2fef04e07669c566cd5b7642396de55ebba209224e74d6743f8"
+    },
+    "public/downloads/autolisp/commands/BAC.lsp": {
+      "before": null,
+      "after": "559d82d01952bbaf81ed76a1f1107096b96c76c87da753261d17268ea8c4a67b"
+    },
+    "public/downloads/autolisp/commands/BDQSEL.lsp": {
+      "before": null,
+      "after": "69b5e7bce3a4ef7c4553e4bfc09f2cc61e93a395416a392265c5df3e1ad20b78"
+    },
+    "public/downloads/autolisp/commands/BDQSELA.lsp": {
+      "before": null,
+      "after": "4982b0cd6f27ed61eea90b528b5744556ac37c2e03df374c317b015305c1a9e8"
+    },
+    "public/downloads/autolisp/commands/BLKXP.lsp": {
+      "before": null,
+      "after": "15b2813898994d9fc920f403bb50a2ae4c77c9bfaace868b20bd3346babafe37"
+    },
+    "public/downloads/autolisp/commands/BLKZERO.lsp": {
+      "before": null,
+      "after": "896d1e5f47b39821e55668436d54fafed10d4f85018ab9bbda95776d5107b28e"
+    },
+    "public/downloads/autolisp/commands/BN0.lsp": {
+      "before": null,
+      "after": "596767e4e48eb2369994ec23ccd722bc9df265739553964d197e68e2a6e7d7ee"
+    },
+    "public/downloads/autolisp/commands/BOXBOUND.lsp": {
+      "before": null,
+      "after": "58f35825997e1b1289ee008711a55696a8e5dbea9fc2646172a67b1988406368"
+    },
+    "public/downloads/autolisp/commands/BOXBOUNDCFG.lsp": {
+      "before": null,
+      "after": "8f997e04e5ca8bf69fac3506311ca2b21221f20e93a8123c4a8d64b9e47e5845"
+    },
+    "public/downloads/autolisp/commands/BOXVIEW.lsp": {
+      "before": null,
+      "after": "2774ca291cb88e58a0bdbe938b6b0cb6c204931d306c929f540b4f3cd9a30988"
+    },
+    "public/downloads/autolisp/commands/BQSEL.lsp": {
+      "before": null,
+      "after": "6a3866e56c309ad030a1c9ec3248831f7bd9c551b364cbe8a900ea7e63c31337"
+    },
+    "public/downloads/autolisp/commands/BQSELA.lsp": {
+      "before": null,
+      "after": "dc99cb3fef405f18975bf8dd4390771400b5fc41ad4417b481aa9e1ee450c3e5"
+    },
+    "public/downloads/autolisp/commands/BRKALL.lsp": {
+      "before": null,
+      "after": "d2015e703437909e7d22402f859a8dc92a41dafff13d8a33e084f107cb4ccec2"
+    },
+    "public/downloads/autolisp/commands/BRKATANGLES.lsp": {
+      "before": null,
+      "after": "7b7aae7cbb8275b3c53834f84d737fde818e79a1ab4d29685e7081f19b504c50"
+    },
+    "public/downloads/autolisp/commands/BRKSPINE.lsp": {
+      "before": null,
+      "after": "087cfbc99f524b9c4a655979d724e29acbd78a0a04e91b9963b0aee6311a7b05"
+    },
+    "public/downloads/autolisp/commands/CAPP.lsp": {
+      "before": null,
+      "after": "911b9c5ca56d9828b651e024d4cfb7f13f71339536cc695318d80d91d0c8bf44"
+    },
+    "public/downloads/autolisp/commands/CB.lsp": {
+      "before": null,
+      "after": "648db4f0e57da7d350d73a0e4c13e3a38b560a7c9ecf948632af9485fa895ee9"
+    },
+    "public/downloads/autolisp/commands/CHORD.lsp": {
+      "before": null,
+      "after": "4dba22825dda527989ed4b1e03e498ce988e8fd060f3cf2e8323dd168e22e742"
+    },
+    "public/downloads/autolisp/commands/CIREP.lsp": {
+      "before": null,
+      "after": "f1449c9e1c83509b9474ea569c510c69bb900ec80d009859fd1ddf8a67487e6d"
+    },
+    "public/downloads/autolisp/commands/CLEANUP.lsp": {
+      "before": null,
+      "after": "c05fc56324cfc5bb4fa6ed454b139058a2c690d235862188a7d6ef5b3a921ffd"
+    },
+    "public/downloads/autolisp/commands/COLBBB.lsp": {
+      "before": null,
+      "after": "cd84b837d01fa3a18aef4e09c124b679844e0a13d201befdc0f27223f03b77d8"
+    },
+    "public/downloads/autolisp/commands/COPYINPLACE.lsp": {
+      "before": null,
+      "after": "03d5272c14fa35a118bf12a24f7f6857c6233a4997c55ab9bde17d55d7d345e7"
+    },
+    "public/downloads/autolisp/commands/CPLAN.lsp": {
+      "before": null,
+      "after": "5f58ee290132945029f28330086cbbe66e32865f8711053815de2aa8d5b35565"
+    },
+    "public/downloads/autolisp/commands/CREP.lsp": {
+      "before": null,
+      "after": "f102e7e931a46ec612a6723387e259a021c957d5304fba2009835da1cb46cf3e"
+    },
+    "public/downloads/autolisp/commands/CURVEBREAK.lsp": {
+      "before": null,
+      "after": "935c8b260969f68154512042ae580158290e854610838ba9d988975999ba365a"
+    },
+    "public/downloads/autolisp/commands/CURVETOSTRAIGHT.lsp": {
+      "before": null,
+      "after": "8b5005b58813afd2538ba05dbef9d984975bc1575a592826e5903253ecca5bfa"
+    },
+    "public/downloads/autolisp/commands/CWORLD.lsp": {
+      "before": null,
+      "after": "db74966f724355dd84e4b02e51c65cb313d3e9daf85f7875ca2458c9ad4c3a21"
+    },
+    "public/downloads/autolisp/commands/DARROW.lsp": {
+      "before": null,
+      "after": "cbca007c1574aa45861b9c3bf5e5997400edd74ffc32cfb6cacc25b59086caf0"
+    },
+    "public/downloads/autolisp/commands/DCCFG.lsp": {
+      "before": null,
+      "after": "7c104a4dcc1ae9682f6d4daf8c5306f99707e5c963e68a4792b1f2cc932a2d5a"
+    },
+    "public/downloads/autolisp/commands/DCOMBO.lsp": {
+      "before": null,
+      "after": "baa4bc05875bb62ad52860597095bd6e87072c7874e2c6f9e7e7be1c630f392d"
+    },
+    "public/downloads/autolisp/commands/DELOFFSET.lsp": {
+      "before": null,
+      "after": "50862a88025883571d1e0df79969df21f775d00cb11acee736be0833fed6d7fb"
+    },
+    "public/downloads/autolisp/commands/DLOFFCFG.lsp": {
+      "before": null,
+      "after": "2a549d9c980addb3573e1a4ccc6d6f4990d46a699d4aec123ea58280bdb9a2af"
+    },
+    "public/downloads/autolisp/commands/DQSEL.lsp": {
+      "before": null,
+      "after": "3594c75cae0052f0ed522980b8b42affc389a3a37b0f6fc69026d1249bca93d8"
+    },
+    "public/downloads/autolisp/commands/DQSELA.lsp": {
+      "before": null,
+      "after": "f59dd33e15ae997ed92c630576eb9fada996f493ef9b39f732506c0cd84d08f9"
+    },
+    "public/downloads/autolisp/commands/DSTTREE.lsp": {
+      "before": null,
+      "after": "a65236e566b649b2bb787f276049aa5da41b39547437f68a723ad94ba3518bd8"
+    },
+    "public/downloads/autolisp/commands/DTAPER.lsp": {
+      "before": null,
+      "after": "7efcd8f9e776ebe7903098becfd04765e80b29bb22920a36fd0eb3fd99782558"
+    },
+    "public/downloads/autolisp/commands/DWY.lsp": {
+      "before": null,
+      "after": "67e637ea8c9b79601fe58443d5b8376ee0a6f9c067b10f8e416fad7c82cc1f27"
+    },
+    "public/downloads/autolisp/commands/DYNROTBLOCK.lsp": {
+      "before": null,
+      "after": "b8949d9bc59c1e7b21f24c8d2724d0580495e7fe36e9ef80e9f4b3078b542366"
+    },
+    "public/downloads/autolisp/commands/ENTDUMP.lsp": {
+      "before": null,
+      "after": "8de5e5b74e796712eae1a0bc419d5516d5dd87209733d48fc0e47cd8c33086f4"
+    },
+    "public/downloads/autolisp/commands/EXPLAYALL.lsp": {
+      "before": null,
+      "after": "03b9fb8a499df2258d22abe7e31755545b7ddcd3daad0d7f107c8b04dbfdbef0"
+    },
+    "public/downloads/autolisp/commands/EZBLKZERO.lsp": {
+      "before": null,
+      "after": "15e97322a124d5d6ea282c337fac73e7ef3bd5dfbe17758b692e37fef7ac263c"
+    },
+    "public/downloads/autolisp/commands/FINDSEL.lsp": {
+      "before": null,
+      "after": "acec33d122c112066d8949af9340e1a3179759b1967521f0932598587dc6f713"
+    },
+    "public/downloads/autolisp/commands/FLAYFREEZE.lsp": {
+      "before": null,
+      "after": "6db1decae12934692faed746ca01cd6288544168052c927221ad85989cdd5084"
+    },
+    "public/downloads/autolisp/commands/FLAYRENAME.lsp": {
+      "before": null,
+      "after": "495fde09bafd8c330dcd935551dabce2479b2a284ba416a3d0534d597108aeb5"
+    },
+    "public/downloads/autolisp/commands/FLAYTHAW.lsp": {
+      "before": null,
+      "after": "1374a98f209535a5481ba57884111d20d1f60f47a9ebfc0d0f0a1921337661d6"
+    },
+    "public/downloads/autolisp/commands/FQS.lsp": {
+      "before": null,
+      "after": "6529a83af5550398e1b53196a2c791f088761dc0715572ef0cfe0b757598da29"
+    },
+    "public/downloads/autolisp/commands/FREERTLA.lsp": {
+      "before": null,
+      "after": "9936a704f433bcbc6c872ef48e9a0118b513ea7ee70778d287f2c51fff95750e"
+    },
+    "public/downloads/autolisp/commands/GDL.lsp": {
+      "before": null,
+      "after": "6892c1c5cf320c37aa4851a60e3b783a4103bbd5ed2cf46dcd95ad5256d72c21"
+    },
+    "public/downloads/autolisp/commands/GDLCFG.lsp": {
+      "before": null,
+      "after": "f857a646114184cf6337d8cbef602a29682802316fe8d1c8213303a86909eaaf"
+    },
+    "public/downloads/autolisp/commands/GEOQSEL.lsp": {
+      "before": null,
+      "after": "ebc335ce8e0b50cd2b749052eaa1196e0343e112ba15f0c16a7272c43e0d546f"
+    },
+    "public/downloads/autolisp/commands/GEOQSELA.lsp": {
+      "before": null,
+      "after": "f05044e6feea711c6659ff77b6428845b5987bdd904c8fd05867a56cae1fae39"
+    },
+    "public/downloads/autolisp/commands/GORE.lsp": {
+      "before": null,
+      "after": "797073f43df972f9c2607a62663300e6200586c2481c85a16d80ac73d2f572f8"
+    },
+    "public/downloads/autolisp/commands/GORECFG.lsp": {
+      "before": null,
+      "after": "bf4e4c6ab7e2218fa0436c301ee0ee2ae578052e6b0db1c1984622da72f72aae"
+    },
+    "public/downloads/autolisp/commands/HPQSEL.lsp": {
+      "before": null,
+      "after": "4ec79df30e81d19bfe0053d81df4592ef32d5908e2994e39774c89958fb59735"
+    },
+    "public/downloads/autolisp/commands/HQSEL.lsp": {
+      "before": null,
+      "after": "f470367a2ddeada03f0a9b0f4957ce0193632ae7f2ed2dcd1c6158f0e488de2d"
+    },
+    "public/downloads/autolisp/commands/HQSELA.lsp": {
+      "before": null,
+      "after": "43a79cb3ec86db9f4cc5dd60e877663959545080a918fffe162184d385470b79"
+    },
+    "public/downloads/autolisp/commands/HSOLQSEL.lsp": {
+      "before": null,
+      "after": "c3ab779e4521688164fc5bc3c027e9f00c79e06e4c44b55b05cdf4db6b757d74"
+    },
+    "public/downloads/autolisp/commands/IMGSC.lsp": {
+      "before": null,
+      "after": "499bfaae1498d4f4653aa378ac4f13c69fe12318f1c876d4eb17212114b5c874"
+    },
+    "public/downloads/autolisp/commands/IMGSR.lsp": {
+      "before": null,
+      "after": "8be1fb659e7bf9435ac669dede1c43d4d105901fb2114b90823401a7f8c7145a"
+    },
+    "public/downloads/autolisp/commands/ISOSEL.lsp": {
+      "before": null,
+      "after": "1cccd39568344f6eab32b33e9544f21ca2e2b8448bc02e459b95e217dfdf5bf6"
+    },
+    "public/downloads/autolisp/commands/JOINRIGHTANGLES.lsp": {
+      "before": null,
+      "after": "d339229a7bf5a74bd5741209487500fdf7d6ea44f94452422977001c574646b0"
+    },
+    "public/downloads/autolisp/commands/LAYCB.lsp": {
+      "before": null,
+      "after": "8c76a661369c4685395fe2d838389a46bae3f6b6f0806164104625d11a04d780"
+    },
+    "public/downloads/autolisp/commands/LAYCFG.lsp": {
+      "before": null,
+      "after": "0767fac1f6722895ac5ca94311f832bb14cd0b49bd2ef5c48cf874d1a4f0f04b"
+    },
+    "public/downloads/autolisp/commands/LAYCLN.lsp": {
+      "before": null,
+      "after": "b07d5a01646a0c1ec346215bb7127d0584de2d4ee248dfcaf9a8d2c8ffd35077"
+    },
+    "public/downloads/autolisp/commands/LCAPS.lsp": {
+      "before": null,
+      "after": "8deede4074d48719737555f99b18866e51ca108146061dccc9da9207e7464d20"
+    },
+    "public/downloads/autolisp/commands/LENGTHQUICKSELECT.lsp": {
+      "before": null,
+      "after": "42bc8e326e609b11199e7e10d1862de1930ebc6efd0c88654b3539e3d1f07369"
+    },
+    "public/downloads/autolisp/commands/LINQSEL.lsp": {
+      "before": null,
+      "after": "1e343b9dbb21a1f8344a2335747ae89b1f2dc3b53d559e112a96ebca4ec25146"
+    },
+    "public/downloads/autolisp/commands/LINQSELA.lsp": {
+      "before": null,
+      "after": "bf17aee13d3071fe7cf222a099e398d34f64267b3099e90713a11c3ade9d0aac"
+    },
+    "public/downloads/autolisp/commands/LISPY.lsp": {
+      "before": null,
+      "after": "7aeadfcf5779b5cd98a783a6d7c7ba6b7c290db1940cbe6d18d8400790307d51"
+    },
+    "public/downloads/autolisp/commands/LISPYCFG.lsp": {
+      "before": null,
+      "after": "de856d722fee7b74d9efd3d9a4d7fe1a479bbe31ead56da2398c82dd2af96f66"
+    },
+    "public/downloads/autolisp/commands/LQSEL.lsp": {
+      "before": null,
+      "after": "111f919d27aaac6db918cb90b802149a636ff224069218a685ab80bd2014117b"
+    },
+    "public/downloads/autolisp/commands/LQSELA.lsp": {
+      "before": null,
+      "after": "3f6f101ca9944b2c79c4ccdf0d0e38061910e8b4de7f8c13b85493879ccd9a38"
+    },
+    "public/downloads/autolisp/commands/MIDPOINTCONNECT.lsp": {
+      "before": null,
+      "after": "e6374ba186ab28af9c3866b8869c6da29b17fba72b351990292cbb104e6406db"
+    },
+    "public/downloads/autolisp/commands/MPJ.lsp": {
+      "before": null,
+      "after": "65ab071b5060a17f5fac27a7c0c5d595564003dfae6112851cbfd9b52b4112e8"
+    },
+    "public/downloads/autolisp/commands/MPJC.lsp": {
+      "before": null,
+      "after": "532ba16dbf478b329965fb0cce832f1252ea593382de94f9d19e010fe2864d36"
+    },
+    "public/downloads/autolisp/commands/MPM.lsp": {
+      "before": null,
+      "after": "b073b27ad2e2a74410eae0fde64101ffa69c240ddf9619d3cc28e916c771783d"
+    },
+    "public/downloads/autolisp/commands/MQSEL.lsp": {
+      "before": null,
+      "after": "b2810047731fa819f5a49c0b9316dcb661575241a8511ab1bad24677228eb251"
+    },
+    "public/downloads/autolisp/commands/MQSELA.lsp": {
+      "before": null,
+      "after": "20672f3f8bab8eaaa4ba55093aa4391076742ce14f83bd252afb5fbe15296b0a"
+    },
+    "public/downloads/autolisp/commands/MRROT.lsp": {
+      "before": null,
+      "after": "9c30b726d73f7577bd84921b58c7ccbfcd36b4df6dc75206338a5ce86a47d5a9"
+    },
+    "public/downloads/autolisp/commands/MTEXT2MLEADER.lsp": {
+      "before": null,
+      "after": "ce142544ac064dbda8c952cc539745f63776227ad71858991e9f6c7298aac113"
+    },
+    "public/downloads/autolisp/commands/MTFIT.lsp": {
+      "before": null,
+      "after": "70ce52d7ee5e067ec5039031b437cd2c06fd9a07f94396d7e9956e6acefd2d9e"
+    },
+    "public/downloads/autolisp/commands/NEWLENGTH.lsp": {
+      "before": null,
+      "after": "75b083fd1928b112b5ee65d522581a30c429b6acf417539e5cbd2b28124f029a"
+    },
+    "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp": {
+      "before": null,
+      "after": "33ce96f3316dc20d7ed8ca8852f4d0a36cbc2d249e94600eeadc640015340c50"
+    },
+    "public/downloads/autolisp/commands/PLDASH.lsp": {
+      "before": null,
+      "after": "9c31759e79a747982b41c5da53bef8a9572dd7b8ede663c2db0479a9add0586f"
+    },
+    "public/downloads/autolisp/commands/PLDASHCFG.lsp": {
+      "before": null,
+      "after": "aad309a37ec096bce74a1ccc9b7bb8b8290f1cfb6faca51c558fe9afe997214e"
+    },
+    "public/downloads/autolisp/commands/PLDIVIDE.lsp": {
+      "before": null,
+      "after": "4f6ded9f5a3b6600ce211adec8fc98b6090c641cd256ba0f9299aeb790f32ca3"
+    },
+    "public/downloads/autolisp/commands/PLNSPLIT.lsp": {
+      "before": null,
+      "after": "f35c26e8b09b9ebc0d45aa43267975bf3088e12d5ea8fa83ad520cf444603c09"
+    },
+    "public/downloads/autolisp/commands/PLQSEL.lsp": {
+      "before": null,
+      "after": "4c11cd40584ed82d60c3648a4fa59dd663423a32888d3e081a756d234280dc13"
+    },
+    "public/downloads/autolisp/commands/PLQSELA.lsp": {
+      "before": null,
+      "after": "1fe99da74bcab5046bba2f6f1e4c4d108ebb33ebbacaeb453ee57d03b8f7ad2d"
+    },
+    "public/downloads/autolisp/commands/PLSPLIT.lsp": {
+      "before": null,
+      "after": "aa2860ea40ff792600d979e864b4ef7f45f659e9cbf5aa6f210d9597c3895b89"
+    },
+    "public/downloads/autolisp/commands/PREREM.lsp": {
+      "before": null,
+      "after": "ea84a28f1a85914c42cc48693216c107a7eb6d4986b17053ddc0d812b28e00dd"
+    },
+    "public/downloads/autolisp/commands/PSCTB.lsp": {
+      "before": null,
+      "after": "79db29d705368f91222cca2f9a7666e76652cb30f8fee582201bba9b999140e5"
+    },
+    "public/downloads/autolisp/commands/PSFR.lsp": {
+      "before": null,
+      "after": "d45fdd55f785314deae9c3711412abf8ab2f06b052e81af215e34cdfaf67ee59"
+    },
+    "public/downloads/autolisp/commands/QTYBASE.lsp": {
+      "before": null,
+      "after": "cbb2bbf603142a7fe395ab8fe2fa371a228dc5f400109e5e6f2becd01a3bffb7"
+    },
+    "public/downloads/autolisp/commands/QUICKMASK.lsp": {
+      "before": null,
+      "after": "2430b65f8fef847a943c54f6adfe113b29663eeb0148a1598196fa644d97337d"
+    },
+    "public/downloads/autolisp/commands/RADCFG.lsp": {
+      "before": null,
+      "after": "fbe1ef1dd8da2a256fe44367c2b721acb392c515d4986cf486263bf4677099ac"
+    },
+    "public/downloads/autolisp/commands/RADLEN.lsp": {
+      "before": null,
+      "after": "6c83b9d60595118f9d6e3cff93d6ca250fe9c8358f645e198435101a847b0f31"
+    },
+    "public/downloads/autolisp/commands/RADPICK.lsp": {
+      "before": null,
+      "after": "f2f8fe7d043fa8c88165e491fb638e881d56ee4f82f0168d501a3bf2bd55dba3"
+    },
+    "public/downloads/autolisp/commands/RADTAG.lsp": {
+      "before": null,
+      "after": "01de1f2fc6770ce11027d234d3ab1684f0cfe804c67aaf54be1f5ea1f728ec89"
+    },
+    "public/downloads/autolisp/commands/RADTICK.lsp": {
+      "before": null,
+      "after": "454b3a725c036d25b11deb1670e2328507a44b7b73ce76e8385dae7618f46f75"
+    },
+    "public/downloads/autolisp/commands/RB.lsp": {
+      "before": null,
+      "after": "5dbed76d0a21ba439d790ee29034aa9deb6b87bdbbb1736a289d7d57af59aebb"
+    },
+    "public/downloads/autolisp/commands/RCCFG.lsp": {
+      "before": null,
+      "after": "d94ccd0ae0a33b4a6caedaf8c87941a22b95f7e367e0b5d9b7b847672cf3e197"
+    },
+    "public/downloads/autolisp/commands/RCGREEN.lsp": {
+      "before": null,
+      "after": "da8d62f602032e9b8647317b7a5bf47f9de4f8de1981be8a4e6616d351d9a480"
+    },
+    "public/downloads/autolisp/commands/RCI.lsp": {
+      "before": null,
+      "after": "c86ebd94d013b5663f26864ee6bc92fa6703f1731c5e545864e2b1754077e638"
+    },
+    "public/downloads/autolisp/commands/RCQTO.lsp": {
+      "before": null,
+      "after": "668809f5721ba6e23736b2f98cbeb7bd3843a8ee3b011803a1dbcc536f029319"
+    },
+    "public/downloads/autolisp/commands/RCR.lsp": {
+      "before": null,
+      "after": "4031906bfeb43756460ee0285fd2fdb81c0149b897d8011784ec5517e1449821"
+    },
+    "public/downloads/autolisp/commands/RCURVE.lsp": {
+      "before": null,
+      "after": "54c6e0e01107adec4a5e57702e8900545412b9bcf0b17c198033b9455117d2bd"
+    },
+    "public/downloads/autolisp/commands/RNDCAP.lsp": {
+      "before": null,
+      "after": "f840a936e06d276642358b5049b5fc14389152f552b1f9968150dd91bb5ef6f4"
+    },
+    "public/downloads/autolisp/commands/RROT.lsp": {
+      "before": null,
+      "after": "b4ffe424747023733bf8508572b41cf2fffcd5537d85f1e5d59f40f40acf35cd"
+    },
+    "public/downloads/autolisp/commands/RSCALE.lsp": {
+      "before": null,
+      "after": "416489185ea4dac46d26456ed3462dadc6e7219a9a9f88d817cde6e09c556801"
+    },
+    "public/downloads/autolisp/commands/RTA.lsp": {
+      "before": null,
+      "after": "69affede40698fa561e9a8c165f22a8f5e6592f91c41e20d7061d3fe085a2237"
+    },
+    "public/downloads/autolisp/commands/RTAX.lsp": {
+      "before": null,
+      "after": "18579fd0fead8324e66948d20a273a6081c6b71cb5d51648d16c4a6beb5d8fcf"
+    },
+    "public/downloads/autolisp/commands/RTLA.lsp": {
+      "before": null,
+      "after": "f766f2ec83d09916097d3e2e2fe10ffc4128c24af59d97caf662c8e13abf60c4"
+    },
+    "public/downloads/autolisp/commands/SELECTBYCOLOR.lsp": {
+      "before": null,
+      "after": "0d1aab014249e999863e4d1dc0f91c3aec8e8f61b5fe2de8492d36607979f875"
+    },
+    "public/downloads/autolisp/commands/SELECTBYHATCHFILL.lsp": {
+      "before": null,
+      "after": "c8d5b0b598359a77c12a4703fbb9503b60359d3ef383a66757632fd20b8d9231"
+    },
+    "public/downloads/autolisp/commands/SELECTBYLINETYPE.lsp": {
+      "before": null,
+      "after": "aa6a1c31ce7a599d469de9678d8c0f885d2ca4d538496348f6d7d03ad1d896b2"
+    },
+    "public/downloads/autolisp/commands/SELECTSIMILARBYCOLOR.lsp": {
+      "before": null,
+      "after": "f111a7a11741e3bc51f18b885904cfb8db7193e92f221a9aebb52e5463a9b483"
+    },
+    "public/downloads/autolisp/commands/SHARPCORNERS.lsp": {
+      "before": null,
+      "after": "20d6356a3c3814f43c0ae683a4ac305ec02ac7ac9fc290bc818e2cb8297128e7"
+    },
+    "public/downloads/autolisp/commands/SUPERBREAK.lsp": {
+      "before": null,
+      "after": "20a67866f93655607ba4b9f1d9209c0f6936f23f5716d177b256afaf8c826d0d"
+    },
+    "public/downloads/autolisp/commands/T2M.lsp": {
+      "before": null,
+      "after": "757effcd17c626dcabd48c4805da5070bf807cabb4b0a0c4eb4fc6c2d414fba2"
+    },
+    "public/downloads/autolisp/commands/TEXTFLIP.lsp": {
+      "before": null,
+      "after": "a759c0ddfc61f442a5520ae38b92ebd03c72988f90bb17a309ece057c96e0304"
+    },
+    "public/downloads/autolisp/commands/THICKLINES1.lsp": {
+      "before": null,
+      "after": "5edd9e3516d0a1313107228aa302f52de417a0f865390292d6e902194ced11ff"
+    },
+    "public/downloads/autolisp/commands/THICKLINES2.lsp": {
+      "before": null,
+      "after": "6ec736c1c6a72ca381d3e41e3fb7ba680341b433d3ae6590312e67518cdc5345"
+    },
+    "public/downloads/autolisp/commands/TQSEL.lsp": {
+      "before": null,
+      "after": "4189e924a7fe79b864567f3831652b05fab73e300a35878bbdc1bb078f6e322f"
+    },
+    "public/downloads/autolisp/commands/TQSELA.lsp": {
+      "before": null,
+      "after": "6397ae02d45d642c106d6d90340eec4b7c2dfb930973ef956b355b05efdf5f0a"
+    },
+    "public/downloads/autolisp/commands/TWINOFFSET.lsp": {
+      "before": null,
+      "after": "f8613d62fd551c97fe25e942a2d0212479399ec4c995ce80a8b583551385ca5b"
+    },
+    "public/downloads/autolisp/commands/TXT2DIM.lsp": {
+      "before": null,
+      "after": "30900bb7b4aab9ff7df2f87cc470fab3ec3504414c527ab6f87151e3ea1c5da2"
+    },
+    "public/downloads/autolisp/commands/TXTLIST.lsp": {
+      "before": null,
+      "after": "85aada6984778a20ed60954cf2f40ec246a5f70e4e59552d799e442c189a9b97"
+    },
+    "public/downloads/autolisp/commands/TXTMRG.lsp": {
+      "before": null,
+      "after": "4b1aa3028691632f81bfb4afa56baadd8b29731824638bfb7fcdd348e5866b5f"
+    },
+    "public/downloads/autolisp/commands/TXTMRGCFG.lsp": {
+      "before": null,
+      "after": "e0fdd574c194e8e01652bc3bef0559a7e21b7b9e5eddd2dc63da6c53820edfb0"
+    },
+    "public/downloads/autolisp/commands/TXTMRGROT.lsp": {
+      "before": null,
+      "after": "f428bb61ae2f73f06703d0827b4edd524b210bcf11ad82eed8035b00392e48be"
+    },
+    "public/downloads/autolisp/commands/TYLSEL.lsp": {
+      "before": null,
+      "after": "17a7fb81f56a6bc239a5a8d72873f1763b8b0f988e5b10081a785f1d2f0f72e9"
+    },
+    "public/downloads/autolisp/commands/UNISOSEL.lsp": {
+      "before": null,
+      "after": "d4bad9e8a6b9bbb315d09ca9b2b5ee9c515b6c20d32dcf489af9c80e7b3c52d3"
+    },
+    "public/downloads/autolisp/commands/UNWRAPTEXT.lsp": {
+      "before": null,
+      "after": "65187eb27b37b8ad184dae7837012700a2708bf687b1a580d344b164075014c0"
+    },
+    "public/downloads/autolisp/commands/VP2PL.lsp": {
+      "before": null,
+      "after": "578be496c6365892151de7b5190527b7d582092133e7ed07a22cef96ae62b237"
+    },
+    "public/downloads/autolisp/commands/VPL.lsp": {
+      "before": null,
+      "after": "08e381668fce57911397c11169834a90abe599a52b819b20cf39e7d00391d3b4"
+    },
+    "public/downloads/autolisp/commands/VPLA.lsp": {
+      "before": null,
+      "after": "3e09ef2e0e21f45b51c1015c37d184dcf07f064d6f4ab6bc3bbe4bb7c61c0e83"
+    },
+    "public/downloads/autolisp/commands/VPLAYFRZ.lsp": {
+      "before": null,
+      "after": "39ea28e0de915a5492afe97dd04ac7249027aa55309fadbd35e83624592dd60b"
+    },
+    "public/downloads/autolisp/commands/VPLAYTHAWALL.lsp": {
+      "before": null,
+      "after": "4055af564ecd9a6f86c1208f8af3f002d75920a9459e388fe7898c39bd20b5d8"
+    },
+    "public/downloads/autolisp/commands/VPLAYTHW.lsp": {
+      "before": null,
+      "after": "5dc30a5a1c86e6d3a7606f45dd6bd9b5b77612401cf56991f87e38207893a135"
+    },
+    "public/downloads/autolisp/commands/VPU.lsp": {
+      "before": null,
+      "after": "9b858c8825191d237bdfa73baf9b99009e07db3c47e5445a1c9cf02ff806d275"
+    },
+    "public/downloads/autolisp/commands/VPUA.lsp": {
+      "before": null,
+      "after": "24c970ec062cef67c0a47a5e3c1784a59ab90b2553f33a956c889db5422e19f3"
+    },
+    "public/downloads/autolisp/commands/WQSEL.lsp": {
+      "before": null,
+      "after": "2bb640a059aa3c753433680b7d49e4e5cacdfd4d6b9f0ae8fbd64574e38d3779"
+    },
+    "public/downloads/autolisp/commands/XRADPICK.lsp": {
+      "before": null,
+      "after": "ad4cd0c1f182b6d34fcc5038193711df8e9d2ffd6ee5b13a8b1aa36d1fcf5693"
+    },
+    "public/downloads/autolisp/commands/XRL.lsp": {
+      "before": null,
+      "after": "53060884000544e9ce5f2489a32995b4e7188f05a5f447886a3b649416141352"
+    },
+    "public/downloads/autolisp/commands/XRLA.lsp": {
+      "before": null,
+      "after": "30111017214d02b92cec1ac645d495568f49ef4e41aa4af37c8dfdd9fef87ecc"
+    },
+    "public/downloads/autolisp/commands/XRLCONFIG.lsp": {
+      "before": null,
+      "after": "b292cb99cc268525ea5b6a72c1b4183cd7ab0484f4f36ecc941452a22a36863a"
+    },
+    "public/js/autolisp.css": {
+      "before": "b1f544af02e693eac9cc5c07b8a8dce33259acf1149257a8232997a08f6ab44d",
+      "after": "7599081babd9b2428417140a6d7210ffb079c065f2408fe9201a444c8ead5337"
+    },
+    "public/js/autolisp.js": {
+      "before": "92fe90f819a1156d31c55a20fd74a86911d7cd38041ddd4f80bbb0d04eff5425",
+      "after": "658e29c1262c96792cb7698708087e8b2fd9aa4afac5ed972ae24893f2d5d8bd"
+    },
+    "src/content/docs/cad/autolisp.md": {
+      "before": "47937c8fd640516addf8f04db892232d2a3fa4415c55d7553e32df3be739e19c",
+      "after": "8b4590bc2bed833caa7b76175b531b9fa3c979dcdeb81801c63d88adcf198d7c"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/cad/autolisp/autolisp.svg"
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYANNO.lsp",
+        "public/downloads/autolisp/EASYANNO.zip",
+        "public/downloads/autolisp/EASYCREATE.zip",
+        "public/downloads/autolisp/EASYEDIT.zip",
+        "public/downloads/autolisp/EASYLAYER.zip",
+        "public/downloads/autolisp/EASYSELECT.zip",
+        "public/downloads/autolisp/EASYTEXT.zip",
+        "public/downloads/autolisp/EASYTRANSFORM.zip",
+        "public/downloads/autolisp/EASYWORKFLOW.zip",
+        "public/downloads/autolisp/commands/ANNOBSEL.lsp",
+        "public/downloads/autolisp/commands/ANNOSEL.lsp",
+        "public/downloads/autolisp/commands/ANNOSELA.lsp",
+        "public/downloads/autolisp/commands/ARCQSEL.lsp",
+        "public/downloads/autolisp/commands/ARCQSELA.lsp",
+        "public/downloads/autolisp/commands/ARRAYQSELECT.lsp",
+        "public/downloads/autolisp/commands/ATT2M.lsp",
+        "public/downloads/autolisp/commands/BAC.lsp",
+        "public/downloads/autolisp/commands/BDQSEL.lsp",
+        "public/downloads/autolisp/commands/BDQSELA.lsp",
+        "public/downloads/autolisp/commands/BLKXP.lsp",
+        "public/downloads/autolisp/commands/BLKZERO.lsp",
+        "public/downloads/autolisp/commands/BN0.lsp",
+        "public/downloads/autolisp/commands/BOXBOUND.lsp",
+        "public/downloads/autolisp/commands/BOXBOUNDCFG.lsp",
+        "public/downloads/autolisp/commands/BOXVIEW.lsp",
+        "public/downloads/autolisp/commands/BQSEL.lsp",
+        "public/downloads/autolisp/commands/BQSELA.lsp",
+        "public/downloads/autolisp/commands/BRKALL.lsp",
+        "public/downloads/autolisp/commands/BRKATANGLES.lsp",
+        "public/downloads/autolisp/commands/BRKSPINE.lsp",
+        "public/downloads/autolisp/commands/CAPP.lsp",
+        "public/downloads/autolisp/commands/CB.lsp",
+        "public/downloads/autolisp/commands/CHORD.lsp",
+        "public/downloads/autolisp/commands/CIREP.lsp",
+        "public/downloads/autolisp/commands/CLEANUP.lsp",
+        "public/downloads/autolisp/commands/COLBBB.lsp",
+        "public/downloads/autolisp/commands/COPYINPLACE.lsp",
+        "public/downloads/autolisp/commands/CPLAN.lsp",
+        "public/downloads/autolisp/commands/CREP.lsp",
+        "public/downloads/autolisp/commands/CURVEBREAK.lsp",
+        "public/downloads/autolisp/commands/CURVETOSTRAIGHT.lsp",
+        "public/downloads/autolisp/commands/CWORLD.lsp",
+        "public/downloads/autolisp/commands/DARROW.lsp",
+        "public/downloads/autolisp/commands/DCCFG.lsp",
+        "public/downloads/autolisp/commands/DCOMBO.lsp",
+        "public/downloads/autolisp/commands/DELOFFSET.lsp",
+        "public/downloads/autolisp/commands/DLOFFCFG.lsp",
+        "public/downloads/autolisp/commands/DQSEL.lsp",
+        "public/downloads/autolisp/commands/DQSELA.lsp",
+        "public/downloads/autolisp/commands/DSTTREE.lsp",
+        "public/downloads/autolisp/commands/DTAPER.lsp",
+        "public/downloads/autolisp/commands/DWY.lsp",
+        "public/downloads/autolisp/commands/DYNROTBLOCK.lsp",
+        "public/downloads/autolisp/commands/ENTDUMP.lsp",
+        "public/downloads/autolisp/commands/EXPLAYALL.lsp",
+        "public/downloads/autolisp/commands/EZBLKZERO.lsp",
+        "public/downloads/autolisp/commands/FINDSEL.lsp",
+        "public/downloads/autolisp/commands/FLAYFREEZE.lsp",
+        "public/downloads/autolisp/commands/FLAYRENAME.lsp",
+        "public/downloads/autolisp/commands/FLAYTHAW.lsp",
+        "public/downloads/autolisp/commands/FQS.lsp",
+        "public/downloads/autolisp/commands/FREERTLA.lsp",
+        "public/downloads/autolisp/commands/GDL.lsp",
+        "public/downloads/autolisp/commands/GDLCFG.lsp",
+        "public/downloads/autolisp/commands/GEOQSEL.lsp",
+        "public/downloads/autolisp/commands/GEOQSELA.lsp",
+        "public/downloads/autolisp/commands/GORE.lsp",
+        "public/downloads/autolisp/commands/GORECFG.lsp",
+        "public/downloads/autolisp/commands/HPQSEL.lsp",
+        "public/downloads/autolisp/commands/HQSEL.lsp",
+        "public/downloads/autolisp/commands/HQSELA.lsp",
+        "public/downloads/autolisp/commands/HSOLQSEL.lsp",
+        "public/downloads/autolisp/commands/IMGSC.lsp",
+        "public/downloads/autolisp/commands/IMGSR.lsp",
+        "public/downloads/autolisp/commands/ISOSEL.lsp",
+        "public/downloads/autolisp/commands/JOINRIGHTANGLES.lsp",
+        "public/downloads/autolisp/commands/LAYCB.lsp",
+        "public/downloads/autolisp/commands/LAYCFG.lsp",
+        "public/downloads/autolisp/commands/LAYCLN.lsp",
+        "public/downloads/autolisp/commands/LCAPS.lsp",
+        "public/downloads/autolisp/commands/LENGTHQUICKSELECT.lsp",
+        "public/downloads/autolisp/commands/LINQSEL.lsp",
+        "public/downloads/autolisp/commands/LINQSELA.lsp",
+        "public/downloads/autolisp/commands/LISPY.lsp",
+        "public/downloads/autolisp/commands/LISPYCFG.lsp",
+        "public/downloads/autolisp/commands/LQSEL.lsp",
+        "public/downloads/autolisp/commands/LQSELA.lsp",
+        "public/downloads/autolisp/commands/MIDPOINTCONNECT.lsp",
+        "public/downloads/autolisp/commands/MPJ.lsp",
+        "public/downloads/autolisp/commands/MPJC.lsp",
+        "public/downloads/autolisp/commands/MPM.lsp",
+        "public/downloads/autolisp/commands/MQSEL.lsp",
+        "public/downloads/autolisp/commands/MQSELA.lsp",
+        "public/downloads/autolisp/commands/MRROT.lsp",
+        "public/downloads/autolisp/commands/MTEXT2MLEADER.lsp",
+        "public/downloads/autolisp/commands/MTFIT.lsp",
+        "public/downloads/autolisp/commands/NEWLENGTH.lsp",
+        "public/downloads/autolisp/commands/NOPLOTLAYFRZ.lsp",
+        "public/downloads/autolisp/commands/PLDASH.lsp",
+        "public/downloads/autolisp/commands/PLDASHCFG.lsp",
+        "public/downloads/autolisp/commands/PLDIVIDE.lsp",
+        "public/downloads/autolisp/commands/PLNSPLIT.lsp",
+        "public/downloads/autolisp/commands/PLQSEL.lsp",
+        "public/downloads/autolisp/commands/PLQSELA.lsp",
+        "public/downloads/autolisp/commands/PLSPLIT.lsp",
+        "public/downloads/autolisp/commands/PREREM.lsp",
+        "public/downloads/autolisp/commands/PSCTB.lsp",
+        "public/downloads/autolisp/commands/PSFR.lsp",
+        "public/downloads/autolisp/commands/QTYBASE.lsp",
+        "public/downloads/autolisp/commands/QUICKMASK.lsp",
+        "public/downloads/autolisp/commands/RADCFG.lsp",
+        "public/downloads/autolisp/commands/RADLEN.lsp",
+        "public/downloads/autolisp/commands/RADPICK.lsp",
+        "public/downloads/autolisp/commands/RADTAG.lsp",
+        "public/downloads/autolisp/commands/RADTICK.lsp",
+        "public/downloads/autolisp/commands/RB.lsp",
+        "public/downloads/autolisp/commands/RCCFG.lsp",
+        "public/downloads/autolisp/commands/RCGREEN.lsp",
+        "public/downloads/autolisp/commands/RCI.lsp",
+        "public/downloads/autolisp/commands/RCQTO.lsp",
+        "public/downloads/autolisp/commands/RCR.lsp",
+        "public/downloads/autolisp/commands/RCURVE.lsp",
+        "public/downloads/autolisp/commands/RNDCAP.lsp",
+        "public/downloads/autolisp/commands/RROT.lsp",
+        "public/downloads/autolisp/commands/RSCALE.lsp",
+        "public/downloads/autolisp/commands/RTA.lsp",
+        "public/downloads/autolisp/commands/RTAX.lsp",
+        "public/downloads/autolisp/commands/RTLA.lsp",
+        "public/downloads/autolisp/commands/SELECTBYCOLOR.lsp",
+        "public/downloads/autolisp/commands/SELECTBYHATCHFILL.lsp",
+        "public/downloads/autolisp/commands/SELECTBYLINETYPE.lsp",
+        "public/downloads/autolisp/commands/SELECTSIMILARBYCOLOR.lsp",
+        "public/downloads/autolisp/commands/SHARPCORNERS.lsp",
+        "public/downloads/autolisp/commands/SUPERBREAK.lsp",
+        "public/downloads/autolisp/commands/T2M.lsp",
+        "public/downloads/autolisp/commands/TEXTFLIP.lsp",
+        "public/downloads/autolisp/commands/THICKLINES1.lsp",
+        "public/downloads/autolisp/commands/THICKLINES2.lsp",
+        "public/downloads/autolisp/commands/TQSEL.lsp",
+        "public/downloads/autolisp/commands/TQSELA.lsp",
+        "public/downloads/autolisp/commands/TWINOFFSET.lsp",
+        "public/downloads/autolisp/commands/TXT2DIM.lsp",
+        "public/downloads/autolisp/commands/TXTLIST.lsp",
+        "public/downloads/autolisp/commands/TXTMRG.lsp",
+        "public/downloads/autolisp/commands/TXTMRGCFG.lsp",
+        "public/downloads/autolisp/commands/TXTMRGROT.lsp",
+        "public/downloads/autolisp/commands/TYLSEL.lsp",
+        "public/downloads/autolisp/commands/UNISOSEL.lsp",
+        "public/downloads/autolisp/commands/UNWRAPTEXT.lsp",
+        "public/downloads/autolisp/commands/VP2PL.lsp",
+        "public/downloads/autolisp/commands/VPL.lsp",
+        "public/downloads/autolisp/commands/VPLA.lsp",
+        "public/downloads/autolisp/commands/VPLAYFRZ.lsp",
+        "public/downloads/autolisp/commands/VPLAYTHAWALL.lsp",
+        "public/downloads/autolisp/commands/VPLAYTHW.lsp",
+        "public/downloads/autolisp/commands/VPU.lsp",
+        "public/downloads/autolisp/commands/VPUA.lsp",
+        "public/downloads/autolisp/commands/WQSEL.lsp",
+        "public/downloads/autolisp/commands/XRADPICK.lsp",
+        "public/downloads/autolisp/commands/XRL.lsp",
+        "public/downloads/autolisp/commands/XRLA.lsp",
+        "public/downloads/autolisp/commands/XRLCONFIG.lsp",
+        "public/js/autolisp.css",
+        "public/js/autolisp.js"
       ]
+    },
+    {
+      "type": "copy_files",
+      "files": [
+        {
+          "source": "data/cad/autolisp/release/page.html",
+          "path": "cad/autolisp/index.html"
+        }
+      ]
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "bde4fa11d34006a5f96436c1c6286a6a6c086b97ee9e0bd5e139e94c31c6f0a9"
+  "checksum": "db126fd1dd7f12ee65656ce2a43825c11a8918144904eca2948910f2522a3ea7"
 }

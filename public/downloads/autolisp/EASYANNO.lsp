@@ -32,7 +32,7 @@
 
 (setq *RTG-MIN-LENGTH* 0.1)
 
-(setq *RTG-OMIT-RADII* (list 10.0 15.0))
+(setq *RTG-OMIT-RADII* nil)
 
 (setq *RTG-NEAR-DIST*  10.0)
 
@@ -709,7 +709,7 @@
       ((= pick -1)
        (foreach row *RADCFG-TABLE* (set (car row) (cadr row)))
        (setq *RTG-MAX-RADIUS*  nil
-             *RTG-OMIT-RADII*  (list 10.0 15.0)
+             *RTG-OMIT-RADII*  nil
              *RTG-PLACEMODE*   "Auto"
              *RTG-AUTO-LOGIC*  "OR")
        (princ "\n  All values reset to defaults."))
@@ -920,7 +920,7 @@
 
 (setq *RTGLA-MAX-RADIUS*   1500.0)
 
-(setq *RTGLA-OMIT-RADII*   (list 10.0))
+(setq *RTGLA-OMIT-RADII*   nil)
 
 (setq *RTGLA-MIN-LENGTH*   10.0)
 
@@ -1712,7 +1712,7 @@
 
 (setq *dc-tolerance* 250.0)
 
-(setq *dc-arrow-block* "dim-block-arrow-1")
+(setq *dc-arrow-block* "DIM-ARROW")
 
 (defun c:DCCFG (/ newval newtol run)
   (princ "\n--- DCOMBO CONFIG ---")
