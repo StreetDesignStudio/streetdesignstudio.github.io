@@ -2,7 +2,7 @@
 .sl-markdown-content .sign-chart-actions>*,.sl-markdown-content .sign-library-actions>*{margin:0}
 .sign-cart-shell[hidden]{display:none}
 .sign-cart-shell button,.sign-bulk-options summary{border:1px solid var(--sl-color-gray-5);border-radius:.35rem;background:var(--sl-color-bg);color:var(--sl-color-text);font:inherit;font-size:.85rem;cursor:pointer;padding:.4rem .65rem}
-.sign-cart-shell .sign-cart-open,.sign-cart-dialog [data-cart-download]{background:var(--sl-color-text-accent);color:var(--sl-color-bg);border-color:var(--sl-color-text-accent);font-weight:650}
+.sign-cart-shell .sign-cart-open,.sign-cart-dialog [data-cart-dwg]{background:var(--sl-color-text-accent);color:var(--sl-color-bg);border-color:var(--sl-color-text-accent);font-weight:650}
 .sign-cart-open strong{padding-inline-start:.3rem}
 .sign-bulk-options summary{list-style:none}.sign-bulk-options{position:relative}.sign-bulk-options>div{position:absolute;z-index:5;inset-block-start:calc(100% + 4px);min-width:13rem;display:grid;gap:.4rem;padding:.55rem;border:1px solid var(--sl-color-gray-5);border-radius:.45rem;background:var(--sl-color-bg);box-shadow:0 6px 18px #001b2417}.sign-bulk-options>div>a{font-size:.82rem}
 .sign-cart-dialog{max-width:min(34rem,calc(100vw - 1.4rem));width:100%;max-height:80vh;position:fixed;inset:0;margin:auto!important;padding:1rem;border:1px solid var(--sl-color-gray-5);border-radius:.6rem;color:var(--sl-color-text);background:var(--sl-color-bg);box-shadow:0 1rem 4rem #001b2440}
@@ -52,3 +52,6 @@
 .legend-layout .legend-note{grid-column:1/-1;font-size:.7rem;line-height:1.35;margin:0!important;color:var(--sl-color-gray-3)}
 .sign-cart-dialog footer{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
 @media(max-width:31rem){.legend-layout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sign-cart-dialog [data-cart-save]{display:block;width:fit-content;margin:.4rem 0 .7rem;padding:.45rem .65rem;border:1px solid var(--sl-color-text-accent);border-radius:.35rem;font-size:.85rem;font-weight:650;overflow-wrap:anywhere}
+.sign-cart-dialog [data-cart-save][hidden]{display:none}

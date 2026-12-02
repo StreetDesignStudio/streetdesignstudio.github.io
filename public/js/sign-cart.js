@@ -7,6 +7,13 @@
   const items=pick('data-cart-items'), status=pick('data-cart-status'), clear=pick('data-cart-clear'), download=pick('data-cart-download');
   const grid=pick('data-legend-grid'), preview=pick('data-legend-preview'), caption=pick('data-legend-caption');
   const previous=pick('data-legend-prev'), next=pick('data-legend-next'), pdf=pick('data-cart-pdf');
+  // Upgrade already-published cart shells as well as newly built pages.
+  let dwg=pick('data-cart-dwg'), saveLink=pick('data-cart-save');
+  if(dialog){
+    download.textContent='Download sign legend ZIP';
+    if(!dwg){dwg=el('button','Download legend DWG');dwg.type='button';dwg.setAttribute('data-cart-dwg','');download.after(dwg);}
+    if(!saveLink){saveLink=el('a');saveLink.setAttribute('data-cart-save','');saveLink.setAttribute('data-no-confirm','');saveLink.hidden=true;status.after(saveLink);}
+  }
   const layoutKey='sss-sign-legend-layout-v1', fields={title:pick('data-layout-title'),columns:pick('data-layout-columns'),
     rows:pick('data-layout-rows'),page:pick('data-layout-page'),cellScale:pick('data-layout-scale')};
   const whole=(v,lo,hi,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;};
@@ -16,14 +23,20 @@
       page:fields.page?.value||'tabloid-landscape',cellScale:Number(fields.cellScale?.value)||1};
   }
   const perTable=()=>{const l=layout();return l.columns*l.rows;};
-  const fileStem=fallback=>{const t=layout().title.toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');return t||fallback;};
+  const fileStem=(title,fallback)=>{const t=title.toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');return t||fallback;};
   const nodes=new Map();
   for(const input of document.querySelectorAll('input[data-cart-select]')){
     const id=input.dataset.cartSelect;
     if(!nodes.has(id))nodes.set(id,[]);
     nodes.get(id).push(input);
   }
-  let groups=[],selected=new Set(),catalog,catalogRequest,busy=false,persistent=true,tableIndex=0;
+  let groups=[],selected=new Set(),catalog,catalogRequest,busy=false,persistent=true,tableIndex=0,prepared=null;
+  function clearPrepared(){
+    if(prepared)URL.revokeObjectURL(prepared.url);
+    prepared=null;
+    if(saveLink){saveLink.hidden=true;saveLink.removeAttribute('href');saveLink.removeAttribute('download');saveLink.textContent='';}
+  }
+  const selectionSignature=(list,settings)=>JSON.stringify({groups:list,layout:settings});
   const idsOf=group=>group.records.map(r=>typeof r==='string'?r:r?.id).filter(id=>typeof id==='string'&&id);
   const cleaned=list=>(Array.isArray(list)?list:[]).filter(g=>g&&typeof g.sheetId==='string'&&Array.isArray(g.records))
     .map(g=>({sheetId:g.sheetId,label:String(g.label||g.sheetId),records:[...new Set(idsOf(g))]})).filter(g=>g.records.length);
@@ -56,7 +69,7 @@
   }
   async function options(){
     if(catalog)return catalog;
-    if(!catalogRequest)catalogRequest=fetch(base+'/data/sign-block-options.json').then(response=>{
+    if(!catalogRequest)catalogRequest=fetch(base+'/data/sign-block-options.json',{cache:'no-cache'}).then(response=>{
       if(!response.ok)throw Error('The sign file list could not load. Try again.');
       return response.json();
     }).then(records=>catalog=new Map(records.map(r=>[r.id,r]))).catch(error=>{catalogRequest=null;throw error;});
@@ -113,10 +126,13 @@
     pick('data-cart-order-label').hidden=!selected.size;
     clear.disabled=busy||!selected.size;download.disabled=busy||!selected.size||Boolean(catalog&&[...selected].some(id=>!catalog.has(id)));
     if(pdf)pdf.disabled=download.disabled;
+    if(dwg)dwg.disabled=download.disabled;
+    const layoutFields=pick('data-legend-layout');if(layoutFields)layoutFields.disabled=busy;
     if(!selected.size)status.textContent='No signs selected.';
   }
   function sync(updated){
     const live=cleaned(updated),ids=new Set(live.flatMap(g=>g.records));
+    if(prepared&&selectionSignature(live,layout())!==prepared.selection)clearPrepared();
     const manualIds=new Set(live.find(g=>g.sheetId===manual)?.records);
     for(const id of new Set([...selected,...ids]))for(const input of nodes.get(id)||[]){
       input.checked=manualIds.has(id);input.indeterminate=ids.has(id)&&!manualIds.has(id);
@@ -129,8 +145,9 @@
   function store(updated){
     const live=alphabetize(cleaned(updated));
     try{localStorage.setItem(key,JSON.stringify(live));}catch{persistent=false;}
-    if(status)status.textContent='';
     sync(live);
+    if(status)status.textContent=prepared?prepared.message:'';
+    if(!selected.size&&status)status.textContent='No signs selected.';
   }
   function toggle(id,on){
     const list=stored();
@@ -192,24 +209,34 @@
   clear.addEventListener('click',()=>{if(!busy){tableIndex=0;store([]);}});
   async function exportLegend(kind){
     if(busy||!selected.size)return;
-    const snapshot=cleaned(groups),settings=layout();busy=true;review();
-    status.textContent=kind==='pdf'?'Preparing PDF chart…':'Preparing sign legend…';
+    const snapshot=cleaned(groups),settings=layout(),selection=selectionSignature(snapshot,settings);
+    clearPrepared();busy=true;review();
+    status.textContent=kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing native DWG legend…':'Preparing sign legend ZIP…';
     try{
       const catalog=await options(),ordered=alphabetize(snapshot).map(g=>({...g,records:g.records.map(id=>catalog.get(id))}));
       const records=[...new Set(ordered.flatMap(g=>g.records))];if(records.some(r=>!r))throw Error('Remove unavailable drawings and try again.');
       const blob=await window.SSSBuildSignZip(records,(n,total)=>{status.textContent='Preparing legend · '+n+' of '+total+' drawing files';},ordered,settings,kind);
-      const objectURL=URL.createObjectURL(blob),a=el('a');
-      a.download=kind==='pdf'?fileStem('SIGN-LEGEND-CHART')+'.pdf':fileStem('LADOT-SIGN-LEGEND')+'.zip';a.href=objectURL;document.body.append(a);a.click();a.remove();
-      setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
-      status.textContent=kind==='pdf'?'Downloaded the PDF sign chart.':'Downloaded the sign legend and '+records.length+' individual DWG'+(records.length===1?'':'s')+'.';
+      if(selection!==selectionSignature(groups,layout()))throw Error('The selection changed while the file was being prepared. Try again.');
+      const extension=kind==='pdf'?'pdf':kind==='native-dwg'?'dwg':'zip';
+      const filename=fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
+      const url=URL.createObjectURL(blob);
+      const message=filename+' is ready. If the download did not start, use the Save link below.';
+      prepared={url,selection,message};
+      saveLink.href=url;saveLink.download=filename;saveLink.textContent='Save '+filename;saveLink.hidden=false;
+      status.textContent=message;
+      // Keep the result reachable: a browser may block an automatic save after CAD generation.
+      // This link is only released when a new result replaces it or the selection changes.
+      try{saveLink.click();}catch{/* The visible Save link remains usable with a fresh user click. */}
     }catch(error){status.textContent='Download failed. '+(error?.message||'Try again.');}finally{busy=false;review();}
   }
-  download.addEventListener('click',()=>exportLegend('dwg'));
+  download.addEventListener('click',()=>exportLegend('zip'));
+  dwg?.addEventListener('click',()=>exportLegend('native-dwg'));
   pdf?.addEventListener('click',()=>exportLegend('pdf'));
+  window.addEventListener('pagehide',event=>{if(!event.persisted)clearPrepared();});
   try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}');for(const [k,f] of Object.entries(fields))if(f&&saved[k]!==undefined)f.value=saved[k];}catch{}
   for(const f of Object.values(fields))f?.addEventListener('input',()=>{
     try{localStorage.setItem(layoutKey,JSON.stringify(layout()));}catch{}
-    tableIndex=0;drawPreview();
+    clearPrepared();status.textContent='';tableIndex=0;drawPreview();
   });
   shell.hidden=false;sync(stored());
   if(new URL(location.href).searchParams.get('cart')==='1')show();

@@ -840,6 +840,7 @@ window.__ready(() => {
   const FILE = /\.(dwg|dxf|zip|lsp|lin|ctb|dwt|scr|dgn|xlsx|csv|svg)(\?|#|$)/i;
   const LABEL = /\b(pdf|download|dwg|zip|dxf)\b/i;
   const isDownload = el => {
+    if (el.closest('[data-no-confirm]')) return false;
     if (el.matches('a[href]')) return el.hasAttribute('download') || FILE.test(el.getAttribute('href'));
     return el.matches('button') && LABEL.test(el.textContent) && !/^\s*copy\b/i.test(el.textContent) && !el.closest('[data-no-confirm]');
   };
