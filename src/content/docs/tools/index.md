@@ -13,6 +13,7 @@ tableOfContents: false
 <a href="/search/"><b>Standards search</b><span>Find a provision, sheet number or sign code.</span></a>
 </section><section><h2>CAD</h2>
 <a href="/cad/"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>
+<a href="/cad/autolisp/"><b>AutoLISP commands</b><span>Eight suites of drafting commands, with a guide for each.</span></a>
 <a href="/signs/?import=1"><b>Sign legend from plan sheets</b><span>Read a PDF or paste a screenshot, then download the legend DWG.</span></a>
 <a href="/markings/cad/?edit=pavetext"><b>Pavement text block</b><span>Any legend in FHWA elongated letters, as a DWG.</span></a>
 <a href="/markings/cad/?edit=crosswalk"><b>Crosswalk and bike crossing blocks</b><span>Crosswalks, green bike crossings and limit lines to your dimensions.</span></a>

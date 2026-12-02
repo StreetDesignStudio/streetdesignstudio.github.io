@@ -120,6 +120,7 @@ export default defineConfig({
           { label: 'Pavement markings', link: '/markings/cad/' },
           { label: 'Signals and survey', link: '/signals/cad/' },
           { label: 'Line types', link: '/markings/line-types/#cad-line-types' },
+          { label: 'AutoLISP commands', link: '/cad/autolisp/' },
           { label: 'Custom blocks', link: '/cad/#make' },
           { label: 'Setup files', link: '/cad/#setup' },
         ] },
