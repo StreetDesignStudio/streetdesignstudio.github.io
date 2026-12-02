@@ -67,13 +67,16 @@
   },
   "focused_release_validation": {
     "unit_tests_passed": 23,
-    "combined_operations": "PASS",
-    "main_site_fixture_bytes": 319423717,
+    "combined_operations": "PASS against the exact deployed artifact",
+    "main_site_fixture_bytes": 321083686,
     "indexed_pages_before": 2766,
     "indexed_pages_after": 2766,
-    "retired_search_chunks": 255,
-    "fixture_scope": "All local HTML retained; ten configured media-shard prefixes omitted without rewriting HTML. Publication verifies the exact deployed artifact independently.",
-    "deployment_lookup": "Unfiltered recent runs with local success, workflow, repository and deploy-completion checks; avoids an observed stale status-filtered GitHub listing."
+    "retired_search_chunks": 773,
+    "fixture_scope": "Exact downloaded GitHub Pages artifact, verified by SHA-256 before safe extraction. All artifact files retained except explicitly retired generated assets.",
+    "deployment_lookup": "Unfiltered recent runs with local success, workflow, repository and deploy-completion checks; avoids an observed stale status-filtered GitHub listing.",
+    "baseline_artifact_id": 15555339353,
+    "baseline_artifact_sha256": "1d73014fe086171a17f01fd09f197eae13d4ecaa915e98a22c9454c3852da581",
+    "viewer_script_pages": 2768
   },
   "browser_review": {
     "desktop_pages": [
@@ -89,6 +92,7 @@
     ],
     "horizontal_overflow": false,
     "enlarge_and_full_resolution_zoom": "PASS",
-    "source_and_svg_links": "PASS"
+    "source_and_svg_links": "PASS",
+    "reviewed_page_bytes_match_exact_release": true
   }
 }

@@ -81,7 +81,7 @@
     },
     "data/illustrations/review.json": {
       "before": "fc26253b995e60668b50586bc80a31eb8abc63be67315aacde52f764fb43051a",
-      "after": "7c059a471316ee8aca2a64415e7035b4453d3114a199f60649d7c6599701ac48"
+      "after": "36ca5fd509e0343f6a885a2f38b3a3d0236d401a083cdf6c3e0af1011b4c496d"
     },
     "data/reference/illustration-active-catalog.json": {
       "before": null,
@@ -89,7 +89,7 @@
     },
     "data/reference/illustration-release.json": {
       "before": null,
-      "after": "205fe149ac946bacb57fa0f6555bfd1bf1af63a6f03eafb2b8d8e35f95e5b1d1"
+      "after": "93623998e8c848f19ab5c5fff0c74bcadff6d9abd1578582d8914b6199d112ec"
     },
     "data/reference/illustration-source-corrections.json": {
       "before": null,
@@ -97,7 +97,7 @@
     },
     "data/reference/illustration-viewer-cache-release.json": {
       "before": null,
-      "after": "b0d2f87913b830de7d8dd1213a00c535b98f1b3ed49ba12548c48136f75d3ca9"
+      "after": "b5dbf2a958e3b505d468a53e67113f0597df9cf5ccc58f68bf934c8730233433"
     },
     "data/reference/pagefind-release.json": {
       "before": null,
@@ -196,5 +196,5 @@
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "27e59a34e2e8be2453416d0a1c412a0fdcad3977d2b6332234bb07db9a302f67"
+  "checksum": "02068e38e51874386f0d11d2612fb28c29503dfbbf75a7f078dbb81828456e95"
 }

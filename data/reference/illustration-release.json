@@ -44,7 +44,7 @@
     }
   ],
   "expected_count": 94,
-  "baseline_catalog_sha256": "44b86c67eb59c0badb50ae05e3478fe781562778450728297dfc9b8c27a11d3b",
+  "baseline_catalog_sha256": "9456a8d27ec5df9a265c14bbb833dcbb987c17a40c132edb52a31a24d8d88ec6",
   "pages": {
     "ada/curb-ramps/01-pages-1-19/index.html": {
       "before_sha256": "9a9b992db897d18ca915a4b1db5b455aeb7f72da4ada19eb6d4ad5d1d7532c37"
