@@ -1,0 +1,58 @@
+/* Presets are explicit starting points. They never replace a restored view on load. */
+export const TASK_PRESETS={
+  concept:{label:'Concept basemap',references:['county_street_centerlines','curbs','back_sidewalk','driveways'],
+    detail:'Street centerlines, curb faces, sidewalks and driveways. Zoom in for detailed geometry.'},
+  traffic:{label:'Traffic observations',references:['county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
+    detail:'Volumes, turning counts, speeds, and walk/bike counts. Your observation year filter stays in effect.'},
+  curb:{label:'Curb and sidewalk context',references:['curbs','back_sidewalk','driveways','ramp_inventory','osm_kerbs','pasadena_curb_markings'],
+    detail:'Curb faces, sidewalks, driveways and access ramp records. Coverage and source dates vary by place.'}
+};
+
+export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,referenceReady=()=>false}={}){
+  const preset=TASK_PRESETS[id];if(!preset)return null;
+  const requestedStreet=Object.values(streetSpecs).filter(spec=>preset.groups?.includes(spec.group)&&spec.kind==='observed').map(spec=>spec.id);
+  const street=requestedStreet.filter(streetReady),reference=preset.references.filter(referenceReady);
+  return {...preset,street,reference,ready:Boolean(id==='traffic'?street.length:reference.length),
+    unavailable:requestedStreet.length-street.length+preset.references.length-reference.length};
+}
+
+export function setupMapTaskPresets({root,layers,references,setQuery}){
+  const buttons=[...root.querySelectorAll('[data-map-task]')],status=root.querySelector('#map-task-status');
+  if(!buttons.length||!status)return()=>{};
+  let active=null;
+  const resolve=id=>resolveTaskPreset(id,{
+    streetSpecs:layers?.specs,
+    streetReady:id=>Boolean(layers?.index?.[id]?.count>0&&layers.index[id].tiles),
+    referenceReady:id=>references?.specs?.get(id)?.row?.querySelector('input')?.disabled===false
+  });
+  const same=(a,b)=>a.length===b.length&&a.every(id=>b.includes(id));
+  function mark(id){for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mapTask===id));}
+  function sync(){
+    if(!active)return;
+    if(!same(layers?.getState()||[],active.street)||!same(references?.getState()||[],active.reference)){
+      active=null;mark(null);status.textContent='Custom layer selection. Choose a preset to start another task.';
+    }
+  }
+  for(const button of buttons){
+    const preset=resolve(button.dataset.mapTask);
+    button.disabled=!preset?.ready;
+    button.onclick=()=>{
+      const selected=resolve(button.dataset.mapTask);if(!selected||button.disabled)return;
+      try{
+        layers?.setState(selected.street);references?.setState(selected.reference);
+        const street=layers?.getState()||[],reference=references?.getState()||[];
+        setQuery({l:street.length?street.join(','):null,r:reference.length?reference.join(','):'none'},{push:true});
+        active={street,reference};mark(button.dataset.mapTask);
+        status.textContent=selected.label+' · '+selected.detail+(selected.unavailable?' Some sources are unavailable; the available layers are selected.':'');
+      }catch{
+        active=null;mark(null);status.textContent='Some preset layers could not load. Open Layers to adjust the selection.';
+      }
+    };
+  }
+  const changed=event=>{
+    if(event.target?.closest('[data-dl],[data-view],[data-ref-layer],#map-clear-layers,#map-reset'))queueMicrotask(sync);
+  };
+  const restored=()=>queueMicrotask(sync);
+  root.addEventListener('click',changed);root.addEventListener('change',changed);window.addEventListener('popstate',restored);
+  return()=>{root.removeEventListener('click',changed);root.removeEventListener('change',changed);window.removeEventListener('popstate',restored);for(const button of buttons)button.onclick=null;};
+}

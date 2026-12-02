@@ -16,6 +16,15 @@
     <a href="%%BASE%%/map/data/">Sources &amp; downloads</a>
     <button id="map-reset" type="button" title="Reset place, layers, year and camera; keep your sketch">Reset map</button>
   </div>
+  <section class="um-task-presets" aria-labelledby="map-task-label">
+    <span id="map-task-label" class="um-task-label">Start with a map task</span>
+    <div class="um-task-options" role="group" aria-label="Map task presets">
+      <button type="button" data-map-task="concept" aria-pressed="false" disabled>Concept basemap</button>
+      <button type="button" data-map-task="traffic" aria-pressed="false" disabled>Traffic observations</button>
+      <button type="button" data-map-task="curb" aria-pressed="false" disabled>Curb and sidewalk context</button>
+    </div>
+    <p id="map-task-status" class="um-task-status" role="status">Choose a starting set of layers, then adjust any layer. Your location and year filter stay in place.</p>
+  </section>
   <div id="atlas-results" class="um-search-results" aria-live="polite"></div>
   <p id="map-status" class="um-status" role="status" hidden></p>
   <div class="um-workspace">
@@ -77,6 +86,6 @@
   <noscript><p>The map needs JavaScript. <a href="%%BASE%%/regions/">Browse municipal and agency standards</a> or <a href="%%BASE%%/map/data/">open source downloads</a>.</p></noscript>
 </div>
 <link rel="stylesheet" href="%%BASE%%/vendor/map/maplibre-gl.css">
-<link rel="stylesheet" href="%%BASE%%/js/map/unified.css">
+<link rel="stylesheet" href="%%BASE%%/js/map/unified.css?v=c6c03f65573c">
 <link rel="stylesheet" href="%%BASE%%/js/map/cad-export.css">
-<script type="module" src="%%BASE%%/js/map/main.js?v=20261202-cad"></script>
+<script type="module" src="%%BASE%%/js/map/main.js?v=424eaee64710"></script>

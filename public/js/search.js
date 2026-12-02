@@ -3,6 +3,15 @@
   const base = '';
   const clean = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const compact = s => clean(s).replace(/ /g, '');
+  // Natural task questions share vocabulary without changing literal drawing/sign IDs.
+  const filler = new Set(['a','an','and','are','be','can','do','does','for','how','i','is','of','should','the','to','what']);
+  const terms = {bike:'bicycle',bikes:'bicycle',bicycles:'bicycle',lanes:'lane',wide:'width',widths:'width',paths:'path',buffers:'buffer',markings:'marking'};
+  function taskWords(value) {
+    return clean(value).replace(/\bcycle tracks?\b/g,'separated bicycle lane')
+      .replace(/\bprotected (?:bike|bicycle) lanes?\b/g,'separated bicycle lane')
+      .split(' ').filter(word=>word && !filler.has(word)).map(word=>terms[word]||word);
+  }
+  const taskKey = value => [...new Set(taskWords(value))].sort().join(' ');
   // Hyphens distinguish California designations, e.g. G1-4(CA) and G14(CA).
   function designation(raw) {
     let id=raw.trim().toUpperCase().replace(/[–—−]/g,'-').replace(/\(([^()]*)\)/g,(_,part)=>{
@@ -27,11 +36,12 @@
   }
   function catalog() {
     return catalogPromise ||= Promise.all([json(window.SSSAgency?.active ? 'collections/'+window.SSSAgency.active : 'search-catalog'), json('retired'), json('glossary')]).then(([rows, retired, glossary]) => {
-      const records = rows.map(([path, label, tag, keys]) => ({
-        url: base + path, label, tag, names: clean(label),
-        hay: clean(label + ' ' + tag + ' ' + path.replaceAll('/', ' ') + ' ' + keys.join(' ')),
-        keys: keys.map(compact), exact:keys.map(designation)
-      }));
+      const records = rows.map(([path, label, tag, keys]) => {
+        const hay = clean(label + ' ' + tag + ' ' + path.replaceAll('/', ' ') + ' ' + keys.join(' '));
+        return {url:base+path, label, tag, names:clean(label), hay, words:hay.split(' '),
+          taskWords:[...new Set(taskWords(hay))], taskKeys:keys.map(taskKey),
+          keys:keys.map(compact), exact:keys.map(designation)};
+      });
       const signIds=new Map();
       for(const row of records)if(row.tag==='Signs')for(const code of row.exact){
         if((/^[A-Z]{1,5}-?\d/.test(code)||row.url.includes('/signs/plan-')||row.url.includes('/signs/cad/#block-')||row.url.includes('#plan-'))&&!signIds.has(code))signIds.set(code,[]);
@@ -110,6 +120,8 @@
     const retired=!issuer && !window.SSSAgency?.active && (!scope || ['Caltrans','Signs','CA MUTCD'].includes(scope)) ? withdrawn.get(id) : null;
     const words = phrase.split(' '), expanded = synonyms.get(phrase);
     const signCode=signIds.has(id)||/^[A-Z]{1,5}-?\d/.test(id);
+    const natural = !/\d/.test(query) && !signCode, intentWords = natural ? taskWords(query) : [];
+    const intent = natural ? taskKey(query) : '';
     const priority = {'CA MUTCD': 6, LADOT: 5, Caltrans: 5, 'LA BOE': 4};
     const hits = [];
     const pool=(!scope||scope==='Signs')&&signIds.has(id)?signIds.get(id):records;
@@ -118,18 +130,23 @@
       if (issuer && !window.SSSAgency.inScope(record.url,issuer))continue;
       if (scope && scope !== record.tag) continue;
       const exact=record.exact.includes(id);
+      const taskAlias=natural && intentWords.length>=2 && record.taskKeys.includes(intent);
       if(retired&&!(exact&&record.tag==='Signs'&&record.url.includes('/signs/plan-')))continue;
       if(match==='exact' && !exact && designation(record.label)!==id)continue;
       let score;
       if (exact) score = record.tag==='Signs' && signCode ? 155 : 135;
       else if (record.keys.includes(code)) score = 120;
+      else if (taskAlias) score = 118;
       else if (record.names === phrase) score = 110;
       else if (record.names.includes(phrase)) score = 78;
-      else if (words.every(w => record.hay.split(' ').some(term=>term===w || (w.length>=3 && term.startsWith(w))))) score = 55;
+      else if (words.every(w => record.words.some(term=>term===w || (w.length>=3 && term.startsWith(w))))) score = 55;
+      else if (intentWords.length && intentWords.every(w=>record.taskWords.some(term=>term===w || (w.length>=3 && term.startsWith(w))))) score = 53;
       else if (expanded && record.hay.includes(expanded)) score = 43;
       else if (code.length >= 2 && /\d/.test(code) && record.keys.some(k => k.startsWith(code))) score = 38;
       else continue;
       if (exact && request && record.label.includes(' · CAD from issued artwork · ')) score += 8;
+      // A curated comparison answers a task directly. Source/agency filters above still win.
+      if (natural && (exact || taskAlias) && /\bcomparison\b/.test(record.names)) score += 12;
       if (record.url.includes('/keywords/#')) score -= 10;
       if (record.url.includes('/topics/') && !/\d/.test(query)) score += 5;
       if (record.url.endsWith('/standard-plans/') && phrase === clean(record.url.split('/').at(-3))) score += 42;
@@ -183,7 +200,7 @@
   const matching=form.elements.match, suggestions=document.getElementById('query-guesses');
   const clear=document.getElementById('standards-clear');
   matching.value=params.get('match')||'all';
-  const vocabulary=['accessible parking','bus stop','bus boarding island','bicycle lane','California MUTCD','crosswalk','curb ramp','delineator','driveway','intersection','pavement marking','pedestrian refuge','protected intersection','traffic signal','transit signal priority','turn pocket','yield line'];
+  const vocabulary=['accessible parking','bus stop','bus boarding island','bicycle lane','bike lane width','lane width','bikeway design','California MUTCD','crosswalk','curb ramp','delineator','driveway','intersection','pavement marking','pedestrian refuge','protected intersection','traffic signal','transit signal priority','turn pocket','yield line'];
   const closeWord=(a,b)=>{let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1]));row=next;}return row[b.length];};
   async function complete(){const q=clean(input.value);suggestions.replaceChildren();if(q.length<2)return;
     for(const term of vocabulary.filter(t=>t.includes(q)||closeWord(q,t)<=Math.min(2,Math.floor(q.length/3))).slice(0,7))suggestions.append(new Option(term,term));

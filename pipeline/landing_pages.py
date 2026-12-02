@@ -10,6 +10,7 @@ from pathlib import Path
 BASE = ''
 CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Markings'),
             ('signals/cad', 'Signals and survey'),
+            ('cad/autolisp', 'AutoLISP'), ('cad/burbank', 'Burbank'),
             ('markings/line-types', 'Line types', 'cad-line-types'), ('cad/base-map', 'Base map'),
             ('cad', 'Custom blocks', 'make'),
             ('cad', 'Setup files', 'setup')]

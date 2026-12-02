@@ -778,11 +778,26 @@ window.__ready(() => {
 
 // Use the published anchors, including raw publisher headings whose IDs live on a parent.
 window.__ready(() => {
-  const control=document.querySelector('.section-jump');
+  let control=document.querySelector('.section-jump');
   const article=document.querySelector('.sl-markdown-content');
-  if(!control || !article || article.querySelector('[data-atlas]'))return;
-  const select=control.querySelector('select');
+  if(!article || article.querySelector('[data-atlas],.unified-map,.studio-home,.standards-search'))return;
   const groups=[...article.querySelectorAll('h2')].filter(h=>!h.closest('details,.reg-page,.operator-book,.publication,.dfig,[hidden]'));
+  if(!control && groups.length>=2){
+    const title=document.querySelector('main h1');
+    if(!title)return;
+    const menu=document.createElement('details');menu.className='page-navigation page-contents-only print:hidden';
+    const summary=document.createElement('summary');summary.textContent='Page contents';
+    summary.setAttribute('aria-label','Page contents');
+    const dropdown=document.createElement('div');dropdown.className='nav-dropdown';
+    control=document.createElement('label');control.className='section-jump';
+    const label=document.createElement('span');label.textContent='On this page';
+    const choice=document.createElement('select');choice.setAttribute('aria-label','Jump to a section');
+    choice.add(new Option('Jump to section…',''));
+    control.append(label,choice);dropdown.append(control);menu.append(summary,dropdown);
+    (title.closest('.section-heading') || title.parentElement).append(menu);
+  }
+  if(!control)return;
+  const select=control.querySelector('select');
   for(const h of groups){
     const name=h.textContent.replace(/\s+/g,' ').trim();
     if(!name)continue;
@@ -835,32 +850,5 @@ window.__ready(() => {
   });
 });
 
-/* Every download takes two clicks: the first click asks, the second one downloads (or builds the PDF). */
-(() => {
-  const FILE = /\.(dwg|dxf|zip|lsp|lin|ctb|dwt|scr|dgn|xlsx|csv|svg)(\?|#|$)/i;
-  const LABEL = /\b(pdf|download|dwg|zip|dxf)\b/i;
-  const isDownload = el => {
-    if (el.closest('[data-no-confirm]')) return false;
-    if (el.matches('a[href]')) return el.hasAttribute('download') || FILE.test(el.getAttribute('href'));
-    return el.matches('button') && LABEL.test(el.textContent) && !/^\s*copy\b/i.test(el.textContent) && !el.closest('[data-no-confirm]');
-  };
-  const disarm = el => {
-    if (!el.dataset.dlArmed) return;
-    el.innerHTML = el.dataset.dlHtml;
-    delete el.dataset.dlArmed; delete el.dataset.dlHtml;
-    el.classList.remove('dl-armed');
-  };
-  document.addEventListener('click', e => {
-    if (!e.isTrusted || e.button !== 0 || e.ctrlKey || e.metaKey) return;
-    const el = e.target.closest('a[href], button');
-    if (!el || el.matches('[data-block-add], .block-zoom') || !isDownload(el)) return;
-    if (el.dataset.dlArmed) { disarm(el); return; }        // second click: download
-    e.preventDefault(); e.stopImmediatePropagation();
-    for (const other of document.querySelectorAll('[data-dl-armed]')) disarm(other);
-    el.dataset.dlArmed = '1';
-    el.dataset.dlHtml = el.innerHTML;
-    el.classList.add('dl-armed');
-    el.textContent = 'Click again to download';
-    setTimeout(() => disarm(el), 6000);
-  }, true);
-})();
+// A deliberate download click starts its action immediately. Async exporters
+// expose progress and retain a save link when the browser blocks automatic saving.

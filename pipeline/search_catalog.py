@@ -5,12 +5,55 @@ import json
 import re
 
 from current_catalog import BASE, PUBLIC, save
-from manual_art import ART, SHEET_COUNTS
 from municipal_scope import is_active_url
 
 CITIES = {'burbank','pasadena','long-beach','palmdale','torrance','gardena','glendora','santa-monica','west-hollywood','culver-city'}
 SCOPES = {'boe':'LA BOE','ladot':'LADOT','ca-mutcd':'CA MUTCD','mutcd':'Federal MUTCD',
           'caltrans':'Caltrans','signs':'Signs','markings':'Markings','topics':'Topics and tools','tools':'Topics and tools'}
+
+# Task language belongs to the applicable page, so scoped collections keep their boundaries.
+TASK_ALIASES = {
+    '/bulletins/lane-widths/': (
+        'Lane width comparison (DIB 94, MPP 531, BOE)',
+        ['lane width', 'lane widths', 'bike lane width', 'bicycle lane width',
+         'minimum bike lane width', 'minimum bicycle lane width', 'minimum lane width',
+         'travel lane width', 'traffic lane width', 'motor vehicle lane width']),
+    '/bulletins/bikeway-design-comparison/': (
+        'Bikeway Design Comparison (CA vs. AASHTO GBF-5)',
+        ['bikeway design', 'bicycle facility selection', 'bike facility selection',
+         'bikeway selection', 'bike lane width', 'bicycle lane width',
+         'minimum bike lane width', 'protected bike lane width',
+         'separated bike lane width', 'cycle track width', 'bike lane buffer',
+         'shared use path width']),
+    '/bulletins/caltrans-dib-94/': (
+        'Caltrans DIB 94: Complete Streets: Contextual Design Guidance',
+        ['lane width', 'bike lane width', 'bicycle lane width',
+         'minimum bike lane width', 'travel lane width', 'traffic lane width']),
+    '/bulletins/caltrans-dib-89-02/': (
+        'Caltrans DIB 89-02: Class IV Bikeway Guidance (Separated Bikeways/Cycle Tracks)',
+        ['protected bike lane width', 'separated bike lane width', 'cycle track width',
+         'bike lane buffer']),
+    '/bulletins/caltrans-hdm-ch1000/': (
+        'Caltrans HDM Ch. 1000: Bicycle Transportation Design (Caltrans Highway Design Manual)',
+        ['bike lane width', 'bicycle lane width', 'minimum bike lane width',
+         'bike path width', 'shared use path width', 'bicycle facility selection']),
+    '/ladot/mpp-531/': (
+        'LADOT MPP 531: Application and Design for Striping, Channelization and Special Signing',
+        ['lane width', 'bike lane width', 'bicycle lane width', 'minimum bike lane width',
+         'travel lane width', 'traffic lane width']),
+}
+
+
+def task_alias_edits(rows):
+    """Exact-value edits for an existing catalog; shared by incremental release preparation."""
+    edits = []
+    for index, row in enumerate(rows):
+        item = TASK_ALIASES.get(row[0])
+        if item:
+            keys = list(dict.fromkeys([*row[3], *item[1]]))
+            if keys != row[3]:
+                edits.append({'pointer': f'/{index}/3', 'route': row[0], 'before': row[3], 'after': keys})
+    return edits
 
 
 def scope_for(url):
@@ -28,6 +71,7 @@ def scope_for(url):
 
 
 def build(root,lookup,details):
+    from manual_art import ART, SHEET_COUNTS
     records = {}
     def add(url,title,key=''):
         if not url.startswith(BASE+'/') or '/s/' in url or not is_active_url(url):
@@ -37,6 +81,8 @@ def build(root,lookup,details):
     for key, entries in lookup.items():
         for label,url in entries:
             add(url,label,key)
+    for route, (title, terms) in TASK_ALIASES.items():
+        for term in terms: add(BASE+route,title,term)
     for route, title, terms in [
         ('/tools/sign-import/', 'Build a sign legend from plan sheets', ['import PDF','PDF sign import','plan sheet sign codes','sign legend from PDF','OCR signs']),
         ('/signs/', 'Sign chart and CAD legends', ['sign cart','sign legend','sign DWG','sign blocks']),

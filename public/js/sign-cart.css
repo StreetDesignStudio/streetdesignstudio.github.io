@@ -55,3 +55,5 @@
 
 .sign-cart-dialog [data-cart-save]{display:block;width:fit-content;margin:.4rem 0 .7rem;padding:.45rem .65rem;border:1px solid var(--sl-color-text-accent);border-radius:.35rem;font-size:.85rem;font-weight:650;overflow-wrap:anywhere}
 .sign-cart-dialog [data-cart-save][hidden]{display:none}
+.sign-cart-dialog [data-cart-save]:focus-visible{outline:3px solid #568cbb;outline-offset:3px}
+.sign-cart-dialog[aria-busy=true] [data-cart-status]{font-weight:600}

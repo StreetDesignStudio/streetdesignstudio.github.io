@@ -143,7 +143,7 @@ const showNavigation = !(id === 'signs' || id.startsWith('signs/') || id === 'de
       <DefaultPageTitle />
       {showNavigation && (nav?.prev || nav?.next || identity.showMap || activeHub || id.includes('/')) && (
         <details class="page-navigation print:hidden">
-          <summary aria-label="Page navigation">Navigate</summary>
+          <summary aria-label="Page contents and nearby pages">Page contents</summary>
           <div class="nav-dropdown">
             <label class="section-jump" hidden><span>On this page</span><select aria-label="Jump to a section"><option value="">Jump to section…</option></select></label>
             {nav?.prev && <a href={nav.prev.href} rel="prev">← {nav.prev.label}</a>}

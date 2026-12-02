@@ -6,6 +6,8 @@ const primary = [
   ['Standards','guides'], ['Map','map'], ['CAD Store','cad'], ['Tools','tools'],
 ];
 const directories = [
+  ['Start a task'],
+  ['Find an applicable width','bulletins/lane-widths'], ['Assemble a sign set','signs'], ['Find a local detail','regions'], ['Walk through an assignment','guide'],
   ['Find a reference'],
   ['Design topics','topics'], ['Design illustrations','illustrations'], ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
   ['Read a manual'],
@@ -50,7 +52,7 @@ const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'
       <a href={BASE+'/regions/?agency='}>Browse all agency libraries</a>
       <span class="nav-group">Reading preferences</span>
       <label>Reading width<select data-pref="width"><option value="auto">Adaptive</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
-      <label>Navigation panels<select data-pref="panels"><option value="auto">Show sidebars</option><option value="focus">Focus on document</option></select></label>
+      <label>Navigation panels<select data-pref="panels"><option value="focus">Compact · page contents</option><option value="auto">Show both sidebars</option></select></label>
       <label>Figure columns<select data-pref="grid"><option value="auto">Automatic</option><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label>
       <label>Sheet size<select data-pref="scale"><option value="fit">Fit page</option><option value="75">75% width</option><option value="100">Full width</option><option value="125">125% width</option><option value="150">150% width</option></select></label>
       <button type="button" data-reset-view>Reset view to defaults</button>

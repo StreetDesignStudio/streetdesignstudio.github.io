@@ -36,6 +36,13 @@
     prepared=null;
     if(saveLink){saveLink.hidden=true;saveLink.removeAttribute('href');saveLink.removeAttribute('download');saveLink.textContent='';}
   }
+  function savePrepared(){
+    if(!prepared||!saveLink)return;
+    status.textContent=prepared.message;
+    // Try the completed download once; its persistent link also works when
+    // browser policy requires a fresh click after asynchronous CAD generation.
+    try{saveLink.click();}catch{status.textContent=prepared.filename+' is ready. Use the Save link below to download it.';}
+  }
   const selectionSignature=(list,settings)=>JSON.stringify({groups:list,layout:settings});
   const idsOf=group=>group.records.map(r=>typeof r==='string'?r:r?.id).filter(id=>typeof id==='string'&&id);
   const cleaned=list=>(Array.isArray(list)?list:[]).filter(g=>g&&typeof g.sheetId==='string'&&Array.isArray(g.records))
@@ -210,7 +217,11 @@
   async function exportLegend(kind){
     if(busy||!selected.size)return;
     const snapshot=cleaned(groups),settings=layout(),selection=selectionSignature(snapshot,settings);
+    // Reusing a prepared result makes a retry a direct save in this click,
+    // without fetching drawings or rebuilding the same DWG, ZIP or PDF.
+    if(prepared?.kind===kind&&prepared.selection===selection){savePrepared();return;}
     clearPrepared();busy=true;review();
+    dialog.setAttribute('aria-busy','true');
     status.textContent=kind==='pdf'?'Preparing PDF chart…':kind==='native-dwg'?'Preparing native DWG legend…':'Preparing sign legend ZIP…';
     try{
       const catalog=await options(),ordered=alphabetize(snapshot).map(g=>({...g,records:g.records.map(id=>catalog.get(id))}));
@@ -221,13 +232,12 @@
       const filename=fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
       const url=URL.createObjectURL(blob);
       const message=filename+' is ready. If the download did not start, use the Save link below.';
-      prepared={url,selection,message};
+      prepared={url,selection,message,kind,filename};
       saveLink.href=url;saveLink.download=filename;saveLink.textContent='Save '+filename;saveLink.hidden=false;
-      status.textContent=message;
       // Keep the result reachable: a browser may block an automatic save after CAD generation.
       // This link is only released when a new result replaces it or the selection changes.
-      try{saveLink.click();}catch{/* The visible Save link remains usable with a fresh user click. */}
-    }catch(error){status.textContent='Download failed. '+(error?.message||'Try again.');}finally{busy=false;review();}
+      savePrepared();
+    }catch(error){status.textContent='Download failed. '+(error?.message||'Try again.');}finally{busy=false;dialog.setAttribute('aria-busy','false');review();}
   }
   download.addEventListener('click',()=>exportLegend('zip'));
   dwg?.addEventListener('click',()=>exportLegend('native-dwg'));

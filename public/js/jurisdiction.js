@@ -1,7 +1,7 @@
 // Reading preferences work independently of agency data and unavailable storage.
 (() => {
   const root=document.documentElement;
-  const defaults={width:'auto',panels:'auto',grid:'auto',scale:'fit'};
+  const defaults={width:'auto',panels:'focus',grid:'auto',scale:'fit'};
   const choices={width:['auto','narrow','wide'],panels:['auto','focus'],grid:['auto','1','2','3']};
   const get=key=>{try{return localStorage.getItem(key);}catch{return null;}};
   const save=(key,value)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch{}};

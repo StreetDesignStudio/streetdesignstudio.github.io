@@ -1,23 +1,242 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "5a87cb894f24fd279e70ecd031ae1d5cf6bc0ca4",
-  "purpose": "Reduce deployment checkout time while preserving the complete commit graph, recovery verification, and all published site files.",
-  "backend_only": true,
+  "baseline_commit": "9c58df89bfcc1678681d7b61668b9f82fd6fb1c9",
+  "purpose": "Apply and time all fourteen production-workflow revisions without rebuilding source pages or CAD assets.",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "391865045401bf314de7d5db4a393d8fc19a31b76c23d074d334622e8d835659",
-      "after": "afe196ffdfc4f8b0b9dcbd18d8e9b13a33c7c58e2dab6be592b817a6c2475946"
+    "astro.config.mjs": {
+      "before": "df9dc0616ae11218a0af043b11d3d163000c821ead3f8b67c2d774edacf407b4",
+      "after": "2e1714ae363ed469931ee8fb274d6444a9f1956c907fc6a13fa99fc51b49905b"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "7dee11000073b573d6deb00c8ad351e7b899240ab2411e2c177bc2315e463b7c",
+      "after": "b1c44526d3faff5983a0f5ac67dc5752c42c0055e95cdbb652ab1587939ba2b8"
     },
     "data/reference/targeted-release.json": {
-      "before": "957ed9a21f183bb76658964d2d8740663c72aa1a281c03fa1050d17fa403efc8",
+      "before": "9213269d51e601a10a2c63ba923fe025b791312642e35493aaf844538ff0ba39",
       "after": "$manifest"
     },
-    "integrations/deployment/DEPLOYMENT_BACKEND.md": {
-      "before": "fe2e4f3cd27f6f4dedd9e22bc9997d8977183a25c250cf31a9acb34c5e484181",
-      "after": "81d279a4788250e238a90bb17b95235feee9502087088a44f836caa4151db325"
+    "data/reference/ux-asset-cache-patches.json": {
+      "before": null,
+      "after": "83a0e253f0c72ed32b9cacdc594dc6daa77deaf7bb782efe0d99057e7205d75e"
+    },
+    "data/reference/ux-guidance-patches.json": {
+      "before": null,
+      "after": "0ce87cb7ea165128411b902962a3fc89b9e5149aa76a861cf387985062635dba"
+    },
+    "data/reference/ux-map-cart-patches.json": {
+      "before": null,
+      "after": "423427edb848309f6e3703a04324e0ac3d70eafe96c74c8f24538a06d041d7ef"
+    },
+    "data/reference/ux-search-index-patches.json": {
+      "before": null,
+      "after": "4b9832647abf5f2dd0944fff82fd46b9ad38ac38b46da2746cf16e2dc8b916a6"
+    },
+    "data/reference/ux-search-lisp-patches.json": {
+      "before": null,
+      "after": "22226269348f17cc0222de5d891ff0e0a85f5591928d4d789f40bf6d6a105556"
+    },
+    "data/reference/ux-shell-patches.json": {
+      "before": null,
+      "after": "ade3e82e0d56240f3d3af057648f1db11ea7e3f1604d6edf70f02e2d23c2e280"
+    },
+    "pipeline/autolisp_catalog_ui.py": {
+      "before": null,
+      "after": "7918ca399d1b42dc55c272a3df51d3ff670a5c9b3bcc0cfdc8f321eb320f17a8"
+    },
+    "pipeline/landing_pages.py": {
+      "before": "9736aedb93fb044db7d140bcf896cd68d35d888ae91fe54b0b73993e4d888729",
+      "after": "e7226b7385d166e70b0e11f9721edc6104a255089690c7bb81c0474f2c83650e"
+    },
+    "pipeline/search_catalog.py": {
+      "before": "f3be86b70c366b0ba367af421da6a60762f9841167a7b3b5c72fc12abc459d52",
+      "after": "05e7a61fcc33d2a82de0c3aa9f947f35310aeed727b690ecdcad829f4dd0c082"
+    },
+    "pipeline/sign_cart_ui.py": {
+      "before": "9b1dbdd3ae3cc7132b34a4fc817bb5493dbe2b1d0d3a5df9bd20d72269db8105",
+      "after": "a6a196fc3340a69cce05cc6ed4b6a5f98921d305dbb709ab64203f192da532f7"
+    },
+    "pipeline/studio_illustrations.py": {
+      "before": "4d325de93ab3c35819815ac0b0fbf95dc4dfbe7597901b5e490e9b11c8f59e89",
+      "after": "6143b2841fdd69112445a66e0076a60dfacaaeea96a80ba95f1586b9e79939d2"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "fc0cad8498df970e7b288aa0048aabd2a5be718a4935c5a1860439471a01877f",
+      "after": "f640b8d3a197679cabb4bec919bbeb9bef25c7c1ac5c80a41a34bdd49efabf32"
+    },
+    "pipeline/test_autolisp_catalog_ui.py": {
+      "before": null,
+      "after": "8efad886711e239c1853b448c09bea899184513dd7e489fb511c692a0835f3dc"
+    },
+    "pipeline/test_map_task_presets.mjs": {
+      "before": null,
+      "after": "efeb810d9714d48c9e0bfd8a98393bd53184dfebf0f29ee11f060e17f08d1f58"
+    },
+    "pipeline/test_search_tasks.mjs": {
+      "before": null,
+      "after": "5e705f4c92f3f8d6ff56457466dd1722d5bdfb04c40c454adc3071ec22a5fd1f"
+    },
+    "pipeline/test_sign_cart.py": {
+      "before": "72bec8592ca4c119c7c89a26124c56f3da33eb22f7f2603f7c0a70982ee6aef7",
+      "after": "c8ec7416162bd0342a44baf94693791e8f53a1afd9ed43199e74befb15260224"
+    },
+    "pipeline/test_sign_cart_download.mjs": {
+      "before": null,
+      "after": "43431cbe19ca8b2d2dc8f91f5c5e35a405841d588a731ddeed9a70e0e6f3d7ba"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "059dc35d1fa2576c8cdc929d5d97385fdfcb6fec8f81271f1b8ebceb72d35056",
+      "after": "3a110fe0476cceb5cb400a121e654c18bee9b8f90d32e7157e2f4bcdb4117392"
+    },
+    "pipeline/topic_reader.py": {
+      "before": "20ef45c08048d0a0fc5e571069414874f62247a604ee113510048fd9296c66f2",
+      "after": "bb27eb32b0198cd5062ac08dd26e34bb25f16fbe2e957cff1e594e063e8dc6af"
+    },
+    "pipeline/ux_shell_release.py": {
+      "before": null,
+      "after": "7eb843f79344c2ab73c4c0d2e2650943c70b90a1e5df8ce45c62bcad58b4077d"
+    },
+    "pipeline/workbench.py": {
+      "before": "666c7e8727b7c809cdbdf8f7ae471d4eab6665e2553d67544e54261174f6cdea",
+      "after": "acd5398bacabfdfaf226189ec27801b92a0e77b69906b379a3e43a474e66b478"
+    },
+    "pipeline/workflow_guidance.py": {
+      "before": null,
+      "after": "c2d5960571f30712c01bbfdf1454514b6db95b9ebb25305d901246cb7fc3fada"
+    },
+    "public/css/production-workflows.css": {
+      "before": null,
+      "after": "46c0fdab000fbee93917abf25bbbb91ab10e680853e1f03d1a44cc56b3c81eb0"
+    },
+    "public/js/autolisp.css": {
+      "before": "7cb49cb988329f033600fb6b630d2598f78ad062fd68f3d5c9f006baf66cba38",
+      "after": "05c693e59c4d7bcc4a8717d15899a3b0a1b3189bb1eddf678d410a6cdefb0859"
+    },
+    "public/js/autolisp.js": {
+      "before": "81ba5e4cc595fecd8bec2e823e5da2060a6b67af4b27911b06de0f51b2a45fc6",
+      "after": "63534f3341e987e14425ba6a612ddbc8c737112f193548f78d3b6d92ac66aa26"
+    },
+    "public/js/jurisdiction.js": {
+      "before": "5eed88ef8b3b6b5a3610bdd1331c194db396a97c252a1db23231a016de6a53e1",
+      "after": "80051102d44b3a6b2099230e552b2b88656bac5505638ebfef4d6692857a580d"
+    },
+    "public/js/map/main.js": {
+      "before": "5d0361572520bc3dc5fa0adaf608121f80f713320119e8f184fbaf954a291f84",
+      "after": "424eaee64710654ff7fd2a74c6e798f74b11dc2d39ef9b15c3ad3fbcff244b0e"
+    },
+    "public/js/map/task-presets.js": {
+      "before": null,
+      "after": "551231f620bb8b9b6ec050bb84cb6e48854560db8e97d63c17895e5be6f9214a"
+    },
+    "public/js/map/unified.css": {
+      "before": "04f66dd7f54f4ffc0180c72982f9e95b9da3779e62566060ee7516d67fc69114",
+      "after": "c6c03f65573c36ed7734f042de8dde6b92dda0311dffcfbf6dabf6ee485917bc"
+    },
+    "public/js/page-tools.js": {
+      "before": "557c2b70ab5f8ad5bb0bb65173a592513f907c060d8674c2c9cc22121bef4c74",
+      "after": "6f864faa135155dbb06df3f089ec7f67334fae16076c88306f415236417fd23d"
+    },
+    "public/js/panel.js": {
+      "before": "b8ff6140a8de4b95afbf5c00f44f1f51fba4c0dc6bffd0181da3cf9e4bfa155e",
+      "after": "ad45d6968c26dd7fcca4f3f54ba85340bc515697aede15c0fcdf7eadd0b46622"
+    },
+    "public/js/search.js": {
+      "before": "c4e02d3855e8f6f878c10dd58415baa8bdd986eca721c99b34f1be3d2ba54bbf",
+      "after": "e7eeac283ec82620970e29cb6fbd8393db76d7724b470536bc8e58742bb918da"
+    },
+    "public/js/sign-cart.css": {
+      "before": "430c1ccb968031653058a21b50c0342960630b9c08dd3a1ddd2dbcb47a8d15e6",
+      "after": "217e5df9bd54e0d6aaaf898f485ce906e4059dd407a703a244bd26016b5a47bc"
+    },
+    "public/js/sign-cart.js": {
+      "before": "6f86d600d23889b3d4abd015bba54b67da19be5a3a9f0398cb3c6ee6dbd67af8",
+      "after": "9b2d3e7b509b0fefe03914f50c44d13510fefd2b249d5a43a1fe1fa066b3432b"
+    },
+    "public/js/site.js": {
+      "before": "3f5894c33e7e7aa2336b8be28d16c7c1c16179d49eb80dc39458c867b31241c7",
+      "after": "ece73b237d956506226753562c7413e0ce2b6b0a8c2ea8bc589d82ee4bc37af6"
+    },
+    "public/js/sliders.js": {
+      "before": "18119bd8f56763432be3f9d542f8dfc09618bdff0ea9fe25172a40e08aa905fd",
+      "after": "e1425c9b1e5a73300e959569e9366555bba7feb1ead57e7c11bb8a218f02d856"
+    },
+    "src/components/Header.astro": {
+      "before": "fa4146d69a03e08d336bb5f04321f03163bc57f91548db448192a00e82ade745",
+      "after": "ba1ef470dc39acbed8fef84238a6a64a46646f3b75d379fe4947719179a468bc"
+    },
+    "src/components/PageTitle.astro": {
+      "before": "7aaef94f8014d091a34bb5285c3f03a4a41a84512a70b0d49d2c6d5a514dd4a9",
+      "after": "2878b3d4c34ff7e42789b7526c6093659084d9eebc6cac206be5e033a5bd806f"
+    },
+    "src/content/docs/cad/autolisp.md": {
+      "before": "580f1ce804f573c0e59882b39e166c74b48005265924b1cca6daa56137d149ed",
+      "after": "9673a05aa2e651ca8dfde8aa055b96a6d3806749cc025a1273d00eb521599a67"
+    },
+    "src/content/docs/guide/index.md": {
+      "before": "9c68cc6d30b376f3d2420327da5bc296385980fe123337bfe258c249ac21ab52",
+      "after": "0598b21a29c6bc525f2f74a586d7e392a1af7863f0e617608a41c53b42e664bb"
+    },
+    "src/content/docs/tools/index.md": {
+      "before": "2e48b0a5d3d7ab843c5f170b3c5af705e46f44dadb937202f9214542a05c4003",
+      "after": "02f4488d266906d461febd1ff063504158f1c090be4168ef05e32f601744280e"
+    },
+    "src/content/docs/tools/sign-import/index.md": {
+      "before": "4748d059389a1c8bb76ee258d2d902137df720a5c289b263f8fef25038f0a0b5",
+      "after": "63f852afe0b5a1f1d82d52b2a632bdbaf544c8ae35f86728e528b405eb76d154"
+    },
+    "src/map/unified.html": {
+      "before": "10a88742226d0036644ca946b1b26ea6a408edd1aa036023e56cd2c80dcf44b6",
+      "after": "197c1bf6e97a0aea1e7828e0c46ece8fac8d7a6e506ba21c83e1e274ac2ac387"
     }
   },
-  "operations": [],
-  "checksum": "dbe4b184fe3f5a07e12bfa9a21b71756930f34f36481e91c2435b9094d8e91d8"
+  "operations": [
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/css/production-workflows.css",
+        "public/js/autolisp.css",
+        "public/js/autolisp.js",
+        "public/js/jurisdiction.js",
+        "public/js/map/main.js",
+        "public/js/map/task-presets.js",
+        "public/js/map/unified.css",
+        "public/js/page-tools.js",
+        "public/js/panel.js",
+        "public/js/search.js",
+        "public/js/sign-cart.css",
+        "public/js/sign-cart.js",
+        "public/js/site.js",
+        "public/js/sliders.js"
+      ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/ux-map-cart-patches.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/ux-search-lisp-patches.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/ux-guidance-patches.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/ux-shell-patches.json"
+    },
+    {
+      "type": "json_patch",
+      "source": "data/reference/ux-search-index-patches.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/ux-asset-cache-patches.json"
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
+    }
+  ],
+  "checksum": "abb3601ce47999c1e1ce5d04655369797ad1cb44de420c9367c69f4a3f3d033d"
 }

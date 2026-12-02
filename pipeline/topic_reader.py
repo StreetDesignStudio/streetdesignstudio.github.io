@@ -7,6 +7,7 @@ import re
 from current_catalog import BASE, PUBLIC, read
 from topics_def import T,CHAPS
 from visual_types import graphic,make_visuals,within_articles
+from workflow_guidance import topic_guidance, apply_reference_guidance
 
 ROUTES={
 'bikeways':[('Select the facility','/bulletins/bikeway-design-comparison/'),('Check California geometry','/bulletins/caltrans-hdm-ch1000/'),('Design separated bikeways','/bulletins/caltrans-dib-89-02/'),('Find bicycle signs and markings','/ca-mutcd/9e/')],
@@ -79,7 +80,7 @@ def render(root,details):
             elif slug=='bikeways' and re.search(r'motorcycle',row['title'],re.I) and slug in prior:prior.remove(slug)
         eligible=[r for r in details if slug in r['topics']]
         drawings=[r for r in eligible if r['type'] in ('Standard drawing','Agency sheet')]
-        body=[head,DECISIONS[slug],'','<nav class="topic-tasks" aria-label="Common design tasks">'+''.join('<a href="'+BASE+u+'">'+escape(label)+'</a>' for label,u in ROUTES[slug])+'</nav>','',
+        body=[head,DECISIONS[slug],'','<nav class="topic-tasks" aria-label="Common design tasks">'+''.join('<a href="'+BASE+u+'">'+escape(label)+'</a>' for label,u in ROUTES[slug])+'</nav>','',topic_guidance(slug,BASE),'',
               '[Governing sections](#governing-sections-and-agency-guidance) · [Drawings by agency](#drawings-by-agency)','']
         body+=['','## Facility types and applications','']
         def editorial(key):
@@ -127,4 +128,5 @@ def render(root,details):
     text=re.sub(r'[0-9,]+(</b> details &amp; figures| details &amp; figures)',lambda m:f'{len(details):,}'+m[1],text)
     home.write_text(text)
     inserts=within_articles(root,groups,index)
+    apply_reference_guidance(root,BASE)
     print(f'Placed {inserts} in-text source illustrations across reference articles.')

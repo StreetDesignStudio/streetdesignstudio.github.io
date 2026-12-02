@@ -1,0 +1,8 @@
+[
+  {
+    "path": "map/index.html",
+    "before": "<div id=\"atlas-results\" class=\"um-search-results\" aria-live=\"polite\"></div>",
+    "after": "<section class=\"um-task-presets\" aria-labelledby=\"map-task-label\">\n    <span id=\"map-task-label\" class=\"um-task-label\">Start with a map task</span>\n    <div class=\"um-task-options\" role=\"group\" aria-label=\"Map task presets\">\n      <button type=\"button\" data-map-task=\"concept\" aria-pressed=\"false\" disabled>Concept basemap</button>\n      <button type=\"button\" data-map-task=\"traffic\" aria-pressed=\"false\" disabled>Traffic observations</button>\n      <button type=\"button\" data-map-task=\"curb\" aria-pressed=\"false\" disabled>Curb and sidewalk context</button>\n    </div>\n    <p id=\"map-task-status\" class=\"um-task-status\" role=\"status\">Choose a starting set of layers, then adjust any layer. Your location and year filter stay in place.</p>\n  </section>\n  <div id=\"atlas-results\" class=\"um-search-results\" aria-live=\"polite\"></div>",
+    "expectedCount": 1
+  }
+]

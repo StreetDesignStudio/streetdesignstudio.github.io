@@ -702,6 +702,9 @@ def build(root):
             if diagrams:
                 blocks.append(comparison(diagrams, 'passage-' + diagrams[0]['id']))
             text = text[:endpoint] + marked(page['path'], ''.join(blocks)) + text[endpoint:]
+        if route == 'bulletins/lane-widths':
+            from workflow_guidance import compact_dimensioned_galleries
+            text = compact_dimensioned_galleries(text)
         if text != page['path'].read_text():
             page['path'].write_text(text)
     home_banner(root, rows)

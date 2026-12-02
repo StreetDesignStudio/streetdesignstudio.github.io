@@ -31,9 +31,48 @@
       <section class="sp-pane" data-p="checks"></section>
 
       <section class="sp-pane" data-p="calc" hidden>
-        <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.82rem">
+        <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.875rem">
           <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Quick Arithmetic Calculator</strong>
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Work-zone taper &amp; buffer (CA MUTCD 6B &amp; 6K)</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Speed (mph)<select id="c-spd">${[20,25,30,35,40,45,50,55,60,65,70,75].map(v => `<option ${v === 35 ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+              <label>Lateral offset (ft)<input id="c-lw" type="number" value="12" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-tcp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Curb ramp horizontal run</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Curb Ht (in)<input id="c-ch" type="number" value="6" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Slope (%)<input id="c-sl" type="number" value="7.5" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-ramp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Pedestrian signal timing (CA MUTCD 4I.06)</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Curb to far side (ft)<input id="c-cd" type="number" value="56" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Requested WALK (s)<input id="c-wk" type="number" value="7" min="4" step="1" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Clearance speed (ft/s)<input id="c-ped-speed" type="number" value="3.5" min="0.01" max="3.5" step="any"></label>
+              <label>Steady hand buffer (s)<input id="c-buffer" type="number" value="2" min="2" step="1"></label>
+              <label>Starting point<select id="c-start"><option value="curb">No detector (6 ft behind curb)</option><option value="detector">Pedestrian detector</option></select></label>
+              <label id="c-offset-label" hidden>Detector to curb (ft)<input id="c-offset" type="number" value="6" min="0" step="any"></label>
+            </div>
+            <div id="c-ped-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Level-road stopping sight distance</strong>
+            <div style="display:grid;grid-template-columns:1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Approach Speed (mph)<input id="c-ssd-v" type="number" value="35" min="20" max="75" step="5" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-ssd-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+            <p style="margin:0.4rem 0 0;font-size:0.74rem"><a href="${BASE}/ladot/curb-paint/">Full LADOT S-481.0 Red Curb Calculator &rarr;</a></p>
+          </div>
+          <details class="quick-arithmetic" style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <summary>Quick arithmetic</summary>
             <input id="c-arith-in" type="text" inputmode="decimal" placeholder="e.g. (44 - 12*2) / 2" aria-label="Calculator expression" style="width:100%;box-sizing:border-box;padding:0.4rem 0.55rem;border:1px solid #D0D4D4;border-radius:6px;font-family:ui-monospace,monospace;font-size:0.95rem;text-align:right;margin-bottom:0.35rem">
             <div id="c-arith-res" style="text-align:right;font-family:ui-monospace,monospace;font-weight:700;font-size:0.9rem;color:var(--fp-emerald,#00574A);min-height:1.25rem;margin-bottom:0.4rem"></div>
             <div id="c-arith-pad" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.28rem">
@@ -58,47 +97,8 @@
               <button type="button" data-k="=" style="padding:0.35rem;border:1px solid var(--fp-emerald,#00574A);border-radius:6px;background:var(--fp-emerald,#00574A);color:#fff;font-weight:700;cursor:pointer">=</button>
               <button type="button" data-k="+" style="padding:0.35rem;border:1px solid #D0D4D4;border-radius:6px;background:var(--fp-pale-green,#D9F1D6);font-weight:700;cursor:pointer">+</button>
             </div>
-          </div>
+          </details>
 
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">1. Work-Zone Taper &amp; Buffer (CA MUTCD 6B &amp; 6K)</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Speed (mph)<select id="c-spd">${[20,25,30,35,40,45,50,55,60,65,70,75].map(v => `<option ${v === 35 ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-              <label>Lateral offset (ft)<input id="c-lw" type="number" value="12" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-tcp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">2. Curb ramp horizontal run</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Curb Ht (in)<input id="c-ch" type="number" value="6" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Slope (%)<input id="c-sl" type="number" value="7.5" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-ramp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">3. Pedestrian signal timing (CA MUTCD 4I.06)</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Curb to far side (ft)<input id="c-cd" type="number" value="56" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Requested WALK (s)<input id="c-wk" type="number" value="7" min="4" step="1" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Clearance speed (ft/s)<input id="c-ped-speed" type="number" value="3.5" min="0.01" max="3.5" step="any"></label>
-              <label>Steady hand buffer (s)<input id="c-buffer" type="number" value="2" min="2" step="1"></label>
-              <label>Starting point<select id="c-start"><option value="curb">No detector (6 ft behind curb)</option><option value="detector">Pedestrian detector</option></select></label>
-              <label id="c-offset-label" hidden>Detector to curb (ft)<input id="c-offset" type="number" value="6" min="0" step="any"></label>
-            </div>
-            <div id="c-ped-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">4. Level-road stopping sight distance</strong>
-            <div style="display:grid;grid-template-columns:1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Approach Speed (mph)<input id="c-ssd-v" type="number" value="35" min="20" max="75" step="5" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-ssd-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-            <p style="margin:0.4rem 0 0;font-size:0.74rem"><a href="${BASE}/ladot/curb-paint/">Full LADOT S-481.0 Red Curb Calculator &rarr;</a></p>
-          </div>
         </div>
       </section>
     </div>`;

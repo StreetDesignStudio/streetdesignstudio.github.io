@@ -5,6 +5,7 @@ import {createReferenceLayers} from './reference-layers.js?v=20261202-cad';
 import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
+import {setupMapTaskPresets} from './task-presets.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -120,6 +121,7 @@ async function start(){
       getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
     });app.controllers.cad=cad;
     disposers.push(setupLayerFilter(root));
+    disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;

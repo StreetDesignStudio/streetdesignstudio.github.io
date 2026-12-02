@@ -766,16 +766,37 @@ def apply_operations(repo, destination, manifest):
             write(operation['path'], source.read_bytes())
         elif kind == 'text_replacements':
             source = checked_source(repo, manifest, operation['source'])
-            for patch in json.loads(source.read_text()):
-                path = str(relative(patch['path']))
-                target = destination / path
-                require(target.suffix in {'.html', '.css', '.js'} and target.is_file(),
-                        'Text output missing or unsupported')
-                old = target.read_text()
-                require(patch['before'] and patch['before'] != patch['after'] and
-                        old.count(patch['before']) == patch.get('expectedCount', patch.get('count', 1)),
-                        'Text fragment baseline mismatch')
-                write(path, old.replace(patch['before'], patch['after']).encode())
+            patches = json.loads(source.read_text())
+            require(isinstance(patches, list), 'Text replacements must be a list')
+            pending = {}
+            for patch in patches:
+                require(isinstance(patch, dict) and ('path' in patch) != ('paths' in patch),
+                        'Text replacement requires exactly one of path or paths')
+                values = [patch['path']] if 'path' in patch else patch['paths']
+                require(isinstance(values, list) and values,
+                        'Text replacement paths must be a nonempty list')
+                paths = [str(relative(value)) for value in values]
+                require(len(paths) == len(set(paths)) and
+                        all(not any(char in path for char in '*?[]') for path in paths),
+                        'Text replacement paths must be unique explicit files')
+                before, after = patch.get('before'), patch.get('after')
+                count = patch.get('expectedCount', patch.get('count', 1))
+                require(isinstance(before, str) and before and isinstance(after, str) and
+                        before != after and type(count) is int and count >= 0,
+                        'Invalid text replacement fragment or count')
+                for path in paths:
+                    target = destination / path
+                    require(target.suffix in {'.html', '.css', '.js'} and target.is_file(),
+                            'Text output missing or unsupported')
+                    if path not in pending:
+                        pending[path] = target.read_text()
+                    old = pending[path]
+                    require(old.count(before) == count, 'Text fragment baseline mismatch')
+                    pending[path] = old.replace(before, after)
+            # Shared shell edits can touch thousands of pages. Validate the
+            # complete ordered operation in memory, then write each file once.
+            for path, text in pending.items():
+                write(path, text.encode())
         elif kind == 'json_patch':
             source = checked_source(repo, manifest, operation['source'])
             for patch in json.loads(source.read_text()):

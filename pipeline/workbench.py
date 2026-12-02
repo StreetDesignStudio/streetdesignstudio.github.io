@@ -120,25 +120,26 @@ def _count(path, key=None):
 
 
 def home_tasks():
-    """Three clear entry points, with a direct route to the tools used most often."""
+    """Start with the deliverable; keep the source directories one step away."""
     paths = [
-        ('standards', 'Standards', 'guides/', 'Find the guidance that applies.',
-         'Agency manuals, standard drawings and design topics, linked to their sources.', 'Browse standards'),
-        ('map', 'Map', 'map/', 'Understand the street.',
-         'Explore jurisdictions, street records and available base-map geometry in one workspace.', 'Open the map'),
-        ('cad', 'CAD Store', 'cad/', 'Get it into the plan.',
-         'Sign blocks, pavement markings, signal symbols and drafting setup files.', 'Browse CAD'),
+        ('standards', 'Compare design criteria', 'bulletins/lane-widths/', 'Find an applicable width',
+         'Compare lane and bikeway widths by agency, with measurement diagrams and source links.', 'Open the comparison'),
+        ('cad', 'Prepare a drawing', 'signs/', 'Assemble a sign set',
+         'Find the signs, add them to the cart, and download the legend as DWG, ZIP or PDF.', 'Choose signs'),
+        ('map', 'Find the local requirement', 'regions/', 'Get a local detail',
+         'Choose the city or agency, find the drawing, and get its sheets and available CAD.', 'Choose the project location'),
     ]
     cards = ''.join(
         f'<a class="studio-journey studio-journey-{key}" href="{BASE}/{url}">'
         f'<span class="studio-journey-icon" aria-hidden="true">{home_icon(key)}</span>'
         f'<span class="studio-journey-label">{name}</span><strong>{title}</strong><span class="studio-journey-description">{description}</span>'
-        f'<span class="studio-journey-link">{action}{home_icon("arrow")}</span></a>'
+        f'<span class="studio-journey-link">{action}</span></a>'
         for key,name,url,title,description,action in paths)
     shortcuts = ''.join(f'<a href="{BASE}/{url}">{escape(name)}</a>' for name,url in [
-        ('Signs','signs/'), ('Drawings','details/'), ('Markings','markings/'),
-        ('CA MUTCD','ca-mutcd/'), ('Calculators','tools/#calculators'), ('Sign legend builder','signs/?import=1')])
-    return (f'<nav class="studio-journeys" aria-label="Choose a workspace">{cards}</nav>'
+        ('Map & DWG export','map/'), ('Engineering checks','tools/#calculators'),
+        ('AutoLISP','cad/autolisp/'), ('Burbank CAD','cad/burbank/'),
+        ('CA MUTCD','ca-mutcd/'), ('Assignment walkthroughs','guide/')])
+    return (f'<nav class="studio-journeys" aria-label="Start a design task">{cards}</nav>'
             f'<nav class="studio-shortcuts" aria-label="Quick references"><span>Go directly to</span>{shortcuts}</nav>')
 
 
@@ -156,6 +157,7 @@ def home_cad():
             f'<p class="studio-kicker">Drawing resources</p><h2 id="studio-cad-title">Put it in the plan.</h2></div>'
             f'<a href="{BASE}/cad/">Open CAD Store{home_icon("arrow")}</a></div><div class="studio-cad-links">{body}</div>'
             f'<nav class="studio-cad-extras" aria-label="More CAD resources"><a href="{BASE}/markings/line-types/">Line types</a>'
+            f'<a href="{BASE}/cad/autolisp/">AutoLISP commands</a><a href="{BASE}/cad/burbank/">Burbank details</a>'
             f'<a href="{BASE}/cad/#setup">Setup files</a><a href="{BASE}/cad/#make">Make a block</a></nav></section>')
 
 
@@ -178,7 +180,7 @@ def home_page(place):
     place=place.replace('Where is the project?', 'Choose a city or county.').replace(
         'Browse the municipal standards map →', 'Explore the map').replace('>Select city</option>', '>Choose a city</option>')
     samples=''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
-        ('S-481.0','S-481.0'), ('R3-17','R3-17'), ('Bikeways','Bikeways'), ('Pasadena','Pasadena')])
+        ('Bike lane width','bike lane width'), ('R3-17','R3-17'), ('S-481.0','S-481.0'), ('Burbank details','Burbank')])
     topics=''.join(f'<a href="{BASE}/topics/{slug}/">{name}{home_icon("arrow")}</a>' for name,slug in [
         ('Bikeways','bikeways'), ('Crosswalks','crosswalks'), ('Accessibility','accessibility'),
         ('Striping & intersections','striping-intersections'), ('Signals','signals'),
@@ -190,7 +192,7 @@ template: splash
 ---
 
 <div class="studio-home home-columns">
-<div class="studio-intro"><p class="studio-kicker">Southern California</p><p class="studio-lead">Find the governing guidance, understand the street, and bring the right details into your plan.</p></div>
+<div class="studio-intro"><p class="studio-kicker">Southern California</p><p class="studio-lead">Find a width, assemble a sign set, or get a local detail.</p></div>
 <section class="studio-search" aria-label="Search standards">
 <div class="home-search-wrap">
 <label class="studio-search-label" for="studio-search-query">What are you working on?</label>

@@ -74,6 +74,7 @@ export default defineConfig({
         './src/styles/studio.css',
         './src/styles/agency-cards.css',
         './src/styles/illustrations.css',
+        './public/css/production-workflows.css',
       ],
       lastUpdated: false,
       components: {

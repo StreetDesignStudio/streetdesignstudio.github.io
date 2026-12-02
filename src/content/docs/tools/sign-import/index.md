@@ -9,4 +9,4 @@ tableOfContents: false
 <link rel="stylesheet" href="/js/sign-import.css">
 <script type="module" src="/js/sign-import.mjs"></script>
 <script defer src="/js/sign-cart-zip.js"></script>
-<script defer src="/js/sign-cart.js"></script>
+<script defer src="/js/sign-cart.js?v=9b2d3e7b509b"></script>

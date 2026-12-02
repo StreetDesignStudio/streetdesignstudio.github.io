@@ -3,12 +3,17 @@ from html import escape, unescape
 from collections import defaultdict
 from pathlib import Path
 import json
+import hashlib
 import re
 
 from current_catalog import BASE
 
-CSS=f'<link rel="stylesheet" href="{BASE}/js/sign-cart.css">'
-SCRIPTS=''.join(f'<script defer src="{BASE}/js/{name}.js"></script>' for name in ('sign-cart-zip','sign-cart'))
+def asset_url(name):
+    version=hashlib.sha256((Path('public/js')/name).read_bytes()).hexdigest()[:12]
+    return f'{BASE}/js/{name}?v={version}'
+
+CSS=f'<link rel="stylesheet" href="{asset_url("sign-cart.css")}">'
+SCRIPTS=''.join(f'<script defer src="{asset_url(name+".js")}"></script>' for name in ('sign-cart-zip','sign-cart'))
 ESC=lambda value:escape(str(value),quote=True)
 
 def format_size(rec):

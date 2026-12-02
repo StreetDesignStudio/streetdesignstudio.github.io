@@ -580,6 +580,126 @@ class DeploymentDiscoveryTests(unittest.TestCase):
             self.discover()
 
 
+class TextReplacementTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.output = self.repo / 'dist'
+        self.output.mkdir()
+        self.baseline = {'a.html': b'<main>ALPHA old</main>',
+                         'b.html': b'<main>ALPHA old</main>',
+                         'kept.svg': b'retained publisher image'}
+        for name, value in self.baseline.items():
+            (self.output / name).write_bytes(value)
+
+    def manifest(self, patches):
+        source = self.repo / 'patches.json'
+        source.write_text(json.dumps(patches))
+        return {'changes': {'patches.json': {'after': release.digest(source.read_bytes())}},
+                'operations': [{'type': 'text_replacements', 'source': 'patches.json'}]}
+
+    def apply(self, patches, output=None):
+        return release.apply_operations(self.repo, output or self.output, self.manifest(patches))
+
+    def assert_unchanged(self):
+        self.assertEqual({path.name: path.read_bytes() for path in self.output.iterdir()}, self.baseline)
+
+    def test_grouped_and_single_paths_preserve_order_and_match_expanded_legacy_patches(self):
+        patches = [
+            {'paths': ['a.html', 'b.html'], 'before': 'ALPHA', 'after': 'BETA'},
+            {'path': 'a.html', 'before': 'BETA', 'after': 'GAMMA', 'count': 1},
+            {'paths': ['a.html', 'b.html'], 'before': 'old', 'after': 'new', 'expectedCount': 1},
+            {'path': 'b.html', 'before': 'BETA', 'after': 'DELTA'},
+        ]
+        legacy = []
+        for item in patches:
+            for name in item.get('paths', [item.get('path')]):
+                legacy.append({**{key: value for key, value in item.items() if key not in {'path', 'paths'}},
+                               'path': name})
+        other = self.repo / 'legacy'
+        other.mkdir()
+        for name, value in self.baseline.items():
+            (other / name).write_bytes(value)
+        writes, reads = [], []
+        original_write, original_read = Path.write_bytes, Path.read_text
+
+        def observe_write(path, data):
+            if path.parent == self.output:
+                writes.append(path.name)
+            return original_write(path, data)
+
+        def observe_read(path, *args, **kwargs):
+            if path.parent == self.output:
+                reads.append(path.name)
+            return original_read(path, *args, **kwargs)
+
+        manifest = self.manifest(patches)
+        with patch.object(Path, 'write_bytes', observe_write), patch.object(Path, 'read_text', observe_read):
+            grouped_changes = release.apply_operations(self.repo, self.output, manifest)
+        self.assertEqual(writes, ['a.html', 'b.html'])
+        self.assertEqual(reads, ['a.html', 'b.html'])
+        self.assertEqual(grouped_changes, self.apply(legacy, other))
+        self.assertEqual((self.output / 'a.html').read_bytes(), b'<main>GAMMA new</main>')
+        self.assertEqual((self.output / 'b.html').read_bytes(), b'<main>DELTA new</main>')
+        self.assertEqual({path.name: path.read_bytes() for path in self.output.iterdir()},
+                         {path.name: path.read_bytes() for path in other.iterdir()})
+        self.assertEqual(grouped_changes['a.html']['before'], release.digest(self.baseline['a.html']))
+
+    def test_one_bad_page_blocks_all_writes_in_the_operation(self):
+        patches = [
+            {'path': 'a.html', 'before': 'ALPHA', 'after': 'first pending edit'},
+            {'paths': ['a.html', 'b.html'], 'before': 'first pending edit', 'after': 'final'},
+        ]
+        manifest = self.manifest(patches)
+        with patch.object(Path, 'write_bytes', side_effect=AssertionError('No output write is allowed')):
+            with self.assertRaisesRegex(release.FullBuildRequired, 'baseline mismatch'):
+                release.apply_operations(self.repo, self.output, manifest)
+        self.assert_unchanged()
+
+    def test_path_lists_reject_ambiguity_duplicates_patterns_and_unsafe_names(self):
+        cases = [
+            {}, {'path': 'a.html', 'paths': ['b.html']}, {'paths': 'a.html'}, {'paths': []},
+            {'paths': ['a.html', 'a.html']}, {'paths': ['a.html', None]}, {'path': ['a.html']},
+            {'paths': ['../a.html']}, {'paths': ['/a.html']}, {'paths': ['nested//a.html']},
+            {'paths': ['nested\\a.html']}, {'paths': ['*.html']}, {'paths': ['a?.html']},
+            {'paths': ['[ab].html']}, {'paths': ['missing.html']}, {'paths': ['kept.svg']},
+        ]
+        for case in cases:
+            with self.subTest(case=case):
+                patches = [{'path': 'a.html', 'before': 'ALPHA', 'after': 'BETA'},
+                           {**case, 'before': 'old', 'after': 'new'}]
+                with self.assertRaises(release.FullBuildRequired):
+                    self.apply(patches)
+                self.assert_unchanged()
+
+    def test_invalid_fragments_counts_and_collection_block_before_any_write(self):
+        for replacement in [
+            {'before': '', 'after': 'new'}, {'before': None, 'after': 'new'},
+            {'before': 'old', 'after': None}, {'before': 'old', 'after': 'old'},
+            {'before': 'old', 'after': 'new', 'expectedCount': '1'},
+            {'before': 'old', 'after': 'new', 'expectedCount': True},
+            {'before': 'old', 'after': 'new', 'expectedCount': -1},
+            {'before': 'old', 'after': 'new', 'expectedCount': 2},
+        ]:
+            with self.subTest(replacement=replacement):
+                with self.assertRaises(release.FullBuildRequired):
+                    self.apply([{'paths': ['a.html', 'b.html'], **replacement}])
+                self.assert_unchanged()
+        for collection in ({'path': 'a.html'}, ['a.html'], [None]):
+            with self.subTest(collection=collection):
+                with self.assertRaises(release.FullBuildRequired):
+                    self.apply(collection)
+                self.assert_unchanged()
+
+    def test_grouped_source_still_requires_the_exact_bound_input_hash(self):
+        manifest = self.manifest([{'paths': ['a.html', 'b.html'], 'before': 'old', 'after': 'new'}])
+        (self.repo / 'patches.json').write_text('[]')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'source hash mismatch'):
+            release.apply_operations(self.repo, self.output, manifest)
+        self.assert_unchanged()
+
+
 class OutputTests(unittest.TestCase):
     def test_failed_operation_leaves_current_dist_unmodified(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -187,14 +187,15 @@ def run(browser, base, downloads):
         button = css('[data-cart-download]')
         assert 'download sign legend' in button.text.lower()
         click(button)
-        assert 'click again' in button.text.lower()   # downloads take two clicks
-        click(button)
         destination = downloads/'LADOT-SIGN-LEGEND.zip'
         def downloaded(_):
             status = css('[data-cart-status]').text
             assert 'failed' not in status.lower(),status
             return destination.exists() and destination.stat().st_size > 0
         WebDriverWait(browser,90).until(downloaded)
+        assert 'click again' not in button.text.lower()
+        fallback = css('[data-cart-save]')
+        assert fallback.is_displayed() and fallback.get_attribute('download') == 'LADOT-SIGN-LEGEND.zip'
         if os.environ.get('SIGN_CART_EVIDENCE_DIR'):
             evidence = Path(os.environ['SIGN_CART_EVIDENCE_DIR'])
             evidence.mkdir(parents=True,exist_ok=True)

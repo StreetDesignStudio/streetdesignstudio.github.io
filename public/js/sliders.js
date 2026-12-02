@@ -12,7 +12,7 @@
     '.block-grid',                // CAD libraries: one row per block group
     '.sl-markdown-content > .mgrid',   // city hub: sample sheets
     '.project-gallery',           // topic pages: built examples
-    '.cad-hub-grid', '.home-cad-grid', '.agency-cards', '.guide-list', '.thumbgrid'
+    '.thumbgrid'
   ];
   const article = document.querySelector('.sl-markdown-content');
   if (!article) return;
