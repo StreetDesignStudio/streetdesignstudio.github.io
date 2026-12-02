@@ -1,8 +1,8 @@
 [
   {
     "path": "cad/index.html",
-    "before": "<span>Eight suites, 153 commands for",
-    "after": "<span>Eight suites, 139 commands for",
+    "before": "<span>Eight suites, 139 commands for",
+    "after": "<span>141 animated commands for",
     "expectedCount": 1
   }
 ]
