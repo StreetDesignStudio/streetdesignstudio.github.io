@@ -1,57 +1,39 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "0ef7ed55bf67ca382a06108b3f8e44495bb5b04b",
-  "purpose": "Repair sign-cart native DWG and ZIP downloads after media relocation; retain an explicit Save link and protect the download path with regression coverage.",
+  "baseline_commit": "9285de5a7801411bb0384fdb05afa80426c4fc22",
+  "purpose": "Repair deployment recovery and full-build controls while preserving every existing published site file.",
+  "backend_only": true,
   "changes": {
     ".github/workflows/deploy.yml": {
-      "before": "178d80663314d1f332a2a593ca0109381b6b2e702e0fde6faa42c32f0d701a71",
-      "after": "4d7f20cc45ecd7f62e1c4aa664e1124654ed46d258a73a83a0cd9a1dfa39aa5b"
+      "before": "4d7f20cc45ecd7f62e1c4aa664e1124654ed46d258a73a83a0cd9a1dfa39aa5b",
+      "after": "391865045401bf314de7d5db4a393d8fc19a31b76c23d074d334622e8d835659"
     },
     "data/reference/targeted-release.json": {
-      "before": "29ee51764ecb7a069d4d19b89c3d50866ada2d41d13d4526c3af266a7a62d90b",
+      "before": "b4521a8bcdb6cd8c0ed1fabb980dc4f920846d3115e4f3a2ca7d5ec96c711905",
       "after": "$manifest"
     },
-    "integrations/signs/SIGN_CART_DOWNLOAD_REPAIR_2026-12-02.md": {
+    "integrations/deployment/DEPLOYMENT_BACKEND.md": {
       "before": null,
-      "after": "e8012693be341ddd788cedf885a048fd59c47adef07eea1dca4c8d293a360ba9"
+      "after": "fe2e4f3cd27f6f4dedd9e22bc9997d8977183a25c250cf31a9acb34c5e484181"
     },
-    "pipeline/test_sign_cart_worker.mjs": {
+    "pipeline/targeted_publish.py": {
+      "before": "554ce1fdb73c936da8192bf366191358157e446f180701b850a6bd8abc7c5fd7",
+      "after": "fc0cad8498df970e7b288aa0048aabd2a5be718a4935c5a1860439471a01877f"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "7a3e01a5288eb1cfb7389f3bfe7426f3b66e6e912b6bff6dd985244a5f43aaf0",
+      "after": "059dc35d1fa2576c8cdc929d5d97385fdfcb6fec8f81271f1b8ebceb72d35056"
+    },
+    "pipeline/pages_snapshot.py": {
       "before": null,
-      "after": "d330ad3c39cc66f48a885b1a0839b8f66bf6cdbf544fba217fa2cb85a76bf7af"
+      "after": "05337b05fb6b5d3ed6219258228dc3ec8e204ec5bd96e926eccabfccfba19ee5"
     },
-    "public/js/sign-cart-worker.js": {
-      "before": "d4d0b046374c074ed62c809f255381917251088f1789586cc7f30ae81e0cf742",
-      "after": "2b4ba0bd3a8af1c1ef02cb5ad101fdcf31b4c0605b6c935c856c49b08d589597"
-    },
-    "public/js/sign-cart-zip.js": {
-      "before": "e364a100bdc6323c41457341d02ae526dcf85d7014b36642f7dcb63dbdee6fc0",
-      "after": "b802d19a2521ab711dac0c273ddb6ff7cfd284349438a757df45aeabacb222be"
-    },
-    "public/js/sign-cart.css": {
-      "before": "3398e07a7e0fe6e1f98111cc06131036e1ef01756a8ea56bd91b1e17f9725d30",
-      "after": "430c1ccb968031653058a21b50c0342960630b9c08dd3a1ddd2dbcb47a8d15e6"
-    },
-    "public/js/sign-cart.js": {
-      "before": "c16be26cc8a83e15e965f0f1746d5a83bf24151d31678d6db04bbb7e7fccacc9",
-      "after": "6f86d600d23889b3d4abd015bba54b67da19be5a3a9f0398cb3c6ee6dbd67af8"
-    },
-    "public/js/site.js": {
-      "before": "697433029e1ae25d178ae12a264889bc13cfffc193223e3b16fc10b31349e704",
-      "after": "3f5894c33e7e7aa2336b8be28d16c7c1c16179d49eb80dc39458c867b31241c7"
+    "pipeline/test_pages_snapshot.py": {
+      "before": null,
+      "after": "c8f3a9b7a1417a4c924f5450516727a8e1b83d253fc206680f837835fbd0c7a4"
     }
   },
-  "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/js/sign-cart-worker.js",
-        "public/js/sign-cart-zip.js",
-        "public/js/sign-cart.css",
-        "public/js/sign-cart.js",
-        "public/js/site.js"
-      ]
-    }
-  ],
-  "checksum": "e434c6fbba3af197ccdfa07b17e9ef5f47d7e3f7a1f2a3a94ad36706dbd00ad5"
+  "operations": [],
+  "checksum": "b9310eb45ffa5014442dd45bdb41fd6755e640d8507a40ce428249fa536a4bf5"
 }

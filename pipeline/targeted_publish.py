@@ -1,8 +1,9 @@
 """Prepare a bounded release from the last successfully deployed Pages artifact.
 
 This is deliberately opt-in per release: an exact baseline commit, complete
-source-delta hashes, and explicit output operations are required. A missing
-artifact or any unaccounted-for change selects the normal build instead.
+source-delta hashes, and explicit output operations are required. Missing
+artifacts and unaccounted-for changes block publication; they never select a
+full rebuild. Only an explicit manual workflow request may select that path.
 No source import, media rendering, or external publication happens here.
 """
 from __future__ import annotations
@@ -10,10 +11,13 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
+import http.client
 from html.parser import HTMLParser
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -22,6 +26,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -32,10 +37,28 @@ MANIFEST = 'data/reference/targeted-release.json'
 WORKFLOW = '.github/workflows/deploy.yml'
 ARTIFACT_NAMES = {'github-pages', 'github-pages-targeted'}
 LIMIT = 1_000_000_000
+BACKEND_PATHS = {
+    WORKFLOW, MANIFEST, 'pipeline/targeted_publish.py', 'pipeline/test_targeted_publish.py',
+    'pipeline/pages_snapshot.py', 'pipeline/test_pages_snapshot.py',
+    'integrations/deployment/DEPLOYMENT_BACKEND.md',
+}
 
 
-class FullBuildRequired(Exception):
+class FocusedReleaseBlocked(Exception):
     """The focused release cannot prove it covers this entire change."""
+
+
+# Existing validation helpers retain their exception name, but this now blocks
+# publication; it never requests or authorizes a full build.
+FullBuildRequired = FocusedReleaseBlocked
+
+
+class RetryableReleaseError(Exception):
+    """A temporary service failure exhausted this operation's bounded retries."""
+
+
+class SupersededReleaseError(Exception):
+    """This checked-out source is no longer current main."""
 
 
 def require(ok, message):
@@ -111,7 +134,23 @@ def seal_manifest(repo, path):
     return manifest
 
 
+def backend_only(manifest):
+    """Permit unchanged output only for an explicitly bounded backend delta."""
+    if 'backend_only' not in manifest:
+        return False
+    require(type(manifest['backend_only']) is bool, 'Invalid backend-only flag')
+    if not manifest['backend_only']:
+        return False
+    require(manifest.get('operations') == [], 'Backend-only releases cannot change output')
+    changes = manifest.get('changes')
+    require(isinstance(changes, dict) and changes and MANIFEST in changes and
+            set(changes) <= BACKEND_PATHS, 'Backend-only source delta is not permitted')
+    require(not manifest.get('source_inputs'), 'Backend-only releases cannot include build inputs')
+    return True
+
+
 def validate_manifest(repo, manifest, base, head, repository):
+    backend_only(manifest)
     require(manifest.get('version') == 1, 'Unsupported release manifest')
     require(manifest.get('repository') == repository, 'Repository mismatch')
     require(re.fullmatch(r'[0-9a-f]{40}', base or '') is not None,
@@ -139,9 +178,9 @@ def validate_manifest(repo, manifest, base, head, repository):
                 f'Baseline source hash mismatch: {path}')
         if after is None:
             # Only retired public downloads may leave the source tree in a
-            # focused release; anything else still needs a full build.
+            # focused release; other deletions are not authorized by this manifest.
             require(path in retired and hashes['after'] is None and
-                    not (repo / path).exists(), 'Source deletions require a full build')
+                    not (repo / path).exists(), 'Source deletions are not authorized by this focused release')
             continue
         if path == MANIFEST:
             require(hashes['after'] == '$manifest' and
@@ -171,6 +210,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class GitHub:
+    MAX_ATTEMPTS = 4
+    RETRY_BUDGET = 120
+    MAX_RETRY_DELAY = 30
+    MAX_RETRY_SLEEP = 60
+    TRANSIENT_STATUS = {408, 429, 500, 502, 503, 504}
+
     def __init__(self, repository, token):
         require(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository or '')
                 is not None, 'Invalid repository')
@@ -187,29 +232,118 @@ class GitHub:
             'User-Agent': 'StreetDesignStudio-targeted-release',
         })
 
+    @classmethod
+    def temporary(cls, error):
+        if isinstance(error, urllib.error.HTTPError):
+            headers = error.headers or {}
+            return (error.code in cls.TRANSIENT_STATUS or
+                    error.code == 403 and (headers.get('Retry-After') is not None or
+                                           headers.get('X-RateLimit-Remaining') == '0'))
+        return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError,
+                                  http.client.IncompleteRead, http.client.RemoteDisconnected))
+
+    @classmethod
+    def retry_delay(cls, error, attempt):
+        delay = min(2 ** (attempt - 1), cls.MAX_RETRY_DELAY)
+        if isinstance(error, urllib.error.HTTPError):
+            headers = error.headers or {}
+            after = headers.get('Retry-After')
+            try:
+                if after is not None:
+                    try:
+                        value = float(after)
+                    except ValueError:
+                        value = (parsedate_to_datetime(after) - datetime.now(timezone.utc)).total_seconds()
+                elif headers.get('X-RateLimit-Remaining') == '0':
+                    value = float(headers['X-RateLimit-Reset']) - time.time()
+                else:
+                    value = delay
+                if math.isfinite(value):
+                    # A server-provided delay is a minimum. The caller must
+                    # stop if it cannot honor it; never retry earlier.
+                    delay = max(0, value)
+            except (KeyError, TypeError, ValueError, OverflowError):
+                pass
+        return delay
+
+    @staticmethod
+    def remaining_timeout(deadline, maximum):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('Release request budget exhausted')
+        return min(maximum, remaining)
+
+    def retry(self, operation, label):
+        deadline, slept = time.monotonic() + self.RETRY_BUDGET, 0
+        for attempt in range(1, self.MAX_ATTEMPTS + 1):
+            try:
+                self.remaining_timeout(deadline, 30)
+                return operation(deadline)
+            except Exception as error:
+                if not self.temporary(error):
+                    raise
+                kind = f'HTTP {error.code}' if isinstance(error, urllib.error.HTTPError) else type(error).__name__
+                remaining = deadline - time.monotonic()
+                delay = self.retry_delay(error, attempt)
+                if (attempt == self.MAX_ATTEMPTS or delay > self.MAX_RETRY_DELAY or
+                        remaining <= delay or slept + delay > self.MAX_RETRY_SLEEP):
+                    raise RetryableReleaseError(
+                        f'{label} is temporarily unavailable ({kind}) after {attempt} attempts. '
+                        'Re-run the current workflow when GitHub recovers.') from None
+                print(f'::warning::{label} temporarily unavailable ({kind}); '
+                      f'retrying attempt {attempt + 1}/{self.MAX_ATTEMPTS} in {delay:g}s.')
+                time.sleep(delay)
+                slept += delay
+
     def get(self, path):
-        with urllib.request.urlopen(self.request(path), timeout=30) as response:
-            return json.load(response)
+        def read(deadline):
+            with urllib.request.urlopen(self.request(path),
+                                        timeout=self.remaining_timeout(deadline, 30)) as response:
+                return json.load(response)
+        return self.retry(read, 'GitHub API request')
 
     def download(self, artifact, target):
+        if artifact.get('storage') == 'release':
+            module = snapshot_module()
+            try:
+                return module.download_snapshot(self, artifact, target)
+            except module.SnapshotError as error:
+                raise FocusedReleaseBlocked(str(error)) from None
         expected = artifact.get('digest', '')
         require(re.fullmatch(r'sha256:[0-9a-f]{64}', expected or '') is not None,
                 'Artifact digest unavailable')
-        # Never forward the repository token to a signed storage URL.
+        try:
+            return self.retry(lambda deadline: self.download_once(artifact, target, expected, deadline),
+                              'Pages artifact download')
+        except Exception:
+            target.unlink(missing_ok=True)
+            raise
+
+    def download_once(self, artifact, target, expected, deadline):
+        # Restart temporary output and obtain a fresh signed URL for every
+        # attempt. Repository credentials never go to the storage host.
         opener = urllib.request.build_opener(NoRedirect)
         try:
-            opener.open(self.request(f"/actions/artifacts/{artifact['id']}/zip"), timeout=30)
+            opener.open(self.request(f"/actions/artifacts/{artifact['id']}/zip"),
+                        timeout=self.remaining_timeout(deadline, 30))
         except urllib.error.HTTPError as response:
+            if self.temporary(response):
+                raise
             require(response.code == 302, 'Artifact download is unavailable')
             location = response.headers.get('Location', '')
         else:
-            raise FullBuildRequired('Expected a signed artifact download')
+            raise FocusedReleaseBlocked('Expected a signed artifact download')
         parsed = urllib.parse.urlparse(location)
         require(parsed.scheme == 'https' and parsed.hostname and not parsed.username,
                 'Invalid artifact download URL')
         count, checksum = 0, hashlib.sha256()
-        with urllib.request.urlopen(location, timeout=60) as response, target.open('wb') as out:
-            while chunk := response.read(1024 * 1024):
+        with urllib.request.urlopen(location, timeout=self.remaining_timeout(deadline, 60)) as response, target.open('wb') as out:
+            read = getattr(response, 'read1', response.read)
+            while True:
+                self.remaining_timeout(deadline, 60)
+                chunk = read(1024 * 1024)
+                if not chunk:
+                    break
                 count += len(chunk)
                 require(count <= LIMIT + 100_000_000, 'Artifact download exceeds budget')
                 checksum.update(chunk)
@@ -218,114 +352,181 @@ class GitHub:
                 'Downloaded artifact digest mismatch')
 
 
-def deployed_baseline(api, current_run):
-    # Both filtered and unfiltered run collections can omit a recent success.
-    # Pages deployment statuses provide another discovery path, never a
-    # substitute for verifying the workflow, successful deploy job or artifact.
-    runs = api.get('/actions/runs?branch=main&per_page=30')
-    candidates = {run['id']: run for run in runs.get('workflow_runs', [])}
+def snapshot_module():
+    # Direct script execution places pipeline/ on sys.path; unit tests import
+    # this module as pipeline.targeted_publish. Keep both entry points usable.
+    if __package__:
+        from . import pages_snapshot
+    else:
+        import pages_snapshot
+    return pages_snapshot
 
-    def eligible(run):
-        return (run.get('id') != current_run and run.get('head_branch') == 'main'
-                and run.get('event') in {'push', 'workflow_dispatch'}
-                and run.get('status') == 'completed' and run.get('conclusion') == 'success'
-                and run.get('path') == WORKFLOW
-                and run.get('repository', {}).get('full_name') == api.repository
-                and run.get('head_repository', {}).get('full_name') == api.repository)
 
-    records = api.get('/deployments?environment=github-pages&per_page=30')
-    require(isinstance(records, list), 'Invalid Pages deployment collection')
-    linked_jobs, jobs_cache, successes = {}, {}, []
+def deployment_time(value):
+    require(isinstance(value, str), 'Pages success timestamp is missing or invalid')
+    try:
+        parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError as error:
+        raise FocusedReleaseBlocked('Pages success timestamp is missing or invalid') from error
+    require(parsed.tzinfo is not None, 'Pages success timestamp is missing or invalid')
+    return parsed.astimezone(timezone.utc)
+
+
+def deployed_run(api, current_run):
+    """Prove the live deployment through its exact successful job and attempt.
+
+    A generic successful Actions run, or a job merely named deploy, is not
+    evidence of Pages publication. Rerunning a workflow also changes its latest
+    metadata; the exact job linked by the Pages success status remains the
+    authoritative source for the deployed attempt.
+    """
     run_url = re.compile(r'https://github\.com/' + re.escape(api.repository)
                          + r'/actions/runs/([1-9][0-9]*)/job/([1-9][0-9]*)')
-
-    def status_time(status):
-        value = status.get('created_at')
-        require(isinstance(value, str), 'Pages success timestamp is missing or invalid')
-        try:
-            parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
-        except ValueError as error:
-            raise FullBuildRequired('Pages success timestamp is missing or invalid') from error
-        require(parsed.tzinfo is not None, 'Pages success timestamp is missing or invalid')
-        return parsed.astimezone(timezone.utc)
-
-    def successful_jobs(run):
-        identifier = run['id']
-        if identifier not in jobs_cache:
-            jobs = api.get(f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100')
-            jobs_cache[identifier] = [job for job in jobs.get('jobs', [])
-                                     if job.get('name') == 'deploy' and job.get('status') == 'completed'
-                                     and job.get('conclusion') == 'success' and job.get('completed_at')]
-        return jobs_cache[identifier]
-
-    for record in records:
-        if record.get('environment') != 'github-pages':
-            continue
-        identifier = record.get('id')
-        require(type(identifier) is int and identifier > 0, 'Invalid Pages deployment record')
-        statuses = api.get(f'/deployments/{identifier}/statuses?per_page=100')
-        require(isinstance(statuses, list), 'Invalid Pages deployment statuses')
-        for status in statuses:
-            if status.get('state') != 'success':
+    successes = []
+    # Failed releases can push a still-live deployment out of the first page.
+    # Bound discovery and stop when the recent deployment page contains success.
+    for page in range(1, 11):
+        path = '/deployments?environment=github-pages&per_page=30'
+        if page > 1:
+            path += f'&page={page}'
+        records = api.get(path)
+        require(isinstance(records, list), 'Invalid Pages deployment collection')
+        for record in records:
+            if record.get('environment') != 'github-pages':
                 continue
-            match = run_url.fullmatch(status.get('log_url') or '')
-            if match and int(match.group(1)) == current_run:
-                continue
-            successes.append((status_time(status), record, statuses, match))
+            identifier = record.get('id')
+            require(type(identifier) is int and identifier > 0, 'Invalid Pages deployment record')
+            statuses = api.get(f'/deployments/{identifier}/statuses?per_page=100')
+            require(isinstance(statuses, list) and len(statuses) < 100,
+                    'Invalid or truncated Pages deployment statuses')
+            for status in statuses:
+                if status.get('state') != 'success':
+                    continue
+                match = run_url.fullmatch(status.get('log_url') or '')
+                if match and int(match.group(1)) == current_run:
+                    continue
+                successes.append((deployment_time(status.get('created_at')), record, statuses, match))
+        if successes or len(records) < 30:
+            break
+    require(successes, 'No successful Pages deployment is available within the discovery budget')
 
-    verified_success = None
+    verified, verified_time = [], None
     for timestamp, record, statuses, match in sorted(successes, key=lambda item: item[0], reverse=True):
-        # A verified newer publication supersedes legacy metadata. Compare the
-        # actual success time, never the later automatic "inactive" status.
-        # Ties and unknown timestamps cannot establish that a record is older.
-        if verified_success is not None and timestamp < verified_success:
+        # Strictly older legacy metadata cannot override a proven newer site.
+        # Unknown/tied/newer success evidence must still be validated.
+        if verified_time is not None and timestamp < verified_time:
             continue
-        latest_status = max(statuses, key=status_time)
-        require(latest_status.get('state') in {'success', 'inactive'},
+        latest = max(statuses, key=lambda value: deployment_time(value.get('created_at')))
+        require(latest.get('state') in {'success', 'inactive'},
                 'Previously successful Pages deployment has an unresolved newer status')
         require(match is not None, 'Successful Pages deployment has an unverifiable run URL')
         run_id, job_id = map(int, match.groups())
-        if run_id not in linked_jobs:
-            run = api.get(f'/actions/runs/{run_id}')
-            require(run.get('id') == run_id and eligible(run),
-                    'Successful Pages deployment run is not eligible')
-            candidates[run_id] = run
-            linked_jobs[run_id] = set()
-        run = candidates[run_id]
-        require(re.fullmatch(r'[0-9a-f]{40}', record.get('sha') or '') is not None
-                and record['sha'] == run.get('head_sha'),
-                'Pages deployment commit differs from its workflow run')
-        require(job_id in {job.get('id') for job in successful_jobs(run)},
+        try:
+            job = api.get(f'/actions/jobs/{job_id}')
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            raise FocusedReleaseBlocked('Pages status does not identify a successful deploy job') from None
+        attempt = job.get('run_attempt')
+        require(job.get('id') == job_id and job.get('run_id') == run_id and
+                type(attempt) is int and attempt > 0 and job.get('name') == 'deploy' and
+                job.get('status') == 'completed' and job.get('conclusion') == 'success' and
+                job.get('started_at') and job.get('completed_at'),
                 'Pages status does not identify a successful deploy job')
-        linked_jobs[run_id].add(job_id)
-        verified_success = timestamp
+        started, completed = deployment_time(job['started_at']), deployment_time(job['completed_at'])
+        require(started <= completed, 'Pages deploy job timestamps are inconsistent')
+        run = api.get(f'/actions/runs/{run_id}/attempts/{attempt}')
+        require(run.get('id') == run_id and run.get('run_attempt') == attempt and
+                run.get('head_branch') == 'main' and
+                run.get('event') in {'push', 'workflow_dispatch'} and
+                run.get('status') == 'completed' and run.get('conclusion') == 'success' and
+                run.get('path') == WORKFLOW and
+                run.get('repository', {}).get('full_name') == api.repository and
+                run.get('head_repository', {}).get('full_name') == api.repository and
+                type(run.get('repository', {}).get('id')) is int and
+                run['repository']['id'] > 0 and
+                run.get('head_repository', {}).get('id') == run['repository']['id'],
+                'Successful Pages deployment run is not eligible')
+        require(re.fullmatch(r'[0-9a-f]{40}', record.get('sha') or '') is not None and
+                record['sha'] == run.get('head_sha') == job.get('head_sha'),
+                'Pages deployment commit differs from its workflow run or job')
+        verified.append(dict(run, _deploy_job_id=job_id,
+                             _deploy_started_at=job['started_at'],
+                             _deploy_completed_at=job['completed_at']))
+        verified_time = timestamp
+    identities = {(run['id'], run['run_attempt'], run['head_sha']) for run in verified}
+    require(len(identities) == 1, 'Latest Pages deployment is ambiguous')
+    return verified[0]
 
-    deployed = []
-    for run in candidates.values():
-        if not eligible(run):
-            continue
-        successful = successful_jobs(run)
-        if run['id'] in linked_jobs:
-            require(linked_jobs[run['id']] & {job.get('id') for job in successful},
-                    'Pages status does not identify a successful deploy job')
-        completed = [job['completed_at'] for job in successful]
-        if completed:
-            deployed.append((max(completed), run))
-    require(deployed, 'No successful Pages deployment is available')
-    run = max(deployed, key=lambda item: item[0])[1]
-    artifacts = api.get(f"/actions/runs/{run['id']}/artifacts?per_page=100")
-    candidates = [a for a in artifacts.get('artifacts', []) if a.get('name') in ARTIFACT_NAMES]
-    require(len(candidates) == 1, 'Latest deployed artifact is missing or ambiguous')
+
+def run_artifact(api, run, expected_name=None):
+    """Return the sole Pages artifact, even if expired; never guess among copies."""
+    if expected_name is not None:
+        require(expected_name in ARTIFACT_NAMES, 'Unexpected Pages artifact name')
+    data = api.get(f"/actions/runs/{run['id']}/artifacts?per_page=100")
+    values = data.get('artifacts')
+    require(isinstance(values, list) and len(values) < 100, 'Invalid or truncated artifact collection')
+    candidates = [value for value in values if value.get('name') in ARTIFACT_NAMES]
+    if cutoff := run.get('_deploy_started_at'):
+        cutoff = deployment_time(cutoff)
+        eligible = []
+        for value in candidates:
+            try:
+                created = deployment_time(value.get('created_at'))
+            except FocusedReleaseBlocked:
+                raise FocusedReleaseBlocked('Artifact creation timestamp is missing or invalid') from None
+            # A run-wide artifact collection can contain output from a later
+            # failed rerun at the same source SHA. Such bytes were not inputs
+            # to this exact successful deploy job. A deploy-only retry may
+            # legitimately use an older artifact, which remains eligible.
+            if created <= cutoff:
+                eligible.append(value)
+        candidates = eligible
+    require(len(candidates) <= 1, 'Latest deployed artifact is ambiguous')
+    if not candidates:
+        return None
     artifact = candidates[0]
-    require(not artifact.get('expired', True), 'Latest deployed artifact expired')
-    require(datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) >
-            datetime.now(timezone.utc), 'Latest deployed artifact expired')
+    require(expected_name is None or artifact.get('name') == expected_name,
+            'Pages artifact name differs from the requested publication path')
+    require(type(artifact.get('id')) is int and artifact['id'] > 0, 'Invalid Pages artifact identity')
     receipt = artifact.get('workflow_run', {})
-    require(receipt.get('id') == run['id'] and receipt.get('head_sha') == run['head_sha']
-            and receipt.get('repository_id') == run['repository']['id']
-            and receipt.get('head_repository_id') == run['repository']['id'],
+    require(receipt.get('id') == run['id'] and receipt.get('head_sha') == run['head_sha'] and
+            receipt.get('repository_id') == run['repository']['id'] and
+            receipt.get('head_repository_id') == run['repository']['id'],
             'Artifact does not belong to the deployed repository and commit')
-    return run, artifact
+    require(re.fullmatch(r'sha256:[0-9a-f]{64}', artifact.get('digest') or '') is not None,
+            'Artifact digest unavailable')
+    require(type(artifact.get('size_in_bytes')) is int and
+            0 < artifact['size_in_bytes'] <= LIMIT + 100_000_000,
+            'Artifact size unavailable or exceeds budget')
+    return artifact
+
+
+def artifact_available(artifact):
+    if artifact is None or artifact.get('expired') is True:
+        return False
+    require(artifact.get('expired') is False, 'Artifact expiry state unavailable')
+    value = artifact.get('expires_at')
+    require(isinstance(value, str), 'Artifact expiry time unavailable')
+    try:
+        expires = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError as error:
+        raise FocusedReleaseBlocked('Artifact expiry time invalid') from error
+    require(expires.tzinfo is not None, 'Artifact expiry time invalid')
+    return expires > datetime.now(timezone.utc)
+
+
+def deployed_baseline(api, current_run, repo=None, head=None):
+    run = deployed_run(api, current_run)
+    artifact = run_artifact(api, run)
+    if artifact_available(artifact):
+        return run, artifact
+    module = snapshot_module()
+    try:
+        recovered = module.recover_baseline(api, run, expected_artifact=artifact, head=head, repo=repo)
+    except module.SnapshotError as error:
+        raise FocusedReleaseBlocked(str(error)) from None
+    return run, recovered
 
 
 def unpack_artifact(archive, destination):
@@ -500,6 +701,7 @@ RETIRABLE = ('downloads', 'cad/autolisp/ill')
 
 
 def apply_operations(repo, destination, manifest):
+    only_backend = backend_only(manifest)
     original_paths = {p.relative_to(destination).as_posix()
                       for p in destination.rglob('*') if p.is_file()}
     changes = {}
@@ -536,7 +738,7 @@ def apply_operations(repo, destination, manifest):
         allowed_removed.add(path)
 
     operations = manifest.get('operations', [])
-    require(operations, 'No focused output operations')
+    require(operations or only_backend, 'No focused output operations')
     for operation in operations:
         kind = operation.get('type')
         if kind == 'copy_public':
@@ -881,18 +1083,21 @@ def apply_operations(repo, destination, manifest):
                    for p in destination.rglob('*') if p.is_file()}
     require(original_paths - final_paths == allowed_removed,
             'Release removed an unapproved output path or retained a retired asset')
-    require(changes, 'Focused release produced no changes')
+    require(changes or only_backend, 'Focused release produced no changes')
     require(sum(p.stat().st_size for p in destination.rglob('*') if p.is_file()) <= LIMIT,
             'Focused release exceeds the site size budget')
     return changes
 
 
 def prepare(repo, manifest_path, api, head, run_id, dist):
+    def require_current_main():
+        if api.get('/git/ref/heads/main')['object']['sha'] != head:
+            raise SupersededReleaseError('A newer main commit exists; this run must not build or publish.')
+
+    require_current_main()
     manifest = json.loads(manifest_path.read_text())
-    run, artifact = deployed_baseline(api, run_id)
+    run, artifact = deployed_baseline(api, run_id, repo=repo, head=head)
     validate_manifest(repo, manifest, run['head_sha'], head, api.repository)
-    require(api.get('/git/ref/heads/main')['object']['sha'] == head,
-            'A newer main commit exists')
     with tempfile.TemporaryDirectory(prefix='targeted-pages-') as temporary:
         temporary = Path(temporary)
         archive, candidate = temporary / 'pages.zip', temporary / 'dist'
@@ -900,10 +1105,13 @@ def prepare(repo, manifest_path, api, head, run_id, dist):
         api.download(artifact, archive)
         unpack_artifact(archive, candidate)
         changes = apply_operations(repo, candidate, manifest)
+        require_current_main()
         require(not dist.exists(), 'Output directory already exists')
         shutil.move(candidate, dist)
-    return {'baseline_run': run['id'], 'baseline_commit': run['head_sha'],
-            'artifact_id': artifact['id'], 'head_commit': head, 'outputs': changes}
+    return {'baseline_run': run['id'], 'baseline_attempt': run['run_attempt'],
+            'baseline_commit': run['head_sha'], 'artifact_id': artifact['id'],
+            'baseline_storage': artifact.get('storage', 'actions'),
+            'head_commit': head, 'backend_only': backend_only(manifest), 'outputs': changes}
 
 
 def main():
@@ -912,23 +1120,36 @@ def main():
     parser.add_argument('--seal-manifest', action='store_true',
                         help='Fill hashes for the already-listed local source changes; does not publish')
     args = parser.parse_args()
-    mode, reason = 'full', 'No matching focused-release manifest'
+    mode, reason = 'blocked', 'No matching focused-release manifest; automatic full builds are disabled.'
     repo = Path.cwd()
     if args.seal_manifest:
         seal_manifest(repo, repo / args.manifest)
         print('Sealed explicit source hashes; review and commit the manifest with the change.')
         return
     try:
-        if (os.environ.get('FORCE_FULL', '').lower() != 'true' and
-                os.environ.get('GITHUB_REF') == 'refs/heads/main' and
-                (repo / args.manifest).is_file()):
+        event = os.environ.get('GITHUB_EVENT_NAME', '')
+        force_full = os.environ.get('FORCE_FULL', '').lower() == 'true'
+        if (event == 'pull_request' or os.environ.get('GITHUB_REF') != 'refs/heads/main' or
+                event not in {'push', 'workflow_dispatch'}):
+            mode, reason = 'check', 'Verification only; this event/reference cannot publish.'
+        elif force_full:
+            require(event == 'workflow_dispatch', 'A full build requires an explicit manual workflow request.')
+            mode, reason = 'full', 'Full build explicitly requested through the manual workflow input.'
+        else:
+            require((repo / args.manifest).is_file(),
+                    'No focused-release manifest; automatic full builds are disabled.')
             api = GitHub(os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN'])
             receipt = prepare(repo, repo / args.manifest, api, os.environ['GITHUB_SHA'],
                               int(os.environ['GITHUB_RUN_ID']), repo / 'dist')
-            Path('targeted-release-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
-            mode, reason = 'fast', f"Verified {len(receipt['outputs'])} changed outputs"
-    except FullBuildRequired as error:
+            (repo / 'targeted-release-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+            mode, reason = 'fast', (f"Verified {len(receipt['outputs'])} changed outputs" if receipt['outputs']
+                                    else 'Verified backend-only release; all published files are unchanged')
+    except FocusedReleaseBlocked as error:
         reason = str(error)
+    except RetryableReleaseError as error:
+        mode, reason = 'retry', str(error)
+    except SupersededReleaseError as error:
+        mode, reason = 'superseded', str(error)
     except Exception as error:
         # Network/API/data failures cannot publish a partial candidate. Do not
         # echo exception URLs: signed download URLs may contain credentials.
@@ -940,6 +1161,8 @@ def main():
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(summary, 'a') as stream:
             stream.write(f'## Publication path\n\n**{mode}** — {reason}\n')
+    if mode in {'blocked', 'retry', 'superseded'}:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

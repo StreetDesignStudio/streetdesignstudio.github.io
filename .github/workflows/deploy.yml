@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       full_build:
-        description: Rebuild all standards and media instead of applying a focused release
+        description: Run a full rebuild of all standards and media (manual only)
         type: boolean
         default: false
 permissions:
@@ -33,10 +33,16 @@ jobs:
       - name: Verify focused publication safeguards
         run: |
           python -m pip install Pillow
-          python -m unittest pipeline/test_targeted_publish.py pipeline/test_mutcd_arrows.py
+          python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check pull-request script syntax without building the site
+        if: github.event_name == 'pull_request'
+        run: |
+          for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do
+            node --check "$f"
+          done
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -45,11 +51,11 @@ jobs:
             npm install --prefix "$RUNNER_TEMP/targeted-pagefind" --no-audit --no-fund --ignore-scripts pagefind@1.6.0
             echo "PAGEFIND_BIN=$RUNNER_TEMP/targeted-pagefind/node_modules/.bin/pagefind" >> "$GITHUB_ENV"
           fi
-      - name: Prepare an explicitly bounded release, or select the full build
+      - name: Verify and prepare the requested publication path
         id: prepare
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE_FULL: ${{ github.event_name == 'pull_request' || inputs.full_build == true }}
+          FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_build == true }}
         run: python pipeline/targeted_publish.py
       - name: Verify sign cart downloads and native DWG conversion
         if: steps.prepare.outputs.mode == 'fast'
@@ -68,7 +74,10 @@ jobs:
           path: dist
   build:
     needs: targeted
-    if: needs.targeted.outputs.mode == 'full'
+    if: >-
+      needs.targeted.outputs.mode == 'full' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && inputs.full_build == true
     concurrency:
       group: standards-build-${{ github.ref }}
       cancel-in-progress: true
@@ -77,6 +86,14 @@ jobs:
       MEDIA_TOKEN_CONFIGURED: ${{ secrets.MEDIA_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Require the current main commit before a manual full build
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            if (ref.data.object.sha !== context.sha) {
+              core.setFailed('A newer main commit exists; this superseded run must not start a full build.');
+            }
       - name: Verify configured media publishing access
         if: env.MEDIA_TOKEN_CONFIGURED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         timeout-minutes: 2
@@ -265,17 +282,43 @@ jobs:
           name: unified-map-visual-review
           path: artifacts/unified-map/
           if-no-files-found: ignore
+      - name: Require the current main commit before publishing review images
+        id: review_head
+        if: always() && !cancelled() && steps.site_build.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            if (ref.data.object.sha !== context.sha) {
+              core.setFailed('A newer main commit exists; this superseded run must not publish review images.');
+            }
       - name: Preserve map images in a new review branch
-        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        if: always() && !cancelled() && steps.review_head.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAP_REVIEW_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
           MAP_REVIEW_OUTCOME: ${{ steps.map_browser.outcome }}
         run: python pipeline/publish_map_review.py
+      - name: Require the current main commit before publishing media
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            if (ref.data.object.sha !== context.sha) {
+              core.setFailed('A newer main commit exists; this superseded run must not publish media.');
+            }
       - name: Move media to the storage shards
         env:
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
         run: python pipeline/media_shards.py ${{ github.event_name != 'pull_request' && '--deploy' || '' }}
+      - name: Require the current main commit before publishing downloads
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            if (ref.data.object.sha !== context.sha) {
+              core.setFailed('A newer main commit exists; this superseded run must not publish downloads.');
+            }
       - name: Move large downloads to the download store
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -296,10 +339,33 @@ jobs:
            (needs.targeted.outputs.mode == 'full' && needs.build.result == 'success')) }}
     needs: [targeted, build]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require the current main commit before archiving
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ref = await github.rest.git.getRef({...context.repo, ref: 'heads/main'});
+            if (ref.data.object.sha !== context.sha) {
+              core.setFailed('A newer main commit exists; this superseded run must not publish recovery snapshots.');
+            }
+      - name: Preserve verified recovery snapshots before publication
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES_ARTIFACT_NAME: ${{ needs.targeted.outputs.mode == 'fast' && 'github-pages-targeted' || 'github-pages' }}
+        run: python pipeline/pages_snapshot.py --artifact-name "$PAGES_ARTIFACT_NAME"
       - name: Require the current main commit before publishing
         uses: actions/github-script@v7
         with:

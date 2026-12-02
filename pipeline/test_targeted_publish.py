@@ -1,5 +1,6 @@
 """Publication safety regressions; these do not build or publish the site."""
 import io
+import http.client
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,9 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
-from unittest.mock import patch
+import urllib.error
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 import zipfile
 
 from pipeline import targeted_publish as release
@@ -216,61 +219,17 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(release.FullBuildRequired, 'No successful Pages deployment'):
             release.deployed_baseline(API(), 2)
 
-    def test_unfiltered_discovery_uses_latest_successful_deployment(self):
-        def run(identifier, **overrides):
-            return dict({
-                'id': identifier, 'head_branch': 'main', 'head_sha': str(identifier) * 40,
-                'event': 'push', 'status': 'completed', 'conclusion': 'success',
-                'path': release.WORKFLOW,
-                'repository': {'id': 1, 'full_name': 'owner/site'},
-                'head_repository': {'id': 1, 'full_name': 'owner/site'},
-            }, **overrides)
-
-        old, latest = run(1), run(2)
-        responses = {
-            # Reproduce the observed API inconsistency: only the unfiltered
-            # collection includes the latest successful deployment.
-            '/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=30':
-                {'workflow_runs': [old]},
-            '/actions/runs?branch=main&per_page=30': {'workflow_runs': [
-                run(5), run(4, status='in_progress', conclusion=None),
-                run(3, path='.github/workflows/other.yml'), latest, old,
-            ]},
-            '/deployments?environment=github-pages&per_page=30': [],
-        }
-        for value, completed in ((old, '2026-12-01T23:55:32Z'),
-                                 (latest, '2026-12-02T00:23:05Z')):
-            identifier = value['id']
-            responses[f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100'] = {
-                'jobs': [{'name': 'deploy', 'status': 'completed', 'conclusion': 'success',
-                          'completed_at': completed}]}
-            responses[f'/actions/runs/{identifier}/artifacts?per_page=100'] = {
-                'artifacts': [{'id': identifier + 10, 'name': 'github-pages-targeted',
-                    'expired': False, 'expires_at': '2999-01-01T00:00:00Z',
-                    'workflow_run': {'id': identifier, 'head_sha': value['head_sha'],
-                                     'repository_id': 1, 'head_repository_id': 1}}]}
-
+    def test_job_named_deploy_without_pages_success_is_not_a_baseline(self):
         class API:
             repository = 'owner/site'
 
-            def __init__(self):
-                self.requests = []
-
             def get(self, path):
-                self.requests.append(path)
-                return responses[path]
+                if path == '/deployments?environment=github-pages&per_page=30':
+                    return []
+                raise AssertionError('Unlinked workflow/job must not be queried as deployment proof')
 
-        api = API()
-        selected, artifact = release.deployed_baseline(api, 5)
-        self.assertEqual(selected['id'], latest['id'])
-        self.assertEqual(artifact['workflow_run']['head_sha'], latest['head_sha'])
-        self.assertEqual(api.requests, [
-            '/actions/runs?branch=main&per_page=30',
-            '/deployments?environment=github-pages&per_page=30',
-            '/actions/runs/2/jobs?filter=latest&per_page=100',
-            '/actions/runs/1/jobs?filter=latest&per_page=100',
-            '/actions/runs/2/artifacts?per_page=100',
-        ])
+        with self.assertRaisesRegex(release.FullBuildRequired, 'No successful Pages deployment'):
+            release.deployed_baseline(API(), 5)
 
 
 class DeploymentDiscoveryTests(unittest.TestCase):
@@ -284,19 +243,25 @@ class DeploymentDiscoveryTests(unittest.TestCase):
 
     def add_run(self, identifier, *, listed=False):
         run = {
-            'id': identifier, 'head_sha': f'{identifier:040x}', 'head_branch': 'main',
+            'id': identifier, 'run_attempt': 1, 'head_sha': f'{identifier:040x}', 'head_branch': 'main',
             'event': 'push', 'status': 'completed', 'conclusion': 'success',
             'path': release.WORKFLOW, 'repository': {'id': 1, 'full_name': 'owner/site'},
             'head_repository': {'id': 1, 'full_name': 'owner/site'},
         }
         self.responses[f'/actions/runs/{identifier}'] = run
+        self.responses[f'/actions/runs/{identifier}/attempts/1'] = run
         self.responses[f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100'] = {
-            'jobs': [{'id': identifier + 100, 'name': 'deploy', 'status': 'completed',
-                      'conclusion': 'success',
+            'jobs': [{'id': identifier + 100, 'run_id': identifier, 'run_attempt': 1,
+                      'head_sha': run['head_sha'], 'name': 'deploy', 'status': 'completed',
+                      'conclusion': 'success', 'started_at': f'2026-12-02T00:{identifier:02}:00Z',
                       'completed_at': f'2026-12-02T00:{identifier:02}:00Z'}]}
+        self.responses[f'/actions/jobs/{identifier + 100}'] = self.responses[
+            f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100']['jobs'][0]
         self.responses[f'/actions/runs/{identifier}/artifacts?per_page=100'] = {
             'artifacts': [{'id': identifier + 200, 'name': 'github-pages-targeted',
                           'expired': False, 'expires_at': '2999-01-01T00:00:00Z',
+                          'digest': 'sha256:' + 'a' * 64, 'size_in_bytes': 1024,
+                          'created_at': '2026-12-02T00:00:00Z',
                           'workflow_run': {'id': identifier, 'head_sha': run['head_sha'],
                                            'repository_id': 1, 'head_repository_id': 1}}]}
         if listed:
@@ -321,6 +286,8 @@ class DeploymentDiscoveryTests(unittest.TestCase):
 
             def get(self, path):
                 owner.requests.append(path)
+                if path not in owner.responses:
+                    raise urllib.error.HTTPError('https://api.github.com' + path, 404, 'missing', {}, None)
                 return owner.responses[path]
 
         return release.deployed_baseline(API(), current_run)
@@ -329,9 +296,10 @@ class DeploymentDiscoveryTests(unittest.TestCase):
         latest = self.add_run(2)
         self.add_deployment(2)
         selected, artifact = self.discover()
-        self.assertEqual(selected, latest)
+        self.assertEqual(selected['id'], latest['id'])
+        self.assertEqual(selected['_deploy_job_id'], latest['id'] + 100)
         self.assertEqual(artifact['workflow_run']['head_sha'], latest['head_sha'])
-        self.assertIn('/actions/runs/2', self.requests)
+        self.assertIn('/actions/runs/2/attempts/1', self.requests)
         self.assertNotIn('/actions/runs/1/artifacts?per_page=100', self.requests)
 
     def test_pages_record_refreshes_stale_collection_metadata(self):
@@ -460,7 +428,7 @@ class DeploymentDiscoveryTests(unittest.TestCase):
             {'head_repository': {'id': 1, 'full_name': 'foreign/site'}},
         ]:
             with self.subTest(override=override):
-                self.responses['/actions/runs/2'] = dict(latest, **override)
+                self.responses['/actions/runs/2/attempts/1'] = dict(latest, **override)
                 with self.assertRaisesRegex(release.FullBuildRequired, 'not eligible'):
                     self.discover()
 
@@ -481,20 +449,135 @@ class DeploymentDiscoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(release.FullBuildRequired, 'successful deploy job'):
             self.discover()
 
-    def test_newest_deployment_cannot_fall_back_to_older_usable_artifact(self):
+    def test_missing_or_expired_baseline_uses_only_its_exact_snapshot(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        path = '/actions/runs/2/artifacts?per_page=100'
+        original = self.responses[path]['artifacts'][0]
+        class SnapshotError(Exception):
+            pass
+        for values in ([], [dict(original, expired=True)]):
+            with self.subTest(expired=bool(values)):
+                self.responses[path] = {'artifacts': values}
+                recover = Mock(return_value={'id': 202, 'storage': 'release'})
+                module = SimpleNamespace(SnapshotError=SnapshotError, recover_baseline=recover)
+                with patch.object(release, 'snapshot_module', return_value=module):
+                    run, artifact = self.discover()
+                self.assertEqual(run['id'], 2)
+                self.assertEqual(artifact['storage'], 'release')
+                self.assertEqual(recover.call_args.args[1]['id'], 2)
+                self.assertEqual(recover.call_args.kwargs['expected_artifact'], values[0] if values else None)
+                self.assertNotIn('/actions/runs/1/artifacts?per_page=100', self.requests)
+
+    def test_invalid_or_ambiguous_artifact_cannot_use_snapshot_to_bypass_proof(self):
         self.add_run(2)
         self.add_deployment(2)
         path = '/actions/runs/2/artifacts?per_page=100'
         artifact = self.responses[path]['artifacts'][0]
-        for artifacts, message in [
-            ([], 'missing or ambiguous'),
-            ([dict(artifact, expired=True)], 'expired'),
+        for values, message in [
+            ([artifact, dict(artifact, id=999)], 'ambiguous'),
             ([dict(artifact, workflow_run={'id': 1})], 'does not belong'),
+            ([dict(artifact, digest=None)], 'digest unavailable'),
+            ([dict(artifact, size_in_bytes=release.LIMIT * 2)], 'size unavailable'),
         ]:
             with self.subTest(message=message):
-                self.responses[path] = {'artifacts': artifacts}
+                self.responses[path] = {'artifacts': values}
+                with patch.object(release, 'snapshot_module') as recover, \
+                        self.assertRaisesRegex(release.FullBuildRequired, message):
+                    self.discover()
+                recover.assert_not_called()
+
+    def test_later_failed_rerun_does_not_invalidate_the_live_earlier_attempt(self):
+        live = self.add_run(2)
+        self.add_deployment(2)
+        self.responses['/actions/runs/2'] = dict(live, run_attempt=2, conclusion='failure')
+        self.responses['/actions/runs/2/jobs?filter=latest&per_page=100'] = {
+            'jobs': [{'id': 999, 'name': 'deploy', 'conclusion': 'failure'}]}
+        selected, _ = self.discover()
+        self.assertEqual(selected['run_attempt'], 1)
+        self.assertNotIn('/actions/runs/2', self.requests)
+        self.assertIn('/actions/jobs/102', self.requests)
+        self.assertIn('/actions/runs/2/attempts/1', self.requests)
+
+    def test_unlinked_newer_deploy_job_does_not_override_pages_evidence(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        self.add_run(3, listed=True)
+        self.assertEqual(self.discover()[0]['id'], 2)
+        self.assertNotIn('/actions/runs?branch=main&per_page=30', self.requests)
+        self.assertNotIn('/actions/jobs/103', self.requests)
+
+    def test_exact_attempt_and_job_source_are_required(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        job = self.responses['/actions/jobs/102']
+        original = dict(job)
+        for changes, message in [
+            ({'run_id': 3}, 'successful deploy job'),
+            ({'run_attempt': 0}, 'successful deploy job'),
+            ({'head_sha': 'f' * 40}, 'commit differs'),
+            ({'name': 'build'}, 'successful deploy job'),
+        ]:
+            with self.subTest(changes=changes):
+                job.update(changes)
                 with self.assertRaisesRegex(release.FullBuildRequired, message):
                     self.discover()
+                job.clear()
+                job.update(original)
+
+    def test_older_page_can_recover_baseline_after_many_failed_deployments(self):
+        self.add_deployment(1)
+        records = self.responses['/deployments?environment=github-pages&per_page=30']
+        self.responses['/deployments?environment=github-pages&per_page=30&page=2'] = records[:]
+        failures = [{'id': 400 + number, 'environment': 'github-pages'} for number in range(30)]
+        self.responses['/deployments?environment=github-pages&per_page=30'] = failures
+        for record in failures:
+            self.responses[f"/deployments/{record['id']}/statuses?per_page=100"] = []
+        self.assertEqual(self.discover()[0]['id'], 1)
+
+    def test_later_rerun_artifact_cannot_replace_the_live_baseline_bytes(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        path = '/actions/runs/2/artifacts?per_page=100'
+        old = self.responses[path]['artifacts'][0]
+        newer = dict(old, id=999, created_at='2026-12-02T00:03:00Z')
+        self.responses[path]['artifacts'] = [old, newer]
+        self.assertEqual(self.discover()[1]['id'], old['id'])
+        self.responses[path]['artifacts'] = [newer]
+        class SnapshotError(Exception):
+            pass
+        recover = Mock(return_value={'id': old['id'], 'storage': 'release'})
+        module = SimpleNamespace(SnapshotError=SnapshotError, recover_baseline=recover)
+        with patch.object(release, 'snapshot_module', return_value=module):
+            self.assertEqual(self.discover()[1]['id'], old['id'])
+        self.assertIsNone(recover.call_args.kwargs['expected_artifact'])
+        self.assertEqual(recover.call_args.args[1]['run_attempt'], 1)
+
+    def test_malformed_artifact_time_cannot_be_assumed_older(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        artifact = self.responses['/actions/runs/2/artifacts?per_page=100']['artifacts'][0]
+        for timestamp in (None, '', '2026-12-02T00:00:00', 'invalid'):
+            with self.subTest(timestamp=timestamp):
+                artifact['created_at'] = timestamp
+                with self.assertRaisesRegex(release.FullBuildRequired, 'Artifact creation timestamp'):
+                    self.discover()
+
+    def test_current_candidate_selection_does_not_inherit_deployed_attempt_cutoff(self):
+        run = self.add_run(2)
+        artifact = self.responses['/actions/runs/2/artifacts?per_page=100']['artifacts'][0]
+        artifact['created_at'] = '2026-12-02T00:03:00Z'
+        api = SimpleNamespace(get=lambda path: self.responses[path])
+        self.assertEqual(release.run_artifact(api, run, expected_name='github-pages-targeted')['id'], artifact['id'])
+
+    def test_conflicting_successes_at_same_time_are_ambiguous(self):
+        self.add_deployment(1)
+        self.add_run(2)
+        record = self.add_deployment(2)
+        self.responses[f"/deployments/{record['id']}/statuses?per_page=100"][0]['created_at'] = (
+            '2026-12-02T00:01:00Z')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'ambiguous'):
+            self.discover()
 
 
 class OutputTests(unittest.TestCase):
@@ -530,7 +613,7 @@ class OutputTests(unittest.TestCase):
             with self.assertRaisesRegex(release.FullBuildRequired, 'baseline value mismatch'):
                 release.apply_operations(root, output, manifest)
 
-    def test_fallback_emits_full_and_never_publishes(self):
+    def test_invalid_release_blocks_without_publishing_or_selecting_full(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             manifest = root / release.MANIFEST
@@ -540,12 +623,276 @@ class OutputTests(unittest.TestCase):
             with patch.object(Path, 'cwd', return_value=root), \
                     patch('sys.argv', ['targeted_publish.py']), \
                     patch.dict('os.environ', {'GITHUB_OUTPUT': str(output),
-                          'GITHUB_REF': 'refs/heads/main', 'GITHUB_REPOSITORY': 'owner/site',
+                          'GITHUB_REF': 'refs/heads/main', 'GITHUB_EVENT_NAME': 'push', 'GITHUB_REPOSITORY': 'owner/site',
                           'GITHUB_TOKEN': 'test', 'GITHUB_SHA': 'a' * 40, 'GITHUB_RUN_ID': '2',
                           'FORCE_FULL': 'false'}, clear=True), \
                     patch.object(release, 'prepare', side_effect=release.FullBuildRequired('unknown delta')):
-                release.main()
-            self.assertEqual(output.read_text(), 'mode=full\n')
+                with self.assertRaises(SystemExit) as exit_status:
+                    release.main()
+                self.assertEqual(exit_status.exception.code, 1)
+            self.assertEqual(output.read_text(), 'mode=blocked\n')
+            self.assertFalse((root / 'dist').exists())
+
+
+class ReleaseModeTests(unittest.TestCase):
+    def run_mode(self, event='push', ref='refs/heads/main', force='false', error=None,
+                 present=True, receipt=None):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            if present:
+                manifest = root / release.MANIFEST
+                manifest.parent.mkdir(parents=True)
+                manifest.write_text('{}')
+            output = root / 'output'
+            env = {'GITHUB_OUTPUT': str(output), 'GITHUB_REF': ref, 'GITHUB_EVENT_NAME': event,
+                   'GITHUB_REPOSITORY': 'owner/site', 'GITHUB_TOKEN': 'test',
+                   'GITHUB_SHA': 'a' * 40, 'GITHUB_RUN_ID': '2', 'FORCE_FULL': force}
+            with patch.object(Path, 'cwd', return_value=root), patch('sys.argv', ['targeted_publish.py']), \
+                    patch.dict(os.environ, env, clear=True), \
+                    patch.object(release, 'prepare', side_effect=error,
+                                 return_value=receipt or {'outputs': {'a.js': {}}, 'head_commit': 'a' * 40}) as prepare:
+                code = 0
+                try:
+                    release.main()
+                except SystemExit as stopped:
+                    code = stopped.code
+            return output.read_text().strip(), code, prepare.call_count
+
+    def test_only_explicit_manual_main_request_can_choose_full(self):
+        for event, ref, force, expected in [
+            ('workflow_dispatch', 'refs/heads/main', 'true', ('mode=full', 0, 0)),
+            ('push', 'refs/heads/main', 'true', ('mode=blocked', 1, 0)),
+            ('pull_request', 'refs/pull/4/merge', 'true', ('mode=check', 0, 0)),
+            ('pull_request', 'refs/heads/main', 'true', ('mode=check', 0, 0)),
+            ('workflow_dispatch', 'refs/heads/topic', 'true', ('mode=check', 0, 0)),
+            ('schedule', 'refs/heads/main', 'true', ('mode=check', 0, 0)),
+        ]:
+            with self.subTest(event=event, ref=ref, force=force):
+                self.assertEqual(self.run_mode(event, ref, force), expected)
+
+    def test_normal_push_and_unchecked_manual_request_remain_incremental(self):
+        for event in ('push', 'workflow_dispatch'):
+            self.assertEqual(self.run_mode(event=event), ('mode=fast', 0, 1))
+
+    def test_missing_manifest_blocks_instead_of_building(self):
+        self.assertEqual(self.run_mode(present=False), ('mode=blocked', 1, 0))
+
+    def test_validation_network_and_unknown_errors_never_fall_back_to_full(self):
+        for error, mode in [
+            (release.FocusedReleaseBlocked('invalid provenance'), 'blocked'),
+            (ValueError('malformed API body'), 'blocked'),
+            (urllib.error.HTTPError('https://api.invalid/private-token', 403, 'forbidden', {}, None), 'blocked'),
+            (release.RetryableReleaseError('temporary failure'), 'retry'),
+            (release.SupersededReleaseError('newer main'), 'superseded'),
+        ]:
+            with self.subTest(error=type(error).__name__):
+                self.assertEqual(self.run_mode(error=error), ('mode=' + mode, 1, 1))
+
+
+class RetryTests(unittest.TestCase):
+    def setUp(self):
+        self.api = release.GitHub('owner/site', 'private-token')
+
+    @staticmethod
+    def http(code, headers=None):
+        return urllib.error.HTTPError('https://storage.invalid/?signed=private-token', code,
+                                      'temporary private-token', headers or {}, None)
+
+    def test_temporary_api_failure_retries_and_returns_verified_response(self):
+        with patch.object(release.urllib.request, 'urlopen', side_effect=[
+                self.http(503), io.BytesIO(b'{"ok":true}')]) as request, \
+                patch.object(release.time, 'sleep') as sleep:
+            self.assertEqual(self.api.get('/test'), {'ok': True})
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_rate_limit_minimum_is_honored(self):
+        with patch.object(release.urllib.request, 'urlopen', side_effect=[
+                self.http(429, {'Retry-After': '4'}), io.BytesIO(b'{}')]), \
+                patch.object(release.time, 'sleep') as sleep:
+            self.api.get('/test')
+        sleep.assert_called_once_with(4)
+
+    def test_excessive_retry_after_stops_without_early_retry(self):
+        for headers in ({'Retry-After': '300'},
+                        {'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '1031'}):
+            with self.subTest(headers=headers), \
+                    patch.object(release.urllib.request, 'urlopen', side_effect=self.http(403, headers)) as request, \
+                    patch.object(release.time, 'time', return_value=1000), \
+                    patch.object(release.time, 'sleep') as sleep, \
+                    self.assertRaises(release.RetryableReleaseError):
+                self.api.get('/test')
+            self.assertEqual(request.call_count, 1)
+            sleep.assert_not_called()
+
+    def test_missing_permissions_and_not_found_are_not_retried(self):
+        for code in (401, 403, 404):
+            with self.subTest(code=code), \
+                    patch.object(release.urllib.request, 'urlopen', side_effect=self.http(code)) as request, \
+                    patch.object(release.time, 'sleep') as sleep, \
+                    self.assertRaises(urllib.error.HTTPError):
+                self.api.get('/test')
+            self.assertEqual(request.call_count, 1)
+            sleep.assert_not_called()
+
+    def test_attempt_budget_and_logs_do_not_expose_urls_or_tokens(self):
+        log = io.StringIO()
+        with patch.object(release.urllib.request, 'urlopen', side_effect=self.http(502)) as request, \
+                patch.object(release.time, 'sleep') as sleep, patch('sys.stdout', log), \
+                self.assertRaises(release.RetryableReleaseError) as stopped:
+            self.api.get('/test')
+        self.assertEqual(request.call_count, 4)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 2, 4])
+        self.assertNotIn('private-token', log.getvalue() + str(stopped.exception))
+        self.assertNotIn('storage.invalid', log.getvalue() + str(stopped.exception))
+
+    def test_elapsed_budget_blocks_another_attempt(self):
+        operation = Mock()
+        with patch.object(release.time, 'monotonic', side_effect=[0, 121, 122]), \
+                patch.object(release.time, 'sleep') as sleep, \
+                self.assertRaises(release.RetryableReleaseError):
+            self.api.retry(operation, 'Bounded test')
+        operation.assert_not_called()
+        sleep.assert_not_called()
+
+    def test_total_sleep_budget_is_bounded(self):
+        with patch.object(release.urllib.request, 'urlopen', side_effect=self.http(429, {'Retry-After': '30'})) as request, \
+                patch.object(release.time, 'sleep') as sleep, \
+                self.assertRaises(release.RetryableReleaseError):
+            self.api.get('/test')
+        self.assertEqual(request.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_timeout_and_incomplete_read_are_retryable(self):
+        for error in (self.http(408), urllib.error.URLError('network'), TimeoutError(),
+                      http.client.IncompleteRead(b'partial'), http.client.RemoteDisconnected()):
+            with self.subTest(error=type(error).__name__), \
+                    patch.object(release.urllib.request, 'urlopen', side_effect=[error, io.BytesIO(b'{}')]), \
+                    patch.object(release.time, 'sleep'):
+                self.assertEqual(self.api.get('/test'), {})
+
+    def test_artifact_retry_uses_fresh_signed_url_and_restarts_partial_output(self):
+        class Interrupted(io.BytesIO):
+            def __init__(self):
+                super().__init__(b'wrong partial archive')
+                self.reads = 0
+            def read1(self, size):
+                self.reads += 1
+                if self.reads == 1:
+                    return self.read(5)
+                raise http.client.IncompleteRead(b'partial')
+
+        good = b'the complete verified archive'
+        artifact = {'id': 7, 'digest': 'sha256:' + release.digest(good)}
+        opener = Mock()
+        opener.open.side_effect = [self.http(302, {'Location': 'https://storage.invalid/first'}),
+                                   self.http(302, {'Location': 'https://storage.invalid/fresh'})]
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.object(release.urllib.request, 'build_opener', return_value=opener), \
+                patch.object(release.urllib.request, 'urlopen', side_effect=[Interrupted(), io.BytesIO(good)]) as download, \
+                patch.object(release.time, 'sleep'):
+            target = Path(temporary) / 'pages.zip'
+            self.api.download(artifact, target)
+            self.assertEqual(target.read_bytes(), good)
+        self.assertEqual(opener.open.call_count, 2)
+        self.assertEqual([call.args[0] for call in download.call_args_list],
+                         ['https://storage.invalid/first', 'https://storage.invalid/fresh'])
+        self.assertTrue(all(isinstance(call.args[0], str) for call in download.call_args_list))
+
+    def test_failed_download_discards_partial_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / 'pages.zip'
+            def interrupted(*args):
+                target.write_bytes(b'partial')
+                raise TimeoutError()
+            with patch.object(self.api, 'download_once', side_effect=interrupted), \
+                    patch.object(release.time, 'sleep'), self.assertRaises(release.RetryableReleaseError):
+                self.api.download({'id': 7, 'digest': 'sha256:' + 'a' * 64}, target)
+            self.assertFalse(target.exists())
+
+
+class BackendOnlyTests(unittest.TestCase):
+    def manifest(self, **overrides):
+        value = {'backend_only': True, 'operations': [],
+                 'changes': {release.MANIFEST: {'after': '$manifest'},
+                             'pipeline/targeted_publish.py': {'after': 'a' * 64}}}
+        value.update(overrides)
+        return value
+
+    def test_backend_only_operation_preserves_every_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'index.html').write_bytes(b'unchanged published reader')
+            (root / 'asset.bin').write_bytes(bytes(range(256)))
+            before = release.file_hashes(root)
+            self.assertEqual(release.apply_operations(root, root, self.manifest()), {})
+            self.assertEqual(release.file_hashes(root), before)
+
+    def test_public_content_build_inputs_and_operations_cannot_hide_in_backend_mode(self):
+        cases = [self.manifest(backend_only='true'),
+                 self.manifest(operations=[{'type': 'copy_public', 'paths': ['public/a.js']}]),
+                 self.manifest(source_inputs={'package-lock.json': 'a' * 64})]
+        for path in ('public/a.js', 'src/content/example.md', 'package.json',
+                     'pipeline/build.py', 'integrations/other.md'):
+            value = self.manifest()
+            value['changes'][path] = {'after': 'a' * 64}
+            cases.append(value)
+        for value in cases:
+            with self.subTest(value=value), self.assertRaises(release.FocusedReleaseBlocked):
+                release.backend_only(value)
+
+    def test_backend_only_still_requires_full_source_hash_and_checkout_proof(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            def git(*args):
+                return subprocess.check_output(['git', '-C', str(repo), *args],
+                                               stderr=subprocess.DEVNULL).decode().strip()
+            git('init', '-q')
+            git('config', 'user.name', 'Backend proof test')
+            git('config', 'user.email', 'test@example.invalid')
+            (repo / 'baseline.txt').write_text('published source')
+            git('add', '.')
+            git('commit', '-qm', 'baseline')
+            base = git('rev-parse', 'HEAD')
+            path = repo / 'pipeline/targeted_publish.py'
+            path.parent.mkdir()
+            path.write_text('reviewed backend source')
+            manifest = self.manifest(version=1, repository='owner/site', baseline_commit=base)
+            target = repo / release.MANIFEST
+            target.parent.mkdir(parents=True)
+            target.write_text(json.dumps(manifest))
+            manifest = release.seal_manifest(repo, target)
+            git('add', '.')
+            git('commit', '-qm', 'backend repair')
+            head = git('rev-parse', 'HEAD')
+            release.validate_manifest(repo, manifest, base, head, 'owner/site')
+            path.write_text('unreviewed edit')
+            with self.assertRaisesRegex(release.FocusedReleaseBlocked, 'Checkout differs'):
+                release.validate_manifest(repo, manifest, base, head, 'owner/site')
+
+    def test_stale_head_stops_before_baseline_discovery_or_preparation(self):
+        api = Mock()
+        api.get.return_value = {'object': {'sha': 'b' * 40}}
+        with tempfile.TemporaryDirectory() as temporary, \
+                patch.object(release, 'deployed_baseline') as baseline, \
+                self.assertRaises(release.SupersededReleaseError):
+            root = Path(temporary)
+            release.prepare(root, root / 'missing.json', api, 'a' * 40, 1, root / 'dist')
+        baseline.assert_not_called()
+
+    def test_main_advance_during_preparation_prevents_dist_promotion(self):
+        api = Mock(repository='owner/site')
+        api.get.side_effect = [{'object': {'sha': 'a' * 40}}, {'object': {'sha': 'b' * 40}}]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / 'manifest.json'
+            manifest.write_text(json.dumps(self.manifest()))
+            with patch.object(release, 'deployed_baseline', return_value=(
+                    {'id': 1, 'run_attempt': 1, 'head_sha': 'c' * 40}, {'id': 2})), \
+                    patch.object(release, 'validate_manifest'), patch.object(release, 'unpack_artifact'), \
+                    patch.object(release, 'apply_operations', return_value={}), \
+                    self.assertRaises(release.SupersededReleaseError):
+                release.prepare(root, manifest, api, 'a' * 40, 3, root / 'dist')
             self.assertFalse((root / 'dist').exists())
 
 
