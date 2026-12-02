@@ -207,8 +207,9 @@
       ]
     },
     {
-      "type": "reindex_pagefind"
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "2ba7d34c956e27c4b91be671d32002eeff5ce84c434cbfb52c1c65da6b4baa43"
+  "checksum": "d423f0e8870b97cab21978dae0f71af7911d06c73920dd0b1471fddb7bf19568"
 }
