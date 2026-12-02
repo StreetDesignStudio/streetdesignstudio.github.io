@@ -1,116 +1,93 @@
 {
-  "schema_version": 2,
-  "images": 1000,
-  "additional_source_figures": 500,
-  "existing_collection": {
-    "figures": 500,
-    "regenerated": 496,
-    "preserved_finished_artwork": 4
+  "schema_version": 3,
+  "images": 94,
+  "new_dimensioned_figures": 66,
+  "new_measurement_lines": 184,
+  "retained_reviewed_figures": 28,
+  "retired_figures": 972,
+  "retired_axonometric_figures": 41,
+  "views": {
+    "plan": 37,
+    "detail": 8,
+    "section": 30,
+    "elevation": 12,
+    "plan / section": 7
   },
-  "unique_pixel_hashes": 1000,
-  "full_image_bytes": 62115944,
-  "thumbnail_bytes": 11233502,
-  "sets": {
-    "sections": {
-      "figures": 180,
-      "full_image_bytes": 11319286,
-      "thumbnail_bytes": 2160480
-    },
-    "plans": {
-      "figures": 180,
-      "full_image_bytes": 11570782,
-      "thumbnail_bytes": 2116826
-    },
-    "details": {
-      "figures": 138,
-      "full_image_bytes": 8400882,
-      "thumbnail_bytes": 1419568
-    },
-    "banners": {
-      "figures": 2,
-      "full_image_bytes": 280856,
-      "thumbnail_bytes": 37518
-    },
-    "guidance-signals": {
-      "figures": 200,
-      "full_image_bytes": 10842512,
-      "thumbnail_bytes": 2112034
-    },
-    "guidance-operations": {
-      "figures": 125,
-      "full_image_bytes": 7241668,
-      "thumbnail_bytes": 1294142
-    },
-    "guidance-streets": {
-      "figures": 175,
-      "full_image_bytes": 12459958,
-      "thumbnail_bytes": 2092934
-    }
+  "dimensioned_families": {
+    "signals_signs_aps_and_rail": 24,
+    "streets_accessibility_and_transit": 23,
+    "markings_and_work_zones": 19
   },
-  "local_integration": {
-    "article_pages": 84,
-    "inline_placements": 1098,
-    "unique_inline_images": 1000,
-    "unplaced_images": [],
-    "skipped_source_placements": []
-  },
-  "exact_prepared_source_checks": {
-    "signals": {
-      "figures": 200,
-      "placements": 298,
-      "issues": []
-    },
-    "operations": {
-      "figures": 125,
-      "placements": 125,
-      "issues": []
-    },
-    "streets": {
-      "figures": 175,
-      "placements": 175,
-      "issues": []
-    },
-    "source_pages": 72
-  },
+  "selection_principle": "Keep figures that clarify a dimensional relationship or compare a meaningful allocation. Remove repetitive, decorative and axonometric supplemental artwork.",
+  "source_scope": "Original explanatory drawings accompany the specific cited provision. Requirements, recommendations, exceptions, reference datums and worked examples remain distinct.",
   "visual_review": {
-    "contact_sheets_reviewed": {
-      "sections": 6,
-      "plans": 15,
-      "details": 5,
-      "signals_signs_school_rail": 10,
-      "markings_work_zones": 7,
-      "complete_streets": 15
-    },
-    "replacement_contact_sheets_reviewed": 2,
-    "targeted_correction_sheets_reviewed": 1,
-    "review_method": "Complete collection reviewed on contact sheets; suspect drawings and corrected examples inspected at full resolution. Source-gap screening uses prepared agency text and original Complete Streets source visuals.",
-    "material_repairs": [
-      "Replaced cosmetic variants with distinct geometry, allocation, access or operating conditions.",
-      "Aligned the school sidewalk tree, labeled zones and numbered callouts.",
-      "Corrected pavement-legend reading direction, crosswalk bars and traffic arrows.",
-      "Preserved fixed 58-foot and 56-foot roadway totals in allocation comparisons.",
-      "Distinguished California pedestrian-countdown rules from federal wording.",
-      "Corrected active signal indications, tactile arrows, median paths and marker proportions.",
-      "Replaced 24 Complete Streets source-diagram redraws with missing clause explanations.",
-      "Excluded 52 operations drafts with source-figure references and one repeated marker geometry.",
-      "Corrected reverse-in parking, drainage paths, utility clearance and crossing alignment."
+    "method": "All 66 new drawings reviewed on contact sheets and targeted full-size views; all 28 retained drawings reviewed individually during curation.",
+    "corrections": [
+      "Measurement labels remain clear of dimension arrows and diagram geometry.",
+      "Yield triangle tips face approaching traffic.",
+      "Temporary passing spaces show the required square clear area.",
+      "Cone and tubular marker height includes the base.",
+      "Rumble-strip measurements include adhesive thickness and correct edge datums.",
+      "Unsupported fraction glyphs are rendered as readable fractions.",
+      "Signal, pushbutton and railroad offsets use the exact cited reference lines.",
+      "DIB 89 recommendations remain recommendations; curb-face and bikeway-edge offsets are distinct."
+    ],
+    "editable_vectors": 66
+  },
+  "prepared_release": {
+    "affected_page_whitelist": 92,
+    "placed_active_ids": 94,
+    "retired_asset_files": 1944,
+    "checks": [
+      "source and artifact hashes bound",
+      "exact reader route whitelist",
+      "publisher reader and shell bytes preserved",
+      "all active artwork placed beside exact guidance or topic comparison",
+      "all retired catalog assets removed",
+      "no retired references in HTML"
     ]
   },
-  "validation_scope": {
-    "local_assets": "All 1000 full images and thumbnails verified for dimensions, unique titles, unique IDs and unique pixels.",
-    "local_integration": "Actual integration builder exercised against prepared source text with already-rendered artwork.",
-    "deployment_gates": "The release workflow performs a clean rendering and site build, link and source checks, the complete illustration gate, and desktop/mobile browser regression tests before deployment."
+  "verification_scope": "All 94 active figures pass asset, pixel-uniqueness, source-link, placement and nesting checks. All 66 new drawings have been visually reviewed. The complete focused operation sequence and representative desktop/phone-width browser checks pass; publication independently verifies the exact deployed artifact.",
+  "local_integration": {
+    "images": 94,
+    "additional_source_figures": 74,
+    "unique_pixel_hashes": 94,
+    "bytes": 8081978,
+    "reference_pages": 37,
+    "inline_placements": 98,
+    "unique_inline_images": 94,
+    "views": {
+      "plan": 37,
+      "detail": 8,
+      "section": 30,
+      "elevation": 12,
+      "plan / section": 7
+    },
+    "result": "PASS"
   },
-  "scope": "Original explanatory diagrams accompany their cited guidance. Concept dimensions describe the drawing; the linked publisher text retains governing conditions and exceptions.",
-  "postprocessing_regressions": {
-    "exact_targets_after_list_formatting": 598,
-    "list_item_placements_restored": 71,
-    "introduction_and_list_placements_restored": 8,
-    "generic_editorial_cards_replaced": 2,
-    "placements_restored_by_replacing_generic_cards": 3,
-    "insertion_boundaries_outside_protected_content": 598,
-    "original_publisher_figure_exclusion": "PASS: native figures, images and numbered Figure references remain protected, including mixed generic/native controls.",
-    "homepage_mdx_compile": "PASS: actual Astro MDX plugin compiles the editorial-wrapper and standalone fallback cases.",
-    "homepage_repeat_build": "PASS: exactly one banner, identical repeat output, and original-source restoration."
+  "focused_release_validation": {
+    "unit_tests_passed": 22,
+    "combined_operations": "PASS",
+    "main_site_fixture_bytes": 319423717,
+    "indexed_pages_before": 2766,
+    "indexed_pages_after": 2766,
+    "retired_search_chunks": 255,
+    "fixture_scope": "All local HTML retained; ten configured media-shard prefixes omitted without rewriting HTML. Publication verifies the exact deployed artifact independently."
+  },
+  "browser_review": {
+    "desktop_pages": [
+      "/ca-mutcd/3c/",
+      "/ca-mutcd/4i/",
+      "/ada/curb-ramps/01-pages-1-19/",
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "phone_width_px": 390,
+    "phone_pages": [
+      "/ca-mutcd/3c/",
+      "/ada/curb-ramps/01-pages-1-19/"
+    ],
+    "horizontal_overflow": false,
+    "enlarge_and_full_resolution_zoom": "PASS",
+    "source_and_svg_links": "PASS"
   }
 }

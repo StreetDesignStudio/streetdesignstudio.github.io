@@ -186,6 +186,9 @@
     caption.append(title,el('p','',row.description));
     const links=el('div','studio-visual-dialog-links');
     const download=safeLink(source(row,'src'),'Download image'); download.download=row.id+'.webp'; links.append(download);
+    if(row.vector) {
+      const vector=safeLink(row.vector,'Download SVG'); vector.download=row.id+'.svg'; links.append(vector);
+    }
     const references = (row.source_urls||[]).slice(0,2);
     references.forEach((url,index) => links.append(safeLink(url,index?'Additional reference':'Design reference',true)));
     const copy=el('button','','Copy image link'); copy.type='button';
@@ -197,7 +200,10 @@
       catch{status.replaceChildren(safeLink(url.href,'Open the link to this illustration'));}
     });
     links.append(copy);caption.append(links);
-    caption.append(el('small','','Illustrative example. Dimensions apply to the drawn allocation. '+(row.credit||'')),status);
+    const qualification=row.dimensioned
+      ? 'Dimensioned explanation. Apply the cited guidance, including its requirements, recommendations, and exceptions. '
+      : 'Illustrative example. Dimensions apply to the drawn allocation. ';
+    caption.append(el('small','',qualification+(row.credit||'')),status);
     setImageURL(row.id,figure);
   }
   async function open(id, trigger) {

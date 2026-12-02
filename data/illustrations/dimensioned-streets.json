@@ -1,0 +1,2580 @@
+[
+  {
+    "id": "dimension-ada-horizontal-ramp-run",
+    "title": "Ramp run: measure horizontally between grade breaks",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "Two measured profiles translate a 6-inch illustrative rise into 72-inch and 80-inch horizontal runs; landing lengths are outside these runs.",
+    "alt": "Ramp run: measure horizontally between grade breaks. Two measured profiles translate a 6-inch illustrative rise into 72-inch and 80-inch horizontal runs; landing lengths are outside these runs.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ada horizontal ramp run",
+      "U.S. Access Board ADA Guide, Chapter 4",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ada/curb-ramps/01-pages-1-19/#p2"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ada/curb-ramps/01-pages-1-19/",
+        "match": "Slope represents the proportion of vertical rise to horizontal length and is specified in the Standards as a ratio (e.g., 1:12).",
+        "anchor": "p2"
+      }
+    ],
+    "source_clause": "Slope represents the proportion of vertical rise to horizontal length and is specified in the Standards as a ratio (e.g., 1:12).",
+    "source_document": "U.S. Access Board ADA Guide, Chapter 4",
+    "dimension_rules": [
+      {
+        "label": "1:12 running slope",
+        "status": "maximum",
+        "source": "ADA §405.2"
+      },
+      {
+        "label": "7.5% exterior running slope",
+        "status": "recommendation",
+        "source": "ADA guide: Slope and Cross Slope"
+      },
+      {
+        "label": "6-inch rise; 72-inch and 80-inch runs",
+        "status": "worked example",
+        "source": "Slope = rise / horizontal run",
+        "calculation": "6 × 12 = 72; 6 / 0.075 = 80"
+      }
+    ],
+    "illustrative_assumptions": "6-inch rise selected to explain ratio-to-run conversion. Landing dimensions and ramp thickness are schematic.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ada-horizontal-ramp-run.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ada-horizontal-ramp-run.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ada-horizontal-ramp-run.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              440
+            ],
+            [
+              940,
+              440
+            ]
+          ],
+          "label": "72 in horizontal run"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              940,
+              380
+            ],
+            [
+              940,
+              440
+            ]
+          ],
+          "label": "6 in rise"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              775
+            ],
+            [
+              1020,
+              775
+            ]
+          ],
+          "label": "80 in horizontal run"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1020,
+              715
+            ],
+            [
+              1020,
+              775
+            ]
+          ],
+          "label": "6 in rise"
+        }
+      ]
+    },
+    "sha256": "313b20c431300a16c842c80bfc6dbeca85a65a61e894c23a4a3dbb8e42788dd7",
+    "bytes": 116788,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ada-ramp-inside-face-clearance",
+    "title": "Ramp width: the inside faces of handrails control",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "Plan and section identify the rail faces that establish the 36-inch clear ramp width, instead of using slab width or rail centerlines.",
+    "alt": "Ramp width: the inside faces of handrails control. Plan and section identify the rail faces that establish the 36-inch clear ramp width, instead of using slab width or rail centerlines.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ada ramp inside face clearance",
+      "U.S. Access Board ADA Guide, Chapter 4",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ada/curb-ramps/01-pages-1-19/#p2"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ada/curb-ramps/01-pages-1-19/",
+        "match": "Ramp runs must have a clear width of 36″ minimum (measured between handrails where provided).",
+        "anchor": "p2"
+      }
+    ],
+    "source_clause": "Ramp runs must have a clear width of 36″ minimum (measured between handrails where provided).",
+    "source_document": "U.S. Access Board ADA Guide, Chapter 4",
+    "dimension_rules": [
+      {
+        "label": "36 inches between handrails",
+        "status": "minimum",
+        "source": "ADA §405.5"
+      }
+    ],
+    "illustrative_assumptions": "Rail height, rail diameter, slab thickness and width beyond the rails are schematic; no handrail height or structural design is prescribed.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ada-ramp-inside-face-clearance.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ada-ramp-inside-face-clearance.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ada-ramp-inside-face-clearance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              270,
+              520
+            ],
+            [
+              700,
+              520
+            ]
+          ],
+          "label": "36 in min clear"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1132,
+              475
+            ],
+            [
+              1558,
+              475
+            ]
+          ],
+          "label": "36 in min clear"
+        }
+      ]
+    },
+    "sha256": "16ae984826a08062184537451cca4db706172b7dc6d46d54a1c4dd2a1488b09e",
+    "bytes": 96986,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ada-cross-slope-drop",
+    "title": "Cross slope: convert the ratio into an edge elevation difference",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "Two transverse ramp sections convert maximum and recommended cross slopes to measurable edge-to-edge drops for a 36-inch illustrative width.",
+    "alt": "Cross slope: convert the ratio into an edge elevation difference. Two transverse ramp sections convert maximum and recommended cross slopes to measurable edge-to-edge drops for a 36-inch illustrative width.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ada cross slope drop",
+      "U.S. Access Board ADA Guide, Chapter 4",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ada/curb-ramps/01-pages-1-19/#p2"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ada/curb-ramps/01-pages-1-19/",
+        "match": "Slope represents the proportion of vertical rise to horizontal length",
+        "anchor": "p2"
+      }
+    ],
+    "source_clause": "No other changes in level other than the running slope (1:12 maximum) and cross slope (1:48 maximum) are permitted.",
+    "source_document": "U.S. Access Board ADA Guide, Chapter 4",
+    "dimension_rules": [
+      {
+        "label": "1:48 cross slope",
+        "status": "maximum",
+        "source": "ADA §405.3"
+      },
+      {
+        "label": "1.5% exterior cross slope",
+        "status": "recommendation",
+        "source": "ADA guide: Slope and Cross Slope"
+      },
+      {
+        "label": "0.75-inch and 0.54-inch drops over 36 inches",
+        "status": "worked example",
+        "source": "Slope = elevation difference / horizontal width",
+        "calculation": "36 / 48 = 0.75; 36 × 0.015 = 0.54"
+      }
+    ],
+    "illustrative_assumptions": "36-inch width chosen for calculation; profile vertical scale is exaggerated.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ada-cross-slope-drop.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ada-cross-slope-drop.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ada-cross-slope-drop.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              480
+            ],
+            [
+              710,
+              480
+            ]
+          ],
+          "label": "36 in example width"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              710,
+              480
+            ],
+            [
+              710,
+              550
+            ]
+          ],
+          "label": "0.75 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1060,
+              480
+            ],
+            [
+              1580,
+              480
+            ]
+          ],
+          "label": "36 in example width"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1580,
+              480
+            ],
+            [
+              1580,
+              530
+            ]
+          ],
+          "label": "0.54 in"
+        }
+      ]
+    },
+    "sha256": "4baebab4fdb14e87614571d72b4266a2882bfc99f973f463a06735c290a96b20",
+    "bytes": 112366,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ada-ramp-run-plus-landings",
+    "title": "Ramp footprint: a 30-inch rise needs run length plus landings",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "A longitudinal dimension chain separates the 30-foot ramp run at a 30-inch rise from its two 60-inch minimum landings; the worked footprint totals 40 feet.",
+    "alt": "Ramp footprint: a 30-inch rise needs run length plus landings. A longitudinal dimension chain separates the 30-foot ramp run at a 30-inch rise from its two 60-inch minimum landings; the worked footprint totals 40 feet.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ada ramp run plus landings",
+      "U.S. Access Board ADA Guide, Chapter 4",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ada/curb-ramps/01-pages-1-19/#p3"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ada/curb-ramps/01-pages-1-19/",
+        "match": "The height of runs is limited (30″ maximum)",
+        "anchor": "p3"
+      }
+    ],
+    "source_clause": "The height of runs is limited (30″ maximum). ADA §405.7.3: Landings shall have a clear length of 60 inches (1525 mm) long minimum.",
+    "source_document": "U.S. Access Board ADA Guide, Chapter 4",
+    "dimension_rules": [
+      {
+        "label": "30-inch rise per run",
+        "status": "maximum",
+        "source": "ADA §405.6"
+      },
+      {
+        "label": "60-inch landing length",
+        "status": "minimum",
+        "source": "ADA §405.7.3"
+      },
+      {
+        "label": "1:12 ramp slope",
+        "status": "maximum",
+        "source": "ADA §405.2"
+      },
+      {
+        "label": "30-foot horizontal run and 40-foot total footprint",
+        "status": "worked example",
+        "source": "30-inch rise at maximum slope, plus minimum landing lengths",
+        "calculation": "30 × 12 / 12 = 30 ft; 5 + 30 + 5 = 40 ft"
+      }
+    ],
+    "illustrative_assumptions": "The example combines the maximum run rise and slope with minimum straight landing lengths. Drawing not to a uniform horizontal/vertical scale.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ada-ramp-run-plus-landings.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ada-ramp-run-plus-landings.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ada-ramp-run-plus-landings.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              690
+            ],
+            [
+              360,
+              690
+            ]
+          ],
+          "label": "60 in min"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              360,
+              690
+            ],
+            [
+              1440,
+              690
+            ]
+          ],
+          "label": "30 ft calculated horizontal run"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1440,
+              600
+            ],
+            [
+              1630,
+              600
+            ]
+          ],
+          "label": "60 in min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1440,
+              600
+            ],
+            [
+              1440,
+              690
+            ]
+          ],
+          "label": "30 in max rise"
+        }
+      ]
+    },
+    "sha256": "54fed1b8521d9e58273f5c04c844de3afa446591d9493e04f8725bdfcccb0f39",
+    "bytes": 103132,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ada-turning-landing-and-rail",
+    "title": "Turning landing: preserve the entire clear turning rectangle",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A 60-by-60-inch clear rectangle is kept free of rails and posts at a ramp direction change; an enlarged detail measures the 12-inch rail extension to the start of its return.",
+    "alt": "Turning landing: preserve the entire clear turning rectangle. A 60-by-60-inch clear rectangle is kept free of rails and posts at a ramp direction change; an enlarged detail measures the 12-inch rail extension to the start of its return.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ada turning landing and rail",
+      "U.S. Access Board ADA Guide, Chapter 4",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ada/curb-ramps/01-pages-1-19/#p3"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ada/curb-ramps/01-pages-1-19/",
+        "match": "Intermediate landings between runs must be at least 60″ wide clear and 60″ long clear where ramps change direction (any change from linear).",
+        "anchor": "p3"
+      }
+    ],
+    "source_clause": "Intermediate landings between runs must be at least 60″ wide clear and 60″ long clear where ramps change direction (any change from linear).",
+    "source_document": "U.S. Access Board ADA Guide, Chapter 4",
+    "dimension_rules": [
+      {
+        "label": "60 by 60 inches clear at direction changes",
+        "status": "minimum",
+        "source": "ADA §405.7.4"
+      },
+      {
+        "label": "12-inch straight handrail extension to start of return radius",
+        "status": "minimum",
+        "source": "ADA §505.10.1; guide Handrail Continuity and Extensions"
+      }
+    ],
+    "illustrative_assumptions": "Ramp widths and rail diameters schematic. Inside continuous rails at doglegs/switchbacks can turn or wrap as the guide states.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ada-turning-landing-and-rail.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ada-turning-landing-and-rail.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ada-turning-landing-and-rail.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              230,
+              365
+            ],
+            [
+              730,
+              365
+            ]
+          ],
+          "label": "60 in min clear"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              230,
+              365
+            ],
+            [
+              230,
+              865
+            ]
+          ],
+          "label": "60 in min clear"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1340,
+              580
+            ],
+            [
+              1480,
+              580
+            ]
+          ],
+          "label": "12 in min"
+        }
+      ]
+    },
+    "sha256": "db618f93bc1eb37519453316f2e39d9863754c960ce45d16e3e691f9104b8916",
+    "bytes": 98816,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-curb-landing-depth",
+    "title": "Curb-ramp landing: depth is perpendicular to the curb",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "A plan locates the 4-foot minimum landing depth normal to the curb; a section translates the 2-percent limit to a 0.96-inch edge difference over 4 feet.",
+    "alt": "Curb-ramp landing: depth is perpendicular to the curb. A plan locates the 4-foot minimum landing depth normal to the curb; a section translates the 2-percent limit to a 0.96-inch edge difference over 4 feet.",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "ladot curb landing depth",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/07-6-intersections-and-crossings/#p183"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=183"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=183"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/07-6-intersections-and-crossings/",
+        "match": "A level landing pad, no greater than 2% slope in any direction and a minimum of 4’ wide perpendicular to the curb, must",
+        "anchor": "p183"
+      }
+    ],
+    "source_clause": "•• A level landing pad, no greater than 2% slope in any direction and a minimum of 4’ wide perpendicular to the curb, must be provided on the sidewalk.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "4-foot landing dimension perpendicular to curb",
+        "status": "minimum",
+        "source": "LADOT Complete Streets, PDF p.183"
+      },
+      {
+        "label": "2% landing slope in any direction",
+        "status": "maximum",
+        "source": "LADOT Complete Streets, PDF p.183"
+      },
+      {
+        "label": "0.96-inch difference over 4 feet",
+        "status": "worked example",
+        "source": "4-foot landing at 2%",
+        "calculation": "48 × .02 = .96 in"
+      }
+    ],
+    "illustrative_assumptions": "Section vertical change exaggerated. Ramp length, width and flare slopes are schematic; use applicable accessibility criteria.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 183,
+    "replaces": [
+      "guidance-street-ramp-landing-space"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-curb-landing-depth.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-curb-landing-depth.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-curb-landing-depth.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              460,
+              330
+            ],
+            [
+              460,
+              550
+            ]
+          ],
+          "label": "4 ft min"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1120,
+              535
+            ],
+            [
+              1600,
+              535
+            ]
+          ],
+          "label": "4 ft example depth"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1600,
+              535
+            ],
+            [
+              1600,
+              575
+            ]
+          ],
+          "label": "0.96 in"
+        }
+      ]
+    },
+    "sha256": "e7d5d756d153e92b77976d1d9ce5324fc2d799fc99c92f65110e6bb26376927b",
+    "bytes": 106784,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-gate-property-line-setback",
+    "title": "Driveway gate: reserve queue space behind the property line",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "Plan identifies the property line as the start of the 20-foot gate setback, preserving the sidewalk crossing outside the vehicle waiting space.",
+    "alt": "Driveway gate: reserve queue space behind the property line. Plan identifies the property line as the start of the 20-foot gate setback, preserving the sidewalk crossing outside the vehicle waiting space.",
+    "topics": [
+      "accessibility",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "ladot gate property line setback",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/07-6-intersections-and-crossings/#p187"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=187"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=187"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/07-6-intersections-and-crossings/",
+        "match": "Driveways with entry gates should ensure that the gate is appropriately placed (at least 20’ from property line) so",
+        "anchor": "p187"
+      }
+    ],
+    "source_clause": "•• Driveways with entry gates should ensure that the gate is appropriately placed (at least 20’ from property line) so that vehicles do not obstruct the path of travel for pedestrians on the sidewalk.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "20-foot gate setback from property line",
+        "status": "minimum in stated guidance",
+        "source": "LADOT Complete Streets, PDF p.187"
+      }
+    ],
+    "illustrative_assumptions": "Vehicle footprint, sidewalk depth and driveway width schematic; the guide gives no vehicle storage capacity beyond the stated gate setback.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 187,
+    "replaces": [
+      "guidance-street-driveway-gate-queue"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-gate-property-line-setback.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-gate-property-line-setback.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-gate-property-line-setback.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1050,
+              620
+            ],
+            [
+              1050,
+              885
+            ]
+          ],
+          "label": "20 ft min"
+        }
+      ]
+    },
+    "sha256": "eb21a1972493169edaa27ab5e3702219b38cade6705abc9a8c63d881f5098172",
+    "bytes": 97424,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-parkway-convenience-strip",
+    "title": "Long planting strip: retain a walkable strip beside parked cars",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "Plan and section distinguish the 18-inch walkable convenience strip from planting and curb width, with the guide’s more-than-10-foot planting-length trigger.",
+    "alt": "Long planting strip: retain a walkable strip beside parked cars. Plan and section distinguish the 18-inch walkable convenience strip from planting and curb width, with the guide’s more-than-10-foot planting-length trigger.",
+    "topics": [
+      "curb-parking-loading",
+      "accessibility"
+    ],
+    "keywords": [
+      "ladot parkway convenience strip",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p83"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=83"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=83"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "An 18” walkable convenience strip should be provided when planting areas (such as a residential parkway strip) extend",
+        "anchor": "p83"
+      }
+    ],
+    "source_clause": "•• An 18” walkable convenience strip should be provided when planting areas (such as a residential parkway strip) extend more than 10’ along a curb.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "18-inch walkable strip where planting extends more than 10 feet along curb",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.83"
+      }
+    ],
+    "illustrative_assumptions": "Planting width, sidewalk width, curb dimensions and street elevation schematic.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 83,
+    "replaces": [
+      "guidance-street-parkway-convenience-strip"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-parkway-convenience-strip.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-parkway-convenience-strip.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-parkway-convenience-strip.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              140,
+              450
+            ],
+            [
+              1040,
+              450
+            ]
+          ],
+          "label": "Planting length > 10 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              890,
+              690
+            ],
+            [
+              890,
+              790
+            ]
+          ],
+          "label": "18 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1390,
+              580
+            ],
+            [
+              1600,
+              580
+            ]
+          ],
+          "label": "18 in walkable"
+        }
+      ]
+    },
+    "sha256": "8ab8f59a623f3526abaa5f0c20e3720ed1bd6d37a16ec9834ff57a4b1402de4d",
+    "bytes": 100320,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-meter-front-and-offset",
+    "title": "Parking meter: combine curb offset with the front of the stall",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A plan combines the front-of-stall location with the 18-to-24-inch curbline offset, enlarged to make the reference curb line legible.",
+    "alt": "Parking meter: combine curb offset with the front of the stall. A plan combines the front-of-stall location with the 18-to-24-inch curbline offset, enlarged to make the reference curb line legible.",
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "ladot meter front and offset",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p101"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=101"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=101"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "Single-space parking meters should be placed in the amenity zone, 18-24” from the curbline. They should be placed at",
+        "anchor": "p101"
+      }
+    ],
+    "source_clause": "•• Single-space parking meters should be placed in the amenity zone, 18-24” from the curbline. They should be placed at the front end of each parking stall.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "18–24 inches from curbline, at front of each stall",
+        "status": "guidance range",
+        "source": "LADOT Complete Streets, PDF p.101"
+      }
+    ],
+    "illustrative_assumptions": "Meter dot indicates placement; meter body dimensions, vehicle size and stall length are schematic. Source does not define meter-body face versus post centerline.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 101,
+    "replaces": [
+      "guidance-street-meter-stall-orientation"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-meter-front-and-offset.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-meter-front-and-offset.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-meter-front-and-offset.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              910,
+              495
+            ],
+            [
+              910,
+              590
+            ]
+          ],
+          "label": "18–24 in"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1450,
+              445
+            ],
+            [
+              1450,
+              650
+            ]
+          ],
+          "label": "18–24 in"
+        }
+      ]
+    },
+    "sha256": "4a76e15a07abe7b5f6d9265e1fc1ac84bcfc757533d5abf44e0c8ff1dcff7d66",
+    "bytes": 91104,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-pay-station-spacing",
+    "title": "Pay stations and directions have different spacing limits",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A dimension chain distinguishes approximate station spacing from the maximum spacing of directional signs; an inset shows the minimum curbline offset.",
+    "alt": "Pay stations and directions have different spacing limits. A dimension chain distinguishes approximate station spacing from the maximum spacing of directional signs; an inset shows the minimum curbline offset.",
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "ladot pay station spacing",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p102"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=102"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=102"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "Parking pay stations may be located in the amenity zone, at least 18” from the curbline. They may also be located in",
+        "anchor": "p102"
+      }
+    ],
+    "source_clause": "•• Parking pay stations may be located in the amenity zone, at least 18” from the curbline. They may also be located in the flex zone in a curb extension; this helps to maintain a clear pedestrian walkway in areas with narrow sidewalk widths. Multi-space stations should be placed every 8 to 10 parking spaces and spaced approximately 150 to 200 feet apart. Signs should clearly direct patrons to the pay station and be spaced no more than 100 feet apart.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "150–200 feet station spacing",
+        "status": "approximate guidance",
+        "source": "LADOT Complete Streets, PDF p.102"
+      },
+      {
+        "label": "One station every 8–10 spaces",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.102"
+      },
+      {
+        "label": "100 feet between directional signs",
+        "status": "maximum",
+        "source": "LADOT Complete Streets, PDF p.102"
+      },
+      {
+        "label": "18 inches from curbline",
+        "status": "minimum in guidance",
+        "source": "LADOT Complete Streets, PDF p.102"
+      },
+      {
+        "label": "200-foot span with a sign at midpoint",
+        "status": "worked example",
+        "source": "100-foot maximum sign spacing",
+        "calculation": "200 / 2 = 100 ft"
+      }
+    ],
+    "illustrative_assumptions": "The upper diagram uses the 200-foot end of the approximate station-spacing range. Station and sign bodies are schematic.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 102,
+    "replaces": [
+      "guidance-street-pay-station-directions"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-pay-station-spacing.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-pay-station-spacing.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-pay-station-spacing.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              445
+            ],
+            [
+              1520,
+              445
+            ]
+          ],
+          "label": "Approx. 150–200 ft between stations"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              570
+            ],
+            [
+              870,
+              570
+            ]
+          ],
+          "label": "100 ft max: signs"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              870,
+              570
+            ],
+            [
+              1520,
+              570
+            ]
+          ],
+          "label": "100 ft max: signs"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              250,
+              825
+            ],
+            [
+              250,
+              880
+            ]
+          ],
+          "label": "18 in min"
+        }
+      ]
+    },
+    "sha256": "ea8b6066954aa8769c36d63b200a3dc18aa9deaf736376e66442d79264032b36",
+    "bytes": 115168,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-parklet-end-protection",
+    "title": "Parklet ends: measure the protective offset from the platform",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "A dimension chain locates each wheel stop four feet beyond the parklet platform end, while a cross section distinguishes a flush pedestrian entry from drainage underneath.",
+    "alt": "Parklet ends: measure the protective offset from the platform. A dimension chain locates each wheel stop four feet beyond the parklet platform end, while a cross section distinguishes a flush pedestrian entry from drainage underneath.",
+    "topics": [
+      "curb-parking-loading",
+      "accessibility"
+    ],
+    "keywords": [
+      "ladot parklet end protection",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p114"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=114"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=114"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "Parklets should be buffered using wheel stops on both ends that are 4 feet from the platform. Safety planters should be",
+        "anchor": "p114"
+      }
+    ],
+    "source_clause": "•• Parklets should be buffered using wheel stops on both ends that are 4 feet from the platform. Safety planters should be placed on the traffic-facing end of the parklet to help absorb the impact of vehicular intrusion. Safety planters should typically be made of fiberglass and weigh a minimum of 700 pounds when full with a soil and sand mixture. Planters should be outfitted with reflective tape for added nighttime visibility. To enhance accessibility, the entry of the parklet should be flush with the curb and sidewalk. Drainage must not be inhibited.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "Wheel stops 4 feet from both platform ends",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.114"
+      },
+      {
+        "label": "Parklet entry flush with curb and sidewalk",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.114"
+      },
+      {
+        "label": "Drainage not inhibited beneath platform",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.114"
+      }
+    ],
+    "illustrative_assumptions": "Platform length, protection width, drainage opening and construction depth schematic. Wheel-stop face is shown as measurement datum; confirm agency detail.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 114,
+    "replaces": [
+      "guidance-street-parklet-protective-edges"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-parklet-end-protection.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-parklet-end-protection.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-parklet-end-protection.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              595
+            ],
+            [
+              440,
+              595
+            ]
+          ],
+          "label": "4 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1360,
+              595
+            ],
+            [
+              1500,
+              595
+            ]
+          ],
+          "label": "4 ft"
+        }
+      ]
+    },
+    "sha256": "024729285ec292c76fb7fbb0a909d4657ec65f73fec4e3bdbbde3fc27277a7c7",
+    "bytes": 108178,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-bus-bulb-usable-length",
+    "title": "Bus bulb length: exclude both tapers from the usable platform",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "Plan separates the 60-foot full-width bus platform from its two tapers and identifies the 45-degree return; width guidance is kept separate from the boarding-area requirements.",
+    "alt": "Bus bulb length: exclude both tapers from the usable platform. Plan separates the 60-foot full-width bus platform from its two tapers and identifies the 45-degree return; width guidance is kept separate from the boarding-area requirements.",
+    "topics": [
+      "transit",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "ladot bus bulb usable length",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p118"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "Bus stop bulbs should extend a length of at least 60’ (excluding the tapers of the curb extension). They should extend",
+        "anchor": "p118"
+      }
+    ],
+    "source_clause": "•• Bus stop bulbs should extend a length of at least 60’ (excluding the tapers of the curb extension). They should extend a length of 120’ (or 140’ for articulated buses) to accommodate locations where the frequency of service results in multiple buses arriving at the stop at the same time. Bus stop bulbs should preferably be 8’ to 10’ wide (or minimum 6’) to comfortably accommodate a bus shelter. Bus bulb tapers should have a return angle of 45 degrees.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "60-foot length excluding curb-extension tapers",
+        "status": "minimum in guidance",
+        "source": "LADOT Complete Streets, PDF p.118"
+      },
+      {
+        "label": "45-degree return angle",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.118"
+      },
+      {
+        "label": "8–10-foot preferred width, 6-foot minimum",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.118"
+      }
+    ],
+    "illustrative_assumptions": "Platform width and return length are diagrammatic; this does not claim that a 6-foot bulb alone supplies the full accessible boarding area.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 118,
+    "replaces": [
+      "guidance-street-simultaneous-bus-arrivals"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-bus-bulb-usable-length.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-bus-bulb-usable-length.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-bus-bulb-usable-length.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              360,
+              550
+            ],
+            [
+              1420,
+              550
+            ]
+          ],
+          "label": "60 ft min — tapers excluded"
+        }
+      ]
+    },
+    "sha256": "df0f9ffddce5b312c6aeb0d25630a679d1e4b4c3896fc1d5b5dc72f15a3703d9",
+    "bytes": 107312,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-multiple-bus-clearances",
+    "title": "Multiple buses: distinguish platform length, bus gap and tail clearance",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "Two plans retain the guide’s 120-foot and 140-foot multiple-arrival platform lengths, while separately measuring the 5-foot inter-bus clearance and 10-foot clearance behind the rear bus.",
+    "alt": "Multiple buses: distinguish platform length, bus gap and tail clearance. Two plans retain the guide’s 120-foot and 140-foot multiple-arrival platform lengths, while separately measuring the 5-foot inter-bus clearance and 10-foot clearance behind the rear bus.",
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "ladot multiple bus clearances",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/05-4-sidewalk-area/#p118"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/05-4-sidewalk-area/",
+        "match": "Bus stop bulbs should extend a length of at least 60’ (excluding the tapers of the curb extension). They should extend",
+        "anchor": "p118"
+      }
+    ],
+    "source_clause": "•• Bus stop bulbs should extend a length of at least 60’ (excluding the tapers of the curb extension). They should extend a length of 120’ (or 140’ for articulated buses) to accommodate locations where the frequency of service results in multiple buses arriving at the stop at the same time. Longer bus bulbs should accommodate at least a 5’ clearance between multiple buses. A 10’ clearance behind the back of the bus should be provided to prevent the back end of buses from protruding into the intersection.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "120-foot platform; 140 feet for articulated buses",
+        "status": "guidance for simultaneous arrivals",
+        "source": "LADOT Complete Streets, PDF p.118"
+      },
+      {
+        "label": "5-foot clearance between buses",
+        "status": "minimum in guidance",
+        "source": "LADOT Complete Streets, PDF p.118"
+      },
+      {
+        "label": "10-foot clearance behind back of bus",
+        "status": "guidance",
+        "source": "LADOT Complete Streets, PDF p.118"
+      }
+    ],
+    "illustrative_assumptions": "Bus lengths and stopping positions schematic. This plate does not infer an exact fleet capacity solely from platform length.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 118,
+    "replaces": [
+      "guidance-street-simultaneous-bus-arrivals"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-multiple-bus-clearances.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-multiple-bus-clearances.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-multiple-bus-clearances.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              330
+            ],
+            [
+              1640,
+              330
+            ]
+          ],
+          "label": "120 ft platform guidance"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              930,
+              535
+            ],
+            [
+              1040,
+              535
+            ]
+          ],
+          "label": "5 ft min gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              330,
+              535
+            ],
+            [
+              460,
+              535
+            ]
+          ],
+          "label": "10 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              740
+            ],
+            [
+              1640,
+              740
+            ]
+          ],
+          "label": "140 ft platform guidance"
+        }
+      ]
+    },
+    "sha256": "45aba786281231f551f1fecbab1db51b937ca4b6943184b468c105c4ecda113c",
+    "bytes": 108894,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-prowag-boarding-area-directions",
+    "title": "Transit boarding area: 8 feet perpendicular, 5 feet parallel",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "Plan and section identify the 96-inch perpendicular and 60-inch parallel dimensions, and translate the perpendicular 1:48 limit into a 2-inch drop across the minimum 96-inch length.",
+    "alt": "Transit boarding area: 8 feet perpendicular, 5 feet parallel. Plan and section identify the 96-inch perpendicular and 60-inch parallel dimensions, and translate the perpendicular 1:48 limit into a 2-inch drop across the minimum 96-inch length.",
+    "topics": [
+      "transit",
+      "accessibility"
+    ],
+    "keywords": [
+      "prowag boarding area directions",
+      "U.S. Access Board PROWAG, R309",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/prowag-2023/"
+    ],
+    "source_urls": [
+      "https://www.access-board.gov/prowag/technical.html#r309-transit-stops-and-transit-shelters"
+    ],
+    "official_source_urls": [
+      "https://www.access-board.gov/prowag/technical.html#r309-transit-stops-and-transit-shelters"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/prowag-2023/",
+        "match": "U.S. DOT adopted them, without changes, as its ADA standard for new construction and alterations of transit stops in the public right-of-way."
+      }
+    ],
+    "source_clause": "Boarding and alighting areas shall have a clear length of 96 inches (2440 mm) minimum, measured perpendicular to the face of the curb or street edge, and a clear width of 60 inches (1525 mm) minimum, measured parallel to the street.",
+    "source_document": "U.S. Access Board PROWAG, R309",
+    "dimension_rules": [
+      {
+        "label": "96-inch perpendicular clear length; 60-inch parallel clear width",
+        "status": "minimum",
+        "source": "PROWAG R309.1.1.1"
+      },
+      {
+        "label": "1:48 perpendicular slope; parallel slope same as street grade",
+        "status": "maximum / alignment requirement",
+        "source": "PROWAG R309.1.1.2"
+      },
+      {
+        "label": "2-inch perpendicular edge difference across 96 inches",
+        "status": "worked example",
+        "source": "PROWAG R309.1.1.2 slope limit",
+        "calculation": "96 / 48 = 2 in"
+      }
+    ],
+    "illustrative_assumptions": "Vertical section exaggerated; bus size and door location schematic. Locate an area at each accessible vehicle entry and exit.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-prowag-boarding-area-directions.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-prowag-boarding-area-directions.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-prowag-boarding-area-directions.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              340
+            ],
+            [
+              715,
+              340
+            ]
+          ],
+          "label": "60 in min (5 ft)"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              440,
+              340
+            ],
+            [
+              440,
+              780
+            ]
+          ],
+          "label": "96 in min (8 ft)"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1180,
+              500
+            ],
+            [
+              1640,
+              500
+            ]
+          ],
+          "label": "96 in example"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1640,
+              500
+            ],
+            [
+              1640,
+              540
+            ]
+          ],
+          "label": "2 in"
+        }
+      ]
+    },
+    "sha256": "fe408b2154981660154528b02436a6648b465465d7f2c81dc44ab24e52a96f48",
+    "bytes": 109050,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-dib89-gutter-and-usable-lane",
+    "title": "Two-way bikeway: locate the centerline by the usable riding surface",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "A plan and section measure the 3-foot paved lane outside the gutter and explain why a two-way bikeway centerline can be offset from the curb-to-buffer midpoint.",
+    "alt": "Two-way bikeway: locate the centerline by the usable riding surface. A plan and section measure the 3-foot paved lane outside the gutter and explain why a two-way bikeway centerline can be offset from the curb-to-buffer midpoint.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "dib89 gutter and usable lane",
+      "Caltrans DIB 89-02, Section 3.4(2)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-89-02/",
+        "match": "Two-way: same as a Class I bike path"
+      }
+    ],
+    "source_clause": "Where the two-way bikeway is at street-level adjacent to a gutter pan, a minimum paved width of 3 feet must be provided in the lane next to the gutter.",
+    "source_document": "Caltrans DIB 89-02, Section 3.4(2)",
+    "dimension_rules": [
+      {
+        "label": "3-foot paved width in lane adjacent to gutter",
+        "status": "minimum",
+        "source": "DIB 89-02 §3.4(2)"
+      }
+    ],
+    "illustrative_assumptions": "Gutter width and other lane width schematic. The plate does not set the full two-way facility width; DIB89 refers that criterion to HDM1003.1.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-dib89-gutter-and-usable-lane.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-dib89-gutter-and-usable-lane.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-dib89-gutter-and-usable-lane.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              465
+            ],
+            [
+              900,
+              635
+            ]
+          ],
+          "label": "3 ft min paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1380,
+              585
+            ],
+            [
+              1680,
+              585
+            ]
+          ],
+          "label": "3 ft min"
+        }
+      ]
+    },
+    "sha256": "8df0d41b64451c43d5b291fb812c2e67700537fb64f44ff00e48acb7e69d6bfe",
+    "bytes": 103814,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-dib89-parking-buffer-versus-opening",
+    "title": "Parking buffer: the cross-street width and access opening are different",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A plan separates the buffer width across the street from the pedestrian opening measured along it, retaining the 3-foot ordinary and 5-foot accessible-parking buffer conditions.",
+    "alt": "Parking buffer: the cross-street width and access opening are different. A plan separates the buffer width across the street from the pedestrian opening measured along it, retaining the 3-foot ordinary and 5-foot accessible-parking buffer conditions.",
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "accessibility"
+    ],
+    "keywords": [
+      "dib89 parking buffer versus opening",
+      "Caltrans DIB 89-02, Sections 3.1–3.3",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=24"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=24"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-89-02/",
+        "match": "Keep 5 ft clear for pedestrians where an inflexible barrier meets parking, and next to accessible parking. Leave a 5 ft opening where continuous barriers, islands or curbs are used at parking."
+      }
+    ],
+    "source_clause": "Keep 5 ft clear for pedestrians where an inflexible barrier meets parking, and next to accessible parking. Leave a 5 ft opening where continuous barriers, islands or curbs are used at parking.",
+    "source_document": "Caltrans DIB 89-02, Sections 3.1–3.3",
+    "dimension_rules": [
+      {
+        "label": "3-foot parking buffer; 5 feet with accessible parking",
+        "status": "minimum in guidance",
+        "source": "DIB 89-02 §3.3(4) / Figure4 note6"
+      },
+      {
+        "label": "5-foot clear opening through continuous barrier, island or curb",
+        "status": "minimum in guidance",
+        "source": "DIB 89-02 §3.1(4) and §3.2"
+      }
+    ],
+    "illustrative_assumptions": "Ordinary and accessible buffer conditions compared in a stepped band. Accessible stall, access route crossing and transition design are not fully specified.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-dib89-parking-buffer-versus-opening.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-dib89-parking-buffer-versus-opening.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-dib89-parking-buffer-versus-opening.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              710,
+              660
+            ],
+            [
+              910,
+              660
+            ]
+          ],
+          "label": "5 ft min opening"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              580,
+              630
+            ],
+            [
+              580,
+              750
+            ]
+          ],
+          "label": "3 ft min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1410,
+              630
+            ],
+            [
+              1410,
+              830
+            ]
+          ],
+          "label": "5 ft min"
+        }
+      ]
+    },
+    "sha256": "cc6fb116b985cec0102a63b0f0d86ae333160186c3377f848cac8f8258eb36ff",
+    "bytes": 99114,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-dib89-object-offset-datum",
+    "title": "Tall objects beside bikeways: the offset datum changes with the curb",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "Paired cross sections dimension the preferred 6-inch offset from curb face and 12-inch offset from bikeway edge to objects at least 30 inches tall.",
+    "alt": "Tall objects beside bikeways: the offset datum changes with the curb. Paired cross sections dimension the preferred 6-inch offset from curb face and 12-inch offset from bikeway edge to objects at least 30 inches tall.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "dib89 object offset datum",
+      "Caltrans DIB 89-02, Clearance to Objects Adjacent to Bikeways",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-89-02/",
+        "match": "Objects 30 in or taller:"
+      }
+    ],
+    "source_clause": "Where a curb separates the bikeway from the adjacent buffer zones, it is preferred there be a minimum 6-inch offset between the face of curb and the edge of the vertical object greater than or equal to 30 inches in height. Where there is no curb, it is preferred there be a minimum 12-inch offset provided between the edge of the bikeway and the vertical object.",
+    "source_document": "Caltrans DIB 89-02, Clearance to Objects Adjacent to Bikeways",
+    "dimension_rules": [
+      {
+        "label": "Object height 30 inches or taller",
+        "status": "applicability threshold",
+        "source": "DIB 89-02, Clearance to Objects"
+      },
+      {
+        "label": "6-inch face-of-curb offset; 12-inch no-curb offset",
+        "status": "preferred minimum",
+        "source": "DIB 89-02, Clearance to Objects"
+      }
+    ],
+    "illustrative_assumptions": "Objects, curbs and surface levels schematic; each offset extends to the nearest object face, not its centerline.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-dib89-object-offset-datum.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-dib89-object-offset-datum.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-dib89-object-offset-datum.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              630
+            ],
+            [
+              600,
+              630
+            ]
+          ],
+          "label": "6 in preferred min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              680,
+              390
+            ],
+            [
+              680,
+              710
+            ]
+          ],
+          "label": "≥ 30 in tall"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1310,
+              710
+            ],
+            [
+              1470,
+              710
+            ]
+          ],
+          "label": "12 in preferred min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1550,
+              390
+            ],
+            [
+              1550,
+              710
+            ]
+          ],
+          "label": "≥ 30 in tall"
+        }
+      ]
+    },
+    "sha256": "01a1c6e085cfbd7544016b68c95f4c3346943bf04d1c5f7b904f75d601d8fa7f",
+    "bytes": 91670,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-dib89-raised-separator-inclusions",
+    "title": "Raised bikeway separation: know what is included in the buffer",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "Two cross sections identify the curb and the vertical taper as included components of separation width, for two no-parking conditions with different minimum widths.",
+    "alt": "Raised bikeway separation: know what is included in the buffer. Two cross sections identify the curb and the vertical taper as included components of separation width, for two no-parking conditions with different minimum widths.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "dib89 raised separator inclusions",
+      "Caltrans DIB 89-02, Section 3.3(1)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=25",
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=29"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=25",
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=29"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-89-02/",
+        "match": "Grade separated, at sidewalk level"
+      }
+    ],
+    "source_clause": "For a separated bikeway on the same grade as a sidewalk, the separated bikeway separation width should be 1.5 feet minimum, including the curb width. If the separated bikeway is in the roadbed and is raised, the vertical taper is included in the buffer width of 3 feet preferred, with 2 feet being the minimum where there is no parking. Section 3.6(2): A vertical tapered edge should be 4:1 or flatter occurring in the marked buffer.",
+    "source_document": "Caltrans DIB 89-02, Section 3.3(1)",
+    "dimension_rules": [
+      {
+        "label": "1.5-foot separation including curb at sidewalk level",
+        "status": "minimum in guidance, no parking",
+        "source": "DIB 89-02 §3.3(1)(a)"
+      },
+      {
+        "label": "2-foot minimum, 3-foot preferred roadbed buffer including vertical taper",
+        "status": "guidance, no parking",
+        "source": "DIB 89-02 §3.3(1)(b)"
+      },
+      {
+        "label": "Vertical tapered edge 4H:1V or flatter inside buffer",
+        "status": "guidance",
+        "source": "DIB 89-02 §3.6(2)"
+      }
+    ],
+    "illustrative_assumptions": "No parking in either condition. Curb height, taper height and barrier geometry schematic; taper slope drawn 4H:1V. Parking changes the separation criteria.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-dib89-raised-separator-inclusions.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-dib89-raised-separator-inclusions.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-dib89-raised-separator-inclusions.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              860,
+              410
+            ],
+            [
+              1200,
+              410
+            ]
+          ],
+          "label": "1.5 ft min including curb"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              850,
+              790
+            ],
+            [
+              1220,
+              790
+            ]
+          ],
+          "label": "2 ft min / 3 ft preferred"
+        }
+      ]
+    },
+    "sha256": "6f483f0bdccde1886c32d845ce1b7242d73d1783b12153d67f5dce5f0dafe363",
+    "bytes": 101584,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-dib89-local-narrowing-and-taper",
+    "title": "Local bikeway narrowing: use the special condition and a designed taper",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A one-way plan relates a 2-foot illustrative lateral shift to preferred 5:1–10:1 taper lengths and the 3:1 constrained minimum, while stating the special 4-foot and 8-foot local widths.",
+    "alt": "Local bikeway narrowing: use the special condition and a designed taper. A one-way plan relates a 2-foot illustrative lateral shift to preferred 5:1–10:1 taper lengths and the 3:1 constrained minimum, while stating the special 4-foot and 8-foot local widths.",
+    "topics": [
+      "bikeways",
+      "transit",
+      "accessibility"
+    ],
+    "keywords": [
+      "dib89 local narrowing and taper",
+      "Caltrans DIB 89-02, Sections 3.4(3) and 3.5(1)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-89-02/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-89-02-final-a11y.pdf#page=27"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-89-02/",
+        "match": "Temporary narrowing at accessible parking or a raised bus stop island: 4 ft one-way, 8 ft two-way."
+      }
+    ],
+    "source_clause": "Temporary narrowing at accessible parking or a raised bus stop island: 4 ft one-way, 8 ft two-way. Section 3.5(1): A separated bikeway approach taper transition between 10:1 to 5:1 is preferred, with 3:1 being the minimum for constrained locations.",
+    "source_document": "Caltrans DIB 89-02, Sections 3.4(3) and 3.5(1)",
+    "dimension_rules": [
+      {
+        "label": "4-foot one-way and 8-foot two-way reduced clear width",
+        "status": "minimum in special guidance",
+        "source": "DIB 89-02 §3.4(3)"
+      },
+      {
+        "label": "5:1–10:1 approach taper; 3:1 at constrained locations",
+        "status": "preferred / minimum",
+        "source": "DIB 89-02 §3.5(1)"
+      },
+      {
+        "label": "2-foot shift gives 10–20-foot preferred taper; 6-foot constrained minimum",
+        "status": "worked example",
+        "source": "Taper length = lateral shift × ratio",
+        "calculation": "2 × (5 to10) = 10 to20 ft; 2 ×3 =6 ft"
+      }
+    ],
+    "illustrative_assumptions": "Two-foot lateral shift is illustrative. Bus island length and ordinary bikeway width are not prescribed; taper plan not drawn to the same scale in both directions.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-dib89-local-narrowing-and-taper.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-dib89-local-narrowing-and-taper.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-dib89-local-narrowing-and-taper.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              500,
+              350
+            ],
+            [
+              1000,
+              350
+            ]
+          ],
+          "label": "10–20 ft preferred: example"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1000,
+              350
+            ],
+            [
+              1000,
+              450
+            ]
+          ],
+          "label": "2 ft shift"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1420,
+              450
+            ],
+            [
+              1420,
+              650
+            ]
+          ],
+          "label": "4 ft min"
+        }
+      ]
+    },
+    "sha256": "60f48ba1a43c9b830ff63ce20b6fcf3ed8c74950515664e4d8fadfdbf5244a25",
+    "bytes": 116888,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-hdm-path-overhead-envelope",
+    "title": "Path clearance: the required overhead envelope changes at the edge",
+    "view": "section",
+    "category": "Dimensioned street guidance",
+    "description": "A transverse section differentiates the eight-foot path envelope from the seven-foot shoulder envelope, with a separate ten-foot desirable envelope.",
+    "alt": "Path clearance: the required overhead envelope changes at the edge. A transverse section differentiates the eight-foot path envelope from the seven-foot shoulder envelope, with a separate ten-foot desirable envelope.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "hdm path overhead envelope",
+      "Caltrans Highway Design Manual, Index 1003.1(3)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=6"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=6"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Vertical clearance"
+      }
+    ],
+    "source_clause": "The vertical clearance to obstructions across the width of a bike path shall be a minimum of 8 feet and 7 feet over shoulder. Where practical, a vertical clearance of 10 feet is desirable.",
+    "source_document": "Caltrans Highway Design Manual, Index 1003.1(3)",
+    "dimension_rules": [
+      {
+        "label": "8 feet over path and 7 feet over shoulder",
+        "status": "minimum",
+        "source": "HDM1003.1(3)"
+      },
+      {
+        "label": "10-foot overhead clearance where practical",
+        "status": "desirable",
+        "source": "HDM1003.1(3)"
+      }
+    ],
+    "illustrative_assumptions": "Path and shoulder widths schematic; overhead dimension is measured vertically from each surface. This is the HDM criterion, not the separate LADOT 12-foot guidance.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-hdm-path-overhead-envelope.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-hdm-path-overhead-envelope.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-hdm-path-overhead-envelope.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              430,
+              310
+            ],
+            [
+              430,
+              810
+            ]
+          ],
+          "label": "10 ft desirable"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1260,
+              410
+            ],
+            [
+              1260,
+              810
+            ]
+          ],
+          "label": "8 ft min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1370,
+              460
+            ],
+            [
+              1370,
+              810
+            ]
+          ],
+          "label": "7 ft min"
+        }
+      ]
+    },
+    "sha256": "6b23ab1e439dc8234388a7b55ebd4581c52c97ab2c895f6944f52908ac7262c3",
+    "bytes": 90618,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-hdm-unpaved-crossing-paved-approaches",
+    "title": "Unpaved crossing: pave the approach road, along its direction of travel",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "A plan identifies the 15-foot paved approach on the unpaved crossing roadway, with arrows showing the travel direction and dimension endpoints at the path edges.",
+    "alt": "Unpaved crossing: pave the approach road, along its direction of travel. A plan identifies the 15-foot paved approach on the unpaved crossing roadway, with arrows showing the travel direction and dimension endpoints at the path edges.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "hdm unpaved crossing paved approaches",
+      "Caltrans Highway Design Manual, Index 1003.1(6)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=9"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=9"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Paving at unpaved crossings"
+      }
+    ],
+    "source_clause": "At unpaved roadway or driveway crossings, including bike paths or pedestrian walkways, the crossing roadway or driveway shall be paved a minimum of 15 feet to minimize or eliminate gravel intrusion on the path.",
+    "source_document": "Caltrans Highway Design Manual, Index 1003.1(6)",
+    "dimension_rules": [
+      {
+        "label": "15-foot paving on crossing roadway or driveway",
+        "status": "minimum",
+        "source": "HDM1003.1(6)"
+      }
+    ],
+    "illustrative_assumptions": "Pavement structure and roadway/path widths schematic. Both sides shown because the illustrated road is unpaved on both approaches.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-hdm-unpaved-crossing-paved-approaches.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-hdm-unpaved-crossing-paved-approaches.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-hdm-unpaved-crossing-paved-approaches.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1045,
+              330
+            ],
+            [
+              1045,
+              515
+            ]
+          ],
+          "label": "15 ft min paved"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1045,
+              675
+            ],
+            [
+              1045,
+              860
+            ]
+          ],
+          "label": "15 ft min paved"
+        }
+      ]
+    },
+    "sha256": "e862c498a52a202bea0ae0d8289204925c6c1c31b9face1fc4f791cbd1f82966",
+    "bytes": 99862,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-hdm-path-entry-clear-openings",
+    "title": "Path entry obstacles: clear faces and intersection setback",
+    "view": "plan",
+    "category": "Dimensioned street guidance",
+    "description": "Two plan details show five-foot clear face-to-face openings and the ten-to-thirty-foot setback from an intersection, with two directional travel openings through the obstacle line.",
+    "alt": "Path entry obstacles: clear faces and intersection setback. Two plan details show five-foot clear face-to-face openings and the ten-to-thirty-foot setback from an intersection, with two directional travel openings through the obstacle line.",
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "hdm path entry clear openings",
+      "Caltrans Highway Design Manual, Index 1003.1(17)",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=16"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf#page=16"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Entry control bollards / posts"
+      }
+    ],
+    "source_clause": "Obstacles should be spaced to leave a minimum of 5 feet of clearance of paved area between obstacles (measured from face of obstacle to face of adjacent obstacle), positioned so an even number of bicycle travel lanes are created, and placed 10 to 30 feet back from an intersection.",
+    "source_document": "Caltrans Highway Design Manual, Index 1003.1(17)",
+    "dimension_rules": [
+      {
+        "label": "5-foot paved clear face-to-face opening",
+        "status": "minimum in guidance after entry-control assessment",
+        "source": "HDM1003.1(17)"
+      },
+      {
+        "label": "Even number of travel openings, minimum two",
+        "status": "guidance",
+        "source": "HDM1003.1(17)"
+      },
+      {
+        "label": "10–30-foot intersection setback",
+        "status": "guidance",
+        "source": "HDM1003.1(17)"
+      }
+    ],
+    "illustrative_assumptions": "Post sizes, side-barrier geometry and exact intersection reference are schematic. Other HDM requirements such as yielding, visibility, edge offsets and clear-zone placement still apply.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "official source checked against local guidance text",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-hdm-path-entry-clear-openings.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-hdm-path-entry-clear-openings.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-hdm-path-entry-clear-openings.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              265,
+              575
+            ],
+            [
+              545,
+              575
+            ]
+          ],
+          "label": "5 ft min clear"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              595,
+              575
+            ],
+            [
+              875,
+              575
+            ]
+          ],
+          "label": "5 ft min clear"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1400,
+              460
+            ],
+            [
+              1400,
+              740
+            ]
+          ],
+          "label": "10–30 ft"
+        }
+      ]
+    },
+    "sha256": "82171f149af0dc78060aa854b8b17df3ae07ba37abc262f14615c84be6babb80",
+    "bytes": 110278,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-ladot-chicane-drainage-slot",
+    "title": "Edge-island chicane: reserve the drainage gap along the original curb",
+    "view": "plan / section",
+    "category": "Dimensioned street guidance",
+    "description": "Plan and section identify the clear one-to-two-foot gap between the original curb face and the edge island, preserving a longitudinal drainage path.",
+    "alt": "Edge-island chicane: reserve the drainage gap along the original curb. Plan and section identify the clear one-to-two-foot gap between the original curb face and the edge island, preserving a longitudinal drainage path.",
+    "topics": [
+      "speed-and-calming",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "ladot chicane drainage slot",
+      "Los Angeles Complete Streets Design Guide",
+      "dimensioned",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/06-5-roadways/#p157"
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=157"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=157"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/06-5-roadways/",
+        "match": "Curb extensions may be designed as edge islands with a 1’ to 2’ gap from the curb, as a way to address drainage",
+        "anchor": "p157"
+      }
+    ],
+    "source_clause": "•• Curb extensions may be designed as edge islands with a 1’ to 2’ gap from the curb, as a way to address drainage concerns.",
+    "source_document": "Los Angeles Complete Streets Design Guide",
+    "dimension_rules": [
+      {
+        "label": "1–2-foot gap from curb for an edge-island chicane",
+        "status": "optional design range",
+        "source": "LADOT Complete Streets, PDF p.157"
+      }
+    ],
+    "illustrative_assumptions": "Island length, width, taper, curb height and hydraulic capacity schematic. Gap dimension alone does not establish drainage adequacy.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "exact page and source paragraph in the existing document corpus",
+      "corpus": "data/docs/ladot__complete-streets.json",
+      "date": "2026-12-01",
+      "note": "Official PDF URL retained; live fetch timed out. No new numerical criteria inferred."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "page_number": 157,
+    "replaces": [
+      "guidance-street-chicane-drainage-slot"
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-streets/dimension-ladot-chicane-drainage-slot.webp",
+    "thumb": "/illustrations/dimensioned-streets/thumbs/dimension-ladot-chicane-drainage-slot.webp",
+    "vector": "/illustrations/dimensioned-streets/dimension-ladot-chicane-drainage-slot.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              850,
+              480
+            ],
+            [
+              850,
+              590
+            ]
+          ],
+          "label": "1–2 ft gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1320,
+              550
+            ],
+            [
+              1530,
+              550
+            ]
+          ],
+          "label": "1–2 ft clear"
+        }
+      ]
+    },
+    "sha256": "4c32008f23ea5024638f17a596877966b0770282e822920c26674bef37b659aa",
+    "bytes": 96250,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  }
+]

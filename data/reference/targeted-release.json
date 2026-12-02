@@ -1,36 +1,200 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "03f04da9f91d50ebd0b20264acd79b50e1902d6e",
+  "baseline_commit": "8bcd9f9f28cfe14e9de85ec1de35cfb948c62bb8",
   "changes": {
-    "pipeline/browse_hubs.py": {
-      "before": "8da306d2f36f289cfd37f22352928c03bf3528007671e69587bcdefa14e3620e",
-      "after": "3a425a825262cd708fd2cb14c8a80370600d7d8043d900e78518e8062273f764"
+    ".github/workflows/deploy.yml": {
+      "before": "a34759aa3509253db53c8a32b71f61057445dbbed82ead39f4784d4f4738d3f2",
+      "after": "f3bd67abcc6bacc7f411ea4b3bf3537cecfa549d4dd034d348b378f391485b66"
     },
-    "public/css/guide-directory.css": {
+    "data/illustrations/curated-legacy.json": {
       "before": null,
-      "after": "818368902c8bc2606bdaac9ad78432f289ef4aa516dd8d6a675df73691e79d80"
+      "after": "4e7a2dd5c146f091ef87c0c0f8d23c63702669d41552b0a2b3ba429b19af011b"
     },
-    "data/reference/guide-directory-release.json": {
+    "data/illustrations/curation-audit.json": {
       "before": null,
-      "after": "895ebb41fb2ee49fc3e7fcc0c51f3fd365c3530914effdc13301d16565cad47b"
+      "after": "007cb911c168f48bf8357c04c7eb99e0afed0f7e67e527b3b3b473a865ced80c"
+    },
+    "data/illustrations/dimensioned-bundles/figures-01.zip": {
+      "before": null,
+      "after": "a2cff7f352ee0cf712787057ceab4e51f2f5bf64079494a54cb30cb7233682b5"
+    },
+    "data/illustrations/dimensioned-bundles/figures-02.zip": {
+      "before": null,
+      "after": "9043b2a103a9ff626a31810fc28c500c58f2cf809adfdf88ec9d328c99be64b9"
+    },
+    "data/illustrations/dimensioned-bundles/figures-03.zip": {
+      "before": null,
+      "after": "a0ee3f912c95d21136a39cddc969c17a80bec6664b7a170e2db7fb3016b4d26e"
+    },
+    "data/illustrations/dimensioned-bundles/figures-04.zip": {
+      "before": null,
+      "after": "d33ce79d217200ed9ff007e4cd5f3c12f65f2e6a1140423e6613a51bbde046fa"
+    },
+    "data/illustrations/dimensioned-bundles/figures-05.zip": {
+      "before": null,
+      "after": "6f819ac936153b2df02e1b085c70740655d297e55a88cd1b4e4441c45a93becc"
+    },
+    "data/illustrations/dimensioned-bundles/figures-06.zip": {
+      "before": null,
+      "after": "6ba4bc0c3c25265f66d097f70ff4855e4b66ce216226fe3c21644fc9f019e644"
+    },
+    "data/illustrations/dimensioned-bundles/figures-07.zip": {
+      "before": null,
+      "after": "f0cb8d007458a73bafaeeb1e04d7983661aedd68d6a8b291156cf64ec8cefebc"
+    },
+    "data/illustrations/dimensioned-bundles/figures-08.zip": {
+      "before": null,
+      "after": "ab4fb4791fa99f7c01214ee2403ae0a337cffd4c3663497c88b01f378f66214e"
+    },
+    "data/illustrations/dimensioned-bundles/figures-09.zip": {
+      "before": null,
+      "after": "9fb2354e7390eaba137f6b395b30a4bed54399b3344a02de966008d1a0946ea6"
+    },
+    "data/illustrations/dimensioned-bundles/figures-10.zip": {
+      "before": null,
+      "after": "0b68bc420b1bfe8c174c9bd70580f5855584a772816d73254ea91b2b84ab51bf"
+    },
+    "data/illustrations/dimensioned-bundles/figures-11.zip": {
+      "before": null,
+      "after": "e7e3a56f0c1370ace4492790969192d30b2230b32aab43cc2089c5e612fb413a"
+    },
+    "data/illustrations/dimensioned-bundles/figures-12.zip": {
+      "before": null,
+      "after": "12e72605ddf5e9b15b8126385d4d1d4c822f18daf5bd4a7acd9741e8b3f69cc1"
+    },
+    "data/illustrations/dimensioned-bundles/figures-13.zip": {
+      "before": null,
+      "after": "108a4171fc382403a9f1888384e51d5d37d8d5b08bdf9c73bcfdc94cd25c9602"
+    },
+    "data/illustrations/dimensioned-operations.json": {
+      "before": null,
+      "after": "f05fcc2ff072cdbad4115b5d08576d125fb415524d449857306d87bf8adbd85d"
+    },
+    "data/illustrations/dimensioned-signals.json": {
+      "before": null,
+      "after": "a9991c539c7604bd85ac3cde934e4d6d36c1ae6784716865e2af97a9f3e2003a"
+    },
+    "data/illustrations/dimensioned-streets.json": {
+      "before": null,
+      "after": "15cd286c319d5b046565b881f3933705929fc083eea0b20d59fdf18fa04d4433"
+    },
+    "data/illustrations/review.json": {
+      "before": "fc26253b995e60668b50586bc80a31eb8abc63be67315aacde52f764fb43051a",
+      "after": "4c1e02fa41ab4e9089b18be59b59063d2b51dc8663b81ac083bb31c478df8fc9"
+    },
+    "data/reference/illustration-active-catalog.json": {
+      "before": null,
+      "after": "8c44dd9d53393d8bcd711a229a4b78627876864ca1012692ea4d04d262cd6288"
+    },
+    "data/reference/illustration-release.json": {
+      "before": null,
+      "after": "205fe149ac946bacb57fa0f6555bfd1bf1af63a6f03eafb2b8d8e35f95e5b1d1"
+    },
+    "data/reference/illustration-source-corrections.json": {
+      "before": null,
+      "after": "ca0c283a0c6506d51400a25931f73bc837cb54c0aa4aa3f2f3561972a9a240e2"
+    },
+    "data/reference/illustration-viewer-cache-release.json": {
+      "before": null,
+      "after": "b0d2f87913b830de7d8dd1213a00c535b98f1b3ed49ba12548c48136f75d3ca9"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": null,
+      "after": "38fdb5e1295e849553fd048e5f0eb78df437eafd99331147022badc4d7ab7509"
     },
     "data/reference/targeted-release.json": {
-      "before": "e6d2e003e36a50c0f64ed71b3244981e0d420c4084fa2fd1fba0171aa682010b",
+      "before": "94fc01f6f4e2fd0a285d34311f24845125682ba7511aeb908872da8380d7b40c",
       "after": "$manifest"
+    },
+    "pipeline/check_illustrations.py": {
+      "before": "bac1c1ce5c9bbb945fb0ce349c4be1e08aae563053dd823a443fba55777a4fb3",
+      "after": "c738ed25d6bdfa0e98a80c362ef379d35857eaef6d9d80caec94cac7880dfbe9"
+    },
+    "pipeline/dimensioned_common.py": {
+      "before": null,
+      "after": "7b6cad66657c03cc91e169dbd80663ebff1ef7d5de8da3d1d2b691e94f4f5ef1"
+    },
+    "pipeline/dimensioned_operations.py": {
+      "before": null,
+      "after": "e4a42550c4ab277a557ce17324ff2783a6290ccc8d25ca4851233e3d1341715e"
+    },
+    "pipeline/dimensioned_signals.py": {
+      "before": null,
+      "after": "9025a62537f9189c6b6b8b9287b938c6eefc4aea66d21fba213e29f7be687c53"
+    },
+    "pipeline/dimensioned_streets.py": {
+      "before": null,
+      "after": "91d031ad817f120162d389de8701b0c050979d274d82a4ab5685045203a771c4"
+    },
+    "pipeline/illustration_curation.py": {
+      "before": null,
+      "after": "7ba242bdcb7c051a440dc558e9f51d4fbb455560cdccd8991c98b6c2b9212555"
+    },
+    "pipeline/illustration_release.py": {
+      "before": null,
+      "after": "cf03404e961d42733f6a476b00f5c6aff29d2a0080fd6cb5fd2f6051fd487fe7"
+    },
+    "pipeline/illustrations_build.py": {
+      "before": "a5741ccfedd7704475cb26b0daf9693b446144a437fcf6da96eda8d54d470061",
+      "after": "9e860da6a64828889ff60b0d962b138216c70159cc20874747382dcb8edd4ae4"
+    },
+    "pipeline/illustrations_guidance.py": {
+      "before": "ad200147e819b5d3afbf371002d3ef411ef1c2365edbd5397e0388dd5bc9c7c4",
+      "after": "4abb80d37b8ff8dcfe924f751fe55c89cdc76f96a914fd03074b1609a294d6dc"
+    },
+    "pipeline/illustrations_guidance_operations.py": {
+      "before": "ac034c8e7c5e5f2d572fced9718f8587e967e5daa0e0ea4b65693c2f35a55668",
+      "after": "b1a0d79e1c5b7f90d9355bb6eec6f99db2dc807fecc7b802ba339061117661a9"
+    },
+    "pipeline/studio_illustrations.py": {
+      "before": "38e5a29b8ddafcd6443a0d1ca0477a9f9d9779f4e5f65ba7ea64bcc19e805b24",
+      "after": "13e54d8b39e288efba8a4b14ffbd3b7e3e525763632e9b8733710799fb0508eb"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "2f15c03e8c58cf79d48bff5dfe3b8c0557f9713528f8b8919b45b4c4f2eaa130",
+      "after": "592506adc2a18a0ad0aeedcec7c9f284eb428445d438eae6545e674503e45d63"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "fb4c3f70c5b733ee4dbd7456fa7857f223190aa11bd7c53986a6ff5ea4bc3ead",
+      "after": "daff4d4aa93ff30f71cdc33aa649fe8f28becc843d9a687d40ba5f3747b30ac6"
+    },
+    "public/js/illustrations.js": {
+      "before": "73fb8a358ff560f2eac7dd13f51f5f3045ae0571f890a5e3b2110db5f003d182",
+      "after": "ed5503c6da39da9efd9680433c56ca119d4a5af4a3f92c680820addff8703d37"
+    },
+    "src/content/docs/bulletins/caltrans-dib-89-02.md": {
+      "before": "1786f556f6087bcc931c8f298c4a91d831dadeed6db04acdaf234a7c07706284",
+      "after": "34c3e67383988e222f4f12a8d18a0e63c147e6a6a6ebe6c7081a28b0367bdcd9"
+    },
+    "src/content/docs/bulletins/prowag-2023.md": {
+      "before": "43e693d8e2472a63a9fb424e89de47b0b3a944c3fc404865b94d96d99ae08bcf",
+      "after": "ece37e1008c6d07fbb7d5c342bb4ddfad6adfecb38f65ef982fab6490cee1527"
     }
   },
   "operations": [
     {
+      "type": "illustration_refresh",
+      "source": "data/reference/illustration-release.json"
+    },
+    {
       "type": "copy_public",
       "paths": [
-        "public/css/guide-directory.css"
+        "public/js/illustrations.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/guide-directory-release.json"
+      "source": "data/reference/illustration-source-corrections.json"
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/illustration-viewer-cache-release.json"
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "bc45eaec783314edd1ea951770759a1b216895a876ff66d3bdce710bc4b49b1b"
+  "checksum": "2f06808f67d71daa8dba6795ef91d2c62ffb092b8ff207abac3fa09c05e3b7a1"
 }

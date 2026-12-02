@@ -31,9 +31,14 @@ jobs:
           fetch-depth: 0
       - name: Verify focused publication safeguards
         run: python -m unittest pipeline/test_targeted_publish.py
-      - name: Install the focused HTML formatter dependency
+      - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
-        run: python -m pip install lxml
+        run: |
+          python -m pip install lxml
+          if python -c 'import json,sys; from pathlib import Path; p=Path("data/reference/targeted-release.json"); sys.exit(0 if p.exists() and any(o.get("type")=="reindex_pagefind" for o in json.loads(p.read_text()).get("operations",[])) else 1)'; then
+            npm install --prefix "$RUNNER_TEMP/targeted-pagefind" --no-audit --no-fund --ignore-scripts pagefind@1.6.0
+            echo "PAGEFIND_BIN=$RUNNER_TEMP/targeted-pagefind/node_modules/.bin/pagefind" >> "$GITHUB_ENV"
+          fi
       - name: Prepare an explicitly bounded release, or select the full build
         id: prepare
         env:

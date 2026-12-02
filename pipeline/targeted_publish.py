@@ -298,10 +298,93 @@ def release_module(repo, manifest, path, name):
     return module
 
 
+def pagefind_member(path):
+    """Only files produced in Pagefind's own namespace may be retired."""
+    relative(path)
+    return bool(re.fullmatch(
+        r'pagefind/(?:pagefind(?:-(?:component-ui|highlight|modular-ui|ui|worker))?\.(?:js|css)|'
+        r'pagefind-entry\.json|wasm\.[\w-]+\.pagefind|pagefind\.[\w-]+\.pf_meta|'
+        r'(?:fragment/[\w-]+\.pf_fragment|index/[\w-]+\.pf_index|filter/[\w-]+\.pf_filter))', path))
+
+
+def file_hashes(root, *, exclude_pagefind=False):
+    result = {}
+    for path in sorted(root.rglob('*')):
+        if not path.is_file():
+            continue
+        name = path.relative_to(root).as_posix()
+        if exclude_pagefind and name.startswith('pagefind/'):
+            continue
+        require(not path.is_symlink(), 'Generated artifact contains a symbolic link')
+        result[name] = digest(path.read_bytes())
+    return result
+
+
+def prepare_pagefind(repo, destination, config):
+    """Reindex in a new temporary namespace and return bounded output changes."""
+    require(config.get('version') == 1 and config.get('package_version') == '1.6.0',
+            'Unsupported focused Pagefind version')
+    lock = repo / 'package-lock.json'
+    require(lock.is_file() and not lock.is_symlink() and
+            digest(lock.read_bytes()) == config.get('package_lock_sha256'),
+            'Pagefind package lock checksum differs')
+    packages = json.loads(lock.read_text()).get('packages', {})
+    require(packages.get('node_modules/pagefind', {}).get('version') == config['package_version'],
+            'Pagefind version differs from the committed package lock')
+    previous = {'pagefind/' + path: value for path, value in file_hashes(destination / 'pagefind').items()}
+    require(previous and all(pagefind_member(path) for path in previous),
+            'Pagefind baseline namespace contains an unrecognized file')
+    require(previous.get('pagefind/pagefind-entry.json') == config.get('baseline_entry_sha256'),
+            'Pagefind baseline entry checksum differs')
+    old_entry = json.loads((destination / 'pagefind/pagefind-entry.json').read_text())
+    require(old_entry.get('version') == config['package_version'],
+            'Deployed Pagefind version differs')
+    old_count = sum(value['page_count'] for value in old_entry.get('languages', {}).values())
+    require(old_count > 0, 'Deployed Pagefind index is empty')
+    binary = os.environ.get('PAGEFIND_BIN', str(repo / 'node_modules/.bin/pagefind'))
+    require(Path(binary).is_file(), 'Pinned Pagefind CLI is not installed')
+    version = subprocess.run([binary, '--version'], capture_output=True, text=True, timeout=30)
+    require(version.returncode == 0 and
+            re.fullmatch(r'pagefind\s+1\.6\.0', version.stdout.strip(), re.I),
+            'Installed Pagefind CLI version differs')
+    publisher_hashes = file_hashes(destination, exclude_pagefind=True)
+    with tempfile.TemporaryDirectory(prefix='targeted-pagefind-') as temporary:
+        output = Path(temporary) / 'pagefind'
+        completed = subprocess.run(
+            [binary, '--site', str(destination), '--output-path', str(output)],
+            capture_output=True, text=True, timeout=300)
+        require(completed.returncode == 0, 'Pagefind reindex failed')
+        require(file_hashes(destination, exclude_pagefind=True) == publisher_hashes,
+                'Pagefind modified files outside its generated namespace')
+        require({'pagefind/' + path: value for path, value in
+                 file_hashes(destination / 'pagefind').items()} == previous,
+                'Pagefind modified the deployed index before validation')
+        generated = {'pagefind/' + path: value for path, value in file_hashes(output).items()}
+        require(generated and all(pagefind_member(path) for path in generated) and
+                'pagefind/pagefind-entry.json' in generated and 'pagefind/pagefind.js' in generated,
+                'Pagefind generated an incomplete or unexpected namespace')
+        entry = json.loads((output / 'pagefind-entry.json').read_text())
+        count = sum(value['page_count'] for value in entry.get('languages', {}).values())
+        require(entry.get('version') == config['package_version'] and count >= old_count,
+                'Pagefind reindex lost indexed pages')
+        writes = {path: (output / path.removeprefix('pagefind/')).read_bytes()
+                  for path in generated if generated[path] != previous.get(path)}
+    removals = {path: value for path, value in previous.items() if path not in generated}
+    receipt = {'version': 1, 'package_version': config['package_version'],
+               'pages_before': old_count, 'pages_after': count,
+               'files_before': len(previous), 'files_after': len(generated),
+               'retired_files': len(removals), 'non_pagefind_files_unchanged': True,
+               'entry_sha256': generated['pagefind/pagefind-entry.json'],
+               'namespace_before': previous, 'namespace_after': generated}
+    writes['data/pagefind-release-coverage.json'] = (json.dumps(receipt, indent=2) + '\n').encode()
+    return {'writes': writes, 'removals': removals}
+
+
 def apply_operations(repo, destination, manifest):
     original_paths = {p.relative_to(destination).as_posix()
                       for p in destination.rglob('*') if p.is_file()}
     changes = {}
+    allowed_removed = set()
 
     def write(path, data):
         relative(path)
@@ -310,11 +393,28 @@ def apply_operations(repo, destination, manifest):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         if target.suffix == '.js':
-            syntax = subprocess.run(['node', '--check', str(target)], capture_output=True)
+            # Pagefind ships browser modules in .js files. The artifact has no
+            # package.json, so parse those bytes as modules on Node 20 as well.
+            syntax = (subprocess.run(['node', '--input-type=module', '--check'],
+                                     input=data, capture_output=True)
+                      if path.startswith('pagefind/') else
+                      subprocess.run(['node', '--check', str(target)], capture_output=True))
             require(syntax.returncode == 0, 'Patched JavaScript syntax is invalid')
         if path not in changes:
             changes[path] = {'before': before}
         changes[path]['after'] = digest(data)
+
+    def remove_generated(path, expected, namespace):
+        relative(path)
+        require(path.startswith(namespace + '/'), 'Removal is outside its generated namespace')
+        target = destination / path
+        require(target.is_file() and not target.is_symlink() and
+                digest(target.read_bytes()) == expected,
+                'Generated output removal baseline mismatch')
+        require(path not in changes, 'A generated output is both replaced and removed')
+        target.unlink()
+        changes[path] = {'before': expected, 'after': None}
+        allowed_removed.add(path)
 
     operations = manifest.get('operations', [])
     require(operations, 'No focused output operations')
@@ -369,6 +469,32 @@ def apply_operations(repo, destination, manifest):
                     else:
                         parent[key] = edit['after']
                 write(path, (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode())
+        elif kind == 'illustration_refresh':
+            refresh = release_module(repo, manifest, 'pipeline/illustration_release.py',
+                                     'targeted_illustration_release')
+            studio = release_module(repo, manifest, 'pipeline/studio_illustrations.py',
+                                    'targeted_studio_illustrations')
+            config = json.loads(checked_source(repo, manifest, operation['source']).read_text())
+            try:
+                plan = refresh.prepare_release(
+                    destination, config,
+                    lambda path: checked_source(repo, manifest, path).read_bytes(), studio)
+            except refresh.ReleaseError as error:
+                raise FullBuildRequired(str(error)) from error
+            require(not set(plan['writes']) & set(plan['removals']),
+                    'Illustration output is both replaced and removed')
+            for path, data in plan['writes'].items():
+                write(path, data)
+            for path, expected in plan['removals'].items():
+                remove_generated(path, expected, 'illustrations')
+        elif kind == 'reindex_pagefind':
+            require(operation is operations[-1], 'Pagefind reindex must follow every content operation')
+            config = json.loads(checked_source(repo, manifest, operation['source']).read_text())
+            plan = prepare_pagefind(repo, destination, config)
+            for path, data in plan['writes'].items():
+                write(path, data)
+            for path, expected in plan['removals'].items():
+                remove_generated(path, expected, 'pagefind')
         elif kind == 'legal_lists':
             module = checked_source(repo, manifest, 'pipeline/inline_lists.py')
             spec = importlib.util.spec_from_file_location('targeted_inline_lists', module)
@@ -626,7 +752,8 @@ def apply_operations(repo, destination, manifest):
             raise FullBuildRequired('Unknown output operation')
     final_paths = {p.relative_to(destination).as_posix()
                    for p in destination.rglob('*') if p.is_file()}
-    require(original_paths <= final_paths, 'Release removed an existing output path')
+    require(original_paths - final_paths == allowed_removed,
+            'Release removed an unapproved output path or retained a retired asset')
     require(changes, 'Focused release produced no changes')
     require(sum(p.stat().st_size for p in destination.rglob('*') if p.is_file()) <= LIMIT,
             'Focused release exceeds the site size budget')

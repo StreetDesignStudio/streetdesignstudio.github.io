@@ -1,7 +1,9 @@
 """Publication safety regressions; these do not build or publish the site."""
 import io
 import json
+import os
 from pathlib import Path
+import stat
 import subprocess
 import tarfile
 import tempfile
@@ -10,6 +12,8 @@ from unittest.mock import patch
 import zipfile
 
 from pipeline import targeted_publish as release
+from pipeline import illustration_release as illustration
+from pipeline import studio_illustrations as studio
 
 
 class ManifestTests(unittest.TestCase):
@@ -185,6 +189,265 @@ class OutputTests(unittest.TestCase):
                 release.main()
             self.assertEqual(output.read_text(), 'mode=full\n')
             self.assertFalse((root / 'dist').exists())
+
+
+class IllustrationReleaseTests(unittest.TestCase):
+    """Publication fixtures include publisher art and retained source clauses."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.output, self.art = self.root / 'dist', self.root / 'art'
+        self.output.mkdir()
+        self.art.mkdir()
+        self.old = [self.row('old-axonometric', view='axonometric'), self.row('old-plan')]
+        self.old[0]['placements'] = ['/', '/guidance/']
+        self.old[1]['placements'] = ['/retire-only/']
+        self.new = self.row('new-dimensioned', dimensioned=True)
+        self.new['source_clause'] = {'text': 'The clear width is at least 48 inches.'}
+        self.new['source_placements'] = [{'page': '/guidance/', 'anchor': 'width',
+            'match': 'The clear width is at least 48 inches', 'supplement': True}]
+        self.new['vector'] = '/illustrations/plates/new-dimensioned.svg'
+        for row in self.old:
+            self.artwork(row, self.output)
+        self.artwork(self.new, self.art)
+        self.old_catalog = {'version': 2, 'count': len(self.old), 'images': self.old}
+        self.put(self.output, illustration.CATALOG_PATH, json.dumps(self.old_catalog).encode())
+        self.put(self.output, 'index.html', self.html('<p>Publisher introduction.</p>' +
+            '<a class="studio-visual-home" href="/topics/"><img src="' + self.old[0]['src'] +
+            '"><span>Old decorative hero</span></a>').encode())
+        self.publisher = ('<div class="standard"><h2 id="width">Width</h2>'
+            '<p>The clear width is at least <del>36</del>48 inches.</p>'
+            '<ol><li>Keep the published list and its numbering.</li></ol></div>'
+            '<figure id="official"><img src="/figs/original.svg"><figcaption>Figure 1. '
+            'Original agency dimensions.</figcaption></figure>')
+        self.put(self.output, 'guidance/index.html', self.html(self.publisher +
+                 self.old_block(self.old[0])).encode())
+        self.put(self.output, 'retire-only/index.html', self.html(
+            '<p>Keep this entire source paragraph.</p>' + self.old_block(self.old[1])).encode())
+        self.put(self.output, 'illustrations/index.html', self.html(
+            '<div data-illustration-redirect data-manifest="/data/design-illustrations.json?v=123abc">'
+            '<p><a href="/topics/">Continue</a></p></div>').encode())
+        self.put(self.output, 'untouched/index.html', self.html('<p>Unchanged publisher reader.</p>').encode())
+        self.put(self.output, 'figs/original.svg', b'original agency artwork')
+        self.sources = {
+            'data/catalog.json': json.dumps({'version': 2, 'count': 1, 'images': [self.new]}).encode(),
+            'data/audit.json': json.dumps({'retained_ids': [],
+                                          'retired_ids': [row['id'] for row in self.old]}).encode(),
+        }
+        self.sources['data/art.zip'] = self.archive()
+        self.config = illustration.build_config(self.output, 'data/catalog.json',
+            self.sources['data/catalog.json'], 'data/audit.json', ['data/art.zip'], self.art, studio)
+
+    @staticmethod
+    def put(root, name, content):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+    @staticmethod
+    def html(reader):
+        return '<html><head><title>Publisher</title></head><body><nav>Keep shell</nav>' + \
+               '<div class="layout"><div class="sl-markdown-content">' + reader + \
+               '</div></div><footer>Keep footer</footer></body></html>'
+
+    @staticmethod
+    def row(identifier, view='plan', dimensioned=False):
+        return {'id': identifier, 'title': 'Measured clear width', 'description': 'A dimensioned relationship.',
+                'alt': 'Width measured between the two boundaries.', 'view': view,
+                'width': 1000, 'height': 700, 'topics': ['accessibility'], 'keywords': ['width'],
+                'category': 'Access', 'dimensioned': dimensioned, 'concept': True,
+                'source_urls': ['https://example.invalid/official'],
+                'src': '/illustrations/plates/' + identifier + '.webp',
+                'thumb': '/illustrations/plates/thumbs/' + identifier + '.webp'}
+
+    def artwork(self, row, root):
+        for field in illustration.ASSET_FIELDS:
+            if not row.get(field):
+                continue
+            value = (row['id'] + ':' + field).encode()
+            self.put(root, row[field][1:], value)
+            if field == 'src':
+                row['sha256'] = release.digest(value)
+            if field in ('src', 'thumb'):
+                row[field + '_url'] = row[field] + '?v=' + release.digest(value)[:12]
+
+    @staticmethod
+    def old_block(row):
+        return studio.START + '<figure class="studio-inline-figure" data-illustration-id="' + \
+               row['id'] + '"><img src="' + row['thumb'] + '"></figure>' + studio.END
+
+    def archive(self, extra=None, symlink=False):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as packed:
+            for path in self.art.rglob('*'):
+                if not path.is_file():
+                    continue
+                name = path.relative_to(self.art).as_posix()
+                if symlink and name.endswith('.svg'):
+                    info = zipfile.ZipInfo(name)
+                    info.create_system = 3
+                    info.external_attr = (stat.S_IFLNK | 0o777) << 16
+                    packed.writestr(info, '../outside')
+                else:
+                    packed.writestr(name, path.read_bytes())
+            if extra:
+                packed.writestr(*extra)
+        return buffer.getvalue()
+
+    def plan(self):
+        return illustration.prepare_release(self.output, self.config, self.sources.__getitem__, studio)
+
+    def test_refresh_preserves_publisher_bytes_and_uses_exact_source(self):
+        before = (self.output / 'guidance/index.html').read_text()
+        plan = self.plan()
+        after = plan['writes']['guidance/index.html'].decode()
+        start, end = illustration.reader_bounds(after)
+        preserved, _ = illustration.strip_generated(after[start:end], {self.new['id']},
+                                                     illustration.catalog_assets([self.new]), studio)
+        self.assertEqual(preserved, self.publisher)
+        self.assertIn('data-illustration-id="new-dimensioned"', after)
+        self.assertLess(after.index('</ol></div>'), after.index('data-illustration-id="new-dimensioned"'))
+        self.assertIn('<nav>Keep shell</nav>', after)
+        self.assertNotIn('studio-visual-home', plan['writes']['index.html'].decode())
+        self.assertNotIn('untouched/index.html', plan['writes'])
+        self.assertEqual(set(plan['removals']), illustration.catalog_assets(self.old))
+        self.assertNotIn('figs/original.svg', plan['removals'])
+        self.assertEqual((self.output / 'guidance/index.html').read_text(), before)
+        catalog = json.loads(plan['writes'][illustration.CATALOG_PATH])
+        self.assertEqual(catalog['images'][0]['placements'], ['/guidance/'])
+        self.assertEqual(plan['coverage']['count'], 1)
+
+    def test_missing_anchor_and_changed_baseline_fail_before_writing(self):
+        self.new['source_placements'][0]['anchor'] = 'absent'
+        self.sources['data/catalog.json'] = json.dumps({'count': 1, 'images': [self.new]}).encode()
+        with self.assertRaisesRegex(illustration.ReleaseError, 'Exact source placement failed'):
+            self.plan()
+        self.new['source_placements'][0]['anchor'] = 'width'
+        self.sources['data/catalog.json'] = json.dumps({'count': 1, 'images': [self.new]}).encode()
+        path = self.output / 'guidance/index.html'
+        path.write_text(path.read_text() + '<!-- unreviewed publisher edit -->')
+        with self.assertRaisesRegex(illustration.ReleaseError, 'Reader baseline checksum differs'):
+            self.plan()
+
+    def test_extra_generated_page_cannot_escape_the_route_whitelist(self):
+        self.put(self.output, 'unreviewed/index.html', self.html(self.old_block(self.old[0])).encode())
+        with self.assertRaisesRegex(illustration.ReleaseError, 'Unlisted reader'):
+            self.plan()
+
+    def test_retired_asset_references_and_uncataloged_deletions_are_rejected(self):
+        self.put(self.output, 'untouched/index.html', self.html('<img src="' + self.old[0]['src'] + '">').encode())
+        with self.assertRaisesRegex(illustration.ReleaseError, 'Unchanged reader references retired'):
+            self.plan()
+        self.config['retired_assets']['figs/original.svg'] = release.digest(b'original agency artwork')
+        with self.assertRaisesRegex(illustration.ReleaseError, 'Retired asset whitelist differs'):
+            self.plan()
+
+    def test_archive_traversal_symlinks_and_unlisted_members_are_rejected(self):
+        for extra, symlink in [(('../outside', b'unsafe'), False),
+                               (('figs/original.svg', b'replacement'), False), (None, True)]:
+            with self.subTest(extra=extra, symlink=symlink):
+                self.sources['data/art.zip'] = self.archive(extra, symlink)
+                with self.assertRaises(illustration.ReleaseError):
+                    self.plan()
+
+    def test_active_catalog_cannot_reintroduce_a_retired_projection(self):
+        self.new['view'] = 'axonometric'
+        self.sources['data/catalog.json'] = json.dumps({'count': 1, 'images': [self.new]}).encode()
+        with self.assertRaisesRegex(illustration.ReleaseError, 'retired projection'):
+            self.plan()
+
+    def test_targeted_operation_is_hash_bound_and_removes_only_cataloged_assets(self):
+        repo = self.root / 'repo'
+        repo.mkdir()
+        sources = dict(self.sources)
+        sources['data/config.json'] = json.dumps(self.config).encode()
+        source_repo = Path(__file__).resolve().parents[1]
+        for name in ('pipeline/illustration_release.py', 'pipeline/studio_illustrations.py'):
+            sources[name] = (source_repo / name).read_bytes()
+        for name, content in sources.items():
+            self.put(repo, name, content)
+        manifest = {'changes': {name: {'after': release.digest(value)} for name, value in sources.items()},
+                    'operations': [{'type': 'illustration_refresh', 'source': 'data/config.json'}]}
+        manifest['changes'].pop('data/art.zip')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'not hash-bound'):
+            release.apply_operations(repo, self.output, manifest)
+        self.assertTrue((self.output / self.old[0]['src'][1:]).exists())
+        manifest['changes']['data/art.zip'] = {'after': release.digest(sources['data/art.zip'])}
+        changes = release.apply_operations(repo, self.output, manifest)
+        self.assertFalse((self.output / self.old[0]['src'][1:]).exists())
+        self.assertEqual(changes[self.old[0]['src'][1:]]['after'], None)
+        self.assertEqual((self.output / 'figs/original.svg').read_bytes(), b'original agency artwork')
+
+
+class PagefindReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo, self.output = self.root / 'repo', self.root / 'dist'
+        self.repo.mkdir()
+        self.output.mkdir()
+        lock = {'packages': {'node_modules/pagefind': {'version': '1.6.0'}}}
+        (self.repo / 'package-lock.json').write_text(json.dumps(lock))
+        self.entry = {'version': '1.6.0', 'languages': {'en': {'page_count': 2}}}
+        IllustrationReleaseTests.put(self.output, 'pagefind/pagefind-entry.json', json.dumps(self.entry).encode())
+        IllustrationReleaseTests.put(self.output, 'pagefind/pagefind.js', b'// previous runtime')
+        IllustrationReleaseTests.put(self.output, 'pagefind/fragment/en_old.pf_fragment', b'old generated fragment')
+        (self.output / 'index.html').write_text('<html>Publisher content</html>')
+        self.config = {'version': 1, 'package_version': '1.6.0',
+            'package_lock_sha256': release.digest((self.repo / 'package-lock.json').read_bytes()),
+            'baseline_entry_sha256': release.digest((self.output / 'pagefind/pagefind-entry.json').read_bytes())}
+        self.binary = self.root / 'pagefind'
+        self.cli()
+
+    def cli(self, mutate=False, version='1.6.0'):
+        self.binary.write_text('#!/usr/bin/env python3\nimport json,sys\nfrom pathlib import Path\n'
+            'if "--version" in sys.argv:\n print("pagefind ' + version + '");sys.exit(0)\n'
+            'output=Path(sys.argv[sys.argv.index("--output-path")+1]);output.mkdir()\n'
+            '(output/"pagefind-entry.json").write_text(' + repr(json.dumps(self.entry)) + ')\n'
+            '(output/"pagefind.js").write_text("// rebuilt runtime")\n'
+            '(output/"fragment").mkdir();(output/"fragment/en_new.pf_fragment").write_text("new fragment")\n' +
+            ('(Path(sys.argv[sys.argv.index("--site")+1])/"index.html").write_text("unexpected mutation")\n'
+             if mutate else ''))
+        self.binary.chmod(0o755)
+
+    def plan(self):
+        with patch.dict(os.environ, {'PAGEFIND_BIN': str(self.binary)}):
+            return release.prepare_pagefind(self.repo, self.output, self.config)
+
+    def test_search_refresh_replaces_only_the_pagefind_namespace(self):
+        plan = self.plan()
+        self.assertEqual(set(plan['removals']), {'pagefind/fragment/en_old.pf_fragment'})
+        self.assertIn('pagefind/fragment/en_new.pf_fragment', plan['writes'])
+        self.assertNotIn('index.html', plan['writes'])
+        self.assertEqual((self.output / 'index.html').read_text(), '<html>Publisher content</html>')
+        self.assertTrue((self.output / 'pagefind/fragment/en_old.pf_fragment').exists())
+
+    def test_version_baseline_and_outside_mutation_are_rejected(self):
+        self.cli(version='1.5.0')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'CLI version differs'):
+            self.plan()
+        self.cli(mutate=True)
+        with self.assertRaisesRegex(release.FullBuildRequired, 'outside its generated namespace'):
+            self.plan()
+        self.cli()
+        (self.output / 'pagefind/pagefind-entry.json').write_text('changed baseline')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'baseline entry checksum differs'):
+            self.plan()
+
+    def test_unrecognized_pagefind_files_and_wrong_operation_order_are_rejected(self):
+        IllustrationReleaseTests.put(self.output, 'pagefind/publisher-document.pdf', b'publisher asset')
+        with self.assertRaisesRegex(release.FullBuildRequired, 'baseline namespace contains an unrecognized file'):
+            self.plan()
+        source = self.repo / 'pagefind-config.json'
+        source.write_text(json.dumps(self.config))
+        manifest = {'changes': {'pagefind-config.json': {'after': release.digest(source.read_bytes())}},
+                    'operations': [{'type': 'reindex_pagefind', 'source': 'pagefind-config.json'},
+                                   {'type': 'unknown'}]}
+        with self.assertRaisesRegex(release.FullBuildRequired, 'must follow every content operation'):
+            release.apply_operations(self.repo, self.output, manifest)
 
 
 if __name__ == '__main__':

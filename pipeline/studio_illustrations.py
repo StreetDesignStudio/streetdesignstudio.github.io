@@ -30,7 +30,7 @@ SOURCE_NAMES = {
     'rail-crossings': 'Rail crossings',
 }
 VIEW_NAMES = {'section': 'Section', 'plan': 'Plan', 'detail': 'Detail',
-              'axonometric': 'Axonometric', 'perspective': 'Street view'}
+              'elevation': 'Elevation', 'plan / section': 'Plan and section'}
 TOPIC_PATTERNS = {
     'bikeways': r'\bbikeway|\bbicycle|\bbike\b|cycle.track|cycling|shared.use.path',
     'transit': r'\bbus\b|\btransit\b|\bbrt\b|boarding|busway',
@@ -147,16 +147,8 @@ NON_DESIGN_SUBJECT = re.compile(
 def load_collection():
     from illustrations_build import prepare_artwork
     prepare_artwork()
-    rows = []
-    for family in ('banners', 'sections', 'plans', 'details', 'guidance'):
-        path = DATA / (family + '.json')
-        if family == 'guidance' and not path.exists():
-            continue
-        payload = json.loads(path.read_text())
-        if isinstance(payload, dict):
-            payload = payload.get('images', payload.get('items', []))
-        rows.extend(payload)
-    assert len(rows) >= 500, f'Expected at least 500 distinct illustrations, found {len(rows)}'
+    from illustration_curation import active_rows
+    rows = active_rows()
     ids, images = set(), set()
     for row in rows:
         assert row['id'] not in ids, f'Duplicate illustration ID: {row["id"]}'
@@ -337,6 +329,11 @@ def asset_url(row, field):
 
 def card(row, compact=False, hidden=False):
     full, thumb = asset_url(row, 'src'), asset_url(row, 'thumb')
+    source = row.get('source_urls', [''])[0]
+    citation = (' · <a href="'+attrs(source)+'">Official source</a>') if source else ''
+    vector = (' · <a href="'+attrs(row['vector'])+'" download>Download SVG</a>') if row.get('vector') else ''
+    enlarge = (' · <a href="'+attrs(full)+'" data-illustration-open="'+attrs(row['id'])+'">Enlarge diagram</a>')
+    qualifier = 'Dimensioned explanation' if row.get('dimensioned') else 'Illustrative example'
     return (f'<figure class="studio-inline-figure" id="illustration-{attrs(row["id"])}" '
             f'data-illustration-id="{attrs(row["id"])}"' + (' hidden' if hidden else '') + '>'
             f'<a class="studio-visual-image" href="{attrs(full)}" data-illustration-open="{attrs(row["id"])}" '
@@ -347,8 +344,8 @@ def card(row, compact=False, hidden=False):
             f'alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
             f'<figcaption><strong>{html.escape(row["title"])}</strong>'
             f'<p>{html.escape(row["description"])}</p>'
-            '<span class="studio-figure-caption-meta">Illustrative example · '
-            + VIEW_NAMES[row['view']] + '</span></figcaption></figure>')
+            '<span class="studio-figure-caption-meta">'+qualifier+' · '
+            + VIEW_NAMES[row['view']] + enlarge + citation + vector + '</span></figcaption></figure>')
 
 
 def plain(value):
@@ -423,10 +420,11 @@ def marked(path, block):
 def comparison(rows, group_id):
     options = ''.join(f'<option value="{attrs(row["id"])}">{html.escape(row["title"])}</option>' for row in rows)
     control = (f'<label class="studio-comparison-picker">Explore examples<select data-illustration-select '
-               f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 else ''
+               f'aria-controls="{attrs(group_id)}-figures">{options}</select></label>') if len(rows) > 1 and not all(r.get('dimensioned') for r in rows) else ''
     # All cases remain accessible without JavaScript. The installed selector
     # then shows one complete diagram at a time without repeated page height.
-    return (f'<div class="studio-inline-comparison" id="{attrs(group_id)}" data-illustration-group>'
+    grouping = ' data-illustration-group' if control else ''
+    return (f'<div class="studio-inline-comparison" id="{attrs(group_id)}"{grouping}>'
             + control + f'<div id="{attrs(group_id)}-figures" class="studio-comparison-figures">'
             + ''.join(card(row) for row in rows) + '</div></div>')
 
@@ -485,7 +483,12 @@ def explicit_targets(row):
     if not values and row.get('source_page'):
         values = [{'page': row['source_page'], 'anchor': row.get('source_anchor', ''),
                    'match': row.get('source_match', '')}]
-    return [({'page': value} if isinstance(value, str) else value) for value in values]
+    targets = [({'page': value} if isinstance(value, str) else dict(value)) for value in values]
+    # Reviewed measurement plates can explain a distinct relation beside a
+    # publisher figure. The exact source phrase still controls placement.
+    if row.get('dimensioned') and row.get('source_clause'):
+        for target in targets:target['supplement'] = True
+    return targets
 
 
 def target_bounds(text, target):
@@ -507,8 +510,12 @@ def target_bounds(text, target):
             end = hit.end() + following.start() if following else len(text)
         else:
             start, end = section_bounds(text, hit.start())
-            following = re.search(r'^#{2,6}\s+[^\n]+', text[hit.end():], re.M)
-            if following and following.start() < 120:
+            tag_start = text.rfind('<', 0, hit.start())
+            anchor_tag = text[tag_start:text.find('>', hit.end())+1] if tag_start >= 0 else ''
+            following = re.search(r'^#{2,6}\s+[^\n]+|<h[2-6]\b[^>]*>.*?</h[2-6]>', text[hit.end():], re.M | re.S)
+            # Section marker spans precede their heading in both Markdown and
+            # built HTML. A paragraph ID already belongs to its own section.
+            if re.match(r'<span\b', anchor_tag) and following and following.start() < 240:
                 start, end = section_bounds(text, hit.end() + following.start())
     return start, end
 
@@ -524,13 +531,13 @@ def find_target(text, target):
     # into list items. An introduction and its immediately following list can
     # also be the same original source paragraph. Keep exact phrase matching
     # for all three forms, then lift the insertion outside the entire list.
-    candidates = list(re.finditer(r'<(?P<tag>p|li)\b[^>]*>.*?</(?P=tag)>',
+    candidates = list(re.finditer(r'<(?P<tag>p|li|td|th)\b[^>]*>.*?</(?P=tag)>',
                                   text[start:end], re.S | re.I))
     candidates += list(re.finditer(r'<p\b[^>]*>.*?</p>\s*<(?P<list>ol|ul)\b[^>]*>.*?</(?P=list)>',
                                    text[start:end], re.S | re.I))
     candidates.sort(key=lambda match: (match.start(), match.end()))
     if phrase:
-        candidates = [m for m in candidates if normalized(phrase) in normalized(plain(m[0]))]
+        candidates = [m for m in candidates if normalized(phrase) in normalized(plain(re.sub(r'<del\b[^>]*>.*?</del>', '', m[0], flags=re.S)))]
     if not candidates:
         candidates = [m for m in re.finditer(r'(?m)^(?![#<|>*\-\d])[A-Za-z][^\n]*(?:\n(?!\n|[#<|>*])[A-Za-z][^\n]*)*', text[start:end])
                       if len(plain(m[0])) > 35 and (not phrase or normalized(phrase) in normalized(plain(m[0])))]
@@ -539,7 +546,7 @@ def find_target(text, target):
     chosen = candidates[0]
     pos = start + chosen.end()
     bounds = (start, end) if anchor else section_bounds(text, start + chosen.start())
-    if existing_figure(text, *bounds):
+    if existing_figure(text, *bounds) and not target.get('supplement'):
         return None
     boundary = safe_boundary(text, pos)
     return boundary if boundary is not None and boundary <= bounds[1] else None
@@ -598,23 +605,8 @@ def home_banner(root, rows):
         path = root / 'index.md'
     if not path.exists():
         return
-    text = strip_previous(path.read_text())
-    banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
-    link = ('<a class="studio-visual-home" href="/topics/" aria-label="Explore street design topics">'
-            f'<img src="{attrs(asset_url(banner, "src"))}" width="{banner["width"]}" height="{banner["height"]}" '
-            f'alt="{attrs(banner["alt"])}" decoding="async" loading="eager" />'
-            '<span class="studio-visual-home-copy"><strong>Design the whole street</strong>'
-            '<span>Explore design topics</span></span></a>')
-    intro = re.search(r'(<div class="studio-intro">.*?)(</div>)', text, re.S)
-    if intro:
-        # This banner is inside an existing JSX element. Block-marker blank
-        # lines would end its MDX paragraph before the parent closing tag.
-        start, end = (MDX_START, MDX_END) if path.suffix == '.mdx' else (START, END)
-        block = start + link + end
-        text = text[:intro.start()] + intro[1] + block + intro[2] + text[intro.end():]
-    else:
-        text += marked(path, link)
-    path.write_text(text)
+    # The former axonometric hero is retired with the rest of that projection.
+    path.write_text(strip_previous(path.read_text()))
 
 
 def build(root):
@@ -704,8 +696,6 @@ def build(root):
         if text != page['path'].read_text():
             page['path'].write_text(text)
     home_banner(root, rows)
-    banner = next(r for r in rows if r['id'] == 'banner-complete-street-overview')
-    record(banner, '')
     for row in rows:
         row['placements'] = list(dict.fromkeys(p['page'] for p in placements if row['id'] in p['images']))
         row['context_url'] = (row['placements'][0] if row['placements'] else '/topics/' + home_topic(row) + '/')

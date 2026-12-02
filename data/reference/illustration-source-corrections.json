@@ -1,0 +1,44 @@
+[
+  {
+    "path": "bulletins/caltrans-dib-89-02/index.html",
+    "before": "One-way: 7 ft preferred, 5 ft minimum next to a roadway.",
+    "after": "One-way: 7 ft preferred, 5 ft minimum next to a roadway. DIB 89-02 states this as a \"should\" criterion (Section 3.4(1)).",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/caltrans-dib-89-02/index.html",
+    "before": "Temporary narrowing at accessible parking or a raised bus stop island: 4 ft one-way, 8 ft two-way.",
+    "after": "Temporary narrowing at accessible parking or a raised bus stop island: 4 ft one-way, 8 ft two-way. These are \"should\" criteria for the local reduction in Section 3.4(3), not the ordinary facility-width criteria.",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/caltrans-dib-89-02/index.html",
+    "before": "Keep 5 ft clear for pedestrians where an inflexible barrier meets parking, and next to accessible parking. Leave a 5 ft opening where continuous barriers, islands or curbs are used at parking.",
+    "after": "Keep 5 ft clear for pedestrians where an inflexible barrier meets parking, and next to accessible parking. Leave a 5 ft opening where continuous barriers, islands or curbs are used at parking. These pedestrian clearances are \"should\" criteria in Sections 3.1(4) and 3.2; Figure 4, note 6 separately requires a 5 ft buffer at designated accessible parking.",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/caltrans-dib-89-02/index.html",
+    "before": "Objects 30 in or taller: 6 in from curb face preferred (12 in without curb). Vertical clearance 8 ft minimum.",
+    "after": "Objects 30 in or taller: preferred minimum offsets are 6 in from the curb face to the nearest object face, or 12 in from the bikeway edge where there is no curb. The minimum 8 ft vertical clearance is a \"should\" criterion.",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/prowag-2023/index.html",
+    "before": "<td>R214, R309</td>",
+    "after": "<td>R211, R310</td>",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/prowag-2023/index.html",
+    "before": "<td>R209</td>",
+    "after": "<td>R206, R307, R308</td>",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/prowag-2023/index.html",
+    "before": "Angled or perpendicular accessible spaces need an 8 ft access aisle.",
+    "after": "Perpendicular on-street spaces need a 96 in. minimum access aisle (R310.3.1). Angled on-street spaces need a 60 in. minimum access aisle on the passenger side, extending the full length of the space (R310.4.2).",
+    "expectedCount": 1
+  }
+]

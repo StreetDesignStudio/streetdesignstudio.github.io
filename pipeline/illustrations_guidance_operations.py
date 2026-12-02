@@ -1005,9 +1005,9 @@ def message_detail(im,d,r):
         dimension(d,(170,680),(1420,680),'Both phases together: no more than 8 seconds')
     elif mode=='height':
         d.line((160,690,1450,690),fill=P['ink'],width=4)
-        for x,base,val in ((480,390,'7 ft urban'),(1110,470,'5 ft rural')):
+        for x,base,val in ((480,390,'7 ft minimum (urban)'),(1110,470,'5 ft minimum (rural)')):
             d.rectangle((x-170,base-150,x+170,base),fill=P['ink']);text(d,(x,base-75),'ROADWORK',32,P['yellow'],True,'mm');d.line((x,base,x,680),fill=P['ink'],width=10)
-            dimension(d,(x+220,base),(x+220,690),val)
+            dimension(d,(x+200,base),(x+200,690),val)
     elif mode=='diversion':
         road(d,410,230,lanes=2);d.polygon([(1100,415),(1370,235),(1500,235),(1300,415)],fill=P['road'])
         d.rectangle((210,210,680,370),fill=P['ink']);text(d,(445,255),'USE EXIT',32,P['yellow'],True,'mm');text(d,(445,320),'AHEAD',32,P['yellow'],True,'mm')
@@ -1348,7 +1348,7 @@ add('6K.10','08','A longitudinal channelizer does not shield an obstacle','chann
 add('6M.04','02','Fix and connect each detectable edging section','channel',{'mode':'edgejoin'},['The sections form one continuous cane-detectable boundary.','Connect and fix them to prevent displacement.','The installed edge must not become a hazard itself.'],'accessibility')
 # Federal portable-message application clauses without existing source figures.
 add('6L.05','20','Give each message phase time to be read','messagedetail',{'mode':'timing'},['Each of two phases should be displayed for at least two seconds.','Together the phases should take no more than eight seconds.','Each phase also needs to make sense on its own.'],scope='mutcd')
-add('6L.05','26','Portable message-board mounting height depends on location','messagedetail',{'mode':'height'},['The dimension is from roadway to the board bottom.','The source specifies seven feet in urban areas.','It specifies five feet in rural areas.'],scope='mutcd')
+add('6L.05','26','Portable message-board mounting height depends on location','messagedetail',{'mode':'height'},['The dimension is from roadway to the board bottom.','The minimum mounting height is seven feet in urban areas.','The minimum is five feet in rural areas.'],scope='mutcd')
 add('6L.05','28','Place diversion information before the necessary lane change','messagedetail',{'mode':'diversion'},['The message appears before the exit maneuver.','Provide time to change lanes and adjust speed.','The sign location depends on the actual diversion path.'],scope='mutcd')
 add('6L.05','30','Place a portable message sign beyond the shoulder when practical','messagedetail',{'mode':'shield'},['The preferred location is off the shoulder.','A traffic barrier can shield the sign installation.','The source gives other placement and delineation provisions where shielding is unavailable.'],scope='mutcd')
 add('6L.07','10','A guiding light series normally remains steady','messagedetail',{'mode':'lights'},['Steady-burn lights define a continuous path.','Standalone or clustered warning devices flash.','The source states a separate sequential-flash exception for merging tapers.'])

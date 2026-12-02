@@ -1,0 +1,1836 @@
+[
+  {
+    "id": "guidance-operations-california-temporary-stripes-have-a-prescribed-short-segment-pattern",
+    "title": "California temporary stripes have a prescribed short-segment pattern",
+    "description": "The temporary stripe is approximately 24 inches long. The California provision specifies four-inch width. The stated spacing is approximately 24 feet. See California MUTCD 2026 §6J.02, paragraph 11.",
+    "alt": "California temporary stripes have a prescribed short-segment pattern. The temporary stripe is approximately 24 inches long.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "src": "/illustrations/guidance-operations/guidance-operations-california-temporary-stripes-have-a-prescribed-short-segment-pattern.webp",
+    "thumb": "/illustrations/guidance-operations/thumbs/guidance-operations-california-temporary-stripes-have-a-prescribed-short-segment-pattern.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6J.02",
+      "California temporary stripes have a prescribed short-segment pattern"
+    ],
+    "related": [
+      "/ca-mutcd/6j/#6j02"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/programs/safety-programs/camutcd"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j02",
+        "match": "Temporary lane lines and/or centerlines shall consist of retroreflectorized lines approximately 24",
+        "supplement": true
+      }
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6J.02",
+      "paragraph": "11",
+      "text": "Temporary lane lines and/or centerlines shall consist of retroreflectorized lines approximately 24 inches long, 4 inches wide, spaced approximately 24 feet apart."
+    },
+    "geometry": {
+      "renderer": "staging",
+      "parameters": {
+        "mode": "castate"
+      }
+    },
+    "sha256": "d450597dc05e7dc3bccc6d11e144e237e5a9fa8f35061c17057bb9c84e217b56",
+    "bytes": 58900,
+    "credit": "Original technical illustration; supplied F&P street assets and Albert Sans.",
+    "supplement_reason": "Retained after full-resolution review: this plate identifies the cited physical width, clearance, or profile endpoints beside the publisher content.",
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-operations-pavement-retroreflectivity-uses-defined-light-and-observation-geometry",
+    "title": "Pavement retroreflectivity uses defined light and observation geometry",
+    "description": "The measurement uses an 88.76 degree entrance angle. The observation angle between the light and receiver paths is 1.05 degrees. The source identifies this as 30-meter geometry. See Federal MUTCD 11th Edition with Revision 1 §3A.05, paragraph 04.",
+    "alt": "Pavement retroreflectivity uses defined light and observation geometry. The measurement uses an 88.76 degree entrance angle.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "src": "/illustrations/guidance-operations/guidance-operations-pavement-retroreflectivity-uses-defined-light-and-observation-geometry.webp",
+    "thumb": "/illustrations/guidance-operations/thumbs/guidance-operations-pavement-retroreflectivity-uses-defined-light-and-observation-geometry.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3A.05",
+      "Pavement retroreflectivity uses defined light and observation geometry"
+    ],
+    "related": [
+      "/mutcd/3a/#3a05"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/3a/",
+        "anchor": "3a05",
+        "match": "Retroreflectivity levels for pavement markings are measured with an entrance angle of"
+      }
+    ],
+    "source_clause": {
+      "scope": "mutcd",
+      "section": "3A.05",
+      "paragraph": "04",
+      "text": "Retroreflectivity levels for pavement markings are measured with an entrance angle of 88.76 degrees and an observation angle of 1.05 degrees. This geometry is also referred to as 30-meter geometry. The units of pavement marking retroreflectivity are reported in mcd/m2/lx, which means millicandelas per square meter per lux."
+    },
+    "geometry": {
+      "renderer": "application",
+      "parameters": {
+        "mode": "reflectivity"
+      }
+    },
+    "sha256": "201d30ef43b0cb691ce3d4e3120b6808a4345d3c4cce541400e8cd50da14cd87",
+    "bytes": 74294,
+    "credit": "Original technical illustration; supplied F&P street assets and Albert Sans.",
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-operations-portable-message-board-mounting-height-depends-on-location",
+    "title": "Portable message-board mounting height depends on location",
+    "description": "The bottom of the operating message board shall be at least 7 feet above the roadway in urban areas and at least 5 feet in rural areas. Measure to the board bottom, not its trailer or support.",
+    "alt": "The bottom of the operating message board shall be at least 7 feet above the roadway in urban areas and at least 5 feet in rural areas. Measure to the board bottom, not its trailer or support.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "src": "/illustrations/guidance-operations/guidance-operations-portable-message-board-mounting-height-depends-on-location.webp",
+    "thumb": "/illustrations/guidance-operations/thumbs/guidance-operations-portable-message-board-mounting-height-depends-on-location.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6L.05",
+      "Portable message-board mounting height depends on location"
+    ],
+    "related": [
+      "/mutcd/6l/#6l05"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/6l/",
+        "anchor": "6l05",
+        "match": "The mounting of portable changeable message signs on a trailer, a large",
+        "supplement": true
+      }
+    ],
+    "source_clause": {
+      "scope": "mutcd",
+      "section": "6L.05",
+      "paragraph": "26",
+      "text": "The mounting of portable changeable message signs on a trailer, a large truck, or a service patrol truck shall be such that the bottom of the message sign shall be a minimum of 7 feet above the roadway in urban areas and 5 feet above the roadway in rural areas when it is in the operating mode."
+    },
+    "geometry": {
+      "renderer": "messagedetail",
+      "parameters": {
+        "mode": "height"
+      }
+    },
+    "sha256": "0cd5247026f9b827ca4ca8bab569cfdf3332cfab1fb512b34c95f270c81e1984",
+    "bytes": 56426,
+    "credit": "Original technical illustration; supplied F&P street assets and Albert Sans.",
+    "supplement_reason": "Retained after full-resolution review: this plate identifies the cited physical width, clearance, or profile endpoints beside the publisher content.",
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-operations-temporary-lane-separator-bases-have-sloping-sides",
+    "title": "Temporary lane-separator bases have sloping sides",
+    "description": "The base is no higher than four inches and no wider than one foot. Sloping sides facilitate emergency-vehicle crossover. The source requires an appropriate channelizing device on the base. See California MUTCD 2026 §6K.11, paragraph 02.",
+    "alt": "Temporary lane-separator bases have sloping sides. The base is no higher than four inches and no wider than one foot.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "src": "/illustrations/guidance-operations/guidance-operations-temporary-lane-separator-bases-have-sloping-sides.webp",
+    "thumb": "/illustrations/guidance-operations/thumbs/guidance-operations-temporary-lane-separator-bases-have-sloping-sides.webp",
+    "width": 1600,
+    "height": 1000,
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6K.11",
+      "Temporary lane-separator bases have sloping sides"
+    ],
+    "related": [
+      "/ca-mutcd/6k/#6k11"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/programs/safety-programs/camutcd"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k11",
+        "match": "Temporary lane separators shall consist of a longitudinal base component with a",
+        "supplement": true
+      }
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6K.11",
+      "paragraph": "02",
+      "text": "Temporary lane separators shall consist of a longitudinal base component with a maximum height of 4 inches and a maximum width of 1 foot. The longitudinal base shall have sloping sides in order to facilitate crossover by emergency vehicles. One or more types of channelizing devices, such as tubular markers, vertical panels, or a Narrow Two-Way Traffic ( W6-4 ) sign (see Section 6H.17 ) mounted on flexible supports, shall be affixed to the longitudinal base."
+    },
+    "geometry": {
+      "renderer": "application",
+      "parameters": {
+        "mode": "separatorsection"
+      }
+    },
+    "sha256": "0e95c6cce4f59c225a0fbeea5a87081749e95646f902bf50daf275d6f0c634f3",
+    "bytes": 52730,
+    "credit": "Original technical illustration; supplied F&P street assets and Albert Sans.",
+    "supplement_reason": "Retained after full-resolution review: this plate identifies the cited physical width, clearance, or profile endpoints beside the publisher content.",
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-signal-a-fraction-has-its-own-measured-overall-height",
+    "title": "A fraction has its own measured overall height",
+    "description": "The diagonal numerator, denominator, and solidus produce an overall fraction height of 1.5 times an individual numeral height.",
+    "alt": "The diagonal numerator, denominator, and solidus produce an overall fraction height of 1.5 times an individual numeral height.",
+    "category": "Signs and school control",
+    "view": "detail",
+    "src": "/illustrations/guidance-signals/guidance-signal-a-fraction-has-its-own-measured-overall-height.webp",
+    "thumb": "/illustrations/guidance-signals/thumbs/guidance-signal-a-fraction-has-its-own-measured-overall-height.webp",
+    "width": 1440,
+    "height": 960,
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2a08",
+      "A fraction has its own measured overall height"
+    ],
+    "related": [
+      "/mutcd/2a/#2a08",
+      "/ca-mutcd/2a/#2a08"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/2a/",
+        "anchor": "2a08",
+        "match": "1.5 times the height of an individual numeral"
+      },
+      {
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a08",
+        "match": "1.5 times the height of an individual numeral"
+      }
+    ],
+    "sha256": "839dab3d6c3153ac924b0560cda19ac5674941e01b633cd392cecb66f39c9cc8",
+    "bytes": 62834,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-signal-cms-visibility-and-message-legibility-are-different-distances",
+    "title": "CMS visibility and message legibility are different distances",
+    "description": "For speed limits of 55 mph or higher, guidance calls for half-mile visibility and message legibility of at least 800 feet by day and 600 feet at night.",
+    "alt": "For speed limits of 55 mph or higher, guidance calls for half-mile visibility and message legibility of at least 800 feet by day and 600 feet at night.",
+    "category": "Signs and school control",
+    "view": "detail",
+    "src": "/illustrations/guidance-signals/guidance-signal-cms-visibility-and-message-legibility-are-different-distances.webp",
+    "thumb": "/illustrations/guidance-signals/thumbs/guidance-signal-cms-visibility-and-message-legibility-are-different-distances.webp",
+    "width": 1440,
+    "height": 960,
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2l03",
+      "CMS visibility and message legibility are different distances"
+    ],
+    "related": [
+      "/mutcd/2l/#2l03",
+      "/ca-mutcd/2l/#2l03"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/2l/",
+        "anchor": "2l03",
+        "match": "visible from ½ mile"
+      },
+      {
+        "page": "/ca-mutcd/2l/",
+        "anchor": "2l03",
+        "match": "visible from ½ mile"
+      }
+    ],
+    "sha256": "d18f9b8a9648dffa0ff0437d35ac01b17647b214407e78b3635bcc1ceeef035f",
+    "bytes": 75202,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-signal-guide-sign-spaces-are-related-to-letter-height",
+    "title": "Guide-sign spaces are related to letter height",
+    "description": "Guidance relates interline spacing to three-quarters of adjacent upper-case heights and the edge margins to the adjacent or largest letter height.",
+    "alt": "Guidance relates interline spacing to three-quarters of adjacent upper-case heights and the edge margins to the adjacent or largest letter height.",
+    "category": "Signs and school control",
+    "view": "detail",
+    "src": "/illustrations/guidance-signals/guidance-signal-guide-sign-spaces-are-related-to-letter-height.webp",
+    "thumb": "/illustrations/guidance-signals/thumbs/guidance-signal-guide-sign-spaces-are-related-to-letter-height.webp",
+    "width": 1440,
+    "height": 960,
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2e13",
+      "Guide-sign spaces are related to letter height"
+    ],
+    "related": [
+      "/mutcd/2e/#2e13",
+      "/ca-mutcd/2e/#2e13"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/2e/",
+        "anchor": "2e13",
+        "match": "Interline spacing of upper-case letters"
+      },
+      {
+        "page": "/ca-mutcd/2e/",
+        "anchor": "2e13",
+        "match": "Interline spacing of upper-case letters"
+      }
+    ],
+    "sha256": "d4d8d673cd1c8eb5d1d85cc7e71bee176435533df8519846e864c972f9164bc4",
+    "bytes": 66404,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "guidance-signal-mixed-case-names-the-nominal-loop-height-ratio",
+    "title": "Mixed-case names: the nominal loop-height ratio",
+    "description": "Outside the Chapter 2E exception, the lower-case nominal loop height is three-quarters of the initial upper-case height.",
+    "alt": "Outside the Chapter 2E exception, the lower-case nominal loop height is three-quarters of the initial upper-case height.",
+    "category": "Signs and school control",
+    "view": "detail",
+    "src": "/illustrations/guidance-signals/guidance-signal-mixed-case-names-the-nominal-loop-height-ratio.webp",
+    "thumb": "/illustrations/guidance-signals/thumbs/guidance-signal-mixed-case-names-the-nominal-loop-height-ratio.webp",
+    "width": 1440,
+    "height": 960,
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2a08",
+      "Mixed-case names: the nominal loop-height ratio"
+    ],
+    "related": [
+      "/mutcd/2a/#2a08",
+      "/ca-mutcd/2a/#2a08"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm"
+    ],
+    "concept": true,
+    "source_placements": [
+      {
+        "page": "/mutcd/2a/",
+        "anchor": "2a08",
+        "match": "nominal loop height of the lower-case letters shall be"
+      },
+      {
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a08",
+        "match": "nominal loop height of the lower-case letters shall be"
+      }
+    ],
+    "sha256": "cbc000603377cf3197e704b500d69d05bd937abebfea02d8dc9e2edd8acaccd9",
+    "bytes": 62356,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-bike-zone-rideable-width",
+    "title": "Measure the space people can ride.",
+    "description": "A 10-foot bike zone includes a 1.5-foot gutter and 8.5 feet of usable riding space.",
+    "alt": "A 10-foot bike zone includes a 1.5-foot gutter and 8.5 feet of usable riding space.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-bike-zone-rideable-width.webp",
+    "thumb": "/illustrations/sections/thumbs/section-bike-zone-rideable-width.webp",
+    "width": 2400,
+    "height": 1520,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "Measure the space people can ride.",
+      "dimensioned",
+      "original F&P assets"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "dimensions": {
+      "total_ft": 20,
+      "bands": [
+        {
+          "label": "Bike zone",
+          "width_ft": 10
+        },
+        {
+          "label": "Door buffer",
+          "width_ft": 3
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "f5fc9a76cfb997c5e34e275b939d055c7fb73dff2f7c973d1fdbeabc0a4a5459",
+    "bytes": 109784,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-boarding-island-bikeway-behind-the-island",
+    "title": "Boarding island: bikeway behind the island",
+    "description": "The bikeways pass behind 9-foot boarding islands, so buses stop beside the islands without crossing bicycle lanes.",
+    "alt": "Boarding island: bikeway behind the island. Illustrative section, 92 feet total shown. 8-foot walk, 8-foot bike zone, 9-foot boarding, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 9-foot boarding, 8-foot bike zone, 8-foot walk.",
+    "category": "Transit",
+    "view": "section",
+    "src": "/illustrations/sections/section-boarding-island-bikeway-behind-the-island.webp",
+    "thumb": "/illustrations/sections/thumbs/section-boarding-island-bikeway-behind-the-island.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "accessibility",
+      "bikeways",
+      "transit"
+    ],
+    "keywords": [
+      "Boarding island",
+      "Bikeway behind the island",
+      "bike zone",
+      "boarding",
+      "bus lane",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/accessibility/",
+      "/topics/bikeways/",
+      "/topics/transit/"
+    ],
+    "dimensions": {
+      "total_ft": 92.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Boarding",
+          "width_ft": 9.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Boarding",
+          "width_ft": 9.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/transit-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "e77bf5d696063e0edc2240386ca2f8bc0fe475698e8610f3a67c1809a42cfec6",
+    "bytes": 67220,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-buffered-bike-lane-buffer-on-both-edges",
+    "title": "Buffered bike lane: buffer on both edges",
+    "description": "Each bicycle lane has a 3-foot door buffer and a separate 3-foot traffic-side buffer.",
+    "alt": "Buffered bike lane: buffer on both edges. Illustrative section, 76 feet total shown. 8-foot walk, 7-foot parking, 3-foot buffer, 7-foot bike lane, 3-foot buffer, 10-foot travel, 10-foot travel, 3-foot buffer, 7-foot bike lane, 3-foot buffer, 7-foot parking, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-buffered-bike-lane-buffer-on-both-edges.webp",
+    "thumb": "/illustrations/sections/thumbs/section-buffered-bike-lane-buffer-on-both-edges.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Buffered bike lane",
+      "Buffer on both edges",
+      "bike lane",
+      "buffer",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 76.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "24da4130865c078b5f6e2ebabbf9a5ad4decfbb1dbb9662a04750f97339b5088",
+    "bytes": 64034,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-buffered-bike-lane-door-buffer-beside-parking",
+    "title": "Buffered bike lane: door buffer beside parking",
+    "description": "A 3-foot buffer separates each bicycle lane from parked-car doors; no traffic-side buffer is shown.",
+    "alt": "Buffered bike lane: door buffer beside parking. Illustrative section, 70 feet total shown. 8-foot walk, 7-foot parking, 3-foot buffer, 7-foot bike lane, 10-foot travel, 10-foot travel, 7-foot bike lane, 3-foot buffer, 7-foot parking, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-buffered-bike-lane-door-buffer-beside-parking.webp",
+    "thumb": "/illustrations/sections/thumbs/section-buffered-bike-lane-door-buffer-beside-parking.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Buffered bike lane",
+      "Door buffer beside parking",
+      "bike lane",
+      "buffer",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 70.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "f867759a624a400f152c20d20bfe9e4a281b10b471e8ea572844f2feaf1e15fc",
+    "bytes": 66768,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-buffered-bike-lane-traffic-side-buffer",
+    "title": "Buffered bike lane: traffic-side buffer",
+    "description": "Each 7-foot bicycle lane has a 3-foot painted buffer against moving traffic; parking is absent.",
+    "alt": "Buffered bike lane: traffic-side buffer. Illustrative section, 56 feet total shown. 8-foot walk, 7-foot bike lane, 3-foot buffer, 10-foot travel, 10-foot travel, 3-foot buffer, 7-foot bike lane, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-buffered-bike-lane-traffic-side-buffer.webp",
+    "thumb": "/illustrations/sections/thumbs/section-buffered-bike-lane-traffic-side-buffer.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "Buffered bike lane",
+      "Traffic-side buffer",
+      "bike lane",
+      "buffer",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "dimensions": {
+      "total_ft": 56.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "a8e4c5b3a50a2412c1fdf9eff5dd921bcf7f85e1b4b7ede8490f0d40f46f71f4",
+    "bytes": 59180,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-center-running-transit-island-for-left-door-buses",
+    "title": "Center-running transit: island for left-door buses",
+    "description": "The central 12-foot island assumes buses with left-side passenger doors; conventional right-door buses need another layout.",
+    "alt": "Center-running transit: island for left-door buses. Illustrative section, 94 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot separator, 11-foot travel, 11-foot bus lane, 12-foot boarding, 11-foot bus lane, 11-foot travel, 3-foot separator, 8-foot bike zone, 8-foot walk.",
+    "category": "Transit",
+    "view": "section",
+    "src": "/illustrations/sections/section-center-running-transit-island-for-left-door-buses.webp",
+    "thumb": "/illustrations/sections/thumbs/section-center-running-transit-island-for-left-door-buses.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "transit"
+    ],
+    "keywords": [
+      "Center-running transit",
+      "Island for left-door buses",
+      "bike zone",
+      "boarding",
+      "bus lane",
+      "separator",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/transit/"
+    ],
+    "dimensions": {
+      "total_ft": 94.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Boarding",
+          "width_ft": 12.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/transit-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "a6bf9b96871847eb4a0bd4c268a5dc0970f7bd4c4c91e95f30d34da792ce819c",
+    "bytes": 68222,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-center-running-transit-side-platforms-at-center-lanes",
+    "title": "Center-running transit: side platforms at center lanes",
+    "description": "Two 10-foot side platforms sit outside the center bus lanes, supporting boarding at the right side of each bus.",
+    "alt": "Center-running transit: side platforms at center lanes. Illustrative section, 80 feet total shown. 8-foot walk, 11-foot travel, 10-foot boarding, 11-foot bus lane, 11-foot bus lane, 10-foot boarding, 11-foot travel, 8-foot walk.",
+    "category": "Transit",
+    "view": "section",
+    "src": "/illustrations/sections/section-center-running-transit-side-platforms-at-center-lanes.webp",
+    "thumb": "/illustrations/sections/thumbs/section-center-running-transit-side-platforms-at-center-lanes.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "Center-running transit",
+      "Side platforms at center lanes",
+      "boarding",
+      "bus lane",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "dimensions": {
+      "total_ft": 80.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Boarding",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Boarding",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/transit-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "2bbf799566c40b3b123170c9f5aa6ee1067496d960adbe1f986f3d3859339d15",
+    "bytes": 67530,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-curb-loading-loading-outside-a-protected-bikeway",
+    "title": "Curb loading: loading outside a protected bikeway",
+    "description": "A 4-foot buffer separates the loading bay from an 8-foot protected bikeway behind it.",
+    "alt": "Curb loading: loading outside a protected bikeway. Illustrative section, 68 feet total shown. 4-foot frontage, 10-foot walk, 8-foot bike zone, 4-foot buffer, 10-foot loading, 11-foot travel, 11-foot travel, 10-foot walk.",
+    "category": "Curb and parking",
+    "view": "section",
+    "src": "/illustrations/sections/section-curb-loading-loading-outside-a-protected-bikeway.webp",
+    "thumb": "/illustrations/sections/thumbs/section-curb-loading-loading-outside-a-protected-bikeway.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Curb loading",
+      "Loading outside a protected bikeway",
+      "bike zone",
+      "buffer",
+      "frontage",
+      "loading",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 68.0,
+      "bands": [
+        {
+          "label": "Frontage",
+          "width_ft": 4.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 4.0
+        },
+        {
+          "label": "Loading",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 10.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "d1efe6c4e90879e498e59d628c9189e70c80931700a0e89020c7f5dd639c1e53",
+    "bytes": 61144,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-curb-separated-bikeway-low-curb-separation",
+    "title": "Curb-separated bikeway: low curb separation",
+    "description": "Low, 2-foot separators divide both 8-foot bicycle zones from moving traffic; no parking is shown.",
+    "alt": "Curb-separated bikeway: low curb separation. Illustrative section, 56 feet total shown. 8-foot walk, 8-foot bike zone, 2-foot separator, 10-foot travel, 10-foot travel, 2-foot separator, 8-foot bike zone, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-curb-separated-bikeway-low-curb-separation.webp",
+    "thumb": "/illustrations/sections/thumbs/section-curb-separated-bikeway-low-curb-separation.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways"
+    ],
+    "keywords": [
+      "Curb-separated bikeway",
+      "Low curb separation",
+      "bike zone",
+      "separator",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/"
+    ],
+    "dimensions": {
+      "total_ft": 56.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 2.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 2.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "6a03a69da758592dc2aacecc85f9623ab5b9bdcfa0f3b922cc3456eb4c25a9f4",
+    "bytes": 62432,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes",
+    "title": "Four-lane to three-lane concept: center turn lane with bike lanes",
+    "description": "Within the same 58-foot roadway, two through lanes flank a 12-foot turn lane and two 6-foot bicycle lanes.",
+    "alt": "Four-lane to three-lane concept: center turn lane with bike lanes. Illustrative section, 74 feet total shown. 8-foot walk, 7-foot parking, 6-foot bike lane, 10-foot travel, 12-foot turn lane, 10-foot travel, 6-foot bike lane, 7-foot parking, 8-foot walk.",
+    "category": "Traffic calming",
+    "view": "section",
+    "src": "/illustrations/sections/section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes.webp",
+    "thumb": "/illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "Four-lane to three-lane concept",
+      "Center turn lane with bike lanes",
+      "bike lane",
+      "parking",
+      "travel",
+      "turn lane",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/",
+      "/topics/speed-and-calming/"
+    ],
+    "dimensions": {
+      "total_ft": 74.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 6.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Turn lane",
+          "width_ft": 12.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bike lane",
+          "width_ft": 6.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "9c3adfb7c66248710aae20f942a2265eff7ab29ac53fac53661ad21dd467abcb",
+    "bytes": 68704,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-four-lane-to-three-lane-concept-existing-four-lane-allocation",
+    "title": "Four-lane to three-lane concept: existing four-lane allocation",
+    "description": "The 58-foot roadway contains four 11-foot through lanes and two 7-foot parking lanes; sidewalks add 16 feet.",
+    "alt": "Four-lane to three-lane concept: existing four-lane allocation. Illustrative section, 74 feet total shown. 8-foot walk, 7-foot parking, 11-foot travel, 11-foot travel, 11-foot travel, 11-foot travel, 7-foot parking, 8-foot walk.",
+    "category": "Traffic calming",
+    "view": "section",
+    "src": "/illustrations/sections/section-four-lane-to-three-lane-concept-existing-four-lane-allocation.webp",
+    "thumb": "/illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-existing-four-lane-allocation.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "Four-lane to three-lane concept",
+      "Existing four-lane allocation",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/",
+      "/topics/speed-and-calming/"
+    ],
+    "dimensions": {
+      "total_ft": 74.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "7cc17d41b190c94124adc1d8d209fb23ecf424c75b6750cb59c7ef5e043cde26",
+    "bytes": 67678,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge",
+    "title": "Four-lane to three-lane concept: protected bikes and one parking edge",
+    "description": "The same 58-foot roadway retains one parking edge, a center turn lane and protected bicycle zones on both sides.",
+    "alt": "Four-lane to three-lane concept: protected bikes and one parking edge. Illustrative section, 74 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot turn lane, 10-foot travel, 2-foot separator, 8-foot bike zone, 8-foot walk.",
+    "category": "Traffic calming",
+    "view": "section",
+    "src": "/illustrations/sections/section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge.webp",
+    "thumb": "/illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading",
+      "speed-and-calming"
+    ],
+    "keywords": [
+      "Four-lane to three-lane concept",
+      "Protected bikes and one parking edge",
+      "bike zone",
+      "buffer",
+      "parking",
+      "separator",
+      "travel",
+      "turn lane",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/",
+      "/topics/speed-and-calming/"
+    ],
+    "dimensions": {
+      "total_ft": 74.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Turn lane",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 2.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "c0c6ee593a1b5d47c8ebfcd09ea2817203502794bd998eb5b01ac387119ea345",
+    "bytes": 69360,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-main-street-storefront-and-furnishing-zones",
+    "title": "Main street: storefront and furnishing zones",
+    "description": "Frontage, clear walking and furnishing bands each have their own space beside the parking lanes.",
+    "alt": "Main street: storefront and furnishing zones. Illustrative section, 68 feet total shown. 4-foot frontage, 8-foot walk, 5-foot furnish, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 5-foot furnish, 8-foot walk, 4-foot frontage.",
+    "category": "Street sections",
+    "view": "section",
+    "src": "/illustrations/sections/section-main-street-storefront-and-furnishing-zones.webp",
+    "thumb": "/illustrations/sections/thumbs/section-main-street-storefront-and-furnishing-zones.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Main street",
+      "Storefront and furnishing zones",
+      "frontage",
+      "furnish",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 68.0,
+      "bands": [
+        {
+          "label": "Frontage",
+          "width_ft": 4.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Furnish",
+          "width_ft": 5.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Furnish",
+          "width_ft": 5.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Frontage",
+          "width_ft": 4.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "3e9004af43cf9d611a71220a574581bbe5a167b0a287c4446c93f51631709c2a",
+    "bytes": 69696,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-neighborhood-street-two-sided-parking",
+    "title": "Neighborhood street: two-sided parking",
+    "description": "Two 7-foot parking lanes frame a 20-foot, two-way carriageway, with 6-foot walks outside the curbs.",
+    "alt": "Neighborhood street: two-sided parking. Illustrative section, 46 feet total shown. 6-foot walk, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 6-foot walk.",
+    "category": "Street sections",
+    "view": "section",
+    "src": "/illustrations/sections/section-neighborhood-street-two-sided-parking.webp",
+    "thumb": "/illustrations/sections/thumbs/section-neighborhood-street-two-sided-parking.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Neighborhood street",
+      "Two-sided parking",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 46.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 6.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 6.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "2ec625cabfa525b19a138510f58a623b07de4e2fe74b036c12069581280ebd16",
+    "bytes": 64976,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-parking-protected-bikeway-balanced-neighborhood-section",
+    "title": "Parking-protected bikeway: balanced neighborhood section",
+    "description": "A 3-foot buffer separates each 8-foot bicycle zone from parked vehicles; parking shields riders from traffic.",
+    "alt": "Parking-protected bikeway: balanced neighborhood section. Illustrative section, 72 feet total shown. 8-foot walk, 8-foot bike zone, 3-foot buffer, 7-foot parking, 10-foot travel, 10-foot travel, 7-foot parking, 3-foot buffer, 8-foot bike zone, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-parking-protected-bikeway-balanced-neighborhood-section.webp",
+    "thumb": "/illustrations/sections/thumbs/section-parking-protected-bikeway-balanced-neighborhood-section.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Parking-protected bikeway",
+      "Balanced neighborhood section",
+      "bike zone",
+      "buffer",
+      "parking",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 72.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Bike zone",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "36b54ce370b0f344c83fcd367e84ec8c31ad4235a8c8c1205d49a2006b3c0a87",
+    "bytes": 72478,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-separated-shared-use-path-path-outside-a-planted-roadside",
+    "title": "Separated shared-use path: path outside a planted roadside",
+    "description": "An 8-foot planted strip separates the 14-foot shared path from two 11-foot travel lanes.",
+    "alt": "Separated shared-use path: path outside a planted roadside. Illustrative section, 52 feet total shown. 14-foot shared path, 8-foot planting, 11-foot travel, 11-foot travel, 8-foot walk.",
+    "category": "Walking and accessibility",
+    "view": "section",
+    "src": "/illustrations/sections/section-separated-shared-use-path-path-outside-a-planted-roadside.webp",
+    "thumb": "/illustrations/sections/thumbs/section-separated-shared-use-path-path-outside-a-planted-roadside.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "accessibility",
+      "bikeways"
+    ],
+    "keywords": [
+      "Separated shared-use path",
+      "Path outside a planted roadside",
+      "planting",
+      "shared path",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/accessibility/",
+      "/topics/bikeways/"
+    ],
+    "dimensions": {
+      "total_ft": 52.0,
+      "bands": [
+        {
+          "label": "Shared path",
+          "width_ft": 14.0
+        },
+        {
+          "label": "Planting",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "672618fe7d627fb80b16579f64033c6af79cdcb94e8060a6ed60992ffaf79600",
+    "bytes": 64270,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-separated-shared-use-path-walking-separated-from-cycling",
+    "title": "Separated shared-use path: walking separated from cycling",
+    "description": "An 8-foot walk and a 14-foot two-way track separate users before the 8-foot roadside planting strip.",
+    "alt": "Separated shared-use path: walking separated from cycling. Illustrative section, 64 feet total shown. 8-foot walk path, 4-foot furnish, 14-foot 2-way bike, 8-foot planting, 11-foot travel, 11-foot travel, 8-foot walk.",
+    "category": "Walking and accessibility",
+    "view": "section",
+    "src": "/illustrations/sections/section-separated-shared-use-path-walking-separated-from-cycling.webp",
+    "thumb": "/illustrations/sections/thumbs/section-separated-shared-use-path-walking-separated-from-cycling.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "accessibility",
+      "bikeways"
+    ],
+    "keywords": [
+      "Separated shared-use path",
+      "Walking separated from cycling",
+      "2-way bike",
+      "furnish",
+      "planting",
+      "travel",
+      "walk",
+      "walk path"
+    ],
+    "related": [
+      "/topics/accessibility/",
+      "/topics/bikeways/"
+    ],
+    "dimensions": {
+      "total_ft": 64.0,
+      "bands": [
+        {
+          "label": "Walk path",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Furnish",
+          "width_ft": 4.0
+        },
+        {
+          "label": "2-way bike",
+          "width_ft": 14.0
+        },
+        {
+          "label": "Planting",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "83f2d525034c5471271bcc33f059f28d54d6e42b7d129b2dd9faa80f9c0c84c1",
+    "bytes": 71724,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-transit-avenue-curbside-bus-lanes",
+    "title": "Transit avenue: curbside bus lanes",
+    "description": "Each direction has an 11-foot curbside bus lane and a separate 10-foot general travel lane.",
+    "alt": "Transit avenue: curbside bus lanes. Illustrative section, 62 feet total shown. 10-foot walk, 11-foot bus lane, 10-foot travel, 10-foot travel, 11-foot bus lane, 10-foot walk.",
+    "category": "Transit",
+    "view": "section",
+    "src": "/illustrations/sections/section-transit-avenue-curbside-bus-lanes.webp",
+    "thumb": "/illustrations/sections/thumbs/section-transit-avenue-curbside-bus-lanes.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "transit"
+    ],
+    "keywords": [
+      "Transit avenue",
+      "Curbside bus lanes",
+      "bus lane",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/transit/"
+    ],
+    "dimensions": {
+      "total_ft": 62.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Bus lane",
+          "width_ft": 11.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 10.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/transit-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "d6a202781233f1f7d9b38d56342c4ddef7eaef80bd72df9f81de4c34c6758fa3",
+    "bytes": 55414,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-two-way-cycle-track-single-side-protected-track",
+    "title": "Two-way cycle track: single-side protected track",
+    "description": "A 14-foot track carries both cycling directions behind a 3-foot separator on one street edge.",
+    "alt": "Two-way cycle track: single-side protected track. Illustrative section, 60 feet total shown. 8-foot walk, 14-foot 2-way bike, 3-foot separator, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
+    "category": "Bikeways",
+    "view": "section",
+    "src": "/illustrations/sections/section-two-way-cycle-track-single-side-protected-track.webp",
+    "thumb": "/illustrations/sections/thumbs/section-two-way-cycle-track-single-side-protected-track.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "bikeways",
+      "curb-parking-loading"
+    ],
+    "keywords": [
+      "Two-way cycle track",
+      "Single-side protected track",
+      "2-way bike",
+      "parking",
+      "separator",
+      "travel",
+      "walk"
+    ],
+    "related": [
+      "/topics/bikeways/",
+      "/topics/curb-parking-loading/"
+    ],
+    "dimensions": {
+      "total_ft": 60.0,
+      "bands": [
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "2-way bike",
+          "width_ft": 14.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "concept": true,
+    "sha256": "33d8cd77375c96b2a03b58bc708afa1176ebae83c9c854b6708fc0332853122b",
+    "bytes": 63408,
+    "curation_status": "Retained after source and full-resolution visual review"
+  },
+  {
+    "id": "section-work-zone-continuity-temporary-walk-beside-a-work-area",
+    "title": "Work-zone continuity: temporary walk beside a work area",
+    "description": "An 8-foot temporary walking route lies between the work buffer and roadway separator.",
+    "alt": "Work-zone continuity: temporary walk beside a work area. Illustrative section, 59 feet total shown. 10-foot work area, 3-foot work buffer, 8-foot walk, 3-foot separator, 10-foot travel, 10-foot travel, 7-foot parking, 8-foot walk.",
+    "category": "Walking and accessibility",
+    "view": "section",
+    "src": "/illustrations/sections/section-work-zone-continuity-temporary-walk-beside-a-work-area.webp",
+    "thumb": "/illustrations/sections/thumbs/section-work-zone-continuity-temporary-walk-beside-a-work-area.webp",
+    "width": 1600,
+    "height": 900,
+    "topics": [
+      "accessibility",
+      "curb-parking-loading",
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "Work-zone continuity",
+      "Temporary walk beside a work area",
+      "parking",
+      "separator",
+      "travel",
+      "walk",
+      "work area",
+      "work buffer"
+    ],
+    "related": [
+      "/topics/accessibility/",
+      "/topics/curb-parking-loading/",
+      "/topics/temporary-traffic-control/"
+    ],
+    "dimensions": {
+      "total_ft": 59.0,
+      "bands": [
+        {
+          "label": "Work area",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Work buffer",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        },
+        {
+          "label": "Separator",
+          "width_ft": 3.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Travel",
+          "width_ft": 10.0
+        },
+        {
+          "label": "Parking",
+          "width_ft": 7.0
+        },
+        {
+          "label": "Walk",
+          "width_ft": 8.0
+        }
+      ]
+    },
+    "source_urls": [
+      "https://nacto.org/publication/urban-street-design-guide/"
+    ],
+    "concept": true,
+    "sha256": "268e951f686e68fde6803ab2724f4c1b2ab045857f23f75f12eb4fee56477abd",
+    "bytes": 66310,
+    "curation_status": "Retained after source and full-resolution visual review"
+  }
+]

@@ -9,9 +9,10 @@ from lxml import html
 dist=Path(sys.argv[1]) if len(sys.argv)>1 else Path('dist')
 manifest=json.loads((dist/'data/design-illustrations.json').read_text())
 rows=manifest['images']
-assert manifest['count']==len(rows) and len(rows)>=1000, 'Expected original 500 plus at least 500 additional full-size figures'
+assert manifest['count']==len(rows) and rows, 'Empty or inconsistent illustration catalog'
+from illustration_curation import validate_active
+validate_active(rows)
 source_rows=[r for r in rows if r.get('source_placements')]
-assert len(source_rows)>=500, 'At least 500 new figures need exact source placements'
 ids,files,pixels,titles=set(),set(),set(),set()
 documents={};total_bytes=0
 
@@ -85,8 +86,7 @@ for path in dist.rglob('index.html'):
     for figure in doc.xpath('//figure[@data-illustration-id]'):
         key=figure.get('data-illustration-id');assert key in ids, ('Unknown ID',key,path)
         used.add(key);pages.add(str(path.relative_to(dist)));placements+=1
-assert ids-used<={'banner-complete-street-overview'}, ('Missing context',sorted(ids-used))
-assert len(pages)>=40, ('Insufficient distribution',len(pages))
+assert ids==used, ('Missing context',sorted(ids-used))
 integration=Path('artifacts/illustrations/integration.json')
 if integration.exists():
     stats=json.loads(integration.read_text())
