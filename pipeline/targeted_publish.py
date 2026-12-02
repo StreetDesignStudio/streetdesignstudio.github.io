@@ -235,9 +235,29 @@ def deployed_baseline(api, current_run):
 
     records = api.get('/deployments?environment=github-pages&per_page=30')
     require(isinstance(records, list), 'Invalid Pages deployment collection')
-    linked_jobs = {}
+    linked_jobs, jobs_cache, successes = {}, {}, []
     run_url = re.compile(r'https://github\.com/' + re.escape(api.repository)
                          + r'/actions/runs/([1-9][0-9]*)/job/([1-9][0-9]*)')
+
+    def status_time(status):
+        value = status.get('created_at')
+        require(isinstance(value, str), 'Pages success timestamp is missing or invalid')
+        try:
+            parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        except ValueError as error:
+            raise FullBuildRequired('Pages success timestamp is missing or invalid') from error
+        require(parsed.tzinfo is not None, 'Pages success timestamp is missing or invalid')
+        return parsed.astimezone(timezone.utc)
+
+    def successful_jobs(run):
+        identifier = run['id']
+        if identifier not in jobs_cache:
+            jobs = api.get(f'/actions/runs/{identifier}/jobs?filter=latest&per_page=100')
+            jobs_cache[identifier] = [job for job in jobs.get('jobs', [])
+                                     if job.get('name') == 'deploy' and job.get('status') == 'completed'
+                                     and job.get('conclusion') == 'success' and job.get('completed_at')]
+        return jobs_cache[identifier]
+
     for record in records:
         if record.get('environment') != 'github-pages':
             continue
@@ -245,39 +265,46 @@ def deployed_baseline(api, current_run):
         require(type(identifier) is int and identifier > 0, 'Invalid Pages deployment record')
         statuses = api.get(f'/deployments/{identifier}/statuses?per_page=100')
         require(isinstance(statuses, list), 'Invalid Pages deployment statuses')
-        successes = [status for status in statuses if status.get('state') == 'success']
-        if not successes:
+        for status in statuses:
+            if status.get('state') != 'success':
+                continue
+            match = run_url.fullmatch(status.get('log_url') or '')
+            if match and int(match.group(1)) == current_run:
+                continue
+            successes.append((status_time(status), record, statuses, match))
+
+    verified_success = None
+    for timestamp, record, statuses, match in sorted(successes, key=lambda item: item[0], reverse=True):
+        # A verified newer publication supersedes legacy metadata. Compare the
+        # actual success time, never the later automatic "inactive" status.
+        # Ties and unknown timestamps cannot establish that a record is older.
+        if verified_success is not None and timestamp < verified_success:
             continue
-        latest_status = max(statuses, key=lambda status: status.get('created_at', ''))
+        latest_status = max(statuses, key=status_time)
         require(latest_status.get('state') in {'success', 'inactive'},
                 'Previously successful Pages deployment has an unresolved newer status')
-        for status in successes:
-            match = run_url.fullmatch(status.get('log_url') or '')
-            require(match is not None, 'Successful Pages deployment has an unverifiable run URL')
-            run_id, job_id = map(int, match.groups())
-            if run_id == current_run:
-                continue
-            if run_id not in linked_jobs:
-                run = api.get(f'/actions/runs/{run_id}')
-                require(run.get('id') == run_id and eligible(run),
-                        'Successful Pages deployment run is not eligible')
-                candidates[run_id] = run
-                linked_jobs[run_id] = set()
-            run = candidates[run_id]
-            require(re.fullmatch(r'[0-9a-f]{40}', record.get('sha') or '') is not None
-                    and record['sha'] == run.get('head_sha'),
-                    'Pages deployment commit differs from its workflow run')
-            linked_jobs[run_id].add(job_id)
+        require(match is not None, 'Successful Pages deployment has an unverifiable run URL')
+        run_id, job_id = map(int, match.groups())
+        if run_id not in linked_jobs:
+            run = api.get(f'/actions/runs/{run_id}')
+            require(run.get('id') == run_id and eligible(run),
+                    'Successful Pages deployment run is not eligible')
+            candidates[run_id] = run
+            linked_jobs[run_id] = set()
+        run = candidates[run_id]
+        require(re.fullmatch(r'[0-9a-f]{40}', record.get('sha') or '') is not None
+                and record['sha'] == run.get('head_sha'),
+                'Pages deployment commit differs from its workflow run')
+        require(job_id in {job.get('id') for job in successful_jobs(run)},
+                'Pages status does not identify a successful deploy job')
+        linked_jobs[run_id].add(job_id)
+        verified_success = timestamp
 
     deployed = []
     for run in candidates.values():
         if not eligible(run):
             continue
-        jobs = api.get(f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
-        successful = [job for job in jobs.get('jobs', [])
-                      if job.get('name') == 'deploy' and job.get('status') == 'completed'
-                      and job.get('conclusion') == 'success'
-                      and job.get('completed_at')]
+        successful = successful_jobs(run)
         if run['id'] in linked_jobs:
             require(linked_jobs[run['id']] & {job.get('id') for job in successful},
                     'Pages status does not identify a successful deploy job')

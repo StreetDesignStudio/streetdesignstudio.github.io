@@ -352,7 +352,9 @@ class DeploymentDiscoveryTests(unittest.TestCase):
             run.update(status=status, conclusion=conclusion)
             self.add_deployment(identifier, state=state, url='https://foreign.invalid/untrusted')
         self.add_run(9, listed=True)
-        self.add_deployment(9)
+        current = self.add_deployment(9)
+        self.responses[f"/deployments/{current['id']}/statuses?per_page=100"].append(
+            {'state': 'in_progress', 'created_at': '2026-12-02T02:00:00Z'})
         self.assertEqual(self.discover()[0]['id'], 2)
         for identifier in (3, 4, 9):
             self.assertNotIn(f'/actions/runs/{identifier}', self.requests)
@@ -384,6 +386,50 @@ class DeploymentDiscoveryTests(unittest.TestCase):
         self.add_deployment(2)['sha'] = 'f' * 40
         with self.assertRaisesRegex(release.FullBuildRequired, 'commit differs'):
             self.discover()
+
+    def test_strictly_older_legacy_links_cannot_block_a_verified_newer_deployment(self):
+        old = self.add_deployment(1)
+        statuses = self.responses[f"/deployments/{old['id']}/statuses?per_page=100"]
+        statuses.append({'state': 'inactive', 'created_at': '2026-12-02T03:00:00Z'})
+        self.add_run(2)
+        self.add_deployment(2)
+        for url in ('', 'https://foreign.invalid/actions/runs/1/job/101'):
+            with self.subTest(url=url):
+                statuses[0]['log_url'] = url
+                self.assertEqual(self.discover()[0]['id'], 2)
+                self.assertNotIn('/actions/runs/1', self.requests)
+
+    def test_strictly_older_ineligible_workflow_is_superseded_by_verified_success(self):
+        self.add_deployment(1)
+        self.responses['/actions/runs/1']['path'] = '.github/workflows/legacy.yml'
+        self.add_run(2)
+        self.add_deployment(2)
+        self.assertEqual(self.discover()[0]['id'], 2)
+        self.assertNotIn('/actions/runs/1', self.requests)
+
+    def test_newer_or_tied_unverifiable_success_cannot_be_ignored(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        old = self.add_deployment(1)
+        status = self.responses[f"/deployments/{old['id']}/statuses?per_page=100"][0]
+        for timestamp in ('2026-12-02T00:02:00Z', '2026-12-02T00:03:00Z'):
+            for url in ('', 'https://foreign.invalid/actions/runs/1/job/101'):
+                with self.subTest(timestamp=timestamp, url=url):
+                    status.update(created_at=timestamp, log_url=url)
+                    with self.assertRaisesRegex(release.FullBuildRequired, 'unverifiable run URL'):
+                        self.discover()
+
+    def test_missing_or_invalid_success_time_cannot_be_treated_as_old(self):
+        self.add_run(2)
+        self.add_deployment(2)
+        old = self.add_deployment(1)
+        status = self.responses[f"/deployments/{old['id']}/statuses?per_page=100"][0]
+        status['log_url'] = ''
+        for timestamp in (None, '', 'not-a-date', '2026-12-02T00:01:00'):
+            with self.subTest(timestamp=timestamp):
+                status['created_at'] = timestamp
+                with self.assertRaisesRegex(release.FullBuildRequired, 'timestamp is missing or invalid'):
+                    self.discover()
 
     def test_inactive_record_retains_its_verified_success(self):
         self.add_run(2)

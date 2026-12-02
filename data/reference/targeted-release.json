@@ -890,11 +890,11 @@
     },
     "pipeline/targeted_publish.py": {
       "before": "32408e503dc22744c1ce0f426c7093e71411b3b46dce15eab0b7aee83787009c",
-      "after": "7ddc749b7b779595afd1d042fdcd8995ebf7e7dd5876ea3a6bba99803edd5e6f"
+      "after": "554ce1fdb73c936da8192bf366191358157e446f180701b850a6bd8abc7c5fd7"
     },
     "pipeline/test_targeted_publish.py": {
       "before": "3c9c163081afccb0a2aa4a9bb536091333c190036ee38f457638066ac6146021",
-      "after": "8d0b527a1b256d6fc091e86faf757f5895a82e98245071d8dababe4aaf5af887"
+      "after": "7a3e01a5288eb1cfb7389f3bfe7426f3b66e6e912b6bff6dd985244a5f43aaf0"
     }
   },
   "operations": [
@@ -1139,5 +1139,5 @@
       "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "36fbe7f9f2bc43badc19943ec7844c76454102c141095a820d1f68f8c9aab05c"
+  "checksum": "6efa41bcbcdc71c6065efef95a27438dbf4f2d564ce3aa8d93b3f70d3bc0c0cc"
 }
