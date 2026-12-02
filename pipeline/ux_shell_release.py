@@ -41,6 +41,7 @@ def prepare(repo, baseline):
     tools_body = fragment(tools_source, r'<div class="design-tools">.*?</div>')
     scripts = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
                for p in (repo / 'public/js').glob('*.js')}
+    stylesheet = hashlib.sha256((repo / 'public/css/production-workflows.css').read_bytes()).hexdigest()[:12]
     changed_common = ('jurisdiction', 'search', 'site', 'sliders', 'page-tools', 'panel')
 
     def add(path, before, after, count=1):
@@ -57,7 +58,7 @@ def prepare(repo, baseline):
             continue
         if text.count('</head>') != 1:
             raise ValueError(f'Ambiguous HTML head: {path}')
-        add(path, '</head>', '<link rel="stylesheet" href="/css/production-workflows.css"></head>')
+        add(path, '</head>', f'<link rel="stylesheet" href="/css/production-workflows.css?v={stylesheet}"></head>')
 
         common = fragment(text, r'<script src="/js/jurisdiction\.js\?[^>]*>.*?<script src="/js/illustrations\.js\?[^>]*></script>')
         updated = common

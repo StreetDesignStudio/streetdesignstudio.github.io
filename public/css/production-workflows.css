@@ -72,10 +72,14 @@ body:has(.studio-home) main h1{font-size:clamp(1.65rem,2.4vw,2.1rem);max-width:n
 .assignment-routes>*{min-width:0;border:1px solid var(--sl-color-gray-5);border-top:3px solid var(--sl-color-text-accent);border-radius:.4rem;padding:.8rem}
 .assignment-routes :is(h2,h3){font-size:1.1rem;margin-top:0}
 .assignment-routes :is(p,li,a){font-size:.9375rem}
-.row-diagram{margin:.25rem 0 0;max-width:11rem}
-.row-diagram img{display:block;width:100%;height:auto;max-height:7.5rem;object-fit:contain;background:#fff}
-.row-diagram figcaption,.row-diagram small{display:block;font-size:.875rem;line-height:1.3;margin-top:.2rem}
-.row-diagram a{display:block}
+/* Table previews keep their own compact caption; full-size figure tools stay separate. */
+.sl-markdown-content table figure.row-diagram{width:10rem;max-width:100%;margin:.25rem 0 0;padding:0;border:0}
+.sl-markdown-content table .row-diagram>a{display:block;margin:0;padding:0;line-height:0}
+.sl-markdown-content table .row-diagram>a>img{display:block;width:100%;height:6rem;max-height:6rem;margin:0;padding:0;border:0;object-fit:contain;background:#fff}
+.sl-markdown-content table .row-diagram>figcaption{display:block;margin:.2rem 0 0;padding:0;border:0;font-size:.8125rem;line-height:1.25;text-align:left;white-space:normal}
+.sl-markdown-content table .row-diagram>figcaption :is(a,small){display:inline;margin:0;padding:0;font-size:inherit;line-height:inherit}
+.sl-markdown-content table .row-diagram>figcaption a{white-space:nowrap;text-underline-offset:.12em}
+.sl-markdown-content table .row-diagram .figure-actions{display:none}
 .sl-markdown-content details:is(.measurement-details,.workflow-reference-gallery)>summary{font-weight:600;font-size:.9375rem;padding:.45rem;cursor:pointer}
 .workflow-reference-gallery{margin-block:.5rem 1rem;border:1px solid var(--sl-color-gray-5);border-radius:.4rem;padding:.35rem}
 .workflow-reference-gallery[open]>.studio-inline-comparison{margin-top:.5rem}
@@ -92,7 +96,6 @@ body:has(.studio-home) main h1{font-size:clamp(1.65rem,2.4vw,2.1rem);max-width:n
  .cad-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cad-hub-grid .cad-hub-card{grid-template-columns:minmax(0,1fr);padding:.65rem}
  .cad-hub-grid .cad-hub-card img{grid-row:auto;height:2.5rem}
- .row-diagram{max-width:9rem}
 }
 @media(max-width:24rem){.cad-hub-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.sl-markdown-content{font-size:10pt}.workflow-guidance,.row-diagram,.assignment-routes>*{break-inside:avoid}}
