@@ -1,0 +1,14 @@
+[
+  {
+    "path": "cad/index.html",
+    "before": "<div class=\"cad-make\">\n<button type=\"button\" data-block-editor=\"pavetext\"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>",
+    "after": "<div class=\"cad-make\">\n<a href=\"/blocklab/\"><strong>BLOCKLAB</strong><span>Interactive dynamic block preview &amp; builder — 19 LADOT Layer 0 families, global-width crosswalks, editable hatches, verified DWG &amp; AutoCAD LSP</span></a>\n<button type=\"button\" data-block-editor=\"pavetext\"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>",
+    "expectedCount": 1
+  },
+  {
+    "path": "tools/index.html",
+    "before": "<a href=\"/cad/\"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>",
+    "after": "<a href=\"/cad/\"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>\n<a href=\"/blocklab/\"><b>BLOCKLAB</b><span>Interactive dynamic block creator &amp; preview — 19 LADOT Layer 0 families, verified DWG &amp; AutoCAD dynamic builder.</span></a>",
+    "expectedCount": 1
+  }
+]

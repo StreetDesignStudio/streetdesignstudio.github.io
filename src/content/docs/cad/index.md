@@ -31,6 +31,7 @@ tableOfContents: false
 <h2 id="make">2 · Make a custom block</h2>
 
 <div class="cad-make">
+<a href="/blocklab/"><strong>BLOCKLAB</strong><span>Interactive dynamic block preview &amp; builder — 19 LADOT Layer 0 families, global-width crosswalks, editable hatches, verified DWG &amp; AutoCAD LSP</span></a>
 <button type="button" data-block-editor="pavetext"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>
 <button type="button" data-block-editor="crosswalk"><strong>Crosswalks and bike crossings</strong><span>Crosswalks, green bike crossings, green panels and limit lines to your dimensions</span></button>
 <a href="/signs/?cart=1"><strong>Sign legend</strong><span>A plan legend table from the signs you select, in sign-code order</span></a>

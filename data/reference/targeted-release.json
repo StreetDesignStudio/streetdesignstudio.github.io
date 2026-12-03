@@ -1,37 +1,41 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b498acb3d2059c94ae76403c323c7070e095e9ef",
-  "purpose": "Compact lane-table preview captions and version the shared production stylesheet.",
+  "baseline_commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
+  "purpose": "Publish public BLOCKLAB dynamic block creator and preview studio at /blocklab/ and link it from CAD Store and Tools.",
   "changes": {
+    "data/reference/blocklab-site-links-patches.json": {
+      "before": null,
+      "after": "8c37f1e2867dc8a17943ac6f5c04c8df9f8612ac7ef2dfcf41be1dde54a6a353"
+    },
     "data/reference/targeted-release.json": {
-      "before": "364b77ee26863c6d4bbd0985d4ffa77a4ad8770933c29de9ca92ea09e23e33a2",
+      "before": "281edb947f190f204eda54afa78a5dd6e80651a83a08f3bda06ec76722b16d4a",
       "after": "$manifest"
     },
-    "data/reference/ux-preview-css-cache-patches.json": {
+    "public/blocklab/index.html": {
       "before": null,
-      "after": "648337a8770185b8afd889e5f7f14768aa4965b99914e850d8cafc763dc24d39"
+      "after": "be9d29dd4b9f872fa4b466600ab279514a49bcab4762c0bf7e706554ed97bf03"
     },
-    "pipeline/ux_shell_release.py": {
-      "before": "7eb843f79344c2ab73c4c0d2e2650943c70b90a1e5df8ce45c62bcad58b4077d",
-      "after": "efeb8bb336c772e16c016d65623082fc6253633b911406140a4ded09ec69860b"
+    "src/content/docs/cad/index.md": {
+      "before": "0c166c5c4f98d4fe0b5b8b0421beeeb6db5a30aa8815420f656daa0eeda57999",
+      "after": "6378ecaa647359a7d41c3cf87c73a6c2bbbdf5796566d05aa9e502033dc766f9"
     },
-    "public/css/production-workflows.css": {
-      "before": "46c0fdab000fbee93917abf25bbbb91ab10e680853e1f03d1a44cc56b3c81eb0",
-      "after": "7d8ef0f29931586def89b8ddf3b2e567aa04d844d85b0f626ff013f531c99a2f"
+    "src/content/docs/tools/index.md": {
+      "before": "02f4488d266906d461febd1ff063504158f1c090be4168ef05e32f601744280e",
+      "after": "eb52e85b2a7dea6590a79905ed813e3433876db977cd38ee4fce1953f76e5ae5"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/css/production-workflows.css"
+        "public/blocklab/index.html"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/ux-preview-css-cache-patches.json"
+      "source": "data/reference/blocklab-site-links-patches.json"
     }
   ],
-  "checksum": "f5edad90c537f9fbd910dee88d22b435726bb0d6df5096c8f506146bf7033e2e"
+  "checksum": "83e6db9456f51bd889c8e6f0b1090131097bca8a2c413db207db0da6cc05e19e"
 }
