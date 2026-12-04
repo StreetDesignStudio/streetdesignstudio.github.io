@@ -153,7 +153,6 @@ def parse(s):
 def font(size,weight='Regular'):
     return ImageFont.truetype(str(FONTS/f'AlbertSans-{weight}.ttf'),int(size))
 
-@lru_cache(None)
 def technical_ink(a):
     """Render original orthographic assets as neutral drafting silhouettes.
 
