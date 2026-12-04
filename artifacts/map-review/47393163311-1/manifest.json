@@ -1,0 +1,120 @@
+{
+  "schema": "sss.map-review.v1",
+  "repository": "StreetDesignStudio/streetdesignstudio.github.io",
+  "headCommit": "f9223a627ce1655f1ff891133302abf05abd1125",
+  "testedCommit": "f9223a627ce1655f1ff891133302abf05abd1125",
+  "workflowRun": 47393163311,
+  "workflowAttempt": 1,
+  "browserGateOutcome": "success",
+  "branch": "review/unified-map-47393163311-1",
+  "images": [
+    {
+      "file": "desktop1440-home.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-home.png",
+      "bytes": 355584,
+      "sha256": "cfabbff311369eb9deede9a577cf587f61673c1c930097675749e01e6ed1b11d",
+      "gitBlobSha": "cacae08922511b2fc353a6ed4f122444ddae077c",
+      "width": 1425,
+      "height": 2339
+    },
+    {
+      "file": "mobile390-home.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-home.png",
+      "bytes": 254376,
+      "sha256": "b665fc54ae97c441ab5d13eb795f76e20284614d9a2763cf8d17242f14cf2800",
+      "gitBlobSha": "828767d79123ef8d23c6497df2c269d169f73940",
+      "width": 390,
+      "height": 2872
+    },
+    {
+      "file": "desktop1440-map-context.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-map-context.png",
+      "bytes": 654210,
+      "sha256": "7b11c4dcd6cea92bf3c80ff212a2fde4aa3a8ba135ceaaaf03ea856e8e9dfc7d",
+      "gitBlobSha": "8473000dba941a6c9bfd34432e296cd757e573af",
+      "width": 1425,
+      "height": 1167
+    },
+    {
+      "file": "desktop1440-engineering-layers.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-engineering-layers.png",
+      "bytes": 171325,
+      "sha256": "281cb09c52f990f191fd1765552d753fc522c4cbcab0c37ae472ee548b8918d8",
+      "gitBlobSha": "54f03932a31f37b470eecfb3fc3ff1dacbe13fc4",
+      "width": 1425,
+      "height": 1167
+    },
+    {
+      "file": "mobile390-map-context.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-map-context.png",
+      "bytes": 114257,
+      "sha256": "572bb0501f6e3645c050e1713b52a0774c538ab1335dfe3db6b2afe999f1d9c6",
+      "gitBlobSha": "6d5ff843caef59eedfda47ddfc22071708f396d6",
+      "width": 390,
+      "height": 1432
+    },
+    {
+      "file": "mobile390-engineering-layers.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-engineering-layers.png",
+      "bytes": 77911,
+      "sha256": "b9d152f307661d57feaac9b1391e21160d0c4fb857e5805007d3e9dbc895dc01",
+      "gitBlobSha": "dcb6b4bfb5c2ab9571b35850624218fc4dec217f",
+      "width": 390,
+      "height": 1432
+    },
+    {
+      "file": "desktop1440-concept.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-concept.png",
+      "bytes": 139248,
+      "sha256": "beb5a7620d93acf218b7f4a732aa1577f3f465b03715612d3d18b8684b9321f7",
+      "gitBlobSha": "78a1c90e024d153e0d80fbd3b20d6a26f0ce3733",
+      "width": 1425,
+      "height": 1089
+    },
+    {
+      "file": "mobile390-concept.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-concept.png",
+      "bytes": 131700,
+      "sha256": "f8ebdd827fce9fdf749d8cf6042517f5df80d6ed36d793385c29c13bb0c95669",
+      "gitBlobSha": "aa2bb3633520e7ad6baf021bd54117d277b622c9",
+      "width": 390,
+      "height": 1920
+    },
+    {
+      "file": "desktop1440-sources-downloads.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-sources-downloads.png",
+      "bytes": 234406,
+      "sha256": "1a5c53b6a00dde929a6c02047c72168973507fc066cac1a8dc2f0061a588b2a7",
+      "gitBlobSha": "f9e6473de3cc917188ca95b7534ff42792b1bfa4",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-sources-downloads.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-sources-downloads.png",
+      "bytes": 70120,
+      "sha256": "b40ace4aa6eb97e01de8b9dbcc9437100a57a20025c811e884c514e54f218d89",
+      "gitBlobSha": "eca7d5a6cdcca34fdb172d7b576cc52bb6c4ac7c",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "desktop1440-cad-base-map.png",
+      "path": "artifacts/map-review/47393163311-1/desktop1440-cad-base-map.png",
+      "bytes": 171802,
+      "sha256": "d1f0150d6f3a7c0337e59d940120765910e825d0ae1447309d1d88cad3703afb",
+      "gitBlobSha": "78ed4dc97c98f680f26bb01512d2822ddf1e1733",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile390-cad-base-map.png",
+      "path": "artifacts/map-review/47393163311-1/mobile390-cad-base-map.png",
+      "bytes": 85413,
+      "sha256": "e734fb31d054d9684817e02ebcb4f34bb5074de8fd118530ef5e315acb899707",
+      "gitBlobSha": "9d354e370e1496cc9b57e2f7bc9b13ac35ef4bd2",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}
