@@ -14,15 +14,15 @@
     },
     "public/blocklab/index.html": {
       "before": "eb929278747463f5441991737354c24dbb58e09b3ce72106a1ea8b3f0bdd9d1d",
-      "after": "42103fc8d6cafb723e6f1c8db4502554d768c2ab1a208abafc1d95e72911e959"
+      "after": "8efca5c553a712882f90d8ae5e4067d6b6700910e28c3c8c34e6b25386ffd9a7"
     },
     "public/cad/ctb/index.html": {
       "before": "1929157adbcebb52f12bc5d48d521eefc9fb63b8755ca8b5e3bb0e2e5e38ebf0",
-      "after": "c255ffae47cbcd221a1a3b7d17b0f044d5897980f40aa9eb95cd109e52cb3521"
+      "after": "a9d30ded74aa786c8ec5e9fe0781de329e4b4b7ba141d313018774ff444238b9"
     },
     "public/cad/linelab/index.html": {
       "before": "6b8db12ef34bda6eadc43cbd875e0ff74c98dde65e7d05f5b810ca167e70333c",
-      "after": "2f2dc9c073e6e92b7dccb385e28c6232cef31f9719a11f463de4188156f1c1f7"
+      "after": "c2f630be74803b7717742a1f2d992dea9fde3470bd37bcaa1e1fc5ccbd8a9d23"
     }
   },
   "operations": [
@@ -30,8 +30,12 @@
       "type": "copy_public",
       "paths": [
         "public/blocklab/index.html",
+        "public/blocklab/sds-shell.css",
+        "public/blocklab/sds-shell.js",
         "public/cad/ctb/index.html",
-        "public/cad/linelab/index.html"
+        "public/cad/linelab/index.html",
+        "public/cad/sds-studio-shell.css",
+        "public/cad/sds-studio-shell.js"
       ]
     },
     {
@@ -39,5 +43,6 @@
       "source": "data/reference/blocklab-site-links-patches.json"
     }
   ],
-  "checksum": "b13f5506803222541af803cea0a7f12bc7147c4647d773ad2ec8a28494cc3306"
+  "checksum": "d1a0aac44147ee4322a0f8e71cc4b07705abb3c6c36e083c939172e05ee60b0e",
+  "base_commit": "ce8bdc1714d39013054987f617733bb73baa7d51"
 }

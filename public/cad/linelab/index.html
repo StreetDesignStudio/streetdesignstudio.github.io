@@ -98,6 +98,7 @@
   .sds-eco-link.active{background:#00574A;color:#FFFFFF;font-weight:700}
 
 </style>
+<link rel="stylesheet" href="/cad/sds-studio-shell.css?v=20261204" />
 </head>
 <body>
 <nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"><a class="sds-eco-brand" href="/">← Street Design Studio</a><a class="sds-eco-link" href="/cad/">CAD Portal</a><a class="sds-eco-link" href="/blocklab/">BlockLab</a><a class="sds-eco-link" href="/blocklab/#workspace">CAD Workspace</a><a class="sds-eco-link active" href="/cad/linelab/">LineLab (.LIN)</a><a class="sds-eco-link" href="/cad/ctb/">CTB Studio</a><a class="sds-eco-link" href="/signs/cad/">Sign Library</a><a class="sds-eco-link" href="/map/">Street Map</a></nav>
@@ -678,5 +679,6 @@ loadState();
 syncEditor();
 window.__linelab = { getLinetypes: () => linetypes, formatLinDef, parseLinText };
 </script>
+<script src="/cad/sds-studio-shell.js?v=20261204" defer></script>
 </body>
 </html>
