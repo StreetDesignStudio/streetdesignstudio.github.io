@@ -107,6 +107,22 @@ def render(rows,report):
         qa=ROOT/'artifacts/illustrations/dimensioned-layout'/(row['id']+'.json')
         if row.get('dimensioned') and not qa.is_file():
             report['errors'].append(dict(id=row['id'],type='missing-label-receipt',detail=str(qa)))
+        elif row.get('dimensioned'):
+            # Underlying Pillow font boxes, not guessed text lengths. Two
+            # overlapping labels make a drawing misleading even when nothing
+            # falls outside its 1800x1200 source image.
+            annotations=json.loads(qa.read_text()).get('labels',[])
+            for i,first in enumerate(annotations):
+                a=first['box']
+                for second in annotations[i+1:]:
+                    b=second['box']
+                    dx=min(a[2],b[2])-max(a[0],b[0])
+                    dy=min(a[3],b[3])-max(a[1],b[1])
+                    if dx>5 and dy>5 and first.get('text','').strip() and second.get('text','').strip():
+                        report['errors'].append(dict(
+                            id=row['id'],type='label-collision',
+                            detail={'first':first['text'][:80], 'second':second['text'][:80],
+                                    'overlap_px':[round(dx),round(dy)]}))
         shots.append((row,im))
     # Exactly 12 illustrations per contact sheet; images here approximate actual
     # 500px inline display rather than deceptive 1800px original previews.
