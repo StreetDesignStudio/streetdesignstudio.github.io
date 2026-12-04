@@ -1,0 +1,388 @@
+{
+  "id": "BURBANK-BT-410-1",
+  "standard": "BT-410-1",
+  "title": "Pavement Turn Arrows",
+  "source_page": 14,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_410_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0014.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-410-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-410-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-410-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-410-1.svg",
+  "text_count": 29,
+  "geometry_entities": 116,
+  "symbol_sources": [
+    "CT-A24A-TYPE-IV-L",
+    "CT-A24A-TYPE-IV-R",
+    "CT-A24D-STOP"
+  ],
+  "traffic_arrows": [
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        25,
+        108
+      ],
+      "height": 5.8,
+      "rotation": 180,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        25,
+        94.2
+      ],
+      "height": 5.8,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        71.125,
+        95.5
+      ],
+      "height": 5,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-R",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "right",
+      "center": [
+        88.125,
+        95.5
+      ],
+      "height": 5,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        18,
+        64
+      ],
+      "height": 5.2,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        50,
+        54.6
+      ],
+      "height": 5.2,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    },
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        82,
+        48.8
+      ],
+      "height": 5.2,
+      "rotation": 0,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    }
+  ],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-410-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Pavement Turn Arrows",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-410-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "UNCONTROLLED: TWO-WAY LEFT TURN",
+      "x": 4,
+      "y": 124,
+      "height": 1.15,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "UNCONTROLLED: TURN LANES",
+      "x": 54,
+      "y": 124,
+      "height": 1.15,
+      "width": 42,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "25'",
+      "x": 34.3,
+      "y": 113.95,
+      "height": 0.9,
+      "width": 10.099999999999994,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "8'",
+      "x": 15.400000000000002,
+      "y": 101.1,
+      "height": 0.9,
+      "width": 11.999999999999986,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "1",
+      "x": 43,
+      "y": 103,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 93.8,
+      "y": 89.5,
+      "height": 0.9,
+      "width": 11.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2",
+      "x": 79.5,
+      "y": 111,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "UNCONTROLLED",
+      "x": 5,
+      "y": 80,
+      "height": 1.15,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 11.0,
+      "y": 70.8,
+      "height": 0.85,
+      "width": 12.400000000000006,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "3",
+      "x": 30.5,
+      "y": 51,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "SIGNALIZED",
+      "x": 37,
+      "y": 80,
+      "height": 1.15,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 43.0,
+      "y": 61.1,
+      "height": 0.85,
+      "width": 11.799999999999997,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "3",
+      "x": 62.5,
+      "y": 51,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "STOP LINE",
+      "x": 58.2,
+      "y": 69,
+      "height": 0.72,
+      "width": 8,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STOP CONTROLLED",
+      "x": 69,
+      "y": 80,
+      "height": 1.15,
+      "width": 28,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "8'",
+      "x": 75.0,
+      "y": 54.3,
+      "height": 0.85,
+      "width": 9.799999999999997,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "3",
+      "x": 94.5,
+      "y": 51,
+      "height": 1.05,
+      "width": 2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "PLACEMENT NOTES",
+      "x": 5,
+      "y": 40,
+      "height": 1.35,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. At an intersection with a two-way left-turn lane, install two arrows 25 feet from the end of stripe.",
+      "x": 5,
+      "y": 36.7,
+      "height": 1.12,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. At an intersection with a turn lane, install one arrow 8 feet from the beginning of the turn lane.",
+      "x": 5,
+      "y": 34.388000000000005,
+      "height": 1.12,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. If a turn lane is longer than 60 feet, install one additional arrow 8 feet from: end of stripe (uncontrolled); stop line (signalized); or STOP marking (stop controlled).",
+      "x": 5,
+      "y": 32.07600000000001,
+      "height": 1.12,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Left-turn lane: Caltrans Standard Plan A24A, Type IV(L). Right-turn lane: Caltrans Standard Plan A24A, Type IV(R).",
+      "x": 5,
+      "y": 27.747596800000007,
+      "height": 1.12,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Crosswalks: Burbank BT-409A-1. Stop lines and STOP markings: Burbank BT-411-1.",
+      "x": 5,
+      "y": 25.435596800000006,
+      "height": 1.12,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

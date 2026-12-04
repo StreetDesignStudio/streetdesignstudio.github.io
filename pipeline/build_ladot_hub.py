@@ -1,7 +1,7 @@
 """LADOT hub page: documents, a combined standard-drawing index across all LADOT documents, sign back-links."""
 import json, os, re, html, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 cfg = json.load(open(f"{ROOT}/pipeline/config/ladot.json"))
 docs = [json.load(open(f"{ROOT}/data/docs/{c['slug'].replace('/', '__')}.json")) | {"cfg": c} for c in cfg]
 esc = lambda t: html.escape(str(t), quote=False)
@@ -28,9 +28,8 @@ description: Every LADOT manual, policy and standard drawing on this site, with 
 tableOfContents: false
 ---
 
-<div class="srcbar">City of Los Angeles Department of Transportation and partner agencies &middot; {len(docs)} documents &middot; {sum(len(d["pages"]) for d in docs)} pages</div>
+<div class="srcbar">City of Los Angeles Department of Transportation and partner agencies</div>
 
-Every page of every LADOT document is here: native text where the PDF has it, OCR where it is a scan or outlined CAD text, and a sharpened image of every drawing or figure page. Sign codes link to the [Sign Library]({BASE}/signs/) and MUTCD section references link to the manuals. Search (Ctrl+K) covers all of it, OCR text included.
 
 <p><a class="ai-btn" href="{BASE}/ladot/curb-paint/">LADOT curb paint &amp; S-481.0 calculator</a> <a class="ai-btn ghost" href="{BASE}/details/?agency=LADOT">All LADOT standard drawings</a> <a class="ai-btn ghost" href="{BASE}/bulletins/">LADOT policy memos &amp; bulletins</a></p>
 

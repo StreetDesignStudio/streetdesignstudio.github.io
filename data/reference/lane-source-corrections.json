@@ -1,0 +1,44 @@
+[
+  {
+    "path": "guides/nacto-urban-bikeway/index.html",
+    "before": "<strong>6.5 ft</strong> desired (5 ft min constrained; wider for high volume / passing)",
+    "after": "Rideable width: <strong>6.5–7 ft minimum</strong>, <strong>8–12.5 ft preferred</strong>. Marked bike lane: <strong>5 ft minimum</strong>, <strong>6–9 ft preferred</strong> (<a href=\"https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/\">current publisher guidance</a>). Exclude gutters and shy distances from rideable width.",
+    "expectedCount": 1
+  },
+  {
+    "path": "guides/nacto-urban-bikeway/index.html",
+    "before": "<strong>10–12 ft</strong> desired (8 ft min constrained)",
+    "after": "<strong>13 ft or more recommended</strong> for two-way operation and passing. <strong>8 ft absolute minimum</strong> is reserved for short segments (<a href=\"https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/\">current publisher guidance</a>).",
+    "expectedCount": 1
+  },
+  {
+    "path": "guides/nacto-urban-bikeway/index.html",
+    "before": "<strong>10–12 ft</strong> (<a href=\"/bulletins/caltrans-hdm-ch1000/\">Caltrans HDM 1003.1</a> / <a href=\"/bulletins/caltrans-dib-94/\">DIB 94 § 5.1</a>)",
+    "after": "<a href=\"/bulletins/caltrans-dib-89-02/\">DIB 89-02 § 3.4(2)</a> refers to <a href=\"/bulletins/caltrans-hdm-ch1000/\">HDM 1003.1 path criteria</a>. <a href=\"/bulletins/caltrans-dib-94/\">DIB 94 Table 5.1.1</a> gives separate widths by curb and buffer arrangement; apply the relevant context.",
+    "expectedCount": 1
+  },
+  {
+    "path": "guides/nacto-urban-bikeway/index.html",
+    "before": "<strong>3 ft</strong> min next to parking (door zone); physical vertical separation (curb, planter, precast curb, bollards)",
+    "after": "<strong>2 ft minimum</strong>, increased to <strong>3 ft minimum beside parking</strong> for the door zone; provide physical vertical separation and its required shy distance.",
+    "expectedCount": 1
+  },
+  {
+    "path": "guides/nacto-urban-bikeway/index.html",
+    "before": "Striped on-street lane; diagonal hatch if buffer &gt; 3 ft (DIB 94 Fig. 5D)",
+    "after": "Striped on-street lane with an optional marked buffer (DIB 94 Fig. 5D)",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/caltrans-dib-94/index.html",
+    "before": "Striped on-street lane; diagonal hatch if buffer &gt; 3 ft (DIB 94 Fig. 5D)",
+    "after": "Striped on-street lane with an optional marked buffer (DIB 94 Fig. 5D)",
+    "expectedCount": 1
+  },
+  {
+    "path": "bulletins/caltrans-dib-79-04/index.html",
+    "before": "Added passing, climbing or right-turn lanes need at least 4 ft of shoulder next to them (5 ft with a gutter).",
+    "after": "Added passing, climbing or right-turn lanes need at least 4 ft of adjacent shoulder. The 5 ft minimum with a gutter applies beside right-turn pockets, and to the right shoulder where a left-turn lane is provided without a right-turn lane (Section 3.3.3.6.1.2.1). In the latter case, the shoulder must also meet the applicable Table 2 3R width.",
+    "expectedCount": 1
+  }
+]

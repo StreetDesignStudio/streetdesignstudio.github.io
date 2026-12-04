@@ -1,0 +1,50 @@
+{
+  "masterSha256": "9c0036a7c6cd4389299c05d27e3e209d5f237589bddc881cfe4f940092e00316",
+  "cataloguedBlocks": 1033,
+  "uniqueCaseInsensitiveStandaloneNames": 1033,
+  "masterBlocksAndPlacementsChecked": 1033,
+  "reopenedInsertCount": 3,
+  "standaloneUnits": "inches",
+  "sameCodeVariantTest": true,
+  "sample": [
+    {
+      "code": "R4-11",
+      "blockName": "R4-11",
+      "dwgSha256": "596eca40b98d86934c0db718b97a576eed12d3da46351ff5ad3262cb75601002",
+      "directEntities": {
+        "HATCH": 59,
+        "LWPOLYLINE": 12,
+        "SPLINE": 12,
+        "LINE": 23
+      },
+      "insertionPoints": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          0
+        ]
+      ]
+    },
+    {
+      "code": "R4-11",
+      "blockName": "R4-11 [3346 sheets 1-13 2]",
+      "dwgSha256": "4089d3ce24443538fd2123df64f5afe8ef6eed6575af71323d6ce25200a2d2b0",
+      "directEntities": {
+        "HATCH": 59,
+        "LWPOLYLINE": 12,
+        "SPLINE": 12,
+        "LINE": 23
+      },
+      "insertionPoints": [
+        [
+          0,
+          120
+        ]
+      ]
+    }
+  ],
+  "method": "Independently decoded native master and individual sign files. Imported centered modelspace artwork under each standalone filename into an empty drawing, inserted one sign twice and a second design once, encoded a new R2000 DWG, reopened it through libdxfrw and compared block names, entities, solid hatches and insertion points."
+}

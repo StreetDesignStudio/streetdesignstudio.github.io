@@ -1,11 +1,13 @@
+from check_atlas import verify as verify_atlas
 """Verify the published descriptions, original images, redirects and comparison layouts."""
 from collections import defaultdict
 from html import unescape
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 from lxml import html
 from current_catalog import BASE, read
-from manual_art import ART, SHEET_COUNTS, source
+from manual_art import ART, SHEET_COUNTS, illustration_url, source
 
 dist=Path('dist')
 details=read(dist/'data/details.json')
@@ -17,8 +19,9 @@ for url,rows in by_page.items():
     file=dist/url.removeprefix(BASE).strip('/')/'index.html'
     doc=html.parse(str(file))
     notes={' '.join(el.text_content().split()) for el in doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," detail-description ")]')}
+    landing=url==BASE+'/markings/'      # the marking landing shows each card's own facts; its reading note lives in search
     for row in rows:
-        assert ' '.join(row['description'].split()) in notes,(row['url'],row['description'][:60])
+        assert landing or ' '.join(row['description'].split()) in notes,(row['url'],row['description'][:60])
         if row['type'] in ('Figure','Table','Agency sheet'):
             assert (dist/row['full'].removeprefix(BASE+'/')).is_file(),row['full']
 for route,dest in read('.standards/redirects.json').items():
@@ -59,27 +62,66 @@ for edition, items in SHEET_COUNTS.items():
             checked_sheets += 1
 print(f'{checked_sheets} individual sheets verified across {sum(map(len, SHEET_COUNTS.values()))} multi-sheet manual figures and tables.')
 
+# A valid raw image or source PDF can still be the wrong destination for a
+# provision's figure reference. The reader must land on its own captioned sheet.
+manual_links = 0
+for edition in ART:
+    for chapter in (dist / edition).glob('*/index.html'):
+        doc = chapters.setdefault(chapter, html.parse(str(chapter)))
+        for anchor in doc.xpath('//div[contains(concat(" ",@class," ")," prov ")]//a[@href]'):
+            text = ' '.join(anchor.text_content().split())
+            match = re.fullmatch(r'(Figures?|Tables?)\s+(\d[A-Z]-\d+(?:\s*\(CA\))?)', text)
+            if not match:
+                continue
+            target = illustration_url(edition, *match.groups())
+            if not target:
+                continue
+            assert anchor.get('href') == target, (chapter, text, anchor.get('href'), target)
+            route, fragment = target.split('#')
+            dest = dist / route.removeprefix(BASE).strip('/') / 'index.html'
+            if dest not in chapters:
+                chapters[dest] = html.parse(str(dest))
+            figures = chapters[dest].xpath('//*[@id=$fragment]/ancestor::figure[1]', fragment=fragment)
+            assert len(figures) == 1 and figures[0].xpath('./a/img[@src]') and figures[0].xpath('./figcaption'), target
+            manual_links += 1
+print(f'{manual_links} MUTCD provision citations verified against their edition’s captioned figures and tables.')
+
 for page in (dist / 'details' / 'ladot').rglob('index.html'):
     doc = html.parse(str(page))
     sheets = doc.xpath('//figure[starts-with(@id,"sheet-") and @class="dfig"]')
     if len(sheets) < 2:
         continue
-    headings = doc.xpath('//div[contains(concat(" ", @class, " "), " sl-markdown-content ")]/h3[starts-with(normalize-space(.),"Sheet ")]')
+    headings = doc.xpath('//div[contains(concat(" ", @class, " "), " sl-markdown-content ")]/h3[starts-with(normalize-space(.),"Sheet ") or starts-with(normalize-space(.),"Supplement to S-")]')
     assert len(headings) == len(sheets), (page, len(headings), len(sheets))
     for index, (heading, sheet) in enumerate(zip(headings, sheets), 1):
-        assert heading.text_content().startswith(f'Sheet {index} of {len(sheets)}'), page
+        label=f'Sheet {index} of {len(sheets)}'
+        if page.parent.name=='mpp-531-s-440-0':label=('Sheet 1 of 2','Sheet 2 of 2','Supplement to S-440.0')[index-1]
+        assert heading.text_content().startswith(label), page
         assert heading.getnext() == sheet, (page, sheet.get('id'))
 
-# Both the desktop and phone outlines must lead to the actual imported headings.
+# Inline explanatory figures preserve the publisher's imported outline.
+def boe_source_headings(article, url):
+    headings = article.xpath('.//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6][normalize-space()]')
+    panels = article.xpath('./section[contains(concat(" ",normalize-space(@class)," ")," studio-visual-related ")]')
+    assert not panels, (url, 'obsolete appended illustration panel')
+    cards = article.xpath('.//figure[@data-illustration-id]')
+    for card in cards:
+        assert card.xpath('.//img[@loading="lazy"][@alt][@src]'), url
+        assert not card.xpath('ancestor::p|ancestor::table|ancestor::ul|ancestor::ol'), url
+    return headings, len(cards)
+
+
+# Both desktop and phone outlines must exactly match the imported headings.
 manual_pages = read('.standards/boe-navigation.json')
-boe_heading_count = 0
+boe_heading_count = boe_illustration_panels = 0
 for url, manual_page in manual_pages.items():
     page = dist / url.removeprefix(BASE).strip('/') / 'index.html'
     doc = html.parse(str(page))
     sidebar = doc.xpath('//*[@id="starlight__sidebar"]')[0]
     current = sidebar.xpath('.//a[@aria-current="page"]/@href')
     assert current == [url], (url, current)
-    actual = doc.xpath('//*[contains(concat(" ",@class," "), " sl-markdown-content ")]//*[self::h2 or self::h3 or self::h4 or self::h5 or self::h6][normalize-space()]')
+    article = doc.xpath('//*[contains(concat(" ",@class," "), " sl-markdown-content ")]')[0]
+    actual, original_panels = boe_source_headings(article, url)
     expected_ids = [h['slug'] for h in manual_page['headings']]
     assert [el.get('id') for el in actual] == expected_ids, (url, expected_ids, [el.get('id') for el in actual])
     assert not doc.xpath('//*[contains(@class,"sl-markdown-content")]//img[not(normalize-space(@src))]'), url
@@ -87,8 +129,29 @@ for url, manual_page in manual_pages.items():
         links = doc.xpath(f'//{menu}//a/@href')
         assert [href for href in links if href != '#_top'] == ['#'+el.get('id') for el in actual], (url, menu)
     boe_heading_count += len(actual)
+    boe_illustration_panels += original_panels
 assert set(sidebar.xpath('.//a/@href')) >= set(manual_pages)
 print(f'{boe_heading_count} BOE headings and both navigation menus verified on {len(manual_pages)} pages.')
+print(f'{boe_illustration_panels} inline explanations preserve the publisher headings.')
+
+# The left navigation is scoped to the current publication and works without JavaScript.
+for edition in ('ca-mutcd', 'mutcd'):
+    chapter = html.parse(str(dist / edition / '4i/index.html'))
+    side = chapter.xpath('//*[@id="starlight__sidebar"]')[0]
+    hrefs = side.xpath('.//a/@href')
+    index = BASE + '/' + edition + '/'
+    assert side.xpath('.//a[@aria-current="page"]/@href') == [index + '4i/']
+    assert {index + '4h/', index + '4j/', index + '#part-2'} <= set(hrefs)
+    contents = html.parse(str(dist / edition / 'index.html'))
+    for href in hrefs:
+        if href.startswith(index + '#'):
+            assert contents.xpath('//*[@id=$fragment]', fragment=href.split('#')[1]), href
+sign_page = html.parse(str(dist / 'signs/r1-1/index.html'))
+sign_sidebar = sign_page.xpath('//*[@id="starlight__sidebar"]')[0]
+sign_links = sign_sidebar.xpath('.//a/@href')
+assert {BASE + '/signs/', BASE + '/signs/cad/', BASE + '/signs/r1-1/'} <= set(sign_links)
+assert len(sign_links) <= 16, len(sign_links)
+print('Scoped sidebar links verified on the sign catalog and both MUTCD editions.')
 
 # A page can have zero broken URLs while showing unrendered math or unlinked citations.
 import re
@@ -115,6 +178,10 @@ for url in manual_pages:
         matches = chapters[dest].xpath('//*[@id=$id]',id=fragment)
         assert len(matches)==1 and (matches[0].tag=='img' or matches[0].xpath('.//img[@src]')), anchor.get('href')
     figure_links += len(refs)
+    for anchor in refs:
+        block = next(el for el in (anchor, *anchor.iterancestors()) if el.tag in ('p','li','td','dd','blockquote'))
+        strip = block.getnext() if block.tag in ('p','blockquote') else block.xpath('./div[@class="boe-fig-strip"]')[0]
+        assert strip is not None and strip.get('class') == 'boe-fig-strip' and strip.xpath('.//a[@class="boe-fig-thumb"][@href=$h]/img[@src]', h=anchor.get('href')), (url, anchor.get('href'))
     notes = article.xpath('.//sup/a[starts-with(@href,"#boe-note-")]')
     for anchor in notes:
         assert article.xpath('.//li[@id=$id]',id=anchor.get('href')[1:]), (url, anchor.get('href'))
@@ -129,54 +196,7 @@ for url in manual_pages:
 assert math_count >= 41 and figure_links >= 100 and footnote_links > 0
 print(f'BOE presentation verified: {math_count} rendered equations, {figure_links} figure citations, {footnote_links} footnote links.')
 
-# Verify the final artifact independently, including inline placement, original links,
-# and image availability. Navigation, captions and publisher footnotes are not prose.
-from collections import Counter
-from urllib.parse import unquote, urljoin
+import runpy
+runpy.run_path(str(Path(__file__).with_name('check_inline_examples.py')))
 
-figures = {r['url']:r for r in details if r['type'] in ('Figure','Table')}
-inline_pages = Counter()
-card_count = cited_blocks = examined = 0
-for path in dist.rglob('*.html'):
-    examined += 1
-    raw = path.read_text()
-    if 'sl-markdown-content' not in raw:
-        continue
-    doc = html.fromstring(raw)
-    articles = doc.xpath('//*[@class="sl-markdown-content"]')
-    if not articles:
-        continue
-    article = articles[0]
-    route = BASE+'/'+path.relative_to(dist).as_posix().removesuffix('index.html')
-    trays = article.xpath('.//div[@class="ref-previews"]')
-    for tray in trays:
-        assert tray.getparent().tag=='li' or tray.getprevious().tag=='p', (route,'orphaned previews')
-        links = tray.xpath('./div/a[@class="ref-label"]/@href')
-        assert links and len(set(links))==len(links), (route,links)
-        for card in tray:
-            anchor, = card.xpath('./a[@class="ref-image"]')
-            img, = anchor.xpath('./img[@loading="lazy" and @alt!=""]')
-            for src in [anchor.get('href'),img.get('src')]:
-                if src.startswith(BASE+'/'):
-                    assert (dist/unquote(urlsplit(src).path.removeprefix(BASE+'/'))).is_file(), (route,src)
-                else:
-                    assert urlsplit(src).scheme in ('http','https'),(route,src)
-            card_count += 1
-    if trays:
-        inline_pages[route.removeprefix(BASE+'/').split('/')[0]]+=1
-    for p in article.xpath('.//p[not(ancestor::figure or ancestor::table or ancestor::nav or ancestor::aside or ancestor::summary)]'):
-        if p.get('class') in ('detail-description','boe-source','secmeta'):
-            continue
-        expected = set()
-        for a in p.xpath('.//a[@href][not(ancestor::del or ancestor::sup or ancestor::code)]'):
-            dest = urljoin(route,a.get('href'))
-            if a.get('class')=='boe-figure-ref' or (dest in figures and re.search(r'\b(?:Figure|Table)s?\s+\d',a.text_content(),re.I)):
-                expected.add(dest)
-        if expected:
-            after = p.getnext()
-            actual = set(after.xpath('./div/a[@class="ref-label"]/@href')) if after is not None else set()
-            assert expected<=actual,(route,p.get('id'),expected-actual)
-            cited_blocks += 1
-assert all(inline_pages[k]>0 for k in ('boe','mutcd','ca-mutcd')) and cited_blocks>100
-print(f'Published inline QA: {examined} HTML pages scanned, {card_count} cards on {sum(inline_pages.values())} pages, '
-      f'{cited_blocks} citation paragraphs independently checked. Pages by family: {dict(sorted(inline_pages.items()))}')
+verify_atlas()

@@ -1,0 +1,3655 @@
+{
+  "markings/cad": {
+    "title": "Pavement marking blocks",
+    "groups": [
+      "Arrows",
+      "Words",
+      "Numerals",
+      "Words and symbols",
+      "Bicycle markings",
+      "Crosswalks",
+      "Dynamic blocks",
+      "Raised elements"
+    ],
+    "references": {
+      "Caltrans 2026 Standard Plans A20A\u2013A24L (DGN, official CAD source)": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+      "Caltrans 2026 Standard Plans (PDF)": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+      "LADOT Drafting Standards for Striping and Signal Plans": "https://ladot.lacity.gov/sites/default/files/documents/final-drafting-manual.pdf",
+      "Striping details": "markings/#cat-lines",
+      "Arrow layouts": "markings/#cat-arrows",
+      "Words and symbols": "markings/#cat-words",
+      "Crosswalk layouts": "markings/#cat-crosswalks"
+    },
+    "blocks": [
+      {
+        "code": "CT-A24A-TYPE-I-10FT",
+        "name": "Through arrow, 10 ft \u00b7 Caltrans Std. Plan A24A Type I (2026)",
+        "file": "CT-A24A-TYPE-I-10FT.dwg",
+        "group": "Arrows",
+        "size": [
+          3.5,
+          10.0
+        ],
+        "area": 12.8,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through arrow, 10 ft"
+      },
+      {
+        "code": "CT-A24A-TYPE-I-24FT",
+        "name": "Through arrow, 24 ft \u00b7 Caltrans Std. Plan A24A Type I (2026)",
+        "file": "CT-A24A-TYPE-I-24FT.dwg",
+        "group": "Arrows",
+        "size": [
+          3.5,
+          23.99
+        ],
+        "area": 29.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through arrow, 24 ft"
+      },
+      {
+        "code": "CT-A24A-TYPE-IV-L",
+        "name": "Left turn arrow \u00b7 Caltrans Std. Plan A24A Type IV (2026)",
+        "file": "CT-A24A-TYPE-IV-L.dwg",
+        "group": "Arrows",
+        "size": [
+          6.0,
+          8.0
+        ],
+        "area": 15.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Left turn arrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-IV-R",
+        "name": "Right turn arrow \u00b7 Caltrans Std. Plan A24A Type IV (2026)",
+        "file": "CT-A24A-TYPE-IV-R.dwg",
+        "group": "Arrows",
+        "size": [
+          6.0,
+          8.0
+        ],
+        "area": 15.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Right turn arrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-VI",
+        "name": "Lane drop arrow, right lane \u00b7 Caltrans Std. Plan A24A Type VI (2026)",
+        "file": "CT-A24A-TYPE-VI.dwg",
+        "group": "Arrows",
+        "size": [
+          5.5,
+          18.99
+        ],
+        "area": 41.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Lane drop arrow, right"
+      },
+      {
+        "code": "CT-A24A-TYPE-VI-MIRROR",
+        "name": "Lane drop arrow, left lane \u00b7 Caltrans Std. Plan A24A Type VI (2026)",
+        "file": "CT-A24A-TYPE-VI-MIRROR.dwg",
+        "group": "Arrows",
+        "size": [
+          5.5,
+          18.99
+        ],
+        "area": 41.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Lane drop arrow, left"
+      },
+      {
+        "code": "CT-A24A-TYPE-VIII",
+        "name": "Through, left and right arrow \u00b7 Caltrans Std. Plan A24A Type VIII (2026)",
+        "file": "CT-A24A-TYPE-VIII.dwg",
+        "group": "Arrows",
+        "size": [
+          9.0,
+          15.0
+        ],
+        "area": 36.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through, left and right arrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-I-18FT",
+        "name": "Through arrow, 18 ft \u00b7 Caltrans Std. Plan A24A Type I (2026)",
+        "file": "CT-A24A-TYPE-I-18FT.dwg",
+        "group": "Arrows",
+        "size": [
+          3.5,
+          17.99
+        ],
+        "area": 23.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through arrow, 18 ft"
+      },
+      {
+        "code": "CT-A24A-BIKE-LANE-ARROW",
+        "name": "Bike lane arrow \u00b7 Caltrans Std. Plan A24A (2026)",
+        "file": "CT-A24A-BIKE-LANE-ARROW.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          1.75,
+          5.0
+        ],
+        "area": 3.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the bike lane line at the symbol's upstream edge; centered in a 5 ft bike lane (CA MUTCD 9E.04)",
+        "title": "Bike lane arrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-V",
+        "name": "Type V arrow \u00b7 Caltrans Std. Plan A24A (2026)",
+        "file": "CT-A24A-TYPE-V.dwg",
+        "group": "Arrows",
+        "size": [
+          4.97,
+          24.0
+        ],
+        "area": 34.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through arrow, narrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-VII-L",
+        "name": "Through and left arrow \u00b7 Caltrans Std. Plan A24A Type VII (2026)",
+        "file": "CT-A24A-TYPE-VII-L.dwg",
+        "group": "Arrows",
+        "size": [
+          7.25,
+          13.01
+        ],
+        "area": 27.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through and left arrow"
+      },
+      {
+        "code": "CT-A24A-TYPE-VII-R",
+        "name": "Through and right arrow \u00b7 Caltrans Std. Plan A24A Type VII (2026)",
+        "file": "CT-A24A-TYPE-VII-R.dwg",
+        "group": "Arrows",
+        "size": [
+          7.25,
+          13.01
+        ],
+        "area": 27.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24A",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through and right arrow"
+      },
+      {
+        "code": "CT-A24B-RXR",
+        "name": "Railroad crossing marking \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-RXR.dwg",
+        "group": "Words and symbols",
+        "size": [
+          8.0,
+          20.84
+        ],
+        "area": 69.8,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Railroad crossing"
+      },
+      {
+        "code": "CT-A24B-TYPE-II-B",
+        "name": "Type II (B) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-II-B.dwg",
+        "group": "Arrows",
+        "size": [
+          10.0,
+          23.99
+        ],
+        "area": 58.3,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through, left and right arrow, narrow"
+      },
+      {
+        "code": "CT-A24B-TYPE-II-L",
+        "name": "Type II (L) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-II-L.dwg",
+        "group": "Arrows",
+        "size": [
+          6.75,
+          23.99
+        ],
+        "area": 43.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through and left arrow, narrow"
+      },
+      {
+        "code": "CT-A24B-TYPE-II-R",
+        "name": "Type II (R) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-II-R.dwg",
+        "group": "Arrows",
+        "size": [
+          6.75,
+          23.99
+        ],
+        "area": 43.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Through and right arrow, narrow"
+      },
+      {
+        "code": "CT-A24B-TYPE-III-B",
+        "name": "Type III (B) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-III-B.dwg",
+        "group": "Arrows",
+        "size": [
+          11.0,
+          23.99
+        ],
+        "area": 74.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Left and right split arrow"
+      },
+      {
+        "code": "CT-A24B-TYPE-III-L",
+        "name": "Type III (L) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-III-L.dwg",
+        "group": "Arrows",
+        "size": [
+          6.0,
+          23.99
+        ],
+        "area": 43.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Left split arrow"
+      },
+      {
+        "code": "CT-A24B-TYPE-III-R",
+        "name": "Type III (R) arrow \u00b7 Caltrans Std. Plan A24B (2026)",
+        "file": "CT-A24B-TYPE-III-R.dwg",
+        "group": "Arrows",
+        "size": [
+          6.0,
+          23.99
+        ],
+        "area": 43.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24B",
+        "placement": "Base on the limit line at the lane line; arrow point 20 ft before the line, centered in an 11 ft lane (CA MUTCD 3B.20)",
+        "title": "Right split arrow"
+      },
+      {
+        "code": "CT-A24C-BIKE-SYMBOL",
+        "name": "Bike lane symbol without person \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-BIKE-SYMBOL.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          3.33,
+          5.99
+        ],
+        "area": 5.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the bike lane line at the symbol's upstream edge; centered in a 5 ft bike lane (CA MUTCD 9E.04)",
+        "title": "Bike symbol"
+      },
+      {
+        "code": "CT-A24C-BIKE-SYMBOL-PERSON",
+        "name": "Bike lane symbol with rider \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-BIKE-SYMBOL-PERSON.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          3.33,
+          6.5
+        ],
+        "area": 6.4,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the bike lane line at the symbol's upstream edge; centered in a 5 ft bike lane (CA MUTCD 9E.04)",
+        "title": "Bike symbol with rider"
+      },
+      {
+        "code": "CT-A24C-ISA",
+        "name": "Accessible parking symbol \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-ISA.dwg",
+        "group": "Words and symbols",
+        "size": [
+          4.41,
+          4.42
+        ],
+        "area": 7.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base at the stall line corner at the stall end; centered in a 9 ft stall",
+        "title": "Accessible parking symbol"
+      },
+      {
+        "code": "CT-A24C-DIAMOND",
+        "name": "Preferential lane diamond \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-DIAMOND.dwg",
+        "group": "Words and symbols",
+        "size": [
+          3.25,
+          12.0
+        ],
+        "area": 10.4,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Diamond (preferential lane)"
+      },
+      {
+        "code": "CT-A24C-SHARROW",
+        "name": "Shared lane marking (sharrow) \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-SHARROW.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          3.25,
+          9.25
+        ],
+        "area": 11.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the curb face; symbol center 11 ft from the curb (CA MUTCD 9E.09, with parking)",
+        "title": "Sharrow"
+      },
+      {
+        "code": "CT-A24C-NUMERAL-2",
+        "name": "Numeral 2, 8 ft \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-NUMERAL-2.dwg",
+        "group": "Numerals",
+        "size": [
+          2.0,
+          8.0
+        ],
+        "area": 8.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Numeral 2"
+      },
+      {
+        "code": "CT-A24C-NUMERAL-5",
+        "name": "Numeral 5, 8 ft \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-NUMERAL-5.dwg",
+        "group": "Numerals",
+        "size": [
+          2.0,
+          8.0
+        ],
+        "area": 9.3,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Numeral 5"
+      },
+      {
+        "code": "CT-A24C-NUMERAL-3",
+        "name": "Numeral 3, 8 ft \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-NUMERAL-3.dwg",
+        "group": "Numerals",
+        "size": [
+          2.0,
+          7.99
+        ],
+        "area": 8.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Numeral 3"
+      },
+      {
+        "code": "CT-A24C-NUMERAL-4",
+        "name": "Numeral 4, 8 ft \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-NUMERAL-4.dwg",
+        "group": "Numerals",
+        "size": [
+          2.25,
+          8.0
+        ],
+        "area": 9.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Numeral 4"
+      },
+      {
+        "code": "CT-A24C-NUMERAL-0",
+        "name": "Numeral 0, 8 ft \u00b7 Caltrans Std. Plan A24C (2026)",
+        "file": "CT-A24C-NUMERAL-0.dwg",
+        "group": "Numerals",
+        "size": [
+          2.0,
+          8.0
+        ],
+        "area": 9.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24C",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "Numeral 0"
+      },
+      {
+        "code": "CT-A24D-RUNAWAY",
+        "name": "RUNAWAY \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-RUNAWAY.dwg",
+        "group": "Words",
+        "size": [
+          11.33,
+          8.0
+        ],
+        "area": 41.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "RUNAWAY"
+      },
+      {
+        "code": "CT-A24D-VEHICLES",
+        "name": "VEHICLES \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-VEHICLES.dwg",
+        "group": "Words",
+        "size": [
+          12.0,
+          8.0
+        ],
+        "area": 41.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "VEHICLES"
+      },
+      {
+        "code": "CT-A24D-YIELD",
+        "name": "YIELD \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-YIELD.dwg",
+        "group": "Words",
+        "size": [
+          7.0,
+          8.0
+        ],
+        "area": 23.4,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "YIELD"
+      },
+      {
+        "code": "CT-A24D-SCHOOL",
+        "name": "SCHOOL \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-SCHOOL.dwg",
+        "group": "Words",
+        "size": [
+          9.66,
+          8.0
+        ],
+        "area": 34.8,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "SCHOOL"
+      },
+      {
+        "code": "CT-A24D-WAIT",
+        "name": "WAIT \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-WAIT.dwg",
+        "group": "Words",
+        "size": [
+          5.33,
+          8.0
+        ],
+        "area": 19.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "WAIT"
+      },
+      {
+        "code": "CT-A24D-SLOW",
+        "name": "SLOW \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-SLOW.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 23.5,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "SLOW"
+      },
+      {
+        "code": "CT-A24D-AHEAD",
+        "name": "AHEAD \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-AHEAD.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          8.0
+        ],
+        "area": 30.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "AHEAD"
+      },
+      {
+        "code": "CT-A24D-TURN",
+        "name": "TURN \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-TURN.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 23.6,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "TURN"
+      },
+      {
+        "code": "CT-A24D-HERE",
+        "name": "HERE \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-HERE.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 25.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "HERE"
+      },
+      {
+        "code": "CT-A24D-XING",
+        "name": "XING \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-XING.dwg",
+        "group": "Words",
+        "size": [
+          5.33,
+          8.0
+        ],
+        "area": 21.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "XING"
+      },
+      {
+        "code": "CT-A24D-SIGNAL",
+        "name": "SIGNAL \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-SIGNAL.dwg",
+        "group": "Words",
+        "size": [
+          8.66,
+          8.0
+        ],
+        "area": 31.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "SIGNAL"
+      },
+      {
+        "code": "CT-A24D-LEFT",
+        "name": "LEFT \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-LEFT.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 19.1,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "LEFT"
+      },
+      {
+        "code": "CT-A24D-RIGHT",
+        "name": "RIGHT \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-RIGHT.dwg",
+        "group": "Words",
+        "size": [
+          7.0,
+          8.0
+        ],
+        "area": 25.8,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "RIGHT"
+      },
+      {
+        "code": "CT-A24D-STOP",
+        "name": "STOP \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-STOP.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 22.3,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the limit line at the lane line; legend 8 ft before the line, centered in an 11 ft lane (LADOT S-517.0)",
+        "title": "STOP"
+      },
+      {
+        "code": "CT-A24D-PED",
+        "name": "PED \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-PED.dwg",
+        "group": "Words",
+        "size": [
+          4.67,
+          8.0
+        ],
+        "area": 18.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "PED"
+      },
+      {
+        "code": "CT-A24D-COMPACT",
+        "name": "COMPACT, 4 ft letters \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-COMPACT.dwg",
+        "group": "Words",
+        "size": [
+          5.68,
+          4.01
+        ],
+        "area": 10.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "COMPACT, 4 ft"
+      },
+      {
+        "code": "CT-A24D-BIKE-4FT",
+        "name": "BIKE, 4 ft letters \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-BIKE-4FT.dwg",
+        "group": "Words",
+        "size": [
+          2.67,
+          4.01
+        ],
+        "area": 5.6,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "BIKE, 4 ft"
+      },
+      {
+        "code": "CT-A24D-LANE-4FT",
+        "name": "LANE, 4 ft letters \u00b7 Caltrans Std. Plan A24D (2026)",
+        "file": "CT-A24D-LANE-4FT.dwg",
+        "group": "Words",
+        "size": [
+          3.17,
+          4.01
+        ],
+        "area": 5.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24D",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "LANE, 4 ft"
+      },
+      {
+        "code": "CT-A24E-LANE",
+        "name": "LANE \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-LANE.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 22.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "LANE"
+      },
+      {
+        "code": "CT-A24E-CLEAR",
+        "name": "CLEAR \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-CLEAR.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          8.0
+        ],
+        "area": 27.6,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "CLEAR"
+      },
+      {
+        "code": "CT-A24E-BIKE",
+        "name": "BIKE \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-BIKE.dwg",
+        "group": "Words",
+        "size": [
+          5.33,
+          8.0
+        ],
+        "area": 22.3,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "BIKE"
+      },
+      {
+        "code": "CT-A24E-ONLY",
+        "name": "ONLY \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-ONLY.dwg",
+        "group": "Words",
+        "size": [
+          6.0,
+          8.0
+        ],
+        "area": 21.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "ONLY"
+      },
+      {
+        "code": "CT-A24E-NO",
+        "name": "NO \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-NO.dwg",
+        "group": "Words",
+        "size": [
+          3.0,
+          8.0
+        ],
+        "area": 13.6,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "NO"
+      },
+      {
+        "code": "CT-A24E-KEEP",
+        "name": "KEEP \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-KEEP.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 23.8,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "KEEP"
+      },
+      {
+        "code": "CT-A24E-BUS",
+        "name": "BUS \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-BUS.dwg",
+        "group": "Words",
+        "size": [
+          4.67,
+          8.0
+        ],
+        "area": 19.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "BUS"
+      },
+      {
+        "code": "CT-A24E-FWY",
+        "name": "FWY \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-FWY.dwg",
+        "group": "Words",
+        "size": [
+          4.67,
+          8.0
+        ],
+        "area": 15.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "FWY"
+      },
+      {
+        "code": "CT-A24E-EXPRS",
+        "name": "EXPRS \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-EXPRS.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          8.0
+        ],
+        "area": 29.4,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "EXPRS"
+      },
+      {
+        "code": "CT-A24E-TRAIL",
+        "name": "TRAIL \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-TRAIL.dwg",
+        "group": "Words",
+        "size": [
+          7.0,
+          8.0
+        ],
+        "area": 22.7,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "TRAIL"
+      },
+      {
+        "code": "CT-A24E-HOV",
+        "name": "HOV \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-HOV.dwg",
+        "group": "Words",
+        "size": [
+          4.67,
+          8.0
+        ],
+        "area": 17.6,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "HOV"
+      },
+      {
+        "code": "CT-A24E-NORTH",
+        "name": "NORTH \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-NORTH.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          8.0
+        ],
+        "area": 30.4,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "NORTH"
+      },
+      {
+        "code": "CT-A24E-SOUTH",
+        "name": "SOUTH \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-SOUTH.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          8.02
+        ],
+        "area": 28.9,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "SOUTH"
+      },
+      {
+        "code": "CT-A24E-EAST",
+        "name": "EAST \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-EAST.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 22.0,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "EAST"
+      },
+      {
+        "code": "CT-A24E-WEST",
+        "name": "WEST \u00b7 Caltrans Std. Plan A24E (2026)",
+        "file": "CT-A24E-WEST.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          8.0
+        ],
+        "area": 23.2,
+        "source": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+        "sheet": "A24E",
+        "placement": "Base on the lane line at the word's near edge; centered in an 11 ft lane, move back to the setback",
+        "title": "WEST"
+      },
+      {
+        "code": "PM-YIELD-LINE-TRIANGLE",
+        "name": "Yield line triangle, 2 ft base x 3 ft \u00b7 LA signing and striping plan library",
+        "file": "PM-YIELD-LINE-TRIANGLE.dwg",
+        "group": "Words and symbols",
+        "size": [
+          2.0,
+          3.0
+        ],
+        "source": "LA signing and striping plan library",
+        "placement": "Base on the yield line at the lane line; first triangle starts at the lane line",
+        "title": "Yield triangle"
+      },
+      {
+        "code": "PM-BIKE-SYMBOL",
+        "name": "Bicycle symbol, 6 ft long \u00b7 LA signing and striping plan library",
+        "file": "PM-BIKE-SYMBOL.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          3.15,
+          6.0
+        ],
+        "source": "LA signing and striping plan library",
+        "placement": "Base on the bike lane line at the symbol's upstream edge; centered in a 5 ft bike lane (CA MUTCD 9E.04)",
+        "title": "Bike symbol, 6 ft"
+      },
+      {
+        "code": "PM-BIKE-ARROW",
+        "name": "Bike lane arrow \u00b7 LA signing and striping plan library",
+        "file": "PM-BIKE-ARROW.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          1.51,
+          4.39
+        ],
+        "source": "LA signing and striping plan library",
+        "placement": "Base on the bike lane line at the symbol's upstream edge; centered in a 5 ft bike lane (CA MUTCD 9E.04)",
+        "title": "Bike lane arrow, LA"
+      },
+      {
+        "code": "CT-A24F-CONTINENTAL",
+        "name": "Continental crosswalk, 1 ft bars at 1 ft spacing, 6 ft \u00b7 Caltrans Std. Plan A24F (2026)",
+        "file": "CT-A24F-CONTINENTAL.dwg",
+        "group": "Crosswalks",
+        "size": [
+          21.0,
+          6.0
+        ],
+        "area": 66.0,
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "A24F",
+        "placement": "Base at the curb corner on the near crosswalk edge; the pattern starts with a 1 ft gap at the curb, then a bar",
+        "title": "Continental crosswalk"
+      },
+      {
+        "code": "CT-A24F-TRIPLE-FOUR",
+        "name": "Triple four crosswalk, 2 x 4 ft blocks \u00b7 Caltrans Std. Plan A24F (2026)",
+        "file": "CT-A24F-TRIPLE-FOUR.dwg",
+        "group": "Crosswalks",
+        "size": [
+          22.0,
+          12.0
+        ],
+        "area": 96.0,
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "A24F",
+        "placement": "Base at the curb corner on the near crosswalk edge; the pattern starts with a 2 ft gap at the curb, then a bar",
+        "title": "Triple-four crosswalk"
+      },
+      {
+        "code": "CT-A24F-LADDER",
+        "name": "Ladder crosswalk, 1 ft lines and bars, 6 ft between lines \u00b7 Caltrans Std. Plan A24F (2026)",
+        "file": "CT-A24F-LADDER.dwg",
+        "group": "Crosswalks",
+        "size": [
+          23.17,
+          8.0
+        ],
+        "area": 115.3,
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "A24F",
+        "placement": "Base at the curb corner on the near crosswalk line",
+        "title": "Ladder crosswalk"
+      },
+      {
+        "code": "CT-A24F-DIAGONAL",
+        "name": "Diagonal crosswalk, 45 degree bars, 6 ft between lines \u00b7 Caltrans Std. Plan A24F (2026)",
+        "file": "CT-A24F-DIAGONAL.dwg",
+        "group": "Crosswalks",
+        "size": [
+          23.17,
+          8.0
+        ],
+        "area": 114.6,
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "A24F",
+        "placement": "Base at the curb corner on the near crosswalk line",
+        "title": "Diagonal crosswalk"
+      },
+      {
+        "code": "CT-A24F-BASIC",
+        "name": "Basic crosswalk, two 1 ft lines 6 ft apart \u00b7 Caltrans Std. Plan A24F (2026)",
+        "file": "CT-A24F-BASIC.dwg",
+        "group": "Crosswalks",
+        "size": [
+          23.17,
+          8.0
+        ],
+        "area": 46.3,
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "A24F",
+        "placement": "Base at the curb corner on the near crosswalk line",
+        "title": "Standard crosswalk"
+      },
+      {
+        "code": "PM-BIKE-XING-GREEN-5FT",
+        "name": "Green bike crossing dash, 5 ft bike lane; 2 ft dash, repeat every 8 ft \u00b7 LA plan library",
+        "file": "PM-BIKE-XING-GREEN-5FT.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          5,
+          2.0
+        ],
+        "placement": "Base at the upstream corner on the bike lane line; the width grows toward the curb",
+        "title": "Green bike crossing, 5 ft lane"
+      },
+      {
+        "code": "PM-BIKE-XING-GREEN-6FT",
+        "name": "Green bike crossing dash, 6 ft bike lane; 2 ft dash, repeat every 8 ft \u00b7 LA plan library",
+        "file": "PM-BIKE-XING-GREEN-6FT.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          6,
+          2.0
+        ],
+        "placement": "Base at the upstream corner on the bike lane line; the width grows toward the curb",
+        "title": "Green bike crossing, 6 ft lane"
+      },
+      {
+        "code": "PM-BIKE-XING-GREEN-6P5FT",
+        "name": "Green bike crossing dash, 6.5 ft bike lane; 2 ft dash, repeat every 8 ft \u00b7 LA plan library",
+        "file": "PM-BIKE-XING-GREEN-6P5FT.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          6.5,
+          2.0
+        ],
+        "placement": "Base at the upstream corner on the bike lane line; the width grows toward the curb",
+        "title": "Green bike crossing, 6.5 ft lane"
+      },
+      {
+        "code": "PM-BIKE-XING-GREEN-7FT",
+        "name": "Green bike crossing dash, 7 ft bike lane; 2 ft dash, repeat every 8 ft \u00b7 LA plan library",
+        "file": "PM-BIKE-XING-GREEN-7FT.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          7,
+          2.0
+        ],
+        "placement": "Base at the upstream corner on the bike lane line; the width grows toward the curb",
+        "title": "Green bike crossing, 7 ft lane"
+      },
+      {
+        "code": "PM-BIKE-XING-GREEN-8FT",
+        "name": "Green bike crossing dash, 8 ft bike lane; 2 ft dash, repeat every 8 ft \u00b7 LA plan library",
+        "file": "PM-BIKE-XING-GREEN-8FT.dwg",
+        "group": "Bicycle markings",
+        "size": [
+          8,
+          2.0
+        ],
+        "placement": "Base at the upstream corner on the bike lane line; the width grows toward the curb",
+        "title": "Green bike crossing, 8 ft lane"
+      },
+      {
+        "code": "PM-KEEP-CLEAR",
+        "name": "KEEP CLEAR, two-line legend from Caltrans A24E words, 31.9893 ft between lines",
+        "file": "PM-KEEP-CLEAR.dwg",
+        "group": "Words",
+        "size": [
+          8.0,
+          47.98
+        ],
+        "placement": "Base on the crosswalk or limit line at the lane line; legend starts 8 ft past the line, centered in an 11 ft lane",
+        "title": "KEEP CLEAR"
+      },
+      {
+        "code": "PM-BUS-ONLY",
+        "name": "BUS ONLY, two-line legend from Caltrans A24E words, 31.9893 ft between lines",
+        "file": "PM-BUS-ONLY.dwg",
+        "group": "Words",
+        "size": [
+          6.0,
+          47.98
+        ],
+        "placement": "Base on the crosswalk or limit line at the lane line; legend starts 8 ft past the line, centered in an 11 ft lane",
+        "title": "BUS ONLY"
+      },
+      {
+        "code": "PM-WAIT-HERE",
+        "name": "WAIT HERE, two-line legend from Caltrans A24D words, 31.9858 ft between lines",
+        "file": "PM-WAIT-HERE.dwg",
+        "group": "Words",
+        "size": [
+          6.33,
+          47.98
+        ],
+        "placement": "Base on the limit line at the lane line; legend 8 ft before the line, centered in an 11 ft lane (LADOT S-517.0)",
+        "title": "WAIT HERE"
+      },
+      {
+        "code": "PM-YIELD-LINE-DYN",
+        "name": "Yield line; linear grip sets the length, triangles repeat \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-YIELD-LINE-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Yield line"
+      },
+      {
+        "code": "PM-THRU-LEFT-ARROW-DYN",
+        "name": "Through and left arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-THRU-LEFT-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Through and left arrow"
+      },
+      {
+        "code": "PM-ARROW-SET-DYN",
+        "name": "Arrow set; visibility picks the arrow, five flip grips \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-ARROW-SET-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Arrow set"
+      },
+      {
+        "code": "PM-BIKE-LANE-GREEN-DYN",
+        "name": "Green bike lane panel, 7 x 25 ft, bike symbol and arrow; rotation \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-BIKE-LANE-GREEN-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Green bike lane panel, 7 ft"
+      },
+      {
+        "code": "PM-BIKE-LEFT-THRU-ARROW-DYN",
+        "name": "Bike left and through arrow; rotation \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-BIKE-LEFT-THRU-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Bike left and through arrow"
+      },
+      {
+        "code": "PM-BIKE-LANE-GREEN-5FT-DYN",
+        "name": "Green bike lane panels, 5 x 50 ft, two bike symbols and arrows \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-BIKE-LANE-GREEN-5FT-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Green bike lane panels, 5 ft"
+      },
+      {
+        "code": "PM-LEFT-TURN-CALMING-10FT",
+        "name": "Left turn calming curb, 10 ft \u00b7 LA plan library",
+        "file": "PM-LEFT-TURN-CALMING-10FT.dwg",
+        "group": "Raised elements",
+        "placement": "Base at the upstream end, centered on the element; snap to the centerline or the left turn path",
+        "title": "Left turn calming curb, 10 ft"
+      },
+      {
+        "code": "PM-LEFT-TURN-CALMING-3FT",
+        "name": "Left turn calming bump, 3 ft \u00b7 LA plan library",
+        "file": "PM-LEFT-TURN-CALMING-3FT.dwg",
+        "group": "Raised elements",
+        "placement": "Base at the upstream end, centered on the element; snap to the centerline or the left turn path",
+        "title": "Left turn calming bump, 3 ft"
+      },
+      {
+        "code": "PM-CURB-STOP-DYN",
+        "name": "Curb stop (wheel stop), 6 ft \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-CURB-STOP-DYN.dwg",
+        "group": "Raised elements",
+        "dynamic": "Dynamic block",
+        "title": "Wheel stop, 6 ft"
+      },
+      {
+        "code": "PM-LEFT-ARROW-DYN",
+        "name": "Left turn arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-LEFT-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Left turn arrow"
+      },
+      {
+        "code": "PM-RIGHT-ARROW-DYN",
+        "name": "Right turn arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-RIGHT-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Right turn arrow"
+      },
+      {
+        "code": "PM-LEFT-RIGHT-ARROW-DYN",
+        "name": "Left and right arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-LEFT-RIGHT-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Left and right arrow"
+      },
+      {
+        "code": "PM-THRU-ARROW-DYN",
+        "name": "Through arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-THRU-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Through arrow"
+      },
+      {
+        "code": "PM-THRU-RIGHT-ARROW-DYN",
+        "name": "Through and right arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-THRU-RIGHT-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Through and right arrow"
+      },
+      {
+        "code": "PM-MERGE-ARROW-DYN",
+        "name": "Lane reduction (merge) arrow; existing, remove and proposed states \u00b7 dynamic \u00b7 LA plan library",
+        "file": "PM-MERGE-ARROW-DYN.dwg",
+        "group": "Dynamic blocks",
+        "dynamic": "Dynamic block",
+        "title": "Merge arrow"
+      },
+      {
+        "code": "PM-LANE-DEFENDER-15FT",
+        "name": "Lane defender, 15 ft \u00b7 LA plan library",
+        "file": "PM-LANE-DEFENDER-15FT.dwg",
+        "group": "Raised elements",
+        "title": "Lane defender, 15 ft"
+      }
+    ],
+    "note": "True size, one unit = one foot. Each drawing opens as one block insert on layer P-PMARK; block geometry is a SOLID hatch with its outline on layer 0, ByBlock. Base point: the middle of an arrow's tail, or the bottom center of a word or symbol (top center for yield line triangles, which sit on the line). Caltrans blocks follow the 2026 Standard Plans; (R) arrows are mirror images, as the plans direct. Stripes are drawn with line types (STRIPING-PLAN.lin), not blocks. Plan-library blocks are at true size. Green bike crossing dashes (PM-BIKE-XING) repeat every 8 ft along the crossing path (ARRAYPATH). Raised elements are plan outlines at true size.",
+    "downloads": [
+      {
+        "label": "PAVEMENT-MARKING-LIBRARY.dwg",
+        "path": "downloads/markings/cad/PAVEMENT-MARKING-LIBRARY.dwg",
+        "note": "every static marking block in one drawing, one 24 x 36 sheet per group, for the Blocks palette, DesignCenter or a tool palette"
+      },
+      {
+        "label": "STRIPING-PLAN.lin",
+        "path": "downloads/cad-tools/STRIPING-PLAN.lin",
+        "note": "striping line types from LA plan sets: lane line, two-way left-turn lane, bike lane, cat track, dotted extension and their remove patterns, in feet"
+      },
+      {
+        "label": "SIGNAL-PLAN.lin",
+        "path": "downloads/cad-tools/SIGNAL-PLAN.lin",
+        "note": "signal and electrical line types: conduit, remove conduit, remove equipment, substructure, abandon, in feet"
+      },
+      {
+        "label": "SURVEY-UTILITY.lin",
+        "path": "downloads/cad-tools/SURVEY-UTILITY.lin",
+        "note": "survey and utility line types: painted and plain utility lines, fences, slopes, edge of pavement, in plotted inches"
+      },
+      {
+        "label": "STRIPING-PLAN-LIBRARY.dwg",
+        "path": "downloads/markings/cad/STRIPING-PLAN-LIBRARY.dwg",
+        "note": "every block from the LA signing and striping plan library in one drawing, grips and visibility states intact"
+      },
+      {
+        "label": "SIGNAL-PLAN-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-PLAN-LIBRARY.dwg",
+        "note": "every block from the LA traffic signal plan library in one drawing (signals, arrows, sign posts, site items), grips and visibility states intact"
+      }
+    ]
+  },
+  "signals/cad": {
+    "title": "Signal and survey blocks",
+    "groups": [
+      "Annotation",
+      "Overhead signs",
+      "Poles and mast arms",
+      "Lighting",
+      "Detection",
+      "Signal heads",
+      "Cabinets and conduit",
+      "Sign posts",
+      "Existing and site features",
+      "Survey symbols"
+    ],
+    "references": {
+      "Caltrans CADD Users Manual \u00b7 cell library (Traffic / Electrical)": "https://dot.ca.gov/programs/design/manual-cadd-users-manual",
+      "Caltrans 2026 Standard Plans ES-series (PDF)": "https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-standard-plans_locked-final-a11y.pdf",
+      "LADOT Red Book 2026 \u00b7 Traffic Signal Symbols (S-50.1)": "https://ladot.lacity.gov/sites/default/files/2026-04/red-book-2026.pdf",
+      "LADOT Drafting Standards \u00b7 Signal and Civil Symbols": "https://ladot.lacity.gov/sites/default/files/documents/final-drafting-manual.pdf",
+      "Traffic signal guidance": "topics/signals/",
+      "Caltrans publications": "caltrans/"
+    },
+    "blocks": [
+      {
+        "code": "CT-ES1A-AB",
+        "name": "Abandon. if applied to conduit, remove conductors \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-AB.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-BC",
+        "name": "Install pull box in existing conduit run \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-BC.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-CB",
+        "name": "Install conduit into existing pull box \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-CB.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-CC",
+        "name": "Connect new and existing conduit. remove existing conductors and install conductors as indicated \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-CC.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-CF",
+        "name": "Conduit to remain for future use. remove conductors. install pull tape \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-CF.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-DH",
+        "name": "Detector handhole \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-DH.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-FA",
+        "name": "Foundation to be abandoned \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-FA.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-IS",
+        "name": "Install sign on signal mast arm \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-IS.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NS",
+        "name": "No slip base on standard \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NS.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-PEC",
+        "name": "Photoelectric control \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-PEC.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-PEU",
+        "name": "Photoelectric unit \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-PEU.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-RC",
+        "name": "Equipment or material to be removed and become the property of the contractor \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-RC.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-RL",
+        "name": "Relocate equipment \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-RL.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-RR",
+        "name": "Remove and reuse equipment \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-RR.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-RS",
+        "name": "Remove and salvage equipment \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-RS.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-SC",
+        "name": "Splice new to existing conductors \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-SC.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-SD",
+        "name": "Service disconnect \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-SD.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-TSP",
+        "name": "Telephone service point \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-TSP.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NCE",
+        "name": "New city electrolier \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NCE.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NFFE",
+        "name": "New electrolier foundation (future installation) \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NFFE.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NLOWP",
+        "name": "New luminaire on wood pole \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NLOWP.dwg",
+        "group": "Lighting",
+        "size": [
+          0.65,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ECE",
+        "name": "Existing city electrolier \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ECE.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-EELECT",
+        "name": "Existing non-standard electrolier (see project legend) \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-EELECT.dwg",
+        "group": "Lighting",
+        "size": [
+          0.68,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-EFFE",
+        "name": "Existing electrolier foundation (future installation) \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-EFFE.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ESOWLM",
+        "name": "Existing soffit or wall-mounted luminaire to be modified as specified \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ESOWLM.dwg",
+        "group": "Lighting",
+        "size": [
+          0.78,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ESOWLU",
+        "name": "Existing soffit or wall-mounted luminaire to remain unmodified \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ESOWLU.dwg",
+        "group": "Lighting",
+        "size": [
+          0.78,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NF70W",
+        "name": "Flush-mounted soffit luminaire \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NF70W.dwg",
+        "group": "Lighting",
+        "size": [
+          0.78,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NW70W",
+        "name": "Wall-mounted luminaire \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NW70W.dwg",
+        "group": "Lighting",
+        "size": [
+          0.64,
+          0.5
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NP70W",
+        "name": "Pendant soffit luminaire \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NP70W.dwg",
+        "group": "Lighting",
+        "size": [
+          0.86,
+          0.4
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NELECT",
+        "name": "New non-standard electrolier (see project legend) \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NELECT.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ELOWP",
+        "name": "Existing luminaire on wood pole \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ELOWP.dwg",
+        "group": "Lighting",
+        "size": [
+          0.66,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT15",
+        "name": "New lighting standard Type 15 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT15.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT15D",
+        "name": "New lighting standard Type 15D \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT15D.dwg",
+        "group": "Lighting",
+        "size": [
+          1.27,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT15DS",
+        "name": "New 15D structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT15DS.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT15S",
+        "name": "New 15 structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT15S.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT21",
+        "name": "New lighting standard Type 21 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT21.dwg",
+        "group": "Lighting",
+        "size": [
+          0.68,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT21D",
+        "name": "New lighting standard Type 21D \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT21D.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT21S",
+        "name": "New 21 structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT21S.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT30",
+        "name": "New lighting standard Type 30 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT30.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT21DS",
+        "name": "New 21D structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT21DS.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT32",
+        "name": "New lighting standard Type 32 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT32.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-NT31",
+        "name": "New lighting standard Type 31 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-NT31.dwg",
+        "group": "Lighting",
+        "size": [
+          0.67,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET15",
+        "name": "Existing lighting standard Type 15 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET15.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET15D",
+        "name": "Existing lighting standard Type 15D \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET15D.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET15DS",
+        "name": "Existing 15D structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET15DS.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET15S",
+        "name": "Existing 15 structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET15S.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET21",
+        "name": "Existing lighting standard Type 21 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET21.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET21D",
+        "name": "Existing lighting standard Type 21D \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET21D.dwg",
+        "group": "Lighting",
+        "size": [
+          1.3,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET21DS",
+        "name": "Existing 21D structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET21DS.dwg",
+        "group": "Lighting",
+        "size": [
+          1.29,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET21S",
+        "name": "Existing 21 structure \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET21S.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET30",
+        "name": "Existing lighting standard Type 30 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET30.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.33
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET31",
+        "name": "Existing lighting standard Type 31 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET31.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-ET32",
+        "name": "Existing lighting standard Type 32 \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-ET32.dwg",
+        "group": "Lighting",
+        "size": [
+          0.69,
+          0.32
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1A-BPN",
+        "name": "Pedestrian barricade, type as indicated on plan \u00b7 Caltrans Std. Plan ES-1A (2026)",
+        "file": "CT-ES1A-BPN.dwg",
+        "group": "Annotation",
+        "size": [
+          0.4,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1A"
+      },
+      {
+        "code": "CT-ES1B-EDPIS",
+        "name": "Existing double post, single sign \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EDPIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          1.06,
+          0.13
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EIBMS",
+        "name": "Existing single sign mounted on structure \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EIBMS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.1
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EISWL",
+        "name": "Existing double post, single sign with electrolier \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EISWL.dwg",
+        "group": "Overhead signs",
+        "size": [
+          1.05,
+          0.37
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESCDIS",
+        "name": "Existing single post, double sign, balanced butterfly \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESCDIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESCMIS",
+        "name": "Existing single post, single sign, balanced butterfly \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESCMIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESGN1PELECT",
+        "name": "Existing single post, single sign, full cantilever with electrolier \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESGN1PELECT.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.78,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESSMIS",
+        "name": "Existing single post, single sign, full cantilever \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESSMIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.91,
+          0.11
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NCFB",
+        "name": "New flashing beacon with types 9, 9A or 9B sign unless otherwise specified or indicated \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NCFB.dwg",
+        "group": "Signal heads",
+        "size": [
+          1.12,
+          0.44
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NDPIS",
+        "name": "New double post, single sign \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NDPIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          1.07,
+          0.13
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NFBARM",
+        "name": "New flashing beacon (one vehicle signal head with backplate and visor) \"R\" indicates red indication \"Y\" indicates yellow indication \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NFBARM.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.68,
+          0.28
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NIBMS",
+        "name": "New single sign mounted on structure \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NIBMS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.1
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NISWL",
+        "name": "New double post, single sign with electrolier \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NISWL.dwg",
+        "group": "Overhead signs",
+        "size": [
+          1.07,
+          0.35
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSCDIS",
+        "name": "New single post, double sign, balanced butterfly \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSCDIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.31
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSCMIS",
+        "name": "New single post, single sign, balanced butterfly \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSCMIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.81,
+          0.21
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSGN1PELECT",
+        "name": "New single post, single sign, full cantilever with electrolier \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSGN1PELECT.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.78,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSSMIS",
+        "name": "New single post, single sign, full cantilever \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSSMIS.dwg",
+        "group": "Overhead signs",
+        "size": [
+          0.91,
+          0.1
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EFBARM",
+        "name": "Existing flashing beacon (one vehicle signal head with backplate and visor) \"R\" indicates red indication \"Y\" indicates yellow indication \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EFBARM.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.68,
+          0.28
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NM15FB",
+        "name": "New flashing beacon with Type 15-FBS standard and a sign. \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NM15FB.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.55,
+          0.78
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EM15FB",
+        "name": "Existing flashing beacon with Type 15-FBS standard and a sign. \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EM15FB.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.57,
+          0.78
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ECFB",
+        "name": "Existing flashing beacon with types 9, 9A or 9B sign unless otherwise specified or indicated \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ECFB.dwg",
+        "group": "Signal heads",
+        "size": [
+          1.12,
+          0.44
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NWPP",
+        "name": "New wood pole, \"U\" indicates utility owned \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NWPP.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.47,
+          0.24
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EPGUY",
+        "name": "Existing pole guy with anchor \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EPGUY.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.06,
+          0.42
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NPGUY",
+        "name": "New pole guy with anchor \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NPGUY.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.06,
+          0.42
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ETDC",
+        "name": "Existing telephone demarcation cabinet \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ETDC.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.3,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NTDC",
+        "name": "New telephone demarcation cabinet \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NTDC.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.3,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ETIII",
+        "name": "Existing service equipment enclosure Type III, door indicates front of enclosure \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ETIII.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.48,
+          0.45
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NTIII",
+        "name": "New service equipment enclosure Type III, door indicates front of enclosure \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NTIII.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.43,
+          0.4
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NPMUT",
+        "name": "New utility transformer - ground mounted \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NPMUT.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.3,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EPMUT",
+        "name": "Existing utility transformer - ground mounted \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EPMUT.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.3,
+          0.3
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ER",
+        "name": "Existing conduit riser attached to the structure or service pole \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ER.dwg",
+        "group": "Lighting",
+        "size": [
+          0.55,
+          0.4
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NR",
+        "name": "New conduit riser attached to the structure or service pole \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NR.dwg",
+        "group": "Lighting",
+        "size": [
+          0.55,
+          0.4
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EPBAR",
+        "name": "Existing pedestrian barricade \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EPBAR.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.7,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NPBAR",
+        "name": "New pedestrian barricade \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NPBAR.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.7,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EPSH",
+        "name": "Existing pedestrian signal head \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EPSH.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.68,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NPSH",
+        "name": "New pedestrian signal head \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NPSH.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.68,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESFAV",
+        "name": "Existing vehicle signal head with angle visor \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESFAV.dwg",
+        "group": "Signal heads",
+        "size": [
+          1.12,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSFAV",
+        "name": "New vehicle signal head with angle visor \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSFAV.dwg",
+        "group": "Signal heads",
+        "size": [
+          1.12,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NSMS",
+        "name": "New vehicle signal head consisting of red, yellow and green sections (l, lg, pv, 8 and phbf modify it) \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NSMS.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.82,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-ESMS",
+        "name": "Existing vehicle signal head consisting of red, yellow and green sections (l, lg, pv, 8 and phbf modify it) \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-ESMS.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.87,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N312LA",
+        "name": "New vehicle signal head consisting of red, yellow, and green left arrow sections (typical) \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N312LA.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.82,
+          0.33
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E312LA",
+        "name": "Existing vehicle signal head consisting of red, yellow, and green left arrow sections (typical) \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E312LA.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.82,
+          0.33
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E12UA",
+        "name": "Existing vehicle signal head consisting of red and yellow sections with an up green arrow section \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E12UA.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.82,
+          0.24
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N12UA",
+        "name": "New vehicle signal head consisting of red and yellow sections with an up green arrow section \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N12UA.dwg",
+        "group": "Signal heads",
+        "size": [
+          0.82,
+          0.24
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E21TS",
+        "name": "Existing Type 21TS standard with vehicle signal head, pedestrian signal head, and luminaire \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E21TS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.94,
+          0.94
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N21TS",
+        "name": "New Type 21TS standard with vehicle signal head, pedestrian signal head, and luminaire \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N21TS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.78,
+          0.9
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NTYPE1",
+        "name": "New Type 1 standard with attached vehicle signal heads \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NTYPE1.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.9,
+          0.59
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E170",
+        "name": "Existing controller assembly, door indicates front of cabinet \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E170.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.6,
+          0.22
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NCNTRLCAB",
+        "name": "New controller assembly, door indicates front of cabinet \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NCNTRLCAB.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.59,
+          0.22
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EGP",
+        "name": "Existing guard post \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EGP.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.12,
+          0.12
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NEVD",
+        "name": "New optical detector for the emergency vehicle detection \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NEVD.dwg",
+        "group": "Detection",
+        "size": [
+          0.66,
+          0.23
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EEVD",
+        "name": "Existing optical detector for the emergency vehicle detection \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EEVD.dwg",
+        "group": "Detection",
+        "size": [
+          0.56,
+          0.23
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-NMSWLS",
+        "name": "New standard with luminaire and signal mast arms and attached vehicle signal heads \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-NMSWLS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.18,
+          0.96
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EMSWLS",
+        "name": "Existing standard with luminaire and signal mast arms and attached vehicle signal heads \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EMSWLS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.18,
+          0.98
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E15TS",
+        "name": "Existing Type 15TS standard with vehicle signal head, pedestrian signal head, and luminaire \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E15TS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.94,
+          0.95
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N15TS",
+        "name": "New Type 15TS standard with vehicle signal head, pedestrian signal head, and luminaire \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N15TS.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.78,
+          0.9
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-EPPB",
+        "name": "Existing post with push button \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-EPPB.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.2,
+          0.21
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED",
+        "name": "Existing Type 1 standard with attached vehicle signal heads \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.95,
+          0.61
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "name": "New standard with a signal mast arm, attached vehicle signal heads and street name sign \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.18,
+          0.86
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "name": "Existing standard with a signal mast arm, attached vehicle signal heads and street name sign \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          1.43,
+          0.86
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1B-N-POST-WITH-PUSH-BUTTON",
+        "name": "New post with push button \u00b7 Caltrans Std. Plan ES-1B (2026)",
+        "file": "CT-ES1B-N-POST-WITH-PUSH-BUTTON.dwg",
+        "group": "Poles and mast arms",
+        "size": [
+          0.2,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1B"
+      },
+      {
+        "code": "CT-ES1C-N-DETECTION-DEVICE",
+        "name": "New detection device m = microwave sensor v = video detection sensor \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-DETECTION-DEVICE.dwg",
+        "group": "Detection",
+        "size": [
+          0.62,
+          0.24
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-DETECTION-DEVICE",
+        "name": "Existing detection device m = microwave sensor v = video detection sensor \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-DETECTION-DEVICE.dwg",
+        "group": "Detection",
+        "size": [
+          0.62,
+          0.24
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-TYPE-C-LOOP-DETECTOR",
+        "name": "Existing Type C loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-TYPE-C-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.28
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-TYPE-B-LOOP-DETECTOR",
+        "name": "Existing Type B loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-TYPE-B-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.78,
+          0.78
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-TYPE-D-LOOP-DETECTOR",
+        "name": "Existing Type D loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-TYPE-D-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-TYPE-C-LOOP-DETECTOR",
+        "name": "New Type C loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-TYPE-C-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.28
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-TYPE-B-LOOP-DETECTOR",
+        "name": "New Type B loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-TYPE-B-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.78,
+          0.78
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-TYPE-D-LOOP-DETECTOR",
+        "name": "New Type D loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-TYPE-D-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-TYPE-Q-LOOP-DETECTOR",
+        "name": "Existing Type Q loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-TYPE-Q-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-TYPE-Q-LOOP-DETECTOR",
+        "name": "New Type Q loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-TYPE-Q-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-TYPE-A-LOOP-DETECTOR",
+        "name": "Existing Type A loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-TYPE-A-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-TYPE-A-LOOP-DETECTOR",
+        "name": "New Type A loop detector. outline of saw cut shown \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-TYPE-A-LOOP-DETECTOR.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.55
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION",
+        "name": "New microwave or video detection zone \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION.dwg",
+        "group": "Detection",
+        "size": [
+          1.25,
+          0.47
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION",
+        "name": "Existing microwave or video detection zone \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION.dwg",
+        "group": "Detection",
+        "size": [
+          1.25,
+          0.47
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN",
+        "name": "Existing radar speed feedback sign \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN.dwg",
+        "group": "Detection",
+        "size": [
+          0.64,
+          0.68
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-ENCLOSURE-BOND",
+        "name": "Enclosure bond \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-ENCLOSURE-BOND.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.26,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-CIRCUIT-BREAKER",
+        "name": "Circuit breaker \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-CIRCUIT-BREAKER.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.75,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-RECEPTACLE",
+        "name": "Receptacle \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-RECEPTACLE.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.27,
+          0.4
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-CONTACTOR-NC-CONTACT",
+        "name": "Contactor, NC contact \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-CONTACTOR-NC-CONTACT.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.72,
+          0.28
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-TERMINAL-BLOCKS",
+        "name": "Terminal blocks \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-TERMINAL-BLOCKS.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.2,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-CONTACTOR-NO-CONTACT",
+        "name": "Contactor, NO contact \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-CONTACTOR-NO-CONTACT.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.72,
+          0.2
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-TIE-POINT",
+        "name": "Tie point \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-TIE-POINT.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.72,
+          0.08
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-CONTACTOR-COIL",
+        "name": "Contactor coil \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-CONTACTOR-COIL.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.72,
+          0.18
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-GROUNDING-ELECTRODE",
+        "name": "Grounding electrode \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-GROUNDING-ELECTRODE.dwg",
+        "group": "Cabinets and conduit",
+        "size": [
+          0.24,
+          0.42
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC",
+        "name": "Existing roadway sensor, piezoelectric axle sensor unless otherwise indicated \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.08
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC",
+        "name": "New roadway sensor, piezoelectric axle sensor unless otherwise indicated \u00b7 Caltrans Std. Plan ES-1C (2026)",
+        "file": "CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC.dwg",
+        "group": "Detection",
+        "size": [
+          0.55,
+          0.08
+        ],
+        "source": "https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications/individual-standard-plans-in-dgn-format-2026-standards",
+        "sheet": "ES-1C"
+      },
+      {
+        "code": "SG-STANDARD-DYN",
+        "name": "Signal standard \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-STANDARD-DYN.dwg",
+        "group": "Poles and mast arms",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-STANDARD-T3-DYN",
+        "name": "Signal standard, T3 \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-STANDARD-T3-DYN.dwg",
+        "group": "Poles and mast arms",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-STANDARD-T5-DYN",
+        "name": "Signal standard, T5 \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-STANDARD-T5-DYN.dwg",
+        "group": "Poles and mast arms",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PUSH-BUTTON-POST-DYN",
+        "name": "Push button post \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PUSH-BUTTON-POST-DYN.dwg",
+        "group": "Poles and mast arms",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PED-PUSH-BUTTON-DYN",
+        "name": "Pedestrian push button \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PED-PUSH-BUTTON-DYN.dwg",
+        "group": "Poles and mast arms",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VEHICLE-HEAD-RYG-DYN",
+        "name": "Vehicle signal head, red, yellow and green \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VEHICLE-HEAD-RYG-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+        "name": "Vehicle signal head, red, yellow and green arrows \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VEHICLE-HEAD-R-YG-ARROWS-DYN",
+        "name": "Vehicle signal head, red ball with yellow and green arrows \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VEHICLE-HEAD-R-YG-ARROWS-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN",
+        "name": "Vehicle signal head with green up arrow \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-YG-ARROW-SECTIONS-DYN",
+        "name": "Yellow and green arrow sections \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-YG-ARROW-SECTIONS-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-GREEN-ARROW-SECTION-DYN",
+        "name": "Green arrow section \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-GREEN-ARROW-SECTION-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-RYG-LOUVERED-DYN",
+        "name": "Louvered red, yellow and green head \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-RYG-LOUVERED-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LONG-VISOR-DYN",
+        "name": "Long visor \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LONG-VISOR-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-BEVEL-VISOR-DYN",
+        "name": "Bevel visor \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-BEVEL-VISOR-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PED-HEAD-DYN",
+        "name": "Pedestrian signal head \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PED-HEAD-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-FLASHING-BEACON-DYN",
+        "name": "Flashing beacon \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-FLASHING-BEACON-DYN.dwg",
+        "group": "Signal heads",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-DYN",
+        "name": "Loop detector, 6 ft round \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-PAIR-DYN",
+        "name": "Loop detectors, 6 ft round pair \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-PAIR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-OCTAGON-DYN",
+        "name": "Loop detector, 6 ft octagon \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-OCTAGON-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-OCTAGON-PAIR-DYN",
+        "name": "Loop detectors, 6 ft octagon pair \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-OCTAGON-PAIR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-NON-BIKE-PAIR-DYN",
+        "name": "Loop detectors, 6 ft pair, not bicycle \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-NON-BIKE-PAIR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-6FT-COMBO-BIKE-DYN",
+        "name": "Loop detector, 6 ft combination bicycle \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-6FT-COMBO-BIKE-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-3FT-BIKE-DYN",
+        "name": "Bicycle loop detector, 3 ft \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-3FT-BIKE-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-3FT-BIKE-PAIR-DYN",
+        "name": "Bicycle loop detectors, 3 ft pair \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-3FT-BIKE-PAIR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-8X6FT-OCTAGON-DYN",
+        "name": "Loop detector, 8 x 6 ft octagon \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-8X6FT-OCTAGON-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LOOP-TRANSIT-DYN",
+        "name": "Transit loop detector \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LOOP-TRANSIT-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VIDEO-CAMERA-DYN",
+        "name": "Video camera \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VIDEO-CAMERA-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VIDEO-DETECTOR-DYN",
+        "name": "Video detection camera \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VIDEO-DETECTOR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-OVERHEAD-DETECTOR-DYN",
+        "name": "Overhead detector \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-OVERHEAD-DETECTOR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-OPTICAL-DETECTOR-DYN",
+        "name": "Optical (emergency vehicle) detector \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-OPTICAL-DETECTOR-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PHOTO-ENFORCEMENT-CAMERA-DYN",
+        "name": "Photo enforcement camera \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PHOTO-ENFORCEMENT-CAMERA-DYN.dwg",
+        "group": "Detection",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-CONTROLLER-DYN",
+        "name": "Controller cabinet \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-CONTROLLER-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-COMMUNICATION-CABINET-DYN",
+        "name": "Communication cabinet \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-COMMUNICATION-CABINET-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-VIDEO-CAMERA-CABINET-DYN",
+        "name": "Video camera cabinet \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-VIDEO-CAMERA-CABINET-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-FIBER-SPLICE-VAULT-DYN",
+        "name": "Fiber splice vault \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-FIBER-SPLICE-VAULT-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PULL-BOX-2-DYN",
+        "name": "Pull box, symbol 2 \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PULL-BOX-2-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-PULL-BOX-3-DYN",
+        "name": "Pull box, symbol 3 \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-PULL-BOX-3-DYN.dwg",
+        "group": "Cabinets and conduit",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-CONDUIT-BREAK",
+        "name": "Conduit break \u00b7 LA plan library",
+        "file": "SG-CONDUIT-BREAK.dwg",
+        "group": "Cabinets and conduit"
+      },
+      {
+        "code": "SG-LUMINAIRE-DYN",
+        "name": "Luminaire \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LUMINAIRE-DYN.dwg",
+        "group": "Lighting",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LUMINAIRE-ARM-DYN",
+        "name": "Luminaire with arm \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SG-LUMINAIRE-ARM-DYN.dwg",
+        "group": "Lighting",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SG-LUMINAIRE-NO-ARM-E",
+        "name": "Existing luminaire without arm \u00b7 LA plan library",
+        "file": "SG-LUMINAIRE-NO-ARM-E.dwg",
+        "group": "Lighting"
+      },
+      {
+        "code": "SG-NOTE-FLAG",
+        "name": "Note flag with attribute \u00b7 LA plan library",
+        "file": "SG-NOTE-FLAG.dwg",
+        "group": "Annotation"
+      },
+      {
+        "code": "SG-NOTE-BOX",
+        "name": "Boxed note with attribute \u00b7 LA plan library",
+        "file": "SG-NOTE-BOX.dwg",
+        "group": "Annotation"
+      },
+      {
+        "code": "SG-NOTE-STANDARD-NUMBER",
+        "name": "Standard number circle with attribute \u00b7 LA plan library",
+        "file": "SG-NOTE-STANDARD-NUMBER.dwg",
+        "group": "Annotation"
+      },
+      {
+        "code": "SN-SIGN-POST-DYN",
+        "name": "Sign and post \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SN-SIGN-POST-DYN.dwg",
+        "group": "Sign posts",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SN-SIGN-DYN",
+        "name": "Sign (face line) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SN-SIGN-DYN.dwg",
+        "group": "Sign posts",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-POWER-POLE-DYN",
+        "name": "Power pole \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-POWER-POLE-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-POWER-POLE-GUY-ANCHOR-DYN",
+        "name": "Power pole with guy anchor \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-POWER-POLE-GUY-ANCHOR-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-FIRE-HYDRANT-DYN",
+        "name": "Fire hydrant \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-FIRE-HYDRANT-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-VALVE-DYN",
+        "name": "Valve \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-VALVE-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-METER-DYN",
+        "name": "Meter \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-METER-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-MAILBOX-DYN",
+        "name": "Mailbox \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-MAILBOX-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-BUS-BENCH-DYN",
+        "name": "Bus bench \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-BUS-BENCH-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-NEWS-RACK-DYN",
+        "name": "News rack \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-NEWS-RACK-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-BIKE-RACK-DYN",
+        "name": "Bike rack \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-BIKE-RACK-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-PALM-TREE-DYN",
+        "name": "Palm tree \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-PALM-TREE-DYN.dwg",
+        "group": "Existing and site features",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-TREE-E",
+        "name": "Existing tree \u00b7 LA plan library",
+        "file": "SV-TREE-E.dwg",
+        "group": "Existing and site features"
+      },
+      {
+        "code": "SV-WATER-VALVE",
+        "name": "Water valve (survey) \u00b7 LA plan library",
+        "file": "SV-WATER-VALVE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-GAS-VALVE",
+        "name": "Gas valve (survey) \u00b7 LA plan library",
+        "file": "SV-GAS-VALVE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-IRRIGATION-CONTROL-VALVE",
+        "name": "Irrigation control valve (survey) \u00b7 LA plan library",
+        "file": "SV-IRRIGATION-CONTROL-VALVE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-POST-INDICATOR-VALVE",
+        "name": "Post indicator valve (survey) \u00b7 LA plan library",
+        "file": "SV-POST-INDICATOR-VALVE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-BACKFLOW-PREVENTER-DYN",
+        "name": "Backflow preventer (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-BACKFLOW-PREVENTER-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-WATER-METER-DYN",
+        "name": "Water meter (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-WATER-METER-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-GAS-METER-DYN",
+        "name": "Gas meter (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-GAS-METER-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-PARKING-METER-DYN",
+        "name": "Parking meter (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-PARKING-METER-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-MANHOLE-DYN",
+        "name": "Manhole (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-MANHOLE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-MANHOLE-STORM-DRAIN",
+        "name": "Storm drain manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-STORM-DRAIN.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MANHOLE-SEWER",
+        "name": "Sanitary sewer manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-SEWER.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MANHOLE-ELECTRIC",
+        "name": "Electric manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-ELECTRIC.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MANHOLE-TELEPHONE",
+        "name": "Telephone manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-TELEPHONE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MANHOLE-WATER",
+        "name": "Water manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-WATER.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MANHOLE-UNKNOWN",
+        "name": "Unknown manhole (survey) \u00b7 LA plan library",
+        "file": "SV-MANHOLE-UNKNOWN.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-SEWER-CLEANOUT",
+        "name": "Sewer cleanout (survey) \u00b7 LA plan library",
+        "file": "SV-SEWER-CLEANOUT.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-MONITORING-WELL",
+        "name": "Monitoring well (survey) \u00b7 LA plan library",
+        "file": "SV-MONITORING-WELL.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-WELL",
+        "name": "Well (survey) \u00b7 LA plan library",
+        "file": "SV-WELL.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-VENT",
+        "name": "Vent (survey) \u00b7 LA plan library",
+        "file": "SV-VENT.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-ELECTRIC-OUTLET",
+        "name": "Electric outlet (survey) \u00b7 LA plan library",
+        "file": "SV-ELECTRIC-OUTLET.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-UTILITY-POLE-DYN",
+        "name": "Utility pole (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-UTILITY-POLE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-GUY-WIRE-DYN",
+        "name": "Guy wire (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-GUY-WIRE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-POLE-DYN",
+        "name": "Pole (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-POLE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-LIGHT-POLE-DYN",
+        "name": "Light pole (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-LIGHT-POLE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-STREET-LIGHT-DYN",
+        "name": "Street light (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-STREET-LIGHT-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-TRAFFIC-SIGNAL-BASE",
+        "name": "Traffic signal pole base (survey) \u00b7 LA plan library",
+        "file": "SV-TRAFFIC-SIGNAL-BASE.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-RAILROAD-SIGN",
+        "name": "Railroad crossing sign (survey) \u00b7 LA plan library",
+        "file": "SV-RAILROAD-SIGN.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-SIGN-DYN",
+        "name": "Sign (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-SIGN-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-TREE-DYN",
+        "name": "Tree (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-TREE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-TREE-PALM",
+        "name": "Palm tree (survey) \u00b7 LA plan library",
+        "file": "SV-TREE-PALM.dwg",
+        "group": "Survey symbols"
+      },
+      {
+        "code": "SV-TREE-PINE-DYN",
+        "name": "Pine tree (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-TREE-PINE-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-TREE-STUMP-DYN",
+        "name": "Tree stump (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-TREE-STUMP-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      },
+      {
+        "code": "SV-SHRUB-DYN",
+        "name": "Shrub (survey) \u00b7 dynamic \u00b7 LA plan library",
+        "file": "SV-SHRUB-DYN.dwg",
+        "group": "Survey symbols",
+        "dynamic": "Dynamic block"
+      }
+    ],
+    "note": "Caltrans 2026 electrical legend symbols (Standard Plans ES-1A, ES-1B and ES-1C) at plotted size: one unit = one plotted inch, insert at the drawing scale (x40 at 1\" = 40'), base point at the Caltrans cell origin. LA plan-library blocks (PM-, SG-, SN-, SV-) are in feet at plan size, insert at 1; most are dynamic with existing, proposed, remove and abandon states on E-, P-, R- and A- layers. Every drawing opens as block inserts only, geometry on layer 0 ByBlock or its state layer.",
+    "downloads": [
+      {
+        "label": "SIGNAL-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-LIBRARY.dwg",
+        "note": "every Caltrans ES-1 symbol in one drawing, one 24 x 36 sheet per group, for the Blocks palette, DesignCenter or a tool palette"
+      },
+      {
+        "label": "SIGNAL-PLAN-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SIGNAL-PLAN-LIBRARY.dwg",
+        "note": "every block from the LA traffic signal plan library in one drawing (signals, arrows, sign posts, site items), grips and visibility states intact"
+      },
+      {
+        "label": "SURVEY-LIBRARY.dwg",
+        "path": "downloads/signals/cad/SURVEY-LIBRARY.dwg",
+        "note": "every survey symbol in one drawing, grips and visibility states intact"
+      }
+    ]
+  }
+}

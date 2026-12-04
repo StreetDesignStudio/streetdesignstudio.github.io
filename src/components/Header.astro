@@ -1,115 +1,65 @@
 ---
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
-import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
-
-const BASE = '/SoCal-Super-Standards';
+import { agencyCatalogVersion } from '../lib/agency-catalog';
+const BASE = '';
 const path = Astro.url.pathname;
-
-const navItems = [
-  { label: 'Details', href: `${BASE}/details/`, match: ['/details/', '/signs/', '/markings/', '/keywords/'] },
-  { label: 'Topics', href: `${BASE}/topics/`, match: ['/topics/'] },
-  { label: 'MUTCD', href: `${BASE}/ca-mutcd/`, match: ['/ca-mutcd/', '/mutcd/'] },
-  { label: 'Agencies', href: `${BASE}/agencies/`, match: ['/agencies/', '/caltrans/', '/boe/', '/ladot/', '/fhwa/', '/ada/'] },
-  { label: 'LA & Cities', href: `${BASE}/cities/`, match: ['/cities/', '/burbank/', '/pasadena/', '/long-beach/', '/palmdale/', '/torrance/', '/gardena/', '/glendora/', '/santa-monica/', '/west-hollywood/', '/culver-city/'] },
-  { label: 'Guides', href: `${BASE}/guides/`, match: ['/guides/', '/bulletins/', '/aashto/'] },
+const primary = [
+  ['Standards','guides'], ['Street Map','map'], ['CAD Studio','blocklab'], ['CAD Library','cad'], ['Tools','tools'],
 ];
-
-const relPath = path.startsWith(BASE) ? path.slice(BASE.length) || '/' : path;
-const isActive = (prefixes: string[]) => prefixes.some((p) => relPath === p || relPath.startsWith(p));
+const directories = [
+  ['Start a task'],
+  ['Open CAD Workspace','blocklab/#workspace'], ['Create a dynamic block','blocklab'], ['Find an AutoLISP command','cad/autolisp'],
+  ['Find an applicable width','bulletins/lane-widths'], ['Assemble a sign set','signs'], ['Find a local detail','regions'], ['Walk through an assignment','guide'],
+  ['Find a reference'],
+  ['Design topics','topics'], ['Design illustrations','illustrations'], ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
+  ['Read a manual'],
+  ['California MUTCD','ca-mutcd'], ['Federal MUTCD','mutcd'], ['Transit guidance','transit'],
+  ['Choose a place'],
+  ['City and agency directory','regions'], ['Map sources and downloads','map/data'],
+];
+const cadPage = /^\/(?:cad\/|[^/]+\/cad\/|markings\/line-types\/)/.test(path);
+const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'
+  ? path !== '/' && !cadPage && !/^\/(?:map|tools|search)\//.test(path)
+  : path.startsWith(BASE+'/'+slug+'/');
 ---
-
-<div class="header sss-header">
-  <div class="title-wrapper sl-flex"><SiteTitle /></div>
-  <nav class="sss-topnav print:hidden" aria-label="Main sections">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        class:list={['sss-navlink', { active: isActive(item.match) }]}
-        aria-current={isActive(item.match) ? (path === item.href ? 'page' : 'location') : undefined}
-      >
-        {item.label}
-      </a>
-    ))}
-  </nav>
-  <div class="sl-flex print:hidden sss-search-slot"><a class="sss-search-link" href={BASE+'/search/'} aria-label="Search all standards">Search <kbd aria-hidden="true">⌘ / Ctrl K</kbd></a></div>
-  <div class="sl-hidden md:sl-flex print:hidden right-group">
-    <div class="sl-flex social-icons"><SocialIcons /></div>
+<div class="sss-header studio-header">
+  <div class="title-wrapper sl-flex">
+    <a class="studio-brand site-title" data-global-home href={BASE+'/'} aria-label="Street Design Studio home">
+      <img class="studio-brand-light" src={BASE+'/brand/wordmark.svg'} width="340" height="74" alt="Street Design Studio" />
+      <img class="studio-brand-dark" src={BASE+'/brand/wordmark-reversed.svg'} width="340" height="74" alt="" aria-hidden="true" />
+      <img class="studio-brand-mark" src={BASE+'/brand/symbol-small.svg'} width="100" height="100" alt="" aria-hidden="true" />
+    </a>
   </div>
+  <nav class="sss-topnav print:hidden" aria-label="Main navigation">
+    {primary.map(([name,slug])=><a class="nav-primary" href={BASE+'/'+slug+'/'} aria-current={active(slug)?'location':undefined}>{name}</a>)}
+    <details class="nav-menu studio-browse" name="site-header-menu">
+      <summary>Browse</summary>
+      <div class="nav-dropdown">
+        {primary.map(([name,slug])=><a class="nav-small" href={BASE+'/'+slug+'/'} aria-current={active(slug)?'location':undefined}>{name}</a>)}
+        {directories.map(([name,slug])=>slug ? <a href={BASE+'/'+slug+'/'}>{name}</a> : <span class="nav-group">{name}</span>)}
+      </div>
+    </details>
+  </nav>
+  <a class="sss-search-link" href={BASE+'/search/'} aria-label="Search all standards">
+    <svg class="studio-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span>
+  </a>
+  <details class="nav-menu settings-menu" name="site-header-menu">
+    <summary aria-label="Agency and reading settings">
+      <svg class="studio-header-icon studio-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2 21h20M9 21v-5h6v5M8 9h1m6 0h1m-8 3h1m6 0h1"/></svg><span data-workspace-name>Settings</span>
+    </summary>
+    <div class="nav-dropdown">
+      <label>City or agency<select id="agency-mode" aria-label="Choose city or agency"><option value="">All agencies</option></select></label>
+      <a data-agency-home hidden>Agency standards</a>
+      <button type="button" data-exit-agency hidden>Exit agency mode</button>
+      <a href={BASE+'/regions/?agency='}>Browse all agency libraries</a>
+      <span class="nav-group">Reading preferences</span>
+      <label>Reading width<select data-pref="width"><option value="auto">Adaptive</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
+      <label>Navigation panels<select data-pref="panels"><option value="focus">Compact · page contents</option><option value="auto">Show both sidebars</option></select></label>
+      <label>Figure columns<select data-pref="grid"><option value="auto">Automatic</option><option value="1">One</option><option value="2">Two</option><option value="3">Three</option></select></label>
+      <label>Sheet size<select data-pref="scale"><option value="fit">Fit page</option><option value="75">75% width</option><option value="100">Full width</option><option value="125">125% width</option><option value="150">150% width</option></select></label>
+      <button type="button" data-reset-view>Reset view to defaults</button>
+      <p class="settings-feedback" data-view-status role="status" aria-live="polite"></p>
+      <button type="button" data-open-checks hidden>Checks and calculators</button>
+    </div>
+  </details>
+  <script is:inline src={BASE+'/js/agency-catalog-'+agencyCatalogVersion+'.js'}></script>
 </div>
-
-<style>
-  @layer starlight.core {
-    .header {
-      display: flex;
-      gap: 0.6rem;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
-    }
-    .title-wrapper {
-      overflow: clip;
-      padding: 0.25rem;
-      margin: -0.25rem;
-      min-width: 0;
-      flex: 0 0 auto;
-    }
-    .sss-topnav {
-      display: none;
-      align-items: center;
-      gap: 0.1rem;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .sss-topnav::-webkit-scrollbar {
-      display: none;
-    }
-    .sss-navlink {
-      padding: 0.26rem 0.44rem;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--sss-ink);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
-    }
-    .sss-navlink:hover {
-      background: var(--sss-tan-2);
-      color: var(--sss-green);
-    }
-    .sss-navlink.active {
-      background: var(--sl-color-accent-low);
-      color: var(--sss-green);
-    }
-    .sss-search-slot {
-      flex: 1 1 auto;
-      justify-content: flex-end;
-      min-width: 0;
-    }
-    .right-group,
-    .social-icons {
-      gap: 0.6rem;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-    @media (min-width: 56rem) {
-      .sss-topnav {
-        display: flex;
-        flex: 1 1 auto;
-      }
-      .sss-search-slot {
-        flex: 0 1 13rem;
-      }
-    }
-    @media (min-width: 78rem) {
-      .sss-navlink {
-        padding: 0.3rem 0.56rem;
-        font-size: 0.84rem;
-      }
-      .sss-search-slot {
-        flex: 0 1 16.5rem;
-      }
-    }
-  }
-</style>

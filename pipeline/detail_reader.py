@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from current_catalog import BASE, PUBLIC, read, save
-from manual_art import SHEET_COUNTS, ART, source
+from manual_art import SHEET_COUNTS, ART, source, illustration_url
 
 # What a designer is looking for in each drawing family. Match the most specific use first.
 READING = [
@@ -111,7 +111,7 @@ def describe(row, page_lookup):
     elif kind=='Line type':
         intro=f'{num} depicts the {title[:1].lower()+title[1:]} pattern.'
     elif kind=='Marking':
-        intro=f'This marking detail shows “{title}” from {row["src"]} Figure {num}.'
+        intro=(f'This marking detail shows “{(num+": " if row.get("fig") and num else "")+title}” from {row["src"]} Figure {row.get("fig",num)}.')
     elif detail and not re.search(r'—\s*'+re.escape(title)+r'\.?$',detail,re.I):
         parts=sentences(detail)
         intro=' '.join(parts[:3]).rstrip(' .')+'.'
@@ -138,11 +138,11 @@ def illustrations(root, details, lookup):
         for key,(title,page) in items.items():
             kind,num=key.split()
             chapter=num.split('-')[0]
-            slug=num.lower().replace('(','').replace(')','')
-            id_=('table-' if kind=='Table' else 'fig-')+slug
+            url=illustration_url(edition,kind,num)
+            id_=url.rsplit('#',1)[1]
             img=f'{BASE}/figs/{edition}/p{page:04d}.webp'
             row=dict(indexed.get((agency,kind,num),{}))
-            row.update(src=agency,sg='MUTCD',type=kind,num=num,title=title,url=f'{BASE}/{edition}/{chapter.lower()}/#{id_}',img=img,full=img,part=chapter[0],original=cdn(edition,num,page))
+            row.update(src=agency,sg='MUTCD',type=kind,num=num,title=title,url=url,img=img,full=img,part=chapter[0],original=cdn(edition,num,page))
             row.setdefault('topics',[])
             details.append(row);chapters[chapter][key]=(id_,row)
             for alias in (num,key):
@@ -219,6 +219,8 @@ def enrich(root,details,lookup):
         if u not in present:
             r=dict(src='CA MUTCD 2026',sg='MUTCD',type='Marking',num=m['figure'],title=m['name'],url=u,img=BASE+m['img'],full=BASE+m['img'],topics=['striping-intersections'])
             details.append(r);present.add(u)
+    from current_catalog import marking_numbers
+    marking_numbers(details)
     # Include city sheets which used to exist only as unindexed gallery images.
     images={(r.get('full') or r.get('img','')).replace('/thumbs/figs/','/figs/') for r in details}
     for file in root.glob('*/standard-plans.md'):

@@ -1,0 +1,786 @@
+{
+  "id": "BURBANK-BT-416",
+  "standard": "BT-416",
+  "title": "BICYCLE MARKINGS",
+  "source_page": 21,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_416_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0021.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-416/",
+  "dxf": "/cad/burbank/BURBANK-BT-416.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-416.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-416.svg",
+  "text_count": 84,
+  "geometry_entities": 165,
+  "symbol_sources": [
+    "CT-A24C-BIKE-SYMBOL-PERSON",
+    "CT-A24A-BIKE-LANE-ARROW",
+    "CT-A24C-SHARROW"
+  ],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Original BT-416 table prints B = 1.5 feet for A = 14 to 16 feet. Retained exactly as shown; this apparent source anomaly requires City confirmation before project application."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-416",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BICYCLE MARKINGS",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-416 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CLASS II LANE\\PWITH PARKING",
+      "x": 4,
+      "y": 117.5,
+      "height": 1.03,
+      "width": 19,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ECR",
+      "x": 19,
+      "y": 106.0,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR",
+      "x": 89,
+      "y": 110.0,
+      "height": 0.82,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 27.1,
+      "y": 107.35,
+      "height": 0.88,
+      "width": 8.2,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 35.8,
+      "y": 110.35,
+      "height": 0.88,
+      "width": 8.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'",
+      "x": 78.0,
+      "y": 122.45,
+      "height": 0.9,
+      "width": 22.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 29.1,
+      "y": 121.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2",
+      "x": 39.1,
+      "y": 121.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 92,
+      "y": 116.8,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 49,
+      "y": 121.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'",
+      "x": 73.5,
+      "y": 111.75,
+      "height": 0.85,
+      "width": 13,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "5",
+      "x": 58,
+      "y": 106.0,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "CLASS II LANE\\PWITHOUT PARKING",
+      "x": 4,
+      "y": 97.5,
+      "height": 1.03,
+      "width": 19,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ECR",
+      "x": 19,
+      "y": 86.0,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR",
+      "x": 89,
+      "y": 90.0,
+      "height": 0.82,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 27.1,
+      "y": 87.35,
+      "height": 0.88,
+      "width": 8.2,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 35.8,
+      "y": 90.35,
+      "height": 0.88,
+      "width": 8.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'",
+      "x": 78.0,
+      "y": 102.45,
+      "height": 0.9,
+      "width": 22.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 29.1,
+      "y": 101.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2",
+      "x": 39.1,
+      "y": 101.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 92,
+      "y": 96.8,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 49,
+      "y": 101.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "CLASS II LANE\\PWITH BUFFER\\PAND PARKING",
+      "x": 4,
+      "y": 77.5,
+      "height": 1.03,
+      "width": 19,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ECR",
+      "x": 19,
+      "y": 66.0,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR",
+      "x": 89,
+      "y": 70.0,
+      "height": 0.82,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 27.1,
+      "y": 67.35,
+      "height": 0.88,
+      "width": 8.2,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 35.8,
+      "y": 70.35,
+      "height": 0.88,
+      "width": 8.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'",
+      "x": 78.0,
+      "y": 82.45,
+      "height": 0.9,
+      "width": 22.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 29.1,
+      "y": 81.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2",
+      "x": 39.1,
+      "y": 81.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 92,
+      "y": 76.8,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 49,
+      "y": 81.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "50'",
+      "x": 73.5,
+      "y": 71.75,
+      "height": 0.85,
+      "width": 13,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "5",
+      "x": 58,
+      "y": 66.0,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 57,
+      "y": 81.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1:1",
+      "x": 79,
+      "y": 75.0,
+      "height": 0.85,
+      "width": 8,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CLASS II LANE\\PWITH BUFFER\\PWITHOUT PARKING",
+      "x": 4,
+      "y": 57.5,
+      "height": 1.03,
+      "width": 19,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ECR",
+      "x": 19,
+      "y": 46.0,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR",
+      "x": 89,
+      "y": 50.0,
+      "height": 0.82,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 27.1,
+      "y": 47.349999999999994,
+      "height": 0.88,
+      "width": 8.2,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 35.8,
+      "y": 50.349999999999994,
+      "height": 0.88,
+      "width": 8.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'",
+      "x": 78.0,
+      "y": 62.449999999999996,
+      "height": 0.9,
+      "width": 22.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 29.1,
+      "y": 61.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2",
+      "x": 39.1,
+      "y": 61.5,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 92,
+      "y": 56.8,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "5",
+      "x": 57,
+      "y": 46.0,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1:1",
+      "x": 72,
+      "y": 56.0,
+      "height": 0.85,
+      "width": 8,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CLASS III LANE",
+      "x": 4,
+      "y": 38.5,
+      "height": 1.03,
+      "width": 19,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ECR",
+      "x": 19,
+      "y": 27.0,
+      "height": 0.82,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BCR",
+      "x": 89,
+      "y": 31.0,
+      "height": 0.82,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6",
+      "x": 37,
+      "y": 41.7,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "6",
+      "x": 66,
+      "y": 24.8,
+      "height": 1.05,
+      "width": 1.6,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "A",
+      "x": 41.8,
+      "y": 34.25,
+      "height": 0.9,
+      "width": 12.5,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "B",
+      "x": 37.4,
+      "y": 32.0,
+      "height": 0.9,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "6'",
+      "x": 27.0,
+      "y": 28.35,
+      "height": 0.88,
+      "width": 8.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "INSTALL IF GREATER THAN 250' FROM ECR",
+      "x": 49,
+      "y": 25.8,
+      "height": 0.82,
+      "width": 26,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "100'",
+      "x": 78.0,
+      "y": 43.55,
+      "height": 0.9,
+      "width": 22.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "NOTES",
+      "x": 4,
+      "y": 22,
+      "height": 1.05,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. BICYCLE LANE SYMBOL WITH PERSON: CALTRANS STD PLAN A24C.",
+      "x": 4,
+      "y": 20.3,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. BIKE LANE ARROW: CALTRANS STD PLAN A24A.",
+      "x": 4,
+      "y": 18.939000000000004,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. BIKE LANE LINE, DETAIL 39: CALTRANS STD PLAN A20D.",
+      "x": 4,
+      "y": 17.578000000000007,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. BIKE LANE INTERSECTION LINE, DETAIL 39A: CALTRANS STD PLAN A20D.",
+      "x": 4,
+      "y": 16.21700000000001,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "5. RIGHT EDGELINE, DETAIL 27B: CALTRANS STD PLAN A20B.",
+      "x": 4,
+      "y": 14.85600000000001,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6. SHARED ROADWAY BICYCLE MARKING: CALTRANS STD PLAN A24C.",
+      "x": 4,
+      "y": 13.495000000000012,
+      "height": 0.86,
+      "width": 65,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A",
+      "x": 81.0,
+      "y": 24.45,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "B",
+      "x": 91.5,
+      "y": 24.45,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "10' TO 13'",
+      "x": 81.0,
+      "y": 22.4,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4'",
+      "x": 91.5,
+      "y": 22.4,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "14' TO 16'",
+      "x": 81.0,
+      "y": 20.4,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1.5'",
+      "x": 91.5,
+      "y": 20.4,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "17' TO 18'",
+      "x": 81.0,
+      "y": 18.4,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "12'",
+      "x": 91.5,
+      "y": 18.4,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "19' TO 20'",
+      "x": 81.0,
+      "y": 16.4,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "13'",
+      "x": 91.5,
+      "y": 16.4,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "21' TO 23'",
+      "x": 81.0,
+      "y": 14.399999999999999,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "14'",
+      "x": 91.5,
+      "y": 14.399999999999999,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "24'+",
+      "x": 81.0,
+      "y": 12.399999999999999,
+      "height": 0.82,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "11.5'",
+      "x": 91.5,
+      "y": 12.399999999999999,
+      "height": 0.82,
+      "width": 8.2,
+      "align": "middle",
+      "rotation": 0
+    }
+  ]
+}

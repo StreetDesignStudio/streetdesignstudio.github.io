@@ -1,0 +1,65 @@
+name: SDS figure redraw and engineering practicality audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/dimensioned_*.py'
+      - 'pipeline/illustration*.py'
+      - 'pipeline/audit_practical_figures.py'
+      - 'pipeline/studio_illustrations.py'
+      - 'pipeline/check_illustrations.py'
+      - 'pipeline/test_illustration_layout.py'
+      - 'data/illustrations/**'
+      - '.github/workflows/figure-redraw.yml'
+  pull_request:
+    paths:
+      - "pipeline/dimensioned_*.py"
+      - "pipeline/illustration*.py"
+      - "pipeline/audit_practical_figures.py"
+      - "pipeline/studio_illustrations.py"
+      - "pipeline/check_illustrations.py"
+      - "pipeline/test_illustration_layout.py"
+      - "data/illustrations/**"
+      - ".github/workflows/figure-redraw.yml"
+permissions:
+  contents: read
+jobs:
+  review-and-redraw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: sds-figure-redraw
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install drawing dependencies
+        run: python -m pip install "Pillow>=10,<13" "lxml>=5,<7"
+      - name: Check 144 active figure recipes and engineering relevance
+        run: python pipeline/audit_practical_figures.py
+      - name: Redraw the entire active figure collection
+        env:
+          SDS_ILLUSTRATION_STANDALONE: '1'
+        run: python pipeline/illustrations_build.py
+      - name: Inspect outputs and produce contact sheets at inline scale
+        run: python pipeline/audit_practical_figures.py --rendered
+      - name: Test physical geometry and verified MUTCD arrow symbols
+        run: python -m unittest pipeline/test_illustration_layout.py pipeline/test_mutcd_arrows.py
+      - name: Expose QA findings
+        if: always()
+        run: |
+          if test -f artifacts/illustrations/practical-audit/summary.md; then
+            cat artifacts/illustrations/practical-audit/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload figures and source-check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sds-active-figure-redraw-review
+          path: |
+            artifacts/illustrations/practical-audit/
+            artifacts/illustrations/dimensioned-layout/
+          if-no-files-found: warn

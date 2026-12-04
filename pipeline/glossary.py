@@ -1,4 +1,4 @@
-"""Domain thesaurus for SoCal Super Standards.
+"""Domain thesaurus for Street Design Studio.
 
 Each concept: (id, category, canonical term, [synonyms, abbreviations, trade names]).
 Matching is case-insensitive on whole words, except all-caps abbreviations of 5 letters or fewer,

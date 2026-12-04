@@ -1,7 +1,7 @@
 """Pavement Marking Library: a standardized chart of Caltrans striping details, arrows, words and symbols,
 crosswalks, bicycle markings, colored pavement and curb paint, plus local agency marking standards."""
 import json, re, html, os, glob
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 items = json.load(open("data/markings/items.json"))
 figs = json.load(open("data/ca-mutcd/figures.json"))
@@ -20,9 +20,9 @@ def tidy(n):
         x = x.replace("Ft)", "ft)").replace("(L)", "(L)")
         out.append(x)
     return " ".join(out).replace("Arrow Right Lane Drop Arrow", "Arrow (Right Lane Drop)")
-CAT = [("lines", "Longitudinal lines (Caltrans striping details)"), ("arrows", "Arrows"), ("words", "Words and symbols"),
+CAT = [("lines", "Longitudinal lines and striping"), ("arrows", "Arrows"), ("words", "Words and symbols"),
        ("crosswalks", "Crosswalks"), ("applications", "Application examples (arrows and lane use)"), ("bike", "Bicycle markings"), ("color", "Colored pavement"), ("curb", "Curb paint (CVC 21458)"),
-       ("local", "Local agency marking standards")]
+       ("parking", "Parking stalls"), ("calming", "Raised crossings and traffic calming")]
 def cat_of(i):
     if i.get("cat"):
         return i["cat"]
@@ -56,7 +56,7 @@ for i in items:
     cards[c].append(f'''<div class="mcard{' wide' if big else ''}" data-q="{esc(q)}" id="{i["id"]}">
 <a class="mimg" href="{BASE}{i["img"]}"><img loading="lazy" src="{BASE}{i["img"]}" alt="{esc(name)}"></a>
 <div class="mbody"><b>{esc(name)}</b>{f'<div class="msub">{esc(sub)}</div>' if sub else ''}{f'<div class="mdesc">{esc(desc[:300])}</div>' if desc else ''}
-<div class="msrc"><a href="{furl}">CA MUTCD Figure {esc(i["figure"])}</a> &middot; manual page {i["page"]}</div></div></div>''')
+<div class="msrc"><a href="{furl}">CA MUTCD Figure {esc(i["figure"])}</a></div></div></div>''')
     if i["kind"] == "line":
         dn = i["detail"].replace("Detail ", "").lower()
         svgp = f"public/linetypes/detail-{dn}.svg"
@@ -81,10 +81,30 @@ cards["curb"] = [f'<div class="mcard swatch" data-q="{c.lower()} curb paint {d.l
 # local agency marking standards
 det = json.load(open("public/data/details.json"))
 LRX = re.compile(r"marking|striping|arrow|crosswalk|stop bar|limit line|stop pavement|centerline|turn lane|path|stop\b|school xing|raised pavement marker|bicycle|lane line|transition|parking tee|stall", re.I)
+# LADOT: every marking drawing joins the category it belongs to, after the Caltrans cards
+from ladot_markings import ladot_cards, LADOT_GUIDANCE
+def local_cat(title):
+    """Each agency marking drawing joins the category its title names; striping is the rest."""
+    for cat, pattern in (("crosswalks", r"crosswalk|school xing|ped"), ("bike", r"bicycle|bike|path"), ("parking", r"parking|stall|tee"),
+                         ("arrows", r"arrow"), ("calming", r"hump|raised crossing|speed table|calming"), ("words", r"stop pavement|legend|word")):
+        if re.search(pattern, title, re.I):
+            return cat
+    return "lines"
+ladot = ladot_cards(det)
 for d in det:
+    if d.get("sg") == "LADOT":
+        continue
     if d["type"] == "Standard drawing" and d["sg"] != "MUTCD" and LRX.search(d["title"]):
-        cards["local"].append(f'<div class="mcard" data-q="{esc((d["num"] + " " + d["title"] + " " + d["src"]).lower())} local"><a class="mimg" href="{d["url"]}"><img loading="lazy" src="{d["img"]}" alt=""></a><div class="mbody"><b>{esc(d["num"])}</b> {esc(d["title"])}<div class="msrc">{esc(d["src"])}{(" &middot; " + esc(d["date"])) if d.get("date") else ""}</div></div></div>')
-nav = " ".join(f'<a href="#cat-{k}">{esc(n)} <span>{len(cards[k])}</span></a>' for k, n in CAT)
+        cards[local_cat(d["title"])].append(f'<div class="mcard" data-q="{esc((d["num"] + " " + d["title"] + " " + d["src"]).lower())} local"><a class="mimg" href="{d["url"]}"><img loading="lazy" src="{d["img"]}" alt=""></a><div class="mbody"><b>{esc(d["num"])}</b> {esc(d["title"])}<div class="msrc">{esc(d["src"])}{(" &middot; " + esc(d["date"])) if d.get("date") else ""}</div></div></div>')
+def ladot_block(k):
+    rows = ladot.get(k, [])
+    guide = LADOT_GUIDANCE.get(k, [])
+    if not rows and not guide:
+        return ""
+    links = (' <span class="mcat-note">LADOT guidance: ' + ", ".join(f'<a href="{BASE}{u}">{esc(t)}</a>' for t, u in guide) + '</span>') if guide else ""
+    grid = f'<div class="mgrid">{"".join(rows)}</div>' if rows else ""
+    return f'<h3 id="ladot-{k}" class="mcat-sub">LADOT ({len(rows)}){links}</h3>{grid}'
+nav = " ".join(f'<a href="#cat-{k}">{esc(n)} <span>{len(cards[k]) + len(ladot.get(k, []))}</span></a>' for k, n in CAT)
 def head(k, n):
     h = f'<h2 id="cat-{k}">{esc(n)}</h2>'
     if k in SECTION_OF:
@@ -95,8 +115,8 @@ def head(k, n):
     if k in ct:
         h += '<p class="mcat-note">Caltrans 2026 Standard Plan sheets: ' + ", ".join(f'<a href="{BASE}/details/caltrans/caltrans-std-plans-2026-{n.lower()}/">{n}</a>' for n in ct[k]) + '</p>'
     return h
-body = "".join(f'<section class="mcat-sec">{head(k, n)}<div class="mgrid">{"".join(cards[k])}</div></section>' for k, n in CAT)
-n_total = sum(len(v) for v in cards.values())
+body = "".join(f'<section class="mcat-sec">{head(k, n)}' + (f'<div class="mgrid">{"".join(cards[k])}</div>' if cards[k] else '') + f'{ladot_block(k)}</section>' for k, n in CAT if cards[k] or ladot.get(k))
+n_total = sum(len(v) for v in cards.values()) + sum(len(v) for v in ladot.values())
 md = f'''---
 title: Pavement Marking Library
 description: Every Caltrans striping detail, arrow, word and symbol marking, crosswalk pattern, bicycle marking, colored pavement and curb color, cropped from CA MUTCD 2026, plus local agency marking standards.
@@ -171,4 +191,4 @@ for f in glob.glob("src/content/docs/ca-mutcd/*.md") + glob.glob("src/content/do
     t = re.sub(r"(<p>|<summary>|<li>)(.*?)(</p>|</summary>|</li>)", sub_p, t, flags=re.S)
     if t != t0:
         open(f, "w").write(t); n += 1
-print("markings", n_total, {k: len(v) for k, v in cards.items()}, "files with detail links", n)
+print("markings", n_total, {k: len(v) for k, v in cards.items()}, "LADOT", {k: len(v) for k, v in ladot.items()}, "files with detail links", n)

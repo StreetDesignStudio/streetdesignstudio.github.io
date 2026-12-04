@@ -1,0 +1,2574 @@
+{
+  "method": "libdxfrw opened each native AutoCAD 2000 DWG independently. Each standalone drawing has a zero insertion base and centered modelspace sign geometry. Importing that geometry into a test host containing an existing red sign definition under its filename simulates external INSERT. An ezdxf color render checks its native appearance on white. Bounding boxes are measured from reopened geometric entities in inches. The visual observations compare the decoded drawing to the indicated source publication or plan crop.",
+  "samples": [
+    {
+      "id": "official-r1-1",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R1-1",
+      "sha256": "d14c2f936e1a56d0fdec13b25f03c63cf647dbed587948b996228780353ddecc",
+      "width": 30.0,
+      "height": 30.0,
+      "actualBounds": [
+        -14.98084,
+        -14.98085,
+        14.98084,
+        14.9808
+      ],
+      "units": "inches",
+      "hatches": 4,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R1-1",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=22",
+      "publisherPage": 22,
+      "sourceFile": "individual/Regulatory/R1-1.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=22",
+      "sizeNote": "30 × 30 in blank",
+      "visualObservation": "White STOP legend on dark octagon.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r1-1",
+      "drawnWidth": 29.96168,
+      "drawnHeight": 29.96165,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+    },
+    {
+      "id": "official-r1-2",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R1-2",
+      "sha256": "8d7350b361a1f734b281958ea32ffbc53f1815cb3da4a974612381311ed5cc83",
+      "width": 36.0,
+      "height": 31.1769,
+      "actualBounds": [
+        -16.59014,
+        -14.62902,
+        16.58751,
+        14.65937
+      ],
+      "units": "inches",
+      "hatches": 7,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R1-2",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=23",
+      "publisherPage": 23,
+      "sourceFile": "individual/Regulatory/R1-2.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=23",
+      "sizeNote": "36 in sides  •  36 × 31.177 in upright",
+      "visualObservation": "Virtual corners establish the 36 in side. Rounded physical corners sit inside that frame.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r1-2",
+      "drawnWidth": 33.17765,
+      "drawnHeight": 29.28839,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+    },
+    {
+      "id": "official-w11-1",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W11-1",
+      "sha256": "d8b2144a8af8468a3b1d5846b0a8e084dcdef58b8b3eb9e487d20b9961bc5716",
+      "width": 42.4264,
+      "height": 42.4264,
+      "actualBounds": [
+        -21.20821,
+        -21.20819,
+        21.20821,
+        21.20718
+      ],
+      "units": "inches",
+      "hatches": 3,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W11-1",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=591",
+      "publisherPage": 591,
+      "sourceFile": "individual/Warning/W11-1.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=591",
+      "sizeNote": "30 in sides  •  42.426 × 42.426 in upright",
+      "visualObservation": "Bicycle faces left; both wheel openings are visible.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-w11-1",
+      "drawnWidth": 42.41642,
+      "drawnHeight": 42.41537,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=379"
+    },
+    {
+      "id": "official-r3-2",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R3-2",
+      "sha256": "034c3a40f5c3dd8337d06d5364d2c953aece7a667036210bbe84807dfd2b10c7",
+      "width": 24.0,
+      "height": 24.0,
+      "actualBounds": [
+        -12.0,
+        -11.99776,
+        12.00371,
+        12.0
+      ],
+      "units": "inches",
+      "hatches": 5,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R3-2",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=70",
+      "publisherPage": 70,
+      "sourceFile": "individual/Regulatory/R3-2.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=70",
+      "sizeNote": "24 × 24 in blank",
+      "visualObservation": "Left-turn arrow, ring and diagonal slash all present.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r3-2",
+      "drawnWidth": 24.00371,
+      "drawnHeight": 23.99776,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+    },
+    {
+      "id": "official-r5-1",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R5-1",
+      "sha256": "86859e402bc722437cb8c7070ff5b6c93117d2bfb95787a4e9937231a7d92f43",
+      "width": 30.0,
+      "height": 30.0,
+      "actualBounds": [
+        -14.9799,
+        -14.9709,
+        14.9799,
+        14.9799
+      ],
+      "units": "inches",
+      "hatches": 6,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R5-1",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=222",
+      "publisherPage": 222,
+      "sourceFile": "individual/Regulatory/R5-1.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=222",
+      "sizeNote": "30 × 30 in blank",
+      "visualObservation": "White horizontal bar and two rows of reversed text.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r5-1",
+      "drawnWidth": 29.9598,
+      "drawnHeight": 29.9508,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=290"
+    },
+    {
+      "id": "official-r2-1",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R2-1",
+      "sha256": "d03bf17b8390e37f898b87323460ed00fd39d2bf14dd8c32a1abd38cfad70fc2",
+      "width": 24.0,
+      "height": 30.0,
+      "actualBounds": [
+        -11.91545,
+        -14.99732,
+        11.92048,
+        14.99462
+      ],
+      "units": "inches",
+      "hatches": 13,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R2-1",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=41",
+      "publisherPage": 41,
+      "sourceFile": "individual/Regulatory/R2-1.dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "FHWA dimensioned specification sheet, cropped from original PDF",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=41",
+      "sizeNote": "24 × 30 in blank",
+      "visualObservation": "The published example displays 50. Numerals vary with the posted speed.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r2-1",
+      "drawnWidth": 23.83593,
+      "drawnHeight": 29.99194,
+      "sizeSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+    },
+    {
+      "id": "pico-r61-19-ca-mod-lt-142451a",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R61-19(CA)(Mod)(LT)",
+      "sha256": "97f049d421649911f8773706e891b3ce71bcf45cbc34ed19d10f928c55b5bbfd",
+      "width": 1.0,
+      "height": 1.0,
+      "actualBounds": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "units": "inches",
+      "hatches": 12,
+      "objectTypes": [
+        "HATCH",
+        "LINE",
+        "LWPOLYLINE",
+        "SPLINE"
+      ],
+      "blockName": "R61-19(CA)(Mod)(LT)",
+      "file": "individual/Regulatory/Reference size unknown/R61-19(CA)(Mod)(LT).dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Pico source drawing geometry before monochrome block reconstruction",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/cad-signs/pico-r61-19-ca-mod-lt-142451a.webp",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Two left-turn arrows and two ONLY legends.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-pico-r61-19-ca-mod-lt-142451a",
+      "drawnWidth": 1.0,
+      "drawnHeight": 1.0
+    },
+    {
+      "id": "pico-r61-19-ca-mod-rt-14251d8",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R61-19(CA)(Mod)(RT)",
+      "sha256": "b403c3688d3f5d70130b58379b505434a4e3f2b2aa68029b5979a86731a5283d",
+      "width": 1.0,
+      "height": 1.0,
+      "actualBounds": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "units": "inches",
+      "hatches": 12,
+      "objectTypes": [
+        "HATCH",
+        "LINE",
+        "LWPOLYLINE",
+        "SPLINE"
+      ],
+      "blockName": "R61-19(CA)(Mod)(RT)",
+      "file": "individual/Regulatory/Reference size unknown/R61-19(CA)(Mod)(RT).dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Pico source drawing geometry before monochrome block reconstruction",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/cad-signs/pico-r61-19-ca-mod-rt-14251d8.webp",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Two right-turn arrows and two ONLY legends.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-pico-r61-19-ca-mod-rt-14251d8",
+      "drawnWidth": 1.0,
+      "drawnHeight": 1.0
+    },
+    {
+      "id": "pico-r61-34-ca-mod-142525d",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R61-34(CA)(Mod)",
+      "sha256": "9c5ec553368d40e738edbd790f6b5e8c019793e0c876464520c238e7e0c04920",
+      "width": 1.0,
+      "height": 0.685,
+      "actualBounds": [
+        -0.5,
+        -0.34251,
+        0.5,
+        0.34251
+      ],
+      "units": "inches",
+      "hatches": 21,
+      "objectTypes": [
+        "HATCH",
+        "LINE",
+        "LWPOLYLINE",
+        "SPLINE"
+      ],
+      "blockName": "R61-34(CA)(Mod)",
+      "file": "individual/Regulatory/Reference size unknown/R61-34(CA)(Mod).dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Pico source drawing geometry before monochrome block reconstruction",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/cad-signs/pico-r61-34-ca-mod-142525d.webp",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Left only, left or through, and through only.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-pico-r61-34-ca-mod-142525d",
+      "drawnWidth": 1.0,
+      "drawnHeight": 0.68502
+    },
+    {
+      "id": "pico-w16-mod-13a3e86",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W16 (MOD)",
+      "sha256": "9095093a086dfe6d46acc114c6bce0252a900b87d2585d8055b67d0c7f3f38b3",
+      "width": 1.0,
+      "height": 1.1667,
+      "actualBounds": [
+        -0.5,
+        -0.58333,
+        0.5,
+        0.58333
+      ],
+      "units": "inches",
+      "hatches": 6,
+      "objectTypes": [
+        "HATCH",
+        "LWPOLYLINE",
+        "SPLINE"
+      ],
+      "blockName": "W16 (MOD)",
+      "file": "individual/Warning/Reference size unknown/W16 (MOD).dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Pico source drawing geometry before monochrome block reconstruction",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/cad-signs/pico-w16-mod-13a3e86.webp",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Pedestrian and both downward-pointing arrows appear in one block.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-pico-w16-mod-13a3e86",
+      "drawnWidth": 1.0,
+      "drawnHeight": 1.16666
+    },
+    {
+      "id": "pico-sign-b-b04ac9",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SIGN \"B\"",
+      "sha256": "c04906966728c59f88a7ef6aef36c4e9ccc2537e4397ecbee76eab40a94b153d",
+      "width": 1.0,
+      "height": 1.4936,
+      "actualBounds": [
+        -0.5,
+        -0.74679,
+        0.5,
+        0.74679
+      ],
+      "units": "inches",
+      "hatches": 56,
+      "objectTypes": [
+        "HATCH",
+        "LINE",
+        "LWPOLYLINE",
+        "SPLINE"
+      ],
+      "blockName": "SIGN B [Pico 2]",
+      "file": "individual/Local and other/Reference size unknown/SIGN B [Pico 2].dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Pico source drawing geometry before monochrome block reconstruction",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/cad-signs/pico-sign-b-b04ac9.webp",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "7AM TO 9AM and 4PM TO 7PM; weekend exception and transit-bus exemption.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-pico-sign-b-b04ac9",
+      "drawnWidth": 1.0,
+      "drawnHeight": 1.49358
+    },
+    {
+      "id": "3346-signs-1-13-10980d1",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R2-1(25)",
+      "sha256": "96de1b5d3132f37deec391fdbc3f95694db0391465102483a16e12edb7c9fb39",
+      "width": 24.0,
+      "height": 30.0,
+      "actualBounds": [
+        -12.00535,
+        -14.95263,
+        11.99957,
+        14.94737
+      ],
+      "units": "inches",
+      "hatches": 14,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R2-1(25)",
+      "file": "individual/Regulatory/R2-1(25).dwg",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "U.S. Army SDDCTEA Pamphlet 55-17 §7.2.4, PDF page 165, plus 3346 plan legend",
+      "referenceUrl": "https://api.army.mil/e2/c/downloads/2026/04/08/543b0be6/tea-pamphlet-55-17-2.pdf#page=165",
+      "sizeNote": "24 × 30 in  •  printed plan dimension",
+      "visualObservation": "Plan calls for 25 at 24 × 30 in; original numeral entity says 30. Army reference supplies the illustrated 25.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-3346-signs-1-13-10980d1",
+      "drawnWidth": 24.00492,
+      "drawnHeight": 29.9
+    },
+    {
+      "id": "official-r99-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R99(CA)",
+      "sha256": "ef660a844007bb4c829c74218b18a55fcc7ee76dd333d7f3b97a760b4da457a9",
+      "width": 12.0,
+      "height": 18.0,
+      "actualBounds": [
+        -6.0,
+        -8.98995,
+        6.00253,
+        8.99166
+      ],
+      "units": "inches",
+      "hatches": 6,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R99(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r99-r99b-a11y.pdf",
+      "publisherPdfSha256": "c5f80988ae9362bd24e95cdbfd5bbf0b1bae897be64e63657dfeb135b9ca3474",
+      "sourceFile": "individual/Regulatory/R99(CA).dwg",
+      "geometryNote": "The upper sign has the accessibility symbol and PARKING ONLY. The separate fine plaque is excluded.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "12 × 18 in upright",
+      "visualObservation": "The upper sign has the accessibility symbol and PARKING ONLY. The separate fine plaque is excluded.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r99-ca",
+      "drawnWidth": 12.00253,
+      "drawnHeight": 17.98161
+    },
+    {
+      "id": "official-r99c-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R99C(CA)",
+      "sha256": "4d9e7b1035625b082ed3d2163057de9ebcf78415dc4403c203f39f29eab2b33b",
+      "width": 12.0,
+      "height": 24.0,
+      "actualBounds": [
+        -5.99748,
+        -11.98536,
+        5.99798,
+        11.99142
+      ],
+      "units": "inches",
+      "hatches": 10,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R99C(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r99c-a11y.pdf",
+      "publisherPdfSha256": "b38740a571e1dcb8ee3c71352aa4ccc4b5f837b6d3fcde8723fb5fe4ec0ab24c",
+      "sourceFile": "individual/Regulatory/R99C(CA).dwg",
+      "geometryNote": "The combined plaque retains MINIMUM FINE $250 below the parking legend.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "12 × 24 in upright",
+      "visualObservation": "The combined plaque retains MINIMUM FINE $250 below the parking legend.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-r99c-ca",
+      "drawnWidth": 11.99546,
+      "drawnHeight": 23.97678
+    },
+    {
+      "id": "official-sc3-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SC3(CA)",
+      "sha256": "319cc7c63ba2cada74a52392e4995c15d229ae3b0e7bbc1e3a1e35a9bf05136b",
+      "width": 36.0,
+      "height": 12.0,
+      "actualBounds": [
+        -15.7729,
+        -5.99297,
+        15.77692,
+        5.99699
+      ],
+      "units": "inches",
+      "hatches": 9,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "SC3(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sc/f0019306-sc3-a11y.pdf",
+      "publisherPdfSha256": "f568f83fb38590c25a4b3e84d393f34352829601bc183ab8a28adf95e27659f0",
+      "sourceFile": "individual/Local and other/SC3(CA).dwg",
+      "geometryNote": "Left pane contains an upward arrow; the right pane reads DETOUR.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-sc3-ca",
+      "visualObservation": "Left pane contains an upward arrow; the right pane reads DETOUR."
+    },
+    {
+      "id": "official-sr4-1-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SR4-1(CA)",
+      "sha256": "f8734bcc28bd210c820c899e5594d1427939b752f1fc604ba81f1f1ad145499e",
+      "width": 36.0,
+      "height": 72.0,
+      "actualBounds": [
+        -17.97432,
+        -35.97024,
+        17.97432,
+        35.97497
+      ],
+      "units": "inches",
+      "hatches": 42,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "SR4-1(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sr/f0019396-sr4-1-a11y.pdf",
+      "publisherPdfSha256": "983fd59a49a1f93684bf5269b29bb10fa1f5db4a84e6f28575b00321355d252e",
+      "sourceFile": "individual/School/SR4-1(CA).dwg",
+      "geometryNote": "SCHOOL and posted 25 remain legible above WHEN CHILDREN ARE PRESENT.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "36 × 72 in upright",
+      "visualObservation": "SCHOOL and posted 25 remain legible above WHEN CHILDREN ARE PRESENT.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-sr4-1-ca",
+      "drawnWidth": 35.94864,
+      "drawnHeight": 71.94521
+    },
+    {
+      "id": "official-sw24-1-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SW24-1(CA)",
+      "sha256": "dbfaef5f8b43200c432d992da45854b59af7a3b3a78c34032e96f34adb20ef54",
+      "width": 36.0,
+      "height": 48.0,
+      "actualBounds": [
+        -17.14555,
+        -23.99026,
+        17.14632,
+        23.99941
+      ],
+      "units": "inches",
+      "hatches": 11,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "SW24-1(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sw/f0019433-sw24-1-a11y.pdf",
+      "publisherPdfSha256": "a9df5d80e26a750395f6bf8e3dedb187cbf636780fc3c9f7e4f7381aad031822",
+      "sourceFile": "individual/Warning/SW24-1(CA).dwg",
+      "geometryNote": "Two pedestrians above the SCHOOL legend.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "36 × 48 in upright",
+      "visualObservation": "Two pedestrians above the SCHOOL legend.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-sw24-1-ca",
+      "drawnWidth": 34.29187,
+      "drawnHeight": 47.98967
+    },
+    {
+      "id": "official-sw24-2-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SW24-2(CA)",
+      "sha256": "b412230c44412ae4d7b40bf6940e3b138d0f9db5f9650863767d61e772fa0208",
+      "width": 30.0,
+      "height": 42.0,
+      "actualBounds": [
+        -14.99808,
+        -20.98548,
+        14.99875,
+        20.99349
+      ],
+      "units": "inches",
+      "hatches": 6,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "SW24-2(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sw/f0019434-sw24-2-a11y.pdf",
+      "publisherPdfSha256": "ac85d58b304a94c2546a53a3c60ccab9cd69d6d4c0d6d45c99080486223ed6f9",
+      "sourceFile": "individual/Warning/SW24-2(CA).dwg",
+      "geometryNote": "Two pedestrians above a diagonal down-left arrow.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "30 × 42 in upright",
+      "visualObservation": "Two pedestrians above a diagonal down-left arrow.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-sw24-2-ca",
+      "drawnWidth": 29.99683,
+      "drawnHeight": 41.97897,
+      "faceSheetSizesInches": [
+        [
+          30,
+          42
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          60
+        ]
+      ],
+      "conventionalRoadAssemblyInches": [
+        36.0,
+        54.0
+      ],
+      "assemblySource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1492"
+    },
+    {
+      "id": "official-sw24-3-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "SW24-3(CA)",
+      "sha256": "2ea7519a5b34838e98e61ab9c7271a058fcf58cd54d1c0f595901d72eadfec18",
+      "width": 30.0,
+      "height": 42.0,
+      "actualBounds": [
+        -14.99808,
+        -20.98548,
+        14.99875,
+        20.99349
+      ],
+      "units": "inches",
+      "hatches": 10,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "SW24-3(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/sw/f0019435-sw24-3-a11y.pdf",
+      "publisherPdfSha256": "b40f32a4a127699b01a18f0795f565ced2589e9c81d95322f2261cba24a384c3",
+      "sourceFile": "individual/Warning/SW24-3(CA).dwg",
+      "geometryNote": "Two pedestrians above the AHEAD legend.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-sw24-3-ca",
+      "visualObservation": "Two pedestrians above the AHEAD legend.",
+      "faceSheetSizesInches": [
+        [
+          30,
+          42
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          60
+        ]
+      ],
+      "conventionalRoadAssemblyInches": [
+        36.0,
+        36.0
+      ],
+      "assemblySource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1492"
+    },
+    {
+      "id": "official-w31-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W31(CA)",
+      "sha256": "d68c4fee97cd143d6ac1f7237ec78455cda14412831954c932e58dc1924f6924",
+      "width": 42.4264,
+      "height": 42.4264,
+      "actualBounds": [
+        -21.20641,
+        -21.20762,
+        21.19691,
+        21.2126
+      ],
+      "units": "inches",
+      "hatches": 5,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W31(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/w/f0019474-w31-a11y.pdf",
+      "publisherPdfSha256": "23ebc6728658eca550df2d92f1f4e9c5f5043f8b08519409e2442cf83aa3d17b",
+      "sourceFile": "individual/Warning/W31(CA).dwg",
+      "geometryNote": "The diamond contains the single word END.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-w31-ca",
+      "visualObservation": "The diamond contains the single word END."
+    },
+    {
+      "id": "official-w73a-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W73A(CA)",
+      "sha256": "1c0ca5d635a091834c6ddd745c708fa8ec02f024cbc61dc1d75d51ae65947721",
+      "width": 50.9117,
+      "height": 50.9117,
+      "actualBounds": [
+        -25.44228,
+        -25.45051,
+        25.42277,
+        25.4503
+      ],
+      "units": "inches",
+      "hatches": 26,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W73A(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/w/f0019501-w73a-a11y.pdf",
+      "publisherPdfSha256": "ce14f983211e119865640f3093455cf810394317cbf8920918ecf76a0e609e88",
+      "sourceFile": "individual/Warning/W73A(CA).dwg",
+      "geometryNote": "Three lines read RIGHT LANE / TURNS RIGHT / AHEAD.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-w73a-ca",
+      "visualObservation": "Three lines read RIGHT LANE / TURNS RIGHT / AHEAD."
+    },
+    {
+      "id": "official-w74-ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W74(CA)",
+      "sha256": "6488c1d2f071563a73d67a21c2a41b35e56c3bd84b36701d381bf77119a0fa48",
+      "width": 50.9117,
+      "height": 50.9117,
+      "actualBounds": [
+        -25.44809,
+        -25.45347,
+        25.44504,
+        25.44384
+      ],
+      "units": "inches",
+      "hatches": 22,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W74(CA)",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/w/f0019502-w74-a11y.pdf",
+      "publisherPdfSha256": "4e8ce379307f6e7d77be0aa1b672370adb011c56e0a06b74ba6b06131f3f787a",
+      "sourceFile": "individual/Warning/W74(CA).dwg",
+      "geometryNote": "Four lines read THRU / TRAFFIC / MERGE / LEFT.",
+      "sizeStatus": "published reference size",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans California sign specification sheet, cropped from original PDF",
+      "sizeNote": "50.9117 × 50.9117 in upright",
+      "visualObservation": "Four lines read THRU / TRAFFIC / MERGE / LEFT.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-w74-ca",
+      "drawnWidth": 50.89313,
+      "drawnHeight": 50.89731
+    },
+    {
+      "id": "official-callout-m4-9b-left",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "M4-9b(LT)",
+      "sha256": "a44dea923e17d82254c6c4163cf72f3936e9d58f6f3491be09cf054a1435b201",
+      "width": 30,
+      "height": 24,
+      "actualBounds": [
+        -14.98439,
+        -11.99853,
+        14.98439,
+        12.0
+      ],
+      "units": "inches",
+      "hatches": 11,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "M4-9b(LT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=754",
+      "sourceFile": "individual/Temporary traffic control/M4-9b(LT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "M4-9bL",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-m4-9b-left",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "109911F",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099123",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9EE",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9F2",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109902A",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099199",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A2",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A4",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120AF7F",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1426298",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EE3",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EE7",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109BD70",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095DEE",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F5D",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F66",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F68",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095DEE",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EE3",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EE7",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F5D",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F66",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F68",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109BCA7",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109BD70",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109902A",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109911F",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099123",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099199",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A2",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A4",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A8F9",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9EE",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9F2",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA68",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA71",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA73",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109E55F",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109E628",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1208466",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120853E",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120ADF9",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120AF7F",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120B150",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120B19B",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "12C15E8",
+          "label": "M4-9b(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1426298",
+          "label": "M4-9b(LT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=754",
+      "sizeNote": "30 × 24 in upright",
+      "visualObservation": "The pedestrian and lettering keep their original orientation. The arrow points left.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-m4-9b-left",
+      "drawnWidth": 29.96878,
+      "drawnHeight": 23.99853
+    },
+    {
+      "id": "official-callout-m4-9b-right",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "M4-9b(RT)",
+      "sha256": "442f9c637829ea57ebd47e1671dd95f52c50e653dddc02997ff700defd4b5b02",
+      "width": 30,
+      "height": 24,
+      "actualBounds": [
+        -14.98159,
+        -11.99117,
+        14.98153,
+        11.99728
+      ],
+      "units": "inches",
+      "hatches": 13,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "M4-9b(RT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=754",
+      "sourceFile": "individual/Temporary traffic control/M4-9b(RT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "M4-9bR",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-m4-9b-right",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "10991A0",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A3",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA6F",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA72",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F64",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F67",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F64",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F67",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A0",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991A3",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA6F",
+          "label": "M4-9b(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA72",
+          "label": "M4-9b(RT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r9-11-left",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R9-11(LT)",
+      "sha256": "ce3917d1ad8c930b2de86087240ae65fe8d00f1c887a2fa96bd0538aeacd1a01",
+      "width": 24,
+      "height": 18,
+      "actualBounds": [
+        -11.98205,
+        -8.97539,
+        11.9843,
+        8.99756
+      ],
+      "units": "inches",
+      "hatches": 77,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R9-11(LT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=699",
+      "sourceFile": "individual/Regulatory/R9-11(LT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R9-11L",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r9-11-left",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "10991B8",
+          "label": "R9-11(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA87",
+          "label": "R9-11(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F7C",
+          "label": "R9-11(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F7C",
+          "label": "R9-11(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10991B8",
+          "label": "R9-11(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA87",
+          "label": "R9-11(LT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r9-11-right",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R9-11(RT)",
+      "sha256": "87f516d2131c73748fc20f2120714be28f18ac43f3ac33941cbbe90de72f2278",
+      "width": 24,
+      "height": 18,
+      "actualBounds": [
+        -11.98668,
+        -8.99794,
+        11.98688,
+        9.0
+      ],
+      "units": "inches",
+      "hatches": 31,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R9-11(RT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=699",
+      "sourceFile": "individual/Regulatory/R9-11(RT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R9-11R",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r9-11-right",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "1099198",
+          "label": "R9-11(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA67",
+          "label": "R9-11(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F5C",
+          "label": "R9-11(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F5C",
+          "label": "R9-11(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099198",
+          "label": "R9-11(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA67",
+          "label": "R9-11(RT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=699",
+      "sizeNote": "24 × 18 in upright",
+      "visualObservation": "Original CROSS HERE lettering remains upright below the right arrow.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r9-11-right",
+      "drawnWidth": 23.97356,
+      "drawnHeight": 17.99794
+    },
+    {
+      "id": "official-callout-w1-6-left",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W1-6(LT)",
+      "sha256": "454a1b9b154a63879b72d3d94684847b59092226faac47ecbf53c17ecc57ab09",
+      "width": 48,
+      "height": 24,
+      "actualBounds": [
+        -23.90033,
+        -11.99818,
+        23.90033,
+        11.98007
+      ],
+      "units": "inches",
+      "hatches": 3,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W1-6(LT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=448",
+      "sourceFile": "individual/Warning/W1-6(LT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "W1-6L",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-w1-6-left",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "10990FF",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9CE",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109E614",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120B17F",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "12D2CDF",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "14253A7",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EC3",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109BD5C",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095EC3",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109BD5C",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "10990FF",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109A9CE",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109E614",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "120B17F",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "12D2CDF",
+          "label": "W1-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "14253A7",
+          "label": "W1-6(LT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-w9-1-right",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W9-1(RT)",
+      "sha256": "9dbe9ede783fd5a40be028c786a21478950b8d82d06aa115df082dc3c7de70f0",
+      "width": 50.9117,
+      "height": 50.9117,
+      "actualBounds": [
+        -25.22917,
+        -25.231,
+        25.23905,
+        25.23853
+      ],
+      "units": "inches",
+      "hatches": 48,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W9-1(RT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=554",
+      "sourceFile": "individual/Warning/W9-1(RT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "W9-1R",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-w9-1-right",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "263299",
+          "label": "W9-1(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "263299",
+          "label": "W9-1(RT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=554",
+      "sizeNote": "50.9117 × 50.9117 in upright",
+      "visualObservation": "The issuer prints RIGHT / LANE / ENDS on this directional face.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-w9-1-right",
+      "drawnWidth": 50.46822,
+      "drawnHeight": 50.46953
+    },
+    {
+      "id": "official-callout-r3-5-r",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R3-5(R)",
+      "sha256": "c74a2b8804324d5680c87704c10420d76ca66033078dfe913268c48bcefd3486",
+      "width": 30,
+      "height": 36,
+      "actualBounds": [
+        -14.99246,
+        -17.97386,
+        14.96622,
+        17.97845
+      ],
+      "units": "inches",
+      "hatches": 38,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R3-5(R)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=74",
+      "sourceFile": "individual/Regulatory/R3-5(R).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R3-5R",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r3-5-r",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "43B4F9",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1071168",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "107119C",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1044267",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "10442A2",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "108BD56",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "pico",
+          "handle": "43B4F9",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1071168",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "107119C",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1044267",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "10442A2",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1069F48",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "106EEDD",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "108BD56",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "106F824",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "106F9C3",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "106FFD0",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1070135",
+          "label": "R3-5(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1098152",
+          "label": "R3-5(R)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r3-6-left",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R3-6(LT)",
+      "sha256": "b62433da470386cf3ec4f3b617d33c904e6ed3ee71f0f7b1dd14b783fb2d1660",
+      "width": 30,
+      "height": 36,
+      "actualBounds": [
+        -14.99246,
+        -17.97386,
+        14.96622,
+        17.97845
+      ],
+      "units": "inches",
+      "hatches": 34,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R3-6(LT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=83",
+      "sourceFile": "individual/Regulatory/R3-6(LT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R3-6L",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r3-6-left",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "1099190",
+          "label": "R3-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA5F",
+          "label": "R3-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F54",
+          "label": "R3-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1095F54",
+          "label": "R3-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "1099190",
+          "label": "R3-6(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "109AA5F",
+          "label": "R3-6(LT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r3-7-l",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R3-7(L)",
+      "sha256": "805dcb294c991a33e5eba297e5f3d8296933cc110c2dab390e1e88f8156e5f25",
+      "width": 30,
+      "height": 30,
+      "actualBounds": [
+        -14.99371,
+        -14.99702,
+        14.99715,
+        14.99715
+      ],
+      "units": "inches",
+      "hatches": 33,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R3-7(L)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=87",
+      "sourceFile": "individual/Regulatory/R3-7(L).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R3-7L",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r3-7-l",
+      "sourceObservations": [
+        {
+          "source": "3346-signs-1-13",
+          "handle": "10442BE",
+          "label": "R3-7(L)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "10442BE",
+          "label": "R3-7(L)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r3-7-right",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R3-7(RT)",
+      "sha256": "063bd83aeef93503255845d58f6e95556d836595c2781acc52902228f2c43f4b",
+      "width": 30,
+      "height": 30,
+      "actualBounds": [
+        -14.99371,
+        -14.99702,
+        14.99715,
+        14.99715
+      ],
+      "units": "inches",
+      "hatches": 35,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R3-7(RT)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=86",
+      "sourceFile": "individual/Regulatory/R3-7(RT).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R3-7R",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r3-7-right",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "2631DA",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631E8",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2632CA",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "26332D",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "13A4B0C",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "13A4B11",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631DA",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631E8",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2632CA",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "26332D",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "13A4B0C",
+          "label": "R3-7(RT)"
+        },
+        {
+          "source": "pico",
+          "handle": "13A4B11",
+          "label": "R3-7(RT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r6-1-r",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R6-1(R)",
+      "sha256": "7b92d78ad0833f9ee6ddbb8e7b6904b03ef3880f29dc7d2aa640a5b03917f7e2",
+      "width": 36,
+      "height": 12,
+      "actualBounds": [
+        -17.94932,
+        -5.98514,
+        17.95146,
+        5.99635
+      ],
+      "units": "inches",
+      "hatches": 35,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R6-1(R)",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=241",
+      "sourceFile": "individual/Regulatory/R6-1(R).dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R6-1R",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r6-1-r",
+      "sourceObservations": [
+        {
+          "source": "3346-signs-14-15",
+          "handle": "1034DAD",
+          "label": "R6-1(R)"
+        },
+        {
+          "source": "3346-signs-14-15",
+          "handle": "1034DAD",
+          "label": "R6-1(R)"
+        },
+        {
+          "source": "3346-signs-1-13",
+          "handle": "1097BC3",
+          "label": "R6-1(R)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-r6-1-left",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R6-1-left",
+      "sha256": "9874c2501330630ede592ef28be50fd1de7719fed2f7367910012312eaf6cf93",
+      "width": 36,
+      "height": 12,
+      "actualBounds": [
+        -17.94932,
+        -5.98514,
+        17.95146,
+        5.99635
+      ],
+      "units": "inches",
+      "hatches": 35,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R6-1-left",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=242",
+      "sourceFile": "individual/Regulatory/R6-1-left.dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2024, Releases 1–4",
+      "foil": "R6-1L",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-r6-1-left",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "2631B0",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "26321C",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "26321E",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "2632AB",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "2631BD",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "2632E8",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "B0692F",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "B069DE",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "B069EB",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "13C003",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "6961C2",
+          "label": "R6-1-left"
+        },
+        {
+          "source": "pico",
+          "handle": "13C003",
+          "label": "R6-1(Lt)"
+        },
+        {
+          "source": "pico",
+          "handle": "6961C2",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631B0",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631BD",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "26321C",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "26321E",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2632AB",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "2632E8",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "263326",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B0692F",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B069DE",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B069EB",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B069EF",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B069F5",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B06D93",
+          "label": "R6-1(LT)"
+        },
+        {
+          "source": "pico",
+          "handle": "B06DAA",
+          "label": "R6-1(LT)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      }
+    },
+    {
+      "id": "official-callout-d9-13a",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "D9-13A",
+      "sha256": "713602afda63b396b38a413e41da8f26b3138a98a47945df6d24f732463c9bf7",
+      "width": 24,
+      "height": 12,
+      "actualBounds": [
+        -11.99803,
+        -5.99491,
+        11.99,
+        5.99
+      ],
+      "units": "inches",
+      "hatches": 5,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "D9-13A",
+      "sourceUrl": "https://mutcd.fhwa.dot.gov/SHSe/guide.pdf#page=74",
+      "sourceFile": "individual/Guide/D9-13A.dwg",
+      "sourceDocument": "FHWA Standard Highway Signs, 2004, Guide Signs",
+      "foil": "D9-13a HOSPITAL",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-d9-13a",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "B06D58",
+          "label": "D9-13A"
+        },
+        {
+          "source": "pico",
+          "handle": "B06D58",
+          "label": "D9-13A"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/guide.pdf#page=74",
+      "sizeNote": "24 × 12 in upright",
+      "visualObservation": "The archived blue HOSPITAL word sign retains its original white letter outlines.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-d9-13a",
+      "drawnWidth": 23.98803,
+      "drawnHeight": 11.98491
+    },
+    {
+      "id": "official-callout-g96ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "G96(CA)",
+      "sha256": "623eecfb02662e272d49ba47c2b9a4b0363324df4ffd41228afefd6cf6b7288e",
+      "width": 24,
+      "height": 24,
+      "actualBounds": [
+        -11.98752,
+        -11.98538,
+        11.98752,
+        11.98752
+      ],
+      "units": "inches",
+      "hatches": 12,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "G96(CA)",
+      "sourceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/g/f0018941-g96-a11y.pdf#page=1",
+      "sourceFile": "individual/Guide/G96(CA).dwg",
+      "sourceDocument": "Caltrans historic sign specification G96, Light Rail Station",
+      "foil": "G96(CA) Light Rail Station",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-g96ca",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "2631F5",
+          "label": "G96(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "26C856",
+          "label": "G96(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "B06671",
+          "label": "G96(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "2631F5",
+          "label": "G96(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "26C856",
+          "label": "G96(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "B06671",
+          "label": "G96(CA)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/g/f0018941-g96-a11y.pdf#page=1",
+      "sizeNote": "24 × 24 in upright",
+      "visualObservation": "Withdrawn California sign. The agency sheet gives a 24 × 24 in conventional option.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-g96ca",
+      "drawnWidth": 23.97504,
+      "drawnHeight": 23.9729
+    },
+    {
+      "id": "official-callout-w48-2ca",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W48(2)(CA)",
+      "sha256": "ef30c551f252d63ac6e121bb6239d01365427ee7a20b33162ac66f3f3561be30",
+      "width": 30,
+      "height": 24,
+      "actualBounds": [
+        -14.98121,
+        -11.97804,
+        14.98121,
+        11.98124
+      ],
+      "units": "inches",
+      "hatches": 5,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W48(2)(CA)",
+      "sourceUrl": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/w/w48-ca-a11y.pdf#page=1",
+      "sourceFile": "individual/Warning/W48(2)(CA).dwg",
+      "sourceDocument": "Caltrans historic W48 Number of Tracks plaque specification",
+      "foil": "W48(2)(CA) · 2 TRACKS",
+      "url": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-w48-2ca",
+      "sourceObservations": [
+        {
+          "source": "pico",
+          "handle": "2631FC",
+          "label": "W48(2)(CA)"
+        },
+        {
+          "source": "pico",
+          "handle": "26C85D",
+          "label": "W48(2)(CA)"
+        }
+      ],
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Caltrans specification, FHWA specification or original plan crop",
+      "referenceUrl": "https://streetdesignstudio.github.io/figs/plan-examples/sign-192.webp",
+      "sizeNote": "30 × 24 in upright",
+      "visualObservation": "Both Pico leaders specify 2. The Caltrans sheet permits numerals 2 through 6.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-official-callout-w48-2ca",
+      "drawnWidth": 29.96242,
+      "drawnHeight": 23.95928
+    },
+    {
+      "id": "mutcd-sheet-m2-1-11f90",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "M2-1",
+      "sha256": "fa5fa9abe14c6a319656c74c982ca750fa4a3a1faf455fccf2f36df9c1b71292",
+      "width": 21,
+      "height": 15,
+      "actualBounds": [
+        -10.12467,
+        -7.12751,
+        10.12467,
+        7.12598
+      ],
+      "units": "inches",
+      "hatches": 4,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "M2-1 [MUTCD CAD library 2]",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 11F90",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/guide.pdf#page=47",
+      "sizeNote": "21 × 15 in",
+      "visualObservation": "Original JCT contours are centered inside the border. The J descender now clears the frame.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-m2-1-11f90",
+      "drawnWidth": 20.24934,
+      "drawnHeight": 14.25349
+    },
+    {
+      "id": "mutcd-sheet-m4-10l-11f95",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "M4-10L",
+      "sha256": "9b1e7d9b1a36ff9da9e5f4e5b3b222b4e1477f4f8d17b677b9d40cba485f88da",
+      "width": 1.0,
+      "height": 0.3369,
+      "actualBounds": [
+        -0.5,
+        -0.16844,
+        0.5,
+        0.16844
+      ],
+      "units": "inches",
+      "hatches": 7,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "M4-10L [MUTCD CAD library 2]",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 11F95",
+      "referenceUrl": "https://streetdesignstudio.github.io/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Reopened DWG now shows the full reverse-field left arrow behind DETOUR.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-m4-10l-11f95",
+      "drawnWidth": 1.0,
+      "drawnHeight": 0.33688
+    },
+    {
+      "id": "mutcd-sheet-m4-10r-11f96",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "M4-10R",
+      "sha256": "8213506dd4d8fa4ffaf1394906e3d33dd8e87f58bb45b895c99497faf58bfe0f",
+      "width": 1.0,
+      "height": 0.3369,
+      "actualBounds": [
+        -0.5,
+        -0.16844,
+        0.5,
+        0.16844
+      ],
+      "units": "inches",
+      "hatches": 7,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "M4-10R [MUTCD CAD library 2]",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 11F96",
+      "referenceUrl": "https://streetdesignstudio.github.io/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "sizeNote": "1 in reference width  •  physical size unverified",
+      "visualObservation": "Reopened DWG now shows the full reverse-field right arrow behind DETOUR.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-m4-10r-11f96",
+      "drawnWidth": 1.0,
+      "drawnHeight": 0.33688
+    },
+    {
+      "id": "mutcd-sheet-r6-1l-1097e",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R6-1L",
+      "sha256": "8db499d05c4b403795eb6938eed4819688283c580f732b07e734871018547405",
+      "width": 36.0,
+      "height": 12.0,
+      "actualBounds": [
+        -17.50783,
+        -5.52141,
+        17.50783,
+        5.50426
+      ],
+      "units": "inches",
+      "hatches": 7,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R6-1L [MUTCD CAD library 3]",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 1097E",
+      "referenceUrl": "https://streetdesignstudio.github.io/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "sizeNote": "36 × 12 in",
+      "visualObservation": "Source shaft and arrowhead restored around the original ONE WAY legend.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-r6-1l-1097e",
+      "drawnWidth": 35.01566,
+      "drawnHeight": 11.02567
+    },
+    {
+      "id": "mutcd-sheet-r6-1r-10991",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "R6-1R",
+      "sha256": "15234f7a7117bdaf47c68c8778d912be3f80d06ef44b887e097a5f5fe2d00bad",
+      "width": 36.0,
+      "height": 12.0,
+      "actualBounds": [
+        -17.50783,
+        -5.52141,
+        17.50783,
+        5.50426
+      ],
+      "units": "inches",
+      "hatches": 7,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "R6-1R [MUTCD CAD library 3]",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 10991",
+      "referenceUrl": "https://streetdesignstudio.github.io/downloads/sign-blocks-qa/CAD-SIGN-VISUAL-REVIEW.pdf",
+      "sizeNote": "36 × 12 in",
+      "visualObservation": "Source shaft and arrowhead restored around the original ONE WAY legend.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-r6-1r-10991",
+      "drawnWidth": 35.01566,
+      "drawnHeight": 11.02567
+    },
+    {
+      "id": "mutcd-sheet-w7-3b-114a5",
+      "drawingForm": "standalone WBLOCK-style modelspace",
+      "sourceCode": "W7-3b",
+      "sha256": "4916794bfbabe35b178517104a1cccccaf92ae7f638c91a1cd70730c5f16eb45",
+      "width": 24,
+      "height": 18,
+      "actualBounds": [
+        -12.0,
+        -9.00004,
+        12.0,
+        9.00004
+      ],
+      "units": "inches",
+      "hatches": 16,
+      "objectTypes": [
+        "HATCH"
+      ],
+      "blockName": "W7-3b",
+      "hostColorTests": {
+        "renderLongEdgePixels": 250,
+        "maxChannelSpreadThreshold": 20,
+        "chromaticPixels": {
+          "default": 0,
+          "redLayerByLayer": 0,
+          "insertColorOverride": 0
+        }
+      },
+      "reference": "Original MUTCD CAD-library face and its label handle 114A5",
+      "referenceUrl": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=52",
+      "sizeNote": "24 × 18 in",
+      "visualObservation": "Source figure and percentage symbol were superimposed. The restored spacing follows FHWA’s published 9% GRADE / 7 MILES.",
+      "recordUrl": "https://streetdesignstudio.github.io/signs/cad/#block-mutcd-sheet-w7-3b-114a5",
+      "drawnWidth": 24.0,
+      "drawnHeight": 18.00008
+    }
+  ],
+  "browserReleaseVerification": {
+    "testedAgainst": "production static build served locally",
+    "method": "Chrome followed the catalog record to the sign page, clicked the native download, and saved the file. libdxfrw reopened each sampled DWG. All master block inserts and all individual drawings in the ZIP were counted and hash checked.",
+    "sampleDownloads": 45,
+    "savedMaster": {
+      "filename": "SOCAL-SIGN-CATALOG.dwg",
+      "sha256": "9c0036a7c6cd4389299c05d27e3e209d5f237589bddc881cfe4f940092e00316",
+      "insertCount": 1033
+    },
+    "savedCompleteZip": {
+      "filename": "SOCAL-SIGN-BLOCKS.zip",
+      "sha256": "a54d48ab5ce72995887e5befd6b5c22be276ff08623cbecfce2d7f1efd2bea28",
+      "verifiedIndividualDrawings": 1033
+    },
+    "sameHostPlacements": [
+      {
+        "id": "official-r3-7",
+        "filename": "R3-7.dwg",
+        "width": 30.0,
+        "height": 29.998409692911586
+      },
+      {
+        "id": "official-r3-7-size-36p0000-36p0000",
+        "filename": "R3-7 [36 x 36 in].dwg",
+        "width": 36.0,
+        "height": 35.9980916314939
+      }
+    ]
+  }
+}

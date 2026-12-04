@@ -1,21 +1,22 @@
 ---
-title: "R21(CA) 15 Mp H On Bridge For Vehicles Over 10 To N S regulatory sign"
-description: "R21(CA) 15 Mp H On Bridge For Vehicles Over 10 To N S: Regulatory Signs, series R21. Sign artwork, sizes, colors, California status, and governing MUTCD sections."
+title: "R21(CA) 15 MPH on Bridge for Vehicles over 10 Tons regulatory sign"
+description: "R21(CA) 15 MPH on Bridge for Vehicles over 10 Tons: Regulatory Signs, series R21. Sign artwork, sizes, colors, California status, and governing MUTCD sections."
 tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r21ca.webp" alt="R21(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r21ca.webp" alt="R21(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R21(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
-<dt>Descriptor</dt><dd>15 Mp H On Bridge For Vehicles Over 10 To N S regulatory sign</dd>
-<dt>Legend</dt><dd>15 MP H ON BRIDGE FOR VEHICLES OVER 10 TO N S</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r21">R21 &middot; Other</a></dd>
+<dt>Descriptor</dt><dd>15 MPH on Bridge for Vehicles over 10 Tons regulatory sign</dd>
+<dt>Legend</dt><dd>15 MPH ON BRIDGE FOR VEHICLES OVER 10 TONS</dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r21">R21 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-12(CA)</dd>
+<dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R21%28CA%29">LA County street map</a></dd>
 </dl>
 </div>
 </div>
@@ -30,4 +31,4 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b45">CA MUTCD 2026 &sect;2B.45</a> Selective Exclusion Signs and Plaques</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b45">CA MUTCD 2026 &sect;2B.45</a> Selective Exclusion Signs and Plaques</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>

@@ -1,0 +1,17 @@
+/* Shared SDS application controls for LineLab and CTB Studio */
+.sds-studio-view{display:flex;align-items:center;gap:4px;padding-inline:8px;border-left:1px solid var(--sds-border);flex:none}
+.sds-nav .sds-studio-view-button{border-color:#9abbb0;background:#eaf4ed;color:#00574a;font-weight:800;white-space:nowrap}
+.sds-nav .sds-studio-view-button[aria-pressed=true]{background:#00574a;color:white}
+.sds-nav .sds-studio-view-button:hover{background:#d9f1d6;color:#00242e}
+.sds-nav .sds-brand{letter-spacing:-.02em}
+.sds-nav :where(button,a):focus-visible{outline:3px solid #e76535;outline-offset:2px}
+.sds-nav{gap:7px}
+.sds-studio-focus .layout{grid-template-columns:minmax(0,1fr)!important}
+.sds-studio-focus .layout>.panel{display:none!important}
+.sds-studio-focus .layout>.main-col{min-width:0!important;width:100%;max-width:none}
+body.sds-studio-maximized{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;z-index:99999}
+body.sds-studio-maximized .layout{height:calc(100dvh - 48px)}
+html:fullscreen body .layout{height:calc(100dvh - 48px)}
+@media(max-width:1300px){.sds-nav{overflow-x:auto;scrollbar-width:thin}.sds-nav>*{flex-shrink:0}.sds-nav>.spacer{flex:1 0 8px}}
+@media(max-width:1060px){.sds-studio-focus .layout{height:calc(100dvh - 48px)}.sds-studio-focus .layout>.main-col{max-height:none!important;overflow:auto}}
+@media(max-width:500px){.sds-studio-view{padding-inline:3px}.sds-nav .sds-studio-view-button{padding:5px 6px}}

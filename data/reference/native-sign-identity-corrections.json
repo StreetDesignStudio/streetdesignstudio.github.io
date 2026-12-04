@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "release": "static-sign-identity-20261130",
+  "archive": {
+    "file": "native-sign-identity-corrections.zip",
+    "bytes": 552539,
+    "sha256": "628687e72820b3597d41a78f66106cd3d82ccf79800e1cf9c34df70ffc3e2c0a"
+  },
+  "sourceInputs": [
+    {
+      "file": "data/reference/cad-block-downloads/manifest.json",
+      "bytes": 2813361,
+      "sha256": "90d8ca23a89fae64d0c34179d1f5bc518a60200f5a39ad34d794a695800ef871"
+    },
+    {
+      "file": "data/reference/cad-block-downloads/release.json",
+      "bytes": 2139,
+      "sha256": "bec83fcb8bc003800f11a13ff4140c22707de5b9146f9865e24d0c8c62da2d7a"
+    },
+    {
+      "file": "data/reference/cad-block-downloads/regulatory.zip",
+      "bytes": 9844056,
+      "sha256": "1c076a83be53ce9b1c1edb088f9f163651b45301b86bbf1dff1421b14a6c7851"
+    },
+    {
+      "file": "data/reference/cad-block-downloads/CA-FHWA-SIGN-STANDARDS-REFERENCE.zip",
+      "bytes": 174454,
+      "sha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39"
+    },
+    {
+      "file": "public/signs/R3-12.svg",
+      "bytes": 7343,
+      "sha256": "dc06b088c56b5ef1f442de39f57b37f8a4630cfbea38f61fa92c9f40fed7988a"
+    },
+    {
+      "file": "public/signs/R3-12e.svg",
+      "bytes": 10615,
+      "sha256": "8dba98776a9c2ce287c158f63b4439b473193d1cd606951d395b5d85d2b8949a"
+    },
+    {
+      "file": "public/signs/R6-1__Sheet_2_of_2.svg",
+      "bytes": 3837,
+      "sha256": "96d67b86afbb304f3282f37ffec88d9ad1c4ec24c19c4d2a5d4245013c8bbaa7"
+    }
+  ],
+  "members": {
+    "archive/official-r3-12-before-correction.dwg": {
+      "bytes": 22628,
+      "sha256": "4105de3b336d8306a036f0fd1b48a713303dab5e9be81fa6b3fc06d5842462da"
+    },
+    "archive/original-standards-reference.zip": {
+      "bytes": 174454,
+      "sha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39"
+    },
+    "dwg/fp-signs-757b.dwg": {
+      "bytes": 21346,
+      "sha256": "f87d9d0e7031fe07998bda5c177c42bfd57075b33ff4de8d104426488cc4812e"
+    },
+    "dwg/mutcd-sheet-r3-12-106c6.dwg": {
+      "bytes": 21280,
+      "sha256": "2dd359810cd06419f945458f79056a7b6352940f7631664bceddc5e2444f7d46"
+    },
+    "dwg/official-r3-12.dwg": {
+      "bytes": 18707,
+      "sha256": "19a76fd93c724750f6af5a4fcb1be2bf14f17be5019b1b4c6debb7a253fdebc7"
+    },
+    "dwg/official-r3-12e.dwg": {
+      "bytes": 22631,
+      "sha256": "f455625cc65f3736c950d7bdbead9c02b61c6b01ba3695559996689c9c9b320e"
+    },
+    "geometry/fp-signs-757b.dxf.gz": {
+      "bytes": 12149,
+      "sha256": "8ae4f7752959e7657271cd5dc1b37d357c54b98966b0dd053e8512707af8c368"
+    },
+    "geometry/mutcd-sheet-r3-12-106c6.dxf.gz": {
+      "bytes": 12964,
+      "sha256": "325a449f14f6f88ff7ceff0d0a751600441ffc97a99aa931e522b6fe0ac075f0"
+    },
+    "geometry/official-r3-12.dxf.gz": {
+      "bytes": 9322,
+      "sha256": "28a6f0a062c36ff9ca3b3b7a87a6ceb2ab05103eb75b5562af2fafe29636449b"
+    },
+    "geometry/official-r3-12e.dxf.gz": {
+      "bytes": 11085,
+      "sha256": "2c63abb2af327614813ab24e5ba43800f364d9cbcbf00568295794a1a7838f9d"
+    },
+    "master-identity.patch.zst": {
+      "bytes": 37070,
+      "sha256": "e8b77bd9a2fc08d84eab78acdc278cdda6bea667596528702925ca83452a4a51"
+    },
+    "metadata.json": {
+      "bytes": 16406,
+      "sha256": "5b0bf531e446cf6f5d1b760a1b67e292d07430316dfd841448516f29cc225a73"
+    },
+    "previews/fp-signs-757b.webp": {
+      "bytes": 6206,
+      "sha256": "aefac15c29b138bb57cb90f9e2ba03dabba64d9c386d26722922501374323ae2"
+    },
+    "previews/mutcd-sheet-r3-12-106c6.webp": {
+      "bytes": 5682,
+      "sha256": "74f69f57799c6b954409db06001b074699ab03fa631a06e37c551e4c1b8a12ac"
+    },
+    "previews/official-r3-12.webp": {
+      "bytes": 6898,
+      "sha256": "e830e0af9dcabd60565051bd1b2c9df7ab0be4a393963588dbdb79e1a03eab74"
+    },
+    "previews/official-r3-12e.webp": {
+      "bytes": 8716,
+      "sha256": "4389bde1ad4b9a2825f8d20a585d57ae425707fb0d672110db03971904878c8f"
+    },
+    "proof/fp-signs-757b.json": {
+      "bytes": 1052,
+      "sha256": "33109b37cadff88d4a0994919addbd67f2cee080584d1b5a04c60518f80cd5e6"
+    },
+    "proof/master-structure.json": {
+      "bytes": 475,
+      "sha256": "7b37a58f992267335bbd9174324e26e55345878913cfe0a0b5066aff9744eaaa"
+    },
+    "proof/master.json": {
+      "bytes": 1062,
+      "sha256": "d82f5c7886d913c0c4b727fba0cbb944135f2a5eae31dde8a240c078fce6c882"
+    },
+    "proof/mutcd-sheet-r3-12-106c6.json": {
+      "bytes": 1072,
+      "sha256": "c83cc07bee18163d7a642e0170d9a410367ba5409853df130fda3779c323c719"
+    },
+    "proof/official-r3-12.json": {
+      "bytes": 1054,
+      "sha256": "022b6326f532d60dfe425c1767be22c6063930039733cab1987bed813329de25"
+    },
+    "proof/official-r3-12e.json": {
+      "bytes": 1056,
+      "sha256": "4d65e8ae2cfc6da2fdf789944579d7e5111384a50f1715e4eb6d562a15c24e65"
+    },
+    "proof/reference-corrections.json": {
+      "bytes": 194,
+      "sha256": "be21b9ed3946aae846da31fd6fb05baf7897bacbdd1e9d5d034771b7d934f71d"
+    },
+    "reference/CA-FHWA-SIGN-STANDARDS-REFERENCE.zip": {
+      "bytes": 193027,
+      "sha256": "b386284503a3279d20344c1bfd4c480d54f705998bc9f098a247e10a955f0e8c"
+    }
+  }
+}

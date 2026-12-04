@@ -1,0 +1,296 @@
+{
+  "id": "BURBANK-BT-404",
+  "standard": "BT-404",
+  "title": "Striping for Parking Stalls",
+  "source_page": 9,
+  "source_date": "06/01/1992",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_404_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0009.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-404/",
+  "dxf": "/cad/burbank/BURBANK-BT-404.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-404.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-404.svg",
+  "text_count": 30,
+  "geometry_entities": 26,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Clear dimensions 7 ft / 6 ft are between the inner stripes, not overall parking stall widths."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-404",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Striping for Parking Stalls",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-404 | SHEET 1 OF 1 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STANDARD PARKING STALLS",
+      "x": 5,
+      "y": 124,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STALL WIDTH",
+      "x": 32.655598901896234,
+      "y": 113.56759562129695,
+      "height": 0.92,
+      "width": 16.049999999999994,
+      "align": "middle",
+      "rotation": -24.999999999999996
+    },
+    {
+      "text": "7'-0\" CLEAR",
+      "x": 25.736492720677496,
+      "y": 98.7295245319329,
+      "height": 0.9,
+      "width": 13.150000000000006,
+      "align": "middle",
+      "rotation": -25.000000000000046
+    },
+    {
+      "text": "18 ft STALL",
+      "x": 14.66642165507005,
+      "y": 103.08832432114102,
+      "height": 0.9,
+      "width": 29.100000000000005,
+      "align": "middle",
+      "rotation": 65.0
+    },
+    {
+      "text": "PARKING ANGLE",
+      "x": 19,
+      "y": 86.7,
+      "height": 0.78,
+      "width": 22,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STALL WIDTH",
+      "x": 73.525,
+      "y": 119.14999999999999,
+      "height": 0.92,
+      "width": 16.049999999999997,
+      "align": "middle",
+      "rotation": 0.0
+    },
+    {
+      "text": "7'-0\" CLEAR",
+      "x": 73.525,
+      "y": 102.77799999999999,
+      "height": 0.9,
+      "width": 13.149999999999991,
+      "align": "middle",
+      "rotation": 0.0
+    },
+    {
+      "text": "18 ft STALL",
+      "x": 85.8,
+      "y": 102.05,
+      "height": 0.9,
+      "width": 29.099999999999994,
+      "align": "middle",
+      "rotation": 90.0
+    },
+    {
+      "text": "16 ft MIN.",
+      "x": 82.2,
+      "y": 100.6,
+      "height": 0.9,
+      "width": 26.200000000000003,
+      "align": "middle",
+      "rotation": 90.0
+    },
+    {
+      "text": "16 ft MIN. for 45%%d and above\\P15 ft MIN. for less than 45%%d",
+      "x": 38,
+      "y": 98,
+      "height": 0.92,
+      "width": 24,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "COMPACT PARKING STALLS",
+      "x": 5,
+      "y": 79,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STALL WIDTH",
+      "x": 30.160136317722618,
+      "y": 66.93155498744952,
+      "height": 0.92,
+      "width": 14.600000000000001,
+      "align": "middle",
+      "rotation": -25.000000000000018
+    },
+    {
+      "text": "6'-0\" CLEAR",
+      "x": 24.196992644561348,
+      "y": 54.14355211236238,
+      "height": 0.9,
+      "width": 11.699999999999998,
+      "align": "middle",
+      "rotation": -25.000000000000025
+    },
+    {
+      "text": "15 ft STALL",
+      "x": 13.747226935784028,
+      "y": 58.11710488433631,
+      "height": 0.9,
+      "width": 24.75,
+      "align": "middle",
+      "rotation": 65.0
+    },
+    {
+      "text": "PARKING ANGLE",
+      "x": 19,
+      "y": 43.7,
+      "height": 0.78,
+      "width": 22,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STALL WIDTH",
+      "x": 72.8,
+      "y": 71.8,
+      "height": 0.92,
+      "width": 14.599999999999994,
+      "align": "middle",
+      "rotation": 0.0
+    },
+    {
+      "text": "6'-0\" CLEAR",
+      "x": 72.80000000000001,
+      "y": 57.69,
+      "height": 0.9,
+      "width": 11.700000000000003,
+      "align": "middle",
+      "rotation": 0.0
+    },
+    {
+      "text": "15 ft STALL",
+      "x": 84.35,
+      "y": 56.875,
+      "height": 0.9,
+      "width": 24.75,
+      "align": "middle",
+      "rotation": 90.0
+    },
+    {
+      "text": "13 ft MIN.",
+      "x": 80.75,
+      "y": 55.425,
+      "height": 0.9,
+      "width": 21.849999999999994,
+      "align": "middle",
+      "rotation": 90.0
+    },
+    {
+      "text": "13 ft MIN. for 45%%d and above\\P12 ft MIN. for less than 45%%d",
+      "x": 38,
+      "y": 55,
+      "height": 0.92,
+      "width": 24,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "B.M.C. 31-1417",
+      "x": 5,
+      "y": 36,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Parking spaces shall be double-striped. Clearly define access lanes, including directional arrows to guide internal movements.",
+      "x": 5,
+      "y": 32,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Standard-car striping shall be white. Small-car striping shall be yellow, or may be white if marked COMPACT or SMALL CAR.",
+      "x": 5,
+      "y": 27.219568,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "All painted stripes shall be 4 inches wide.",
+      "x": 5,
+      "y": 22.439135999999998,
+      "height": 1.2,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/drzkid96/fp-sign-inventory/tree/9e506cc444e417c5c68ee252b1920313d13d925f/assets/signs",
+  "archive": "sign-map-icons-20261130.zip",
+  "sha256": "bfa28eb09632ef686a7a9b4965bb059ab1199dbad212f97544ea1b2c72b99539",
+  "bytes": 5793998,
+  "catalogEntries": 1226,
+  "supplementalEntries": 79,
+  "path": "signs/map-icons/2026-11-30"
+}

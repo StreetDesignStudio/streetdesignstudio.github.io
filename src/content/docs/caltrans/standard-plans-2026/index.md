@@ -7,8 +7,6 @@ sidebar:
 tableOfContents: false
 ---
 
-<figure class="vibe-hero"><a href="/SoCal-Super-Standards/figs/vibes/striping-intersections.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/vibes/striping-intersections.webp" alt="Caltrans 2026 Standard Plans (A20–A90)" /></a><figcaption><strong>Caltrans 2026 Standard Plans (A20–A90)</strong> <em>Traffic lines, pavement markers, arrows, crosswalks, ADA curb ramps &amp; accessible parking</em></figcaption></figure>
-
 <div class="srcbar">California Department of Transportation &middot; 2026 edition (sheets dated September 18, 2026; required for projects submitted on or after October 19, 2026) &middot; 22 sheets reproduced here &middot; <a href="https://dot.ca.gov/programs/design/2026-ccs-standard-plans-and-standard-specifications">Complete 650-page Caltrans book</a></div>
 
 
@@ -18,28 +16,28 @@ tableOfContents: false
 
 | Plan | Drawing | CAD |
 |---|---|---|
-| <span id="plan-a20a">A20A</span> | [Pavement Markers and Traffic Lines - Typical Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20a.dgn) |
-| <span id="plan-a20b">A20B</span> | [Pavement Markers and Traffic Lines - Typical Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20b.dgn) |
-| <span id="plan-a20c">A20C</span> | [Pavement Markers and Traffic Lines - Typical Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20c.dgn) |
-| <span id="plan-a20d">A20D</span> | [Pavement Markers and Traffic Lines - Typical Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20d.dgn) |
-| <span id="plan-a20e">A20E</span> | [Traffic Lines - Typical Details for Contrast Striping](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20e/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20e.dgn) |
-| <span id="plan-a20f">A20F</span> | [Pavement Markers and Traffic Lines - Typical Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20f/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20f.dgn) |
-| <span id="plan-a20g">A20G</span> | [Exit Ramp with Enhanced Pavement Markers for Wrong Way Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20g/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20g.dgn) |
-| <span id="plan-a24a">A24A</span> | [Pavement Markings - Arrows](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24a.dgn) |
-| <span id="plan-a24b">A24B</span> | [Pavement Markings - Arrows and Symbols](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24b.dgn) |
-| <span id="plan-a24c">A24C</span> | [Pavement Markings - Symbols and Numerals](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24c/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24c.dgn) |
-| <span id="plan-a24d">A24D</span> | [Pavement Markings - Words](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24d/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24d.dgn) |
-| <span id="plan-a24e">A24E</span> | [Pavement Markings - Words](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24e/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24e.dgn) |
-| <span id="plan-a24f">A24F</span> | [Pavement Markings - Crosswalks](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24f/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24f.dgn) |
-| <span id="plan-a24g">A24G</span> | [Pavement Markings - Yield Lines, Limit Lines, and Wrong Way Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24g/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24g.dgn) |
-| <span id="plan-a24h">A24H</span> | [Pavement Markings - Arrows](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24h/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24h.dgn) |
-| <span id="plan-a24j">A24J</span> | [Pavement Markings - Speed Measurement](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24j/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24j.dgn) |
-| <span id="plan-a24k">A24K</span> | [Pavement Markings - Bicycle Obstruction Markings](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24k/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24k.dgn) |
-| <span id="plan-a24l">A24L</span> | [Pavement Markings - Speed Reduction](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24l/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24l.dgn) |
-| <span id="plan-a88a">A88A</span> | [Curb Ramp Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a88a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a88a.dgn) |
-| <span id="plan-a88b">A88B</span> | [Curb Ramp and Island Passageway Details](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a88b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a88b.dgn) |
-| <span id="plan-a90a">A90A</span> | [Accessible Parking Off-Street](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a90a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a90a.dgn) |
-| <span id="plan-a90b">A90B</span> | [Accessible Parking On-Street](/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a90b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a90b.dgn) |
+| <span id="plan-a20a">A20A</span> | [Pavement Markers and Traffic Lines - Typical Details](/details/caltrans/caltrans-std-plans-2026-a20a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20a.dgn) |
+| <span id="plan-a20b">A20B</span> | [Pavement Markers and Traffic Lines - Typical Details](/details/caltrans/caltrans-std-plans-2026-a20b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20b.dgn) |
+| <span id="plan-a20c">A20C</span> | [Pavement Markers and Traffic Lines - Typical Details](/details/caltrans/caltrans-std-plans-2026-a20c/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20c.dgn) |
+| <span id="plan-a20d">A20D</span> | [Pavement Markers and Traffic Lines - Typical Details](/details/caltrans/caltrans-std-plans-2026-a20d/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20d.dgn) |
+| <span id="plan-a20e">A20E</span> | [Traffic Lines - Typical Details for Contrast Striping](/details/caltrans/caltrans-std-plans-2026-a20e/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20e.dgn) |
+| <span id="plan-a20f">A20F</span> | [Pavement Markers and Traffic Lines - Typical Details](/details/caltrans/caltrans-std-plans-2026-a20f/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20f.dgn) |
+| <span id="plan-a20g">A20G</span> | [Exit Ramp with Enhanced Pavement Markers for Wrong Way Details](/details/caltrans/caltrans-std-plans-2026-a20g/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a20g.dgn) |
+| <span id="plan-a24a">A24A</span> | [Pavement Markings - Arrows](/details/caltrans/caltrans-std-plans-2026-a24a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24a.dgn) |
+| <span id="plan-a24b">A24B</span> | [Pavement Markings - Arrows and Symbols](/details/caltrans/caltrans-std-plans-2026-a24b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24b.dgn) |
+| <span id="plan-a24c">A24C</span> | [Pavement Markings - Symbols and Numerals](/details/caltrans/caltrans-std-plans-2026-a24c/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24c.dgn) |
+| <span id="plan-a24d">A24D</span> | [Pavement Markings - Words](/details/caltrans/caltrans-std-plans-2026-a24d/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24d.dgn) |
+| <span id="plan-a24e">A24E</span> | [Pavement Markings - Words](/details/caltrans/caltrans-std-plans-2026-a24e/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24e.dgn) |
+| <span id="plan-a24f">A24F</span> | [Pavement Markings - Crosswalks](/details/caltrans/caltrans-std-plans-2026-a24f/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24f.dgn) |
+| <span id="plan-a24g">A24G</span> | [Pavement Markings - Yield Lines, Limit Lines, and Wrong Way Details](/details/caltrans/caltrans-std-plans-2026-a24g/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24g.dgn) |
+| <span id="plan-a24h">A24H</span> | [Pavement Markings - Arrows](/details/caltrans/caltrans-std-plans-2026-a24h/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24h.dgn) |
+| <span id="plan-a24j">A24J</span> | [Pavement Markings - Speed Measurement](/details/caltrans/caltrans-std-plans-2026-a24j/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24j.dgn) |
+| <span id="plan-a24k">A24K</span> | [Pavement Markings - Bicycle Obstruction Markings](/details/caltrans/caltrans-std-plans-2026-a24k/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24k.dgn) |
+| <span id="plan-a24l">A24L</span> | [Pavement Markings - Speed Reduction](/details/caltrans/caltrans-std-plans-2026-a24l/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a24l.dgn) |
+| <span id="plan-a88a">A88A</span> | [Curb Ramp Details](/details/caltrans/caltrans-std-plans-2026-a88a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a88a.dgn) |
+| <span id="plan-a88b">A88B</span> | [Curb Ramp and Island Passageway Details](/details/caltrans/caltrans-std-plans-2026-a88b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a88b.dgn) |
+| <span id="plan-a90a">A90A</span> | [Accessible Parking Off-Street](/details/caltrans/caltrans-std-plans-2026-a90a/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a90a.dgn) |
+| <span id="plan-a90b">A90B</span> | [Accessible Parking On-Street](/details/caltrans/caltrans-std-plans-2026-a90b/) | [DGN](https://dot.ca.gov/-/media/dot-media/programs/design/documents/2026-dgn-files/2026__a90b.dgn) |
 
 ## Temporary traffic control
 

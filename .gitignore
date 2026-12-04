@@ -9,6 +9,48 @@ __pycache__/
 
 .fhwa-releases/
 public/figs/fhwa-shs/
+public/figs/shs/
 
 .manual-art/
 public/data/search-catalog.json
+.regional-cache/
+public/regional-sheets/
+public/data/agency-modes.json
+public/data/region-map.svg
+
+.atlas-cache/
+public/api/v2/
+public/vendor/atlas/
+
+/public/api/
+/public/vendor/atlas/
+/.santa-monica-art/
+/.transit-sources/
+/public/transit-publications/
+/public/downloads/sign-blocks/
+/public/figs/cad-blocks/
+/public/data/cad-sign-entities/
+/.ladot-sources/
+/public/ladot-publications/
+/public/vendor/pdfjs-*/
+/public/vendor/sign-ocr-*/
+# Missing native LADOT sheet previews are restored from hash-verified source editions.
+/public/figs/ladot/mpp-*/p*.webp
+/public/thumbs/figs/ladot/mpp-*/p*.webp
+/public/downloads/cad-tools/DYNBUILD.zip
+/public/downloads/ladot-cad/
+/public/thumbs/regional/
+/public/vendor/map/
+/public/signs/map-icons/
+/public/data/basemap-layers.json
+/public/data/engineering-downloads.json
+/public/data/engineering-layers.json
+/public/data/street-layer-snapshot.json
+
+# Reviewed generators build these individual image URLs from source archives.
+/public/illustrations/
+/public/data/design-illustrations.json
+/data/illustrations/source-assets/
+/data/illustrations/section-flagships/
+/data/illustrations/guidance.json
+/artifacts/illustrations/

@@ -5,15 +5,13 @@ sidebar:
   order: -1
 ---
 
-<figure class="vibe-hero"><a href="/SoCal-Super-Standards/figs/vibes/street-name-and-guide-signs.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/vibes/street-name-and-guide-signs.webp" alt="California MUTCD 2026 — Legal Standard" /></a><figcaption><strong>California MUTCD 2026 — Legal Standard</strong> <em>Governs all signs, markings, signals, work zones, school areas &amp; bikeways in California</em></figcaption></figure>
-
 <div class="vis-strip">
-  <a class="vis-card" href="/SoCal-Super-Standards/signs/r3-17/"><img loading="lazy" src="/SoCal-Super-Standards/signs/R3-17.svg" alt="Part 2 · Signs" /><span><b>Part 2 · Signs</b>1,472 federal &amp; (CA) signs</span></a>
-  <a class="vis-card" href="/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a24f/"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Part 3 · Markings" /><span><b>Part 3 · Markings</b>Crosswalks, lines &amp; legends</span></a>
-  <a class="vis-card" href="/SoCal-Super-Standards/topics/signals/"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/gardena/standard-plans/gar-st-16.webp" alt="Part 4 · Signals" /><span><b>Part 4 · Signals</b>Warrants, LPI &amp; detectors</span></a>
-  <a class="vis-card" href="/SoCal-Super-Standards/topics/temporary-traffic-control/"><img loading="lazy" src="/SoCal-Super-Standards/signs/W20-1.svg" alt="Part 6 · Work Zones" /><span><b>Part 6 · Work Zones</b>Tapers, buffers &amp; signs</span></a>
-  <a class="vis-card" href="/SoCal-Super-Standards/topics/school-zones/"><img loading="lazy" src="/SoCal-Super-Standards/signs/S1-1.svg" alt="Part 7 · Schools" /><span><b>Part 7 · Schools</b>School crossings &amp; zones</span></a>
-  <a class="vis-card" href="/SoCal-Super-Standards/topics/bikeways/"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/bulletins/dib-89-02/photo-2-redondo-two-way.webp" alt="Part 9 · Bikeways" /><span><b>Part 9 · Bikeways</b>Class I–IV signs &amp; markings</span></a>
+  <a class="vis-card" href="/signs/r3-17/"><img loading="lazy" src="/signs/R3-17.svg" alt="Part 2 · Signs" /><span><b>Part 2 · Signs</b>1,472 federal &amp; (CA) signs</span></a>
+  <a class="vis-card" href="/details/caltrans/caltrans-std-plans-2026-a24f/"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Part 3 · Markings" /><span><b>Part 3 · Markings</b>Crosswalks, lines &amp; legends</span></a>
+  <a class="vis-card" href="/topics/signals/"><img loading="lazy" src="/thumbs/figs/gardena/standard-plans/gar-st-16.webp" alt="Part 4 · Signals" /><span><b>Part 4 · Signals</b>Warrants, LPI &amp; detectors</span></a>
+  <a class="vis-card" href="/topics/temporary-traffic-control/"><img loading="lazy" src="/signs/W20-1.svg" alt="Part 6 · Work Zones" /><span><b>Part 6 · Work Zones</b>Tapers, buffers &amp; signs</span></a>
+  <a class="vis-card" href="/topics/school-zones/"><img loading="lazy" src="/signs/S1-1.svg" alt="Part 7 · Schools" /><span><b>Part 7 · Schools</b>School crossings &amp; zones</span></a>
+  <a class="vis-card" href="/topics/bikeways/"><img loading="lazy" src="/thumbs/figs/bulletins/dib-89-02/photo-2-redondo-two-way.webp" alt="Part 9 · Bikeways" /><span><b>Part 9 · Bikeways</b>Class I–IV signs &amp; markings</span></a>
 </div>
 
 <div class="srcbar">Caltrans, California MUTCD 2026 Edition (FHWA's MUTCD 2023 Edition, as amended for use in California). Effective January 18, 2026. Replaces CA MUTCD 2014 Revision 9.</div>

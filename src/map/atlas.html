@@ -1,0 +1,32 @@
+<div class="atlas" data-atlas="%%BASE%%">
+  <div class="atlas-picker" aria-label="Browse municipal standards">
+    <label for="atlas-county">County<select id="atlas-county"><option value="">All seven counties</option></select></label>
+    <label for="atlas-city">Municipality<select id="atlas-city"><option value="">Choose a city</option></select></label>
+    <label for="atlas-topic">Design topic<select id="atlas-topic"><option value="">All design topics</option></select></label>
+  </div>
+  <div class="atlas-workspace">
+    <div class="atlas-cartography">
+      <div id="atlas-map" tabindex="0" aria-label="Map of Southern California municipalities"></div>
+      <div class="atlas-map-key"><span class="atlas-legend-city">Municipality</span><span class="atlas-legend-active">Selected city</span><span class="atlas-legend-county">County boundary</span></div>
+      <details class="atlas-settings"><summary>Map layers and imagery</summary>
+        <div class="atlas-options"><label>Basemap <select id="atlas-basemap"><option value="local">Minimal</option><option value="street">OpenStreetMap streets</option><option value="aerial">USGS aerial imagery</option></select></label>
+          <label><input type="checkbox" id="atlas-highways">State highways</label><label><input type="checkbox" id="atlas-stops">Transit stops</label></div>
+      </details>
+      <p class="atlas-layer-status" id="atlas-layer-status" role="status"></p>
+    </div>
+    <aside class="atlas-report" aria-label="Standards for the selection"><div id="atlas-summary" aria-live="polite"><h2>Southern California</h2><p>Choose a municipality from the map or list.</p></div><div id="atlas-context" aria-busy="false"></div></aside>
+  </div>
+  <details class="atlas-inspector" id="atlas-inspector"><summary>Look up a street, intersection, or transit stop</summary>
+    <form class="atlas-search" role="search" aria-label="Find a street location">
+      <label for="atlas-query">Street location</label>
+      <div class="atlas-fields"><input id="atlas-query" name="location" type="search" placeholder="Holly St &amp; Arroyo Pkwy, Pasadena" autocomplete="off" maxlength="200"><button type="submit">Find location</button></div>
+      <p class="atlas-hint">Add a city or county after a comma to narrow a street search. Use <strong>stop:</strong> before a transit stop name, or enter coordinates. For a point on the map, turn on street inspection.</p>
+      <label class="atlas-inspect-toggle"><input type="checkbox" id="atlas-inspect">Inspect streets on map click</label>
+      <div id="atlas-results" aria-live="polite"></div>
+    </form>
+  </details>
+  <footer class="atlas-footer"><a href="%%BASE%%/regions/">Agency standards directory</a><a href="%%BASE%%/map/data/">Geographic data and sources</a><a href="%%BASE%%/api/v2/index.json">Geographic API</a></footer>
+</div>
+<noscript><p>Use the <a href="%%BASE%%/regions/">agency standards directory</a> to browse without JavaScript.</p></noscript>
+<link rel="stylesheet" href="%%BASE%%/vendor/atlas/leaflet.css">
+<script type="module" src="%%BASE%%/js/atlas/map.js"></script>

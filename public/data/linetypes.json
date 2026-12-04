@@ -15,10 +15,10 @@
   "policy": "Centerline pattern for use on two-lane streets and highways (normally used on local streets and highways).",
   "figure": "3A-101(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-1.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-101-ca-detail-1.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-1"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-1.svg",
+  "source_crop": "/markings/ca-3a-101-ca-detail-1.webp",
+  "url": "/markings/line-types/#detail-1"
  },
  {
   "detail": "2",
@@ -36,10 +36,10 @@
   "policy": "Centerline pattern with pavement markers for use on two-lane streets and highways.",
   "figure": "3A-101(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-2.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-101-ca-detail-2.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-2"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-2.svg",
+  "source_crop": "/markings/ca-3a-101-ca-detail-2.webp",
+  "url": "/markings/line-types/#detail-2"
  },
  {
   "detail": "5",
@@ -57,10 +57,10 @@
   "policy": "Centerline pattern for use on two-lane streets and highways (normally used on local streets and highways).",
   "figure": "3A-101(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-5.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-101-ca-detail-5.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-5"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-5.svg",
+  "source_crop": "/markings/ca-3a-101-ca-detail-5.webp",
+  "url": "/markings/line-types/#detail-5"
  },
  {
   "detail": "6",
@@ -78,10 +78,10 @@
   "policy": "Centerline pattern with pavement markers for use on two-lane streets and highways.",
   "figure": "3A-101(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-6.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-101-ca-detail-6.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-6"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-6.svg",
+  "source_crop": "/markings/ca-3a-101-ca-detail-6.webp",
+  "url": "/markings/line-types/#detail-6"
  },
  {
   "detail": "8",
@@ -99,10 +99,10 @@
   "policy": "Lane Line pattern for use on multilane streets and highways (normally used on local streets and highways).",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-8.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-8.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-8"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-8.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-8.webp",
+  "url": "/markings/line-types/#detail-8"
  },
  {
   "detail": "9",
@@ -120,10 +120,10 @@
   "policy": "Lane Line pattern with pavement markers for use on multilane streets, and highways.",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-9.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-9.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-9"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-9.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-9.webp",
+  "url": "/markings/line-types/#detail-9"
  },
  {
   "detail": "9A",
@@ -141,10 +141,10 @@
   "policy": "Lane line pattern with pavement markers for use on multilane streets, highways and freeway ramps.",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-9a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-9a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-9a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-9a.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-9a.webp",
+  "url": "/markings/line-types/#detail-9a"
  },
  {
   "detail": "11",
@@ -162,10 +162,10 @@
   "policy": "Lane Line pattern for use on multilane streets and highways (normally used on local streets and highways).",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-11.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-11.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-11"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-11.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-11.webp",
+  "url": "/markings/line-types/#detail-11"
  },
  {
   "detail": "12",
@@ -183,10 +183,10 @@
   "policy": "Lane Line pattern with pavement markers for use on multilane conventional streets and highways, expressways and collector roads.",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-12.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-12.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-12"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-12.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-12.webp",
+  "url": "/markings/line-types/#detail-12"
  },
  {
   "detail": "12A",
@@ -204,10 +204,10 @@
   "policy": "Lane Line pattern with pavement markers for use on multilane conventional streets and highways,  freeways, expressways, freeway ramps, and freeway to freeway connectors.",
   "figure": "3A-102(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-12a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-102-ca-detail-12a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-12a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-12a.svg",
+  "source_crop": "/markings/ca-3a-102-ca-detail-12a.webp",
+  "url": "/markings/line-types/#detail-12a"
  },
  {
   "detail": "15",
@@ -225,10 +225,10 @@
   "policy": "One direction no-passing pattern for use on two-lane streets and highways (normally used on local streets and highways). See Note 2.",
   "figure": "3A-103(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-15.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-103-ca-detail-15.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-15"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-15.svg",
+  "source_crop": "/markings/ca-3a-103-ca-detail-15.webp",
+  "url": "/markings/line-types/#detail-15"
  },
  {
   "detail": "16",
@@ -246,10 +246,10 @@
   "policy": "One direction no-passing pattern with pavement markers for use on two-lane streets and highways. See Notes 1 and 2.",
   "figure": "3A-103(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-16.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-103-ca-detail-16.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-16"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-16.svg",
+  "source_crop": "/markings/ca-3a-103-ca-detail-16.webp",
+  "url": "/markings/line-types/#detail-16"
  },
  {
   "detail": "18",
@@ -267,10 +267,10 @@
   "policy": "One direction no-passing pattern for use on two-lane streets and highways (normally used on local streets and highways). See Note 2.",
   "figure": "3A-103(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-18.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-103-ca-detail-18.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-18"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-18.svg",
+  "source_crop": "/markings/ca-3a-103-ca-detail-18.webp",
+  "url": "/markings/line-types/#detail-18"
  },
  {
   "detail": "19",
@@ -288,10 +288,10 @@
   "policy": "One direction no-passing pattern with pavement markers for use on two-lane streets and highways. See Notes 1 and 2.",
   "figure": "3A-103(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-19.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-103-ca-detail-19.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-19"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-19.svg",
+  "source_crop": "/markings/ca-3a-103-ca-detail-19.webp",
+  "url": "/markings/line-types/#detail-19"
  },
  {
   "detail": "21",
@@ -309,10 +309,10 @@
   "policy": "Two-direction no-passing pattern for use on two-lane streets and highways (normally used on local streets and highways). See Note 2.",
   "figure": "3A-104(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-21.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-104-ca-detail-21.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-21"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-21.svg",
+  "source_crop": "/markings/ca-3a-104-ca-detail-21.webp",
+  "url": "/markings/line-types/#detail-21"
  },
  {
   "detail": "22",
@@ -330,10 +330,10 @@
   "policy": "Two-direction no-passing pattern with pavement markers for use on two-lane streets and highways. See Notes 1 and 2.",
   "figure": "3A-104(CA)",
   "plan_sheet": "Caltrans Std. Plan A20A (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20a/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-22.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-104-ca-detail-22.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-22"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20a/",
+  "drawing": "/linetypes/detail-22.svg",
+  "source_crop": "/markings/ca-3a-104-ca-detail-22.webp",
+  "url": "/markings/line-types/#detail-22"
  },
  {
   "detail": "24",
@@ -351,10 +351,10 @@
   "policy": "Left Edge Line pattern for use on streets and highways (normally used on local streets and highways).",
   "figure": "3A-105(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-24.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-105-ca-detail-24.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-24"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-24.svg",
+  "source_crop": "/markings/ca-3a-105-ca-detail-24.webp",
+  "url": "/markings/line-types/#detail-24"
  },
  {
   "detail": "25",
@@ -372,10 +372,10 @@
   "policy": "Left Edge Line for use on State highways.",
   "figure": "3A-105(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-25.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-105-ca-detail-25.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-25"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-25.svg",
+  "source_crop": "/markings/ca-3a-105-ca-detail-25.webp",
+  "url": "/markings/line-types/#detail-25"
  },
  {
   "detail": "25A",
@@ -393,10 +393,10 @@
   "policy": "Left Edge Line for use on highways, freeways, freeway ramps and connectors.",
   "figure": "3A-105(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-25a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-105-ca-detail-25a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-25a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-25a.svg",
+  "source_crop": "/markings/ca-3a-105-ca-detail-25a.webp",
+  "url": "/markings/line-types/#detail-25a"
  },
  {
   "detail": "26",
@@ -414,10 +414,10 @@
   "policy": "Alternate to Details 24 and 25 when there is adequate contrast between traveled way and shoulder.",
   "figure": "3A-105(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-26.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-105-ca-detail-26.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-26"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-26.svg",
+  "source_crop": "/markings/ca-3a-105-ca-detail-26.webp",
+  "url": "/markings/line-types/#detail-26"
  },
  {
   "detail": "27",
@@ -435,10 +435,10 @@
   "policy": "Alternate to Detail 25. A double solid yellow line may be used for more emphasis when motorists tend to use the shoulder for a through lane, or where encroachments onto the shoulder occasionally occur. See Note 1.",
   "figure": "3A-105(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-27.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-105-ca-detail-27.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-27"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-27.svg",
+  "source_crop": "/markings/ca-3a-105-ca-detail-27.webp",
+  "url": "/markings/line-types/#detail-27"
  },
  {
   "detail": "27B",
@@ -456,10 +456,10 @@
   "policy": "Right Edge Line pattern for use on all State highways may be used on local streets and highways. It is generally dropped at the beginning of the intersection flares on conventional highways. See also Detail 27C. On freeways, it may be flared in advance of the exit ramp as shown in Figure 3B-8(CA).",
   "figure": "3A-106(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-27b.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-106-ca-detail-27b.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-27b"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-27b.svg",
+  "source_crop": "/markings/ca-3a-106-ca-detail-27b.webp",
+  "url": "/markings/line-types/#detail-27b"
  },
  {
   "detail": "27C",
@@ -477,10 +477,10 @@
   "policy": "Right Edge Line Extension Through Intersections pattern for use to extend the right edgeline through an intersection where climatic conditions, such as areas of heavy fog, may require additional guidance.",
   "figure": "3A-106(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-27c.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-106-ca-detail-27c.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-27c"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-27c.svg",
+  "source_crop": "/markings/ca-3a-106-ca-detail-27c.webp",
+  "url": "/markings/line-types/#detail-27c"
  },
  {
   "detail": "28",
@@ -498,10 +498,10 @@
   "policy": "Double Left Edge Line pattern for use on all-paved sections of streets and highways (normally used on local streets and highways). See Note 2.",
   "figure": "3A-107(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-28.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-107-ca-detail-28.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-28"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-28.svg",
+  "source_crop": "/markings/ca-3a-107-ca-detail-28.webp",
+  "url": "/markings/line-types/#detail-28"
  },
  {
   "detail": "29",
@@ -519,10 +519,10 @@
   "policy": "Double Left Edge Line pattern with pavement markers for use on all-paved sections of streets and highways. See Notes 1 and 2.",
   "figure": "3A-107(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-29.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-107-ca-detail-29.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-29"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-29.svg",
+  "source_crop": "/markings/ca-3a-107-ca-detail-29.webp",
+  "url": "/markings/line-types/#detail-29"
  },
  {
   "detail": "31",
@@ -540,10 +540,10 @@
   "policy": "",
   "figure": "3A-108(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-31.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-108-ca-detail-31.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-31"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-31.svg",
+  "source_crop": "/markings/ca-3a-108-ca-detail-31.webp",
+  "url": "/markings/line-types/#detail-31"
  },
  {
   "detail": "32",
@@ -561,10 +561,10 @@
   "policy": "",
   "figure": "3A-108(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-32.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-108-ca-detail-32.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-32"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-32.svg",
+  "source_crop": "/markings/ca-3a-108-ca-detail-32.webp",
+  "url": "/markings/line-types/#detail-32"
  },
  {
   "detail": "34",
@@ -582,10 +582,10 @@
   "policy": "",
   "figure": "3A-109(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-34.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-109-ca-detail-34.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-34"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-34.svg",
+  "source_crop": "/markings/ca-3a-109-ca-detail-34.webp",
+  "url": "/markings/line-types/#detail-34"
  },
  {
   "detail": "34A",
@@ -603,10 +603,10 @@
   "policy": "",
   "figure": "3A-109(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-34a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-109-ca-detail-34a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-34a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-34a.svg",
+  "source_crop": "/markings/ca-3a-109-ca-detail-34a.webp",
+  "url": "/markings/line-types/#detail-34a"
  },
  {
   "detail": "35",
@@ -624,10 +624,10 @@
   "policy": "",
   "figure": "3A-109(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-35.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-109-ca-detail-35.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-35"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-35.svg",
+  "source_crop": "/markings/ca-3a-109-ca-detail-35.webp",
+  "url": "/markings/line-types/#detail-35"
  },
  {
   "detail": "35A",
@@ -645,10 +645,10 @@
   "policy": "",
   "figure": "3A-109(CA)",
   "plan_sheet": "Caltrans Std. Plan A20B (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20b/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-35a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-109-ca-detail-35a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-35a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20b/",
+  "drawing": "/linetypes/detail-35a.svg",
+  "source_crop": "/markings/ca-3a-109-ca-detail-35a.webp",
+  "url": "/markings/line-types/#detail-35a"
  },
  {
   "detail": "36",
@@ -661,15 +661,15 @@
   "gap_ft": null,
   "cycle_ft": null,
   "spacing": "",
-  "markers": "Red-clear every 24 ft",
+  "markers": "Type C red-clear every 24 ft, 2 in off the line",
   "speed": "Freeway",
   "policy": "Edge of Traveled Way (Mainline) Edge of Traveled Way (Ramp) Edge of Traveled Way (Ramp)",
   "figure": "3A-110(CA)",
   "plan_sheet": "Caltrans Std. Plan A20C (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/",
-  "drawing": "",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-110-ca-detail-36.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-36"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20c/",
+  "drawing": "/linetypes/detail-36.svg",
+  "source_crop": "/markings/ca-3a-110-ca-detail-36.webp",
+  "url": "/markings/line-types/#detail-36"
  },
  {
   "detail": "36A",
@@ -682,15 +682,15 @@
   "gap_ft": null,
   "cycle_ft": null,
   "spacing": "",
-  "markers": "Red-clear every 24 ft",
+  "markers": "Type C red-clear every 24 ft, 2 in off the line",
   "speed": "Freeway",
   "policy": "Edge of Traveled Way (Mainline) Edge of Traveled Way (Ramp)",
   "figure": "3A-110(CA)",
   "plan_sheet": "Caltrans Std. Plan A20C (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/",
-  "drawing": "",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-110-ca-detail-36a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-36a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20c/",
+  "drawing": "/linetypes/detail-36a.svg",
+  "source_crop": "/markings/ca-3a-110-ca-detail-36a.webp",
+  "url": "/markings/line-types/#detail-36a"
  },
  {
   "detail": "36B",
@@ -703,15 +703,15 @@
   "gap_ft": null,
   "cycle_ft": null,
   "spacing": "",
-  "markers": "Red-clear every 24 ft",
+  "markers": "Type C red-clear every 24 ft, 2 in off the line",
   "speed": "Freeway",
   "policy": "Edge of Traveled Way (Mainline) Edge of Traveled Way (Ramp)",
   "figure": "3A-110(CA)",
   "plan_sheet": "Caltrans Std. Plan A20C (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/",
-  "drawing": "",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-110-ca-detail-36b.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-36b"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20c/",
+  "drawing": "/linetypes/detail-36b.svg",
+  "source_crop": "/markings/ca-3a-110-ca-detail-36b.webp",
+  "url": "/markings/line-types/#detail-36b"
  },
  {
   "detail": "37",
@@ -719,20 +719,20 @@
   "use_case": "Freeway exit ramps and connectors; repeat at 1/2 mile",
   "color": "White",
   "type": "8 in dotted + markers",
-  "pattern": "8 in dotted + markers",
-  "segment_ft": null,
-  "gap_ft": null,
-  "cycle_ft": null,
+  "pattern": "3 ft line / 12 ft gap (15 ft cycle)",
+  "segment_ft": 3,
+  "gap_ft": 12,
+  "cycle_ft": 15,
   "spacing": "",
-  "markers": "One-way clear and red-clear",
+  "markers": "Type G one-way clear every 30 ft, centered in a gap",
   "speed": "Freeway",
   "policy": "Repeat at 1/2 Mile intervals Marking pattern for use on mandatory lane drops at freeway exit ramps and freeway to freeway connectors.",
   "figure": "3A-111(CA)",
   "plan_sheet": "Caltrans Std. Plan A20C (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/",
-  "drawing": "",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-111-ca-detail-37.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-37"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20c/",
+  "drawing": "/linetypes/detail-37.svg",
+  "source_crop": "/markings/ca-3a-111-ca-detail-37.webp",
+  "url": "/markings/line-types/#detail-37"
  },
  {
   "detail": "37B",
@@ -740,20 +740,20 @@
   "use_case": "Mandatory turn lanes at conventional highway intersections",
   "color": "White",
   "type": "8 in dotted + markers",
-  "pattern": "8 in dotted + markers",
-  "segment_ft": null,
-  "gap_ft": null,
-  "cycle_ft": null,
+  "pattern": "3 ft line / 12 ft gap (15 ft cycle)",
+  "segment_ft": 3,
+  "gap_ft": 12,
+  "cycle_ft": 15,
   "spacing": "",
-  "markers": "One-way clear (optional on local streets)",
+  "markers": "Type G one-way clear every 30 ft, centered in a gap (optional on local streets)",
   "speed": "All",
   "policy": "Marking pattern for use on mandatory turn lanes at intersections. Pavement markers shown are optional on local streets and highways.",
   "figure": "3A-111(CA)",
   "plan_sheet": "Caltrans Std. Plan A20C (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20c/",
-  "drawing": "",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-111-ca-detail-37b.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-37b"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20c/",
+  "drawing": "/linetypes/detail-37b.svg",
+  "source_crop": "/markings/ca-3a-111-ca-detail-37b.webp",
+  "url": "/markings/line-types/#detail-37b"
  },
  {
   "detail": "37D",
@@ -772,9 +772,9 @@
   "figure": "3A-111(CA)",
   "plan_sheet": "Caltrans Std. Plans A20A to A20F",
   "plan_url": "",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-37d.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-111-ca-detail-37d.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-37d"
+  "drawing": "/linetypes/detail-37d.svg",
+  "source_crop": "/markings/ca-3a-111-ca-detail-37d.webp",
+  "url": "/markings/line-types/#detail-37d"
  },
  {
   "detail": "38",
@@ -792,10 +792,10 @@
   "policy": "Typical channelizing line for use on Left-Turn or Right-Turn lanes on State highways. Pavement Markers when used should be placed on the through traffic side only.",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-38.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-38.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-38"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-38.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-38.webp",
+  "url": "/markings/line-types/#detail-38"
  },
  {
   "detail": "38A",
@@ -813,10 +813,10 @@
   "policy": "Typical channelizing line for use on Left-Turn or Right-Turn lanes on local streets and highways and freeway off-ramp",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-38a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-38a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-38a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-38a.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-38a.webp",
+  "url": "/markings/line-types/#detail-38a"
  },
  {
   "detail": "38B",
@@ -834,10 +834,10 @@
   "policy": "Typical channelizing line for use on Exit Ramps. Pavement Markers, as shown, may also be placed on the",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-38b.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-38b.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-38b"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-38b.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-38b.webp",
+  "url": "/markings/line-types/#detail-38b"
  },
  {
   "detail": "38D",
@@ -855,10 +855,10 @@
   "policy": "Typical channelizing line for use on Exit Ramps. Pavement Markers, as shown, may also be placed on the",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-38d.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-38d.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-38d"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-38d.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-38d.webp",
+  "url": "/markings/line-types/#detail-38d"
  },
  {
   "detail": "39",
@@ -876,10 +876,10 @@
   "policy": "",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-39.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-39.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-39"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-39.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-39.webp",
+  "url": "/markings/line-types/#detail-39"
  },
  {
   "detail": "39A",
@@ -897,10 +897,10 @@
   "policy": "",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-39a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-39a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-39a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-39a.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-39a.webp",
+  "url": "/markings/line-types/#detail-39a"
  },
  {
   "detail": "40",
@@ -918,10 +918,10 @@
   "policy": "The Lane Line Extension Through Intersections line is used to extend the lane line through an intersection that might otherwise be confusing to the motorist. 4 to 6 in. White (for local agencies)",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-40.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-40.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-40"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-40.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-40.webp",
+  "url": "/markings/line-types/#detail-40"
  },
  {
   "detail": "41",
@@ -939,10 +939,10 @@
   "policy": "The Centerline Extension Through Intersections line is used to extend the centerline through an intersection that might otherwise be confusing to the motorist. 4 to 6 in. Yellow (for local agencies)",
   "figure": "3A-112(CA)",
   "plan_sheet": "Caltrans Std. Plan A20D (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20d/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-41.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-112-ca-detail-41.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-41"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20d/",
+  "drawing": "/linetypes/detail-41.svg",
+  "source_crop": "/markings/ca-3a-112-ca-detail-41.webp",
+  "url": "/markings/line-types/#detail-41"
  },
  {
   "detail": "42",
@@ -960,10 +960,10 @@
   "policy": "",
   "figure": "3A-113(CA)",
   "plan_sheet": "Caltrans Std. Plan A20F (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20f/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-42.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-113-ca-detail-42.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-42"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20f/",
+  "drawing": "/linetypes/detail-42.svg",
+  "source_crop": "/markings/ca-3a-113-ca-detail-42.webp",
+  "url": "/markings/line-types/#detail-42"
  },
  {
   "detail": "44A",
@@ -981,10 +981,10 @@
   "policy": "",
   "figure": "3A-113(CA)",
   "plan_sheet": "Caltrans Std. Plan A20F (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20f/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-44a.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-113-ca-detail-44a.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-44a"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20f/",
+  "drawing": "/linetypes/detail-44a.svg",
+  "source_crop": "/markings/ca-3a-113-ca-detail-44a.webp",
+  "url": "/markings/line-types/#detail-44a"
  },
  {
   "detail": "44B",
@@ -1002,10 +1002,10 @@
   "policy": "",
   "figure": "3A-113(CA)",
   "plan_sheet": "Caltrans Std. Plan A20F (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20f/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-44b.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-113-ca-detail-44b.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-44b"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20f/",
+  "drawing": "/linetypes/detail-44b.svg",
+  "source_crop": "/markings/ca-3a-113-ca-detail-44b.webp",
+  "url": "/markings/line-types/#detail-44b"
  },
  {
   "detail": "45",
@@ -1023,9 +1023,9 @@
   "policy": "* If buffer area is wider than 4 feet, then chevron markings are required (Refer to Figure 3E-2.A and Section 3B-25).",
   "figure": "3A-113(CA)",
   "plan_sheet": "Caltrans Std. Plan A20F (2026 edition)",
-  "plan_url": "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-a20f/",
-  "drawing": "/SoCal-Super-Standards/linetypes/detail-45.svg",
-  "source_crop": "/SoCal-Super-Standards/markings/ca-3a-113-ca-detail-45.webp",
-  "url": "/SoCal-Super-Standards/markings/line-types/#detail-45"
+  "plan_url": "/details/caltrans/caltrans-std-plans-2026-a20f/",
+  "drawing": "/linetypes/detail-45.svg",
+  "source_crop": "/markings/ca-3a-113-ca-detail-45.webp",
+  "url": "/markings/line-types/#detail-45"
  }
 ]

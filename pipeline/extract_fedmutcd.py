@@ -17,7 +17,7 @@ import pymupdf
 
 SRC, ROOT = sys.argv[1], sys.argv[2]
 doc = pymupdf.open(SRC)
-BASE = os.environ.get("SITE_BASE", "/SoCal-Super-Standards")
+BASE = os.environ.get("SITE_BASE", "")
 PART_NAMES = {
     "1": "General", "2": "Signs", "3": "Markings", "4": "Highway Traffic Signals",
     "5": "Automated Vehicle Considerations", "6": "Temporary Traffic Control",

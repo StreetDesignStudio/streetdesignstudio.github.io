@@ -1,0 +1,584 @@
+{
+  "id": "BURBANK-BT-417-S02",
+  "standard": "BT-417",
+  "title": "Standard 3.0-inch Speed Cushion",
+  "source_page": 23,
+  "source_date": "REVISION 1 | 07/23/2025",
+  "sheet": 2,
+  "sheets": 2,
+  "geometry_block": "BURBANK_BT_417_S02_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0023.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-417/",
+  "dxf": "/cad/burbank/BURBANK-BT-417-S02.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-417-S02.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-417-S02.svg",
+  "text_count": 62,
+  "geometry_entities": 122,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Original geometry has a 6-foot-wide center cushion and two 1.5-foot gaps beside it. Prior site prose describing a gap on the centerline, or 6-foot-wide double-yellow markings, was incorrect and was not used."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-417",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Standard 3.0-inch Speed Cushion",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-417 | SHEET 2 OF 2 | REVISION 1 | 07/23/2025",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "WIDTH OF ROADWAY",
+      "x": 50.0,
+      "y": 125.55,
+      "height": 0.9,
+      "width": 88,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "A",
+      "x": 5,
+      "y": 110.5,
+      "height": 1,
+      "width": 4,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A",
+      "x": 94,
+      "y": 110.5,
+      "height": 1,
+      "width": 3,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CL CUSHION",
+      "x": 75,
+      "y": 111.3,
+      "height": 0.86,
+      "width": 21,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "B",
+      "x": 18,
+      "y": 123,
+      "height": 0.95,
+      "width": 4,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "B",
+      "x": 18,
+      "y": 94,
+      "height": 0.95,
+      "width": 4,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "12'",
+      "x": 3.8,
+      "y": 108.0,
+      "height": 0.9,
+      "width": 28,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "1.5' GAP",
+      "x": 42.5,
+      "y": 92.55,
+      "height": 0.78,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 50,
+      "y": 89.5,
+      "height": 0.85,
+      "width": 10,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1.5' GAP",
+      "x": 57.5,
+      "y": 92.55,
+      "height": 0.78,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1' TAPER",
+      "x": 25,
+      "y": 94,
+      "height": 0.82,
+      "width": 14,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SIDEWALK / GUTTER",
+      "x": 74,
+      "y": 94,
+      "height": 0.82,
+      "width": 22,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A20A DETAIL 21; 20' TYPICAL EXTENSION",
+      "x": 5,
+      "y": 86.5,
+      "height": 0.9,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SPEED CUSHION CROSS-SECTION A-A",
+      "x": 5,
+      "y": 81,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1.5' GAP",
+      "x": 42.5,
+      "y": 72.55,
+      "height": 0.78,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 50.0,
+      "y": 76.55,
+      "height": 0.9,
+      "width": 16,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "4'",
+      "x": 50.0,
+      "y": 72.55,
+      "height": 0.85,
+      "width": 12,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1.5' GAP",
+      "x": 57.5,
+      "y": 72.55,
+      "height": 0.78,
+      "width": 7,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1' TAPER",
+      "x": 15,
+      "y": 70,
+      "height": 0.82,
+      "width": 20,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EXISTING CURB & GUTTER",
+      "x": 5,
+      "y": 59.5,
+      "height": 0.86,
+      "width": 34,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EXISTING AC / TACK COAT",
+      "x": 52,
+      "y": 59.5,
+      "height": 0.86,
+      "width": 43,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "A.C. STANDARD 3/8\" MIX D2-AR-4000.",
+      "x": 5,
+      "y": 56.8,
+      "height": 0.91,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SECTION B-B",
+      "x": 5,
+      "y": 52,
+      "height": 1.15,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3.00\"",
+      "x": 50.0,
+      "y": 42.5,
+      "height": 1.05,
+      "width": 12,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "SYMMETRICAL PROFILE",
+      "x": 50.0,
+      "y": 45,
+      "height": 0.92,
+      "width": 44,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "12'",
+      "x": 50.0,
+      "y": 31.55,
+      "height": 0.95,
+      "width": 88,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "6' FROM END TO CUSHION CENTERLINE",
+      "x": 5,
+      "y": 26,
+      "height": 0.88,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PROFILE ORDINATES AT 6\" STATIONS",
+      "x": 5,
+      "y": 23.3,
+      "height": 0.9,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "x (ft)",
+      "x": 7.285714285714286,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "0",
+      "x": 13.857142857142858,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "0.5",
+      "x": 20.428571428571427,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1",
+      "x": 27.0,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1.5",
+      "x": 33.57142857142857,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2",
+      "x": 40.14285714285714,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.5",
+      "x": 46.71428571428571,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3",
+      "x": 53.28571428571428,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3.5",
+      "x": 59.85714285714285,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4",
+      "x": 66.42857142857142,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "4.5",
+      "x": 73.0,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "5",
+      "x": 79.57142857142857,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "5.5",
+      "x": 86.14285714285714,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "6",
+      "x": 92.71428571428571,
+      "y": 19.2,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "h (in)",
+      "x": 7.285714285714286,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "0.00",
+      "x": 13.857142857142858,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "0.50",
+      "x": 20.428571428571427,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "0.92",
+      "x": 27.0,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1.31",
+      "x": 33.57142857142857,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1.67",
+      "x": 40.14285714285714,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1.98",
+      "x": 46.71428571428571,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.25",
+      "x": 53.28571428571428,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.48",
+      "x": 59.85714285714285,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.67",
+      "x": 66.42857142857142,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.81",
+      "x": 73.0,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.92",
+      "x": 79.57142857142857,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2.98",
+      "x": 86.14285714285714,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3.00",
+      "x": 92.71428571428571,
+      "y": 15.599999999999998,
+      "height": 0.88,
+      "width": 5.771428571428571,
+      "align": "middle",
+      "rotation": 0
+    }
+  ]
+}

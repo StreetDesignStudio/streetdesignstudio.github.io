@@ -1,13 +1,24 @@
 """Resolve publisher book locations and render the missing original figure/table pages."""
 import re
 from pathlib import Path
-from current_catalog import read
+from current_catalog import BASE, read
 
 ART = read('data/reference/manual-illustrations.json')
 SHEET_COUNTS = read('data/reference/manual-sheet-counts.json')
 CA = read('data/reference/ca-chapter-urls.json')
 FIRST = {e:{c['code']:c['first'] for c in read('data/'+e+'/chapters.json')} for e in ART}
 FHWA = 'https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/'
+
+
+def illustration_url(edition, kind, number):
+    kind = kind.rstrip('s')
+    number = number.replace(' ', '').upper()
+    if f'{kind} {number}' not in ART[edition]:
+        return None
+    chapter = number.split('-')[0].lower()
+    slug = number.lower().replace('(', '').replace(')', '')
+    prefix = 'table' if kind == 'Table' else 'fig'
+    return f'{BASE}/{edition}/{chapter}/#{prefix}-{slug}'
 
 
 def source(edition, number, page):
@@ -51,7 +62,7 @@ if __name__=='__main__':
                 if not re.search(r'\bPage\s+'+str(page)+r'\b',sheet.get_text(),re.I):
                     raise ValueError(f'{url} PDF page {n} does not identify printed page {page}')
                 pix=sheet.get_pixmap(matrix=pymupdf.Matrix(2,2),alpha=False)
-                Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(path,'WEBP',quality=89,method=4)
+                Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(path,'WEBP',quality=78,method=6)
         return len(records)
     with ThreadPoolExecutor(max_workers=4) as pool:
         for result in pool.map(render,jobs.items()):print('Rendered',result,'source pages',flush=True)

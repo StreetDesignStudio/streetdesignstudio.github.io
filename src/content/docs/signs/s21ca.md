@@ -5,17 +5,18 @@ tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/s21ca.webp" alt="S21(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/s21ca.webp" alt="S21(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">S21(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
 <dt>Descriptor</dt><dd>Notice Any Person Who Provides Repair Service On These Premi school sign</dd>
 <dt>Legend</dt><dd>NOTICE ANY PERSON WHO PROVIDES REPAIR SERVICE ON THESE PREMISES TO ANY TEMPORARILY DISABLED VEHICLE SHALL LEAVE THIS PREMISE IMMEDIATELY AFTER THE SERVICE IS COMPLETED. ANY FURTHER SOLICITATION FOR BUSINESS OR LOITERING IS ILLEGAL AND WILL SUBJECT THE VIOLATOR TO A CITATION AND/OR REMOVAL FROM THE PROPERTY. STREETS AND HIGHWAY AY CODE, SECTION 720</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#school">School Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-s21">S21 &middot; Other</a></dd>
+<dt>Type</dt><dd><a href="/signs/#school">School Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-s21">S21 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-31</dd>
+<dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=S21%28CA%29">LA County street map</a></dd>
 </dl>
 </div>
 </div>

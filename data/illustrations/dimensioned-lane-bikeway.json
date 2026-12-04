@@ -1,0 +1,2832 @@
+[
+  {
+    "id": "dimension-lane-bike-ladot-curb-gutter-datum",
+    "title": "LADOT curb bike lanes: the gutter changes the stated width",
+    "description": "Parallel plans distinguish the local curb-to-stripe dimension from asphalt outside an assumed gutter, so a stated six-foot lane is not mistaken for six feet outside the gutter.",
+    "alt": "LADOT curb bike lanes: the gutter changes the stated width. Parallel plans distinguish the local curb-to-stripe dimension from asphalt outside an assumed gutter, so a stated six-foot lane is not mistaken for six feet outside the gutter.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "ladot curb gutter datum",
+      "lane width",
+      "dimensioned",
+      "LADOT"
+    ],
+    "source_document": "LADOT MPP 531, February 2023, pages 7–8",
+    "source_clause": "MPP 531 p.7 defines the stripe-center/curb-flowline datum; p.8 lists different curb-bike widths with and without gutter.",
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/mpp-531/01-policies-and-procedures/",
+        "match": "Curb Bike Lane",
+        "supplement": true,
+        "anchor": "p8"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "Bike lane at curb",
+        "supplement": true
+      }
+    ],
+    "related": [
+      "/ladot/mpp-531/01-policies-and-procedures/#p8",
+      "/bulletins/lane-widths/"
+    ],
+    "dimension_rules": [
+      {
+        "label": "6–7 ft desirable / 5 ft minimum with gutter",
+        "status": "local guidance",
+        "source": "MPP 531 p.8"
+      },
+      {
+        "label": "5–6 ft desirable / 4 ft minimum without gutter",
+        "status": "local guidance",
+        "source": "MPP 531 p.8"
+      },
+      {
+        "label": "1.5 ft gutter and 4.5 ft asphalt",
+        "status": "worked example",
+        "source": "Illustration inputs",
+        "calculation": "6 - 1.5 = 4.5 ft"
+      }
+    ],
+    "scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately.",
+    "source_scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately.",
+    "illustrative_assumptions": "The gutter is assumed 1.5 ft wide. Six- and five-foot nominal lanes are selected within the respective desirable ranges.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Parallel plans distinguish the local curb-to-stripe dimension from asphalt outside an assumed gutter, so a stated six-foot lane is not mistaken for six feet outside the gutter.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          507.5,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          484,
+          538,
+          531,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1285.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1262,
+          538,
+          1308,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-curb-gutter-datum.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-ladot-curb-gutter-datum.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-curb-gutter-datum.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              450
+            ],
+            [
+              305.0,
+              450
+            ]
+          ],
+          "label": "1.5 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              305.0,
+              450
+            ],
+            [
+              710,
+              450
+            ]
+          ],
+          "label": "4.5 ft asphalt"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              740
+            ],
+            [
+              710,
+              740
+            ]
+          ],
+          "label": "6 ft nominal"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1060,
+              450
+            ],
+            [
+              1510,
+              450
+            ]
+          ],
+          "label": "5 ft asphalt"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1060,
+              740
+            ],
+            [
+              1510,
+              740
+            ]
+          ],
+          "label": "5 ft nominal"
+        }
+      ]
+    },
+    "sha256": "48672c2728477ceadb992c1f4186f1a7038bc50f3544b135ca0a5dae3384a6bb",
+    "bytes": 92068,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-ladot-parking-combined-envelope",
+    "title": "LADOT parking plus bike lane: unpack the combined width",
+    "description": "A dimension chain separates the combined bike-and-parking entry into a chosen parking allocation and its remaining bicycle space; the minimum total does not become a twelve-foot bike lane.",
+    "alt": "LADOT parking plus bike lane: unpack the combined width. A dimension chain separates the combined bike-and-parking entry into a chosen parking allocation and its remaining bicycle space; the minimum total does not become a twelve-foot bike lane.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "ladot parking combined envelope",
+      "lane width",
+      "dimensioned",
+      "LADOT"
+    ],
+    "source_document": "LADOT MPP 531, February 2023, pages 7–8",
+    "source_clause": "MPP 531 p.8 gives 14–15 ft desirable and 12 ft minimum for a bike lane with parking and a continuous edge line.",
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/mpp-531/01-policies-and-procedures/",
+        "match": "Bike Lane w/Parking",
+        "supplement": true,
+        "anchor": "p8"
+      }
+    ],
+    "related": [
+      "/ladot/mpp-531/01-policies-and-procedures/#p8"
+    ],
+    "dimension_rules": [
+      {
+        "label": "14–15 ft desirable / 12 ft minimum combined",
+        "status": "local guidance",
+        "source": "MPP 531 p.8"
+      },
+      {
+        "label": "7 ft parking allocation",
+        "status": "worked example",
+        "source": "Selected illustration input"
+      },
+      {
+        "label": "7 ft or 5 ft remaining",
+        "status": "calculated example",
+        "source": "Combined-width arithmetic",
+        "calculation": "14 - 7 = 7; 12 - 7 = 5 ft"
+      }
+    ],
+    "scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately.",
+    "source_scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately.",
+    "illustrative_assumptions": "Seven feet is an assumed parking allocation, not a new MPP criterion. Door exposure and gutter usability still require separate checks.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Los Angeles local practice in MPP 531, February 2023; dimensions are nominal lane widths using the MPP measurement datum. Check applicable State standards separately."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "A dimension chain separates the combined bike-and-parking entry into a chosen parking allocation and its remaining bicycle space; the minimum total does not become a twelve-foot bike lane.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-parking-combined-envelope.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-ladot-parking-combined-envelope.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-parking-combined-envelope.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              445
+            ],
+            [
+              1430,
+              445
+            ]
+          ],
+          "label": "14 ft combined — desirable-range example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              445
+            ],
+            [
+              800,
+              445
+            ]
+          ],
+          "label": "7 ft assumed parking"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              800,
+              445
+            ],
+            [
+              1430,
+              445
+            ]
+          ],
+          "label": "7 ft remainder"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              735
+            ],
+            [
+              1250,
+              735
+            ]
+          ],
+          "label": "12 ft combined table minimum"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              800,
+              735
+            ],
+            [
+              1250,
+              735
+            ]
+          ],
+          "label": "5 ft remains if parking stays 7 ft"
+        }
+      ]
+    },
+    "sha256": "deefcb4e5a65f28b1ea9513d916f85e5badb651805e129c08c9116960af5c1bd",
+    "bytes": 97956,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-curve-widening",
+    "title": "Constrained path curve: widening is a separate width decision",
+    "description": "A plan follows a curve and dimensions its widened paved cross-section independently of the approach. It distinguishes the sight-distance assessment from the width response.",
+    "alt": "Constrained path curve: widening is a separate width decision. A plan follows a curve and dimensions its widened paved cross-section independently of the approach. It distinguishes the sight-distance assessment from the width response.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm curve widening",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(13) bases horizontal-curve sight clearance on the sum of opposing stopping distances. If infeasible, a 14-ft paved width and/or centerline, curve-warning and advisory-speed treatments should be considered as described in the clause.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Horizontal curve radius",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "14 ft paved curve width",
+        "status": "conditional guidance",
+        "source": "HDM 1003.1(13)"
+      },
+      {
+        "label": "10 ft approach and 4 ft widening",
+        "status": "worked example",
+        "source": "Illustration inputs",
+        "calculation": "14 - 10 = 4 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Approach width, radii, transitions and obstruction footprint are illustrative. No taper rate or sight-distance compliance is implied.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "A plan follows a curve and dimensions its widened paved cross-section independently of the approach. It distinguishes the sight-distance assessment from the width response.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-curve-widening.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-curve-widening.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-curve-widening.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              640,
+              765
+            ],
+            [
+              780,
+              765
+            ]
+          ],
+          "label": "14 ft through curve"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              660,
+              870
+            ],
+            [
+              760,
+              870
+            ]
+          ],
+          "label": "10 ft approach example"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1540,
+              365
+            ],
+            [
+              1540,
+              505
+            ]
+          ],
+          "label": "14 ft"
+        }
+      ]
+    },
+    "sha256": "0ee6d0280bdfb867db73f6254422b9675e7e34d0557068a8daeb62e3c2c7b181",
+    "bytes": 111558,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-device-passing-budget",
+    "title": "Device width controls the space left for passing",
+    "description": "Two plan envelopes calculate the clearance remaining after two cargo or extra-large devices occupy a preferred-width one-way bikeway. Device control changes the width decision.",
+    "alt": "Device width controls the space left for passing. Two plan envelopes calculate the clearance remaining after two cargo or extra-large devices occupy a preferred-width one-way bikeway. Device control changes the width decision.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto device passing budget",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "NACTO Design Controls lists cargo devices up to 3 ft wide and extra-large devices up to 4.5 ft; preferred one-way rideable widths are 8–9 ft and 11.5–12.5 ft respectively. Minimum widths do not accommodate passing.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "One-way protected bike lane width",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "3 ft cargo / 4.5 ft extra-large devices",
+        "status": "design control",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "8–9 ft cargo / 11.5–12.5 ft extra-large preferred one-way",
+        "status": "recommended range",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "2.5 ft and 3 ft clearance remainders",
+        "status": "worked examples",
+        "source": "Illustration arithmetic",
+        "calculation": "8.5 - 2(3) = 2.5; 12 - 2(4.5) = 3 ft"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "Selected widths are 8.5 ft and 12 ft. Boxes represent maximum device envelopes. The illustrated distribution of remaining space is not a prescribed passing gap.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Two plan envelopes calculate the clearance remaining after two cargo or extra-large devices occupy a preferred-width one-way bikeway. Device control changes the width decision.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-device-passing-budget.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-device-passing-budget.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-device-passing-budget.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              193.5,
+              510
+            ],
+            [
+              686.5,
+              510
+            ]
+          ],
+          "label": "8.5 ft rideable example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              241.83333333333334,
+              722
+            ],
+            [
+              415.83333333333337,
+              722
+            ]
+          ],
+          "label": "3 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              464.1666666666667,
+              722
+            ],
+            [
+              638.1666666666667,
+              722
+            ]
+          ],
+          "label": "3 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              954.5,
+              510
+            ],
+            [
+              1650.5,
+              510
+            ]
+          ],
+          "label": "12 ft rideable example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1012.5,
+              722
+            ],
+            [
+              1273.5,
+              722
+            ]
+          ],
+          "label": "4.5 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1331.5,
+              722
+            ],
+            [
+              1592.5,
+              722
+            ]
+          ],
+          "label": "4.5 ft"
+        }
+      ]
+    },
+    "sha256": "cb18fb6cb529ccb842bf2f83ebc92840068ccd6b31702f7e77e62e1f76e41797",
+    "bytes": 102166,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-dib94-wide-lane-buffer-choice",
+    "title": "Seven feet available: separate the lane from its buffer",
+    "description": "Equal-width plans show how the same seven-foot pavement allocation can be divided into a five-foot lane and two-foot buffer, making the source footnote an explicit space-allocation decision.",
+    "alt": "Seven feet available: separate the lane from its buffer. Equal-width plans show how the same seven-foot pavement allocation can be divided into a five-foot lane and two-foot buffer, making the source footnote an explicit space-allocation decision.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "dib94 wide lane buffer choice",
+      "lane width",
+      "dimensioned",
+      "DIB94"
+    ],
+    "source_document": "Caltrans DIB 94, January 16, 2024, Section 5.1.3",
+    "source_clause": "Table 5.1.2 footnote *** says to consider a 5-ft minimum lane plus 2-ft minimum buffer when at least 7 ft of pavement is available; the table excludes gutter width.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-94/",
+        "match": "Bike lane widths exclude the gutter",
+        "supplement": true,
+        "anchor": "bikeway-widths-section-51"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "Bike lane at curb",
+        "supplement": true
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-94/#bikeway-widths-section-51",
+      "/bulletins/lane-widths/"
+    ],
+    "dimension_rules": [
+      {
+        "label": "At least 7 ft available: consider 5 ft lane + 2 ft buffer",
+        "status": "conditional guidance",
+        "source": "DIB 94 Table 5.1.2 footnote ***"
+      },
+      {
+        "label": "7 = 5 + 2 ft",
+        "status": "calculated allocation",
+        "source": "Source footnote"
+      }
+    ],
+    "scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability.",
+    "source_scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability.",
+    "illustrative_assumptions": "The equal-width comparison represents the footnote’s allocation, not a blanket recommendation for a particular speed or traffic condition.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Equal-width plans show how the same seven-foot pavement allocation can be divided into a five-foot lane and two-foot buffer, making the source footnote an explicit space-allocation decision.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          452.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          429,
+          538,
+          475,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1245.0,
+          600.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1222,
+          538,
+          1268,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-wide-lane-buffer-choice.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-dib94-wide-lane-buffer-choice.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-wide-lane-buffer-choice.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              165,
+              455
+            ],
+            [
+              739,
+              455
+            ]
+          ],
+          "label": "7 ft lane"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              165,
+              740
+            ],
+            [
+              739,
+              740
+            ]
+          ],
+          "label": "7 ft available, excluding gutter"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1040,
+              455
+            ],
+            [
+              1450,
+              455
+            ]
+          ],
+          "label": "5 ft lane"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1450,
+              455
+            ],
+            [
+              1614,
+              455
+            ]
+          ],
+          "label": "2 ft buffer"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1040,
+              740
+            ],
+            [
+              1614,
+              740
+            ]
+          ],
+          "label": "7 ft available, excluding gutter"
+        }
+      ]
+    },
+    "sha256": "037c22f8f5df4d515d99135141c7742e27035c83998356248dd5ab3b4e4c4f7f",
+    "bytes": 89344,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-dib94-45mph-fallback-budget",
+    "title": "At 45 mph, the fallback width is not a five-foot bike lane",
+    "description": "The section combines the above-40-mph six-foot bicycle-lane guidance with the four-foot buffer fallback for a corridor where separation is infeasible; the gutter is added outside both.",
+    "alt": "At 45 mph, the fallback width is not a five-foot bike lane. The section combines the above-40-mph six-foot bicycle-lane guidance with the four-foot buffer fallback for a corridor where separation is infeasible; the gutter is added outside both.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "dib94 45mph fallback budget",
+      "lane width",
+      "dimensioned",
+      "DIB94"
+    ],
+    "source_document": "Caltrans DIB 94, January 16, 2024, Section 5.1.3",
+    "source_clause": "Table 5.1.2 note ** calls for at least 6 ft of bike lane above 40 mph. Section 5.1.3 discourages Class II at 40–45 mph and identifies a minimum 4-ft buffer fallback only where a separated facility is infeasible.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-94/",
+        "match": "At 40 to 45 mph",
+        "supplement": true,
+        "anchor": "bikeway-widths-section-51"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-94/#bikeway-widths-section-51"
+    ],
+    "dimension_rules": [
+      {
+        "label": "6 ft lane above 40 mph",
+        "status": "conditional guidance",
+        "source": "DIB 94 Table 5.1.2 note **"
+      },
+      {
+        "label": "4 ft buffer at 40–45 mph when separation infeasible",
+        "status": "conditional guidance",
+        "source": "DIB 94 §5.1.3 p.28"
+      },
+      {
+        "label": "10 ft excluding gutter; 11.5 ft with example gutter",
+        "status": "calculated example",
+        "source": "Width addition",
+        "calculation": "6 + 4 = 10; 10 + 1.5 = 11.5 ft"
+      }
+    ],
+    "scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability.",
+    "source_scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability.",
+    "illustrative_assumptions": "Posted speed is assumed 45 mph; gutter width is assumed 1.5 ft. Feasibility, volumes and project eligibility are not established by this example.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "DIB 94 applies to eligible project segments that elect its contextual standards on the State Highway System. Minimum-range values are for constrained short distances; the diagram does not establish facility suitability."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "The section combines the above-40-mph six-foot bicycle-lane guidance with the four-foot buffer fallback for a corridor where separation is infeasible; the gutter is added outside both.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-45mph-fallback-budget.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-dib94-45mph-fallback-budget.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-45mph-fallback-budget.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              327.5,
+              470
+            ],
+            [
+              957.5,
+              470
+            ]
+          ],
+          "label": "6 ft lane, above 40 mph"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              957.5,
+              470
+            ],
+            [
+              1377.5,
+              470
+            ]
+          ],
+          "label": "4 ft buffer"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              327.5,
+              470
+            ],
+            [
+              1377.5,
+              470
+            ]
+          ],
+          "label": "10 ft lane + buffer, excluding gutter"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              770
+            ],
+            [
+              1377.5,
+              770
+            ]
+          ],
+          "label": "11.5 ft with assumed 1.5-ft gutter"
+        }
+      ]
+    },
+    "sha256": "7ffb3fa3f364d49f739c93d9cc5b437c99ca5a94fcd4cde79428dac7dd8bfb6a",
+    "bytes": 99290,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-marked-versus-rideable",
+    "title": "Painted lane width and rideable width can have different edges",
+    "description": "An eight-foot physical opening demonstrates seven feet of rideable pavement even though the painted lane is five feet, because usable same-level buffer pavement lies outside the stripe.",
+    "alt": "Painted lane width and rideable width can have different edges. An eight-foot physical opening demonstrates seven feet of rideable pavement even though the painted lane is five feet, because usable same-level buffer pavement lies outside the stripe.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto marked versus rideable",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "NACTO permits same-level buffer pavement to contribute to rideable width after unrideable areas and shy distances are excluded. Design Controls assigns 6 in of shy space at a beveled curb.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "One-way protected bike lane width",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "6 in shy space at beveled curbs",
+        "status": "design guidance",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "7 ft rideable within 8 ft opening",
+        "status": "worked example",
+        "source": "Geometric subtraction",
+        "calculation": "8 - 0.5 - 0.5 = 7 ft"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "Eight feet between beveled curb faces and a stripe five feet from the left face are assumed. The surface is level with the bike lane; separator construction outside its near face is not included.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "An eight-foot physical opening demonstrates seven feet of rideable pavement even though the painted lane is five feet, because usable same-level buffer pavement lies outside the stripe.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-marked-versus-rideable.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-marked-versus-rideable.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-marked-versus-rideable.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              480
+            ],
+            [
+              1390,
+              480
+            ]
+          ],
+          "label": "8 ft between beveled curb faces — example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              480
+            ],
+            [
+              940,
+              480
+            ]
+          ],
+          "label": "5 ft marked lane"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              940,
+              480
+            ],
+            [
+              1390,
+              480
+            ]
+          ],
+          "label": "3 ft surface to separator"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              265.0,
+              760
+            ],
+            [
+              1315.0,
+              760
+            ]
+          ],
+          "label": "7 ft rideable = 8 ft − 6 in − 6 in"
+        }
+      ]
+    },
+    "sha256": "05efacf5d36b3ea63665ea4a533397c36fea001178e6ffaac5ee1596701ca328",
+    "bytes": 94724,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-height-shy-distance",
+    "title": "The same pavement edge needs different shy space as height changes",
+    "description": "Paired sections show that a six-inch vertical curb and a barrier taller than two feet require different lateral exclusions; the dimension endpoints begin at each object face.",
+    "alt": "The same pavement edge needs different shy space as height changes. Paired sections show that a six-inch vertical curb and a barrier taller than two feet require different lateral exclusions; the dimension endpoints begin at each object face.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto height shy distance",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "Design Controls identifies 10 in of shy distance for a 6-in vertical curb and 20 in for barriers taller than 2 ft.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "Horizontal separation / buffer",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "6 in vertical curb → 10 in shy space",
+        "status": "design guidance",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "Barrier >2 ft tall → 20 in shy space",
+        "status": "design guidance",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "25 in barrier height",
+        "status": "worked example",
+        "source": "Selected height exceeding the source threshold"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "The right barrier is assumed 25 in high; its width is schematic. These are NACTO shy-distance controls, not Caltrans DIB 89 object-placement setbacks.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Paired sections show that a six-inch vertical curb and a barrier taller than two feet require different lateral exclusions; the dimension endpoints begin at each object face.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-height-shy-distance.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-height-shy-distance.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-height-shy-distance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ],
+          "label": "10 in shy space"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              145,
+              716
+            ],
+            [
+              145,
+              800
+            ]
+          ],
+          "label": "6 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1135,
+              800
+            ],
+            [
+              1415,
+              800
+            ]
+          ],
+          "label": "20 in shy space"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1020,
+              450
+            ],
+            [
+              1020,
+              800
+            ]
+          ],
+          "label": "25 in"
+        }
+      ]
+    },
+    "sha256": "8b0fb4fceafbf1d5077fdf52e46ccb9eda19bb75adc3d7168c087fc8eeddb7e3",
+    "bytes": 104848,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-door-buffer-exclusion",
+    "title": "A parking door buffer cannot be counted as rideable pavement",
+    "description": "The dimension chain reserves three feet for opening doors and six inches beside the sidewalk curb before calculating the remaining rideable width.",
+    "alt": "A parking door buffer cannot be counted as rideable pavement. The dimension chain reserves three feet for opening doors and six inches beside the sidewalk curb before calculating the remaining rideable width.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto door buffer exclusion",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "Separating Protected Bike Lanes excludes a 3-ft door buffer and the 6 in beside a sidewalk curb from rideable width. Designing Protected Bike Lanes lists 6.5–7 ft minimum rideable width.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/separating-protected-bike-lanes/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "Horizontal separation / buffer",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "3 ft door area excluded from rideable width",
+        "status": "design guidance",
+        "source": "NACTO Separating Protected Bike Lanes"
+      },
+      {
+        "label": "6 in adjacent to sidewalk curb excluded",
+        "status": "design guidance",
+        "source": "NACTO Separating Protected Bike Lanes"
+      },
+      {
+        "label": "10 ft curb-to-parking allocation",
+        "status": "worked example",
+        "source": "Width addition",
+        "calculation": "0.5 + 6.5 + 3 = 10 ft"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "Example selects 6.5 ft from NACTO’s minimum range, assumes no gutter and uses the publisher’s parking-protected curb exclusion. It does not claim preferred width or accommodation of every device.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "The dimension chain reserves three feet for opening doors and six inches beside the sidewalk curb before calculating the remaining rideable width.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-door-buffer-exclusion.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-door-buffer-exclusion.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-door-buffer-exclusion.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              465
+            ],
+            [
+              1430,
+              465
+            ]
+          ],
+          "label": "10 ft curb face to parking edge — example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              242.5,
+              465
+            ],
+            [
+              1055,
+              465
+            ]
+          ],
+          "label": "6.5 ft rideable"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1055,
+              465
+            ],
+            [
+              1430,
+              465
+            ]
+          ],
+          "label": "3 ft door buffer"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              760
+            ],
+            [
+              242.5,
+              760
+            ]
+          ],
+          "label": "6 in"
+        }
+      ]
+    },
+    "sha256": "0ccd565d5f1a6806f0e1e3381827994790f400f545960280368d6bc020f1c075",
+    "bytes": 97966,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-two-way-directional-halves",
+    "title": "Two-way width: distinguish the full bikeway from each half",
+    "description": "The plan dimensions the full two-way facility and each equal directional half, explaining why the overall recommendation cannot be reinterpreted as independent preferred passing widths in both directions.",
+    "alt": "Two-way width: distinguish the full bikeway from each half. The plan dimensions the full two-way facility and each equal directional half, explaining why the overall recommendation cannot be reinterpreted as independent preferred passing widths in both directions.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto two way directional halves",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "Designing Protected Bike Lanes recommends at least 13 ft for two-way use and restricts the 8-ft absolute minimum to short street segments. Design Controls gives 8–9 ft preferred one-way rideable width for cargo devices.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/",
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "Two-way protected bike lane width",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "At least 13 ft two-way",
+        "status": "recommendation",
+        "source": "NACTO Designing Protected Bike Lanes"
+      },
+      {
+        "label": "8 ft absolute minimum, short segments only",
+        "status": "constrained guidance",
+        "source": "NACTO Designing Protected Bike Lanes"
+      },
+      {
+        "label": "6.5 ft equal halves",
+        "status": "worked example",
+        "source": "Centerline split",
+        "calculation": "13 / 2 = 6.5 ft"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "The centerline is assumed centered. Thirteen feet refers to usable bikeway width; gutters and edge exclusions are outside the illustrated opening.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "The plan dimensions the full two-way facility and each equal directional half, explaining why the overall recommendation cannot be reinterpreted as independent preferred passing widths in both directions.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          531.25,
+          590.0
+        ],
+        "length": 160.0,
+        "heading": 0.0,
+        "bounds": [
+          501,
+          508,
+          562,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1213.75,
+          590.0
+        ],
+        "length": 160.0,
+        "heading": 180.0,
+        "bounds": [
+          1183,
+          508,
+          1244,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-two-way-directional-halves.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-two-way-directional-halves.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-two-way-directional-halves.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              425
+            ],
+            [
+              1555,
+              425
+            ]
+          ],
+          "label": "13 ft overall recommendation"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              425
+            ],
+            [
+              872.5,
+              425
+            ]
+          ],
+          "label": "6.5 ft geometric half"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              872.5,
+              425
+            ],
+            [
+              1555,
+              425
+            ]
+          ],
+          "label": "6.5 ft geometric half"
+        }
+      ]
+    },
+    "sha256": "de1ea06a5c6006fedd9c651c8e598964d2e66891d869218ed079beb81b523dfc",
+    "bytes": 103474,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-nacto-maintenance-opening",
+    "title": "Maintenance access: check the vehicle against the narrowest opening",
+    "description": "A fixed-face opening is checked against an explicit equipment envelope, with the remaining clearance dimensioned on both sides instead of relying on the painted bike-lane width.",
+    "alt": "Maintenance access: check the vehicle against the narrowest opening. A fixed-face opening is checked against an explicit equipment envelope, with the remaining clearance dimensioned on both sides instead of relying on the painted bike-lane width.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "nacto maintenance opening",
+      "lane width",
+      "dimensioned",
+      "NACTO"
+    ],
+    "source_document": "NACTO Urban Bikeway Design Guide, Third Edition, current publisher web guidance",
+    "source_clause": "NACTO notes that cities using maintenance vehicles commonly provide 7–8 ft of clear distance; the actual equipment width must be checked.",
+    "source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "official_source_urls": [
+      "https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/design-controls-for-bicycle-facilities/"
+    ],
+    "source_placements": [
+      {
+        "page": "/guides/nacto-urban-bikeway/",
+        "match": "One-way protected bike lane width",
+        "supplement": true,
+        "anchor": "key-design-values--governing-california-crosswalk"
+      }
+    ],
+    "related": [
+      "/guides/nacto-urban-bikeway/#key-design-values--governing-california-crosswalk"
+    ],
+    "dimension_rules": [
+      {
+        "label": "7–8 ft clear distance commonly used for maintenance",
+        "status": "practice discussion",
+        "source": "NACTO Design Controls"
+      },
+      {
+        "label": "8 ft opening and 7 ft equipment",
+        "status": "worked example",
+        "source": "Selected illustration inputs"
+      },
+      {
+        "label": "6 in per side when centered",
+        "status": "calculated example",
+        "source": "Opening minus equipment",
+        "calculation": "(8 - 7) / 2 = 0.5 ft"
+      }
+    ],
+    "scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "source_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria.",
+    "illustrative_assumptions": "The equipment envelope is assumed 7 ft wide including protrusions. Six-inch side gaps are arithmetic, not a prescribed operating clearance or swept-path certification.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "NACTO Urban Bikeway Design Guide, third-edition online guidance. National guidance supplements, and does not replace, applicable California and local criteria."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "A fixed-face opening is checked against an explicit equipment envelope, with the remaining clearance dimensioned on both sides instead of relying on the painted bike-lane width.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-maintenance-opening.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-maintenance-opening.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-maintenance-opening.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              290,
+              420
+            ],
+            [
+              1290,
+              420
+            ]
+          ],
+          "label": "8 ft clear between nearest fixed faces"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              352.5,
+              490
+            ],
+            [
+              1227.5,
+              490
+            ]
+          ],
+          "label": "7 ft equipment — assumed"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              290,
+              805
+            ],
+            [
+              352.5,
+              805
+            ]
+          ],
+          "label": "6 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1227.5,
+              805
+            ],
+            [
+              1290,
+              805
+            ]
+          ],
+          "label": "6 in"
+        }
+      ]
+    },
+    "sha256": "81135a2e5e1e876c0c798900616df36545d74a995f32e59ee9c2406994f3e387",
+    "bytes": 94438,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-shoulder-clearance-overlap",
+    "title": "Path shoulder and object clearance can occupy the same space",
+    "description": "A width chain demonstrates that the minimum shoulder and the minimum paved-edge-to-object clearance may overlap, preventing an automatic double addition of two feet on each side.",
+    "alt": "Path shoulder and object clearance can occupy the same space. A width chain demonstrates that the minimum shoulder and the minimum paved-edge-to-object clearance may overlap, preventing an automatic double addition of two feet on each side.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm shoulder clearance overlap",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(1)(b) requires a 2-ft shoulder off structures, with 3 ft where feasible; (3) requires at least 2 ft from paved edge to obstructions and recommends 3 ft.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Horizontal clearance to obstructions",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "2 ft off-structure shoulder minimum",
+        "status": "requirement",
+        "source": "HDM 1003.1(1)(b)"
+      },
+      {
+        "label": "2 ft paved-edge object clearance minimum",
+        "status": "requirement",
+        "source": "HDM 1003.1(3)"
+      },
+      {
+        "label": "3 ft shoulder / object clearance preferred",
+        "status": "guidance",
+        "source": "HDM 1003.1(1)(b), (3)"
+      },
+      {
+        "label": "14 ft corridor",
+        "status": "worked example",
+        "source": "Width chain",
+        "calculation": "2 + 10 + 2 = 14 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "The path is assumed 10 ft wide and each 2-ft shoulder is unobstructed and suitable all-weather material.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "A width chain demonstrates that the minimum shoulder and the minimum paved-edge-to-object clearance may overlap, preventing an automatic double addition of two feet on each side.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-shoulder-clearance-overlap.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-shoulder-clearance-overlap.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-shoulder-clearance-overlap.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              465
+            ],
+            [
+              376,
+              465
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              376,
+              465
+            ],
+            [
+              1356,
+              465
+            ]
+          ],
+          "label": "10 ft paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1356,
+              465
+            ],
+            [
+              1552,
+              465
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              465
+            ],
+            [
+              1552,
+              465
+            ]
+          ],
+          "label": "14 ft clear corridor in this example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              765
+            ],
+            [
+              376,
+              765
+            ]
+          ],
+          "label": "2 ft to object"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1356,
+              765
+            ],
+            [
+              1552,
+              765
+            ]
+          ],
+          "label": "2 ft to object"
+        }
+      ]
+    },
+    "sha256": "3e20a9e6697d084d0b91a09bb8341a12aa093e9125917f62919506426801a447",
+    "bytes": 92722,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-contiguous-wall-edge-line",
+    "title": "Pavement to a wall: mark the two-foot exclusion inside the pavement",
+    "description": "The plan shows that paving continuously to a wall does not make all pavement the path traveled way; the recommended offset line reserves two feet beside the fixed object.",
+    "alt": "Pavement to a wall: mark the two-foot exclusion inside the pavement. The plan shows that paving continuously to a wall does not make all pavement the path traveled way; the recommended offset line reserves two feet beside the fixed object.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm contiguous wall edge line",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(3) recommends a 4-in white edge line 2 ft from a continuous fixed object where path pavement is contiguous with it.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Horizontal clearance to obstructions",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "4 in white line 2 ft from fixed object",
+        "status": "recommendation",
+        "source": "HDM 1003.1(3)"
+      },
+      {
+        "label": "12 ft pavement / 10 ft beyond offset",
+        "status": "worked example",
+        "source": "Illustration arithmetic",
+        "calculation": "12 - 2 = 10 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Total contiguous pavement is assumed 12 ft. The wall and transverse depth are schematic. The opposite path-edge clearance must be checked separately.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "The plan shows that paving continuously to a wall does not make all pavement the path traveled way; the recommended offset line reserves two feet beside the fixed object.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-contiguous-wall-edge-line.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-contiguous-wall-edge-line.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-contiguous-wall-edge-line.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              440
+            ],
+            [
+              1510,
+              440
+            ]
+          ],
+          "label": "12 ft paved surface — example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              440
+            ],
+            [
+              460,
+              440
+            ]
+          ],
+          "label": "2 ft offset"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              460,
+              440
+            ],
+            [
+              1510,
+              440
+            ]
+          ],
+          "label": "10 ft to far paved edge"
+        }
+      ]
+    },
+    "sha256": "a1a82629aa72ce4c3bbf80de04fedaadb29f9f98b805fcdcc7b1eab3dd6256ac",
+    "bytes": 95828,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-paving-shoulder-substitution",
+    "title": "Wider path paving can replace unpaved shoulder, but not object clearance",
+    "description": "Two plans keep the same twelve-foot surface footprint while shifting one foot per side into path pavement. Object clearance is then measured again from the new paved edges.",
+    "alt": "Wider path paving can replace unpaved shoulder, but not object clearance. Two plans keep the same twelve-foot surface footprint while shifting one foot per side into path pavement. Object clearance is then measured again from the new paved edges.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm paving shoulder substitution",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(1)(b) allows proportional reduction of unpaved shoulder where path paving exceeds the required minimum; paved shoulder material must be delineated where used as shoulder. Index (3) retains the paved-edge object-clearance requirement.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Shoulders (each side, off-structure)",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "Proportional unpaved shoulder reduction with wider paving",
+        "status": "conditional provision",
+        "source": "HDM 1003.1(1)(b)"
+      },
+      {
+        "label": "2 ft clearance from actual paved edge",
+        "status": "requirement",
+        "source": "HDM 1003.1(3)"
+      },
+      {
+        "label": "12 ft footprint / 14 ft object-clear corridor",
+        "status": "worked example",
+        "source": "Width accounting",
+        "calculation": "2+8+2 = 1+10+1 = 12; 2+10+2 = 14 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Symmetric example transfers 1 ft from each unpaved shoulder into the path. It does not reduce the separate two-foot fixed-object clearance.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Two plans keep the same twelve-foot surface footprint while shifting one foot per side into path pavement. Object clearance is then measured again from the new paved edges.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-paving-shoulder-substitution.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-paving-shoulder-substitution.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-paving-shoulder-substitution.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              405
+            ],
+            [
+              450,
+              405
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              450,
+              405
+            ],
+            [
+              1210,
+              405
+            ]
+          ],
+          "label": "8 ft paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1210,
+              405
+            ],
+            [
+              1400,
+              405
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              735
+            ],
+            [
+              355,
+              735
+            ]
+          ],
+          "label": "1 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              355,
+              735
+            ],
+            [
+              1305,
+              735
+            ]
+          ],
+          "label": "10 ft paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1305,
+              735
+            ],
+            [
+              1400,
+              735
+            ]
+          ],
+          "label": "1 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              165,
+              830
+            ],
+            [
+              355,
+              830
+            ]
+          ],
+          "label": "2 ft to object"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1305,
+              830
+            ],
+            [
+              1495,
+              830
+            ]
+          ],
+          "label": "2 ft to object"
+        }
+      ]
+    },
+    "sha256": "b687b2b5fcb01ae4cef8f9d14667c1fee3ae9cae250233eb80854fecf38b585d",
+    "bytes": 98630,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-structure-rail-face-width",
+    "title": "Path bridge width: measure between rail faces, then add the rails",
+    "description": "A transverse bridge section dimensions the unobstructed width separately from assumed railing footprints and the resulting deck envelope.",
+    "alt": "Path bridge width: measure between rail faces, then add the rails. A transverse bridge section dimensions the unobstructed width separately from assumed railing footprints and the resulting deck envelope.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm structure rail face width",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(3) requires at least 10 ft clear between structure railings and identifies 14 ft as desirable.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Clear width on structures",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "10 ft minimum clear between railings",
+        "status": "requirement",
+        "source": "HDM 1003.1(3)"
+      },
+      {
+        "label": "14 ft clear desirable",
+        "status": "guidance",
+        "source": "HDM 1003.1(3)"
+      },
+      {
+        "label": "6 in assumed rail footprint; 15 ft deck envelope",
+        "status": "worked example",
+        "source": "Width addition",
+        "calculation": "0.5 + 14 + 0.5 = 15 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Each railing assembly footprint is assumed six inches. Its vertical depiction is schematic; the plate does not specify railing height or structural design.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "A transverse bridge section dimensions the unobstructed width separately from assumed railing footprints and the resulting deck envelope.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-structure-rail-face-width.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-structure-rail-face-width.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-structure-rail-face-width.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              254.0,
+              455
+            ],
+            [
+              1486.0,
+              455
+            ]
+          ],
+          "label": "14 ft clear — desirable"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              835
+            ],
+            [
+              1530,
+              835
+            ]
+          ],
+          "label": "15 ft deck envelope — example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              455
+            ],
+            [
+              254.0,
+              455
+            ]
+          ],
+          "label": "6 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1486.0,
+              455
+            ],
+            [
+              1530,
+              455
+            ]
+          ],
+          "label": "6 in"
+        }
+      ]
+    },
+    "sha256": "7f23a06509d8e6f5841af58ba5b79a7a2fe3427415581768f276c3db5cb03d01",
+    "bytes": 89662,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-parallel-road-datums",
+    "title": "Parallel path separation: the minimum and barrier test use different datums",
+    "description": "The plan shows the path-to-roadway minimum as five feet plus the road shoulder, while the continuous-barrier trigger is measured from the road shoulder edge, not the vehicle traveled way.",
+    "alt": "Parallel path separation: the minimum and barrier test use different datums. The plan shows the path-to-roadway minimum as five feet plus the road shoulder, while the continuous-barrier trigger is measured from the road shoulder edge, not the vehicle traveled way.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm parallel road datums",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(7) requires 5 ft plus the standard road shoulder between traveled ways. The unpaved separation excludes curbs and sidewalks. A separation under 10 ft from the shoulder edge calls for a continuous barrier; freeway clear-zone requirements also apply.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Separation from parallel street/highway",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "5 ft + standard road shoulder between traveled ways",
+        "status": "requirement",
+        "source": "HDM 1003.1(7)"
+      },
+      {
+        "label": "Under 10 ft from shoulder edge: continuous barrier",
+        "status": "source provision",
+        "source": "HDM 1003.1(7)"
+      },
+      {
+        "label": "8 ft shoulder and 13 ft total separation",
+        "status": "worked example",
+        "source": "Selected shoulder width",
+        "calculation": "5 + 8 = 13 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Road shoulder is assumed 8 ft; the applicable standard determines its actual value. Barrier footprint and placement are schematic and require additional clearance/design checks.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "The plan shows the path-to-roadway minimum as five feet plus the road shoulder, while the continuous-barrier trigger is measured from the road shoulder edge, not the vehicle traveled way.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-parallel-road-datums.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-parallel-road-datums.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-parallel-road-datums.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              650,
+              475
+            ],
+            [
+              925,
+              475
+            ]
+          ],
+          "label": "5 ft minimum gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              925,
+              475
+            ],
+            [
+              1365,
+              475
+            ]
+          ],
+          "label": "8 ft shoulder example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              650,
+              475
+            ],
+            [
+              1365,
+              475
+            ]
+          ],
+          "label": "13 ft edge-to-edge separation = 5 + 8"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              650,
+              770
+            ],
+            [
+              925,
+              770
+            ]
+          ],
+          "label": "5 ft < 10 ft: continuous-barrier provision applies"
+        }
+      ]
+    },
+    "sha256": "76ef09129045baccef8f25f6e3530a90375557174a36cfb6375ace6e5b6f101e",
+    "bytes": 99494,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-direction-corridor-width",
+    "title": "A one-way path minimum does not fit ordinary two-way use",
+    "description": "Two plans distinguish the rare one-way five-foot path floor from the normal two-way eight-foot floor, then add the off-structure shoulders to expose the required surface footprint.",
+    "alt": "A one-way path minimum does not fit ordinary two-way use. Two plans distinguish the rare one-way five-foot path floor from the normal two-way eight-foot floor, then add the off-structure shoulders to expose the required surface footprint.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm direction corridor width",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(1)(a) requires at least 8 ft paved for two-way paths, prefers 10 ft and allows 5-ft one-way paths only in rare one-direction situations. Paragraph (b) requires 2-ft shoulders off structures.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Two-way paved traveled way",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "5 ft one-way / 8 ft two-way paved minimum",
+        "status": "requirement with operational qualification",
+        "source": "HDM 1003.1(1)(a)"
+      },
+      {
+        "label": "2 ft shoulders off structures",
+        "status": "requirement",
+        "source": "HDM 1003.1(1)(b)"
+      },
+      {
+        "label": "9 ft / 12 ft surface footprint",
+        "status": "calculated examples",
+        "source": "Addition",
+        "calculation": "2+5+2 = 9; 2+8+2 = 12 ft"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Both cases use minimum two-foot shoulders and exclude additional slope, drainage, object-clearance and right-of-way requirements.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "Two plans distinguish the rare one-way five-foot path floor from the normal two-way eight-foot floor, then add the off-structure shoulders to expose the required surface footprint.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          462.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          439,
+          548,
+          486,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1233.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 0.0,
+        "bounds": [
+          1210,
+          548,
+          1257,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1441.5,
+          610.0
+        ],
+        "length": 120.0,
+        "heading": 180.0,
+        "bounds": [
+          1418,
+          548,
+          1465,
+          672
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-direction-corridor-width.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-direction-corridor-width.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-direction-corridor-width.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              228.5,
+              475
+            ],
+            [
+              696.5,
+              475
+            ]
+          ],
+          "label": "9 ft minimum surface footprint"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              228.5,
+              475
+            ],
+            [
+              332.5,
+              475
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              332.5,
+              475
+            ],
+            [
+              592.5,
+              475
+            ]
+          ],
+          "label": "5 ft paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              592.5,
+              475
+            ],
+            [
+              696.5,
+              475
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1025.5,
+              475
+            ],
+            [
+              1649.5,
+              475
+            ]
+          ],
+          "label": "12 ft minimum surface footprint"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1025.5,
+              475
+            ],
+            [
+              1129.5,
+              475
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1129.5,
+              475
+            ],
+            [
+              1545.5,
+              475
+            ]
+          ],
+          "label": "8 ft paved"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1545.5,
+              475
+            ],
+            [
+              1649.5,
+              475
+            ]
+          ],
+          "label": "2 ft"
+        }
+      ]
+    },
+    "sha256": "edd3522c8b5d33033be19f6c391f0fb9515e6eeb54bb9c01c85c4754662b0daa",
+    "bytes": 106554,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-bike-hdm-crossslope-elevation-budget",
+    "title": "Cross slope: convert the path and shoulder widths into elevation drops",
+    "description": "An exaggerated section translates the path and shoulder percentages into inches of cross-section drop, while showing the shoulder on each side draining away from the traveled way.",
+    "alt": "Cross slope: convert the path and shoulder widths into elevation drops. An exaggerated section translates the path and shoulder percentages into inches of cross-section drop, while showing the shoulder on each side draining away from the traveled way.",
+    "category": "Dimensioned bikeway widths",
+    "view": "plan / section",
+    "topics": [
+      "bikeways",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "hdm crossslope elevation budget",
+      "lane width",
+      "dimensioned",
+      "HDM"
+    ],
+    "source_document": "Caltrans Highway Design Manual, Chapter 1000, effective January 2025",
+    "source_clause": "Index 1003.1(16) identifies a 1% minimum to 2% maximum path cross slope and requires shoulders to slope away at 2%–5%.",
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1000-a11y.pdf"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-hdm-ch1000/",
+        "match": "Grades & cross slope",
+        "supplement": true,
+        "anchor": "class-i-bike-path-geometric-criteria-index-10031"
+      }
+    ],
+    "related": [
+      "/bulletins/caltrans-hdm-ch1000/#class-i-bike-path-geometric-criteria-index-10031"
+    ],
+    "dimension_rules": [
+      {
+        "label": "1%–2% path cross slope",
+        "status": "source drainage/accessibility range",
+        "source": "HDM 1003.1(16)"
+      },
+      {
+        "label": "2%–5% shoulders away from traveled way",
+        "status": "requirement",
+        "source": "HDM 1003.1(16)"
+      },
+      {
+        "label": "2.4 in path drop / 1.2 in shoulder drop",
+        "status": "worked example",
+        "source": "Slope × horizontal run",
+        "calculation": "10 × .02 × 12 = 2.4 in; 2 × .05 × 12 = 1.2 in"
+      }
+    ],
+    "scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "source_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment.",
+    "illustrative_assumptions": "Path width is assumed ten feet and shoulders two feet. The illustrated 2% and 5% are range endpoints. Vertical scale is exaggerated ten times.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "date": "2026-12-01",
+      "method": "Primary publisher document text checked; exact deployed source placement checked against release baseline.",
+      "edition_scope": "Caltrans HDM Chapter 1000, Index 1003.1, Class I paths. The drawing uses the HDM provisions rather than DIB 94 replacement criteria for an opted-in State Highway segment."
+    },
+    "recipe": "orthographic-measurement-detail",
+    "supplement_reason": "An exaggerated section translates the path and shoulder percentages into inches of cross-section drop, while showing the shoulder on each side draining away from the traveled way.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-crossslope-elevation-budget.webp",
+    "thumb": "/illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-crossslope-elevation-budget.webp",
+    "vector": "/illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-crossslope-elevation-budget.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              520
+            ],
+            [
+              1100,
+              520
+            ]
+          ],
+          "label": "10 ft path — example"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              140,
+              600
+            ],
+            [
+              300,
+              600
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1100,
+              680
+            ],
+            [
+              1260,
+              680
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1100,
+              520
+            ],
+            [
+              1100,
+              680
+            ]
+          ],
+          "label": "2.4 in path drop"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1260,
+              680
+            ],
+            [
+              1260,
+              760
+            ]
+          ],
+          "label": "1.2 in"
+        }
+      ]
+    },
+    "sha256": "75acb4a4210d99f487f0d47d2cee3a107b464bd33e439410abf68231daf782e4",
+    "bytes": 114490,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  }
+]

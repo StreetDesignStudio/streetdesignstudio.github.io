@@ -19,6 +19,7 @@
   }
 
   function shortLabel(full, idx) {
+    if(/^Supplement to /i.test(full))return 'Supplement';
     const m = full.match(/Sheet\s+(\d+)\s+of\s+\d+/i);
     if (m) return 'Sheet ' + m[1];
     const p = full.match(/Page\s+(\d+)/i);
@@ -101,8 +102,8 @@
     const stage = el('div', 'sheet-stage');
     pages[0].before(wrap);
     wrap.append(bar);
-    if (strip) wrap.append(strip);
     wrap.append(stage);
+    if (strip) wrap.append(strip);
     pages.forEach((p) => {
       p.classList.add('sheet-frame');
       stage.append(p);
@@ -184,7 +185,7 @@
 
   // 1. Multi-sheet detail & chapter pages (### Sheet X of Y or ### Page N with figure.dfig)
   const heads = [...article.children].filter(
-    (e) => /^H[23]$/.test(e.tagName) && /^(Sheet \d+ of \d+|Page \d+\b)/i.test(e.textContent.trim())
+    (e) => /^H[23]$/.test(e.tagName) && /^(Sheet \d+ of \d+|Supplement to S-|Page \d+\b)/i.test(e.textContent.trim())
   );
   if (heads.length > 1 && article.querySelector('figure.dfig')) {
     const starts = heads.map((h) =>
@@ -214,7 +215,7 @@
   // Group consecutive pages of the same figure. Different charts stay visible together.
   for (const group of article.querySelectorAll('.mfig-inline.multi, .mfig-grid, .sdetail-img')) {
     const sign = group.matches('.sdetail-img');
-    const rows = [...group.children].filter(child => child.matches(sign ? 'img' : 'figure'));
+    const rows = [...group.children].filter(child => child.matches(sign ? 'img,figure' : 'figure'));
     const runs = [];
     for (const page of rows) {
       const label = page.querySelector('img')?.alt || page.querySelector('figcaption')?.textContent || '';
@@ -237,7 +238,7 @@
       });
       const labels = pages.map((page, i) => {
         const caption = page.querySelector('figcaption')?.cloneNode(true);
-        if (!caption) return page.getAttribute('alt') || 'Sheet ' + (i + 1);
+        if (!caption) return page.getAttribute('alt') || page.querySelector('img')?.alt || 'Sheet ' + (i + 1);
         caption.querySelectorAll('.detail-description').forEach(note => note.remove());
         caption.querySelectorAll('br').forEach(br => br.replaceWith(' · '));
         return caption.textContent.trim() || 'Sheet ' + (i + 1);
@@ -259,9 +260,10 @@
         show(n, false);
       }
     }
-    const details = target.closest('details');
-    if (details) details.open = true;
-    if (scroll && target.closest('.sheet-frame')) {
+    for (let element = target; element; element = element.parentElement) {
+      if (element.tagName === 'DETAILS') element.open = true;
+    }
+    if (scroll && (target.closest('.sheet-frame, details') || /^(?:plan-|fig-)/.test(id))) {
       target.scrollIntoView({ block: 'start' });
     }
   }

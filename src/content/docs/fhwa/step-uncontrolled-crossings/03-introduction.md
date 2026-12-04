@@ -6,9 +6,9 @@ sidebar:
 ---
 
 <div class="mgrid">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0108.webp" alt="LADOT S-481.0" /></a><figcaption><strong>LADOT S-481.0</strong><br><small>Uncontrolled crosswalk signing & yield lines</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 A24F" /></a><figcaption><strong>Caltrans 2026 A24F</strong><br><small>Continental crosswalk & yield-line markings</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/ladot/mpp-531/p0117.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/mpp-531/p0117.webp" alt="LADOT S-483.1" /></a><figcaption><strong>LADOT S-483.1</strong><br><small>Raised crosswalk vertical deflection</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/ladot/mpp-531/p0108.webp"><img loading="lazy" src="/figs/ladot/mpp-531/p0108.webp" alt="LADOT S-481.0" /></a><figcaption><strong>LADOT S-481.0</strong><br><small>Uncontrolled crosswalk signing & yield lines</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 A24F" /></a><figcaption><strong>Caltrans 2026 A24F</strong><br><small>Continental crosswalk & yield-line markings</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/ladot/mpp-531/p0117.webp"><img loading="lazy" src="/figs/ladot/mpp-531/p0117.webp" alt="LADOT S-483.1" /></a><figcaption><strong>LADOT S-483.1</strong><br><small>Raised crosswalk vertical deflection</small></figcaption></figure>
 </div>
 
 
@@ -18,7 +18,6 @@ sidebar:
 
 ### Page 8 - Introduction
 
-<div class="pmeta">Topics: crosswalks, signals, signs, intersections</div>
 <div class="dtext"><p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Introduction</p>
 <h4>Introduction</h4>
@@ -35,7 +34,6 @@ sidebar:
 
 ### Page 9
 
-<div class="pmeta">Topics: crosswalks, bikeways, parking-curb, accessibility</div>
 <div class="dtext"><p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Introduction</p>
 <p>Following the process in the guide results in possible countermeasure options based on road conditions, crash causes, and pedestrian safety issues. The guide provides two reference tables to help identify countermeasure options. Table 1 identifies countermeasures by roadway conditions such as vehicle speed limit, annual average daily traffic (AADT), and number of travel lanes. Table 2 helps further pinpoint the most appropriate countermeasures by common safety concerns such as failure to yield or excessive vehicle speeds. The guide does not include specific recommendations for countermeasures based on all criteria in design and reference manuals, such as actual speeds and pedestrian volumes. The agency should reference the Manual on Uniform Traffic Control Devices (MUTCD), American Association of State Highway and Transportation Officials (AASHTO) design guidelines, and State and local practices when selecting one or more specific countermeasures. The guide is followed by appendices including reference material for a local agency resolution and a summary of research cited for crash modification factors (CMFs).</p>

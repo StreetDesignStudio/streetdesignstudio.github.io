@@ -9,12 +9,12 @@ Outputs:
 
 Usage: python3 -I pipeline/build_signs.py CAMUTCD2026.pdf REPO_ROOT
 """
-import glob, html, json, os, re, sys
+import glob, html, json, os, re, sys, urllib.parse
 from collections import OrderedDict, defaultdict
 import pymupdf
 
 CAPDF, ROOT = sys.argv[1], sys.argv[2]
-BASE = os.environ.get("SITE_BASE", "/SoCal-Super-Standards")
+BASE = os.environ.get("SITE_BASE", "")
 raw = json.load(open(f"{ROOT}/data/signs/shs.json"))
 SIZES = json.load(open(f"{ROOT}/data/signs/ca_sizes.json")) if os.path.exists(f"{ROOT}/data/signs/ca_sizes.json") else {}
 _have = {r["code"].split(",")[0].strip() for r in raw}
@@ -151,7 +151,7 @@ for code, rec in signs.items():
     rec["series"] = series_of(code)
     rec["series_name"] = SERIES.get(rec["series"], "Other")
     rec["slug"] = slug(code)
-    rec["descriptor"] = descriptor(rec)
+    rec["descriptor"] = rec.get('descriptor') if rec.get('artworkSource')=='caltrans-specification' else descriptor(rec)
     rec["keywords"] = keywords(rec)
 
 # ------------------------------------------------------------------ California status
@@ -216,6 +216,11 @@ os.makedirs(f"{ROOT}/src/content/docs/signs", exist_ok=True)
 for f in glob.glob(f"{ROOT}/src/content/docs/signs/*.md"):
     os.remove(f)
 esc = lambda t: html.escape(str(t), quote=True)
+
+
+def source_link(rec):
+    label=esc(rec['source'])
+    return f'<a href="{esc(rec["sourceUrl"])}">{label} (PDF)</a>' if rec.get('sourceUrl') else label
 
 
 def card(rec):
@@ -324,7 +329,7 @@ for rec in signs.values():
     sz_html = ""
     if sz:
         sz_html = ("<table class=\"dims\"><thead><tr>" + "".join(f"<th>{esc(k)}</th>" for k in sz["cols"]) + "</tr></thead><tbody><tr>" +
-                   "".join(f"<td>{esc(v)}</td>" for v in sz["cols"].values()) + f"</tr></tbody></table><p class=\"note\">From CA MUTCD 2026 {esc(sz['table'])} (page {sz['page']}), row: {esc(sz['name'])}. Sizes in inches, width x height.</p>")
+                   "".join(f"<td>{esc(v)}</td>" for v in sz["cols"].values()) + f"</tr></tbody></table><p class=\"note\">From CA MUTCD 2026 {esc(sz['table'])}" + (f", row {esc(sz['name'])}" if sz.get('name') else "") + f". Sizes in inches, width x height.</p>")
     rec["ca_sizes"] = sz["cols"] if sz else {}
     ments = rec["mentions"]
     ment_html = "".join(f'<li><a href="{m["url"]}">{esc(m["manual"])} &sect;{esc(m["num"])}</a> {esc(m["title"])}</li>' for m in ments) or "<li>No section text mentions this code directly.</li>"
@@ -347,7 +352,8 @@ tableOfContents: false
 <dt>Type</dt><dd><a href="{BASE}/signs/#{CATS.get(rec['category'], 'other')}">{esc(rec['category'])}</a></dd>
 <dt>Series</dt><dd><a href="{BASE}/signs/#series-{rec['series'].lower()}">{esc(rec['series'])} &middot; {esc(rec['series_name'])}</a></dd>
 <dt>Colors</dt><dd>{esc(rec['colors'].split(rec['code'])[0].strip() if rec['colors'] else 'See layout')}</dd>
-<dt>Source</dt><dd>{esc(rec['source'])}{(', page ' + esc(rec['page_label'])) if rec.get('page_label') else ''}</dd>
+<dt>Source</dt><dd>{source_link(rec)}{(', page ' + esc(rec['page_label'])) if rec.get('page_label') else ''}</dd>
+<dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code={urllib.parse.quote(rec['code'])}">LA County street map</a></dd>
 </dl>
 </div>
 </div>

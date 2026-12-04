@@ -1,0 +1,146 @@
+/* Guide categories occupy the full reading width; only their entries form columns. */
+.sl-markdown-content .guide-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.sl-markdown-content .guide-directory .guide-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+}
+
+.sl-markdown-content .guide-jump-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: .5rem .85rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: .5rem;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text-accent);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sl-markdown-content .guide-jump-links a span {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-markdown-content .guide-directory > section {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content .guide-directory h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.sl-markdown-content .guide-directory section > p {
+  margin: 0 0 .85rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.sl-markdown-content .guide-directory .guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: stretch;
+  gap: .75rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.sl-markdown-content .guide-cards > a {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+  min-height: 5.75rem;
+  margin: 0;
+  padding: .8rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: .6rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text-accent);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.sl-markdown-content .guide-cards > a > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content .guide-cards img {
+  order: 2;
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  object-fit: contain;
+  border-radius: .2rem;
+}
+
+.sl-markdown-content .guide-directory a:visited {
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content .guide-directory a:hover {
+  border-color: var(--sl-color-text-accent);
+  background: color-mix(in srgb, var(--sl-color-text-accent) 6%, var(--sl-color-bg));
+}
+
+.sl-markdown-content .guide-directory a:focus-visible {
+  outline: 3px solid var(--sl-color-text-accent);
+  outline-offset: 3px;
+}
+
+/* Respect explicit desktop column choices without forcing narrow phone cards. */
+@media (min-width: 72rem) {
+  :root:is([data-readergrid='1'], [data-readergrid='2'], [data-readergrid='3'])
+    .sl-markdown-content .guide-directory .guide-cards {
+    grid-template-columns: repeat(var(--chosen-cols), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .sl-markdown-content .guide-directory { gap: 1.25rem; }
+  .sl-markdown-content .guide-jump-links a { flex: 1 1 12rem; }
+  .sl-markdown-content .guide-directory .guide-cards { grid-template-columns: minmax(0, 1fr); }
+  .sl-markdown-content .guide-cards > a { min-height: 4.75rem; padding: .75rem; }
+}
+
+@media print {
+  .guide-jump-links { display: none !important; }
+  .sl-markdown-content .guide-directory .guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-markdown-content .guide-cards > a { break-inside: avoid; }
+}

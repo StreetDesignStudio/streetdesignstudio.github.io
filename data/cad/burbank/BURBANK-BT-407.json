@@ -1,0 +1,294 @@
+{
+  "id": "BURBANK-BT-407",
+  "standard": "BT-407",
+  "title": "Alley-Driveway Intersection Cutoff",
+  "source_page": 12,
+  "source_date": "06/01/1992",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_407_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0012.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-407/",
+  "dxf": "/cad/burbank/BURBANK-BT-407.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-407.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-407.svg",
+  "text_count": 30,
+  "geometry_entities": 22,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-407",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Alley-Driveway Intersection Cutoff",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-407 | SHEET 1 OF 1 | 06/01/1992",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CUTOFF FOR COMBINATIONS OF ALLEY AND DRIVEWAY WIDTH",
+      "x": 5,
+      "y": 124,
+      "height": 1.35,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "DRIVEWAY",
+      "x": 15,
+      "y": 97,
+      "height": 1.5,
+      "width": 27,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "10 ft",
+      "x": 28.0,
+      "y": 116.55,
+      "height": 1.1,
+      "width": 36,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1 ft",
+      "x": 46.5,
+      "y": 116.55,
+      "height": 0.9,
+      "width": 9,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1 ft",
+      "x": 51.5,
+      "y": 116.55,
+      "height": 0.9,
+      "width": 9,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1 ft",
+      "x": 56.5,
+      "y": 116.55,
+      "height": 0.9,
+      "width": 9,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "1 ft",
+      "x": 61.5,
+      "y": 116.55,
+      "height": 0.9,
+      "width": 9,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "27 ft",
+      "x": 92,
+      "y": 107,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "26 ft",
+      "x": 92,
+      "y": 103,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25 ft",
+      "x": 92,
+      "y": 99,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "24 ft",
+      "x": 92,
+      "y": 95,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "23 ft",
+      "x": 92,
+      "y": 91,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "22 ft",
+      "x": 92,
+      "y": 87,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "21 ft",
+      "x": 92,
+      "y": 83,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "20 ft",
+      "x": 92,
+      "y": 79,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "19 ft",
+      "x": 92,
+      "y": 75,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "18 ft",
+      "x": 92,
+      "y": 71,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "17 ft",
+      "x": 92,
+      "y": 67,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "16 ft",
+      "x": 92,
+      "y": 63,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "15 ft",
+      "x": 92,
+      "y": 59,
+      "height": 1.05,
+      "width": 7,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "ALLEY",
+      "x": 43,
+      "y": 31,
+      "height": 1.5,
+      "width": 30,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "ALLEY WIDTH",
+      "x": 81.8,
+      "y": 41.5,
+      "height": 1.1,
+      "width": 39,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "REQUIRED CUTOFF",
+      "x": 14,
+      "y": 66,
+      "height": 1.1,
+      "width": 29,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Read the diagonal cutoff line for the alley width shown. The diagram supplies the relationship between alley width and driveway width.",
+      "x": 5,
+      "y": 18,
+      "height": 1.05,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

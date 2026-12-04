@@ -1,9 +1,13 @@
 import re,json,html
 from pathlib import Path
 from sign_releases import prepare as prepare_fhwa_layouts
+import shs_layouts
 from boe_snapshot import CATALOG as BOE_CATALOG, restore as restore_boe
 from current_catalog import prepare as prepare_current
+from manual_art import illustration_url
+from sign_import_runtime import hydrate as hydrate_sign_import
 import shutil
+hydrate_sign_import()
 source = Path('src/content/docs')
 root = Path('.standards/docs')
 shutil.copytree(source, root, dirs_exist_ok=True)
@@ -13,7 +17,7 @@ boe_folder=root/'boe/street-design'
 if not BOE_CATALOG.exists() or len(list(boe_folder.glob('*.md'))) <= 1:
  restore_boe(boe_folder)
 ref=Path('data/reference')
-base='/SoCal-Super-Standards'
+base=''
 urls=json.loads((ref/'ca-chapter-urls.json').read_text())
 def revision_text(style, text):
  value=html.escape(text.strip())
@@ -22,22 +26,11 @@ def revision_text(style, text):
  return value
 
 for manual in ('ca-mutcd','mutcd'):
- items={key:record[1] for key,record in json.loads((ref/'manual-illustrations.json').read_text())[manual].items()}
  provision_urls={s['num']:s['url'] for s in json.loads(Path('data',manual,'sections.json').read_text())}
- chapters={c['code']:c['first'] for c in json.load(open('data/'+manual+'/chapters.json'))}
- anchors={}
  for path in (root/manual).glob('*.md'):
   src=path.read_text()
-  def dest(m):
-   kind,num=m.groups();kind=kind.rstrip('s');num=num.replace(' ','');owner=num.split('-')[0];pg=items.get(kind+' '+num)
-   if pg and owner in chapters:
-    if manual=='ca-mutcd' and owner in urls:return urls[owner]+'#page='+str(pg-chapters[owner]+1)
-    image=f'/figs/{manual}/p{pg:04}.webp'
-    if Path('public'+image).is_file():return base+image
-    return 'https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/mutcd11theditionr1.pdf#search='+kind+'%20'+num
-   return None
   def link(m):
-   target=dest(m)
+   target=illustration_url(manual, m[1], m[2])
    return '<a href="'+target+'">'+m[1]+' '+m[2]+'</a>' if target else m[1]+' '+m[2]
   src=re.sub(r'<a href="#fig-[^"]+">(Figures?|Tables?)\s+(\d[A-Z]-\d+(?:\s*\(CA\))?)</a>',link,src)
   if manual=='ca-mutcd' and path.stem.upper() in urls:
@@ -78,6 +71,8 @@ for sign in load('data/signs/signs.json'):
  if sign['source'].startswith('FHWA') and sign.get('pdf_page'):
   href=shs+'#page='+str(sign['pdf_page'])
   layout='## Official sign layout\n\n<a href="'+href+'">Open the FHWA dimensioned drawing and fabrication notes for '+html.escape(sign['code'])+'</a>\n\n'
+  table=re.search(r'## Sizes and layout dimensions.*?(<table class="dims">.*?</table>)',s,re.S)
+  layout=shs_layouts.section(sign['slug'],sign['code'],table[1] if table else '',href) or layout
   if '## Sizes and layout' in s:s=re.sub(r'## Sizes and layout.*?(?=\n## |\n<!--|\Z)',lambda _:layout,s,flags=re.S)
   else:s=s.replace('## Governing sections',layout+'## Governing sections',1)
  path.write_text(s)
@@ -100,6 +95,11 @@ if boe_catalog.exists():
     keys = ['E'+str(n) for n in range(int(group[1]),int(group[2])+1)]
    for key in keys:look.setdefault(key,[]).append(['LA BOE '+section['title'], section['url']])
 current_details = prepare_current(root, look, retired)
+from ladot_drawings import prepare as prepare_ladot_drawings, sheet_label
+ladot_sets=prepare_ladot_drawings(root,current_details,look)
+from ladot_dwg import hydrate as hydrate_ladot_cad, link_pages as link_ladot_cad
+hydrate_ladot_cad()
+link_ladot_cad(root)
 Path('public/data/lookup.json').write_text(json.dumps(look))
 ladot_originals={
  'mpp-531':'https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf',
@@ -132,7 +132,8 @@ for path in root.rglob('*.md'):
      if page and '/ladot/'+manual+'/' in scan:
       direct=pdf+'#page='+page[1]
       break
-    citation=f'{html.unescape(drawer[2])}. Drawing {html.unescape(drawer[1])}, sheet {i} of {count}. '+(f'Page {page[1]}. ' if page else '')
+    role=sheet_label(manual,drawer[1],i,count).lower() if direct!=scan else f'sheet {i} of {count}'
+    citation=f'{html.unescape(drawer[2])}. Drawing {html.unescape(drawer[1])}, {role}. '+(f'Page {page[1]}. ' if page else '')
     label='Agency PDF · p. '+page[1] if direct!=scan else 'Open source scan'
     actions=f'<span class="sheet-source-actions"><a href="{direct}">{label}</a><button type="button" class="agency-copy" data-url="{direct}" data-citation="{html.escape(citation)}">Copy sheet citation</button></span>'
     figure=match[0].replace('<figure class="dfig">',f'<figure id="sheet-{i}" class="dfig">',1)
@@ -158,5 +159,89 @@ save(PUBLIC/"details.json",current_details)
 Path("public/data/lookup.json").write_text(json.dumps(look))
 from santa_monica_art import insert_previews
 insert_previews(root/'santa-monica/standard-plans.md')
+from regional_reader import build as build_regions
+build_regions(root, look, current_details)
+# Manual entry points follow the published chapter sequence in both editions.
+for manual,other in [('mutcd','ca-mutcd'),('ca-mutcd','mutcd')]:
+    path=root/manual/'index.md'
+    front=path.read_text().split('---',2)[1]
+    chapters=json.loads(Path('data',manual,'chapters.json').read_text())
+    chapters=[c for c in chapters if (root/manual/(c['code'].lower()+'.md')).exists()]
+    counterpart='California MUTCD' if other=='ca-mutcd' else 'Federal MUTCD'
+    lines=['---',front.strip(),'---','',f'[Read Chapter 1A · General]({base}/{manual}/1a/) · [Open the {counterpart}]({base}/{other}/)','']
+    part=None
+    for chapter in chapters:
+        code=chapter['code']
+        if part!=code[0]:
+            part=code[0]
+            lines.extend(['',f'## Part {part}',''])
+        lines.append(f'- [{code} · {chapter["title"]}]({base}/{manual}/{code.lower()}/)')
+    path.write_text('\n'.join(lines)+'\n')
+from sign_scope import apply as scope_signs
+scope_signs(root, look)          # keep source references even when fabrication dimensions are unavailable
+from cad_sign_catalog import build as build_cad_sign_catalog
+build_cad_sign_catalog(root,look)
+from cad_blocks.web_entities import SOURCE as cad_entity_source, source_parts as cad_entity_parts, hydrate as hydrate_cad_entities
+if cad_entity_parts() or cad_entity_source.is_file():
+    hydrate_cad_entities()
+    from plan_face_blocks import publish_geometry
+    publish_geometry()
+from plan_examples import build as build_plan_examples
+build_plan_examples(root, look)
+save(PUBLIC/"lookup.json",look)
+from workbench import build as build_workbench
+build_workbench(root,look)
+from agency_names import normalize_agency_modes, standardize_agency_labels
+normalize_agency_modes()
+from atlas_site import prepare as prepare_atlas, finish as finish_atlas
+atlas_profiles=prepare_atlas(root,look)
+from unified_map import prepare as prepare_unified_map
+prepare_unified_map(root,look)
+from printed_citations import repair as repair_printed_citations
+repair_printed_citations(root, current_details)
+from current_catalog import figure_page_titles, marking_numbers
+marking_numbers(current_details)
+figure_page_titles(current_details)      # later steps retitle some pages from the publication itself
+save(PUBLIC/"details.json",current_details)
+from reference_presentation import build as simplify_reference_pages
+simplify_reference_pages(root)
+from project_photos import place
+place(root)
+from publication_layout import build as build_publication_layout
+build_publication_layout(root, ladot_sets)
+from article_layout import build as prepare_editorial_articles
+prepare_editorial_articles(root, current_details)
+from design_blocks import build as build_design_blocks
+build_design_blocks(root, look)
+from declutter import build as declutter
+declutter(root)
+from basemap_page import build as build_basemap_page
+build_basemap_page(root)          # CAD Store: existing-conditions base map template and rules
+from landing_pages import build as build_landing_pages
+build_landing_pages(root)
+from agency_homes import build as one_home_per_agency
+one_home_per_agency(root)
+from agency_identity import build as agency_marks
+agency_marks(root)
+standardize_agency_labels(root, look)
+from sign_descriptions import apply as describe_signs
+describe_signs(root, PUBLIC)
+from sign_completeness import finish as audit_sign_completeness
+audit_sign_completeness(root, look)
+save(PUBLIC/"lookup.json", look)
+from heading_order import build as order_headings
+order_headings(root)
+from canonical_sheets import build as one_home_per_sheet
+one_home_per_sheet(root)
+from studio_illustrations import build as build_studio_illustrations
+build_studio_illustrations(root)
+from burbank_cad.site import build as build_burbank_cad_pages
+build_burbank_cad_pages(root)     # Preserve CAD links after reference-page transforms.
 from search_catalog import build as build_search_catalog
 build_search_catalog(root, look, current_details)
+finish_atlas(root,atlas_profiles)
+
+# Integrate the independent BlockLab app with the SDS brand and view controls.
+from brand_shell import install_blocklab_shell, install_auxiliary_studio_shells
+install_blocklab_shell()
+install_auxiliary_studio_shells()

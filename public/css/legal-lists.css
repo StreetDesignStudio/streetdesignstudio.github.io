@@ -1,0 +1,6 @@
+/* Printed legal labels include inserted definitions and parenthesized clauses. */
+.sl-markdown-content ol.ilist.ilist-explicit{list-style:none;padding-inline-start:3.25rem}
+.sl-markdown-content ol.ilist.ilist-explicit>li{position:relative;list-style:none}
+.sl-markdown-content ol.ilist.ilist-explicit>li>.ilist-label{position:absolute;inset-inline-end:calc(100% + .35rem);white-space:nowrap;font-weight:650;color:var(--sl-color-gray-2)}
+.sl-markdown-content ol.ilist.ilist-explicit ol.ilist.ilist-explicit{padding-inline-start:2.25rem}
+.prov ol.ilist.ilist-explicit{padding-inline-start:4.3rem}

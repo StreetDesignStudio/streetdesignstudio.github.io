@@ -1,0 +1,215 @@
+{
+  "id": "BURBANK-BT-412-1",
+  "standard": "BT-412-1",
+  "title": "SIGN POST",
+  "source_page": 16,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_412_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0016.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-412-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-412-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-412-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-412-1.svg",
+  "text_count": 21,
+  "geometry_entities": 144,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Original title block identifies BT-412-1. The current City index label says BT-412-2 while retaining the BT-412-1 PDF filename. This reconstruction follows the actual source sheet."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-412-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SIGN POST",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-412-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STANDARD SIGN POST ELEVATION",
+      "x": 4,
+      "y": 124,
+      "height": 1.5,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "7' MINIMUM",
+      "x": 9.8,
+      "y": 69.0,
+      "height": 1.2,
+      "width": 46.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "6\" MIN.",
+      "x": 56.1,
+      "y": 114.55,
+      "height": 1.15,
+      "width": 17.799999999999997,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "36\" MIN.",
+      "x": 32.69,
+      "y": 60.55,
+      "height": 1.1,
+      "width": 23.380000000000003,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "4\"",
+      "x": 34.8,
+      "y": 49.0,
+      "height": 1.05,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "2'",
+      "x": 30.8,
+      "y": 44.0,
+      "height": 1.05,
+      "width": 16.0,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "SECURE SIGN WITH\\PDRIVE RIVET",
+      "x": 68,
+      "y": 110,
+      "height": 1.15,
+      "width": 26,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2\" x 2\" SQUARE POST\\P(12 GAGE)",
+      "x": 68,
+      "y": 88,
+      "height": 1.15,
+      "width": 25,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3/8\" HOLES. INSERT SIGN\\PPOST AND FASTEN\\PWITH RIVETS.",
+      "x": 68,
+      "y": 70,
+      "height": 1.1,
+      "width": 25,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EX. EDGE OF\\PSIDEWALK",
+      "x": 8,
+      "y": 37,
+      "height": 1.1,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EX. CONCRETE\\PCURB AND GUTTER",
+      "x": 73,
+      "y": 58,
+      "height": 1.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EX. ASPHALT\\PPAVING",
+      "x": 79,
+      "y": 36,
+      "height": 1.0,
+      "width": 18,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2-1/4\" x 2-1/4\" SQUARE\\PHEAVY-DUTY GALVANIZED\\PANCHOR SLEEVE\\P(TELESPAR OR EQUAL)",
+      "x": 61,
+      "y": 32,
+      "height": 1.1,
+      "width": 34,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SIGN MATERIAL",
+      "x": 4,
+      "y": 23,
+      "height": 1.25,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ALL REGULATORY AND WARNING SIGNS SHALL BE MINIMUM 0.063 INCH WITH 3M HIGH INTENSITY PRISMATIC SHEETING (SERIES #3930) WITH 3M PREMIUM PROTECTIVE OVERLAY FILM (SERIES #1160).",
+      "x": 4,
+      "y": 20.2,
+      "height": 1.13,
+      "width": 91,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

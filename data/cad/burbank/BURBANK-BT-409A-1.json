@@ -1,0 +1,401 @@
+{
+  "id": "BURBANK-BT-409A-1",
+  "standard": "BT-409A-1",
+  "title": "Controlled High Visibility Crosswalk",
+  "source_page": 13,
+  "source_date": "11/14/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_409A_1_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0013.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-409a-1/",
+  "dxf": "/cad/burbank/BURBANK-BT-409A-1.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-409A-1.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-409A-1.svg",
+  "text_count": 40,
+  "geometry_entities": 77,
+  "symbol_sources": [
+    "CT-A24A-TYPE-IV-L"
+  ],
+  "traffic_arrows": [
+    {
+      "symbol": "CT-A24A-TYPE-IV-L",
+      "source_id": "CT-A24A-TYPE-IV-L",
+      "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+      "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+      "kind": "left",
+      "center": [
+        40,
+        111
+      ],
+      "height": 5.5,
+      "rotation": 270,
+      "transform": "uniform scale; CAD y-up; rotation; source-approved mirror"
+    }
+  ],
+  "review_notes": [],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-409A-1",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Controlled High Visibility Crosswalk",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-409A-1 | SHEET 1 OF 1 | 11/14/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CONTROLLED CROSSWALK PLAN",
+      "x": 5,
+      "y": 124,
+      "height": 1.35,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "10' MIN.",
+      "x": 67.0,
+      "y": 121.85,
+      "height": 1.0,
+      "width": 14,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "5' MAX.",
+      "x": 60.25,
+      "y": 72.75,
+      "height": 0.95,
+      "width": 7.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "'A'",
+      "x": 68.75,
+      "y": 64.05,
+      "height": 1.0,
+      "width": 17.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "'B'",
+      "x": 80,
+      "y": 68.2,
+      "height": 1.0,
+      "width": 6,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "STREET CENTERLINE",
+      "x": 92,
+      "y": 116,
+      "height": 1.0,
+      "width": 25,
+      "align": "left",
+      "rotation": 270
+    },
+    {
+      "text": "STOP LINE",
+      "x": 34,
+      "y": 108,
+      "height": 1.0,
+      "width": 21,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDGE OF GUTTER",
+      "x": 6,
+      "y": 87,
+      "height": 1.0,
+      "width": 24,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CURB FACE",
+      "x": 6,
+      "y": 74,
+      "height": 1.0,
+      "width": 18,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2'",
+      "x": 77.8,
+      "y": 98.0,
+      "height": 0.9,
+      "width": 8,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "BCR",
+      "x": 48,
+      "y": 83,
+      "height": 1.0,
+      "width": 7,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "ALIGNMENT LINE 2",
+      "x": 61,
+      "y": 91,
+      "height": 0.88,
+      "width": 23,
+      "align": "left",
+      "rotation": 90
+    },
+    {
+      "text": "ALIGNMENT LINE 1",
+      "x": 74,
+      "y": 91,
+      "height": 0.88,
+      "width": 23,
+      "align": "left",
+      "rotation": 90
+    },
+    {
+      "text": "DOUBLE YELLOW TO CROSSWALK BAR",
+      "x": 6,
+      "y": 119.8,
+      "height": 0.95,
+      "width": 44,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "'A'",
+      "x": 13.5,
+      "y": 55.9,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "'B'",
+      "x": 28.0,
+      "y": 55.9,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "15' TO 19'",
+      "x": 13.5,
+      "y": 51.699999999999996,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "1'",
+      "x": 28.0,
+      "y": 51.699999999999996,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "20' TO 24'",
+      "x": 13.5,
+      "y": 47.5,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "2'",
+      "x": 28.0,
+      "y": 47.5,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "25' TO 29'",
+      "x": 13.5,
+      "y": 43.3,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "3.5'",
+      "x": 28.0,
+      "y": 43.3,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "30' TO 34'",
+      "x": 13.5,
+      "y": 39.099999999999994,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "5'",
+      "x": 28.0,
+      "y": 39.099999999999994,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "35' TO 39'",
+      "x": 13.5,
+      "y": 34.89999999999999,
+      "height": 1.05,
+      "width": 16.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "6'",
+      "x": 28.0,
+      "y": 34.89999999999999,
+      "height": 1.05,
+      "width": 11.2,
+      "align": "middle",
+      "rotation": 0
+    },
+    {
+      "text": "NOTES",
+      "x": 39,
+      "y": 59,
+      "height": 1.35,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. Alignment line 1 shall be distance 'B' behind curb face based on distance 'A'.",
+      "x": 39,
+      "y": 55,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. Alignment line 2 must be at least 10 feet from alignment line 1. At signalized intersections, alignment line 2 must be within 5 feet of a crosswalk push button.",
+      "x": 39,
+      "y": 53.0,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. Longitudinal lines near the gutter may have length reduced.",
+      "x": 39,
+      "y": 49.19964,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. Center longitudinal lines at lane lines and at the midpoint of travel lanes.",
+      "x": 39,
+      "y": 47.19964,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "5. In curb lanes or approaches with one travel lane, separate longitudinal lines by 3 feet edge to edge (5 feet center to center).",
+      "x": 39,
+      "y": 45.19964,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Alignment lines shall be parallel to street centerline. Longitudinal lines shall be 2 feet wide. Increase their length to keep curb ramps within the alignment lines.",
+      "x": 39,
+      "y": 41.399280000000005,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Install stop lines per Burbank Standard Plan BT-411-1.",
+      "x": 39,
+      "y": 37.59892000000001,
+      "height": 1.0,
+      "width": 56,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

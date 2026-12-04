@@ -1,0 +1,40 @@
+/* SDS branded application shell — additive layer above BlockLab's own CAD UI. */
+:root{--sds-deep:#00242e;--sds-green:#00574a;--sds-sand:#eeeae0;--sds-line:#d3ded7}
+html,body{background:#eff2ee}
+#appRoot{--brand-slate:var(--sds-deep);--brand-emerald:var(--sds-green);--brand-cream:#f4f3ed;--border:var(--sds-line);--bg:#f7f8f5}
+#appRoot>header{background:#fff;border-bottom:1px solid var(--sds-line);box-shadow:0 1px 0 #d9e7df;gap:7px}
+.sds-site-brand{display:flex;align-items:center;flex:0 0 auto;width:120px;min-width:110px;padding-right:12px;border-right:1px solid var(--sds-line)}
+.sds-site-brand img{display:block;width:100%;height:auto;max-height:32px;object-fit:contain}
+#appRoot header .brand{gap:6px}
+#appRoot header .brand-tag{display:none}
+#appRoot header .brand-logo{width:25px;height:25px}
+#appRoot header .brand-logo svg{width:24px;height:24px}
+#appRoot header .brand-name{font-size:13px;font-weight:800;letter-spacing:-.025em}
+#appRoot header .mode-seg{background:#f1f4ef;border-color:var(--sds-line)}
+#appRoot header .btn,#appRoot header .mode-btn{font-size:10px;letter-spacing:.015em;font-weight:700;border-radius:4px}
+#appRoot header .btn-create-cta{background:var(--brand-pale);border-color:#a5d5b2;color:var(--sds-green)}
+.sds-app-controls{display:flex;flex:none;gap:4px;border-left:1px solid var(--sds-line);padding-left:8px}
+#appRoot header .sds-view-btn{background:#f5f7f3;border-color:#c8d7cb;color:#1a4b40;min-height:29px;white-space:nowrap}
+#appRoot header .sds-view-btn[aria-pressed=true]{background:#d9f1d6;border-color:#69a87a;color:var(--sds-deep)}
+#appRoot header .sds-view-btn:hover{background:#e3f3e2}
+.sds-app-notice{position:absolute;right:1rem;top:50px;z-index:45;background:#fef6e3;color:#543810;border:1px solid #dcae53;padding:.55rem .75rem;border-radius:4px;font-size:11px;letter-spacing:0;text-transform:none;box-shadow:0 6px 22px #00242e18}
+.sds-app-notice[hidden]{display:none}
+#appRoot:fullscreen,#appRoot.sds-maximized{height:100dvh;width:100vw;max-width:none;position:fixed;inset:0;z-index:999999;background:var(--bg)}
+#appRoot:fullscreen .stage-wrap,#appRoot.sds-maximized .stage-wrap{min-height:0}
+#appRoot.sds-library-hidden .workspace{grid-template-columns:0 minmax(0,1fr) minmax(300px,356px)}
+#appRoot.sds-library-hidden .palette{visibility:hidden;pointer-events:none;overflow:hidden}
+#appRoot .home-screen{background:radial-gradient(circle at 97% 0%,#dcefe0 0%,transparent 35%),#f5f4ee}
+#appRoot .home-inner{max-width:1320px;margin-inline:auto}
+#appRoot .home-hero{border-bottom:2px solid var(--sds-green);padding-bottom:15px}
+#appRoot .home-hero h1{font-size:clamp(18px,2vw,27px);font-weight:800;letter-spacing:-.04em}
+#appRoot .task-grid{gap:10px}
+#appRoot .task-card{background:#fff;border:1px solid #c9d8ce;border-top:3px solid var(--sds-green);border-radius:6px}
+#appRoot .task-card:hover{border-color:var(--sds-green);background:#f9fcf8}
+#appRoot .task-card.accent{border-top-color:#d76636}
+#appRoot .task-title{letter-spacing:-.02em}
+#appRoot .quick-tile{border-color:#c9d8ce}
+#appRoot :where(button,a,input,select):focus-visible{outline:3px solid #ec8d46;outline-offset:2px}
+@media(max-width:1400px){#appRoot>header{overflow-x:auto;scrollbar-width:thin}#appRoot>header>*{flex-shrink:0}#appRoot>header>.spacer{flex:1}}
+@media(max-width:920px){.sds-site-brand{width:100px;min-width:95px;padding-right:8px}#appRoot header .ladot-tag{display:none}}
+@media(max-width:720px){.sds-site-brand{width:85px;min-width:80px}.sds-app-controls{padding-left:4px}#appRoot header .sds-view-btn{padding:5px 6px}#appRoot.sds-library-hidden .workspace{grid-template-columns:0 minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#appRoot .task-card{transition:none}}

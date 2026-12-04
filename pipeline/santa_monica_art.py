@@ -4,7 +4,7 @@ from pathlib import Path
 from time import sleep
 from urllib.request import Request, urlopen
 
-BASE = '/SoCal-Super-Standards'
+BASE = ''
 DIRECTORY = Path('public/figs/santa-monica/ttcp')
 CACHE = Path('.santa-monica-art')
 DOCUMENTS = {
@@ -21,7 +21,7 @@ def obtain(name, url, pages):
             if cached.exists():
                 data = cached.read_bytes()
             else:
-                with urlopen(Request(url, headers={'User-Agent': 'SoCal-Super-Standards'}), timeout=25) as reply:
+                with urlopen(Request(url, headers={'User-Agent': 'Street-Design-Studio'}), timeout=25) as reply:
                     data = reply.read()
             with fitz.open(stream=data, filetype='pdf') as document:
                 if len(document) != pages:
@@ -48,7 +48,7 @@ def render():
                 scale = 1900 / page.rect.width
                 pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, alpha=False)
                 with Image.frombytes('RGB', (pix.width, pix.height), pix.samples) as image:
-                    image.save(DIRECTORY / f'{name}-{index:02d}.webp', lossless=True, method=3)
+                    image.save(DIRECTORY / f'{name}-{index:02d}.webp', quality=80, method=6)
         print(f'Rendered {pages} original Santa Monica {name} pages.')
 
 def insert_previews(path):

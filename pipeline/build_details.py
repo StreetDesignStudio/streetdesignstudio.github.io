@@ -13,7 +13,7 @@ except ImportError:
     pymupdf = None
 sys.path.insert(0, os.path.dirname(__file__))
 from topics_def import T, GROUPS
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 TOPIC_RX = {t[0]: re.compile(t[4] + "|" + t[6], re.I) for t in T}
@@ -181,3 +181,7 @@ json.dump(look, open("public/data/lookup.json", "w"), separators=(",", ":"))
 json.dump([[c["short"], k, t, u] for c, k, t, s, u in dwg_pages], open("data/docs/drawing_pages.json", "w"))
 from collections import Counter
 print(len(items), Counter(i["type"] for i in items), "drawing pages", len(dwg_pages), "lookup keys", len(look))
+
+# Reattach editable Burbank CAD downloads after regenerating detail pages.
+from burbank_cad.site import build as build_burbank_cad_pages
+build_burbank_cad_pages()

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "sourceTitle": "California MUTCD 2014 Revision 3 Sign Charts, Sheet 8; current dimensions from CA MUTCD 2026 Table 2C-1(CA)",
+  "records": {
+    "shs-w20(ca)": {
+      "code": "W20(CA)",
+      "width": 30,
+      "height": 36,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/ca-sign-chart-2014-rev3-a11y.pdf#page=9",
+      "sourcePage": 9,
+      "sourceCrop": [
+        545.5,
+        109.55,
+        606.5,
+        182.65
+      ],
+      "sourcePdfSha256": "da6358aacc0e3744c25cf951dec620a4022be1a390317aa6dba536e0d2e94e92",
+      "cell": {
+        "file": "data/reference/weight-sign-faces/w20ca.dwg",
+        "bytes": 37186,
+        "sha256": "f0193f39cbc2ae45d7ae516bcc621709b5182ca768b4dd34e693032e9aaff53b"
+      },
+      "preview": {
+        "file": "data/reference/weight-sign-faces/w20ca.webp",
+        "bytes": 8408,
+        "sha256": "96f2a7011f67de40c9d2629e089c7823e741c52c006fcff84a91dacc971ddde1"
+      },
+      "geometry": {
+        "file": "data/reference/weight-sign-faces/w20ca.dxf.gz",
+        "bytes": 9945,
+        "sha256": "ceed0b2c6ae6fab603d0cb13bcd6547f25ea2e4c906f6266b34952e2a9d7f76f"
+      },
+      "geometryRecord": {
+        "name": "W20(CA)",
+        "sha256": "ceed0b2c6ae6fab603d0cb13bcd6547f25ea2e4c906f6266b34952e2a9d7f76f",
+        "bytes": 9945,
+        "entities": 1,
+        "bounds": [
+          -15.0,
+          -18.0,
+          15.0,
+          18.0
+        ]
+      },
+      "face": {
+        "file": "public/signs/ca/w20ca.webp",
+        "bytes": 36060,
+        "sha256": "ea0e15d8e58539d77b82033333c2246413131fe8ecf5c792198cac76160056ff"
+      }
+    },
+    "shs-w20a(ca)": {
+      "code": "W20A(CA)",
+      "width": 30,
+      "height": 30,
+      "source": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/ca-sign-chart-2014-rev3-a11y.pdf#page=9",
+      "sourcePage": 9,
+      "sourceCrop": [
+        616.25,
+        119.15,
+        679.75,
+        182.65
+      ],
+      "sourcePdfSha256": "da6358aacc0e3744c25cf951dec620a4022be1a390317aa6dba536e0d2e94e92",
+      "cell": {
+        "file": "data/reference/weight-sign-faces/w20aca.dwg",
+        "bytes": 37041,
+        "sha256": "2143b070f561a59c361c60a35b754be78d28aab65a36c05a614a9adc2dd06636"
+      },
+      "preview": {
+        "file": "data/reference/weight-sign-faces/w20aca.webp",
+        "bytes": 8490,
+        "sha256": "931d6e0a0f8a4f39215028174a76ff6640165e0b0c7f5edcbcce87db35f0da55"
+      },
+      "geometry": {
+        "file": "data/reference/weight-sign-faces/w20aca.dxf.gz",
+        "bytes": 9579,
+        "sha256": "19fcb23c194570707a2b1eb0c6352aafa60e0840ea4dd9232c5b122f360d2e2c"
+      },
+      "geometryRecord": {
+        "name": "W20A(CA)",
+        "sha256": "19fcb23c194570707a2b1eb0c6352aafa60e0840ea4dd9232c5b122f360d2e2c",
+        "bytes": 9579,
+        "entities": 1,
+        "bounds": [
+          -15.0,
+          -15.0,
+          15.0,
+          15.0
+        ]
+      },
+      "face": {
+        "file": "public/signs/ca/w20aca.webp",
+        "bytes": 35950,
+        "sha256": "52bd69f9f88e4defc26f9723fa6bfc3a3996d9c7f95bd42bb3b6c5f8595832c7"
+      }
+    }
+  }
+}

@@ -1,0 +1,2582 @@
+[
+  {
+    "id": "dimensioned-operations-painted-double-centerline",
+    "title": "Painted centerline: three separate widths",
+    "description": "State highways · measure each stripe and the black separation independently.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3A.03",
+      "Painted centerline: three separate widths"
+    ],
+    "related": [
+      "/ca-mutcd/3a/#3a03-p02b"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3a-a11y.pdf#page=2"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3A.03",
+      "paragraph": "02b",
+      "text": "If the material used for centerline marking is paint, a 3-inch-wide black line shall be placed between the 4-inch-wide yellow lines on State highways."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3A.03",
+        "paragraph": "02b",
+        "text": "If the material used for centerline marking is paint, a 3-inch-wide black line shall be placed between the 4-inch-wide yellow lines on State highways.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3a-a11y.pdf#page=2",
+        "page": "/ca-mutcd/3a/",
+        "anchor": "3a03-p02b"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3a/",
+        "anchor": "3a03-p02b",
+        "match": "If the material used for centerline marking is paint, a 3-inch-wide black line shall be placed",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-painted-double-centerline.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-painted-double-centerline.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-painted-double-centerline.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              340
+            ],
+            [
+              600,
+              340
+            ]
+          ],
+          "label": "4 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              600,
+              340
+            ],
+            [
+              720,
+              340
+            ]
+          ],
+          "label": "3 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              720,
+              340
+            ],
+            [
+              880,
+              340
+            ]
+          ],
+          "label": "4 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              810
+            ],
+            [
+              880,
+              810
+            ]
+          ],
+          "label": "11 in total — calculated"
+        }
+      ]
+    },
+    "sha256": "f7554c1bcab110df3765267b48e64d4b7abd0e8eddd10bcd213646d0a70325d1",
+    "bytes": 66072,
+    "alt": "Painted centerline: three separate widths. State highways · measure each stripe and the black separation independently.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-longitudinal-line-cycles",
+    "title": "Stripe length, clear gap and repeating cycle",
+    "description": "Federal guidance · three distinct patterns drawn with their actual measurement endpoints.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3A.04",
+      "3A.04",
+      "Stripe length, clear gap and repeating cycle"
+    ],
+    "related": [
+      "/mutcd/3a/#3a04",
+      "/mutcd/3a/#3a04"
+    ],
+    "source_urls": [
+      "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part3r1.pdf"
+    ],
+    "source_clause": {
+      "scope": "mutcd",
+      "section": "3A.04",
+      "paragraph": "06",
+      "text": "Broken lines should consist of 10-foot line segments and 30-foot gaps, or dimensions in a similar ratio of line segments to gaps as appropriate for traffic speeds and the need for delineation."
+    },
+    "source_clauses": [
+      {
+        "scope": "mutcd",
+        "section": "3A.04",
+        "paragraph": "06",
+        "text": "Broken lines should consist of 10-foot line segments and 30-foot gaps, or dimensions in a similar ratio of line segments to gaps as appropriate for traffic speeds and the need for delineation.",
+        "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part3r1.pdf",
+        "page": "/mutcd/3a/",
+        "anchor": "3a04"
+      },
+      {
+        "scope": "mutcd",
+        "section": "3A.04",
+        "paragraph": "07",
+        "text": "A dotted line used as a lane line (see Section 3B.07) should consist of 3-foot line segments and 9-foot gaps. A dotted line for line extensions within an intersection, taper area, or interchange ramp area (see Section 3B.11) should consist of 2-foot line segments and 2-foot to 6-foot gaps.",
+        "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part3r1.pdf",
+        "page": "/mutcd/3a/",
+        "anchor": "3a04"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/mutcd/3a/",
+        "anchor": "3a04",
+        "match": "Broken lines should consist of 10-foot line segments and 30-foot gaps, or dimensions in a similar",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "Federal MUTCD 11th Edition, Revision 1",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-longitudinal-line-cycles.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-longitudinal-line-cycles.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-longitudinal-line-cycles.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              361
+            ],
+            [
+              430,
+              361
+            ]
+          ],
+          "label": "10 ft stripe"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              430,
+              361
+            ],
+            [
+              1150,
+              361
+            ]
+          ],
+          "label": "30 ft clear gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              581
+            ],
+            [
+              385,
+              581
+            ]
+          ],
+          "label": "3 ft stripe"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              385,
+              581
+            ],
+            [
+              970,
+              581
+            ]
+          ],
+          "label": "9 ft clear gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              811
+            ],
+            [
+              390,
+              811
+            ]
+          ],
+          "label": "2 ft stripe"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              390,
+              811
+            ],
+            [
+              790,
+              811
+            ]
+          ],
+          "label": "4 ft clear gap"
+        }
+      ]
+    },
+    "sha256": "20289d16da9059c1c509baa8b9bce205df86b49249197c50d73e55b35f5b75ad",
+    "bytes": 82990,
+    "alt": "Stripe length, clear gap and repeating cycle. Federal guidance · three distinct patterns drawn with their actual measurement endpoints.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-temporary-marker-groups",
+    "title": "Temporary broken-line marker groups",
+    "description": "Compare the three-marker requirement with the separate two-endpoint option.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6J.03",
+      "6J.03",
+      "Temporary broken-line marker groups"
+    ],
+    "related": [
+      "/ca-mutcd/6j/#6j03-p03",
+      "/ca-mutcd/6j/#6j03-p05"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=2",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=3"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6J.03",
+      "paragraph": "03",
+      "text": "If temporary raised pavement markers are used to substitute for broken line segments, a group of at least three retroreflective markers equally spaced at no greater than 5 feet shall be installed every 40 feet."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6J.03",
+        "paragraph": "03",
+        "text": "If temporary raised pavement markers are used to substitute for broken line segments, a group of at least three retroreflective markers equally spaced at no greater than 5 feet shall be installed every 40 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j03-p03"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6J.03",
+        "paragraph": "05",
+        "text": "Temporary raised pavement markers may be used to substitute for broken line segments by using at least two retroreflective markers placed at each end of a segment of 2 to 5 feet in length, using the same cycle length as permanent markings.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=3",
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j03-p05"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j03-p03",
+        "match": "If temporary raised pavement markers are used to substitute for broken line segments, a group of",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-marker-groups.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-marker-groups.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-marker-groups.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              200,
+              400
+            ],
+            [
+              350,
+              400
+            ]
+          ],
+          "label": "≤5 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              350,
+              400
+            ],
+            [
+              500,
+              400
+            ]
+          ],
+          "label": "≤5 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              200,
+              400
+            ],
+            [
+              1400,
+              400
+            ]
+          ],
+          "label": "40 ft — group start to group start"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              785
+            ],
+            [
+              520,
+              785
+            ]
+          ],
+          "label": "2–5 ft segment"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              220,
+              785
+            ],
+            [
+              1330,
+              785
+            ]
+          ],
+          "label": "Same cycle length as permanent markings"
+        }
+      ]
+    },
+    "sha256": "451f1b8df582a9b61dcd68018118ab451a6ccf90c7fd207225c6e2056d6854c8",
+    "bytes": 103388,
+    "alt": "Temporary broken-line marker groups. Compare the three-marker requirement with the separate two-endpoint option.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-temporary-solid-marker-spacing",
+    "title": "Marker spacing and reflector spacing are separate",
+    "description": "Temporary solid-line substitution · a maximum-spacing example shown in plan.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6J.03",
+      "Marker spacing and reflector spacing are separate"
+    ],
+    "related": [
+      "/ca-mutcd/6j/#6j03-p04"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=2"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6J.03",
+      "paragraph": "04",
+      "text": "If temporary raised pavement markers are used to substitute for solid lines, the markers shall be equally spaced at no greater than 10 feet, with retroreflective or internally illuminated units at a spacing no greater than 20 feet."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6J.03",
+        "paragraph": "04",
+        "text": "If temporary raised pavement markers are used to substitute for solid lines, the markers shall be equally spaced at no greater than 10 feet, with retroreflective or internally illuminated units at a spacing no greater than 20 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6j-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j03-p04"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6j/",
+        "anchor": "6j03-p04",
+        "match": "If temporary raised pavement markers are used to substitute for solid lines, the markers shall be",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-solid-marker-spacing.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-solid-marker-spacing.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-solid-marker-spacing.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              230,
+              550
+            ],
+            [
+              440,
+              550
+            ]
+          ],
+          "label": "10 ft max"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              550
+            ],
+            [
+              650,
+              550
+            ]
+          ],
+          "label": "10 ft max"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              230,
+              550
+            ],
+            [
+              650,
+              550
+            ]
+          ],
+          "label": "20 ft max between reflective units"
+        }
+      ]
+    },
+    "sha256": "c28828b23702795775fbaf8e6b4e896dd542035ad90f6b95b2624cd97f4cf7cf",
+    "bytes": 72264,
+    "alt": "Marker spacing and reflector spacing are separate. Temporary solid-line substitution · a maximum-spacing example shown in plan.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-stop-line-setbacks",
+    "title": "Stop-line setback: choose the correct reference",
+    "description": "Controlled intersections · the nearest crosswalk line and intersecting traveled way are different datums.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "3B.19",
+      "3B.19",
+      "Stop-line setback: choose the correct reference"
+    ],
+    "related": [
+      "/ca-mutcd/3b/#3b19-p13",
+      "/ca-mutcd/3b/#3b19-p05"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=15"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3B.19",
+      "paragraph": "13",
+      "text": "If used, stop and yield lines should be placed a minimum of 4 feet in advance of the nearest crosswalk line at controlled intersections, except for yield lines at roundabouts as provided for in Section 3D.04 and at midblock crosswalks. In the absence of a marked crosswalk, the stop line or yield line should be placed at the desired stopping or yielding point, but should not be placed more than 30 feet or less than 4 feet from the nearest edge of the intersecting traveled way."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.19",
+        "paragraph": "13",
+        "text": "If used, stop and yield lines should be placed a minimum of 4 feet in advance of the nearest crosswalk line at controlled intersections, except for yield lines at roundabouts as provided for in Section 3D.04 and at midblock crosswalks. In the absence of a marked crosswalk, the stop line or yield line should be placed at the desired stopping or yielding point, but should not be placed more than 30 feet or less than 4 feet from the nearest edge of the intersecting traveled way.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=15",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p13"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.19",
+        "paragraph": "05",
+        "text": "Stop lines should be 12 to 24 inches wide.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=15",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p05"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p13",
+        "match": "If used, stop and yield lines should be placed a minimum of 4 feet in advance",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          380.0,
+          750.0
+        ],
+        "length": 140.0,
+        "heading": 0.0,
+        "bounds": [
+          353,
+          678,
+          407,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1245.0,
+          750.0
+        ],
+        "length": 140.0,
+        "heading": 0.0,
+        "bounds": [
+          1218,
+          678,
+          1272,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-stop-line-setbacks.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-stop-line-setbacks.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-stop-line-setbacks.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              590,
+              503
+            ],
+            [
+              590,
+              640
+            ]
+          ],
+          "label": "4 ft min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1455,
+              440
+            ],
+            [
+              1455,
+              640
+            ]
+          ],
+          "label": "4–30 ft"
+        }
+      ]
+    },
+    "sha256": "c26571fbeaa8b72c922624225fc531b2ba362c7dca6a87d034e4ff8bf9f03651",
+    "bytes": 82072,
+    "alt": "Stop-line setback: choose the correct reference. Controlled intersections · the nearest crosswalk line and intersecting traveled way are different datums.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-yield-triangle-proportions",
+    "title": "Yield triangles: base, height and clear spacing",
+    "description": "The triangle height is 1.5 times its base; spacing is measured edge to edge.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3B.19",
+      "Yield triangles: base, height and clear spacing"
+    ],
+    "related": [
+      "/ca-mutcd/3b/#3b19-p12"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=15"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3B.19",
+      "paragraph": "12",
+      "text": "The individual triangles comprising the yield line should have a base of 12 to 24 inches wide and a height equal to 1.5 times the base. The space between the triangles should be 3 to 12 inches."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.19",
+        "paragraph": "12",
+        "text": "The individual triangles comprising the yield line should have a base of 12 to 24 inches wide and a height equal to 1.5 times the base. The space between the triangles should be 3 to 12 inches.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=15",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p12"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p12",
+        "match": "The individual triangles comprising the yield line should have a base of 12 to 24 inches",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-yield-triangle-proportions.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-yield-triangle-proportions.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-yield-triangle-proportions.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              750
+            ],
+            [
+              540,
+              750
+            ]
+          ],
+          "label": "Base B = 12–24 in"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1120,
+              390
+            ],
+            [
+              1120,
+              750
+            ]
+          ],
+          "label": "Height = 1.5B"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              540,
+              750
+            ],
+            [
+              650,
+              750
+            ]
+          ],
+          "label": "3–12 in clear"
+        }
+      ]
+    },
+    "sha256": "9eaa9bea906b8ab38bd9c813cc2c5ffa92cefa7f090acf0b6db4af3543a77a11",
+    "bytes": 86422,
+    "alt": "Yield triangles: base, height and clear spacing. The triangle height is 1.5 times its base; spacing is measured edge to edge.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-advance-yield-line",
+    "title": "Advance yield line: measure to the near crosswalk edge",
+    "description": "Uncontrolled multilane approach · 20–50-foot advance placement guidance.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "3B.19",
+      "Advance yield line: measure to the near crosswalk edge"
+    ],
+    "related": [
+      "/ca-mutcd/3b/#3b19-p15"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=16"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3B.19",
+      "paragraph": "15",
+      "text": "If yield lines are used at a crosswalk that crosses an uncontrolled multi-lane approach, the yield line should be placed 20 to 50 feet in advance of the nearest crosswalk line (see Drawing B in Figure 3B-16)."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.19",
+        "paragraph": "15",
+        "text": "If yield lines are used at a crosswalk that crosses an uncontrolled multi-lane approach, the yield line should be placed 20 to 50 feet in advance of the nearest crosswalk line (see Drawing B in Figure 3B-16).",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=16",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p15"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b19-p15",
+        "match": "If yield lines are used at a crosswalk that crosses an uncontrolled multi-lane approach, the yield",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          490.0,
+          852.5
+        ],
+        "length": 95.0,
+        "heading": 0.0,
+        "bounds": [
+          471,
+          803,
+          509,
+          902
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1080.0,
+          852.5
+        ],
+        "length": 95.0,
+        "heading": 0.0,
+        "bounds": [
+          1061,
+          803,
+          1099,
+          902
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-advance-yield-line.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-advance-yield-line.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-advance-yield-line.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1390,
+              435
+            ],
+            [
+              1390,
+              695
+            ]
+          ],
+          "label": "20–50 ft"
+        }
+      ]
+    },
+    "sha256": "13b480c99a998363b68ebe92c29abf3413ce389f47f66326efc01f51600f44ba",
+    "bytes": 75962,
+    "alt": "Advance yield line: measure to the near crosswalk edge. Uncontrolled multilane approach · 20–50-foot advance placement guidance.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-crosswalk-bar-spacing",
+    "title": "Crosswalk bar spacing: two limits apply at once",
+    "description": "Longitudinal-bar design · the clear gap cannot exceed 60 in or 2.5 times the bar width.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "crosswalks"
+    ],
+    "keywords": [
+      "3C.06",
+      "3C.06",
+      "Crosswalk bar spacing: two limits apply at once"
+    ],
+    "related": [
+      "/ca-mutcd/3c/#3c06-p03",
+      "/ca-mutcd/3c/#3c06-p02"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3c-a11y.pdf#page=5",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3c-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3C.06",
+      "paragraph": "03",
+      "text": "The lateral spacing between subsequent longitudinal bars shall not be less than 12 inches or greater than 60 inches. The lateral spacing of the longitudinal bars shall not exceed 2.5 times the width of a longitudinal bar."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3C.06",
+        "paragraph": "03",
+        "text": "The lateral spacing between subsequent longitudinal bars shall not be less than 12 inches or greater than 60 inches. The lateral spacing of the longitudinal bars shall not exceed 2.5 times the width of a longitudinal bar.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3c-a11y.pdf#page=5",
+        "page": "/ca-mutcd/3c/",
+        "anchor": "3c06-p03"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3C.06",
+        "paragraph": "02",
+        "text": "The width of an individual longitudinal bar shall not be less than 12 inches or greater than 24 inches.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3c-a11y.pdf#page=4",
+        "page": "/ca-mutcd/3c/",
+        "anchor": "3c06-p02"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3c/",
+        "anchor": "3c06-p03",
+        "match": "The lateral spacing between subsequent longitudinal bars shall not be less than 12 inches or greater",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-crosswalk-bar-spacing.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-crosswalk-bar-spacing.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-crosswalk-bar-spacing.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              460,
+              350
+            ],
+            [
+              544,
+              350
+            ]
+          ],
+          "label": "12 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              544,
+              455
+            ],
+            [
+              754,
+              455
+            ]
+          ],
+          "label": "30 in maximum clear gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              460,
+              575
+            ],
+            [
+              586,
+              575
+            ]
+          ],
+          "label": "18 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              586,
+              680
+            ],
+            [
+              901,
+              680
+            ]
+          ],
+          "label": "45 in maximum clear gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              460,
+              800
+            ],
+            [
+              628,
+              800
+            ]
+          ],
+          "label": "24 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              628,
+              905
+            ],
+            [
+              1048,
+              905
+            ]
+          ],
+          "label": "60 in maximum clear gap"
+        }
+      ]
+    },
+    "sha256": "067a1507969e1e9ce23255f900d68ca93251f501c7abc56c7122d85645df5469",
+    "bytes": 75996,
+    "alt": "Crosswalk bar spacing: two limits apply at once. Longitudinal-bar design · the clear gap cannot exceed 60 in or 2.5 times the bar width.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-lane-reduction-taper-calculation",
+    "title": "Lane reduction: convert speed and offset to taper length",
+    "description": "California guidance · W is lateral offset; L is the longitudinal distance along the roadway.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3B.12",
+      "3B.12",
+      "3B.12",
+      "Lane reduction: convert speed and offset to taper length"
+    ],
+    "related": [
+      "/ca-mutcd/3b/#3b12-p08",
+      "/ca-mutcd/3b/#3b12-p09",
+      "/ca-mutcd/3b/#3b12-p11"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3B.12",
+      "paragraph": "08",
+      "text": "For roadways having a speed limit of 45 mph or greater, the transition taper length for a lane- reduction transition should be computed by the formula L = WS, where L equals the taper length in feet, W equals the width of the offset distance in feet, and S equals the 85th-percentile speed or the speed limit in mph, whichever is higher. For roadways where the speed limit is less than 45 mph, the formula L = WS2/60 should be used to compute the taper length."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.12",
+        "paragraph": "08",
+        "text": "For roadways having a speed limit of 45 mph or greater, the transition taper length for a lane- reduction transition should be computed by the formula L = WS, where L equals the taper length in feet, W equals the width of the offset distance in feet, and S equals the 85th-percentile speed or the speed limit in mph, whichever is higher. For roadways where the speed limit is less than 45 mph, the formula L = WS2/60 should be used to compute the taper length.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b12-p08"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.12",
+        "paragraph": "09",
+        "text": "The minimum lane reduction transition taper length should be 100 feet in urban areas and 200 feet in rural areas.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b12-p09"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.12",
+        "paragraph": "11",
+        "text": "The minimum taper length may be less than 100 feet on roadways where the operating speed is less than 25 mph.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b12-p11"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b12-p08",
+        "match": "For roadways having a speed limit of 45 mph or greater, the transition taper length for",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-lane-reduction-taper-calculation.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-lane-reduction-taper-calculation.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-lane-reduction-taper-calculation.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              540
+            ],
+            [
+              1350,
+              540
+            ]
+          ],
+          "label": "L = 245 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1350,
+              350
+            ],
+            [
+              1350,
+              540
+            ]
+          ],
+          "label": "W = 12 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              880
+            ],
+            [
+              1350,
+              880
+            ]
+          ],
+          "label": "L = 660 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1350,
+              690
+            ],
+            [
+              1350,
+              880
+            ]
+          ],
+          "label": "W = 12 ft"
+        }
+      ]
+    },
+    "sha256": "2c6fd3f03b4ff09727251de4519f316fbc3a533bdb23bd6601f90cc7a2745ddd",
+    "bytes": 98496,
+    "alt": "Lane reduction: convert speed and offset to taper length. California guidance · W is lateral offset; L is the longitudinal distance along the roadway.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-obstruction-approach-clearance",
+    "title": "Obstruction taper: the line ends beside the object",
+    "description": "Measure the 1–2-foot offset from the approach end of the obstruction, not from the lane center.",
+    "category": "Pavement markings",
+    "view": "plan",
+    "topics": [
+      "striping-intersections"
+    ],
+    "keywords": [
+      "3B.13",
+      "3B.13",
+      "3B.13",
+      "Obstruction taper: the line ends beside the object"
+    ],
+    "related": [
+      "/ca-mutcd/3b/#3b13-p01",
+      "/ca-mutcd/3b/#3b13-p02",
+      "/ca-mutcd/3b/#3b13-p03"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=11"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "3B.13",
+      "paragraph": "01",
+      "text": "Pavement markings shall be used to guide traffic away from fixed obstructions within a paved roadway. Approach markings for bridge supports, refuge islands, median islands, toll plaza islands, and raised channelization islands shall consist of a tapered line or lines extending from the center line or the lane line to a point 1 to 2 feet to the right-hand side, or to both sides, of the approach end of the obstruction (see Figure 3B-15)."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.13",
+        "paragraph": "01",
+        "text": "Pavement markings shall be used to guide traffic away from fixed obstructions within a paved roadway. Approach markings for bridge supports, refuge islands, median islands, toll plaza islands, and raised channelization islands shall consist of a tapered line or lines extending from the center line or the lane line to a point 1 to 2 feet to the right-hand side, or to both sides, of the approach end of the obstruction (see Figure 3B-15).",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=10",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b13-p01"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.13",
+        "paragraph": "02",
+        "text": "For roadways having a speed limit of 45 mph or greater, the taper length of the tapered line markings should be computed by the formula L = WS, where L equals the taper length in feet, W equals the width of the offset distance in feet, and S equals the 85th-percentile speed or the speed limit, whichever is higher. For roadways where the speed limit is less than 45 mph, the formula L = WS2/60 should be used to compute the taper length.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=11",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b13-p02"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "3B.13",
+        "paragraph": "03",
+        "text": "The minimum taper length should be 100 feet in urban areas and 200 feet in rural areas.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf#page=11",
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b13-p03"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/3b/",
+        "anchor": "3b13-p01",
+        "match": "Pavement markings shall be used to guide traffic away from fixed obstructions within a paved roadway.",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-obstruction-approach-clearance.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-obstruction-approach-clearance.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-obstruction-approach-clearance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1260,
+              570
+            ],
+            [
+              1260,
+              695
+            ]
+          ],
+          "label": "1–2 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1260,
+              390
+            ],
+            [
+              1260,
+              695
+            ]
+          ],
+          "label": "W"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              210,
+              695
+            ],
+            [
+              1260,
+              695
+            ]
+          ],
+          "label": "L — taper length along the roadway"
+        }
+      ]
+    },
+    "sha256": "4052dea7f0a33b13ab031023c4bcb39048602c5597001137162081c53696895e",
+    "bytes": 82388,
+    "alt": "Obstruction taper: the line ends beside the object. Measure the 1–2-foot offset from the approach end of the obstruction, not from the lane center.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-temporary-passing-spaces",
+    "title": "Temporary pedestrian path: preserve the passing space",
+    "description": "A clear 60×60-inch space must connect to the usable path without device bases intruding.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "6C.02",
+      "Temporary pedestrian path: preserve the passing space"
+    ],
+    "related": [
+      "/ca-mutcd/6c/#6c02-p11"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf#page=1"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6C.02",
+      "paragraph": "11",
+      "text": "To accommodate the needs of pedestrians, including those with disabilities, the following considerations should be addressed when temporary pedestrian pathways in TTC zones are designed or modified: A. Provisions for continuity of accessible paths for pedestrians should be incorporated into the TTC plan. B. Access to transit stops should be maintained. C. A smooth, continuous hard surface should be provided throughout the entire length of the temporary pedestrian facility. There should be no curbs or abrupt changes in grade or terrain that could cause tripping or be a barrier to pedestrians with disabilities. The geometry and alignment of the facility should meet the applicable requirements of the “U.S. Department of Justice 2010 ADA Standards for Accessible Design, September 15, 2010, 28 CFR 35 and 36, Americans with Disabilities Act of 1990.” D. The width of the existing pedestrian facility should be provided for the temporary facility if practical. Traffic control devices and other construction materials and features should not intrude into the usable width of the sidewalk, temporary pathway, or other pedestrian facility. When it is not possible to maintain a minimum width of 60 inches throughout the entire length of the pedestrian pathway, a 60 x 60-inch passing space should be provided at least every 200 feet to allow individuals in wheelchairs to pass. E. Blocked routes, alternate crossings, and sign and signal information should be communicated to pedestrians with vision disabilities by providing devices such as audible information devices or barriers and channelizing devices that are detectable to the pedestrians traveling with the aid of a long cane or who have vision disabilities. F. When channelization is used to delineate a pedestrian pathway, a continuous detectable edging should be provided throughout the length of the facility such that pedestrians using a long cane can follow it. These detectable edgings should comply with the provisions of Section 6M.04. G. Signs and other devices mounted lower than 7 feet above the temporary pedestrian pathway should not project more than 4 inches into accessible pedestrian facilities."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6C.02",
+        "paragraph": "11",
+        "text": "To accommodate the needs of pedestrians, including those with disabilities, the following considerations should be addressed when temporary pedestrian pathways in TTC zones are designed or modified: A. Provisions for continuity of accessible paths for pedestrians should be incorporated into the TTC plan. B. Access to transit stops should be maintained. C. A smooth, continuous hard surface should be provided throughout the entire length of the temporary pedestrian facility. There should be no curbs or abrupt changes in grade or terrain that could cause tripping or be a barrier to pedestrians with disabilities. The geometry and alignment of the facility should meet the applicable requirements of the “U.S. Department of Justice 2010 ADA Standards for Accessible Design, September 15, 2010, 28 CFR 35 and 36, Americans with Disabilities Act of 1990.” D. The width of the existing pedestrian facility should be provided for the temporary facility if practical. Traffic control devices and other construction materials and features should not intrude into the usable width of the sidewalk, temporary pathway, or other pedestrian facility. When it is not possible to maintain a minimum width of 60 inches throughout the entire length of the pedestrian pathway, a 60 x 60-inch passing space should be provided at least every 200 feet to allow individuals in wheelchairs to pass. E. Blocked routes, alternate crossings, and sign and signal information should be communicated to pedestrians with vision disabilities by providing devices such as audible information devices or barriers and channelizing devices that are detectable to the pedestrians traveling with the aid of a long cane or who have vision disabilities. F. When channelization is used to delineate a pedestrian pathway, a continuous detectable edging should be provided throughout the length of the facility such that pedestrians using a long cane can follow it. These detectable edgings should comply with the provisions of Section 6M.04. G. Signs and other devices mounted lower than 7 feet above the temporary pedestrian pathway should not project more than 4 inches into accessible pedestrian facilities.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf#page=1",
+        "page": "/ca-mutcd/6c/",
+        "anchor": "6c02-p11"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6c/",
+        "anchor": "6c02-p11",
+        "match": "To accommodate the needs of pedestrians, including those with disabilities, the following considerations should be addressed",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          910.0,
+          600.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          818,
+          566,
+          1002,
+          634
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-passing-spaces.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-passing-spaces.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-passing-spaces.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              270,
+              450
+            ],
+            [
+              550,
+              450
+            ]
+          ],
+          "label": "60 in min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              550,
+              450
+            ],
+            [
+              550,
+              730
+            ]
+          ],
+          "label": "60 in min"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              270,
+              730
+            ],
+            [
+              1270,
+              730
+            ]
+          ],
+          "label": "Passing spaces at least every 200 ft"
+        }
+      ]
+    },
+    "sha256": "30a9bf9740400568665aefa1c93d308828b3e676a849db236626f1b402562317",
+    "bytes": 86102,
+    "alt": "Temporary pedestrian path: preserve the passing space. A clear 60×60-inch space must connect to the usable path without device bases intruding.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-temporary-pedestrian-edge",
+    "title": "Pedestrian edging and overhead projections",
+    "description": "Temporary route · separate the near-ground cane-detection dimensions from upper-level obstructions.",
+    "category": "Temporary traffic control",
+    "view": "elevation",
+    "topics": [
+      "accessibility"
+    ],
+    "keywords": [
+      "6M.04",
+      "6C.02",
+      "Pedestrian edging and overhead projections"
+    ],
+    "related": [
+      "/ca-mutcd/6m/#6m04-p02",
+      "/ca-mutcd/6c/#6c02-p11"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=2",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf#page=1"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6M.04",
+      "paragraph": "02",
+      "text": "A continuously-detectable edging should be provided throughout the length of a temporary pedestrian facility such that it can be followed by pedestrians using long canes for guidance. This edging should extend at least 8 inches above the surface of the sidewalk or pathway, with the bottom of the edging a maximum of 2 inches above the surface. This edging should be continuous throughout the length of the facility except for gaps at locations where pedestrians or vehicles will be turning or crossing. This edging should consist of a prefabricated or formed-in-place curbing or other continuous device that is placed along the edge of the sidewalk or walkway. This edging should be firmly attached to the ground or to other devices. Adjacent sections of this edging should be interconnected such that the edging is not displaced by pedestrian or vehicular traffic or work operations, and such that it does not constitute a hazard to pedestrians, workers, or other road users."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.04",
+        "paragraph": "02",
+        "text": "A continuously-detectable edging should be provided throughout the length of a temporary pedestrian facility such that it can be followed by pedestrians using long canes for guidance. This edging should extend at least 8 inches above the surface of the sidewalk or pathway, with the bottom of the edging a maximum of 2 inches above the surface. This edging should be continuous throughout the length of the facility except for gaps at locations where pedestrians or vehicles will be turning or crossing. This edging should consist of a prefabricated or formed-in-place curbing or other continuous device that is placed along the edge of the sidewalk or walkway. This edging should be firmly attached to the ground or to other devices. Adjacent sections of this edging should be interconnected such that the edging is not displaced by pedestrian or vehicular traffic or work operations, and such that it does not constitute a hazard to pedestrians, workers, or other road users.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m04-p02"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6C.02",
+        "paragraph": "11",
+        "text": "To accommodate the needs of pedestrians, including those with disabilities, the following considerations should be addressed when temporary pedestrian pathways in TTC zones are designed or modified: A. Provisions for continuity of accessible paths for pedestrians should be incorporated into the TTC plan. B. Access to transit stops should be maintained. C. A smooth, continuous hard surface should be provided throughout the entire length of the temporary pedestrian facility. There should be no curbs or abrupt changes in grade or terrain that could cause tripping or be a barrier to pedestrians with disabilities. The geometry and alignment of the facility should meet the applicable requirements of the “U.S. Department of Justice 2010 ADA Standards for Accessible Design, September 15, 2010, 28 CFR 35 and 36, Americans with Disabilities Act of 1990.” D. The width of the existing pedestrian facility should be provided for the temporary facility if practical. Traffic control devices and other construction materials and features should not intrude into the usable width of the sidewalk, temporary pathway, or other pedestrian facility. When it is not possible to maintain a minimum width of 60 inches throughout the entire length of the pedestrian pathway, a 60 x 60-inch passing space should be provided at least every 200 feet to allow individuals in wheelchairs to pass. E. Blocked routes, alternate crossings, and sign and signal information should be communicated to pedestrians with vision disabilities by providing devices such as audible information devices or barriers and channelizing devices that are detectable to the pedestrians traveling with the aid of a long cane or who have vision disabilities. F. When channelization is used to delineate a pedestrian pathway, a continuous detectable edging should be provided throughout the length of the facility such that pedestrians using a long cane can follow it. These detectable edgings should comply with the provisions of Section 6M.04. G. Signs and other devices mounted lower than 7 feet above the temporary pedestrian pathway should not project more than 4 inches into accessible pedestrian facilities.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6c-a11y.pdf#page=1",
+        "page": "/ca-mutcd/6c/",
+        "anchor": "6c02-p11"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m04-p02",
+        "match": "A continuously-detectable edging should be provided throughout the length of a temporary pedestrian facility such that",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1405.0,
+          790.0
+        ],
+        "length": 170.0,
+        "heading": 90.0,
+        "bounds": [
+          1318,
+          758,
+          1492,
+          822
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-pedestrian-edge.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-pedestrian-edge.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-pedestrian-edge.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              200,
+              645
+            ],
+            [
+              200,
+              825
+            ]
+          ],
+          "label": "8 in min above surface"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              650,
+              795
+            ],
+            [
+              650,
+              825
+            ]
+          ],
+          "label": "2 in max"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1120,
+              495
+            ],
+            [
+              1250,
+              495
+            ]
+          ],
+          "label": "4 in max projection"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1250,
+              335
+            ],
+            [
+              1250,
+              845
+            ]
+          ],
+          "label": "Below 7 ft"
+        }
+      ]
+    },
+    "sha256": "3cff8858ba64a92beaf4013fae2658e8bc64546ba5d28057eb602672c3d5128c",
+    "bytes": 85170,
+    "alt": "Pedestrian edging and overhead projections. Temporary route · separate the near-ground cane-detection dimensions from upper-level obstructions.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-temporary-island-passage",
+    "title": "Temporary island: section and clear pedestrian opening",
+    "description": "The island profile and the opening through it control different dimensions.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6M.03",
+      "6M.03",
+      "Temporary island: section and clear pedestrian opening"
+    ],
+    "related": [
+      "/ca-mutcd/6m/#6m03-p04",
+      "/ca-mutcd/6m/#6m03-p06"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=2"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6M.03",
+      "paragraph": "04",
+      "text": "Temporary raised islands should have the basic dimensions of 4 inches high by at least 12 inches wide and have rounded or chamfered corners."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.03",
+        "paragraph": "04",
+        "text": "Temporary raised islands should have the basic dimensions of 4 inches high by at least 12 inches wide and have rounded or chamfered corners.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m03-p04"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.03",
+        "paragraph": "06",
+        "text": "At pedestrian crossing locations, temporary raised islands shall have an opening or be shortened to provide at least a 60-inch wide passageway for the crossing pedestrian.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m03-p06"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m03-p04",
+        "match": "Temporary raised islands should have the basic dimensions of 4 inches high by at least 12",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1315.0,
+          590.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1281,
+          498,
+          1349,
+          682
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-island-passage.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-island-passage.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-temporary-island-passage.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              245,
+              720
+            ],
+            [
+              685,
+              720
+            ]
+          ],
+          "label": "12 in minimum width"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              245,
+              565
+            ],
+            [
+              245,
+              720
+            ]
+          ],
+          "label": "4 in high"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1170,
+              790
+            ],
+            [
+              1460,
+              790
+            ]
+          ],
+          "label": "60 in min clear passage"
+        }
+      ]
+    },
+    "sha256": "fc68555d67fa7aa8f4f70c2266ad5f356efa6e502f4522ca8704db47da65ad5b",
+    "bytes": 81810,
+    "alt": "Temporary island: section and clear pedestrian opening. The island profile and the opening through it control different dimensions.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-night-cone-bands",
+    "title": "Nighttime cone: measure each reflective band",
+    "description": "28–36-inch cone detail · the white bands have different widths and are separated by orange material.",
+    "category": "Temporary traffic control",
+    "view": "elevation",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6K.03",
+      "6K.03",
+      "Nighttime cone: measure each reflective band"
+    ],
+    "related": [
+      "/ca-mutcd/6k/#6k03-p01",
+      "/ca-mutcd/6k/#6k03-p02"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=2",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=3"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6K.03",
+      "paragraph": "01",
+      "text": "Cones (see Figure 6K-1) shall be predominantly orange and shall be made of a material that can be struck without causing damage to the impacting vehicle. For daytime and low-speed roadways, cones shall be not less than 18 inches in height. When cones are used on freeways and other high-speed highways or at night on all highways, or when more conspicuous guidance is needed, cones shall be a minimum of 28 inches in height."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6K.03",
+        "paragraph": "01",
+        "text": "Cones (see Figure 6K-1) shall be predominantly orange and shall be made of a material that can be struck without causing damage to the impacting vehicle. For daytime and low-speed roadways, cones shall be not less than 18 inches in height. When cones are used on freeways and other high-speed highways or at night on all highways, or when more conspicuous guidance is needed, cones shall be a minimum of 28 inches in height.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=2",
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k03-p01"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6K.03",
+        "paragraph": "02",
+        "text": "For nighttime use, cones shall be retroreflectorized or equipped with lighting devices for maximum visibility. Retroreflectorization of cones that are 28 to 36 inches in height shall be provided by a 6-inch wide white band located 3 to 4 inches from the top of the cone and an additional 4-inch wide white band located approximately 2 inches below the 6-inch band.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=3",
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k03-p02"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k03-p01",
+        "match": "Cones (see Figure 6K-1) shall be predominantly orange and shall be made of a material that",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-night-cone-bands.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-night-cone-bands.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-night-cone-bands.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              495,
+              300
+            ],
+            [
+              495,
+              900
+            ]
+          ],
+          "label": "28–36 in cone"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              300
+            ],
+            [
+              900,
+              365.625
+            ]
+          ],
+          "label": "3–4 in"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              365.625
+            ],
+            [
+              900,
+              478.125
+            ]
+          ],
+          "label": "6 in white band"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              478.125
+            ],
+            [
+              900,
+              515.625
+            ]
+          ],
+          "label": "Approx 2 in"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              515.625
+            ],
+            [
+              900,
+              590.625
+            ]
+          ],
+          "label": "4 in white band"
+        }
+      ]
+    },
+    "sha256": "e65e4b17cb539ef4a0adbd403a4d2aff0df4df353e8046dc3af94493cb7276b1",
+    "bytes": 87438,
+    "alt": "Nighttime cone: measure each reflective band. 28–36-inch cone detail · the white bands have different widths and are separated by orange material.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-tubular-marker-bands",
+    "title": "Tubular marker: facing width, height and band placement",
+    "description": "Nighttime detail for a tubular marker shorter than 42 inches.",
+    "category": "Temporary traffic control",
+    "view": "elevation",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6K.04",
+      "6K.04",
+      "6K.04",
+      "Tubular marker: facing width, height and band placement"
+    ],
+    "related": [
+      "/ca-mutcd/6k/#6k04-p01",
+      "/ca-mutcd/6k/#6k04-p02",
+      "/ca-mutcd/6k/#6k04-p03"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6K.04",
+      "paragraph": "01",
+      "text": "Tubular markers (see Figure 6K-1) shall be predominantly orange for TTC zone applications and shall be not less than 18 inches high and 2 inches wide facing road users. They shall be made of a material that can be struck without causing damage to the impacting vehicle."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6K.04",
+        "paragraph": "01",
+        "text": "Tubular markers (see Figure 6K-1) shall be predominantly orange for TTC zone applications and shall be not less than 18 inches high and 2 inches wide facing road users. They shall be made of a material that can be struck without causing damage to the impacting vehicle.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k04-p01"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6K.04",
+        "paragraph": "02",
+        "text": "Tubular markers shall be a minimum of 28 inches in height when they are used on freeways and other high- speed highways, on all highways during nighttime, or whenever more conspicuous guidance is needed.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k04-p02"
+      },
+      {
+        "scope": "ca-mutcd",
+        "section": "6K.04",
+        "paragraph": "03",
+        "text": "For nighttime use, tubular markers shall be retroreflectorized. Retroreflectorization of tubular markers that have a height of less than 42 inches shall be provided by two 3-inch wide white bands placed a maximum of 2 inches from the top with a maximum of 6 inches between the bands. Retroreflectorization of tubular markers that have a height of 42 inches or more shall be provided by four 4-inch to 6-inch wide alternating orange and white stripes with the top stripe being orange.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6k-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k04-p03"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6k/",
+        "anchor": "6k04-p01",
+        "match": "Tubular markers (see Figure 6K-1) shall be predominantly orange for TTC zone applications and shall be",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-tubular-marker-bands.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-tubular-marker-bands.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-tubular-marker-bands.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              620,
+              300
+            ],
+            [
+              700,
+              300
+            ]
+          ],
+          "label": "2 in min facing traffic"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              620,
+              300
+            ],
+            [
+              620,
+              925
+            ]
+          ],
+          "label": "28 in min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              700,
+              300.0
+            ],
+            [
+              700,
+              341.6666666666667
+            ]
+          ],
+          "label": "2 in max"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              700,
+              341.6666666666667
+            ],
+            [
+              700,
+              404.16666666666663
+            ]
+          ],
+          "label": "3 in white band"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              700,
+              404.16666666666663
+            ],
+            [
+              700,
+              529.1666666666666
+            ]
+          ],
+          "label": "6 in max gap"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              700,
+              529.1666666666666
+            ],
+            [
+              700,
+              591.6666666666666
+            ]
+          ],
+          "label": "3 in white band"
+        }
+      ]
+    },
+    "sha256": "7e74e4dc4507b2947375295ccb30ae2007e17ce418ea1c4fbda1ec27d9799428",
+    "bytes": 83502,
+    "alt": "Tubular marker: facing width, height and band placement. Nighttime detail for a tubular marker shorter than 42 inches.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-portable-rumble-strip",
+    "title": "Portable rumble strip: profile includes the adhesive",
+    "description": "California dimensions · horizontal footprint and installed height are different measurements.",
+    "category": "Temporary traffic control",
+    "view": "section",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6M.06",
+      "Portable rumble strip: profile includes the adhesive"
+    ],
+    "related": [
+      "/ca-mutcd/6m/#6m06-p04b"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6M.06",
+      "paragraph": "04b",
+      "text": "The height of the portable transverse rumble strip shall be from 5/8 to 3/4 inch, including the height of adhesives, if used. The width of each portable transverse rumble strip shall not be less than 12 inches, nor more than 13 inches. Each portable transverse rumble strip shall be at least 10 feet long and shall have a minimum weight of 105 lbs."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.06",
+        "paragraph": "04b",
+        "text": "The height of the portable transverse rumble strip shall be from 5/8 to 3/4 inch, including the height of adhesives, if used. The width of each portable transverse rumble strip shall not be less than 12 inches, nor more than 13 inches. Each portable transverse rumble strip shall be at least 10 feet long and shall have a minimum weight of 105 lbs.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p04b"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p04b",
+        "match": "The height of the portable transverse rumble strip shall be from 5/8 to 3/4 inch, including",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-portable-rumble-strip.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-portable-rumble-strip.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-portable-rumble-strip.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              440,
+              535
+            ],
+            [
+              1320,
+              535
+            ]
+          ],
+          "label": "12–13 in width"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1255,
+              400
+            ],
+            [
+              1255,
+              565
+            ]
+          ],
+          "label": "5/8–3/4 in total"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              320,
+              835
+            ],
+            [
+              1460,
+              835
+            ]
+          ],
+          "label": "10 ft minimum strip length"
+        }
+      ]
+    },
+    "sha256": "7cfbaeba5b25d9219d689f7aa50755b6d2640a5109658971618ebcac29ade8d5",
+    "bytes": 91518,
+    "alt": "Portable rumble strip: profile includes the adhesive. California dimensions · horizontal footprint and installed height are different measurements.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-rumble-strip-bicycle-clear-path",
+    "title": "Rumble strips: preserve clear paths at both roadway edges",
+    "description": "Plan view · clear bicycle space is measured from the strip end to the usable roadway edge.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6M.06",
+      "Rumble strips: preserve clear paths at both roadway edges"
+    ],
+    "related": [
+      "/ca-mutcd/6m/#6m06-p10"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6M.06",
+      "paragraph": "10",
+      "text": "Transverse rumble strips should not be placed on roadways used by bicyclists unless a minimum clear path of 4 feet is provided at each edge of the roadway or on each paved shoulder."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.06",
+        "paragraph": "10",
+        "text": "Transverse rumble strips should not be placed on roadways used by bicyclists unless a minimum clear path of 4 feet is provided at each edge of the roadway or on each paved shoulder.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p10"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p10",
+        "match": "Transverse rumble strips should not be placed on roadways used by bicyclists unless a minimum clear",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          320.0,
+          635.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          286,
+          543,
+          354,
+          727
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1460.0,
+          635.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1426,
+          543,
+          1494,
+          727
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          890.0,
+          787.5
+        ],
+        "length": 105.0,
+        "heading": 0.0,
+        "bounds": [
+          869,
+          733,
+          911,
+          842
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-bicycle-clear-path.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-rumble-strip-bicycle-clear-path.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-bicycle-clear-path.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              410
+            ],
+            [
+              490,
+              410
+            ]
+          ],
+          "label": "4 ft min clear"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1310,
+              410
+            ],
+            [
+              1630,
+              410
+            ]
+          ],
+          "label": "4 ft min clear"
+        }
+      ]
+    },
+    "sha256": "259c4f7b8356c07e2af0cf08aab66f4b13e5fd1a405558c20ed34fd03ddf7e38",
+    "bytes": 75460,
+    "alt": "Rumble strips: preserve clear paths at both roadway edges. Plan view · clear bicycle space is measured from the strip end to the usable roadway edge.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-rumble-strip-skew",
+    "title": "Rumble-strip skew: measure end-to-end displacement",
+    "description": "A displacement greater than6 inches triggers realignment; measure along the direction of travel.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6M.06",
+      "Rumble-strip skew: measure end-to-end displacement"
+    ],
+    "related": [
+      "/ca-mutcd/6m/#6m06-p14"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6M.06",
+      "paragraph": "14",
+      "text": "If the portable transverse rumble strips become out of alignment (skewed) by more than 6 inches, measured from one end to the other, they shall be readjusted to bring the placement back to the original location."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6M.06",
+        "paragraph": "14",
+        "text": "If the portable transverse rumble strips become out of alignment (skewed) by more than 6 inches, measured from one end to the other, they shall be readjusted to bring the placement back to the original location.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6m-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p14"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6m/",
+        "anchor": "6m06-p14",
+        "match": "If the portable transverse rumble strips become out of alignment (skewed) by more than 6 inches,",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          300.0,
+          670.0
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          266,
+          578,
+          334,
+          762
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-skew.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-rumble-strip-skew.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-skew.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              630
+            ],
+            [
+              1460,
+              630
+            ]
+          ],
+          "label": "Across the full strip length"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1460,
+              450
+            ],
+            [
+              1460,
+              590
+            ]
+          ],
+          "label": "More than 6 in"
+        }
+      ]
+    },
+    "sha256": "fbce3646919324a2b61ba0fd9f27c1c2ac3f3a417097991e19b0a7562e591583",
+    "bytes": 88226,
+    "alt": "Rumble-strip skew: measure end-to-end displacement. A displacement greater than6 inches triggers realignment; measure along the direction of travel.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-operations-work-beyond-traveled-way",
+    "title": "Work offset: curb face and traveled-way edge differ",
+    "description": "Conditional advance-warning option · the activity must not interfere with normal traffic flow.",
+    "category": "Temporary traffic control",
+    "view": "plan",
+    "topics": [
+      "temporary-traffic-control"
+    ],
+    "keywords": [
+      "6B.04",
+      "Work offset: curb face and traveled-way edge differ"
+    ],
+    "related": [
+      "/ca-mutcd/6b/#6b04-p09"
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6b-a11y.pdf#page=4"
+    ],
+    "source_clause": {
+      "scope": "ca-mutcd",
+      "section": "6B.04",
+      "paragraph": "09",
+      "text": "Advance warning may be eliminated when the activity area is behind a barrier, more than 2 feet behind the curb, or 15 feet or more from the edge of the traveled way so that it does not interfere with the normal flow."
+    },
+    "source_clauses": [
+      {
+        "scope": "ca-mutcd",
+        "section": "6B.04",
+        "paragraph": "09",
+        "text": "Advance warning may be eliminated when the activity area is behind a barrier, more than 2 feet behind the curb, or 15 feet or more from the edge of the traveled way so that it does not interfere with the normal flow.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-6b-a11y.pdf#page=4",
+        "page": "/ca-mutcd/6b/",
+        "anchor": "6b04-p09"
+      }
+    ],
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/6b/",
+        "anchor": "6b04-p09",
+        "match": "Advance warning may be eliminated when the activity area is behind a barrier, more than 2",
+        "supplement": true
+      }
+    ],
+    "supplement_reason": "Shows the physical measurement endpoints and dimensional relationships of the cited clauses; calculated examples are explicitly identified.",
+    "rule_scope": "California MUTCD 2026",
+    "rule_status": "Retains shall, should, may, minimum and maximum as stated in the source; calculated examples are labeled.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          265.0,
+          632.5
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          231,
+          540,
+          299,
+          725
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1135.0,
+          632.5
+        ],
+        "length": 180,
+        "heading": 0.0,
+        "bounds": [
+          1101,
+          540,
+          1169,
+          725
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-operations/dimensioned-operations-work-beyond-traveled-way.webp",
+    "thumb": "/illustrations/dimensioned-operations/thumbs/dimensioned-operations-work-beyond-traveled-way.webp",
+    "vector": "/illustrations/dimensioned-operations/dimensioned-operations-work-beyond-traveled-way.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              360,
+              430
+            ],
+            [
+              570,
+              430
+            ]
+          ],
+          "label": "More than 2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1230,
+              430
+            ],
+            [
+              1440,
+              430
+            ]
+          ],
+          "label": "15 ft or more"
+        }
+      ]
+    },
+    "sha256": "c36f09f90ea7c3973d3f318d09ac0e416190440d6cbd2f298416a7f8ccaa9552",
+    "bytes": 86346,
+    "alt": "Work offset: curb face and traveled-way edge differ. Conditional advance-warning option · the activity must not interfere with normal traffic flow.",
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  }
+]

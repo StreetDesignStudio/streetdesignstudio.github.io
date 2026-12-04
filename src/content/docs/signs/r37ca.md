@@ -1,28 +1,29 @@
 ---
-title: "R37(CA) Tow-Away No Stopping Sts 7 9 To Am 4 6 Pm To E X C E P T S U regulatory sign"
-description: "R37(CA) Tow-Away No Stopping Sts 7 9 To Am 4 6 Pm To E X C E P T S U: Regulatory Signs, series R37. Sign artwork, sizes, colors, California status, and governing MUTCD sections."
+title: "R37(CA) Tow-Away No Stopping 7 to 9 AM and 4 to 6 PM Except Sunday regulatory sign"
+description: "R37(CA) Tow-Away No Stopping 7 to 9 AM and 4 to 6 PM Except Sunday: Regulatory Signs, series R37. Sign artwork, sizes, colors, California status, and governing MUTCD sections."
 tableOfContents: false
 ---
 
 <div class="sdetail">
-<div class="sdetail-img"><img src="/SoCal-Super-Standards/signs/ca/r37ca.webp" alt="R37(CA)"></div>
+<div class="sdetail-img"><img src="/signs/ca/r37ca.webp" alt="R37(CA)"></div>
 <div class="sdetail-info">
 <p class="scode-big">R37(CA)</p>
 <p><span class="badge ca-same">Used in CA MUTCD 2026</span></p>
 <dl>
-<dt>Descriptor</dt><dd>Tow-Away No Stopping Sts 7 9 To Am 4 6 Pm To E X C E P T S U regulatory sign</dd>
-<dt>Legend</dt><dd>TOW-AWAY NO STOPPING STS 7 9 TO AM 4 6 PM TO E X C E P T S U N D A Y F O R T O W E D C A R S P H O N E 3 2 1 - 2 0 2 0 NO PARKING PAP 9AM 4PM TO E X C E P T S U N D A Y</dd>
-<dt>Type</dt><dd><a href="/SoCal-Super-Standards/signs/#regulatory">Regulatory Signs</a></dd>
-<dt>Series</dt><dd><a href="/SoCal-Super-Standards/signs/#series-r37">R37 &middot; Other</a></dd>
+<dt>Descriptor</dt><dd>Tow-Away No Stopping 7 to 9 AM and 4 to 6 PM Except Sunday regulatory sign</dd>
+<dt>Legend</dt><dd>TOW-AWAY NO STOPPING 7 TO 9 AM AND 4 TO 6 PM EXCEPT SUNDAY</dd>
+<dt>Type</dt><dd><a href="/signs/#regulatory">Regulatory Signs</a></dd>
+<dt>Series</dt><dd><a href="/signs/#series-r37">R37 &middot; Other</a></dd>
 <dt>Colors</dt><dd>See layout</dd>
 <dt>Source</dt><dd>CA MUTCD 2026, Figure 2B-25(CA)</dd>
+<dt>On the map</dt><dd><a href="https://drzkid96.github.io/fp-sign-inventory/?code=R37%28CA%29">LA County street map</a></dd>
 </dl>
 </div>
 </div>
 
 ## Required sizes in California
 
-<table class="dims"><thead><tr><th>Conventional Road Single Lane</th><th>Multi- Lane</th><th>Expressway</th><th>Freeway</th><th>Minimum</th><th>Oversized</th></tr></thead><tbody><tr><td>18 x 31</td><td>18 x 31</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table><p class="note">From CA MUTCD 2026 Table 2B-1(CA) (page 296), row: . Sizes in inches, width x height.</p>
+<table class="dims"><thead><tr><th>Conventional Road Single Lane</th><th>Multi- Lane</th><th>Expressway</th><th>Freeway</th><th>Minimum</th><th>Oversized</th></tr></thead><tbody><tr><td>18 x 31</td><td>18 x 31</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table><p class="note">From CA MUTCD 2026 Table 2B-1(CA). Sizes in inches, width x height.</p>
 
 ## Sizes and layout dimensions (inches)
 
@@ -30,4 +31,4 @@ tableOfContents: false
 
 ## Governing sections
 
-<ul class="ments"><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li><li><a href="/SoCal-Super-Standards/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>
+<ul class="ments"><li><a href="/ca-mutcd/2b/#2b52">CA MUTCD 2026 &sect;2B.52</a> Parking, Standing, and Stopping Signs (R7 and R8 Series)</li><li><a href="/ca-mutcd/2b/#2b110ca">CA MUTCD 2026 &sect;2B.110(CA)</a> No Loitering, Camping, Vending or Parking of Vehicles 30 Feet or Longer Sign (S22(CA))</li></ul>

@@ -11,11 +11,11 @@ tableOfContents: false
 
 
 
-<h2>Signs on this drawing</h2><div class="tsigns"><a class="tsign sref" href="/SoCal-Super-Standards/signs/r3-5/" data-svg="/SoCal-Super-Standards/signs/R3-5.svg"><img loading="lazy" src="/SoCal-Super-Standards/signs/R3-5.svg" alt="R3-5"><span><b>R3-5</b> Mandatory Movement Lane Control - Turn O</span></a></div>
+<h2>Signs on this drawing</h2><div class="tsigns"><a class="tsign sref" href="/signs/r3-5/" data-svg="/signs/R3-5.svg"><img loading="lazy" src="/signs/R3-5.svg" alt="R3-5"><span><b>R3-5</b> Mandatory Movement Lane Control - Turn O</span></a></div>
 
 ## Sheet
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0123.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0123.webp" alt="S-58.23 sheet 1"></a><figcaption>Red Book S-58.23, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/08-pages-113-128/#p123">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0123.webp"><img loading="lazy" src="/figs/ladot/red-book/p0123.webp" alt="S-58.23 sheet 1"></a><figcaption>Red Book S-58.23, sheet 1. <a href="/ladot/red-book/08-pages-113-128/#p123">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <ol class="dwg-notes">
 <li value="1">Messages shall be formed by rows of fiber optic glass bundles.</li>
@@ -33,4 +33,4 @@ tableOfContents: false
 <p>Table footnote: * Five 1&quot; spaces to delineate the rail road track.</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-63-1-4/"><b>S-63.1.4</b> Special Mast Arm Mountings<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/temporary-traffic-control/">Temporary traffic control</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Detection and communications:</b> <a href="/SoCal-Super-Standards/keywords/#c-comms">signal communications</a> &middot; <b>Signs:</b> <a href="/SoCal-Super-Standards/keywords/#c-lanesign">lane use control sign</a>, <a href="/SoCal-Super-Standards/keywords/#c-warnsign">warning sign</a> &middot; <b>Rail crossings:</b> <a href="/SoCal-Super-Standards/keywords/#c-lrt">light rail</a>, <a href="/SoCal-Super-Standards/keywords/#c-rxr">railroad crossing</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Refers to</dt><dd><a class="xchip" href="/details/ladot/red-book-s-63-1-4/"><b>S-63.1.4</b> Special Mast Arm Mountings<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/topics/transit/">Transit, bus lanes and bus stops</a> <a class="kchip tchip" href="/topics/temporary-traffic-control/">Temporary traffic control</a> <a class="kchip tchip" href="/topics/rail-crossings/">Railroad and light rail crossings</a></dd></div><div><dt>Index entries</dt><dd><b>Detection and communications:</b> <a href="/keywords/#c-comms">signal communications</a> &middot; <b>Signs:</b> <a href="/keywords/#c-lanesign">lane use control sign</a>, <a href="/keywords/#c-warnsign">warning sign</a> &middot; <b>Rail crossings:</b> <a href="/keywords/#c-lrt">light rail</a>, <a href="/keywords/#c-rxr">railroad crossing</a></dd></div></dl></section>

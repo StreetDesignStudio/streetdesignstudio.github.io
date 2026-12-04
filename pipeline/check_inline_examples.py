@@ -1,0 +1,90 @@
+"""Check every generated inline example against the built site and its destination."""
+from collections import Counter
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from lxml import html
+from current_catalog import BASE
+
+dist = Path('dist')
+families = Counter()
+placements = Counter()
+targets = {}
+pictures = set()
+for file in dist.rglob('*.html'):
+    raw = file.read_text()
+    if 'class="inline-examples"' not in raw:
+        continue
+    doc = html.fromstring(raw)
+    group = file.relative_to(dist).parts[0]
+    families[group] += 1
+    for strip in doc.xpath('//div[@class="inline-examples"]'):
+        assert strip.getprevious() is not None and strip.getprevious().tag == 'p', file
+        assert not strip.xpath('ancestor::nav|ancestor::figure|ancestor::del|ancestor::table'), file
+        cards = strip.findall('a')
+        assert 1 <= len(cards) <= 3, file
+        for card in cards:
+            image = card.find('img')
+            src = image.get('src')
+            assert src.startswith(BASE+'/') and (dist/src[len(BASE)+1:]).is_file(), (file, src)
+            assert image.get('loading') == 'lazy' and card.text_content().strip(), file
+            url = urlsplit(card.get('href'))
+            assert not url.netloc and url.path.startswith(BASE+'/'), card.get('href')
+            path = dist/unquote(url.path[len(BASE)+1:])
+            if path.is_dir():
+                path = path/'index.html'
+            assert path.is_file(), (file, path)
+            if url.fragment:
+                if path not in targets:
+                    targets[path] = set(html.parse(str(path)).xpath('//*[@id]/@id'))
+                assert unquote(url.fragment) in targets[path], (file, card.get('href'))
+            pictures.add(src)
+            placements[group] += 1
+assert {'mutcd','ca-mutcd','ladot'} <= families.keys(), families
+print(f'{sum(placements.values())} inline examples, {len(pictures)} distinct images, {sum(families.values())} illustrated pages')
+for group in sorted(families):
+    print(f'{group}: {placements[group]} examples on {families[group]} pages')
+
+# Verify publication placement, credits and assets in built HTML. The homepage
+# links to these illustrated topics rather than repeating their photo galleries.
+from project_photos import PAGES, PHOTOS
+
+for filename, keys in PAGES.items():
+    relative = Path(filename).with_suffix('')
+    target = dist/relative/'index.html' if relative.name != 'index' else dist/relative.parent/'index.html'
+    article = html.parse(str(target))
+    for key in keys:
+        photo = PHOTOS[key]
+        src = BASE+'/figs/projects/'+photo.file+'.webp'
+        matches = article.xpath('//figure[a/img[@src=$src] and figcaption/a[@href=$credit]]', src=src, credit=photo.source)
+        assert len(matches) == 1, (target, photo.treatment)
+        assert matches[0].find('a/img').get('alt') == photo.description, (target,src)
+        assert (dist/src[len(BASE)+1:]).is_file(), (target,src)
+
+def verify_homepage(home, dist):
+    """Check the search and reference journeys, preserving the photo sources."""
+    assert len(home.xpath('//main//h1')) == 1, 'Homepage must have one page title'
+    forms = home.xpath('//form[@role="search" and @method="get" and @action=$url]', url=BASE+'/search/')
+    assert len(forms) == 1, 'Homepage search must work as a native GET form'
+    search = forms[0]
+    inputs = search.xpath('.//input[@type="search" and @name="q" and @id]')
+    assert len(inputs) == 1, 'Homepage search must submit the query as q'
+    assert home.xpath('//label[@for=$id]', id=inputs[0].get('id')), 'Homepage search needs a visible label'
+    assert search.xpath('.//button[@type="submit" and @data-open-search]'), 'Full-search hook missing'
+    lookup = search.getparent()
+    assert 'quick-lookup' in lookup.get('class', '').split() and lookup.get('data-mode') == 'unified'
+    assert lookup.xpath('./div[@class="ql-res" and @role="listbox"]'), 'Search suggestion hook missing'
+    journeys = home.xpath('//nav[@aria-label="Choose a workspace"]/a/@href')
+    assert journeys == [BASE+'/guides/', BASE+'/map/', BASE+'/cad/'], journeys
+    assert home.xpath('//form[@method="get" and @action=$url]/select[@name="city" and @required]',
+                      url=BASE+'/map/'), 'Municipality picker must retain its map GET route'
+    for path in ('topics/bikeways/', 'regions/', 'sources/', 'tools/#calculators'):
+        assert home.xpath('//main//a[@href=$url]', url=BASE+'/'+path), ('Homepage reference route', path)
+    # The original credited figures are checked on every topic/publication above.
+    # Keep their existing homepage-size assets available for other previews too.
+    for key in ('redondo', 'venice'):
+        preview = BASE+'/thumbs/figs/projects/'+PHOTOS[key].file+'.webp'
+        assert (dist/preview[len(BASE)+1:]).is_file(), preview
+
+
+verify_homepage(html.parse(str(dist/'index.html')), dist)
+print(f'{len(PHOTOS)} documented regional photos, {sum(map(len,PAGES.values()))} field placements; search-led homepage routes verified')

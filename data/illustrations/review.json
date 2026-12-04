@@ -1,0 +1,137 @@
+{
+  "schema_version": 4,
+  "images": 144,
+  "dimensioned_figures": 116,
+  "measurement_lines": 424,
+  "retained_reviewed_figures": 28,
+  "retired_figures": 972,
+  "retired_axonometric_figures": 41,
+  "views": {
+    "plan": 65,
+    "detail": 9,
+    "section": 31,
+    "elevation": 12,
+    "plan / section": 27
+  },
+  "previous_dimensioned_pass": {
+    "figures_added": 66,
+    "measurement_lines_added": 184,
+    "active_figures_after_pass": 94
+  },
+  "lane_expansion": {
+    "figures_added": 50,
+    "measurement_lines_added": 240,
+    "family_counts": {
+      "vehicle_and_roadway": 20,
+      "bikeway_and_path": 18,
+      "transit_and_turning": 12
+    },
+    "source_placements": 59,
+    "source_pages": 11,
+    "lane_width_comparison_placements": 12,
+    "full_images": 50,
+    "editable_vectors": 50,
+    "thumbnails": 50,
+    "new_assets": 150,
+    "existing_assets_preserved": 254,
+    "source_corrections": 7
+  },
+  "selection_principle": "Draw distinct measurement boundaries, component allocations and conditional geometry. Keep original explanatory figures orthographic and source-specific.",
+  "source_scope": "Each new figure identifies source clauses, applicable publication and jurisdiction, rule status, and illustrative assumptions. National, State, City and project-specific criteria remain distinct.",
+  "visual_review": {
+    "method": "All 50 additions reviewed on contact sheets; complex and corrected details inspected at full resolution, including all 12 transit figures. All image, vector, source-target and measurement metadata checks pass.",
+    "out_of_frame_text": 0,
+    "text_box_overlaps": 0,
+    "corrections": [
+      "Dimension endpoints coincide with controlling faces and deck edges.",
+      "Left-turn direction arrows follow the intended movement.",
+      "Lane labels remain separate from direction arrows and dimensions.",
+      "Cross-slope diagram explicitly labels 10× vertical exaggeration.",
+      "Side-by-side footer notes have a clear gutter.",
+      "Minimum, desirable, conditional and worked-example quantities remain labeled.",
+      "Source-note supplements sit outside collapsed OCR notes."
+    ]
+  },
+  "local_integration": {
+    "images": 144,
+    "additional_source_figures": 124,
+    "unique_pixel_hashes": 144,
+    "bytes": 12944758,
+    "reference_pages": 46,
+    "inline_placements": 157,
+    "unique_inline_images": 144,
+    "views": {
+      "plan": 65,
+      "detail": 9,
+      "section": 31,
+      "elevation": 12,
+      "plan / section": 27
+    },
+    "result": "PASS"
+  },
+  "focused_release_validation": {
+    "unit_tests_passed": 28,
+    "independent_integration_review": "No blockers; exact source-delta equality and immutable baseline/head/checkout verification retained.",
+    "combined_operations": "PASS against exact deployed artifact",
+    "baseline_commit": "482678407146cc6f8275952b5ade7fb0b7036cec",
+    "baseline_artifact_id": 15561550124,
+    "baseline_artifact_sha256": "fa085dd0110c27e857cb8777519747ec5ab9f7311ba762dc31c45fdeba030530",
+    "affected_page_whitelist": 47,
+    "candidate_bytes": 333644639,
+    "candidate_files": 19942,
+    "indexed_pages_before": 2766,
+    "indexed_pages_after": 2766,
+    "all_existing_illustration_asset_bytes_preserved": true
+  },
+  "browser_review": {
+    "desktop_pages": [
+      "/bulletins/lane-widths/"
+    ],
+    "phone_width_px": 390,
+    "phone_content_width_px": 375,
+    "phone_pages": [
+      "/bulletins/lane-widths/",
+      "/guides/nacto-urban-bikeway/",
+      "/details/ladot/mpp-531-s-414-4/"
+    ],
+    "horizontal_overflow": false,
+    "figure_index_navigation": "PASS",
+    "enlarge_and_full_resolution_zoom": "PASS, 1800 px native image width",
+    "source_and_svg_controls": "PASS",
+    "source_note_visibility": "PASS",
+    "reviewed_candidate_matches_release_operations": true
+  },
+  "mutcd_arrow_repair": {
+    "baseline_commit": "f35e3cc8087eb0c7e2455af8d71048dcfb39e1a3",
+    "baseline_artifact_id": 15564471310,
+    "baseline_artifact_sha256": "5e30725024d5a8c074dedd40b3bce996ff0b998a9cbf3bf43455c4058ea09a9a",
+    "revised_figures": 57,
+    "lane_and_movement_symbols": 121,
+    "exact_sign_plaques": 1,
+    "source_and_measurement_invariants": "PASS",
+    "active_figures": 144,
+    "measurement_lines": 424,
+    "source_placements": 157,
+    "standing_rule": "MUTCD / CA MUTCD source contours only; preserve proportions.",
+    "enforcement": "Shared source-based symbol renderer, explicit technical-purpose gate, pinned-source regression checks in deployment workflow.",
+    "unit_tests_passed": 36,
+    "visual_review": "All affected figures reviewed; symbol direction, legibility, lane fit and dimension/label clearance checked.",
+    "candidate_validation": {
+      "files": 19942,
+      "bytes": 333826660,
+      "indexed_pages_before": 2766,
+      "indexed_pages_after": 2766,
+      "exact_baseline_operations": "PASS"
+    },
+    "browser_review": {
+      "pages": [
+        "/details/ladot/mpp-531-s-414-4/",
+        "/bulletins/lane-widths/"
+      ],
+      "inline_turn_symbols": "PASS",
+      "enlarged_turn_symbols": "PASS",
+      "native_zoom_width_px": 1800,
+      "dimension_label_clearance": "PASS"
+    }
+  }
+}

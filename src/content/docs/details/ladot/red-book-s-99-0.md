@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 5 (page 107)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0107.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0107.webp" alt="S-99.0 sheet 1"></a><figcaption>Red Book S-99.0, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p107">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0107.webp"><img loading="lazy" src="/figs/ladot/red-book/p0107.webp" alt="S-99.0 sheet 1"></a><figcaption>Red Book S-99.0, sheet 1. <a href="/ladot/red-book/07-pages-97-112/#p107">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">General notes</h5>
 <h5 class="dwg-sub">Design</h5>
@@ -52,7 +52,7 @@ tableOfContents: false
 
 ### Sheet 2 of 5 (page 108)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0108.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0108.webp" alt="S-99.0 sheet 2"></a><figcaption>Red Book S-99.0, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p108">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0108.webp"><img loading="lazy" src="/figs/ladot/red-book/p0108.webp" alt="S-99.0 sheet 2"></a><figcaption>Red Book S-99.0, sheet 2. <a href="/ladot/red-book/07-pages-97-112/#p108">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>This sheet has no numbered general notes. Notes and callouts on the sheet:</p>
 <p>- Full depth 1/4&quot; plate stiffener each side of web (clip corners for zinc drain).</p>
@@ -75,7 +75,7 @@ tableOfContents: false
 
 ### Sheet 3 of 5 (page 109)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0109.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0109.webp" alt="S-99.0 sheet 3"></a><figcaption>Red Book S-99.0, sheet 3. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p109">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0109.webp"><img loading="lazy" src="/figs/ladot/red-book/p0109.webp" alt="S-99.0 sheet 3"></a><figcaption>Red Book S-99.0, sheet 3. <a href="/ladot/red-book/07-pages-97-112/#p109">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>This sheet has no numbered general notes. Notes and callouts on the sheet:</p>
 <p>- (3) - 1/2&quot; diameter holes to match 3/8&quot; diameter stainless steel bolts.</p>
@@ -89,7 +89,7 @@ tableOfContents: false
 
 ### Sheet 4 of 5 (page 110)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0110.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0110.webp" alt="S-99.0 sheet 4"></a><figcaption>Red Book S-99.0, sheet 4. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p110">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0110.webp"><img loading="lazy" src="/figs/ladot/red-book/p0110.webp" alt="S-99.0 sheet 4"></a><figcaption>Red Book S-99.0, sheet 4. <a href="/ladot/red-book/07-pages-97-112/#p110">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>This sheet has no numbered general notes. Notes and callouts on the sheet:</p>
 <p>- Note: see base plate table for base plate and anchor bolt information.</p>
@@ -109,7 +109,7 @@ tableOfContents: false
 
 ### Sheet 5 of 5 (page 111)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0111.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0111.webp" alt="S-99.0 sheet 5"></a><figcaption>Red Book S-99.0, sheet 5. <a href="/SoCal-Super-Standards/ladot/red-book/07-pages-97-112/#p111">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0111.webp"><img loading="lazy" src="/figs/ladot/red-book/p0111.webp" alt="S-99.0 sheet 5"></a><figcaption>Red Book S-99.0, sheet 5. <a href="/ladot/red-book/07-pages-97-112/#p111">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>This sheet has no numbered general notes. Notes and callouts on the sheet:</p>
 <p>- Final grade slope shall not exceed 1:2.5 within 5&#x27;-0&quot; of support centerline (CL).</p>
@@ -122,4 +122,4 @@ tableOfContents: false
 <p>- General notes for the series are on sheet S-1.</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-92-2/"><b>S-92.2</b> 34&#x27; Cantilever Sign Standard and Foundation Details<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-92-3/"><b>S-92.3</b> 22&#x27; Cantilever Sign Standard Detail<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-92-4/"><b>S-92.4</b> 14&#x27; Cantilever Changeable Message Sign<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-45-0/"><b>S-45.0</b> Laminated Overhead Sign Mounting System<span>Red Book</span></a><a class="xchip" href="/SoCal-Super-Standards/details/ladot/red-book-s-98-0/"><b>S-98.0</b> Sign, Cantilever, 12&#x27; Arm Special (Arm Mounting Height 20&#x27;-6&quot;)<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/street-name-and-guide-signs/">Street name and guide signs</a></dd></div><div><dt>Index entries</dt><dd><b>Poles, foundations and structures:</b> <a href="/SoCal-Super-Standards/keywords/#c-found">foundation</a>, <a href="/SoCal-Super-Standards/keywords/#c-overhead">overhead sign structure</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related in LADOT</dt><dd><a class="xchip" href="/details/ladot/red-book-s-92-2/"><b>S-92.2</b> 34&#x27; Cantilever Sign Standard and Foundation Details<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-92-3/"><b>S-92.3</b> 22&#x27; Cantilever Sign Standard Detail<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-92-4/"><b>S-92.4</b> 14&#x27; Cantilever Changeable Message Sign<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-45-0/"><b>S-45.0</b> Laminated Overhead Sign Mounting System<span>Red Book</span></a><a class="xchip" href="/details/ladot/red-book-s-98-0/"><b>S-98.0</b> Sign, Cantilever, 12&#x27; Arm Special (Arm Mounting Height 20&#x27;-6&quot;)<span>Red Book</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/street-name-and-guide-signs/">Street name and guide signs</a></dd></div><div><dt>Index entries</dt><dd><b>Poles, foundations and structures:</b> <a href="/keywords/#c-found">foundation</a>, <a href="/keywords/#c-overhead">overhead sign structure</a></dd></div></dl></section>

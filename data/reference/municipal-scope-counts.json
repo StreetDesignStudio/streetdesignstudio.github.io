@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-30",
+  "agencies": {
+    "Anaheim": {
+      "publications": 68,
+      "active_publications": 67,
+      "included_pages": 125,
+      "excluded_pages": 2
+    },
+    "Chula Vista": {
+      "publications": 4,
+      "active_publications": 4,
+      "included_pages": 59,
+      "excluded_pages": 0
+    },
+    "City of Riverside": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 109,
+      "excluded_pages": 117
+    },
+    "City of San Bernardino": {
+      "publications": 47,
+      "active_publications": 23,
+      "included_pages": 71,
+      "excluded_pages": 28
+    },
+    "City of San Diego": {
+      "publications": 2,
+      "active_publications": 2,
+      "included_pages": 167,
+      "excluded_pages": 367
+    },
+    "Escondido": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 54,
+      "excluded_pages": 60
+    },
+    "Fontana": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 36,
+      "excluded_pages": 1
+    },
+    "Huntington Beach": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 68,
+      "excluded_pages": 70
+    },
+    "Imperial County": {
+      "publications": 3,
+      "active_publications": 3,
+      "included_pages": 120,
+      "excluded_pages": 144
+    },
+    "Irvine": {
+      "publications": 4,
+      "active_publications": 4,
+      "included_pages": 167,
+      "excluded_pages": 39
+    },
+    "Los Angeles County Public Works": {
+      "publications": 3,
+      "active_publications": 3,
+      "included_pages": 41,
+      "excluded_pages": 232
+    },
+    "Moreno Valley": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 208,
+      "excluded_pages": 278
+    },
+    "OCTA": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 32,
+      "excluded_pages": 0
+    },
+    "Ontario": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 52,
+      "excluded_pages": 6
+    },
+    "Orange County Public Works": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 187,
+      "excluded_pages": 295
+    },
+    "Oxnard": {
+      "publications": 2,
+      "active_publications": 2,
+      "included_pages": 103,
+      "excluded_pages": 133
+    },
+    "Riverside County": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 176,
+      "excluded_pages": 92
+    },
+    "SANDAG": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 171,
+      "excluded_pages": 5
+    },
+    "San Bernardino County": {
+      "publications": 2,
+      "active_publications": 2,
+      "included_pages": 207,
+      "excluded_pages": 28
+    },
+    "San Diego County": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 37,
+      "excluded_pages": 14
+    },
+    "San Diego Regional Standards": {
+      "publications": 3,
+      "active_publications": 3,
+      "included_pages": 129,
+      "excluded_pages": 0
+    },
+    "Santa Ana": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 8,
+      "excluded_pages": 0
+    },
+    "Ventura County": {
+      "publications": 1,
+      "active_publications": 1,
+      "included_pages": 59,
+      "excluded_pages": 14
+    }
+  }
+}

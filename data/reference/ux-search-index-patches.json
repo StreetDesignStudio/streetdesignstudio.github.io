@@ -1,0 +1,247 @@
+[
+  {
+    "path": "data/search-catalog.json",
+    "edits": [
+      {
+        "pointer": "/3426/3",
+        "route": "/bulletins/caltrans-dib-94/",
+        "before": [
+          "DIB94",
+          "DIB-94",
+          "CALTRANSDIB94",
+          "DIB 94"
+        ],
+        "after": [
+          "DIB94",
+          "DIB-94",
+          "CALTRANSDIB94",
+          "DIB 94",
+          "lane width",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "travel lane width",
+          "traffic lane width"
+        ]
+      },
+      {
+        "pointer": "/3427/3",
+        "route": "/bulletins/caltrans-dib-89-02/",
+        "before": [
+          "DIB89-02",
+          "DIB-89-02",
+          "CALTRANSDIB89-02",
+          "DIB 89-02"
+        ],
+        "after": [
+          "DIB89-02",
+          "DIB-89-02",
+          "CALTRANSDIB89-02",
+          "DIB 89-02",
+          "protected bike lane width",
+          "separated bike lane width",
+          "cycle track width",
+          "bike lane buffer"
+        ]
+      },
+      {
+        "pointer": "/3443/3",
+        "route": "/bulletins/lane-widths/",
+        "before": [
+          "LANEWIDTH",
+          "LANEWIDTHS",
+          "Lane widths"
+        ],
+        "after": [
+          "LANEWIDTH",
+          "LANEWIDTHS",
+          "Lane widths",
+          "lane width",
+          "lane widths",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "minimum bicycle lane width",
+          "minimum lane width",
+          "travel lane width",
+          "traffic lane width",
+          "motor vehicle lane width"
+        ]
+      },
+      {
+        "pointer": "/3560/3",
+        "route": "/bulletins/caltrans-hdm-ch1000/",
+        "before": [
+          "HDMCH.1000",
+          "CALTRANSHDMCH.1000",
+          "HDM1000",
+          "CH1000",
+          "CHAPTER1000",
+          "1003.1",
+          "SHC891",
+          "SHC891.9",
+          "HDM Ch. 1000"
+        ],
+        "after": [
+          "HDMCH.1000",
+          "CALTRANSHDMCH.1000",
+          "HDM1000",
+          "CH1000",
+          "CHAPTER1000",
+          "1003.1",
+          "SHC891",
+          "SHC891.9",
+          "HDM Ch. 1000",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "bike path width",
+          "shared use path width",
+          "bicycle facility selection"
+        ]
+      },
+      {
+        "pointer": "/3561/3",
+        "route": "/bulletins/bikeway-design-comparison/",
+        "before": [
+          "GBF5",
+          "GBF-5",
+          "AASHTOBIKE",
+          "AASHTOGBF5",
+          "BIKEGUIDE",
+          "Bikeway comparison"
+        ],
+        "after": [
+          "GBF5",
+          "GBF-5",
+          "AASHTOBIKE",
+          "AASHTOGBF5",
+          "BIKEGUIDE",
+          "Bikeway comparison",
+          "bikeway design",
+          "bicycle facility selection",
+          "bike facility selection",
+          "bikeway selection",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "protected bike lane width",
+          "separated bike lane width",
+          "cycle track width",
+          "bike lane buffer",
+          "shared use path width"
+        ]
+      },
+      {
+        "pointer": "/11007/3",
+        "route": "/ladot/mpp-531/",
+        "before": [],
+        "after": [
+          "lane width",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "travel lane width",
+          "traffic lane width"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data/collections/caltrans.json",
+    "edits": [
+      {
+        "pointer": "/1081/3",
+        "route": "/bulletins/caltrans-dib-94/",
+        "before": [
+          "DIB94",
+          "DIB-94",
+          "CALTRANSDIB94",
+          "DIB 94"
+        ],
+        "after": [
+          "DIB94",
+          "DIB-94",
+          "CALTRANSDIB94",
+          "DIB 94",
+          "lane width",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "travel lane width",
+          "traffic lane width"
+        ]
+      },
+      {
+        "pointer": "/1082/3",
+        "route": "/bulletins/caltrans-dib-89-02/",
+        "before": [
+          "DIB89-02",
+          "DIB-89-02",
+          "CALTRANSDIB89-02",
+          "DIB 89-02"
+        ],
+        "after": [
+          "DIB89-02",
+          "DIB-89-02",
+          "CALTRANSDIB89-02",
+          "DIB 89-02",
+          "protected bike lane width",
+          "separated bike lane width",
+          "cycle track width",
+          "bike lane buffer"
+        ]
+      },
+      {
+        "pointer": "/1089/3",
+        "route": "/bulletins/caltrans-hdm-ch1000/",
+        "before": [
+          "HDMCH.1000",
+          "CALTRANSHDMCH.1000",
+          "HDM1000",
+          "CH1000",
+          "CHAPTER1000",
+          "1003.1",
+          "SHC891",
+          "SHC891.9",
+          "HDM Ch. 1000"
+        ],
+        "after": [
+          "HDMCH.1000",
+          "CALTRANSHDMCH.1000",
+          "HDM1000",
+          "CH1000",
+          "CHAPTER1000",
+          "1003.1",
+          "SHC891",
+          "SHC891.9",
+          "HDM Ch. 1000",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "bike path width",
+          "shared use path width",
+          "bicycle facility selection"
+        ]
+      }
+    ]
+  },
+  {
+    "path": "data/collections/ladot.json",
+    "edits": [
+      {
+        "pointer": "/648/3",
+        "route": "/ladot/mpp-531/",
+        "before": [],
+        "after": [
+          "lane width",
+          "bike lane width",
+          "bicycle lane width",
+          "minimum bike lane width",
+          "travel lane width",
+          "traffic lane width"
+        ]
+      }
+    ]
+  }
+]

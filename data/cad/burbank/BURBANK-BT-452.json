@@ -1,0 +1,233 @@
+{
+  "id": "BURBANK-BT-452",
+  "standard": "BT-452",
+  "title": "Residential Driveway Access Guidelines",
+  "source_page": 26,
+  "source_date": "REV. 1 | 08/14/2006",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_BT_452_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0026.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-bt-452/",
+  "dxf": "/cad/burbank/BURBANK-BT-452.dxf",
+  "dwg": "/cad/burbank/BURBANK-BT-452.dwg",
+  "preview": "/cad/burbank/BURBANK-BT-452.svg",
+  "text_count": 23,
+  "geometry_entities": 158,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Source BT-452 revision date is 08/14/2006; source approval signature/date are blank. No approval recreated."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "BT-452",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Residential Driveway Access Guidelines",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: BT-452 | SHEET 1 OF 1 | REV. 1 | 08/14/2006",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PROPOSED DWELLING ADDITION | GARAGE ACCESS",
+      "x": 5,
+      "y": 124,
+      "height": 1.3,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "19 ft",
+      "x": 72.25,
+      "y": 104.05,
+      "height": 1.1,
+      "width": 32.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "19 ft",
+      "x": 60.8,
+      "y": 93.25,
+      "height": 1.1,
+      "width": 32.5,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "16 ft GARAGE DOOR",
+      "x": 72.25,
+      "y": 77.55,
+      "height": 1.0,
+      "width": 28.0,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "3 ft",
+      "x": 88.75,
+      "y": 112.05,
+      "height": 0.9,
+      "width": 8.5,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "DWELLING",
+      "x": 26,
+      "y": 40,
+      "height": 1.6,
+      "width": 47,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PROPOSED\\PADDITION",
+      "x": 40,
+      "y": 62,
+      "height": 1.35,
+      "width": 26,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "AUTO BACKUP\\PSPACE",
+      "x": 65,
+      "y": 71,
+      "height": 1.15,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "DRIVEWAY",
+      "x": 84,
+      "y": 48,
+      "height": 1.3,
+      "width": 25,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "STREET",
+      "x": 49,
+      "y": 18.5,
+      "height": 1.5,
+      "width": 40,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "10 ft MIN.",
+      "x": 83.5,
+      "y": 34.55,
+      "height": 0.9,
+      "width": 19,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "10 ft MIN.",
+      "x": 52.8,
+      "y": 71.5,
+      "height": 0.9,
+      "width": 19,
+      "align": "middle",
+      "rotation": 90
+    },
+    {
+      "text": "7 ft",
+      "x": 70,
+      "y": 56,
+      "height": 0.85,
+      "width": 10,
+      "align": "center",
+      "rotation": 0
+    },
+    {
+      "text": "10 ft",
+      "x": 78,
+      "y": 48,
+      "height": 0.85,
+      "width": 10,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "7:10 RATIO",
+      "x": 78,
+      "y": 59,
+      "height": 0.9,
+      "width": 16,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "CONSTRUCTION SHALL NOT\\PEXTEND BEYOND THIS LINE",
+      "x": 17,
+      "y": 88,
+      "height": 1.05,
+      "width": 38,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "PROPERTY LINE",
+      "x": 8,
+      "y": 58,
+      "height": 0.8,
+      "width": 30,
+      "align": "middle",
+      "rotation": 90
+    }
+  ]
+}

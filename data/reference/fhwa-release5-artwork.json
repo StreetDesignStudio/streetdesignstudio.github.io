@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "source": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/zip_files/2024_SHS_Release_5-Guide_Signs_Vector_Graphics.zip",
+  "source_page": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/index.htm",
+  "archive_bytes": 437676605,
+  "archive_etag": "\"0132be8717dc1:0\"",
+  "directory": {
+    "archive_bytes": 437676605,
+    "end_record_offset": 437676583,
+    "disk": 0,
+    "central_disk": 0,
+    "entries_disk": 1915,
+    "entries": 1915,
+    "central_bytes": 378789,
+    "central_offset": 437297794,
+    "comment_bytes": 0
+  },
+  "central_directory_sha256": "b3b4153e59e7dc8b33d12003f5ee7db909af935bbc910d47ec0572790f5e1a46",
+  "signs": {
+    "EM4-1b": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/EM04-01b Shelter Directional - Fallout/EM04-01b Shelter Directional - Fallout 30x24.svg",
+          "compressed_bytes": 57035,
+          "bytes": 80201,
+          "crc32": "0193d505",
+          "local_offset": 14781706,
+          "data_offset": 14781846,
+          "method": 8,
+          "flags": 0,
+          "sha256": "57c7c96c323a768487c90efe057f09c97bd99ad5ac4d15fda4a25746fa424a23",
+          "public": "/signs/fhwa-release-5/em4-1b-1.svg",
+          "label": "30 × 24 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/EM04-01b Shelter Directional - Fallout/EM04-01b Shelter Directional - Fallout 4-316.pdf",
+          "compressed_bytes": 162346,
+          "bytes": 215841,
+          "crc32": "ff078f99",
+          "local_offset": 14838881,
+          "data_offset": 14839021,
+          "method": 8,
+          "flags": 0,
+          "sha256": "6990a19ef31c673b0ca3007ab1755f905b45b5616546a234b991bc376f145d31",
+          "public": "/downloads/fhwa-release-5/em4-1b-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/em4-1b-1.webp",
+          "label": "4-316"
+        }
+      ]
+    },
+    "EM4-1c": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/EM04-01c Shelter Directional - Chemical/EM04-01c Shelter Directional - Chemical 30x24.svg",
+          "compressed_bytes": 57945,
+          "bytes": 81705,
+          "crc32": "fb21a7dc",
+          "local_offset": 15712124,
+          "data_offset": 15712266,
+          "method": 8,
+          "flags": 0,
+          "sha256": "6136da58bedd787aa3d12866af10eb1ab0ab56b767f5d3628423f5f1a2e9e09d",
+          "public": "/signs/fhwa-release-5/em4-1c-1.svg",
+          "label": "30 × 24 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/EM04-01c Shelter Directional - Chemical/EM04-01c Shelter Directional - Chemical 4-317.pdf",
+          "compressed_bytes": 161827,
+          "bytes": 215972,
+          "crc32": "b2f03eb8",
+          "local_offset": 15770211,
+          "data_offset": 15770353,
+          "method": 8,
+          "flags": 0,
+          "sha256": "b4b913b2a065ee4b460822d2aea6639fec651a27e99188e35eb3c8337195f2cf",
+          "public": "/downloads/fhwa-release-5/em4-1c-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/em4-1c-1.webp",
+          "label": "4-317"
+        }
+      ]
+    },
+    "I13-1": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I13-01 Emergency Notification/I13-01 Emergency Notification (white blue) 12x9.svg",
+          "compressed_bytes": 67847,
+          "bytes": 101545,
+          "crc32": "ede50ff8",
+          "local_offset": 46525590,
+          "data_offset": 46525724,
+          "method": 8,
+          "flags": 0,
+          "sha256": "943df5c7414870bed70d46d17f56469e8965c998431a68489ea1ba63da10b925",
+          "public": "/signs/fhwa-release-5/i13-1-1.svg",
+          "label": "White blue · 12 × 9 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I13-01 Emergency Notification/I13-01 Emergency Notification (white panel) 12x9.svg",
+          "compressed_bytes": 63437,
+          "bytes": 95629,
+          "crc32": "3eb065a5",
+          "local_offset": 47313241,
+          "data_offset": 47313376,
+          "method": 8,
+          "flags": 0,
+          "sha256": "cb34f1517b1937219c51e45a3fd9fbdeaadf1fa56bf8d8e5e57e8f4898a740da",
+          "public": "/signs/fhwa-release-5/i13-1-2.svg",
+          "label": "White panel · 12 × 9 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I13-01 Emergency Notification/I13-01 Emergency Notification 4-235-1.pdf",
+          "compressed_bytes": 253848,
+          "bytes": 297262,
+          "crc32": "62aa0e1d",
+          "local_offset": 47376813,
+          "data_offset": 47376937,
+          "method": 8,
+          "flags": 0,
+          "sha256": "71f9e6c05d505f0306f064045f7ff37a166fd16e1c9fe8c1fdb7939ddbfea4ad",
+          "public": "/downloads/fhwa-release-5/i13-1-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i13-1-1.webp",
+          "label": "4-235-1"
+        },
+        {
+          "name": "Release 5 Vector Files/I13-01 Emergency Notification/I13-01 Emergency Notification 4-235-2.pdf",
+          "compressed_bytes": 254152,
+          "bytes": 297514,
+          "crc32": "9939afed",
+          "local_offset": 47630785,
+          "data_offset": 47630909,
+          "method": 8,
+          "flags": 0,
+          "sha256": "b3a2f4e5e24258f7e72e053cc409fafcdb21162d8f668a7a1553345504d2baac",
+          "public": "/downloads/fhwa-release-5/i13-1-2.pdf",
+          "preview": "/figs/fhwa-shs/individual/i13-1-2.webp",
+          "label": "4-235-2"
+        }
+      ]
+    },
+    "I2-5": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I02-05 Project Information/I02-05 Project Information 156x72.svg",
+          "compressed_bytes": 356406,
+          "bytes": 503037,
+          "crc32": "58dbb192",
+          "local_offset": 31290176,
+          "data_offset": 31290293,
+          "method": 8,
+          "flags": 0,
+          "sha256": "72eb87441aca4f3090ecd1c150f6598491458ff3098a3238255e95a35fa63cb5",
+          "public": "/signs/fhwa-release-5/i2-5-1.svg",
+          "label": "156 × 72 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I02-05 Project Information/I02-05 Project Information 96x48.svg",
+          "compressed_bytes": 358149,
+          "bytes": 501990,
+          "crc32": "e408900d",
+          "local_offset": 33171298,
+          "data_offset": 33171414,
+          "method": 8,
+          "flags": 0,
+          "sha256": "b0f99704bd74bdd4b3ad67afc435025b66da969a428a3cfda4984dd1ae7138aa",
+          "public": "/signs/fhwa-release-5/i2-5-2.svg",
+          "label": "96 × 48 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I02-05 Project Information/I02-05 Project Information 4-225.pdf",
+          "compressed_bytes": 183698,
+          "bytes": 231559,
+          "crc32": "8734b5b1",
+          "local_offset": 31646699,
+          "data_offset": 31646815,
+          "method": 8,
+          "flags": 0,
+          "sha256": "81e499022f31e638e106a8b16eee20709e7d07565a1b793b7c80fc3ae6abfbb9",
+          "public": "/downloads/fhwa-release-5/i2-5-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i2-5-1.webp",
+          "label": "4-225"
+        }
+      ]
+    },
+    "I20-1": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I20-01 Acknowledgement/I20-01 Acknowledgement 36x30.svg",
+          "compressed_bytes": 66348,
+          "bytes": 98866,
+          "crc32": "0f7df22e",
+          "local_offset": 49514320,
+          "data_offset": 49514428,
+          "method": 8,
+          "flags": 0,
+          "sha256": "c6fcf8dbec55f832eb5e3272d940fa695ad8fb7c09af6dbfe5aa7ddb1495900c",
+          "public": "/signs/fhwa-release-5/i20-1-1.svg",
+          "label": "36 × 30 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I20-01 Acknowledgement/I20-01 Acknowledgement 72x48.svg",
+          "compressed_bytes": 63894,
+          "bytes": 96192,
+          "crc32": "09251a0c",
+          "local_offset": 50468222,
+          "data_offset": 50468330,
+          "method": 8,
+          "flags": 0,
+          "sha256": "990ed73b61f1b426d0eb298809216a6e553a6d8976feea0dbcb9a21686e927ee",
+          "public": "/signs/fhwa-release-5/i20-1-2.svg",
+          "label": "72 × 48 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I20-01 Acknowledgement/I20-01 Acknowledgement 4-237.pdf",
+          "compressed_bytes": 162943,
+          "bytes": 216056,
+          "crc32": "504cd689",
+          "local_offset": 49580776,
+          "data_offset": 49580884,
+          "method": 8,
+          "flags": 0,
+          "sha256": "913f3457d1ebd3e596baef61372682ed6d89470718ee4e1a525685aa8b649268",
+          "public": "/downloads/fhwa-release-5/i20-1-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i20-1-1.webp",
+          "label": "4-237"
+        }
+      ]
+    },
+    "I20-2": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I20-02 Acknowledgement/I20-02 Acknowledgement 36x30.svg",
+          "compressed_bytes": 66957,
+          "bytes": 99442,
+          "crc32": "9d4fdd64",
+          "local_offset": 51275015,
+          "data_offset": 51275123,
+          "method": 8,
+          "flags": 0,
+          "sha256": "0037add0e103da4ace634f977a0041c52c22950f8fd82eb28ef106bfb684f322",
+          "public": "/signs/fhwa-release-5/i20-2-1.svg",
+          "label": "36 × 30 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I20-02 Acknowledgement/I20-02 Acknowledgement 72x48.svg",
+          "compressed_bytes": 67925,
+          "bytes": 101165,
+          "crc32": "61a66380",
+          "local_offset": 52260056,
+          "data_offset": 52260164,
+          "method": 8,
+          "flags": 0,
+          "sha256": "fb56639b570e433e5cb8c218f8ffa7f82e23014286b24aadb03778c496b0a80a",
+          "public": "/signs/fhwa-release-5/i20-2-2.svg",
+          "label": "72 × 48 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I20-02 Acknowledgement/I20-02 Acknowledgement 4-238.pdf",
+          "compressed_bytes": 168887,
+          "bytes": 221988,
+          "crc32": "d0ab8ee6",
+          "local_offset": 51342080,
+          "data_offset": 51342188,
+          "method": 8,
+          "flags": 0,
+          "sha256": "8ff24d5d9a2f9ac5f73f5a94cee61c9325c5cf5e21530c57817d76c2175eb79f",
+          "public": "/downloads/fhwa-release-5/i20-2-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i20-2-1.webp",
+          "label": "4-238"
+        }
+      ]
+    },
+    "I20-3": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I20-03 Acknowledgment/I20-03 Acknowledgement (with Logo Panel) 42x24.svg",
+          "compressed_bytes": 62189,
+          "bytes": 87829,
+          "crc32": "c610fed4",
+          "local_offset": 53066193,
+          "data_offset": 53066318,
+          "method": 8,
+          "flags": 0,
+          "sha256": "dfcc852dcbb3fecb7745cf6744bb0205bdfb49ddcc144d83b150e751f0de0cb9",
+          "public": "/signs/fhwa-release-5/i20-3-1.svg",
+          "label": "With logo panel · 42 × 24 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I20-03 Acknowledgment/I20-03 Acknowledgement 42x24.svg",
+          "compressed_bytes": 58348,
+          "bytes": 82654,
+          "crc32": "a2f179ac",
+          "local_offset": 53847329,
+          "data_offset": 53847436,
+          "method": 8,
+          "flags": 0,
+          "sha256": "36f5da66d0a6b2fda23dc2756c9b1de09d484383c88b8cc412d3ea810899a5ff",
+          "public": "/signs/fhwa-release-5/i20-3-2.svg",
+          "label": "42 × 24 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I20-03 Acknowledgment/I20-03 Acknowledgement 96x36.svg",
+          "compressed_bytes": 59108,
+          "bytes": 84298,
+          "crc32": "3dadc44b",
+          "local_offset": 54627437,
+          "data_offset": 54627544,
+          "method": 8,
+          "flags": 0,
+          "sha256": "0bdbdcd76127c37103fc72fb0e0eb526ec05da05d4a7f275396269a2f35e5c39",
+          "public": "/signs/fhwa-release-5/i20-3-3.svg",
+          "label": "96 × 36 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I20-03 Acknowledgment/I20-03 Acknowledgment 4-239.pdf",
+          "compressed_bytes": 266851,
+          "bytes": 308306,
+          "crc32": "96263abe",
+          "local_offset": 54686652,
+          "data_offset": 54686758,
+          "method": 8,
+          "flags": 0,
+          "sha256": "b588c30d5a0b8a4adfdb434cfb12f048afaa57d4c7b28e65aac34d40ad02ce4b",
+          "public": "/downloads/fhwa-release-5/i20-3-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i20-3-1.webp",
+          "label": "4-239"
+        }
+      ]
+    },
+    "I20-5P": {
+      "faces": [
+        {
+          "name": "Release 5 Vector Files/I20-05P Acknowledgment (plaque)/I20-05P Acknowledgment (plaque) 32x18.svg",
+          "compressed_bytes": 319305,
+          "bytes": 427263,
+          "crc32": "92ede78b",
+          "local_offset": 59778374,
+          "data_offset": 59778500,
+          "method": 8,
+          "flags": 0,
+          "sha256": "6c3a9db25e92c93ce6ad685871a924c2be9bd412b1a518c36b8d2f88fea692c7",
+          "public": "/signs/fhwa-release-5/i20-5p-1.svg",
+          "label": "32 × 18 in"
+        },
+        {
+          "name": "Release 5 Vector Files/I20-05P Acknowledgment (plaque)/I20-05P Acknowledgment (plaque) 42x24.svg",
+          "compressed_bytes": 318971,
+          "bytes": 427022,
+          "crc32": "a7b03d01",
+          "local_offset": 61552554,
+          "data_offset": 61552680,
+          "method": 8,
+          "flags": 0,
+          "sha256": "6a38592b45ebc6fa7ce0db99551656f521d69aa08f3822b376dc569758ac2789",
+          "public": "/signs/fhwa-release-5/i20-5p-2.svg",
+          "label": "42 × 24 in"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "Release 5 Vector Files/I20-05P Acknowledgment (plaque)/I20-05P Acknowledgment (plaque) 4-242.pdf",
+          "compressed_bytes": 220340,
+          "bytes": 254707,
+          "crc32": "675b9321",
+          "local_offset": 60097805,
+          "data_offset": 60097931,
+          "method": 8,
+          "flags": 0,
+          "sha256": "025fbef20368e90340665502d051bf083dbc970c80150a571445d08edc7a5516",
+          "public": "/downloads/fhwa-release-5/i20-5p-1.pdf",
+          "preview": "/figs/fhwa-shs/individual/i20-5p-1.webp",
+          "label": "4-242"
+        }
+      ]
+    }
+  }
+}

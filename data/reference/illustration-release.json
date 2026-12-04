@@ -1,0 +1,1433 @@
+{
+  "version": 1,
+  "catalog_source": "data/reference/illustration-active-catalog.json",
+  "curation_source": "data/reference/arrow-repair-curation.json",
+  "archives": [
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-01.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-02.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-03.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-04.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-05.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-06.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-07.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-08.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-09.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-10.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-11.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-12.zip"
+    },
+    {
+      "source": "data/illustrations/dimensioned-bundles/figures-13.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-01.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-02.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-03.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-04.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-05.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-06.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-07.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-08.zip"
+    },
+    {
+      "source": "data/illustrations/lane-bundles/figures-09.zip"
+    }
+  ],
+  "expected_count": 144,
+  "baseline_catalog_sha256": "1bf9d034ba53c1d744f3c39709d6fb2ae7540fccc411ff4790c214ef7f58f258",
+  "pages": {
+    "ada/curb-ramps/01-pages-1-19/index.html": {
+      "before_sha256": "e2bc556cadac79c9f75abc48bb5036fdfffbb8913df8a055505822c102798d9f"
+    },
+    "bulletins/caltrans-dib-79-04/index.html": {
+      "before_sha256": "30ccf3c71bbed855b8fb9fa140df765bdb83121adf90c0fd499733af9609e6bf"
+    },
+    "bulletins/caltrans-dib-89-02/index.html": {
+      "before_sha256": "8783a22e1cd8f0e62fa9c0202c7ab46d28c900a89ae500af7118fcf47b20e857"
+    },
+    "bulletins/caltrans-dib-92/index.html": {
+      "before_sha256": "a69d3ccf3792c5ca5b26f97efaed280e8d09d0d62369c056b6ea72317be53454"
+    },
+    "bulletins/caltrans-dib-93/index.html": {
+      "before_sha256": "1c1b2eff05382be9b20f0be19ea298380e99b5c140278f5bf4d24c5b31b2bfad"
+    },
+    "bulletins/caltrans-dib-94/index.html": {
+      "before_sha256": "824eb16e825f9e583879be55b5f875c6963e4812f8d7ad74b44ff54a810988c3"
+    },
+    "bulletins/caltrans-hdm-ch1000/index.html": {
+      "before_sha256": "993ebb254a6adab35dbd20acf1b267d394340d2e91752f85cac1163f47ac18f6"
+    },
+    "bulletins/lane-widths/index.html": {
+      "before_sha256": "8d7eacf551a5777ae3287f53f33ca044d6a5d8a577cd7726284a9f2a840a5b68"
+    },
+    "bulletins/prowag-2023/index.html": {
+      "before_sha256": "9fee50c68429c785adb4db4b7b04de25926aae0d47b2a327c1df8b05a814103f"
+    },
+    "ca-mutcd/2a/index.html": {
+      "before_sha256": "cd79e64072bc59cf00f3365668a93dbf3d2c76cbb8dfd38798b1539e9539396f"
+    },
+    "ca-mutcd/2c/index.html": {
+      "before_sha256": "f4b9b06470b9ed5f6f9ab968182f77cba265c8c9cd385d64b8147209f9177513"
+    },
+    "ca-mutcd/2e/index.html": {
+      "before_sha256": "a01ee32bbf07a653ff6fc55e2178bac68b0661ce642d6d4fb2995a10a986f770"
+    },
+    "ca-mutcd/2l/index.html": {
+      "before_sha256": "c01c31595807fadd56a4e5b107988d34ce4e58aaa4d874c4308c7a494810d7a5"
+    },
+    "ca-mutcd/3a/index.html": {
+      "before_sha256": "35a550d2931b28848e71382b40eecf8949ed145b1ccbaaf69090103b49c65390"
+    },
+    "ca-mutcd/3b/index.html": {
+      "before_sha256": "38f90bda2a5fc45172e9c84098c0489c297d450d6f22a0859d35181c958bec16"
+    },
+    "ca-mutcd/3c/index.html": {
+      "before_sha256": "eebd718fcb3bfea8563b770494ccfa4aa198a0c7f4adb3b23b3b1da3047d1582"
+    },
+    "ca-mutcd/4d/index.html": {
+      "before_sha256": "68600379d809d5980b17abdc709ad8aaf283e0db877095331674296821bf1751"
+    },
+    "ca-mutcd/4h/index.html": {
+      "before_sha256": "98688feca30b94b935da2e886b58d2615f4e39a58449c8b38de1d029ceb0f06b"
+    },
+    "ca-mutcd/4i/index.html": {
+      "before_sha256": "ad5d43250b8a88cfe59979fa247b81a0440f1dd094f685f7c67beebf3ddf1449"
+    },
+    "ca-mutcd/4j/index.html": {
+      "before_sha256": "994e9bc666bcd34fc9d7ea5fcbe8a8d594172f99c6854f1bd67a7359187191a8"
+    },
+    "ca-mutcd/4l/index.html": {
+      "before_sha256": "72643b2c6c507de6a18d373e80a7d625787786b67dc0682646febbb15f30dd3f"
+    },
+    "ca-mutcd/6b/index.html": {
+      "before_sha256": "03cc153c2c5d595c4d12e29cbbd62f5b8082cabefef4a788a54af3caac7a6603"
+    },
+    "ca-mutcd/6c/index.html": {
+      "before_sha256": "9f3591d51251e91b8b695b5ff032cd3049f09d609a657c244835165b4a96dcc2"
+    },
+    "ca-mutcd/6j/index.html": {
+      "before_sha256": "d88ffa17c7d5b3327dcdd496d643727f6bc309728f140192f9cfd8b8545bbe07"
+    },
+    "ca-mutcd/6k/index.html": {
+      "before_sha256": "6147baa0ec87af668d4aef24b743f7a92413cdd147101288ab441b73df2bd5fe"
+    },
+    "ca-mutcd/6m/index.html": {
+      "before_sha256": "f9ad217aec8b08922ec5523d7d8394a41b4256355c9cf711b49eb2c06f47b05a"
+    },
+    "ca-mutcd/8a/index.html": {
+      "before_sha256": "6e98f052e1e5bd8a5715db58b93a3b4b21a6df65e8d3890f43ff90e253ba1b4e"
+    },
+    "ca-mutcd/8d/index.html": {
+      "before_sha256": "01355b018a58b9f8bcbbbc8ec27e318d9699c6dfc6d204d362d00314d8d727a4"
+    },
+    "details/ladot/mpp-531-s-414-4/index.html": {
+      "before_sha256": "e367d0f36fd1d43461d8aa6a81434f5e1b57401a14187b03224a62beeabe3cf7"
+    },
+    "guides/nacto-urban-bikeway/index.html": {
+      "before_sha256": "1c0a49e291a89f55764644238550a952b056ec1ee2c215a16b805a2f3eaee55f"
+    },
+    "illustrations/index.html": {
+      "before_sha256": "ce50c968f774b303e278cd9c6555a525beed0bb18c2b33332ad7410984992a61"
+    },
+    "ladot/complete-streets/05-4-sidewalk-area/index.html": {
+      "before_sha256": "cff615b913a7730c75f45fdfbffb618a52b760146c1bb10e6dd7246693811ea0"
+    },
+    "ladot/complete-streets/06-5-roadways/index.html": {
+      "before_sha256": "fc54aa86be09fd246aaa24a46bcd27606a670e1f5f2b988c5cd1a1488d09d580"
+    },
+    "ladot/complete-streets/07-6-intersections-and-crossings/index.html": {
+      "before_sha256": "a296dafb3bacbd280d051b1a4faf773ebcd1da08710db472778b6fe1257560a5"
+    },
+    "ladot/games-corridors/01-pages-1-33/index.html": {
+      "before_sha256": "1cedd1cc2733dced13fa0ea9f25bd5cad311f59d7aba615c89ba680ed04d6b77"
+    },
+    "ladot/mpp-531/01-policies-and-procedures/index.html": {
+      "before_sha256": "182b8cc404e5a44a2df825152b8222a3acf843c8a3a7aa019d45869f9a1ccb0c"
+    },
+    "mutcd/2a/index.html": {
+      "before_sha256": "50d90bd5becac2a8c32276ab3dea4430fba393b10d0ea04537cae8a27495a4a0"
+    },
+    "mutcd/2e/index.html": {
+      "before_sha256": "8803b485cbe6f089249486e408e8ac3cee56f6cda7aa35cd53c664d302a59ee2"
+    },
+    "mutcd/2l/index.html": {
+      "before_sha256": "ecbbcfa69338b4d25b75e4dc9dcad8634993f378d72bdb3cace554c406e5f9a3"
+    },
+    "mutcd/3a/index.html": {
+      "before_sha256": "eb190336e35b74789489e06fba1e56e8438c01950936f89d4856c84e7400b7b5"
+    },
+    "mutcd/6l/index.html": {
+      "before_sha256": "99f03ee33829fed6055fe7a2e55fd2aa11bf0f2b75ef385f9c117d6e4cf4e760"
+    },
+    "topics/accessibility/index.html": {
+      "before_sha256": "f82282685d2fa34ec6e42f0116ddad9e61361a70a4228e3fd9046fb44ca729df"
+    },
+    "topics/bikeways/index.html": {
+      "before_sha256": "84e821b9441fb04b7e0285fc06120afe9cc5eb187bb0e516808047b3d4cd88d2"
+    },
+    "topics/curb-parking-loading/index.html": {
+      "before_sha256": "555018ac79051957d98a53e1b27cf48e9af0ea77ad9341d1ea90eceabb0d780a"
+    },
+    "topics/striping-intersections/index.html": {
+      "before_sha256": "4bb02da9bc314bc878445c29a8acfeb855123aa8742dea3c4d00ad3847d4e057"
+    },
+    "topics/temporary-traffic-control/index.html": {
+      "before_sha256": "2ff2672498c30034fc6ded36c7eebd0ee5178058af61199b9b070e9e39045fbd"
+    },
+    "topics/transit/index.html": {
+      "before_sha256": "94d225938fd6a6daf9577601c747dca4ba25e2a556da4e13556354c3ec4ead4f"
+    }
+  },
+  "assets": {
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-45mph-fallback-budget.svg": {
+      "sha256": "368012f3a55731538ad5bfc269c4be14372a9e5a3226d404b2c7ec28eea9bce2"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-45mph-fallback-budget.webp": {
+      "sha256": "7ffb3fa3f364d49f739c93d9cc5b437c99ca5a94fcd4cde79428dac7dd8bfb6a"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-wide-lane-buffer-choice.svg": {
+      "sha256": "6f8676f1883015c14a8b90cd34cd2128d90ee8b7dbe7fe2c80c5f084b141e9cd"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-dib94-wide-lane-buffer-choice.webp": {
+      "sha256": "037c22f8f5df4d515d99135141c7742e27035c83998356248dd5ab3b4e4c4f7f"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-contiguous-wall-edge-line.svg": {
+      "sha256": "03c4367c060e7a5141c5715bc08f4e428883e7c25b36ccce5b3e7a151a9900c0"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-contiguous-wall-edge-line.webp": {
+      "sha256": "a1a82629aa72ce4c3bbf80de04fedaadb29f9f98b805fcdcc7b1eab3dd6256ac"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-crossslope-elevation-budget.svg": {
+      "sha256": "053500fff7782ba2b6b482e12aae8a9d31fe8171bf1ba8d02d9cf46d773e5de9"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-crossslope-elevation-budget.webp": {
+      "sha256": "75acb4a4210d99f487f0d47d2cee3a107b464bd33e439410abf68231daf782e4"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-curve-widening.svg": {
+      "sha256": "557f9937feca52e0671d56f95d7dbb215f954f980167cb1e5de970c61a351bb5"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-curve-widening.webp": {
+      "sha256": "0ee6d0280bdfb867db73f6254422b9675e7e34d0557068a8daeb62e3c2c7b181"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-direction-corridor-width.svg": {
+      "sha256": "c8be0d35125489517ba62ed498126b2ddd0beec71ba63a83f7eb4ae8230fa264"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-direction-corridor-width.webp": {
+      "sha256": "edd3522c8b5d33033be19f6c391f0fb9515e6eeb54bb9c01c85c4754662b0daa"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-parallel-road-datums.svg": {
+      "sha256": "d73116c74a65c6ffbd1b128795db78fcc0d4f65d521e66d907a7d016176bccf9"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-parallel-road-datums.webp": {
+      "sha256": "76ef09129045baccef8f25f6e3530a90375557174a36cfb6375ace6e5b6f101e"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-paving-shoulder-substitution.svg": {
+      "sha256": "3f55c9cd7bac22f4c29ba3b10826be56c1eff777cba05bcfe0c61719c9ffefba"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-paving-shoulder-substitution.webp": {
+      "sha256": "b687b2b5fcb01ae4cef8f9d14667c1fee3ae9cae250233eb80854fecf38b585d"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-shoulder-clearance-overlap.svg": {
+      "sha256": "da2d9e6080c1068e69f71bf1c6bceab8d0a3e309b24f6e5b7cfe5e8f9d6a8bbb"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-shoulder-clearance-overlap.webp": {
+      "sha256": "3e20a9e6697d084d0b91a09bb8341a12aa093e9125917f62919506426801a447"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-structure-rail-face-width.svg": {
+      "sha256": "91eff535cdaa010f5167ff255e8e9b51908461df159929cf315d49c2c91d89e6"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-hdm-structure-rail-face-width.webp": {
+      "sha256": "7f23a06509d8e6f5841af58ba5b79a7a2fe3427415581768f276c3db5cb03d01"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-curb-gutter-datum.svg": {
+      "sha256": "64ac4af33fa3a4e9438eafe006320a0af5a61b09adde8b85b0b626733ff2a898"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-curb-gutter-datum.webp": {
+      "sha256": "48672c2728477ceadb992c1f4186f1a7038bc50f3544b135ca0a5dae3384a6bb"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-parking-combined-envelope.svg": {
+      "sha256": "7ca5eade842e9a9739b1e6165deb540aa453fa6615aeb64d6dd38c7c3bb52c64"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-ladot-parking-combined-envelope.webp": {
+      "sha256": "deefcb4e5a65f28b1ea9513d916f85e5badb651805e129c08c9116960af5c1bd"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-device-passing-budget.svg": {
+      "sha256": "8d47ee8a4174acbdbcec6ab999daf20c8b033af9a46dfea395c83d34b93d5da1"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-device-passing-budget.webp": {
+      "sha256": "cb18fb6cb529ccb842bf2f83ebc92840068ccd6b31702f7e77e62e1f76e41797"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-door-buffer-exclusion.svg": {
+      "sha256": "346026762febbe39533b49276f9baee4c58f271ca0fce41c673e846011bd99af"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-door-buffer-exclusion.webp": {
+      "sha256": "0ccd565d5f1a6806f0e1e3381827994790f400f545960280368d6bc020f1c075"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-height-shy-distance.svg": {
+      "sha256": "eed8fd15cc78c7f4cebb63ece1cb97279a8fa50b87185e8d9e15d8f0db77ed9e"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-height-shy-distance.webp": {
+      "sha256": "8b0fb4fceafbf1d5077fdf52e46ccb9eda19bb75adc3d7168c087fc8eeddb7e3"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-maintenance-opening.svg": {
+      "sha256": "2e2a90de8fb738154f1561a784aa388271a040f2903b0643164a87ac6a755a8b"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-maintenance-opening.webp": {
+      "sha256": "81135a2e5e1e876c0c798900616df36545d74a995f32e59ee9c2406994f3e387"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-marked-versus-rideable.svg": {
+      "sha256": "59af90b1eb9446b3fc61f71361cc0d15eb184aff3b32c64903a3d5c000bb38fc"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-marked-versus-rideable.webp": {
+      "sha256": "05efacf5d36b3ea63665ea4a533397c36fea001178e6ffaac5ee1596701ca328"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-two-way-directional-halves.svg": {
+      "sha256": "9c4ddd3a4772276d77e2f4aa7393187646f498a86cb34c2620f23ad8aebde350"
+    },
+    "illustrations/dimensioned-lane-bikeway/dimension-lane-bike-nacto-two-way-directional-halves.webp": {
+      "sha256": "de1ea06a5c6006fedd9c651c8e598964d2e66891d869218ed079beb81b523dfc"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-dib94-45mph-fallback-budget.webp": {
+      "sha256": "34930dedf57ebc0a69c9f91f61a44ffbe6eb1959bd393bce680c82ff9f625757"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-dib94-wide-lane-buffer-choice.webp": {
+      "sha256": "d4c1b970792f9fb3b85832ac1a881f25da25a0dee706ee92b9621bce86023b10"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-contiguous-wall-edge-line.webp": {
+      "sha256": "98db44ee68820352274d218b89192e1169c4e270d5980ffdf570123184663b8f"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-crossslope-elevation-budget.webp": {
+      "sha256": "9e6bcb4b71fabad4bae152123f8a760c3b4130ce787297ed78bf636d9dd482f1"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-curve-widening.webp": {
+      "sha256": "0259fc8fd56dda66245c906d2acf136331e4490097e1c559046a7960c9f5250e"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-direction-corridor-width.webp": {
+      "sha256": "cbc059440d29f7cb9bac499931f8ebbc8fff809da2d0f1a74a113f32ba36c45d"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-parallel-road-datums.webp": {
+      "sha256": "4a2356a919663112fabd89c297f310249eb9d30333010a5688a16ba7215f4c60"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-paving-shoulder-substitution.webp": {
+      "sha256": "9f8474e18b8f4025bfa73a49f798c64ebfb86b4d945a9c3cc2f7cb9ba716a462"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-shoulder-clearance-overlap.webp": {
+      "sha256": "d6207cfb85782728e93ae0cdfc669c5975bb2ac6f50212e268c9a4859f219833"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-hdm-structure-rail-face-width.webp": {
+      "sha256": "1a873a8c9ffa8c3b16244eed5a09cdad6294480689fbabd5453cf4d7c30eb8ca"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-ladot-curb-gutter-datum.webp": {
+      "sha256": "c35b1641ef3de28194ca3895e5ac073e2ef7741b9866a9dbde0221e7fcaa27d1"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-ladot-parking-combined-envelope.webp": {
+      "sha256": "0b25e17c071bfea9fd8b78b4e743245b49a51a78379b34ab3134df480c54fc90"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-device-passing-budget.webp": {
+      "sha256": "261afefd08c4c8b38d27eb0e09f52118b7e797dbda6daf71f97994f53ce9b3b7"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-door-buffer-exclusion.webp": {
+      "sha256": "730f43238d7042dd757424ba1e7af31e9eaad7d711564fdb3788db797a2c471a"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-height-shy-distance.webp": {
+      "sha256": "2353fd68cc3cd1ee987370807123e3b2bb20c09a4ea18e83062de5fd9002f87c"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-maintenance-opening.webp": {
+      "sha256": "4fbd149ccf92e12b96a9e3116643e2f8bff3e1f338b5952caf17d75a020394b1"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-marked-versus-rideable.webp": {
+      "sha256": "d621e8894952e3f8da56c363157b0c6172ddc5a0d6b065c7f6afcd1b6c3ca273"
+    },
+    "illustrations/dimensioned-lane-bikeway/thumbs/dimension-lane-bike-nacto-two-way-directional-halves.webp": {
+      "sha256": "5267c97014200b10fededc7bb5db2977fb4c279e77dcbe6fc075fc6baa4ef0a3"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-back-to-back-turn-reversal.svg": {
+      "sha256": "c2fa67e2d833e3319bab8f0bc569dbcf004c6b9e15f81f4bb2c1fb8c29cf7be5"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-back-to-back-turn-reversal.webp": {
+      "sha256": "64980708be8e8114515e7dea6ca849e28d8897cbb9ab9af617659e99ed518629"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-lane-right-turn-crossing-window.svg": {
+      "sha256": "006bc4f95a87e1f3b1abbc44b85eb6528058025b0ae5d6c598d3c65b3141ee20"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-lane-right-turn-crossing-window.webp": {
+      "sha256": "f78a2d78a9cde0f7d98d9ff23495291b080b3b12350881492607654edf9000c7"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-only-versus-busy-route.svg": {
+      "sha256": "9a16b56393519a36f06901da7be2ed5df73bb11041952b7d4b0aa5a4add3365e"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-only-versus-busy-route.webp": {
+      "sha256": "e70f090c685feea0c3dc6d8d7efe72bc77cdb3ffe4545524c6bf02b99dfaee5c"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-pad-versus-lane-width.svg": {
+      "sha256": "e1b1215898ee945cf31a0a7c0d69bcf531cbc1dde2e874a1185e89dabe6e4840"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-pad-versus-lane-width.webp": {
+      "sha256": "72569ef784775632a2f4144899c2c46088d8883630749ddf8b95374cede31f02"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.svg": {
+      "sha256": "0ea05fd69d86bbce3fb7f24e9e78a32e9452baabd54534414727cc4777ed65f2"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.webp": {
+      "sha256": "91812698200e0e7ebed8ce0045ea28392c79d8cb05dab8bc2138b28fa3bd8d37"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-left-turn-receiving-shadow.svg": {
+      "sha256": "da7f6a74fd7354a3d569641fcfb96d4361919036f99d8f423a0e501d4ce6d882"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-left-turn-receiving-shadow.webp": {
+      "sha256": "289021604e28d01d0fee47c766f54e5f58f6fc876fc0b8d185f47409d24b25a0"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-offset-bus-bulb-width-budget.svg": {
+      "sha256": "c3ed1ac52cf2c91bf42bd174d6dd4eb7a9ec4542e097a3f5cb1be67e8c3adab1"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-offset-bus-bulb-width-budget.webp": {
+      "sha256": "c60f95ac1d6ecdc32d1cbdeb20c52757ebf5b05c1f032de50984d6b6e4b0acff"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-opposed-turn-pockets-at-jog.svg": {
+      "sha256": "3e9ab8e5570ea261808902a611ab43c6c1466d8778ba4b4fc6681b01a2851597"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-opposed-turn-pockets-at-jog.webp": {
+      "sha256": "3cfabf108b0fa06bd4c786bdd4ad3363b4fb106be4431b38ecba0037f9e66213"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-opposite-tapers-straight-tangent.svg": {
+      "sha256": "e26decd2a7b1be803775358a7ce800b025920540e44591413189410788a7fd00"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-opposite-tapers-straight-tangent.webp": {
+      "sha256": "c8ee703642c19691c2f35d657884059ab3ed5d7ed163bdf7edcd8ab1a5037121"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-platform-clear-versus-concrete-width.svg": {
+      "sha256": "a37bc9b5ceb39778c4910e70d707012847dfd953c5de75eeb0f782456f8fc61e"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-platform-clear-versus-concrete-width.webp": {
+      "sha256": "6508fce92c71e94258a765446fba4abf5b36597cdcdc2b32c7d258e0a1eddbe1"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-spi-curved-turn-width.svg": {
+      "sha256": "ed7275cfa40a4daac6e3a861c230c7253e2a931a1cbbb276f3a975ee782a5c53"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-spi-curved-turn-width.webp": {
+      "sha256": "970f2483640b2fe915ef3f9d563f06f4ef6026b27444671c5244bc130e83f567"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-twltl-constrained-stripe-gap.svg": {
+      "sha256": "77caeda74142cc6fc7a4553751335d4f9d4808832f93685e7181027052067f89"
+    },
+    "illustrations/dimensioned-lane-transit/dimension-lane-transit-twltl-constrained-stripe-gap.webp": {
+      "sha256": "dcf9d788a3b7b2d725c748e5f53cf4452d78f1c3150960bee2ce9b276c76839f"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-back-to-back-turn-reversal.webp": {
+      "sha256": "467ea3296343537ca967c70574fb360ac8d0230ebbc63b9a318b4b2f41ed754d"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-lane-right-turn-crossing-window.webp": {
+      "sha256": "31a09880f403c2784beea7370eae4ad4476a6993b4b133027295101b56a2fee8"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-only-versus-busy-route.webp": {
+      "sha256": "5efab3d89da8454c6f3b4437a60f177a3107dcbe112eafd1eaaac43c258785e5"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-pad-versus-lane-width.webp": {
+      "sha256": "b9d7e13b7da27f8516972a5c2ae498ec79919fbad768b4c75da5d4bd8e122453"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.webp": {
+      "sha256": "d8b0830f7df8b7548d5006a6e2276a6b4ce30244994369781010d6c6d205a1da"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-left-turn-receiving-shadow.webp": {
+      "sha256": "ba37306f63ed8170ec762af1ca4947e4ad3597459bcf8cc7042c2d8c8b9d4a0d"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-offset-bus-bulb-width-budget.webp": {
+      "sha256": "eac35fb8a7f0f43e5df61b5badedbb1fcf8bed6a80ea614afbe2a2f704694931"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-opposed-turn-pockets-at-jog.webp": {
+      "sha256": "0eff9e256f1c2fe16d86d260eb53c439c880d0c20351e51af44db79b3c8d24b1"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-opposite-tapers-straight-tangent.webp": {
+      "sha256": "85aef31ce2017a437fe9ea82c989c9412613bf0786e71d3c3fe18b03e00295d2"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-platform-clear-versus-concrete-width.webp": {
+      "sha256": "75bd7b68d6281756d0560af5b301ccae378fc86ea402f2036e978b1aae9f410e"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-spi-curved-turn-width.webp": {
+      "sha256": "eb66b704595bf325c8632e9bb1eb599dc9b3051aaa8fa7ba48cae07c6f2560e9"
+    },
+    "illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-twltl-constrained-stripe-gap.webp": {
+      "sha256": "035923562701bae8c59ab51226a7f32197f17217cad3fe3317345cd6e163918f"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-boe-parking-travel-budget.svg": {
+      "sha256": "ffe4a8eb276570c23f7063413b065b2ae1ed98e9fe22dc1837ad242d4de34231"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-boe-parking-travel-budget.webp": {
+      "sha256": "f3d4c9ca11a45cd6e1858fc28c4762db424b01b288b927104d30680d0351948a"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-boe-widest-lane-location.svg": {
+      "sha256": "0b23cc8032ecff2b8ca1dcacef0f826eb754c0b68885b4f02e5df893a2681df5"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-boe-widest-lane-location.webp": {
+      "sha256": "ac4646a2b70d344f171833286851e340fc153337ff2609507fb6b8d9126554c2"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-city-state-width-reconciliation.svg": {
+      "sha256": "b7bf08111072cd100135c0bc5e4b31fa62b2d4f70a86ff8e7b2dfab913b40f3e"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-city-state-width-reconciliation.webp": {
+      "sha256": "195c68b0766231b171c393e22f8d6f65246f900732d3356fcce70d01c4bbebbd"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-climbing-lane-shoulder-footprint.svg": {
+      "sha256": "a2c6dd1c93e664ea6e5d992cb9def994f7cd5eddbda427fa6ead3ab3d498122c"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-climbing-lane-shoulder-footprint.webp": {
+      "sha256": "33e06a9a173e8704439a9aaf43e2dfbff8260b196a7e5ab769981687d70c78c3"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-curb-flowline-gutter.svg": {
+      "sha256": "1719d035f7add669b2bc6223e88104e9b8754c220e7b690020822c19edc9afa4"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-curb-flowline-gutter.webp": {
+      "sha256": "75f1c73fac2c259ea22b0bb2067c8464b929ab45edbee257204282560fd4dd28"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-edge-line-pavement-ledger.svg": {
+      "sha256": "7d1aa98dae19d37d62eb01007e881e28af3b73b55b83126cfb522d18c6ee6fe9"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-edge-line-pavement-ledger.webp": {
+      "sha256": "c732ce9ef913cbe38b9fcb1f228cff7bc2dbbc6f95dabd7afdfe87029aee020f"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-rural-town-condition.svg": {
+      "sha256": "08b7aeb1e9a0227bb491e4fcae7db366cac6d6a202c085315d58fcd29b6ab0d7"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-rural-town-condition.webp": {
+      "sha256": "5acd2e7c3d5661209e872467086ef6a354327be8c88f3d04a24289bbab00c54f"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-shoulder-operating-envelope.svg": {
+      "sha256": "f0cd04de1154d3acab7e56810970dadba8913cdbea199af38bb6e97279f9c258"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-shoulder-operating-envelope.webp": {
+      "sha256": "611fc3a759bf09c62c4777e96b6183a9b17b2016f8362f0fee7fa6dd32884f35"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-structure-width-continuity.svg": {
+      "sha256": "1612680337bcf25151381ee885dc00305c2fb6eee9587dc6695b25a3ab660974"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-evacuation-structure-width-continuity.webp": {
+      "sha256": "361283db8c5e10fd00350bbac442c22a4b3679a50ad7df6678064ed6f72769cc"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-hdm-traveled-way-roadbed.svg": {
+      "sha256": "190d3fde893858a643932d9c76ea4f5a67d86b1f0c3bd7dd7e25e20582fa68b5"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-hdm-traveled-way-roadbed.webp": {
+      "sha256": "e739bd27f307d0bca37098840ed60835476ed1bfead8f9c5bd3bb6219c4f889d"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-inside-outside-pair-budget.svg": {
+      "sha256": "3105852b55cd5df4395f6c293aa973691c8cf55cd23a1b088b4915e7290ef080"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-inside-outside-pair-budget.webp": {
+      "sha256": "1dd276e4a47adc95376634368812b138a78fa2b3e2164ac8bf8f3d691a43aa52"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-interior-speed-budget.svg": {
+      "sha256": "035a923555d2672e80c235d4b6d77eed1eeb53e113ac50f3134a7d65567108b9"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-interior-speed-budget.webp": {
+      "sha256": "55bad734b916a1cc7d768ccac4f6f80fcd0def97aee1befe42b7693d60c83d29"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-parking-composite-width.svg": {
+      "sha256": "73d2f5ed98d62b4c6e3205771ff575b85481682f85903265bb7f6218828af514"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-parking-composite-width.webp": {
+      "sha256": "d17775e8763d354d46a7b5ecb687e8a78c3264a9e52819f809aac343550fd43e"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-parking-within-shoulder.svg": {
+      "sha256": "16be5f04c2373ee32de4060af6142e51668c2435d2f284a6003490ce16932787"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-parking-within-shoulder.webp": {
+      "sha256": "64ccbd833e69a59685bf5e36c1cbd34b6e51018e14581c3a0ea2fc2c2a0d3c76"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-rehab-bridge-shoulder-target.svg": {
+      "sha256": "60f4037bdc1179eb6dfcbccc61f9d8c1f7bdca5a377efc956bd7a3e39a26db9e"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-rehab-bridge-shoulder-target.webp": {
+      "sha256": "c89755360b956f6a59478e7f58866b6473f3a74bbc22d448a217975ae21d2db1"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-rehab-shoulder-trigger-target.svg": {
+      "sha256": "968663b170ac6bac6bcdf591b8617e1742ed74d8b246e497acc62e3b3c7d876f"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-rehab-shoulder-trigger-target.webp": {
+      "sha256": "95e68570355b4b036cfd81f60c15c020b4f2565b53a3815238d935059c32ab8b"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-shoulder-drainage-budget.svg": {
+      "sha256": "bd70447910e039cf6c435eea8901423c64c760c9232022c9bca7af69bbfe8a57"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-shoulder-drainage-budget.webp": {
+      "sha256": "a67210fa8fce51fbc9e2ca249a45e96a80828fc9039818f54135d23bc2001959"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-sidewalk-barrier-shoulder.svg": {
+      "sha256": "78edd4d8c735904a05c641e3626121f5f9e056a3b513f719d74b91f402dca448"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-sidewalk-barrier-shoulder.webp": {
+      "sha256": "e7eefa85c2e7fc8c11bc2464b099f7c2c9c9bb0d562b4446c31e77f78a112f62"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-stripe-center-datum.svg": {
+      "sha256": "6b8bb24f13de0d9e3c2abd56ffdcf050d78a1e1d91298ce2281ee73909b23fc4"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-stripe-center-datum.webp": {
+      "sha256": "e930a0b66af9d9cf84d0467b82d960d8969f148dea4e242d670a15a976460d5a"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-vehicle-body-mirror-envelope.svg": {
+      "sha256": "1d618c991217c3b07bda058caa921f0d80891c7803f7432262bb046b94aefce0"
+    },
+    "illustrations/dimensioned-lane-vehicle/dimension-lane-vehicle-body-mirror-envelope.webp": {
+      "sha256": "47c365ecc407d44378ebb846c33c3ad8c39ffcb4830cc62a8df6e9b41ff184a2"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-boe-parking-travel-budget.webp": {
+      "sha256": "eb857025fbf0cc410da7e75cd5465bc326b3383830536cec2fc905a11a289021"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-boe-widest-lane-location.webp": {
+      "sha256": "81f36bc513421d83dddc0f92227c39705cdf1028aefbc721b356b3c2aa447f4a"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-city-state-width-reconciliation.webp": {
+      "sha256": "30e729e5c016e44e3341fcc45aedefb8d7080949a5c8954617b4f879218e4515"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-climbing-lane-shoulder-footprint.webp": {
+      "sha256": "d4b48d382c7815ef3003e18cd15b723707c44e094aa57458c249e6a3f704b498"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-curb-flowline-gutter.webp": {
+      "sha256": "88b62891db5ac0938d3e4cb28b466855b64e3518ede737e8027ded5589f53838"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-edge-line-pavement-ledger.webp": {
+      "sha256": "2fe12e93987077e0177ee37d3281cd054ad969409d1bc528f21c715e4bee41a6"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-evacuation-rural-town-condition.webp": {
+      "sha256": "dc7f11e339dbf50c584a53c6090df2615e5344b495d3caa3b69c5c4d800d0e8c"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-evacuation-shoulder-operating-envelope.webp": {
+      "sha256": "3585d3da32c370a559d37aae1c078239e87182497c2c848272ac7e190c1632ff"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-evacuation-structure-width-continuity.webp": {
+      "sha256": "a1cc048bec36e36c65cc03aa1f30b86759af9e83edae49a0b88a23eb1bc315d6"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-hdm-traveled-way-roadbed.webp": {
+      "sha256": "c6c295f28a90c67fc5d00e4ac930005b6fdf7b1920e18bbb2277da9ce6f3efb5"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-inside-outside-pair-budget.webp": {
+      "sha256": "8ef6ba94e6647637b381b50febbb1b22a57a5a04b8b15c4543a03a3edd5f477b"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-interior-speed-budget.webp": {
+      "sha256": "ef0816f4c91c2fd63ed603560a0c60bae3980f06b00b10344f32821489b25431"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-parking-composite-width.webp": {
+      "sha256": "c1a06696e1d2dd031ed2fa13d96e234925674c7f0f8bd5c76e7711507d0fdfff"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-parking-within-shoulder.webp": {
+      "sha256": "87c9d1b0577d6c2c3b49cbe84c3a0e1b0d14d0178acb9fff66f9e10bd3146d3d"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-rehab-bridge-shoulder-target.webp": {
+      "sha256": "55268ce33fc7af110fbf2a85398f2ac726e1515af655f207d2e8af8a0d57b6d2"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-rehab-shoulder-trigger-target.webp": {
+      "sha256": "183750d483d0ca73d2a0bc0dbd422ec8576cd49212f1c61f8df6f389d3b55971"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-shoulder-drainage-budget.webp": {
+      "sha256": "0460d451889511ade10a30f3afc2134d2cc53000698c5d2c2349a3b69e4d1ed7"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-sidewalk-barrier-shoulder.webp": {
+      "sha256": "6203fa2b78bb3ba3a7f2a72ca27926d54f427405dc72cafe512485478dbed753"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-stripe-center-datum.webp": {
+      "sha256": "728555eda2c20c1390985aa95acab96f70af6428dec3f1a6363da26c882caf64"
+    },
+    "illustrations/dimensioned-lane-vehicle/thumbs/dimension-lane-vehicle-body-mirror-envelope.webp": {
+      "sha256": "6df5dfbec616c36f51fbcf0325d15f1942109c7624b5fa4f9a795ea511044268"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-advance-yield-line.svg": {
+      "sha256": "870109a1961fa6398cce0549a6de20367d09bdfe6d353c0147e18c0ec56e1fde"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-advance-yield-line.webp": {
+      "sha256": "13b480c99a998363b68ebe92c29abf3413ce389f47f66326efc01f51600f44ba"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-crosswalk-bar-spacing.svg": {
+      "sha256": "bcd0966f23e07998701c44970f3e9ba791708e86e46f911469677c7ec4518024"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-crosswalk-bar-spacing.webp": {
+      "sha256": "067a1507969e1e9ce23255f900d68ca93251f501c7abc56c7122d85645df5469"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-lane-reduction-taper-calculation.svg": {
+      "sha256": "513c60d554fbc9b73baba53f2a75b4a6782ea67a0cc843e44c3b8f7efd79fcdc"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-lane-reduction-taper-calculation.webp": {
+      "sha256": "2c6fd3f03b4ff09727251de4519f316fbc3a533bdb23bd6601f90cc7a2745ddd"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-longitudinal-line-cycles.svg": {
+      "sha256": "4d0509ddc1027df0061cd4fbea5321ceb612bad411340304b15e2d4ecf075df8"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-longitudinal-line-cycles.webp": {
+      "sha256": "20289d16da9059c1c509baa8b9bce205df86b49249197c50d73e55b35f5b75ad"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-night-cone-bands.svg": {
+      "sha256": "a818b379eca156d70814a46565698cd5648d0134959a55f8d7e320fea797cd46"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-night-cone-bands.webp": {
+      "sha256": "e65e4b17cb539ef4a0adbd403a4d2aff0df4df353e8046dc3af94493cb7276b1"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-obstruction-approach-clearance.svg": {
+      "sha256": "080a06ad6a8bf9978916349fe6d1d923b799b9b6ca5449c0bc7f4a8c2b90bf9b"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-obstruction-approach-clearance.webp": {
+      "sha256": "4052dea7f0a33b13ab031023c4bcb39048602c5597001137162081c53696895e"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-painted-double-centerline.svg": {
+      "sha256": "35963e7069c1204bcb51a4deeb47069d707f65badd259c020121ed706f9f0acf"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-painted-double-centerline.webp": {
+      "sha256": "f7554c1bcab110df3765267b48e64d4b7abd0e8eddd10bcd213646d0a70325d1"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-portable-rumble-strip.svg": {
+      "sha256": "3d5bd8073547f73aed46bcb36955064ed64910a0323993a0ee832cbc9f4e41d0"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-portable-rumble-strip.webp": {
+      "sha256": "7cfbaeba5b25d9219d689f7aa50755b6d2640a5109658971618ebcac29ade8d5"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-bicycle-clear-path.svg": {
+      "sha256": "ce3bbd3318846d42de0c13e62baca8ee32b6fd295c5f308ee98500bd372d44a4"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-bicycle-clear-path.webp": {
+      "sha256": "259c4f7b8356c07e2af0cf08aab66f4b13e5fd1a405558c20ed34fd03ddf7e38"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-skew.svg": {
+      "sha256": "e7d136e7b6fedf880080d2b2ad5f5c434b1fbe3928c5fd1bd4085d812217d7eb"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-rumble-strip-skew.webp": {
+      "sha256": "fbce3646919324a2b61ba0fd9f27c1c2ac3f3a417097991e19b0a7562e591583"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-stop-line-setbacks.svg": {
+      "sha256": "b5955ccb9fe03a07f072b3f75c2e09cb49d13dd7a2e18ac9d5e91b137d587fa0"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-stop-line-setbacks.webp": {
+      "sha256": "c26571fbeaa8b72c922624225fc531b2ba362c7dca6a87d034e4ff8bf9f03651"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-island-passage.svg": {
+      "sha256": "d6ed539ea7bc59f1746eec2aff5347698f66760ce07e6bad84ac7134964c8a4f"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-island-passage.webp": {
+      "sha256": "fc68555d67fa7aa8f4f70c2266ad5f356efa6e502f4522ca8704db47da65ad5b"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-marker-groups.svg": {
+      "sha256": "d6be879ab37bc75bfd7bfa2a8e1cab5a3c8d98e3dd32298967f01961e84bf1d8"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-marker-groups.webp": {
+      "sha256": "451f1b8df582a9b61dcd68018118ab451a6ccf90c7fd207225c6e2056d6854c8"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-passing-spaces.svg": {
+      "sha256": "17c649e6ec82dd2deb22b30e64137e87391c2ee3e0e4d1a2bf639b3ca7f589d2"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-passing-spaces.webp": {
+      "sha256": "30a9bf9740400568665aefa1c93d308828b3e676a849db236626f1b402562317"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-pedestrian-edge.svg": {
+      "sha256": "97ebe2a02489e93710331ae5176c3592ce2e61f6fd08bbd4cde254a5870edc42"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-pedestrian-edge.webp": {
+      "sha256": "3cff8858ba64a92beaf4013fae2658e8bc64546ba5d28057eb602672c3d5128c"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-solid-marker-spacing.svg": {
+      "sha256": "6e6c10b58121f18623ea6c1b5da96f4111975743606b4be656b4c39c98bf923d"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-temporary-solid-marker-spacing.webp": {
+      "sha256": "c28828b23702795775fbaf8e6b4e896dd542035ad90f6b95b2624cd97f4cf7cf"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-tubular-marker-bands.svg": {
+      "sha256": "c09be2e85fa6921cad175f4b0adf8f2930bbe55d084b7a5124fdabb18e8b5737"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-tubular-marker-bands.webp": {
+      "sha256": "7e74e4dc4507b2947375295ccb30ae2007e17ce418ea1c4fbda1ec27d9799428"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-work-beyond-traveled-way.svg": {
+      "sha256": "d6a8d2b173af143d61bf48a6e238079f235446dfb71bd2d841e4883bea238ee9"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-work-beyond-traveled-way.webp": {
+      "sha256": "c36f09f90ea7c3973d3f318d09ac0e416190440d6cbd2f298416a7f8ccaa9552"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-yield-triangle-proportions.svg": {
+      "sha256": "870acf62a66f3b42b92919eccd5ba02767b94a04c1bf194b88cce47f69dc8058"
+    },
+    "illustrations/dimensioned-operations/dimensioned-operations-yield-triangle-proportions.webp": {
+      "sha256": "9eaa9bea906b8ab38bd9c813cc2c5ffa92cefa7f090acf0b6db4af3543a77a11"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-advance-yield-line.webp": {
+      "sha256": "550b4d575344885948f067a4165a37e89e6a9444faabdf1b77d1282f789f2a26"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-crosswalk-bar-spacing.webp": {
+      "sha256": "6718b80d78a2b4cc69ca67b3a93eb61f80cfc3c67da5d95102e76471d32a11a2"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-lane-reduction-taper-calculation.webp": {
+      "sha256": "c3a4f3ce503f36892d10f6e7139a539ffb86dcab8b01fd5a764bf80927084993"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-longitudinal-line-cycles.webp": {
+      "sha256": "7eb56006fd0a3b18f7d2394df036e7e95e03bf6931520f2a722cfe8289eef6e3"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-night-cone-bands.webp": {
+      "sha256": "7ae307a48992b166754200b01889927a90d01342fc2f20b74092e39fe2a0550d"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-obstruction-approach-clearance.webp": {
+      "sha256": "73c0d7edd4df70bd2ef0abbd32f3446ec19aca7a47fa1a3fb7760027da3e1dd2"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-painted-double-centerline.webp": {
+      "sha256": "ef83625939372d9c8905ae0b2a52a85bd442349e5fe071f4b5fdfefbd7057c0d"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-portable-rumble-strip.webp": {
+      "sha256": "fa01f17fdf73cd983cd7fec1472095821017974623a248151b6713f224a19d37"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-rumble-strip-bicycle-clear-path.webp": {
+      "sha256": "ca622a1e05d9cca2455efd828fa7d1e9a0224d7de428029134425e4da7473c53"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-rumble-strip-skew.webp": {
+      "sha256": "8374b21d3145970d328b306abb55775329c53ad4b5133b2b36d44236bb247c90"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-stop-line-setbacks.webp": {
+      "sha256": "5c0bfa56c80a43e45602b476e402a5b20d3200f0c854d692ddb917640cf72a33"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-island-passage.webp": {
+      "sha256": "754729fe0e9ac27a690f2d9b29aebdf6a3753acc61d551e35ad4283bb9aa7acd"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-marker-groups.webp": {
+      "sha256": "2c35425a072fa563c5cf14cf6fb2c0f3efd4576d53a12474461767ab147cd8cb"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-passing-spaces.webp": {
+      "sha256": "996b1464560b88611cab8bb9a0f137f0432044d172b1fe2d59b3e72778e4db0b"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-pedestrian-edge.webp": {
+      "sha256": "1733cd48fb2da2e839f7873a9ae30fad3a5494735e04a77ac14ee98f882230c1"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-temporary-solid-marker-spacing.webp": {
+      "sha256": "f7227b21fef52eae49df35907c1adccc320ab40aa1e0aa7968734c49e64452fe"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-tubular-marker-bands.webp": {
+      "sha256": "549727b41d7cd5fe36b42f5e81d5bb446c47afb3394d6054776d3b02a1b1b8c8"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-work-beyond-traveled-way.webp": {
+      "sha256": "23a6c1cc35d05ce0373a1f3617a9a0431d63e2a4f90354e9ea8fb727e978a229"
+    },
+    "illustrations/dimensioned-operations/thumbs/dimensioned-operations-yield-triangle-proportions.webp": {
+      "sha256": "5e7f2bf45a98f8db6b6ce0763a77dc32271ff257d3d77e5ea54c6f1f67b4d85f"
+    },
+    "illustrations/dimensioned-signals/dimensioned-adjacent-crossing-distances.svg": {
+      "sha256": "62c1b3b940ef9a7763db66623b9ce947c89d6565a9b2479aae43629c5f787b3f"
+    },
+    "illustrations/dimensioned-signals/dimensioned-adjacent-crossing-distances.webp": {
+      "sha256": "719d2a67c65ed419e684bd2fb6f1a9c9f05d0c5e24e8a8a1073c185671cb7eb6"
+    },
+    "illustrations/dimensioned-signals/dimensioned-aps-button-separation.svg": {
+      "sha256": "0f76b025a145858132ef31fff629a0df8ec0747ca7409cfde407cd43128758f1"
+    },
+    "illustrations/dimensioned-signals/dimensioned-aps-button-separation.webp": {
+      "sha256": "6394c969e7d9e21552df8d31afd91b9dc1cdd91d6477152ec72181a3a88923f7"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-mounting-envelope.svg": {
+      "sha256": "217202b884b1679cd05e18e9cb28104432cca98f0362fc2bd349d4940bb23711"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-mounting-envelope.webp": {
+      "sha256": "71857ff2251a7efb5a21bf0b4d89d83ab12b137d86e70aaf28b98951ac2f9208"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-nearside-distance.svg": {
+      "sha256": "f1bc005d092a000fbd79b6f92d4c2ff1ea3dd61990cad255b50785f03d5a6437"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-nearside-distance.webp": {
+      "sha256": "1e3a9228618a2a89b19a1fecab33475aff53aa445ca4e563be58bdc24be32a3f"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-vehicle-face-spacing.svg": {
+      "sha256": "6c9d3e936e69e082450cc71f029cfbdbe54c76cc9d23a8e6b2b16e59e080503c"
+    },
+    "illustrations/dimensioned-signals/dimensioned-bicycle-vehicle-face-spacing.webp": {
+      "sha256": "3f595bd618fda408c8df4d58dab9e2e2b1621da7202c90ac5ba7142a81530bc6"
+    },
+    "illustrations/dimensioned-signals/dimensioned-end-road-marker-datum.svg": {
+      "sha256": "ad5513ccf339e4dd47e4368d0cd64116fe42fb282df7203b4d6cdfb1d45ed567"
+    },
+    "illustrations/dimensioned-signals/dimensioned-end-road-marker-datum.webp": {
+      "sha256": "15fe3bf22be1d84aad6a84a9f4c0a9c98f72f03262f14a6d62b3197e4024c984"
+    },
+    "illustrations/dimensioned-signals/dimensioned-low-signal-lateral-offset.svg": {
+      "sha256": "3c732a3f39d48d012b71708ad0001ff5fc9e156f945ebaf9bc97595593b3892b"
+    },
+    "illustrations/dimensioned-signals/dimensioned-low-signal-lateral-offset.webp": {
+      "sha256": "4cb905eb7bea8cbce1b52d288a5b69fc22f098bce8f4ea54dcd7239d1de44f22"
+    },
+    "illustrations/dimensioned-signals/dimensioned-overhead-sign-clearance.svg": {
+      "sha256": "0a462ce196a8fe70f62c21c9f64600f74e9e06e13e161b76f52d9014523a4693"
+    },
+    "illustrations/dimensioned-signals/dimensioned-overhead-sign-clearance.webp": {
+      "sha256": "7619f9d3cc214c6df941fe1c592ddede0675988ce6724817fb12f92e7881e6f7"
+    },
+    "illustrations/dimensioned-signals/dimensioned-overhead-signal-clearance.svg": {
+      "sha256": "7f88bf75eb1b71866fbb4c4d98d4f76a170a0eff2ee42185c283eba792c5f9dd"
+    },
+    "illustrations/dimensioned-signals/dimensioned-overhead-signal-clearance.webp": {
+      "sha256": "9607b51ea9f552e4fa97504a99cc81975db55beec52714a0c512376ac7ec33f8"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pedestrian-head-height.svg": {
+      "sha256": "5d23c0eab1dac63d0242f8a85baa62e73a93e00a06a033b209d6016c088cbb2c"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pedestrian-head-height.webp": {
+      "sha256": "df0b2483df5d11231a91000953e526c3e62a7457f1a8720a64253b90802dec66"
+    },
+    "illustrations/dimensioned-signals/dimensioned-phb-clear-sight-zone.svg": {
+      "sha256": "e2808b1c0fccca4ade5769c018648b77220abaf8ae5859ccee3b74144b541b83"
+    },
+    "illustrations/dimensioned-signals/dimensioned-phb-clear-sight-zone.webp": {
+      "sha256": "9bd62bbfcd7ce2c38cc5212e52d4a38a3f46ca1b806075e7dcc3fee336de2fc7"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pushbutton-height-clear-route.svg": {
+      "sha256": "1705793e4a2b887cbe1ce10da696a8d8a443b3366ad1b83f59154907e04ea1e6"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pushbutton-height-clear-route.webp": {
+      "sha256": "d06f3362190015f278d981a3be216d05e5a95db426e83a190b94c6ece72e9528"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pushbutton-location-envelope.svg": {
+      "sha256": "b4db9e25c479026bf1c97d6ebc96f696fb21f861628c1e11c6462009a1c9e106"
+    },
+    "illustrations/dimensioned-signals/dimensioned-pushbutton-location-envelope.webp": {
+      "sha256": "772d6450ce925bc8447ac2e294831bd011572f14ceaf742069ad355e166e840c"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-device-lateral-offsets.svg": {
+      "sha256": "88906885df13e7f1d47379ff7232af0b11a81235377d95a4a5962aef9c946fcb"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-device-lateral-offsets.webp": {
+      "sha256": "cc50f0032454d7994df7bcbc80c2f92a42d213b4289af1e8bb978201771bb16b"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-gate-sheeting.svg": {
+      "sha256": "0171ae27c00614b7d7e51fa2fd105b31728af32027e7929ab86d5b10dd4e719d"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-gate-sheeting.webp": {
+      "sha256": "7ff36708d238e6a307989aaa68598736b6c69bc0a3c3555a3e8b7d5637326881"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-light-foundation-datums.svg": {
+      "sha256": "ddce0df92e71d04116de01d1ab1207d44f2274a986d12c6c6d4bc9a3607dcf66"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rail-light-foundation-datums.webp": {
+      "sha256": "77fd12e5ea96f20bea788b7ee69588e2504d2cba973d028b3e0262aac8bbdbbe"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rrfb-indication-dimensions.svg": {
+      "sha256": "4fe108a72a32276a3e4e1f8f131ad34f9f408ff72291e1190bba65533856b774"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rrfb-indication-dimensions.webp": {
+      "sha256": "29590d7cc1818931fd8e5a7d4eb1a06f94b95bc4f5b1d7a93d9e8d3acb69f111"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rrfb-mounting-exceptions.svg": {
+      "sha256": "f10db5b08f625e2e5886967ee36d319bdb44b45971c7b1b0b8ca52e2cebc5f27"
+    },
+    "illustrations/dimensioned-signals/dimensioned-rrfb-mounting-exceptions.webp": {
+      "sha256": "3816e38af3db415ba3041188d8320a63c7562c59e05e1177030ba4adc568a4ad"
+    },
+    "illustrations/dimensioned-signals/dimensioned-secondary-sign-projection.svg": {
+      "sha256": "7bc972501fc7e6fae402b932c1dc661f118c870ac679f7e57d316b23a1aac055"
+    },
+    "illustrations/dimensioned-signals/dimensioned-secondary-sign-projection.webp": {
+      "sha256": "edd2d3a00fd762f1369699ac9c59a761e3713420ccb9ca206682a4300ff58b04"
+    },
+    "illustrations/dimensioned-signals/dimensioned-side-signal-height.svg": {
+      "sha256": "b6e63d36b20594c6080db4e3b2136b1cc6e86e8b00792263d46b42eeeb4be0d2"
+    },
+    "illustrations/dimensioned-signals/dimensioned-side-signal-height.webp": {
+      "sha256": "1c179acaa13ea8b1262b85cbbfb9a095beb8782d7ebc4ebf66622234b7224958"
+    },
+    "illustrations/dimensioned-signals/dimensioned-sign-led-pitch-diameter.svg": {
+      "sha256": "d8146f79d20223d799cc8a1d779ce6f60db9fda768b3dde57c062fe3bcfe4250"
+    },
+    "illustrations/dimensioned-signals/dimensioned-sign-led-pitch-diameter.webp": {
+      "sha256": "97871388379294ca5de452ec42c4c14a730ae3f5f203ad5a2c7a9ac565e0f2ce"
+    },
+    "illustrations/dimensioned-signals/dimensioned-signal-backplate-strip.svg": {
+      "sha256": "6fd58896c29de67e3b5157a71113b7a4e983db2ce9e65f7fdfb2f86cae71113a"
+    },
+    "illustrations/dimensioned-signals/dimensioned-signal-backplate-strip.webp": {
+      "sha256": "19d0e458583cc0b200272daabe1d2fb8369f741e14a46f8da450d192f21b9716"
+    },
+    "illustrations/dimensioned-signals/dimensioned-signal-face-spacing.svg": {
+      "sha256": "73a3f828703fc4483d2099f16d2bad536ab02a342c6c10bae5117c9d677fcae0"
+    },
+    "illustrations/dimensioned-signals/dimensioned-signal-face-spacing.webp": {
+      "sha256": "cc9339363406f3f8fb7cc5c1bb147aea5ecb33750623cd415f75091f4638605f"
+    },
+    "illustrations/dimensioned-signals/dimensioned-skew-track-clearance.svg": {
+      "sha256": "73d9e8e38d48553e2ae19f82e726e543783a31c08f0797028e9a6c973f9535a1"
+    },
+    "illustrations/dimensioned-signals/dimensioned-skew-track-clearance.webp": {
+      "sha256": "027c927923725eab5217d317a6ef5ad946d9b8ec36b57c9881fcf7fbea0eae67"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-adjacent-crossing-distances.webp": {
+      "sha256": "91ec6dc8cd1b42eed545b11af9f6820df2355cbfa0fcddda3030f39b5ac5d77c"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-aps-button-separation.webp": {
+      "sha256": "2096dfe2e2a1f726c687da345a9b7b5a92d33f78b9d03a79d503078098a938f0"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-mounting-envelope.webp": {
+      "sha256": "f62d90a6452671a8cafea969ddd46f8e8a0cd1a33e305af296f7c25678614b16"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-nearside-distance.webp": {
+      "sha256": "33a69a90437a10da8127d6d52cdd94eaa88397fa6ac02107476238d53bfa4c50"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-vehicle-face-spacing.webp": {
+      "sha256": "fc0ca660112244948ad36a23949871f5b22b1258f799ea266d96f18ea57cbb14"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-end-road-marker-datum.webp": {
+      "sha256": "5de7b2fcb896853984ba20e6718d5938ba5e82659e9f5189c56f72c6be90688f"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-low-signal-lateral-offset.webp": {
+      "sha256": "ec368573028bcb36ca3faf3eaa7620111eba6e1500fb83b6d46c1ffada8160fc"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-overhead-sign-clearance.webp": {
+      "sha256": "113c1d25719c7dc972b91523134d363aa629d6b10793774c86d3017f8fefa430"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-overhead-signal-clearance.webp": {
+      "sha256": "076322020399398412c1c2f678ba1ce2f63409be009d1b3e8e5c03b8da04c8f5"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-pedestrian-head-height.webp": {
+      "sha256": "ef41e785a6c1971bc57777d853d46bec345c086a609fba72ab65f277b6cd120f"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-phb-clear-sight-zone.webp": {
+      "sha256": "3425507bc6363c092e4b767c9090f8862db9bfe3bf5bc332b0776da6e03f7ea0"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-pushbutton-height-clear-route.webp": {
+      "sha256": "ebd95457673a772ce55d69ac69bfb7de0994d0c72883a0b46497f86aa6c4e075"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-pushbutton-location-envelope.webp": {
+      "sha256": "8e815780b18e7d68833b6320ec99e170b321febd3f47e4eb740c6fecf26d5444"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-rail-device-lateral-offsets.webp": {
+      "sha256": "08be0349e0b3ad18a42e2c0f130a83e1ca30ff6e47c81ff959914c462f972db3"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-rail-gate-sheeting.webp": {
+      "sha256": "1dc35c0c25d7270b0a7728b1077743a112b0855d20933d5d5ddf337eef7c29a9"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-rail-light-foundation-datums.webp": {
+      "sha256": "36391d19f6757f6cd5384886c9408de08b1ff953a2da91fda5d024535266ada5"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-rrfb-indication-dimensions.webp": {
+      "sha256": "cf2bb839fe4ed9797eb40f724870f5bbbce02c5168ccd7e46326668c93b91935"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-rrfb-mounting-exceptions.webp": {
+      "sha256": "ee94a36234f661d28809e70987f078ccc90e604075f458668c9f029a166da348"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-secondary-sign-projection.webp": {
+      "sha256": "f2bdaae874b0bd7bb961be81a899af21d55abdff3c9700b70453b6b604486976"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-side-signal-height.webp": {
+      "sha256": "6760c3e506809137e79da3648c7b9f767b3c62ffd597ea1fc422a2857d9b478d"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-sign-led-pitch-diameter.webp": {
+      "sha256": "28d0e8657341763bb4c441396ab9387f26f080051ec714c67c4d9b47790f52b0"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-signal-backplate-strip.webp": {
+      "sha256": "178a72221895e91cf2aae7d50b865ae338f7628e271ef69046bff718d1dcb31b"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-signal-face-spacing.webp": {
+      "sha256": "572162068a2fbec66bfbbda556a5e8cd3bddb832cd4cebfe3fadf782474db996"
+    },
+    "illustrations/dimensioned-signals/thumbs/dimensioned-skew-track-clearance.webp": {
+      "sha256": "ce89cc9afa7ed4f0f9bc0ab6746073b83b3f918dfd51067857f0dbb664ccf02b"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-cross-slope-drop.svg": {
+      "sha256": "09cfb313776004fa0db12d34f2bffee342e1aec322b28b0e1774d63894a75cba"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-cross-slope-drop.webp": {
+      "sha256": "4baebab4fdb14e87614571d72b4266a2882bfc99f973f463a06735c290a96b20"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-horizontal-ramp-run.svg": {
+      "sha256": "7f50159d7e8fe6bedfc86fcfbf7e69628911d23d5e4e79fad7c3888e82874630"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-horizontal-ramp-run.webp": {
+      "sha256": "313b20c431300a16c842c80bfc6dbeca85a65a61e894c23a4a3dbb8e42788dd7"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-ramp-inside-face-clearance.svg": {
+      "sha256": "337ccb5436173ed582a4c2449c235c9d09120a73c3f38f499dfdec401afc288a"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-ramp-inside-face-clearance.webp": {
+      "sha256": "fe23671879fa82cd77c8fbdf1834342ace6d6fc58c850571a495a20abec5b476"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-ramp-run-plus-landings.svg": {
+      "sha256": "89c7780d2136d581eaa99d8c719bfd6ab6119d73e8b84d7d20538dd0cf9932de"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-ramp-run-plus-landings.webp": {
+      "sha256": "54fed1b8521d9e58273f5c04c844de3afa446591d9493e04f8725bdfcccb0f39"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-turning-landing-and-rail.svg": {
+      "sha256": "a6432ef8471f18299ff29283deefd6195381d221230dd6f39d7e296e94f9d647"
+    },
+    "illustrations/dimensioned-streets/dimension-ada-turning-landing-and-rail.webp": {
+      "sha256": "8be90282900d48b4abfe39334500b5be85d58497f7b903baea80b26765f3d905"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-gutter-and-usable-lane.svg": {
+      "sha256": "3334a8104e6789680a829ffb5776235bfb862a931f4c01e22c89d558437c1cbb"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-gutter-and-usable-lane.webp": {
+      "sha256": "43d6a69745c029f3d3b8975ff3bcf54e0f9b78c1ec6e0d7ba0e37ddb073089e0"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-local-narrowing-and-taper.svg": {
+      "sha256": "5c65d0f5359482baf0a06dd04eb5bc2d11b1d8c4749d81e09401f0986d3987fd"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-local-narrowing-and-taper.webp": {
+      "sha256": "28919b41d8287d1158e2c1adfb89e389bf597e333da683ab498e1d3f564943e3"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-object-offset-datum.svg": {
+      "sha256": "f6fb5a1a44f0285db094a5d7524ae7d7ac12d9cb77c4fc0e0c0e8abfa8b75dc8"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-object-offset-datum.webp": {
+      "sha256": "01a1c6e085cfbd7544016b68c95f4c3346943bf04d1c5f7b904f75d601d8fa7f"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-parking-buffer-versus-opening.svg": {
+      "sha256": "065432cefd5bb353009891677a0f0bed95dcbe6e473fe062d5791ba7b6bd34ec"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-parking-buffer-versus-opening.webp": {
+      "sha256": "8ccbbe305a0492731c2dd4b512b15eebf1c84fff21eca72a2b33d4064cd9d3b3"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-raised-separator-inclusions.svg": {
+      "sha256": "31df304787e89b62784fc13c7d9e42977f40748466082ae4c6ee5b111865cf66"
+    },
+    "illustrations/dimensioned-streets/dimension-dib89-raised-separator-inclusions.webp": {
+      "sha256": "6f483f0bdccde1886c32d845ce1b7242d73d1783b12153d67f5dce5f0dafe363"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-path-entry-clear-openings.svg": {
+      "sha256": "362d00835c6bd28214d0e49adb002449077ff704a99a968be419d4ee3b8c9e91"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-path-entry-clear-openings.webp": {
+      "sha256": "898e57c088c40dd524b20d43b9716e002c2568a68f382dceb5bb2f316d6b729a"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-path-overhead-envelope.svg": {
+      "sha256": "84804fc1850fae6084697d58e85a4daadb0128a790c0add49dbcc5d924617b31"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-path-overhead-envelope.webp": {
+      "sha256": "6b23ab1e439dc8234388a7b55ebd4581c52c97ab2c895f6944f52908ac7262c3"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-unpaved-crossing-paved-approaches.svg": {
+      "sha256": "5227a430dee388520cdb35330a1b6cbb65d09592bb7cc41c6dd6d3d071130ef6"
+    },
+    "illustrations/dimensioned-streets/dimension-hdm-unpaved-crossing-paved-approaches.webp": {
+      "sha256": "8fc437fc78431100ba001ffa985528869ce2986611e979a883fc3e4ad115cd0d"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-bus-bulb-usable-length.svg": {
+      "sha256": "2a688837cdca60b5c61efee54286ae6261bdfe90b7f883757e490ea62e60355a"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-bus-bulb-usable-length.webp": {
+      "sha256": "df0f9ffddce5b312c6aeb0d25630a679d1e4b4c3896fc1d5b5dc72f15a3703d9"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-chicane-drainage-slot.svg": {
+      "sha256": "438bbc51795af8ae9f5c056e5e5cdb2c3cf799ebbbda00c208d4b8b89e3e8efb"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-chicane-drainage-slot.webp": {
+      "sha256": "4c32008f23ea5024638f17a596877966b0770282e822920c26674bef37b659aa"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-curb-landing-depth.svg": {
+      "sha256": "a36eb17200193afd333a8c8a0c1986c9e2b08220521a33a06fb9c85e9b01120f"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-curb-landing-depth.webp": {
+      "sha256": "60dd534a3a37f49665ec7b1a22f5507f17c8c13afc7ad259eba75e6528ed406b"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-gate-property-line-setback.svg": {
+      "sha256": "f973a8f41aa984d2fa3194e6c9b632f9508c860a1333dcc9edc169fd0ef09e89"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-gate-property-line-setback.webp": {
+      "sha256": "01fb990880510cc6c2a7e0e5300886405d480f6447242360e5c6b31614b37dbe"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-meter-front-and-offset.svg": {
+      "sha256": "711215195c0e8c926de6430fc50012cb4684e417e6d25b8b086d204d71bba8f3"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-meter-front-and-offset.webp": {
+      "sha256": "fbab992befab196d469804d3228c3bcc256c166efeef4e6069b57d94954c2b5e"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-multiple-bus-clearances.svg": {
+      "sha256": "18f34590a0756a0b232d357ffd714cfd3f8f5027723f393c02766988d5924f71"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-multiple-bus-clearances.webp": {
+      "sha256": "45aba786281231f551f1fecbab1db51b937ca4b6943184b468c105c4ecda113c"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-parklet-end-protection.svg": {
+      "sha256": "fddfd159eed97d74a1207a2a4b5b830d8e26a8b0baa667d4374b76d2377bb80f"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-parklet-end-protection.webp": {
+      "sha256": "024729285ec292c76fb7fbb0a909d4657ec65f73fec4e3bdbbde3fc27277a7c7"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-parkway-convenience-strip.svg": {
+      "sha256": "7bc376175eabfeea323ade59d71f9a2fa2c354e4dc52e8da633f5424aa9ed16c"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-parkway-convenience-strip.webp": {
+      "sha256": "0fe06e8279527bee94c79121b2164c3d4b2772ad9e9031c7f3c7a13dcf6853e8"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-pay-station-spacing.svg": {
+      "sha256": "f06895fbdbbe5858e33509fdfd33f64ca281f8e962b5e95d40c54912025ace32"
+    },
+    "illustrations/dimensioned-streets/dimension-ladot-pay-station-spacing.webp": {
+      "sha256": "f5fb072a7013e104e52898f599dd89af7119af1e83671d06267eed5d8445c2b7"
+    },
+    "illustrations/dimensioned-streets/dimension-prowag-boarding-area-directions.svg": {
+      "sha256": "7d99260118af230ed8768f74ddff184f0528b235a9b442ef3483ae5207a8c893"
+    },
+    "illustrations/dimensioned-streets/dimension-prowag-boarding-area-directions.webp": {
+      "sha256": "4d33ff3a0f67ca9667aed114be6e231789fec85c2f21d614a2b2448945282154"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ada-cross-slope-drop.webp": {
+      "sha256": "5942617593a4ce8267e334ac065f4bef909544016d85c942ce1abe7421201f39"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ada-horizontal-ramp-run.webp": {
+      "sha256": "1018f2a521ef7b6c56da04e1bef3dbb419171c6aabed5b42d13ceec930570b27"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ada-ramp-inside-face-clearance.webp": {
+      "sha256": "11c4ab15e4f90538666d78701f8e481124af0d5fc1f8bebb87a8b1b78880f2bd"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ada-ramp-run-plus-landings.webp": {
+      "sha256": "f3e1444f63ea94adf011e46d8b0cd8da5c4f5986295c1e4f94715b5bca9d4881"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ada-turning-landing-and-rail.webp": {
+      "sha256": "45ada87fe6f74c8b77a9006bf62885717500b0d3104ba74c4ffde66e34dd6292"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-dib89-gutter-and-usable-lane.webp": {
+      "sha256": "a3b7d86738bc31ef0b7b945163122d60b5fbb51c1e0af94bb92930122433849e"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-dib89-local-narrowing-and-taper.webp": {
+      "sha256": "902021fd5e2b925339563b5dc65d4f7ba905b05d5937e5f4a2194d5413296e6b"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-dib89-object-offset-datum.webp": {
+      "sha256": "ca5145c5d0137dec2bc9109133f55e69891e6a1d66e55c91920a58963d395df4"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-dib89-parking-buffer-versus-opening.webp": {
+      "sha256": "b8e024409ae282caa2c0a06dc3578b9f4474f81d7a50d5cf6eca054cead1d70b"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-dib89-raised-separator-inclusions.webp": {
+      "sha256": "11c91001b50db34f1c09f360bc1445d1b6a126ccffdad90903ee232e15b50bb4"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-hdm-path-entry-clear-openings.webp": {
+      "sha256": "fc3d295276853d39700d3f31f19e543146c15c9afb1a29c3018f1fe9bedd0dda"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-hdm-path-overhead-envelope.webp": {
+      "sha256": "f2d13e0bc8a87894996de0e9a7358120caf7c9c686fab8b97932db2c315b390e"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-hdm-unpaved-crossing-paved-approaches.webp": {
+      "sha256": "ff905ca90c8fb265e32932996b1aa5d1b00afdaf91f16109164755c3e00cdbff"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-bus-bulb-usable-length.webp": {
+      "sha256": "98498e8176a3d98b75ee0a654d6c9e7f839c5cd0decf1e8bd3d46fd3ad50fb2a"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-chicane-drainage-slot.webp": {
+      "sha256": "0ef038d0bb75a8e3624d39f86fbc68787eb3037570f51b10673f26cf48a09ce8"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-curb-landing-depth.webp": {
+      "sha256": "e2deb6e17d4c0d104d72320b48f1cd96d690a5fafbd56db883313630b18a3160"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-gate-property-line-setback.webp": {
+      "sha256": "a2e8b5c9180ac43798bdd793c8ab09f38ee5bab776d89369b9d2c1ace9b791f9"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-meter-front-and-offset.webp": {
+      "sha256": "a8c8903d8519c832cb87bd03408d38145bceff1e2a5b186238205a87614546e7"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-multiple-bus-clearances.webp": {
+      "sha256": "7776d539b28374f2b6f0851b4c53fada0eb5fe1e8153c968807ecd59a9961d29"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-parklet-end-protection.webp": {
+      "sha256": "b8637a0f73a33696556022f101cf0cf724ae29b9185ef4b1e8ada10da54fb8c0"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-parkway-convenience-strip.webp": {
+      "sha256": "c1f3d1c93c50ef302584cc8a2805764a7f50eaa01963e2d07dbd8417ff697428"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-ladot-pay-station-spacing.webp": {
+      "sha256": "727442e0e6a347ca4b1531fc8b81e1a30090a5a5f9cede2aa5823c2df250a2a3"
+    },
+    "illustrations/dimensioned-streets/thumbs/dimension-prowag-boarding-area-directions.webp": {
+      "sha256": "57311fd7631aec54c033b5d57e37980846a3831e7a47e1bdf4dd4cc90ad9e153"
+    },
+    "illustrations/guidance-operations/guidance-operations-california-temporary-stripes-have-a-prescribed-short-segment-pattern.webp": {
+      "sha256": "d450597dc05e7dc3bccc6d11e144e237e5a9fa8f35061c17057bb9c84e217b56"
+    },
+    "illustrations/guidance-operations/guidance-operations-pavement-retroreflectivity-uses-defined-light-and-observation-geometry.webp": {
+      "sha256": "201d30ef43b0cb691ce3d4e3120b6808a4345d3c4cce541400e8cd50da14cd87"
+    },
+    "illustrations/guidance-operations/guidance-operations-portable-message-board-mounting-height-depends-on-location.webp": {
+      "sha256": "0cd5247026f9b827ca4ca8bab569cfdf3332cfab1fb512b34c95f270c81e1984"
+    },
+    "illustrations/guidance-operations/guidance-operations-temporary-lane-separator-bases-have-sloping-sides.webp": {
+      "sha256": "0e95c6cce4f59c225a0fbeea5a87081749e95646f902bf50daf275d6f0c634f3"
+    },
+    "illustrations/guidance-operations/thumbs/guidance-operations-california-temporary-stripes-have-a-prescribed-short-segment-pattern.webp": {
+      "sha256": "7848ff8c2b2c2db5f3ef22075a9ebbe2b9822dfddb75a2885a7fe1f3050d1491"
+    },
+    "illustrations/guidance-operations/thumbs/guidance-operations-pavement-retroreflectivity-uses-defined-light-and-observation-geometry.webp": {
+      "sha256": "437f847d0a6f671ea7331b611645f1b2183c8f5d1116d141c897c59ba8ed7d6c"
+    },
+    "illustrations/guidance-operations/thumbs/guidance-operations-portable-message-board-mounting-height-depends-on-location.webp": {
+      "sha256": "983186dd0c45c61b64342f6fceaa4bfdb502bd910f3f3171f2023747dbefdb15"
+    },
+    "illustrations/guidance-operations/thumbs/guidance-operations-temporary-lane-separator-bases-have-sloping-sides.webp": {
+      "sha256": "fa30cff4c06779c8c92dab5fcac19cc17065f40bc8877baa0142175adfcce7d9"
+    },
+    "illustrations/guidance-signals/guidance-signal-a-fraction-has-its-own-measured-overall-height.webp": {
+      "sha256": "839dab3d6c3153ac924b0560cda19ac5674941e01b633cd392cecb66f39c9cc8"
+    },
+    "illustrations/guidance-signals/guidance-signal-cms-visibility-and-message-legibility-are-different-distances.webp": {
+      "sha256": "d18f9b8a9648dffa0ff0437d35ac01b17647b214407e78b3635bcc1ceeef035f"
+    },
+    "illustrations/guidance-signals/guidance-signal-guide-sign-spaces-are-related-to-letter-height.webp": {
+      "sha256": "d4d8d673cd1c8eb5d1d85cc7e71bee176435533df8519846e864c972f9164bc4"
+    },
+    "illustrations/guidance-signals/guidance-signal-mixed-case-names-the-nominal-loop-height-ratio.webp": {
+      "sha256": "cbc000603377cf3197e704b500d69d05bd937abebfea02d8dc9e2edd8acaccd9"
+    },
+    "illustrations/guidance-signals/thumbs/guidance-signal-a-fraction-has-its-own-measured-overall-height.webp": {
+      "sha256": "762bc6b3fec7426d2698feb2f7f9fc8714d81cf06f4669020aa9f85ddbaacf3f"
+    },
+    "illustrations/guidance-signals/thumbs/guidance-signal-cms-visibility-and-message-legibility-are-different-distances.webp": {
+      "sha256": "c5c08680aae45f63a5422289048feb82e531bd69de660ab7b46f8a83cf18986e"
+    },
+    "illustrations/guidance-signals/thumbs/guidance-signal-guide-sign-spaces-are-related-to-letter-height.webp": {
+      "sha256": "bb7b1a3fd728bc103d351006731783293f10b74db86e984d1b8c85a7dbd1a7bd"
+    },
+    "illustrations/guidance-signals/thumbs/guidance-signal-mixed-case-names-the-nominal-loop-height-ratio.webp": {
+      "sha256": "f2678019fdea578028a5c78a82d94f1abe9afe0f5ebd90ad8e7be0cc1ec5f84f"
+    },
+    "illustrations/sections/section-bike-zone-rideable-width.webp": {
+      "sha256": "f5fc9a76cfb997c5e34e275b939d055c7fb73dff2f7c973d1fdbeabc0a4a5459"
+    },
+    "illustrations/sections/section-boarding-island-bikeway-behind-the-island.webp": {
+      "sha256": "e77bf5d696063e0edc2240386ca2f8bc0fe475698e8610f3a67c1809a42cfec6"
+    },
+    "illustrations/sections/section-buffered-bike-lane-buffer-on-both-edges.webp": {
+      "sha256": "24da4130865c078b5f6e2ebabbf9a5ad4decfbb1dbb9662a04750f97339b5088"
+    },
+    "illustrations/sections/section-buffered-bike-lane-door-buffer-beside-parking.webp": {
+      "sha256": "f867759a624a400f152c20d20bfe9e4a281b10b471e8ea572844f2feaf1e15fc"
+    },
+    "illustrations/sections/section-buffered-bike-lane-traffic-side-buffer.webp": {
+      "sha256": "a8e4c5b3a50a2412c1fdf9eff5dd921bcf7f85e1b4b7ede8490f0d40f46f71f4"
+    },
+    "illustrations/sections/section-center-running-transit-island-for-left-door-buses.webp": {
+      "sha256": "a6bf9b96871847eb4a0bd4c268a5dc0970f7bd4c4c91e95f30d34da792ce819c"
+    },
+    "illustrations/sections/section-center-running-transit-side-platforms-at-center-lanes.webp": {
+      "sha256": "2bbf799566c40b3b123170c9f5aa6ee1067496d960adbe1f986f3d3859339d15"
+    },
+    "illustrations/sections/section-curb-loading-loading-outside-a-protected-bikeway.webp": {
+      "sha256": "d1efe6c4e90879e498e59d628c9189e70c80931700a0e89020c7f5dd639c1e53"
+    },
+    "illustrations/sections/section-curb-separated-bikeway-low-curb-separation.webp": {
+      "sha256": "6a03a69da758592dc2aacecc85f9623ab5b9bdcfa0f3b922cc3456eb4c25a9f4"
+    },
+    "illustrations/sections/section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes.webp": {
+      "sha256": "9c3adfb7c66248710aae20f942a2265eff7ab29ac53fac53661ad21dd467abcb"
+    },
+    "illustrations/sections/section-four-lane-to-three-lane-concept-existing-four-lane-allocation.webp": {
+      "sha256": "7cc17d41b190c94124adc1d8d209fb23ecf424c75b6750cb59c7ef5e043cde26"
+    },
+    "illustrations/sections/section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge.webp": {
+      "sha256": "c0c6ee593a1b5d47c8ebfcd09ea2817203502794bd998eb5b01ac387119ea345"
+    },
+    "illustrations/sections/section-main-street-storefront-and-furnishing-zones.webp": {
+      "sha256": "3e9004af43cf9d611a71220a574581bbe5a167b0a287c4446c93f51631709c2a"
+    },
+    "illustrations/sections/section-neighborhood-street-two-sided-parking.webp": {
+      "sha256": "2ec625cabfa525b19a138510f58a623b07de4e2fe74b036c12069581280ebd16"
+    },
+    "illustrations/sections/section-parking-protected-bikeway-balanced-neighborhood-section.webp": {
+      "sha256": "36b54ce370b0f344c83fcd367e84ec8c31ad4235a8c8c1205d49a2006b3c0a87"
+    },
+    "illustrations/sections/section-separated-shared-use-path-path-outside-a-planted-roadside.webp": {
+      "sha256": "672618fe7d627fb80b16579f64033c6af79cdcb94e8060a6ed60992ffaf79600"
+    },
+    "illustrations/sections/section-separated-shared-use-path-walking-separated-from-cycling.webp": {
+      "sha256": "83f2d525034c5471271bcc33f059f28d54d6e42b7d129b2dd9faa80f9c0c84c1"
+    },
+    "illustrations/sections/section-transit-avenue-curbside-bus-lanes.webp": {
+      "sha256": "d6a202781233f1f7d9b38d56342c4ddef7eaef80bd72df9f81de4c34c6758fa3"
+    },
+    "illustrations/sections/section-two-way-cycle-track-single-side-protected-track.webp": {
+      "sha256": "33d8cd77375c96b2a03b58bc708afa1176ebae83c9c854b6708fc0332853122b"
+    },
+    "illustrations/sections/section-work-zone-continuity-temporary-walk-beside-a-work-area.webp": {
+      "sha256": "268e951f686e68fde6803ab2724f4c1b2ab045857f23f75f12eb4fee56477abd"
+    },
+    "illustrations/sections/thumbs/section-bike-zone-rideable-width.webp": {
+      "sha256": "126dda61a302c7f03beebcbbe4c83ce04ffa8be303e2428f7f2cdf672488c4a5"
+    },
+    "illustrations/sections/thumbs/section-boarding-island-bikeway-behind-the-island.webp": {
+      "sha256": "aefdda5d3780b881e274884946cd88480d5ca6e6bb1c6e78cff449892fdf66ff"
+    },
+    "illustrations/sections/thumbs/section-buffered-bike-lane-buffer-on-both-edges.webp": {
+      "sha256": "f9dc09fe589bff7ab411cfe9009a41fb66432797a7e5c9a47ffc6ce13b8ab1d9"
+    },
+    "illustrations/sections/thumbs/section-buffered-bike-lane-door-buffer-beside-parking.webp": {
+      "sha256": "4c75469e78d9b1500ca634e72d5e28c552a9c34700c5739ee27b65548600e09e"
+    },
+    "illustrations/sections/thumbs/section-buffered-bike-lane-traffic-side-buffer.webp": {
+      "sha256": "d0582f1a3bd870d7b292879e70d232761f60eb2c79912c0ceb9346b64e3dfa62"
+    },
+    "illustrations/sections/thumbs/section-center-running-transit-island-for-left-door-buses.webp": {
+      "sha256": "c2f991c65bd408793e43fd73187316de18e47fd4a0fabf35219d88b2151cef6a"
+    },
+    "illustrations/sections/thumbs/section-center-running-transit-side-platforms-at-center-lanes.webp": {
+      "sha256": "a0e3930c18c688442e52de9b505b2a2f90214714ccc217e7944867d08c3f6ad9"
+    },
+    "illustrations/sections/thumbs/section-curb-loading-loading-outside-a-protected-bikeway.webp": {
+      "sha256": "0ab71540e6825cd78062fb9cfa852284007daacc4b2e878d67ba34fed116a2bc"
+    },
+    "illustrations/sections/thumbs/section-curb-separated-bikeway-low-curb-separation.webp": {
+      "sha256": "233ddc9cb1f45f145a975070d0f64f3b53301fde1c746ae27ebd4a6842f15dc8"
+    },
+    "illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-center-turn-lane-with-bike-lanes.webp": {
+      "sha256": "822ad23b276009e6e2d1aa2f2ccf7e55e1cff726816a15b47e35aeda5700fd96"
+    },
+    "illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-existing-four-lane-allocation.webp": {
+      "sha256": "2612234fa98de639c46fd0fbb2f798ee4f8c6abcf2788a41ff60b7d9ca037ab0"
+    },
+    "illustrations/sections/thumbs/section-four-lane-to-three-lane-concept-protected-bikes-and-one-parking-edge.webp": {
+      "sha256": "9d3090f50126e34ab0f77cd613803c786fb6cb6992dfbf0c5015900a5cfad9b1"
+    },
+    "illustrations/sections/thumbs/section-main-street-storefront-and-furnishing-zones.webp": {
+      "sha256": "36ce29dec974b14e4ad3238d3e184114fe361ee94074928dc7ae5416b79db598"
+    },
+    "illustrations/sections/thumbs/section-neighborhood-street-two-sided-parking.webp": {
+      "sha256": "b6f04c80f9fe11be2870ff065ef12391344c7739540690f3708fe369d4510a73"
+    },
+    "illustrations/sections/thumbs/section-parking-protected-bikeway-balanced-neighborhood-section.webp": {
+      "sha256": "69eda7889be9dd74e417b7568f24b538ad654c19ffc887f67068a2f1e3a35616"
+    },
+    "illustrations/sections/thumbs/section-separated-shared-use-path-path-outside-a-planted-roadside.webp": {
+      "sha256": "a7be00abd619b9cddec02ef0cc4a5126bdc50f307bcc928b87313fdf7dcf5dc8"
+    },
+    "illustrations/sections/thumbs/section-separated-shared-use-path-walking-separated-from-cycling.webp": {
+      "sha256": "75bd29ef1debd3a064b5d64e9a7e654a57160651a47026e8d6cd6f241dbef686"
+    },
+    "illustrations/sections/thumbs/section-transit-avenue-curbside-bus-lanes.webp": {
+      "sha256": "934546ededa0c103ff260b1b8222731e590aee7511f5790f4bab6708805afd32"
+    },
+    "illustrations/sections/thumbs/section-two-way-cycle-track-single-side-protected-track.webp": {
+      "sha256": "29c635eaf8e56b039c20ef48ec229463c0acc7374a4a3701d0dec94079261fd9"
+    },
+    "illustrations/sections/thumbs/section-work-zone-continuity-temporary-walk-beside-a-work-area.webp": {
+      "sha256": "2dc6ff1cc449ff26547925e847b722176eccbec0756018c253dec3ec3653aa2b"
+    }
+  },
+  "retired_assets": {}
+}

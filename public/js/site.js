@@ -1,5 +1,28 @@
 window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f()));
 
+// These catalogs already own their filtering; clear through the same input event.
+window.__ready(() => {
+  for (const [ids, keys] of [
+    [['mq'], ['q']], [['kq'], ['q']], [['dwq'], ['q']],
+    [['ltq','ltfn','ltcol','ltsp','ltty'], ['q','fn','col','sp','ty']],
+    [['gbf-q'], ['q']], [['boe-filter'], ['q']],
+  ]) {
+    const fields=ids.map(id=>document.getElementById(id));if(fields.some(field=>!field))continue;
+    const button=document.createElement('button');button.type='button';button.id=ids[0]+'-clear';button.className='ai-btn ghost filter-clear';
+    button.textContent=fields.length>1?'Clear filters':'Clear search';if(fields.length>1)fields[0].parentElement.append(button);else fields[0].after(button);
+    const sync=()=>{button.disabled=!fields.some(field=>field.value);};
+    button.addEventListener('click',()=>{
+      const url=new URL(location.href),state=history.state;
+      for(const field of fields)field.value='';
+      fields[0].dispatchEvent(new Event('input',{bubbles:true}));
+      for(const key of keys)url.searchParams.delete(key);
+      history.replaceState(state,'',url);sync();fields[0].focus();
+    });
+    for(const field of fields){field.addEventListener('input',sync);field.addEventListener('change',sync);}
+    sync();
+  }
+});
+
 // Hover / focus previews for sign codes (a.sref), page previews, back-to-top, reading progress, and navigation helpers.
 (() => {
   const tip = document.createElement('div');
@@ -18,12 +41,14 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     tip.classList.add('on');
   }
   function hide() { cur = null; tip.classList.remove('on'); }
-  document.addEventListener('mouseover', (e) => { const a = e.target.closest && e.target.closest('a.sref, a[data-svg]'); if (a && a.dataset.svg) show(a); else if (cur) hide(); });
+  // One preview at a time: hover previews never show while a viewer or dialog is open, and a click closes them.
+  const busy = () => document.querySelector('dialog[open], .sss-lb.open');
+  document.addEventListener('mouseover', (e) => { const a = e.target.closest && e.target.closest('a.sref, a[data-svg]'); if (a && a.dataset.svg && !busy()) show(a); else if (cur) hide(); });
   document.addEventListener('focusin', (e) => { const a = e.target.closest && e.target.closest('a.sref'); if (a?.dataset.svg) show(a); });
   document.addEventListener('scroll', hide, { passive: true });
 
   // Page previews for every internal link: one image, or a set for sign and marking pages.
-  const BASEP = '/SoCal-Super-Standards';
+  const BASEP = '';
   const ptip = document.createElement('div');
   ptip.className = 'pv-tip';
   window.__ready(() => document.body.appendChild(ptip));
@@ -46,9 +71,10 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
   async function showP(a) {
     const k = key(a); if (!k) return;
     if (!PV) await loadPV();
-    if (pvCur !== a) return;
+    if (pvCur !== a || busy()) return;
     const here = location.pathname.slice(BASEP.length) + location.hash;
-    const e = PV[k[0]] || PV[k[1]];
+    const signVariant = k[0].startsWith('/signs/') && k[0].includes('#plan-');
+    const e = PV[k[0]] || (signVariant ? null : PV[k[1]]);
     if (!e || !e.i.length || k[0] === here) return;
     const many = e.i.length > 1;
     ptip.className = 'pv-tip' + (many ? ' many' + (e.i.length > 4 ? ' nine' : '') : '');
@@ -58,11 +84,12 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     ptip.classList.add('on');
   }
   function hideP() { pvCur = null; clearTimeout(pvTimer); ptip.classList.remove('on'); }
+  document.addEventListener('pointerdown', () => { hide(); hideP(); }, true);
   document.addEventListener('mouseover', (ev) => {
     const a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a || a.matches('a.sref, a[data-svg], .dx-card, .sss-navlink, .ref-previews a, .type-preview') || a.closest('.pv-tip, .sref-tip, .ql-res')) { if (pvCur && a !== pvCur) hideP(); return; }
+    if (!a || a.matches('a.sref, a[data-svg], .dx-card, .sss-navlink') || a.closest('.pv-tip, .sref-tip, .ql-res')) { if (pvCur && a !== pvCur) hideP(); return; }
     if (a === pvCur) return;
-    hideP(); pvCur = a; loadPV();
+    hideP(); pvCur = a;
     pvTimer = setTimeout(() => showP(a), 220);
   });
   document.addEventListener('mouseout', (ev) => { if (pvCur && !(ev.relatedTarget && pvCur.contains(ev.relatedTarget))) hideP(); });
@@ -136,7 +163,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
 
 /* ---------- unified quick lookup: numbers, signs, concepts, bulletins, topics & tools ---------- */
 (function () {
-  const BASE = '/SoCal-Super-Standards';
+  const BASE = '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const search = raw => window.SSSSearch.direct(raw);
 
@@ -275,7 +302,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
 
 /* ---------- detail and drawing index ---------- */
 (function () {
-  const BASE = '/SoCal-Super-Standards';
+  const BASE = '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const alnum = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -334,10 +361,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     const card = (i) => `<a class="dx-card" href="${i.url}">${i.img ? `<div class="dx-img"><img loading="lazy" src="${i.img}" alt=""></div>` : ''}
       <div class="dx-body"><div class="dx-tags"><span class="dx-tag ${i.sg === 'MUTCD' ? (i.src.startsWith('CA') ? 'c' : 'f') : 'l'}">${esc(i.src)}</span></div>
       <b>${i.type === 'Figure page' ? '' : (i.type === 'Standard drawing' ? '' : esc(i.type) + ' ') + esc(i.num)}</b> ${esc(i.title || '')}
-      ${i.date ? `<div class="dx-meta">Dated ${esc(i.date)} &middot; ${i.sheets} sheet(s)</div>` : ''}
-      ${i.parts ? `<div class="dx-meta">${i.parts} sheets</div>` : ''}
-      ${i.also ? `<div class="dx-meta">Also published as ${esc(i.also.map((x) => x.src + ' ' + (x.type === 'Standard drawing' ? x.num : 'p ' + x.num.replace(/^p/, ''))).join('; '))}</div>` : ''}
-      ${i.description ? `<p class="dx-sum">${esc(i.description)}</p>` : ''}</div></a>`;
+      ${i.date ? `<div class="dx-meta">${esc(i.date)}</div>` : ''}</div></a>`;
 
     function scoreItem(i, pq) {
       let sc = 0;
@@ -364,8 +388,8 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
       const nf = $('dx-noFed').checked;
       const sort = $('dx-sort') ? $('dx-sort').value : 'rel';
 
-      const anyFilter = !!(rawQ.trim() || sg || src || ty || tp || nf);
-      if ($('dx-reset')) $('dx-reset').hidden = !anyFilter;
+      const anyFilter = !!(rawQ.trim() || sg || src || ty || tp || nf || sort !== 'rel');
+      if ($('dx-reset')) { $('dx-reset').hidden = false; $('dx-reset').disabled = !anyFilter; }
 
       // Show matched glossary concepts so engineers see synonym expansion at work
       const chips = $('dx-chips');
@@ -405,13 +429,14 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
       $('dx-count').textContent = `${list.length.toLocaleString()} of ${all.length.toLocaleString()} details`;
       $('dx-more').hidden = shown >= list.length;
 
-      const u = new URLSearchParams();
+      const u = new URLSearchParams(location.search);
+      for (const key of ['q','sg','src','type','topic','sort','noFed']) u.delete(key);
       for (const [k, id] of [['q', 'dx-q'], ['sg', 'dx-sg'], ['src', 'dx-src'], ['type', 'dx-type'], ['topic', 'dx-topic']]) {
         if ($(id) && $(id).value) u.set(k, $(id).value);
       }
       if (sort && sort !== 'rel') u.set('sort', sort);
       if (nf) u.set('noFed', '1');
-      history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+      history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
     }
 
     $('dx-sg').addEventListener('change', () => { populateSrcs($('dx-sg').value); run(); });
@@ -425,6 +450,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
         $('dx-noFed').checked = false;
         populateSrcs('');
         run();
+        $('dx-q').focus();
       };
     }
     $('dx-more').onclick = () => run(false);
@@ -432,66 +458,11 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
   });
 })();
 
-/* ---------- session back / forward / recent pages, sheet jumper & keyboard prev/next ---------- */
+/* ---------- chapter sheet navigation and keyboard shortcuts ---------- */
 (() => {
-  const KEY = 'sss_recent_v1';
-  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
+  const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('"','&quot;')
+    .replaceAll('<','&lt;').replaceAll('>','&gt;');
   window.__ready(() => {
-    // 1. Track recent pages in this browser tab
-    const curUrl = location.pathname + location.search;
-    const h1 = document.querySelector('h1');
-    const curTitle = (h1 ? h1.textContent : document.title.split('|')[0]).trim();
-    let list = [];
-    try { list = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
-    if (!Array.isArray(list)) list = [];
-    list = [{ u: curUrl, t: curTitle }, ...list.filter((x) => x && x.u !== curUrl)].slice(0, 14);
-    try { sessionStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
-
-    // Wire Back / Forward / Recent controls in topbar
-    const backBtn = document.querySelector('[data-nav-back]');
-    const fwdBtn = document.querySelector('[data-nav-fwd]');
-    if (backBtn) {
-      backBtn.addEventListener('click', () => {
-        if (history.length > 1) history.back();
-        else {
-          const prev = list.find((x) => x.u !== curUrl);
-          if (prev) location.href = prev.u;
-        }
-      });
-    }
-    if (fwdBtn) {
-      fwdBtn.addEventListener('click', () => history.forward());
-    }
-
-    const recBtn = document.querySelector('[data-recent-toggle]');
-    const recMenu = document.querySelector('.sss-recent-menu');
-    if (recBtn && recMenu) {
-      const others = list.filter((x) => x.u !== curUrl);
-      if (!others.length) {
-        recBtn.disabled = true;
-        recBtn.title = 'Visit another page to populate recent history';
-      } else {
-        recMenu.innerHTML = others
-          .map((x) => `<a role="menuitem" href="${esc(x.u)}">${esc(x.t)}</a>`)
-          .join('');
-        const closeMenu = () => {
-          recMenu.hidden = true;
-          recBtn.setAttribute('aria-expanded', 'false');
-        };
-        recBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const open = recMenu.hidden;
-          recMenu.hidden = !open;
-          recBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        document.addEventListener('click', (e) => {
-          if (!recMenu.hidden && !recMenu.contains(e.target) && e.target !== recBtn) closeMenu();
-        });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
-      }
-    }
-
     // 2. Multi-page chapter sheet jumper (pages with 2+ <span id="pN" class="anchor"> that do NOT already use the full sheet deck)
     const anchors = Array.from(document.querySelectorAll('main span.anchor[id^="p"]'));
     if (anchors.length >= 2 && !document.querySelector('.sheet-controls')) {
@@ -545,7 +516,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     // 3. Keyboard shortcuts '[' (previous page) and ']' (next page)
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.querySelector('.sss-lb.open')) return;
+      if (document.querySelector('.sss-lb.open, dialog[open]')) return;
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       if (e.key === '[') {
@@ -629,7 +600,7 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
       const seen = new Set();
       const root = document.querySelector('main') || document.body;
       root.querySelectorAll('a[href], .sdetail-img img, .ltc-pic img').forEach((el) => {
-        if (el.closest('.sss-lb, .pv-tip, .sref-tip, nav, .rsign-grid')) return;
+        if (el.closest('.sss-lb, .pv-tip, .sref-tip, nav, .rsign-grid, .block-card, .block-viewer, dialog')) return;
         let src = '';
         if (el.tagName === 'A') {
           const href = el.getAttribute('href') || '';
@@ -693,9 +664,10 @@ window.__ready = window.__ready || ((f) => (document.readyState === 'loading' ? 
     // Intercept clicks on any image link or standalone figure image inside main
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      if (e.target.closest('.sss-lb')) return;
+      if (e.target.closest('.sss-lb, dialog')) return;
       const a = e.target.closest('a[href]');
       if (a) {
+        if (a.hasAttribute('download')) return;
         const href = a.getAttribute('href') || '';
         if (IMG_EXT.test(href)) {
           e.preventDefault();
@@ -803,3 +775,80 @@ window.__ready(() => {
     if (!terms.length) prior = null;
   });
 });
+
+// Use the published anchors, including raw publisher headings whose IDs live on a parent.
+window.__ready(() => {
+  let control=document.querySelector('.section-jump');
+  const article=document.querySelector('.sl-markdown-content');
+  if(!article || article.querySelector('[data-atlas],.unified-map,.studio-home,.standards-search'))return;
+  const groups=[...article.querySelectorAll('h2')].filter(h=>!h.closest('details,.reg-page,.operator-book,.publication,.dfig,[hidden]'));
+  if(!control && groups.length>=2){
+    const title=document.querySelector('main h1');
+    if(!title)return;
+    const menu=document.createElement('details');menu.className='page-navigation page-contents-only print:hidden';
+    const summary=document.createElement('summary');summary.textContent='Page contents';
+    summary.setAttribute('aria-label','Page contents');
+    const dropdown=document.createElement('div');dropdown.className='nav-dropdown';
+    control=document.createElement('label');control.className='section-jump';
+    const label=document.createElement('span');label.textContent='On this page';
+    const choice=document.createElement('select');choice.setAttribute('aria-label','Jump to a section');
+    choice.add(new Option('Jump to section…',''));
+    control.append(label,choice);dropdown.append(control);menu.append(summary,dropdown);
+    (title.closest('.section-heading') || title.parentElement).append(menu);
+  }
+  if(!control)return;
+  const select=control.querySelector('select');
+  for(const h of groups){
+    const name=h.textContent.replace(/\s+/g,' ').trim();
+    if(!name)continue;
+    const section=h.closest('section[id]');
+    let target=h.id || (section?.querySelector('h2')===h ? section.id : '');
+    if(!target){
+      let i=1;do{target='read-section-'+i++;}while(document.getElementById(target));
+      h.id=target;
+    }
+    select.add(new Option(name,target));
+  }
+  if(select.options.length<3)return;
+  control.hidden=false;
+  select.onchange=()=>{
+    const target=document.getElementById(select.value);
+    if(!target)return;
+    const menu=control.closest('details');
+    if(menu)menu.open=false;
+    if(location.hash==='#'+encodeURIComponent(target.id))target.scrollIntoView();
+    else location.hash=encodeURIComponent(target.id);
+    if(!target.hasAttribute('tabindex'))target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  };
+  const sync=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}select.value=[...select.options].some(opt=>opt.value===id)?id:'';};
+  sync();window.addEventListener('hashchange',sync);
+});
+
+window.__ready(() => {
+  const reader=document.querySelector('[data-publisher-pdf]');
+  if(!reader)return;
+  const input=reader.querySelector('input'),frame=document.createElement('iframe');
+  frame.title='Riverside Transit Agency Bus Stop Design Guidelines';
+  reader.querySelector('button').onclick=()=>{
+    const page=Math.max(1,Math.min(Number(reader.dataset.pages),Number.parseInt(input.value,10)||1));
+    input.value=String(page);frame.src=reader.dataset.publisherPdf+'#page='+page+'&view=FitH';
+    reader.querySelector('div').replaceChildren(frame);
+  };
+});
+
+// Dismiss navigation menus without moving a reader's scroll position.
+window.__ready(() => {
+  const menus=[...document.querySelectorAll('.nav-menu,.page-navigation')];
+  document.addEventListener('click',event=>{
+    for(const menu of menus)if(menu.open&&!menu.contains(event.target))menu.open=false;
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const menu=menus.find(item=>item.open&&item.contains(document.activeElement))||menus.find(item=>item.open);
+    if(menu){menu.open=false;menu.querySelector('summary')?.focus({preventScroll:true});}
+  });
+});
+
+// A deliberate download click starts its action immediately. Async exporters
+// expose progress and retain a save link when the browser blocks automatic saving.

@@ -3,15 +3,15 @@ title: Standards Status
 description: Which edition of each standard governs as of November 18, 2026, what supersedes what, and the California signs deleted in CA MUTCD 2026.
 ---
 
-Checked November 18, 2026. Every page on this site shows a **Checks** panel (right edge) that applies these rules to the drawing or chapter you are viewing.
+Every page on this site shows a **Checks** panel (right edge) that applies these rules to the drawing or chapter you are viewing.
 
 ## Current editions
 
 <!-- STATUS-INLINE -->
 <div class="type-gallery">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="2026 Current — Caltrans 2026 A20A" /></a><figcaption><span class="type-badge">2026 Current</span><br><strong>Caltrans 2026 A20A</strong><br><small>Supersedes 2018 Plans (required eff. Oct 19, 2026)</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/signs/R3-17.svg"><img loading="lazy" src="/SoCal-Super-Standards/signs/R3-17.svg" alt="Deleted CA Sign — Use R3-17(CA)" /></a><figcaption><span class="type-badge">Deleted CA Sign</span><br><strong>Use R3-17(CA)</strong><br><small>Replaces deleted R81(CA) Bike Lane sign (eff. Jul 1, 2026)</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0019.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0019.webp" alt="ADA Current — Caltrans 2026 A88A" /></a><figcaption><span class="type-badge">ADA Current</span><br><strong>Caltrans 2026 A88A</strong><br><small>Current ADA curb ramp details aligned with PROWAG</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="2026 Current — Caltrans 2026 A20A" /></a><figcaption><span class="type-badge">2026 Current</span><br><strong>Caltrans 2026 A20A</strong><br><small>Supersedes 2018 Plans (required eff. Oct 19, 2026)</small></figcaption></figure>
+  <figure class="mfig"><a href="/signs/R3-17.svg"><img loading="lazy" src="/signs/R3-17.svg" alt="Deleted CA Sign — Use R3-17(CA)" /></a><figcaption><span class="type-badge">Deleted CA Sign</span><br><strong>Use R3-17(CA)</strong><br><small>Replaces deleted R81(CA) Bike Lane sign (eff. Jul 1, 2026)</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0019.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0019.webp" alt="ADA Current — Caltrans 2026 A88A" /></a><figcaption><span class="type-badge">ADA Current</span><br><strong>Caltrans 2026 A88A</strong><br><small>Current ADA curb ramp details aligned with PROWAG</small></figcaption></figure>
 </div>
 
 
@@ -35,15 +35,15 @@ Checked November 18, 2026. Every page on this site shows a **Checks** panel (rig
 
 ## Deleted California signs
 
-Caltrans lists 219 withdrawn California sign codes. An exact-code search identifies a withdrawal and opens the [Caltrans deletion notice](https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/202607-2026-camutcd-deleted-ca-signs-list-v1-0-a11y.pdf). Consult the [California MUTCD](/SoCal-Super-Standards/ca-mutcd/) for the applicable sign.
+Caltrans lists 219 withdrawn California sign codes. An exact-code search identifies a withdrawal and opens the [Caltrans deletion notice](https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/202607-2026-camutcd-deleted-ca-signs-list-v1-0-a11y.pdf). Consult the [California MUTCD](/ca-mutcd/) for the applicable sign.
 
 Sources: Caltrans CA MUTCD 2026 and deleted sign list; FHWA MUTCD 11th Edition Revision 1; Caltrans Standard Plans revision digest; U.S. Access Board and U.S. DOT final rules; California Building Standards Commission.
 
 ## Visual Reference
 
 <div class="mgrid">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="Caltrans 2026 · A20A" /></a><figcaption><strong>Caltrans 2026 · A20A</strong><br><small>Current 2026 markers (supersedes 2018 Types G/H)</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 · A24F" /></a><figcaption><strong>Caltrans 2026 · A24F</strong><br><small>Current 2026 crosswalks &amp; markings</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0019.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0019.webp" alt="Caltrans 2026 · A88A" /></a><figcaption><strong>Caltrans 2026 · A88A</strong><br><small>Current 2026 ADA curb ramp details</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/figs/caltrans/standard-plans-2026/p0022.webp"><img loading="lazy" src="/SoCal-Super-Standards/thumbs/figs/caltrans/standard-plans-2026/p0022.webp" alt="Caltrans 2026 · A90B" /></a><figcaption><strong>Caltrans 2026 · A90B</strong><br><small>Current 2026 on-street accessible parking</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0001.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0001.webp" alt="Caltrans 2026 · A20A" /></a><figcaption><strong>Caltrans 2026 · A20A</strong><br><small>Current 2026 markers (supersedes 2018 Types G/H)</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0013.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0013.webp" alt="Caltrans 2026 · A24F" /></a><figcaption><strong>Caltrans 2026 · A24F</strong><br><small>Current 2026 crosswalks &amp; markings</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0019.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0019.webp" alt="Caltrans 2026 · A88A" /></a><figcaption><strong>Caltrans 2026 · A88A</strong><br><small>Current 2026 ADA curb ramp details</small></figcaption></figure>
+  <figure class="mfig"><a href="/figs/caltrans/standard-plans-2026/p0022.webp"><img loading="lazy" src="/thumbs/figs/caltrans/standard-plans-2026/p0022.webp" alt="Caltrans 2026 · A90B" /></a><figcaption><strong>Caltrans 2026 · A90B</strong><br><small>Current 2026 on-street accessible parking</small></figcaption></figure>
 </div>

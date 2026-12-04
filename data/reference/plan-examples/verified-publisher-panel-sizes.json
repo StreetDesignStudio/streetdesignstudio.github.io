@@ -1,0 +1,2156 @@
+{
+  "official-r1-5": {
+    "code": "R1-5",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      36,
+      36
+    ],
+    "condition": "Conventional multilane roadway; California Table 2B-1",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R1-5 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=28",
+      "page": 28
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+  },
+  "official-r1-5b": {
+    "code": "R1-5B",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      36,
+      36
+    ],
+    "condition": "Conventional multilane roadway; California Table 2B-1",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R1-5B layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=29",
+      "page": 29
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+  },
+  "official-r3-8b": {
+    "code": "R3-8B",
+    "size": [
+      48,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      48,
+      30
+    ],
+    "condition": "Illustrated three-lane arrangement at conventional-road 30-inch panel height",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R3-8B layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=92",
+      "page": 92
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=289"
+  },
+  "official-r3-11": {
+    "code": "R3-11",
+    "size": [
+      30,
+      42
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      30,
+      42
+    ],
+    "condition": "Post-mounted HOV operation, conventional roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R3-11 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=113",
+      "page": 113
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709"
+  },
+  "official-r3-11a": {
+    "code": "R3-11a",
+    "size": [
+      30,
+      42
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      30,
+      42
+    ],
+    "condition": "Post-mounted HOV operation, conventional roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R3-11A layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=114",
+      "page": 114
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=709"
+  },
+  "official-r5-10a": {
+    "code": "R5-10A",
+    "size": [
+      30,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      30,
+      36
+    ],
+    "condition": "FHWA standard illustrated regulatory panel",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R5-10A layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=235",
+      "page": 235
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-1": {
+    "code": "R7-1",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=249",
+      "page": 249
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-2a": {
+    "code": "R7-2A",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-2A layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=251",
+      "page": 251
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-3": {
+    "code": "R7-3",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-3 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=252",
+      "page": 252
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-4": {
+    "code": "R7-4",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-4 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=253",
+      "page": 253
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-6": {
+    "code": "R7-6",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-6 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=256",
+      "page": 256
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-8": {
+    "code": "R7-8",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane accessible parking sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-8 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=257",
+      "page": 257
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-107": {
+    "code": "R7-107",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional single-lane or multilane bus stop sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-107 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=266",
+      "page": 266
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "official-r7-200": {
+    "code": "R7-200",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "FHWA conventional combined parking panel",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-200 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=281",
+      "page": 281
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-1": {
+    "code": "R8-1",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=289",
+      "page": 289
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-2": {
+    "code": "R8-2",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=290",
+      "page": 290
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-3": {
+    "code": "R8-3",
+    "size": [
+      24,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      24
+    ],
+    "condition": "FHWA conventional single-lane roadway, symbol face",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-3 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=291",
+      "page": 291
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-3a": {
+    "code": "R8-3A",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway, word face",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-3A layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=292",
+      "page": 292
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-5": {
+    "code": "R8-5",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-5 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=298",
+      "page": 298
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r8-6": {
+    "code": "R8-6",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R8-6 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=299",
+      "page": 299
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=7"
+  },
+  "official-r9-7": {
+    "code": "R9-7",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "Shared-use path, off-roadway minimum",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R9-7 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=315",
+      "page": 315
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1589"
+  },
+  "official-r10-2": {
+    "code": "R10-2",
+    "size": [
+      9,
+      12
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      9,
+      12
+    ],
+    "condition": "FHWA conventional single-lane or multilane roadway",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R10-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=340",
+      "page": 340
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=8"
+  },
+  "official-r10-4": {
+    "code": "R10-4",
+    "size": [
+      9,
+      12
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      9,
+      12
+    ],
+    "condition": "Illustrated push button for green panel, off-roadway bicycle facility",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R10-4 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=343",
+      "page": 343
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1589"
+  },
+  "official-s5-1": {
+    "code": "S5-1",
+    "size": [
+      24,
+      48
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      48
+    ],
+    "condition": "FHWA conventional road school speed limit when flashing",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, S5-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=768",
+      "page": 768
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part7r1.pdf#page=3"
+  },
+  "official-s5-2": {
+    "code": "S5-2",
+    "size": [
+      24,
+      30
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      30
+    ],
+    "condition": "FHWA conventional road end school zone",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, S5-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=769",
+      "page": 769
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/part7r1.pdf#page=3"
+  },
+  "official-g20-1": {
+    "code": "G20-1",
+    "size": [
+      36,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      36,
+      18
+    ],
+    "condition": "FHWA conventional roadway / California minimum TTC panel",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, G20-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=745",
+      "page": 745
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1280"
+  },
+  "official-om1-3": {
+    "code": "OM1-3",
+    "size": [
+      18,
+      18
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      25.455844122715714,
+      25.455844122715714
+    ],
+    "condition": "18-inch minimum diamond side, California Section 2C.70 and issued FHWA layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM1-3 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=680",
+      "page": 680
+    },
+    "notes": "The publisher dimensions an 18-inch rotated square and a 1.5-inch corner radius. The ideal upright frame is 25.455844 inches; its rounded material span is 24.213203 inches.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343"
+  },
+  "official-om4-3": {
+    "code": "OM4-3",
+    "size": [
+      18,
+      18
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      25.455844122715714,
+      25.455844122715714
+    ],
+    "condition": "18-inch minimum diamond side, California Section 2C.70 and issued FHWA layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM4-3 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=690",
+      "page": 690
+    },
+    "notes": "The publisher dimensions an 18-inch rotated square and a 1.5-inch corner radius. The ideal upright frame is 25.455844 inches; its rounded material span is 24.213203 inches.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343"
+  },
+  "official-r15-1": {
+    "code": "R15-1",
+    "size": [
+      40.30508652763321,
+      40.30508652763321
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      40.30508652763321,
+      40.30508652763321
+    ],
+    "condition": "Roadway grade crossing, crossed 48 × 9 inch blades",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R15-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=419",
+      "page": 419
+    },
+    "notes": "The grade-crossing table dimensions each blade at 48 × 9 inches. The issuing drawing crosses them symmetrically at 90 degrees. Each axis of the assembled envelope is (48 + 9) / sqrt(2) inches.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1529"
+  },
+  "fp-signs-1a33a": {
+    "code": "D4-1",
+    "size": [
+      18,
+      15
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      18,
+      15
+    ],
+    "condition": "Minimum parking directional panel; 18:15 source proportions",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D4-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=33",
+      "page": 33
+    },
+    "notes": "SHS lays out 18 × 15 and 30 × 24 panels. The observed directional example has a 1.200:1 panel proportion matching the 18 × 15 option.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=485"
+  },
+  "fp-signs-d7": {
+    "code": "D9-2",
+    "size": [
+      24,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      24
+    ],
+    "condition": "Conventional roadway hospital sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D9-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=87",
+      "page": 87
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=770"
+  },
+  "mutcd-sheet-d9-2-11f56": {
+    "code": "D9-2",
+    "size": [
+      24,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      24
+    ],
+    "condition": "Conventional roadway hospital sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D9-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=87",
+      "page": 87
+    },
+    "notes": "The CAD cell depicts the hospital service H. The conventional issued panel on FHWA SHS release 6, page 87 supplied the filled H and inset border.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=770",
+    "sourceMask": "data/reference/cad-standards/source-masks/mutcd-sheet-d9-2-11f56.png",
+    "sourceMaskSha256": "7505213b10b6746b31ef47b4d2f9e13ddc58223374f631e66f3c806a04558286",
+    "sourceKind": "matching issued sign artwork",
+    "artworkSourceUrl": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=87",
+    "artworkSourceSha256": "3eea7efcfc958c9da3bd42646e22da820b06c10fe94e6d089ee81bf381851b59"
+  },
+  "pico-d9-2-799eae": {
+    "code": "D9-2",
+    "size": [
+      24,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      24
+    ],
+    "condition": "Conventional roadway hospital sign",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D9-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=87",
+      "page": 87
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=770"
+  },
+  "fp-signs-f20": {
+    "code": "D10-2",
+    "size": [
+      10,
+      27
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      10,
+      27
+    ],
+    "condition": "Conventional roadway two-digit mile marker",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D10-2 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=140",
+      "page": 140
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=736"
+  },
+  "3346-signs-1-13-1066b5f": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "3346-signs-1-13-10983db": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "3346-legacy-1035D99": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "3346-title-103A364": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "3346-title-details-1052a01": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "fp-signs-f21": {
+    "code": "D11-1",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "California roadway or off-roadway bicycle route",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, D11-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_6-Guide_Signs.pdf#page=146",
+      "page": 146
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591"
+  },
+  "fp-signs-14021": {
+    "code": "M1-8",
+    "size": [
+      18,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      18,
+      24
+    ],
+    "condition": "On-roadway state or local bicycle route, issued route 13 example",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, M1-8 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Release_5-Guide_Signs.pdf#page=19",
+      "page": 19
+    },
+    "notes": "The source’s ACI 3 oval, bicycle silhouette and route 13 numeral paths were recovered separately so the bicycle and 13 remain legible on the dark oval.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=1591",
+    "sourceMask": "data/reference/cad-standards/source-masks/fp-signs-14021.png",
+    "sourceMaskSha256": "bb3910811d4c8f7b0cce8df011b2104c3ca0dc3829e24ccf54c47a65de38fe73",
+    "sourceKind": "source monochrome plot"
+  },
+  "pico-r1-5-774fee": {
+    "code": "R1-5",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      36,
+      36
+    ],
+    "condition": "Conventional multilane roadway, issued left-pointing R1-5L alternative",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R1-5 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=28",
+      "page": 28
+    },
+    "notes": "Dimensions apply to this illustrated panel and the stated mounting or roadway condition.",
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=288"
+  },
+  "fp-signs-794d": {
+    "code": "R7-1",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional parking restriction, double-headed arrow",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=249",
+      "page": 249
+    },
+    "notes": "The identical NO PARKING ANY TIME legend on its 2:3 source panel retains the double-headed arrow of the drawing.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "mutcd-sheet-r7-1-10a25": {
+    "code": "R7-1",
+    "size": [
+      12,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      18
+    ],
+    "condition": "FHWA conventional parking restriction, double-headed arrow",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, R7-1 layout",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=249",
+      "page": 249
+    },
+    "notes": "The identical NO PARKING ANY TIME legend on its 2:3 source panel retains the double-headed arrow of the drawing.",
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2br1.pdf#page=6"
+  },
+  "fp-signs-345a": {
+    "code": "Om-3l",
+    "size": [
+      12,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      36
+    ],
+    "condition": "CA MUTCD §2C.70, paragraph 02, Type 3 roadway object marker",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM3-L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=687",
+      "page": 687
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343",
+    "notes": "Black stripes slope down to the right on OM3-L and down to the left on OM3-R, as depicted on their separate publisher plates."
+  },
+  "fp-signs-67d2": {
+    "code": "Om-3l",
+    "size": [
+      12,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      36
+    ],
+    "condition": "CA MUTCD §2C.70, paragraph 02, Type 3 roadway object marker",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM3-L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=687",
+      "page": 687
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343",
+    "notes": "Black stripes slope down to the right on OM3-L and down to the left on OM3-R, as depicted on their separate publisher plates."
+  },
+  "fp-signs-2224": {
+    "code": "Om-3r",
+    "size": [
+      12,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      36
+    ],
+    "condition": "CA MUTCD §2C.70, paragraph 02, Type 3 roadway object marker",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM3-R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=685",
+      "page": 685
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343",
+    "notes": "Black stripes slope down to the right on OM3-L and down to the left on OM3-R, as depicted on their separate publisher plates."
+  },
+  "fp-signs-67d4": {
+    "code": "Om-3r",
+    "size": [
+      12,
+      36
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      12,
+      36
+    ],
+    "condition": "CA MUTCD §2C.70, paragraph 02, Type 3 roadway object marker",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, OM3-R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=685",
+      "page": 685
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=343",
+    "notes": "Black stripes slope down to the right on OM3-L and down to the left on OM3-R, as depicted on their separate publisher plates."
+  },
+  "fp-signs-66da": {
+    "code": "W1-5l",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-5L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=447",
+      "page": 447
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Winding road, following the lower end of the arrow into the first curve.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w1-5l-11120": {
+    "code": "W1-5L",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-5L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=447",
+      "page": 447
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Winding road, following the lower end of the arrow into the first curve.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-66f1": {
+    "code": "W1-5r",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-5R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=447",
+      "page": 447
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Winding road, following the lower end of the arrow into the first curve.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w1-5r-1113e": {
+    "code": "W1-5R",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-5R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=447",
+      "page": 447
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Winding road, following the lower end of the arrow into the first curve.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w1-8l-11182": {
+    "code": "W1-8L",
+    "size": [
+      18,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      18,
+      24
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-8L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=450",
+      "page": 450
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Chevron apex faces the indicated side."
+  },
+  "mutcd-sheet-w1-8r-11183": {
+    "code": "W1-8R",
+    "size": [
+      18,
+      24
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      18,
+      24
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W1-8R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=450",
+      "page": 450
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Chevron apex faces the indicated side."
+  },
+  "fp-signs-66d0": {
+    "code": "W2-2l",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-2L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=461",
+      "page": 461
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Straight side road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w2-2l-111a9": {
+    "code": "W2-2L",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-2L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=461",
+      "page": 461
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Straight side road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-66ba": {
+    "code": "W2-2r",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-2R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=461",
+      "page": 461
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Straight side road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w2-2r-111ba": {
+    "code": "W2-2R",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-2R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=461",
+      "page": 461
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Straight side road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w2-3l-111cb": {
+    "code": "W2-3L",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-3L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=462",
+      "page": 462
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Oblique side road joins the through road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w2-3r-111dc": {
+    "code": "W2-3R",
+    "size": [
+      30,
+      30
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      42.42640687119285,
+      42.42640687119285
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W2-3R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=462",
+      "page": 462
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Oblique side road joins the through road from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w4-1l-11282": {
+    "code": "W4-1L",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W4-1L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=483",
+      "page": 483
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Single through arrow with an adjoining branch merging from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w4-1r-11299": {
+    "code": "W4-1R",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W4-1R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=483",
+      "page": 483
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Single through arrow with an adjoining branch merging from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w4-3l-112f8": {
+    "code": "W4-3L",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W4-3L design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=485",
+      "page": 485
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Two continuing arrows; the added lane curves from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w4-3r-1132d": {
+    "code": "W4-3R",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "CA MUTCD Table 2C-1, conventional road, single lane",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "Standard Highway Signs 2024, W4-3R design",
+      "url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/pdf/2024_SHS_Releases_1-4-Regulatory_Warning_TTC_School_Signs.pdf#page=485",
+      "page": 485
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/camutcd-2026-all.pdf#page=378",
+    "notes": "Two continuing arrows; the added lane curves from the indicated side.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6666": {
+    "code": "W20-1-1k",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 1000 FT",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 1000 FT. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6665": {
+    "code": "W20-1-1m",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 1 MILE",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 1 MILE. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "additionalEvidence": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=62",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1a-12780": {
+    "code": "W20-1a",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 500 FT",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 500 FT. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6658": {
+    "code": "W20-1ahd",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION AHEAD",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION AHEAD. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1b-12781": {
+    "code": "W20-1b",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 1000 FT",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 1000 FT. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1c-12782": {
+    "code": "W20-1c",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 1500 FT",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 1500 FT. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1d-12783": {
+    "code": "W20-1d",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION ½ MILE",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION ½ MILE. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1e-12784": {
+    "code": "W20-1e",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 1 MILE",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 1 MILE. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "additionalEvidence": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=62",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-1f-12785": {
+    "code": "W20-1f",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION AHEAD",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION AHEAD. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6667": {
+    "code": "W20-1500",
+    "size": [
+      48,
+      48
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      67.88225099390857,
+      67.88225099390857
+    ],
+    "condition": "1978 MUTCD standard construction-approach diamond, March 1986 revision",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "1978 MUTCD, March 1986 revision, Part VI, W20-1 (archival scan)",
+      "url": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=25",
+      "page": 25,
+      "publicationSha256": "ad210b21264940627009d25057057bb36f036d2e9e5c54a513cd2dafe92d2c7f"
+    },
+    "applicationSource": "https://www.trafficsign.us/oldmutcd/1978/6-constmaint.pdf#page=24",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CONSTRUCTION 500 FT",
+    "publishedDesignation": "W20-1",
+    "notes": "Historical 1978 MUTCD reference size for this source face: ROAD CONSTRUCTION 500 FT. Sections 6B-13 to 6B-15 give the standard 48-inch side and authorize the appropriate distance or AHEAD. The source CAD suffix identifies its specific legend.",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-2a-12786": {
+    "code": "W20-2a",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR AHEAD",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR AHEAD. ",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "fp-signs-668b": {
+    "code": "W20-2ahd",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR AHEAD",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR AHEAD. ",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-2b-12787": {
+    "code": "W20-2b",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR 500 FT",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR 500 FT. ",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-2c-12788": {
+    "code": "W20-2c",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR 1000 FT",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR 1000 FT. ",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-2d-12789": {
+    "code": "W20-2d",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR 1500 FT",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR 1500 FT. Section 6F.18 authorizes the variable distance in feet.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-2e-1278a": {
+    "code": "W20-2e",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=144",
+      "page": 144,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "DETOUR ½ MILE",
+    "publishedDesignation": "W20-2",
+    "notes": "Historical 2004 SHS reference size for this source face: DETOUR ½ MILE. ",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-3-1278b": {
+    "code": "W20-3",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-3 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=145",
+      "page": 145,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "ROAD CLOSED",
+    "publishedDesignation": "W20-3",
+    "notes": "Historical 2004 SHS reference size for this source face: ROAD CLOSED. Variable distance line is unpopulated in the CAD specimen.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "fp-signs-668a": {
+    "code": "W20-3ahd",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-3 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=145",
+      "page": 145,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "STREET CLOSED AHEAD",
+    "publishedDesignation": "W20-3",
+    "notes": "Historical 2004 SHS reference size for this source face: STREET CLOSED AHEAD. The sheet explicitly shows the STREET CLOSED alternate.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "fp-signs-668c": {
+    "code": "W20-5a",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-5 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=147",
+      "page": 147,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "LEFT LANE CLOSED AHEAD",
+    "publishedDesignation": "W20-5",
+    "notes": "Historical 2004 SHS reference size for this source face: LEFT LANE CLOSED AHEAD. The archival stock drawing allows LEFT, RIGHT and CENTER.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-5c-1278d": {
+    "code": "W20-5C",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-5 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=147",
+      "page": 147,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "CENTER LANE CLOSED",
+    "publishedDesignation": "W20-5",
+    "notes": "Historical 2004 SHS reference size for this source face: CENTER LANE CLOSED. Variable distance line is unpopulated in the CAD specimen.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-5l-1278e": {
+    "code": "W20-5L",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-5 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=147",
+      "page": 147,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "LEFT LANE CLOSED",
+    "publishedDesignation": "W20-5",
+    "notes": "Historical 2004 SHS reference size for this source face: LEFT LANE CLOSED. Variable distance line is unpopulated in the CAD specimen.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-5r-1278f": {
+    "code": "W20-5R",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-5 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=147",
+      "page": 147,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=14",
+    "archivalSize": true,
+    "measuredLegend": "RIGHT LANE CLOSED",
+    "publishedDesignation": "W20-5",
+    "notes": "Historical 2004 SHS reference size for this source face: RIGHT LANE CLOSED. Variable distance line is unpopulated in the CAD specimen.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-7-12790": {
+    "code": "W20-7",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2004 SHS 36-inch reference layout, variable distance line",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-7 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=149",
+      "page": 149,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=20",
+    "archivalSize": true,
+    "measuredLegend": "FLAGGER",
+    "publishedDesignation": "W20-7",
+    "notes": "Historical 2004 SHS reference size for this source face: FLAGGER. Variable distance line is unpopulated in the CAD specimen.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6696": {
+    "code": "W20-7ahd",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2004 SHS 36-inch reference layout, variable distance line",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-7 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=149",
+      "page": 149,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=20",
+    "archivalSize": true,
+    "measuredLegend": "FLAGGER AHEAD",
+    "publishedDesignation": "W20-7",
+    "notes": "Historical 2004 SHS reference size for this source face: FLAGGER AHEAD. The dimensioned drawing expressly allows AHEAD.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w20-7a-1277f": {
+    "code": "W20-7a",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W20-7a drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=150",
+      "page": 150,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "archivalSize": true,
+    "measuredLegend": "Flagger holding rectangular flag",
+    "publishedDesignation": "W20-7a",
+    "notes": "Historical 2004 SHS reference size for this source face: Flagger holding rectangular flag. Period-specific flagger symbol and designation.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w21-1-12792": {
+    "code": "W21-1",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W21-1 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=151",
+      "page": 151,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "archivalSize": true,
+    "measuredLegend": "WORKERS",
+    "publishedDesignation": "W21-1",
+    "notes": "Historical 2004 SHS reference size for this source face: WORKERS. Period-specific word-message panel.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "mutcd-sheet-w21-1a-12793": {
+    "code": "W21-1a",
+    "size": [
+      36,
+      36
+    ],
+    "sizeBasis": "diamond-side-lengths",
+    "nominalBounds": [
+      50.91168824543143,
+      50.91168824543143
+    ],
+    "condition": "2003 MUTCD conventional roadway, 2004 SHS dimensioned layout",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W21-1a drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=152",
+      "page": 152,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "archivalSize": true,
+    "measuredLegend": "Worker-with-shovel symbol",
+    "publishedDesignation": "W21-1a",
+    "notes": "Historical 2004 SHS reference size for this source face: Worker-with-shovel symbol. Period-specific worker symbol and designation.",
+    "additionalEvidence": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "calibrateDiamond": true
+  },
+  "fp-signs-6695": {
+    "code": "W20-7sup",
+    "size": [
+      24,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      24,
+      18
+    ],
+    "condition": "2003 MUTCD conventional-road supplemental distance plaque",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, W16-2 drawing",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/Warning.pdf#page=150",
+      "page": 150,
+      "publicationSha256": "104fb0ea2dc76749f86708ef6a14709aad8336fb8ea6798340781995552fbe64"
+    },
+    "applicationSource": "https://mutcd.fhwa.dot.gov/pdfs/2003/Ch6F.pdf#page=5",
+    "archivalSize": true,
+    "measuredLegend": "500 FEET",
+    "publishedDesignation": "W16-2",
+    "notes": "Historical 2004 SHS reference size for this source face: 500 FEET. The 2004 flagger sheet dimensions the separate W16-2 supplemental plaque shown with this exact message."
+  },
+  "fp-signs-16976": {
+    "code": "W16-7pL",
+    "size": [
+      30,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      30,
+      18
+    ],
+    "condition": "Archived CA MUTCD 2014, Table 2C-2: oversized roadside plaque. The 2026 table specifies a different face.",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, Warning Signs, sheet 2-126 (archived)",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/warning.pdf#page=126",
+      "page": 126
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/rev8/camutcd2014-part2-chap2c-rev8-a11y.pdf#page=53",
+    "notes": "Archival oversized 30 × 18-inch board with a 30° arrow pointing down and left. The CAD board ratio and arrow inclination match the contemporaneous plate."
+  },
+  "fp-signs-1699b": {
+    "code": "W16-7pR",
+    "size": [
+      30,
+      18
+    ],
+    "sizeBasis": "width-height",
+    "nominalBounds": [
+      30,
+      18
+    ],
+    "condition": "Archived CA MUTCD 2014, Table 2C-2: oversized roadside plaque. The 2026 table specifies a different face.",
+    "source": {
+      "publisher": "FHWA",
+      "reference": "2004 Standard Highway Signs, Warning Signs, sheet 2-126 (archived)",
+      "url": "https://mutcd.fhwa.dot.gov/SHSe/warning.pdf#page=126",
+      "page": 126
+    },
+    "applicationSource": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/rev8/camutcd2014-part2-chap2c-rev8-a11y.pdf#page=53",
+    "notes": "Archival oversized 30 × 18-inch board with a 30° arrow pointing down and right. The CAD board ratio and arrow inclination match the contemporaneous plate."
+  }
+}

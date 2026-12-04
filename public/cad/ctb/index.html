@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CTB Studio · AutoCAD Plot Style Table Creator & Editor · Street Design Studio</title>
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root {
+    --sds-teal: #00574A;
+    --sds-teal-dark: #003D34;
+    --sds-bg: #F6F7F5;
+    --sds-card: #FFFFFF;
+    --sds-ink: #122126;
+    --sds-muted: #5A6B70;
+    --sds-border: #D9E0DC;
+    --sds-accent: #D95D24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--sds-bg); color: var(--sds-ink); height: 100%; }
+  .sds-nav { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; background: var(--sds-card); border-bottom: 1px solid var(--sds-border); position: sticky; top: 0; z-index: 20; }
+  .sds-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--sds-ink); font-weight: 800; font-size: 14px; letter-spacing: .02em; }
+  .sds-brand-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--sds-teal); }
+  .sds-pills { display: flex; gap: 4px; margin-left: 10px; flex-wrap: wrap; }
+  .sds-pill { text-decoration: none; font-size: 11px; font-weight: 700; color: var(--sds-muted); padding: 5px 10px; border-radius: 6px; border: 1px solid transparent; transition: .12s; }
+  .sds-pill:hover { color: var(--sds-ink); background: #EDF2EF; }
+  .sds-pill.active { background: var(--sds-teal); color: #fff; }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--sds-border); background: #fff; color: var(--sds-ink); font: 700 11px/1 inherit; cursor: pointer; transition: .12s; }
+  .btn:hover { border-color: var(--sds-teal); color: var(--sds-teal); }
+  .btn-primary { background: var(--sds-teal); color: #fff; border-color: var(--sds-teal); }
+  .btn-primary:hover { background: var(--sds-teal-dark); color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 10.5px; }
+
+  .layout { display: grid; grid-template-columns: 380px 1fr 330px; height: calc(100vh - 48px); }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; height: auto; } }
+  .panel { background: var(--sds-card); border-right: 1px solid var(--sds-border); display: flex; flex-direction: column; overflow: hidden; }
+  .panel-r { border-right: none; border-left: 1px solid var(--sds-border); }
+  .panel-head { padding: 11px 14px; border-bottom: 1px solid var(--sds-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--sds-muted); text-transform: uppercase; }
+  .panel-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+
+  .ctrl, .num-in { width: 100%; border: 1px solid var(--sds-border); border-radius: 6px; padding: 6px 8px; font: 600 11.5px/1.3 inherit; color: var(--sds-ink); background: #fff; }
+  .ctrl:focus, .num-in:focus { outline: none; border-color: var(--sds-teal); }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { padding: 4px 8px; border-radius: 5px; border: 1px solid var(--sds-border); background: #fff; font: 700 10px/1 inherit; cursor: pointer; color: var(--sds-ink); }
+  .chip.active { background: var(--sds-teal); color: #fff; border-color: var(--sds-teal); }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--sds-muted); margin-bottom: 4px; text-transform: uppercase; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .aci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 5px; margin-top: 8px; }
+  .aci-cell { border: 1px solid var(--sds-border); border-radius: 6px; padding: 5px 4px; cursor: pointer; background: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: .1s; user-select: none; }
+  .aci-cell:hover { border-color: var(--sds-teal); transform: translateY(-1px); }
+  .aci-cell.sel { border: 2px solid var(--sds-accent); background: #FFF7ED; }
+  .aci-sw { width: 100%; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); }
+  .aci-num { font-size: 10px; font-weight: 800; }
+  .aci-meta { font-size: 8.5px; color: var(--sds-muted); font-weight: 700; white-space: nowrap; }
+
+  .main-col { display: flex; flex-direction: column; overflow: hidden; }
+  .plot-wrap { background: #E9ECEA; padding: 14px 18px; border-bottom: 1px solid var(--sds-border); }
+  canvas#plotCv { width: 100%; height: 290px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); display: block; border: 1px solid var(--sds-border); }
+  .audit-scroll { flex: 1; overflow-y: auto; padding: 14px 18px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-card { background: #fff; border: 1px solid var(--sds-border); border-radius: 7px; padding: 9px 10px; }
+  .stat-k { font-size: 9.5px; font-weight: 800; color: var(--sds-muted); text-transform: uppercase; }
+  .stat-v { font-size: 17px; font-weight: 800; color: var(--sds-teal); margin-top: 2px; }
+  .audit-tbl { width: 100%; border-collapse: collapse; font-size: 11px; background: #fff; border: 1px solid var(--sds-border); border-radius: 7px; overflow: hidden; }
+  .audit-tbl th { text-align: left; padding: 7px 9px; background: #F2F7F5; font-size: 9.5px; text-transform: uppercase; color: var(--sds-muted); border-bottom: 1px solid var(--sds-border); }
+  .audit-tbl td { padding: 6px 9px; border-bottom: 1px solid #EEF2F0; font-weight: 600; }
+  .audit-tbl tr:hover td { background: #FAFBF9; cursor: pointer; }
+  .dot-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); vertical-align: middle; margin-right: 5px; }
+  .note-box { background: #F2F7F5; border: 1px solid #C7E2D6; border-radius: 7px; padding: 9px 11px; font-size: 11px; line-height: 1.45; margin-bottom: 10px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0C1F26; color: #D9F1D6; padding: 8px 16px; border-radius: 8px; font-size: 11.5px; font-weight: 700; display: none; z-index: 100; }
+
+  .sds-eco-bar{display:flex;align-items:center;gap:6px;padding:0 16px;height:34px;background:#F6F5F0;border-bottom:1px solid #E2E0D8;font-family:"Albert Sans",-apple-system,sans-serif;font-size:11.5px;font-weight:600;color:#56666C;overflow-x:auto;white-space:nowrap}
+  .sds-eco-brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#00242E;padding-right:10px;margin-right:4px;border-right:1px solid #D8D5CB;text-decoration:none}
+  .sds-eco-brand:hover{color:#00574A}
+  .sds-eco-link{padding:3px 9px;border-radius:999px;color:#4A5A60;font-weight:600;text-decoration:none;transition:background .12s,color .12s}
+  .sds-eco-link:hover{background:#E9E7DF;color:#00242E}
+  .sds-eco-link.active{background:#00574A;color:#FFFFFF;font-weight:700}
+
+</style>
+<link rel="stylesheet" href="/cad/sds-studio-shell.css?v=20261204" />
+</head>
+<body>
+<nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"><a class="sds-eco-brand" href="/">← Street Design Studio</a><a class="sds-eco-link" href="/cad/">CAD Portal</a><a class="sds-eco-link" href="/blocklab/">BlockLab</a><a class="sds-eco-link" href="/blocklab/#workspace">CAD Workspace</a><a class="sds-eco-link" href="/cad/linelab/">LineLab (.LIN)</a><a class="sds-eco-link active" href="/cad/ctb/">CTB Studio</a><a class="sds-eco-link" href="/signs/cad/">Sign Library</a><a class="sds-eco-link" href="/map/">Street Map</a></nav>
+<nav class="sds-nav">
+  <a class="sds-brand" href="/"><span class="sds-brand-dot"></span>STREET DESIGN STUDIO</a>
+  <div class="sds-pills">
+    <a class="sds-pill" href="/cad/">CAD Portal</a>
+    <a class="sds-pill" href="/blocklab/">BlockLab</a>
+    <a class="sds-pill" href="/blocklab/#workspace">CAD Workspace</a>
+    <a class="sds-pill" href="/cad/linelab/">LineLab</a>
+    <a class="sds-pill active" href="/cad/ctb/">CTB Studio</a>
+    <a class="sds-pill" href="/map/">Street Map</a>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-sm" id="btnImportCtb">Import .CTB</button>
+  <input type="file" id="fileImportCtb" accept=".ctb" style="display:none" />
+  <button class="btn btn-sm" id="btnDupCtb">Duplicate</button>
+  <button class="btn btn-primary btn-sm" id="btnExportCtb">Export Binary .CTB</button>
+</nav>
+
+<div class="layout">
+  <!-- Left: 255 ACI Color Assignments -->
+  <aside class="panel">
+    <div class="panel-head">
+      <span class="panel-title">255 ACI Color Assignments</span>
+      <span style="font-size:10px;font-weight:800;color:var(--sds-teal)" id="selCountLbl">1 selected</span>
+    </div>
+    <div class="panel-body">
+      <div class="field">
+        <label>Baseline Table Preset</label>
+        <div class="chips" id="presetChips">
+          <button class="chip active" data-preset="sds-plan">SDS-PLAN.ctb</button>
+          <button class="chip" data-preset="plan-black">PLAN-BLACK.ctb</button>
+          <button class="chip" data-preset="color-pres">Color Presentation</button>
+        </div>
+      </div>
+      <div class="field">
+        <input class="ctrl" id="aciSearch" placeholder="Filter ACI #, name, or description (e.g. 74, remove, 0.35)" />
+      </div>
+      <div class="chips" id="filterChips" style="margin-bottom:6px">
+        <button class="chip active" data-flt="all">All 255</button>
+        <button class="chip" data-flt="core">Core 1–15</button>
+        <button class="chip" data-flt="color">Plots Color</button>
+        <button class="chip" data-flt="screen">Screened (&lt;100%)</button>
+        <button class="chip" data-flt="heavy">Heavy (&ge;0.35mm)</button>
+      </div>
+      <div style="font-size:9.5px;color:var(--sds-muted);font-weight:700;margin-bottom:4px">Click to select · Shift+Click or Ctrl+Click for multi-edit</div>
+      <div class="aci-grid" id="aciGrid"></div>
+    </div>
+  </aside>
+
+  <!-- Center: Live Engineering Linework Plot Preview + Hierarchy Audit -->
+  <main class="main-col">
+    <div class="plot-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span class="panel-title">LIVE ENGINEERING PLOT HIERARCHY PREVIEW (WHITE SHEET · TRUE LINEWEIGHTS &amp; SCREENING)</span>
+        <span style="font-size:10.5px;font-weight:800;color:var(--sds-teal)" id="ctbFileLbl">SDS-PLAN.ctb</span>
+      </div>
+      <canvas id="plotCv" width="880" height="290"></canvas>
+    </div>
+    <div class="audit-scroll">
+      <div class="stat-row" id="auditStats"></div>
+      <div class="note-box" id="auditNotes">Loading SDS-PLAN.ctb baseline...</div>
+      <div class="panel-title" style="margin-bottom:6px">KEY PEN ASSIGNMENTS &amp; VISUAL HIERARCHY</div>
+      <table class="audit-tbl">
+        <thead><tr><th>ACI</th><th>Name / Role</th><th>Plot Color</th><th>Lineweight</th><th>Screen</th><th>Grayscale</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Right: Inspector for Selected ACI(s) & Table Metadata -->
+  <aside class="panel panel-r">
+    <div class="panel-head">
+      <span class="panel-title" id="inspHead">ACI Color 1</span>
+      <button class="btn btn-sm" id="btnResetAci">Reset Pen</button>
+    </div>
+    <div class="panel-body">
+      <div class="field">
+        <label>Table Filename</label>
+        <input class="ctrl" id="ctbNameIn" value="SDS-PLAN.ctb" />
+      </div>
+      <div class="field">
+        <label>Table Description</label>
+        <input class="ctrl" id="ctbDescIn" value="Street Design Studio Standard Signing & Striping Plot Style Table" />
+      </div>
+      <hr style="border:none;border-top:1px solid var(--sds-border);margin:12px 0" />
+
+      <div class="field">
+        <label>Pen Label / Role</label>
+        <input class="ctrl" id="penDescIn" placeholder="e.g. Proposed Striping, Removal, Existing Basemap" />
+      </div>
+      <div class="field">
+        <label>Plotted Color</label>
+        <select class="ctrl" id="penColorMode">
+          <option value="black">Black (0, 0, 0)</option>
+          <option value="object">Use Object Color</option>
+          <option value="custom">Custom RGB Color</option>
+        </select>
+        <div id="customColorRow" style="display:none;margin-top:6px;align-items:center;gap:8px">
+          <input type="color" id="penCustomHex" value="#3C9002" style="width:48px;height:30px;border:1px solid var(--sds-border);border-radius:5px;padding:1px" />
+          <span style="font-size:11px;font-weight:700" id="penCustomHexLbl">#3C9002</span>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Lineweight (mm)</label>
+          <select class="ctrl" id="penLwSel"></select>
+        </div>
+        <div class="field">
+          <label>Screening (%)</label>
+          <input class="num-in" id="penScreenIn" type="number" min="0" max="100" step="5" value="100" />
+        </div>
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;text-transform:none;font-size:11.5px;color:var(--sds-ink)">
+          <input type="checkbox" id="penGrayChk" /> Convert to Grayscale
+        </label>
+      </div>
+      <div class="field">
+        <label>Batch Quick Actions (Selected Pens)</label>
+        <div class="chips">
+          <button class="chip" id="batchBlack">All Black</button>
+          <button class="chip" id="batchObj">Use Object Color</button>
+          <button class="chip" id="batchScreen50">50% Existing Screen</button>
+          <button class="chip" id="batchHeavy">0.50 mm Bold</button>
+          <button class="chip" id="batchThin">0.13 mm Thin</button>
+        </div>
+      </div>
+      <div class="note-box" style="font-size:10.5px;margin-top:10px">
+        <strong>Real Binary .CTB Format:</strong> Exports genuine AutoCAD <code>PIAFILEVERSION_2.0</code> zlib-compressed <code>.ctb</code> files with valid Adler-32 checksums, preserving all 255 ACI slots, lineweights, screening, and descriptions.
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Standard AutoCAD CTB Lineweight Table (index 0 = Use Object, 1..27 = mm)
+const CTB_LINEWEIGHTS = [
+  [0, 'Use Object', null], [1, '0.00 mm', 0.0], [2, '0.05 mm', 0.05], [3, '0.09 mm', 0.09],
+  [4, '0.10 mm', 0.10], [5, '0.13 mm', 0.13], [6, '0.15 mm', 0.15], [7, '0.18 mm', 0.18],
+  [8, '0.20 mm', 0.20], [9, '0.25 mm', 0.25], [10, '0.30 mm', 0.30], [11, '0.35 mm', 0.35],
+  [12, '0.40 mm', 0.40], [13, '0.45 mm', 0.45], [14, '0.50 mm', 0.50], [15, '0.53 mm', 0.53],
+  [16, '0.60 mm', 0.60], [17, '0.65 mm', 0.65], [18, '0.70 mm', 0.70], [19, '0.80 mm', 0.80],
+  [20, '0.90 mm', 0.90], [21, '1.00 mm', 1.00], [22, '1.06 mm', 1.06], [23, '1.20 mm', 1.20],
+  [24, '1.40 mm', 1.40], [25, '1.58 mm', 1.58], [26, '2.00 mm', 2.00], [27, '2.11 mm', 2.11],
+];
+
+// Representative AutoCAD ACI 1..255 display colors
+function aciDisplayHex(aci) {
+  const base = {
+    1:'#FF0000', 2:'#FFFF00', 3:'#00FF00', 4:'#00FFFF', 5:'#0000FF', 6:'#FF00FF', 7:'#111827',
+    8:'#808080', 9:'#C0C0C0', 10:'#FF0000', 30:'#FF7F00', 40:'#FFBF00', 50:'#FFFF00',
+    70:'#7FFF00', 74:'#3C9002', 80:'#3FFF00', 90:'#00FF00', 130:'#00FFFF', 150:'#007FFF',
+    170:'#0000FF', 210:'#FF00FF', 240:'#FF003F', 250:'#333333', 251:'#555555', 252:'#808080',
+    253:'#A6A6A6', 254:'#CCCCCC', 255:'#F3F4F6',
+  };
+  if (base[aci]) return base[aci];
+  if (aci >= 250) { const g = Math.round(50 + (aci - 250) * 40); return `rgb(${g},${g},${g})`; }
+  const hue = ((aci - 10) / 240) * 360;
+  const lum = aci % 2 === 0 ? 48 : 66;
+  return `hsl(${Math.round(hue)}, 78%, ${lum}%)`;
+}
+
+function adler32(bytes) {
+  let a = 1, b = 0;
+  for (let i = 0; i < bytes.length; i++) {
+    a = (a + bytes[i]) % 65521;
+    b = (b + a) % 65521;
+  }
+  return ((b << 16) | a) >>> 0;
+}
+
+async function zlibDecompress(u8) {
+  const ds = new DecompressionStream('deflate');
+  const w = ds.writable.getWriter();
+  w.write(u8); w.close();
+  const buf = await new Response(ds.readable).arrayBuffer();
+  return new Uint8Array(buf);
+}
+
+async function zlibCompress(u8) {
+  const cs = new CompressionStream('deflate');
+  const w = cs.writable.getWriter();
+  w.write(u8); w.close();
+  const buf = await new Response(cs.readable).arrayBuffer();
+  return new Uint8Array(buf);
+}
+
+function encodeCtbColor(mode, hex) {
+  if (mode === 'object') return -1006632961; // 0xC3FFFFFF (use object color)
+  if (mode === 'black') return -1023410176;   // 0xC3000000 (explicit black)
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '#000000');
+  const v = m ? parseInt(m[1], 16) : 0;
+  return (-1023410176 | v) | 0; // 0xC3RRGGBB signed 32-bit
+}
+
+function decodeCtbColor(num) {
+  const u = (Number(num) >>> 0);
+  if (u === 0xC3FFFFFF || num === -1006632961 || u === 0xC2FFFFFF) return { mode: 'object', hex: null };
+  const rgb = u & 0xFFFFFF;
+  if (rgb === 0) return { mode: 'black', hex: '#000000' };
+  return { mode: 'custom', hex: '#' + rgb.toString(16).padStart(6, '0').toUpperCase() };
+}
+
+function parseCtbText(text) {
+  const table = {
+    name: 'SDS-PLAN.ctb',
+    description: 'Street Design Studio Plot Style Table',
+    pens: Array.from({ length: 255 }, (_, i) => ({
+      aci: i + 1, name: `Color_${i + 1}`, desc: '',
+      colorMode: 'black', customHex: '#000000', lwIdx: 0, screen: 100, grayscale: false,
+      endStyle: 4, joinStyle: 5, fillStyle: 73, linetype: 31, rawExtra: {},
+    })),
+  };
+  const mDesc = /^description="([^\r\n]*)/m.exec(text);
+  if (mDesc) table.description = mDesc[1].trim();
+
+  const psIdx = text.indexOf('plot_style{');
+  if (psIdx < 0) return table;
+  const sub = text.slice(psIdx);
+  const reBlock = /\n\s*(\d+)\{\r?\n([\s\S]*?)\n\s*\}/g;
+  let m;
+  while ((m = reBlock.exec(sub)) !== null) {
+    const slot = Number(m[1]);
+    if (slot < 0 || slot >= 255) continue;
+    const body = m[2];
+    const p = table.pens[slot];
+    const getS = k => { const r = new RegExp(`^\\s*${k}="([^\\r\\n]*)`, 'm').exec(body); return r ? r[1].trim() : null; };
+    const getN = k => { const r = new RegExp(`^\\s*${k}=(-?\\d+)`, 'm').exec(body); return r ? Number(r[1]) : null; };
+    const nm = getS('name'); if (nm) p.name = nm;
+    const ds = getS('description'); if (ds != null) p.desc = ds;
+    const col = getN('color');
+    if (col != null) {
+      const dec = decodeCtbColor(col);
+      p.colorMode = dec.mode;
+      if (dec.hex) p.customHex = dec.hex;
+    }
+    const lw = getN('lineweight'); if (lw != null && lw >= 0 && lw < CTB_LINEWEIGHTS.length) p.lwIdx = lw;
+    const sc = getN('screen'); if (sc != null) p.screen = Math.max(0, Math.min(100, sc));
+    const cp = getN('color_policy'); if (cp != null) p.grayscale = (cp & 2) !== 0;
+  }
+  return table;
+}
+
+function serializeCtbText(table) {
+  const lines = [
+    'apply_factor=FALSE',
+    `description="${(table.description || '').replace(/[\r\n"]+/g, ' ')}`,
+    'aci_table_available=TRUE',
+    'scale_factor=1.0',
+    'custom_lineweight_display_units=0',
+    'aci_table{',
+  ];
+  for (let i = 0; i < 255; i++) lines.push(` ${i}="${table.pens[i].name || `Color_${i + 1}`}`);
+  lines.push('}', 'plot_style{');
+  for (let i = 0; i < 255; i++) {
+    const p = table.pens[i];
+    const colInt = encodeCtbColor(p.colorMode, p.customHex);
+    const cp = (p.colorMode === 'object' ? 1 : 5) | (p.grayscale ? 2 : 0);
+    lines.push(
+      ` ${i}{`,
+      `  localized_name="${p.name || `Color_${i + 1}`}`,
+      `  name="${p.name || `Color_${i + 1}`}`,
+      `  description="${(p.desc || '').replace(/[\r\n"]+/g, ' ')}`,
+      '  physical_pen_number=1',
+      `  color=${colInt}`,
+      `  mode_color=${colInt}`,
+      '  virtual_pen_number=0',
+      `  color_policy=${cp}`,
+      `  screen=${Math.round(p.screen)}`,
+      '  linepattern_size=0.5',
+      '  linetype=31',
+      '  adaptive_linetype=TRUE',
+      `  lineweight=${p.lwIdx}`,
+      '  fill_style=73',
+      '  end_style=4',
+      '  join_style=5',
+      ' }'
+    );
+  }
+  lines.push('}', 'custom_lineweight_table{');
+  CTB_LINEWEIGHTS.slice(1).forEach((w, idx) => lines.push(` ${idx}=${w[2].toFixed(2)}`));
+  lines.push('}', '');
+  return lines.join('\r\n');
+}
+
+async function decodeBinaryCtb(arrayBuffer) {
+  const u8 = new Uint8Array(arrayBuffer);
+  // Find zlib header (0x78) after 48-byte PIA header
+  let off = 60;
+  if (u8[60] !== 0x78) {
+    for (let i = 48; i < Math.min(96, u8.length); i++) { if (u8[i] === 0x78) { off = i; break; } }
+  }
+  const dec = await zlibDecompress(u8.slice(off));
+  return parseCtbText(new TextDecoder('latin1').decode(dec));
+}
+
+async function encodeBinaryCtb(table) {
+  const txt = serializeCtbText(table);
+  const raw = new Uint8Array(txt.length);
+  for (let i = 0; i < txt.length; i++) raw[i] = txt.charCodeAt(i) & 0xFF;
+  const comp = await zlibCompress(raw);
+  const hdrStr = 'PIAFILEVERSION_2.0,CTBVER1,compress\r\npmzlibcodec';
+  const out = new Uint8Array(60 + comp.length);
+  for (let i = 0; i < hdrStr.length; i++) out[i] = hdrStr.charCodeAt(i);
+  const dv = new DataView(out.buffer);
+  dv.setUint32(48, adler32(comp), true);
+  dv.setUint32(52, raw.length, true);
+  dv.setUint32(56, comp.length, true);
+  out.set(comp, 60);
+  return out;
+}
+
+let ctb = null;
+let selectedAcis = new Set([1]);
+let lastClickedAci = 1;
+let activeFilter = 'all';
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = 'none', 2600);
+}
+
+function penPlotStroke(pen) {
+  let baseHex = pen.colorMode === 'black' ? '#000000'
+    : (pen.colorMode === 'custom' ? (pen.customHex || '#000000') : aciDisplayHex(pen.aci));
+  if (pen.grayscale && baseHex.startsWith('#')) {
+    const v = parseInt(baseHex.slice(1), 16);
+    const g = Math.round(0.299 * ((v >> 16) & 255) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255));
+    baseHex = `rgb(${g},${g},${g})`;
+  }
+  return { color: baseHex, alpha: Math.max(0.08, (pen.screen ?? 100) / 100), mm: CTB_LINEWEIGHTS[pen.lwIdx]?.[2] ?? 0.25 };
+}
+
+function renderGrid() {
+  const q = document.getElementById('aciSearch').value.trim().toLowerCase();
+  const grid = document.getElementById('aciGrid');
+  const pens = ctb.pens.filter(p => {
+    if (activeFilter === 'core' && p.aci > 15) return false;
+    if (activeFilter === 'color' && p.colorMode === 'black') return false;
+    if (activeFilter === 'screen' && p.screen >= 100) return false;
+    if (activeFilter === 'heavy' && (CTB_LINEWEIGHTS[p.lwIdx]?.[2] ?? 0) < 0.35) return false;
+    if (q) {
+      const lwTxt = CTB_LINEWEIGHTS[p.lwIdx]?.[1] || '';
+      if (!(`${p.aci} ${p.name} ${p.desc} ${lwTxt}`).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  grid.innerHTML = pens.map(p => {
+    const lw = CTB_LINEWEIGHTS[p.lwIdx]?.[2];
+    const lwShort = lw == null ? 'Obj' : lw.toFixed(2);
+    const isSel = selectedAcis.has(p.aci);
+    return `<div class="aci-cell ${isSel ? 'sel' : ''}" data-aci="${p.aci}" title="ACI ${p.aci} (${p.name}) · ${lwShort}mm · ${p.screen}%">
+      <div class="aci-sw" style="background:${aciDisplayHex(p.aci)}"></div>
+      <div class="aci-num">${p.aci}</div>
+      <div class="aci-meta">${lwShort}·${p.screen}%</div>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.aci-cell').forEach(cell => {
+    cell.onclick = e => {
+      const aci = Number(cell.dataset.aci);
+      if (e.shiftKey) {
+        const a = Math.min(lastClickedAci, aci), b = Math.max(lastClickedAci, aci);
+        for (let k = a; k <= b; k++) selectedAcis.add(k);
+      } else if (e.ctrlKey || e.metaKey) {
+        if (selectedAcis.has(aci) && selectedAcis.size > 1) selectedAcis.delete(aci);
+        else selectedAcis.add(aci);
+      } else {
+        selectedAcis = new Set([aci]);
+      }
+      lastClickedAci = aci;
+      renderAll();
+    };
+  });
+  document.getElementById('selCountLbl').textContent = `${selectedAcis.size} selected`;
+}
+
+function renderInspector() {
+  const arr = [...selectedAcis].sort((a, b) => a - b);
+  const p = ctb.pens[arr[0] - 1];
+  document.getElementById('inspHead').textContent = arr.length === 1 ? `ACI Color ${p.aci} (${p.name})` : `${arr.length} Colors Selected (${arr[0]}…${arr[arr.length - 1]})`;
+  document.getElementById('ctbNameIn').value = ctb.name;
+  document.getElementById('ctbDescIn').value = ctb.description;
+  document.getElementById('ctbFileLbl').textContent = ctb.name;
+  document.getElementById('penDescIn').value = p.desc || '';
+  document.getElementById('penColorMode').value = p.colorMode;
+  document.getElementById('customColorRow').style.display = p.colorMode === 'custom' ? 'flex' : 'none';
+  document.getElementById('penCustomHex').value = p.customHex || '#3C9002';
+  document.getElementById('penCustomHexLbl').textContent = p.customHex || '#3C9002';
+  document.getElementById('penLwSel').value = String(p.lwIdx);
+  document.getElementById('penScreenIn').value = p.screen;
+  document.getElementById('penGrayChk').checked = !!p.grayscale;
+}
+
+function drawPlotPreview() {
+  const cv = document.getElementById('plotCv');
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 880, H = 290;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+
+  const samples = [
+    { aci: 8,  lbl: 'ACI 8 · Existing Curb & Basemap', dash: [] },
+    { aci: 9,  lbl: 'ACI 9 · Existing Utilities / Faint Base', dash: [6, 4] },
+    { aci: 1,  lbl: 'ACI 1 · Removal / Demolition', dash: [8, 5] },
+    { aci: 2,  lbl: 'ACI 2 · Proposed Yellow Centerline / Text', dash: [] },
+    { aci: 7,  lbl: 'ACI 7 · Proposed White Striping & Arrows', dash: [] },
+    { aci: 4,  lbl: 'ACI 4 · Proposed Signal / Signing Callouts', dash: [] },
+    { aci: 74, lbl: 'ACI 74 · FHWA Bikeway Green Fill', dash: [], fill: true },
+    { aci: 5,  lbl: 'ACI 5 · Heavy Structural / Curb Return', dash: [] },
+  ];
+  samples.forEach((s, i) => {
+    const y = 26 + i * 32;
+    const pen = ctb.pens[s.aci - 1];
+    const st = penPlotStroke(pen);
+    const pxW = Math.max(0.7, (st.mm || 0.25) * 4.2);
+
+    ctx.save();
+    ctx.fillStyle = '#122126'; ctx.font = '700 10.5px "Albert Sans", sans-serif';
+    ctx.fillText(s.lbl, 16, y + 4);
+    ctx.fillStyle = '#5A6B70'; ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    ctx.fillText(`${(st.mm ?? 0.25).toFixed(2)}mm · ${pen.screen}%`, 255, y + 4);
+
+    ctx.globalAlpha = st.alpha;
+    ctx.strokeStyle = st.color; ctx.fillStyle = st.color;
+    ctx.lineWidth = pxW;
+    if (s.dash.length) ctx.setLineDash(s.dash);
+    if (s.fill) {
+      ctx.fillRect(360, y - 9, W - 384, 18);
+    } else {
+      ctx.beginPath(); ctx.moveTo(360, y); ctx.lineTo(W - 24, y); ctx.stroke();
+    }
+    ctx.restore();
+  });
+}
+
+function renderAudit() {
+  const blackCnt = ctb.pens.filter(p => p.colorMode === 'black').length;
+  const colorCnt = 255 - blackCnt;
+  const scrCnt = ctb.pens.filter(p => p.screen < 100).length;
+  const heavyCnt = ctb.pens.filter(p => (CTB_LINEWEIGHTS[p.lwIdx]?.[2] ?? 0) >= 0.35).length;
+  document.getElementById('auditStats').innerHTML = `
+    <div class="stat-card"><div class="stat-k">Plots Black</div><div class="stat-v">${blackCnt}</div></div>
+    <div class="stat-card"><div class="stat-k">Plots Color</div><div class="stat-v">${colorCnt}</div></div>
+    <div class="stat-card"><div class="stat-k">Screened (&lt;100%)</div><div class="stat-v">${scrCnt}</div></div>
+    <div class="stat-card"><div class="stat-k">Bold (&ge;0.35mm)</div><div class="stat-v">${heavyCnt}</div></div>`;
+
+  const zeroScreen = ctb.pens.filter(p => p.screen === 0).map(p => p.aci);
+  document.getElementById('auditNotes').innerHTML =
+    `<strong>Table Audit:</strong> ${ctb.name} · ${ctb.description || 'No description'}. ` +
+    (zeroScreen.length ? `<span style="color:#B45309">Warning: ${zeroScreen.length} pen(s) set to 0% screen (invisible plot): ACI ${zeroScreen.slice(0, 6).join(', ')}.</span>` : 'All 255 ACI pens have valid visible plot screening & lineweights.');
+
+  const keyAcis = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30, 74, 250, 251, 252, 253, 254, 255];
+  const tbody = document.getElementById('auditBody');
+  tbody.innerHTML = keyAcis.map(a => {
+    const p = ctb.pens[a - 1];
+    const colTxt = p.colorMode === 'black' ? 'Black' : (p.colorMode === 'object' ? 'Object Color' : p.customHex);
+    const lwTxt = CTB_LINEWEIGHTS[p.lwIdx]?.[1] || 'Use Object';
+    return `<tr data-row-aci="${a}">
+      <td><span class="dot-sw" style="background:${aciDisplayHex(a)}"></span>${a}</td>
+      <td>${p.desc || p.name}</td>
+      <td>${colTxt}</td>
+      <td>${lwTxt}</td>
+      <td>${p.screen}%</td>
+      <td>${p.grayscale ? 'Yes' : 'No'}</td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('[data-row-aci]').forEach(tr => {
+    tr.onclick = () => { selectedAcis = new Set([Number(tr.dataset.rowAci)]); lastClickedAci = Number(tr.dataset.rowAci); renderAll(); };
+  });
+}
+
+function renderAll() { renderGrid(); renderInspector(); drawPlotPreview(); renderAudit(); }
+
+function applyToSelected(fn) {
+  for (const aci of selectedAcis) fn(ctb.pens[aci - 1]);
+  renderAll();
+}
+
+async function loadPreset(key) {
+  document.querySelectorAll('#presetChips .chip').forEach(c => c.classList.toggle('active', c.dataset.preset === key));
+  if (key === 'sds-plan') {
+    const r = await fetch('/downloads/cad-tools/SDS-PLAN.ctb');
+    ctb = await decodeBinaryCtb(await r.arrayBuffer());
+    ctb.name = 'SDS-PLAN.ctb';
+  } else if (key === 'plan-black') {
+    const r = await fetch('/downloads/cad-tools/PLAN-BLACK.ctb');
+    ctb = await decodeBinaryCtb(await r.arrayBuffer());
+    ctb.name = 'PLAN-BLACK.ctb';
+  } else {
+    ctb = parseCtbText('');
+    ctb.name = 'SDS-COLOR-PRESENTATION.ctb';
+    ctb.description = 'Street Design Studio Color Presentation Plot Style';
+    ctb.pens.forEach(p => { p.colorMode = 'object'; p.lwIdx = p.aci <= 7 ? 11 : 7; p.screen = p.aci === 8 || p.aci === 9 ? 55 : 100; });
+  }
+  renderAll();
+  toast(`Loaded ${ctb.name}`);
+}
+
+// Init LW dropdown
+document.getElementById('penLwSel').innerHTML = CTB_LINEWEIGHTS.map(([idx, lbl]) => `<option value="${idx}">${lbl}</option>`).join('');
+
+document.querySelectorAll('#presetChips .chip').forEach(c => { c.onclick = () => loadPreset(c.dataset.preset); });
+document.querySelectorAll('#filterChips .chip').forEach(c => {
+  c.onclick = () => {
+    activeFilter = c.dataset.flt;
+    document.querySelectorAll('#filterChips .chip').forEach(x => x.classList.toggle('active', x === c));
+    renderGrid();
+  };
+});
+document.getElementById('aciSearch').oninput = renderGrid;
+document.getElementById('ctbNameIn').oninput = e => { ctb.name = e.target.value.trim() || 'CUSTOM.ctb'; if (!ctb.name.toLowerCase().endsWith('.ctb')) ctb.name += '.ctb'; document.getElementById('ctbFileLbl').textContent = ctb.name; };
+document.getElementById('ctbDescIn').oninput = e => { ctb.description = e.target.value; renderAudit(); };
+document.getElementById('penDescIn').oninput = e => applyToSelected(p => { p.desc = e.target.value; });
+document.getElementById('penColorMode').onchange = e => applyToSelected(p => { p.colorMode = e.target.value; });
+document.getElementById('penCustomHex').oninput = e => applyToSelected(p => { p.colorMode = 'custom'; p.customHex = e.target.value.toUpperCase(); });
+document.getElementById('penLwSel').onchange = e => applyToSelected(p => { p.lwIdx = Number(e.target.value); });
+document.getElementById('penScreenIn').oninput = e => applyToSelected(p => { p.screen = Math.max(0, Math.min(100, Number(e.target.value) || 0)); });
+document.getElementById('penGrayChk').onchange = e => applyToSelected(p => { p.grayscale = e.target.checked; });
+
+document.getElementById('batchBlack').onclick = () => { applyToSelected(p => { p.colorMode = 'black'; }); toast('Set selected pens to Black'); };
+document.getElementById('batchObj').onclick = () => { applyToSelected(p => { p.colorMode = 'object'; }); toast('Set selected pens to Object Color'); };
+document.getElementById('batchScreen50').onclick = () => { applyToSelected(p => { p.screen = 50; }); toast('Set selected pens to 50% Screen'); };
+document.getElementById('batchHeavy').onclick = () => { applyToSelected(p => { p.lwIdx = 14; }); toast('Set selected pens to 0.50 mm'); };
+document.getElementById('batchThin').onclick = () => { applyToSelected(p => { p.lwIdx = 5; }); toast('Set selected pens to 0.13 mm'); };
+document.getElementById('btnResetAci').onclick = () => { applyToSelected(p => { p.colorMode = 'black'; p.lwIdx = 0; p.screen = 100; p.grayscale = false; }); toast('Reset selected pen(s)'); };
+
+document.getElementById('btnDupCtb').onclick = () => {
+  ctb.name = ctb.name.replace(/\.ctb$/i, '') + '-COPY.ctb';
+  renderAll(); toast(`Duplicated as ${ctb.name}`);
+};
+document.getElementById('btnImportCtb').onclick = () => document.getElementById('fileImportCtb').click();
+document.getElementById('fileImportCtb').onchange = async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  try {
+    ctb = await decodeBinaryCtb(await f.arrayBuffer());
+    ctb.name = f.name;
+    renderAll(); toast(`Imported ${f.name} (255 ACI pens loaded)`);
+  } catch (err) { toast('Invalid .CTB file: ' + err.message); }
+};
+document.getElementById('btnExportCtb').onclick = async () => {
+  const bytes = await encodeBinaryCtb(ctb);
+  const blob = new Blob([bytes], { type: 'application/octet-stream' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ctb.name || 'SDS-PLAN.ctb'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast(`Exported genuine binary ${ctb.name} (${(bytes.length / 1024).toFixed(1)} KB)`);
+};
+window.addEventListener('resize', drawPlotPreview);
+
+loadPreset('sds-plan');
+window.__ctbstudio = { getTable: () => ctb, encodeBinaryCtb, decodeBinaryCtb };
+</script>
+<script src="/cad/sds-studio-shell.js?v=20261204" defer></script>
+</body>
+</html>

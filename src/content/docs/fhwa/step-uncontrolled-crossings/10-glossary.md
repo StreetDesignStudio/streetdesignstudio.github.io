@@ -6,9 +6,9 @@ sidebar:
 ---
 
 <div class="mgrid">
-  <figure class="mfig"><a href="/SoCal-Super-Standards/signs/W11-2.svg"><img loading="lazy" src="/SoCal-Super-Standards/signs/W11-2.svg" alt="Sign W11-2" /></a><figcaption><strong>Sign W11-2</strong><br><small>Pedestrian Crossing warning sign</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/signs/R1-6.svg"><img loading="lazy" src="/SoCal-Super-Standards/signs/R1-6.svg" alt="Sign R1-6" /></a><figcaption><strong>Sign R1-6</strong><br><small>In-Street Pedestrian Crossing sign</small></figcaption></figure>
-  <figure class="mfig"><a href="/SoCal-Super-Standards/signs/W16-7P.svg"><img loading="lazy" src="/SoCal-Super-Standards/signs/W16-7P.svg" alt="Plaque W16-7P" /></a><figcaption><strong>Plaque W16-7P</strong><br><small>Downward diagonal arrow plaque</small></figcaption></figure>
+  <figure class="mfig"><a href="/signs/W11-2.svg"><img loading="lazy" src="/signs/W11-2.svg" alt="Sign W11-2" /></a><figcaption><strong>Sign W11-2</strong><br><small>Pedestrian Crossing warning sign</small></figcaption></figure>
+  <figure class="mfig"><a href="/signs/R1-6.svg"><img loading="lazy" src="/signs/R1-6.svg" alt="Sign R1-6" /></a><figcaption><strong>Sign R1-6</strong><br><small>In-Street Pedestrian Crossing sign</small></figcaption></figure>
+  <figure class="mfig"><a href="/signs/W16-7P.svg"><img loading="lazy" src="/signs/W16-7P.svg" alt="Plaque W16-7P" /></a><figcaption><strong>Plaque W16-7P</strong><br><small>Downward diagonal arrow plaque</small></figcaption></figure>
 </div>
 
 
@@ -18,7 +18,6 @@ sidebar:
 
 ### Page 34 - Glossary
 
-<div class="pmeta">Topics: crosswalks, bikeways, transit, signals, parking-curb, signs</div>
 <div class="dtext"><p>27</p>
 <p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Glossary</p>
@@ -51,7 +50,6 @@ sidebar:
 
 ### Page 35
 
-<div class="pmeta">Topics: crosswalks, signals, speed-calming, signs, intersections</div>
 <div class="dtext"><p>28</p>
 <p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Glossary</p>

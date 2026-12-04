@@ -1,0 +1,224 @@
+{
+  "id": "BURBANK-TC-REQ",
+  "standard": "TC-REQ",
+  "title": "General Traffic Requirements",
+  "source_page": 27,
+  "source_date": "03/19/2019",
+  "sheet": 1,
+  "sheets": 1,
+  "geometry_block": "BURBANK_TC_REQ_S01_GEOMETRY",
+  "units": "feet",
+  "scale": "Schematic / NTS; dimensions as noted",
+  "source_image": "/figs/burbank/standard-plans/p0027.webp",
+  "detail_url": "/details/burbank/burbank-std-plans-tc-req/",
+  "dxf": "/cad/burbank/BURBANK-TC-REQ.dxf",
+  "dwg": "/cad/burbank/BURBANK-TC-REQ.dwg",
+  "preview": "/cad/burbank/BURBANK-TC-REQ.svg",
+  "text_count": 22,
+  "geometry_entities": 0,
+  "symbol_sources": [],
+  "traffic_arrows": [],
+  "review_notes": [
+    "Historical contact information transcribed from the 03/19/2019 source; current contacts not reverified. TC-REQ is the site index label, not a printed standard drawing number."
+  ],
+  "annotations": [
+    {
+      "text": "CITY OF BURBANK | TRAFFIC STANDARD DETAIL",
+      "x": 4,
+      "y": 136.8,
+      "height": 1.1,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "TC-REQ",
+      "x": 4,
+      "y": 134.4,
+      "height": 2.0,
+      "width": 23,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "General Traffic Requirements",
+      "x": 28,
+      "y": 134.1,
+      "height": 1.65,
+      "width": 67,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "SOURCE: TC-REQ | SHEET 1 OF 1 | 03/19/2019",
+      "x": 4,
+      "y": 6.5,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "EDITABLE RECONSTRUCTION | SCHEMATIC / NTS | DIMENSIONS AS NOTED",
+      "x": 4,
+      "y": 4.8,
+      "height": 0.86,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "Geometry block + independent MTEXT annotations | Street Design Studio",
+      "x": 4,
+      "y": 3.1,
+      "height": 0.82,
+      "width": 92,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "DEPARTMENT OF PUBLIC WORKS / TRAFFIC DIVISION",
+      "x": 5,
+      "y": 123,
+      "height": 1.25,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "1. It is the responsibility of the Contractor performing work on a public street to install and maintain the traffic control devices according to the latest edition of the California Manual on Uniform Traffic Control Devices (California MUTCD) or Work Area Traffic Control Handbook (WATCH) to insure the safe movement of traffic and pedestrians through or around the work area and provide protection and safety to construction workers.",
+      "x": 5,
+      "y": 118,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "2. The Contractor must submit a traffic control plan for approval when requested by the Traffic Division or when traffic handling cannot use a typical application in the latest California MUTCD or WATCH. Any revisions to the traffic control plans or requirements shall be approved by the Assistant Public Works Director-Traffic.",
+      "x": 5,
+      "y": 109.7088336,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "3. All traffic control devices (signs, delineators, barricades, type K temporary railing, portable changeable message signs, etc.) shall conform to the Caltrans Standard Specifications, Section 12. All devices must be in place and shall be repaired, replaced, or cleaned as necessary until work is complete and traffic control is not required.",
+      "x": 5,
+      "y": 103.36205600000001,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "4. Flashing arrow boards are mandatory for lane closures on any multi-lane street. If any barricades are to be in place at night, they shall be equipped with flashing/steady yellow warning lamps.",
+      "x": 5,
+      "y": 97.01527840000001,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "5. On working days, all travel lanes shall be open between 6:00 a.m. and 8:30 a.m. and between 3.30 p.m. and 7:00 p.m. One travel lane in each direction shall be open at all times between 8:30 a.m. and 3:30 p.m. Any deviation of lane closure hours shall be approved by the Assistant Public Works Director-Traffic.",
+      "x": 5,
+      "y": 92.61288960000002,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "6. If a bus stop is impacted by traffic control, the Contractor shall notify Burbank Bus at (818) 238-5359, aemmer@burbankca.gov, contact@burbankbus.org or Los Angeles Metro at (213) 922-4632, guglielmoe@metro.net at least 5 working days before start of work.",
+      "x": 5,
+      "y": 86.26611200000002,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "7. If parking is impacted by traffic control, the Contractor shall post \"TEMPORARY NO PARKING ANYTIME\" signs at a minimum height of 3 feet and at least 5 working days before start of work. The Contractor may obtain signs from the Public Works Permit Counter. Once posted, the Contractor shall notify the Burbank Police Department Traffic Division, at (818) 238-3100 for approval and enforcement of posted signs.",
+      "x": 5,
+      "y": 79.91933440000003,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "8. Vehicular and pedestrian access to adjacent properties shall be provided at all times.",
+      "x": 5,
+      "y": 71.62816800000003,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "9. The contractor SHALL notify the City of Burbank Transportation Management Center 5 business days prior to installing any traffic control that reduces vehicular capacity on any signalized roadway within the City. Furthermore, 818-238-3953 and email at: rlockyer@burbankca.gov, dwilcox@burbankca.gov, DMcLean@burbankca.gov",
+      "x": 5,
+      "y": 69.17016800000003,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "10. Any work impacting any Traffic loops or cameras SHALL NOT COMMENCE without prior written consent from the City of Burbank Transportation Management Center via email. Impacted loops or cameras SHALL BE restored within a predetermined amount of time (between the contractor and the Transportation Management Center) or the City will restore them and the contractor will be billed.",
+      "x": 5,
+      "y": 62.82339040000004,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": "11. During business hours, immediately notify the Public Works Department at (818) 238-3915 or after hours, immediately notify the Police Department at (818) 238-3000 if any of the following events occur:",
+      "x": 5,
+      "y": 54.532224000000035,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": " a. A traffic signal is dark, flashing red, or malfunctioning near your work area;",
+      "x": 5,
+      "y": 50.12983520000003,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": " b. A signalized intersection has traffic congestion near your work area;",
+      "x": 5,
+      "y": 47.67183520000003,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": " c. Any traffic signal equipment or loop detector is damaged without planned replacement;",
+      "x": 5,
+      "y": 45.213835200000034,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    },
+    {
+      "text": " d. Any traffic signs, striping, or markings are removed without planned replacement",
+      "x": 5,
+      "y": 42.755835200000035,
+      "height": 1.08,
+      "width": 90,
+      "align": "left",
+      "rotation": 0
+    }
+  ]
+}

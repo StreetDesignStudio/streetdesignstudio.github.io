@@ -1,0 +1,116 @@
+{
+  "baselineCommit": "38edd036200ec0b253e4701c684461003232aba6",
+  "baselineDeployRun": 46594759519,
+  "snapshot": "2026-12-01; deployed Last-Modified 07:14:44\u201345 UTC",
+  "catalog": {
+    "issuedReferences": 1469,
+    "planRecords": 932,
+    "nativeOptions": 1526,
+    "planFaceOptions": 793,
+    "chartCardsBeforeRepair": 2063,
+    "primaryCardsWithoutArtworkBeforeRepair": 74,
+    "sourceOnlyCallouts": 76,
+    "uniquePrimaryAndNativeAssets": 3213,
+    "allRegisteredAssetPathsIncludingLayoutsAndHover": 3677,
+    "canonicalPublishedAssetPaths": 3677
+  },
+  "artwork": {
+    "network": {
+      "requested": 3677,
+      "retrievedAndIntegrityChecked": 1950,
+      "rateLimitedUnverified": 1723,
+      "otherRetrievalErrors": {
+        "HTTP 404": 4
+      }
+    },
+    "renderedFromLiveBytes": 1950,
+    "renderedFromTrackedSourceBytes": 1211,
+    "renderedTotal": 3171,
+    "rasterFiles": 2405,
+    "svgFiles": 766,
+    "decodeOrVisibleContentFailures": 0,
+    "primaryAndNativeAssetsRendered": 2999,
+    "primaryAndNativeAssetsStillUnverified": 214,
+    "allRegisteredPathsStillUnverified": 506,
+    "sourceSupportedBlankRegions": 6,
+    "unresolvedUniformInteriorCandidates": 0,
+    "unrewrittenSourcePathsResolvedByStorageRules": [
+      {
+        "sourcePath": "/figs/fhwa-shs/individual/i13-1-1.webp",
+        "publishedPath": "/streetdesign-media-1/figs/fhwa-shs/individual/i13-1-1.webp",
+        "basis": "data/reference/storage.json assigns figs/fhwa-shs/ to streetdesign-media-1",
+        "alsoRegisteredPublishedPath": false
+      },
+      {
+        "sourcePath": "/figs/fhwa-shs/individual/i20-2-1.webp",
+        "publishedPath": "/streetdesign-media-1/figs/fhwa-shs/individual/i20-2-1.webp",
+        "basis": "data/reference/storage.json assigns figs/fhwa-shs/ to streetdesign-media-1",
+        "alsoRegisteredPublishedPath": false
+      },
+      {
+        "sourcePath": "/figs/fhwa-shs/individual/i20-3-1.webp",
+        "publishedPath": "/streetdesign-media-1/figs/fhwa-shs/individual/i20-3-1.webp",
+        "basis": "data/reference/storage.json assigns figs/fhwa-shs/ to streetdesign-media-1",
+        "alsoRegisteredPublishedPath": false
+      },
+      {
+        "sourcePath": "/figs/fhwa-shs/individual/i20-5p-1.webp",
+        "publishedPath": "/streetdesign-media-1/figs/fhwa-shs/individual/i20-5p-1.webp",
+        "basis": "data/reference/storage.json assigns figs/fhwa-shs/ to streetdesign-media-1",
+        "alsoRegisteredPublishedPath": false
+      }
+    ],
+    "sourceByteDifferenceResolved": "R2-1.svg exactly matches speed-faces.zip!50.svg; pipeline/speed_faces.py intentionally replaces the source example.",
+    "additionalRendersFromDeployedArtifact": 10,
+    "deployedArtifactArtworkFilesVerified": 2920
+  },
+  "native": {
+    "network": {
+      "requested": 1526,
+      "retrievedAndIntegrityChecked": 543,
+      "rateLimitedUnverified": 983,
+      "otherRetrievalErrors": {}
+    },
+    "allExpectedNativeBytesAvailableAndShaVerified": 1526,
+    "decodedFiles": 1526,
+    "decoder": "Pinned repository LibreDWG WebAssembly reader, independent read of native DWG bytes",
+    "unitsModelInsertBlockAndCaptionChecksPassed": 1526,
+    "canonicalCaptionMatches": 1519,
+    "documentedCaptionAliases": 7,
+    "decodeOrStructuralFailures": 0
+  },
+  "browserGeometry": {
+    "network": {
+      "requested": 1526,
+      "retrievedAndIntegrityChecked": 516,
+      "rateLimitedUnverified": 1010,
+      "otherRetrievalErrors": {}
+    },
+    "deployedArtifactFilesHashVerified": 1526,
+    "artifactFragmentsInflatedAndTagPairsChecked": 1526,
+    "artifactFragmentFailures": []
+  },
+  "semanticLimits": [
+    "Successful download, matching SHA-256, nonempty pixels, and consistent native block/caption identity do not prove every rendered sign legend is correct.",
+    "The entire current catalog and every native option were inventoried. All 1,526 expected native byte streams were hash-checked and decoded; rate-limited live requests remain labeled unverified even when matching source bytes or deployed artifacts were checked offline.",
+    "Live availability remains unverified for HTTP429 responses. Offline source checks are reported separately and never counted as successful live downloads.",
+    "Six uniform-interior candidates were inspected against their retained source artwork and are approved only by exact asset/source hashes.",
+    "The 76 source-only records remain unresolved evidence; they must not appear as illustrated primary catalog products."
+  ],
+  "confirmedBrokenLiveAssetLinks": [],
+  "networkWorkStoppedAfterRateLimit": true,
+  "itemLevelEvidence": {
+    "file": "data/reference/sign-audit-details.json.gz",
+    "bytes": 872676,
+    "sha256": "70efc8074d8f2325b63224fbd06c5962b141bbe7b0742206d50cdc92204e8718"
+  },
+  "verifiedNativeFiles": 1526,
+  "verifiedNativeFilesMeaning": "Expected native file bytes were SHA-256 checked and decoded: 543 live retrievals plus 983 exact matching tracked source-archive files. This is not a claim that all live download URLs were fetched successfully.",
+  "deployedArtifact": {
+    "run": 46594759519,
+    "archiveSha256": "8668c42f7ec60b91b466e6f483ece58fbf6b055a61df89684d9a939a1c2fc8c5",
+    "artworkFilesPresentAndChecked": 2920,
+    "browserGeometryFilesHashVerified": 1526,
+    "browserGeometryFailures": 0
+  }
+}

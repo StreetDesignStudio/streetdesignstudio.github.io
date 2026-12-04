@@ -1,0 +1,2126 @@
+[
+  {
+    "id": "dimension-lane-transit-bus-only-versus-busy-route",
+    "title": "Bus-only and busy mixed lanes use different desirable widths",
+    "description": "Two measured plan details distinguish the 11-foot desirable mixed-traffic lane from a 12-foot desirable bus-only lane while identifying the common 10-foot minimum and the stripe-center or flow-line datums.",
+    "alt": "Bus-only and busy mixed lanes use different desirable widths. Two measured plan details distinguish the 11-foot desirable mixed-traffic lane from a 12-foot desirable bus-only lane while identifying the common 10-foot minimum and the stripe-center or flow-line datums.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "bus only versus busy route",
+      "LADOT MPP 531, February 2023, Lane Widths",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/mpp-531/01-policies-and-procedures/#p8",
+      "/bulletins/lane-widths/"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/mpp-531/01-policies-and-procedures/",
+        "match": "Interior Thru Lane - High truck/bus volume",
+        "supplement": true,
+        "anchor": "p8"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "12 ft desirable, 10 ft min",
+        "supplement": true
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=8"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=8"
+    ],
+    "source_clause": "Lane widths are measured from the center of a striped line to the center of an adjacent striped line and from the center of a striped line to the curb (flow line). Interior Thru Lane - High truck/bus volume: 11 ft desirable, 10 ft minimum. Bus Lane: 12 ft desirable, 10 ft minimum.",
+    "source_document": "LADOT MPP 531, February 2023, Lane Widths",
+    "dimension_rules": [
+      {
+        "label": "11 ft mixed lane",
+        "status": "desirable",
+        "source": "MPP 531 p.8, high truck/bus-volume row"
+      },
+      {
+        "label": "12 ft bus lane",
+        "status": "desirable",
+        "source": "MPP 531 p.8, Bus Lane row"
+      },
+      {
+        "label": "10 ft in both rows",
+        "status": "minimum",
+        "source": "MPP 531 p.8"
+      },
+      {
+        "label": "Stripe center or curb flow line",
+        "status": "measurement datum",
+        "source": "MPP 531 p.7"
+      }
+    ],
+    "source_scope": "City of Los Angeles striping practice; the 10-foot minimum is not a Caltrans DIB 94 transit-lane recommendation.",
+    "illustrative_assumptions": "Plan length is schematic. Each orange line is an alternative lane boundary, not an extra pavement marking.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          405.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          376,
+          598,
+          434,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1327.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          1298,
+          598,
+          1356,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-only-versus-busy-route.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-only-versus-busy-route.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-only-versus-busy-route.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              420
+            ],
+            [
+              591,
+              420
+            ]
+          ],
+          "label": "11 ft desirable"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              805
+            ],
+            [
+              560,
+              805
+            ]
+          ],
+          "label": "10 ft minimum"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1110,
+              420
+            ],
+            [
+              1482,
+              420
+            ]
+          ],
+          "label": "12 ft desirable"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1172,
+              805
+            ],
+            [
+              1482,
+              805
+            ]
+          ],
+          "label": "10 ft minimum"
+        }
+      ]
+    },
+    "sha256": "e70f090c685feea0c3dc6d8d7efe72bc77cdb3ffe4545524c6bf02b99dfaee5c",
+    "bytes": 112978,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-left-turn-receiving-shadow",
+    "title": "Left-turn shadow: measure the receiving side separately",
+    "description": "Plan identifies the approach pocket and the distinct 9-foot receiving-side shadow. A station line marks the receptive centerline; the protected-left-turn-phase exception remains explicit.",
+    "alt": "Left-turn shadow: measure the receiving side separately. Plan identifies the approach pocket and the distinct 9-foot receiving-side shadow. A station line marks the receptive centerline; the protected-left-turn-phase exception remains explicit.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "left turn receiving shadow",
+      "LADOT MPP 531, S-414.4 Note 22 and p.8",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/details/ladot/mpp-531-s-414-4/#sheet-7",
+      "/ladot/mpp-531/01-policies-and-procedures/#p6"
+    ],
+    "source_placements": [
+      {
+        "page": "/details/ladot/mpp-531-s-414-4/",
+        "match": "The minimum width of shadow at the receptive center line is 9 feet",
+        "supplement": true,
+        "anchor": "sheet-7"
+      },
+      {
+        "page": "/ladot/mpp-531/01-policies-and-procedures/",
+        "match": "All left-turn lanes at intersections should be \"shadowed\"",
+        "supplement": true,
+        "anchor": "p6"
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "source_clause": "All left turn lanes are to be shadowed from opposing traffic with a left-turn lane or (painted or raised) median on the opposite leg. The minimum width of shadow at the receptive center line is 9 feet, unless a protected left turn phase is provided.",
+    "source_document": "LADOT MPP 531, S-414.4 Note 22 and p.8",
+    "dimension_rules": [
+      {
+        "label": "9 ft receiving-side shadow",
+        "status": "minimum with protected-phase exception",
+        "source": "S-414.4 Note 22"
+      },
+      {
+        "label": "9 ft illustrated approach turn lane",
+        "status": "minimum",
+        "source": "MPP 531 p.8, Left Turn Lane row"
+      }
+    ],
+    "source_scope": "S-414.4 left-turn channelization: the 9-foot shadow minimum has an explicit exception when a protected left-turn phase is provided.",
+    "illustrative_assumptions": "Intersection and through-lane dimensions are schematic. The approach turn lane is shown at the separate MPP 531 9-foot minimum; 10 feet is desirable.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          650,
+          576
+        ],
+        "length": 140,
+        "heading": 90,
+        "bounds": [
+          578,
+          521,
+          722,
+          631
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1450.0,
+          450.0
+        ],
+        "length": 130.0,
+        "heading": 270.0,
+        "bounds": [
+          1383,
+          425,
+          1517,
+          475
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          420.0,
+          675.0
+        ],
+        "length": 130.0,
+        "heading": 90.0,
+        "bounds": [
+          353,
+          650,
+          487,
+          700
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-left-turn-receiving-shadow.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-left-turn-receiving-shadow.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-left-turn-receiving-shadow.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              450,
+              510
+            ],
+            [
+              450,
+              636
+            ]
+          ],
+          "label": "9 ft min lane"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1110,
+              510
+            ],
+            [
+              1110,
+              636
+            ]
+          ],
+          "label": "9 ft min shadow"
+        }
+      ]
+    },
+    "sha256": "289021604e28d01d0fee47c766f54e5f58f6fc876fc0b8d185f47409d24b25a0",
+    "bytes": 117418,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-twltl-constrained-stripe-gap",
+    "title": "Constrained TWLTL: the 30-foot length contains 6 + 18 + 6",
+    "description": "A measured short TWLTL resolves the 30-foot minimum into two 6-foot interior stripes and an 18-foot gap; the separate 9-foot minimum width is also dimensioned.",
+    "alt": "Constrained TWLTL: the 30-foot length contains 6 + 18 + 6. A measured short TWLTL resolves the 30-foot minimum into two 6-foot interior stripes and an 18-foot gap; the separate 9-foot minimum width is also dimensioned.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "twltl constrained stripe gap",
+      "LADOT MPP 531, S-414.4 Note 10 and p.8",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/details/ladot/mpp-531-s-414-4/#sheet-7",
+      "/bulletins/lane-widths/"
+    ],
+    "source_placements": [
+      {
+        "page": "/details/ladot/mpp-531-s-414-4/",
+        "match": "The absolute minimum length of a 2WLTL under constrained conditions is 30 feet (6 feet of interior stripe, 18 feet of gap and 6 feet of interior stripe).",
+        "supplement": true,
+        "anchor": "sheet-7"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "Two-way left-turn lane",
+        "supplement": true
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=58",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=58",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "source_clause": "The absolute minimum length of a 2WLTL under constrained conditions is 30 feet (6 feet of interior stripe, 18 feet of gap and 6 feet of interior stripe). MPP 531 p.8: 2-Way Turn Lane 10 ft desirable, 9 ft minimum.",
+    "source_document": "LADOT MPP 531, S-414.4 Note 10 and p.8",
+    "dimension_rules": [
+      {
+        "label": "6 ft + 18 ft + 6 ft = 30 ft",
+        "status": "absolute minimum under constrained conditions",
+        "source": "S-414.4 Note 10",
+        "calculation": "6 + 18 + 6 = 30"
+      },
+      {
+        "label": "9 ft lateral width",
+        "status": "minimum",
+        "source": "MPP 531 p.8"
+      },
+      {
+        "label": "10 ft lateral width",
+        "status": "desirable",
+        "source": "MPP 531 p.8"
+      }
+    ],
+    "source_scope": "Constrained TWLTL condition in S-414.4 Cases 10 and 14; this short length is not a queue-storage recommendation for every location.",
+    "illustrative_assumptions": "Yellow stripe widths are diagrammatic; the dimensioned longitudinal pattern and 9-foot lane width carry the source values.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          740,
+          540
+        ],
+        "length": 160,
+        "heading": 270,
+        "bounds": [
+          658,
+          477,
+          822,
+          603
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          910,
+          645
+        ],
+        "length": 160,
+        "heading": 90,
+        "bounds": [
+          828,
+          582,
+          992,
+          708
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-twltl-constrained-stripe-gap.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-twltl-constrained-stripe-gap.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-twltl-constrained-stripe-gap.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              450
+            ],
+            [
+              466,
+              450
+            ]
+          ],
+          "label": "6 ft stripe"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              466,
+              450
+            ],
+            [
+              1114,
+              450
+            ]
+          ],
+          "label": "18 ft gap"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1114,
+              450
+            ],
+            [
+              1330,
+              450
+            ]
+          ],
+          "label": "6 ft stripe"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              250,
+              430
+            ],
+            [
+              1330,
+              430
+            ]
+          ],
+          "label": "30 ft absolute minimum"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1330,
+              430
+            ],
+            [
+              1330,
+              754
+            ]
+          ],
+          "label": "9 ft min"
+        }
+      ]
+    },
+    "sha256": "dcf9d788a3b7b2d725c748e5f53cf4452d78f1c3150960bee2ce9b276c76839f",
+    "bytes": 97102,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-back-to-back-turn-reversal",
+    "title": "Back-to-back left turns: reserve 40 feet for the reversal",
+    "description": "The plan separates two 15-foot storage segments from a 40-foot reversal and dimensions their 70-foot total, preventing the reversal from being treated as full-width storage.",
+    "alt": "Back-to-back left turns: reserve 40 feet for the reversal. The plan separates two 15-foot storage segments from a 40-foot reversal and dimensions their 70-foot total, preventing the reversal from being treated as full-width storage.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "back to back turn reversal",
+      "LADOT MPP 531, S-414.4 Case 13 and Note 13",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/details/ladot/mpp-531-s-414-4/#sheet-7"
+    ],
+    "source_placements": [
+      {
+        "page": "/details/ladot/mpp-531-s-414-4/",
+        "match": "The absolute minimum length for a left-turn lane reversal is 40 feet. Thus, the minimum length for back-to-back left-turn lanes is 70 feet (15 feet of storage, 40 feet of reversal and 15 feet of storage).",
+        "supplement": true,
+        "anchor": "sheet-7"
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=58",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=58",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "source_clause": "The absolute minimum length for a left-turn lane reversal is 40 feet. Thus, the minimum length for back-to-back left-turn lanes is 70 feet (15 feet of storage, 40 feet of reversal and 15 feet of storage).",
+    "source_document": "LADOT MPP 531, S-414.4 Case 13 and Note 13",
+    "dimension_rules": [
+      {
+        "label": "40 ft reversal",
+        "status": "absolute minimum",
+        "source": "S-414.4 Note 13"
+      },
+      {
+        "label": "15 ft storage at each end",
+        "status": "minimum arrangement component",
+        "source": "S-414.4 Note 13"
+      },
+      {
+        "label": "70 ft overall",
+        "status": "minimum",
+        "source": "S-414.4 Note 13",
+        "calculation": "15 + 40 + 15 = 70"
+      }
+    ],
+    "source_scope": "Constrained back-to-back arrangement in Case 13. These geometric minima do not substitute for intersection queue-storage analysis.",
+    "illustrative_assumptions": "Roadway width and the precise reverse-curve shape are schematic; only the longitudinal components are prescribed here.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          350,
+          590
+        ],
+        "length": 180,
+        "heading": 270,
+        "bounds": [
+          258,
+          520,
+          442,
+          660
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          1430,
+          590
+        ],
+        "length": 180,
+        "heading": 90,
+        "bounds": [
+          1338,
+          520,
+          1522,
+          660
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-back-to-back-turn-reversal.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-back-to-back-turn-reversal.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-back-to-back-turn-reversal.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              505
+            ],
+            [
+              490,
+              505
+            ]
+          ],
+          "label": "15 ft storage"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              490,
+              505
+            ],
+            [
+              1290,
+              505
+            ]
+          ],
+          "label": "40 ft reversal minimum"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1290,
+              505
+            ],
+            [
+              1590,
+              505
+            ]
+          ],
+          "label": "15 ft storage"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              190,
+              505
+            ],
+            [
+              1590,
+              505
+            ]
+          ],
+          "label": "70 ft minimum overall"
+        }
+      ]
+    },
+    "sha256": "64980708be8e8114515e7dea6ca849e28d8897cbb9ab9af617659e99ed518629",
+    "bytes": 95536,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-opposed-turn-pockets-at-jog",
+    "title": "Opposed pockets at a jog need two separate 9-foot lanes",
+    "description": "A jogged-intersection plan measures each 9-foot opposing pocket separately and totals the center allocation to 18 feet, with the common 15-foot minimum longitudinal pocket length.",
+    "alt": "Opposed pockets at a jog need two separate 9-foot lanes. A jogged-intersection plan measures each 9-foot opposing pocket separately and totals the center allocation to 18 feet, with the common 15-foot minimum longitudinal pocket length.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "opposed turn pockets at jog",
+      "LADOT MPP 531, S-414.4 Case 17 and Note 16",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/details/ladot/mpp-531-s-414-4/#sheet-7"
+    ],
+    "source_placements": [
+      {
+        "page": "/details/ladot/mpp-531-s-414-4/",
+        "match": "The minimum width for each side-by-side left-turn lane is 9 feet and the minimum length is 15 feet.",
+        "supplement": true,
+        "anchor": "sheet-7"
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=59",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=59",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "source_clause": "The minimum width for each side-by-side left-turn lane is 9 feet and the minimum length is 15 feet.",
+    "source_document": "LADOT MPP 531, S-414.4 Case 17 and Note 16",
+    "dimension_rules": [
+      {
+        "label": "9 ft per pocket",
+        "status": "minimum",
+        "source": "S-414.4 Note 16"
+      },
+      {
+        "label": "15 ft pocket length",
+        "status": "minimum",
+        "source": "S-414.4 Note 16"
+      },
+      {
+        "label": "18 ft center allocation",
+        "status": "derived sum",
+        "source": "S-414.4 Note 16",
+        "calculation": "9 + 9 = 18"
+      }
+    ],
+    "source_scope": "Case 17 opposing side-by-side pockets at offset intersections; not a same-direction dual-left-turn capacity diagram.",
+    "illustrative_assumptions": "Cross-street widths, approach shapes and neighboring through lanes are schematic. Pocket dimensions and their combined width are to one scale.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          755,
+          520
+        ],
+        "length": 170,
+        "heading": 270,
+        "bounds": [
+          668,
+          454,
+          842,
+          586
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          755,
+          720
+        ],
+        "length": 170,
+        "heading": 90,
+        "bounds": [
+          668,
+          654,
+          842,
+          786
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1335.0,
+          350.0
+        ],
+        "length": 130.0,
+        "heading": 270.0,
+        "bounds": [
+          1268,
+          325,
+          1402,
+          375
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1320.0,
+          880.0
+        ],
+        "length": 130.0,
+        "heading": 90.0,
+        "bounds": [
+          1253,
+          855,
+          1387,
+          905
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-opposed-turn-pockets-at-jog.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-opposed-turn-pockets-at-jog.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-opposed-turn-pockets-at-jog.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              590,
+              425
+            ],
+            [
+              920,
+              425
+            ]
+          ],
+          "label": "15 ft min length"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              920,
+              425
+            ],
+            [
+              920,
+              623
+            ]
+          ],
+          "label": "9 ft min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              920,
+              623
+            ],
+            [
+              920,
+              821
+            ]
+          ],
+          "label": "9 ft min"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              920,
+              425
+            ],
+            [
+              920,
+              821
+            ]
+          ],
+          "label": "18 ft combined"
+        }
+      ]
+    },
+    "sha256": "3cfabf108b0fa06bd4c786bdd4ad3363b4fb106be4431b38ecba0037f9e66213",
+    "bytes": 88338,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-opposite-tapers-straight-tangent",
+    "title": "Opposite tapers: leave a 50-foot straight tangent between them",
+    "description": "A longitudinal plan identifies the two exact tangent endpoints and preserves 50 feet of straight alignment between shifts in opposite directions; taper lengths remain independent.",
+    "alt": "Opposite tapers: leave a 50-foot straight tangent between them. A longitudinal plan identifies the two exact tangent endpoints and preserves 50 feet of straight alignment between shifts in opposite directions; taper lengths remain independent.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "opposite tapers straight tangent",
+      "LADOT MPP 531, S-414.4 Case 21 and Note 21",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/details/ladot/mpp-531-s-414-4/#sheet-7"
+    ],
+    "source_placements": [
+      {
+        "page": "/details/ladot/mpp-531-s-414-4/",
+        "match": "Tapers in different directions shall be separated by a 50 feet minimum tangent parallel to the edge of roadway. Adjacent tapers in the same direction should be avoided and replaced by a longer single taper, curve or curve-tangent-curve.",
+        "supplement": true,
+        "anchor": "sheet-7"
+      }
+    ],
+    "source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=60",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=60",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=62"
+    ],
+    "source_clause": "Tapers in different directions shall be separated by a 50 feet minimum tangent parallel to the edge of roadway. Adjacent tapers in the same direction should be avoided and replaced by a longer single taper, curve or curve-tangent-curve.",
+    "source_document": "LADOT MPP 531, S-414.4 Case 21 and Note 21",
+    "dimension_rules": [
+      {
+        "label": "50 ft tangent",
+        "status": "minimum",
+        "source": "S-414.4 Note 21"
+      },
+      {
+        "label": "Tangent parallel to roadway edge",
+        "status": "geometric condition",
+        "source": "S-414.4 Note 21"
+      }
+    ],
+    "source_scope": "Successive tapers in different directions. Adjacent tapers in the same direction have different guidance: replace them with one longer taper, curve or curve–tangent–curve.",
+    "illustrative_assumptions": "Lateral shifts, lane widths and individual taper lengths are schematic. The 50-foot tangent does not establish the lengths of the adjoining tapers.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          875.0,
+          560.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          783,
+          526,
+          967,
+          594
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-opposite-tapers-straight-tangent.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-opposite-tapers-straight-tangent.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-opposite-tapers-straight-tangent.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              590,
+              490
+            ],
+            [
+              1190,
+              490
+            ]
+          ],
+          "label": "50 ft minimum tangent"
+        }
+      ]
+    },
+    "sha256": "c8ee703642c19691c2f35d657884059ab3ed5d7ed163bdf7edcd8ab1a5037121",
+    "bytes": 99600,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-dib94-large-vehicle-turn-and-transit",
+    "title": "DIB 94: keep the 11-foot check on both transit and turn lanes",
+    "description": "The plan applies the conditional 11-foot guidance to a left-turn lane and a transit-only lane, with a selected 10.5-foot urban through lane between them and a transparent 32.5-foot width sum.",
+    "alt": "DIB 94: keep the 11-foot check on both transit and turn lanes. The plan applies the conditional 11-foot guidance to a left-turn lane and a transit-only lane, with a selected 10.5-foot urban through lane between them and a transparent 32.5-foot width sum.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "dib94 large vehicle turn and transit",
+      "Caltrans DIB 94, §5.3 and Table 5.3",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-94/#lane-width-section-53",
+      "/bulletins/lane-widths/"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-94/",
+        "match": "On roads with transit-only lanes or many large design vehicles",
+        "supplement": true,
+        "anchor": "lane-width-section-53"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "11 ft min on large-vehicle routes",
+        "supplement": true
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf#page=45"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/dib-94-010224-a11y.pdf#page=45"
+    ],
+    "source_clause": "On roadways with transit-only lanes or with high volumes of larger design vehicles (e.g., STAA, CA Legal, or 45-Foot Bus and Motorhome), minimum right-hand, transit-only, or left turn lane widths should be 11 feet. See HDM Index 404.4.",
+    "source_document": "Caltrans DIB 94, §5.3 and Table 5.3",
+    "dimension_rules": [
+      {
+        "label": "11 ft right-hand, transit-only and left-turn lanes",
+        "status": "conditional minimum guidance",
+        "source": "DIB 94 Table 5.3 consideration 3"
+      },
+      {
+        "label": "10.5 ft urban through lane at 20–35 mph",
+        "status": "selected table value",
+        "source": "DIB 94 Table 5.3"
+      },
+      {
+        "label": "32.5 ft shown allocation",
+        "status": "worked example",
+        "source": "Dimensioned sum",
+        "calculation": "11 + 10.5 + 11 = 32.5"
+      }
+    ],
+    "source_scope": "DIB 94 opt-in State-highway complete-streets projects, subject to the bulletin’s applicability. The figure shows guidance for the specified transit/large-vehicle condition, not a universal City minimum.",
+    "illustrative_assumptions": "Urban 20–35 mph context and three-lane arrangement are selected to explain the width budget. The sum covers only the three shown lanes.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Official DIB 94 Table 5.3 and consideration 3 verified through primary-source retrieval; local bulletin passage matched",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          340,
+          675
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          274,
+          588,
+          406,
+          762
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          690.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          661,
+          598,
+          719,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1034.0,
+          675.0
+        ],
+        "length": 150.0,
+        "heading": 0.0,
+        "bounds": [
+          1005,
+          598,
+          1063,
+          752
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-dib94-large-vehicle-turn-and-transit.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              420
+            ],
+            [
+              522,
+              420
+            ]
+          ],
+          "label": "11 ft min"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              522,
+              420
+            ],
+            [
+              858,
+              420
+            ]
+          ],
+          "label": "10.5 ft shown"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              858,
+              420
+            ],
+            [
+              1210,
+              420
+            ]
+          ],
+          "label": "11 ft min"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              170,
+              825
+            ],
+            [
+              1210,
+              825
+            ]
+          ],
+          "label": "32.5 ft shown = 11 + 10.5 + 11"
+        }
+      ]
+    },
+    "sha256": "91812698200e0e7ebed8ce0045ea28392c79d8cb05dab8bc2138b28fa3bd8d37",
+    "bytes": 115214,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-spi-curved-turn-width",
+    "title": "SPI left-turn width: measure across the curved lane",
+    "description": "Two concentric schematic turn lanes have 14-foot width measured normal to their paths at both ends, and a derived 28-foot combined width. The drawing does not prescribe a turning radius.",
+    "alt": "SPI left-turn width: measure across the curved lane. Two concentric schematic turn lanes have 14-foot width measured normal to their paths at both ends, and a derived 28-foot combined width. The drawing does not prescribe a turning radius.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "spi curved turn width",
+      "Caltrans DIB 92, §3.4",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/bulletins/caltrans-dib-92/#lane-width-section-34",
+      "/bulletins/lane-widths/#state-highway-cases-outside-dib-94"
+    ],
+    "source_placements": [
+      {
+        "page": "/bulletins/caltrans-dib-92/",
+        "match": "Left-turn lanes through the intersection: 14 ft.",
+        "supplement": true,
+        "anchor": "lane-width-section-34"
+      },
+      {
+        "page": "/bulletins/lane-widths/",
+        "match": "14 ft left-turn lanes through the intersection",
+        "supplement": true,
+        "anchor": "state-highway-cases-outside-dib-94"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/f0005291-dib92-a11y.pdf#page=14"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/design/documents/f0005291-dib92-a11y.pdf#page=14"
+    ],
+    "source_clause": "The lane widths for left-turn lanes should be 14 feet through the intersection. Additional width may be required for truck off-tracking, see HDM Table 504.3.",
+    "source_document": "Caltrans DIB 92, §3.4",
+    "dimension_rules": [
+      {
+        "label": "14 ft left-turn lane through intersection",
+        "status": "guidance",
+        "source": "DIB 92 §3.4"
+      },
+      {
+        "label": "Additional offtracking width",
+        "status": "conditional design need",
+        "source": "DIB 92 §3.4 / HDM Table 504.3"
+      },
+      {
+        "label": "28 ft for two shown lanes",
+        "status": "derived sum",
+        "source": "Two lanes at 14 ft",
+        "calculation": "14 + 14 = 28"
+      }
+    ],
+    "source_scope": "Single point interchanges: the 14-foot guidance applies to left-turn lanes through the intersection. Other lanes and shoulders follow their applicable HDM criteria.",
+    "illustrative_assumptions": "The turn radii and sweep are illustrative. No vehicle swept-path analysis or minimum turning radius is represented.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Official DIB 92 PDF §3.4 retrieved and checked; local source placement verified",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          633.747258045114,
+          596.252741954886
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          567,
+          509,
+          700,
+          684
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "left",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          752.541197284454,
+          477.458802715546
+        ],
+        "length": 170,
+        "heading": 0,
+        "bounds": [
+          686,
+          390,
+          819,
+          565
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-spi-curved-turn-width.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-spi-curved-turn-width.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-spi-curved-turn-width.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              440,
+              264
+            ],
+            [
+              440,
+              432
+            ]
+          ],
+          "label": "14 ft"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              440,
+              432
+            ],
+            [
+              440,
+              600
+            ]
+          ],
+          "label": "14 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              630,
+              790
+            ],
+            [
+              798,
+              790
+            ]
+          ],
+          "label": "14 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              798,
+              790
+            ],
+            [
+              966,
+              790
+            ]
+          ],
+          "label": "14 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              630,
+              790
+            ],
+            [
+              966,
+              790
+            ]
+          ],
+          "label": "28 ft across two lanes"
+        }
+      ]
+    },
+    "sha256": "970f2483640b2fe915ef3f9d563f06f4ef6026b27444671c5244bc130e83f567",
+    "bytes": 118574,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-platform-clear-versus-concrete-width",
+    "title": "Boarding platform: two 6-inch curbs turn 8 feet clear into 9 feet",
+    "description": "Two transverse sections distinguish an 8-foot accessible quick-build platform from a 9-foot concrete footprint where 6-inch curbs on both sides are excluded from the 8-foot accessible width.",
+    "alt": "Boarding platform: two 6-inch curbs turn 8 feet clear into 9 feet. Two transverse sections distinguish an 8-foot accessible quick-build platform from a 9-foot concrete footprint where 6-inch curbs on both sides are excluded from the 8-foot accessible width.",
+    "view": "section",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "accessibility"
+    ],
+    "keywords": [
+      "platform clear versus concrete width",
+      "LADOT 2028 Games Active Transportation Projects Design Guide, 2026-06 print, §5.1.2.1",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/games-corridors/01-pages-1-33/#p30"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/games-corridors/01-pages-1-33/",
+        "match": "If a bus platform is built with concrete",
+        "supplement": true,
+        "anchor": "p30"
+      }
+    ],
+    "source_urls": [
+      "https://streetdesignstudio.github.io/ladot/games-corridors/01-pages-1-33/#p30"
+    ],
+    "official_source_urls": [],
+    "source_clause": "Note that 8’ bus boarding platforms assume a quick-build condition with materials such as the Zicla Vectorial. If a bus platform is built with concrete, including 6” curbs on each side, the 6” curbs would not count towards the accessible width, so it would need to be 9’ wide.",
+    "source_document": "LADOT 2028 Games Active Transportation Projects Design Guide, 2026-06 print, §5.1.2.1",
+    "dimension_rules": [
+      {
+        "label": "8 ft quick-build platform",
+        "status": "project minimum with stated material assumptions",
+        "source": "Games Guide p.30, footnote 2"
+      },
+      {
+        "label": "6 in curbs on both sides",
+        "status": "stated concrete example",
+        "source": "Games Guide p.30, footnote 2"
+      },
+      {
+        "label": "9 ft concrete footprint",
+        "status": "derived project dimension",
+        "source": "Games Guide p.30, footnote 2",
+        "calculation": "0.5 + 8 + 0.5 = 9"
+      }
+    ],
+    "source_scope": "Project-specific LADOT 2028 Games guide. Its footnote also permits a reduced minimum if qualifying accessible adjacent sidewalk counts toward the total; this figure shows the freestanding-width condition.",
+    "illustrative_assumptions": "Concrete curb height and platform thickness are schematic. Width calculations use the guide’s stated two 6-inch curb condition.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "User-provided primary project guide text in data/docs/ladot__games-corridors.json, page 30; no claim of a publicly available official PDF",
+      "date": "2026-12-01",
+      "corpus": "data/docs/ladot__games-corridors.json#page=30"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "source_label": "Source guide",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-platform-clear-versus-concrete-width.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-platform-clear-versus-concrete-width.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-platform-clear-versus-concrete-width.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              420
+            ],
+            [
+              940,
+              420
+            ]
+          ],
+          "label": "8 ft accessible width"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              680
+            ],
+            [
+              940,
+              680
+            ]
+          ],
+          "label": "8 ft accessible width"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              780
+            ],
+            [
+              300,
+              780
+            ]
+          ],
+          "label": "6 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              940,
+              780
+            ],
+            [
+              980,
+              780
+            ]
+          ],
+          "label": "6 in"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              260,
+              780
+            ],
+            [
+              980,
+              780
+            ]
+          ],
+          "label": "9 ft outside concrete width"
+        }
+      ]
+    },
+    "sha256": "6508fce92c71e94258a765446fba4abf5b36597cdcdc2b32c7d258e0a1eddbe1",
+    "bytes": 135280,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-bus-lane-right-turn-crossing-window",
+    "title": "Right-turn pocket across a bus lane: 120 feet to cross, then 100",
+    "description": "The plan measures a 100-foot solid approach from the right-turn stop bar and an additional 120-foot aligned dashed crossing zone across both bus-lane boundaries, totaling 220 feet. The 12-foot bus width is explicitly an illustrative selection.",
+    "alt": "Right-turn pocket across a bus lane: 120 feet to cross, then 100. The plan measures a 100-foot solid approach from the right-turn stop bar and an additional 120-foot aligned dashed crossing zone across both bus-lane boundaries, totaling 220 feet. The 12-foot bus width is explicitly an illustrative selection.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "bus lane right turn crossing window",
+      "LADOT 2028 Games Active Transportation Projects Design Guide, 2026-06 print, p.15",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/games-corridors/01-pages-1-33/#p15"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/games-corridors/01-pages-1-33/",
+        "match": "For locations with a right turn pocket, solid white striping",
+        "supplement": true,
+        "anchor": "p15"
+      }
+    ],
+    "source_urls": [
+      "https://streetdesignstudio.github.io/ladot/games-corridors/01-pages-1-33/#p15",
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=8"
+    ],
+    "official_source_urls": [
+      "https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf#page=8"
+    ],
+    "source_clause": "For locations with a right turn pocket, solid white striping should be included between the right turn pocket and bus lane measured 100’ from the right turn lane stop bar. Dashed white striping should then be included (along the same line) for another 120’. 120’ of dashed white striping should be used between the bus lane and general-purpose lane parallel to the dashed white striping between the right turn pocket and bus lane.",
+    "source_document": "LADOT 2028 Games Active Transportation Projects Design Guide, 2026-06 print, p.15",
+    "dimension_rules": [
+      {
+        "label": "100 ft solid approach from right-turn stop bar",
+        "status": "project recommended practice",
+        "source": "Games Guide p.15"
+      },
+      {
+        "label": "120 ft aligned dashed zone",
+        "status": "project recommended practice",
+        "source": "Games Guide p.15"
+      },
+      {
+        "label": "220 ft combined",
+        "status": "derived sum",
+        "source": "Games Guide p.15",
+        "calculation": "100 + 120 = 220"
+      },
+      {
+        "label": "12 ft bus lane shown",
+        "status": "illustrative selected desirable width",
+        "source": "MPP 531 p.8, Bus Lane row"
+      }
+    ],
+    "source_scope": "The 100/120-foot arrangement is labeled F&P Recommended Practice in the project guide, not a general MUTCD requirement or universal bus-lane rule.",
+    "illustrative_assumptions": "Bus lane shown at MPP 531’s 12-foot desirable width. Transverse scale is twice the longitudinal scale for clarity. Other lane widths and the orange vehicle path are schematic; no swept-path envelope is represented.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "User-provided primary Games project guide page 15 and MPP 531 p.8, with exact local source text matched",
+      "date": "2026-12-01",
+      "corpus": "data/docs/ladot__games-corridors.json#page=15"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "source_label": "Source guide",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-IV-L",
+        "kind": "right",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "7ba3f8ed1ddff820057a70c970e50e5764f032a97081b19e6acae34743f5b7e3",
+        "center": [
+          1450,
+          747
+        ],
+        "length": 135,
+        "heading": 90,
+        "bounds": [
+          1380,
+          694,
+          1520,
+          800
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1290.0,
+          630.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          1198,
+          596,
+          1382,
+          664
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-lane-right-turn-crossing-window.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-lane-right-turn-crossing-window.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-lane-right-turn-crossing-window.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              530
+            ],
+            [
+              960,
+              530
+            ]
+          ],
+          "label": "120 ft dashed crossing zone"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              960,
+              686
+            ],
+            [
+              1610,
+              686
+            ]
+          ],
+          "label": "100 ft solid to stop bar"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              180,
+              530
+            ],
+            [
+              1610,
+              530
+            ]
+          ],
+          "label": "220 ft combined approach treatment"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1610,
+              530
+            ],
+            [
+              1610,
+              686
+            ]
+          ],
+          "label": "12 ft shown"
+        }
+      ]
+    },
+    "sha256": "f78a2d78a9cde0f7d98d9ff23495291b080b3b12350881492607654edf9000c7",
+    "bytes": 128116,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-offset-bus-bulb-width-budget",
+    "title": "Offset bus lane: keep the bulb outside the operating width",
+    "description": "A measured plan preserves a 10-foot offset bus lane while an illustrative 8-foot parking allocation becomes a bulb. The 18-foot sum is measured to the original curb, and the bulb’s 8-foot selection is within the cited preferred range.",
+    "alt": "Offset bus lane: keep the bulb outside the operating width. A measured plan preserves a 10-foot offset bus lane while an illustrative 8-foot parking allocation becomes a bulb. The 18-foot sum is measured to the original curb, and the bulb’s 8-foot selection is within the cited preferred range.",
+    "view": "plan",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "offset bus bulb width budget",
+      "Los Angeles Complete Streets Design Guide, §§5.8 and 4.17",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/06-5-roadways/#p146"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/06-5-roadways/",
+        "match": "Bus bulbs should be implemented in conjunction with offset lanes",
+        "supplement": true,
+        "anchor": "p146"
+      }
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=146",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=146",
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=118"
+    ],
+    "source_clause": "The minimum width of a dedicated bus lane in an offset position is 10’. Bus bulbs should be implemented in conjunction with offset lanes. Bus stop bulbs should preferably be 8’ to 10’ wide (or minimum 6’) to comfortably accommodate a bus shelter.",
+    "source_document": "Los Angeles Complete Streets Design Guide, §§5.8 and 4.17",
+    "dimension_rules": [
+      {
+        "label": "10 ft offset bus lane",
+        "status": "minimum in cited guide",
+        "source": "Complete Streets DG §5.8"
+      },
+      {
+        "label": "8–10 ft bulb width",
+        "status": "preferred range",
+        "source": "Complete Streets DG §4.17"
+      },
+      {
+        "label": "6 ft bulb width",
+        "status": "minimum in cited guide",
+        "source": "Complete Streets DG §4.17"
+      },
+      {
+        "label": "8 ft curbside band; 18 ft total",
+        "status": "worked example",
+        "source": "Selected bulb width and illustrative parking allocation",
+        "calculation": "10 + 8 = 18"
+      }
+    ],
+    "source_scope": "Los Angeles Complete Streets Design Guide minimum and preferred width guidance. This width diagram does not establish boarding-area accessibility, stop length or operator clearances.",
+    "illustrative_assumptions": "An 8-foot parking allocation is assumed so it can be replaced by an 8-foot bulb within the guide’s preferred range. Longitudinal bulb and parking lengths are schematic.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          950.0,
+          530.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          858,
+          496,
+          1042,
+          564
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-offset-bus-bulb-width-budget.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-offset-bus-bulb-width-budget.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-offset-bus-bulb-width-budget.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1200,
+              430
+            ],
+            [
+              1200,
+              630
+            ]
+          ],
+          "label": "10 ft minimum"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1200,
+              630
+            ],
+            [
+              1200,
+              790
+            ]
+          ],
+          "label": "8 ft selected"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1660,
+              430
+            ],
+            [
+              1660,
+              790
+            ]
+          ],
+          "label": "18 ft shown"
+        }
+      ]
+    },
+    "sha256": "c60f95ac1d6ecdc32d1cbdeb20c52757ebf5b05c1f032de50984d6b6e4b0acff",
+    "bytes": 95438,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimension-lane-transit-bus-pad-versus-lane-width",
+    "title": "Bus pad footprint: 12 feet of concrete need not equal lane width",
+    "description": "The plan dimensions a 12-by-90-foot minimum concrete bus pad. An enlarged width detail uses a clearly assumed 10-foot marked lane, leaving 2 feet of pad beyond the lane-line center; pad and lane widths are not conflated.",
+    "alt": "Bus pad footprint: 12 feet of concrete need not equal lane width. The plan dimensions a 12-by-90-foot minimum concrete bus pad. An enlarged width detail uses a clearly assumed 10-foot marked lane, leaving 2 feet of pad beyond the lane-line center; pad and lane widths are not conflated.",
+    "view": "plan / section",
+    "category": "Dimensioned transit and turning lanes",
+    "topics": [
+      "transit",
+      "striping-intersections"
+    ],
+    "keywords": [
+      "bus pad versus lane width",
+      "Los Angeles Complete Streets Design Guide, §5.10",
+      "dimensioned",
+      "lane width",
+      "measurement"
+    ],
+    "related": [
+      "/ladot/complete-streets/06-5-roadways/#p149"
+    ],
+    "source_placements": [
+      {
+        "page": "/ladot/complete-streets/06-5-roadways/",
+        "match": "Bus pads should be designed with a minimum width of 12",
+        "supplement": true,
+        "anchor": "p149"
+      }
+    ],
+    "source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=149"
+    ],
+    "official_source_urls": [
+      "https://planning.lacity.gov/odocument/c9596f05-0f3a-4ada-93aa-e70bbde68b0b/Complete_Street_Design_Guide.pdf#page=149"
+    ],
+    "source_clause": "Bus pads should be designed with a minimum width of 12’ per pad and a minimum length of 90’. See City of Los Angeles Bureau of Engineering standard plan S-433 for further detail. Bus pads may warrant a longer length to accommodate multiple bus lines and/or articulated buses.",
+    "source_document": "Los Angeles Complete Streets Design Guide, §5.10",
+    "dimension_rules": [
+      {
+        "label": "12 ft concrete pad width",
+        "status": "minimum in cited guide",
+        "source": "Complete Streets DG §5.10"
+      },
+      {
+        "label": "90 ft concrete pad length",
+        "status": "minimum in cited guide",
+        "source": "Complete Streets DG §5.10"
+      },
+      {
+        "label": "10 ft marked lane",
+        "status": "illustrative assumption",
+        "source": "Selected to distinguish marked lane and pad footprint"
+      },
+      {
+        "label": "2 ft beyond stripe center",
+        "status": "worked example",
+        "source": "Pad width minus assumed lane width",
+        "calculation": "12 − 10 = 2"
+      }
+    ],
+    "source_scope": "Bus-pad dimensions in the Complete Streets Design Guide; use BOE S-433 for the actual pavement detail. Multiple lines or articulated buses may warrant more length.",
+    "illustrative_assumptions": "The pad and 10-foot lane share an illustrative curb datum. The 10-foot lane is not a requirement from the bus-pad section. Structural thickness, joints and reinforcing are outside this width explanation.",
+    "source_verified": "2026-12-01",
+    "source_verification": {
+      "method": "Primary publication text and native source-page image checked against the site corpus",
+      "date": "2026-12-01"
+    },
+    "recipe": "orthographic-measurement-detail",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-pad-versus-lane-width.webp",
+    "thumb": "/illustrations/dimensioned-lane-transit/thumbs/dimension-lane-transit-bus-pad-versus-lane-width.webp",
+    "vector": "/illustrations/dimensioned-lane-transit/dimension-lane-transit-bus-pad-versus-lane-width.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              240,
+              590
+            ],
+            [
+              1320,
+              590
+            ]
+          ],
+          "label": "90 ft minimum concrete length"
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1320,
+              446
+            ],
+            [
+              1320,
+              590
+            ]
+          ],
+          "label": "12 ft min pad"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              430,
+              805
+            ],
+            [
+              830,
+              805
+            ]
+          ],
+          "label": "10 ft lane shown"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              830,
+              805
+            ],
+            [
+              910,
+              805
+            ]
+          ],
+          "label": "2 ft"
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              430,
+              845
+            ],
+            [
+              910,
+              845
+            ]
+          ],
+          "label": "12 ft pad"
+        }
+      ]
+    },
+    "sha256": "72569ef784775632a2f4144899c2c46088d8883630749ddf8b95374cede31f02",
+    "bytes": 105246,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  }
+]

@@ -101,7 +101,7 @@
     "tier": "Standard Plans",
     "page_title": "Public Works Standard Plans",
     "url": "https://www.burbankca.gov/web/public-works/standard-plans",
-    "onsite": "/SoCal-Super-Standards/burbank/standard-plans/",
+    "onsite": "/burbank/standard-plans/",
     "notes": "Civil and street standard plans (BT/BA/BS series) plus Traffic division"
   },
   {
@@ -174,7 +174,7 @@
     "tier": "Traffic Engineering",
     "page_title": "Mobility & Traffic Engineering Division",
     "url": "https://www.culvercity.org/City-Hall/Departments/Public-Works/PW-Mobility-Traffic-Engineering-Division",
-    "onsite": "/SoCal-Super-Standards/culver-city/standard-plans/",
+    "onsite": "/culver-city/standard-plans/",
     "notes": "Traffic engineering, 2025 CSDS signing & striping standards, and TCPs"
   },
   {
@@ -223,7 +223,7 @@
     "tier": "Standard Plans",
     "page_title": "City Standards",
     "url": "https://cityofgardena.org/city-standards/",
-    "onsite": "/SoCal-Super-Standards/gardena/standard-plans/",
+    "onsite": "/gardena/standard-plans/",
     "notes": "Public ROW construction standards (ST-1 to ST-18), Greenbook, and Caltrans"
   },
   {
@@ -240,7 +240,7 @@
     "tier": "Standard Plans",
     "page_title": "Standard Designs and Specifications",
     "url": "https://www.cityofglendora.gov/Explore/Public-Works/Standard-Designs-and-Specifications",
-    "onsite": "/SoCal-Super-Standards/glendora/standard-plans/",
+    "onsite": "/glendora/standard-plans/",
     "notes": "2024 City standard plans, drawings, and specifications for public ROW"
   },
   {
@@ -385,7 +385,7 @@
     "tier": "Standard Plans",
     "page_title": "Public Works Standard Plans",
     "url": "https://www.longbeach.gov/pw/resources/standard-plans/",
-    "onsite": "/SoCal-Super-Standards/long-beach/standard-plans/",
+    "onsite": "/long-beach/standard-plans/",
     "notes": "Public Works Standard Plans including Section 300 traffic signing & striping"
   },
   {
@@ -394,7 +394,7 @@
     "tier": "Standard Plans",
     "page_title": "LADOT Technical Reference Library",
     "url": "https://ladot.lacity.gov/businesses/technical-reference-library",
-    "onsite": "/SoCal-Super-Standards/ladot/",
+    "onsite": "/ladot/",
     "notes": "LADOT Manual of Policies & Procedures (MPP 531), S&S, and Standard Plans"
   },
   {
@@ -475,7 +475,7 @@
     "tier": "Traffic Engineering",
     "page_title": "Traffic & Transportation",
     "url": "https://www.cityofpalmdaleca.gov/257/Traffic-Transportation",
-    "onsite": "/SoCal-Super-Standards/palmdale/standard-plans/",
+    "onsite": "/palmdale/standard-plans/",
     "notes": "Traffic engineering division; Engineering Design Standards & Section X drawings"
   },
   {
@@ -500,7 +500,7 @@
     "tier": "Standard Plans",
     "page_title": "Standard Plan Drawings",
     "url": "https://www.cityofpasadena.net/public-works/engineering-and-construction/public-works-permitting/standard-plan-drawings/",
-    "onsite": "/SoCal-Super-Standards/pasadena/standard-plans/",
+    "onsite": "/pasadena/standard-plans/",
     "notes": "Public Works Standard Plan Drawings including DOT S-700 striping & signals"
   },
   {
@@ -613,7 +613,7 @@
     "tier": "Standard Plans",
     "page_title": "Standard Detail and Specifications",
     "url": "https://www.santamonica.gov/standard-detail-and-specifications",
-    "onsite": "/SoCal-Super-Standards/santa-monica/standard-plans/",
+    "onsite": "/santa-monica/standard-plans/",
     "notes": "City Standard Details (SM/B/SWSM), Caltrans Standard Plans, and CA MUTCD"
   },
   {
@@ -670,7 +670,7 @@
     "tier": "Standard Plans",
     "page_title": "Standards, Details & Plans",
     "url": "https://www.torranceca.gov/Government/Departments-Offices/Departments-Offices/Community-Development/Engineering-Services-and-Mapping-Division/Standards-Details-Plans",
-    "onsite": "/SoCal-Super-Standards/torrance/standard-plans/",
+    "onsite": "/torrance/standard-plans/",
     "notes": "Index of City of Torrance T-Series Standard Plans & TCPs for public works"
   },
   {
@@ -703,7 +703,7 @@
     "tier": "Traffic Engineering",
     "page_title": "Transportation & Mobility",
     "url": "https://www.weho.org/city-government/city-departments/public-works/transportation-mobility-2489",
-    "onsite": "/SoCal-Super-Standards/west-hollywood/standard-plans/",
+    "onsite": "/west-hollywood/standard-plans/",
     "notes": "Transportation and Mobility division leading capital projects & Vision Zero"
   },
   {

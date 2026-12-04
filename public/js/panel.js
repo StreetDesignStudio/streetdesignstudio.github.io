@@ -1,7 +1,8 @@
-// Right-edge utility drawer on every page: Checks | Ask (AI) | Calc (Traffic Engineering Calculators)
+// Mount reference checks and engineering calculators when the reader opens them.
 (() => {
-  const BASE = '/SoCal-Super-Standards';
-  const OPEN_KEY = 'sss-panel-open', TAB_KEY = 'sss-panel-tab';
+  if(window.SSSAgency?.active && !location.pathname.endsWith('/tools/')) return;
+  const BASE = '';
+  const TAB_KEY = 'sss-panel-tab';
   const ls = { get: (k, d = '') => { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const safeUrl = (u) => (/^(https?:\/\/|\/)/.test(u) ? u : '#');
@@ -10,43 +11,18 @@
   const kind = path.includes('/details/') ? 'detail' : path.includes('/signs/') && !path.endsWith('/signs/') ? 'sign'
     : path.includes('/bulletins/') ? 'bulletin' : /\/(mutcd|ca-mutcd)\//.test(path) ? 'manual' : 'page';
 
-  const PRESETS = {
-    detail: [
-      ['Summarize sheet', 'Summarize this sheet and its key dimensions'],
-      ['Checklist', 'Plan review checklist for this drawing'],
-      ['What supersedes?', 'What could supersede this drawing?'],
-    ],
-    sign: [
-      ['Summarize sign', 'Summarize where and how to use this sign'],
-      ['Is it current?', 'Is this sign current in California or superseded?'],
-    ],
-    manual: [
-      ['Summarize', 'Summarize this chapter'],
-      ['Checklist', 'Plan review checklist'],
-      ['What supersedes?', 'What could supersede this section?'],
-    ],
-    bulletin: [
-      ['Key values', 'Key values and design criteria'],
-      ['Checklist', 'Plan review checklist'],
-    ],
-    page: [
-      ['Summarize', 'Summarize this page'],
-      ['Checklist', 'Plan review checklist'],
-      ['What supersedes?', 'What could supersede this page?'],
-    ],
-  };
-
+  const trigger=document.querySelector('[data-open-checks]');
+  function mount(){
   let checks = [];
   const ui = document.createElement('aside');
   ui.className = 'sp';
-  ui.setAttribute('aria-label', 'Checks, Ask AI, and Calculators');
+  ui.setAttribute('aria-label', 'Checks and calculators');
   ui.innerHTML = `
-    <button class="sp-tab" type="button" aria-expanded="false" title="Checks, Ask AI &amp; Calculators"><span class="sp-tab-t">Tools</span><span class="sp-n"></span></button>
+
     <div class="sp-body" hidden>
       <div class="sp-head">
         <div class="sp-tabs" role="tablist">
           <button role="tab" data-t="checks" type="button">Checks</button>
-          <button role="tab" data-t="ask" type="button">Ask AI</button>
           <button role="tab" data-t="calc" type="button">Calc</button>
         </div>
         <button class="sp-x" type="button" aria-label="Close panel">&times;</button>
@@ -54,27 +30,49 @@
 
       <section class="sp-pane" data-p="checks"></section>
 
-      <section class="sp-pane" data-p="ask" hidden>
-        <div class="sp-ai-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.35rem;margin-bottom:0.45rem;padding:0.4rem 0.5rem;background:var(--fp-cream,#EEEDE8);border-radius:8px;font-size:0.74rem">
-          <span class="sp-ai-st" style="flex:1 1 120px">Instant search ready</span>
-          <div style="display:flex;gap:0.3rem;align-items:center">
-            <button type="button" class="sp-ai-oauth" style="font:inherit;font-weight:600;padding:0.15rem 0.45rem;border:1px solid var(--fp-emerald,#00574A);border-radius:6px;background:var(--fp-emerald,#00574A);color:#fff;cursor:pointer" title="1-click sign-in via OpenRouter (Google/GitHub)">Connect</button>
-            <button type="button" class="sp-ai-load" style="font:inherit;font-weight:600;padding:0.15rem 0.45rem;border:1px solid var(--fp-emerald,#00574A);border-radius:6px;background:#fff;color:var(--fp-emerald,#00574A);cursor:pointer" title="Free local in-browser model (no account)">Local AI</button>
-          </div>
-        </div>
-        <div class="sp-pre"></div>
-        <textarea rows="2" placeholder="Ask about this page or any SoCal standard..."></textarea>
-        <div class="sp-row">
-          <button type="button" class="sp-send">Ask</button>
-          <button type="button" class="sp-clear">Clear</button>
-        </div>
-        <div class="sp-out" aria-live="polite"></div>
-      </section>
-
       <section class="sp-pane" data-p="calc" hidden>
-        <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.82rem">
+        <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.875rem">
           <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Quick Arithmetic Calculator</strong>
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Work-zone taper &amp; buffer (CA MUTCD 6B &amp; 6K)</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Speed (mph)<select id="c-spd">${[20,25,30,35,40,45,50,55,60,65,70,75].map(v => `<option ${v === 35 ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+              <label>Lateral offset (ft)<input id="c-lw" type="number" value="12" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-tcp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Curb ramp horizontal run</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Curb Ht (in)<input id="c-ch" type="number" value="6" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Slope (%)<input id="c-sl" type="number" value="7.5" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-ramp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Pedestrian signal timing (CA MUTCD 4I.06)</strong>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Curb to far side (ft)<input id="c-cd" type="number" value="56" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Requested WALK (s)<input id="c-wk" type="number" value="7" min="4" step="1" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+              <label>Clearance speed (ft/s)<input id="c-ped-speed" type="number" value="3.5" min="0.01" max="3.5" step="any"></label>
+              <label>Steady hand buffer (s)<input id="c-buffer" type="number" value="2" min="2" step="1"></label>
+              <label>Starting point<select id="c-start"><option value="curb">No detector (6 ft behind curb)</option><option value="detector">Pedestrian detector</option></select></label>
+              <label id="c-offset-label" hidden>Detector to curb (ft)<input id="c-offset" type="number" value="6" min="0" step="any"></label>
+            </div>
+            <div id="c-ped-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+          </div>
+
+          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">Level-road stopping sight distance</strong>
+            <div style="display:grid;grid-template-columns:1fr;gap:0.4rem;margin-bottom:0.45rem">
+              <label>Approach Speed (mph)<input id="c-ssd-v" type="number" value="35" min="20" max="75" step="5" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
+            </div>
+            <div id="c-ssd-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
+            <p style="margin:0.4rem 0 0;font-size:0.74rem"><a href="${BASE}/ladot/curb-paint/">Full LADOT S-481.0 Red Curb Calculator &rarr;</a></p>
+          </div>
+          <details class="quick-arithmetic" style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
+            <summary>Quick arithmetic</summary>
             <input id="c-arith-in" type="text" inputmode="decimal" placeholder="e.g. (44 - 12*2) / 2" aria-label="Calculator expression" style="width:100%;box-sizing:border-box;padding:0.4rem 0.55rem;border:1px solid #D0D4D4;border-radius:6px;font-family:ui-monospace,monospace;font-size:0.95rem;text-align:right;margin-bottom:0.35rem">
             <div id="c-arith-res" style="text-align:right;font-family:ui-monospace,monospace;font-weight:700;font-size:0.9rem;color:var(--fp-emerald,#00574A);min-height:1.25rem;margin-bottom:0.4rem"></div>
             <div id="c-arith-pad" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.28rem">
@@ -99,47 +97,8 @@
               <button type="button" data-k="=" style="padding:0.35rem;border:1px solid var(--fp-emerald,#00574A);border-radius:6px;background:var(--fp-emerald,#00574A);color:#fff;font-weight:700;cursor:pointer">=</button>
               <button type="button" data-k="+" style="padding:0.35rem;border:1px solid #D0D4D4;border-radius:6px;background:var(--fp-pale-green,#D9F1D6);font-weight:700;cursor:pointer">+</button>
             </div>
-          </div>
+          </details>
 
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">1. Work-Zone Taper &amp; Buffer (CA MUTCD 6B &amp; 6K)</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Speed (mph)<select id="c-spd">${[20,25,30,35,40,45,50,55,60,65,70,75].map(v => `<option ${v === 35 ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-              <label>Lateral offset (ft)<input id="c-lw" type="number" value="12" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-tcp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">2. Curb ramp horizontal run</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Curb Ht (in)<input id="c-ch" type="number" value="6" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Slope (%)<input id="c-sl" type="number" value="7.5" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-ramp-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">3. Pedestrian signal timing (CA MUTCD 4I.06)</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Curb to far side (ft)<input id="c-cd" type="number" value="56" min="0.01" step="any" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Requested WALK (s)<input id="c-wk" type="number" value="7" min="4" step="1" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-              <label>Clearance speed (ft/s)<input id="c-ped-speed" type="number" value="3.5" min="0.01" max="3.5" step="any"></label>
-              <label>Steady hand buffer (s)<input id="c-buffer" type="number" value="2" min="2" step="1"></label>
-              <label>Starting point<select id="c-start"><option value="curb">No detector (6 ft behind curb)</option><option value="detector">Pedestrian detector</option></select></label>
-              <label id="c-offset-label" hidden>Detector to curb (ft)<input id="c-offset" type="number" value="6" min="0" step="any"></label>
-            </div>
-            <div id="c-ped-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-          </div>
-
-          <div style="border:1px solid var(--fp-grid,#E7E8E8);border-radius:10px;padding:0.65rem;background:#fff">
-            <strong style="color:var(--fp-emerald,#00574A);display:block;margin-bottom:0.35rem">4. Level-road stopping sight distance</strong>
-            <div style="display:grid;grid-template-columns:1fr;gap:0.4rem;margin-bottom:0.45rem">
-              <label>Approach Speed (mph)<input id="c-ssd-v" type="number" value="35" min="20" max="75" step="5" style="width:100%;padding:0.25rem;border:1px solid #D0D4D4;border-radius:6px"></label>
-            </div>
-            <div id="c-ssd-out" style="background:var(--fp-band,#F2F2F2);padding:0.45rem 0.55rem;border-radius:6px;line-height:1.45"></div>
-            <p style="margin:0.4rem 0 0;font-size:0.74rem"><a href="${BASE}/ladot/curb-paint/">Full LADOT S-481.0 Red Curb Calculator &rarr;</a></p>
-          </div>
         </div>
       </section>
     </div>`;
@@ -147,12 +106,13 @@
   const $ = (s) => ui.querySelector(s);
   function setOpen(o) {
     $('.sp-body').hidden = !o;
-    $('.sp-tab').setAttribute('aria-expanded', String(o));
+    trigger?.setAttribute('aria-expanded',String(o));
     ui.classList.toggle('open', o);
     document.documentElement.classList.toggle('sp-open', o);
-    ls.set(OPEN_KEY, o ? '1' : '0');
+    if(o)$('.sp-x').focus();else trigger?.closest('details')?.querySelector('summary')?.focus();
   }
   function setTab(t) {
+    if(t!=='calc')t='checks';
     ui.querySelectorAll('.sp-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));
     ui.querySelectorAll('.sp-pane').forEach((p) => (p.hidden = p.dataset.p !== t));
     ls.set(TAB_KEY, t);
@@ -230,7 +190,7 @@
 
   function renderChecks() {
     const n = checks.filter((c) => c.sev === 'warn').length;
-    $('.sp-n').textContent = checks.length ? String(checks.length) : '';
+
     ui.classList.toggle('has-warn', n > 0);
     $('[data-p="checks"]').innerHTML = checks.length
       ? checks.map((c) => `<div class="sp-c sp-${c.sev}">
@@ -260,63 +220,11 @@
     if (button) return button.dataset.citation + new URL(button.dataset.url, location.href).href;
     const h1 = (document.querySelector('h1')?.innerText || document.title).trim();
     const date = [...document.querySelectorAll('.sl-markdown-content td, .sl-markdown-content p')].map((e) => e.innerText).join(' ').match(/\b(?:dated|Date[d:]?)\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})/i);
-    return `${h1}${date ? ` (sheet dated ${date[1]})` : ''}. SoCal Super Standards, accessed ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. ${location.href}`;
-  }
-
-  function pageText() {
-    const m = document.querySelector('.sl-markdown-content') || document.querySelector('main');
-    const copy = m?.cloneNode(true); copy?.querySelectorAll('del,.pn').forEach(n => n.remove());
-    return (copy?.textContent || '').replace(/\n{3,}/g, '\n\n').slice(0, 14000);
-  }
-
-  async function ask(q, action) {
-    const out = $('.sp-out');
-    if (!out) return;
-    const item = document.createElement('div');
-    item.className = 'sp-a';
-    item.innerHTML = `<div class="sp-q">${esc(q)}</div><div class="sp-r">Searching...</div>`;
-    out.prepend(item);
-    try {
-      if (!window.SSSAsk) throw new Error('Search engine is still loading — try again in a moment.');
-      const r = await window.SSSAsk.askSite(q, {
-        action, pageText: pageText(),
-        pageChecks: checks,
-        onLog: (m) => { item.querySelector('.sp-r').textContent = m; },
-      });
-      item.querySelector('.sp-r').innerHTML = window.SSSAsk.renderResultHTML(r);
-    } catch (e) {
-      item.querySelector('.sp-r').textContent = e.message;
-    }
+    return `${h1}${date ? ` (sheet dated ${date[1]})` : ''}. Street Design Studio, accessed ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. ${location.href}`;
   }
 
   window.__ready(async () => {
     document.body.append(ui);
-    $('.sp-pre').innerHTML = (PRESETS[kind] || PRESETS.page).map(([t], i) => `<button type="button" data-i="${i}">${esc(t)}</button>`).join('');
-    $('.sp-pre').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ask((PRESETS[kind] || PRESETS.page)[b.dataset.i][1], b.textContent === 'Checklist' ? 'checklist' : undefined); });
-    $('.sp-send').addEventListener('click', () => { const t = $('textarea').value.trim(); if (t) ask(t); });
-    $('textarea').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const t = $('textarea').value.trim(); if (t) ask(t); } });
-    $('.sp-clear').addEventListener('click', () => { $('.sp-out').innerHTML = ''; $('textarea').value = ''; });
-
-    // Sync AI loader & OAuth status into sidebar Ask tab
-    const aiSt = $('.sp-ai-st'), aiLoad = $('.sp-ai-load'), aiOauth = $('.sp-ai-oauth');
-    if (window.SSSAsk) {
-      window.SSSAsk.onStatus(({ mode, loading, msg }) => {
-        if (aiSt) aiSt.textContent = msg;
-        if (aiOauth) aiOauth.textContent = mode === 'openrouter' ? 'Disconnect' : 'Connect';
-        if (aiLoad) {
-          if (mode === 'web-ai' || mode === 'chrome-ai') { aiLoad.textContent = 'Local Ready'; aiLoad.disabled = true; }
-          else if (loading) { aiLoad.textContent = 'Loading...'; aiLoad.disabled = true; }
-          else { aiLoad.textContent = 'Local AI'; aiLoad.disabled = false; }
-        }
-      });
-    }
-    if (aiOauth) aiOauth.onclick = () => {
-      if (!window.SSSAsk) return;
-      if (window.SSSAsk.getState().mode === 'openrouter') window.SSSAsk.disconnectOAuth();
-      else window.SSSAsk.startOAuth();
-    };
-    if (aiLoad) aiLoad.onclick = () => { window.SSSAsk && window.SSSAsk.enableBrowserAI().catch(() => {}); };
-
     // Wire live calculators
     ['#c-ped-speed', '#c-buffer', '#c-start', '#c-offset', '#c-spd', '#c-lw', '#c-ch', '#c-sl', '#c-cd', '#c-wk', '#c-ssd-v'].forEach((id) => {
       const el = $(id);
@@ -329,12 +237,12 @@
       try { await navigator.clipboard.writeText(citation()); b.textContent = 'Copied'; } catch { b.textContent = citation(); }
       setTimeout(() => (b.textContent = 'Copy citation'), 1800);
     });
-    $('.sp-tab').addEventListener('click', () => setOpen($('.sp-body').hidden));
+
     $('.sp-x').addEventListener('click', () => setOpen(false));
     ui.querySelector('.sp-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.classList.contains('open')) setOpen(false); });
     setTab(ls.get(TAB_KEY, 'checks'));
-    try {
+    if ((kind !== 'page' || !path.includes('/regions/'))) try {
       const ckKey = 'sss_checks_' + ((document.querySelector('script[src*="panel.js"]')?.src || '').split('?v=')[1] || '1');
       let all = null;
       try { const cached = sessionStorage.getItem(ckKey); if (cached) all = JSON.parse(cached); } catch {}
@@ -345,12 +253,24 @@
       checks = all[path] || all[decodeURI(path)] || [];
     } catch { checks = []; }
     renderChecks();
-    if (path.endsWith('/ask/')) {
-      setOpen(true);
-      setTab('ask');
-    } else {
-      setOpen(ls.get(OPEN_KEY) === '1' || (ls.get(OPEN_KEY) === '' && checks.some((c) => c.sev === 'warn') && innerWidth > 1300));
+  });
+  }
+  function openTools(tab){
+    mount();
+    window.SSSPanel.open(tab);
+  }
+  window.SSSPanel={open:openTools,close:()=>{}};
+  window.__ready(()=>{
+    if(trigger){
+      trigger.hidden=false;
+      trigger.onclick=()=>{trigger.closest('details').open=false;window.SSSPanel.open();};
     }
+    const calculators = document.querySelector('[data-show-calculators]');
+    if (calculators) {
+      calculators.onclick = event => { event.preventDefault(); window.SSSPanel.open('calc'); };
+      if (location.hash === '#calculators') window.SSSPanel.open('calc');
+    }
+    if(path.endsWith('/ask/'))window.SSSPanel.open('checks');
   });
 })();
 

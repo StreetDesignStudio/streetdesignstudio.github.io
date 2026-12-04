@@ -1,8 +1,9 @@
 ---
 import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 import fs from 'node:fs';
+import { sectionIdentity } from '../lib/section-identity';
 import { agencies, type AgencyKey } from '../lib/agencies';
-import { BASE, getPageNav } from '../lib/nav';
+import { BASE, getPageNav, sectionHome } from '../lib/nav';
 
 const entry = Astro.locals.starlightRoute.entry;
 const id = (entry.id || '').replace(/\/index$/, '').replace(/^index$/, '');
@@ -23,6 +24,7 @@ const LADOT_DOCS: Record<string, string> = {
   'supplemental-street-design-guide': 'Supp. Street Design Guide',
   'complete-streets': 'Complete Streets DG',
   'games-corridors': '2028 Games DG',
+  'work-zone-standard-plans': 'WTCP Standard Plans',
   'marked-crosswalks': 'Marked Crosswalk Guidelines',
   'cad-standards': 'CAD Drafting Standards',
   'parking': 'Parking Standards',
@@ -41,36 +43,45 @@ if (id && id !== '404') {
   crumbs.push({ label: 'Home', href: `${BASE}/` });
 
   const agency = Object.hasOwn(agencies,top) ? agencies[top as AgencyKey] : undefined;
-  if (agency || ['mutcd','ca-mutcd'].includes(top)) {
-    crumbs.push({ label: 'Agencies', href: BASE+'/agencies/' });
-    if (segs.length > 1 && agency) crumbs.push({label: agency.short, href: BASE+'/'+top+'/'});
+  const cadPage = segs[1] === 'cad' && segs.length === 2;
+  if (cadPage) {
+    crumbs.push({ label: 'CAD Store', href: `${BASE}/cad/` });   // block libraries live in the CAD hub
+  } else if (agency || ['mutcd','ca-mutcd'].includes(top)) {
+    crumbs.push({ label: 'Agencies', href: BASE+'/regions/' });
+    if (segs.length > 1 && agency) crumbs.push({label: agency.short, href: sectionHome(top)});
     if (top === 'mutcd' || top === 'ca-mutcd') {
       const publisher = top === 'mutcd' ? 'fhwa' : 'caltrans';
-      crumbs.push({label: agencies[publisher].short, href: BASE+'/'+publisher+'/'});
+      crumbs.push({label: agencies[publisher].short, href: sectionHome(publisher)});
     }
   }
-  if (top === 'topics') {
+  if (top === 'regions' && segs.length>1) {
+    crumbs.push({label:'Agencies',href:BASE+'/regions/'});
+    if(segs.length>2){const issuers=JSON.parse(fs.readFileSync('public/data/agency-modes.json','utf8'));const issuer=issuers[segs[1]];if(issuer)crumbs.push({label:issuer.name,href:issuer.home});}
+  } else if (top === 'topics') {
     if (segs.length > 1) {
       crumbs.push({ label: 'Topics', href: `${BASE}/topics/` });
       const grp = TOPIC_GROUP[segs[1]];
       if (grp) crumbs.push({ label: grp });
     }
   } else if (top === 'details') {
-    if (segs.length > 1) {
-      crumbs.push({ label: 'Detail & Drawing Index', href: `${BASE}/details/` });
-      const agMap: Record<string, [string, string]> = {
-        ladot: ['LADOT Drawings', `${BASE}/details/?sg=LADOT&type=Standard+drawing`],
-        caltrans: ['Caltrans Standard Plans', `${BASE}/details/?sg=Caltrans&type=Standard+drawing`],
-        burbank: ['Burbank Standard Plans', `${BASE}/details/?sg=Burbank&type=Standard+drawing`],
-        pasadena: ['Pasadena Standard Plans', `${BASE}/details/?sg=Pasadena&type=Standard+drawing`],
-      };
-      const ag = agMap[segs[1]];
-      if (ag) crumbs.push({ label: ag[0], href: ag[1] });
-    }
+    // a drawing page lives inside the publication that issues it
+    const GUIDES: [string, string, [string, string][]][] = [
+      ['ladot', 'mpp-531-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['MPP 531', '/ladot/mpp-531/']]],
+      ['ladot', 'mpp-521-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['MPP 521', '/ladot/mpp-521/']]],
+      ['ladot', 'red-book-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Red Book', '/ladot/red-book/']]],
+      ['ladot', 'supp-street-design-guide-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Supp. Street Design Guide', '/ladot/supplemental-street-design-guide/']]],
+      ['ladot', 'parking-standards-', [['Agencies', '/regions/'], ['LADOT', '/regions/ladot/'], ['Parking Standards', '/ladot/parking/']]],
+      ['caltrans', 'caltrans-std-plans-2026-', [['Agencies', '/regions/'], ['Caltrans', '/regions/caltrans/'], ['2026 Standard Plans', '/caltrans/standard-plans-2026/']]],
+      ['burbank', '', [['Cities', '/cities/'], ['Burbank Standard Plans', '/burbank/standard-plans/']]],
+      ['pasadena', '', [['Cities', '/cities/'], ['Pasadena Standard Plans', '/pasadena/standard-plans/']]],
+    ];
+    const guide = segs.length > 2 ? GUIDES.find(([a, prefix]) => a === segs[1] && (segs[2] || '').startsWith(prefix)) : undefined;
+    if (guide) for (const [label, href] of guide[2]) crumbs.push({ label, href: BASE + href });
+    else if (segs.length > 1) crumbs.push({ label: 'Detail and Drawing Index', href: `${BASE}/details/` });
   } else if (top === 'signs') {
-    if (segs.length > 1) crumbs.push({ label: 'Sign Library', href: `${BASE}/signs/` });
+    if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Signs', href: `${BASE}/signs/` });
   } else if (top === 'markings') {
-    if (segs.length > 1) crumbs.push({ label: 'Pavement Markings', href: `${BASE}/markings/` });
+    if (segs.length > 1 && !cadPage) crumbs.push({ label: 'Pavement markings', href: `${BASE}/markings/` });
   } else if (top === 'bulletins') {
     if (segs.length > 1) crumbs.push({ label: 'Bulletins & Policy Memos', href: `${BASE}/bulletins/` });
   } else if (top === 'ca-mutcd') {
@@ -112,49 +123,38 @@ if (id && id !== '404') {
   }
 }
 
-const activeHub = Object.hasOwn(agencies, id) ? agencies[id as AgencyKey] : undefined;
+const identity = id && id !== '404' ? sectionIdentity(id) : undefined;
+// an agency's one landing is its profile, which carries the agency heading
+const hubKey = (Object.keys(agencies) as AgencyKey[]).find(key => sectionHome(key) === `${BASE}/${id}/`);
+const activeHub = hubKey ? agencies[hubKey] : undefined;
 const nav = id && id !== '404' ? getPageNav(id) : undefined;
+const breadcrumbs = crumbs.filter(c=>c.href && c.href!==BASE+'/'+id+'/' && c.label!=='Home');
+const parent = identity?.parent;
+if(parent && !breadcrumbs.some(c=>c.href===parent.href))breadcrumbs.push(parent);
+const distinct = breadcrumbs.filter((item, index, entries) =>
+  entries.findIndex(other => other.href === item.href || other.label.toLowerCase() === item.label.toLowerCase()) === index);
+const trail = distinct.slice(-2);
+const showNavigation = !(id === 'signs' || id.startsWith('signs/') || id === 'details' || id.startsWith('details/'));
 ---
-
-{id && id !== '404' && (
-  <div class="sss-topbar print:hidden">
-    <div class="sss-hist" aria-label="Session navigation">
-      <button type="button" class="sss-hbtn" data-nav-back title="Go back (browser history)">&larr; Back</button>
-      <button type="button" class="sss-hbtn" data-nav-fwd title="Go forward (browser history)">Fwd &rarr;</button>
-      <div class="sss-recent-wrap">
-        <button type="button" class="sss-hbtn sss-recent-btn" data-recent-toggle aria-expanded="false" title="Recently visited pages in this tab">Recent &#9662;</button>
-        <div class="sss-recent-menu" hidden role="menu"></div>
-      </div>
+{identity ? (
+  <header class:list={["section-heading", {"agency-heading":!!activeHub}]} data-agency={hubKey} data-section-identity={identity.type} data-tone={identity.tone}>
+    {trail.length>0 && <nav class="article-trail" aria-label="Breadcrumb">{trail.map(c=><a href={c.href}>{c.label}</a>)}</nav>}
+    <div class="page-title-row">
+      <DefaultPageTitle />
+      {showNavigation && (nav?.prev || nav?.next || identity.showMap || activeHub || id.includes('/')) && (
+        <details class="page-navigation print:hidden">
+          <summary aria-label="Page contents and nearby pages">Page contents</summary>
+          <div class="nav-dropdown">
+            <label class="section-jump" hidden><span>On this page</span><select aria-label="Jump to a section"><option value="">Jump to section…</option></select></label>
+            {nav?.prev && <a href={nav.prev.href} rel="prev">← {nav.prev.label}</a>}
+            {nav?.next && <a href={nav.next.href} rel="next">{nav.next.label} →</a>}
+            {identity.showMap && <a href={identity.mapHref}>Standards map</a>}
+            {activeHub && <a href={activeHub.official}>Official agency website</a>}
+            {parent && <a href={parent.href}>{parent.label}</a>}
+          </div>
+        </details>
+      )}
     </div>
-    {crumbs.length > 0 && (
-      <nav class="crumb sss-crumb" aria-label="Breadcrumb">
-        {crumbs.map((c, idx) => (
-          <>
-            {idx > 0 && <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>}
-            {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
-          </>
-        ))}
-      </nav>
-    )}
-  </div>
-)}
-{activeHub ? (
-  <div class="agency-heading" data-agency={id}>
-    <p>{activeHub.agency}</p>
-    <DefaultPageTitle />
-    <a href={activeHub.official}>Agency website</a>
-  </div>
+    {(!id.includes('/') || id==='map/data') && <p>{identity.description}</p>}
+  </header>
 ) : <DefaultPageTitle />}
-{nav && (nav.prev || nav.next) && (
-  <nav class="sss-seqbar print:hidden" aria-label="Previous and next page">
-    <span class="sss-seq-prev">
-      {nav.prev && <a href={nav.prev.href} rel="prev" title="Previous ([)">&larr; {nav.prev.label}</a>}
-    </span>
-    <span class="sss-seq-up">
-      {nav.up && <a href={nav.up.href}>{nav.up.label}</a>}
-    </span>
-    <span class="sss-seq-next">
-      {nav.next && <a href={nav.next.href} rel="next" title="Next (])">{nav.next.label} &rarr;</a>}
-    </span>
-  </nav>
-)}

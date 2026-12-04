@@ -11,7 +11,7 @@ sidebar:
 
 ### Page 1 - Marked Uncontrolled Crosswalk Guidelines: Minimum Requirements
 
-<div class="pmeta">Drawings: <strong>S-481.0</strong> &middot; MUTCD: <a href="/SoCal-Super-Standards/s/ca/4B.04/">Section 4B.04</a> &middot; Topics: crosswalks, signals, parking-curb, signs, intersections</div>
+<div class="pmeta">Drawings: <strong>S-481.0</strong> &middot; MUTCD: <a href="/s/ca/4B.04/">Section 4B.04</a> &middot; Topics: crosswalks, signals, parking-curb, signs, intersections</div>
 <div class="dtext"><h4>MARKED CROSSWALK GUIDELINES</h4>
 <p>(Rev. 10/05/20)</p>
 <p>The satisfaction of guideline(s) shall not in itself require the installation of a marked crosswalk, and the</p>
@@ -27,7 +27,7 @@ sidebar:
 <p>Speed Limit (Posted or</p>
 <p>Prima Facie) (mph)</p>
 <p>*In the absence of 24 hour volume data, Vehicle ADT can be estimated using the product of 10 multiplied by the peak one hour volume of a street in each respective direction, or the product of 2.5 multiplied by the sum of the peak six (6) hour volumes of a street in each respective direction. New marked crosswalks should be installed (per S-481.0), only if the location satisfies all the conditions listed below under Section A. MINIMUM REQUIREMENTS, and one or more of Section B. GUIDELINES 1 - 4.</p>
-<p>Traffic signal control (Traffic Signal Warrants Worksheet) should be considered as part of any evaluation of a location for a new marked crosswalk. However, traffic signals can bring unintended consequences such as exacerbating neighborhood cut-through traffic, an increase in vehicular delay, and an increase in certain types of crashes (ref. CA MUTCD <a href="/SoCal-Super-Standards/s/ca/4B.04/">Section 4B.04</a>.01). Marked crosswalks (with beacons as appropriate) are typically more suitable to address pedestrian issues and needs (ref. CA MUTCD <a href="/SoCal-Super-Standards/s/ca/4B.04/">Section 4B.04</a>.02). As such, locations that meet Warrant 4 (Pedestrian Volume) or Warrant 5 (School Crossing) and no other warrants from the Traffic Signal Warrants Worksheet may be considered for a crosswalk with beacons as appropriate in lieu of a traffic signal.</p>
+<p>Traffic signal control (Traffic Signal Warrants Worksheet) should be considered as part of any evaluation of a location for a new marked crosswalk. However, traffic signals can bring unintended consequences such as exacerbating neighborhood cut-through traffic, an increase in vehicular delay, and an increase in certain types of crashes (ref. CA MUTCD <a href="/s/ca/4B.04/">Section 4B.04</a>.01). Marked crosswalks (with beacons as appropriate) are typically more suitable to address pedestrian issues and needs (ref. CA MUTCD <a href="/s/ca/4B.04/">Section 4B.04</a>.02). As such, locations that meet Warrant 4 (Pedestrian Volume) or Warrant 5 (School Crossing) and no other warrants from the Traffic Signal Warrants Worksheet may be considered for a crosswalk with beacons as appropriate in lieu of a traffic signal.</p>
 <p>Retention or removal of existing marked crosswalks and evaluation of beacons for existing marked crosswalks, subject to these guidelines, is at the discretion of the Department. Permanent removal or temporary removal/relocation of marked crosswalks shall require an investigation and assessment, utilizing these guidelines. If a determination is made to remove a crosswalk, per Section 21950.05 of the California Vehicle Code, "Public Notice" signs must be posted at the crosswalk, and should be in place for at least two weeks in advance of the 30- day period prior to the anticipated date of the removal. When the public input has resulted in compelling factors not previously considered, the proposed removal may be reconsidered. If little or no compelling public input is received, a Traffic Control Report (TCR) with supporting data and the record of public comments shall be prepared, or the removal may be shown on a new design plan in lieu of a TCR. Additional information on the procedure to retain or remove an existing crosswalk can be found in in Section 344 E. of the Manual of Policies and Procedures.</p></div>
 
 <span id="p2" class="anchor"></span>
@@ -35,7 +35,7 @@ sidebar:
 ### Page 2 - Marked Uncontrolled Crosswalk Guidelines: A. Minimum Requirements
 
 <div class="pmeta">Drawings: <strong>S-481.0</strong> &middot; Topics: crosswalks, transit, signals, parking-curb, accessibility, intersections</div>
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/marked-crosswalks/p0002.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/marked-crosswalks/p0002.webp" alt="Crosswalk Guidelines page 2 A. MINIMUM REQUIREMENTS YES NO (S-481.0)"></a><figcaption>Crosswalk Guidelines, page 2.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/marked-crosswalks/p0002.webp"><img loading="lazy" src="/figs/ladot/marked-crosswalks/p0002.webp" alt="Crosswalk Guidelines page 2 A. MINIMUM REQUIREMENTS YES NO (S-481.0)"></a><figcaption>Crosswalk Guidelines, page 2.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary><p>A. Minimum requirements (each requirement has Yes and No check boxes, plus an All Satisfied? row with Yes and No boxes):</p>
 <p>(a) Motorists in all approach lanes would be able to see pedestrians in both waiting areas for the proposed crosswalk from distance &quot;A&quot;, as shown in S-481.0, during both daytime and nighttime conditions. The waiting areas are defined as follows: for locations with full-time parking lanes (where pedestrians are expected to wait to cross from within the parking lane): a point within the proposed crosswalk, 4 feet from the nearest curb face of the street being crossed near each landing. For locations without full-time parking lanes and with active travel lanes adjacent to the curb (where pedestrians are expected to wait to cross from the edge of the sidewalk): at the edge of the curb at each landing. Where additional nighttime visibility is required, the crosswalk may be authorized, contingent upon the installation of additional lighting.</p>
 <p>(b) Pedestrian volume is at least 20 units during a one-hour period during any day of the week. All pedestrians crossing the major street mid-block, up to one block away from the proposed crossing, may be counted if they are expected to benefit and be served by the proposed crosswalk. Pedestrians crossing at the next upstream and downstream intersections may also be counted if those intersections do not feature a marked crosswalk. All pedestrians as noted above should be counted during one singular one-hour period.</p>
@@ -49,7 +49,6 @@ sidebar:
 
 ### Page 3 - B. GUIDELINES
 
-<div class="pmeta">Topics: crosswalks, transit, parking-curb, intersections</div>
 <div class="dtext"><p>Marked Uncontrolled Crosswalk Guidelines (Rev. 10-05-2020) Page 3 of 7</p>
 <h4>B. GUIDELINES</h4>
 <h4>1. PEDESTRIAN VOLUME YES NO</h4>
@@ -78,7 +77,7 @@ sidebar:
 
 ### Page 4 - 3. SPECIAL FACILITIES YES NO
 
-<div class="pmeta">MUTCD: <a href="/SoCal-Super-Standards/s/ca/4F.01/">Section 4F.01</a> &middot; Topics: crosswalks, transit, parking-curb, signs, intersections</div>
+<div class="pmeta">MUTCD: <a href="/s/ca/4F.01/">Section 4F.01</a> &middot; Topics: crosswalks, transit, parking-curb, signs, intersections</div>
 <div class="dtext"><p>Marked Uncontrolled Crosswalk Guidelines (Rev. 10-05-2020) Page 4 of 7</p>
 <h4>3. SPECIAL FACILITIES YES NO</h4>
 <h4>ANY SATISFIED?  </h4>
@@ -97,7 +96,7 @@ sidebar:
 <p>clients/users/occupants are either children, senior citizens, or persons with disabilities.  </p>
 <h4>4. PEDESTRIAN HYBRID BEACON</h4>
 <h4>SATISFIED?  </h4>
-<p>Guidelines 1 - 3 are not satisfied, but the location meets the conditions outlined in CA MUTCD 2014, <a href="/SoCal-Super-Standards/s/ca/4F.01/">Section 4F.01</a> and Figures 4F-1 and 4F-2 for consideration of a Pedestrian Hybrid Beacon. Under such circumstances, a marked crosswalk may be justified and shall be controlled by Pedestrian Hybrid Beacons when justified solely by this criteria.</p>
+<p>Guidelines 1 - 3 are not satisfied, but the location meets the conditions outlined in CA MUTCD 2014, <a href="/s/ca/4F.01/">Section 4F.01</a> and Figures 4F-1 and 4F-2 for consideration of a Pedestrian Hybrid Beacon. Under such circumstances, a marked crosswalk may be justified and shall be controlled by Pedestrian Hybrid Beacons when justified solely by this criteria.</p>
 <h4>C. STOP CONTROL</h4>
 <p>If the location of a proposed crosswalk is at an intersection or mid-block, across a street, designated as a Local Street or Collector street in the Mobility Plan 2035 Element of the General Plan, or functions as a Local or Collector due to an Average Daily Traffic value of less than 10,000 vehicles, stop signs may be used to control traffic across the crosswalk, even if the location does not meet any of the guidelines for all-way stop control in LADOT's All-Way Stop Sign Guidelines. Stop sign control for mid-block crosswalks is only recommended for consideration on streets with vehicle ADT of less than 10,000 (classified as Local or Collector or functioning as such), a posted or prima facie speed limit of 35 miles per hour or less, and at locations with active pedestrian usage during the majority of the day on most days.</p></div>
 
@@ -106,8 +105,7 @@ sidebar:
 
 ### Page 5 - D. BEACONS
 
-<div class="pmeta">Topics: crosswalks, signals, parking-curb, speed-calming, signs, accessibility, intersections</div>
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/marked-crosswalks/p0005.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/marked-crosswalks/p0005.webp" alt="Crosswalk Guidelines page 5 D. BEACONS"></a><figcaption>Crosswalk Guidelines, page 5.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/marked-crosswalks/p0005.webp"><img loading="lazy" src="/figs/ladot/marked-crosswalks/p0005.webp" alt="Crosswalk Guidelines page 5 D. BEACONS"></a><figcaption>Crosswalk Guidelines, page 5.</figcaption></figure>
 <div class="dtext"><p>Marked Uncontrolled Crosswalk Guidelines (Rev. 10-05-2020) Page 5 of 7</p>
 <h4>D. BEACONS</h4>
 <h4>1. AT INTERSECTIONS</h4>
@@ -199,13 +197,13 @@ sidebar:
 
 ### Page 6 - 2. AT MID-BLOCK LOCATIONS SATISFIED? YES NO
 
-<div class="pmeta">MUTCD: <a href="/SoCal-Super-Standards/s/ca/4F.01/">Section 4F.01</a> &middot; Topics: crosswalks, signals, parking-curb, speed-calming, signs</div>
+<div class="pmeta">MUTCD: <a href="/s/ca/4F.01/">Section 4F.01</a> &middot; Topics: crosswalks, signals, parking-curb, speed-calming, signs</div>
 <div class="dtext"><p>Marked Uncontrolled Crosswalk Guidelines (Rev. 10-05-2020) Page 6 of 7</p>
 <p>4. If conditions match a cell in the table where beacons are listed and underlined, any one of the indicated beacon types shall be installed in conjunction with a marked crosswalk at the subject location. If both a PAYFB and PHB are listed and underlined in the respective cell, then a crosswalk with PAYFB may be authorized and installed, and PHB may be authorized separately, to be installed at a later date, replacing the PAYFB.</p>
 <p>5. If conditions match a cell in the table where beacons are listed but not underlined, any one of the indicated beacon types may be installed in conjunction with a marked crosswalk at the subject location. Under such conditions, if a marked crosswalk is authorized without beacons, justification documenting such a decision should be made as part of the crosswalk’s authorization. Additionally, under these same conditions, a crosswalk may be authorized and installed without beacons, and beacons may be authorized separately, to be installed at a later date.</p>
-<p>6. If conditions match a blank cell, Pedestrian Hybrid Beacons may still be appropriate per CA MUTCD 2014 <a href="/SoCal-Super-Standards/s/ca/4F.01/">Section 4F.01</a>, which considers a combination of factors including crosswalk length, posted speed limit, pedestrian volume and vehicle volume.</p>
+<p>6. If conditions match a blank cell, Pedestrian Hybrid Beacons may still be appropriate per CA MUTCD 2014 <a href="/s/ca/4F.01/">Section 4F.01</a>, which considers a combination of factors including crosswalk length, posted speed limit, pedestrian volume and vehicle volume.</p>
 <p>7. If an initial determination is made that Pedestrian Activated Flashing Yellow Beacons are appropriate and the location is within 600 feet of traffic signals on both the upstream and downstream approaches, Pedestrian Hybrid Beacons or a traffic signal are more appropriate, as they can better facilitate coordination and progression of traffic along a street segment with closely spaced traffic signals.</p>
-<p>8. Beacons may still be deemed appropriate and justified, if not required or recommended by the table, nor recommended for consideration per CA MUTCD <a href="/SoCal-Super-Standards/s/ca/4F.01/">Section 4F.01</a>. Under such conditions, such justification must be clearly documented.</p>
+<p>8. Beacons may still be deemed appropriate and justified, if not required or recommended by the table, nor recommended for consideration per CA MUTCD <a href="/s/ca/4F.01/">Section 4F.01</a>. Under such conditions, such justification must be clearly documented.</p>
 <h4>2. AT MID-BLOCK LOCATIONS SATISFIED? YES NO</h4>
 <p>(a) For mid-block locations of proposed crosswalks across streets with vehicle ADT of</p>
 <p>less than 10,000 (classified as Local or Collector or functioning as such), and a posted or prima facie speed limit of 35 miles per hour or less: stop signs, a raised crosswalk, a traffic signal, PAYFB, or PHB may be considered. (See Section C. for further guidance on stop control. See Traffic Signal Warrants Worksheet for traffic signal control. See Section D.1 for PAYFB or PHB suitability, refer to DOT criteria for raised crosswalks.)</p>
@@ -224,7 +222,6 @@ sidebar:
 
 ### Page 7 - E. LOCATION ALREADY CONTROLLED
 
-<div class="pmeta">Topics: crosswalks, signs, accessibility, intersections</div>
 <div class="dtext"><p>Marked Uncontrolled Crosswalk Guidelines (Rev. 10-05-2020) Page 7 of 7</p>
 <h4>E. LOCATION ALREADY CONTROLLED</h4>
 <h4>BY STOP SIGNS SATISFIED?</h4>

@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "master": {
+    "encoding": "xz",
+    "file": "master.dwg.xz",
+    "bytes": 9012472,
+    "sha256": "d000639caa5138b13607c417ef32bdd16774f6716b786ef0cce4fc8b30bf16eb"
+  },
+  "families": [
+    {
+      "family": "Guide",
+      "records": 109,
+      "file": "guide.zip",
+      "bytes": 1980375,
+      "sha256": "20c1b3b8cc9fe73ccf70d549308f6a77a26e50c1cfd78927e4ddce7a0beb1027"
+    },
+    {
+      "family": "Local and other",
+      "records": 133,
+      "file": "local-and-other.zip",
+      "bytes": 2681083,
+      "sha256": "cc879c92b16582e8f8d7c419addc0dfef72f91570f192823b43bb2e779643993"
+    },
+    {
+      "family": "Object markers",
+      "records": 7,
+      "file": "object-markers.zip",
+      "bytes": 59757,
+      "sha256": "2717d7492bc749f48c434e3169eb0078a427d0b4dae825b47f85e8581c4b8ebc"
+    },
+    {
+      "family": "Regulatory",
+      "records": 459,
+      "file": "regulatory.zip",
+      "bytes": 9844056,
+      "sha256": "1c076a83be53ce9b1c1edb088f9f163651b45301b86bbf1dff1421b14a6c7851"
+    },
+    {
+      "family": "School",
+      "records": 15,
+      "file": "school.zip",
+      "bytes": 365898,
+      "sha256": "48a78e5c575b9fe3ab87ee6840a6c2905fc09ca9dcd6bb80eb62b611eb586330"
+    },
+    {
+      "family": "Temporary traffic control",
+      "records": 71,
+      "file": "temporary-traffic-control.zip",
+      "bytes": 2702598,
+      "sha256": "d19bee6906e0e98e744f05df6a2cf23ddd4250bb8aa43d783da0cc2c8ea78516"
+    },
+    {
+      "family": "Warning",
+      "records": 239,
+      "file": "warning.zip",
+      "bytes": 4650757,
+      "sha256": "5d54c793767e080aaa3f5ee2b8a532d4e7e03615b85e05ab5a23b2e1fb21ae53"
+    }
+  ],
+  "standardReference": {
+    "file": "CA-FHWA-SIGN-STANDARDS-REFERENCE.zip",
+    "bytes": 174454,
+    "sha256": "9c6ff7c049dc2f24cc9ef058c56069147bc864a98c84d209d46ca8a2dd375b39"
+  },
+  "readme": {
+    "file": "README.txt",
+    "bytes": 1243,
+    "sha256": "f87715cc9533a4f77b2d4e31d23a34ece2bcffc92a2bd639307f536aac41684c"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 2813361,
+    "sha256": "90d8ca23a89fae64d0c34179d1f5bc518a60200f5a39ad34d794a695800ef871"
+  }
+}

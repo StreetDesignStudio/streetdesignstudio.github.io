@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Pure R2000 DXF writer for already clipped and projected map geometry.
+// Native DWG encoding is supplied by the existing cad-codec/engine.js worker.
+
+import {TEMPLATE,MODEL_HANDLE,LAYER_TABLE_HANDLE,PLOTSTYLE_HANDLE} from './cad-template.js';
+
+const UNIT_CODES = Object.freeze({
+  'us-survey-feet':21, 'usft':21, 'feet':2, 'ft':2,
+  'metres':6, 'meters':6, 'm':6
+});
+const UNIT_NAMES = {21:'us-survey-feet',2:'feet',6:'metres'};
+const BAD_LAYER = /[<>/\\":;?*|=\x00-\x1f\x7f]/;
+const APPID = 'SDS_MAP';
+const MAX_ENTITIES = 50000;
+const MAX_VERTICES = 250000;
+const MAX_BYTES = 25 * 1024 * 1024;
+
+function cadString(value) {
+  return Array.from(String(value ?? '').replace(/[\r\n\x00-\x1f]/g,' ')).map(character =>
+    [...Array(character.length)].map((_,index) => {
+      const code = character.charCodeAt(index);
+      return code > 127 ? '\\U+' + code.toString(16).toUpperCase().padStart(4,'0') : character[index];
+    }).join('')
+  ).join('');
+}
+
+function boundedCadString(value,maximum=250) {
+  let result='';
+  for (const character of String(value ?? '').slice(0,maximum)) {
+    const part=cadString(character);
+    if (result.length+part.length>maximum) break;
+    result+=part;
+  }
+  return result;
+}
+
+// DXF R2000 stores ACI colors. The 240-color hue/saturation/value palette is
+// reproduced here rather than writing unsupported truecolor group codes.
+function aciPalette() {
+  const palette = [[0,0,0],[255,0,0],[255,255,0],[0,255,0],[0,255,255],[0,0,255],[255,0,255],[255,255,255],[128,128,128],[192,192,192]];
+  const values = [255,165,127,76,38];
+  for (let hue=0;hue<24;hue++) {
+    const sector=hue/4, x=1-Math.abs(sector%2-1);
+    const rgb = sector<1?[1,x,0]:sector<2?[x,1,0]:sector<3?[0,1,x]:sector<4?[0,x,1]:sector<5?[x,0,1]:[1,0,x];
+    for (const value of values) {
+      palette.push(rgb.map(channel=>Math.floor(channel*value)));
+      palette.push(rgb.map(channel=>Math.floor((channel+1)*value/2)));
+    }
+  }
+  palette.push([51,51,51],[80,80,80],[105,105,105],[130,130,130],[190,190,190],[255,255,255]);
+  return palette;
+}
+const PALETTE = aciPalette();
+
+export function closestAci(color) {
+  if (Number.isInteger(color) && color>=1 && color<=255) return color;
+  let rgb;
+  if (typeof color==='string') {
+    const hex = color.match(/^#([\da-f]{6}|[\da-f]{3})$/i)?.[1];
+    if (hex) {
+      const full=hex.length===3?[...hex].map(c=>c+c).join(''):hex;
+      rgb=[0,2,4].map(offset=>parseInt(full.slice(offset,offset+2),16));
+    }
+  }
+  if (!rgb) return 7;
+  let best=7, distance=Infinity;
+  for (let index=1;index<PALETTE.length;index++) {
+    const score=PALETTE[index].reduce((total,value,channel)=>total+(value-rgb[channel])**2,0);
+    if (score<distance) { best=index; distance=score; }
+  }
+  return best;
+}
+
+function position(coordinates) {
+  if (!Array.isArray(coordinates) || coordinates.length<2 ||
+      !coordinates.slice(0,2).every(value=>typeof value==='number' && Number.isFinite(value) && Math.abs(value)<1e10)) {
+    throw Error('The selected map data contains an invalid CAD coordinate.');
+  }
+  return coordinates.slice(0,2);
+}
+const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
+const number = value => String(Object.is(value,-0)?0:Math.round(value*1e6)/1e6);
+
+function flattenGeometry(geometry) {
+  if (!geometry) return [];
+  const coordinates=geometry.coordinates;
+  const point=coordinates=>({type:'POINT',points:[position(coordinates)],closed:false});
+  const line=(coordinates,closed=false)=>{
+    if (!Array.isArray(coordinates)) throw Error('The selected map line is invalid.');
+    let points=coordinates.map(position).filter((p,index,list)=>!index || !samePoint(p,list[index-1]));
+    if (points.length>2 && samePoint(points[0],points.at(-1))) { closed=true; points.pop(); }
+    if (points.length<(closed?3:2)) throw Error('A selected map line has too few distinct vertices.');
+    return {type:'LWPOLYLINE',points,closed};
+  };
+  switch (geometry.type) {
+    case 'Point': return [point(coordinates)];
+    case 'MultiPoint': return coordinates.map(point);
+    case 'LineString': return [line(coordinates)];
+    case 'MultiLineString': return coordinates.map(points=>line(points));
+    case 'Polygon': return coordinates.map(points=>line(points,true));
+    case 'MultiPolygon': return coordinates.flatMap(rings=>rings.map(points=>line(points,true)));
+    case 'GeometryCollection': return geometry.geometries.flatMap(flattenGeometry);
+    default: throw Error('Unsupported map geometry: '+String(geometry.type)+'.');
+  }
+}
+
+/**
+ * Write projected GeoJSON as a full, georeferenced R2000 DXF.
+ * Layer names are the deterministic CAD-safe names supplied by cad-geometry.js.
+ * Projection and clipping are deliberately outside this module.
+ */
+export function createMapDxf({layers,units,crs,bounds,title='Street Design Studio map export'}={}) {
+  const unitCode=UNIT_CODES[units || crs?.units];
+  if (!unitCode) throw Error('Select an explicit projected CAD coordinate system and units.');
+  if (!Array.isArray(layers) || !layers.length) throw Error('Select at least one map layer to export.');
+  const names=new Set(['0','DEFPOINTS']), entities=[], layerRecords=[];
+  const extents=[Infinity,Infinity,-Infinity,-Infinity];
+  let totalVertices=0;
+  for (const layer of layers) {
+    const name=String(layer.name || '').trim();
+    if (!name || name.length>255 || BAD_LAYER.test(name) || names.has(name.toUpperCase())) {
+      throw Error('The map contains an invalid or duplicate CAD layer name: '+name+'.');
+    }
+    names.add(name.toUpperCase());
+    const row={id:String(layer.id || name),name,aciColor:closestAci(layer.color),features:0,entities:0,vertices:0};
+    layerRecords.push(row);
+    for (const feature of layer.features || []) {
+      const parts=flattenGeometry(feature.type==='Feature'?feature.geometry:feature);
+      if (!parts.length) continue;
+      row.features++;
+      for (const part of parts) {
+        if (entities.length+1>MAX_ENTITIES || totalVertices+part.points.length>MAX_VERTICES) {
+          throw Error('The selected data exceeds the CAD export limit. Select a smaller area or fewer layers.');
+        }
+        for (const [x,y] of part.points) {
+          extents[0]=Math.min(extents[0],x);extents[1]=Math.min(extents[1],y);
+          extents[2]=Math.max(extents[2],x);extents[3]=Math.max(extents[3],y);
+        }
+        entities.push({...part,layer:row,feature});
+        row.entities++;row.vertices+=part.points.length;totalVertices+=part.points.length;
+      }
+    }
+  }
+  if (!entities.length) throw Error('No vector geometry was found inside the selected area.');
+
+  let next=0x100;
+  const handle=()=> (next++).toString(16).toUpperCase();
+  const pairs=(...values)=>values.join('\n')+'\n';
+  const symbol=(type,h,owner,sub,name,...values)=>pairs(0,type,5,h,330,owner,100,'AcDbSymbolTableRecord',100,sub,2,cadString(name),...values);
+  const modelHandle=MODEL_HANDLE;
+  const model=[];
+  const provenance=(feature,layer)=>{
+    const p=feature.properties || {};
+    const id=feature.id ?? p.id ?? p.feature_id ?? p.osm_id ?? p.OBJECTID ?? p.objectid;
+    const source=p.source ?? p.source_id ?? p.dataset ?? p.source_dataset;
+    const values=['layer='+layer.id,'crs='+(typeof crs==='string'?crs:crs?.code || '')];
+    if (id!==undefined && id!==null) values.push('feature='+String(id));
+    if (source!==undefined && source!==null && typeof source!=='object') values.push('source='+String(source));
+    // XDATA strings are bounded to 255 encoded bytes. Raw arbitrary properties
+    // are not copied into the drawing or interpreted as DXF tags.
+    return pairs(1001,APPID)+values.map(value=>pairs(1000,boundedCadString(value))).join('');
+  };
+  for (const entity of entities) {
+    const common=pairs(0,entity.type,5,handle(),330,modelHandle,100,'AcDbEntity',8,cadString(entity.layer.name),62,256);
+    if (entity.type==='POINT') {
+      const [x,y]=entity.points[0];
+      model.push(common+pairs(100,'AcDbPoint',10,number(x),20,number(y),30,0)+provenance(entity.feature,entity.layer));
+    } else {
+      model.push(common+pairs(100,'AcDbPolyline',90,entity.points.length,70,entity.closed?1:0,38,0)+
+        entity.points.map(([x,y])=>pairs(10,number(x),20,number(y))).join('')+provenance(entity.feature,entity.layer));
+    }
+  }
+  const layerTags=layerRecords.map(layer=>symbol('LAYER',handle(),LAYER_TABLE_HANDLE,'AcDbLayerTableRecord',layer.name,70,0,62,layer.aciColor,6,'Continuous',370,-3,390,PLOTSTYLE_HANDLE)).join('');
+  const [minX,minY,maxX,maxY]=extents;
+  const width=Math.max(maxX-minX,1), height=Math.max(maxY-minY,1);
+  const values={MINX:number(minX),MINY:number(minY),MAXX:number(maxX),MAXY:number(maxY),ZERO:0,
+    UNITCODE:unitCode,MEASUREMENT:unitCode===6?1:0,NEXT:handle(),LAYERCOUNT:layerRecords.length+2,
+    CENTERX:number((minX+maxX)/2),CENTERY:number((minY+maxY)/2),VHEIGHT:number(Math.max(height,width/1.34)*1.08),
+    LAYERS:layerTags,ENTITIES:model.join('')};
+  const dxf=pairs(999,boundedCadString(title))+TEMPLATE.replace(/@([A-Z]+)@(\n?)/g,(_,key,newline)=>{
+    if (!Object.hasOwn(values,key)) throw Error('Unknown map drawing template field: '+key);
+    return String(values[key])+(key==='LAYERS'||key==='ENTITIES'?'':newline);
+  });
+  if (dxf.length>MAX_BYTES) throw Error('The drawing exceeds the 25 MiB export limit. Select a smaller area or fewer layers.');
+  return {dxf,summary:{
+    units:UNIT_NAMES[unitCode],unitCode,crs:crs || null,bounds:extents,
+    selection:bounds || null,entities:entities.length,vertices:totalVertices,
+    layers:layerRecords,bytes:dxf.length,colorMode:'AutoCAD indexed colors (nearest map color)'
+  }};
+}

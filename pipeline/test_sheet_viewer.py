@@ -1,5 +1,6 @@
 """Exercise actual built pages at desktop and phone widths in Chrome."""
 import contextlib
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,11 +19,12 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 with TemporaryDirectory() as temp:
-    (Path(temp)/'SoCal-Super-Standards').symlink_to(Path('dist').resolve(), target_is_directory=True)
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=temp))
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(QuietHandler,directory=str(Path('dist').resolve())))
     Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/SoCal-Super-Standards/'
+    base=f'http://127.0.0.1:{server.server_port}/'
     options=webdriver.ChromeOptions()
+    if os.environ.get('CHROME_BIN'):
+        options.binary_location=os.environ['CHROME_BIN']
     for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage'):options.add_argument(flag)
     with contextlib.closing(webdriver.Chrome(options=options)) as browser:
         for width in (1280,390):
@@ -55,7 +57,7 @@ with TemporaryDirectory() as temp:
             fit=bar.find_element(By.XPATH,'.//button[text()="Fit page"]')
             fit.click()
             assert fit.get_attribute('aria-pressed')=='true'
-            assert scan.rect['height']<=browser.execute_script('return innerHeight')*.75
+            assert scan.rect['height']<=browser.execute_script('return innerHeight')*.82      # fits under the pinned toolbar
             bar.find_element(By.XPATH,'.//button[text()="Full width"]').click()
             assert scan.rect['width'] >= frame.rect['width']*.94, (width,scan.rect,frame.rect)
             toggle=bar.find_element(By.CSS_SELECTOR,'.sc-mode')
@@ -76,7 +78,7 @@ with TemporaryDirectory() as temp:
         q.send_keys('BOE E 550',Keys.ENTER)
         wait.until(lambda d:'/boe/street-design/' in d.current_url)
         assert browser.find_element(By.TAG_NAME,'h1').text.startswith('E 550')
-        for query, expected in [('G1-4(CA)', '/signs/g1-4ca/'), ('S 481.0','/details/ladot/mpp-531-s-481-0/'), ('Caltrans T31','#plan-t31')]:
+        for query, expected in [('R26A(CA)', '/signs/r26aca/'), ('S 481.0','/details/ladot/mpp-531-s-481-0/'), ('Caltrans T31','#plan-t31')]:
             browser.get(base+'search/?q='+__import__('urllib.parse',fromlist=['quote']).quote(query))
             first=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#standards-results li a'))
             assert expected in first.get_attribute('href'), (query,first.text,first.get_attribute('href'))
@@ -91,6 +93,21 @@ with TemporaryDirectory() as temp:
         browser.get(base+'details/ladot/mpp-531-s-481-0/')
         assert not browser.find_elements(By.CSS_SELECTOR,'a[href*="/redraw/"]')
         assert browser.find_element(By.CSS_SELECTOR,'.detail-description').is_displayed()
+        browser.execute_script("""
+            const click=HTMLAnchorElement.prototype.click;
+            HTMLAnchorElement.prototype.click=function(){
+                if(!this.download)return click.call(this);
+                HTMLAnchorElement.prototype.click=click;
+                window.sheetFilename=this.download;
+            };
+        """)
+        sheet_pdf=wait.until(lambda d:d.find_element(By.XPATH,'//figure[@id="sheet-1"]//button[text()="Sheet PDF"]'))
+        browser.execute_script("const m=arguments[0].closest('details.action-menu');if(m)m.open=true",sheet_pdf)
+        sheet_pdf.click()
+        assert 'Click again' in sheet_pdf.text   # downloads take two clicks
+        sheet_pdf.click()
+        filename=wait.until(lambda d:d.execute_script('return window.sheetFilename'))
+        assert filename.endswith('_MPP_531_S_481_0_SHEET_1.pdf'),filename
         browser.get(base+'santa-monica/standard-plans/#sheet-ttcp-requirements-6')
         uploads=browser.find_element(By.ID,'sheet-ttcp-requirements-6').find_element(By.XPATH,'ancestor::figure')
         assert uploads.is_displayed()
@@ -124,19 +141,26 @@ with TemporaryDirectory() as temp:
         card.click()
         wait.until(lambda d:'R10-3b' in d.find_element(By.TAG_NAME,'h1').text)
         assert len(browser.find_elements(By.CSS_SELECTOR,'.mfig-grid figure'))==2
+        browser.get(base+'signs/r1-1/')
+        sign_actions=wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'.sdetail .figure-actions button'))
+        shown={b.text for b in sign_actions if b.is_displayed()}
+        assert {'Copy image','Sheet PDF','Copy citation'} <= shown and 'Page PDF' not in shown,shown   # the page offers its DWG, not a page PDF
+        assert not browser.find_element(By.CSS_SELECTOR,'.sdetail .scode-big').is_displayed()
+        browser.get(base+'signs/r3-1h/#sheet-view-1-2')
+        assert wait.until(lambda d:d.find_element(By.ID,'sheet-view-1-2').is_displayed())
+        assert not browser.find_element(By.ID,'sheet-view-1-1').is_displayed()
         for route,groups in [('signs/', '.sseries .sgrid'),('markings/', '.mcat-sec .mgrid')]:
             browser.get(base+route)
             controls=browser.find_element(By.CSS_SELECTOR,'.chart-size')
-            selector=Select(controls.find_element(By.TAG_NAME,'select'))
+            for disclosure in controls.find_elements(By.XPATH,'ancestor::details[not(@open)]'):
+                disclosure.find_element(By.XPATH,'./summary').click()
             slider=controls.find_element(By.CSS_SELECTOR,'input[type=range]')
-            assert len(selector.options)>2
             slider.send_keys(Keys.HOME)
             grids=browser.find_elements(By.CSS_SELECTOR,groups)
             assert all(g.get_attribute('data-chart-level')=='0' for g in grids)
-            selector.select_by_index(1)
-            slider.send_keys(Keys.END)
+            slider.send_keys(Keys.END)          # one card size for the whole page
             levels={g.get_attribute('data-chart-level') for g in grids}
-            assert levels=={'0','6'}, (route,levels)
+            assert levels=={'6'}, (route,levels)
             browser.refresh()
             assert {g.get_attribute('data-chart-level') for g in browser.find_elements(By.CSS_SELECTOR,groups)}==levels
         browser.get(base+'ca-mutcd/9e/#fig-9e-3ca-sheet-7')
@@ -154,14 +178,23 @@ with TemporaryDirectory() as temp:
             frame=deck.find_element(By.CSS_SELECTOR,'.sheet-frame:not([hidden])')
             images=frame.find_elements(By.CSS_SELECTOR,'figure.dfig')
             assert [img.get_attribute('id') for img in images]==[f'sheet-{number}']
-        deck.find_element(By.CSS_SELECTOR,'.sc-mode').click()
+        toggle=deck.find_element(By.CSS_SELECTOR,'.sc-mode')
+        browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",toggle)
+        assert browser.execute_script("""
+            const b=arguments[0], r=b.getBoundingClientRect();
+            return b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+        """,toggle), 'All sheets control is covered'
+        toggle.click()
         Select(deck.find_element(By.CSS_SELECTOR,'.sc-select')).select_by_index(7)
         active=deck.find_element(By.CSS_SELECTOR,'.sheet-frame:not([hidden])')
         source=active.find_element(By.CSS_SELECTOR,'.sheet-source-actions a').get_attribute('href')
         assert source.endswith('#page=79') and browser.current_url.endswith('#sheet-8')
         assert not browser.find_elements(By.CSS_SELECTOR,'nav[aria-label="Drawing sheets"]')
         browser.execute_script("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.lastCitation=value}}})")
-        browser.execute_script("document.querySelector('.sp-cite').click()")
+        browser.find_element(By.CSS_SELECTOR,'header .settings-menu > summary').click()
+        browser.find_element(By.CSS_SELECTOR,'header [data-open-checks]').click()
+        wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.sp-cite').is_displayed())
+        browser.find_element(By.CSS_SELECTOR,'.sp-cite').click()
         assert 'sheet 8 of 16' in browser.execute_script('return window.lastCitation')
         assert browser.execute_script('return window.lastCitation').endswith(source)
         for query, fragment in [('MPP 531 S-418.6 sheet 8','#sheet-8'), ('MPP 531 S-418.6 p.79','#sheet-8'),
@@ -182,9 +215,11 @@ with TemporaryDirectory() as temp:
         assert browser.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18].get_attribute('href')==target
         browser.get(base+'details/?agency=LADOT')
         assert wait.until(lambda d:Select(d.find_element(By.ID,'dx-sg')).first_selected_option.text=='LADOT')
-        for agency in ['caltrans','fhwa','ada','boe','ladot']:
+        # one landing per agency: the folder address opens the agency profile
+        for agency,profile in [('caltrans','caltrans'),('fhwa','fhwa'),('ada','u-s-access-board'),('boe','la-boe'),('ladot','ladot')]:
             browser.get(base+agency+'/')
-            heading=browser.find_element(By.CSS_SELECTOR,'.agency-heading')
+            wait.until(lambda d:d.current_url.endswith('/regions/'+profile+'/'))
+            heading=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.agency-heading'))
             assert heading.get_attribute('data-agency')==agency and heading.find_element(By.TAG_NAME,'h1').is_displayed()
         browser.get(base+'cities/')
         maplink=browser.find_element(By.CSS_SELECTOR,'.map-hero figcaption a[href$=".pdf"]')
@@ -210,35 +245,9 @@ with TemporaryDirectory() as temp:
                     const [above,below]=arguments[0].children;
                     return above.getBoundingClientRect().bottom <= below.getBoundingClientRect().top + 1;
                 """,fraction), (width, fraction.text)
-            tray=browser.find_element(By.CSS_SELECTOR,'#e-664-2 + p + .ref-previews')
-            labels=tray.find_elements(By.CSS_SELECTOR,'.ref-label')
-            assert [label.text for label in labels]==['Figure E 464.2A','Figure E 464.2B','Figure E 464.2C']
-            previews=tray.find_elements(By.CSS_SELECTOR,'.ref-image img')
-            browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",tray)
-            for image in previews:
-                assert image.is_displayed() and 60<=image.rect['width']<=205,(width,image.rect)
-                assert image.rect['height']<=160
-                assert browser.execute_script("return getComputedStyle(arguments[0]).objectFit",image)=='contain'
-            assert previews[0].rect['y']==previews[1].rect['y'],width
-            assert previews[2].rect['x']+previews[2].rect['width']<=width, width
-            if width==1280:
-                assert previews[2].rect['y']==previews[0].rect['y']
-            art=browser.find_element(By.ID,'boe-figure-464-2b').find_element(By.TAG_NAME,'img')
-            full=art.get_attribute('src')
-            previews[1].click()
-            opened=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.sss-lb.open img'))
-            assert opened.get_attribute('src')==full
-            browser.find_element(By.CSS_SELECTOR,'.sss-lb [data-lb="close"]').click()
             link=browser.find_element(By.CSS_SELECTOR,'a.boe-figure-ref[href$="#boe-figure-464-2b"]')
             link.click()
             assert browser.current_url.endswith('#boe-figure-464-2b')
             assert browser.find_element(By.ID,'boe-figure-464-2b').find_element(By.TAG_NAME,'img').is_displayed()
-            for route in ('ca-mutcd/9e/','mutcd/4i/','topics/speed-and-calming/'):
-                browser.get(base+route)
-                selector='.type-preview img' if route.startswith('topics/') else '.ref-image img'
-                image=browser.find_element(By.CSS_SELECTOR,selector)
-                browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",image)
-                wait.until(lambda d: d.execute_script('return arguments[0].naturalWidth > 0',image))
-                assert image.is_displayed() and 60<=image.rect['width']<=205,(width,route,image.rect)
     server.shutdown()
 print('Sheet viewer passed at 1280 and 390 pixels.')

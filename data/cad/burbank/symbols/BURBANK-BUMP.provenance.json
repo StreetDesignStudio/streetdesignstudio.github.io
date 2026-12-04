@@ -1,0 +1,36 @@
+{
+  "description": "BUMP pavement word assembled from existing Caltrans A24D/A24E source CAD glyph contours. Each glyph uniformly normalized to 8-foot height; 4-inch interletter spacing follows the Burbank BT-417 4-inch by 8-inch lettering grid and 6-foot-4-inch overall width. Burbank overall dimension controls the detail placement. No font outlines generated.",
+  "letters": [
+    {
+      "letter": "B",
+      "source": "CT-A24E-BUS",
+      "source_entities": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "letter": "U",
+      "source": "CT-A24E-BUS",
+      "source_entities": [
+        4
+      ]
+    },
+    {
+      "letter": "M",
+      "source": "CT-A24D-COMPACT",
+      "source_entities": [
+        8
+      ]
+    },
+    {
+      "letter": "P",
+      "source": "CT-A24D-PED",
+      "source_entities": [
+        1,
+        2
+      ]
+    }
+  ]
+}

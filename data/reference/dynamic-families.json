@@ -1,0 +1,3644 @@
+{
+ "note": "Each family: one visibility state per variant (and per condition: proposed, existing, remove), a rotation about the shared base point; array families add a length grip. Lane arrows also flip about the lane center. Text, symbols and signs never flip, because a flip mirrors them.",
+ "families": [
+  {
+   "name": "LANE USE ARROW",
+   "id": "ARROW",
+   "route": "markings/cad",
+   "label": "Lane-use arrow (Caltrans types)",
+   "description": "Lane-use arrow (Caltrans types). Visibility: Type 1-18, 1-24, 1, 2-L/R, 2-Both, 3-L/R, 3-Both, 4-L/R, 5, 6-L/R, 7-L/R, 8-Both; Five flips (left or right) kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Arrow tail on the lane center, as in the LA plan arrow set",
+   "master": "PM-ARROW-SET-DYN",
+   "master_file": "markings/cad/PM-ARROW-SET-DYN.dwg",
+   "master_states": [
+    "Type 1-18",
+    "Type 1-24",
+    "Type 1",
+    "Type 2-L/R",
+    "Type 2-Both",
+    "Type 3-L/R",
+    "Type 3-Both",
+    "Type 4-L/R",
+    "Type 5",
+    "Type 6-L/R",
+    "Type 7-L/R",
+    "Type 8-Both"
+   ],
+   "master_params": [
+    "FLIP",
+    "VISIBILITY"
+   ],
+   "default": "Type 1-18",
+   "states": []
+  },
+  {
+   "name": "LANE USE ARROW LA PLAN WITH CONDITIONS",
+   "id": "ARROW-LA",
+   "route": "markings/cad",
+   "label": "Lane-use arrow (LA plan, with conditions)",
+   "description": "Lane-use arrow (LA plan, with conditions). Visibility: arrow \u00b7 Existing, Proposed, Remove (21 states)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Arrow tail, as drawn",
+   "master": "PM-THRU-ARROW-DYN",
+   "master_file": "markings/cad/PM-THRU-ARROW-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Through \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Left",
+     "code": "PM-LEFT-ARROW-DYN",
+     "file": "markings/cad/PM-LEFT-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$LEFT-PM-LEFT-ARROW-DYN"
+    },
+    {
+     "state": "Right",
+     "code": "PM-RIGHT-ARROW-DYN",
+     "file": "markings/cad/PM-RIGHT-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$RIGHT-PM-RIGHT-ARROW-DYN"
+    },
+    {
+     "state": "Through and left",
+     "code": "PM-THRU-LEFT-ARROW-DYN",
+     "file": "markings/cad/PM-THRU-LEFT-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$THROUGH-AND-LEFT-PM-THRU-LEFT-ARROW-DYN"
+    },
+    {
+     "state": "Through and right",
+     "code": "PM-THRU-RIGHT-ARROW-DYN",
+     "file": "markings/cad/PM-THRU-RIGHT-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$THROUGH-AND-RIGHT-PM-THRU-RIGHT-ARROW-DYN"
+    },
+    {
+     "state": "Left and right",
+     "code": "PM-LEFT-RIGHT-ARROW-DYN",
+     "file": "markings/cad/PM-LEFT-RIGHT-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$LEFT-AND-RIGHT-PM-LEFT-RIGHT-ARROW-DYN"
+    },
+    {
+     "state": "Merge",
+     "code": "PM-MERGE-ARROW-DYN",
+     "file": "markings/cad/PM-MERGE-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "LANE USE ARROW LA PLAN WITH CONDITIONS$MERGE-PM-MERGE-ARROW-DYN"
+    }
+   ]
+  },
+  {
+   "name": "BIKE LANE MARKING",
+   "id": "BIKE-LANE",
+   "route": "markings/cad",
+   "label": "Bike lane marking (symbol and arrow on green back)",
+   "description": "Bike lane marking (symbol and arrow on green back). Visibility: 5FT, 6FT, 7FT GREEN BACK; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Top of the green back; arrow 4.4 ft and symbol 12.9 ft behind it, as built in",
+   "master": "PM-BIKE-LANE-GREEN-DYN",
+   "master_file": "markings/cad/PM-BIKE-LANE-GREEN-DYN.dwg",
+   "master_states": [
+    "5FT GREEN BACK",
+    "6FT GREEN BACK",
+    "7FT GREEN BACK"
+   ],
+   "master_params": [
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "5FT GREEN BACK",
+   "states": [
+    {
+     "state": "Symbol (nested)",
+     "code": "PM-BIKE-SYMBOL",
+     "file": "markings/cad/PM-BIKE-SYMBOL.dwg",
+     "scale": 1.0,
+     "block": "BIKE LANE MARKING$SYMBOL-NESTED-PM-BIKE-SYMBOL"
+    },
+    {
+     "state": "Arrow (nested)",
+     "code": "PM-BIKE-ARROW",
+     "file": "markings/cad/PM-BIKE-ARROW.dwg",
+     "scale": 1.0,
+     "block": "BIKE LANE MARKING$ARROW-NESTED-PM-BIKE-ARROW"
+    }
+   ]
+  },
+  {
+   "name": "BIKE LANE MARKING PAIR 25 FT APART",
+   "id": "BIKE-LANE-PAIR",
+   "route": "markings/cad",
+   "label": "Bike lane marking pair, 25 ft apart",
+   "description": "Bike lane marking pair, 25 ft apart. Visibility: Front Basepoint, Back Basepoint; Two rotations",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Front or back marking, 25 ft spacing built in",
+   "master": "PM-BIKE-LANE-GREEN-5FT-DYN",
+   "master_file": "markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN.dwg",
+   "master_states": [
+    "Front Basepoint",
+    "Back Basepoint"
+   ],
+   "master_params": [
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "Front Basepoint",
+   "states": []
+  },
+  {
+   "name": "BIKE SYMBOL AND BIKE LANE ARROW",
+   "id": "BIKE-SYMBOL",
+   "route": "markings/cad",
+   "label": "Bike symbol and bike lane arrow (no green)",
+   "description": "Bike symbol and bike lane arrow (no green). Visibility: symbol; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center, centered in a 5 ft bike lane",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Bike symbol",
+   "states": [
+    {
+     "state": "Bike symbol",
+     "code": "CT-A24C-BIKE-SYMBOL",
+     "file": "markings/cad/CT-A24C-BIKE-SYMBOL.dwg",
+     "scale": 1.0,
+     "block": "BIKE SYMBOL AND BIKE LANE ARROW$BIKE-SYMBOL-CT-A24C-BIKE-SYMBOL"
+    },
+    {
+     "state": "Bike symbol with rider",
+     "code": "CT-A24C-BIKE-SYMBOL-PERSON",
+     "file": "markings/cad/CT-A24C-BIKE-SYMBOL-PERSON.dwg",
+     "scale": 1.0,
+     "block": "BIKE SYMBOL AND BIKE LANE ARROW$BIKE-SYMBOL-WITH-RIDER-CT-A24C-BIKE-SYMBOL-PERSON"
+    },
+    {
+     "state": "Bike lane arrow",
+     "code": "CT-A24A-BIKE-LANE-ARROW",
+     "file": "markings/cad/CT-A24A-BIKE-LANE-ARROW.dwg",
+     "scale": 1.0,
+     "block": "BIKE SYMBOL AND BIKE LANE ARROW$BIKE-LANE-ARROW-CT-A24A-BIKE-LANE-ARROW"
+    }
+   ]
+  },
+  {
+   "name": "BIKE TURN ARROW",
+   "id": "BIKE-TURN",
+   "route": "markings/cad",
+   "label": "Bike turn arrow",
+   "description": "Bike turn arrow. Rotation; Flip to add right and through",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Arrow tail",
+   "master": "PM-BIKE-LEFT-THRU-ARROW-DYN",
+   "master_file": "markings/cad/PM-BIKE-LEFT-THRU-ARROW-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "ROTATION"
+   ],
+   "default": "Left and through",
+   "states": []
+  },
+  {
+   "name": "SHARED LANE MARKING",
+   "id": "SHARROW",
+   "route": "markings/cad",
+   "label": "Shared lane marking",
+   "description": "Shared lane marking. Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center, 11 ft from the curb face (CA MUTCD 9E.09)",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Sharrow",
+   "states": [
+    {
+     "state": "Sharrow",
+     "code": "CT-A24C-SHARROW",
+     "file": "markings/cad/CT-A24C-SHARROW.dwg",
+     "scale": 1.0,
+     "block": "SHARED LANE MARKING$SHARROW-CT-A24C-SHARROW"
+    }
+   ]
+  },
+  {
+   "name": "BIKE XING GREEN",
+   "route": "markings/cad",
+   "label": "Green bike crossing: 2 ft dash every 8 ft with the bike lane line on each edge; width grip 5 to 8 ft",
+   "description": "Green bike crossing: 2 ft dash every 8 ft with the bike lane line on each edge; width grip 5 to 8 ft",
+   "kind": "array",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": [
+    "PROPOSED"
+   ],
+   "placement": "Base at the upstream corner on the bike lane line, where the crossing begins; the width grip sets the lane width, the length grip runs across the intersection. The first dash starts at the line",
+   "axis": "y",
+   "length": 48.0,
+   "width": 5.0,
+   "default": true,
+   "states": [
+    {
+     "state": "BIKE XING GREEN",
+     "unit": [
+      [
+       0,
+       0,
+       null,
+       2
+      ]
+     ],
+     "spacing": 8.0,
+     "green": true,
+     "edges": true,
+     "width": 5.0,
+     "block": "BIKE XING GREEN$BIKE-XING-GREEN"
+    }
+   ]
+  },
+  {
+   "name": "CROSSWALK CONTINENTAL",
+   "route": "markings/cad",
+   "label": "Continental crosswalk, 2 ft bars with 3 ft gaps (5 ft on center), first bar one gap from the curb; 10 ft wide",
+   "description": "Continental crosswalk, 2 ft bars with 3 ft gaps (5 ft on center), first bar one gap from the curb; 10 ft wide",
+   "kind": "array",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": [
+    "PROPOSED"
+   ],
+   "placement": "Base at the curb corner on the near crosswalk edge; drag the length grip to the far curb. Bars start one gap from the curb",
+   "axis": "x",
+   "length": 40.0,
+   "width": 10.0,
+   "default": true,
+   "states": [
+    {
+     "state": "CROSSWALK CONTINENTAL",
+     "unit": [
+      [
+       3,
+       0,
+       5,
+       10
+      ]
+     ],
+     "spacing": 5.0,
+     "width": 10.0,
+     "block": "CROSSWALK CONTINENTAL$CROSSWALK-CONTINENTAL"
+    }
+   ]
+  },
+  {
+   "name": "CROSSWALK LADDER",
+   "route": "markings/cad",
+   "label": "Ladder crosswalk, 1 ft lines and bars (Caltrans A24F)",
+   "description": "Ladder crosswalk, 1 ft lines and bars (Caltrans A24F)",
+   "kind": "array",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": [
+    "PROPOSED"
+   ],
+   "placement": "Base at the curb corner on the near crosswalk edge; drag the length grip to the far curb. Bars start one gap from the curb",
+   "axis": "x",
+   "length": 40.0,
+   "width": 8.0,
+   "default": false,
+   "states": [
+    {
+     "state": "CROSSWALK LADDER",
+     "unit": [
+      [
+       1,
+       1,
+       2,
+       7
+      ]
+     ],
+     "lines": [
+      [
+       0,
+       0,
+       null,
+       1
+      ],
+      [
+       0,
+       7,
+       null,
+       8
+      ]
+     ],
+     "spacing": 2.0,
+     "width": 8.0,
+     "block": "CROSSWALK LADDER$CROSSWALK-LADDER"
+    }
+   ]
+  },
+  {
+   "name": "CROSSWALK STANDARD",
+   "route": "markings/cad",
+   "label": "Standard crosswalk, two 1 ft lines 6 ft apart (Caltrans A24F)",
+   "description": "Standard crosswalk, two 1 ft lines 6 ft apart (Caltrans A24F)",
+   "kind": "array",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": [
+    "PROPOSED"
+   ],
+   "placement": "Base at the curb corner on the near crosswalk edge; drag the length grip to the far curb. Bars start one gap from the curb",
+   "axis": "x",
+   "length": 40.0,
+   "width": 8.0,
+   "default": false,
+   "states": [
+    {
+     "state": "CROSSWALK STANDARD",
+     "lines": [
+      [
+       0,
+       0,
+       null,
+       1
+      ],
+      [
+       0,
+       7,
+       null,
+       8
+      ]
+     ],
+     "width": 8.0,
+     "block": "CROSSWALK STANDARD$CROSSWALK-STANDARD"
+    }
+   ]
+  },
+  {
+   "name": "CROSSWALK TRIPLE FOUR",
+   "route": "markings/cad",
+   "label": "Triple four crosswalk, 2 x 4 ft blocks (Caltrans A24F)",
+   "description": "Triple four crosswalk, 2 x 4 ft blocks (Caltrans A24F)",
+   "kind": "array",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": [
+    "PROPOSED"
+   ],
+   "placement": "Base at the curb corner on the near crosswalk edge; drag the length grip to the far curb. Bars start one gap from the curb",
+   "axis": "x",
+   "length": 40.0,
+   "width": null,
+   "default": false,
+   "states": [
+    {
+     "state": "CROSSWALK TRIPLE FOUR",
+     "unit": [
+      [
+       2,
+       0,
+       4,
+       4
+      ],
+      [
+       2,
+       8,
+       4,
+       12
+      ]
+     ],
+     "spacing": 4.0,
+     "block": "CROSSWALK TRIPLE FOUR$CROSSWALK-TRIPLE-FOUR"
+    }
+   ]
+  },
+  {
+   "name": "CROSSWALK DIAGONAL",
+   "id": "CROSSWALK",
+   "route": "markings/cad",
+   "label": "Crosswalk diagonal",
+   "description": "Crosswalk diagonal. Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Curb corner; first bar one gap from the curb",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Continental \u00b7 2 ft bar, 3 ft gap (5 ft o.c.)",
+   "states": [
+    {
+     "state": "Diagonal",
+     "code": "CT-A24F-DIAGONAL",
+     "file": "markings/cad/CT-A24F-DIAGONAL.dwg",
+     "scale": 1.0,
+     "block": "CROSSWALK DIAGONAL$DIAGONAL-CT-A24F-DIAGONAL"
+    }
+   ]
+  },
+  {
+   "name": "WORD BEFORE THE LINE",
+   "id": "WORD-BEFORE",
+   "route": "markings/cad",
+   "label": "Word before the line (built-in setback)",
+   "description": "Word before the line (built-in setback). Visibility: message; Rotation about the line",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Base on the limit line; words start 8 ft before it (LADOT S-517.0)",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "WAIT HERE",
+   "states": [
+    {
+     "state": "WAIT HERE",
+     "code": "PM-WAIT-HERE",
+     "file": "markings/cad/PM-WAIT-HERE.dwg",
+     "scale": 1.0,
+     "block": "WORD BEFORE THE LINE$WAIT-HERE-PM-WAIT-HERE"
+    },
+    {
+     "state": "STOP",
+     "code": "CT-A24D-STOP",
+     "file": "markings/cad/CT-A24D-STOP.dwg",
+     "scale": 1.0,
+     "block": "WORD BEFORE THE LINE$STOP-CT-A24D-STOP"
+    }
+   ]
+  },
+  {
+   "name": "WORD PAST THE LINE",
+   "id": "WORD-PAST",
+   "route": "markings/cad",
+   "label": "Word past the line (built-in setback)",
+   "description": "Word past the line (built-in setback). Visibility: message; Rotation about the line",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Base on the line; words start 8 ft past it",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "KEEP CLEAR",
+   "states": [
+    {
+     "state": "KEEP CLEAR",
+     "code": "PM-KEEP-CLEAR",
+     "file": "markings/cad/PM-KEEP-CLEAR.dwg",
+     "scale": 1.0,
+     "block": "WORD PAST THE LINE$KEEP-CLEAR-PM-KEEP-CLEAR"
+    },
+    {
+     "state": "BUS ONLY",
+     "code": "PM-BUS-ONLY",
+     "file": "markings/cad/PM-BUS-ONLY.dwg",
+     "scale": 1.0,
+     "block": "WORD PAST THE LINE$BUS-ONLY-PM-BUS-ONLY"
+    }
+   ]
+  },
+  {
+   "name": "LANE WORD",
+   "id": "WORD-LANE",
+   "route": "markings/cad",
+   "label": "Lane word",
+   "description": "Lane word. Visibility: word; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center, centered in an 11 ft lane",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "ONLY",
+   "states": [
+    {
+     "state": "ONLY",
+     "code": "CT-A24E-ONLY",
+     "file": "markings/cad/CT-A24E-ONLY.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$ONLY-CT-A24E-ONLY"
+    },
+    {
+     "state": "BIKE",
+     "code": "CT-A24E-BIKE",
+     "file": "markings/cad/CT-A24E-BIKE.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$BIKE-CT-A24E-BIKE"
+    },
+    {
+     "state": "BUS",
+     "code": "CT-A24E-BUS",
+     "file": "markings/cad/CT-A24E-BUS.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$BUS-CT-A24E-BUS"
+    },
+    {
+     "state": "LANE",
+     "code": "CT-A24E-LANE",
+     "file": "markings/cad/CT-A24E-LANE.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$LANE-CT-A24E-LANE"
+    },
+    {
+     "state": "HOV",
+     "code": "CT-A24E-HOV",
+     "file": "markings/cad/CT-A24E-HOV.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$HOV-CT-A24E-HOV"
+    },
+    {
+     "state": "NO",
+     "code": "CT-A24E-NO",
+     "file": "markings/cad/CT-A24E-NO.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$NO-CT-A24E-NO"
+    },
+    {
+     "state": "KEEP",
+     "code": "CT-A24E-KEEP",
+     "file": "markings/cad/CT-A24E-KEEP.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$KEEP-CT-A24E-KEEP"
+    },
+    {
+     "state": "CLEAR",
+     "code": "CT-A24E-CLEAR",
+     "file": "markings/cad/CT-A24E-CLEAR.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$CLEAR-CT-A24E-CLEAR"
+    },
+    {
+     "state": "TRAIL",
+     "code": "CT-A24E-TRAIL",
+     "file": "markings/cad/CT-A24E-TRAIL.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$TRAIL-CT-A24E-TRAIL"
+    },
+    {
+     "state": "LEFT",
+     "code": "CT-A24D-LEFT",
+     "file": "markings/cad/CT-A24D-LEFT.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$LEFT-CT-A24D-LEFT"
+    },
+    {
+     "state": "RIGHT",
+     "code": "CT-A24D-RIGHT",
+     "file": "markings/cad/CT-A24D-RIGHT.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$RIGHT-CT-A24D-RIGHT"
+    },
+    {
+     "state": "TURN",
+     "code": "CT-A24D-TURN",
+     "file": "markings/cad/CT-A24D-TURN.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$TURN-CT-A24D-TURN"
+    },
+    {
+     "state": "YIELD",
+     "code": "CT-A24D-YIELD",
+     "file": "markings/cad/CT-A24D-YIELD.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$YIELD-CT-A24D-YIELD"
+    },
+    {
+     "state": "WAIT",
+     "code": "CT-A24D-WAIT",
+     "file": "markings/cad/CT-A24D-WAIT.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$WAIT-CT-A24D-WAIT"
+    },
+    {
+     "state": "HERE",
+     "code": "CT-A24D-HERE",
+     "file": "markings/cad/CT-A24D-HERE.dwg",
+     "scale": 1.0,
+     "block": "LANE WORD$HERE-CT-A24D-HERE"
+    }
+   ]
+  },
+  {
+   "name": "ROUTE AND DIRECTION WORD",
+   "id": "WORD-ROUTE",
+   "route": "markings/cad",
+   "label": "Route and direction word",
+   "description": "Route and direction word. Visibility: word; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "NORTH",
+   "states": [
+    {
+     "state": "NORTH",
+     "code": "CT-A24E-NORTH",
+     "file": "markings/cad/CT-A24E-NORTH.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$NORTH-CT-A24E-NORTH"
+    },
+    {
+     "state": "SOUTH",
+     "code": "CT-A24E-SOUTH",
+     "file": "markings/cad/CT-A24E-SOUTH.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$SOUTH-CT-A24E-SOUTH"
+    },
+    {
+     "state": "EAST",
+     "code": "CT-A24E-EAST",
+     "file": "markings/cad/CT-A24E-EAST.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$EAST-CT-A24E-EAST"
+    },
+    {
+     "state": "WEST",
+     "code": "CT-A24E-WEST",
+     "file": "markings/cad/CT-A24E-WEST.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$WEST-CT-A24E-WEST"
+    },
+    {
+     "state": "FWY",
+     "code": "CT-A24E-FWY",
+     "file": "markings/cad/CT-A24E-FWY.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$FWY-CT-A24E-FWY"
+    },
+    {
+     "state": "EXPRS",
+     "code": "CT-A24E-EXPRS",
+     "file": "markings/cad/CT-A24E-EXPRS.dwg",
+     "scale": 1.0,
+     "block": "ROUTE AND DIRECTION WORD$EXPRS-CT-A24E-EXPRS"
+    }
+   ]
+  },
+  {
+   "name": "WARNING WORD",
+   "id": "WORD-WARN",
+   "route": "markings/cad",
+   "label": "Warning word",
+   "description": "Warning word. Visibility: word; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "SLOW",
+   "states": [
+    {
+     "state": "SLOW",
+     "code": "CT-A24D-SLOW",
+     "file": "markings/cad/CT-A24D-SLOW.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$SLOW-CT-A24D-SLOW"
+    },
+    {
+     "state": "SCHOOL",
+     "code": "CT-A24D-SCHOOL",
+     "file": "markings/cad/CT-A24D-SCHOOL.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$SCHOOL-CT-A24D-SCHOOL"
+    },
+    {
+     "state": "XING",
+     "code": "CT-A24D-XING",
+     "file": "markings/cad/CT-A24D-XING.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$XING-CT-A24D-XING"
+    },
+    {
+     "state": "PED",
+     "code": "CT-A24D-PED",
+     "file": "markings/cad/CT-A24D-PED.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$PED-CT-A24D-PED"
+    },
+    {
+     "state": "AHEAD",
+     "code": "CT-A24D-AHEAD",
+     "file": "markings/cad/CT-A24D-AHEAD.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$AHEAD-CT-A24D-AHEAD"
+    },
+    {
+     "state": "SIGNAL",
+     "code": "CT-A24D-SIGNAL",
+     "file": "markings/cad/CT-A24D-SIGNAL.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$SIGNAL-CT-A24D-SIGNAL"
+    },
+    {
+     "state": "RUNAWAY",
+     "code": "CT-A24D-RUNAWAY",
+     "file": "markings/cad/CT-A24D-RUNAWAY.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$RUNAWAY-CT-A24D-RUNAWAY"
+    },
+    {
+     "state": "VEHICLES",
+     "code": "CT-A24D-VEHICLES",
+     "file": "markings/cad/CT-A24D-VEHICLES.dwg",
+     "scale": 1.0,
+     "block": "WARNING WORD$VEHICLES-CT-A24D-VEHICLES"
+    }
+   ]
+  },
+  {
+   "name": "BIKE LANE AND PARKING WORD 4 FT",
+   "id": "WORD-SMALL",
+   "route": "markings/cad",
+   "label": "Bike lane and parking word, 4 ft",
+   "description": "Bike lane and parking word, 4 ft. Visibility: word; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "BIKE",
+   "states": [
+    {
+     "state": "BIKE",
+     "code": "CT-A24D-BIKE-4FT",
+     "file": "markings/cad/CT-A24D-BIKE-4FT.dwg",
+     "scale": 1.0,
+     "block": "BIKE LANE AND PARKING WORD 4 FT$BIKE-CT-A24D-BIKE-4FT"
+    },
+    {
+     "state": "LANE",
+     "code": "CT-A24D-LANE-4FT",
+     "file": "markings/cad/CT-A24D-LANE-4FT.dwg",
+     "scale": 1.0,
+     "block": "BIKE LANE AND PARKING WORD 4 FT$LANE-CT-A24D-LANE-4FT"
+    },
+    {
+     "state": "COMPACT",
+     "code": "CT-A24D-COMPACT",
+     "file": "markings/cad/CT-A24D-COMPACT.dwg",
+     "scale": 1.0,
+     "block": "BIKE LANE AND PARKING WORD 4 FT$COMPACT-CT-A24D-COMPACT"
+    }
+   ]
+  },
+  {
+   "name": "PAVEMENT NUMERAL",
+   "id": "NUMERAL",
+   "route": "markings/cad",
+   "label": "Pavement numeral",
+   "description": "Pavement numeral. Visibility: digit; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "0",
+   "states": [
+    {
+     "state": "0",
+     "code": "CT-A24C-NUMERAL-0",
+     "file": "markings/cad/CT-A24C-NUMERAL-0.dwg",
+     "scale": 1.0,
+     "block": "PAVEMENT NUMERAL$0-CT-A24C-NUMERAL-0"
+    },
+    {
+     "state": "2",
+     "code": "CT-A24C-NUMERAL-2",
+     "file": "markings/cad/CT-A24C-NUMERAL-2.dwg",
+     "scale": 1.0,
+     "block": "PAVEMENT NUMERAL$2-CT-A24C-NUMERAL-2"
+    },
+    {
+     "state": "3",
+     "code": "CT-A24C-NUMERAL-3",
+     "file": "markings/cad/CT-A24C-NUMERAL-3.dwg",
+     "scale": 1.0,
+     "block": "PAVEMENT NUMERAL$3-CT-A24C-NUMERAL-3"
+    },
+    {
+     "state": "4",
+     "code": "CT-A24C-NUMERAL-4",
+     "file": "markings/cad/CT-A24C-NUMERAL-4.dwg",
+     "scale": 1.0,
+     "block": "PAVEMENT NUMERAL$4-CT-A24C-NUMERAL-4"
+    },
+    {
+     "state": "5",
+     "code": "CT-A24C-NUMERAL-5",
+     "file": "markings/cad/CT-A24C-NUMERAL-5.dwg",
+     "scale": 1.0,
+     "block": "PAVEMENT NUMERAL$5-CT-A24C-NUMERAL-5"
+    }
+   ]
+  },
+  {
+   "name": "RAILROAD CROSSING MARKING",
+   "id": "RXR",
+   "route": "markings/cad",
+   "label": "Railroad crossing marking",
+   "description": "Railroad crossing marking. Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "RXR",
+   "states": [
+    {
+     "state": "RXR",
+     "code": "CT-A24B-RXR",
+     "file": "markings/cad/CT-A24B-RXR.dwg",
+     "scale": 1.0,
+     "block": "RAILROAD CROSSING MARKING$RXR-CT-A24B-RXR"
+    }
+   ]
+  },
+  {
+   "name": "LANE AND PARKING SYMBOL",
+   "id": "SYMBOL",
+   "route": "markings/cad",
+   "label": "Lane and parking symbol",
+   "description": "Lane and parking symbol. Visibility: symbol; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Diamond",
+   "states": [
+    {
+     "state": "Diamond",
+     "code": "CT-A24C-DIAMOND",
+     "file": "markings/cad/CT-A24C-DIAMOND.dwg",
+     "scale": 1.0,
+     "block": "LANE AND PARKING SYMBOL$DIAMOND-CT-A24C-DIAMOND"
+    },
+    {
+     "state": "Accessible parking",
+     "code": "CT-A24C-ISA",
+     "file": "markings/cad/CT-A24C-ISA.dwg",
+     "scale": 1.0,
+     "block": "LANE AND PARKING SYMBOL$ACCESSIBLE-PARKING-CT-A24C-ISA"
+    }
+   ]
+  },
+  {
+   "name": "YIELD LINE",
+   "id": "YIELD-LINE",
+   "route": "markings/cad",
+   "label": "Yield line",
+   "description": "Yield line. Length grip arrays triangles (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Top center of the first triangle",
+   "master": "PM-YIELD-LINE-DYN",
+   "master_file": "markings/cad/PM-YIELD-LINE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "LINEAR"
+   ],
+   "default": "Array",
+   "states": [
+    {
+     "state": "Triangle",
+     "code": "PM-YIELD-LINE-TRIANGLE",
+     "file": "markings/cad/PM-YIELD-LINE-TRIANGLE.dwg",
+     "scale": 1.0,
+     "block": "YIELD LINE$TRIANGLE-PM-YIELD-LINE-TRIANGLE"
+    }
+   ]
+  },
+  {
+   "name": "CURB STOP",
+   "id": "CURB-STOP",
+   "route": "markings/cad",
+   "label": "Curb stop",
+   "description": "Curb stop. Visibility: 6' Non-Mountable, 6' Mountable, 4' Mountable; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Center",
+   "master": "PM-CURB-STOP-DYN",
+   "master_file": "markings/cad/PM-CURB-STOP-DYN.dwg",
+   "master_states": [
+    "6' Non-Mountable",
+    "6' Mountable",
+    "4' Mountable"
+   ],
+   "master_params": [
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "6' Non-Mountable",
+   "states": []
+  },
+  {
+   "name": "LEFT TURN CALMING",
+   "id": "CALMING",
+   "route": "markings/cad",
+   "label": "Left turn calming",
+   "description": "Left turn calming. Visibility: piece; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Bottom center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "10 ft curb",
+   "states": [
+    {
+     "state": "10 ft curb",
+     "code": "PM-LEFT-TURN-CALMING-10FT",
+     "file": "markings/cad/PM-LEFT-TURN-CALMING-10FT.dwg",
+     "scale": 1.0,
+     "block": "LEFT TURN CALMING$10-FT-CURB-PM-LEFT-TURN-CALMING-10FT"
+    },
+    {
+     "state": "3 ft bump",
+     "code": "PM-LEFT-TURN-CALMING-3FT",
+     "file": "markings/cad/PM-LEFT-TURN-CALMING-3FT.dwg",
+     "scale": 1.0,
+     "block": "LEFT TURN CALMING$3-FT-BUMP-PM-LEFT-TURN-CALMING-3FT"
+    }
+   ]
+  },
+  {
+   "name": "LANE DEFENDER",
+   "id": "DEFENDER",
+   "route": "markings/cad",
+   "label": "Lane defender",
+   "description": "Lane defender. Stretch: length (to add); Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Start of run",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "15 ft",
+   "states": [
+    {
+     "state": "15 ft",
+     "code": "PM-LANE-DEFENDER-15FT",
+     "file": "markings/cad/PM-LANE-DEFENDER-15FT.dwg",
+     "scale": 1.0,
+     "block": "LANE DEFENDER$15-FT-PM-LANE-DEFENDER-15FT"
+    }
+   ]
+  },
+  {
+   "name": "VEHICLE HEAD BALL",
+   "id": "HEAD-BALL",
+   "route": "signals/cad",
+   "label": "Vehicle head, ball",
+   "description": "Vehicle head, ball. Visibility: head \u00b7 Existing, Proposed, Remove; Stretch: arm offset (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Mounting point, as authored",
+   "master": "SG-VEHICLE-HEAD-RYG-DYN",
+   "master_file": "signals/cad/SG-VEHICLE-HEAD-RYG-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "LINEAR",
+    "VISIBILITY"
+   ],
+   "default": "RYG \u00b7 Proposed",
+   "states": [
+    {
+     "state": "RYG louvered",
+     "code": "SG-RYG-LOUVERED-DYN",
+     "file": "signals/cad/SG-RYG-LOUVERED-DYN.dwg",
+     "scale": 1.0,
+     "block": "VEHICLE HEAD BALL$RYG-LOUVERED-SG-RYG-LOUVERED-DYN"
+    },
+    {
+     "state": "Caltrans new",
+     "code": "CT-ES1B-NSMS",
+     "file": "signals/cad/CT-ES1B-NSMS.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD BALL$CALTRANS-NEW-CT-ES1B-NSMS"
+    },
+    {
+     "state": "Caltrans existing",
+     "code": "CT-ES1B-ESMS",
+     "file": "signals/cad/CT-ES1B-ESMS.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD BALL$CALTRANS-EXISTING-CT-ES1B-ESMS"
+    },
+    {
+     "state": "Angle visor, new",
+     "code": "CT-ES1B-NSFAV",
+     "file": "signals/cad/CT-ES1B-NSFAV.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD BALL$ANGLE-VISOR-NEW-CT-ES1B-NSFAV"
+    },
+    {
+     "state": "Angle visor, existing",
+     "code": "CT-ES1B-ESFAV",
+     "file": "signals/cad/CT-ES1B-ESFAV.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD BALL$ANGLE-VISOR-EXISTING-CT-ES1B-ESFAV"
+    }
+   ]
+  },
+  {
+   "name": "VEHICLE HEAD ARROWS",
+   "id": "HEAD-ARROW",
+   "route": "signals/cad",
+   "label": "Vehicle head, arrows",
+   "description": "Vehicle head, arrows. Visibility: head \u00b7 condition; Flip: left or right (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Mounting point",
+   "master": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+   "master_file": "signals/cad/SG-VEHICLE-HEAD-RYG-ARROWS-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "FLIP",
+    "VISIBILITY"
+   ],
+   "default": "RYG arrows \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Red ball, YG arrows",
+     "code": "SG-VEHICLE-HEAD-R-YG-ARROWS-DYN",
+     "file": "signals/cad/SG-VEHICLE-HEAD-R-YG-ARROWS-DYN.dwg",
+     "scale": 1.0,
+     "block": "VEHICLE HEAD ARROWS$RED-BALL-YG-ARROWS-SG-VEHICLE-HEAD-R-YG-ARROWS-DYN"
+    },
+    {
+     "state": "Green up arrow",
+     "code": "SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN",
+     "file": "signals/cad/SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN.dwg",
+     "scale": 1.0,
+     "block": "VEHICLE HEAD ARROWS$GREEN-UP-ARROW-SG-VEHICLE-HEAD-GREEN-UP-ARROW-DYN"
+    },
+    {
+     "state": "YG arrow sections",
+     "code": "SG-YG-ARROW-SECTIONS-DYN",
+     "file": "signals/cad/SG-YG-ARROW-SECTIONS-DYN.dwg",
+     "scale": 1.0,
+     "block": "VEHICLE HEAD ARROWS$YG-ARROW-SECTIONS-SG-YG-ARROW-SECTIONS-DYN"
+    },
+    {
+     "state": "Green arrow section",
+     "code": "SG-GREEN-ARROW-SECTION-DYN",
+     "file": "signals/cad/SG-GREEN-ARROW-SECTION-DYN.dwg",
+     "scale": 1.0,
+     "block": "VEHICLE HEAD ARROWS$GREEN-ARROW-SECTION-SG-GREEN-ARROW-SECTION-DYN"
+    },
+    {
+     "state": "Caltrans left arrows, new",
+     "code": "CT-ES1B-N312LA",
+     "file": "signals/cad/CT-ES1B-N312LA.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD ARROWS$CALTRANS-LEFT-ARROWS-NEW-CT-ES1B-N312LA"
+    },
+    {
+     "state": "Caltrans left arrows, existing",
+     "code": "CT-ES1B-E312LA",
+     "file": "signals/cad/CT-ES1B-E312LA.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD ARROWS$CALTRANS-LEFT-ARROWS-EXISTING-CT-ES1B-E312LA"
+    },
+    {
+     "state": "Caltrans up arrow, new",
+     "code": "CT-ES1B-N12UA",
+     "file": "signals/cad/CT-ES1B-N12UA.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD ARROWS$CALTRANS-UP-ARROW-NEW-CT-ES1B-N12UA"
+    },
+    {
+     "state": "Caltrans up arrow, existing",
+     "code": "CT-ES1B-E12UA",
+     "file": "signals/cad/CT-ES1B-E12UA.dwg",
+     "scale": 20.0,
+     "block": "VEHICLE HEAD ARROWS$CALTRANS-UP-ARROW-EXISTING-CT-ES1B-E12UA"
+    }
+   ]
+  },
+  {
+   "name": "VISOR",
+   "id": "VISOR",
+   "route": "signals/cad",
+   "label": "Visor",
+   "description": "Visor. Visibility: visor \u00b7 condition; Flip",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Head face",
+   "master": "SG-LONG-VISOR-DYN",
+   "master_file": "signals/cad/SG-LONG-VISOR-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Long \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Bevel",
+     "code": "SG-BEVEL-VISOR-DYN",
+     "file": "signals/cad/SG-BEVEL-VISOR-DYN.dwg",
+     "scale": 1.0,
+     "block": "VISOR$BEVEL-SG-BEVEL-VISOR-DYN"
+    }
+   ]
+  },
+  {
+   "name": "PEDESTRIAN HEAD",
+   "id": "PED-HEAD",
+   "route": "signals/cad",
+   "label": "Pedestrian head",
+   "description": "Pedestrian head. Visibility: condition; Rotation; Polar stretch: mount arm (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Mounting point",
+   "master": "SG-PED-HEAD-DYN",
+   "master_file": "signals/cad/SG-PED-HEAD-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "POLAR",
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "Proposed",
+   "states": [
+    {
+     "state": "Caltrans new",
+     "code": "CT-ES1B-NPSH",
+     "file": "signals/cad/CT-ES1B-NPSH.dwg",
+     "scale": 20.0,
+     "block": "PEDESTRIAN HEAD$CALTRANS-NEW-CT-ES1B-NPSH"
+    },
+    {
+     "state": "Caltrans existing",
+     "code": "CT-ES1B-EPSH",
+     "file": "signals/cad/CT-ES1B-EPSH.dwg",
+     "scale": 20.0,
+     "block": "PEDESTRIAN HEAD$CALTRANS-EXISTING-CT-ES1B-EPSH"
+    }
+   ]
+  },
+  {
+   "name": "FLASHING BEACON",
+   "id": "BEACON",
+   "route": "signals/cad",
+   "label": "Flashing beacon",
+   "description": "Flashing beacon. Visibility: assembly \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Pole center",
+   "master": "SG-FLASHING-BEACON-DYN",
+   "master_file": "signals/cad/SG-FLASHING-BEACON-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Proposed",
+   "states": [
+    {
+     "state": "With sign, new",
+     "code": "CT-ES1B-NCFB",
+     "file": "signals/cad/CT-ES1B-NCFB.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$WITH-SIGN-NEW-CT-ES1B-NCFB"
+    },
+    {
+     "state": "With sign, existing",
+     "code": "CT-ES1B-ECFB",
+     "file": "signals/cad/CT-ES1B-ECFB.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$WITH-SIGN-EXISTING-CT-ES1B-ECFB"
+    },
+    {
+     "state": "On arm, new",
+     "code": "CT-ES1B-NFBARM",
+     "file": "signals/cad/CT-ES1B-NFBARM.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$ON-ARM-NEW-CT-ES1B-NFBARM"
+    },
+    {
+     "state": "On arm, existing",
+     "code": "CT-ES1B-EFBARM",
+     "file": "signals/cad/CT-ES1B-EFBARM.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$ON-ARM-EXISTING-CT-ES1B-EFBARM"
+    },
+    {
+     "state": "On 15-FBS, new",
+     "code": "CT-ES1B-NM15FB",
+     "file": "signals/cad/CT-ES1B-NM15FB.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$ON-15-FBS-NEW-CT-ES1B-NM15FB"
+    },
+    {
+     "state": "On 15-FBS, existing",
+     "code": "CT-ES1B-EM15FB",
+     "file": "signals/cad/CT-ES1B-EM15FB.dwg",
+     "scale": 20.0,
+     "block": "FLASHING BEACON$ON-15-FBS-EXISTING-CT-ES1B-EM15FB"
+    }
+   ]
+  },
+  {
+   "name": "SIGNAL STANDARD",
+   "id": "STANDARD",
+   "route": "signals/cad",
+   "label": "Signal standard",
+   "description": "Signal standard. Visibility: standard \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Pole center",
+   "master": "SG-STANDARD-DYN",
+   "master_file": "signals/cad/SG-STANDARD-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Standard \u00b7 Proposed",
+   "states": [
+    {
+     "state": "T3",
+     "code": "SG-STANDARD-T3-DYN",
+     "file": "signals/cad/SG-STANDARD-T3-DYN.dwg",
+     "scale": 1.0,
+     "block": "SIGNAL STANDARD$T3-SG-STANDARD-T3-DYN"
+    },
+    {
+     "state": "T5",
+     "code": "SG-STANDARD-T5-DYN",
+     "file": "signals/cad/SG-STANDARD-T5-DYN.dwg",
+     "scale": 1.0,
+     "block": "SIGNAL STANDARD$T5-SG-STANDARD-T5-DYN"
+    },
+    {
+     "state": "Type 1, new",
+     "code": "CT-ES1B-NTYPE1",
+     "file": "signals/cad/CT-ES1B-NTYPE1.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$TYPE-1-NEW-CT-ES1B-NTYPE1"
+    },
+    {
+     "state": "Type 1, existing",
+     "code": "CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED",
+     "file": "signals/cad/CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$TYPE-1-EXISTING-CT-ES1B-E-TYPE-1-STANDARD-WITH-ATTACHED"
+    },
+    {
+     "state": "15TS, new",
+     "code": "CT-ES1B-N15TS",
+     "file": "signals/cad/CT-ES1B-N15TS.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$15TS-NEW-CT-ES1B-N15TS"
+    },
+    {
+     "state": "15TS, existing",
+     "code": "CT-ES1B-E15TS",
+     "file": "signals/cad/CT-ES1B-E15TS.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$15TS-EXISTING-CT-ES1B-E15TS"
+    },
+    {
+     "state": "21TS, new",
+     "code": "CT-ES1B-N21TS",
+     "file": "signals/cad/CT-ES1B-N21TS.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$21TS-NEW-CT-ES1B-N21TS"
+    },
+    {
+     "state": "21TS, existing",
+     "code": "CT-ES1B-E21TS",
+     "file": "signals/cad/CT-ES1B-E21TS.dwg",
+     "scale": 20.0,
+     "block": "SIGNAL STANDARD$21TS-EXISTING-CT-ES1B-E21TS"
+    }
+   ]
+  },
+  {
+   "name": "MAST ARM STANDARD",
+   "id": "MAST-ARM",
+   "route": "signals/cad",
+   "label": "Mast arm standard",
+   "description": "Mast arm standard. Visibility: arm type \u00b7 condition; Stretch: arm length (to add); Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Pole center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Mast arm \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Mast arm, new",
+     "code": "CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM",
+     "file": "signals/cad/CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM.dwg",
+     "scale": 1.0,
+     "block": "MAST ARM STANDARD$MAST-ARM-NEW-CT-ES1B-N-STANDARD-WITH-SIGNAL-MAST-ARM"
+    },
+    {
+     "state": "Mast arm, existing",
+     "code": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+     "file": "signals/cad/CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM.dwg",
+     "scale": 1.0,
+     "block": "MAST ARM STANDARD$MAST-ARM-EXISTING-CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM"
+    },
+    {
+     "state": "With luminaire, new",
+     "code": "CT-ES1B-NMSWLS",
+     "file": "signals/cad/CT-ES1B-NMSWLS.dwg",
+     "scale": 1.0,
+     "block": "MAST ARM STANDARD$WITH-LUMINAIRE-NEW-CT-ES1B-NMSWLS"
+    },
+    {
+     "state": "With luminaire, existing",
+     "code": "CT-ES1B-EMSWLS",
+     "file": "signals/cad/CT-ES1B-EMSWLS.dwg",
+     "scale": 1.0,
+     "block": "MAST ARM STANDARD$WITH-LUMINAIRE-EXISTING-CT-ES1B-EMSWLS"
+    }
+   ]
+  },
+  {
+   "name": "PUSH BUTTON",
+   "id": "PUSH-BUTTON",
+   "route": "signals/cad",
+   "label": "Push button",
+   "description": "Push button. Visibility: post or button \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Post center",
+   "master": "SG-PUSH-BUTTON-POST-DYN",
+   "master_file": "signals/cad/SG-PUSH-BUTTON-POST-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "Post \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Button on pole",
+     "code": "SG-PED-PUSH-BUTTON-DYN",
+     "file": "signals/cad/SG-PED-PUSH-BUTTON-DYN.dwg",
+     "scale": 1.0,
+     "block": "PUSH BUTTON$BUTTON-ON-POLE-SG-PED-PUSH-BUTTON-DYN"
+    },
+    {
+     "state": "Caltrans post, new",
+     "code": "CT-ES1B-N-POST-WITH-PUSH-BUTTON",
+     "file": "signals/cad/CT-ES1B-N-POST-WITH-PUSH-BUTTON.dwg",
+     "scale": 20.0,
+     "block": "PUSH BUTTON$CALTRANS-POST-NEW-CT-ES1B-N-POST-WITH-PUSH-BUTTON"
+    },
+    {
+     "state": "Caltrans post, existing",
+     "code": "CT-ES1B-EPPB",
+     "file": "signals/cad/CT-ES1B-EPPB.dwg",
+     "scale": 20.0,
+     "block": "PUSH BUTTON$CALTRANS-POST-EXISTING-CT-ES1B-EPPB"
+    }
+   ]
+  },
+  {
+   "name": "LOOP DETECTOR SINGLE",
+   "id": "LOOP",
+   "route": "signals/cad",
+   "label": "Loop detector, single",
+   "description": "Loop detector, single. Visibility: loop \u00b7 Existing, Proposed, Remove, Abandoned; Flip (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Loop center",
+   "master": "SG-LOOP-6FT-DYN",
+   "master_file": "signals/cad/SG-LOOP-6FT-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove",
+    "Abandoned"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "6 ft round \u00b7 Proposed",
+   "states": [
+    {
+     "state": "6 ft octagon",
+     "code": "SG-LOOP-6FT-OCTAGON-DYN",
+     "file": "signals/cad/SG-LOOP-6FT-OCTAGON-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR SINGLE$6-FT-OCTAGON-SG-LOOP-6FT-OCTAGON-DYN"
+    },
+    {
+     "state": "8 x 6 ft octagon",
+     "code": "SG-LOOP-8X6FT-OCTAGON-DYN",
+     "file": "signals/cad/SG-LOOP-8X6FT-OCTAGON-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR SINGLE$8-X-6-FT-OCTAGON-SG-LOOP-8X6FT-OCTAGON-DYN"
+    },
+    {
+     "state": "3 ft bike",
+     "code": "SG-LOOP-3FT-BIKE-DYN",
+     "file": "signals/cad/SG-LOOP-3FT-BIKE-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR SINGLE$3-FT-BIKE-SG-LOOP-3FT-BIKE-DYN"
+    },
+    {
+     "state": "6 ft combo bike",
+     "code": "SG-LOOP-6FT-COMBO-BIKE-DYN",
+     "file": "signals/cad/SG-LOOP-6FT-COMBO-BIKE-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR SINGLE$6-FT-COMBO-BIKE-SG-LOOP-6FT-COMBO-BIKE-DYN"
+    },
+    {
+     "state": "Type A, new",
+     "code": "CT-ES1C-N-TYPE-A-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-N-TYPE-A-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-A-NEW-CT-ES1C-N-TYPE-A-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type A, existing",
+     "code": "CT-ES1C-E-TYPE-A-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-E-TYPE-A-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-A-EXISTING-CT-ES1C-E-TYPE-A-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type B, new",
+     "code": "CT-ES1C-N-TYPE-B-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-N-TYPE-B-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-B-NEW-CT-ES1C-N-TYPE-B-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type B, existing",
+     "code": "CT-ES1C-E-TYPE-B-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-E-TYPE-B-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-B-EXISTING-CT-ES1C-E-TYPE-B-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type C, new",
+     "code": "CT-ES1C-N-TYPE-C-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-N-TYPE-C-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-C-NEW-CT-ES1C-N-TYPE-C-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type C, existing",
+     "code": "CT-ES1C-E-TYPE-C-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-E-TYPE-C-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-C-EXISTING-CT-ES1C-E-TYPE-C-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type D, new",
+     "code": "CT-ES1C-N-TYPE-D-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-N-TYPE-D-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-D-NEW-CT-ES1C-N-TYPE-D-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type D, existing",
+     "code": "CT-ES1C-E-TYPE-D-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-E-TYPE-D-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-D-EXISTING-CT-ES1C-E-TYPE-D-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type Q, new",
+     "code": "CT-ES1C-N-TYPE-Q-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-N-TYPE-Q-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-Q-NEW-CT-ES1C-N-TYPE-Q-LOOP-DETECTOR"
+    },
+    {
+     "state": "Type Q, existing",
+     "code": "CT-ES1C-E-TYPE-Q-LOOP-DETECTOR",
+     "file": "signals/cad/CT-ES1C-E-TYPE-Q-LOOP-DETECTOR.dwg",
+     "scale": 20.0,
+     "block": "LOOP DETECTOR SINGLE$TYPE-Q-EXISTING-CT-ES1C-E-TYPE-Q-LOOP-DETECTOR"
+    }
+   ]
+  },
+  {
+   "name": "LOOP DETECTOR PAIR",
+   "id": "LOOP-PAIR",
+   "route": "signals/cad",
+   "label": "Loop detector, pair",
+   "description": "Loop detector, pair. Visibility: pair \u00b7 condition; Point grips: loop spacing (as drawn); Flip",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "First loop center",
+   "master": "SG-LOOP-6FT-PAIR-DYN",
+   "master_file": "signals/cad/SG-LOOP-6FT-PAIR-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove",
+    "Abandoned"
+   ],
+   "master_params": [
+    "FLIP",
+    "POINT",
+    "VISIBILITY"
+   ],
+   "default": "6 ft pair \u00b7 Proposed",
+   "states": [
+    {
+     "state": "6 ft pair, not bike",
+     "code": "SG-LOOP-6FT-NON-BIKE-PAIR-DYN",
+     "file": "signals/cad/SG-LOOP-6FT-NON-BIKE-PAIR-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR PAIR$6-FT-PAIR-NOT-BIKE-SG-LOOP-6FT-NON-BIKE-PAIR-DYN"
+    },
+    {
+     "state": "6 ft octagon pair",
+     "code": "SG-LOOP-6FT-OCTAGON-PAIR-DYN",
+     "file": "signals/cad/SG-LOOP-6FT-OCTAGON-PAIR-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR PAIR$6-FT-OCTAGON-PAIR-SG-LOOP-6FT-OCTAGON-PAIR-DYN"
+    },
+    {
+     "state": "3 ft bike pair",
+     "code": "SG-LOOP-3FT-BIKE-PAIR-DYN",
+     "file": "signals/cad/SG-LOOP-3FT-BIKE-PAIR-DYN.dwg",
+     "scale": 1.0,
+     "block": "LOOP DETECTOR PAIR$3-FT-BIKE-PAIR-SG-LOOP-3FT-BIKE-PAIR-DYN"
+    }
+   ]
+  },
+  {
+   "name": "TRANSIT LOOP",
+   "id": "LOOP-TRANSIT",
+   "route": "signals/cad",
+   "label": "Transit loop",
+   "description": "Transit loop. Visibility: condition; Stretch: length (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Loop end",
+   "master": "SG-LOOP-TRANSIT-DYN",
+   "master_file": "signals/cad/SG-LOOP-TRANSIT-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove",
+    "Abandoned"
+   ],
+   "master_params": [
+    "LINEAR",
+    "VISIBILITY"
+   ],
+   "default": "Proposed",
+   "states": []
+  },
+  {
+   "name": "DETECTOR AND CAMERA",
+   "id": "DETECTOR",
+   "route": "signals/cad",
+   "label": "Detector and camera",
+   "description": "Detector and camera. Visibility: device \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Mounting point",
+   "master": "SG-VIDEO-DETECTOR-DYN",
+   "master_file": "signals/cad/SG-VIDEO-DETECTOR-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Video detection \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Video camera",
+     "code": "SG-VIDEO-CAMERA-DYN",
+     "file": "signals/cad/SG-VIDEO-CAMERA-DYN.dwg",
+     "scale": 1.0,
+     "block": "DETECTOR AND CAMERA$VIDEO-CAMERA-SG-VIDEO-CAMERA-DYN"
+    },
+    {
+     "state": "Overhead",
+     "code": "SG-OVERHEAD-DETECTOR-DYN",
+     "file": "signals/cad/SG-OVERHEAD-DETECTOR-DYN.dwg",
+     "scale": 1.0,
+     "block": "DETECTOR AND CAMERA$OVERHEAD-SG-OVERHEAD-DETECTOR-DYN"
+    },
+    {
+     "state": "Optical (EVP)",
+     "code": "SG-OPTICAL-DETECTOR-DYN",
+     "file": "signals/cad/SG-OPTICAL-DETECTOR-DYN.dwg",
+     "scale": 1.0,
+     "block": "DETECTOR AND CAMERA$OPTICAL-EVP-SG-OPTICAL-DETECTOR-DYN"
+    },
+    {
+     "state": "Photo enforcement",
+     "code": "SG-PHOTO-ENFORCEMENT-CAMERA-DYN",
+     "file": "signals/cad/SG-PHOTO-ENFORCEMENT-CAMERA-DYN.dwg",
+     "scale": 1.0,
+     "block": "DETECTOR AND CAMERA$PHOTO-ENFORCEMENT-SG-PHOTO-ENFORCEMENT-CAMERA-DYN"
+    },
+    {
+     "state": "Caltrans EVD, new",
+     "code": "CT-ES1B-NEVD",
+     "file": "signals/cad/CT-ES1B-NEVD.dwg",
+     "scale": 20.0,
+     "block": "DETECTOR AND CAMERA$CALTRANS-EVD-NEW-CT-ES1B-NEVD"
+    },
+    {
+     "state": "Caltrans EVD, existing",
+     "code": "CT-ES1B-EEVD",
+     "file": "signals/cad/CT-ES1B-EEVD.dwg",
+     "scale": 20.0,
+     "block": "DETECTOR AND CAMERA$CALTRANS-EVD-EXISTING-CT-ES1B-EEVD"
+    },
+    {
+     "state": "Caltrans device, new",
+     "code": "CT-ES1C-N-DETECTION-DEVICE",
+     "file": "signals/cad/CT-ES1C-N-DETECTION-DEVICE.dwg",
+     "scale": 20.0,
+     "block": "DETECTOR AND CAMERA$CALTRANS-DEVICE-NEW-CT-ES1C-N-DETECTION-DEVICE"
+    },
+    {
+     "state": "Caltrans device, existing",
+     "code": "CT-ES1C-E-DETECTION-DEVICE",
+     "file": "signals/cad/CT-ES1C-E-DETECTION-DEVICE.dwg",
+     "scale": 20.0,
+     "block": "DETECTOR AND CAMERA$CALTRANS-DEVICE-EXISTING-CT-ES1C-E-DETECTION-DEVICE"
+    }
+   ]
+  },
+  {
+   "name": "DETECTION ZONE AND ROADWAY SENSOR",
+   "id": "DETECT-ZONE",
+   "route": "signals/cad",
+   "label": "Detection zone and roadway sensor",
+   "description": "Detection zone and roadway sensor. Visibility: item \u00b7 condition; Stretch: zone length (to add); Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Zone start",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Zone \u00b7 new",
+   "states": [
+    {
+     "state": "Zone, new",
+     "code": "CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION",
+     "file": "signals/cad/CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION.dwg",
+     "scale": 1.0,
+     "block": "DETECTION ZONE AND ROADWAY SENSOR$ZONE-NEW-CT-ES1C-N-MICROWAVE-OR-VIDEO-DETECTION"
+    },
+    {
+     "state": "Zone, existing",
+     "code": "CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION",
+     "file": "signals/cad/CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION.dwg",
+     "scale": 1.0,
+     "block": "DETECTION ZONE AND ROADWAY SENSOR$ZONE-EXISTING-CT-ES1C-E-MICROWAVE-OR-VIDEO-DETECTION"
+    },
+    {
+     "state": "Piezo, new",
+     "code": "CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC",
+     "file": "signals/cad/CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC.dwg",
+     "scale": 1.0,
+     "block": "DETECTION ZONE AND ROADWAY SENSOR$PIEZO-NEW-CT-ES1C-N-ROADWAY-SENSOR-PIEZOELECTRIC"
+    },
+    {
+     "state": "Piezo, existing",
+     "code": "CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC",
+     "file": "signals/cad/CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC.dwg",
+     "scale": 1.0,
+     "block": "DETECTION ZONE AND ROADWAY SENSOR$PIEZO-EXISTING-CT-ES1C-E-ROADWAY-SENSOR-PIEZOELECTRIC"
+    },
+    {
+     "state": "Radar feedback sign, existing",
+     "code": "CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN",
+     "file": "signals/cad/CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN.dwg",
+     "scale": 1.0,
+     "block": "DETECTION ZONE AND ROADWAY SENSOR$RADAR-FEEDBACK-SIGN-EXISTING-CT-ES1C-E-RADAR-SPEED-FEEDBACK-SIGN"
+    }
+   ]
+  },
+  {
+   "name": "CABINET",
+   "id": "CABINET",
+   "route": "signals/cad",
+   "label": "Cabinet",
+   "description": "Cabinet. Visibility: cabinet \u00b7 condition; Rotation (door shows the front)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Cabinet center",
+   "master": "SG-CONTROLLER-DYN",
+   "master_file": "signals/cad/SG-CONTROLLER-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Controller \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Communication",
+     "code": "SG-COMMUNICATION-CABINET-DYN",
+     "file": "signals/cad/SG-COMMUNICATION-CABINET-DYN.dwg",
+     "scale": 1.0,
+     "block": "CABINET$COMMUNICATION-SG-COMMUNICATION-CABINET-DYN"
+    },
+    {
+     "state": "Video camera",
+     "code": "SG-VIDEO-CAMERA-CABINET-DYN",
+     "file": "signals/cad/SG-VIDEO-CAMERA-CABINET-DYN.dwg",
+     "scale": 1.0,
+     "block": "CABINET$VIDEO-CAMERA-SG-VIDEO-CAMERA-CABINET-DYN"
+    },
+    {
+     "state": "Caltrans controller, new",
+     "code": "CT-ES1B-NCNTRLCAB",
+     "file": "signals/cad/CT-ES1B-NCNTRLCAB.dwg",
+     "scale": 20.0,
+     "block": "CABINET$CALTRANS-CONTROLLER-NEW-CT-ES1B-NCNTRLCAB"
+    },
+    {
+     "state": "Caltrans controller, existing",
+     "code": "CT-ES1B-E170",
+     "file": "signals/cad/CT-ES1B-E170.dwg",
+     "scale": 20.0,
+     "block": "CABINET$CALTRANS-CONTROLLER-EXISTING-CT-ES1B-E170"
+    },
+    {
+     "state": "Service Type III, new",
+     "code": "CT-ES1B-NTIII",
+     "file": "signals/cad/CT-ES1B-NTIII.dwg",
+     "scale": 20.0,
+     "block": "CABINET$SERVICE-TYPE-III-NEW-CT-ES1B-NTIII"
+    },
+    {
+     "state": "Service Type III, existing",
+     "code": "CT-ES1B-ETIII",
+     "file": "signals/cad/CT-ES1B-ETIII.dwg",
+     "scale": 20.0,
+     "block": "CABINET$SERVICE-TYPE-III-EXISTING-CT-ES1B-ETIII"
+    },
+    {
+     "state": "Telephone demarc, new",
+     "code": "CT-ES1B-NTDC",
+     "file": "signals/cad/CT-ES1B-NTDC.dwg",
+     "scale": 20.0,
+     "block": "CABINET$TELEPHONE-DEMARC-NEW-CT-ES1B-NTDC"
+    },
+    {
+     "state": "Telephone demarc, existing",
+     "code": "CT-ES1B-ETDC",
+     "file": "signals/cad/CT-ES1B-ETDC.dwg",
+     "scale": 20.0,
+     "block": "CABINET$TELEPHONE-DEMARC-EXISTING-CT-ES1B-ETDC"
+    },
+    {
+     "state": "Transformer, new",
+     "code": "CT-ES1B-NPMUT",
+     "file": "signals/cad/CT-ES1B-NPMUT.dwg",
+     "scale": 20.0,
+     "block": "CABINET$TRANSFORMER-NEW-CT-ES1B-NPMUT"
+    },
+    {
+     "state": "Transformer, existing",
+     "code": "CT-ES1B-EPMUT",
+     "file": "signals/cad/CT-ES1B-EPMUT.dwg",
+     "scale": 20.0,
+     "block": "CABINET$TRANSFORMER-EXISTING-CT-ES1B-EPMUT"
+    }
+   ]
+  },
+  {
+   "name": "PULL BOX AND VAULT",
+   "id": "PULL-BOX",
+   "route": "signals/cad",
+   "label": "Pull box and vault",
+   "description": "Pull box and vault. Visibility: size \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Box center",
+   "master": "SG-PULL-BOX-3-DYN",
+   "master_file": "signals/cad/SG-PULL-BOX-3-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "No. 3 \u00b7 Proposed",
+   "states": [
+    {
+     "state": "No. 2",
+     "code": "SG-PULL-BOX-2-DYN",
+     "file": "signals/cad/SG-PULL-BOX-2-DYN.dwg",
+     "scale": 1.0,
+     "block": "PULL BOX AND VAULT$NO-2-SG-PULL-BOX-2-DYN"
+    },
+    {
+     "state": "Fiber splice vault",
+     "code": "SG-FIBER-SPLICE-VAULT-DYN",
+     "file": "signals/cad/SG-FIBER-SPLICE-VAULT-DYN.dwg",
+     "scale": 1.0,
+     "block": "PULL BOX AND VAULT$FIBER-SPLICE-VAULT-SG-FIBER-SPLICE-VAULT-DYN"
+    }
+   ]
+  },
+  {
+   "name": "LUMINAIRE",
+   "id": "LUMINAIRE",
+   "route": "signals/cad",
+   "label": "Luminaire (LA plan)",
+   "description": "Luminaire (LA plan). Visibility: type \u00b7 condition; Rotation",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Pole center",
+   "master": "SG-LUMINAIRE-ARM-DYN",
+   "master_file": "signals/cad/SG-LUMINAIRE-ARM-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Removed"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "With arm \u00b7 Proposed",
+   "states": [
+    {
+     "state": "Head",
+     "code": "SG-LUMINAIRE-DYN",
+     "file": "signals/cad/SG-LUMINAIRE-DYN.dwg",
+     "scale": 1.0,
+     "block": "LUMINAIRE$HEAD-SG-LUMINAIRE-DYN"
+    },
+    {
+     "state": "No arm, existing",
+     "code": "SG-LUMINAIRE-NO-ARM-E",
+     "file": "signals/cad/SG-LUMINAIRE-NO-ARM-E.dwg",
+     "scale": 1.0,
+     "block": "LUMINAIRE$NO-ARM-EXISTING-SG-LUMINAIRE-NO-ARM-E"
+    }
+   ]
+  },
+  {
+   "name": "LIGHTING STANDARD",
+   "id": "LIGHT-STD",
+   "route": "signals/cad",
+   "label": "Lighting standard (Caltrans)",
+   "description": "Lighting standard (Caltrans). Visibility: type \u00b7 new or existing; Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Pole center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Type 15 \u00b7 new",
+   "states": [
+    {
+     "state": "New lighting standard Type 15",
+     "code": "CT-ES1A-NT15",
+     "file": "signals/cad/CT-ES1A-NT15.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-15-CT-ES1A-NT15"
+    },
+    {
+     "state": "Existing lighting standard Type 15",
+     "code": "CT-ES1A-ET15",
+     "file": "signals/cad/CT-ES1A-ET15.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-15-CT-ES1A-ET15"
+    },
+    {
+     "state": "Existing lighting standard Type 15D",
+     "code": "CT-ES1A-ET15D",
+     "file": "signals/cad/CT-ES1A-ET15D.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-15D-CT-ES1A-ET15D"
+    },
+    {
+     "state": "Existing 15D structure",
+     "code": "CT-ES1A-ET15DS",
+     "file": "signals/cad/CT-ES1A-ET15DS.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-15D-STRUCTURE-CT-ES1A-ET15DS"
+    },
+    {
+     "state": "Existing 15 structure",
+     "code": "CT-ES1A-ET15S",
+     "file": "signals/cad/CT-ES1A-ET15S.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-15-STRUCTURE-CT-ES1A-ET15S"
+    },
+    {
+     "state": "Existing lighting standard Type 21",
+     "code": "CT-ES1A-ET21",
+     "file": "signals/cad/CT-ES1A-ET21.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-21-CT-ES1A-ET21"
+    },
+    {
+     "state": "Existing lighting standard Type 21D",
+     "code": "CT-ES1A-ET21D",
+     "file": "signals/cad/CT-ES1A-ET21D.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-21D-CT-ES1A-ET21D"
+    },
+    {
+     "state": "Existing 21D structure",
+     "code": "CT-ES1A-ET21DS",
+     "file": "signals/cad/CT-ES1A-ET21DS.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-21D-STRUCTURE-CT-ES1A-ET21DS"
+    },
+    {
+     "state": "Existing 21 structure",
+     "code": "CT-ES1A-ET21S",
+     "file": "signals/cad/CT-ES1A-ET21S.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-21-STRUCTURE-CT-ES1A-ET21S"
+    },
+    {
+     "state": "Existing lighting standard Type 30",
+     "code": "CT-ES1A-ET30",
+     "file": "signals/cad/CT-ES1A-ET30.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-30-CT-ES1A-ET30"
+    },
+    {
+     "state": "Existing lighting standard Type 31",
+     "code": "CT-ES1A-ET31",
+     "file": "signals/cad/CT-ES1A-ET31.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-31-CT-ES1A-ET31"
+    },
+    {
+     "state": "Existing lighting standard Type 32",
+     "code": "CT-ES1A-ET32",
+     "file": "signals/cad/CT-ES1A-ET32.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$EXISTING-LIGHTING-STANDARD-TYPE-32-CT-ES1A-ET32"
+    },
+    {
+     "state": "New lighting standard Type 15D",
+     "code": "CT-ES1A-NT15D",
+     "file": "signals/cad/CT-ES1A-NT15D.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-15D-CT-ES1A-NT15D"
+    },
+    {
+     "state": "New 15D structure",
+     "code": "CT-ES1A-NT15DS",
+     "file": "signals/cad/CT-ES1A-NT15DS.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-15D-STRUCTURE-CT-ES1A-NT15DS"
+    },
+    {
+     "state": "New 15 structure",
+     "code": "CT-ES1A-NT15S",
+     "file": "signals/cad/CT-ES1A-NT15S.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-15-STRUCTURE-CT-ES1A-NT15S"
+    },
+    {
+     "state": "New lighting standard Type 21",
+     "code": "CT-ES1A-NT21",
+     "file": "signals/cad/CT-ES1A-NT21.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-21-CT-ES1A-NT21"
+    },
+    {
+     "state": "New lighting standard Type 21D",
+     "code": "CT-ES1A-NT21D",
+     "file": "signals/cad/CT-ES1A-NT21D.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-21D-CT-ES1A-NT21D"
+    },
+    {
+     "state": "New 21D structure",
+     "code": "CT-ES1A-NT21DS",
+     "file": "signals/cad/CT-ES1A-NT21DS.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-21D-STRUCTURE-CT-ES1A-NT21DS"
+    },
+    {
+     "state": "New 21 structure",
+     "code": "CT-ES1A-NT21S",
+     "file": "signals/cad/CT-ES1A-NT21S.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-21-STRUCTURE-CT-ES1A-NT21S"
+    },
+    {
+     "state": "New lighting standard Type 30",
+     "code": "CT-ES1A-NT30",
+     "file": "signals/cad/CT-ES1A-NT30.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-30-CT-ES1A-NT30"
+    },
+    {
+     "state": "New lighting standard Type 31",
+     "code": "CT-ES1A-NT31",
+     "file": "signals/cad/CT-ES1A-NT31.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-31-CT-ES1A-NT31"
+    },
+    {
+     "state": "New lighting standard Type 32",
+     "code": "CT-ES1A-NT32",
+     "file": "signals/cad/CT-ES1A-NT32.dwg",
+     "scale": 1.0,
+     "block": "LIGHTING STANDARD$NEW-LIGHTING-STANDARD-TYPE-32-CT-ES1A-NT32"
+    }
+   ]
+  },
+  {
+   "name": "ELECTROLIER AND SOFFIT LIGHT",
+   "id": "ELECTROLIER",
+   "route": "signals/cad",
+   "label": "Electrolier and soffit light (Caltrans)",
+   "description": "Electrolier and soffit light (Caltrans). Visibility: type \u00b7 new or existing; Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "City electrolier \u00b7 new",
+   "states": [
+    {
+     "state": "New city electrolier",
+     "code": "CT-ES1A-NCE",
+     "file": "signals/cad/CT-ES1A-NCE.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$NEW-CITY-ELECTROLIER-CT-ES1A-NCE"
+    },
+    {
+     "state": "Existing city electrolier",
+     "code": "CT-ES1A-ECE",
+     "file": "signals/cad/CT-ES1A-ECE.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-CITY-ELECTROLIER-CT-ES1A-ECE"
+    },
+    {
+     "state": "New non-standard electrolier (see project legend)",
+     "code": "CT-ES1A-NELECT",
+     "file": "signals/cad/CT-ES1A-NELECT.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$NEW-NON-STANDARD-ELECTROLIER-SEE-PROJECT-LEGEND-CT-ES1A-NELECT"
+    },
+    {
+     "state": "Existing non-standard electrolier (see project legend)",
+     "code": "CT-ES1A-EELECT",
+     "file": "signals/cad/CT-ES1A-EELECT.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-NON-STANDARD-ELECTROLIER-SEE-PROJECT-LEGEND-CT-ES1A-EELECT"
+    },
+    {
+     "state": "New electrolier foundation (future installation)",
+     "code": "CT-ES1A-NFFE",
+     "file": "signals/cad/CT-ES1A-NFFE.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$NEW-ELECTROLIER-FOUNDATION-FUTURE-INSTALLATION-CT-ES1A-NFFE"
+    },
+    {
+     "state": "Existing electrolier foundation (future installation)",
+     "code": "CT-ES1A-EFFE",
+     "file": "signals/cad/CT-ES1A-EFFE.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-ELECTROLIER-FOUNDATION-FUTURE-INSTALLATION-CT-ES1A-EFFE"
+    },
+    {
+     "state": "New luminaire on wood pole",
+     "code": "CT-ES1A-NLOWP",
+     "file": "signals/cad/CT-ES1A-NLOWP.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$NEW-LUMINAIRE-ON-WOOD-POLE-CT-ES1A-NLOWP"
+    },
+    {
+     "state": "Existing luminaire on wood pole",
+     "code": "CT-ES1A-ELOWP",
+     "file": "signals/cad/CT-ES1A-ELOWP.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-LUMINAIRE-ON-WOOD-POLE-CT-ES1A-ELOWP"
+    },
+    {
+     "state": "Flush-mounted soffit luminaire",
+     "code": "CT-ES1A-NF70W",
+     "file": "signals/cad/CT-ES1A-NF70W.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$FLUSH-MOUNTED-SOFFIT-LUMINAIRE-CT-ES1A-NF70W"
+    },
+    {
+     "state": "Pendant soffit luminaire",
+     "code": "CT-ES1A-NP70W",
+     "file": "signals/cad/CT-ES1A-NP70W.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$PENDANT-SOFFIT-LUMINAIRE-CT-ES1A-NP70W"
+    },
+    {
+     "state": "Wall-mounted luminaire",
+     "code": "CT-ES1A-NW70W",
+     "file": "signals/cad/CT-ES1A-NW70W.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$WALL-MOUNTED-LUMINAIRE-CT-ES1A-NW70W"
+    },
+    {
+     "state": "Existing soffit or wall-mounted luminaire to be modified as specified",
+     "code": "CT-ES1A-ESOWLM",
+     "file": "signals/cad/CT-ES1A-ESOWLM.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-SOFFIT-OR-WALL-MOUNTED-LUMINAIRE-TO-BE-MODIFIED-AS-SPECIFIED-CT-ES1A-ESOWLM"
+    },
+    {
+     "state": "Existing soffit or wall-mounted luminaire to remain unmodified",
+     "code": "CT-ES1A-ESOWLU",
+     "file": "signals/cad/CT-ES1A-ESOWLU.dwg",
+     "scale": 1.0,
+     "block": "ELECTROLIER AND SOFFIT LIGHT$EXISTING-SOFFIT-OR-WALL-MOUNTED-LUMINAIRE-TO-REMAIN-UNMODIFIED-CT-ES1A-ESOWLU"
+    }
+   ]
+  },
+  {
+   "name": "SIGN STRUCTURE",
+   "id": "SIGN-STRUCT",
+   "route": "signals/cad",
+   "label": "Sign structure (Caltrans)",
+   "description": "Sign structure (Caltrans). Visibility: structure \u00b7 new or existing; Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Post center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Full cantilever \u00b7 new",
+   "states": [
+    {
+     "state": "New single post, single sign, full cantilever",
+     "code": "CT-ES1B-NSSMIS",
+     "file": "signals/cad/CT-ES1B-NSSMIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-SINGLE-POST-SINGLE-SIGN-FULL-CANTILEVER-CT-ES1B-NSSMIS"
+    },
+    {
+     "state": "Existing single post, single sign, full cantilever",
+     "code": "CT-ES1B-ESSMIS",
+     "file": "signals/cad/CT-ES1B-ESSMIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-SINGLE-POST-SINGLE-SIGN-FULL-CANTILEVER-CT-ES1B-ESSMIS"
+    },
+    {
+     "state": "New single post, single sign, full cantilever with electrolier",
+     "code": "CT-ES1B-NSGN1PELECT",
+     "file": "signals/cad/CT-ES1B-NSGN1PELECT.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-SINGLE-POST-SINGLE-SIGN-FULL-CANTILEVER-WITH-ELECTROLIER-CT-ES1B-NSGN1PELECT"
+    },
+    {
+     "state": "Existing single post, single sign, full cantilever with electrolier",
+     "code": "CT-ES1B-ESGN1PELECT",
+     "file": "signals/cad/CT-ES1B-ESGN1PELECT.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-SINGLE-POST-SINGLE-SIGN-FULL-CANTILEVER-WITH-ELECTROLIER-CT-ES1B-ESGN1PELECT"
+    },
+    {
+     "state": "New single post, single sign, balanced butterfly",
+     "code": "CT-ES1B-NSCMIS",
+     "file": "signals/cad/CT-ES1B-NSCMIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-SINGLE-POST-SINGLE-SIGN-BALANCED-BUTTERFLY-CT-ES1B-NSCMIS"
+    },
+    {
+     "state": "Existing single post, single sign, balanced butterfly",
+     "code": "CT-ES1B-ESCMIS",
+     "file": "signals/cad/CT-ES1B-ESCMIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-SINGLE-POST-SINGLE-SIGN-BALANCED-BUTTERFLY-CT-ES1B-ESCMIS"
+    },
+    {
+     "state": "New single post, double sign, balanced butterfly",
+     "code": "CT-ES1B-NSCDIS",
+     "file": "signals/cad/CT-ES1B-NSCDIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-SINGLE-POST-DOUBLE-SIGN-BALANCED-BUTTERFLY-CT-ES1B-NSCDIS"
+    },
+    {
+     "state": "Existing single post, double sign, balanced butterfly",
+     "code": "CT-ES1B-ESCDIS",
+     "file": "signals/cad/CT-ES1B-ESCDIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-SINGLE-POST-DOUBLE-SIGN-BALANCED-BUTTERFLY-CT-ES1B-ESCDIS"
+    },
+    {
+     "state": "New double post, single sign",
+     "code": "CT-ES1B-NDPIS",
+     "file": "signals/cad/CT-ES1B-NDPIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-DOUBLE-POST-SINGLE-SIGN-CT-ES1B-NDPIS"
+    },
+    {
+     "state": "Existing double post, single sign",
+     "code": "CT-ES1B-EDPIS",
+     "file": "signals/cad/CT-ES1B-EDPIS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-DOUBLE-POST-SINGLE-SIGN-CT-ES1B-EDPIS"
+    },
+    {
+     "state": "New double post, single sign with electrolier",
+     "code": "CT-ES1B-NISWL",
+     "file": "signals/cad/CT-ES1B-NISWL.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-DOUBLE-POST-SINGLE-SIGN-WITH-ELECTROLIER-CT-ES1B-NISWL"
+    },
+    {
+     "state": "Existing double post, single sign with electrolier",
+     "code": "CT-ES1B-EISWL",
+     "file": "signals/cad/CT-ES1B-EISWL.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-DOUBLE-POST-SINGLE-SIGN-WITH-ELECTROLIER-CT-ES1B-EISWL"
+    },
+    {
+     "state": "New single sign mounted on structure",
+     "code": "CT-ES1B-NIBMS",
+     "file": "signals/cad/CT-ES1B-NIBMS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$NEW-SINGLE-SIGN-MOUNTED-ON-STRUCTURE-CT-ES1B-NIBMS"
+    },
+    {
+     "state": "Existing single sign mounted on structure",
+     "code": "CT-ES1B-EIBMS",
+     "file": "signals/cad/CT-ES1B-EIBMS.dwg",
+     "scale": 1.0,
+     "block": "SIGN STRUCTURE$EXISTING-SINGLE-SIGN-MOUNTED-ON-STRUCTURE-CT-ES1B-EIBMS"
+    }
+   ]
+  },
+  {
+   "name": "SIGN AND POST",
+   "id": "SIGN-POST",
+   "route": "signals/cad",
+   "label": "Sign and post",
+   "description": "Sign and post. Visibility: condition",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Post center",
+   "master": "SN-SIGN-POST-DYN",
+   "master_file": "signals/cad/SN-SIGN-POST-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "Proposed",
+   "states": [
+    {
+     "state": "Sign face line",
+     "code": "SN-SIGN-DYN",
+     "file": "signals/cad/SN-SIGN-DYN.dwg",
+     "scale": 1.0,
+     "block": "SIGN AND POST$SIGN-FACE-LINE-SN-SIGN-DYN"
+    }
+   ]
+  },
+  {
+   "name": "WOOD POLE GUY GUARD POST AND BARRICADE",
+   "id": "POLE-MISC",
+   "route": "signals/cad",
+   "label": "Wood pole, guy, guard post and barricade",
+   "description": "Wood pole, guy, guard post and barricade. Visibility: item \u00b7 new or existing; Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Wood pole \u00b7 new",
+   "states": [
+    {
+     "state": "New wood pole, \"U\" indicates utility owned",
+     "code": "CT-ES1B-NWPP",
+     "file": "signals/cad/CT-ES1B-NWPP.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$NEW-WOOD-POLE-U-INDICATES-UTILITY-OWNED-CT-ES1B-NWPP"
+    },
+    {
+     "state": "New pole guy with anchor",
+     "code": "CT-ES1B-NPGUY",
+     "file": "signals/cad/CT-ES1B-NPGUY.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$NEW-POLE-GUY-WITH-ANCHOR-CT-ES1B-NPGUY"
+    },
+    {
+     "state": "Existing pole guy with anchor",
+     "code": "CT-ES1B-EPGUY",
+     "file": "signals/cad/CT-ES1B-EPGUY.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$EXISTING-POLE-GUY-WITH-ANCHOR-CT-ES1B-EPGUY"
+    },
+    {
+     "state": "Existing guard post",
+     "code": "CT-ES1B-EGP",
+     "file": "signals/cad/CT-ES1B-EGP.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$EXISTING-GUARD-POST-CT-ES1B-EGP"
+    },
+    {
+     "state": "New pedestrian barricade",
+     "code": "CT-ES1B-NPBAR",
+     "file": "signals/cad/CT-ES1B-NPBAR.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$NEW-PEDESTRIAN-BARRICADE-CT-ES1B-NPBAR"
+    },
+    {
+     "state": "Existing pedestrian barricade",
+     "code": "CT-ES1B-EPBAR",
+     "file": "signals/cad/CT-ES1B-EPBAR.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$EXISTING-PEDESTRIAN-BARRICADE-CT-ES1B-EPBAR"
+    },
+    {
+     "state": "Pedestrian barricade, type as indicated on plan",
+     "code": "CT-ES1A-BPN",
+     "file": "signals/cad/CT-ES1A-BPN.dwg",
+     "scale": 1.0,
+     "block": "WOOD POLE GUY GUARD POST AND BARRICADE$PEDESTRIAN-BARRICADE-TYPE-AS-INDICATED-ON-PLAN-CT-ES1A-BPN"
+    }
+   ]
+  },
+  {
+   "name": "CONDUIT RISER AND BREAK",
+   "id": "CONDUIT",
+   "route": "signals/cad",
+   "label": "Conduit riser and break",
+   "description": "Conduit riser and break. Visibility: item; Rotation",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Riser \u00b7 new",
+   "states": [
+    {
+     "state": "Riser, new",
+     "code": "CT-ES1B-NR",
+     "file": "signals/cad/CT-ES1B-NR.dwg",
+     "scale": 1.0,
+     "block": "CONDUIT RISER AND BREAK$RISER-NEW-CT-ES1B-NR"
+    },
+    {
+     "state": "Riser, existing",
+     "code": "CT-ES1B-ER",
+     "file": "signals/cad/CT-ES1B-ER.dwg",
+     "scale": 1.0,
+     "block": "CONDUIT RISER AND BREAK$RISER-EXISTING-CT-ES1B-ER"
+    },
+    {
+     "state": "Break",
+     "code": "SG-CONDUIT-BREAK",
+     "file": "signals/cad/SG-CONDUIT-BREAK.dwg",
+     "scale": 1.0,
+     "block": "CONDUIT RISER AND BREAK$BREAK-SG-CONDUIT-BREAK"
+    }
+   ]
+  },
+  {
+   "name": "ABBREVIATION TAG",
+   "id": "ES-NOTE",
+   "route": "signals/cad",
+   "label": "Abbreviation tag (Caltrans ES-1A)",
+   "description": "Abbreviation tag (Caltrans ES-1A). Visibility: tag",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Tag center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "RL",
+   "states": [
+    {
+     "state": "RL",
+     "code": "CT-ES1A-RL",
+     "file": "signals/cad/CT-ES1A-RL.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$RL-CT-ES1A-RL"
+    },
+    {
+     "state": "AB",
+     "code": "CT-ES1A-AB",
+     "file": "signals/cad/CT-ES1A-AB.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$AB-CT-ES1A-AB"
+    },
+    {
+     "state": "BC",
+     "code": "CT-ES1A-BC",
+     "file": "signals/cad/CT-ES1A-BC.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$BC-CT-ES1A-BC"
+    },
+    {
+     "state": "CB",
+     "code": "CT-ES1A-CB",
+     "file": "signals/cad/CT-ES1A-CB.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$CB-CT-ES1A-CB"
+    },
+    {
+     "state": "CC",
+     "code": "CT-ES1A-CC",
+     "file": "signals/cad/CT-ES1A-CC.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$CC-CT-ES1A-CC"
+    },
+    {
+     "state": "CF",
+     "code": "CT-ES1A-CF",
+     "file": "signals/cad/CT-ES1A-CF.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$CF-CT-ES1A-CF"
+    },
+    {
+     "state": "DH",
+     "code": "CT-ES1A-DH",
+     "file": "signals/cad/CT-ES1A-DH.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$DH-CT-ES1A-DH"
+    },
+    {
+     "state": "FA",
+     "code": "CT-ES1A-FA",
+     "file": "signals/cad/CT-ES1A-FA.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$FA-CT-ES1A-FA"
+    },
+    {
+     "state": "IS",
+     "code": "CT-ES1A-IS",
+     "file": "signals/cad/CT-ES1A-IS.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$IS-CT-ES1A-IS"
+    },
+    {
+     "state": "NS",
+     "code": "CT-ES1A-NS",
+     "file": "signals/cad/CT-ES1A-NS.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$NS-CT-ES1A-NS"
+    },
+    {
+     "state": "PEC",
+     "code": "CT-ES1A-PEC",
+     "file": "signals/cad/CT-ES1A-PEC.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$PEC-CT-ES1A-PEC"
+    },
+    {
+     "state": "PEU",
+     "code": "CT-ES1A-PEU",
+     "file": "signals/cad/CT-ES1A-PEU.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$PEU-CT-ES1A-PEU"
+    },
+    {
+     "state": "RC",
+     "code": "CT-ES1A-RC",
+     "file": "signals/cad/CT-ES1A-RC.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$RC-CT-ES1A-RC"
+    },
+    {
+     "state": "RR",
+     "code": "CT-ES1A-RR",
+     "file": "signals/cad/CT-ES1A-RR.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$RR-CT-ES1A-RR"
+    },
+    {
+     "state": "RS",
+     "code": "CT-ES1A-RS",
+     "file": "signals/cad/CT-ES1A-RS.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$RS-CT-ES1A-RS"
+    },
+    {
+     "state": "SC",
+     "code": "CT-ES1A-SC",
+     "file": "signals/cad/CT-ES1A-SC.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$SC-CT-ES1A-SC"
+    },
+    {
+     "state": "SD",
+     "code": "CT-ES1A-SD",
+     "file": "signals/cad/CT-ES1A-SD.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$SD-CT-ES1A-SD"
+    },
+    {
+     "state": "TSP",
+     "code": "CT-ES1A-TSP",
+     "file": "signals/cad/CT-ES1A-TSP.dwg",
+     "scale": 1.0,
+     "block": "ABBREVIATION TAG$TSP-CT-ES1A-TSP"
+    }
+   ]
+  },
+  {
+   "name": "NOTE TAG WITH ATTRIBUTE",
+   "id": "NOTE",
+   "route": "signals/cad",
+   "label": "Note tag with attribute",
+   "description": "Note tag with attribute. Visibility: shape; Attribute: number",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Leader point",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Flag",
+   "states": [
+    {
+     "state": "Flag",
+     "code": "SG-NOTE-FLAG",
+     "file": "signals/cad/SG-NOTE-FLAG.dwg",
+     "scale": 1.0,
+     "block": "NOTE TAG WITH ATTRIBUTE$FLAG-SG-NOTE-FLAG"
+    },
+    {
+     "state": "Box",
+     "code": "SG-NOTE-BOX",
+     "file": "signals/cad/SG-NOTE-BOX.dwg",
+     "scale": 1.0,
+     "block": "NOTE TAG WITH ATTRIBUTE$BOX-SG-NOTE-BOX"
+    },
+    {
+     "state": "Standard number",
+     "code": "SG-NOTE-STANDARD-NUMBER",
+     "file": "signals/cad/SG-NOTE-STANDARD-NUMBER.dwg",
+     "scale": 1.0,
+     "block": "NOTE TAG WITH ATTRIBUTE$STANDARD-NUMBER-SG-NOTE-STANDARD-NUMBER"
+    }
+   ]
+  },
+  {
+   "name": "WIRING DIAGRAM SYMBOL",
+   "id": "WIRING",
+   "route": "signals/cad",
+   "label": "Wiring diagram symbol",
+   "description": "Wiring diagram symbol. Visibility: symbol",
+   "kind": "vis",
+   "units": "in",
+   "flip_x": null,
+   "radius": 0.15,
+   "conditions": null,
+   "placement": "Center",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Circuit breaker",
+   "states": [
+    {
+     "state": "Circuit breaker",
+     "code": "CT-ES1C-CIRCUIT-BREAKER",
+     "file": "signals/cad/CT-ES1C-CIRCUIT-BREAKER.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$CIRCUIT-BREAKER-CT-ES1C-CIRCUIT-BREAKER"
+    },
+    {
+     "state": "Contactor coil",
+     "code": "CT-ES1C-CONTACTOR-COIL",
+     "file": "signals/cad/CT-ES1C-CONTACTOR-COIL.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$CONTACTOR-COIL-CT-ES1C-CONTACTOR-COIL"
+    },
+    {
+     "state": "Contactor, NC contact",
+     "code": "CT-ES1C-CONTACTOR-NC-CONTACT",
+     "file": "signals/cad/CT-ES1C-CONTACTOR-NC-CONTACT.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$CONTACTOR-NC-CONTACT-CT-ES1C-CONTACTOR-NC-CONTACT"
+    },
+    {
+     "state": "Contactor, NO contact",
+     "code": "CT-ES1C-CONTACTOR-NO-CONTACT",
+     "file": "signals/cad/CT-ES1C-CONTACTOR-NO-CONTACT.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$CONTACTOR-NO-CONTACT-CT-ES1C-CONTACTOR-NO-CONTACT"
+    },
+    {
+     "state": "Enclosure bond",
+     "code": "CT-ES1C-ENCLOSURE-BOND",
+     "file": "signals/cad/CT-ES1C-ENCLOSURE-BOND.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$ENCLOSURE-BOND-CT-ES1C-ENCLOSURE-BOND"
+    },
+    {
+     "state": "Grounding electrode",
+     "code": "CT-ES1C-GROUNDING-ELECTRODE",
+     "file": "signals/cad/CT-ES1C-GROUNDING-ELECTRODE.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$GROUNDING-ELECTRODE-CT-ES1C-GROUNDING-ELECTRODE"
+    },
+    {
+     "state": "Receptacle",
+     "code": "CT-ES1C-RECEPTACLE",
+     "file": "signals/cad/CT-ES1C-RECEPTACLE.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$RECEPTACLE-CT-ES1C-RECEPTACLE"
+    },
+    {
+     "state": "Terminal blocks",
+     "code": "CT-ES1C-TERMINAL-BLOCKS",
+     "file": "signals/cad/CT-ES1C-TERMINAL-BLOCKS.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$TERMINAL-BLOCKS-CT-ES1C-TERMINAL-BLOCKS"
+    },
+    {
+     "state": "Tie point",
+     "code": "CT-ES1C-TIE-POINT",
+     "file": "signals/cad/CT-ES1C-TIE-POINT.dwg",
+     "scale": 1.0,
+     "block": "WIRING DIAGRAM SYMBOL$TIE-POINT-CT-ES1C-TIE-POINT"
+    }
+   ]
+  },
+  {
+   "name": "MANHOLE",
+   "id": "SV-MANHOLE",
+   "route": "signals/cad",
+   "label": "Manhole",
+   "description": "Manhole. Visibility: utility; Linear scale: lid size (as drawn)",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Lid center",
+   "master": "SV-MANHOLE-DYN",
+   "master_file": "signals/cad/SV-MANHOLE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "LINEAR"
+   ],
+   "default": "Manhole",
+   "states": [
+    {
+     "state": "Storm drain",
+     "code": "SV-MANHOLE-STORM-DRAIN",
+     "file": "signals/cad/SV-MANHOLE-STORM-DRAIN.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$STORM-DRAIN-SV-MANHOLE-STORM-DRAIN"
+    },
+    {
+     "state": "Sewer",
+     "code": "SV-MANHOLE-SEWER",
+     "file": "signals/cad/SV-MANHOLE-SEWER.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$SEWER-SV-MANHOLE-SEWER"
+    },
+    {
+     "state": "Electric",
+     "code": "SV-MANHOLE-ELECTRIC",
+     "file": "signals/cad/SV-MANHOLE-ELECTRIC.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$ELECTRIC-SV-MANHOLE-ELECTRIC"
+    },
+    {
+     "state": "Telephone",
+     "code": "SV-MANHOLE-TELEPHONE",
+     "file": "signals/cad/SV-MANHOLE-TELEPHONE.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$TELEPHONE-SV-MANHOLE-TELEPHONE"
+    },
+    {
+     "state": "Water",
+     "code": "SV-MANHOLE-WATER",
+     "file": "signals/cad/SV-MANHOLE-WATER.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$WATER-SV-MANHOLE-WATER"
+    },
+    {
+     "state": "Unknown",
+     "code": "SV-MANHOLE-UNKNOWN",
+     "file": "signals/cad/SV-MANHOLE-UNKNOWN.dwg",
+     "scale": 1.0,
+     "block": "MANHOLE$UNKNOWN-SV-MANHOLE-UNKNOWN"
+    }
+   ]
+  },
+  {
+   "name": "VALVE AND SMALL UTILITY POINT",
+   "id": "SV-VALVE",
+   "route": "signals/cad",
+   "label": "Valve and small utility point",
+   "description": "Valve and small utility point. Visibility: point",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Point",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Water valve",
+   "states": [
+    {
+     "state": "Water valve (survey)",
+     "code": "SV-WATER-VALVE",
+     "file": "signals/cad/SV-WATER-VALVE.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$WATER-VALVE-SURVEY-SV-WATER-VALVE"
+    },
+    {
+     "state": "Gas valve (survey)",
+     "code": "SV-GAS-VALVE",
+     "file": "signals/cad/SV-GAS-VALVE.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$GAS-VALVE-SURVEY-SV-GAS-VALVE"
+    },
+    {
+     "state": "Irrigation control valve (survey)",
+     "code": "SV-IRRIGATION-CONTROL-VALVE",
+     "file": "signals/cad/SV-IRRIGATION-CONTROL-VALVE.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$IRRIGATION-CONTROL-VALVE-SURVEY-SV-IRRIGATION-CONTROL-VALVE"
+    },
+    {
+     "state": "Post indicator valve (survey)",
+     "code": "SV-POST-INDICATOR-VALVE",
+     "file": "signals/cad/SV-POST-INDICATOR-VALVE.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$POST-INDICATOR-VALVE-SURVEY-SV-POST-INDICATOR-VALVE"
+    },
+    {
+     "state": "Sewer cleanout (survey)",
+     "code": "SV-SEWER-CLEANOUT",
+     "file": "signals/cad/SV-SEWER-CLEANOUT.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$SEWER-CLEANOUT-SURVEY-SV-SEWER-CLEANOUT"
+    },
+    {
+     "state": "Monitoring well (survey)",
+     "code": "SV-MONITORING-WELL",
+     "file": "signals/cad/SV-MONITORING-WELL.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$MONITORING-WELL-SURVEY-SV-MONITORING-WELL"
+    },
+    {
+     "state": "Well (survey)",
+     "code": "SV-WELL",
+     "file": "signals/cad/SV-WELL.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$WELL-SURVEY-SV-WELL"
+    },
+    {
+     "state": "Vent (survey)",
+     "code": "SV-VENT",
+     "file": "signals/cad/SV-VENT.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$VENT-SURVEY-SV-VENT"
+    },
+    {
+     "state": "Electric outlet (survey)",
+     "code": "SV-ELECTRIC-OUTLET",
+     "file": "signals/cad/SV-ELECTRIC-OUTLET.dwg",
+     "scale": 1.0,
+     "block": "VALVE AND SMALL UTILITY POINT$ELECTRIC-OUTLET-SURVEY-SV-ELECTRIC-OUTLET"
+    }
+   ]
+  },
+  {
+   "name": "SURVEY SIGN AND POLE POINT",
+   "id": "SV-POINT",
+   "route": "signals/cad",
+   "label": "Survey sign and pole point",
+   "description": "Survey sign and pole point. Visibility: point",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "Point",
+   "master": null,
+   "master_file": null,
+   "master_states": [],
+   "master_params": [],
+   "default": "Signal base",
+   "states": [
+    {
+     "state": "Signal base",
+     "code": "SV-TRAFFIC-SIGNAL-BASE",
+     "file": "signals/cad/SV-TRAFFIC-SIGNAL-BASE.dwg",
+     "scale": 1.0,
+     "block": "SURVEY SIGN AND POLE POINT$SIGNAL-BASE-SV-TRAFFIC-SIGNAL-BASE"
+    },
+    {
+     "state": "Railroad sign",
+     "code": "SV-RAILROAD-SIGN",
+     "file": "signals/cad/SV-RAILROAD-SIGN.dwg",
+     "scale": 1.0,
+     "block": "SURVEY SIGN AND POLE POINT$RAILROAD-SIGN-SV-RAILROAD-SIGN"
+    },
+    {
+     "state": "Tree",
+     "code": "SV-TREE-E",
+     "file": "signals/cad/SV-TREE-E.dwg",
+     "scale": 1.0,
+     "block": "SURVEY SIGN AND POLE POINT$TREE-SV-TREE-E"
+    },
+    {
+     "state": "Palm",
+     "code": "SV-TREE-PALM",
+     "file": "signals/cad/SV-TREE-PALM.dwg",
+     "scale": 1.0,
+     "block": "SURVEY SIGN AND POLE POINT$PALM-SV-TREE-PALM"
+    }
+   ]
+  },
+  {
+   "name": "BACKFLOW PREVENTER",
+   "id": "SV-BACKFLOW-PREVENTER-DYN",
+   "route": "signals/cad",
+   "label": "Backflow preventer",
+   "description": "Backflow preventer. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-BACKFLOW-PREVENTER-DYN",
+   "master_file": "signals/cad/SV-BACKFLOW-PREVENTER-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "BASEPOINT",
+    "POLAR"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "BIKE RACK",
+   "id": "SV-BIKE-RACK-DYN",
+   "route": "signals/cad",
+   "label": "Bike rack",
+   "description": "Bike rack. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-BIKE-RACK-DYN",
+   "master_file": "signals/cad/SV-BIKE-RACK-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "BUS BENCH",
+   "id": "SV-BUS-BENCH-DYN",
+   "route": "signals/cad",
+   "label": "Bus bench",
+   "description": "Bus bench. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-BUS-BENCH-DYN",
+   "master_file": "signals/cad/SV-BUS-BENCH-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "FIRE HYDRANT",
+   "id": "SV-FIRE-HYDRANT-DYN",
+   "route": "signals/cad",
+   "label": "Fire hydrant",
+   "description": "Fire hydrant. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-FIRE-HYDRANT-DYN",
+   "master_file": "signals/cad/SV-FIRE-HYDRANT-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "GAS METER",
+   "id": "SV-GAS-METER-DYN",
+   "route": "signals/cad",
+   "label": "Gas meter",
+   "description": "Gas meter. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-GAS-METER-DYN",
+   "master_file": "signals/cad/SV-GAS-METER-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "ALIGNMENT",
+    "BASEPOINT",
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "GUY WIRE",
+   "id": "SV-GUY-WIRE-DYN",
+   "route": "signals/cad",
+   "label": "Guy wire",
+   "description": "Guy wire. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-GUY-WIRE-DYN",
+   "master_file": "signals/cad/SV-GUY-WIRE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "BASEPOINT",
+    "LINEAR",
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "LIGHT POLE",
+   "id": "SV-LIGHT-POLE-DYN",
+   "route": "signals/cad",
+   "label": "Light pole",
+   "description": "Light pole. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-LIGHT-POLE-DYN",
+   "master_file": "signals/cad/SV-LIGHT-POLE-DYN.dwg",
+   "master_states": [
+    "Lamp",
+    "Light 0",
+    "Light 1",
+    "Light 2",
+    "Light 3 (in Y)",
+    "Light 3 (in T)",
+    "Light 4",
+    "Light Ground",
+    "Light Reflector"
+   ],
+   "master_params": [
+    "LINEAR",
+    "ROTATION",
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "MAILBOX",
+   "id": "SV-MAILBOX-DYN",
+   "route": "signals/cad",
+   "label": "Mailbox",
+   "description": "Mailbox. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-MAILBOX-DYN",
+   "master_file": "signals/cad/SV-MAILBOX-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "METER",
+   "id": "SV-METER-DYN",
+   "route": "signals/cad",
+   "label": "Meter",
+   "description": "Meter. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-METER-DYN",
+   "master_file": "signals/cad/SV-METER-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "NEWS RACK",
+   "id": "SV-NEWS-RACK-DYN",
+   "route": "signals/cad",
+   "label": "News rack",
+   "description": "News rack. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-NEWS-RACK-DYN",
+   "master_file": "signals/cad/SV-NEWS-RACK-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "PALM TREE",
+   "id": "SV-PALM-TREE-DYN",
+   "route": "signals/cad",
+   "label": "Palm tree",
+   "description": "Palm tree. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-PALM-TREE-DYN",
+   "master_file": "signals/cad/SV-PALM-TREE-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "PARKING METER",
+   "id": "SV-PARKING-METER-DYN",
+   "route": "signals/cad",
+   "label": "Parking meter",
+   "description": "Parking meter. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-PARKING-METER-DYN",
+   "master_file": "signals/cad/SV-PARKING-METER-DYN.dwg",
+   "master_states": [
+    "CIRC"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "POLE",
+   "id": "SV-POLE-DYN",
+   "route": "signals/cad",
+   "label": "Pole",
+   "description": "Pole. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-POLE-DYN",
+   "master_file": "signals/cad/SV-POLE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "BASEPOINT",
+    "LINEAR"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "POWER POLE",
+   "id": "SV-POWER-POLE-DYN",
+   "route": "signals/cad",
+   "label": "Power pole",
+   "description": "Power pole. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-POWER-POLE-DYN",
+   "master_file": "signals/cad/SV-POWER-POLE-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "POWER POLE WITH GUY ANCHOR",
+   "id": "SV-POWER-POLE-GUY-ANCHOR-DYN",
+   "route": "signals/cad",
+   "label": "Power pole with guy anchor",
+   "description": "Power pole with guy anchor. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-POWER-POLE-GUY-ANCHOR-DYN",
+   "master_file": "signals/cad/SV-POWER-POLE-GUY-ANCHOR-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Proposed",
+    "Remove"
+   ],
+   "master_params": [
+    "LINEAR",
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "SHRUB",
+   "id": "SV-SHRUB-DYN",
+   "route": "signals/cad",
+   "label": "Shrub",
+   "description": "Shrub. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-SHRUB-DYN",
+   "master_file": "signals/cad/SV-SHRUB-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "LINEAR"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "SIGN",
+   "id": "SV-SIGN-DYN",
+   "route": "signals/cad",
+   "label": "Sign",
+   "description": "Sign. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-SIGN-DYN",
+   "master_file": "signals/cad/SV-SIGN-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "STREET LIGHT",
+   "id": "SV-STREET-LIGHT-DYN",
+   "route": "signals/cad",
+   "label": "Street light",
+   "description": "Street light. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-STREET-LIGHT-DYN",
+   "master_file": "signals/cad/SV-STREET-LIGHT-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "BASEPOINT",
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "TREE",
+   "id": "SV-TREE-DYN",
+   "route": "signals/cad",
+   "label": "Tree",
+   "description": "Tree. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-TREE-DYN",
+   "master_file": "signals/cad/SV-TREE-DYN.dwg",
+   "master_states": [],
+   "master_params": [],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "PINE TREE",
+   "id": "SV-TREE-PINE-DYN",
+   "route": "signals/cad",
+   "label": "Pine tree",
+   "description": "Pine tree. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-TREE-PINE-DYN",
+   "master_file": "signals/cad/SV-TREE-PINE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "LINEAR",
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "TREE STUMP",
+   "id": "SV-TREE-STUMP-DYN",
+   "route": "signals/cad",
+   "label": "Tree stump",
+   "description": "Tree stump. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-TREE-STUMP-DYN",
+   "master_file": "signals/cad/SV-TREE-STUMP-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "LINEAR"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "UTILITY POLE",
+   "id": "SV-UTILITY-POLE-DYN",
+   "route": "signals/cad",
+   "label": "Utility pole",
+   "description": "Utility pole. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-UTILITY-POLE-DYN",
+   "master_file": "signals/cad/SV-UTILITY-POLE-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "BASEPOINT",
+    "LINEAR"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "VALVE",
+   "id": "SV-VALVE-DYN",
+   "route": "signals/cad",
+   "label": "Valve",
+   "description": "Valve. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-VALVE-DYN",
+   "master_file": "signals/cad/SV-VALVE-DYN.dwg",
+   "master_states": [
+    "Existing",
+    "Remove"
+   ],
+   "master_params": [
+    "VISIBILITY"
+   ],
+   "default": "As drawn",
+   "states": []
+  },
+  {
+   "name": "WATER METER",
+   "id": "SV-WATER-METER-DYN",
+   "route": "signals/cad",
+   "label": "Water meter",
+   "description": "Water meter. Kept as drawn",
+   "kind": "vis",
+   "units": "ft",
+   "flip_x": null,
+   "radius": 2.0,
+   "conditions": null,
+   "placement": "As drawn",
+   "master": "SV-WATER-METER-DYN",
+   "master_file": "signals/cad/SV-WATER-METER-DYN.dwg",
+   "master_states": [],
+   "master_params": [
+    "ALIGNMENT",
+    "BASEPOINT",
+    "ROTATION"
+   ],
+   "default": "As drawn",
+   "states": []
+  }
+ ]
+}

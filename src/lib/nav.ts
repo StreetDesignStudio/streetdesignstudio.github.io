@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 
-export const BASE = '/SoCal-Super-Standards';
+export const BASE = '';
+
+// One home per agency: its profile. A folder such as /caltrans/ holds the agency's publications and has no landing.
+const modes: Record<string, { roots: string[]; home: string }> = JSON.parse(fs.readFileSync('public/data/agency-modes.json', 'utf8'));
+const agencyHomes: Record<string, string> = Object.fromEntries(Object.values(modes)
+  .map(mode => [/^\/([a-z0-9-]+)\/$/.exec(mode.roots[0])?.[1], mode.home] as const)
+  .filter((row): row is [string, string] => Boolean(row[0]) && row[0] !== 'regions'));
+export const sectionHome = (section: string) => agencyHomes[section] ?? `${BASE}/${section}/`;
 
 export type NavLink = { label: string; href: string };
 export type PageNav = { prev?: NavLink; up?: NavLink; next?: NavLink };
@@ -131,23 +138,6 @@ function init() {
         { label: `All ${src} drawings`, href: `${BASE}/details/?src=${encodeURIComponent(src)}` },
       );
     }
-    // Secondary LADOT detail pages not listed as primary items in details.json
-    const ladotDir = './src/content/docs/details/ladot';
-    if (fs.existsSync(ladotDir)) {
-      const extras: NavLink[] = [];
-      for (const f of fs.readdirSync(ladotDir).sort()) {
-        if (!f.endsWith('.md')) continue;
-        const slug = f.slice(0, -3);
-        const id = `details/ladot/${slug}`;
-        if (!NAV_MAP.has(id)) {
-          const num = slug.replace(/^.*?(s-\d+(?:-\d+)?)$/i, '$1').toUpperCase().replace(/-/g, '.').replace(/^S\./, 'S-');
-          extras.push({ label: `${num} (secondary sheet)`, href: `${BASE}/${id}/` });
-        }
-      }
-      if (extras.length) {
-        registerSeq(extras, { label: 'All LADOT drawings', href: `${BASE}/details/?sg=LADOT&type=Standard+drawing` });
-      }
-    }
   } catch {}
 
   // 7. Sign Library pages (ordered as in data/signs/signs.json)
@@ -190,7 +180,7 @@ function init() {
     up: { label: 'Pavement Markings', href: `${BASE}/markings/` },
   });
   NAV_MAP.set('ladot/curb-paint', {
-    up: { label: 'LADOT Standards', href: `${BASE}/ladot/` },
+    up: { label: 'LADOT Standards', href: `${BASE}/regions/ladot/` },
     next: { label: 'LADOT MPP 531', href: `${BASE}/ladot/mpp-531/` },
   });
 

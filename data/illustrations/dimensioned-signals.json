@@ -1,0 +1,3419 @@
+[
+  {
+    "id": "dimensioned-signal-face-spacing",
+    "title": "Signal-face spacing: the right measuring centers",
+    "description": "Nearest-lens and face-center measurements keep the 8 ft spacing rule from being measured between housing edges.",
+    "alt": "Nearest-lens and face-center measurements keep the 8 ft spacing rule from being measured between housing edges.",
+    "category": "Signal placement",
+    "view": "elevation",
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "4D.07",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d07-p03",
+        "match": "The required signal faces for through traffic on an approach shall be located not less than 8 feet apart measu"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+    ],
+    "related": [
+      "/ca-mutcd/4d/#4d07-p03",
+      "/ca-mutcd/4d/#4d07-p05"
+    ],
+    "sources": [
+      {
+        "id": "4d07-p03",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.07",
+        "paragraph": "03",
+        "status": "Standard",
+        "quote": "The required signal faces for through traffic on an approach shall be located not less than 8 feet apart measured horizontally perpendicular to the approach between the centers of the signal faces.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d07-p03"
+      },
+      {
+        "id": "4d07-p05",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.07",
+        "paragraph": "05",
+        "status": "Guidance",
+        "quote": "If horizontally-arranged or clustered signal faces are used, the minimum 8-foot horizontal separation between the two signal faces should be measured from the center of the right-most signal indication in the signal face on the left to the center of the left-most signal indication in the signal face on the right.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d07-p05"
+      }
+    ],
+    "source_clause": "4D.07 ¶03 (Standard): The required signal faces for through traffic on an approach shall be located not less than 8 feet apart measured horizontally perpendicular to the approach between the centers of the signal faces.\n4D.07 ¶05 (Guidance): If horizontally-arranged or clustered signal faces are used, the minimum 8-foot horizontal separation between the two signal faces should be measured from the center of the right-most signal indication in the signal face on the left to the center of the left-most signal indication in the signal face on the right.",
+    "source_rules": [
+      "8 ft minimum horizontal separation; Standard",
+      "Nearest indication centers for horizontal or clustered faces; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-signal-face-spacing.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-signal-face-spacing.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-signal-face-spacing.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              355.0,
+              479.5
+            ],
+            [
+              595.0,
+              479.5
+            ]
+          ],
+          "label": "8 ft minimum",
+          "source_ids": [
+            "4d07-p05"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1124.0,
+              500
+            ],
+            [
+              1544.0,
+              500
+            ]
+          ],
+          "label": "8 ft minimum",
+          "source_ids": [
+            "4d07-p03"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+          ]
+        }
+      ]
+    },
+    "sha256": "cc9339363406f3f8fb7cc5c1bb147aea5ecb33750623cd415f75091f4638605f",
+    "bytes": 103824,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-overhead-signal-clearance",
+    "title": "Overhead signal clearance: bottom versus top",
+    "description": "Separate the 15 ft required minimum, California’s 17 ft recommended minimum, and the recommended 25.6 ft top-of-housing maximum.",
+    "alt": "Separate the 15 ft required minimum, California’s 17 ft recommended minimum, and the recommended 25.6 ft top-of-housing maximum.",
+    "category": "Signal mounting",
+    "view": "elevation",
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "4D.09",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p01",
+        "match": "The bottom of the signal housing and any related attachments to a vehicular signal face located over any porti"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+    ],
+    "related": [
+      "/ca-mutcd/4d/#4d09-p01",
+      "/ca-mutcd/4d/#4d09-p01a",
+      "/ca-mutcd/4d/#4d09-p03"
+    ],
+    "sources": [
+      {
+        "id": "4d09-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.09",
+        "paragraph": "01",
+        "status": "Standard",
+        "quote": "The bottom of the signal housing and any related attachments to a vehicular signal face located over any portion of a highway that can be used by motor vehicles shall be at least 15 feet above the pavement.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p01"
+      },
+      {
+        "id": "4d09-p01a",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.09",
+        "paragraph": "01a",
+        "status": "Guidance",
+        "quote": "The bottom of the signal housing and any related attachments to a vehicular signal face located over a roadway should be at least 17 feet. Refer to Caltrans’ Standard Plans publication. See Section 1A.05 for information regarding this publication.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p01a"
+      },
+      {
+        "id": "4d09-p03",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.09",
+        "paragraph": "03",
+        "status": "Guidance",
+        "quote": "The top of the signal housing of a vehicular signal face located over any portion of a highway that can be used by motor vehicles should not be more than 25.6 feet above the pavement.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p03"
+      }
+    ],
+    "source_clause": "4D.09 ¶01 (Standard): The bottom of the signal housing and any related attachments to a vehicular signal face located over any portion of a highway that can be used by motor vehicles shall be at least 15 feet above the pavement.\n4D.09 ¶01a (Guidance): The bottom of the signal housing and any related attachments to a vehicular signal face located over a roadway should be at least 17 feet. Refer to Caltrans’ Standard Plans publication. See Section 1A.05 for information regarding this publication.\n4D.09 ¶03 (Guidance): The top of the signal housing of a vehicular signal face located over any portion of a highway that can be used by motor vehicles should not be more than 25.6 feet above the pavement.",
+    "source_rules": [
+      "15 ft minimum to lowest attachment; Standard",
+      "17 ft minimum to lowest attachment; California Guidance",
+      "25.6 ft maximum to housing top; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-overhead-signal-clearance.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-overhead-signal-clearance.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-overhead-signal-clearance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              520,
+              575
+            ],
+            [
+              520,
+              870
+            ]
+          ],
+          "label": "15 ft min",
+          "source_ids": [
+            "4d09-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              640,
+              575
+            ],
+            [
+              640,
+              870
+            ]
+          ],
+          "label": "17 ft min",
+          "source_ids": [
+            "4d09-p01a"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1362,
+              355
+            ],
+            [
+              1362,
+              870
+            ]
+          ],
+          "label": "25.6 ft max",
+          "source_ids": [
+            "4d09-p03"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+          ]
+        }
+      ]
+    },
+    "sha256": "9607b51ea9f552e4fa97504a99cc81975db55beec52714a0c512376ac7ec33f8",
+    "bytes": 88314,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-side-signal-height",
+    "title": "Side-mounted signal height: sidewalk and median datums",
+    "description": "A paired elevation identifies the 8 ft ordinary minimum and the specific 4.5 ft near-side center-median exception.",
+    "alt": "A paired elevation identifies the 8 ft ordinary minimum and the specific 4.5 ft near-side center-median exception.",
+    "category": "Signal mounting",
+    "view": "elevation",
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "4D.09",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p02",
+        "match": "The bottom of the signal housing (including brackets) of a vehicular signal face that is vertically arranged o"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+    ],
+    "related": [
+      "/ca-mutcd/4d/#4d09-p02"
+    ],
+    "sources": [
+      {
+        "id": "4d09-p02",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.09",
+        "paragraph": "02",
+        "status": "Standard",
+        "quote": "The bottom of the signal housing (including brackets) of a vehicular signal face that is vertically arranged or horizontally arranged and not located over a roadway: A.Shall be a minimum of 8 feet above the sidewalk or, if there is no sidewalk, above the pavement grade at the center of the roadway. B.Shall be a minimum of 4.5 feet above the median island grade of a center median island if located on the near side of the intersection.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d09-p02"
+      }
+    ],
+    "source_clause": "4D.09 ¶02 (Standard): The bottom of the signal housing (including brackets) of a vehicular signal face that is vertically arranged or horizontally arranged and not located over a roadway: A.Shall be a minimum of 8 feet above the sidewalk or, if there is no sidewalk, above the pavement grade at the center of the roadway. B.Shall be a minimum of 4.5 feet above the median island grade of a center median island if located on the near side of the intersection.",
+    "source_rules": [
+      "8 ft minimum off-roadway housing/bracket height; Standard",
+      "4.5 ft minimum near-side center-median housing/bracket height; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-side-signal-height.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-side-signal-height.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-side-signal-height.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              420,
+              585
+            ],
+            [
+              420,
+              860
+            ]
+          ],
+          "label": "8 ft minimum",
+          "source_ids": [
+            "4d09-p02"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1340,
+              648
+            ],
+            [
+              1340,
+              800
+            ]
+          ],
+          "label": "4.5 ft min",
+          "source_ids": [
+            "4d09-p02"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    "sha256": "1c179acaa13ea8b1262b85cbbfb9a095beb8782d7ebc4ebf66622234b7224958",
+    "bytes": 89688,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-low-signal-lateral-offset",
+    "title": "Low signal faces: measure offset to the housing",
+    "description": "The 2 ft recommended horizontal offset uses the curb face or shoulder edge and the closest housing point.",
+    "alt": "The 2 ft recommended horizontal offset uses the curb face or shoulder edge and the closest housing point.",
+    "category": "Signal mounting",
+    "view": "plan",
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "4D.10",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d10-p01",
+        "match": "Signal faces mounted at the side of a roadway at less than 15 feet from the bottom of the housing and any rela"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+    ],
+    "related": [
+      "/ca-mutcd/4d/#4d10-p01"
+    ],
+    "sources": [
+      {
+        "id": "4d10-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.10",
+        "paragraph": "01",
+        "status": "Guidance",
+        "quote": "Signal faces mounted at the side of a roadway at less than 15 feet from the bottom of the housing and any related attachments should have a horizontal offset of not less than 2 feet from the face of a vertical curb, or if there is no curb, not less than 2 feet from the edge of a shoulder.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d10-p01"
+      }
+    ],
+    "source_clause": "4D.10 ¶01 (Guidance): Signal faces mounted at the side of a roadway at less than 15 feet from the bottom of the housing and any related attachments should have a horizontal offset of not less than 2 feet from the face of a vertical curb, or if there is no curb, not less than 2 feet from the edge of a shoulder.",
+    "source_rules": [
+      "Less-than-15-ft condition; Guidance",
+      "2 ft minimum from curb face or shoulder edge; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-low-signal-lateral-offset.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-low-signal-lateral-offset.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-low-signal-lateral-offset.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              390,
+              510
+            ],
+            [
+              600,
+              510
+            ]
+          ],
+          "label": "2 ft minimum",
+          "source_ids": [
+            "4d10-p01"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1350,
+              510
+            ],
+            [
+              1510,
+              510
+            ]
+          ],
+          "label": "2 ft minimum",
+          "source_ids": [
+            "4d10-p01"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=7"
+          ]
+        }
+      ]
+    },
+    "sha256": "4cb905eb7bea8cbce1b52d288a5b69fc22f098bce8f4ea54dcd7239d1de44f22",
+    "bytes": 76654,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-overhead-sign-clearance",
+    "title": "Overhead signs: general and State-highway clearance",
+    "description": "Two elevations show the lowest attachment datum and distinguish the 17 ft general standard from California’s 18 ft 6 in State-highway standard.",
+    "alt": "Two elevations show the lowest attachment datum and distinguish the 17 ft general standard from California’s 18 ft 6 in State-highway standard.",
+    "category": "Sign placement",
+    "view": "elevation",
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2A.15",
+      "street-name-and-guide-signs",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p16",
+        "match": "Overhead signs shall provide a vertical clearance of not less than 17 feet to the sign, light fixture, or sign"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14"
+    ],
+    "related": [
+      "/ca-mutcd/2a/#2a15-p16",
+      "/ca-mutcd/2a/#2a15-p16a",
+      "/ca-mutcd/2a/#2a15-p17",
+      "/ca-mutcd/2a/#2a15-p18"
+    ],
+    "sources": [
+      {
+        "id": "2a15-p16",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "16",
+        "status": "Standard",
+        "quote": "Overhead signs shall provide a vertical clearance of not less than 17 feet to the sign, light fixture, or sign bridge over the entire width of the pavement and shoulders, except where the structure on which the overhead signs are to be mounted or other structures along the roadway near the sign structure have a lesser vertical clearance.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p16"
+      },
+      {
+        "id": "2a15-p16a",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "16a",
+        "status": "Standard",
+        "quote": "The lowest element of the overhead sign structure, including any attachments or known possible future additions, located over a roadway shall provide a minimum vertical clearance of 18 feet and 6 inches on State highways. Refer to Caltrans’ Standard Plans publication. Refer to Section 1A.05 for information regarding this publication.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p16a"
+      },
+      {
+        "id": "2a15-p17",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "17",
+        "status": "Option",
+        "quote": "If the vertical clearance of other structures along the roadway near the sign structure is less than 16 feet, the vertical clearance to an overhead sign structure or support may be as low as 1 foot higher than the vertical clearance of the other structures in order to improve the visibility of the overhead signs.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p17"
+      },
+      {
+        "id": "2a15-p18",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "18",
+        "status": "Option",
+        "quote": "In special cases the clearance to overhead signs may be reduced if necessary because of substandard dimensions in tunnels and other major structures such as double-deck bridges.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p18"
+      }
+    ],
+    "source_clause": "2A.15 ¶16 (Standard): Overhead signs shall provide a vertical clearance of not less than 17 feet to the sign, light fixture, or sign bridge over the entire width of the pavement and shoulders, except where the structure on which the overhead signs are to be mounted or other structures along the roadway near the sign structure have a lesser vertical clearance.\n2A.15 ¶16a (Standard): The lowest element of the overhead sign structure, including any attachments or known possible future additions, located over a roadway shall provide a minimum vertical clearance of 18 feet and 6 inches on State highways. Refer to Caltrans’ Standard Plans publication. Refer to Section 1A.05 for information regarding this publication.\n2A.15 ¶17 (Option): If the vertical clearance of other structures along the roadway near the sign structure is less than 16 feet, the vertical clearance to an overhead sign structure or support may be as low as 1 foot higher than the vertical clearance of the other structures in order to improve the visibility of the overhead signs.\n2A.15 ¶18 (Option): In special cases the clearance to overhead signs may be reduced if necessary because of substandard dimensions in tunnels and other major structures such as double-deck bridges.",
+    "source_rules": [
+      "17 ft general minimum with stated exceptions; Standard",
+      "18 ft 6 in State-highway minimum; California Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-overhead-sign-clearance.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-overhead-sign-clearance.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-overhead-sign-clearance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              390,
+              580
+            ],
+            [
+              390,
+              870
+            ]
+          ],
+          "label": "17 ft minimum",
+          "source_ids": [
+            "2a15-p16"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1250,
+              580
+            ],
+            [
+              1250,
+              870
+            ]
+          ],
+          "label": "18 ft 6 in min",
+          "source_ids": [
+            "2a15-p16a"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=14"
+          ]
+        }
+      ]
+    },
+    "sha256": "7619f9d3cc214c6df941fe1c592ddede0675988ce6724817fb12f92e7881e6f7",
+    "bytes": 96914,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-bicycle-nearside-distance",
+    "title": "Bicycle signals: when the near-side face is needed",
+    "description": "Distances from the stop line identify the recommended >80–120 ft interval and the mandatory >120 ft threshold.",
+    "alt": "Distances from the stop line identify the recommended >80–120 ft interval and the mandatory >120 ft threshold.",
+    "category": "Bicycle signals",
+    "view": "plan",
+    "topics": [
+      "signals",
+      "bikeways"
+    ],
+    "keywords": [
+      "4H.08",
+      "signals",
+      "bikeways",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h08-p02",
+        "match": "When the primary bicycle signal face is located more than 80 feet and up to 120 feet beyond the stop line, a s"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/4h/#4h08-p02",
+      "/ca-mutcd/4h/#4h08-p01"
+    ],
+    "sources": [
+      {
+        "id": "4h08-p02",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4H.08",
+        "paragraph": "02",
+        "status": "Guidance",
+        "quote": "When the primary bicycle signal face is located more than 80 feet and up to 120 feet beyond the stop line, a supplemental near-side bicycle signal face should be provided.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h08-p02"
+      },
+      {
+        "id": "4h08-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4H.08",
+        "paragraph": "01",
+        "status": "Standard",
+        "quote": "The provisions of Sections 4D.05 through 4D.08 shall apply to the placement of the bicycle signal faces except as follows: A.As a specific exception to Item A in Paragraph 1 of Section 4D.05, a minimum of one primary bicycle signal face shall be provided to control traffic for the bicyclist movement, even if a bicyclist through movement exists. B.The primary bicycle signal face shall have either 8-inch or 12-inch signal indications, even if it is located at the near side of the signal-controlled location. C.When the primary bicycle signal face is located more than 120 feet beyond the stop line, a supplemental near-side bicycle signal face shall be provided.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h08-p01"
+      }
+    ],
+    "source_clause": "4H.08 ¶02 (Guidance): When the primary bicycle signal face is located more than 80 feet and up to 120 feet beyond the stop line, a supplemental near-side bicycle signal face should be provided.\n4H.08 ¶01 (Standard): The provisions of Sections 4D.05 through 4D.08 shall apply to the placement of the bicycle signal faces except as follows: A.As a specific exception to Item A in Paragraph 1 of Section 4D.05, a minimum of one primary bicycle signal face shall be provided to control traffic for the bicyclist movement, even if a bicyclist through movement exists. B.The primary bicycle signal face shall have either 8-inch or 12-inch signal indications, even if it is located at the near side of the signal-controlled location. C.When the primary bicycle signal face is located more than 120 feet beyond the stop line, a supplemental near-side bicycle signal face shall be provided.",
+    "source_rules": [
+      "More than 80 ft through 120 ft: supplemental near-side face recommended; Guidance",
+      "More than 120 ft: supplemental near-side face required; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          745.0,
+          400.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          653,
+          366,
+          837,
+          434
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          745.0,
+          790.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          653,
+          756,
+          837,
+          824
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-bicycle-nearside-distance.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-nearside-distance.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-bicycle-nearside-distance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              240,
+              410
+            ],
+            [
+              1243.1,
+              410
+            ]
+          ],
+          "label": "80 ft < distance ≤ 120 ft",
+          "source_ids": [
+            "4h08-p02"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              240,
+              800
+            ],
+            [
+              1523.1,
+              800
+            ]
+          ],
+          "label": "Distance > 120 ft",
+          "source_ids": [
+            "4h08-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+          ]
+        }
+      ]
+    },
+    "sha256": "1e3a9228618a2a89b19a1fecab33475aff53aa445ca4e563be58bdc24be32a3f",
+    "bytes": 99578,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-bicycle-vehicle-face-spacing",
+    "title": "Bicycle and vehicle faces: measure the 3 ft separation",
+    "description": "Horizontal and vertical arrangements show which indication centers control the recommended separation.",
+    "alt": "Horizontal and vertical arrangements show which indication centers control the recommended separation.",
+    "category": "Bicycle signals",
+    "view": "elevation",
+    "topics": [
+      "signals",
+      "bikeways"
+    ],
+    "keywords": [
+      "4H.08",
+      "signals",
+      "bikeways",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h08-p03",
+        "match": "A bicycle signal face should be separated horizontally or vertically from the nearest vehicular traffic signal"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/4h/#4h08-p03"
+    ],
+    "sources": [
+      {
+        "id": "4h08-p03",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4H.08",
+        "paragraph": "03",
+        "status": "Guidance",
+        "quote": "A bicycle signal face should be separated horizontally or vertically from the nearest vehicular traffic signal face for the same approach by at least 3 feet measured either horizontally perpendicular to the approach between the centers of the signal faces or vertically from the center of the lowest signal indication of the top signal face to the center of the highest signal indication of the bottom signal face. If horizontally- arranged or clustered signal faces are used, the minimum 3-foot horizontal separation between the two signal faces should be measured from the center of the right- most signal indication in the signal face on the left to the center of the left-most signal indication in the signal face on the right.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h08-p03"
+      }
+    ],
+    "source_clause": "4H.08 ¶03 (Guidance): A bicycle signal face should be separated horizontally or vertically from the nearest vehicular traffic signal face for the same approach by at least 3 feet measured either horizontally perpendicular to the approach between the centers of the signal faces or vertically from the center of the lowest signal indication of the top signal face to the center of the highest signal indication of the bottom signal face. If horizontally- arranged or clustered signal faces are used, the minimum 3-foot horizontal separation between the two signal faces should be measured from the center of the right- most signal indication in the signal face on the left to the center of the left-most signal indication in the signal face on the right.",
+    "source_rules": [
+      "3 ft horizontal or vertical separation with specified center datums; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-bicycle-vehicle-face-spacing.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-vehicle-face-spacing.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-bicycle-vehicle-face-spacing.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              375.0,
+              479.5
+            ],
+            [
+              665.0,
+              479.5
+            ]
+          ],
+          "label": "3 ft minimum",
+          "source_ids": [
+            "4h08-p03"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1243.0,
+              470.0
+            ],
+            [
+              1243.0,
+              720.0
+            ]
+          ],
+          "label": "3 ft minimum",
+          "source_ids": [
+            "4h08-p03"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=3"
+          ]
+        }
+      ]
+    },
+    "sha256": "3f595bd618fda408c8df4d58dab9e2e2b1621da7202c90ac5ba7142a81530bc6",
+    "bytes": 96114,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-bicycle-mounting-envelope",
+    "title": "Bicycle signal height and path projection",
+    "description": "Ordinary and 4-inch supplemental faces have different mounting envelopes, and the latter has a separate pedestrian-path projection limit.",
+    "alt": "Ordinary and 4-inch supplemental faces have different mounting envelopes, and the latter has a separate pedestrian-path projection limit.",
+    "category": "Bicycle signals",
+    "view": "section",
+    "topics": [
+      "signals",
+      "bikeways",
+      "accessibility"
+    ],
+    "keywords": [
+      "4H.09",
+      "signals",
+      "bikeways",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h09-p01",
+        "match": "The provisions of Section 4D.09 shall apply to the mounting height of bicycle signal faces except as follows: "
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4"
+    ],
+    "related": [
+      "/ca-mutcd/4h/#4h09-p01"
+    ],
+    "sources": [
+      {
+        "id": "4h09-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4H.09",
+        "paragraph": "01",
+        "status": "Standard",
+        "quote": "The provisions of Section 4D.09 shall apply to the mounting height of bicycle signal faces except as follows: A.The bottom of the signal housing (including brackets) of a bicycle signal face that is not located over a roadway or shoulder shall be a minimum of 7 feet above the sidewalk or ground, and B.If 4-inch signal indications are used in a supplemental, post-mounted, near-side bicycle signal face, the bottom of the signal housing (including brackets) shall be a minimum of 4 feet and a maximum of 8 feet above the sidewalk or ground. Bicycle signal faces with 4-inch signal indications installed above a pedestrian sidewalk or pathway shall not project more than 4 inches into the pedestrian facility.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4",
+        "page": "/ca-mutcd/4h/",
+        "anchor": "4h09-p01"
+      }
+    ],
+    "source_clause": "4H.09 ¶01 (Standard): The provisions of Section 4D.09 shall apply to the mounting height of bicycle signal faces except as follows: A.The bottom of the signal housing (including brackets) of a bicycle signal face that is not located over a roadway or shoulder shall be a minimum of 7 feet above the sidewalk or ground, and B.If 4-inch signal indications are used in a supplemental, post-mounted, near-side bicycle signal face, the bottom of the signal housing (including brackets) shall be a minimum of 4 feet and a maximum of 8 feet above the sidewalk or ground. Bicycle signal faces with 4-inch signal indications installed above a pedestrian sidewalk or pathway shall not project more than 4 inches into the pedestrian facility.",
+    "source_rules": [
+      "7 ft off-roadway/off-shoulder minimum; Standard",
+      "4–8 ft supplemental 4-inch near-side range; Standard",
+      "4 in maximum pedestrian-facility projection; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-bicycle-mounting-envelope.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-bicycle-mounting-envelope.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-bicycle-mounting-envelope.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              330,
+              578
+            ],
+            [
+              330,
+              860
+            ]
+          ],
+          "label": "7 ft minimum",
+          "source_ids": [
+            "4h09-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              890,
+              585
+            ],
+            [
+              890,
+              860
+            ]
+          ],
+          "label": "4–8 ft",
+          "source_ids": [
+            "4h09-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1370,
+              600
+            ],
+            [
+              1440,
+              600
+            ]
+          ],
+          "label": "4 in max",
+          "source_ids": [
+            "4h09-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4h-a11y.pdf#page=4"
+          ]
+        }
+      ]
+    },
+    "sha256": "71857ff2251a7efb5a21bf0b4d89d83ab12b137d86e70aaf28b98951ac2f9208",
+    "bytes": 92546,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-pedestrian-head-height",
+    "title": "Pedestrian head: include the lowest bracket",
+    "description": "An elevation and enlarged detail locate the actual bottom reference for the 7–10 ft mounting range.",
+    "alt": "An elevation and enlarged detail locate the actual bottom reference for the 7–10 ft mounting range.",
+    "category": "Pedestrian signals",
+    "view": "elevation",
+    "topics": [
+      "signals",
+      "accessibility"
+    ],
+    "keywords": [
+      "4I.03",
+      "signals",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i03-p01",
+        "match": "Pedestrian signal heads shall be mounted with the bottom of the signal housing including brackets not less tha"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=2"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=2"
+    ],
+    "related": [
+      "/ca-mutcd/4i/#4i03-p01"
+    ],
+    "sources": [
+      {
+        "id": "4i03-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.03",
+        "paragraph": "01",
+        "status": "Standard",
+        "quote": "Pedestrian signal heads shall be mounted with the bottom of the signal housing including brackets not less than 7 feet or more than 10 feet above sidewalk level, and shall be positioned and adjusted to provide maximum visibility at the beginning of the controlled sidewalk.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=2",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i03-p01"
+      }
+    ],
+    "source_clause": "4I.03 ¶01 (Standard): Pedestrian signal heads shall be mounted with the bottom of the signal housing including brackets not less than 7 feet or more than 10 feet above sidewalk level, and shall be positioned and adjusted to provide maximum visibility at the beginning of the controlled sidewalk.",
+    "source_rules": [
+      "7–10 ft from sidewalk to housing including brackets; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-pedestrian-head-height.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-pedestrian-head-height.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-pedestrian-head-height.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              680,
+              648
+            ],
+            [
+              680,
+              875
+            ]
+          ],
+          "label": "7–10 ft",
+          "source_ids": [
+            "4i03-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=2"
+          ]
+        }
+      ]
+    },
+    "sha256": "df0b2483df5d11231a91000953e526c3e62a7457f1a8720a64253b90802dec66",
+    "bytes": 85930,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-pushbutton-location-envelope",
+    "title": "Pushbutton location: curb and crosswalk reference lines",
+    "description": "A plan ties the 1.5–6 ft curb setback and 5 ft crosswalk-edge limit to the correct corner geometry and stop line.",
+    "alt": "A plan ties the 1.5–6 ft curb setback and 5 ft crosswalk-edge limit to the correct corner geometry and stop line.",
+    "category": "Pedestrian signals",
+    "view": "plan",
+    "topics": [
+      "signals",
+      "accessibility"
+    ],
+    "keywords": [
+      "4I.05",
+      "signals",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p04",
+        "match": "If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/4i/#4i05-p04",
+      "/ca-mutcd/4i/#4i05-p06"
+    ],
+    "sources": [
+      {
+        "id": "4i05-p04",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.05",
+        "paragraph": "04",
+        "status": "Guidance",
+        "quote": "If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds of force, should not require tight grasping, pinching, or twisting of the wrist, and should be conveniently located near each end of the crosswalks. Except as provided in Paragraphs 5 and 6 of this Section, pedestrian push buttons should be located to meet all of the following criteria (see Figure 4I-2): A.Unobstructed and accessible within one or more of the reach ranges specified in Section 308, and from a clear ground space as specified in Section 305, of the 2010 ADA Standards for Accessible Design; B.To provide a wheelchair accessible route from the push button to the ramp; C.On the side of the curb ramp which is farthest from the center of the intersection; D.Not greater than 10 feet from the edge of the associated curb ramp which is farther from the center of the intersection; E.Not greater than 5 feet from the outside edge of the marked crosswalk farthest from the center of the intersection; F.Not farther from the crosswalk than the stop line is, if present; G.Between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement); H.With the face of the push button parallel to the crosswalk to be used; I.At a mounting height of approximately 3.5 feet, but no more than 4 feet, above the sidewalk; J.Allowing a minimum 4-foot continuous clear width for a pedestrian access route; and K.Outside the flared side of the curb ramp, if present.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p04"
+      },
+      {
+        "id": "4i05-p06",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.05",
+        "paragraph": "06",
+        "status": "Guidance",
+        "quote": "Where there are physical constraints that make it impracticable to place the pedestrian push button between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement), it should not be farther than 10 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement).",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p06"
+      }
+    ],
+    "source_clause": "4I.05 ¶04 (Guidance): If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds of force, should not require tight grasping, pinching, or twisting of the wrist, and should be conveniently located near each end of the crosswalks. Except as provided in Paragraphs 5 and 6 of this Section, pedestrian push buttons should be located to meet all of the following criteria (see Figure 4I-2): A.Unobstructed and accessible within one or more of the reach ranges specified in Section 308, and from a clear ground space as specified in Section 305, of the 2010 ADA Standards for Accessible Design; B.To provide a wheelchair accessible route from the push button to the ramp; C.On the side of the curb ramp which is farthest from the center of the intersection; D.Not greater than 10 feet from the edge of the associated curb ramp which is farther from the center of the intersection; E.Not greater than 5 feet from the outside edge of the marked crosswalk farthest from the center of the intersection; F.Not farther from the crosswalk than the stop line is, if present; G.Between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement); H.With the face of the push button parallel to the crosswalk to be used; I.At a mounting height of approximately 3.5 feet, but no more than 4 feet, above the sidewalk; J.Allowing a minimum 4-foot continuous clear width for a pedestrian access route; and K.Outside the flared side of the curb ramp, if present.\n4I.05 ¶06 (Guidance): Where there are physical constraints that make it impracticable to place the pedestrian push button between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement), it should not be farther than 10 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement).",
+    "source_rules": [
+      "1.5–6 ft curb-face/shoulder/pavement setback; Guidance",
+      "5 ft maximum from outside crosswalk edge; Guidance",
+      "No farther from crosswalk than stop line; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-pushbutton-location-envelope.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-pushbutton-location-envelope.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-pushbutton-location-envelope.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              630,
+              650
+            ],
+            [
+              1050,
+              650
+            ]
+          ],
+          "label": "1.5–6 ft",
+          "source_ids": [
+            "4i05-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              630,
+              475
+            ],
+            [
+              630,
+              650
+            ]
+          ],
+          "label": "5 ft maximum",
+          "source_ids": [
+            "4i05-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+          ]
+        }
+      ]
+    },
+    "sha256": "772d6450ce925bc8447ac2e294831bd011572f14ceaf742069ad355e166e840c",
+    "bytes": 89718,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-pushbutton-height-clear-route",
+    "title": "Pushbutton height and the continuous clear route",
+    "description": "An elevation and plan distinguish button reach height from the minimum uninterrupted pedestrian access route.",
+    "alt": "An elevation and plan distinguish button reach height from the minimum uninterrupted pedestrian access route.",
+    "category": "Pedestrian signals",
+    "view": "section",
+    "topics": [
+      "signals",
+      "accessibility"
+    ],
+    "keywords": [
+      "4I.05",
+      "signals",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p04",
+        "match": "If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/4i/#4i05-p04"
+    ],
+    "sources": [
+      {
+        "id": "4i05-p04",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.05",
+        "paragraph": "04",
+        "status": "Guidance",
+        "quote": "If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds of force, should not require tight grasping, pinching, or twisting of the wrist, and should be conveniently located near each end of the crosswalks. Except as provided in Paragraphs 5 and 6 of this Section, pedestrian push buttons should be located to meet all of the following criteria (see Figure 4I-2): A.Unobstructed and accessible within one or more of the reach ranges specified in Section 308, and from a clear ground space as specified in Section 305, of the 2010 ADA Standards for Accessible Design; B.To provide a wheelchair accessible route from the push button to the ramp; C.On the side of the curb ramp which is farthest from the center of the intersection; D.Not greater than 10 feet from the edge of the associated curb ramp which is farther from the center of the intersection; E.Not greater than 5 feet from the outside edge of the marked crosswalk farthest from the center of the intersection; F.Not farther from the crosswalk than the stop line is, if present; G.Between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement); H.With the face of the push button parallel to the crosswalk to be used; I.At a mounting height of approximately 3.5 feet, but no more than 4 feet, above the sidewalk; J.Allowing a minimum 4-foot continuous clear width for a pedestrian access route; and K.Outside the flared side of the curb ramp, if present.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p04"
+      }
+    ],
+    "source_clause": "4I.05 ¶04 (Guidance): If pedestrian push buttons are used, they should be capable of easy activation requiring no more than 5 pounds of force, should not require tight grasping, pinching, or twisting of the wrist, and should be conveniently located near each end of the crosswalks. Except as provided in Paragraphs 5 and 6 of this Section, pedestrian push buttons should be located to meet all of the following criteria (see Figure 4I-2): A.Unobstructed and accessible within one or more of the reach ranges specified in Section 308, and from a clear ground space as specified in Section 305, of the 2010 ADA Standards for Accessible Design; B.To provide a wheelchair accessible route from the push button to the ramp; C.On the side of the curb ramp which is farthest from the center of the intersection; D.Not greater than 10 feet from the edge of the associated curb ramp which is farther from the center of the intersection; E.Not greater than 5 feet from the outside edge of the marked crosswalk farthest from the center of the intersection; F.Not farther from the crosswalk than the stop line is, if present; G.Between 1.5 and 6 feet from the face of the curb or from the outside edge of the shoulder (or if no shoulder exists, from the edge of the pavement); H.With the face of the push button parallel to the crosswalk to be used; I.At a mounting height of approximately 3.5 feet, but no more than 4 feet, above the sidewalk; J.Allowing a minimum 4-foot continuous clear width for a pedestrian access route; and K.Outside the flared side of the curb ramp, if present.",
+    "source_rules": [
+      "Approximately 3.5 ft and no more than 4 ft above sidewalk; Guidance",
+      "4 ft minimum continuous clear PAR; California Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1410.0,
+          477.5
+        ],
+        "length": 165.0,
+        "heading": 0.0,
+        "bounds": [
+          1379,
+          393,
+          1441,
+          562
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-pushbutton-height-clear-route.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-pushbutton-height-clear-route.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-pushbutton-height-clear-route.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              550,
+              510
+            ],
+            [
+              550,
+              860
+            ]
+          ],
+          "label": "≈3.5 ft; ≤4 ft",
+          "source_ids": [
+            "4i05-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1170,
+              570
+            ],
+            [
+              1660,
+              570
+            ]
+          ],
+          "label": "4 ft minimum clear",
+          "source_ids": [
+            "4i05-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=3"
+          ]
+        }
+      ]
+    },
+    "sha256": "d06f3362190015f278d981a3be216d05e5a95db426e83a190b94c6ece72e9528",
+    "bytes": 84610,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-aps-button-separation",
+    "title": "APS spacing: the 10 ft threshold and audible message",
+    "description": "A corner plan measures the recommended button separation and identifies the speech-message consequence for closer devices serving different phases.",
+    "alt": "A corner plan measures the recommended button separation and identifies the speech-message consequence for closer devices serving different phases.",
+    "category": "Accessible pedestrian signals",
+    "view": "plan",
+    "topics": [
+      "signals",
+      "accessibility"
+    ],
+    "keywords": [
+      "4I.05",
+      "4K.02",
+      "4K.03",
+      "signals",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p07",
+        "match": "Except as provided in Paragraph 8 of this Section, where two pedestrian push buttons are provided on the same "
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=4",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=2",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=4",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=2",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/4i/#4i05-p07",
+      "/ca-mutcd/4i/#4i05-p08",
+      "/ca-mutcd/4k/#4k02-p03",
+      "/ca-mutcd/4k/#4k03-p07"
+    ],
+    "sources": [
+      {
+        "id": "4i05-p07",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.05",
+        "paragraph": "07",
+        "status": "Guidance",
+        "quote": "Except as provided in Paragraph 8 of this Section, where two pedestrian push buttons are provided on the same corner of a signalized location, the push buttons should be separated by a distance of at least 10 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=4",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p07"
+      },
+      {
+        "id": "4i05-p08",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4I.05",
+        "paragraph": "08",
+        "status": "Option",
+        "quote": "Where there are physical constraints on a particular corner that make it impracticable to provide the 10-foot separation between the two pedestrian push buttons the push buttons may be placed closer together or on the same pole.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=4",
+        "page": "/ca-mutcd/4i/",
+        "anchor": "4i05-p08"
+      },
+      {
+        "id": "4k02-p03",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4K.02",
+        "paragraph": "03",
+        "status": "Standard",
+        "quote": "Except for the situation regarding simultaneous walk indications for all crosswalks, if two accessible pedestrian push buttons are placed less than 10 feet apart or on the same pole (see Paragraphs 7 and 8 in Section 4I.05), each accessible pedestrian push button shall be provided with the following features: A.A push button locator tone, B.A vibrotactile walk indication, C.A speech walk message for the WALKING PERSON (symbolizing WALK) indication (see Section 4K.03), and D.A speech push button information message (see Section 4K.05).",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=2",
+        "page": "/ca-mutcd/4k/",
+        "anchor": "4k02-p03"
+      },
+      {
+        "id": "4k03-p07",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4K.03",
+        "paragraph": "07",
+        "status": "Standard",
+        "quote": "Where two accessible pedestrian signals on one corner, or in a median, that are associated with different phases are placed less than 10 feet apart, the audible walk indication shall be a speech walk message (see Paragraph 3 in Section 4K.02). In all other cases, including at midblock crossings, on corners where only one accessible pedestrian signal is present, in a median, and on corners where two accessible pedestrian signals are separated by a distance of at least 10 feet, the audible walk indication shall be a percussive tone.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4k-a11y.pdf#page=3",
+        "page": "/ca-mutcd/4k/",
+        "anchor": "4k03-p07"
+      }
+    ],
+    "source_clause": "4I.05 ¶07 (Guidance): Except as provided in Paragraph 8 of this Section, where two pedestrian push buttons are provided on the same corner of a signalized location, the push buttons should be separated by a distance of at least 10 feet.\n4I.05 ¶08 (Option): Where there are physical constraints on a particular corner that make it impracticable to provide the 10-foot separation between the two pedestrian push buttons the push buttons may be placed closer together or on the same pole.\n4K.02 ¶03 (Standard): Except for the situation regarding simultaneous walk indications for all crosswalks, if two accessible pedestrian push buttons are placed less than 10 feet apart or on the same pole (see Paragraphs 7 and 8 in Section 4I.05), each accessible pedestrian push button shall be provided with the following features: A.A push button locator tone, B.A vibrotactile walk indication, C.A speech walk message for the WALKING PERSON (symbolizing WALK) indication (see Section 4K.03), and D.A speech push button information message (see Section 4K.05).\n4K.03 ¶07 (Standard): Where two accessible pedestrian signals on one corner, or in a median, that are associated with different phases are placed less than 10 feet apart, the audible walk indication shall be a speech walk message (see Paragraph 3 in Section 4K.02). In all other cases, including at midblock crossings, on corners where only one accessible pedestrian signal is present, in a median, and on corners where two accessible pedestrian signals are separated by a distance of at least 10 feet, the audible walk indication shall be a percussive tone.",
+    "source_rules": [
+      "10 ft minimum same-corner button separation; Guidance",
+      "Closer spacing under physical constraints; Option",
+      "Speech WALK for different phases below 10 ft; Standard with stated exceptions"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          650.0,
+          635.0
+        ],
+        "length": 50.0,
+        "heading": 180.0,
+        "bounds": [
+          639,
+          608,
+          661,
+          662
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      },
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1445.0,
+          600.0
+        ],
+        "length": 70.0,
+        "heading": 90.0,
+        "bounds": [
+          1408,
+          585,
+          1482,
+          615
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-aps-button-separation.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-aps-button-separation.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-aps-button-separation.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              650,
+              600
+            ],
+            [
+              1400,
+              600
+            ]
+          ],
+          "label": "10 ft minimum recommended",
+          "source_ids": [
+            "4i05-p07"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4i-a11y.pdf#page=4"
+          ]
+        }
+      ]
+    },
+    "sha256": "6394c969e7d9e21552df8d31afd91b9dc1cdd91d6477152ec72181a3a88923f7",
+    "bytes": 94032,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-phb-clear-sight-zone",
+    "title": "Pedestrian hybrid beacon: the clear sight zone",
+    "description": "Measure the recommended 100 ft advance and 20 ft downstream clearance from the corresponding marked-crosswalk edges.",
+    "alt": "Measure the recommended 100 ft advance and 20 ft downstream clearance from the corresponding marked-crosswalk edges.",
+    "category": "Pedestrian hybrid beacons",
+    "view": "plan",
+    "topics": [
+      "signals",
+      "crosswalks"
+    ],
+    "keywords": [
+      "4J.02",
+      "signals",
+      "crosswalks",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4j/",
+        "anchor": "4j02-p04",
+        "match": "When an engineering study finds that installation of a pedestrian hybrid beacon is justified, then: A.Parking "
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4j-a11y.pdf#page=2"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4j-a11y.pdf#page=2"
+    ],
+    "related": [
+      "/ca-mutcd/4j/#4j02-p04"
+    ],
+    "sources": [
+      {
+        "id": "4j02-p04",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4J.02",
+        "paragraph": "04",
+        "status": "Guidance",
+        "quote": "When an engineering study finds that installation of a pedestrian hybrid beacon is justified, then: A.Parking and other sight obstructions should be prohibited for at least 100 feet in advance of and at least 20 feet beyond the marked crosswalk, or site accommodations should be made through curb extensions or other techniques to provide adequate sight distance; and B.If installed within a signal system, the pedestrian hybrid beacon should be coordinated.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4j-a11y.pdf#page=2",
+        "page": "/ca-mutcd/4j/",
+        "anchor": "4j02-p04"
+      }
+    ],
+    "source_clause": "4J.02 ¶04 (Guidance): When an engineering study finds that installation of a pedestrian hybrid beacon is justified, then: A.Parking and other sight obstructions should be prohibited for at least 100 feet in advance of and at least 20 feet beyond the marked crosswalk, or site accommodations should be made through curb extensions or other techniques to provide adequate sight distance; and B.If installed within a signal system, the pedestrian hybrid beacon should be coordinated.",
+    "source_rules": [
+      "100 ft in advance and 20 ft beyond marked crosswalk; Guidance with site-accommodation alternative"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          600.0,
+          685.0
+        ],
+        "length": 180,
+        "heading": 90.0,
+        "bounds": [
+          508,
+          651,
+          692,
+          719
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-phb-clear-sight-zone.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-phb-clear-sight-zone.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-phb-clear-sight-zone.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              240,
+              485
+            ],
+            [
+              1120,
+              485
+            ]
+          ],
+          "label": "100 ft minimum in advance",
+          "source_ids": [
+            "4j02-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4j-a11y.pdf#page=2"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1220,
+              485
+            ],
+            [
+              1600,
+              485
+            ]
+          ],
+          "label": "20 ft min beyond",
+          "source_ids": [
+            "4j02-p04"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4j-a11y.pdf#page=2"
+          ]
+        }
+      ]
+    },
+    "sha256": "9bd62bbfcd7ce2c38cc5212e52d4a38a3f46ca1b806075e7dcc3fee336de2fc7",
+    "bytes": 90668,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-rrfb-indication-dimensions",
+    "title": "RRFB dimensions: illuminated area, gap, and housing",
+    "description": "An enlarged elevation separates each 5 × 2 in minimum illuminated rectangle from the 7 in clear gap and warning-sign containment boundary.",
+    "alt": "An enlarged elevation separates each 5 × 2 in minimum illuminated rectangle from the 7 in clear gap and warning-sign containment boundary.",
+    "category": "Rectangular rapid-flashing beacons",
+    "view": "detail",
+    "topics": [
+      "signals",
+      "crosswalks"
+    ],
+    "keywords": [
+      "4L.02",
+      "signals",
+      "crosswalks",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4l/",
+        "anchor": "4l02-p01",
+        "match": "Each RRFB unit shall consist of two rapidly-flashed rectangular-shaped yellow indications, each with an LED-ar"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+    ],
+    "related": [
+      "/ca-mutcd/4l/#4l02-p01",
+      "/ca-mutcd/4l/#4l02-p02"
+    ],
+    "sources": [
+      {
+        "id": "4l02-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4L.02",
+        "paragraph": "01",
+        "status": "Standard",
+        "quote": "Each RRFB unit shall consist of two rapidly-flashed rectangular-shaped yellow indications, each with an LED-array based pulsing light source. The size of each RRFB indication shall be at least 5 inches wide by at least 2 inches high.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1",
+        "page": "/ca-mutcd/4l/",
+        "anchor": "4l02-p01"
+      },
+      {
+        "id": "4l02-p02",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4L.02",
+        "paragraph": "02",
+        "status": "Standard",
+        "quote": "The two RRFB indications for each RRFB unit shall be aligned horizontally, with the longer dimension horizontal and with a minimum space between the two indications of at least 7 inches, measured from nearest edge of one indication to the nearest edge of the other indication. The outside edges of the RRFB indications, including any housings, shall not project beyond the outside edges of the W11-2, S1-1, or W11-15 sign that it supplements.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1",
+        "page": "/ca-mutcd/4l/",
+        "anchor": "4l02-p02"
+      }
+    ],
+    "source_clause": "4L.02 ¶01 (Standard): Each RRFB unit shall consist of two rapidly-flashed rectangular-shaped yellow indications, each with an LED-array based pulsing light source. The size of each RRFB indication shall be at least 5 inches wide by at least 2 inches high.\n4L.02 ¶02 (Standard): The two RRFB indications for each RRFB unit shall be aligned horizontally, with the longer dimension horizontal and with a minimum space between the two indications of at least 7 inches, measured from nearest edge of one indication to the nearest edge of the other indication. The outside edges of the RRFB indications, including any housings, shall not project beyond the outside edges of the W11-2, S1-1, or W11-15 sign that it supplements.",
+    "source_rules": [
+      "Each indication at least 5 in wide and 2 in high; Standard",
+      "7 in minimum clear edge-to-edge gap; Standard",
+      "Housing within warning-sign side edges; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-rrfb-indication-dimensions.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-rrfb-indication-dimensions.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-rrfb-indication-dimensions.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              805,
+              725
+            ],
+            [
+              945,
+              725
+            ]
+          ],
+          "label": "7 in min clear",
+          "source_ids": [
+            "4l02-p02"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              705,
+              765
+            ],
+            [
+              805,
+              765
+            ]
+          ],
+          "label": "5 in minimum",
+          "source_ids": [
+            "4l02-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1045,
+              725
+            ],
+            [
+              1045,
+              765
+            ]
+          ],
+          "label": "2 in minimum",
+          "source_ids": [
+            "4l02-p01"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    "sha256": "29590d7cc1818931fd8e5a7d4eb1a06f94b95bc4f5b1d7a93d9e8d3acb69f111",
+    "bytes": 98554,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-rrfb-mounting-exceptions",
+    "title": "RRFB placement: the exception to normal beacon spacing",
+    "description": "Three elevations distinguish normal 12 in beacon spacing from the two expressly permitted RRFB positions.",
+    "alt": "Three elevations distinguish normal 12 in beacon spacing from the two expressly permitted RRFB positions.",
+    "category": "Rectangular rapid-flashing beacons",
+    "view": "elevation",
+    "topics": [
+      "signals",
+      "crosswalks"
+    ],
+    "keywords": [
+      "4L.02",
+      "4S.01",
+      "signals",
+      "crosswalks",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4l/",
+        "anchor": "4l02-p04",
+        "match": "As a specific exception to Paragraph 6 of Section 4S.01, the RRFB unit associated with a post- mounted sign an"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4s-a11y.pdf#page=1"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1",
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4s-a11y.pdf#page=1"
+    ],
+    "related": [
+      "/ca-mutcd/4l/#4l02-p04",
+      "/ca-mutcd/4s/#4s01-p06"
+    ],
+    "sources": [
+      {
+        "id": "4l02-p04",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4L.02",
+        "paragraph": "04",
+        "status": "Option",
+        "quote": "As a specific exception to Paragraph 6 of Section 4S.01, the RRFB unit associated with a post- mounted sign and plaque may be located between and immediately adjacent to the bottom of the crossing warning sign and the top of the supplemental downward diagonal arrow plaque (or, in the case of a supplemental advance sign, the AHEAD or distance plaque) or within 12 inches above the crossing warning sign, rather than the recommended minimum of 12 inches above or below the sign assembly.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1",
+        "page": "/ca-mutcd/4l/",
+        "anchor": "4l02-p04"
+      },
+      {
+        "id": "4s01-p06",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4S.01",
+        "paragraph": "06",
+        "status": "Guidance",
+        "quote": "If used to supplement a warning or regulatory sign, the edge of the beacon signal housing should normally be located no closer than 12 inches outside of the nearest edge of the sign or from the nearest edge of any of the signs and plaques in a sign assembly.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4s-a11y.pdf#page=1",
+        "page": "/ca-mutcd/4s/",
+        "anchor": "4s01-p06"
+      }
+    ],
+    "source_clause": "4L.02 ¶04 (Option): As a specific exception to Paragraph 6 of Section 4S.01, the RRFB unit associated with a post- mounted sign and plaque may be located between and immediately adjacent to the bottom of the crossing warning sign and the top of the supplemental downward diagonal arrow plaque (or, in the case of a supplemental advance sign, the AHEAD or distance plaque) or within 12 inches above the crossing warning sign, rather than the recommended minimum of 12 inches above or below the sign assembly.\n4S.01 ¶06 (Guidance): If used to supplement a warning or regulatory sign, the edge of the beacon signal housing should normally be located no closer than 12 inches outside of the nearest edge of the sign or from the nearest edge of any of the signs and plaques in a sign assembly.",
+    "source_rules": [
+      "Normal beacon housing at least 12 in outside assembly; Guidance",
+      "RRFB within 12 in above warning sign or between sign and plaque; Option"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "FHWA-SHS2024-W16-7PL-21x15",
+        "kind": "diagonal-arrow-plaque",
+        "standard": "FHWA Standard Highway Signs, 2024 Edition, Release 3",
+        "figure": "3-203; W16-7P; 21 × 15 in",
+        "source_url": "https://mutcd.fhwa.dot.gov/kno-shs_2024-release-status/zip_files/2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip",
+        "source_member": "W16-07P Downward Diagonal Arrow (plaque)/W16-07PL Downward Diagonal Arrow (plaque) 21x15.svg",
+        "source_contour_sha256": "0fd36bbd9fda9156a8416ab25c9d90b1daf0185eeb74e6b3f5e4ee3bbaa5e5ee",
+        "source_sha256": "105f11eeb32cfb43b27e76c7489c284840301012ee526b7f602ca79f962492b8",
+        "direction": "left",
+        "source_size_inches": [
+          21,
+          15
+        ],
+        "bounds": [
+          1360,
+          640,
+          1580,
+          797.1428571428571
+        ],
+        "geometry_transform": "uniform scale; horizontal mirror only for right-pointing plaque"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-rrfb-mounting-exceptions.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-rrfb-mounting-exceptions.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-rrfb-mounting-exceptions.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              350,
+              413
+            ],
+            [
+              350,
+              530
+            ]
+          ],
+          "label": "12 in min",
+          "source_ids": [
+            "4s01-p06"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4s-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              900,
+              400
+            ],
+            [
+              900,
+              520
+            ]
+          ],
+          "label": "Within 12 in",
+          "source_ids": [
+            "4l02-p04"
+          ],
+          "statuses": [
+            "Option"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4l-a11y.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    "sha256": "3816e38af3db415ba3041188d8320a63c7562c59e05e1177030ba4adc568a4ad",
+    "bytes": 108252,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-signal-backplate-strip",
+    "title": "Backplate strip: measure width normal to the perimeter",
+    "description": "A front elevation and enlarged corner explain the optional 1–3 in retroreflective strip.",
+    "alt": "A front elevation and enlarged corner explain the optional 1–3 in retroreflective strip.",
+    "category": "Signal visibility",
+    "view": "detail",
+    "topics": [
+      "signals"
+    ],
+    "keywords": [
+      "4D.06",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d06-p21",
+        "match": "A yellow retroreflective strip with a minimum width of 1 inch and a maximum width of 3 inches may be placed al"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+    ],
+    "related": [
+      "/ca-mutcd/4d/#4d06-p21"
+    ],
+    "sources": [
+      {
+        "id": "4d06-p21",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "4D.06",
+        "paragraph": "21",
+        "status": "Option",
+        "quote": "A yellow retroreflective strip with a minimum width of 1 inch and a maximum width of 3 inches may be placed along the perimeter of the face of a signal backplate to project a rectangular appearance at night.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5",
+        "page": "/ca-mutcd/4d/",
+        "anchor": "4d06-p21"
+      }
+    ],
+    "source_clause": "4D.06 ¶21 (Option): A yellow retroreflective strip with a minimum width of 1 inch and a maximum width of 3 inches may be placed along the perimeter of the face of a signal backplate to project a rectangular appearance at night.",
+    "source_rules": [
+      "1–3 in yellow retroreflective perimeter strip; Option"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-signal-backplate-strip.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-signal-backplate-strip.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-signal-backplate-strip.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1100,
+              850
+            ],
+            [
+              1240,
+              850
+            ]
+          ],
+          "label": "1–3 in",
+          "source_ids": [
+            "4d06-p21"
+          ],
+          "statuses": [
+            "Option"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1610,
+              350
+            ],
+            [
+              1610,
+              490
+            ]
+          ],
+          "label": "1–3 in",
+          "source_ids": [
+            "4d06-p21"
+          ],
+          "statuses": [
+            "Option"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-4d-a11y.pdf#page=5"
+          ]
+        }
+      ]
+    },
+    "sha256": "19d0e458583cc0b200272daabe1d2fb8369f741e14a46f8da450d192f21b9716",
+    "bytes": 79880,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-sign-led-pitch-diameter",
+    "title": "Sign LEDs: pitch and diameter are different measurements",
+    "description": "Center-to-center pitch and individual edge-to-edge diameter are dimensioned independently within a sign-legend detail.",
+    "alt": "Center-to-center pitch and individual edge-to-edge diameter are dimensioned independently within a sign-legend detail.",
+    "category": "Sign design",
+    "view": "detail",
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2A.12",
+      "street-name-and-guide-signs",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a12-p08",
+        "match": "The application of LEDs to display sign legends or symbols shall use a maximum pitch of 20 millimeters to cove"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10"
+    ],
+    "related": [
+      "/ca-mutcd/2a/#2a12-p08",
+      "/ca-mutcd/2a/#2a12-p09"
+    ],
+    "sources": [
+      {
+        "id": "2a12-p08",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.12",
+        "paragraph": "08",
+        "status": "Standard",
+        "quote": "The application of LEDs to display sign legends or symbols shall use a maximum pitch of 20 millimeters to cover the stroke width of the letter or symbol.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a12-p08"
+      },
+      {
+        "id": "2a12-p09",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.12",
+        "paragraph": "09",
+        "status": "Standard",
+        "quote": "The LEDs shall not protrude outside the sign border or legend when used in such applications, shall have a maximum diameter of ¼ inch, and shall be the following colors based on the type of sign: A. red, with STOP, , DO NOT ENTER, or WRONG WAY signs. B. White, with other regulatory signs including YIELD signs . C. yellow, with warning signs. D. green, with guide signs. E. orange with temporary traffic control signs of warning type . F. , yellow, or fluorescent yellow-green, with pedestrian or bicycle warning signs.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a12-p09"
+      }
+    ],
+    "source_clause": "2A.12 ¶08 (Standard): The application of LEDs to display sign legends or symbols shall use a maximum pitch of 20 millimeters to cover the stroke width of the letter or symbol.\n2A.12 ¶09 (Standard): The LEDs shall not protrude outside the sign border or legend when used in such applications, shall have a maximum diameter of ¼ inch, and shall be the following colors based on the type of sign: A. red, with STOP, , DO NOT ENTER, or WRONG WAY signs. B. White, with other regulatory signs including YIELD signs . C. yellow, with warning signs. D. green, with guide signs. E. orange with temporary traffic control signs of warning type . F. , yellow, or fluorescent yellow-green, with pedestrian or bicycle warning signs.",
+    "source_rules": [
+      "20 mm maximum legend/symbol LED pitch; Standard",
+      "¼ in maximum LED diameter; Standard",
+      "No LED protrusion beyond applicable legend/border; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-sign-led-pitch-diameter.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-sign-led-pitch-diameter.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-sign-led-pitch-diameter.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              300,
+              500
+            ],
+            [
+              540,
+              500
+            ]
+          ],
+          "label": "20 mm max pitch",
+          "source_ids": [
+            "2a12-p08"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1290,
+              570
+            ],
+            [
+              1510,
+              570
+            ]
+          ],
+          "label": "¼ in maximum",
+          "source_ids": [
+            "2a12-p09"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=10"
+          ]
+        }
+      ]
+    },
+    "sha256": "97871388379294ca5de452ec42c4c14a730ae3f5f203ad5a2c7a9ac565e0f2ce",
+    "bytes": 96326,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-end-road-marker-datum",
+    "title": "End-of-roadway marker: use the traveled-way elevation",
+    "description": "An elevation on sloping ground shows why the 4 ft marker minimum is referenced to the near traveled-way edge.",
+    "alt": "An elevation on sloping ground shows why the 4 ft marker minimum is referenced to the near traveled-way edge.",
+    "category": "Object markers",
+    "view": "elevation",
+    "topics": [
+      "street-name-and-guide-signs"
+    ],
+    "keywords": [
+      "2C.73",
+      "street-name-and-guide-signs",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/2c/",
+        "anchor": "2c73-p05",
+        "match": "The minimum mounting height, measured vertically from the bottom of a Type 4 object marker to the elevation of"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2c-a11y.pdf#page=40"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2c-a11y.pdf#page=40"
+    ],
+    "related": [
+      "/ca-mutcd/2c/#2c73-p05"
+    ],
+    "sources": [
+      {
+        "id": "2c73-p05",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2C.73",
+        "paragraph": "05",
+        "status": "Standard",
+        "quote": "The minimum mounting height, measured vertically from the bottom of a Type 4 object marker to the elevation of the near edge of the traveled way, shall be 4 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2c-a11y.pdf#page=40",
+        "page": "/ca-mutcd/2c/",
+        "anchor": "2c73-p05"
+      }
+    ],
+    "source_clause": "2C.73 ¶05 (Standard): The minimum mounting height, measured vertically from the bottom of a Type 4 object marker to the elevation of the near edge of the traveled way, shall be 4 feet.",
+    "source_rules": [
+      "4 ft minimum from near traveled-way-edge elevation to marker bottom; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-end-road-marker-datum.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-end-road-marker-datum.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-end-road-marker-datum.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1155,
+              550
+            ],
+            [
+              1155,
+              700
+            ]
+          ],
+          "label": "4 ft minimum",
+          "source_ids": [
+            "2c73-p05"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2c-a11y.pdf#page=40"
+          ]
+        }
+      ]
+    },
+    "sha256": "15fe3bf22be1d84aad6a84a9f4c0a9c98f72f03262f14a6d62b3197e4024c984",
+    "bytes": 85834,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-rail-device-lateral-offsets",
+    "title": "Rail warning devices: curb, shoulder, and traveled-way offsets",
+    "description": "Three plans distinguish the controlling edge and show that the shoulder case must satisfy both lateral clearances.",
+    "alt": "Three plans distinguish the controlling edge and show that the shoulder case must satisfy both lateral clearances.",
+    "category": "Rail crossings",
+    "view": "plan",
+    "topics": [
+      "rail-crossings",
+      "signals"
+    ],
+    "keywords": [
+      "8D.01",
+      "rail-crossings",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d01-p07",
+        "match": "Where there is a curb, a horizontal offset of at least 2 feet shall be provided from the face of the vertical "
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+    ],
+    "related": [
+      "/ca-mutcd/8d/#8d01-p07",
+      "/ca-mutcd/8d/#8d01-p08",
+      "/ca-mutcd/8d/#8d01-p09"
+    ],
+    "sources": [
+      {
+        "id": "8d01-p07",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.01",
+        "paragraph": "07",
+        "status": "Standard",
+        "quote": "Where there is a curb, a horizontal offset of at least 2 feet shall be provided from the face of the vertical curb to the nearest part of the signal or automatic gate arm in its upright position. Where a cantilevered-arm flashing- light signal is used, the vertical clearance shall be at least 17 feet above the crown of the highway to the lowest point of the signal unit.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d01-p07"
+      },
+      {
+        "id": "8d01-p08",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.01",
+        "paragraph": "08",
+        "status": "Standard",
+        "quote": "Where there is a shoulder, but no curb, a horizontal offset of at least 2 feet from the edge of a paved shoulder shall be provided, with an offset of at least 6 feet from the edge of the traveled way.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d01-p08"
+      },
+      {
+        "id": "8d01-p09",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.01",
+        "paragraph": "09",
+        "status": "Standard",
+        "quote": "Where there is no curb or shoulder, the minimum horizontal offset shall be 6 feet from the edge of the traveled way.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d01-p09"
+      }
+    ],
+    "source_clause": "8D.01 ¶07 (Standard): Where there is a curb, a horizontal offset of at least 2 feet shall be provided from the face of the vertical curb to the nearest part of the signal or automatic gate arm in its upright position. Where a cantilevered-arm flashing- light signal is used, the vertical clearance shall be at least 17 feet above the crown of the highway to the lowest point of the signal unit.\n8D.01 ¶08 (Standard): Where there is a shoulder, but no curb, a horizontal offset of at least 2 feet from the edge of a paved shoulder shall be provided, with an offset of at least 6 feet from the edge of the traveled way.\n8D.01 ¶09 (Standard): Where there is no curb or shoulder, the minimum horizontal offset shall be 6 feet from the edge of the traveled way.",
+    "source_rules": [
+      "2 ft minimum from vertical curb face; Standard",
+      "2 ft from paved shoulder and 6 ft from traveled way without curb; Standard",
+      "6 ft from traveled way without curb or shoulder; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-rail-device-lateral-offsets.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-rail-device-lateral-offsets.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-rail-device-lateral-offsets.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              215,
+              510
+            ],
+            [
+              450,
+              510
+            ]
+          ],
+          "label": "2 ft minimum",
+          "source_ids": [
+            "8d01-p07"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              905,
+              510
+            ],
+            [
+              1020,
+              510
+            ]
+          ],
+          "label": "2 ft min",
+          "source_ids": [
+            "8d01-p08"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              785,
+              510
+            ],
+            [
+              1020,
+              510
+            ]
+          ],
+          "label": "6 ft minimum",
+          "source_ids": [
+            "8d01-p08"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1355,
+              510
+            ],
+            [
+              1590,
+              510
+            ]
+          ],
+          "label": "6 ft minimum",
+          "source_ids": [
+            "8d01-p09"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    "sha256": "cc50f0032454d7994df7bcbc80c2f92a42d213b4289af1e8bb978201771bb16b",
+    "bytes": 90736,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-rail-light-foundation-datums",
+    "title": "Rail flashing lights: center heights and foundation datum",
+    "description": "One elevation and a foundation detail tie the light centers and concrete top to the highway crown and local ground.",
+    "alt": "One elevation and a foundation detail tie the light centers and concrete top to the highway crown and local ground.",
+    "category": "Rail crossings",
+    "view": "elevation",
+    "topics": [
+      "rail-crossings",
+      "signals"
+    ],
+    "keywords": [
+      "8D.02",
+      "rail-crossings",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d02-p13",
+        "match": "The center-to-center distance between the two red lights in a flashing-light unit should be approximately 30 i"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3"
+    ],
+    "related": [
+      "/ca-mutcd/8d/#8d02-p13",
+      "/ca-mutcd/8d/#8d02-p14",
+      "/ca-mutcd/8d/#8d02-p15"
+    ],
+    "sources": [
+      {
+        "id": "8d02-p13",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.02",
+        "paragraph": "13",
+        "status": "Guidance",
+        "quote": "The center-to-center distance between the two red lights in a flashing-light unit should be approximately 30 inches.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d02-p13"
+      },
+      {
+        "id": "8d02-p14",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.02",
+        "paragraph": "14",
+        "status": "Guidance",
+        "quote": "The mounting height of the flashing-light units, measured from the center of the flashing-light unit housing to the elevation of the crown of the roadway, should be between 8 feet and 9 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d02-p14"
+      },
+      {
+        "id": "8d02-p15",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.02",
+        "paragraph": "15",
+        "status": "Guidance",
+        "quote": "The top of the support pole foundation should be no more than 4 inches above the surface of the ground .",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d02-p15"
+      }
+    ],
+    "source_clause": "8D.02 ¶13 (Guidance): The center-to-center distance between the two red lights in a flashing-light unit should be approximately 30 inches.\n8D.02 ¶14 (Guidance): The mounting height of the flashing-light units, measured from the center of the flashing-light unit housing to the elevation of the crown of the roadway, should be between 8 feet and 9 feet.\n8D.02 ¶15 (Guidance): The top of the support pole foundation should be no more than 4 inches above the surface of the ground .",
+    "source_rules": [
+      "Approximately 30 in between red-light centers; Guidance",
+      "8–9 ft light-center height above highway crown; Guidance",
+      "Foundation top at crown and at most 4 in above local ground; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-rail-light-foundation-datums.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-rail-light-foundation-datums.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-rail-light-foundation-datums.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              530,
+              420
+            ],
+            [
+              830,
+              420
+            ]
+          ],
+          "label": "Approximately 30 in",
+          "source_ids": [
+            "8d02-p13"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              530,
+              420
+            ],
+            [
+              530,
+              875
+            ]
+          ],
+          "label": "8–9 ft",
+          "source_ids": [
+            "8d02-p14"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1500,
+              720
+            ],
+            [
+              1500,
+              770
+            ]
+          ],
+          "label": "4 in max",
+          "source_ids": [
+            "8d02-p15"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=3"
+          ]
+        }
+      ]
+    },
+    "sha256": "77fd12e5ea96f20bea788b7ee69588e2504d2cba973d028b3e0262aac8bbdbbe",
+    "bytes": 96874,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-rail-gate-sheeting",
+    "title": "Gate-arm sheeting: stripe interval and the 32 ft break",
+    "description": "The arm is measured from the mast center; enlarged details distinguish 16 in horizontal stripe intervals from the 4 in and 2 in sheeting heights.",
+    "alt": "The arm is measured from the mast center; enlarged details distinguish 16 in horizontal stripe intervals from the 4 in and 2 in sheeting heights.",
+    "category": "Rail crossings",
+    "view": "detail",
+    "topics": [
+      "rail-crossings",
+      "signals"
+    ],
+    "keywords": [
+      "8D.03",
+      "rail-crossings",
+      "signals",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d03-p05",
+        "match": "Gate arms shall be fully retroreflective on both sides and shall have vertical stripes alternately red and whi"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+    ],
+    "related": [
+      "/ca-mutcd/8d/#8d03-p05"
+    ],
+    "sources": [
+      {
+        "id": "8d03-p05",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8D.03",
+        "paragraph": "05",
+        "status": "Standard",
+        "quote": "Gate arms shall be fully retroreflective on both sides and shall have vertical stripes alternately red and white at 16-inch intervals measured horizontally. The width (which becomes the height of the retroreflective sheeting when the automatic gate is in the down position) of the retroreflective sheeting on the front of the gate arm shall be at least 4 inches for the first 32 feet of gate arm length measured from the center of the gate mast. The front of the gate arm beyond 32 feet to the tip of the gate shall have retroreflective sheeting at least 2 inches in width.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4",
+        "page": "/ca-mutcd/8d/",
+        "anchor": "8d03-p05"
+      }
+    ],
+    "source_clause": "8D.03 ¶05 (Standard): Gate arms shall be fully retroreflective on both sides and shall have vertical stripes alternately red and white at 16-inch intervals measured horizontally. The width (which becomes the height of the retroreflective sheeting when the automatic gate is in the down position) of the retroreflective sheeting on the front of the gate arm shall be at least 4 inches for the first 32 feet of gate arm length measured from the center of the gate mast. The front of the gate arm beyond 32 feet to the tip of the gate shall have retroreflective sheeting at least 2 inches in width.",
+    "source_rules": [
+      "16 in stripe interval measured horizontally; Standard",
+      "At least 4 in sheeting height for first 32 ft from mast center; Standard",
+      "At least 2 in beyond 32 ft; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-rail-gate-sheeting.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-rail-gate-sheeting.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-rail-gate-sheeting.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              200,
+              400
+            ],
+            [
+              1280,
+              400
+            ]
+          ],
+          "label": "First 32 ft from mast center",
+          "source_ids": [
+            "8d03-p05"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              470,
+              745
+            ],
+            [
+              470,
+              865
+            ]
+          ],
+          "label": "4 in min",
+          "source_ids": [
+            "8d03-p05"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              1065,
+              770
+            ],
+            [
+              1065,
+              845
+            ]
+          ],
+          "label": "2 in min",
+          "source_ids": [
+            "8d03-p05"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1450,
+              755
+            ],
+            [
+              1600,
+              755
+            ]
+          ],
+          "label": "16 in",
+          "source_ids": [
+            "8d03-p05"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8d-a11y.pdf#page=4"
+          ]
+        }
+      ]
+    },
+    "sha256": "7ff36708d238e6a307989aaa68598736b6c69bc0a3c3555a3e8b7d5637326881",
+    "bytes": 101412,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-skew-track-clearance",
+    "title": "Skewed tracks: the 6 ft offset is perpendicular to the rail",
+    "description": "A skewed plan shows the rail-normal offset and the longer highway measurement used for minimum track clearance, with the no-gate stop-line case.",
+    "alt": "A skewed plan shows the rail-normal offset and the longer highway measurement used for minimum track clearance, with the no-gate stop-line case.",
+    "category": "Rail crossings",
+    "view": "plan",
+    "topics": [
+      "rail-crossings"
+    ],
+    "keywords": [
+      "8A.07",
+      "rail-crossings",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a07-p01",
+        "match": "The upstream point of the minimum track clearance distance is determined in the following manner: A.If an auto"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4"
+    ],
+    "related": [
+      "/ca-mutcd/8a/#8a07-p01",
+      "/ca-mutcd/8a/#8a07-p02"
+    ],
+    "sources": [
+      {
+        "id": "8a07-p01",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.07",
+        "paragraph": "01",
+        "status": "Support",
+        "quote": "The upstream point of the minimum track clearance distance is determined in the following manner: A.If an automatic gate is present on the approach, the upstream point is the portion of the automatic gate arm that is farthest from the nearest rail. B.If an automatic gate is not present on the approach, the upstream point is the portion of the stop line that is farthest from the nearest rail. C.If the roadway is not paved, the upstream point is the point that is farthest from the nearest rail that is 10 feet measured perpendicular from the nearest rail.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a07-p01"
+      },
+      {
+        "id": "8a07-p02",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.07",
+        "paragraph": "02",
+        "status": "Support",
+        "quote": "The downstream point of the minimum track clearance distance is 6 feet beyond the track(s) or the edge of the downstream highway-highway intersection, whichever is closer, and is measured perpendicular to the farthest rail, along the center line or edge line of the highway, as appropriate, to obtain the longer distance. Where an Exit Gate system (see Section 8D.05) is present, the downstream point is the point where the rear of the vehicle would be clear of the exit gate arm. In cases where the exit gate arm is not perpendicular to the highway, the distance is measured either along the center line or edge line of the highway, as appropriate, to obtain the longer distance.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a07-p02"
+      }
+    ],
+    "source_clause": "8A.07 ¶01 (Support): The upstream point of the minimum track clearance distance is determined in the following manner: A.If an automatic gate is present on the approach, the upstream point is the portion of the automatic gate arm that is farthest from the nearest rail. B.If an automatic gate is not present on the approach, the upstream point is the portion of the stop line that is farthest from the nearest rail. C.If the roadway is not paved, the upstream point is the point that is farthest from the nearest rail that is 10 feet measured perpendicular from the nearest rail.\n8A.07 ¶02 (Support): The downstream point of the minimum track clearance distance is 6 feet beyond the track(s) or the edge of the downstream highway-highway intersection, whichever is closer, and is measured perpendicular to the farthest rail, along the center line or edge line of the highway, as appropriate, to obtain the longer distance. Where an Exit Gate system (see Section 8D.05) is present, the downstream point is the point where the rear of the vehicle would be clear of the exit gate arm. In cases where the exit gate arm is not perpendicular to the highway, the distance is measured either along the center line or edge line of the highway, as appropriate, to obtain the longer distance.",
+    "source_rules": [
+      "6 ft downstream offset normal to farthest rail; Support definition",
+      "Upstream is the far edge of the stop line when no automatic gate; Support definition",
+      "Use centerline or edge line to obtain longer distance; Support definition"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "traffic_arrow_standard": "MUTCD / CA MUTCD source contours only",
+    "traffic_arrows": [
+      {
+        "symbol": "CT-A24A-TYPE-I-10FT",
+        "kind": "through",
+        "standard": "CA MUTCD 2026",
+        "figure": "3B-21(CA), Sheet 1 of 9",
+        "source_url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-3b-a11y.pdf",
+        "source_contour_sha256": "adcbd56998ff01dffdd3366cee63eae4e28e48b265fbcfde391603c5df9416af",
+        "center": [
+          1030.0,
+          885.0
+        ],
+        "length": 110.0,
+        "heading": 0.0,
+        "bounds": [
+          1008,
+          828,
+          1052,
+          942
+        ],
+        "geometry_transform": "uniform scale, rotation, optional mirror"
+      }
+    ],
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-skew-track-clearance.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-skew-track-clearance.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-skew-track-clearance.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              500,
+              333
+            ],
+            [
+              500,
+              808
+            ]
+          ],
+          "label": "Track clearance",
+          "source_ids": [
+            "8a07-p01",
+            "8a07-p02"
+          ],
+          "statuses": [
+            "Support"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4",
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4"
+          ]
+        },
+        {
+          "axis": "normal-to-rail",
+          "points": [
+            [
+              1100,
+              533.333
+            ],
+            [
+              1116.44,
+              434.69
+            ]
+          ],
+          "label": "6 ft perpendicular to farthest rail",
+          "source_ids": [
+            "8a07-p02"
+          ],
+          "statuses": [
+            "Support"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=4"
+          ]
+        }
+      ]
+    },
+    "sha256": "027c927923725eab5217d317a6ef5ad946d9b8ec36b57c9881fcf7fbea0eae67",
+    "bytes": 108524,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-adjacent-crossing-distances",
+    "title": "Adjacent tracks: measure between the inside rails",
+    "description": "The plan anchors the distance at the inside rails and maps the 100 ft and 200 ft guidance intervals without substituting track-center spacing.",
+    "alt": "The plan anchors the distance at the inside rails and maps the 100 ft and 200 ft guidance intervals without substituting track-center spacing.",
+    "category": "Rail crossings",
+    "view": "plan",
+    "topics": [
+      "rail-crossings"
+    ],
+    "keywords": [
+      "8A.08",
+      "rail-crossings",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a08-p03",
+        "match": "Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between"
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5"
+    ],
+    "related": [
+      "/ca-mutcd/8a/#8a08-p03",
+      "/ca-mutcd/8a/#8a08-p04",
+      "/ca-mutcd/8a/#8a08-p05",
+      "/ca-mutcd/8a/#8a08-p06"
+    ],
+    "sources": [
+      {
+        "id": "8a08-p03",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.08",
+        "paragraph": "03",
+        "status": "Guidance",
+        "quote": "Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is 100 feet or less, the grade crossings should be treated as one individual grade crossing.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a08-p03"
+      },
+      {
+        "id": "8a08-p04",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.08",
+        "paragraph": "04",
+        "status": "Guidance",
+        "quote": "Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is more than 100 feet and less than 200 feet, additional signs or other appropriate traffic control devices should be used to inform approaching road users of the long distance to cross the tracks.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a08-p04"
+      },
+      {
+        "id": "8a08-p05",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.08",
+        "paragraph": "05",
+        "status": "Guidance",
+        "quote": "Where active traffic control devices are installed between adjacent grade crossings that are more than 100 feet apart and less than 200 feet apart as measured along the highway between the inside rails, the operation of the devices should provide additional time for vehicles to clear the extended minimum track clearance distance (see Section 8A.07) that results from the closely-spaced grade crossings.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a08-p05"
+      },
+      {
+        "id": "8a08-p06",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "8A.08",
+        "paragraph": "06",
+        "status": "Guidance",
+        "quote": "Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is more than 200 feet, the grade crossings should be treated as individual grade crossings and traffic control devices should be installed between the grade crossings.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+        "page": "/ca-mutcd/8a/",
+        "anchor": "8a08-p06"
+      }
+    ],
+    "source_clause": "8A.08 ¶03 (Guidance): Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is 100 feet or less, the grade crossings should be treated as one individual grade crossing.\n8A.08 ¶04 (Guidance): Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is more than 100 feet and less than 200 feet, additional signs or other appropriate traffic control devices should be used to inform approaching road users of the long distance to cross the tracks.\n8A.08 ¶05 (Guidance): Where active traffic control devices are installed between adjacent grade crossings that are more than 100 feet apart and less than 200 feet apart as measured along the highway between the inside rails, the operation of the devices should provide additional time for vehicles to clear the extended minimum track clearance distance (see Section 8A.07) that results from the closely-spaced grade crossings.\n8A.08 ¶06 (Guidance): Where the shortest distance between the tracks at adjacent grade crossings, measured along the highway between the inside rails, is more than 200 feet, the grade crossings should be treated as individual grade crossings and traffic control devices should be installed between the grade crossings.",
+    "source_rules": [
+      "100 ft or less: treat as one crossing; Guidance",
+      "More than 100 ft and less than 200 ft: additional controls/time; Guidance",
+      "More than 200 ft: individual crossings; Guidance"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-adjacent-crossing-distances.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-adjacent-crossing-distances.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-adjacent-crossing-distances.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              455,
+              390
+            ],
+            [
+              1120,
+              390
+            ]
+          ],
+          "label": "d: between the inside rails",
+          "source_ids": [
+            "8a08-p03",
+            "8a08-p04",
+            "8a08-p05",
+            "8a08-p06"
+          ],
+          "statuses": [
+            "Guidance"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5",
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-8a-a11y.pdf#page=5"
+          ]
+        }
+      ]
+    },
+    "sha256": "719d2a67c65ed419e684bd2fb6f1a9c9f05d0c5e24e8a8a1073c185671cb7eb6",
+    "bytes": 106342,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  },
+  {
+    "id": "dimensioned-secondary-sign-projection",
+    "title": "Secondary signs: the 4 in sidewalk projection limit",
+    "description": "A primary-sign elevation and low-plaque detail distinguish the 7 ft height rule from the 4 in pedestrian-facility encroachment limit.",
+    "alt": "A primary-sign elevation and low-plaque detail distinguish the 7 ft height rule from the 4 in pedestrian-facility encroachment limit.",
+    "category": "Sign placement",
+    "view": "section",
+    "topics": [
+      "street-name-and-guide-signs",
+      "accessibility"
+    ],
+    "keywords": [
+      "2A.15",
+      "street-name-and-guide-signs",
+      "accessibility",
+      "dimensioned",
+      "orthographic"
+    ],
+    "jurisdiction": "California",
+    "edition": "California MUTCD 2026",
+    "source_placements": [
+      {
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p07",
+        "match": "The minimum height of signs, measured vertically from the bottom of the sign to the sidewalk shall be 7 feet."
+      }
+    ],
+    "source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13"
+    ],
+    "official_source_urls": [
+      "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13"
+    ],
+    "related": [
+      "/ca-mutcd/2a/#2a15-p07",
+      "/ca-mutcd/2a/#2a15-p08"
+    ],
+    "sources": [
+      {
+        "id": "2a15-p07",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "07",
+        "status": "Standard",
+        "quote": "The minimum height of signs, measured vertically from the bottom of the sign to the sidewalk shall be 7 feet.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p07"
+      },
+      {
+        "id": "2a15-p08",
+        "edition": "California MUTCD 2026",
+        "jurisdiction": "California",
+        "section": "2A.15",
+        "paragraph": "08",
+        "status": "Standard",
+        "quote": "If the bottom of a secondary sign that is mounted below another sign is mounted lower than 7 feet above a pedestrian sidewalk or pathway (see Section 6C.02), the secondary sign shall not project more than 4 inches into the pedestrian facility.",
+        "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13",
+        "page": "/ca-mutcd/2a/",
+        "anchor": "2a15-p08"
+      }
+    ],
+    "source_clause": "2A.15 ¶07 (Standard): The minimum height of signs, measured vertically from the bottom of the sign to the sidewalk shall be 7 feet.\n2A.15 ¶08 (Standard): If the bottom of a secondary sign that is mounted below another sign is mounted lower than 7 feet above a pedestrian sidewalk or pathway (see Section 6C.02), the secondary sign shall not project more than 4 inches into the pedestrian facility.",
+    "source_rules": [
+      "7 ft minimum above sidewalk; Standard",
+      "Secondary sign below 7 ft: 4 in maximum projection into facility; Standard"
+    ],
+    "drawing_basis": "Orthographic explanatory drawing; schematic geometry, source dimensions govern. No axonometric or perspective imagery.",
+    "source_scope": "California MUTCD 2026 active text; deleted portions of the marked-up source are excluded.",
+    "width": 1800,
+    "height": 1200,
+    "concept": true,
+    "dimensioned": true,
+    "src": "/illustrations/dimensioned-signals/dimensioned-secondary-sign-projection.webp",
+    "thumb": "/illustrations/dimensioned-signals/thumbs/dimensioned-secondary-sign-projection.webp",
+    "vector": "/illustrations/dimensioned-signals/dimensioned-secondary-sign-projection.svg",
+    "dimensions": {
+      "measurements": [
+        {
+          "axis": "vertical",
+          "points": [
+            [
+              350,
+              550
+            ],
+            [
+              350,
+              875
+            ]
+          ],
+          "label": "7 ft minimum",
+          "source_ids": [
+            "2a15-p07"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13"
+          ]
+        },
+        {
+          "axis": "horizontal",
+          "points": [
+            [
+              1380,
+              680
+            ],
+            [
+              1470,
+              680
+            ]
+          ],
+          "label": "4 in maximum",
+          "source_ids": [
+            "2a15-p08"
+          ],
+          "statuses": [
+            "Standard"
+          ],
+          "source_urls": [
+            "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/ca-mutcd/2026/2026-camutcd-2026-2a--a11y.pdf#page=13"
+          ]
+        }
+      ]
+    },
+    "sha256": "edd2d3a00fd762f1369699ac9c59a761e3713420ccb9ca206682a4300ff58b04",
+    "bytes": 91562,
+    "credit": "Street Design Studio dimensioned explanatory drawing. Dimensions retain the status and scope stated in the cited guidance."
+  }
+]

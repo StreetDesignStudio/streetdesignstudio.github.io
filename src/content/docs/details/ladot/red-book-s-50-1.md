@@ -17,7 +17,7 @@ tableOfContents: false
 
 ### Sheet 1 of 4 (page 27)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0027.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0027.webp" alt="S-50.1 sheet 1"></a><figcaption>Red Book S-50.1, sheet 1. <a href="/SoCal-Super-Standards/ladot/red-book/02-pages-17-32/#p27">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0027.webp"><img loading="lazy" src="/figs/ladot/red-book/p0027.webp" alt="S-50.1 sheet 1"></a><figcaption>Red Book S-50.1, sheet 1. <a href="/ladot/red-book/02-pages-17-32/#p27">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <p>Column headings: PROPOSED, EXISTING, EXISTING TO BE REMOVED.</p>
 <h5 class="dwg-sub">Legend entries (symbol meaning, with footnotes cited on the sheet)</h5>
@@ -43,7 +43,7 @@ tableOfContents: false
 
 ### Sheet 2 of 4 (page 28)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0028.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0028.webp" alt="S-50.1 sheet 2"></a><figcaption>Red Book S-50.1, sheet 2. <a href="/SoCal-Super-Standards/ladot/red-book/02-pages-17-32/#p28">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0028.webp"><img loading="lazy" src="/figs/ladot/red-book/p0028.webp" alt="S-50.1 sheet 2"></a><figcaption>Red Book S-50.1, sheet 2. <a href="/ladot/red-book/02-pages-17-32/#p28">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">Legend entries</h5>
 <ol class="dwg-notes">
@@ -72,7 +72,7 @@ tableOfContents: false
 
 ### Sheet 3 of 4 (page 29)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0029.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0029.webp" alt="S-50.1 sheet 3"></a><figcaption>Red Book S-50.1, sheet 3. <a href="/SoCal-Super-Standards/ladot/red-book/02-pages-17-32/#p29">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0029.webp"><img loading="lazy" src="/figs/ladot/red-book/p0029.webp" alt="S-50.1 sheet 3"></a><figcaption>Red Book S-50.1, sheet 3. <a href="/ladot/red-book/02-pages-17-32/#p29">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">Legend entries</h5>
 <ol class="dwg-notes">
@@ -99,7 +99,7 @@ tableOfContents: false
 
 ### Sheet 4 of 4 (page 30)
 
-<figure class="dfig"><a href="/SoCal-Super-Standards/figs/ladot/red-book/p0030.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/ladot/red-book/p0030.webp" alt="S-50.1 sheet 4"></a><figcaption>Red Book S-50.1, sheet 4. <a href="/SoCal-Super-Standards/ladot/red-book/02-pages-17-32/#p30">Open in the document</a>.</figcaption></figure>
+<figure class="dfig"><a href="/figs/ladot/red-book/p0030.webp"><img loading="lazy" src="/figs/ladot/red-book/p0030.webp" alt="S-50.1 sheet 4"></a><figcaption>Red Book S-50.1, sheet 4. <a href="/ladot/red-book/02-pages-17-32/#p30">Open in the document</a>.</figcaption></figure>
 <details class="ocr"><summary>Drawing Notes &amp; Specifications</summary>
 <h5 class="dwg-sub">Legend entries</h5>
 <ol class="dwg-notes">
@@ -126,4 +126,4 @@ tableOfContents: false
 <p>Sheet marking: 4 of 4. Drawing No. S-50.1.</p>
 </details>
 
-<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/SoCal-Super-Standards/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a><a class="xchip" href="/SoCal-Super-Standards/bulletins/caltrans-dib-82-06/"><b>DIB 82-06</b> Pedestrian Accessibility Guidelines for Highway Projects (with…<span>Caltrans bulletins</span></a><a class="xchip" href="/SoCal-Super-Standards/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/SoCal-Super-Standards/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/bikeways/">Bikeways and bicycle facilities</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/SoCal-Super-Standards/topics/accessibility/">Accessibility: curb ramps and accessible signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/SoCal-Super-Standards/keywords/#c-signal">traffic signal</a>, <a href="/SoCal-Super-Standards/keywords/#c-sighead">signal head</a>, <a href="/SoCal-Super-Standards/keywords/#c-mastarm">mast arm</a>, <a href="/SoCal-Super-Standards/keywords/#c-pedsig">pedestrian signal</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/SoCal-Super-Standards/keywords/#c-aps">accessible pedestrian signal</a>, <a href="/SoCal-Super-Standards/keywords/#c-pushbutton">pedestrian push button</a> &middot; <b>Electrical and lighting:</b> <a href="/SoCal-Super-Standards/keywords/#c-cabinet">controller cabinet</a>, <a href="/SoCal-Super-Standards/keywords/#c-pullbox">pull box</a> &middot; <b>Detection and communications:</b> <a href="/SoCal-Super-Standards/keywords/#c-loop">loop detector</a>, <a href="/SoCal-Super-Standards/keywords/#c-bikedet">bicycle detection</a></dd></div></dl></section>
+<section class="xidx-wrap" data-pagefind-weight="4"><h2 id="index-and-related">Related standards and index</h2><dl class="xidx"><div><dt>Related bulletins &amp; memos</dt><dd><a class="xchip" href="/bulletins/ladot-lpi-2021/"><b>CSC Leading Pedestrian Interval</b> Leading Pedestrian Interval<span>LADOT bulletins</span></a><a class="xchip" href="/bulletins/caltrans-dib-82-06/"><b>DIB 82-06</b> Pedestrian Accessibility Guidelines for Highway Projects (with…<span>Caltrans bulletins</span></a><a class="xchip" href="/bulletins/prowag-2023/"><b>PROWAG</b> Public Right-of-Way Accessibility Guidelines (36 CFR 1190)<span>Accessibility guidance</span></a></dd></div><div><dt>Topics</dt><dd><a class="kchip tchip" href="/topics/crosswalks/">Crosswalks and pedestrian crossings</a> <a class="kchip tchip" href="/topics/bikeways/">Bikeways and bicycle facilities</a> <a class="kchip tchip" href="/topics/signals/">Traffic signals and pedestrian signals</a> <a class="kchip tchip" href="/topics/accessibility/">Accessibility: curb ramps and accessible signals</a></dd></div><div><dt>Index entries</dt><dd><b>Traffic signals:</b> <a href="/keywords/#c-signal">traffic signal</a>, <a href="/keywords/#c-sighead">signal head</a>, <a href="/keywords/#c-mastarm">mast arm</a>, <a href="/keywords/#c-pedsig">pedestrian signal</a> &middot; <b>Pedestrians and accessibility:</b> <a href="/keywords/#c-aps">accessible pedestrian signal</a>, <a href="/keywords/#c-pushbutton">pedestrian push button</a> &middot; <b>Electrical and lighting:</b> <a href="/keywords/#c-cabinet">controller cabinet</a>, <a href="/keywords/#c-pullbox">pull box</a> &middot; <b>Detection and communications:</b> <a href="/keywords/#c-loop">loop detector</a>, <a href="/keywords/#c-bikedet">bicycle detection</a></dd></div></dl></section>

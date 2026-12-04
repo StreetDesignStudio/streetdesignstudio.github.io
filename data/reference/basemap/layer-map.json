@@ -1,0 +1,118 @@
+{
+ "note": "Element types the base map draws and the layer each goes on, following the site's sheet template (E- existing layers in gray, NOPLOT). At the start of a run the layers found in the designer's drawing replace these defaults; a default is created only when the drawing has no layer for that element.",
+ "types": {
+  "curb": {
+   "layer": "E-CURB",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "existing curb line and curb returns"
+  },
+  "driveway": {
+   "layer": "E-DRWY",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "driveway aprons and curb cuts in the sample style"
+  },
+  "centerline": {
+   "layer": "E-STRP-CNTR",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "yellow center lines, double yellow, TWLTL lines"
+  },
+  "laneline": {
+   "layer": "E-STRP-LANE",
+   "color": 8,
+   "linetype": "LANELN",
+   "plot": true,
+   "draws": "white lane lines, turn pocket lines, lane drop lines"
+  },
+  "edgeline": {
+   "layer": "E-STRP-EDGE",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "white and yellow edge lines, parking edge lines"
+  },
+  "bikeline": {
+   "layer": "E-STRP-BIKE",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "bike lane lines, buffer lines and buffer hatch lines"
+  },
+  "busline": {
+   "layer": "E-STRP-BUS",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "bus lane lines"
+  },
+  "crosswalk": {
+   "layer": "E-PMARK-XWLK",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "crosswalk lines and continental bars"
+  },
+  "stopline": {
+   "layer": "E-PMARK-STOP",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "stop lines, limit lines, yield lines"
+  },
+  "legend": {
+   "layer": "E-PMARK",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "arrows, words and symbols (site library blocks)"
+  },
+  "parking": {
+   "layer": "E-PMARK-PARK",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "parking stalls, T and L marks"
+  },
+  "curbpaint": {
+   "layer": "E-PMARK-CURB",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": true,
+   "draws": "painted curb (red, yellow, white, green, blue)"
+  },
+  "guide": {
+   "layer": "NOPLOT",
+   "color": 8,
+   "linetype": "Continuous",
+   "plot": false,
+   "draws": "lane centerlines for legend placement, offset guides, registration marks"
+  },
+  "review": {
+   "layer": "NOPLOT-REVIEW",
+   "color": 6,
+   "linetype": "Continuous",
+   "plot": false,
+   "draws": "review flags and low-confidence reads, each with its rule ID"
+  }
+ },
+ "longitudinal": [
+  "centerline",
+  "laneline",
+  "edgeline",
+  "bikeline",
+  "busline"
+ ],
+ "transverse": [
+  "stopline",
+  "crosswalk"
+ ],
+ "noplot": [
+  "guide",
+  "review"
+ ]
+}

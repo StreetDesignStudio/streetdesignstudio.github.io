@@ -5,8 +5,6 @@ sidebar:
   order: 11
 ---
 
-<figure class="vibe-hero"><a href="/SoCal-Super-Standards/figs/vibes/accessibility.webp"><img loading="lazy" src="/SoCal-Super-Standards/figs/vibes/accessibility.webp" alt="Pedestrian Safety Policy Framework" /></a><figcaption><strong>Pedestrian Safety Policy Framework</strong> <em>Municipal Vision Zero & Complete Streets resolution alignment</em></figcaption></figure>
-
 
 <div class="srcbar">FHWA Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations (STEP) &middot; July 2018, updated &middot; pages 36&ndash;38</div>
 
@@ -14,7 +12,6 @@ sidebar:
 
 ### Page 36 - Appendix A: Framework for a Resolution Supporting Pedestrian Safety
 
-<div class="pmeta">Topics: crosswalks</div>
 <div class="dtext"><p>29</p>
 <p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Appendix A: Framework for a Resolution Supporting Pedestrian Safety</p>
@@ -27,7 +24,6 @@ sidebar:
 
 ### Page 37 - 1. Example statistics that may raise awareness of pedestrian safety trends.
 
-<div class="pmeta">Topics: intersections</div>
 <div class="dtext"><p>30</p>
 <p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Appendix A: Framework for a Resolution Supporting Pedestrian Safety</p>
@@ -76,7 +72,6 @@ sidebar:
 
 ### Page 38 - SAMPLE LANGUAGE
 
-<div class="pmeta">Topics: crosswalks</div>
 <div class="dtext"><p>31</p>
 <p>Guide for Improving Pedestrian Safety at Uncontrolled Crossing Locations</p>
 <p>Appendix A: Framework for a Resolution Supporting Pedestrian Safety</p>

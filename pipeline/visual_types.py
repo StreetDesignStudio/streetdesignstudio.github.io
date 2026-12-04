@@ -1,15 +1,15 @@
 """Place an actual publisher's graphic beside a discussed facility type or chart."""
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import re
 
 # Display title, identifying terms, indexed source and designation, and what to look for.
 GROUPS={
 'bikeways':[
- ('Class I · Shared-use path',r'class i\b|shared.use paths?|bike paths?','Culver City CSDS 2025','CSDS p.46','The path has its own alignment away from motor traffic. Follow how the paths for walking and cycling connect at crossings.'),
- ('Class II · Bicycle lane',r'class ii\b|conventional (?:bike|bicycle) lanes?','Culver City CSDS 2025','CSDS p.45','A longitudinal stripe assigns roadway space to bicycles. Look for which side carries parking and which side carries moving traffic.'),
- ('Class III · Bicycle route',r'class iii\b|signed bike routes?','Culver City CSDS 2025','CSDS p.44','People riding and driving use the same travel space. Signs or shared-lane markings identify the route.'),
- ('Class IV · Separated bikeway',r'class iv\b|protected (?:bike|bicycle) lanes?|separated bikeways?','Culver City CSDS 2025','CSDS p.43','A physical element separates bicycle travel from the adjacent vehicle lane. Trace that separation up to intersections and driveways.'),
+ ('Class I · Shared-use path',r'class i\b(?:\s*[-·:/]\s*|\s+)(?:(?:separated|protected|buffered|shared.use|conventional)\s+)?(?:bikeway|bike|bicycle|path)|shared.use paths?|bike paths?','Culver City CSDS 2025','CSDS p.46','The path has its own alignment away from motor traffic. Follow how the paths for walking and cycling connect at crossings.'),
+ ('Class II · Bicycle lane',r'class ii\b(?:\s*[-·:/]\s*|\s+)(?:(?:separated|protected|buffered|shared.use|conventional)\s+)?(?:bikeway|bike|bicycle|path)|conventional (?:bike|bicycle) lanes?','Culver City CSDS 2025','CSDS p.45','A longitudinal stripe assigns roadway space to bicycles. Look for which side carries parking and which side carries moving traffic.'),
+ ('Class III · Bicycle route',r'class iii\b(?:\s*[-·:/]\s*|\s+)(?:(?:separated|protected|buffered|shared.use|conventional)\s+)?(?:bikeway|bike|bicycle|path)|signed bike routes?','Culver City CSDS 2025','CSDS p.44','People riding and driving use the same travel space. Signs or shared-lane markings identify the route.'),
+ ('Class IV · Separated bikeway',r'class iv\b(?:\s*[-·:/]\s*|\s+)(?:(?:separated|protected|buffered|shared.use|conventional)\s+)?(?:bikeway|bike|bicycle|path)|protected (?:bike|bicycle) lanes?|separated bikeways?','Culver City CSDS 2025','CSDS p.43','A physical element separates bicycle travel from the adjacent vehicle lane. Trace that separation up to intersections and driveways.'),
  ('Buffered bicycle lane',r'buffer(?:ed|.separated) (?:bike|bicycle) lanes?','Long Beach Std. Plans','LB 303','The painted buffer adds clearance alongside the bicycle lane. The stripes identify space between moving or parked vehicles and riders.'),
  ('Bicycle box',r'bike box(?:es)?|bicycle box(?:es)?','CA MUTCD 2026','Figure 9E-12','The waiting area sits ahead of stopped motor traffic. Follow the rider from the approach lane into the box.'),
  ('Two-stage turn box',r'two.stage (?:bicycle )?turn (?:queue )?box','CA MUTCD 2026','Figure 9E-10','The rider crosses one leg, turns in the waiting area, then crosses the second leg. The location of the box determines the waiting orientation.')],
@@ -51,6 +51,20 @@ GROUPS={
  ('Buffer-separated preferential lane',r'buffer.separated preferential','CA MUTCD 2026','Figure 3E-2','A marked buffer separates the lanes. Compare its boundaries with the allowable access points.'),
  ('Contiguous preferential lane',r'contiguous preferential','CA MUTCD 2026','Figure 3E-3','The preferential lane adjoins the general-purpose lane. The lane-line treatment identifies the boundary.')],
 }
+FIGREF=re.compile(r'\b(Figure|Table)\s+(\d[A-Z]-\d+(?:\s*\(CA\))?)(?![\w(])',re.I)
+
+# A city's supplemental drawings belong in that city's source material or a
+# cross-agency comparison. Exact citations are always resolved independently.
+LOCAL_SOURCES = {
+    'MPP 531':'ladot', 'Supp. Street Design Guide':'ladot', 'Complete Streets DG':'ladot',
+    'Culver City CSDS 2025':'culver-city', 'Burbank Std. Plans':'burbank', 'Long Beach Std. Plans':'long-beach',
+}
+
+
+def applies_to_route(source, section):
+    return source not in LOCAL_SOURCES or section in {LOCAL_SOURCES[source], 'topics', 'guides', 'bulletins'}
+
+
 
 def make_visuals(details):
     index={(r['src'],(r['type']+' ' if r['type'] in ('Figure','Table') else '')+r['num']):r for r in details}
@@ -64,12 +78,67 @@ def make_visuals(details):
     return groups,index
 
 
-def graphic(title,r,caption):
+def graphic(title,r,caption,compact=False):
     image=(r.get('full') or r['img']).replace('/thumbs/figs/','/figs/')
-    small = image.replace('/figs/','/thumbs/figs/',1)
-    if not Path('public',small.removeprefix('/SoCal-Super-Standards/')).is_file():
-        small = image
-    return (f'<figure class="type-example"><figcaption><strong>{escape(title)}</strong> {escape(caption)}</figcaption>'
-            f'<a class="type-preview" href="{image}" aria-label="Enlarge {escape(title,quote=True)}"><img src="{small}" loading="lazy" decoding="async" alt="{escape(title,quote=True)} — {escape(r["src"],quote=True)} {escape(r["num"],quote=True)}"></a>'
+    classes = 'type-example reading-example' if compact else 'type-example'
+    thumbnail = image.replace('/figs/', '/thumbs/figs/', 1)
+    preview = thumbnail if compact and Path('public'+thumbnail.removeprefix('')).is_file() else image
+    return (f'<figure class="{classes}"><figcaption><strong>{escape(title)}</strong> {escape(caption)}</figcaption>'
+            f'<a href="{image}"><img src="{preview}" loading="lazy" alt="{escape(title,quote=True)} — {escape(r["src"],quote=True)} {escape(r["num"],quote=True)}"></a>'
             f'<a class="source-sheet" href="{r["url"]}">{escape(r["src"])} · {escape(r["num"])} — open source</a></figure>')
 
+
+def within_articles(root,groups,index):
+    inserted=0
+    for path in root.rglob('*.md'):
+        section=path.relative_to(root).parts[0]
+        if section in {'topics','details','signs','markings','keywords','search'}:continue
+        body=path.read_text();head,sep,article=body.partition('\n---\n')
+        if not sep:continue
+        pieces=re.split(r'(?=^##(?:#)? )',article,flags=re.M); change=False
+        seen_on_page=set()
+        for i,block in enumerate(pieces):
+            # Analyze authored text, excluding existing images, OCR, navigation and linked indexes.
+            prose=re.sub(r'<(?:figure|nav|script|details)\b.*?</(?:figure|nav|script|details)>',' ',block,flags=re.S)
+            prose=unescape(re.sub('<[^>]+>',' ',prose))
+            examples=[]
+            edition='Federal MUTCD' if section=='mutcd' else 'CA MUTCD 2026' if section=='ca-mutcd' else None
+            heading=prose.split('\n',1)[0]
+            if not edition:
+                for family in groups.values():
+                    examples.extend(v for v in family if v[1].search(heading) and applies_to_route(v[2]['src'],section))
+            for kind,num in FIGREF.findall(prose):
+                number=re.sub(r'\s+','',num.upper())
+                key=kind.title()+' '+number
+                # Outside a manual, only resolve comparisons whose cited edition is explicit.
+                source=edition
+                if not edition:
+                    m=re.search(r'(Federal MUTCD|FHWA|CA MUTCD(?: 2026)?)\s*[,·:–-]?\s*'+re.escape(kind)+r'\s+'+re.escape(num),prose,re.I)
+                    source=('Federal MUTCD' if m and m[1].lower().startswith(('federal','fhwa')) else 'CA MUTCD 2026' if m else None)
+                r=index.get((source,key))
+                if r and (r.get('full') or r['img']) not in block:
+                    examples.append((key+' · '+r['title'],None,r,r['description'].split('. ',1)[-1]))
+            seen=set()
+            cards=[]
+            lines=block.splitlines(keepends=True)
+            paragraphs=[(j,unescape(re.sub('<[^>]+>',' ',line))) for j,line in enumerate(lines)
+                        if re.fullmatch(r'<p(?: [^>]*)?>.*</p>\s*',line)]
+            for title,term,r,caption in examples:
+                image=r.get('full') or r['img']
+                if image in seen or image in seen_on_page or ('src="'+image+'"') in block:continue
+                # Exact references in manual paragraphs get edition-specific citation cards.
+                if edition and term is None and any(title.split(' · ')[0] in text for _,text in paragraphs):
+                    continue
+                seen.add(image);seen_on_page.add(image)
+                card=graphic(title,r,caption,compact=True)
+                near=next((j for j,text in paragraphs if term and term.search(text)),None)
+                if near is None:
+                    cards.append(card)
+                else:
+                    lines[near]=lines[near].rstrip()+'\n'+card+'\n'
+                    change=True;inserted+=1
+            pieces[i]=''.join(lines)
+            if cards:
+                pieces[i]=pieces[i].rstrip()+'\n\n'+'\n'.join(cards)+'\n\n';change=True;inserted+=len(cards)
+        if change:path.write_text(head+sep+''.join(pieces))
+    return inserted

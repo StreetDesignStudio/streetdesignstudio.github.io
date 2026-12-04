@@ -2,7 +2,7 @@
 import json, os, re, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from striping_db import D, MARKERS
-BASE = "/SoCal-Super-Standards"
+BASE = ""
 esc = lambda t: html.escape(str(t), quote=False)
 items = {i["detail"].upper().replace("DETAIL ", ""): i for i in json.load(open("data/markings/items.json")) if i["kind"] == "line" and i["detail"].startswith("Detail")}
 figs = {}
@@ -62,7 +62,7 @@ if os.path.exists("data/caltrans_2026_details.json") and os.path.exists("data/do
     m = json.load(open("data/caltrans_2026_details.json"))
     for sheet, dets in m["sheets"].items():
         for dn in dets:
-            CT[dn] = (sheet, "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2026-" + sheet.lower() + "/")
+            CT[dn] = (sheet, "/details/caltrans/caltrans-std-plans-2026-" + sheet.lower() + "/")
     CT_DEL, CT_ED = set(m["deleted"]), "2026"
 else:
     CT_SHEETS = {
@@ -74,7 +74,7 @@ else:
     if os.path.exists("data/docs/caltrans__standard-plans-2018.json"):
         for sheet, dets in CT_SHEETS.items():
             for dn in dets.split():
-                CT[dn] = (sheet, "/SoCal-Super-Standards/details/caltrans/caltrans-std-plans-2018-" + sheet.replace("RSP ", "").lower() + "/")
+                CT[dn] = (sheet, "/details/caltrans/caltrans-std-plans-2018-" + sheet.replace("RSP ", "").lower() + "/")
 rows_html, data = [], []
 for rec in D:
     k = rec["d"]
@@ -121,6 +121,20 @@ tableOfContents: false
 ---
 
 <div class="srcbar">Source: CA MUTCD 2026, Section 3A.04 and Figures 3A-101(CA) to 3A-113(CA). The values below were read from the dimensioned details. Each drawing shows 96 ft of the pattern at the same scale, with line widths exaggerated. <a href="{BASE}/data/linetypes.json">Download the database (JSON)</a></div>
+
+<h2 id="cad-line-types">CAD line types</h2>
+
+Draw stripes, conduit and utility lines with line types, not blocks. Load a package with LINETYPE, Load, File.
+
+| Package | Line types | Units |
+|---|---|---|
+| [STRIPING-PLAN.lin]({BASE}/downloads/cad-tools/STRIPING-PLAN.lin) | Lane line (7 ft and 17 ft), two-way left-turn lane (12 ft and 36 ft), bike lane line (4 ft and 8 ft), cat track, dotted extension, and a remove pattern for each | Feet, LTSCALE 1 |
+| [SIGNAL-PLAN.lin]({BASE}/downloads/cad-tools/SIGNAL-PLAN.lin) | Existing and remove signal conduit, remove equipment, substructure, abandon, remove pedestrian phase, match line | Feet, LTSCALE 1 |
+| [SURVEY-UTILITY.lin]({BASE}/downloads/cad-tools/SURVEY-UTILITY.lin) | Electric, gas, water, telephone, fiber, storm drain and sewer lines (plain and painted), fences, top and toe of slope, flow line, edge of pavement | Plotted inches, PSLTSCALE 1 |
+
+Read from the line type tables of LA plan sets: a signing and striping plan, a traffic signal plan and a topographic survey.
+
+<h2 id="details">Caltrans striping details</h2>
 
 <div class="lt-filter">
 <input id="ltq" type="search" placeholder="Search: two-way left-turn, 12 ft, red-clear, bike lane, 45 mph...">
@@ -171,10 +185,11 @@ Details grouped by line and gap geometry.
       if(ok)n++;
     }});
     $('ltn').textContent=n+' of '+rows.length+' details';
-    const u=new URLSearchParams();
+    const url=new URL(location.href),u=url.searchParams;
+    ['q','fn','col','sp','ty'].forEach(key=>u.delete(key));
     if($('ltq').value.trim()) u.set('q',$('ltq').value.trim());
     if(fn) u.set('fn',fn); if(c) u.set('col',c); if(sp) u.set('sp',sp); if(ty) u.set('ty',ty);
-    history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash);
+    history.replaceState(history.state,'',url);
   }}
   const p=new URLSearchParams(location.search);
   if(p.get('q')) $('ltq').value=p.get('q');
