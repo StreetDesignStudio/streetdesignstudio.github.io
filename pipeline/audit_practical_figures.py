@@ -140,11 +140,64 @@ def render(rows,report):
     report['rendered']=len(shots)
     report['contacts']=(len(shots)+11)//12
 
+def package_active_figures(active,report):
+    """Package only reviewed outputs, never bundled input fonts or retired art."""
+    import hashlib,zipfile
+    archive=OUT/'SDS-144-engineering-figures.zip'
+    sent=set()
+    metadata=[]
+    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        z.writestr('README.md',
+                   'STREET DESIGN STUDIO — ENGINEERING FIGURE RELEASE\n'
+                   '144 active explanatory drawings from the passed review workflow.\n'
+                   'Drawings are SDS-authored explanations, NOT officially issued '
+                   'MUTCD, Caltrans, FHWA or LADOT standards.\n'
+                   "Consult each figure's publisher source and edition before design.\n"
+                   'This bundle excludes private source assets, fonts and retired art.\n')
+        for row in active:
+            metadata.append({k:row[k] for k in (
+                'id','title','description','src','thumb','vector',
+                'source_urls','source_document','source_scope','dimensions')
+                if k in row})
+            for field in ('src','thumb','vector'):
+                url=row.get(field)
+                if not url:
+                    continue
+                name=url.lstrip('/')
+                if '..' in Path(name).parts or not name.startswith('illustrations/'):
+                    raise ValueError('Invalid published illustration path: '+url)
+                file=ROOT/'public'/name
+                if not file.is_file():
+                    raise FileNotFoundError(file)
+                if name not in sent:
+                    z.write(file,name)
+                    sent.add(name)
+        z.writestr('active-source-manifest.json',
+                   json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
+    with zipfile.ZipFile(archive) as verified:
+        if verified.testzip():
+            raise ValueError('ZIP bundle failed CRC validation')
+        if sum(x['src'] in ('/'+n for n in sent) for x in active)!=144:
+            raise ValueError('Missing reviewed full-size images')
+        if sum(1 for x in active if x.get('vector'))<116:
+            raise ValueError('Expected editable source SVGs absent')
+    report['bundle']={
+        'name':archive.name,'files':len(sent),
+        'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
+        'bytes':archive.stat().st_size,
+        'webp':sum(name.endswith('.webp') for name in sent),
+        'svg':sum(name.endswith('.svg') for name in sent),
+    }
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--rendered',action='store_true')
     args=ap.parse_args();active=rows();report=check(active)
-    if args.rendered:render(active,report)
+    if args.rendered:
+        render(active,report)
+        if not report['errors']:
+            package_active_figures(active,report)
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/'engineering-review.json').write_text(json.dumps(report,indent=2)+'\n')
     summary=['# SDS active drawing audit',
