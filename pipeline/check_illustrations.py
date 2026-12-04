@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from PIL import Image
 from lxml import html
+from studio_illustrations import recipe_metadata
 
 dist=Path(sys.argv[1]) if len(sys.argv)>1 else Path('dist')
 manifest=json.loads((dist/'data/design-illustrations.json').read_text())
@@ -57,8 +58,8 @@ for row in rows:
         assert abs(sum(values)-dimensions['total_ft'])<.001 and all(v>0 for v in values), ('Width sum',key)
     # The back-in parking example must include the cited bicycle lane in the
     # actual modeled cross-section, not merely paint a stripe over parking.
+    geometry=recipe_metadata(row).get('geometry',[])
     if key == 'guidance-street-angled-parking-bike-space':
-        geometry=row.get('recipe',{}).get('geometry',[])
         streets=[g for g in geometry if g.get('kind')=='street']
         lane=[g for g in geometry if g.get('kind')=='bike_lane_check']
         assert len(streets)==1 and len(lane)==1, ('Missing bike geometry',key)
@@ -66,7 +67,7 @@ for row in rows:
         assert (s.get('lane_width_ft'),s.get('bike_ft'),s.get('parking_ft'))==(11,6,11),('Width mismatch',key)
         assert s.get('facility_order')=='travel-bike-parking' and s.get('curb_to_curb_ft')==56,('Wrong bicycle/stall ordering',key)
         assert lane[0]['width_ft']==6 and lane[0]['inner_edge_ft']==11 and lane[0]['outer_edge_ft']==17, ('Misplaced bicycle lane',key)
-    for feature in row.get('recipe',{}).get('geometry',[]):
+    for feature in geometry:
         if feature.get('kind')=='pavement_arrow':
             from mutcd_arrows import symbols
             names=symbols()
@@ -87,7 +88,7 @@ for row in rows:
             assert not figure.xpath('ancestor::*[contains(concat(" ",normalize-space(@class)," ")," prov ")]'), ('Inside official rule',key,route)
             # Every source-authored technical callout must remain readable as
             # real selectable HTML text, including when its raster is scaled down.
-            if row.get('dimension_rules') or row.get('annotations') or row.get('dimensions',{}).get('bands'):
+            if row.get('dimension_rules') or row.get('annotations') or row.get('dimensions',{}).get('bands') or row.get('dimensions',{}).get('measurements'):
                 panel=figure.xpath('.//details[contains(@class,"studio-figure-readable")]')
                 assert len(panel)==1 and panel[0].xpath('.//li'), ('No readable figure notes',key,route)
             images=figure.xpath('.//img')

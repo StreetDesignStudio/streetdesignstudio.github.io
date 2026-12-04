@@ -54,17 +54,19 @@ for key, entries in read(DIST/'data/lookup.json').items():
 for key, urls in boe.items():
     if len(urls)==1: targets[key]=next(iter(urls))
 sections={edition:{x['num'].upper():x['url'] for x in read(f'data/{edition}/sections.json')} for edition in ('mutcd','ca-mutcd')}
+from inline_examples import Artwork, BLOCKED, MANUALS, citation_manual
+manual_editions = {source: edition for edition, source in MANUALS.items()}
 figures={edition:{} for edition in sections}
 for row in read(DIST/'data/details.json'):
-    if row['type'] in ('Figure','Table'):
-        edition='mutcd' if row['src']=='Federal MUTCD' else 'ca-mutcd'
+    edition = manual_editions.get(row['src'])
+    if edition and row['type'] in ('Figure','Table'):
         figures[edition][row['type'].lower(),row['num'].upper().replace(' ','')]=row['url']
 titles='|'.join(re.escape(k) for k in sorted(targets,key=len,reverse=True))
 pattern=re.compile(r'(?<![\w/-])(?:(?P<web>https?://[^\s<>\x22\x27]+)|(?P<kind>Figure|Table)\s+(?P<fid>\d[A-Z]-\d+(?:\s*\(CA\))?)|(?P<section>(?:(?:CA|California|Federal) MUTCD\s+)?(?:Section\s+|§\s*)(?P<num>\d[A-Z]\.\d+(?:\(CA\))?))|'+titles+r')(?![\w/-]|\.\d)',re.I)
 tag_split=re.compile(r'(<!--.*?-->|</?[A-Za-z][^>]*>)',re.S)
 void={'br','hr','img','input','source','col','meta','link','wbr','area','embed','track'}
 exclude={'math','annotation','a','button','nav','code','pre','script','style','svg','textarea','select','del','summary','h1','h2','h3','h4','h5','h6'}
-from inline_examples import Artwork, BLOCKED
+nonprose = {'del','sup','code','math','pre','script','style'}
 from publisher_urls import partial_url
 artwork = Artwork(DIST)
 counts=defaultdict(int)
@@ -84,6 +86,7 @@ for page in DIST.rglob('*.html'):
     publisher_urls=False
     illustrated = set()
     paragraph_start = None
+    nearby_text = ''
     family = page.relative_to(DIST).parts[0]
     reading = family not in {'keywords','search','sources','signs','map'} and 'class="inline-examples"' not in body
     for token in tag_split.split(body):
@@ -91,6 +94,8 @@ for page in DIST.rglob('*.html'):
             tag=re.match(r'</?([\w-]+)',token)
             if tag:
                 name=tag[1].lower()
+                if name in {'p','li','td','th','div','h1','h2','h3','h4','h5','h6'}:
+                    nearby_text = ''
                 if name == 'p':
                     publisher_urls='data-publisher-urls' in token
                 if name == 'h2' and not token.startswith('</'):
@@ -112,9 +117,14 @@ for page in DIST.rglob('*.html'):
                     if name in stack:del stack[len(stack)-1-stack[::-1].index(name):]
                 elif name not in void and not token.endswith('/>'):stack.append(name)
             result.append(token);continue
+        # A publisher name may be styled or linked separately from the figure citation.
+        value = unescape(token)
+        before_token = nearby_text
+        if not nonprose.intersection(stack):
+            nearby_text = (nearby_text + value[-64:])[-64:]
         if not token.strip() or exclude.intersection(stack):
             result.append(token);continue
-        value=unescape(token); last=0; chunks=[]
+        last=0; chunks=[]
         for match in pattern.finditer(value):
             phrase=match[0]; url=targets.get(phrase.casefold())
             lastchar=match.end()
@@ -125,8 +135,8 @@ for page in DIST.rglob('*.html'):
                 lastchar=match.start()+len(phrase)
                 url=phrase
             if match['kind']:
-                edition='mutcd' if '/mutcd/' in route else 'ca-mutcd' if '/ca-mutcd/' in route else None
-                if edition:url=figures[edition].get((match['kind'].lower(),match['fid'].upper().replace(' ','')))
+                edition=citation_manual(before_token + value[:match.start()], family)
+                if edition in figures:url=figures[edition].get((match['kind'].lower(),match['fid'].upper().replace(' ','')))
             if match['section']:
                 edition='mutcd' if 'federal' in phrase.lower() or ('/mutcd/' in route and not re.search('CA|California',phrase)) else 'ca-mutcd'
                 url=sections[edition].get(match['num'].upper())

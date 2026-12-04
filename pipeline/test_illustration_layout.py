@@ -13,6 +13,24 @@ from illustrations_plans import Plan
 
 
 class LayoutAndMarkingTests(unittest.TestCase):
+    def test_topic_routing_accepts_named_and_structured_figure_recipes(self):
+        from studio_illustrations import family_key, home_topic, recipe_metadata
+
+        row = {'title': 'Lane width: stripe centers and clear pavement differ',
+               'keywords': ['lane width', 'measurement'],
+               'topics': ['striping-intersections'],
+               'recipe': 'orthographic-measurement-detail'}
+        self.assertEqual(family_key(row), 'lane width')
+        self.assertEqual(home_topic(row), 'striping-intersections')
+        self.assertEqual(family_key({**row, 'recipe': {'family': 'plan-boarding-island'}}),
+                         'boarding island')
+        self.assertEqual(family_key({**row, 'family_label': 'Roadway width'}), 'roadway width')
+        geometry = [{'kind': 'pavement_arrow'}]
+        self.assertEqual(recipe_metadata({'recipe': {'geometry': geometry}})['geometry'], geometry)
+        self.assertEqual(recipe_metadata(row), {})
+        with self.assertRaises(ValueError):
+            recipe_metadata({'id': 'malformed', 'recipe': []})
+
     def plan(self):
         p=Plan({'id':'test-source-geometry'})
         p.frontage=lambda *a,**kw:None
@@ -92,6 +110,23 @@ class LayoutAndMarkingTests(unittest.TestCase):
         self.assertIn('29 ft',sheet)
         self.assertIn('11 ft Bike zone',sheet)
         self.assertIn('10 ft Travel lane',sheet)
+        measurements={'dimensions':{'measurements':[
+            {'label':'8 ft minimum','statuses':['Standard'],'source_ids':['4d07-p03']},
+            {'label':'10 ft illustrated clearance'}]}}
+        markup=figure_readable_notes(measurements)
+        self.assertIn('8 ft minimum',markup)
+        self.assertIn('Standard',markup)
+        self.assertIn('4d07-p03',markup)
+        self.assertIn('10 ft illustrated clearance',markup)
+        self.assertIn('check source conditions',markup)
+        self.assertIn('diagram dimensions and rule status',markup)
+        combined={'dimension_rules':[{'label':'7 ft minimum','status':'Standard'}],
+                  'dimensions':{'measurements':[{'label':'7 ft minimum'},
+                                                {'label':'3 ft lateral offset'}]}}
+        combined_text=figure_readable_notes(combined)
+        self.assertIn('7 ft minimum',combined_text)
+        self.assertIn('3 ft lateral offset',combined_text)
+        self.assertEqual(combined_text.count('7 ft minimum'),1)
         self.assertEqual(figure_readable_notes({}),'')
 
 

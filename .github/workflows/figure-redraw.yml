@@ -17,6 +17,9 @@ on:
       - "pipeline/dimensioned_*.py"
       - "pipeline/illustration*.py"
       - "pipeline/audit_practical_figures.py"
+      - "pipeline/studio_illustrations.py"
+      - "pipeline/check_illustrations.py"
+      - "pipeline/test_illustration_layout.py"
       - "data/illustrations/**"
       - ".github/workflows/figure-redraw.yml"
 permissions:

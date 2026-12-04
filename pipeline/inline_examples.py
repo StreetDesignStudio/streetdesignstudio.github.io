@@ -12,7 +12,11 @@ from visual_types import GROUPS, applies_to_route
 MANUALS = {'mutcd': 'Federal MUTCD', 'ca-mutcd': 'CA MUTCD 2026'}
 NUMBER = r'\d[A-Z]-\d+(?:\s*\(CA\))?'
 CITATION = re.compile(r'\b(Figure|Table)s?\s+(' + NUMBER + r')(?![\w-])', re.I)
-CONTINUATION = re.compile(r'\s*(?:,\s*(?:and\s+)?|and\s+)(' + NUMBER + r')(?![\w-])', re.I)
+CONTINUATION = re.compile(
+    r'\s*(?:(?P<range>\bthrough\b|\bto\b|[–—])|,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+)'
+    r'\s*(?P<number>' + NUMBER + r')(?![\w-])', re.I)
+NUMERIC_ID = re.compile(r'(\d[A-Z]-)(\d+)(\(CA\))?')
+MANUAL_PREFIX = re.compile(r'\b(Federal MUTCD|FHWA MUTCD|CA MUTCD|California MUTCD)(?: 2026)?[\s,·:–—-]*$', re.I)
 # Only distinctive terms warrant an illustrative example without an explicit citation.
 APPLICATIONS = [
     (r'\bpedestrian push ?buttons?\b', 'Figure 4I-3'),
@@ -40,6 +44,22 @@ class Example:
     title: str
     url: str
     image: str
+
+
+def intermediate_ids(first, last):
+    """Only a range within the same chapter and designation implies intervening IDs."""
+    left = NUMERIC_ID.fullmatch(first)
+    right = NUMERIC_ID.fullmatch(last)
+    if left and right and (left[1], left[3]) == (right[1], right[3]):
+        for n in range(int(left[2]) + 1, int(right[2])):
+            yield f'{left[1]}{n}{left[3] or ""}'
+
+
+def citation_manual(prefix, route_family):
+    qualifier = MANUAL_PREFIX.search(prefix)
+    if qualifier:
+        return 'mutcd' if qualifier[1].lower().startswith(('federal','fhwa')) else 'ca-mutcd'
+    return route_family
 
 
 class Artwork:
@@ -123,19 +143,28 @@ class Artwork:
             removed.drop_tree()
         wording = ' '.join(paragraph.text_content().split())
         found = []
+        inferred = set()
         edition = MANUALS.get(group)
-        if edition:
-            for m in CITATION.finditer(wording):
-                cited_edition = edition
-                qualifier = re.search(r'(Federal MUTCD|FHWA MUTCD|CA MUTCD|California MUTCD)(?: 2026)?[, ·:]*$', wording[:m.start()], re.I)
-                if qualifier:
-                    cited_edition = MANUALS['mutcd' if qualifier[1].lower().startswith(('federal','fhwa')) else 'ca-mutcd']
-                kind = m[1].title()+' '
-                end = m.end()
-                found.append(self.numbers.get((cited_edition, kind+m[2].upper().replace(' ',''))))
-                while follow := CONTINUATION.match(wording, end):
-                    found.append(self.numbers.get((cited_edition, kind+follow[1].upper().replace(' ',''))))
-                    end = follow.end()
+        for m in CITATION.finditer(wording):
+            cited_edition = MANUALS.get(citation_manual(wording[:m.start()], group))
+            if not cited_edition:
+                continue
+            kind = m[1].title()+' '
+            end = m.end()
+            first = ''.join(m[2].upper().split())
+            found.append(self.numbers.get((cited_edition, kind+first)))
+            while follow := CONTINUATION.match(wording, end):
+                last = ''.join(follow['number'].upper().split())
+                record = self.numbers.get((cited_edition, kind+last))
+                if follow['range'] and found[-1] and record:
+                    for number in intermediate_ids(first, last):
+                        middle = self.numbers.get((cited_edition, kind+number))
+                        if middle:
+                            inferred.add(len(found))
+                            found.append(middle)
+                found.append(record)
+                first = last
+                end = follow.end()
         for href in paragraph.xpath('.//a/@href'):
             found.append(self.urls.get(route+href if href.startswith('#') else href))
         supplemental = not any(found) and not edition and len(wording.split()) >= 12
@@ -143,7 +172,10 @@ class Artwork:
             found = [record for term,record in self.applications
                      if applies_to_route(record.source,group) and term.search(wording)]
         cards = []
-        for record in found:
+        # Reserve the three preview slots for explicitly named records first.
+        # Return any intervening range members in their printed order.
+        for position in sorted(range(len(found)), key=lambda i: i in inferred):
+            record = found[position]
             if not record or record.url == route or record.url in seen:
                 continue
             if '/details/ladot/' in route and record.url.partition('#')[0] == route:
@@ -153,7 +185,8 @@ class Artwork:
                 continue
             seen.add(record.url)
             credit = ('Example · ' if supplemental else '')+record.source+' · '+record.number
-            cards.append(f'<a href="{escape(record.url)}"><img loading="lazy" decoding="async" src="{escape(src)}" alt=""><span><small>{escape(credit)}</small>{escape(record.title)}</span></a>')
+            card = f'<a href="{escape(record.url)}"><img loading="lazy" decoding="async" src="{escape(src)}" alt=""><span><small>{escape(credit)}</small>{escape(record.title)}</span></a>'
+            cards.append((position, card))
             if len(cards) >= 3:
                 break
-        return '<div class="inline-examples" data-pagefind-ignore>'+''.join(cards)+'</div>' if cards else ''
+        return '<div class="inline-examples" data-pagefind-ignore>'+''.join(card for _,card in sorted(cards))+'</div>' if cards else ''

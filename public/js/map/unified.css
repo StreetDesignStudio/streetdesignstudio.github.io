@@ -103,3 +103,73 @@ html:has(.unified-map) .sl-menu-button{display:none}
 @media(max-width:759px){.um-place-controls{grid-template-columns:1fr 1.25fr;gap:.4rem .5rem}.um-place-controls label:last-child{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;gap:.5rem}.um-place-controls label{font-size:.73rem}.um-place-controls select{min-height:2rem;padding:.3rem;font-size:.82rem}.um-search-row{gap:.45rem .7rem;font-size:.75rem}.um-search-row .atlas-search{flex-basis:100%;min-width:0}.um-search-row .atlas-search input{font-size:16px;min-height:2.2rem}.um-inspect{font-size:.75rem!important}.um-workspace{height:65dvh;min-height:28rem;max-height:43rem}.um-layer-panel{top:.45rem;left:.45rem;right:.45rem;width:auto;max-height:calc(100% - 4.6rem)}.um-layer-panel.folded{right:auto}.um-layer-body{padding:.5rem .65rem}.um-map-actions,.um-layer-panel.folded~.um-map-actions{top:.45rem;left:5.9rem;right:.45rem;max-width:none;justify-content:flex-end;gap:.25rem}.um-map-actions button{font-size:.7rem;padding:.3rem .4rem;min-height:2.2rem}.um-detail-panel{top:auto;right:0;left:0;bottom:0;width:auto;max-width:none;max-height:55%;border-radius:.6rem .6rem 0 0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}.um-card-header{padding:.25rem .4rem}.um-card-header button{min-height:2rem}.unified-map #card-body,.unified-map #atlas-report{padding:.65rem}.unified-map h2{font-size:1.08rem}.unified-map .pill{font-size:.65rem;bottom:2.1rem;left:.45rem;max-width:calc(100% - 4rem)}.um-code-filter{font-size:.7rem;bottom:2.1rem;max-width:calc(100% - 4rem)}.um-place-label{font-size:10px}.um-footer{font-size:.7rem}.unified-map .maplibregl-ctrl-bottom-left,.unified-map .maplibregl-ctrl-bottom-right{bottom:.05rem}.um-search-results{max-height:15rem}}
 @media(prefers-reduced-motion:reduce){.unified-map *{scroll-behavior:auto!important}}
 @media print{.um-layer-panel,.um-map-actions,.um-code-filter,.um-search-row,.um-task-presets,.unified-map .maplibregl-ctrl{display:none}.um-workspace{height:24rem}.um-detail-panel{position:relative;max-height:none;width:auto;max-width:none;inset:auto;box-shadow:none}.unified-map #atlas-report,.unified-map #card-body{overflow:visible}.um-footer{display:block}}
+
+/* =========================================================================
+   Esri / ArcGIS Online Calcite Theme + 4 Distinct Workflow Flows
+   ========================================================================= */
+.esri-arcgis-theme {
+  --esri-blue: #0079C1;
+  --esri-blue-dark: #005E95;
+  --esri-bg: #F8F8F8;
+  --esri-surface: #FFFFFF;
+  --esri-border: #D4D4D4;
+  --esri-ink: #2B2B2B;
+  --esri-muted: #595959;
+  font-family: "Avenir Next", "Albert Sans", system-ui, -apple-system, sans-serif;
+}
+.esri-flow-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 8px 14px; background: var(--esri-surface); border: 1px solid var(--esri-border);
+  border-bottom: 2px solid var(--esri-blue); border-radius: 4px 4px 0 0; margin-bottom: 0;
+}
+.esri-brand { display: flex; align-items: center; gap: 8px; color: var(--esri-ink); }
+.esri-brand strong { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+.esri-brand small { font-size: 11px; color: var(--esri-muted); border-left: 1px solid var(--esri-border); padding-left: 8px; }
+.esri-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--esri-blue); display: inline-block; }
+.esri-flow-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.esri-flow-btn {
+  border: 1px solid var(--esri-border); background: var(--esri-bg); color: var(--esri-ink);
+  padding: 6px 12px; border-radius: 2px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.esri-flow-btn:hover { background: #EDEDED; border-color: #B0B0B0; }
+.esri-flow-btn.active { background: var(--esri-blue); border-color: var(--esri-blue); color: #FFFFFF; }
+.esri-flow-btn.esri-flow-cad { border-color: #00574A; color: #00574A; background: #F0F9F6; }
+.esri-flow-btn.esri-flow-cad.active { background: #00574A; border-color: #00574A; color: #FFFFFF; }
+
+/* Distinct workflow visibility: Standards picker surfaces cleanly in Standards flow; Feature Filters in Data flow */
+.esri-arcgis-theme:not([data-map-flow="standards"]) .um-place-controls { display: none; }
+.esri-arcgis-theme[data-map-flow="standards"] .um-place-controls {
+  display: flex; background: #F0F7FC; border: 1px solid #B6D8EE; border-top: none; padding: 10px 14px;
+}
+.esri-arcgis-theme[data-map-flow="standards"] .um-task-presets,
+.esri-arcgis-theme[data-map-flow="export"] .um-task-presets,
+.esri-arcgis-theme[data-map-flow="cad-viewer"] .um-task-presets { display: none; }
+
+.esri-arcgis-theme .um-search-row {
+  background: var(--esri-bg); border: 1px solid var(--esri-border); border-top: none;
+  padding: 7px 14px; border-radius: 0;
+}
+.esri-arcgis-theme .um-task-presets {
+  background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
+  padding: 8px 14px; border-radius: 0;
+}
+.esri-arcgis-theme [data-map-task][aria-pressed="true"] {
+  background: var(--esri-blue) !important; border-color: var(--esri-blue) !important; color: #FFFFFF !important;
+}
+.esri-arcgis-theme .um-layer-panel,
+.esri-arcgis-theme .um-cad-panel,
+.esri-arcgis-theme .um-detail-panel {
+  background: var(--esri-surface); border: 1px solid var(--esri-border); border-radius: 2px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+.esri-arcgis-theme .um-cad-header {
+  border-bottom: 2px solid var(--esri-blue); padding-bottom: 6px;
+}
+.esri-arcgis-theme .esri-primary-cta {
+  outline: 2px solid var(--esri-blue); outline-offset: 1px; font-weight: 800;
+}
+.esri-cad-sym {
+  width: 15px; height: 15px; object-fit: contain; vertical-align: middle;
+  background: #FFFFFF; border: 1px solid #D4D4D4; border-radius: 50%; padding: 1px; margin-right: 4px;
+}

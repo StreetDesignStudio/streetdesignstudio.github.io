@@ -365,14 +365,37 @@ def figure_readable_notes(row):
             amount=float(band['width_ft'])
             name=html.escape(str(band['label']))
             entries.append(f'<li><strong>{amount:g} ft {name}</strong></li>')
+    # Publisher-anchored signal and marking diagrams carry their numerical
+    # relationships in measurements, even without separate dimension_rules.
+    # Make the actual recorded labels accessible beside the source image.
+    measurements=(row.get('dimensions') or {}).get('measurements') or []
+    seen={str(rule.get('label','')).strip().casefold()
+          for rule in rules if isinstance(rule,dict)}
+    for measure in measurements:
+        if not isinstance(measure,dict) or not measure.get('label'):
+            continue
+        label_raw=str(measure['label']).strip()
+        if label_raw.casefold() in seen:
+            continue
+        seen.add(label_raw.casefold())
+        label=html.escape(label_raw)
+        statuses=measure.get('statuses') or []
+        status=(', '.join(str(s) for s in statuses) if statuses else
+                'illustrated value; check source conditions')
+        sources=measure.get('source_ids') or []
+        cite=(' · source '+', '.join(html.escape(str(x)) for x in sources)
+              if sources else '')
+        entries.append(f'<li><strong>{label}</strong> '
+                       f'<span>({html.escape(status)}{cite})</span></li>')
     if not entries:
         return ''
     title=('Dimensions and their status' if rules else
            'Numbered figure notes' if row.get('annotations') else
-           'Facility widths from left to right')
+           'Facility widths from left to right' if bands else
+           'Diagram dimensions and rule status')
     return ('<details class="studio-figure-readable">'
             f'<summary>Read {html.escape(title).lower()} as text</summary>'
-            f'<ol>{"".join(entries[:24])}</ol></details>')
+            f'<ol>{"".join(entries)}</ol></details>')
 
 
 def card(row, compact=False, hidden=False):
@@ -405,8 +428,18 @@ def plain(value):
     return html.unescape(re.sub(r'\s+', ' ', value)).strip()
 
 
+def recipe_metadata(row):
+    """Named renderers store their metadata on the figure itself."""
+    recipe = row.get('recipe')
+    if recipe is None or isinstance(recipe, str):
+        return {}
+    if not isinstance(recipe, dict):
+        raise ValueError(f'Unexpected illustration recipe on {row.get("id", "unknown figure")}: {type(recipe).__name__}')
+    return recipe
+
+
 def family_key(row):
-    value = (row.get('family_label') or row.get('family') or row.get('recipe', {}).get('family')
+    value = (row.get('family_label') or row.get('family') or recipe_metadata(row).get('family')
              or (row.get('keywords') or [row['title']])[0])
     value = re.sub(r'^(?:axo|section|plan)-', '', value)
     return normalized(value)
@@ -556,10 +589,11 @@ def target_bounds(text, target):
     if anchor:
         hit = re.search(r'\bid=["\']' + re.escape(anchor) + r'["\']', text)
         if not hit:
-            hit = next((m for m in re.finditer(r'^#{2,6}\s+([^\n]+)$', text, re.M)
-                        if normalized(m[1]).replace(' ', '-') == anchor), None)
-        if not hit:
-            return None
+            # Starlight removes punctuation from authored headings. A numbered
+            # section such as "(Section 5.3)" therefore ends in "section-53".
+            heading = next((m for m in re.finditer(r'^#{2,6}[ \t]+([^\n]+)$', text, re.M)
+                            if re.sub(r'[^\w\s-]', '', plain(m[1]).lower()).replace(' ', '-') == anchor), None)
+            return section_bounds(text, heading.start()) if heading else None
         if re.fullmatch(r'p\d+', anchor):
             # Imported publication pages contain their own H4/H5 headings.
             # Their stable page anchor owns all of those subsections, ending
@@ -577,6 +611,58 @@ def target_bounds(text, target):
             if re.match(r'<span\b', anchor_tag) and following and following.start() < 240:
                 start, end = section_bounds(text, hit.end() + following.start())
     return start, end
+
+
+def markdown_source_target(section, phrase):
+    """Keep diagrams outside the Markdown table, list or paragraph supplying a clause."""
+    # Keep original offsets, but never place a diagram using a code example,
+    # comment or deleted source clause.
+    ignored = (r'^ {0,3}(?P<fence>`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}(?P=fence)[ \t]*$|\Z)'
+               r'|<!--.*?-->|<(?P<tag>pre|code|del)\b[^>]*>.*?</(?P=tag)>|~~[^\n]+?~~')
+    visible = re.sub(ignored, lambda m: re.sub(r'[^\n]', ' ', m[0]), section, flags=re.M | re.S | re.I)
+    # GFM headers and delimiter rows must have the same number of cells.
+    # An escaped pipe is literal cell content. Extra body cells are not rendered.
+    row = r'(?! {0,3}(?:#{1,6}[ \t]|[<>]|`{3,}|~{3,}))(?=[^\n]*\|)[^\n]+'
+    table = rf'^{row}\n[ \t:|\-]+$(?:\n{row})*'
+    matches = []
+
+    def hide_table(group):
+        rows = []
+        for line in group[0].splitlines():
+            cells = re.split(r'(?<!\\)\|', line.strip())
+            if cells[0] == '':
+                cells = cells[1:]
+            if cells and cells[-1] == '':
+                cells.pop()
+            rows.append(cells)
+        header, divider, *body = rows
+        if (not header or len(header) != len(divider)
+                or not all(re.fullmatch(r':?-+:?', cell.strip()) for cell in divider)):
+            return group[0]
+        if phrase and any(f' {phrase} ' in f' {normalized(plain(cell))} '
+                          for cells in [header, *body] for cell in cells[:len(header)]):
+            matches.append(group.span())
+        # Exclude table markup from the prose fallback, which could otherwise
+        # join text across cells in a table written without outer pipes.
+        return re.sub(r'[^\n]', ' ', group[0])
+
+    visible = re.sub(table, hide_table, visible, flags=re.M)
+    bullet = r'(?:[-+*]|\d{1,9}[.)])[ \t]+'
+    first = rf'^ {{0,3}}{bullet}'
+    # Directly listed and indented continuation lines can follow a blank line.
+    # An unindented prose continuation belongs to the item on the next line only.
+    continuation = rf'(?:[ \t]*\n)*(?: {{0,3}}{bullet}|[ \t]+(?=\S))|(?=[A-Za-z0-9])'
+    listing = rf'{first}[^\n]+(?:\n(?:{continuation})[^\n]+)*'
+    for group in re.finditer(listing, visible, re.M):
+        items = re.split(rf'^[ \t]*{bullet}', group[0], flags=re.M)
+        if phrase and any(f' {phrase} ' in f' {normalized(plain(item))} ' for item in items):
+            matches.append(group.span())
+    paragraph = r'^(?![#<|>*\-\d])[A-Za-z][^\n]*(?:\n(?!\n|[#<|>*])[A-Za-z][^\n]*)*'
+    for group in re.finditer(paragraph, visible, re.M):
+        if len(plain(group[0])) > 35 and (not phrase or phrase in normalized(plain(group[0]))):
+            matches.append(group.span())
+            break
+    return min(matches) if matches else None
 
 
 def find_target(text, target):
@@ -597,14 +683,13 @@ def find_target(text, target):
     candidates.sort(key=lambda match: (match.start(), match.end()))
     if phrase:
         candidates = [m for m in candidates if normalized(phrase) in normalized(plain(re.sub(r'<del\b[^>]*>.*?</del>', '', m[0], flags=re.S)))]
-    if not candidates:
-        candidates = [m for m in re.finditer(r'(?m)^(?![#<|>*\-\d])[A-Za-z][^\n]*(?:\n(?!\n|[#<|>*])[A-Za-z][^\n]*)*', text[start:end])
-                      if len(plain(m[0])) > 35 and (not phrase or normalized(phrase) in normalized(plain(m[0])))]
-    if not candidates:
+    chosen = candidates[0].span() if candidates else None
+    if chosen is None:
+        chosen = markdown_source_target(text[start:end], normalized(phrase))
+    if chosen is None:
         return None
-    chosen = candidates[0]
-    pos = start + chosen.end()
-    bounds = (start, end) if anchor else section_bounds(text, start + chosen.start())
+    pos = start + chosen[1]
+    bounds = (start, end) if anchor else section_bounds(text, start + chosen[0])
     if existing_figure(text, *bounds) and not target.get('supplement'):
         return None
     boundary = safe_boundary(text, pos)
