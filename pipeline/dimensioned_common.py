@@ -69,7 +69,8 @@ class Canvas:
         end=self.text(60,76,title,44,P['ink'],True,width=1680)
         if subtitle: self.text(62,end+10,subtitle,26,P['muted'],width=1660)
         self.line([(60,1000),(1740,1000)],P['ink'],2)
-        self.text(60,1140,'SDS EXPLANATORY PLATE (NOT AN ISSUED STANDARD)  /  '+source,21,P['muted'],width=1680)
+        self.text(60,1100,'SDS EXPLANATORY PLATE  /  NOT AN ISSUED AGENCY STANDARD',18,P['ink'],True)
+        self.text(60,1140,source,20,P['muted'],width=1680)
 
     def text(self,x,y,value,size=30,color=None,bold=False,width=None,anchor='lt'):
         color=color or P['ink']
