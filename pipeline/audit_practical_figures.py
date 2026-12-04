@@ -152,7 +152,7 @@ def package_active_figures(active,report):
                    '144 active explanatory drawings from the passed review workflow.\n'
                    'Drawings are SDS-authored explanations, NOT officially issued '
                    'MUTCD, Caltrans, FHWA or LADOT standards.\n'
-                   'Consult each figure\\'s publisher source and edition before design.\n'
+                   "Consult each figure's publisher source and edition before design.\n"
                    'This bundle excludes private source assets, fonts and retired art.\n')
         for row in active:
             metadata.append({k:row[k] for k in (
