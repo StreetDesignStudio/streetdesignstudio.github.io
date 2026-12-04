@@ -72,9 +72,19 @@
   .dot-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); vertical-align: middle; margin-right: 5px; }
   .note-box { background: #F2F7F5; border: 1px solid #C7E2D6; border-radius: 7px; padding: 9px 11px; font-size: 11px; line-height: 1.45; margin-bottom: 10px; }
   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0C1F26; color: #D9F1D6; padding: 8px 16px; border-radius: 8px; font-size: 11.5px; font-weight: 700; display: none; z-index: 100; }
+
+  .sds-eco-bar{display:flex;align-items:center;gap:6px;padding:0 16px;height:34px;background:#F6F5F0;border-bottom:1px solid #E2E0D8;font-family:"Albert Sans",-apple-system,sans-serif;font-size:11.5px;font-weight:600;color:#56666C;overflow-x:auto;white-space:nowrap}
+  .sds-eco-brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#00242E;padding-right:10px;margin-right:4px;border-right:1px solid #D8D5CB;text-decoration:none}
+  .sds-eco-brand:hover{color:#00574A}
+  .sds-eco-link{padding:3px 9px;border-radius:999px;color:#4A5A60;font-weight:600;text-decoration:none;transition:background .12s,color .12s}
+  .sds-eco-link:hover{background:#E9E7DF;color:#00242E}
+  .sds-eco-link.active{background:#00574A;color:#FFFFFF;font-weight:700}
+
 </style>
+<link rel="stylesheet" href="/cad/sds-studio-shell.css?v=20261204" />
 </head>
 <body>
+<nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"><a class="sds-eco-brand" href="/">← Street Design Studio</a><a class="sds-eco-link" href="/cad/">CAD Portal</a><a class="sds-eco-link" href="/blocklab/">BlockLab</a><a class="sds-eco-link" href="/blocklab/#workspace">CAD Workspace</a><a class="sds-eco-link" href="/cad/linelab/">LineLab (.LIN)</a><a class="sds-eco-link active" href="/cad/ctb/">CTB Studio</a><a class="sds-eco-link" href="/signs/cad/">Sign Library</a><a class="sds-eco-link" href="/map/">Street Map</a></nav>
 <nav class="sds-nav">
   <a class="sds-brand" href="/"><span class="sds-brand-dot"></span>STREET DESIGN STUDIO</a>
   <div class="sds-pills">
@@ -630,5 +640,6 @@ window.addEventListener('resize', drawPlotPreview);
 loadPreset('sds-plan');
 window.__ctbstudio = { getTable: () => ctb, encodeBinaryCtb, decodeBinaryCtb };
 </script>
+<script src="/cad/sds-studio-shell.js?v=20261204" defer></script>
 </body>
 </html>

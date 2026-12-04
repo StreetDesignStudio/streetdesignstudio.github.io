@@ -6,6 +6,7 @@ import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
 import {setupMapTaskPresets} from './task-presets.js';
+import {preloadCadSymbols} from './cad-symbols.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -24,6 +25,51 @@ async function start(){
   function foldLayers(folded){$('#panel').classList.toggle('folded',folded);$('#fold').textContent=folded?'Layers':'Close layers';$('#fold').setAttribute('aria-expanded',String(!folded));}
   $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
   foldLayers(innerWidth<760);
+
+  // Esri / ArcGIS Online Calcite 4-Flow Switcher (Data View | Standards | Export .DWG | Open in CAD Viewer)
+  root.classList.add('esri-arcgis-theme');
+  root.dataset.mapFlow='data';
+  const flowBar=document.createElement('nav');
+  flowBar.className='esri-flow-bar';
+  flowBar.setAttribute('aria-label','Map workflow mode');
+  flowBar.innerHTML=`
+    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>ArcGIS-style Viewer · Survey CAD Symbols</small></div>
+    <div class="esri-flow-tabs" role="tablist">
+      <button type="button" role="tab" class="esri-flow-btn active" data-flow="data" aria-selected="true">1 · Data &amp; Layers</button>
+      <button type="button" role="tab" class="esri-flow-btn" data-flow="standards" aria-selected="false">2 · Agency Standards</button>
+      <button type="button" role="tab" class="esri-flow-btn" data-flow="export" aria-selected="false">3 · Export .DWG</button>
+      <button type="button" role="tab" class="esri-flow-btn esri-flow-cad" data-flow="cad-viewer" aria-selected="false">4 · Open in CAD Viewer →</button>
+    </div>`;
+  root.prepend(flowBar);
+  function setMapFlow(flow){
+    root.dataset.mapFlow=flow;
+    flowBar.querySelectorAll('.esri-flow-btn').forEach(b=>{
+      const on=b.dataset.flow===flow;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',String(on));
+    });
+    if(flow==='data'){
+      cad?.hide();
+      $('#card').hidden=true;
+      foldLayers(false);
+    }else if(flow==='standards'){
+      cad?.hide();
+      foldLayers(true);
+      showContext();
+    }else if(flow==='export'||flow==='cad-viewer'){
+      $('#card').hidden=true;
+      foldLayers(true);
+      const openBtn=$('#map-cad-open');
+      if(openBtn&&!openBtn.disabled&&$('#map-cad-panel')?.hidden)openBtn.click();
+      const hdr=$('#map-cad-panel .um-cad-header h2');
+      if(hdr)hdr.textContent=flow==='cad-viewer'?'Open Area in CAD Workspace':'Export Georeferenced .DWG';
+      $('#cad-send-ws')?.classList.toggle('esri-primary-cta',flow==='cad-viewer');
+      $('#cad-download')?.classList.toggle('esri-primary-cta',flow==='export');
+    }
+  }
+  flowBar.querySelectorAll('.esri-flow-btn').forEach(b=>b.onclick=()=>setMapFlow(b.dataset.flow));
+  app.setFlow=setMapFlow;
+
   function showPanel(kind){
     cad?.hide();
     $('#card').hidden=false;$('#card-body').hidden=kind!=='record';$('#atlas-report').hidden=kind!=='context';
@@ -37,7 +83,7 @@ async function start(){
     if(button.dataset.cardTab==='context'&&locationPoint)municipal?.choose(locationPoint[0],locationPoint[1],'',false,false,true);
   });
   $('#close').onclick=()=>{$('#card').hidden=true;$('#map-place').focus();};
-  $('#map-place').onclick=()=>showContext();
+  $('#map-place').onclick=()=>setMapFlow('standards');
   function stopDrawing(){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}
   const onEscape=event=>{if(event.key==='Escape'){if(cad?.escape())return;if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
   root.addEventListener('keydown',onEscape);disposers.push(()=>root.removeEventListener('keydown',onEscape));
@@ -83,7 +129,7 @@ async function start(){
       const archive=prepareArchive(protocol,window.pmtiles,url,{onRetry:({reason})=>{app.rangeRequests.retries++;if(reason==='TimeoutError')app.rangeRequests.timeouts++;}});
       rangeSources.add(archive.source);return archive;
     };
-    map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e8eff0'}}]},
+    map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#eef2f5'}}]},
       center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:false,scrollZoom:true});
     app.map=map;ctx.map=map;ctx.maplibre=maplibre;
     map.addControl(new maplibre.NavigationControl({showCompass:false}),'bottom-right');
@@ -91,8 +137,9 @@ async function start(){
     map.addControl(new maplibre.ScaleControl({unit:'imperial'}),'bottom-left');
     map.addControl(new maplibre.AttributionControl({compact:true,customAttribution:['<a href="https://gis.data.ca.gov/">California CDT/CDTFA</a>','<a href="https://www.naturalearthdata.com/">Natural Earth</a>','© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>']}),'bottom-right');
     await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Map canvas did not initialize')),20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
+    await preloadCadSymbols(map, urls.siteURL);
     map.addSource('sss-anchor',{type:'geojson',data:empty()});map.addLayer({id:'sss-basemap-anchor',type:'circle',source:'sss-anchor'});map.addLayer({id:'sss-overlay-anchor',type:'circle',source:'sss-anchor'});
-    map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#FF6622','circle-stroke-width':3}});
+    map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#0079C1','circle-stroke-width':3}});
     // Basemap sources are created only on explicit selection; local geometry is the default.
     const onError=event=>{
       if(event.sourceId?.startsWith('sss-base-')&&basemap!=='local'){setBasemap('local');message('The imagery provider is unavailable. Minimal map restored.');}
