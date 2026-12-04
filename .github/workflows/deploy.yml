@@ -43,6 +43,9 @@ jobs:
           for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do
             node --check "$f"
           done
+          node --check public/blocklab/catalog-runtime.js
+          node --check public/blocklab/catalog-workspace.js
+          python -m py_compile pipeline/blocklab_catalog.py pipeline/test_blocklab_catalog_parity.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -60,6 +63,9 @@ jobs:
       - name: Verify sign cart downloads and native DWG conversion
         if: steps.prepare.outputs.mode == 'fast'
         run: node pipeline/test_sign_cart_worker.mjs
+      - name: Verify published BlockLab records match the CAD catalogs
+        if: steps.prepare.outputs.mode == 'fast'
+        run: python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
       - name: Preserve focused publication receipt
         if: steps.prepare.outputs.mode == 'fast'
         uses: actions/upload-artifact@v4
@@ -242,6 +248,7 @@ jobs:
           check node pipeline/test_atlas_worker.mjs
           check node pipeline/test_location_search.mjs
           check node pipeline/test_cad_sign_catalog.mjs
+          check python pipeline/test_blocklab_catalog_parity.py --site-root public
           check node pipeline/test_block_cart.mjs
           check node pipeline/test_sign_import.mjs
           check node pipeline/test_sign_legend_pdf.mjs
