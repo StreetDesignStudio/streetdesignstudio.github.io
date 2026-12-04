@@ -134,6 +134,20 @@ def expect_art(page, base, row):
     page.wait_for_function('image => window.parityImages.has(image)', arg=expected)
 
 
+def check_catalog_links(page, base, row):
+    inspector = page.locator('#inspBody')
+    for label, field in [('Open catalog entry', 'page'), ('View catalog image', 'preview')]:
+        target = inspector.get_by_role('link', name=label, exact=True).evaluate('a => a.href')
+        assert target == urljoin(base, row[field]), f'{row["id"]}: {label} points to {target}'
+    page.locator('#inspBadge').click()
+    modal = page.locator('#verifyModal')
+    modal.wait_for(state='visible')
+    target = modal.get_by_role('link', name='View catalog entry', exact=True).evaluate('a => a.href')
+    assert target == urljoin(base, row['page']), f'{row["id"]}: verification opened a different catalog entry'
+    assert row['sha256'] in modal.inner_text(), f'{row["id"]}: verification showed an unrelated drawing digest'
+    page.locator('#btnCloseVerify').click()
+
+
 def download(page, button):
     with page.expect_download(timeout=60_000) as event:
         button.click()
@@ -307,6 +321,10 @@ def source_only_check(page, base):
     group = 'DYNBLK-DRV-DETECTORS'
     page.goto(f'{base}/blocklab/#project/{group}/{source}', wait_until='domcontentloaded')
     page.wait_for_function("id => window.__blocklab.getState().selectedSignCode === id", arg=source)
+    original = page.locator('#inspBody').get_by_role('link', name='Archived project source', exact=True)
+    pinned = ('https://github.com/StreetDesignStudio/streetdesignstudio.github.io/'
+              'blob/f9223a627ce1655f1ff891133302abf05abd1125/public/blocklab/dwg/previews/')
+    assert original.evaluate('a => a.href') == pinned + group + '.json', 'Project original is not the pinned archive'
     controls = '#btnSingleSeriesDwg, #btnSeriesArchive, #btnPlaceInWs, #btnHdrDwg, #btnDockDwg, #btnDockSec'
     assert not page.locator(controls).evaluate_all("buttons => buttons.some(b => b.offsetWidth && !b.disabled)")
     page.locator('#cv').click(button='right', position={'x':160,'y':120})
@@ -401,6 +419,7 @@ def run(base, chrome, check_every_geometry=False):
             for row in samples:
                 button = select(page, base, row['id'])
                 expect_art(page, base, row)
+                check_catalog_links(page, base, row)
                 checked_download(page, button, row)
             family_size = family_check(page, base, records)
             failure_check(context, base, samples[0])
