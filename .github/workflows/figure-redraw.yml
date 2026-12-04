@@ -1,6 +1,14 @@
 name: SDS figure redraw and engineering practicality audit
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/dimensioned_*.py'
+      - 'pipeline/illustration*.py'
+      - 'pipeline/audit_practical_figures.py'
+      - 'data/illustrations/**'
+      - '.github/workflows/figure-redraw.yml'
   pull_request:
     paths:
       - "pipeline/dimensioned_*.py"
