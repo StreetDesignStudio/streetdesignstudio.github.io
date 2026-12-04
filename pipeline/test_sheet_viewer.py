@@ -95,19 +95,43 @@ with TemporaryDirectory() as temp:
         assert browser.find_element(By.CSS_SELECTOR,'.detail-description').is_displayed()
         browser.execute_script("""
             const click=HTMLAnchorElement.prototype.click;
+            window.sheetDownloads=[];
             HTMLAnchorElement.prototype.click=function(){
                 if(!this.download)return click.call(this);
-                HTMLAnchorElement.prototype.click=click;
-                window.sheetFilename=this.download;
+                window.sheetDownloads.push(this.download);
+            };
+            // Fail the native PDF request once, without changing the source or
+            // intercepting the actual PDF extraction during the retry.
+            const native=document.querySelector('.dwg-head[data-native-pdf]').dataset.nativePdf;
+            const target=new URL(native,location.href).href;
+            const fetchOriginal=window.fetch;
+            window.fetch=function(input,...args){
+                if(new URL(input instanceof Request?input.url:input,location.href).href===target){
+                    window.fetch=fetchOriginal;
+                    return Promise.reject(new Error('Planted PDF request failure'));
+                }
+                return fetchOriginal.call(this,input,...args);
             };
         """)
         sheet_pdf=wait.until(lambda d:d.find_element(By.XPATH,'//figure[@id="sheet-1"]//button[text()="Sheet PDF"]'))
-        browser.execute_script("const m=arguments[0].closest('details.action-menu');if(m)m.open=true",sheet_pdf)
+        menu=sheet_pdf.find_element(By.XPATH,'ancestor::details[contains(@class,"action-menu")]')
+        summary=menu.find_element(By.TAG_NAME,'summary')
+        browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",summary)
+        summary.click()
+        assert menu.get_dom_attribute('open') is not None
         sheet_pdf.click()
-        assert 'Click again' in sheet_pdf.text   # downloads take two clicks
+        wait.until(lambda d:sheet_pdf.text.startswith('Retry'))
+        assert 'Planted PDF request failure' in sheet_pdf.get_attribute('title')
+        assert menu.get_dom_attribute('open') is not None and sheet_pdf.is_enabled()
+        assert browser.execute_script('return window.sheetDownloads')==[]
+        # One deliberate retry must generate exactly one PDF, with completion feedback.
         sheet_pdf.click()
-        filename=wait.until(lambda d:d.execute_script('return window.sheetFilename'))
-        assert filename.endswith('_MPP_531_S_481_0_SHEET_1.pdf'),filename
+        downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
+        assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
+        wait.until(lambda d:sheet_pdf.text=='PDF ready')
+        assert menu.get_dom_attribute('open') is not None
+        assert 'Sheet PDF: PDF ready' in browser.execute_script(
+            "return [...document.querySelectorAll('[role=status]')].map(e=>e.textContent).join(' ')")
         browser.get(base+'santa-monica/standard-plans/#sheet-ttcp-requirements-6')
         uploads=browser.find_element(By.ID,'sheet-ttcp-requirements-6').find_element(By.XPATH,'ancestor::figure')
         assert uploads.is_displayed()
