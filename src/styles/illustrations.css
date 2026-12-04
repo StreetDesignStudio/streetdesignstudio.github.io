@@ -77,3 +77,29 @@
  .studio-visual-dialog-links{gap:.6rem 1rem}
 }
 @media print{.studio-comparison-picker,.studio-visual-dialog{display:none!important}.studio-inline-figure{break-inside:avoid}.studio-inline-comparison{border:0}}
+
+
+/* Source-code accessibility: figures carry genuine diagram notes as selectable,
+   reflowable text, not just 20px labels reduced inside a 1600px raster. */
+.sl-markdown-content .studio-figure-readable{
+  margin:.65rem 0;border:1px solid var(--sl-color-hairline);
+  border-radius:.25rem;background:var(--sl-color-bg-nav);color:var(--sl-color-text);
+}
+.sl-markdown-content .studio-figure-readable>summary{
+  display:list-item;padding:.7rem .85rem;cursor:pointer;
+  font-weight:650;font-size:.94rem;line-height:1.4;
+}
+.sl-markdown-content .studio-figure-readable>summary:focus-visible{
+  outline:3px solid var(--sl-color-text-accent);outline-offset:2px;
+}
+.sl-markdown-content .studio-figure-readable>ol{
+  margin:0!important;padding:.15rem 1rem 1rem 2.2rem;
+  font-size:.92rem;line-height:1.55;
+}
+.sl-markdown-content .studio-figure-readable li{margin:.45rem 0!important}
+.sl-markdown-content .studio-figure-readable li strong{font-weight:650}
+.sl-markdown-content .studio-figure-readable li span{font-size:.88rem;color:var(--sl-color-gray-2)}
+@media(max-width:44rem){
+  .sl-markdown-content .studio-figure-readable>summary{min-height:2.75rem;padding:.8rem;font-size:1rem}
+  .sl-markdown-content .studio-figure-readable>ol{font-size:.98rem}
+}

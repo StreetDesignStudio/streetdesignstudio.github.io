@@ -327,6 +327,38 @@ def asset_url(row, field):
     return row.get(field + '_url', row[field])
 
 
+def figure_readable_notes(row):
+    """Expose diagram labels as real text, independently of rendered pixel size.
+
+    A 1600-pixel plate may fit a phone, but its 20-pixel callouts cannot.
+    Dimension rules retain their source status; annotations retain the text
+    attached to the actual numbered marker in the illustration renderer.
+    """
+    entries=[]
+    rules=row.get('dimension_rules') or []
+    if isinstance(rules,list):
+        for item in rules:
+            if not isinstance(item,dict) or not item.get('label'):
+                continue
+            label=html.escape(str(item['label']))
+            status=html.escape(str(item.get('status','illustrated')))
+            entries.append(f'<li><strong>{label}</strong> <span>({status})</span></li>')
+    if not entries:
+        for note in row.get('annotations') or []:
+            if not isinstance(note,dict) or not note.get('text'):
+                continue
+            title=html.escape(str(note.get('title','Figure callout')))
+            body=html.escape(str(note['text']))
+            number=html.escape(str(note.get('number','')))
+            entries.append(f'<li><strong>{number} {title}</strong> — {body}</li>')
+    if not entries:
+        return ''
+    title='Dimensions and their status' if rules else 'Numbered figure notes'
+    return ('<details class="studio-figure-readable">'
+            f'<summary>Read {html.escape(title).lower()} as text</summary>'
+            f'<ol>{"".join(entries[:8])}</ol></details>')
+
+
 def card(row, compact=False, hidden=False):
     full, thumb = asset_url(row, 'src'), asset_url(row, 'thumb')
     source = row.get('source_urls', [''])[0]
@@ -335,6 +367,7 @@ def card(row, compact=False, hidden=False):
     vector = (' · <a href="'+attrs(row['vector'])+'" download>Download SVG</a>') if row.get('vector') else ''
     enlarge = (' · <a href="'+attrs(full)+'" data-illustration-open="'+attrs(row['id'])+'">Enlarge diagram</a>')
     qualifier = 'Dimensioned explanation' if row.get('dimensioned') else 'Illustrative example'
+    readable = figure_readable_notes(row)
     return (f'<figure class="studio-inline-figure" id="illustration-{attrs(row["id"])}" '
             f'data-illustration-id="{attrs(row["id"])}"' + (' hidden' if hidden else '') + '>'
             f'<a class="studio-visual-image" href="{attrs(full)}" data-illustration-open="{attrs(row["id"])}" '
@@ -345,6 +378,7 @@ def card(row, compact=False, hidden=False):
             f'alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
             f'<figcaption><strong>{html.escape(row["title"])}</strong>'
             f'<p>{html.escape(row["description"])}</p>'
+            + readable +
             '<span class="studio-figure-caption-meta">'+qualifier+' · '
             + VIEW_NAMES[row['view']] + enlarge + citation + vector + '</span></figcaption></figure>')
 

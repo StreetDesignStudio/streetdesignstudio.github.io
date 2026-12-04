@@ -72,5 +72,20 @@ class LayoutAndMarkingTests(unittest.TestCase):
         self.assertEqual(p.geometry,[])
 
 
+    def test_figure_notes_are_readable_text_not_pixels(self):
+        from studio_illustrations import figure_readable_notes
+        example={'dimension_rules':[{'label':'6 ft bike lane','status':'guidance'},
+                                    {'label':'11 ft adjacent lane','status':'illustrative'}]}
+        markup=figure_readable_notes(example)
+        self.assertIn('6 ft bike lane',markup)
+        self.assertIn('(guidance)',markup)
+        self.assertIn('11 ft adjacent lane',markup)
+        self.assertIn('studio-figure-readable',markup)
+        annotations={'annotations':[{'number':1,'title':'Stall edge',
+                                    'text':'Bicycle operating space outside parked envelope.'}]}
+        self.assertIn('Stall edge',figure_readable_notes(annotations))
+        self.assertEqual(figure_readable_notes({}),'')
+
+
 if __name__=='__main__':
     unittest.main()

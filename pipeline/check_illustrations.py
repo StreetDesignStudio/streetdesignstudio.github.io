@@ -85,6 +85,11 @@ for row in rows:
         for figure in figures:
             assert not figure.xpath('ancestor::p|ancestor::table|ancestor::ul|ancestor::ol'), ('Invalid nesting',key,route)
             assert not figure.xpath('ancestor::*[contains(concat(" ",normalize-space(@class)," ")," prov ")]'), ('Inside official rule',key,route)
+            # Every source-authored technical callout must remain readable as
+            # real selectable HTML text, including when its raster is scaled down.
+            if row.get('dimension_rules') or row.get('annotations'):
+                panel=figure.xpath('.//details[contains(@class,"studio-figure-readable")]')
+                assert len(panel)==1 and panel[0].xpath('.//li'), ('No readable figure notes',key,route)
             images=figure.xpath('.//img')
             assert len(images)==1 and images[0].get('alt') and images[0].get('loading')=='lazy',key
             assert images[0].get('data-full-src')==row['src_url'], ('Unversioned figure',key)
