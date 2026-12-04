@@ -170,8 +170,8 @@
     return {aci, hex};
   }
 
-  // Shared native DXF parser used by the catalog's vector PDF export. Tessellation here serves the canvas;
-  // workspace DWGs receive the original curve definitions, hatch loops and text, before tessellation.
+  // The catalog's vector PDF and BlockLab both read these primitives for display and snapping.
+  // Workspace DWGs reference the original catalog drawings, including their dynamic definitions.
   function displayGeometry(text, units) {
     const scale = units === 'in' ? 1 / 12 : 1;
     const scaled = pt => [pt[0] * scale, pt[1] * scale];
@@ -233,13 +233,29 @@
     return cached(geometryCache, row.id, async () => displayGeometry(await fragment(row), row.units));
   }
 
-  async function workspaceDrawing(baseDwg, placements) {
+  async function workspaceDrawing(baseDwg, placements, filename = 'WORKSPACE.dwg') {
+    if (!placements.length) throw Error('Select a catalog block for the workspace package.');
+    if (!/^[^<>:"/\\|?*\x00-\x1f]+\.dwg$/i.test(filename)) throw Error('Invalid workspace DWG filename.');
     const {composeWorkspace} = await import('./catalog-workspace.js');
-    const prepared = await Promise.all(placements.map(async p => {
-      const row = await record(p.row);
-      return {...p, row, fragment: await fragment(row)};
-    }));
-    return composeWorkspace(baseDwg, prepared);
+    const prepared = await Promise.all(placements.map(async p => ({...p, row: await record(p.row)})));
+    const files = Object.create(null);
+    const sources = new Map(prepared.map(({row}) => [row.sha256, row]));
+    const pending = [...sources.values()];
+    let next = 0;
+    async function worker() {
+      while (next < pending.length) {
+        const row = pending[next++];
+        files['sources/' + row.sha256 + '.dwg'] = (await download(row)).bytes;
+      }
+    }
+    await Promise.all(Array.from({length: Math.min(4, pending.length)}, worker));
+    files[filename] = await composeWorkspace(baseDwg, prepared);
+    const readme = ['Extract the entire ZIP, then open ' + filename + '. Keep the sources folder beside the workspace DWG.',
+      'Each external reference points to the original SDS catalog drawing. Open its source DWG to access its native blocks and dynamic grips.',
+      'The workspace clips each reference to its artwork. Use XCLIPFRAME=0 in AutoCAD to hide clipping outlines.',
+      '', ...pending.map(row => row.blockName + '  sources/' + row.sha256 + '.dwg')];
+    files['README.txt'] = new TextEncoder().encode(readme.join('\r\n') + '\r\n');
+    return fflate.zipSync(files, {level: 0, mtime: new Date(1980, 0, 1)});
   }
 
   window.BlockLabCatalog = Object.freeze({load, image, geometry, download, archive, workspaceDrawing});

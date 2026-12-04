@@ -1,5 +1,5 @@
-// Place the catalog's original DXF primitives inside named blocks in the user's workspace drawing.
-// Display tessellation is deliberately absent from this path: native arcs, splines, HATCH loops and text survive.
+// Attach the unmodified catalog DWG for each placement. The source DWGs travel beside
+// this drawing, preserving all blocks, layers, text styles and dynamic evaluation graphs.
 import {convertDrawing} from '../cad-codec/engine.js';
 
 function parseRecords(text) {
@@ -56,12 +56,35 @@ async function blankDrawing() {
   });
 }
 
-function addDefinitionsAndInserts(text, placements, hasBase) {
+function referenceTransform(p) {
+  const x = Number(p.x ?? 0), y = Number(p.y ?? 0), rot = Number(p.rot ?? 0);
+  const scale = Number(p.scale ?? 1) * (p.row.units === 'in' ? 1 / 12 : 1);
+  if (![x, y, rot, scale].every(Number.isFinite) || scale <= 0) throw Error('Invalid block placement: ' + p.row.code);
+  const sx = p.flip ? -scale : scale;
+  const radians = rot * Math.PI / 180, c = Math.cos(radians), s = Math.sin(radians);
+  const world = (u, v) => [x + u*sx*c - v*scale*s, y + u*sx*s + v*scale*c];
+  const [x0, y0, x1, y1] = p.row.bounds;
+  // Native design files insert at 0,0. A sign file instead contains a plotted legend cell
+  // whose artwork is scaled and translated inside a lower-left-origin block.
+  const fit = p.row.kind === 'sign' ? self.SSSLegendDXF.fit(p.row.bounds) : {s: 1, x: 0, y: 0};
+  if (![fit.s, fit.x, fit.y].every(Number.isFinite) || fit.s <= 0) throw Error('Invalid catalog cell size: ' + p.row.code);
+  const origin = world(-fit.x / fit.s, -fit.y / fit.s);
+  // XCLIP uses coordinates of the source DWG. A small margin admits edge lineweights and
+  // gives a finite clipping window for single-line blocks. The separate source caption sits outside.
+  const pad = Math.max(0.001, Math.min(0.05, 0.005 * fit.s * Math.max(x1 - x0, y1 - y0)));
+  const clip = [x0*fit.s+fit.x-pad, y0*fit.s+fit.y-pad, x1*fit.s+fit.x+pad, y1*fit.s+fit.y+pad];
+  const corners = [[x0,y0], [x0,y1], [x1,y0], [x1,y1]].map(([u,v]) => world(u,v));
+  return {origin, sx: sx / fit.s, sy: scale / fit.s, rot, clip, corners};
+}
+
+function addReferences(text, placements, hasBase) {
   const records = parseRecords(text);
   const tables = {};
-  for (const name of ['BLOCK_RECORD','LAYER','STYLE']) tables[name] = scope(records, 'TABLE', name, 'ENDTAB');
+  for (const name of ['BLOCK_RECORD','LAYER']) tables[name] = scope(records, 'TABLE', name, 'ENDTAB');
   const blocks = scope(records, 'SECTION', 'BLOCKS', 'ENDSEC');
   const entities = scope(records, 'SECTION', 'ENTITIES', 'ENDSEC');
+  const objects = scope(records, 'SECTION', 'OBJECTS', 'ENDSEC');
+  const classes = scope(records, 'SECTION', 'CLASSES', 'ENDSEC');
   const header = scope(records, 'SECTION', 'HEADER', 'ENDSEC').header;
   const viewport = scope(records, 'TABLE', 'VPORT', 'ENDTAB').members.find(r => value(r, 2)?.toUpperCase() === '*ACTIVE');
   const blockTable = tables.BLOCK_RECORD;
@@ -91,66 +114,53 @@ function addDefinitionsAndInserts(text, placements, hasBase) {
     const noPlot = ['DEFPOINTS','NOPLOT'].includes(name.toUpperCase());
     addTableRecord('LAYER', name, [[100, 'AcDbLayerTableRecord'], [2,name], [70,0], [62,7], [6,'Continuous'], [290,noPlot ? 0 : 1]]);
   }
-  function ensureStyle(name) {
-    if (!name || tableNames.STYLE.has(name.toUpperCase())) return;
-    // Catalog fragments explicitly use ROMANS. Unknown named fonts cannot silently turn into CAD substitutes.
-    if (name.toUpperCase() !== 'ROMANS') throw Error('Unknown catalog text style: ' + name);
-    addTableRecord('STYLE', name, [[100,'AcDbTextStyleTableRecord'], [2,name], [70,0], [40,0], [41,1], [50,0],
-      [71,0], [42,0], [3,'romans.shx'], [4,'']]);
-  }
-
-  const definitions = [], inserts = [], registered = new Map();
-  function define(row, raw) {
-    if (registered.has(row.id)) return registered.get(row.id);
+  const definitions = [], inserts = [], filters = [], registered = new Map();
+  function define(row) {
+    if (registered.has(row.sha256)) return registered.get(row.sha256);
     let name = row.blockName;
     for (let suffix = 2; tableNames.BLOCK_RECORD.has(name.toUpperCase()); suffix++) name = row.blockName + '_' + suffix;
-    const owner = addTableRecord('BLOCK_RECORD', name, [[100,'AcDbBlockTableRecord'],[2,name],[70,0]]);
+    const owner = addTableRecord('BLOCK_RECORD', name, [[100,'AcDbBlockTableRecord'],[2,name],[340,'0']]);
     definitions.push([[0,'BLOCK'],[5,handle()],[330,owner],[100,'AcDbEntity'],[8,'0'],[100,'AcDbBlockBegin'],
-      [2,name],[70,0],[10,0],[20,0],[30,0],[3,name],[1,'']]);
-    let sequence = null;
-    for (const rec of parseRecords(raw)) {
-      const entityType = type(rec);
-      if (!entityType || rec.some(([code]) => [5,105,330,360].includes(code))) throw Error('Invalid catalog entity ownership: ' + row.code);
-      const h = handle();
-      let parent = owner;
-      if (entityType === 'VERTEX' || entityType === 'SEQEND') {
-        if (!sequence) throw Error('Unowned catalog vertex: ' + row.code);
-        parent = sequence;
-        if (entityType === 'SEQEND') sequence = null;
-      } else if (entityType === 'POLYLINE') sequence = h;
-      else if (sequence) throw Error('Incomplete catalog polyline: ' + row.code);
-      ensureLayer(value(rec, 8));
-      if (['TEXT', 'MTEXT'].includes(entityType)) ensureStyle(value(rec, 7));
-      definitions.push([rec[0], [5,h], [330,parent], ...rec.slice(1)]);
-    }
-    if (sequence) throw Error('Incomplete catalog polyline: ' + row.code);
+      [2,name],[70,20],[10,0],[20,0],[30,0],[3,name],[1,'sources/' + row.sha256 + '.dwg']]);
     definitions.push([[0,'ENDBLK'],[5,handle()],[330,owner],[100,'AcDbEntity'],[8,'0'],[100,'AcDbBlockEnd']]);
-    registered.set(row.id, name);
+    registered.set(row.sha256, name);
     return name;
+  }
+  function addClip(insertHandle, clip) {
+    const extension = handle(), directory = handle(), filter = handle();
+    function dictionary(id, owner, key, child) {
+      return [[0,'DICTIONARY'],[5,id],[330,owner],[100,'AcDbDictionary'],[280,1],[281,1],[3,key],[350,child]];
+    }
+    const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0].map(v => [40,v]);
+    filters.push(dictionary(extension, insertHandle, 'ACAD_FILTER', directory), dictionary(directory, extension, 'SPATIAL', filter),
+      [[0,'SPATIAL_FILTER'],[5,filter],[102,'{ACAD_REACTORS'],[330,directory],[102,'}'],[330,directory],
+        [100,'AcDbFilter'],[100,'AcDbSpatialFilter'],[70,2],[10,clip[0]],[20,clip[1]],[10,clip[2]],[20,clip[3]],
+        [210,0],[220,0],[230,1],[11,0],[21,0],[31,0],[71,1],[72,0],[73,0], ...identity, ...identity]);
+    return extension;
   }
 
   let extentMin = hasBase ? currentExtent(header, '$EXTMIN') : null;
   let extentMax = hasBase ? currentExtent(header, '$EXTMAX') : null;
   for (const p of placements) {
-    const name = define(p.row, p.fragment);
-    const x = Number(p.x ?? 0), y = Number(p.y ?? 0), rotation = Number(p.rot ?? 0);
-    const scale = Number(p.scale ?? 1) * (p.row.units === 'in' ? 1 / 12 : 1);
-    if (![x,y,rotation,scale].every(Number.isFinite) || scale <= 0) throw Error('Invalid block placement: ' + p.row.code);
+    const name = define(p.row);
+    const {origin, sx, sy, rot, clip, corners} = referenceTransform(p);
     const layer = p.layer || '0';
     ensureLayer(layer);
-    const sx = p.flip ? -scale : scale;
-    inserts.push([[0,'INSERT'],[5,handle()],[330,value(model,5)],[100,'AcDbEntity'],[8,layer],[100,'AcDbBlockReference'],
-      [2,name],[10,x],[20,y],[30,0],[41,sx],[42,scale],[43,scale],[50,rotation]]);
-    const angle = rotation * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
-    const [x0,y0,x1,y1] = p.row.bounds;
-    for (const [u,v] of [[x0,y0],[x0,y1],[x1,y0],[x1,y1]]) {
-      const px = x + u*sx*c - v*scale*s, py = y + u*sx*s + v*scale*c;
+    const id = handle(), extension = addClip(id, clip);
+    inserts.push([[0,'INSERT'],[5,id],[102,'{ACAD_XDICTIONARY'],[360,extension],[102,'}'],[330,value(model,5)],
+      [100,'AcDbEntity'],[8,layer],[100,'AcDbBlockReference'],
+      [2,name],[10,origin[0]],[20,origin[1]],[30,0],[41,sx],[42,sy],[43,sy],[50,rot]]);
+    for (const [px,py] of corners) {
       extentMin = extentMin ? [Math.min(extentMin[0], px), Math.min(extentMin[1], py)] : [px,py];
       extentMax = extentMax ? [Math.max(extentMax[0], px), Math.max(extentMax[1], py)] : [px,py];
     }
   }
 
-  const before = new Map([[blocks.end, definitions], [entities.end, inserts]]);
+  const before = new Map([[blocks.end, definitions], [entities.end, inserts], [objects.end, filters]]);
+  // This ObjectDBX class is required for DWG encoders to preserve native XCLIP objects.
+  if (!classes.members.some(r => value(r, 1) === 'SPATIAL_FILTER')) {
+    before.set(classes.end, [[[0,'CLASS'],[1,'SPATIAL_FILTER'],[2,'AcDbSpatialFilter'],[3,'ObjectDBX Classes'],[90,0],[280,0],[281,0]]]);
+  }
   for (const table of Object.values(tables)) {
     if (!table.additions.length) continue;
     before.set(table.end, table.additions);
@@ -159,6 +169,7 @@ function addDefinitionsAndInserts(text, placements, hasBase) {
   }
   headerValue(header, '$HANDSEED', [[5,handle()]]);
   headerValue(header, '$INSUNITS', [[70,2]]);
+  headerValue(header, '$XCLIPFRAME', [[280,0]]);
   if (extentMin && extentMax) {
     for (const [name, extent] of [['$EXTMIN',extentMin],['$EXTMAX',extentMax],['$LIMMIN',extentMin],['$LIMMAX',extentMax]]) {
       const coords = [[10,extent[0]],[20,extent[1]]];
@@ -187,7 +198,8 @@ export async function composeWorkspace(baseDwg, placements) {
     if (!baseDwg) throw Error('The workspace is empty.');
     return baseDwg;
   }
+  if (placements.some(p => p.row.kind === 'sign') && !self.SSSLegendDXF) await import('../js/sign-legend-dxf.js');
   const text = baseDwg ? new TextDecoder().decode(await convertDrawing(baseDwg, false)) : await blankDrawing();
-  const dxf = addDefinitionsAndInserts(text, placements, Boolean(baseDwg));
+  const dxf = addReferences(text, placements, Boolean(baseDwg));
   return convertDrawing(new TextEncoder().encode(dxf), true);
 }

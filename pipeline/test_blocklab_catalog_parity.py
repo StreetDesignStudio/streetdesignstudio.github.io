@@ -39,8 +39,9 @@ def expected_artifacts(site):
         identity = row['id']
         expected = {
             'kind': 'sign',
-            'code': row['code'],
+            'code': row['code'], 'name': row['name'], 'units': 'in',
             'blockName': row['blockName'], 'aliases': row['aliases'], 'page': row['signUrl'],
+            'width': row['width'], 'height': row['height'], 'variant': row['variant'], 'sizeStatus': row['sizeStatus'],
             'dwg': row.get('downloadUrl') or '/downloads/sign-blocks/' + row['file'],
             'preview': row['preview'],
             'geometry': '/data/cad-sign-entities/' + identity + '.dxf.gz',
@@ -53,7 +54,8 @@ def expected_artifacts(site):
     for code, row in design.items():
         kind = {'markings/cad': 'marking', 'signals/cad': 'signal'}[row['route']]
         yield code, {
-            'kind': kind, 'code': code,
+            'kind': kind, 'code': code, 'blockName': code, 'name': row['name'],
+            'units': row['units'], 'group': row['group'],
             'dwg': '/downloads/' + row['file'],
             'preview': '/' + row['preview'],
             'geometry': '/data/cad-block-entities/' + code + '.dxf.gz',
