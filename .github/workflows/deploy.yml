@@ -45,7 +45,7 @@ jobs:
           done
           node --check public/blocklab/catalog-runtime.js
           node --check public/blocklab/catalog-workspace.js
-          python -m py_compile pipeline/blocklab_catalog.py pipeline/test_blocklab_catalog_parity.py
+          python -m py_compile pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -232,6 +232,14 @@ jobs:
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
           python pipeline/check_illustrations.py
+      - name: Verify BlockLab previews and native downloads in Chrome
+        run: |
+          python -m pip install playwright ezdxf
+          python -m http.server 4174 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/blocklab-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused --output /dev/null http://127.0.0.1:4174/blocklab/
+          python pipeline/test_blocklab_catalog_parity_browser.py --base-url http://127.0.0.1:4174 --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser

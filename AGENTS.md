@@ -5,6 +5,7 @@
 - The SDS catalog entry is the source of truth for every shared block. BlockLab must use the same variant for its preview, workspace insertion, single DWG download and inclusion in a family download.
 - Preserve the catalog block's geometry, lettering, symbols, orientation, insertion point and units. Resolve speed, handedness, jurisdiction and modified legends by their exact catalog identities. A user may still move, rotate or scale an instance in the workspace.
 - A single-block download must contain the exact native DWG bytes served by the catalog. A family archive must contain those same files. When the selected record or file cannot be verified, show which item is unavailable and allow a retry.
+- Workspace packages containing catalog blocks must include the original DWGs and resolve them by relative reference. Keep placement and drawing-unit transforms in the host drawing. Never flatten a catalog block into substitute geometry for CAD export.
 - Apply corrections at the catalog source and verify both entry points. Check the exported bytes and displayed face, including all nine R2-1 speed variants, whenever shared block sourcing or export changes.
 
 ## Traffic arrows

@@ -242,6 +242,9 @@ build_search_catalog(root, look, current_details)
 finish_atlas(root,atlas_profiles)
 
 # Integrate the independent BlockLab app with the SDS brand and view controls.
+from blocklab_catalog import build as build_blocklab_catalog
+from blocklab_legacy_assets import prepare_legacy_assets
+prepare_legacy_assets(Path('public'), build_blocklab_catalog())
 from brand_shell import install_blocklab_shell, install_auxiliary_studio_shells
 install_blocklab_shell()
 install_auxiliary_studio_shells()
