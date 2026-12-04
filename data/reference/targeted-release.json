@@ -14,7 +14,7 @@
     },
     "public/blocklab/index.html": {
       "before": "eb929278747463f5441991737354c24dbb58e09b3ce72106a1ea8b3f0bdd9d1d",
-      "after": "8efca5c553a712882f90d8ae5e4067d6b6700910e28c3c8c34e6b25386ffd9a7"
+      "after": "15ba3d15bedc9ad71e268e2ab6b1e6a9733c5818332588697c4e5e5adf5bc0bc"
     },
     "public/cad/ctb/index.html": {
       "before": "1929157adbcebb52f12bc5d48d521eefc9fb63b8755ca8b5e3bb0e2e5e38ebf0",
@@ -23,12 +23,62 @@
     "public/cad/linelab/index.html": {
       "before": "6b8db12ef34bda6eadc43cbd875e0ff74c98dde65e7d05f5b810ca167e70333c",
       "after": "c2f630be74803b7717742a1f2d992dea9fde3470bd37bcaa1e1fc5ccbd8a9d23"
+    },
+    "public/blocklab/dwg/DYNBLK-ARROW-LT.dwg": {
+      "before": "efacf4a17eae684c5bd7d6604fa27d2725804f332b3f7b73304afdd06741188f",
+      "after": "cdac5b07be72c46d8db54ba646e21b40d48888a71b25acb579ebc4380922291d"
+    },
+    "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg": {
+      "before": "5521db5999c6e96e1870b803d7d2335451dbe6f524a8ebe114a5db7e309f4daa",
+      "after": "5659de2e1804c190aaf517b8da6cf5a9b3e24c4d2dde966fa0874bbcf88bbcf5"
+    },
+    "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
+      "before": "0fa83ecf1967b5e3f474db29caee2f28e32e594bd45dea223e439cef68e00253",
+      "after": "da014361aa964a646ae5a4a1dcfc525f58d05909234ac1ff3f9a8ceb2ee5c1cd"
+    },
+    "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg": {
+      "before": "79fd05aff4c211f5333bd0bd146026a5deceb2e13bd4195a99b7a763f2255373",
+      "after": "6a2f83fae23c5ceb90b0e4e9ef438b3cc4b6cde64b7ae22f96bd32b21030474d"
+    },
+    "public/blocklab/dwg/DYNBLK-CHEV-WHT.dwg": {
+      "before": "0eb325c26d37bb3e0b1fd7edb085847f4fa9b6ae0d3312f6855a2ccc3fe73968",
+      "after": "155a8cce67f4e319dd4794cd21bb14597c6b140d09a2c54685f4e06df6b3ea34"
+    },
+    "public/blocklab/dwg/DYNBLK-STOP-BAR.dwg": {
+      "before": "f768b09cf227eb4615fc97d4657bbf2c6d1ad754350be2bbd51fc5c8696062af",
+      "after": "d619eb626030cd95c3570f4e552f47421815fda32d9dacee11b726190403b0ce"
+    },
+    "public/blocklab/dwg/DYNBLK-TXT-STOP.dwg": {
+      "before": "7b95da1f18c0f8bbbcfc3a29bdf5259f9cabb90d936b5d466827bfc51b1c621a",
+      "after": "0d601bb5a3ed55e4c8bea3b9c53e7029040e4e69b6e0824687abfbb6ee66d765"
+    },
+    "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg": {
+      "before": "1cbff1ab784e7c477fb08d1fedecd84015335fa0a6cbe4bc8b767a9a1420564c",
+      "after": "b14a5decfa242680d280c65981ac42ca98c95316ae4d87c233ed8afdb24135c8"
+    },
+    "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg": {
+      "before": "f2118a1eaa838493282fb3c483eec0660ea277be70711fe9ef40f337b1d8e035",
+      "after": "cc4b6700ce8f9d9df9315188c97f5de650b2a695ece868713db39e1f5ddeddc5"
+    },
+    "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg": {
+      "before": "b236b6c614fbb2332363bdf089135b59663bd936f87eafbb83cefd421d7b2749",
+      "after": "02381a11a556e0bdf9946a54db92fbbc630f7836f68227beb239c739f17b2d94"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/blocklab/dwg/DYNBLK-ARROW-LT.dwg",
+        "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg",
+        "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg",
+        "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg",
+        "public/blocklab/dwg/DYNBLK-CHEV-WHT.dwg",
+        "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg",
+        "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg",
+        "public/blocklab/dwg/DYNBLK-STOP-BAR.dwg",
+        "public/blocklab/dwg/DYNBLK-TXT-STOP.dwg",
+        "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg",
         "public/blocklab/index.html",
         "public/blocklab/sds-shell.css",
         "public/blocklab/sds-shell.js",
@@ -43,6 +93,6 @@
       "source": "data/reference/blocklab-site-links-patches.json"
     }
   ],
-  "checksum": "d1a0aac44147ee4322a0f8e71cc4b07705abb3c6c36e083c939172e05ee60b0e",
+  "checksum": "de62cd31d9fd908b3708e7260487ebc3b57b3f263543c6300a496ba80fd0ff1e",
   "base_commit": "ce8bdc1714d39013054987f617733bb73baa7d51"
 }
