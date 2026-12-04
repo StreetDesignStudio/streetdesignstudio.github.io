@@ -252,7 +252,7 @@ template: splash
     <div class="sds-section-top"><div><span class="sds-index">03 / VERIFY THE SOURCE</span><h2 id="sds-reference-title">Find what governs.</h2></div><p>Use the applicable issuing agency and original edition before finalizing design.</p></div>
     <div class="sds-reference-grid">
       <div class="sds-place-block"><h3>Start with the location</h3><p>Jurisdiction first. Then standards, local details, and drawing requirements.</p><div class="studio-place-grid">{place}<!--home-agencies--></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
-      <div class="sds-topic-block"><h3>Or start with the treatment</h3><p>Follow the subject across manuals, standard plans, figures and related CAD resources.</p><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
+      <div class="sds-topic-block"><h3>Or start with the treatment</h3><p>Follow the subject across manuals, standard plans, figures and related CAD resources.</p><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
     </div>
   </section>
   <section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
