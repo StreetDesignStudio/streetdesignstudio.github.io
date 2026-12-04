@@ -68,7 +68,41 @@
   const create=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
   const safe=s=>s.normalize('NFKD').replace(/[^\p{Letter}\p{Number}]+/gu,'_').replace(/^_|_$/g,'').slice(0,150).toUpperCase();
   function toolbar(parent){const d=create('div');d.className='reference-actions';parent.append(d);return d;}
-  function button(bar,label,fn){const b=create('button',label);b.type='button';bar.append(b);b.onclick=async()=>{b.disabled=true;try{await fn(b);b.textContent=label.startsWith('Copy')?'Copied':'Done';}catch(e){b.textContent='Retry · '+label;b.title=e.message;}finally{b.disabled=false;setTimeout(()=>b.textContent=label,1800);}};return b;}
+  let actionStatus;
+  function announceAction(message){
+    if(!actionStatus){
+      actionStatus=create('div');
+      actionStatus.setAttribute('role','status');
+      actionStatus.setAttribute('aria-live','polite');
+      actionStatus.setAttribute('aria-atomic','true');
+      actionStatus.style.cssText='position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0';
+      document.body.append(actionStatus);
+    }
+    actionStatus.textContent=message;
+  }
+  function button(bar,label,fn){
+    const b=create('button',label),pdf=label.endsWith('PDF');let reset;
+    b.type='button';bar.append(b);
+    b.onclick=async()=>{
+      if(b.disabled)return;
+      clearTimeout(reset);
+      b.disabled=true;b.setAttribute('aria-busy','true');b.removeAttribute('title');
+      b.textContent=pdf?'Preparing PDF…':'Working…';
+      announceAction(label+': '+b.textContent);
+      try{
+        await fn(b);
+        b.textContent=pdf?'PDF ready':label.startsWith('Copy')?'Copied':'Done';
+        announceAction(label+': '+b.textContent);
+        reset=setTimeout(()=>b.textContent=label,1800);
+      }catch(e){
+        b.textContent='Retry · '+label;b.title=e.message;
+        announceAction(label+' failed: '+e.message+'. Retry available.');
+      }finally{
+        b.disabled=false;b.removeAttribute('aria-busy');
+      }
+    };
+    return b;
+  }
   function save(bytes,name,type){const a=create('a'),url=URL.createObjectURL(new Blob([bytes],{type}));a.href=url;a.download=safe(name)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
   const library=()=>import(base+'/vendor/pdf-lib.esm.min.js');
   async function picture(src){
@@ -439,7 +473,8 @@
       menu.className='action-menu '+[...bar.classList].filter(c=>c!=='reference-actions').join(' ');
       summary.setAttribute('aria-label',label);summary.title=label;
       bar.replaceWith(menu);menu.append(summary,bar);
-      bar.addEventListener('click',e=>{if(e.target.closest('button,a'))setTimeout(()=>menu.open=false,1900);});
+      // Keep action feedback and retry controls visible; close on outside click or summary.
+      bar.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>menu.open=false,1900);});
     }
     for(const empty of article.querySelectorAll('details.action-menu:not(:has(.reference-actions > *))'))empty.remove();
   }

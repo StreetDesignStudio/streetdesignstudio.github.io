@@ -95,19 +95,43 @@ with TemporaryDirectory() as temp:
         assert browser.find_element(By.CSS_SELECTOR,'.detail-description').is_displayed()
         browser.execute_script("""
             const click=HTMLAnchorElement.prototype.click;
+            window.sheetDownloads=[];
             HTMLAnchorElement.prototype.click=function(){
                 if(!this.download)return click.call(this);
-                HTMLAnchorElement.prototype.click=click;
-                window.sheetFilename=this.download;
+                window.sheetDownloads.push(this.download);
+            };
+            // Fail the native PDF request once, without changing the source or
+            // intercepting the actual PDF extraction during the retry.
+            const native=document.querySelector('.dwg-head[data-native-pdf]').dataset.nativePdf;
+            const target=new URL(native,location.href).href;
+            const fetchOriginal=window.fetch;
+            window.fetch=function(input,...args){
+                if(new URL(input instanceof Request?input.url:input,location.href).href===target){
+                    window.fetch=fetchOriginal;
+                    return Promise.reject(new Error('Planted PDF request failure'));
+                }
+                return fetchOriginal.call(this,input,...args);
             };
         """)
         sheet_pdf=wait.until(lambda d:d.find_element(By.XPATH,'//figure[@id="sheet-1"]//button[text()="Sheet PDF"]'))
-        browser.execute_script("const m=arguments[0].closest('details.action-menu');if(m)m.open=true",sheet_pdf)
+        menu=sheet_pdf.find_element(By.XPATH,'ancestor::details[contains(@class,"action-menu")]')
+        summary=menu.find_element(By.TAG_NAME,'summary')
+        browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",summary)
+        summary.click()
+        assert menu.get_dom_attribute('open') is not None
         sheet_pdf.click()
-        assert 'Click again' in sheet_pdf.text   # downloads take two clicks
+        wait.until(lambda d:sheet_pdf.text.startswith('Retry'))
+        assert 'Planted PDF request failure' in sheet_pdf.get_attribute('title')
+        assert menu.get_dom_attribute('open') is not None and sheet_pdf.is_enabled()
+        assert browser.execute_script('return window.sheetDownloads')==[]
+        # One deliberate retry must generate exactly one PDF, with completion feedback.
         sheet_pdf.click()
-        filename=wait.until(lambda d:d.execute_script('return window.sheetFilename'))
-        assert filename.endswith('_MPP_531_S_481_0_SHEET_1.pdf'),filename
+        downloads=wait.until(lambda d:d.execute_script('return window.sheetDownloads'))
+        assert len(downloads)==1 and downloads[0].endswith('_MPP_531_S_481_0_SHEET_1.pdf'),downloads
+        wait.until(lambda d:sheet_pdf.text=='PDF ready')
+        assert menu.get_dom_attribute('open') is not None
+        assert 'Sheet PDF: PDF ready' in browser.execute_script(
+            "return [...document.querySelectorAll('[role=status]')].map(e=>e.textContent).join(' ')")
         browser.get(base+'santa-monica/standard-plans/#sheet-ttcp-requirements-6')
         uploads=browser.find_element(By.ID,'sheet-ttcp-requirements-6').find_element(By.XPATH,'ancestor::figure')
         assert uploads.is_displayed()
@@ -128,14 +152,40 @@ with TemporaryDirectory() as temp:
         assert storage.get_attribute('href').endswith('#e-664-12'), storage.text
         storage.click()
         assert browser.find_element(By.ID,'e-664-12').text == 'E 664.12 Storage Length'
+        boe_page=browser.current_url.split('#')[0]
         for width, menu in [(1280,'starlight-toc'),(390,'mobile-starlight-toc')]:
             browser.set_window_size(width,900)
+            browser.get(boe_page+'#e-664-12')
+            assert browser.find_element(By.TAG_NAME,'html').get_attribute('data-readerpanels')=='focus'
+            contents=browser.find_element(By.CSS_SELECTOR,'main details.page-navigation')
+            summary=contents.find_element(By.TAG_NAME,'summary')
+            browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",summary)
+            summary.click()
+            jump=wait.until(lambda d:contents.find_element(By.CSS_SELECTOR,'.section-jump select') if contents.find_element(By.CSS_SELECTOR,'.section-jump select').is_displayed() else False)
+            values=[o.get_attribute('value') for o in Select(jump).options]
+            assert len(values)==len(set(values)) and values.count('e-664-21')==1,values
+            Select(jump).select_by_value('e-664-21')
+            wait.until(lambda d:d.current_url.endswith('#e-664-21'))
+            assert browser.switch_to.active_element.get_attribute('id')=='e-664-21'
+            assert not contents.get_property('open')
+            # Sidebar mode is an explicit preference, not the default.
+            settings=browser.find_element(By.CSS_SELECTOR,'header .settings-menu')
+            settings.find_element(By.TAG_NAME,'summary').click()
+            Select(settings.find_element(By.CSS_SELECTOR,'[data-pref="panels"]')).select_by_value('auto')
+            settings.find_element(By.TAG_NAME,'summary').click()
+            browser.get(boe_page+'#e-664-12')
             outline=browser.find_element(By.TAG_NAME,menu)
             if menu.startswith('mobile'):
                 outline.find_element(By.TAG_NAME,'summary').click()
             transition=outline.find_element(By.CSS_SELECTOR,'a[href="#e-664-21"]')
+            assert transition.is_displayed(),(width,menu)
             transition.click()
-            assert browser.current_url.endswith('#e-664-21')
+            wait.until(lambda d:d.current_url.endswith('#e-664-21'))
+            settings=browser.find_element(By.CSS_SELECTOR,'header .settings-menu')
+            settings.find_element(By.TAG_NAME,'summary').click()
+            Select(settings.find_element(By.CSS_SELECTOR,'[data-pref="panels"]')).select_by_value('focus')
+            settings.find_element(By.TAG_NAME,'summary').click()
+        print('BOE numbered subsection navigation: compact and explicit sidebar modes passed at 1280 and 390 pixels.')
         browser.get(base+'signs/?q=R10-3b')
         card=wait.until(lambda d:next((a for a in d.find_elements(By.CSS_SELECTOR,'.scard:not([hidden])') if a.get_attribute('data-code')=='R10-3b'),False))
         card.click()
