@@ -27,7 +27,8 @@ def verify_static():
     anchored = ensure_workspace_anchor(original)
     assert anchored == original.replace('class="workspace"', 'class="workspace" id="workspace"')
     assert ensure_workspace_anchor(anchored) == anchored
-    for bad in ('<div></div>', original + original, original + '<span id="workspace"></span>'):
+    for bad in ('<div></div>', original + original, original + '<span id="workspace"></span>',
+                anchored + '<span id="workspace"></span>'):
         try:
             ensure_workspace_anchor(bad)
         except ValueError:
