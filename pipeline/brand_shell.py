@@ -8,11 +8,22 @@ def mark_cad_navigation(html):
     nav = '<nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"'
     return html.replace(nav + '>', nav + ' data-section-identity="CAD workspace">', 1)
 
+def ensure_workspace_anchor(html):
+    """Provide the real fragment target without changing BlockLab's hash router."""
+    original = '<div class="workspace">'
+    anchored = '<div class="workspace" id="workspace">'
+    if html.count(anchored) == 1 and original not in html:
+        return html
+    if html.count(original) != 1 or 'id="workspace"' in html:
+        raise ValueError('Cannot identify a unique BlockLab workspace anchor')
+    return html.replace(original, anchored, 1)
+
+
 def install_blocklab_shell():
     path = Path('public/blocklab/index.html')
     if not path.is_file():
         return
-    html = mark_cad_navigation(path.read_text(encoding='utf-8'))
+    html = ensure_workspace_anchor(mark_cad_navigation(path.read_text(encoding='utf-8')))
     if 'sds-shell.css' not in html:
         html = html.replace('</head>', '<link rel="stylesheet" href="/blocklab/sds-shell.css?v=20261204" />\n</head>', 1)
     if 'sds-shell.js' not in html:
