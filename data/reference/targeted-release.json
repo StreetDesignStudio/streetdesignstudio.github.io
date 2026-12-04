@@ -14,7 +14,7 @@
     },
     "public/blocklab/index.html": {
       "before": "eb929278747463f5441991737354c24dbb58e09b3ce72106a1ea8b3f0bdd9d1d",
-      "after": "718e00be41829a14fb33764ce3ed47ba7bf5d01d6b60f0d03c7bdf6b59204072"
+      "after": "42103fc8d6cafb723e6f1c8db4502554d768c2ab1a208abafc1d95e72911e959"
     },
     "public/cad/ctb/index.html": {
       "before": "1929157adbcebb52f12bc5d48d521eefc9fb63b8755ca8b5e3bb0e2e5e38ebf0",
@@ -39,5 +39,5 @@
       "source": "data/reference/blocklab-site-links-patches.json"
     }
   ],
-  "checksum": "2d63dc5adc0bc935d0c4d0e08bc4e25350e70a190c888d1367625af7639df712"
+  "checksum": "b13f5506803222541af803cea0a7f12bc7147c4647d773ad2ec8a28494cc3306"
 }
