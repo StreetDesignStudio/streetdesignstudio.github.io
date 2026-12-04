@@ -365,11 +365,29 @@ def figure_readable_notes(row):
             amount=float(band['width_ft'])
             name=html.escape(str(band['label']))
             entries.append(f'<li><strong>{amount:g} ft {name}</strong></li>')
+    # Publisher-anchored signal and marking diagrams carry their numerical
+    # relationships in measurements, even without separate dimension_rules.
+    # Make the actual recorded labels accessible beside the source image.
+    measurements=(row.get('dimensions') or {}).get('measurements') or []
+    if not entries and measurements:
+        for measure in measurements:
+            if not isinstance(measure,dict) or not measure.get('label'):
+                continue
+            label=html.escape(str(measure['label']))
+            statuses=measure.get('statuses') or []
+            status=(', '.join(str(s) for s in statuses) if statuses else
+                    'illustrated value; check source conditions')
+            sources=measure.get('source_ids') or []
+            cite=(' · source '+', '.join(html.escape(str(x)) for x in sources)
+                  if sources else '')
+            entries.append(f'<li><strong>{label}</strong> '
+                           f'<span>({html.escape(status)}{cite})</span></li>')
     if not entries:
         return ''
     title=('Dimensions and their status' if rules else
            'Numbered figure notes' if row.get('annotations') else
-           'Facility widths from left to right')
+           'Facility widths from left to right' if bands else
+           'Diagram dimensions and rule status')
     return ('<details class="studio-figure-readable">'
             f'<summary>Read {html.escape(title).lower()} as text</summary>'
             f'<ol>{"".join(entries[:24])}</ol></details>')

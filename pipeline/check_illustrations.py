@@ -87,7 +87,7 @@ for row in rows:
             assert not figure.xpath('ancestor::*[contains(concat(" ",normalize-space(@class)," ")," prov ")]'), ('Inside official rule',key,route)
             # Every source-authored technical callout must remain readable as
             # real selectable HTML text, including when its raster is scaled down.
-            if row.get('dimension_rules') or row.get('annotations') or row.get('dimensions',{}).get('bands'):
+            if row.get('dimension_rules') or row.get('annotations') or row.get('dimensions',{}).get('bands') or row.get('dimensions',{}).get('measurements'):
                 panel=figure.xpath('.//details[contains(@class,"studio-figure-readable")]')
                 assert len(panel)==1 and panel[0].xpath('.//li'), ('No readable figure notes',key,route)
             images=figure.xpath('.//img')

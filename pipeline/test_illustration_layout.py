@@ -92,6 +92,16 @@ class LayoutAndMarkingTests(unittest.TestCase):
         self.assertIn('29 ft',sheet)
         self.assertIn('11 ft Bike zone',sheet)
         self.assertIn('10 ft Travel lane',sheet)
+        measurements={'dimensions':{'measurements':[
+            {'label':'8 ft minimum','statuses':['Standard'],'source_ids':['4d07-p03']},
+            {'label':'10 ft illustrated clearance'}]}}
+        markup=figure_readable_notes(measurements)
+        self.assertIn('8 ft minimum',markup)
+        self.assertIn('Standard',markup)
+        self.assertIn('4d07-p03',markup)
+        self.assertIn('10 ft illustrated clearance',markup)
+        self.assertIn('check source conditions',markup)
+        self.assertIn('diagram dimensions and rule status',markup)
         self.assertEqual(figure_readable_notes({}),'')
 
 
