@@ -7,15 +7,85 @@ import argparse
 import base64
 import hashlib
 import io
+import json
 import math
 import os
 import re
 import zipfile
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from threading import Thread
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from playwright.sync_api import sync_playwright
+
+SHARD_ORIGIN = 'https://streetdesignstudio.github.io'
+
+
+@contextmanager
+def serve_site(directory, shard_origin):
+    """Serve built files on loopback; a published artifact can refer to a separate media Pages site."""
+    directory = directory.resolve(strict=True)
+    config = Path(__file__).resolve().parents[1] / 'data/reference/storage.json'
+    shards = json.loads(config.read_text())['shards']
+    served = set()
+
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    upstream = build_opener(NoRedirect)
+
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=directory, **kwargs)
+
+        def log_message(self, *args):
+            pass
+
+        def send_head(self):
+            parsed = urlsplit(self.path)
+            plain = unquote(parsed.path)
+            shard, _, relative = plain.lstrip('/').partition('/')
+            if (not shard_origin or Path(self.translate_path(self.path)).exists()
+                    or parsed.netloc or parsed.scheme or parsed.query or parsed.fragment
+                    or not plain.startswith('/streetdesign-media-') or '\\' in plain or '%' in plain
+                    or any(part in ('', '.', '..') for part in plain[1:].split('/'))
+                    or not re.fullmatch(r'streetdesign-media-[1-9]\d*', shard)
+                    or not any(relative.startswith(prefix) for prefix in shards.get(shard, ()))):
+                return super().send_head()
+            try:
+                response = upstream.open(Request(shard_origin + parsed.path, headers={'Accept-Encoding':'identity'}),
+                                         timeout=25)
+            except HTTPError as error:
+                self.send_error(error.code)
+                error.close()
+                return None
+            except (URLError, TimeoutError):
+                self.send_error(502, 'Cannot fetch the published SDS media asset')
+                return None
+            served.add(parsed.path)
+            self.send_response(200)
+            self.send_header('Content-Type', response.headers.get_content_type())
+            if response.headers.get('Content-Length'):
+                self.send_header('Content-Length', response.headers['Content-Length'])
+            self.end_headers()
+            return response
+
+    with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f'http://127.0.0.1:{server.server_port}'
+        finally:
+            server.shutdown()
+            thread.join()
+    if served:
+        print(f'Fetched {len(served)} distinct original assets from the configured SDS media shards.')
 
 
 def digest(data):
@@ -346,8 +416,18 @@ def run(base, chrome, check_every_geometry=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--base-url', required=True)
+    site = parser.add_mutually_exclusive_group(required=True)
+    site.add_argument('--base-url', help='An already served build or a public Pages site')
+    site.add_argument('--site-root', type=Path, help='Serve this built site on a temporary loopback port')
+    parser.add_argument('--shard-origin', choices=[SHARD_ORIGIN],
+                        help='Read missing declared media shard paths from the published SDS site')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BIN'))
     parser.add_argument('--all-geometry', action='store_true', help='Fetch and parse every canonical workspace fragment')
     args = parser.parse_args()
-    run(args.base_url.rstrip('/'), args.chrome, args.all_geometry)
+    if args.site_root:
+        with serve_site(args.site_root, args.shard_origin) as base:
+            run(base, args.chrome, args.all_geometry)
+    else:
+        if args.shard_origin:
+            parser.error('--shard-origin is only valid with --site-root')
+        run(args.base_url.rstrip('/'), args.chrome, args.all_geometry)
