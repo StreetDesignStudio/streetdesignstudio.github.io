@@ -51,3 +51,10 @@ Run Astro build; inspect main/secondary routes; test header Search + Settings; t
 
 - [ ] LineLab and CTB Studio retain native .LIN/.CTB exports after common full-screen/focus controls are injected.
 - [ ] Focus mode restores both palettes without losing editor values.
+ 
+## Section-level context QA
+- [ ] No indexed sheet stranded outside its parent source, sequence or treatment.
+- [ ] Every text-only reference to a figure, formula or dimension identifies and links the correct nearby visual.
+- [ ] No orphan OCR callouts, generic figure captions, or drawing notes detached from their original sheet.
+- [ ] Every drawing-heavy section passes the six-point test in [Context Integrity](../quality/context-integrity.md).
+- [ ] Desktop and mobile rendering preserve the prose/figure and sheet-set relationships.

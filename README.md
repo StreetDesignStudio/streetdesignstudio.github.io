@@ -13,6 +13,10 @@ Live site: https://streetdesignstudio.github.io/
 - `public/figs/` figure snips from public-domain / non-copyrighted sources only.
 - Source PDFs are not committed; see the Sources page for official links.
 
+## Editorial context integrity
+
+See [orphaned sheets and "blind-man" text](docs/quality/context-integrity.md) for section-level QA rules that join complete drawing sets, source figures, OCR notes and design explanations. Passing the sheet-index check is not enough.
+
 ## Build
 ```
 npm install
