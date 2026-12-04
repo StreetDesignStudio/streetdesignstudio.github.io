@@ -73,8 +73,8 @@ def check(rows):
                 # An exact numerical relationship is equally useful evidence for
                 # diagrams, even when synonyms differ (stripe vs line segment).
                 labels=' '.join(m.get('label','') for m in measurements)
-                vals=set(re.findall(r'(?<![A-Za-z])\\d+(?:\\.\\d+)?',labels))
-                sourcevals=set(re.findall(r'(?<![A-Za-z])\\d+(?:\\.\\d+)?',clause))
+                vals=set(re.findall(r'(?<![A-Za-z])\d+(?:\.\d+)?',labels))
+                sourcevals=set(re.findall(r'(?<![A-Za-z])\d+(?:\.\d+)?',clause))
                 if len(vals & sourcevals)<2:
                     review(row,'source-relevance','Confirm the visual actually explains the identified clause')
             if not row.get('dimension_rules') and not row.get('source_clauses'):
