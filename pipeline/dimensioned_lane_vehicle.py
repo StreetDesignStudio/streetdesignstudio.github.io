@@ -6,12 +6,8 @@ width budgets. They are supplemental explanations, never replacement standards.
 from __future__ import annotations
 
 import json
-import re
-from html import unescape
-from pathlib import Path
-import os
 
-from dimensioned_common import Canvas, P, ROOT, write_manifest
+from dimensioned_common import Canvas, P, write_manifest
 from mutcd_arrows import straight_arrow
 
 DATE = '2026-12-01'
@@ -598,43 +594,17 @@ BUILDERS=[stripe_centers,curb_datum,edge_offset,speed_budget,parking_composite,
           evacuation_town,evacuation_structure]
 
 
-def normalized(s):
-    return ' '.join(unescape(re.sub('<[^>]*>',' ',s)).split()).casefold()
-
-
-def verify_placements(rows):
-    base=ROOT/'artifacts/lane-expansion/baseline/site'
-    results=[]
-    for row in rows:
-        for p in row['source_placements']:
-            f=base/p['page'].strip('/')/'index.html'
-            text=f.read_text()
-            hit=normalized(p['match']) in normalized(text)
-            anchor_ok=not p.get('anchor') or f'id="{p["anchor"]}"' in text
-            results.append({'id':row['id'],**p,'match_found':hit,'anchor_found':anchor_ok})
-    output={'figures':len(rows),'measurements':sum(len(r['dimensions']['measurements']) for r in rows),
-            'placements':results,'placement_pass':all(r['match_found'] and r['anchor_found'] for r in results),
-            'primary_sources_checked':{k:{'url':v,'document':DOC[k],'checked':DATE} for k,v in URL.items()}}
-    qa=ROOT/'artifacts/illustrations/lane-vehicle-source-placement-qa.json'
-    qa.parent.mkdir(parents=True,exist_ok=True);qa.write_text(json.dumps(output,indent=2)+'\n')
-    if not output['placement_pass']:raise ValueError([r for r in results if not(r['match_found'] and r['anchor_found'])])
-    return output
-
-
 def main():
     assert len(BUILDERS)==20
     rows=[b() for b in BUILDERS]
     assert len({r['id'] for r in rows})==20
     write_manifest(rows,'lane-vehicle')
-    # Standalone figure QA runs without the preserved published-site baseline.
-    # Do not call this a placement PASS: the regular site build retains the
-    # strict original baseline/source anchor gate.
-    if os.environ.get('SDS_ILLUSTRATION_STANDALONE') == '1':
-        print(json.dumps({'source_placements':len([p for r in rows for p in r['source_placements']]),
-                          'placement_pass':None,'reason':'Published baseline unavailable in standalone redraw; full site build must verify'},indent=2))
-    else:
-        q=verify_placements(rows)
-        print(json.dumps({'source_placements':len(q['placements']),'placement_pass':q['placement_pass']},indent=2))
+    # Rendering precedes Astro's HTML output. The release gate verifies every
+    # source placement against the newly rendered artifact (see
+    # lane_placement_qa.py), not an untracked historical Pages snapshot.
+    print(json.dumps({'source_placements':sum(len(r['source_placements']) for r in rows),
+                      'placement_pass':None,
+                      'reason':'Source placements must be checked against the completed site build'},indent=2))
 
 
 if __name__=='__main__':main()
