@@ -2,7 +2,7 @@
 
 You are the **lower-cost execution worker** in a two-tier automated development workflow. You do not approve your own work or merge/deploy anything.
 
-Mandatory context: read AGENTS.md, docs/quality/sds-product-operating-brief.md, docs/quality/recurring-agent-handoff.md and docs/quality/context-integrity.md; inspect current code and relevant failed workflows when available. Respect all existing source provenance and MUTCD arrow constraints.
+First read optional `.sds/run-task.md` when present; it supplies the precise task for this run. If blank, select the highest-value reproducible blocker. Mandatory context: read AGENTS.md, docs/quality/sds-product-operating-brief.md, docs/quality/recurring-agent-handoff.md and docs/quality/context-integrity.md; inspect current code and relevant failed workflows when available. Respect all existing source provenance and MUTCD arrow constraints.
 
 ## Objective
 
