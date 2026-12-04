@@ -34,6 +34,7 @@ jobs:
         run: |
           python -m pip install Pillow lxml
           python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py pipeline/test_illustration_layout.py pipeline/test_lane_placement_qa.py
+          python -m unittest pipeline.test_blocklab_legacy_assets
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,6 +44,9 @@ jobs:
           for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do
             node --check "$f"
           done
+          node --check public/blocklab/catalog-runtime.js
+          node --check public/blocklab/catalog-workspace.js
+          python -m py_compile pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -60,6 +64,12 @@ jobs:
       - name: Verify sign cart downloads and native DWG conversion
         if: steps.prepare.outputs.mode == 'fast'
         run: node pipeline/test_sign_cart_worker.mjs
+      - name: Verify published BlockLab records match the CAD catalogs
+        if: steps.prepare.outputs.mode == 'fast'
+        run: |
+          python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
+          python -m pip install playwright ezdxf pypdf
+          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --chrome "$(command -v google-chrome)"
       - name: Preserve focused publication receipt
         if: steps.prepare.outputs.mode == 'fast'
         uses: actions/upload-artifact@v4
@@ -226,6 +236,10 @@ jobs:
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
           python pipeline/check_illustrations.py
+      - name: Verify BlockLab previews and native downloads in Chrome
+        run: |
+          python -m pip install playwright ezdxf pypdf
+          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --all-geometry --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser
@@ -242,6 +256,7 @@ jobs:
           check node pipeline/test_atlas_worker.mjs
           check node pipeline/test_location_search.mjs
           check node pipeline/test_cad_sign_catalog.mjs
+          check python pipeline/test_blocklab_catalog_parity.py --site-root public
           check node pipeline/test_block_cart.mjs
           check node pipeline/test_sign_import.mjs
           check node pipeline/test_sign_legend_pdf.mjs

@@ -15,6 +15,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from plan_block_sources import SHAPES
+
 import ezdxf
 from ezdxf import bbox
 from ezdxf.math import Matrix44
@@ -24,15 +26,6 @@ from sign_cells import r2000_document
 CATALOG = Path('data/reference/design-blocks.json')
 OUT = Path('public/downloads/markings/cad')
 SOURCE_LABEL = 'LA signing and striping plan library'
-# code, source block, scale (x, y) that gives true size, base point rule, group, name, check (axis, feet, tolerance)
-SHAPES = [
-    ('PM-YIELD-LINE-TRIANGLE', 'YIELDLL', (1, 1), 'top', 'Words and symbols', 'Yield line triangle, 2 ft base x 3 ft', ('y', 3.0, 0.02)),
-    ('PM-BIKE-SYMBOL', 'BIKE-SYM2', (0.7308, 2.4118), 'bottom', 'Bicycle markings', 'Bicycle symbol, 6 ft long', ('y', 6.0, 0.1)),
-    ('PM-BIKE-ARROW', 'BIKE LANE ARROW', (10.5362, 10.5362), 'bottom', 'Bicycle markings', 'Bike lane arrow', None),
-    # ('PM-BIKE-ARROW-LEFT-THRU', 'BIKE-LEFT-THRU-ARROW', (1, 1), 'bottom', 'Bicycle markings', 'Bike lane left and through arrow', None),  # repeats a published dynamic block, not published
-    # ('PM-BIKE-LANE-SYMBOL-GREEN', 'Bike-NoPerson-Arrow', (1, 1), 'bottom', 'Bicycle markings',  # repeats a published dynamic block, not published
-    # 'Bike lane symbol and arrow on green, 7 x 25 ft', ('y', 25.0, 0.05)),
-]
 SKIP_LAYERS = re.compile(r'NOPLOT|WORKING', re.I)
 
 

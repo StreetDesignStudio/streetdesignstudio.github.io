@@ -14,7 +14,7 @@ tableOfContents: false
 <h2 id="studios">1 · Interactive CAD Studios</h2>
 
 <div class="cad-make">
-<a href="/blocklab/"><strong>BlockLab · Dynamic Blocks</strong><span>10 pavement/calming families (stepped Polar crosswalks, independent L/R bike crossing toggles, 3–10 ft spacing) + 25 official sign, signal &amp; survey series (860 signs + 230 signal/survey blocks). Verified native AC1032 .DWG only.</span></a>
+<a href="/blocklab/"><strong>BlockLab · Dynamic Blocks</strong><span>Place and download the same native sign, pavement marking, signal and survey blocks as the CAD catalogs. Configure custom crosswalks, bike crossings and other pavement treatments.</span></a>
 <a href="/blocklab/#workspace"><strong>CAD Workspace</strong><span>Lightweight AutoCAD-style drafting: 15° polar tracking default, Window/Crossing drag-select, Layer Manager (synced with LineLab), Layer 0 block inheritance, curb templates, Reverse Curve, .DWG &amp; scaled vector .PDF.</span></a>
 <a href="/cad/linelab/"><strong>LineLab · .LIN Studio</strong><span>Create, import, edit and preview native AutoCAD .LIN linetypes at 1"=10'/20'/40'/100' (STANDARD text &amp; ltypeshp.shx shapes) and sync directly to CAD Workspace layers.</span></a>
 <a href="/cad/ctb/"><strong>CTB Studio · Plot Styles</strong><span>Inspect, batch-edit and export genuine binary AutoCAD .CTB plot style tables (all 255 ACI pens, lineweights, screening, live plot hierarchy preview) starting from SDS-PLAN.ctb.</span></a>
@@ -24,7 +24,7 @@ tableOfContents: false
 <h2 id="libraries">2 · Official Block Libraries &amp; Commands</h2>
 
 <div class="cad-hub-grid">
-<a class="cad-hub-card" href="/signs/cad/"><img src="/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks (860 official)</strong><span>CA MUTCD &amp; FHWA legend-cell blocks, legend builder and PDF sign chart</span></a>
+<a class="cad-hub-card" href="/signs/cad/"><img src="/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Native sign drawings by code and variant, project legend cells and the PDF sign chart</span></a>
 <a class="cad-hub-card" href="/markings/cad/"><img src="/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans A24A–F arrows, words, symbols and crosswalks with proposed/existing states</span></a>
 <a class="cad-hub-card" href="/signals/cad/"><img src="/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal &amp; survey blocks</strong><span>Caltrans ES-1A–C electrical symbols, LA signal plan blocks and survey symbols</span></a>
 <a class="cad-hub-card" href="/markings/line-types/#cad-line-types"><img src="/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Standard line types</strong><span>Striping, signal and utility .LIN packages (also editable in LineLab)</span></a>
@@ -36,6 +36,8 @@ tableOfContents: false
 <!-- burbank-cad:store:end -->
 
 </div>
+
+Earlier BlockLab family drawings and their project source previews are available in the [historical BlockLab archive](https://github.com/StreetDesignStudio/streetdesignstudio.github.io/tree/f9223a627ce1655f1ff891133302abf05abd1125/public/blocklab/dwg).
 
 <h2 id="make">3 · Quick Generators &amp; Block Cart</h2>
 

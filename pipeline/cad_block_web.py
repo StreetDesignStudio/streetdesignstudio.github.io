@@ -73,7 +73,9 @@ def fragment(src_doc):
         if code == '0' and value == 'ENDBLK':
             break
         if code == '0':
-            take = value in KEEP
+            # A legacy POLYLINE stores its coordinates in the VERTEX records
+            # that follow it. SEQEND closes that entity before the next one.
+            take = value in KEEP or value in ('VERTEX', 'SEQEND')
         if not take or code in ('5', '330', '102', '360') or value in ('{ACAD_REACTORS', '}'):
             continue
         out.append(f'{code}\n{value}\n')
