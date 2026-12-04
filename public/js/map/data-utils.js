@@ -63,24 +63,29 @@ export function referenceSource(tile, base) {
   return source;
 }
 
-export function referenceStyleLayer(spec, tile, source, sourceLayer, id) {
-  const color = spec.color || '#00574A', geom = spec.geom || spec.geometry || 'line';
+export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym = null) {
+  const color = spec.color || '#0079C1', geom = spec.geom || spec.geometry || 'line';
   const layer = {id, source, 'source-layer': sourceLayer, minzoom: tile.minzoom ?? 13, layout: {visibility: 'none'}};
   if (geom === 'point') {
-    layer.type = 'circle';
-    layer.paint = {'circle-color': color, 'circle-radius': 3, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1};
+    if (cadSym) {
+      layer.type = 'symbol';
+      layer.layout = {visibility: 'none', 'icon-image': cadSym.key, 'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.55, 16, 0.92, 19, 1.2], 'icon-allow-overlap': true, 'icon-ignore-placement': false};
+    } else {
+      layer.type = 'circle';
+      layer.paint = {'circle-color': color, 'circle-radius': 4, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.4};
+    }
   } else if (geom === 'polygon') {
     layer.type = 'fill';
-    layer.paint = {'fill-color': color, 'fill-opacity': .2, 'fill-outline-color': color};
+    layer.paint = {'fill-color': color, 'fill-opacity': .18, 'fill-outline-color': color};
   } else {
     layer.type = 'line';
     Object.assign(layer.layout, {'line-cap': 'round', 'line-join': 'round'});
-    layer.paint = {'line-color': color, 'line-width': tile.width || spec.width || (/side/i.test(sourceLayer) ? 2.2 : 1.4), 'line-opacity': .88};
+    layer.paint = {'line-color': color, 'line-width': tile.width || spec.width || (/side/i.test(sourceLayer) ? 2.2 : 1.5), 'line-opacity': .9};
   }
   return layer;
 }
 
-export function streetStyleLayers(spec, group) {
+export function streetStyleLayers(spec, group, cadSym = null) {
   const id=spec.id,style=spec.style||{},minzoom=style.minzoom??9;
   const color=style.colorBy?['match',['get',style.colorBy],...Object.entries(style.colors).flat(),group.color]:
     style.colorField?['coalesce',['get',style.colorField],group.color]:group.color;
@@ -91,15 +96,21 @@ export function streetStyleLayers(spec, group) {
     add({id:`dl-${id}-fill`,type:'fill',paint:{'fill-color':color,'fill-opacity':.12}});
     add({id:`dl-${id}-edge`,type:'line',paint:{'line-color':color,'line-width':1.2,'line-opacity':.8}});
   }
-  if(spec.geom==='line')add({id:`dl-${id}-line`,type:'line',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':zoomSize(10,.6,16,1.6),'line-opacity':.85}});
-  if(spec.geom!=='polygon')add({id:`dl-${id}-pt`,type:'circle',filter:['==',['geometry-type'],'Point'],paint:{'circle-color':color,'circle-radius':zoomSize(10,.7,17,1.5),'circle-stroke-color':'#fff','circle-stroke-width':1,'circle-opacity':.92}});
+  if(spec.geom==='line')add({id:`dl-${id}-line`,type:'line',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':zoomSize(10,.6,16,1.6),'line-opacity':.88}});
+  if(spec.geom!=='polygon'){
+    // Regional dot at low zoom, seamlessly switching to real Survey / Signal CAD block symbol at z>=13
+    add({id:`dl-${id}-pt`,type:'circle',maxzoom:cadSym?13.2:24,filter:['==',['geometry-type'],'Point'],paint:{'circle-color':color,'circle-radius':zoomSize(10,.7,17,1.4),'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-opacity':.92}});
+    if(cadSym){
+      add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,12.8),filter:['==',['geometry-type'],'Point'],layout:{'icon-image':cadSym.key,'icon-size':['interpolate',['linear'],['zoom'],13,0.58,16,0.92,19,1.25],'icon-allow-overlap':true}});
+    }
+  }
   if(style.label){
     const parts=[];
     for(const part of String(style.label).split(/(\{\w+\})/)){
       const match=part.match(/^\{(\w+)\}$/);
       if(match)parts.push(['to-string',['coalesce',['get',match[1]],'']]);else if(part)parts.push(part);
     }
-    add({id:`dl-${id}-lbl`,type:'symbol',minzoom:Math.max(minzoom,14),layout:{'text-field':parts.length===1?parts[0]:['concat',...parts],'text-font':['Noto Sans Bold'],'text-size':11,'symbol-placement':spec.geom==='line'?'line':'point','text-offset':spec.geom==='line'?[0,-.9]:[0,-1.25],'text-allow-overlap':false,'text-optional':true},paint:{'text-color':style.colorField?'#00242E':color,'text-halo-color':'#fff','text-halo-width':2}});
+    add({id:`dl-${id}-lbl`,type:'symbol',minzoom:Math.max(minzoom,14),layout:{'text-field':parts.length===1?parts[0]:['concat',...parts],'text-font':['Noto Sans Bold'],'text-size':11,'symbol-placement':spec.geom==='line'?'line':'point','text-offset':spec.geom==='line'?[0,-.9]:[0,-1.55],'text-allow-overlap':false,'text-optional':true},paint:{'text-color':style.colorField?'#00242E':color,'text-halo-color':'#fff','text-halo-width':2}});
   }
   return layers;
 }

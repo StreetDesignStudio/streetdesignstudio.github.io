@@ -64,12 +64,12 @@ class Canvas:
         self.d=ImageDraw.Draw(self.im)
         self.svg=[];self.boxes=[];self.dimensions=[]
         self.title=title;self.source=source
-        self.rect((0,0,W,12),P['emerald'])
-        self.text(60,34,'STREET DESIGN STUDIO  /  '+view,22,P['emerald'],True)
+        self.line([(60,22),(1740,22)],P['ink'],2)
+        self.text(60,34,'SDS / NOT AN ISSUED STANDARD / '+view,22,P['ink'],True)
         end=self.text(60,76,title,44,P['ink'],True,width=1680)
         if subtitle: self.text(62,end+10,subtitle,26,P['muted'],width=1660)
-        self.line([(60,1000),(1740,1000)],P['gray'],2)
-        self.text(60,1140,source,22,P['muted'],width=1680)
+        self.line([(60,1000),(1740,1000)],P['ink'],2)
+        self.text(60,1140,source,20,P['muted'],width=1680)
 
     def text(self,x,y,value,size=30,color=None,bold=False,width=None,anchor='lt'):
         color=color or P['ink']
@@ -167,13 +167,13 @@ class Canvas:
 
     def callout(self,points,label,width=320):
         self.line(points,P['muted'],2)
-        self.circle(*points[0],5,P['emerald'])
+        self.circle(*points[0],4,P['ink'])
         x,y=points[-1]
         return self.text(x+8,y-15,label,30,P['ink'],width=width)
 
     def panel(self,box,title):
-        self.rect(box,P['white'],P['gray'],2,radius=12)
-        return self.text(box[0]+22,box[1]+20,title,28,P['emerald'],True,width=box[2]-box[0]-44)
+        self.rect(box,P['white'],P['ink'],2,radius=0)
+        return self.text(box[0]+22,box[1]+20,title,28,P['ink'],True,width=box[2]-box[0]-44)
 
     def note(self,x,y,text,width=800):
         return self.text(x,y,text,28,P['muted'],width=width)

@@ -327,6 +327,77 @@ def asset_url(row, field):
     return row.get(field + '_url', row[field])
 
 
+def figure_readable_notes(row):
+    """Expose diagram labels as real text, independently of rendered pixel size.
+
+    A 1600-pixel plate may fit a phone, but its 20-pixel callouts cannot.
+    Dimension rules retain their source status; annotations retain the text
+    attached to the actual numbered marker in the illustration renderer.
+    """
+    entries=[]
+    rules=row.get('dimension_rules') or []
+    if isinstance(rules,list):
+        for item in rules:
+            if not isinstance(item,dict) or not item.get('label'):
+                continue
+            label=html.escape(str(item['label']))
+            status=html.escape(str(item.get('status','illustrated')))
+            entries.append(f'<li><strong>{label}</strong> <span>({status})</span></li>')
+    if not entries:
+        for note in row.get('annotations') or []:
+            if not isinstance(note,dict) or not note.get('text'):
+                continue
+            title=html.escape(str(note.get('title','Figure callout')))
+            body=html.escape(str(note['text']))
+            number=html.escape(str(note.get('number','')))
+            entries.append(f'<li><strong>{number} {title}</strong> — {body}</li>')
+    # Retained cross-section plates have real, ordered physical allocations
+    # even when they do not have source-text dimension_rules. Present these
+    # widths as selectable text, so shrinking the raster is not information loss.
+    bands=(row.get('dimensions') or {}).get('bands') or []
+    if not entries and bands:
+        total=float((row.get('dimensions') or {}).get('total_ft',0))
+        actual=sum(float(b['width_ft']) for b in bands)
+        if abs(total-actual)>0.01:
+            raise ValueError('Section band widths do not sum to total: '+row['id'])
+        entries=[f'<li><strong>Overall allocation shown: {total:g} ft</strong> <span>(illustrative, not a minimum)</span></li>']
+        for band in bands:
+            amount=float(band['width_ft'])
+            name=html.escape(str(band['label']))
+            entries.append(f'<li><strong>{amount:g} ft {name}</strong></li>')
+    # Publisher-anchored signal and marking diagrams carry their numerical
+    # relationships in measurements, even without separate dimension_rules.
+    # Make the actual recorded labels accessible beside the source image.
+    measurements=(row.get('dimensions') or {}).get('measurements') or []
+    seen={str(rule.get('label','')).strip().casefold()
+          for rule in rules if isinstance(rule,dict)}
+    for measure in measurements:
+        if not isinstance(measure,dict) or not measure.get('label'):
+            continue
+        label_raw=str(measure['label']).strip()
+        if label_raw.casefold() in seen:
+            continue
+        seen.add(label_raw.casefold())
+        label=html.escape(label_raw)
+        statuses=measure.get('statuses') or []
+        status=(', '.join(str(s) for s in statuses) if statuses else
+                'illustrated value; check source conditions')
+        sources=measure.get('source_ids') or []
+        cite=(' · source '+', '.join(html.escape(str(x)) for x in sources)
+              if sources else '')
+        entries.append(f'<li><strong>{label}</strong> '
+                       f'<span>({html.escape(status)}{cite})</span></li>')
+    if not entries:
+        return ''
+    title=('Dimensions and their status' if rules else
+           'Numbered figure notes' if row.get('annotations') else
+           'Facility widths from left to right' if bands else
+           'Diagram dimensions and rule status')
+    return ('<details class="studio-figure-readable">'
+            f'<summary>Read {html.escape(title).lower()} as text</summary>'
+            f'<ol>{"".join(entries)}</ol></details>')
+
+
 def card(row, compact=False, hidden=False):
     full, thumb = asset_url(row, 'src'), asset_url(row, 'thumb')
     source = row.get('source_urls', [''])[0]
@@ -335,16 +406,18 @@ def card(row, compact=False, hidden=False):
     vector = (' · <a href="'+attrs(row['vector'])+'" download>Download SVG</a>') if row.get('vector') else ''
     enlarge = (' · <a href="'+attrs(full)+'" data-illustration-open="'+attrs(row['id'])+'">Enlarge diagram</a>')
     qualifier = 'Dimensioned explanation' if row.get('dimensioned') else 'Illustrative example'
+    readable = figure_readable_notes(row)
     return (f'<figure class="studio-inline-figure" id="illustration-{attrs(row["id"])}" '
             f'data-illustration-id="{attrs(row["id"])}"' + (' hidden' if hidden else '') + '>'
             f'<a class="studio-visual-image" href="{attrs(full)}" data-illustration-open="{attrs(row["id"])}" '
             f'aria-label="Enlarge: {attrs(row["title"])}">'
             f'<img src="{attrs(thumb)}" srcset="{attrs(thumb)} 480w, {attrs(full)} {row["width"]}w" '
-            'sizes="(max-width: 640px) 94vw, (max-width: 1100px) 80vw, 800px" '
+            'sizes="(max-width: 640px) 94vw, (max-width: 1120px) 86vw, (max-width: 1680px) 1100px, 1480px" '
             f'data-full-src="{attrs(full)}" width="{row["width"]}" height="{row["height"]}" '
             f'alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
             f'<figcaption><strong>{html.escape(row["title"])}</strong>'
             f'<p>{html.escape(row["description"])}</p>'
+            + readable +
             '<span class="studio-figure-caption-meta">'+qualifier+' · '
             + VIEW_NAMES[row['view']] + enlarge + citation + vector + '</span></figcaption></figure>')
 

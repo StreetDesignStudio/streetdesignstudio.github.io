@@ -1,0 +1,71 @@
+name: Agent evidence contract
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  agent-evidence:
+    name: Verify PR contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check new PRs for an auditable acceptance receipt
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import sys
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              pr = json.load(f)["pull_request"]
+
+          # Keep pre-existing campaign PRs usable; apply to new PRs only.
+          if pr["created_at"] < "2026-12-04T09:15:00Z":
+              print("PASS: Existing PR predates contract. Future new PRs must use template.")
+              sys.exit(0)
+
+          body = pr.get("body") or ""
+          required = [
+              "Outcome / user job",
+              "Acceptance criteria",
+              "Changed paths / source of truth",
+              "Validation evidence",
+              "Source / engineering provenance",
+              "Risks / blockers / next step",
+              "Release state",
+          ]
+          failures = []
+          for heading in required:
+              pattern = r"(?ms)^##\s+" + re.escape(heading) + r"\s*\n(.*?)(?=^##\s+|\Z)"
+              match = re.search(pattern, body)
+              if not match:
+                  failures.append(f"Missing section: {heading}")
+                  continue
+              contents = re.sub(r"<!--.*?-->", "", match.group(1), flags=re.S).strip()
+              if not contents or contents.lower() in {"n/a", "tbd", "todo", "done"}:
+                  failures.append(f"Section needs real content: {heading}")
+                  continue
+              if heading == "Validation evidence":
+                  if not re.search(r"\b(PASS|FAIL|BLOCKED|NOT RUN)\b", contents, re.I):
+                      failures.append("Validation evidence needs PASS/FAIL/BLOCKED/NOT RUN and environment")
+              if heading == "Release state":
+                  if not re.match(
+                      r"^(implemented|checked|committed|pr|merged|deployed|verified|blocked)\b",
+                      contents, re.I
+                  ):
+                      failures.append("Release state must use an accepted exact label")
+
+          if failures:
+              print("FAIL: PR acceptance receipt is incomplete:")
+              for failure in failures:
+                  print(" -", failure)
+              sys.exit(1)
+          print("PASS: PR acceptance receipt fields present.")
+          print("NOTE: This verifies evidence documentation only, not the claims inside it.")
+          PY

@@ -53,6 +53,50 @@ def active_rows():
     return validate_active(rows)
 
 
+
+def render_rideable_width_flagship():
+    """Replace the source-era colored perspective with an orthographic width plate.
+
+    Keep exact original 10 + 3 + 7 ft example; subdivide the 10-ft bicycle
+    band into 1.5 ft gutter and 8.5 ft riding space. These are example inputs,
+    not an inferred minimum bike-lane standard.
+    """
+    from dimensioned_common import Canvas, P
+    c=Canvas('Bike zone: nominal width is not all rideable width',
+             'Illustrative allocation: the gutter is inside the bike zone; the parking door buffer is separate.',
+             view='PLAN / DIMENSIONED ALLOCATION',
+             source='NACTO Urban Bikeway Design Guide · example geometry; confirm local criteria.')
+    # W = 20 ft shown, fixed at 79 px/ft; no scaling/geometry inference.
+    x0=100; scale=79
+    x1=x0+1.5*scale
+    x2=x0+10*scale
+    x3=x0+13*scale
+    x4=x0+20*scale
+    top=325;bottom=705
+    c.rect((x0,top,x1,bottom),'#DEE5E4',P['ink'],2)
+    c.rect((x1,top,x2,bottom),'#D3E8DE',P['ink'],2)
+    c.rect((x2,top,x3,bottom),'#F1F2F0',P['ink'],2)
+    c.rect((x3,top,x4,bottom),'#E4E6E3',P['ink'],2)
+    # Gutter face and joint are real geometry references, not arbitrary arrow art.
+    c.line([(x0,top),(x0,bottom)],P['ink'],6)
+    c.line([(x1,top),(x1,bottom)],P['ink'],3)
+    for xx in range(round(x2)+10,round(x3)-10,30):
+        c.line([(xx,top),(min(xx+55,x3-4),bottom)],'#9EAEAA',2)
+    c.text((x0+x1)/2,450,'GUTTER',25,P['ink'],True,anchor='mt')
+    c.text((x1+x2)/2,445,'USABLE RIDING BAND',33,P['ink'],True,anchor='mt')
+    c.text((x1+x2)/2,520,'8.5 FT',43,P['ink'],True,anchor='mt')
+    c.text((x2+x3)/2,445,'DOOR BUFFER',25,P['ink'],True,anchor='mt')
+    c.text((x3+x4)/2,445,'PARKING ENVELOPE',30,P['ink'],True,anchor='mt')
+    c.text((x3+x4)/2,530,'7 FT',43,P['ink'],True,anchor='mt')
+    c.dim_h(x0,x1,765,'1.5 ft gutter',ref_y=bottom)
+    c.dim_h(x1,x2,765,'8.5 ft rideable',ref_y=bottom)
+    c.dim_h(x2,x3,765,'3 ft door buffer',ref_y=bottom)
+    c.dim_h(x3,x4,765,'7 ft parking',ref_y=bottom)
+    c.dim_h(x0,x2,900,'10 ft nominal bike zone',ref_y=bottom)
+    c.dim_h(x0,x4,973,'20 ft total illustrated allocation',ref_y=bottom)
+    c.note(90,1038,'This diagram is an example of measurement components, not an adopted facility minimum.',1600)
+    return c.im
+
 def render_retained():
     """Render only accepted legacy figures, preserving their source metadata."""
     import illustrations_sections as sections
@@ -77,7 +121,9 @@ def render_retained():
         if key in section_specs:
             im,used,total=sections.render(section_specs[key])
         elif key=='section-bike-zone-rideable-width':
-            im=Image.open(DATA/'section-flagships/bike-zone-rideable-width.png').convert('RGB')
+            im=render_rideable_width_flagship()
+            row['alt']='Orthographic plan of an illustrative 20-ft allocation: 1.5-ft gutter plus 8.5-ft rideable space make a 10-ft bike zone; 3-ft door buffer and 7-ft parking outside.'
+            row['credit']='SDS dimensioned explanatory plate; illustrative widths, not an issued standard.'
         elif key in signal_specs:
             im=signals.render(signal_specs[key])
         elif row['title'] in operation_specs:

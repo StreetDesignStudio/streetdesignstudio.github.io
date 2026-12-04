@@ -8,7 +8,7 @@ Run from any directory: python3 pipeline/illustrations_sections.py
 from __future__ import annotations
 from pathlib import Path
 from functools import lru_cache
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 import argparse, hashlib, json, re, shutil, textwrap
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -153,16 +153,28 @@ def parse(s):
 def font(size,weight='Regular'):
     return ImageFont.truetype(str(FONTS/f'AlbertSans-{weight}.ttf'),int(size))
 
+def technical_ink(a):
+    """Render original orthographic assets as neutral drafting silhouettes.
+
+    Keep original subject outlines and alpha geometry; remove glossy vehicle,
+    tree and person colors so the image reads as a standards-style section.
+    """
+    alpha=a.getchannel('A')
+    light=ImageOps.autocontrast(ImageOps.grayscale(a))
+    # Deliberate four-ink technical halftone; no invented object contour.
+    tones=light.point(lambda v: 37 if v<70 else 108 if v<144 else 185 if v<209 else 240)
+    return Image.merge('RGBA',(tones,tones,tones,alpha))
+
 @lru_cache(None)
 def asset(id):
     if id.startswith('multi:'):
         _,name,view=id.split(':')
         im=Image.open(SOURCE/'multiview'/f'{name}__{view}.png').convert('RGBA')
         bbox=im.getchannel('A').getbbox()
-        return im.crop(bbox),(bbox[3]-bbox[1])/20
+        return technical_ink(im.crop(bbox)),(bbox[3]-bbox[1])/20
     im=Image.open(ASSET_PATHS[id]).convert('RGBA')
     bbox=im.getchannel('A').getbbox()
-    return im.crop(bbox),float(CAT[id]['height_ft'])
+    return technical_ink(im.crop(bbox)),float(CAT[id]['height_ft'])
 
 def put(im,id,cx,ground,scale,used):
     a,h=asset(id);hh=h*scale;ww=a.width*hh/a.height
@@ -202,8 +214,8 @@ def render(item):
     scale=min(scale,(602-225)/tallest)
     x=(W-total*scale)/2; base=602;used=[];boxes=[]
     im=Image.new('RGBA',(W,H),P['white']);d=ImageDraw.Draw(im)
-    txt(d,(64,46),'STREET DESIGN STUDIO',18,'SemiBold',P['emerald'],boxes=boxes)
-    txt(d,(1536,46),'ILLUSTRATIVE EXAMPLE',17,'Medium',P['emerald'],'ra',boxes)
+    txt(d,(64,46),'SDS / TECHNICAL SECTION',19,'SemiBold',P['ink'],boxes=boxes)
+    txt(d,(1536,46),'SDS SCHEMATIC / NTS',18,'Medium',P['ink'],'ra',boxes)
     title=item['title'];sz=fit_title(title)
     txt(d,(64,91),title,sz,'SemiBold',boxes=boxes)
     subtitle=item['description'];lines=[];words=subtitle.split();cur=''
@@ -333,8 +345,8 @@ def render(item):
         short=b['label']
         if ww<70:
             short={'Buffer':'Buf.','Separator':'Sep.','Plant buffer':'Plant','Frontage':'Front','Furnish':'Furn.','Work buffer':'Work'}.get(short,short)
-        fs=20
-        while font(fs,'Medium').getlength(short)>ww-3 and fs>15:fs-=1
+        fs=23
+        while font(fs,'Medium').getlength(short)>ww-3 and fs>17:fs-=1
         if font(fs,'Medium').getlength(short)>ww-3:
             short={'Plant buffer':'Plant','Work buffer':'Work','Separator':'Sep.','Planting':'Plant','Median':'Med.','Frontage':'Front','Furnish':'Furn.','Boarding':'Board','Work area':'Work','Walk path':'Walk','Bike lane':'Bike','Bike zone':'Bike','Raised bike':'Bike','2-way bike':'2-way','Turn lane':'Turn','Bus lane':'Bus','School bus':'Bus','Travel':'Lane'}.get(short,short)
         if font(fs,'Medium').getlength(short)>ww-3:
@@ -348,7 +360,7 @@ def render(item):
     total_label=f"{total:g}' total shown"
     tw=font(29,'SemiBold').getlength(total_label)
     d.rectangle((W/2-tw/2-15,yy-23,W/2+tw/2+15,yy+23),fill=P['white'])
-    txt(d,(W/2,yy),total_label,29,'SemiBold',anchor='mm',boxes=boxes)
+    txt(d,(W/2,yy),total_label,32,'SemiBold',anchor='mm',boxes=boxes)
     if micro:
         txt(d,(64,809),' / '.join(dict.fromkeys(micro)),17,'Medium',P['emerald'],boxes=boxes)
     footer='Example widths. Check usable space, gutters and separation for the project.'

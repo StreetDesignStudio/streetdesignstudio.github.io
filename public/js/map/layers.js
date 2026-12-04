@@ -3,6 +3,7 @@
    Sources load only when a layer is first turned on. */
 import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js';
 import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
+import {matchCadSymbol} from './cad-symbols.js';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};
@@ -38,13 +39,21 @@ export async function createDataLayers(ctx) {
     SINCE_Y = +REG.since.slice(0, 4);
     const box = $('#data-groups'); if (!box) return;
     for (const l of REG.layers) SPEC[l.id] = l;
-    const groups = REG.groups.map(g => ({g, ls: REG.layers.filter(l => l.group === g.id)})).filter(x => x.ls.length);
+    // Streamline & reorder groups by transportation engineering relevance (Signals -> Speeds -> Counts -> Inventory -> Other)
+    const REL_ORDER = ['signals', 'speeds', 'volumes', 'tmc', 'active', 'inventory', 'curb', 'parking', 'transit'];
+    const relRank = gid => { const i = REL_ORDER.indexOf(gid); return i >= 0 ? i : 99; };
+    const groups = REG.groups
+      .map(g => ({g, ls: REG.layers.filter(l => l.group === g.id && ready(l))}))
+      .filter(x => x.ls.length)
+      .sort((a, b) => relRank(a.g.id) - relRank(b.g.id));
     $('#views').innerHTML = groups.map(({g, ls}) => `<button data-view="${g.id}" ${ls.some(ready) ? '' : 'disabled'}><i style="--c:${g.color}"></i>${esc(g.title)}</button>`).join('')
       + '<button data-view="" class="clear">Clear street data</button>';
     const catalogNotice = catalogSource === 'snapshot' ? '<p class="note-x stale" role="status">Using the saved street-data catalog. The live catalog is unavailable.</p>' : '';
-    box.innerHTML = catalogNotice + groups.map(({g, ls}) => `<details data-g="${g.id}"><summary><i style="--c:${g.color}"></i>${esc(g.title.toUpperCase())}<span class="n"></span></summary><div class="chips">${ls.map(l => { const s = IDX[l.id] || {};
-      const n = ready(l) ? ` <small>${s.count.toLocaleString()}${s.error?' · retained':''}</small>` : ''; 
-      return `<button data-dl="${l.id}" ${ready(l) ? '' : 'disabled'} title="${esc(s.error?'Retained earlier tiles; latest refresh failed: '+s.error:ready(l)?l.source.name:s.skipped||'Not built yet')}"><i class="${l.geom === 'line' ? 'ln' : l.geom === 'polygon' ? 'sq' : ''}" style="--c:${g.color}"></i>${esc(l.title)}${n}</button>`; }).join('')}</div></details>`).join('');
+    box.innerHTML = catalogNotice + groups.map(({g, ls}) => `<details data-g="${g.id}"><summary><i style="--c:${g.color}"></i>${esc(g.title)}<span class="n"></span></summary><div class="chips">${ls.map(l => { const s = IDX[l.id] || {};
+      const n = ready(l) ? ` <small>${s.count.toLocaleString()}${s.error?' · retained':''}</small>` : '';
+      const sym = l.geom !== 'polygon' && l.geom !== 'line' ? matchCadSymbol(l, g) : null;
+      const ico = sym ? `<img class="esri-cad-sym" src="${esc(ctx.siteURL(sym.svg))}" alt="" width="14" height="14">` : `<i class="${l.geom === 'line' ? 'ln' : l.geom === 'polygon' ? 'sq' : ''}" style="--c:${g.color}"></i>`;
+      return `<button data-dl="${l.id}" ${ready(l) ? '' : 'disabled'} title="${esc(s.error?'Retained earlier tiles; latest refresh failed: '+s.error:ready(l)?l.source.name:s.skipped||'Not built yet')}">${ico}${esc(l.title)}${n}</button>`; }).join('')}</div></details>`).join('');
     const yrs = []; for (let y = SINCE_Y; y <= new Date().getFullYear(); y++) yrs.push(y);
     $('#since').innerHTML = yrs.map(y => `<option value="${y}">${y}</option>`).join('');
     function restoreYear(){const requested=Number(new URL(location.href).searchParams.get('since'));SINCE_Y=yrs.includes(requested)?requested:yrs[0];$('#since').value=String(SINCE_Y);if($('#since-reset'))$('#since-reset').disabled=SINCE_Y===yrs[0];for(const id in IDS)filter(id);}
@@ -90,8 +99,10 @@ export async function createDataLayers(ctx) {
     const before = map.getLayer('sss-overlay-anchor') ? 'sss-overlay-anchor' : undefined;
     ctx.prepareArchive?.(ctx.dataURL(s.tiles));
     map.addSource('dl-' + id, {type: 'vector', url: 'pmtiles://' + ctx.dataURL(s.tiles)});
+    const sym = (l.geom !== 'polygon' && l.geom !== 'line') ? matchCadSymbol(l, g) : null;
+    const loadedSym = sym && map.hasImage(sym.key) ? sym : null;
     const ids=[];
-    for(const layer of streetStyleLayers(l,g)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}
+    for(const layer of streetStyleLayers(l,g,loadedSym)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}
     IDS[id] = ids; filter(id);
   }
   function filter(id) {

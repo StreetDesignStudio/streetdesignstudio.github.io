@@ -144,3 +144,86 @@ body:has([data-concept-export]) .concept-export{width:100%;max-width:none!import
 :root[data-theme=dark] .sds-hub-intro :is(h2,p){color:#e2f4e8}
 :root[data-theme=dark] .sds-hub-intro .sds-index{color:#91e2b5}
 :root[data-theme=dark] .sds-hub-intro nav a{background:#1c3735;color:#e2f4e8;border-color:#4b796b;box-shadow:none}
+
+
+/* Technical-figure legibility audit 2026-12-04
+   Images are engineering information: use full available width, not 480px cards. */
+@media screen and (min-width:80rem) {
+  :root:not([data-readerwidth="narrow"]) body:has(.sl-markdown-content :is(.studio-inline-comparison,.mfig-inline,.row-diagram,.sheet-deck,.publication-window)) {
+    --sl-content-width: min(98vw,110rem);
+  }
+  :root:not([data-readerwidth="narrow"]) body:has(.sl-markdown-content :is(.studio-inline-comparison,.mfig-inline,.row-diagram,.sheet-deck,.publication-window)) main>.content-panel>.sl-container {
+    width:100%!important;max-width:min(96vw,108rem)!important;padding-inline:clamp(.75rem,2vw,2rem);
+  }
+}
+/* Keep prose comfortable while allowing diagrams and tables to use the wide desk. */
+@media(min-width:80rem){
+  .sl-markdown-content:has(.studio-inline-comparison) > :is(p,ul,ol,blockquote),
+  .sl-markdown-content:has(.mfig-inline) > :is(p,ul,ol,blockquote) {
+    max-width:86ch;
+  }
+}
+.sl-markdown-content .studio-inline-comparison {
+  width:100%;max-width:min(100%,100rem);margin:1rem 0 2rem;border-radius:.25rem;
+}
+.sl-markdown-content .studio-inline-figure .studio-visual-image img{
+  width:100%;height:auto;max-height:none;object-fit:contain;
+}
+/* Technical drawings are not ornamental tiles. Source art, labels and legends
+   remain visible at reading size, with original zoom one click away. */
+.sl-markdown-content .studio-inline-figure .studio-visual-image {
+  display:block;width:100%;background:#fff;
+}
+.sl-markdown-content .studio-inline-figure figcaption{
+  border-top:1px solid var(--sl-color-hairline);font-size:.98rem;
+}
+.sl-markdown-content .mfig-inline.single{width:100%;max-width:100%}
+.sl-markdown-content .mfig-inline.multi{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr));
+  gap:1.1rem;
+}
+.sl-markdown-content .mfig-inline .mfig{
+  min-width:0;max-width:100%;border-radius:.15rem;overflow:hidden;
+  background:#fff;
+}
+.sl-markdown-content .mfig-inline .mfig>a{display:block;width:100%;overflow:auto}
+.sl-markdown-content .mfig-inline .mfig>a>img{
+  display:block;width:100%;max-width:none;height:auto;object-fit:contain;
+}
+/* Preserve the user's explicit reader scale controls over the default sizing. */
+:root[data-readerscale]:not([data-readerscale="fit"]) .sl-markdown-content .mfig-inline .mfig>a>img.sized-scan{
+  width:var(--reader-sheet-width)!important;max-width:none!important;
+}
+/* The comparison table gets its own horizontal viewport rather than forcing
+   a phone-width page to overflow or crushing 1800px native diagrams into 96px. */
+.sl-markdown-content .sds-lane-table-scroll {
+  width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+  scrollbar-gutter:stable;scrollbar-width:thin;border:1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content .sds-lane-table-scroll>table.btab{
+  min-width:82rem;width:100%;margin:0;border:0;
+}
+.sl-markdown-content .sds-lane-table-scroll table.btab td:first-child{
+  min-width:19rem;
+}
+.sl-markdown-content .sds-lane-table-scroll .row-diagram{
+  display:block;width:100%;max-width:19rem;margin:.5rem 0 0;padding:0;
+}
+.sl-markdown-content .sds-lane-table-scroll .row-diagram>a{
+  display:block;width:100%;overflow:hidden;background:#fff;
+}
+.sl-markdown-content .sds-lane-table-scroll .row-diagram>a>img{
+  display:block;width:100%;height:auto;max-height:none;object-fit:contain;
+}
+.sl-markdown-content .sds-lane-table-scroll .row-diagram>figcaption{
+  font-size:.84rem;line-height:1.4;margin:.45rem 0;
+}
+.sl-markdown-content .sds-lane-table-scroll:focus-visible{
+  outline:3px solid var(--sds-green);outline-offset:2px;
+}
+@media(max-width:48rem){
+  .sl-markdown-content .sds-lane-table-scroll{margin-inline:0}
+  .sl-markdown-content .studio-inline-comparison{width:100%;max-width:100%}
+  .sl-markdown-content .mfig-inline.multi{grid-template-columns:minmax(0,1fr)}
+  .sl-markdown-content .mfig-inline .mfig>a>img{max-width:100%}
+}

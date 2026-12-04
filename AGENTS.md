@@ -31,15 +31,30 @@ These are failures of **section-level comprehension**, not merely missing files 
 - Keep small legible figures beside discussion; retain full-size, zoomable originals inside a bounded publication viewer. Preserve provenance and source geometry. Do not fabricate sheets or generic illustrations, duplicate full-page images indiscriminately, or replace a missing source with a plausible rendering.
 - QA visually at desktop and mobile widths. Existing canonical-sheet/index checks are necessary but cannot certify semantic grouping. Log detached sheets, context-free OCR, unattached captions, missing visuals and incorrect parentage with their intended repairs.
 
+## Engineering illustration fidelity and legibility
 
-## Product purpose, engineering workflow and autonomous execution
+- Treat technical illustrations as engineering drawings, not as generic conceptual art. New and revised SDS-created diagrams should be visually credible beside MUTCD/CA MUTCD, Caltrans, LADOT and standard plan drawings: orthographic plan/section/elevation, disciplined weights, clean source contours, meaningful dimensions, conventional leaders, restrained markings/colors, and labels that remain readable when embedded in the article. Do not add decorative vehicles, trees, gradients, axonometric views or 3D embellishment without an actual design purpose.
+- Style *to the technical quality* of agency standards, but never pass off an SDS explanation as an agency-issued figure. Preserve exact source/edition labeling; source drawings remain publisher drawings, author-generated schematics remain SDS figures.
+- Use actual source figures instead of redrawing when the exact publisher diagram exists. Never stretch an official symbol, alter a governed dimension or use arbitrary traffic-direction arrows. The MUTCD source-contour rule above is unchanged.
+- At review time, check every dimension/label at its **inline displayed size** (desktop 1440/1920 and phone 390 pixels), not merely at 1800-pixel native resolution. Figures should be big enough to support reading or linked directly to the official zoomable sheet when detail cannot fit inline. Thumbnails are for navigation, not a substitute for readable technical figures.
+- Exploit wide screens selectively: enlarge technical tables, plan/section drawings and bounded sheet viewers; keep paragraph line lengths manageable and honor explicit narrow reading preference.
+- Before mass regeneration, compare against ongoing SDS changes and preserve the already-reviewed figures, source-accurate symbols, exact placements and downloadable vector formats.
 
-This site is a free, task-centered production aid for private-firm transportation engineers, not a gallery or an automated replacement for governing standards. Before changing global navigation, search, maps, CAD, drawings or homepage components, read:
+---
 
-- [SDS product and user-workflow brief](docs/quality/sds-product-operating-brief.md): development history, user mental model, workflow hierarchy, observable task outcomes, advanced-mode UX, model delegation and release gates.
-- [Recurring development and recovery handoff](docs/quality/recurring-agent-handoff.md): actual PR/CI state, one-slice-at-a-time execution, next task and durable run receipts.
-- [Context integrity rules](docs/quality/context-integrity.md): exact figures, parent publication, governing text, dimensions, source editions and visual relationships.
+## Portfolio-wide agent delivery contract (2026-12-04)
 
-**Engineering-first QA:** test a real task from user intention through correct authoritative provision to usable deliverable. Do not equate successful rendering with correct engineering behavior or correct native DWG output. Inspect the actual CI/build/site state, not a prior assistant's completion claim. For interface revisions, examine both simple-default and discoverable-advanced flows, full-width drafting/mapping, keyboard and mobile behavior, and visible source/provenance.
+Canonical policy: https://github.com/StreetDesignStudio/streetdesignstudio.github.io/blob/main/docs/quality/agent-orchestration.md . Preserve all pre-existing requirements.
 
-**Critical design review each round:** investigate current user friction; review current external UX/accessibility guidance; compare at least two possible fixes; implement and test one bounded vertical slice; independently challenge assumptions and regressions; record evidence and any follow-up in GitHub. Only claim model delegation when lower-tier workers were actually invoked. Low-risk verified changes may be merged/deployed under current user authorization; never bypass failed checks or invent engineering source data.
+1. **Preflight:** read current HEAD, source/generator, tests, open related PRs and issues, latest CI and active workers before editing. Confirm this repo's authority. One file writer at a time; isolate independent workers in branches.
+2. **Complete slices:** convert major requests into bounded user tasks with written acceptance criteria, plus durable backlog for remaining authorized scope. Finish existing failing/near-finished work before unrelated redesigns. Do not claim a partial slice satisfies everything.
+3. **Orchestrate truthfully:** one accountable lead, bounded delegated files and input SHAs, named tests and stop condition. Delegate only when real tools exist; mechanical tasks to lighter resources, independent high-capability QA for high-risk work where available. No fabricated agents or tests.
+4. **Verify outcomes:** record `implemented`, `checked`, `committed`, `pr`, `merged`, `deployed`, `verified`, `blocked` separately. Each check must say PASS/FAIL/BLOCKED/NOT RUN, exact environment and evidence. A code commit is not a published site; a format-valid DWG is not a working AutoCAD dynamic block; a picture is not verified geometry.
+5. **Safety and anti-loop:** max two identical failed retries without new evidence, then record exact blocker and recovery. No guesswork for source standards, engineering geometry, map coordinates, numerical answers or screenshots. No destructive reset/force push, suppressed test, fake build artifact, leaking secret, unauthorized proprietary/public code transfer.
+6. **Handoff:** update an existing GitHub issue/PR for multi-step work: user job, acceptance, baseline SHA, file owners, commit/PR, tests and their results, exact release state, open risks and first executable next step. Resume it before planning another round. Instruction files are soft rules; CI/rulesets protect branches only when actually configured.
+
+## Repository-specific controls
+
+Canonical SDS and BlockLab. Preserve all existing requirements about authentic MUTCD traffic arrows, engineering dimension readability, and orphaned sheets / blind-man text. Before UI changes, prioritize failing build/CI and existing PRs. Test journey: jurisdiction/source → exact edition/figure/sheet → usable CAD/DWG, sign legend, map data or download. Respect 1 GB Pages/storage shards and immutable asset paths. Current eight-round ledger is issue #60; never infer a successful deploy from a main push.
+
+The [SDS product brief](docs/quality/sds-product-operating-brief.md) gives representative standards, CAD and map tasks for testing interface changes. The [December 4 campaign handoff](docs/quality/recurring-agent-handoff.md) links its schedule, original build failures and current work ledger.

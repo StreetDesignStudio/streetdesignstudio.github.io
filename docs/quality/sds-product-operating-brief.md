@@ -14,7 +14,7 @@ Street Design Studio grew from SoCal Super Standards into a **free practical tra
 
 - Earlier SoCal Super Standards focused on finding and citing standards across a very large page catalog, LADOT and municipal details, federal/CA MUTCD, sheet viewers, drawings, signs, and maps.
 - The subsequent Street Design Studio identity expanded toward production workflows: CAD Store, AutoLISP toolkit, BlockLab, CAD Workspace, LineLab, CTB Studio, sign-cart legends, map-to-CAD and plan/section figures.
-- Recent 2026-12-04 main commits overhauled homepage, CAD integration, full-width geography and BlockLab app framing; **committed is not deployed**. Main publication is currently failing; inspect live Actions before prioritizing new UI.
+- December 4, 2026 commits revised the homepage, CAD integration, full-width geography and BlockLab framing. Check the latest [Pages workflow](https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/workflows/deploy.yml) and the published site for release status.
 - Prior feedback rejected cluttered maps, detached/out-of-order sheets, unexplained technical text, thousands of low-value decorative illustrations, fake or unverified CAD assets, hard-to-see custom options, tiny viewers and advanced settings dumped into the default view.
 - The canonical site is StreetDesignStudio/streetdesignstudio.github.io. BlockLab belongs inside SDS as one cohesive app, not competing branded versions.
 - Preserve AGENTS.md MUTCD-only arrow/source geometry policy and docs/quality/context-integrity.md requirements for technical figures and multi-page source sheets.
@@ -86,10 +86,10 @@ Home is a routing surface, not a full sitemap. Second-level pages must expose th
 
 ## Quality and release gates
 
-- Current baseline: as of 2026-12-04, PR #59 focused checks passed; the latest main targeted workflow blocked with 'Deployed baseline changed', and the last manual full build had a missing lane-figure source-placement baseline. Current main remains unverified for publication.
-- Priority zero is **restoring a reproducible, green publication process** without inventing baseline files or skipping required semantic/source validation.
+- Read the latest main commit, applicable clean-build and targeted-publish checks, and deployment status for that commit. The [December 4 campaign ledger](https://github.com/StreetDesignStudio/streetdesignstudio.github.io/issues/60) records the original failures and follow-up evidence.
+- Repair a failing publication process before starting a new redesign. Retain the baseline integrity and rendered source-placement checks.
 - Distinguish PR syntax pass vs full build pass, merge vs Pages deployment, generated DWG vs verified native grip behavior, illustrative figure vs official detail.
-- Allow routine, verified low-risk fixes to merge/deploy autonomously under the user's current authorization. Require independent source confirmation for engineering parameters, and do not force or bypass failed checks to claim progress.
+- Apply the authorization and release criteria for the current task. Verify engineering parameters against the governing source before release.
 - Preserve working site/assets, revert regressions, avoid irrecoverable data loss, and keep GitHub issue/PR ledger current between runs.
 - A work item closes only when its actual user workflow and relevant generated output are verified, not merely when a source file is committed.
 
@@ -98,6 +98,6 @@ Home is a routing surface, not a full sitemap. Second-level pages must expose th
 - [GOV.UK Government Design Principles](https://www.gov.uk/guidance/government-design-principles): start with user needs, do the hard work to make complex services simple, design with data, iterate and validate.
 - [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/): focus visibility, target sizing, accessible alternatives to dragging, navigation and keyboard use.
 - [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits): a GitHub-hosted Actions job is limited to six hours; extended development must checkpoint across jobs.
-- [Codex GitHub Action](https://github.com/openai/codex-action): API-key-backed, model-selectable coding and review jobs when credentials are configured.
+- [Codex GitHub Action](https://github.com/openai/codex-action) documents the separate, optional API-backed execution method discussed in the campaign handoff.
 
 This file is subordinate to the official manuals for engineering criteria and to the live repository/CI for implementation status.
