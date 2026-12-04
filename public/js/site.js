@@ -782,7 +782,19 @@ window.__ready(() => {
   const article=document.querySelector('.sl-markdown-content');
   if(!article || article.querySelector('[data-atlas],.unified-map,.studio-home,.standards-search'))return;
   const groups=[...article.querySelectorAll('h2')].filter(h=>!h.closest('details,.reg-page,.operator-book,.publication,.dfig,[hidden]'));
-  if(!control && groups.length>=2){
+  // The BOE publisher outline contains numbered sub-sections below H2.
+  // Reuse its curated anchors even when the optional sidebars are hidden.
+  // Do not collect arbitrary nested headings from figures or tables.
+  const outline=new Map();
+  if(location.pathname.startsWith('/boe/street-design/')){
+    for(const link of document.querySelectorAll('starlight-toc a[href^="#"],mobile-starlight-toc a[href^="#"]')){
+      let id;try{id=decodeURIComponent(link.getAttribute('href').slice(1));}catch{continue;}
+      const target=document.getElementById(id);
+      const name=link.textContent.replace(/\s+/g,' ').trim();
+      if(target && article.contains(target) && name && !target.closest('[hidden],details,.dfig'))outline.set(id,name);
+    }
+  }
+  if(!control && Math.max(groups.length,outline.size)>=2){
     const title=document.querySelector('main h1');
     if(!title)return;
     const menu=document.createElement('details');menu.className='page-navigation page-contents-only print:hidden';
@@ -798,7 +810,9 @@ window.__ready(() => {
   }
   if(!control)return;
   const select=control.querySelector('select');
-  for(const h of groups){
+  if(outline.size>=2){
+    for(const [target,name] of outline)select.add(new Option(name,target));
+  }else for(const h of groups){
     const name=h.textContent.replace(/\s+/g,' ').trim();
     if(!name)continue;
     const section=h.closest('section[id]');

@@ -248,11 +248,15 @@ def verify_reading_preferences(driver, base):
     assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "focus"
     settings().find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
     assert driver.execute_script("return window.SSSDisplay.getState()") == {
-        "width": "auto", "panels": "auto", "grid": "auto", "scale": "fit",
+        "width": "auto", "panels": "focus", "grid": "auto", "scale": "fit",
     }
     assert driver.find_element(By.CSS_SELECTOR, '.sheet-controls button[aria-pressed="true"]').text == "Fit page"
-    assert driver.find_element(By.CSS_SELECTOR, ".sidebar").is_displayed()
+    assert not any(item.is_displayed() for item in driver.find_elements(By.CSS_SELECTOR,
+        ".sidebar,.right-sidebar-container,mobile-starlight-toc,button.sl-menu-button"))
     capture_review(driver, "desktop1920-reading-reset.png")
+    choose("panels", "auto")
+    assert driver.find_element(By.CSS_SELECTOR, ".sidebar").is_displayed()
+    choose("panels", "focus")
 
     driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
         "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True,
@@ -270,7 +274,7 @@ def verify_reading_preferences(driver, base):
         "mobile-starlight-toc,button.sl-menu-button"))
     settings().find_element(By.CSS_SELECTOR, "[data-reset-view]").click()
     assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readergrid") == "auto"
-    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "auto"
+    assert driver.find_element(By.TAG_NAME, "html").get_attribute("data-readerpanels") == "focus"
     capture_review(driver, "mobile390-reading-reset.png")
 
 
