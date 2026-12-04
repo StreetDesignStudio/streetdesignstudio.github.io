@@ -9,6 +9,9 @@ on:
       - 'pipeline/lane_placement_qa.py'
       - 'pipeline/studio_illustrations.py'
       - 'pipeline/test_lane_placement_qa.py'
+      - 'pipeline/brand_shell.py'
+      - 'src/components/Header.astro'
+      - 'pipeline/test_cad_entry_browser.py'
       - 'data/illustrations/dimensioned-lane-vehicle.json'
       - 'src/content/docs/bulletins/caltrans-dib-*.md'
       - 'src/content/docs/bulletins/lane-widths.md'
@@ -102,6 +105,12 @@ jobs:
       - name: Verify article flow and source figure links
         if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         run: python pipeline/check_editorial_flow.py
+      - name: Verify CAD workspace entry and all link destinations
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: |
+          python -m pip install selenium
+          python pipeline/test_cad_entry_browser.py
+          python -I pipeline/check_links.py
       - name: Preserve exact placement and integration evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -111,4 +120,5 @@ jobs:
             artifacts/illustrations/lane-vehicle-source-placement-qa.json
             artifacts/illustrations/integration.json
             artifacts/illustrations/check.json
+            artifacts/cad-entry/
           if-no-files-found: warn
