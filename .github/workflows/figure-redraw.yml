@@ -35,6 +35,8 @@ jobs:
       - name: Check 144 active figure recipes and engineering relevance
         run: python pipeline/audit_practical_figures.py
       - name: Redraw the entire active figure collection
+        env:
+          SDS_ILLUSTRATION_STANDALONE: '1'
         run: python pipeline/illustrations_build.py
       - name: Inspect outputs and produce contact sheets at inline scale
         run: python pipeline/audit_practical_figures.py --rendered

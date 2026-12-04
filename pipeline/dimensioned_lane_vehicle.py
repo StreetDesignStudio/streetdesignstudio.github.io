@@ -9,6 +9,7 @@ import json
 import re
 from html import unescape
 from pathlib import Path
+import os
 
 from dimensioned_common import Canvas, P, ROOT, write_manifest
 from mutcd_arrows import straight_arrow
@@ -625,8 +626,15 @@ def main():
     rows=[b() for b in BUILDERS]
     assert len({r['id'] for r in rows})==20
     write_manifest(rows,'lane-vehicle')
-    q=verify_placements(rows)
-    print(json.dumps({'source_placements':len(q['placements']),'placement_pass':q['placement_pass']},indent=2))
+    # Standalone figure QA runs without the preserved published-site baseline.
+    # Do not call this a placement PASS: the regular site build retains the
+    # strict original baseline/source anchor gate.
+    if os.environ.get('SDS_ILLUSTRATION_STANDALONE') == '1':
+        print(json.dumps({'source_placements':len([p for r in rows for p in r['source_placements']]),
+                          'placement_pass':None,'reason':'Published baseline unavailable in standalone redraw; full site build must verify'},indent=2))
+    else:
+        q=verify_placements(rows)
+        print(json.dumps({'source_placements':len(q['placements']),'placement_pass':q['placement_pass']},indent=2))
 
 
 if __name__=='__main__':main()
