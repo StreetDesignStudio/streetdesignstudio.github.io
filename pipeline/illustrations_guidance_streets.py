@@ -45,13 +45,13 @@ class Diagram(Plan):
         im=super().finish();d=ImageDraw.Draw(im)
         def f(n,w='Regular'):return ImageFont.truetype(str(FONTS/f'AlbertSans-{w}.ttf'),n)
         d.rectangle((48,29,1555,59),fill=C['white'])
-        d.text((54,35),f"{self.spec['view'].upper()}  /  SOURCE EXPLANATION",font=f(17,'Bold'),fill=C['emerald'])
-        d.rectangle((1225,191,1535,224),fill='#F5F7F5')
-        d.text((1236,197),'READ THE RELATIONSHIP',font=f(16,'Bold'),fill=C['emerald'])
+        d.text((54,35),f"{self.spec['view'].upper()}  /  SOURCE EXPLANATION",font=f(21,'Bold'),fill=C['slate'])
+        d.rectangle((1225,191,1535,224),fill=C['white'])
+        d.text((1236,197),'NOTES',font=f(21,'Bold'),fill=C['slate'])
         d.rectangle((45,913,1550,994),fill=C['white'])
-        d.text((55,921),'SCHEMATIC CONCEPT',font=f(16,'Bold'),fill=C['emerald'])
-        d.text((259,921),'Blue paths and sight lines explain the relationship; dimensions are not prescribed.',font=f(17),fill=C['muted'])
-        d.text((55,960),f"Los Angeles Complete Streets Design Guide · PDF page {self.spec['page_number']} · {self.spec['id']}",font=f(15),fill=C['muted'])
+        d.text((55,921),'SDS SCHEMATIC · NTS',font=f(19,'Bold'),fill=C['slate'])
+        d.text((340,921),'Explanatory paths; dimensions are not prescribed.',font=f(21),fill=C['muted'])
+        d.text((55,960),f"Los Angeles Complete Streets Design Guide · p. {self.spec['page_number']} · SDS explanatory figure, not an issued detail",font=f(18),fill=C['slate'])
         return im
 
 def sidewalk(p):

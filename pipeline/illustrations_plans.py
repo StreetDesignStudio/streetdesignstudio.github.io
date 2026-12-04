@@ -90,7 +90,7 @@ class Plan:
         self.lane_w = 11
         self.n = 1
         self.oneway = False
-        self.px_rect((46, 172, 1184, 893), C["cream"], radius=16)
+        self.px_rect((46, 172, 1184, 893), C["white"], radius=0)
 
     def p(self, x, y):
         return (round((CX+x*SCALE)*SS), round((CY+y*SCALE)*SS))
@@ -419,19 +419,19 @@ class Plan:
         viewport=(46*SS,172*SS,1185*SS,894*SS)
         diagram=self.im.crop(viewport)
         mask=Image.new("L",diagram.size,0)
-        ImageDraw.Draw(mask).rounded_rectangle((0,0,diagram.width-1,diagram.height-1),16*SS,fill=255)
+        ImageDraw.Draw(mask).rectangle((0,0,diagram.width-1,diagram.height-1),fill=255)
         self.im=Image.new("RGB",(W*SS,H*SS),C["white"])
         self.im.paste(diagram,(viewport[0],viewport[1]),mask)
         self.d=ImageDraw.Draw(self.im)
-        self.text((54,35),"PLAN VIEW  /  "+spec["category"].upper(),17,C["emerald"],"Bold")
+        self.text((54,35),"PLAN  /  "+spec["category"].upper(),21,C["slate"],"Bold")
         self.text((52,69),spec["title"],42,weight="SemiBold",max_width=1490)
         self.text((54,126),spec["subtitle"],22,C["muted"],max_width=1490)
-        self.px_rect((1213,173,1546,893),"#F5F7F5",radius=14)
-        self.text((1236,197),"READ THE PLAN",17,C["emerald"],"Bold")
+        self.px_rect((1213,173,1546,893),C["white"],outline=C["gray"],radius=0)
+        self.text((1236,197),"NOTES",21,C["slate"],"Bold")
         for i,(n,x,y,title,body) in enumerate(self.features[:3]):
             yy=254+i*204
-            self.px_rect((1236,yy,1270,yy+34),C["emerald"],radius=17)
-            self.text((1253,yy+17),str(n),19,C["white"],"Bold",anchor="mm")
+            self.px_rect((1236,yy,1270,yy+34),C["white"],outline=C["slate"],radius=0)
+            self.text((1253,yy+17),str(n),19,C["slate"],"Bold",anchor="mm")
             lines=self.wrap(title,244,24,"SemiBold")
             for j,line in enumerate(lines):self.text((1282,yy+2+j*29),line,24,weight="SemiBold")
             by=yy+max(42,len(lines)*29+10)
@@ -440,11 +440,11 @@ class Plan:
             px,py=self.p(x,y)
             # High-contrast numbered anchors are deliberately few and large.
             r=17*SS
-            self.d.ellipse((px-r,py-r,px+r,py+r),fill=C["emerald"],outline=C["white"],width=3*SS)
-            self.text((px/SS,py/SS),str(n),19,C["white"],"Bold",anchor="mm")
-        self.text((55,925),"CONCEPT EXAMPLE",17,C["emerald"],"Bold")
-        self.text((259,925),"Illustrates spatial relationships; adapt to the site and governing guidance.",18,C["muted"])
-        self.text((55,963),"Street Design Studio  ·  F&P illustration assets",15,C["muted"])
+            self.d.ellipse((px-r,py-r,px+r,py+r),fill=C["white"],outline=C["slate"],width=2*SS)
+            self.text((px/SS,py/SS),str(n),19,C["slate"],"Bold",anchor="mm")
+        self.text((55,925),"SDS SCHEMATIC · NTS",19,C["slate"],"Bold")
+        self.text((340,925),"Explanatory geometry; verify governing criteria at the source.",20,C["muted"])
+        self.text((55,963),"STREET DESIGN STUDIO  /  NOT AN ISSUED AGENCY DETAIL",18,C["slate"])
         # A scale bar makes the geometric drawings inspectable without suggesting
         # that the concept is an issued engineering standard.
         xx,yy=1260,945
