@@ -161,7 +161,7 @@
     });
     dialog.addEventListener('click', event => { if(event.target===dialog) dialog.close(); });
     dialog.addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key) || !modalIds.length) return;
+      if (!['ArrowLeft','ArrowRight'].includes(event.key) || modalIds.length < 2) return;
       const stage=dialog.querySelector('.studio-visual-dialog-stage');
       if(stage.dataset.zoom==='true' && stage.contains(document.activeElement)) return;
       event.preventDefault();
@@ -212,7 +212,9 @@
     const figure=figureFor(id);
     revealFigure(figure);
     buildDialog();
-    returnFocus=trigger || figure?.querySelector('a') || document.activeElement;
+    // A bookmarked figure may not exist until its reader page arrives.
+    // Do not capture unrelated page focus as its invoking control.
+    returnFocus=trigger || figure?.querySelector('a') || null;
     const group=(trigger || figure)?.closest('[data-illustration-group]');
     modalIds = group ? Array.from(group.querySelectorAll('[data-illustration-id]')).map(node=>node.dataset.illustrationId).filter(key=>byId.has(key)) : [id];
     if(!modalIds.includes(id)) modalIds.unshift(id);
