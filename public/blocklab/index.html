@@ -5017,6 +5017,13 @@ function renderInspector() {
   inspBody.querySelectorAll('[data-flip-param]').forEach(el => { el.onclick = () => setParam(el.dataset.flipParam, state[el.dataset.flipParam] ? 0 : 1, true, false); });
 }
 
+function blockReferenceLink(label, url) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = label;
+  return link;
+}
+
 function renderSignSeriesInspector() {
   const group = selectedSignSeries, key = selectedSignCode, row = group.catalog ? catalogRows.get(key) : null;
   const label = memberLabel(group, key);
@@ -5033,20 +5040,24 @@ function renderSignSeriesInspector() {
   }).join('');
   const archive = 'https://github.com/StreetDesignStudio/streetdesignstudio.github.io/blob/f9223a627ce1655f1ff891133302abf05abd1125/public/blocklab/dwg/previews/';
   const sourceLabel = seriesPreviewCache.get(group.id)?.items?.[key]?.label || group.labels[key];
-  const reference = row ? `<div class="note-box"><a href="${htmlText(row.page)}">Open catalog entry</a> · <a href="${htmlText(row.preview)}">View catalog image</a></div>`
-    : `<div class="note-box">${htmlText(sourceLabel)}<br><a href="${archive + encodeURIComponent(group.id)}.json">Archived project source</a></div>`;
   const familyAction = row ? `<button type="button" class="btn btn-sm" id="btnSeriesArchive">Download ${htmlText(group.title)} DWGs (.zip)</button>`
     : '';
   const error = row ? catalogPreviewErrors.get(key) : sourcePreviewErrors.get(group.id);
   inspBody.innerHTML = `<div class="field"><div class="field-head"><span class="field-name">${htmlText(group.title)}</span><span class="field-val">${filtered.length} / ${group.sign_count}</span></div>
     <input type="search" class="pal-search" id="signCodeSearchIn" aria-label="Filter block variants" placeholder="Filter by code or name" value="${htmlText(signCodeFilter)}">
-    <div class="sign-grid">${options}</div></div>${reference}
+    <div class="sign-grid">${options}</div></div><div class="note-box" data-block-reference></div>
     <div class="field" style="display:grid;gap:6px">${row ? '<button type="button" class="btn btn-dwg btn-sm" id="btnSingleSeriesDwg">Download ' + htmlText(label) + '.dwg</button>' : '<p>Read-only reference from the original project drawing.</p>'}${familyAction}
     ${error ? '<button type="button" class="btn btn-sm" id="btnRetryBlock">Retry preview</button>' : ''}</div>
     <details class="field"><summary>${row ? 'Placement' : 'Preview'} scale and rotation</summary>
     <label>Scale <input class="custom-num" type="number" min=".25" max="10" step=".25" id="sdsPrevScaleNum" value="${signPreviewState.scale}"> ×</label>
     <label>Rotation <input class="custom-num" type="number" min="-180" max="180" step="1" id="sdsPrevRotNum" value="${signPreviewState.rot}"> °</label>
     ${!row && group.has_flip ? '<button type="button" class="btn btn-sm" id="sdsPrevFlipBtn">Flip</button>' : ''}</details>`;
+  const reference = inspBody.querySelector('[data-block-reference]');
+  if (row) {
+    reference.append(blockReferenceLink('Open catalog entry', row.page), ' · ', blockReferenceLink('View catalog image', row.preview));
+  } else {
+    reference.append(sourceLabel, document.createElement('br'), blockReferenceLink('Archived project source', archive + encodeURIComponent(group.id) + '.json'));
+  }
   inspBody.querySelector('#sdsPrevScaleNum').onchange = e => {
     signPreviewState.scale = Math.max(0.25, Math.min(10, Number(e.target.value) || 1)); e.target.value = signPreviewState.scale; draw();
   };
@@ -5746,9 +5757,11 @@ function openVerifyModal() {
   if (selectedSignSeries || catalogRouteMessage) {
     const row = catalogRows.get(selectedSignCode);
     document.getElementById('verifyModalTitle').textContent = row ? 'Catalog drawing · ' + row.blockName : 'Source reference';
-    document.getElementById('verifyModalBody').innerHTML = row
-      ? '<p><a href="' + htmlText(row.page) + '">View catalog entry</a></p><p>DWG SHA-256</p><code style="overflow-wrap:anywhere">' + htmlText(row.sha256) + '</code>'
+    const body = document.getElementById('verifyModalBody');
+    body.innerHTML = row
+      ? '<p></p><p>DWG SHA-256</p><code style="overflow-wrap:anywhere">' + htmlText(row.sha256) + '</code>'
       : '<p>This item is available as a drawing reference.</p>';
+    if (row) body.firstElementChild.append(blockReferenceLink('View catalog entry', row.page));
     verifyModal.classList.add('open');
     return;
   }
