@@ -181,13 +181,35 @@ class Plan:
         self.im.paste(a,(round(xx-a.width/2),round(yy-a.height/2)),a)
 
     def mark(self,kind,x,y,direction=1,length=8):
-        ids={"straight":"FP-213","left":"FP-211","right":"FP-215","both-left":"FP-212","both-right":"FP-214","sharrow":"FP-216"}
-        # Source markings point up. A clockwise rotation points east.
-        a=asset_image(ids[kind]).copy();a=a.crop(a.getbbox())
-        th=length*SCALE*SS;tw=th*a.width/a.height
-        a=a.resize((max(1,round(tw)),max(1,round(th))),Image.Resampling.LANCZOS)
-        a=a.rotate(-90 if direction==1 else 90,expand=True,resample=Image.Resampling.BICUBIC)
-        xx,yy=self.p(x,y);self.im.paste(a,(round(xx-a.width/2),round(yy-a.height/2)),a)
+        """Place an official CA MUTCD pavement-direction arrow, never a generic icon.
+
+        Caltrans A24A contours are uniformly scaled, rotated and (for right
+        turns) mirrored; left/right are driver-relative. A sharrow is not a
+        turn/lane arrow and continues using the separate bicycle symbol asset.
+        """
+        ids={"straight":"through","left":"left","right":"right",
+             "both-left":"through-left","both-right":"through-right"}
+        if kind == "sharrow":
+            a=asset_image("FP-216").copy();a=a.crop(a.getbbox())
+            th=length*SCALE*SS;tw=th*a.width/a.height
+            a=a.resize((max(1,round(tw)),max(1,round(th))),Image.Resampling.LANCZOS)
+            a=a.rotate(-90 if direction==1 else 90,expand=True,resample=Image.Resampling.BICUBIC)
+            xx,yy=self.p(x,y);self.im.paste(a,(round(xx-a.width/2),round(yy-a.height/2)),a)
+            return
+        if kind not in ids or direction not in (-1,1):
+            raise ValueError("Unsupported pavement arrow or approach direction: " + str((kind,direction)))
+        from mutcd_arrows import arrow_points
+        cx,cy=self.p(x,y)
+        points,official=arrow_points(cx,cy,kind=ids[kind],
+                                      length=length*SCALE*SS,
+                                      heading=90 if direction==1 else 270)
+        self.d.polygon(points,fill=C["white"])
+        self.geometry.append(dict(
+            kind="pavement_arrow",x=x,y=y,direction=direction,
+            arrow_kind=ids[kind],symbol=official["id"],
+            standard=official["standard"],figure=official["figure"],
+            source_contour_sha256=official["source_contour_sha256"],
+            geometry_transform="uniform scale, rotation, optional mirror"))
 
     def pavement_word(self,word,x,y,direction=1,length=8,width=7):
         """Draw a pavement word with its letter tops toward the travel direction.
@@ -267,11 +289,18 @@ class Plan:
                 self.line([(x,y),(x,side*48)],C["white"],.35)
                 self.line([(x+3,y),(x+15,y)],C["blue"] if k%3==0 else C["gray"],.6)
 
-    def street(self,n=1,lane=11,parking=0,bike=0,buffer=0,median=0,oneway=False,trees=True):
+    def street(self,n=1,lane=11,parking=0,bike=0,buffer=0,median=0,oneway=False,trees=True,bike_before_parking=False):
+        """Draw the physical cross-section in construction order.
+
+        The default retains existing outer-edge bikeways. For back-in angled
+        stalls the bicycle lane must lie between the travel lane and parking.
+        """
+        if bike_before_parking and (not bike or not parking or buffer):
+            raise ValueError('Inner bicycle-lane layout requires a bike lane and parking without buffer')
         assert lane>=10
-        self.n=n;self.lane_w=lane;self.parking=parking;self.bike=bike;self.buffer=buffer;self.median=median;self.oneway=oneway
+        self.n=n;self.lane_w=lane;self.parking=parking;self.bike=bike;self.buffer=buffer;self.median=median;self.oneway=oneway;self.bike_before_parking=bike_before_parking
         h=n*lane+parking+bike+buffer+median/2;self.half=h
-        self.geometry.append(dict(kind="street",lanes_each_side=n,lane_width_ft=lane,parking_ft=parking,bike_ft=bike,buffer_ft=buffer,median_ft=median,curb_to_curb_ft=2*h,oneway=oneway))
+        self.geometry.append(dict(kind="street",lanes_each_side=n,lane_width_ft=lane,parking_ft=parking,bike_ft=bike,buffer_ft=buffer,median_ft=median,curb_to_curb_ft=2*h,oneway=oneway,facility_order=('travel-bike-parking' if bike_before_parking else 'travel-parking-buffer-bike')))
         self.frontage(h)
         self.rect(-79,-h-10,79,h+10,C["sidewalk"])
         self.rect(-79,-h,79,h,C["road"])
@@ -284,6 +313,14 @@ class Plan:
                 self.lanes.append((cy,lane,direction))
                 if i:self.line([(-79,side*(median/2+lane*i)),(79,side*(median/2+lane*i))],dash=(6,8))
             edge=median/2+n*lane
+            def draw_bike(at):
+                lo=min(side*at,side*(at+bike));hi=max(side*at,side*(at+bike))
+                self.rect(-79,lo,79,hi,C["jade"])
+                self.line([(-79,side*at),(79,side*at)],C["line"],.35)
+                self.bicycle(-57 if side==1 else 57,side*(at+bike/2),direction)
+            if bike_before_parking:
+                draw_bike(edge)
+                edge+=bike
             if parking:
                 self.line([(-79,side*edge),(79,side*edge)],C["line"],.25)
                 edge+=parking
@@ -292,11 +329,9 @@ class Plan:
                 self.hatch((-79,low,79,hi))
                 self.line([(-79,side*edge),(79,side*edge)],width=.3)
                 edge+=buffer
-            if bike:
-                low=min(side*edge,side*(edge+bike));hi=max(side*edge,side*(edge+bike))
-                self.rect(-79,low,79,hi,C["jade"])
-                self.line([(-79,side*edge),(79,side*edge)],width=.35)
-                self.bicycle(-57 if side==1 else 57,side*(edge+bike/2),direction)
+            if bike and not bike_before_parking:
+                draw_bike(edge)
+                edge+=bike
             if trees and h<32:
                 for x in [-61,55]:self.tree(x,side*(h+6),10)
         if median:
@@ -318,7 +353,7 @@ class Plan:
     def parked(self,side=0,exclude=(-18,18),count=4):
         if not self.parking:return
         for s in ([-1,1] if side==0 else [side]):
-            y=s*(self.median/2+self.n*self.lane_w+self.parking/2)
+            y=s*(self.median/2+self.n*self.lane_w+(self.bike if self.bike_before_parking else 0)+self.parking/2)
             for x in [-63,-37,36,63][:count]:
                 if exclude[0]-10<x<exclude[1]+10:continue
                 self.car(x,y,1 if s==1 or self.oneway else -1,"sedan-white" if x<0 else "sedan-blue")

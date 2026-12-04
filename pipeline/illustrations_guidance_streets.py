@@ -506,13 +506,31 @@ def street_scene(p,s):
             if k=='median-driveway':p.rect(10,-48,26,-27,C['road']);p.arrow([(-20,9.5),(20,9.5)]);p.line([(18,-27),(18,-7)],C['blue'],.5,dash=(2,2));p.line([(14,-5),(22,3)],C['red'],.9);pts=[(18,0),(18,-30),(-20,9.5)];rest=[('Driveway destination','The opposite-side entrance has no direct median opening.'),('Through movement','The raised median separates opposing traffic.')]
             else:p.rect(-60,-3,60,3,C['jade']);p.arrow([(-28,9),(-18,6),(-18,2)]);p.arrow([(32,-9),(22,-6),(22,-2)]);pts=[(0,0),(-18,4),(22,-4)];rest=[('Roadway collection','Curb openings admit runoff from one side.'),('Opposite drainage area','The median can collect from both directions.')]
     elif k in {'backin-visibility','backin-loading','backin-buffer','loading','loading-visibility','carshare','corral','parklet-drain','plaza-edge','plaza-loading'}:
-        p.street(1,11,parking=11,trees=False);p.car(-40,-5.5,-1)
+        # In the angled-parking bicycle example the 6 ft bicycle lane is a
+        # modeled 6 ft facility BETWEEN the 11 ft travel lane and the stalls,
+        # not a green rectangle drawn over an unmodeled parking bay.
+        is_bike = k=='backin-buffer'
+        p.street(1,11,parking=11,bike=6 if is_bike else 0,
+                 bike_before_parking=is_bike,trees=False)
+        p.car(-40,-5.5,-1)
         if k.startswith('backin'):
             for x in [-40,-10,20,50]:
-                p.line([(x-10,12),(x+3,22)],C['white'],.3);p.car(x,17,1,angle=135)
+                p.line([(x-10,18 if is_bike else 12),
+                        (x+3,28 if is_bike else 22)],C['white'],.3)
+                p.car(x,23 if is_bike else 17,1,angle=135)
             if k=='backin-visibility':p.arrow([(-8,17),(8,8),(40,8)]);p.line([(-8,14),(32,5)],C['blue'],.5,dash=(2,2));pts=[(-8,14),(25,6),(2,20)];rest=[('Traffic approach','The driver looks toward approaching road users.'),('Reverse-in orientation','The vehicle front points toward the travel lane.')]
             elif k=='backin-loading':p.person(-4,27);p.arrow([(-4,23),(-4,31)]);pts=[(-4,23),(-4,31),(-15,13)];rest=[('Sidewalk transfer','Loading takes place at the curb side.'),('Traffic-facing front','The vehicle can depart forward into traffic.')]
-            else:p.rect(-79,7,79,12,C['jade']);p.rider(2,9.5);p.line([(-79,6),(79,6)],C['white'],.4);pts=[(2,9.5),(-8,13),(42,5.5)];rest=[('Stall edge','The bicycle space is checked against the parked envelope.'),('Motor lane','Moving traffic has a separate allocation.')]
+            else:
+                # The lane surface and its edges come from Plan.street, and
+                # the annotation leader refers to the actual y=11..17 bike lane.
+                p.rider(2,14)
+                p.line([(-79,11),(79,11)],C['white'],.4)
+                p.geometry.append(dict(kind='bike_lane_check',width_ft=6,
+                                       inner_edge_ft=11,outer_edge_ft=17,
+                                       adjacent='back-in angled parking'))
+                pts=[(2,14),(-8,18),(42,5.5)]
+                rest=[('Stall edge','Check the occupied angled-vehicle envelope beside the 6 ft bicycle lane.'),
+                      ('Motor lane','The 11 ft travel lane is separated from the bicycle lane.')]
         elif k in {'loading','loading-visibility'}:
             p.rect(-28,19,28,22,C['gold']);p.box(0,16,34,9,'DELIVERY');p.arrow([(10,21),(10,30),(38,30)]);p.person(18,29)
             if k=='loading-visibility':p.intersection(22,x=56);p.rect(-28,19,28,22,C['gold']);p.box(0,16,34,9,'DELIVERY');p.arrow([(10,21),(10,30),(38,30)]);p.line([(43,-10),(29,16),(64,37)],C['blue'],.45,dash=(2,2));pts=[(0,16),(43,12),(10,27)];rest=[('Corner visibility','The large vehicle stays outside the intersection sight area.'),('Delivery connection','Goods move from the midblock curb to the sidewalk.')]
