@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 execFileSync('python3', ['pipeline/prepare_reference.py'], { stdio: 'inherit' });
 import { createHash } from 'node:crypto';
-const scriptVersion = name => createHash('sha256').update(fs.readFileSync('public/js/'+name+'.js')).digest('hex').slice(0,12);
+const assetVersion = path => createHash('sha256').update(fs.readFileSync('public' + path)).digest('hex').slice(0,12);
+const scriptVersion = name => assetVersion('/js/' + name + '.js');
+const workflowStyles = '/css/production-workflows.css';
 
 const chapters = JSON.parse(fs.readFileSync('./data/ca-mutcd/chapters.json', 'utf8'));
 const fedChapters = JSON.parse(fs.readFileSync('./data/mutcd/chapters.json', 'utf8'));
@@ -76,7 +78,6 @@ export default defineConfig({
         './src/styles/studio.css',
         './src/styles/agency-cards.css',
         './src/styles/illustrations.css',
-        './public/css/production-workflows.css',
         './src/styles/sds-2026.css',
       ],
       lastUpdated: false,
@@ -88,6 +89,7 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       head: [
+        { tag: 'link', attrs: { rel: 'stylesheet', href: `${workflowStyles}?v=${assetVersion(workflowStyles)}` } },
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
