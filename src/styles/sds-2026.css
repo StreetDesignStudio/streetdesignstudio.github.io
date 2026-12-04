@@ -130,3 +130,17 @@ body:has([data-concept-export]) .main-pane{width:100%!important;max-width:none!i
 body:has([data-concept-export]) main>.content-panel>.sl-container{max-width:none!important;width:100%!important;padding-inline:clamp(.75rem,2vw,2rem)!important}
 body:has([data-concept-export]) .sl-markdown-content{max-width:none!important}
 body:has([data-concept-export]) .concept-export{width:100%;max-width:none!important}
+
+
+/* Reference and tools hubs use a coherent SDS engineering desk system. */
+.sds-hub-intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#e8f1e8 0%,#f8f8f4 62%,#eaf1ee 100%);border:1px solid #bcd1c2;border-left:5px solid #00574a}
+.sds-hub-intro:before{content:"";position:absolute;inset:0 0 0 55%;z-index:-1;opacity:.16;background-image:repeating-linear-gradient(90deg,transparent 0 29px,#2b6a58 30px 31px),repeating-linear-gradient(0deg,transparent 0 29px,#2b6a58 30px 31px);transform:skew(-12deg) scale(1.2);pointer-events:none}
+.sds-hub-intro .sds-index{color:#00574a}
+.sds-hub-intro h2{color:#00242e;max-width:24ch}
+.sds-hub-intro p{color:#395450}
+.sds-hub-intro nav a{border:1px solid #a8c4b2;border-radius:4px;background:#fff;box-shadow:0 2px 0 #c8d9c7}
+.sds-hub-intro nav a:hover{background:#e5f3e8;transform:translateY(-1px)}
+:root[data-theme=dark] .sds-hub-intro{background:linear-gradient(125deg,#1c3735,#1e2f31);border-color:#416c5d}
+:root[data-theme=dark] .sds-hub-intro :is(h2,p){color:#e2f4e8}
+:root[data-theme=dark] .sds-hub-intro .sds-index{color:#91e2b5}
+:root[data-theme=dark] .sds-hub-intro nav a{background:#1c3735;color:#e2f4e8;border-color:#4b796b;box-shadow:none}

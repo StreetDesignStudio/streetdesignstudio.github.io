@@ -48,3 +48,6 @@ Audience: Transportation engineers and CAD technicians in private firms who alre
 
 ## Required post-deployment QA
 Run Astro build; inspect main/secondary routes; test header Search + Settings; test BlockLab mode switching, search, full screen, return to site; test map features, filters and export UI; check responsive screenshots and file download validity. Publishing code is not equivalent to completing browser QA.
+
+- [ ] LineLab and CTB Studio retain native .LIN/.CTB exports after common full-screen/focus controls are injected.
+- [ ] Focus mode restores both palettes without losing editor values.

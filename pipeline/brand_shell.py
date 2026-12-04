@@ -13,3 +13,19 @@ def install_blocklab_shell():
     if 'sds-shell.js' not in html:
         html = html.replace('</body>', '<script src="/blocklab/sds-shell.js?v=20261204" defer></script>\n</body>', 1)
     path.write_text(html, encoding='utf-8')
+
+
+def install_auxiliary_studio_shells():
+    """Preserve the original Linetype and CTB engines; add a shared display shell."""
+    for route in ('public/cad/linelab/index.html', 'public/cad/ctb/index.html'):
+        path = Path(route)
+        if not path.is_file():
+            continue
+        html = path.read_text(encoding='utf-8')
+        if 'sds-studio-shell.css' not in html:
+            html = html.replace('</head>',
+                '<link rel="stylesheet" href="/cad/sds-studio-shell.css?v=20261204" />\n</head>', 1)
+        if 'sds-studio-shell.js' not in html:
+            html = html.replace('</body>',
+                '<script src="/cad/sds-studio-shell.js?v=20261204" defer></script>\n</body>', 1)
+        path.write_text(html, encoding='utf-8')
