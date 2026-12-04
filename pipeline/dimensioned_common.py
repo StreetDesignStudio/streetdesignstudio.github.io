@@ -65,11 +65,10 @@ class Canvas:
         self.svg=[];self.boxes=[];self.dimensions=[]
         self.title=title;self.source=source
         self.line([(60,22),(1740,22)],P['ink'],2)
-        self.text(60,34,'SDS  /  TECHNICAL EXPLANATION  /  '+view,22,P['ink'],True)
+        self.text(60,34,'SDS / NOT AN ISSUED STANDARD / '+view,22,P['ink'],True)
         end=self.text(60,76,title,44,P['ink'],True,width=1680)
         if subtitle: self.text(62,end+10,subtitle,26,P['muted'],width=1660)
         self.line([(60,1000),(1740,1000)],P['ink'],2)
-        self.text(60,1100,'SDS EXPLANATORY PLATE  /  NOT AN ISSUED AGENCY STANDARD',18,P['ink'],True)
         self.text(60,1140,source,20,P['muted'],width=1680)
 
     def text(self,x,y,value,size=30,color=None,bold=False,width=None,anchor='lt'):
