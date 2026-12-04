@@ -7,7 +7,7 @@ const primary = [
 ];
 const directories = [
   ['Start a task'],
-  ['Open CAD Workspace','blocklab/#workspace'], ['Create a dynamic block','blocklab'], ['Find an AutoLISP command','cad/autolisp'],
+  ['Open CAD Workspace','blocklab','workspace'], ['Create a dynamic block','blocklab'], ['Find an AutoLISP command','cad/autolisp'],
   ['Find an applicable width','bulletins/lane-widths'], ['Assemble a sign set','signs'], ['Find a local detail','regions'], ['Walk through an assignment','guide'],
   ['Find a reference'],
   ['Design topics','topics'], ['Design illustrations','illustrations'], ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],
@@ -35,7 +35,7 @@ const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'
       <summary>Browse</summary>
       <div class="nav-dropdown">
         {primary.map(([name,slug])=><a class="nav-small" href={BASE+'/'+slug+'/'} aria-current={active(slug)?'location':undefined}>{name}</a>)}
-        {directories.map(([name,slug])=>slug ? <a href={BASE+'/'+slug+'/'}>{name}</a> : <span class="nav-group">{name}</span>)}
+        {directories.map(([name,slug,fragment])=>slug ? <a href={BASE+'/'+slug+'/'+(fragment ? '#'+fragment : '')}>{name}</a> : <span class="nav-group">{name}</span>)}
       </div>
     </details>
   </nav>
