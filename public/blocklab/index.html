@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>BlockLab · Street Design Studio</title>
+<title>BlockLab & CAD Workspace · Street Design Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -13,53 +13,70 @@
     --brand-emerald: #00574A;
     --brand-jade: #1B795A;
     --brand-mint: #6BD688;
-    --brand-pale: #D9F1D6;
-    --brand-cream: #EEEDE8;
+    --brand-pale: #E6F4EC;
+    --brand-cream: #F1EFEA;
     --brand-orange: #FF6622;
     --brand-blue: #38BDF8;
-    --bg: #F6F8F6;
+    --bg: #F6F5F0;
     --panel: #FFFFFF;
-    --border: #D2DFD6;
-    --ink: #00242E;
-    --muted: #4C636B;
+    --border: #E2E0D8;
+    --ink: #1A2428;
+    --muted: #56666C;
     --cad-bg: #071920;
-    --cad-paper: #F4F6F4;
+    --cad-paper: #F6F5F0;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
-  * { box-sizing: border-box; text-transform: uppercase; }
+  * { box-sizing: border-box; }
   html, body {
     margin: 0; height: 100%; overflow: hidden;
     background: var(--bg); color: var(--ink);
-    font-family: var(--sans); font-size: 12.5px;
+    font-family: var(--sans); font-size: 13px;
     -webkit-font-smoothing: antialiased;
   }
-  input, textarea, select { text-transform: none; font-family: inherit; }
+  input, textarea, select { font-family: inherit; }
   input.caps-input { text-transform: uppercase; }
   button { font-family: inherit; cursor: pointer; }
   a { color: inherit; text-decoration: none; }
 
-  .app { display: grid; grid-template-rows: 48px 1fr; height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
-  .app.public-mode { grid-template-rows: 48px 1fr; }
+  .app { display: grid; grid-template-rows: 34px 46px 1fr; height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
+  .app.public-mode { grid-template-rows: 34px 46px 1fr; }
 
-  /* Header */
+  /* Shared Street Design Studio Ecosystem Navigation Bar */
+  .sds-eco-bar {
+    display: flex; align-items: center; gap: 6px; padding: 0 14px;
+    background: #F6F5F0; border-bottom: 1px solid #E2E0D8;
+    font-size: 11.5px; font-weight: 600; color: #56666C; overflow-x: auto; white-space: nowrap;
+  }
+  .sds-eco-brand {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #00242E;
+    padding-right: 10px; margin-right: 4px; border-right: 1px solid #D8D5CB;
+  }
+  .sds-eco-brand:hover { color: #00574A; }
+  .sds-eco-link {
+    padding: 3px 9px; border-radius: 999px; color: #4A5A60; font-weight: 600; transition: background .12s, color .12s;
+  }
+  .sds-eco-link:hover { background: #E9E7DF; color: #00242E; }
+  .sds-eco-link.active { background: #00574A; color: #FFFFFF; font-weight: 700; }
+
+  /* Tool Header */
   header {
-    display: flex; align-items: center; gap: 9px; padding: 0 14px;
-    background: #FFFFFF; border-bottom: 2px solid var(--brand-emerald);
+    display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    background: #FFFFFF; border-bottom: 1px solid var(--border);
     z-index: 20; min-width: 0; overflow: hidden;
   }
-  .brand { display: flex; align-items: center; gap: 9px; margin-right: 4px; flex-shrink: 0; }
-  .brand-logo { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; }
-  .brand-name { font-size: 16px; font-weight: 900; letter-spacing: 0.06em; color: var(--brand-slate); line-height: 1; }
+  .brand { display: flex; align-items: center; gap: 8px; margin-right: 4px; flex-shrink: 0; }
+  .brand-logo { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand-slate); line-height: 1; }
   .brand-name em { font-style: normal; color: var(--brand-emerald); }
   .brand-tag {
-    font-size: 9px; font-weight: 900; letter-spacing: 0.08em;
-    padding: 3px 7px; border-radius: 999px;
-    background: var(--brand-pale); color: var(--brand-emerald); border: 1px solid #B7DEC0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--brand-pale); color: var(--brand-emerald); border: 1px solid #C2E0CE;
   }
   .brand-tag.pro { background: var(--brand-slate); color: var(--brand-mint); border-color: var(--brand-slate); }
   .ladot-tag {
-    font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
     padding: 2px 7px; border-radius: 4px; background: var(--brand-cream); color: var(--muted); border: 1px solid var(--border);
   }
 
@@ -550,47 +567,51 @@
 </head>
 <body>
 <div class="app" id="appRoot">
+  <nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools">
+    <a class="sds-eco-brand" href="/">← Street Design Studio</a>
+    <a class="sds-eco-link" href="/cad/">CAD Portal</a>
+    <a class="sds-eco-link active" id="ecoLinkBlocklab" href="/blocklab/">BlockLab</a>
+    <a class="sds-eco-link" id="ecoLinkWorkspace" href="/blocklab/#workspace">CAD Workspace</a>
+    <a class="sds-eco-link" href="/cad/linelab/">LineLab (.LIN)</a>
+    <a class="sds-eco-link" href="/cad/ctb/">CTB Studio</a>
+    <a class="sds-eco-link" href="/signs/cad/">Sign Library</a>
+    <a class="sds-eco-link" href="/map/">Street Map</a>
+  </nav>
   <header>
     <div class="brand">
-      <button type="button" class="brand-home-btn" id="btnBrandHome" data-tip="RETURN TO BLOCKLAB TASK HOME">
+      <button type="button" class="brand-home-btn" id="btnBrandHome" data-tip="Return to BlockLab home">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
             <rect x="2" y="2" width="32" height="32" rx="7" fill="#00242E"/>
             <rect x="7" y="7" width="13" height="13" rx="2" stroke="#6BD688" stroke-width="2.2" fill="#00574A"/>
             <rect x="16" y="16" width="13" height="13" rx="2" stroke="#D9F1D6" stroke-width="2.2" fill="rgba(107,214,136,0.22)"/>
             <circle cx="16" cy="16" r="3.2" fill="#FF6622"/>
           </svg>
         </div>
-        <div class="brand-name">BLOCK<em>LAB</em></div>
+        <div class="brand-name">Block<em>Lab</em></div>
       </button>
-      <span class="brand-tag" id="editionTag">STREET DESIGN STUDIO</span>
-      <span class="ladot-tag" data-tip="10 PAVEMENT/CALMING FAMILIES + 25 OFFICIAL SIGN, SIGNAL &amp; SURVEY SERIES · LAYER 0 · ZOOM EXTENTS">LAYER 0 · AC1032</span>
+      <span class="brand-tag" id="editionTag">Layer 0 · AC1032</span>
     </div>
 
     <div class="h-sep"></div>
 
-    <div class="mode-seg" role="group" aria-label="WORKSPACE MODE">
-      <button class="mode-btn active" id="btnModeHome" data-tip="TASK-BASED HOME LAUNCHER">HOME</button>
-      <button class="mode-btn" id="btnModeBlocks" data-tip="INSPECT, EDIT GRIPS &amp; DOWNLOAD NATIVE DYNAMIC .DWGs">BLOCKS</button>
-      <button class="mode-btn" id="btnModeWorkspace" data-tip="LIGHTWEIGHT CAD WORKSPACE: BLOCKS, LINES, CURVES, LAYERS, POLAR 15° &amp; .DWG / .PDF">CAD WORKSPACE</button>
+    <div class="mode-seg" role="group" aria-label="Workspace mode">
+      <button class="mode-btn active" id="btnModeHome" data-tip="Task-based home launcher">Home</button>
+      <button class="mode-btn" id="btnModeBlocks" data-tip="Inspect, edit grips &amp; download native dynamic .DWGs">Blocks</button>
+      <button class="mode-btn" id="btnModeWorkspace" data-tip="Lightweight CAD Workspace: blocks, lines, curves, layers, 15° polar &amp; .DWG / .PDF">CAD Workspace</button>
     </div>
 
-    <button class="btn btn-create-cta" id="btnHdrCreate" data-tip="CREATE A CUSTOM LAYER-0 DYNAMIC BLOCK FROM 6 STARTER TEMPLATES &amp; EXPORT NATIVE .DWG">+ CREATE CUSTOM</button>
+    <button class="btn btn-create-cta" id="btnHdrCreate" data-tip="Create a custom Layer-0 dynamic block &amp; export native .DWG">+ Create Custom</button>
 
     <div class="spacer"></div>
 
-    <a class="btn" href="/cad/" data-tip="STREET DESIGN STUDIO CAD TOOLS PORTAL">CAD PORTAL</a>
-    <a class="btn" href="/cad/linelab/" data-tip="LINELAB: CREATE &amp; EDIT AUTOCAD .LIN LINETYPES">LINELAB</a>
-    <a class="btn" href="/cad/ctb/" data-tip="CTB STUDIO: EDIT &amp; EXPORT AUTOCAD .CTB PLOT STYLES">CTB STUDIO</a>
-    <a class="btn" href="/map/" data-tip="STREET MAP: EXPLORE DATA &amp; SEND TO CAD WORKSPACE">MAP</a>
+    <button class="btn btn-quiet-ai" id="btnAiAssist" data-tip="Optional free AI command assist — no key or login required">✦ AI</button>
+    <button class="btn" id="btnExportGuide" data-tip="How native dynamic .DWGs &amp; CAD Workspace exports work">? Guide</button>
 
-    <button class="btn btn-quiet-ai" id="btnAiAssist" data-tip="OPTIONAL FREE AI COMMAND ASSIST — NO API KEY OR LOGIN REQUIRED">✦ AI</button>
-    <button class="btn" id="btnExportGuide" data-tip="HOW NATIVE DYNAMIC .DWGs &amp; CAD WORKSPACE .DWG / .PDF EXPORTS WORK">? GUIDE</button>
+    <a class="btn hidden" id="btnBackSds" href="/cad/" data-tip="Return to CAD Tools Portal">← CAD Portal</a>
 
-    <a class="btn hidden" id="btnBackSds" href="/cad/" data-tip="RETURN TO STREET DESIGN STUDIO CAD PORTAL">← CAD PORTAL</a>
-
-    <button class="btn btn-primary" id="btnHdrDwg" data-tip="DOWNLOAD VERIFIED NATIVE AC1032 .DWG (OPENS ZOOMED TO EXTENTS)">DOWNLOAD .DWG</button>
-    <button class="btn btn-dwg hidden" id="btnHdrSec" data-tip="EXPORT WORKSPACE AS NATIVE AC1032 .DWG">EXPORT .DWG</button>
+    <button class="btn btn-primary" id="btnHdrDwg" data-tip="Download verified native AC1032 .DWG (opens zoomed to extents)">Download .DWG</button>
+    <button class="btn btn-dwg hidden" id="btnHdrSec" data-tip="Export workspace as native AC1032 .DWG">Export .DWG</button>
   </header>
 
   <!-- Task-Based Home Screen -->
@@ -598,13 +619,13 @@
     <div class="home-inner">
       <div class="home-hero">
         <div>
-          <h1>BLOCK<em>LAB</em> · STREET DESIGN STUDIO</h1>
-          <p>NATIVE AC1032 DYNAMIC .DWG STUDIO · LAYER 0 BLOCKS · 15° POLAR TRACKING · WORKING .DWG &amp; VECTOR .PDF</p>
+          <h1>Block<em>Lab</em> &amp; CAD Workspace</h1>
+          <p>Native AC1032 dynamic .DWG library &amp; lightweight street-design drafting — Layer 0 blocks, 15° polar tracking, LineLab linetypes &amp; Map-to-CAD.</p>
         </div>
         <div class="home-meta-badges">
-          <span class="badge badge-ok">10 PAVEMENT &amp; CALMING</span>
-          <span class="badge badge-ok">860 SIGNS + 230 SIGNAL/SURVEY</span>
-          <span class="badge">VERIFIED .DWG ONLY</span>
+          <span class="badge badge-ok">10 Pavement &amp; Calming</span>
+          <span class="badge badge-ok">32 Dynamic Series · 1,746 Blocks</span>
+          <span class="badge">Verified .DWG Only</span>
         </div>
       </div>
 
