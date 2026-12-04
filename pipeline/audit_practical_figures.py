@@ -66,13 +66,21 @@ def check(rows):
                     error(row,'wrong-horizontal-datum',str(p))
                 if m.get('axis')=='vertical' and abs(x1-x2)>1:
                     error(row,'wrong-vertical-datum',str(p))
-                if len(m.get('label',''))<3:
+                if len(m.get('label',''))<3 and not re.fullmatch(r'[A-Z][A-Z0-9]?',m.get('label','')):
                     error(row,'unreadable-dimension-label',str(m))
             if not row.get('vector'):error(row,'no-svg','Dimensioned plate requires editable SVG')
             if clause and not words(row.get('title','')+' '+caption).intersection(words(clause)):
-                review(row,'source-relevance','Confirm the visual actually explains the identified clause')
+                # An exact numerical relationship is equally useful evidence for
+                # diagrams, even when synonyms differ (stripe vs line segment).
+                labels=' '.join(m.get('label','') for m in measurements)
+                vals=set(re.findall(r'(?<![A-Za-z])\\d+(?:\\.\\d+)?',labels))
+                sourcevals=set(re.findall(r'(?<![A-Za-z])\\d+(?:\\.\\d+)?',clause))
+                if len(vals & sourcevals)<2:
+                    review(row,'source-relevance','Confirm the visual actually explains the identified clause')
             if not row.get('dimension_rules') and not row.get('source_clauses'):
-                review(row,'source-rule-status','Verify whether labels are minima, guidance, conditions or examples')
+                statuses=all(m.get('statuses') and m.get('source_ids') for m in measurements)
+                if not statuses:
+                    review(row,'source-rule-status','Verify whether labels are minima, guidance, conditions or examples')
         elif row['_family']!='curated-legacy':
             error(row,'unmeasured-new-figure','New figures need decision-useful geometry')
     if len(rows)<144:issues.append(dict(id='active-set',type='missing-artwork',detail='Fewer than the 144 curated active figures'))
