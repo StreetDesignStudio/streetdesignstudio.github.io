@@ -17,7 +17,7 @@ tableOfContents: false
 <div class="dx-filters">
 <div class="dx-searchrow">
   <input id="dx-q" type="search" placeholder="Filter by words, drawing number, or synonym: raised crosswalk, S481, bus bulb, loop detector, sharrow...">
-  <button id="dx-reset" type="button" class="ai-btn ghost dx-reset" hidden>Reset filters</button>
+  <button id="dx-reset" type="button" class="ai-btn ghost dx-reset" disabled>Reset filters</button>
 </div>
 <select id="dx-sg" aria-label="Filter by source agency"><option value="">All sources</option><option value="MUTCD">MUTCD (CA and federal)</option><option value="LADOT">LADOT</option><option value="Caltrans">Caltrans</option><option value="Long Beach">Long Beach</option><option value="Palmdale">Palmdale</option><option value="Torrance">Torrance</option><option value="Burbank">Burbank</option><option value="Pasadena">Pasadena</option><option value="Gardena">Gardena</option><option value="Glendora">Glendora</option><option value="Culver City">Culver City</option><option value="FHWA">FHWA</option><option value="US Access Board">U.S. Access Board</option><option value="ADA">Accessibility guidance (PROWAG, CBC)</option></select>
 <select id="dx-src" aria-label="Filter by document"><option value="">Any document</option></select>

@@ -19,6 +19,7 @@ on:
       - 'pipeline/check_rendered_sources.sh'
       - 'pipeline/check_links.py'
       - 'pipeline/check_landings.py'
+      - 'src/content/docs/details/index.md'
       - 'pipeline/workbench.py'
       - 'pipeline/sign_catalog_groups.py'
       - 'public/js/page-tools.js'
