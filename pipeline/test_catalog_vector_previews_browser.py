@@ -78,6 +78,7 @@ def run(base, chrome):
         context.route('**/block-previews/**/*.svg', lambda route: route.abort())
         page = context.new_page()
         page.set_default_timeout(15000)
+        page.set_default_navigation_timeout(60000)
         def goto(path):
             page.goto(base + path, wait_until='domcontentloaded')
 
@@ -207,7 +208,11 @@ def run(base, chrome):
         static = browser.new_context(java_script_enabled=False)
         fallback = static.new_page()
         fallback.goto(base + '/markings/cad/', wait_until='domcontentloaded')
-        assert fallback.locator('#ct-a24a-type-i-10ft .block-zoom img').is_visible()
+        link = fallback.locator('#ct-a24a-type-i-10ft .block-zoom')
+        link.scroll_into_view_if_needed()
+        preview = link.locator('img')
+        preview.wait_for(state='visible', timeout=60000)
+        assert preview.evaluate('img => img.decode().then(() => img.naturalWidth > 0)')
         assert fallback.locator('#ct-a24a-type-i-10ft a[download]').get_attribute('href').endswith('.dwg')
         browser.close()
     print('Catalog CAD previews passed across signs, markings, signals and survey, including zoom, native links, handedness and retry.')

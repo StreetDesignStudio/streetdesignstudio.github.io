@@ -40,6 +40,7 @@ LIMIT = 1_000_000_000
 BACKEND_PATHS = {
     WORKFLOW, MANIFEST, 'pipeline/targeted_publish.py', 'pipeline/test_targeted_publish.py',
     'pipeline/pages_snapshot.py', 'pipeline/test_pages_snapshot.py',
+    'pipeline/test_catalog_vector_previews_browser.py',
     'integrations/deployment/DEPLOYMENT_BACKEND.md',
 }
 

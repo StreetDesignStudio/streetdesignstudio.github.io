@@ -1,92 +1,23 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "8a74f91a12decd5253da827f9099ee176171a805",
-  "purpose": "Draw catalog and BlockLab CAD blocks from one native model and plot vector PDFs. Refresh the catalog scripts on the previously deployed pages.",
+  "baseline_commit": "fa875291d797dd8ccaa73689ccfba445d1c29cbd",
+  "purpose": "Wait for the lazy-loaded catalog drawing preview in the JavaScript-disabled browser check. The verified production files are unchanged.",
+  "backend_only": true,
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "76de10a659f933535eb9609ece0c01a5cff46ccd3acb9b22ec25185da2b80f6b",
-      "after": "57e14e8d3f845f730a2dd08d49ad686b9f6384d21ba8dc8c4999d4a168e490eb"
-    },
-    "AGENTS.md": {
-      "before": "8ba4f16071c0d2205522d4dc89f492c93a12767e14bd7b8a8348376e207049a1",
-      "after": "f13f425a7a21e8df6d86d441e71770b8d04e83e853de1bdee928accd9737c15b"
-    },
-    "data/reference/blocklab-vector-script-revisions.json": {
-      "before": null,
-      "after": "97fd7cd424b9dd3df7991c6140d98dd5925fcaf58f63f5907f6bc80b74054fcd"
-    },
     "data/reference/targeted-release.json": {
-      "before": "22a2fb38b70f3dd3f3fff26cfee846fa28b80b7cbaff1b50ae55b89fa5a3168b",
+      "before": "2ab645bb6680070fefe66e12ea8f316cd99fbdadb1316d187f41ac5841fbbec3",
       "after": "$manifest"
     },
-    "pipeline/blocklab_design_vectors.py": {
-      "before": null,
-      "after": "385e33db04a1717772fbd3e951f926fd481df2df3933564336d41b48b97a1f8a"
-    },
-    "pipeline/landing_pages.py": {
-      "before": "5aec62ffdca3aa4e71ab7a610ff5e1b579571b5e408cb43607b056d0b205d6c7",
-      "after": "592ccc9d7fa108f3e667c5cc509e852dccb5bc30fe500982742925ad44f74e8f"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "d6ec698749d87fed88afbfd5bce64c10e905c8530afe4498c573f0aa317dd8c6",
-      "after": "4d694ebc3d131b344c2c4452ba7ed8281880b5aa24d88f35efa343bf2dd91cf9"
+    "pipeline/targeted_publish.py": {
+      "before": "f640b8d3a197679cabb4bec919bbeb9bef25c7c1ac5c80a41a34bdd49efabf32",
+      "after": "097cea98a4eb5580e3828654af4ab10db625a79e1648f2ad6b4683495533db51"
     },
     "pipeline/test_catalog_vector_previews_browser.py": {
-      "before": null,
-      "after": "8413522b912383135f2b0881da96bce2c75b086ca7549f886310562971652138"
-    },
-    "public/blocklab/catalog-runtime.js": {
-      "before": "572f9a264b63ab04a6d714ba7bf70432cdff5a845777fa738786fd9995face97",
-      "after": "021b405f416f6419351352a2eba04af38d546e1506edd43aa0c1785fe139f606"
-    },
-    "public/blocklab/catalog-vectors.js": {
-      "before": null,
-      "after": "95c5e0b55035e5ec19d792f7fee2d1128de3e6048647e91c24c4c1ae1a273d23"
-    },
-    "public/blocklab/design-vectors.json.gz": {
-      "before": null,
-      "after": "72b2038846ff74e09bf06e3a835fcb7a86ff2a09db7e0e405aad3744be374c52"
-    },
-    "public/blocklab/index.html": {
-      "before": "bcb768716f7a1c3d1c180048fb1e4bccf23e519b954a6c65676f8de6e91703e8",
-      "after": "da02a770cf627c281607b61429d0bebfad0a5aee7f5eb1cedc88596dcf9d150a"
-    },
-    "public/js/block-cart.js": {
-      "before": "3af15b48e77c3c6b0dd385aa061538af65d1f1270f20eda9b2dc643d26e1f520",
-      "after": "a5b2880b5c4a66cea734a5845351bfd9c8ff6789b5aa3321e4d3fda19f860d14"
-    },
-    "public/js/catalog-drawing.css": {
-      "before": null,
-      "after": "a7d7ed1e92c1d780e66980c42e0d48dc5eae40dcf2b6def9d1ea7f93d218eb3a"
-    },
-    "public/js/catalog-drawing.js": {
-      "before": null,
-      "after": "c745a0f4c968fcd8f4ca03f34b6595921906b227cf30b0dba62a198e055d12ab"
-    },
-    "public/js/site.js": {
-      "before": "ad2b284bc6b00b353d25df2e4ad80f6c22d32215c7e3a278e80c58ec18533782",
-      "after": "0dd251027a5e4dfaeb84c8bea95beb28ea87d857870bfb49ec90050649155c3e"
+      "before": "8413522b912383135f2b0881da96bce2c75b086ca7549f886310562971652138",
+      "after": "41d00c8c62f8032204c97e96646e6fc8729b9d7fe6fbedfee0083e37bcc65736"
     }
   },
-  "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/blocklab/catalog-runtime.js",
-        "public/blocklab/catalog-vectors.js",
-        "public/blocklab/design-vectors.json.gz",
-        "public/blocklab/index.html",
-        "public/js/block-cart.js",
-        "public/js/catalog-drawing.css",
-        "public/js/catalog-drawing.js",
-        "public/js/site.js"
-      ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/blocklab-vector-script-revisions.json"
-    }
-  ],
-  "checksum": "a747cd3e20d3213436eeb50cdb7f8818b4a96eae60a60d224abde79bd80ca4a0"
+  "operations": [],
+  "checksum": "e2665dd5de203f29776e3f187cf0aec451225a7abda4354dd62d8b0187c8674c"
 }
