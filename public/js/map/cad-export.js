@@ -86,7 +86,77 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
       worker.postMessage({layers,bounds:selection,crs,contextBytes:context.transferBytes||0,contextDecodedBytes:context.decodedBytes||0});
     }catch(error){if(current===job){cancel('');note(error.message,true);}}
   }
+  function sendToCadWorkspace(){
+    const b=bounds||(()=>{const mb=map.getBounds();return [mb.getWest(),mb.getSouth(),mb.getEast(),mb.getNorth()];})();
+    const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+    const ftPerDegLat=364567.2,ftPerDegLon=ftPerDegLat*Math.cos(cy*Math.PI/180);
+    const proj=([lon,lat])=>[Number(((lon-cx)*ftPerDegLon).toFixed(2)),Number(((lat-cy)*ftPerDegLat).toFixed(2))];
+    const items=[];
+    const layerMeta=new Map();
+    const registerLayer=(name,color,aci=7,linetype='CONTINUOUS')=>{if(!layerMeta.has(name))layerMeta.set(name,{name,color,aci,linetype});};
+
+    // 1. Pull rendered vector features in viewport/bounds from MapLibre
+    try{
+      const p1=map.project([b[0],b[3]]),p2=map.project([b[2],b[1]]);
+      const rendered=map.queryRenderedFeatures([[Math.min(p1.x,p2.x),Math.min(p1.y,p2.y)],[Math.max(p1.x,p2.x),Math.max(p1.y,p2.y)]])||[];
+      const seen=new Set();
+      for(const feat of rendered){
+        if(items.length>=1500)break;
+        const lid=String(feat.layer?.id||'');
+        if(!lid||lid.startsWith('background')||lid.startsWith('sss-base-')||lid.startsWith('sds-cad-selection')||lid.startsWith('atlas-land'))continue;
+        let cadLayer='E-MAP-REF',color='#94A3B8',aci=8,lt='CONTINUOUS';
+        if(/curb|sidewalk|kerb/i.test(lid)){cadLayer='E-CURB';color='#94A3B8';aci=8;}
+        else if(/centerline|road|street|highway/i.test(lid)){cadLayer='E-ROAD-CL';color='#F59E0B';aci=30;lt='DASHED';}
+        else if(/signal/i.test(lid)){cadLayer='E-SIGNAL';color='#FACC15';aci=2;}
+        else if(/speed/i.test(lid)){cadLayer='E-SPEED';color='#38BDF8';aci=4;}
+        else if(/bike|active/i.test(lid)){cadLayer='E-BIKE';color='#3C9002';aci=74;}
+        else if(/volume|count|tmc/i.test(lid)){cadLayer='E-COUNT';color='#A78BFA';aci=6;}
+        else if(/sketch/i.test(lid)){cadLayer='E-SKETCH';color='#FF6622';aci=30;}
+        registerLayer(cadLayer,color,aci,lt);
+        const g=feat.geometry;if(!g)continue;
+        const key=cadLayer+':'+g.type+':'+JSON.stringify(g.coordinates).slice(0,48);
+        if(seen.has(key))continue;seen.add(key);
+        if(g.type==='LineString'&&g.coordinates.length>=2){
+          items.push({kind:'polygon',layer:cadLayer,color,aci,linetype:lt,closed:false,pts:g.coordinates.map(proj)});
+        }else if(g.type==='MultiLineString'){
+          for(const line of g.coordinates)if(line.length>=2)items.push({kind:'polygon',layer:cadLayer,color,aci,linetype:lt,closed:false,pts:line.map(proj)});
+        }else if(g.type==='Polygon'&&g.coordinates[0]?.length>=3){
+          items.push({kind:'polygon',layer:cadLayer,color,aci,linetype:lt,closed:true,pts:g.coordinates[0].map(proj)});
+        }else if(g.type==='Point'){
+          items.push({kind:'point',layer:cadLayer,color,aci,pt:proj(g.coordinates),label:String(feat.properties?.name||feat.properties?.code||cadLayer),size:3});
+        }
+      }
+    }catch(_){}
+
+    // 2. Always include user sketch + selection boundary frame
+    for(const sf of (getSketch()?.features||[])){
+      registerLayer('E-SKETCH','#FF6622',30,'CONTINUOUS');
+      if(sf.geometry?.type==='LineString'&&sf.geometry.coordinates.length>=2){
+        items.push({kind:'polygon',layer:'E-SKETCH',color:'#FF6622',aci:30,closed:false,pts:sf.geometry.coordinates.map(proj)});
+      }else if(sf.geometry?.type==='Point'){
+        items.push({kind:'point',layer:'E-SKETCH',color:'#FF6622',aci:30,pt:proj(sf.geometry.coordinates),label:'SKETCH-PT',size:3});
+      }
+    }
+    registerLayer('E-MAP-FRAME','#64748B',8,'DASHED');
+    const c1=proj([b[0],b[1]]),c2=proj([b[2],b[1]]),c3=proj([b[2],b[3]]),c4=proj([b[0],b[3]]);
+    items.push({kind:'polygon',layer:'E-MAP-FRAME',color:'#64748B',aci:8,linetype:'DASHED',closed:true,pts:[c1,c2,c3,c4]});
+
+    const payload={
+      version:1,
+      title:`MAP ${cy.toFixed(4)}, ${cx.toFixed(4)}`,
+      centerLonLat:[cx,cy],
+      source:'Street Design Studio Unified Map (OSM / Municipal GIS)',
+      accuracyNote:'Approximate GIS/OSM geometry projected to local feet. Not survey-grade; verify field dimensions before design or construction.',
+      layers:[...layerMeta.values()],
+      items
+    };
+    try{localStorage.setItem('sds_map_to_cad_transfer_v1',JSON.stringify(payload));}catch(err){note('Could not store map transfer in browser storage.',true);return;}
+    note(`Prepared ${items.length} features on ${layerMeta.size} CAD layers. Opening CAD Workspace…`);
+    window.location.href=ctx.siteURL('blocklab/#workspace&import=map');
+  }
+
   $('map-cad-open').onclick=open;$('cad-close').onclick=close;
+  if($('cad-send-ws'))$('cad-send-ws').onclick=sendToCadWorkspace;
   $('cad-draw').onclick=()=>{
     if(selecting){stopSelecting();note('Area selection canceled.');return;}
     stopDrawing();selecting=true;corner=null;$('cad-draw').setAttribute('aria-pressed','true');$('cad-draw').textContent='Cancel drawing';
