@@ -13,6 +13,24 @@ from illustrations_plans import Plan
 
 
 class LayoutAndMarkingTests(unittest.TestCase):
+    def test_topic_routing_accepts_named_and_structured_figure_recipes(self):
+        from studio_illustrations import family_key, home_topic, recipe_metadata
+
+        row = {'title': 'Lane width: stripe centers and clear pavement differ',
+               'keywords': ['lane width', 'measurement'],
+               'topics': ['striping-intersections'],
+               'recipe': 'orthographic-measurement-detail'}
+        self.assertEqual(family_key(row), 'lane width')
+        self.assertEqual(home_topic(row), 'striping-intersections')
+        self.assertEqual(family_key({**row, 'recipe': {'family': 'plan-boarding-island'}}),
+                         'boarding island')
+        self.assertEqual(family_key({**row, 'family_label': 'Roadway width'}), 'roadway width')
+        geometry = [{'kind': 'pavement_arrow'}]
+        self.assertEqual(recipe_metadata({'recipe': {'geometry': geometry}})['geometry'], geometry)
+        self.assertEqual(recipe_metadata(row), {})
+        with self.assertRaises(ValueError):
+            recipe_metadata({'id': 'malformed', 'recipe': []})
+
     def plan(self):
         p=Plan({'id':'test-source-geometry'})
         p.frontage=lambda *a,**kw:None

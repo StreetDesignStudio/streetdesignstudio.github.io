@@ -3,7 +3,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from lxml import html
-from current_catalog import BASE
+from current_catalog import BASE, read
 
 dist = Path('dist')
 families = Counter()
@@ -73,12 +73,54 @@ def verify_homepage(home, dist):
     lookup = search.getparent()
     assert 'quick-lookup' in lookup.get('class', '').split() and lookup.get('data-mode') == 'unified'
     assert lookup.xpath('./div[@class="ql-res" and @role="listbox"]'), 'Search suggestion hook missing'
-    journeys = home.xpath('//nav[@aria-label="Choose a workspace"]/a/@href')
-    assert journeys == [BASE+'/guides/', BASE+'/map/', BASE+'/cad/'], journeys
-    assert home.xpath('//form[@method="get" and @action=$url]/select[@name="city" and @required]',
-                      url=BASE+'/map/'), 'Municipality picker must retain its map GET route'
+    # Verify the current task-first navigation, not the retired three-card layout.
+    # These four links are direct actions, so keep them in the primary task nav.
+    journeys = home.xpath('//main//nav[@aria-label="Start a work task"]')
+    assert len(journeys) == 1, 'Homepage must have one primary task navigation'
+    cards = journeys[0].xpath('./a')
+    expected = [
+        ('/blocklab/#workspace', 'Work on a drawing'),
+        ('/blocklab/', 'Make a CAD block'),
+        ('/bulletins/lane-widths/', 'Check a design value'),
+        ('/map/', 'Get street data'),
+    ]
+    actual = [(a.get('href'), ' '.join(a.xpath('./strong')[0].text_content().split())
+               if a.xpath('./strong') else '') for a in cards]
+    assert actual == [(BASE + href, label) for href, label in expected], actual
+    for card in cards:
+        assert card.xpath('./em') and card.xpath('./em')[0].text_content().strip(), card.get('href')
+        assert not card.xpath('ancestor-or-self::*[@hidden or @aria-hidden="true"]'), card.get('href')
+        # A workspace hash may be interpreted by the app rather than a static ID.
+        path = dist / urlsplit(card.get('href')).path.removeprefix(BASE).strip('/') / 'index.html'
+        assert path.is_file(), ('Homepage task destination missing', path)
+    guide_links = home.xpath('//main//section[@aria-labelledby="sds-reference-title"]//a[@href=$url]',
+                             url=BASE+'/guides/')
+    assert len(guide_links) == 1 and 'Browse design guides' in guide_links[0].text_content(), \
+        'Find what governs must offer direct access to the design guides'
+    assert not guide_links[0].xpath('ancestor-or-self::*[@hidden or @aria-hidden="true"]')
+    assert (dist/'guides/index.html').is_file(), 'Design guides destination missing'
+    assert (dist/'search/index.html').is_file(), 'Search destination missing'
+    # BlockLab handles #workspace in JavaScript. Check the shipped application
+    # surface, since an empty index.html also satisfies a file-existence test.
+    blocklab = html.parse(str(dist/'blocklab/index.html'))
+    for control in ('//canvas[@id="cv"]', '//*[@id="wsCmdBar"]', '//button[@id="homeTaskBlocks"]'):
+        assert blocklab.xpath(control), ('BlockLab task destination missing control', control)
+    pickers = home.xpath('//main//form[@method="get" and @action=$url][select[@name="city" and @required and not(@disabled)]]',
+                         url=BASE+'/map/')
+    assert len(pickers) == 1 and pickers[0].xpath('.//button[@type="submit" and not(@disabled)]'), 'Municipality picker must submit to the map'
+    places = read(dist/'api/v2/places.json')
+    cities = {place['id'] for place in places if place['kind'] == 'city'}
+    options = pickers[0].xpath('./select[@name="city"]//option[normalize-space(@value) and normalize-space(.) and not(@disabled or ancestor::optgroup[@disabled])]/@value')
+    assert cities and len(options) == len(cities) and set(options) == cities, 'Municipality choices must match the map place IDs'
+    map_page = html.parse(str(dist/'map/index.html'))
+    assert map_page.xpath('//*[@data-unified-map]//select[@id="atlas-city"]'), 'Map city control missing'
     for path in ('topics/bikeways/', 'regions/', 'sources/', 'tools/#calculators'):
         assert home.xpath('//main//a[@href=$url]', url=BASE+'/'+path), ('Homepage reference route', path)
+        route, _, fragment = path.partition('#')
+        target = dist/route/'index.html'
+        assert target.is_file(), ('Homepage reference destination missing', path)
+        if fragment:
+            assert len(html.parse(str(target)).xpath('//*[@id=$id]', id=fragment)) == 1, ('Homepage reference anchor missing or duplicated', path)
     # The original credited figures are checked on every topic/publication above.
     # Keep their existing homepage-size assets available for other previews too.
     for key in ('redondo', 'venice'):

@@ -3,11 +3,16 @@ Idempotent: called by prepare_reference.py on every Astro build.
 """
 from pathlib import Path
 
+def mark_cad_navigation(html):
+    """Give each standalone editor's existing CAD navigation a section identity."""
+    nav = '<nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"'
+    return html.replace(nav + '>', nav + ' data-section-identity="CAD workspace">', 1)
+
 def install_blocklab_shell():
     path = Path('public/blocklab/index.html')
     if not path.is_file():
         return
-    html = path.read_text(encoding='utf-8')
+    html = mark_cad_navigation(path.read_text(encoding='utf-8'))
     if 'sds-shell.css' not in html:
         html = html.replace('</head>', '<link rel="stylesheet" href="/blocklab/sds-shell.css?v=20261204" />\n</head>', 1)
     if 'sds-shell.js' not in html:
@@ -21,7 +26,7 @@ def install_auxiliary_studio_shells():
         path = Path(route)
         if not path.is_file():
             continue
-        html = path.read_text(encoding='utf-8')
+        html = mark_cad_navigation(path.read_text(encoding='utf-8'))
         if 'sds-studio-shell.css' not in html:
             html = html.replace('</head>',
                 '<link rel="stylesheet" href="/cad/sds-studio-shell.css?v=20261204" />\n</head>', 1)

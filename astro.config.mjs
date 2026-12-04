@@ -52,6 +52,8 @@ export default defineConfig({
     { name: 'article-citations', hooks: { 'astro:build:done': ({ dir }) => {
       execFileSync('python3', ['pipeline/link_citations.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
       execFileSync('python3', ['pipeline/optimize_reader_media.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
+      // Fail the build if current lane figures lose their governing article context.
+      execFileSync('python3', ['pipeline/lane_placement_qa.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
     } } },
     starlight({
       title: 'Street Design Studio',
@@ -74,7 +76,6 @@ export default defineConfig({
         './src/styles/studio.css',
         './src/styles/agency-cards.css',
         './src/styles/illustrations.css',
-        './public/css/production-workflows.css',
         './src/styles/sds-2026.css',
       ],
       lastUpdated: false,

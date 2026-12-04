@@ -1,0 +1,114 @@
+name: Lane placement clean-build preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'astro.config.mjs'
+      - 'pipeline/check_illustrations.py'
+      - 'pipeline/dimensioned_lane_vehicle.py'
+      - 'pipeline/lane_placement_qa.py'
+      - 'pipeline/studio_illustrations.py'
+      - 'pipeline/test_lane_placement_qa.py'
+      - 'data/illustrations/dimensioned-lane-vehicle.json'
+      - 'src/content/docs/bulletins/caltrans-dib-*.md'
+      - 'src/content/docs/bulletins/lane-widths.md'
+      - 'src/content/docs/ladot/mpp-531/01-policies-and-procedures.md'
+      - '.github/workflows/lane-placement-preview.yml'
+
+# A deliberately nonpublishing check. No Pages token, media secrets, branch
+# writes or release mutation. Main-only deployment policy remains unchanged.
+permissions:
+  contents: read
+jobs:
+  clean-build-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: lane-placement-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the production build's drawing and HTML dependencies
+        run: python -m pip install lxml pymupdf pillow
+      - name: Verify focused placement regressions
+        run: python -m unittest pipeline/test_lane_placement_qa.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: .ladot-sources
+          key: ladot-originals-${{ hashFiles('data/reference/ladot-editions.json') }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: .boe-cache
+          key: boe-city-pages-${{ github.run_id }}
+          restore-keys: |
+            boe-city-pages-
+      - name: Import BOE Street Design Manual as in production
+        run: |
+          find .boe-cache -name '*.html' -mtime +7 -delete 2>/dev/null || true
+          python pipeline/import_boe.py --use-snapshot-on-network-error
+      - uses: actions/cache/restore@v4
+        with:
+          path: .fhwa-releases
+          key: fhwa-layouts-${{ hashFiles('pipeline/render_fhwa_sheets.py', 'pipeline/fhwa_release_art.py', 'data/reference/fhwa-release5-artwork.json', 'data/reference/fhwa-layouts-5-6.json') }}
+          restore-keys: |
+            fhwa-layouts-
+      - name: Prepare FHWA dimensioned layouts
+        run: python pipeline/render_fhwa_sheets.py .fhwa-releases
+      - uses: actions/cache/restore@v4
+        with:
+          path: .manual-art
+          key: manual-art-v1-${{ hashFiles('data/reference/manual-illustrations.json') }}
+      - name: Render original MUTCD charts and tables
+        run: python pipeline/manual_art.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: .santa-monica-art
+          key: santa-monica-ttcp-${{ hashFiles('pipeline/santa_monica_art.py') }}
+      - name: Render Santa Monica original TTCP documents
+        run: python pipeline/santa_monica_art.py
+      - uses: actions/cache/restore@v4
+        id: geography
+        with:
+          path: public/api/v2
+          key: socal-geography-v2-${{ hashFiles('pipeline/atlas/*.py', 'data/reference/atlas/tiger-2025.json', 'data/reference/atlas/hpms-2024-ca.json', 'data/reference/atlas/pasadena-streets.geojson.gz', 'public/js/atlas/land.geojson') }}
+      - name: Build geographic databases if the reviewed cache is unavailable
+        if: steps.geography.outputs.cache-hit != 'true'
+        run: |
+          command -v ogr2ogr >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y gdal-bin)
+          python -m pip install 'pyshp==2.3.1' 'shapely>=2,<3'
+          python pipeline/atlas/compile.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: .transit-sources/riverside-transit.pdf
+          key: riverside-edition-${{ hashFiles('data/reference/transit-editions.json') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Render the full current site without deploying it
+        id: render
+        run: |
+          npm ci
+          npm run build
+      - name: Verify rendered illustrations and their source placements
+        run: |
+          python pipeline/lane_placement_qa.py dist
+          python pipeline/check_illustrations.py
+      - name: Verify reader navigation, original sheets and homepage journeys
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: python pipeline/check_reader.py
+      - name: Verify article flow and source figure links
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: python pipeline/check_editorial_flow.py
+      - name: Preserve exact placement and integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lane-placement-preview-evidence
+          path: |
+            artifacts/illustrations/lane-vehicle-source-placement-qa.json
+            artifacts/illustrations/integration.json
+            artifacts/illustrations/check.json
+          if-no-files-found: warn
