@@ -84,6 +84,14 @@ class LayoutAndMarkingTests(unittest.TestCase):
         annotations={'annotations':[{'number':1,'title':'Stall edge',
                                     'text':'Bicycle operating space outside parked envelope.'}]}
         self.assertIn('Stall edge',figure_readable_notes(annotations))
+        sections={'id':'section-test','dimensions':{'total_ft':29,'bands':[
+            {'label':'Walk','width_ft':8},{'label':'Bike zone','width_ft':11},
+            {'label':'Travel lane','width_ft':10}]}}
+        sheet=figure_readable_notes(sections)
+        self.assertIn('Facility widths from left to right'.lower(),sheet)
+        self.assertIn('29 ft',sheet)
+        self.assertIn('11 ft Bike zone',sheet)
+        self.assertIn('10 ft Travel lane',sheet)
         self.assertEqual(figure_readable_notes({}),'')
 
 

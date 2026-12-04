@@ -351,12 +351,28 @@ def figure_readable_notes(row):
             body=html.escape(str(note['text']))
             number=html.escape(str(note.get('number','')))
             entries.append(f'<li><strong>{number} {title}</strong> — {body}</li>')
+    # Retained cross-section plates have real, ordered physical allocations
+    # even when they do not have source-text dimension_rules. Present these
+    # widths as selectable text, so shrinking the raster is not information loss.
+    bands=(row.get('dimensions') or {}).get('bands') or []
+    if not entries and bands:
+        total=float((row.get('dimensions') or {}).get('total_ft',0))
+        actual=sum(float(b['width_ft']) for b in bands)
+        if abs(total-actual)>0.01:
+            raise ValueError('Section band widths do not sum to total: '+row['id'])
+        entries=[f'<li><strong>Overall allocation shown: {total:g} ft</strong> <span>(illustrative, not a minimum)</span></li>']
+        for band in bands:
+            amount=float(band['width_ft'])
+            name=html.escape(str(band['label']))
+            entries.append(f'<li><strong>{amount:g} ft {name}</strong></li>')
     if not entries:
         return ''
-    title='Dimensions and their status' if rules else 'Numbered figure notes'
+    title=('Dimensions and their status' if rules else
+           'Numbered figure notes' if row.get('annotations') else
+           'Facility widths from left to right')
     return ('<details class="studio-figure-readable">'
             f'<summary>Read {html.escape(title).lower()} as text</summary>'
-            f'<ol>{"".join(entries[:8])}</ol></details>')
+            f'<ol>{"".join(entries[:24])}</ol></details>')
 
 
 def card(row, compact=False, hidden=False):
