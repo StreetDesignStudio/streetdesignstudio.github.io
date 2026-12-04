@@ -33,7 +33,8 @@ window.__ready(() => {
   function show(a) {
     cur = a;
     tip.querySelector('img').src = a.dataset.svg;
-    tip.querySelector('span').textContent = a.textContent;
+    tip.lastElementChild.textContent = a.textContent;
+    watchCatalogTip(tip);
     const r = a.getBoundingClientRect();
     const top = r.bottom + 8 + 170 > innerHeight ? r.top - 178 : r.bottom + 8;
     tip.style.left = Math.min(innerWidth - 180, Math.max(8, r.left + r.width / 2 - 85)) + 'px';
@@ -80,6 +81,7 @@ window.__ready(() => {
     ptip.className = 'pv-tip' + (many ? ' many' + (e.i.length > 4 ? ' nine' : '') : '');
     ptip.innerHTML = `<div class="pv-imgs">${e.i.map((x) => `<img alt="" src="${BASEP + x}">`).join('')}</div><div class="pv-t"></div>`;
     ptip.querySelector('.pv-t').textContent = e.t;
+    watchCatalogTip(ptip);
     placeP(a, many ? (e.i.length > 4 ? 330 : 300) : 260, many ? (e.i.length > 4 ? 340 : 260) : 230);
     ptip.classList.add('on');
   }
@@ -530,6 +532,19 @@ window.__ready(() => {
   });
 })();
 
+// Published catalog pages can upgrade their existing CAD rows without rewriting their HTML.
+const catalogDrawings = () => import('/js/catalog-drawing.js');
+function watchCatalogTip(region) {
+  if (region.querySelector('img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]')) {
+    catalogDrawings().then(api => api.watch(region));
+  }
+}
+window.__ready(() => {
+  if (document.querySelector('.cad-preview,.block-card,.sgrid,.sdetail,.cad-hub-card,[data-sign-cart],script[src*="/js/block-cart.js"]')) {
+    catalogDrawings().then(api => api.enhance());
+  }
+});
+
 /* ---------- in-tab image viewer (lightbox with zoom, pan, prev/next stepping — zero new tabs) ---------- */
 (() => {
   const IMG_EXT = /\.(?:webp|png|jpe?g|svg|gif)(?:[?#].*)?$/i;
@@ -545,6 +560,8 @@ window.__ready(() => {
       <div class="sss-lb-bar">
         <div class="sss-lb-title"><span class="sss-lb-count"></span><span class="sss-lb-cap"></span></div>
         <div class="sss-lb-ctrls">
+          <a class="catalog-source" data-cad-editor hidden>Open in BlockLab</a>
+          <a class="catalog-source" data-cad-source hidden>Source preview</a>
           <button type="button" data-lb="prev" title="Previous image (Left arrow)">&larr; Prev</button>
           <button type="button" data-lb="next" title="Next image (Right arrow)">Next &rarr;</button>
           <span class="sss-lb-sep" aria-hidden="true"></span>
@@ -555,12 +572,24 @@ window.__ready(() => {
         </div>
       </div>
       <div class="sss-lb-stage">
+        <div class="catalog-lightbox" hidden></div>
         <img class="sss-lb-img" alt="" draggable="false" />
       </div>`;
     document.body.appendChild(lb);
 
     const imgEl = lb.querySelector('.sss-lb-img');
     const stage = lb.querySelector('.sss-lb-stage');
+    const cadStage = lb.querySelector('.catalog-lightbox');
+    const editorLink = lb.querySelector('[data-cad-editor]');
+    const sourceLink = lb.querySelector('[data-cad-source]');
+    let cadPlot, generation = 0;
+    const clearPlot = () => {
+      generation++;
+      cadPlot?.remove();
+      cadPlot = null;
+      cadStage.hidden = true;
+      sourceLink.hidden = editorLink.hidden = true;
+    };
     const capEl = lb.querySelector('.sss-lb-cap');
     const cntEl = lb.querySelector('.sss-lb-count');
     const prevBtn = lb.querySelector('[data-lb="prev"]');
@@ -574,13 +603,15 @@ window.__ready(() => {
     let lastFocus = null;
 
     const applyTransform = () => {
-      imgEl.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      if (!cadStage.hidden) cadPlot?.transform(scale, tx, ty);
+      else imgEl.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
       stage.classList.toggle('zoomed', scale > 1.02);
       fitBtn.textContent = scale === 1 ? 'Fit' : Math.round(scale * 100) + '%';
     };
     const resetZoom = () => { scale = 1; tx = 0; ty = 0; applyTransform(); };
 
     const captionFor = (el) => {
+      if (el.matches('.sdetail-img img[src^="/signs/"]:not(.sheet)')) return 'Sign face artwork · ' + el.alt;
       const fig = el.closest('figure');
       if (fig) {
         const fc = fig.querySelector('figcaption');
@@ -620,10 +651,27 @@ window.__ready(() => {
     const renderItem = () => {
       const item = gallery[index];
       if (!item) return;
+      clearPlot();
+      const image = item.el.matches('img') ? item.el : item.el.querySelector('img');
+      const isCAD = image?.matches('img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]');
+      imgEl.hidden = !!isCAD;
+      capEl.textContent = isCAD ? 'CAD block' : item.cap;
+      if (isCAD) {
+        imgEl.removeAttribute('src');
+        cadStage.hidden = false;
+        sourceLink.href = item.src;
+        sourceLink.hidden = false;
+        const current = generation;
+        catalogDrawings().then(api => {
+          if (current !== generation) return;
+          cadPlot = api.plot(cadStage, api.identity(image), capEl, editorLink);
+          cadPlot.transform(scale, tx, ty);
+        });
+      } else {
+        imgEl.src = item.src;
+        imgEl.alt = item.cap;
+      }
       resetZoom();
-      imgEl.src = item.src;
-      imgEl.alt = item.cap;
-      capEl.textContent = item.cap;
       cntEl.textContent = gallery.length > 1 ? `${index + 1} / ${gallery.length}` : '';
       prevBtn.hidden = gallery.length <= 1;
       nextBtn.hidden = gallery.length <= 1;
@@ -651,6 +699,7 @@ window.__ready(() => {
       lb.classList.remove('open');
       lb.hidden = true;
       document.documentElement.classList.remove('sss-lb-lock');
+      clearPlot();
       imgEl.removeAttribute('src');
       if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
     };
@@ -676,7 +725,8 @@ window.__ready(() => {
         }
         return;
       }
-      const im = e.target.closest('.sdetail-img img, .ltc-pic img, .dfig img, .mfig img');
+      const im = e.target.closest('.sdetail-img .catalog-thumb')?.querySelector('img') ||
+        e.target.closest('.sdetail-img img, .ltc-pic img, .dfig img, .mfig img');
       if (im && (im.currentSrc || im.src)) {
         e.preventDefault();
         openAt(im.currentSrc || im.src, im);
@@ -703,7 +753,7 @@ window.__ready(() => {
 
     // Double-click toggles Fit <-> 220% zoom
     stage.addEventListener('dblclick', (e) => {
-      if (e.target !== imgEl && e.target !== stage) return;
+      if (e.target !== imgEl && e.target !== stage && !cadStage.contains(e.target)) return;
       if (scale > 1.05) resetZoom();
       else { scale = 2.2; tx = 0; ty = 0; applyTransform(); }
     });

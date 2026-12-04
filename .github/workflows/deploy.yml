@@ -45,8 +45,9 @@ jobs:
             node --check "$f"
           done
           node --check public/blocklab/catalog-runtime.js
+          node --check public/blocklab/catalog-vectors.js
           node --check public/blocklab/catalog-workspace.js
-          python -m py_compile pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py
+          python -m py_compile pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -68,8 +69,10 @@ jobs:
         if: steps.prepare.outputs.mode == 'fast'
         run: |
           python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
-          python -m pip install playwright ezdxf pypdf
-          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --chrome "$(command -v google-chrome)"
+          python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
+          python -m pip install playwright ezdxf pypdf pymupdf pillow
+          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --all-geometry --chrome "$(command -v google-chrome)"
+          python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Preserve focused publication receipt
         if: steps.prepare.outputs.mode == 'fast'
         uses: actions/upload-artifact@v4
@@ -236,10 +239,12 @@ jobs:
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
           python pipeline/check_illustrations.py
-      - name: Verify BlockLab previews and native downloads in Chrome
+      - name: Verify BlockLab vector rendering and native downloads in Chrome
         run: |
-          python -m pip install playwright ezdxf pypdf
+          python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
+          python -m pip install playwright ezdxf pypdf pymupdf pillow
           python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --all-geometry --chrome "$(command -v google-chrome)"
+          python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser
