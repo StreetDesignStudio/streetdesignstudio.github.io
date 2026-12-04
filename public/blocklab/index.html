@@ -40,6 +40,7 @@
   a { color: inherit; text-decoration: none; }
 
   .app { display: grid; grid-template-rows: 34px 46px 1fr; height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
+  .app-main { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; min-width: 0; min-height: 0; }
   .app.public-mode { grid-template-rows: 34px 46px 1fr; }
 
   /* Shared Street Design Studio Ecosystem Navigation Bar */
@@ -67,6 +68,7 @@
   }
   .brand { display: flex; align-items: center; gap: 8px; margin-right: 4px; flex-shrink: 0; }
   .brand-logo { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; }
+  .app-title { margin: 0; font: inherit; }
   .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand-slate); line-height: 1; }
   .brand-name em { font-style: normal; color: var(--brand-emerald); }
   .brand-tag {
@@ -505,8 +507,8 @@
   .home-screen.hidden { display: none !important; }
   .home-inner { width: 100%; max-width: 1020px; display: flex; flex-direction: column; gap: 18px; }
   .home-hero { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-  .home-hero h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; color: var(--brand-slate); }
-  .home-hero h1 em { font-style: normal; color: var(--brand-emerald); }
+  .home-hero h2 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; color: var(--brand-slate); }
+  .home-hero h2 em { font-style: normal; color: var(--brand-emerald); }
   .home-hero p { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .home-meta-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -613,7 +615,7 @@
   }
 body.mode-workspace .stage-wrap { background: #1E2228 !important; }
 </style>
-<link rel="stylesheet" href="/blocklab/sds-shell.css?v=20261204" />
+<link rel="stylesheet" href="/blocklab/sds-shell.css?v=fc0b1c08f5ff" />
 </head>
 <body>
 <div class="app" id="appRoot">
@@ -627,19 +629,20 @@ body.mode-workspace .stage-wrap { background: #1E2228 !important; }
     <a class="sds-eco-link" href="/signs/cad/">Sign Library</a>
     <a class="sds-eco-link" href="/map/">Street Map</a>
   </nav>
+  <main class="app-main" aria-labelledby="blocklab-title">
   <header>
     <div class="brand">
-      <button type="button" class="brand-home-btn" id="btnBrandHome" data-tip="Return to BlockLab home">
-        <div class="brand-logo" aria-hidden="true">
+      <h1 class="app-title" id="blocklab-title"><button type="button" class="brand-home-btn" id="btnBrandHome" data-tip="Return to BlockLab home">
+        <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
             <rect x="2" y="2" width="32" height="32" rx="7" fill="#00242E"/>
             <rect x="7" y="7" width="13" height="13" rx="2" stroke="#6BD688" stroke-width="2.2" fill="#00574A"/>
             <rect x="16" y="16" width="13" height="13" rx="2" stroke="#D9F1D6" stroke-width="2.2" fill="rgba(107,214,136,0.22)"/>
             <circle cx="16" cy="16" r="3.2" fill="#FF6622"/>
           </svg>
-        </div>
-        <div class="brand-name">Block<em>Lab</em></div>
-      </button>
+        </span>
+        <span class="brand-name">Block<em>Lab</em></span>
+      </button></h1>
       <span class="brand-tag" id="editionTag">Layer 0 · AC1032</span>
     </div>
 
@@ -669,7 +672,7 @@ body.mode-workspace .stage-wrap { background: #1E2228 !important; }
     <div class="home-inner">
       <div class="home-hero">
         <div>
-          <h1>Block<em>Lab</em> &amp; CAD Workspace</h1>
+          <h2>Block<em>Lab</em> &amp; CAD Workspace</h2>
           <p>Native AC1032 dynamic .DWG library &amp; lightweight street-design drafting — Layer 0 blocks, 15° polar tracking, LineLab linetypes &amp; Map-to-CAD.</p>
         </div>
         <div class="home-meta-badges">
@@ -778,7 +781,7 @@ body.mode-workspace .stage-wrap { background: #1E2228 !important; }
     </aside>
 
     <!-- Center: Pure Clean CAD Canvas (Block Preview + Integrated CAD Workspace) -->
-    <main class="stage-wrap" id="stageWrap">
+    <section class="stage-wrap" id="stageWrap" aria-label="Drawing canvas">
       <div class="ws-bar" id="wsBar">
         <button class="ws-tool ws-ico active" data-wstool="select" data-tip="Select Cursor (ESC) · Drag L→R Window / R→L Crossing"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L10 20z"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="block" data-tip="Insert Active Block (I / B)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg></button>
@@ -842,7 +845,7 @@ body.mode-workspace .stage-wrap { background: #1E2228 !important; }
         <button class="sb-btn" id="btnZoom12" data-tip="RESET TO DEFAULT 12× ZOOM">12×</button>
         <button class="sb-btn" id="btnFit" data-tip="FIT TO EXTENTS (CLAMPED 3×–100×)">FIT</button>
       </div>
-    </main>
+    </section>
 
     <!-- Right: Tailored Properties / Sign Series / Workspace Sheet Dock -->
     <aside class="inspector">
@@ -884,6 +887,7 @@ body.mode-workspace .stage-wrap { background: #1E2228 !important; }
       </div>
     </aside>
   </div>
+  </main>
 </div>
 
 <!-- Context-Sensitive Right-Click Menu -->
@@ -6325,6 +6329,6 @@ resetZoom12();
 syncAngleModeBtn();
 if (!applyHashRoute()) showHomeScreen();
 </script>
-<script src="/blocklab/sds-shell.js?v=20261204" defer></script>
+<script src="/blocklab/sds-shell.js?v=111d251c9eee" defer></script>
 </body>
 </html>

@@ -133,14 +133,14 @@ html:has(.unified-map) .sl-menu-button{display:none}
   transition: background .12s, border-color .12s, color .12s;
 }
 .esri-flow-btn:hover { background: #EDEDED; border-color: #B0B0B0; }
-.esri-flow-btn.active { background: var(--esri-blue); border-color: var(--esri-blue); color: #FFFFFF; }
+.esri-arcgis-theme .esri-flow-btn.active { background: var(--esri-blue); border-color: var(--esri-blue); color: #FFFFFF; }
 .esri-flow-btn.esri-flow-cad { border-color: #00574A; color: #00574A; background: #F0F9F6; }
 .esri-flow-btn.esri-flow-cad.active { background: #00574A; border-color: #00574A; color: #FFFFFF; }
 
 /* Distinct workflow visibility: Standards picker surfaces cleanly in Standards flow; Feature Filters in Data flow */
 .esri-arcgis-theme:not([data-map-flow="standards"]) .um-place-controls { display: none; }
 .esri-arcgis-theme[data-map-flow="standards"] .um-place-controls {
-  display: flex; background: #F0F7FC; border: 1px solid #B6D8EE; border-top: none; padding: 10px 14px;
+  background: #F0F7FC; border: 1px solid #B6D8EE; border-top: none; padding: 10px 14px;
 }
 .esri-arcgis-theme[data-map-flow="standards"] .um-task-presets,
 .esri-arcgis-theme[data-map-flow="export"] .um-task-presets,

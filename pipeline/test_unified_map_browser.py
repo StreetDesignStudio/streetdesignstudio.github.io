@@ -286,6 +286,14 @@ def city_result(browser, city, route):
                 for link in d.find_elements(By.CSS_SELECTOR, "#atlas-context a")))
 
 
+def open_standards_picker(browser):
+    tab = browser.find_element(By.CSS_SELECTOR, '[role="tab"][data-flow="standards"]')
+    tab.click()
+    assert tab.get_attribute("aria-selected") == "true"
+    for name in ("county", "city", "topic"):
+        assert browser.find_element(By.ID, "atlas-" + name).is_displayed(), name
+
+
 def open_layer_section(browser, text):
     browser.execute_script("""
         if(document.getElementById('panel').classList.contains('folded'))document.getElementById('fold').click();
@@ -350,7 +358,10 @@ def run(browser, base):
     wait.until(lambda d: query(d, "r") == "none")
     assert browser.execute_script("return window.SSSMap.controllers.references.getState()") == []
 
-    # County filters, local standards first, topic and old area links.
+    # County filters are in the Agency Standards workflow.
+    assert browser.find_element(By.CSS_SELECTOR, '[role="tab"][data-flow="data"]').get_attribute("aria-selected") == "true"
+    assert not browser.find_element(By.ID, "atlas-county").is_displayed()
+    open_standards_picker(browser)
     for county, count in CITY_COUNTS.items():
         Select(browser.find_element(By.ID, "atlas-county")).select_by_value(county)
         wait.until(lambda d: len(choices(d, "city")) == count)
@@ -358,6 +369,7 @@ def run(browser, base):
     city_result(browser, PASADENA, "regions/pasadena/")
     assert Select(browser.find_element(By.ID, "atlas-topic")).first_selected_option.get_attribute("value") == "crosswalks"
     assert browser.find_elements(By.CSS_SELECTOR, '#atlas-context a[href*="s-709/"]')
+    open_standards_picker(browser)
     Select(browser.find_element(By.ID, "atlas-city")).select_by_value("0608954")
     city_result(browser, "0608954", "regions/burbank/")
     browser.back()
@@ -521,7 +533,8 @@ def run(browser, base):
           return [map,canvas].every(el=>Math.abs(el.getBoundingClientRect().width-workspace.clientWidth)<=2
             &&Math.abs(el.getBoundingClientRect().height-workspace.clientHeight)<=2);
         """))
-        for name in ("county", "city"):
+        open_standards_picker(browser)
+        for name in ("county", "city", "topic"):
             box = browser.find_element(By.ID, "atlas-" + name).rect
             assert box["width"] > 60 and box["x"] >= 0 and box["x"] + box["width"] <= width + 1
         if width >= 768:

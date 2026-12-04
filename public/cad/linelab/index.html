@@ -62,8 +62,8 @@
   .preview-wrap { background: var(--canvas-dark); border-bottom: 1px solid var(--sds-border); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
   .preview-wrap.paper { background: #FFFFFF; }
   .preview-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .preview-bar span { font-size: 10.5px; font-weight: 800; color: #94B8C4; letter-spacing: .04em; }
-  .preview-wrap.paper .preview-bar span { color: var(--sds-muted); }
+  .preview-bar h1 { margin: 0; font-size: 10.5px; font-weight: 800; color: #94B8C4; letter-spacing: .04em; }
+  .preview-wrap.paper .preview-bar h1 { color: var(--sds-muted); }
   canvas#previewCv { width: 100%; height: 220px; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,.1); }
   .preview-wrap.paper canvas#previewCv { border-color: var(--sds-border); }
 
@@ -136,7 +136,7 @@
   <main class="main-col">
     <div class="preview-wrap" id="previewWrap">
       <div class="preview-bar">
-        <span>LIVE MULTI-SCALE PREVIEW</span>
+        <h1 aria-label="LineLab — live multi-scale preview">LIVE MULTI-SCALE PREVIEW</h1>
         <div class="chips" id="scaleChips">
           <button class="chip active" data-sc="10">1"=10'</button>
           <button class="chip" data-sc="20">1"=20'</button>

@@ -25,9 +25,9 @@ def install_blocklab_shell():
         return
     html = ensure_workspace_anchor(mark_cad_navigation(path.read_text(encoding='utf-8')))
     if 'sds-shell.css' not in html:
-        html = html.replace('</head>', '<link rel="stylesheet" href="/blocklab/sds-shell.css?v=20261204" />\n</head>', 1)
+        html = html.replace('</head>', '<link rel="stylesheet" href="/blocklab/sds-shell.css?v=fc0b1c08f5ff" />\n</head>', 1)
     if 'sds-shell.js' not in html:
-        html = html.replace('</body>', '<script src="/blocklab/sds-shell.js?v=20261204" defer></script>\n</body>', 1)
+        html = html.replace('</body>', '<script src="/blocklab/sds-shell.js?v=111d251c9eee" defer></script>\n</body>', 1)
     path.write_text(html, encoding='utf-8')
 
 

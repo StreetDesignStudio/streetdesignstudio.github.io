@@ -133,10 +133,19 @@
 }
 
 @media (max-width: 40rem) {
-  .sl-markdown-content .guide-directory { gap: 1.25rem; }
-  .sl-markdown-content .guide-jump-links a { flex: 1 1 12rem; }
-  .sl-markdown-content .guide-directory .guide-cards { grid-template-columns: minmax(0, 1fr); }
-  .sl-markdown-content .guide-cards > a { min-height: 4.75rem; padding: .75rem; }
+  .sl-markdown-content .guide-directory { gap: .9rem; }
+  .sl-markdown-content .guide-directory .guide-jump-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+  }
+  .sl-markdown-content .guide-jump-links a { gap: .3rem; padding: .4rem .5rem; }
+  .sl-markdown-content .guide-directory .guide-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .35rem;
+  }
+  .sl-markdown-content .guide-cards > a { min-height: 3rem; padding: .45rem .65rem; }
+  .sl-markdown-content .guide-cards img { flex-basis: 2.5rem; width: 2.5rem; height: 2.5rem; }
 }
 
 @media print {

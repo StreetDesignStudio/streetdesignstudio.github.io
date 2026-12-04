@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const root = document.getElementById("appRoot");
-  const header = root?.querySelector(":scope > header");
+  const header = root?.querySelector(":scope > .app-main > header");
   if (!root || !header || document.getElementById("sdsFullscreen")) return;
   const brand = document.createElement("a");
   brand.href = "/";

@@ -1,12 +1,32 @@
 """Check local document, asset and fragment destinations after the Pages build."""
 import json
 import re
+import time
 from collections import defaultdict
 from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+
+def check_project_url(url):
+    request = Request(url, method='HEAD', headers={'User-Agent': 'StreetDesignStudio-link-check'})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=20) as response:
+                if response.status != 200:
+                    raise ValueError('HTTP ' + str(response.status))
+            return
+        except (URLError, TimeoutError) as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+            if attempt == 2:
+                raise
+            print(f'Retrying live project link {url} after {error}')
+            time.sleep(2 ** attempt)
+
 
 root = Path('dist')
 base = '/'
@@ -43,9 +63,7 @@ for (url,anchor),sources in refs.items():
 for target,source in bad[:50]: print(target,'from',source)
 for url, sources in sorted(remote_refs.items()):
     try:
-        with urlopen(Request(url, method='HEAD', headers={'User-Agent': 'StreetDesignStudio-link-check'}), timeout=20) as response:
-            if response.status != 200:
-                raise ValueError('HTTP ' + str(response.status))
+        check_project_url(url)
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
         bad.append((url, sorted(sources)[0]))
         print(url, 'from', sorted(sources)[0], 'failed live project check:', str(error))
