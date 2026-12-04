@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "c6e69a08eb75522c46440248c0fa99a49b45cdcc",
-  "purpose": "Street Design Studio CAD Ecosystem Overhaul: permanent BlockLab migration (10 authentic pavement/calming + 25 official sign/signal/survey native AC1032 DWGs), CAD Workspace (15-deg polar, Window/Crossing drag-select, Layer Manager, Layer 0 inheritance), LineLab (.LIN studio), CTB Plot Style Studio (SDS-PLAN.ctb), Unified Map filters + Map-to-CAD, and cohesive CAD Tools Portal.",
+  "purpose": "Street Design Studio CAD Ecosystem Overhaul + 656 standardized Google Drive CAD blocks (standalone + embedded across 50 DWGs) compiled into 7 native AC1032 dynamic DWG series.",
   "changes": {
     "astro.config.mjs": {
       "before": "2e1714ae363ed469931ee8fb274d6444a9f1956c907fc6a13fa99fc51b49905b",
@@ -39,6 +39,34 @@
     "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg": {
       "before": null,
       "after": "b236b6c614fbb2332363bdf089135b59663bd936f87eafbb83cefd421d7b2749"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-ANNOT.dwg": {
+      "before": null,
+      "after": "1bb5af5c0fe38170e19fbd1e024c5c6c58705b4fbffa76d44ecc6865b3cf43a8"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-DETECTORS.dwg": {
+      "before": null,
+      "after": "6a6329b3eb56cbcb6834227ad15da701c6c4c0b5deb2810222c4521bbf15ecfe"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-MARKINGS.dwg": {
+      "before": null,
+      "after": "d3a0ae9b027d161045757a5e7619ee70371b81480aa73d20a309b8ea5e8ff026"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-SIG-HEADS.dwg": {
+      "before": null,
+      "after": "37582aef129fd5c487dfa27c7d712e9ecb0647e674487b2ded5fc47005bedb9a"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-SIG-POLES.dwg": {
+      "before": null,
+      "after": "a296d760e3d807e920a7f1396cf85a3fe56ad6893954638b8b6153c3bfaf61e3"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-SIGNS.dwg": {
+      "before": null,
+      "after": "92fd4c26e25861448c14d63552189c75f328cc82afbc4405b24a40496ceff3f4"
+    },
+    "public/blocklab/dwg/DYNBLK-DRV-SITE-UTIL.dwg": {
+      "before": null,
+      "after": "a9c88551bd503bf82da7ad7c402c2f4f0cb84f74e867ecb5a6870c76e7a07888"
     },
     "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg": {
       "before": null,
@@ -164,6 +192,34 @@
       "before": null,
       "after": "e690ab73aad90ef8291b6f5a51a28c2f0e90626a3f93e7e6e2d54efa19ad7c7f"
     },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-ANNOT.json": {
+      "before": null,
+      "after": "ffac2858069f786c93188f543fb71b525d51f129cdd36596badfaf63158485e5"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-DETECTORS.json": {
+      "before": null,
+      "after": "d70cd7e3f35d1b50f702a9457bf49757c4b01b238979ceaf8a63e1ee51d7fa53"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-MARKINGS.json": {
+      "before": null,
+      "after": "6062a3a434e61dda36ba6aa9246c40cdbc7aa3c5ea1d6123d75770a4e7c88b86"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-SIG-HEADS.json": {
+      "before": null,
+      "after": "c28b1eaecad78529e8706935641ba318b0fa7cbcfcf0cb2e7adfb74fb09d2596"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-SIG-POLES.json": {
+      "before": null,
+      "after": "242759784891d5348186ed68abf047c23e1e820b1c90938eab80661ee3adc84a"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-SIGNS.json": {
+      "before": null,
+      "after": "4e3397007c662a5c0ae4ffbe14b2df669083b10b94ef95f0812a7cdf3d6a6654"
+    },
+    "public/blocklab/dwg/previews/DYNBLK-DRV-SITE-UTIL.json": {
+      "before": null,
+      "after": "b5e59b7110b3f369523f5a37c65ae3f1ecef1bd03839d634c2717d600ce5b80e"
+    },
     "public/blocklab/dwg/previews/DYNBLK-SDS-ANNOT.json": {
       "before": null,
       "after": "cbc53838908d447594d80ea158139f8be4c17bbbcf14377b955fcd0caf0e9086"
@@ -266,7 +322,7 @@
     },
     "public/blocklab/index.html": {
       "before": null,
-      "after": "c679c3248aaacd7dbad8bd3e10b1dc46b839dc66aa35e4bd7b5d5ff2aff930d0"
+      "after": "eb929278747463f5441991737354c24dbb58e09b3ce72106a1ea8b3f0bdd9d1d"
     },
     "public/cad/ctb/index.html": {
       "before": null,
@@ -315,6 +371,13 @@
         "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg",
         "public/blocklab/dwg/DYNBLK-CHEV-WHT.dwg",
         "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-ANNOT.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-DETECTORS.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-MARKINGS.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-SIG-HEADS.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-SIG-POLES.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-SIGNS.dwg",
+        "public/blocklab/dwg/DYNBLK-DRV-SITE-UTIL.dwg",
         "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg",
         "public/blocklab/dwg/DYNBLK-LADOT-ALL.dwg",
         "public/blocklab/dwg/DYNBLK-SDS-ANNOT.dwg",
@@ -346,6 +409,13 @@
         "public/blocklab/dwg/DYNBLK-TXT-STOP.dwg",
         "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg",
         "public/blocklab/dwg/blocklab_wasm.wasm",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-ANNOT.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-DETECTORS.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-MARKINGS.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-SIG-HEADS.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-SIG-POLES.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-SIGNS.json",
+        "public/blocklab/dwg/previews/DYNBLK-DRV-SITE-UTIL.json",
         "public/blocklab/dwg/previews/DYNBLK-SDS-ANNOT.json",
         "public/blocklab/dwg/previews/DYNBLK-SDS-CABINETS.json",
         "public/blocklab/dwg/previews/DYNBLK-SDS-DETECTION.json",
@@ -385,5 +455,5 @@
       "source": "data/reference/blocklab-site-links-patches.json"
     }
   ],
-  "checksum": "f5ef1412f8629af42e454a075e7d07f272abcfcf29b2270fcaa8b6c03319f724"
+  "checksum": "c7e7f951f73234526548fb27f8e246d2a210d24010c56720ce58829b18ee3c03"
 }
