@@ -12,7 +12,7 @@ def ensure_workspace_anchor(html):
     """Provide the real fragment target without changing BlockLab's hash router."""
     original = '<div class="workspace">'
     anchored = '<div class="workspace" id="workspace">'
-    if html.count(anchored) == 1 and original not in html:
+    if html.count(anchored) == 1 and html.count('id="workspace"') == 1 and original not in html:
         return html
     if html.count(original) != 1 or 'id="workspace"' in html:
         raise ValueError('Cannot identify a unique BlockLab workspace anchor')
