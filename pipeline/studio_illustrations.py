@@ -340,7 +340,7 @@ def card(row, compact=False, hidden=False):
             f'<a class="studio-visual-image" href="{attrs(full)}" data-illustration-open="{attrs(row["id"])}" '
             f'aria-label="Enlarge: {attrs(row["title"])}">'
             f'<img src="{attrs(thumb)}" srcset="{attrs(thumb)} 480w, {attrs(full)} {row["width"]}w" '
-            'sizes="(max-width: 640px) 94vw, (max-width: 1100px) 80vw, 800px" '
+            'sizes="(max-width: 640px) 94vw, (max-width: 1120px) 86vw, (max-width: 1680px) 1100px, 1480px" '
             f'data-full-src="{attrs(full)}" width="{row["width"]}" height="{row["height"]}" '
             f'alt="{attrs(row["alt"])}" loading="lazy" decoding="async" /></a>'
             f'<figcaption><strong>{html.escape(row["title"])}</strong>'

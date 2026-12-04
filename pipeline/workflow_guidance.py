@@ -205,7 +205,7 @@ def row_diagram(identity, caption, rows, base=''):
         f'<figure class="row-diagram" data-row-diagram="{escape(identity, quote=True)}">'
         f'<a href="{escape(base + row["src"], quote=True)}" data-illustration-open="{escape(identity, quote=True)}" '
         f'aria-label="{escape("Enlarge diagram: " + row["title"], quote=True)}">'
-        f'<img src="{escape(base + row["thumb"], quote=True)}" width="180" height="120" loading="lazy" '
+        f'<img src="{escape(base + row["src"], quote=True)}" width="{row["width"]}" height="{row["height"]}" loading="lazy" '
         f'alt="{escape(row["title"], quote=True)}"></a>'
         '<figcaption>' + escape(caption) + '<br>'
         + link(base + row['src'], 'Enlarge') + ' · '
@@ -265,6 +265,16 @@ def apply_reference_guidance(root, base=''):
         text = augment_lane_tables(path.read_text(), base)
         if 'id="choose-the-applicable-row"' not in text:
             text = text.replace('<table class="btab">', lane_decision(base) + '\n\n<table class="btab">', 1)
+        # Keep long comparison values together, but give the table its own
+        # horizontally scrollable viewport. It must not compress source diagrams.
+        if 'class="sds-lane-table-scroll"' not in text:
+            match = re.search(r'<table class="btab">.*?</table>', text, re.S)
+            if match:
+                table = match.group(0)
+                region = ('<div class="sds-lane-table-scroll" tabindex="0" role="region" '
+                          'aria-label="Lane width comparison table; scroll horizontally for all columns">'
+                          + table + '</div>')
+                text = text[:match.start()] + region + text[match.end():]
         path.write_text(compact_dimensioned_galleries(text))
 
 
