@@ -84,7 +84,7 @@ async function start(){
       rangeSources.add(archive.source);return archive;
     };
     map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#e8eff0'}}]},
-      center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:true});
+      center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:false,scrollZoom:true});
     app.map=map;ctx.map=map;ctx.maplibre=maplibre;
     map.addControl(new maplibre.NavigationControl({showCompass:false}),'bottom-right');
     map.addControl(new maplibre.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'bottom-right');

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LineLab · Native AutoCAD .LIN Linetype Creator · Street Design Studio</title>
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root {
+    --sds-teal: #00574A;
+    --sds-teal-dark: #003D34;
+    --sds-mint: #6BD688;
+    --sds-bg: #F6F7F5;
+    --sds-card: #FFFFFF;
+    --sds-ink: #122126;
+    --sds-muted: #5A6B70;
+    --sds-border: #D9E0DC;
+    --sds-accent: #D95D24;
+    --canvas-dark: #071E26;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--sds-bg); color: var(--sds-ink); height: 100%; }
+  .sds-nav { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; background: var(--sds-card); border-bottom: 1px solid var(--sds-border); position: sticky; top: 0; z-index: 20; }
+  .sds-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--sds-ink); font-weight: 800; font-size: 14px; letter-spacing: .02em; }
+  .sds-brand-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--sds-teal); }
+  .sds-pills { display: flex; gap: 4px; margin-left: 10px; flex-wrap: wrap; }
+  .sds-pill { text-decoration: none; font-size: 11px; font-weight: 700; color: var(--sds-muted); padding: 5px 10px; border-radius: 6px; border: 1px solid transparent; transition: .12s; }
+  .sds-pill:hover { color: var(--sds-ink); background: #EDF2EF; }
+  .sds-pill.active { background: var(--sds-teal); color: #fff; }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--sds-border); background: #fff; color: var(--sds-ink); font: 700 11px/1 inherit; cursor: pointer; transition: .12s; }
+  .btn:hover { border-color: var(--sds-teal); color: var(--sds-teal); }
+  .btn-primary { background: var(--sds-teal); color: #fff; border-color: var(--sds-teal); }
+  .btn-primary:hover { background: var(--sds-teal-dark); color: #fff; }
+  .btn-accent { background: var(--sds-accent); color: #fff; border-color: var(--sds-accent); }
+  .btn-accent:hover { opacity: .92; color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 10.5px; }
+
+  .layout { display: grid; grid-template-columns: 280px 1fr 340px; height: calc(100vh - 48px); }
+  @media (max-width: 1060px) { .layout { grid-template-columns: 1fr; height: auto; } }
+  .panel { background: var(--sds-card); border-right: 1px solid var(--sds-border); display: flex; flex-direction: column; overflow: hidden; }
+  .panel-r { border-right: none; border-left: 1px solid var(--sds-border); }
+  .panel-head { padding: 11px 14px; border-bottom: 1px solid var(--sds-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--sds-muted); text-transform: uppercase; }
+  .panel-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
+
+  .search-in, .ctrl, .num-in, textarea.code-in {
+    width: 100%; border: 1px solid var(--sds-border); border-radius: 6px; padding: 6px 8px;
+    font: 600 11.5px/1.3 inherit; color: var(--sds-ink); background: #fff;
+  }
+  .search-in:focus, .ctrl:focus, .num-in:focus, textarea.code-in:focus { outline: none; border-color: var(--sds-teal); }
+  .lib-cat { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; color: var(--sds-teal); margin: 12px 0 5px; text-transform: uppercase; }
+  .lib-item { width: 100%; text-align: left; background: #fff; border: 1px solid var(--sds-border); border-radius: 7px; padding: 7px 9px; margin-bottom: 5px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: .12s; }
+  .lib-item:hover { border-color: var(--sds-teal); background: #F2F7F5; }
+  .lib-item.active { border-color: var(--sds-teal); background: #E7F4EE; }
+  .lib-name { font-weight: 800; font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; }
+  .lib-desc { font-size: 10px; color: var(--sds-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px; background: #E7F4EE; color: var(--sds-teal); }
+  .tag-warn { background: #FEF3C7; color: #92400E; }
+
+  .main-col { display: flex; flex-direction: column; overflow: hidden; }
+  .preview-wrap { background: var(--canvas-dark); border-bottom: 1px solid var(--sds-border); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .preview-wrap.paper { background: #FFFFFF; }
+  .preview-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .preview-bar span { font-size: 10.5px; font-weight: 800; color: #94B8C4; letter-spacing: .04em; }
+  .preview-wrap.paper .preview-bar span { color: var(--sds-muted); }
+  canvas#previewCv { width: 100%; height: 220px; border-radius: 8px; display: block; border: 1px solid rgba(255,255,255,.1); }
+  .preview-wrap.paper canvas#previewCv { border-color: var(--sds-border); }
+
+  .editor-scroll { flex: 1; overflow-y: auto; padding: 14px 18px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--sds-muted); margin-bottom: 4px; text-transform: uppercase; }
+  .seg-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .seg-row { display: grid; grid-template-columns: 92px 1fr 26px 26px; gap: 6px; align-items: center; background: #FAFBF9; border: 1px solid var(--sds-border); border-radius: 7px; padding: 7px 8px; }
+  .seg-fields { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .seg-fields label { font-size: 9px; margin: 0; color: var(--sds-muted); font-weight: 800; }
+  .seg-mini { width: 64px; padding: 4px 6px; font-size: 11px; border: 1px solid var(--sds-border); border-radius: 5px; font-weight: 700; }
+  .seg-txt { width: 88px; }
+  .icon-btn { width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--sds-border); background: #fff; cursor: pointer; font-weight: 800; font-size: 11px; color: var(--sds-muted); }
+  .icon-btn:hover { border-color: var(--sds-teal); color: var(--sds-teal); }
+  .icon-btn.del:hover { border-color: #DC2626; color: #DC2626; }
+
+  .note-box { background: #F2F7F5; border: 1px solid #C7E2D6; border-radius: 7px; padding: 9px 11px; font-size: 11px; line-height: 1.45; color: var(--sds-ink); margin-bottom: 10px; }
+  .note-warn { background: #FFFBEB; border-color: #FDE68A; color: #78350F; }
+  .lin-out { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; background: #0C1F26; color: #D9F1D6; border-radius: 7px; padding: 10px 12px; white-space: pre-wrap; word-break: break-all; margin-bottom: 10px; }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip { padding: 4px 8px; border-radius: 5px; border: 1px solid var(--sds-border); background: #fff; font: 700 10px/1 inherit; cursor: pointer; color: var(--sds-ink); }
+  .chip.active { background: var(--sds-teal); color: #fff; border-color: var(--sds-teal); }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0C1F26; color: #D9F1D6; padding: 8px 16px; border-radius: 8px; font-size: 11.5px; font-weight: 700; display: none; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+</style>
+</head>
+<body>
+<nav class="sds-nav">
+  <a class="sds-brand" href="/"><span class="sds-brand-dot"></span>STREET DESIGN STUDIO</a>
+  <div class="sds-pills">
+    <a class="sds-pill" href="/cad/">CAD Portal</a>
+    <a class="sds-pill" href="/blocklab/">BlockLab</a>
+    <a class="sds-pill" href="/blocklab/#workspace">CAD Workspace</a>
+    <a class="sds-pill active" href="/cad/linelab/">LineLab</a>
+    <a class="sds-pill" href="/cad/ctb/">CTB Studio</a>
+    <a class="sds-pill" href="/map/">Street Map</a>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-sm" id="btnImportLin">Import .LIN</button>
+  <input type="file" id="fileImportLin" accept=".lin,.txt" style="display:none" />
+  <button class="btn btn-accent btn-sm" id="btnSendToWs">Send to CAD Workspace →</button>
+  <button class="btn btn-primary btn-sm" id="btnDownloadLin">Download .LIN</button>
+</nav>
+
+<div class="layout">
+  <!-- Left: Linetype Library -->
+  <aside class="panel">
+    <div class="panel-head">
+      <span class="panel-title">Linetype Library</span>
+      <button class="btn btn-primary btn-sm" id="btnNewLt">+ New</button>
+    </div>
+    <div class="panel-body">
+      <input class="search-in" id="ltSearch" placeholder="Filter linetypes (bike, gas, fence...)" />
+      <div id="ltList"></div>
+    </div>
+  </aside>
+
+  <!-- Center: Live Multi-Scale Preview + Visual Segment Builder -->
+  <main class="main-col">
+    <div class="preview-wrap" id="previewWrap">
+      <div class="preview-bar">
+        <span>LIVE MULTI-SCALE PREVIEW</span>
+        <div class="chips" id="scaleChips">
+          <button class="chip active" data-sc="10">1"=10'</button>
+          <button class="chip" data-sc="20">1"=20'</button>
+          <button class="chip" data-sc="40">1"=40'</button>
+          <button class="chip" data-sc="100">1"=100'</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-sm" id="btnPreviewTheme">Paper Mode</button>
+      </div>
+      <canvas id="previewCv" width="900" height="220"></canvas>
+    </div>
+
+    <div class="editor-scroll">
+      <div class="grid3">
+        <div class="field">
+          <label>Linetype Name (AutoCAD)</label>
+          <input class="ctrl" id="edName" value="BIKELN" maxlength="31" />
+        </div>
+        <div class="field">
+          <label>Mode</label>
+          <select class="ctrl" id="edMode">
+            <option value="native">Native Single-Line (.LIN)</option>
+            <option value="parallel">Parallel-Line Assembly (Companion)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Units &amp; Scale Basis</label>
+          <select class="ctrl" id="edUnits">
+            <option value="ft">Model Feet (LTSCALE 1 · PSLTSCALE 0)</option>
+            <option value="in">Plotted Inches (PSLTSCALE 1 · MSLTSCALE 1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Description (Shown in AutoCAD LINETYPE Manager)</label>
+        <input class="ctrl" id="edDesc" value="Bike lane line 4 ft stripe 8 ft gap" />
+      </div>
+
+      <div id="parallelBox" class="note-box note-warn" style="display:none">
+        <strong>Parallel-Line Assembly Notice:</strong> Standard AutoCAD <code>.lin</code> definitions are strictly single-path and cannot natively draw two parallel stripes in one linetype. Configure your parallel lines below to preview and send directly to the <strong>CAD Workspace</strong> (or export as companion <code>.MLN</code> multiline style + individual component <code>.LIN</code> definitions).
+        <div class="grid3" style="margin-top:8px">
+          <div><label>Offset Spacing (FT)</label><input class="num-in" id="edParGap" type="number" value="0.67" min="0.1" max="20" step="0.05" /></div>
+          <div><label>Left Line Style</label><select class="ctrl" id="edParLeft"><option value="solid">Solid</option><option value="pattern">Use Pattern Below</option></select></div>
+          <div><label>Right Line Style</label><select class="ctrl" id="edParRight"><option value="pattern">Use Pattern Below</option><option value="solid">Solid</option></select></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 6px">
+        <span class="panel-title">Pattern Segments (A-Alignment Cycle)</span>
+        <div class="chips">
+          <button class="btn btn-sm" id="addDash">+ Dash</button>
+          <button class="btn btn-sm" id="addGap">+ Gap</button>
+          <button class="btn btn-sm" id="addDot">+ Dot</button>
+          <button class="btn btn-sm" id="addText">+ Text</button>
+          <button class="btn btn-sm" id="addShape">+ Shape (SHX)</button>
+        </div>
+      </div>
+
+      <div class="seg-list" id="segList"></div>
+
+      <div class="note-box">
+        <strong>AutoCAD Portability Check:</strong> <span id="portabilityMsg">Valid native AutoCAD .LIN definition. Starts with a positive dash or dot, uses STANDARD text style, and loads cleanly via LINETYPE → Load → File.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right: Generated .LIN Output, Quick Actions & Paste Import -->
+  <aside class="panel panel-r">
+    <div class="panel-head">
+      <span class="panel-title">Native .LIN Definition</span>
+      <button class="btn btn-sm" id="btnCopyLin">Copy</button>
+    </div>
+    <div class="panel-body">
+      <div class="lin-out" id="linPreviewText"></div>
+
+      <div class="field" style="display:flex;gap:6px">
+        <button class="btn btn-primary" style="flex:1;justify-content:center" id="btnDlSingle">Download This .LIN</button>
+        <button class="btn" style="flex:1;justify-content:center" id="btnDlAll">Download Full Pack</button>
+      </div>
+      <div class="field" style="display:flex;gap:6px">
+        <button class="btn btn-sm" style="flex:1;justify-content:center" id="btnDupLt">Duplicate</button>
+        <button class="btn btn-sm" style="flex:1;justify-content:center;color:#B91C1C" id="btnDelLt">Delete</button>
+      </div>
+
+      <div class="lib-cat">Dependencies</div>
+      <div class="note-box" id="depBox" style="font-size:10.5px">No external shape files required. Uses standard vector dashes.</div>
+
+      <div class="lib-cat">Quick Import (Paste .LIN Text)</div>
+      <div class="field">
+        <textarea class="code-in" id="pasteLinIn" rows="5" placeholder="*CUSTOM-LINE,My custom dashed line&#10;A,6,-3,[&quot;W&quot;,STANDARD,S=1,R=0,X=-0.5,Y=-0.5],-3"></textarea>
+      </div>
+      <button class="btn btn-sm" style="width:100%;justify-content:center" id="btnParsePaste">Parse &amp; Load Pasted .LIN</button>
+
+      <div class="lib-cat">Workspace Sync</div>
+      <div class="note-box" style="font-size:10.5px">
+        Custom linetypes you create here sync automatically with the <strong>SDS CAD Workspace</strong> so you can assign them directly to layers and lines without downloading intermediate files.
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_LINETYPES = [
+  // Striping (Model Feet)
+  { id:'LANELN', cat:'Striping (Feet)', name:'LANELN', desc:'Lane line 7 ft stripe 17 ft gap', units:'ft', mode:'native', segs:[{t:'dash',v:7},{t:'gap',v:17}] },
+  { id:'2WLTL', cat:'Striping (Feet)', name:'2WLTL', desc:'TWLTL / 45 mph lane line 12 ft stripe 36 ft gap', units:'ft', mode:'native', segs:[{t:'dash',v:12},{t:'gap',v:36}] },
+  { id:'BIKELN', cat:'Striping (Feet)', name:'BIKELN', desc:'Bike lane line 4 ft stripe 8 ft gap', units:'ft', mode:'native', segs:[{t:'dash',v:4},{t:'gap',v:8}] },
+  { id:'CATTRK', cat:'Striping (Feet)', name:'CATTRK', desc:'Cat track 2 ft stripe 8 ft gap', units:'ft', mode:'native', segs:[{t:'dash',v:2},{t:'gap',v:8}] },
+  { id:'ELETRK', cat:'Striping (Feet)', name:'ELETRK', desc:'Dotted extension 3 ft stripe 12 ft gap', units:'ft', mode:'native', segs:[{t:'dash',v:3},{t:'gap',v:12}] },
+  { id:'R-SOLID', cat:'Striping (Feet)', name:'R-SOLID', desc:'Remove solid striping (2 ft / 3 ft)', units:'ft', mode:'native', segs:[{t:'dash',v:2},{t:'gap',v:3}] },
+  { id:'R-LANELN', cat:'Striping (Feet)', name:'R-LANELN', desc:'Remove broken lane line', units:'ft', mode:'native', segs:[{t:'dash',v:1.4},{t:'gap',v:1.4},{t:'dash',v:1.4},{t:'gap',v:1.4},{t:'dash',v:1.4},{t:'gap',v:17}] },
+  { id:'DBL-YEL', cat:'Parallel Assemblies', name:'DBL-YEL', desc:'Double yellow centerline (4" stripe / 4" gap) — Parallel Assembly', units:'ft', mode:'parallel', parGap:0.67, parLeft:'solid', parRight:'solid', segs:[{t:'dash',v:10}] },
+  { id:'TWLTL-PAIR', cat:'Parallel Assemblies', name:'TWLTL-PAIR', desc:'Solid + broken TWLTL pair — Parallel Assembly', units:'ft', mode:'parallel', parGap:0.67, parLeft:'solid', parRight:'pattern', segs:[{t:'dash',v:12},{t:'gap',v:36}] },
+  // Signals (Model Feet)
+  { id:'SIGCOND', cat:'Signals (Feet)', name:'SIGCOND', desc:'Existing signal conduit', units:'ft', mode:'native', segs:[{t:'dash',v:12},{t:'gap',v:1},{t:'dash',v:1},{t:'gap',v:1}] },
+  { id:'ABANDON', cat:'Signals (Feet)', name:'ABANDON', desc:'Abandon ---- A ----', units:'ft', mode:'native', segs:[{t:'dash',v:10},{t:'gap',v:2},{t:'text',txt:'A',style:'STANDARD',s:2,r:0,x:-1,y:-1},{t:'gap',v:2}] },
+  { id:'SUBSTR', cat:'Signals (Feet)', name:'SUBSTR', desc:'Substructure', units:'ft', mode:'native', segs:[{t:'dash',v:12},{t:'gap',v:1},{t:'dash',v:1},{t:'gap',v:1},{t:'dash',v:1},{t:'gap',v:1}] },
+  // Survey & Utilities (Plotted Inches)
+  { id:'WATER-LINE', cat:'Utilities & Survey (Inches)', name:'WATER-LINE', desc:'----W----W----W----', units:'in', mode:'native', segs:[{t:'dash',v:0.25},{t:'gap',v:0.08},{t:'text',txt:'W',style:'STANDARD',s:0.08,r:0,x:0,y:-0.04},{t:'gap',v:0.16}] },
+  { id:'GAS-LINE', cat:'Utilities & Survey (Inches)', name:'GAS-LINE', desc:'----G----G----G----', units:'in', mode:'native', segs:[{t:'dash',v:0.25},{t:'gap',v:0.08},{t:'text',txt:'G',style:'STANDARD',s:0.08,r:0,x:0,y:-0.04},{t:'gap',v:0.14}] },
+  { id:'ELECTRIC-LINE', cat:'Utilities & Survey (Inches)', name:'ELECTRIC-LINE', desc:'----E----E----E----', units:'in', mode:'native', segs:[{t:'dash',v:0.25},{t:'gap',v:0.08},{t:'text',txt:'E',style:'STANDARD',s:0.08,r:0,x:0,y:-0.04},{t:'gap',v:0.13}] },
+  { id:'FIBER-OPTIC', cat:'Utilities & Survey (Inches)', name:'FIBER-OPTIC', desc:'----FO----FO----FO----', units:'in', mode:'native', segs:[{t:'dash',v:0.25},{t:'gap',v:0.08},{t:'text',txt:'FO',style:'STANDARD',s:0.08,r:0,x:0,y:-0.04},{t:'gap',v:0.21}] },
+  { id:'STORM-DRAIN', cat:'Utilities & Survey (Inches)', name:'STORM-DRAIN', desc:'----SD----SD----SD----', units:'in', mode:'native', segs:[{t:'dash',v:0.25},{t:'gap',v:0.08},{t:'text',txt:'SD',style:'STANDARD',s:0.08,r:0,x:0,y:-0.04},{t:'gap',v:0.21}] },
+  { id:'FENCE-X', cat:'Utilities & Survey (Inches)', name:'FENCE-X', desc:'Chain link fence ----X----', units:'in', mode:'native', segs:[{t:'dash',v:0.5},{t:'gap',v:0.15},{t:'text',txt:'X',style:'STANDARD',s:0.08,r:0,x:-0.1,y:-0.04},{t:'gap',v:0.05}] },
+  { id:'FENCELINE1', cat:'Utilities & Survey (Inches)', name:'FENCELINE1', desc:'Fence with circle shape (ltypeshp.shx)', units:'in', mode:'native', segs:[{t:'dash',v:0.2},{t:'gap',v:0.025},{t:'shape',shp:'CIRC1',shx:'ltypeshp.shx',s:0.025,r:0,x:-0.025,y:0},{t:'gap',v:0.025},{t:'dash',v:0.115}] },
+];
+
+const LS_KEY = 'sds_custom_linetypes_v1';
+let linetypes = [];
+let activeIdx = 0;
+let previewScale = 10;
+let paperMode = false;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (Array.isArray(saved) && saved.length) { linetypes = saved; return; }
+  } catch (_) {}
+  linetypes = JSON.parse(JSON.stringify(DEFAULT_LINETYPES));
+}
+function persistState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(linetypes)); } catch (_) {}
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = 'none', 2600);
+}
+
+function curLt() { return linetypes[activeIdx] || linetypes[0]; }
+
+function formatLinDef(lt) {
+  const cleanName = (lt.name || 'CUSTOM').toUpperCase().replace(/[^A-Z0-9_-]/g, '_').slice(0, 31) || 'CUSTOM';
+  const cleanDesc = (lt.desc || '').replace(/[\r\n]+/g, ' ').slice(0, 80);
+  const segs = lt.segs && lt.segs.length ? lt.segs : [{ t: 'dash', v: 4 }, { t: 'gap', v: 4 }];
+  // AutoCAD A-alignment rule: first element MUST be >= 0 (dash or dot)
+  const parts = [];
+  if (segs[0].t === 'gap') parts.push('0');
+  for (const s of segs) {
+    if (s.t === 'dash') parts.push(String(Math.max(0.01, Number(s.v) || 1)));
+    else if (s.t === 'gap') parts.push(String(-Math.abs(Number(s.v) || 1)));
+    else if (s.t === 'dot') parts.push('0');
+    else if (s.t === 'text') {
+      const txt = String(s.txt || 'A').replace(/"/g, '');
+      const st = (s.style || 'STANDARD').toUpperCase();
+      parts.push(`["${txt}",${st},S=${Number(s.s ?? 1)},R=${Number(s.r ?? 0)},X=${Number(s.x ?? 0)},Y=${Number(s.y ?? 0)}]`);
+    } else if (s.t === 'shape') {
+      const shp = (s.shp || 'CIRC1').toUpperCase();
+      const shx = s.shx || 'ltypeshp.shx';
+      parts.push(`[${shp},${shx},S=${Number(s.s ?? 0.05)},R=${Number(s.r ?? 0)},X=${Number(s.x ?? 0)},Y=${Number(s.y ?? 0)}]`);
+    }
+  }
+  const hdr = lt.mode === 'parallel'
+    ? `;; PARALLEL-LINE ASSEMBLY COMPANION (Offset = ${lt.parGap || 0.67} ft | Left=${lt.parLeft || 'solid'} | Right=${lt.parRight || 'pattern'})\r\n;; Component single-line pattern for AutoCAD LINETYPE:\r\n`
+    : '';
+  return `${hdr}*${cleanName},${cleanDesc}\r\nA,${parts.join(',')}`;
+}
+
+function parseLinText(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith(';'));
+  const parsed = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].startsWith('*')) continue;
+    const comma = lines[i].indexOf(',');
+    const name = (comma >= 0 ? lines[i].slice(1, comma) : lines[i].slice(1)).trim().toUpperCase();
+    const desc = comma >= 0 ? lines[i].slice(comma + 1).trim() : '';
+    const defLine = (lines[i + 1] || '').trim();
+    if (!defLine.toUpperCase().startsWith('A,')) continue;
+    i++;
+    const body = defLine.slice(2);
+    // Tokenize respecting [...] blocks
+    const tokens = [];
+    let buf = '', inBr = false;
+    for (const ch of body) {
+      if (ch === '[') inBr = true;
+      if (ch === ']') inBr = false;
+      if (ch === ',' && !inBr) { if (buf.trim()) tokens.push(buf.trim()); buf = ''; }
+      else buf += ch;
+    }
+    if (buf.trim()) tokens.push(buf.trim());
+    const segs = [];
+    for (const tk of tokens) {
+      if (tk.startsWith('[') && tk.endsWith(']')) {
+        const inner = tk.slice(1, -1);
+        const mTxt = /^"([^"]*)"\s*,\s*([^,]+)(.*)$/.exec(inner);
+        const parseKV = str => {
+          const kv = { s: 1, r: 0, x: 0, y: 0 };
+          for (const part of str.split(',')) {
+            const [k, v] = part.split('=').map(z => z.trim());
+            if (k && v != null && isFinite(Number(v))) kv[k.toLowerCase()] = Number(v);
+          }
+          return kv;
+        };
+        if (mTxt) {
+          const kv = parseKV(mTxt[3] || '');
+          segs.push({ t: 'text', txt: mTxt[1], style: mTxt[2].trim(), ...kv });
+        } else {
+          const mShp = /^([^,]+)\s*,\s*([^,]+)(.*)$/.exec(inner);
+          if (mShp) {
+            const kv = parseKV(mShp[3] || '');
+            segs.push({ t: 'shape', shp: mShp[1].trim(), shx: mShp[2].trim(), ...kv });
+          }
+        }
+      } else {
+        const n = Number(tk);
+        if (!isFinite(n)) continue;
+        if (Math.abs(n) < 1e-6) segs.push({ t: 'dot', v: 0 });
+        else if (n > 0) segs.push({ t: 'dash', v: n });
+        else segs.push({ t: 'gap', v: Math.abs(n) });
+      }
+    }
+    if (segs.length) {
+      const maxV = Math.max(...segs.map(s => s.v || 0));
+      parsed.push({
+        id: name + '_' + Date.now() + '_' + parsed.length,
+        cat: 'Imported .LIN', name, desc, units: maxV >= 1 ? 'ft' : 'in', mode: 'native', segs,
+      });
+    }
+  }
+  return parsed;
+}
+
+function renderList() {
+  const q = document.getElementById('ltSearch').value.trim().toLowerCase();
+  const cats = {};
+  linetypes.forEach((lt, idx) => {
+    if (q && !(lt.name + ' ' + lt.desc + ' ' + lt.cat).toLowerCase().includes(q)) return;
+    (cats[lt.cat || 'Custom'] = cats[lt.cat || 'Custom'] || []).push({ lt, idx });
+  });
+  let html = '';
+  for (const [cat, items] of Object.entries(cats)) {
+    html += `<div class="lib-cat">${cat} (${items.length})</div>`;
+    for (const { lt, idx } of items) {
+      html += `<button class="lib-item ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">
+        <div class="lib-name"><span>${lt.name}</span><span class="tag ${lt.mode === 'parallel' ? 'tag-warn' : ''}">${lt.mode === 'parallel' ? 'PARALLEL' : lt.units.toUpperCase()}</span></div>
+        <div class="lib-desc">${lt.desc || 'Custom linetype'}</div>
+      </button>`;
+    }
+  }
+  const el = document.getElementById('ltList');
+  el.innerHTML = html || '<div style="font-size:11px;color:var(--sds-muted);padding:10px">No matching linetypes</div>';
+  el.querySelectorAll('[data-idx]').forEach(b => {
+    b.onclick = () => { activeIdx = Number(b.dataset.idx); syncEditor(); };
+  });
+}
+
+function renderSegments() {
+  const lt = curLt();
+  const list = document.getElementById('segList');
+  list.innerHTML = lt.segs.map((s, i) => {
+    let f = '';
+    if (s.t === 'dash' || s.t === 'gap') {
+      f = `<label>Len (${lt.units})</label><input class="seg-mini" type="number" step="0.05" min="0.01" value="${s.v}" data-si="${i}" data-k="v" />`;
+    } else if (s.t === 'dot') {
+      f = `<span style="font-size:10.5px;color:var(--sds-muted);font-weight:700">Zero-length pen-down dot (0)</span>`;
+    } else if (s.t === 'text') {
+      f = `<label>Txt</label><input class="seg-mini seg-txt" value="${s.txt || ''}" data-si="${i}" data-k="txt" />
+           <label>S</label><input class="seg-mini" type="number" step="0.05" value="${s.s ?? 1}" data-si="${i}" data-k="s" />
+           <label>R°</label><input class="seg-mini" type="number" step="1" value="${s.r ?? 0}" data-si="${i}" data-k="r" />
+           <label>X</label><input class="seg-mini" type="number" step="0.05" value="${s.x ?? 0}" data-si="${i}" data-k="x" />
+           <label>Y</label><input class="seg-mini" type="number" step="0.05" value="${s.y ?? 0}" data-si="${i}" data-k="y" />`;
+    } else if (s.t === 'shape') {
+      f = `<label>Shape</label><select class="seg-mini seg-txt" data-si="${i}" data-k="shp">${['CIRC1','BOX','TRACK1','ZIG','BAT','AMZIGZAG'].map(n => `<option ${n === s.shp ? 'selected' : ''}>${n}</option>`).join('')}</select>
+           <label>S</label><input class="seg-mini" type="number" step="0.01" value="${s.s ?? 0.05}" data-si="${i}" data-k="s" />
+           <label>X</label><input class="seg-mini" type="number" step="0.01" value="${s.x ?? 0}" data-si="${i}" data-k="x" />
+           <label>Y</label><input class="seg-mini" type="number" step="0.01" value="${s.y ?? 0}" data-si="${i}" data-k="y" />`;
+    }
+    return `<div class="seg-row">
+      <select class="ctrl" data-si="${i}" data-k="t" style="padding:4px 5px;font-size:10.5px">
+        <option value="dash" ${s.t === 'dash' ? 'selected' : ''}>DASH (+)</option>
+        <option value="gap" ${s.t === 'gap' ? 'selected' : ''}>GAP (-)</option>
+        <option value="dot" ${s.t === 'dot' ? 'selected' : ''}>DOT (0)</option>
+        <option value="text" ${s.t === 'text' ? 'selected' : ''}>TEXT</option>
+        <option value="shape" ${s.t === 'shape' ? 'selected' : ''}>SHAPE</option>
+      </select>
+      <div class="seg-fields">${f}</div>
+      <button class="icon-btn" title="Move Up" data-mv="${i}">↑</button>
+      <button class="icon-btn del" title="Remove" data-rm="${i}">×</button>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('[data-si]').forEach(el => {
+    const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(ev, () => {
+      const i = Number(el.dataset.si), k = el.dataset.k;
+      if (k === 't') {
+        const nt = el.value;
+        if (nt === 'dash') lt.segs[i] = { t: 'dash', v: lt.units === 'in' ? 0.25 : 4 };
+        else if (nt === 'gap') lt.segs[i] = { t: 'gap', v: lt.units === 'in' ? 0.1 : 4 };
+        else if (nt === 'dot') lt.segs[i] = { t: 'dot', v: 0 };
+        else if (nt === 'text') lt.segs[i] = { t: 'text', txt: 'W', style: 'STANDARD', s: lt.units === 'in' ? 0.08 : 1.5, r: 0, x: 0, y: lt.units === 'in' ? -0.04 : -0.75 };
+        else if (nt === 'shape') lt.segs[i] = { t: 'shape', shp: 'CIRC1', shx: 'ltypeshp.shx', s: lt.units === 'in' ? 0.025 : 0.5, r: 0, x: 0, y: 0 };
+        renderSegments();
+      } else {
+        lt.segs[i][k] = (k === 'txt' || k === 'shp' || k === 'shx' || k === 'style') ? el.value : Number(el.value);
+      }
+      refreshOutputs();
+    });
+  });
+  list.querySelectorAll('[data-mv]').forEach(b => {
+    b.onclick = () => { const i = Number(b.dataset.mv); if (i > 0) { const [x] = lt.segs.splice(i, 1); lt.segs.splice(i - 1, 0, x); renderSegments(); refreshOutputs(); } };
+  });
+  list.querySelectorAll('[data-rm]').forEach(b => {
+    b.onclick = () => { const i = Number(b.dataset.rm); if (lt.segs.length > 1) { lt.segs.splice(i, 1); renderSegments(); refreshOutputs(); } };
+  });
+}
+
+function drawLinePattern(ctx, lt, y, x0, x1, pxPerUnit, strokeCol, isSolid) {
+  ctx.save();
+  ctx.strokeStyle = strokeCol; ctx.fillStyle = strokeCol; ctx.lineWidth = 2.4; ctx.lineCap = 'butt';
+  if (isSolid) {
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore(); return;
+  }
+  let x = x0;
+  const segs = lt.segs.length ? lt.segs : [{ t: 'dash', v: 4 }];
+  let guard = 0;
+  while (x < x1 && guard++ < 4000) {
+    for (const s of segs) {
+      if (x >= x1) break;
+      if (s.t === 'dash') {
+        const len = Math.max(2, (Number(s.v) || 1) * pxPerUnit);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(Math.min(x1, x + len), y); ctx.stroke();
+        x += len;
+      } else if (s.t === 'gap') {
+        x += Math.max(2, Math.abs(Number(s.v) || 1) * pxPerUnit);
+      } else if (s.t === 'dot') {
+        ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill();
+        x += 3;
+      } else if (s.t === 'text') {
+        const sz = Math.max(9, Math.min(28, (Number(s.s) || 1) * pxPerUnit));
+        const ox = (Number(s.x) || 0) * pxPerUnit, oy = -(Number(s.y) || 0) * pxPerUnit;
+        ctx.save();
+        ctx.translate(x + ox, y + oy);
+        ctx.rotate(-(Number(s.r) || 0) * Math.PI / 180);
+        ctx.font = `800 ${sz.toFixed(1)}px "JetBrains Mono", monospace`;
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(String(s.txt || 'A'), 0, 0);
+        ctx.restore();
+      } else if (s.t === 'shape') {
+        const sz = Math.max(5, Math.min(20, (Number(s.s) || 0.05) * pxPerUnit * 1.6));
+        const ox = (Number(s.x) || 0) * pxPerUnit, oy = -(Number(s.y) || 0) * pxPerUnit;
+        ctx.save(); ctx.translate(x + ox, y + oy);
+        ctx.beginPath();
+        if (s.shp === 'BOX') ctx.strokeRect(-sz, -sz, sz * 2, sz * 2);
+        else if (s.shp === 'ZIG' || s.shp === 'AMZIGZAG') { ctx.moveTo(-sz, sz); ctx.lineTo(0, -sz); ctx.lineTo(sz, sz); ctx.stroke(); }
+        else { ctx.arc(0, 0, sz, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.restore();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function drawPreview() {
+  const cv = document.getElementById('previewCv');
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 900, H = 220;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = paperMode ? '#FFFFFF' : '#071E26';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle 10-ft engineering grid
+  ctx.strokeStyle = paperMode ? 'rgba(0,36,46,0.06)' : 'rgba(217,241,214,0.06)';
+  ctx.lineWidth = 0.8;
+  for (let x = 24; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 20; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const lt = curLt();
+  const pxPerInPaper = 96; // 1 inch plotted = 96px on screen
+  const pxPerUnit = lt.units === 'in' ? pxPerInPaper : (pxPerInPaper / previewScale);
+  const col = lt.name.includes('YEL') || lt.name.includes('2WLTL') ? (paperMode ? '#B45309' : '#FACC15')
+    : (lt.name.includes('BIKE') ? (paperMode ? '#00574A' : '#6BD688')
+    : (paperMode ? '#122126' : '#F8FAFC'));
+
+  const cy = H * 0.48;
+  if (lt.mode === 'parallel') {
+    const gapPx = Math.max(5, Math.min(34, (Number(lt.parGap) || 0.67) * (pxPerInPaper / previewScale)));
+    drawLinePattern(ctx, lt, cy - gapPx / 2, 28, W - 28, pxPerUnit, col, lt.parLeft === 'solid');
+    drawLinePattern(ctx, lt, cy + gapPx / 2, 28, W - 28, pxPerUnit, col, lt.parRight === 'solid');
+  } else {
+    drawLinePattern(ctx, lt, cy, 28, W - 28, pxPerUnit, col, false);
+  }
+
+  // Scale bar & readout
+  ctx.fillStyle = paperMode ? '#5A6B70' : '#94B8C4';
+  ctx.font = '700 10.5px "Albert Sans", sans-serif';
+  ctx.fillText(`SCALE 1" = ${previewScale}'  ·  ${lt.name}  ·  ${lt.units === 'in' ? 'PLOTTED INCHES (PSLTSCALE 1)' : 'MODEL FEET (LTSCALE 1 · PSLTSCALE 0)'}`, 28, H - 18);
+  // 1-inch plotted reference bar
+  ctx.strokeStyle = paperMode ? '#00574A' : '#6BD688'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W - 124, H - 22); ctx.lineTo(W - 28, H - 22); ctx.moveTo(W - 124, H - 26); ctx.lineTo(W - 124, H - 18); ctx.moveTo(W - 28, H - 26); ctx.lineTo(W - 28, H - 18); ctx.stroke();
+  ctx.fillText(`1" = ${previewScale}'`, W - 98, H - 28);
+}
+
+function refreshOutputs() {
+  const lt = curLt();
+  persistState();
+  renderList();
+  document.getElementById('linPreviewText').textContent = formatLinDef(lt);
+  const usesText = lt.segs.some(s => s.t === 'text');
+  const usesShape = lt.segs.some(s => s.t === 'shape');
+  const deps = [];
+  if (usesText) deps.push('Text style <strong>STANDARD</strong> (built into every AutoCAD template).');
+  if (usesShape) deps.push('Shape file <strong>ltypeshp.shx</strong> (ships standard in AutoCAD Support folder).');
+  document.getElementById('depBox').innerHTML = deps.length ? deps.join('<br/>') : 'Zero external dependencies — pure vector dash/gap/dot definition.';
+  document.getElementById('portabilityMsg').textContent = lt.mode === 'parallel'
+    ? 'Parallel-line assembly: exports companion single-line .LIN + sends true parallel geometry directly to CAD Workspace.'
+    : 'Valid native AutoCAD .LIN definition. Starts with non-negative dash/dot and loads cleanly via LINETYPE → Load → File.';
+  drawPreview();
+}
+
+function syncEditor() {
+  const lt = curLt();
+  document.getElementById('edName').value = lt.name;
+  document.getElementById('edDesc').value = lt.desc;
+  document.getElementById('edMode').value = lt.mode || 'native';
+  document.getElementById('edUnits').value = lt.units || 'ft';
+  document.getElementById('parallelBox').style.display = lt.mode === 'parallel' ? 'block' : 'none';
+  if (lt.mode === 'parallel') {
+    document.getElementById('edParGap').value = lt.parGap || 0.67;
+    document.getElementById('edParLeft').value = lt.parLeft || 'solid';
+    document.getElementById('edParRight').value = lt.parRight || 'pattern';
+  }
+  renderSegments();
+  refreshOutputs();
+}
+
+function downloadText(content, fname) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+// Wire controls
+document.getElementById('ltSearch').oninput = renderList;
+document.getElementById('edName').oninput = e => { curLt().name = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''); refreshOutputs(); };
+document.getElementById('edDesc').oninput = e => { curLt().desc = e.target.value; refreshOutputs(); };
+document.getElementById('edMode').onchange = e => {
+  curLt().mode = e.target.value;
+  if (curLt().mode === 'parallel') { curLt().parGap = curLt().parGap || 0.67; curLt().parLeft = curLt().parLeft || 'solid'; curLt().parRight = curLt().parRight || 'pattern'; }
+  syncEditor();
+};
+document.getElementById('edUnits').onchange = e => { curLt().units = e.target.value; renderSegments(); refreshOutputs(); };
+document.getElementById('edParGap').oninput = e => { curLt().parGap = Number(e.target.value) || 0.67; refreshOutputs(); };
+document.getElementById('edParLeft').onchange = e => { curLt().parLeft = e.target.value; refreshOutputs(); };
+document.getElementById('edParRight').onchange = e => { curLt().parRight = e.target.value; refreshOutputs(); };
+
+document.getElementById('addDash').onclick = () => { curLt().segs.push({ t: 'dash', v: curLt().units === 'in' ? 0.25 : 4 }); renderSegments(); refreshOutputs(); };
+document.getElementById('addGap').onclick = () => { curLt().segs.push({ t: 'gap', v: curLt().units === 'in' ? 0.1 : 4 }); renderSegments(); refreshOutputs(); };
+document.getElementById('addDot').onclick = () => { curLt().segs.push({ t: 'dot', v: 0 }); renderSegments(); refreshOutputs(); };
+document.getElementById('addText').onclick = () => { curLt().segs.push({ t: 'text', txt: 'W', style: 'STANDARD', s: curLt().units === 'in' ? 0.08 : 1.5, r: 0, x: 0, y: curLt().units === 'in' ? -0.04 : -0.75 }); renderSegments(); refreshOutputs(); };
+document.getElementById('addShape').onclick = () => { curLt().segs.push({ t: 'shape', shp: 'CIRC1', shx: 'ltypeshp.shx', s: curLt().units === 'in' ? 0.025 : 0.5, r: 0, x: 0, y: 0 }); renderSegments(); refreshOutputs(); };
+
+document.getElementById('btnNewLt').onclick = () => {
+  linetypes.unshift({ id: 'CUST_' + Date.now(), cat: 'Custom', name: 'CUSTOM-LINE', desc: 'Custom dashed line', units: 'ft', mode: 'native', segs: [{ t: 'dash', v: 6 }, { t: 'gap', v: 6 }] });
+  activeIdx = 0; syncEditor(); toast('Created new linetype');
+};
+document.getElementById('btnDupLt').onclick = () => {
+  const cp = JSON.parse(JSON.stringify(curLt())); cp.id = 'DUP_' + Date.now(); cp.name = (cp.name + '_COPY').slice(0, 31); cp.cat = 'Custom';
+  linetypes.unshift(cp); activeIdx = 0; syncEditor(); toast('Duplicated ' + cp.name);
+};
+document.getElementById('btnDelLt').onclick = () => {
+  if (linetypes.length <= 1) return;
+  const nm = curLt().name; linetypes.splice(activeIdx, 1); activeIdx = Math.max(0, activeIdx - 1); syncEditor(); toast('Deleted ' + nm);
+};
+document.getElementById('btnCopyLin').onclick = () => { navigator.clipboard?.writeText(formatLinDef(curLt())); toast('Copied .LIN definition'); };
+
+const dlSingle = () => {
+  const lt = curLt();
+  const hdr = `;; Street Design Studio — LineLab Native AutoCAD Linetype\r\n;; Load in AutoCAD via LINETYPE > Load > File\r\n\r\n`;
+  downloadText(hdr + formatLinDef(lt) + '\r\n', `${lt.name || 'CUSTOM'}.lin`);
+  toast(`Downloaded ${lt.name}.lin`);
+};
+document.getElementById('btnDownloadLin').onclick = dlSingle;
+document.getElementById('btnDlSingle').onclick = dlSingle;
+document.getElementById('btnDlAll').onclick = () => {
+  const hdr = `;; Street Design Studio — LineLab Full Linetype Pack (${linetypes.length} definitions)\r\n;; Load in AutoCAD via LINETYPE > Load > File\r\n\r\n`;
+  downloadText(hdr + linetypes.map(formatLinDef).join('\r\n\r\n') + '\r\n', 'SDS-LINELAB-PACK.lin');
+  toast(`Downloaded SDS-LINELAB-PACK.lin (${linetypes.length} linetypes)`);
+};
+document.getElementById('btnImportLin').onclick = () => document.getElementById('fileImportLin').click();
+document.getElementById('fileImportLin').onchange = async e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  const imported = parseLinText(await f.text());
+  if (!imported.length) { toast('No valid *NAME / A,... definitions found'); return; }
+  linetypes = [...imported, ...linetypes]; activeIdx = 0; syncEditor(); toast(`Imported ${imported.length} linetype(s) from ${f.name}`);
+};
+document.getElementById('btnParsePaste').onclick = () => {
+  const imported = parseLinText(document.getElementById('pasteLinIn').value || '');
+  if (!imported.length) { toast('Paste valid *NAME,desc and A,... lines'); return; }
+  linetypes = [...imported, ...linetypes]; activeIdx = 0; syncEditor(); toast(`Loaded ${imported.length} pasted linetype(s)`);
+};
+document.getElementById('btnSendToWs').onclick = () => {
+  persistState();
+  try { localStorage.setItem('sds_active_linetype_v1', curLt().name); } catch (_) {}
+  toast(`Synced ${curLt().name} to CAD Workspace`);
+  window.location.href = '/blocklab/#workspace&linetype=' + encodeURIComponent(curLt().name);
+};
+document.querySelectorAll('#scaleChips .chip').forEach(c => {
+  c.onclick = () => {
+    previewScale = Number(c.dataset.sc);
+    document.querySelectorAll('#scaleChips .chip').forEach(x => x.classList.toggle('active', x === c));
+    drawPreview();
+  };
+});
+document.getElementById('btnPreviewTheme').onclick = e => {
+  paperMode = !paperMode;
+  document.getElementById('previewWrap').classList.toggle('paper', paperMode);
+  e.target.textContent = paperMode ? 'Dark Modelspace' : 'Paper Mode';
+  drawPreview();
+};
+window.addEventListener('resize', drawPreview);
+
+loadState();
+syncEditor();
+window.__linelab = { getLinetypes: () => linetypes, formatLinDef, parseLinText };
+</script>
+</body>
+</html>

@@ -2,13 +2,31 @@
   {
     "path": "cad/index.html",
     "before": "<div class=\"cad-make\">\n<button type=\"button\" data-block-editor=\"pavetext\"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>",
-    "after": "<div class=\"cad-make\">\n<a href=\"/blocklab/\"><strong>BLOCKLAB</strong><span>Interactive dynamic block preview &amp; builder — 19 LADOT Layer 0 families, global-width crosswalks, editable hatches, verified DWG &amp; AutoCAD LSP</span></a>\n<button type=\"button\" data-block-editor=\"pavetext\"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>",
+    "after": "<div class=\"cad-make\">\n<a href=\"/blocklab/\"><strong>BlockLab \u00b7 Dynamic Blocks</strong><span>10 pavement/calming families (stepped Polar crosswalks, independent L/R bike crossing toggles, 3\u201310 ft spacing) + 25 official sign, signal &amp; survey series (860 signs + 230 signal/survey blocks). Verified AC1032 .DWG only.</span></a>\n<a href=\"/blocklab/#workspace\"><strong>CAD Workspace</strong><span>Lightweight AutoCAD-style drafting: 15\u00b0 polar tracking default, Window/Crossing drag-select, Layer Manager (synced with LineLab), Layer 0 block inheritance, curb templates, Reverse Curve, .DWG &amp; scaled vector .PDF.</span></a>\n<a href=\"/cad/linelab/\"><strong>LineLab \u00b7 .LIN Studio</strong><span>Create, import, edit and preview native AutoCAD .LIN linetypes at 1\"=10'/20'/40'/100' and sync directly to CAD Workspace layers.</span></a>\n<a href=\"/cad/ctb/\"><strong>CTB Studio \u00b7 Plot Styles</strong><span>Inspect, batch-edit and export genuine binary AutoCAD .CTB plot style tables (all 255 ACI pens) starting from SDS-PLAN.ctb.</span></a>\n<a href=\"/map/\"><strong>Street Map \u2192 CAD</strong><span>Filter unified traffic signals, speed limits, counts &amp; curbs, then open projected local-feet geometry directly inside CAD Workspace.</span></a>\n<button type=\"button\" data-block-editor=\"pavetext\"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>",
+    "expectedCount": 1
+  },
+  {
+    "path": "cad/index.html",
+    "before": "<td><a href=\"/streetdesign-media-2/downloads/cad-tools/PLAN-BLACK.ctb\">PLAN-BLACK.ctb</a></td>",
+    "after": "<td><a href=\"/downloads/cad-tools/SDS-PLAN.ctb\">SDS-PLAN.ctb</a> \u00b7 <a href=\"/cad/ctb/\">CTB Studio</a> \u00b7 <a href=\"/streetdesign-media-2/downloads/cad-tools/PLAN-BLACK.ctb\">PLAN-BLACK.ctb</a></td>",
     "expectedCount": 1
   },
   {
     "path": "tools/index.html",
     "before": "<a href=\"/cad/\"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>",
-    "after": "<a href=\"/cad/\"><b>CAD Store</b><span>Block libraries, the block cart, the sheet template and line types.</span></a>\n<a href=\"/blocklab/\"><b>BLOCKLAB</b><span>Interactive dynamic block creator &amp; preview — 19 LADOT Layer 0 families, verified DWG &amp; AutoCAD dynamic builder.</span></a>",
+    "after": "<a href=\"/cad/\"><b>CAD Tools Portal</b><span>BlockLab dynamic blocks, CAD Workspace, LineLab, CTB Studio, block libraries and setup files.</span></a>\n<a href=\"/blocklab/\"><b>BlockLab &amp; CAD Workspace</b><span>Native dynamic .DWGs (10 pavement/calming + 25 sign/signal/survey series) and lightweight AutoCAD-style drafting.</span></a>\n<a href=\"/cad/linelab/\"><b>LineLab (.LIN Studio)</b><span>Create, edit and preview native AutoCAD .LIN linetypes and sync to CAD Workspace.</span></a>\n<a href=\"/cad/ctb/\"><b>CTB Plot Style Studio</b><span>View, batch-edit and export genuine binary AutoCAD .CTB plot style tables (SDS-PLAN.ctb).</span></a>",
+    "expectedCount": 1
+  },
+  {
+    "path": "map/index.html",
+    "before": "<section class=\"um-task-presets\" aria-labelledby=\"map-task-label\">\n    <span id=\"map-task-label\" class=\"um-task-label\">Start with a map task</span>\n    <div class=\"um-task-options\" role=\"group\" aria-label=\"Map task presets\">\n      <button type=\"button\" data-map-task=\"concept\" aria-pressed=\"false\" disabled>Concept basemap</button>\n      <button type=\"button\" data-map-task=\"traffic\" aria-pressed=\"false\" disabled>Traffic observations</button>\n      <button type=\"button\" data-map-task=\"curb\" aria-pressed=\"false\" disabled>Curb and sidewalk context</button>\n    </div>\n    <p id=\"map-task-status\" class=\"um-task-status\" role=\"status\">Choose a starting set of layers, then adjust any layer. Your location and year filter stay in place.</p>\n  </section>",
+    "after": "<section class=\"um-task-presets\" aria-labelledby=\"map-task-label\">\n    <span id=\"map-task-label\" class=\"um-task-label\">Unified feature filter</span>\n    <div class=\"um-task-options\" role=\"group\" aria-label=\"Unified map feature filters\">\n      <button type=\"button\" data-map-task=\"concept\" aria-pressed=\"false\">Concept basemap</button>\n      <button type=\"button\" data-map-task=\"signals\" aria-pressed=\"false\">Traffic signals</button>\n      <button type=\"button\" data-map-task=\"speeds\" aria-pressed=\"false\">Speed limits &amp; observed</button>\n      <button type=\"button\" data-map-task=\"traffic\" aria-pressed=\"false\">Traffic counts</button>\n      <button type=\"button\" data-map-task=\"curb\" aria-pressed=\"false\">Curbs &amp; sidewalks</button>\n    </div>\n    <p id=\"map-task-status\" class=\"um-task-status\" role=\"status\">Choose a feature group to filter unified street data cleanly. Open Layers for individual agency sources (Advanced).</p>\n  </section>",
+    "expectedCount": 1
+  },
+  {
+    "path": "map/index.html",
+    "before": "<button id=\"cad-download\" class=\"um-cad-download\" type=\"button\" disabled>Download DWG</button>",
+    "after": "<button id=\"cad-send-ws\" class=\"um-cad-download\" type=\"button\" style=\"background:#00574A;margin-bottom:6px\">Open in CAD Workspace \u2192</button>\n        <button id=\"cad-download\" class=\"um-cad-download\" type=\"button\" disabled>Download .DWG</button>",
     "expectedCount": 1
   }
 ]
