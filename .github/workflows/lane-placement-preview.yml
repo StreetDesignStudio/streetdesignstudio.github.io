@@ -88,15 +88,20 @@ jobs:
           node-version: 22
           cache: npm
       - name: Render the full current site without deploying it
+        id: render
         run: |
           npm ci
           npm run build
-      - name: Verify rendered illustrations, article flow and reading context
+      - name: Verify rendered illustrations and their source placements
         run: |
           python pipeline/lane_placement_qa.py dist
           python pipeline/check_illustrations.py
-          python pipeline/check_reader.py
-          python pipeline/check_editorial_flow.py
+      - name: Verify reader navigation, original sheets and homepage journeys
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: python pipeline/check_reader.py
+      - name: Verify article flow and source figure links
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: python pipeline/check_editorial_flow.py
       - name: Preserve exact placement and integration evidence
         if: always()
         uses: actions/upload-artifact@v4
