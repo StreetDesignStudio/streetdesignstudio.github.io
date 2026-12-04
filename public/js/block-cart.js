@@ -243,18 +243,26 @@
       const add = el('button', {type: 'button', class: 'bc-primary'}), dwg = el('a', {download: true, class: 'bv-dwg'}, 'Download DWG');
       const close = el('button', {type: 'button', 'aria-label': 'Close', class: 'bv-close'}, '×');
       const spec = el('table', {class: 'bv-spec'});
+      const plot = el('div', {class: 'catalog-view'}), label = el('p', {class: 'bv-drawing-label'}, 'CAD block');
+      const editor = el('a', {hidden:true}, 'Open in BlockLab');
+      const original = el('a', {}, 'Source preview');
+      const source = el('details', {class:'bv-details'}, el('summary', {}, 'Insertion point and state diagrams'));
       const legend = el('p', {class: 'bv-legend'}, el('i', {class: 'bv-base-mark', 'aria-hidden': 'true'}), 'Insertion point');
+      source.append(states, el('div', {class:'bv-pic'}, img, legend), original);
       const box = el('dialog', {class: 'block-viewer', 'aria-label': 'Block details'},
-        close, el('div', {class: 'bv-pic'}, img, legend),
-        el('div', {class: 'bv-text'}, title, name, states, spec, el('div', {class: 'bc-actions'}, add, dwg)));
+        close, el('div', {class:'bv-pic'}, plot),
+        el('div', {class: 'bv-text'}, title, name, label, spec, el('div', {class:'bc-actions'}, add, dwg, editor), source));
       close.addEventListener('click', () => box.close());
       box.addEventListener('click', e => { if (e.target === box) box.close(); });
       add.addEventListener('click', () => { toggle(add.dataset.code); add.textContent = has(add.dataset.code) ? 'In cart · remove' : 'Add to cart'; });
       document.body.append(box);
-      viewer = {box, img, title, name, states, spec, legend, add, dwg};
+      viewer = {box, img, title, name, states, spec, legend, add, dwg, plot, label, source, original, editor};
+      box.addEventListener('close', () => { viewer.generation++; viewer.drawing?.remove(); viewer.drawing = null; });
     }
     const v = viewer, thumb = card.querySelector('img');
-    const code = card.querySelector('[data-block-add]')?.dataset.blockAdd || '';
+    const button = [...card.querySelectorAll('[data-block-add]')].find(node =>
+      node.dataset.blockAdd === card.querySelector('[data-catalog-hand]')?.value) || card.querySelector('[data-block-add]');
+    const code = button?.dataset.blockAdd || '';
     let info = {};
     try { info = JSON.parse(card.dataset.info || '{}'); } catch (e) { info = {}; }
     const unit = info.unit || 'ft';
@@ -281,7 +289,19 @@
     v.add.dataset.code = code;
     v.add.hidden = !code;
     v.add.textContent = has(code) ? 'In cart · remove' : 'Add to cart';
-    v.dwg.href = card.querySelector('.block-actions a[download]')?.href || '#';
+    v.dwg.href = button?.nextElementSibling?.href || '#';
+    v.original.href = thumb.src;
+    v.source.open = false;
+    // The handed card's source diagram annotates the originally drawn hand only.
+    v.source.hidden = button !== card.querySelector('[data-block-add]');
+    v.spec.hidden = v.source.hidden;
+    v.label.textContent = 'CAD block · ' + code;
+    v.editor.hidden = true;
+    v.drawing?.remove();
+    const current = v.generation = (v.generation || 0) + 1;
+    import('/js/catalog-drawing.js').then(api => {
+      if (current === v.generation) v.drawing = api.plot(v.plot, {id:code}, v.label, v.editor);
+    });
     const first = Math.max(0, names.findIndex(n => /proposed/i.test(n)));
     show(first);
     v.box.showModal();

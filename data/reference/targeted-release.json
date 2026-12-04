@@ -1,128 +1,92 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9a686fd32d9f47632d1c045e31bf68d54ce901e3",
-  "purpose": "Unify Street Design Studio CAD Tools Portal (/cad/), surface CAD Tools + BlockLab in sitewide header & home page, and align BlockLab/LineLab/CTB Studio to the shared SDS design system & top navigation bar.",
+  "baseline_commit": "8a74f91a12decd5253da827f9099ee176171a805",
+  "purpose": "Draw catalog and BlockLab CAD blocks from one native model and plot vector PDFs. Refresh the catalog scripts on the previously deployed pages.",
   "changes": {
-    "data/reference/blocklab-site-links-patches.json": {
-      "before": "c9b7c1ecf8fa2f58018d9701bfc124746aeffa841d80b01e44e2eb33392b4e5d",
-      "after": "da47cc230bec76b7aef62ae8cc95ecefedb3c3e5f0876df7d3fdd52ffc89bd5f"
+    ".github/workflows/deploy.yml": {
+      "before": "76de10a659f933535eb9609ece0c01a5cff46ccd3acb9b22ec25185da2b80f6b",
+      "after": "57e14e8d3f845f730a2dd08d49ad686b9f6384d21ba8dc8c4999d4a168e490eb"
+    },
+    "AGENTS.md": {
+      "before": "8ba4f16071c0d2205522d4dc89f492c93a12767e14bd7b8a8348376e207049a1",
+      "after": "f13f425a7a21e8df6d86d441e71770b8d04e83e853de1bdee928accd9737c15b"
+    },
+    "data/reference/blocklab-vector-script-revisions.json": {
+      "before": null,
+      "after": "786de7108ef5e0e1df7e081c27ce1ca08b2d4a2a842044e48c8beb2e12937783"
     },
     "data/reference/targeted-release.json": {
-      "before": "1d59b70ed381893afe16329b8c3f99489b7ace4a79e6836679a3428d305bde6a",
+      "before": "22a2fb38b70f3dd3f3fff26cfee846fa28b80b7cbaff1b50ae55b89fa5a3168b",
       "after": "$manifest"
     },
-    "public/blocklab/index.html": {
-      "before": "eb929278747463f5441991737354c24dbb58e09b3ce72106a1ea8b3f0bdd9d1d",
-      "after": "46cc927809f79c9b3f911af0deae086b1f92947a5c45270dfe0ceb5ffe3bcc9b"
-    },
-    "public/cad/ctb/index.html": {
-      "before": "1929157adbcebb52f12bc5d48d521eefc9fb63b8755ca8b5e3bb0e2e5e38ebf0",
-      "after": "a9d30ded74aa786c8ec5e9fe0781de329e4b4b7ba141d313018774ff444238b9"
-    },
-    "public/cad/linelab/index.html": {
-      "before": "6b8db12ef34bda6eadc43cbd875e0ff74c98dde65e7d05f5b810ca167e70333c",
-      "after": "c2f630be74803b7717742a1f2d992dea9fde3470bd37bcaa1e1fc5ccbd8a9d23"
-    },
-    "public/blocklab/dwg/DYNBLK-ARROW-LT.dwg": {
-      "before": "efacf4a17eae684c5bd7d6604fa27d2725804f332b3f7b73304afdd06741188f",
-      "after": "02714bfe6d11a694cc120f83250aec44b21aaa9815687172b0b168e53a316aaa"
-    },
-    "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg": {
-      "before": "5521db5999c6e96e1870b803d7d2335451dbe6f524a8ebe114a5db7e309f4daa",
-      "after": "0c7e7f3877e5618245289eb4e083e3823816498ed294b4622716f53ad412733a"
-    },
-    "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
-      "before": "0fa83ecf1967b5e3f474db29caee2f28e32e594bd45dea223e439cef68e00253",
-      "after": "6877e08c9df5ad6af930044f4a3173f261d6a09994d19b129f7e75f92efb3965"
-    },
-    "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg": {
-      "before": "79fd05aff4c211f5333bd0bd146026a5deceb2e13bd4195a99b7a763f2255373",
-      "after": "974b779408c907ce41905058e6aca5462af480fbcd443dbb469dac6d16201442"
-    },
-    "public/blocklab/dwg/DYNBLK-CHEV-WHT.dwg": {
-      "before": "0eb325c26d37bb3e0b1fd7edb085847f4fa9b6ae0d3312f6855a2ccc3fe73968",
-      "after": "2e2aa84be06e480e6ced4805c47160e56c6172f3001a06f5bb4d4b59b0a4fdd4"
-    },
-    "public/blocklab/dwg/DYNBLK-STOP-BAR.dwg": {
-      "before": "f768b09cf227eb4615fc97d4657bbf2c6d1ad754350be2bbd51fc5c8696062af",
-      "after": "6ca982db7ee72645dca6b7e16010e5e6e21460f655407a9b72d8591a54b9c7d3"
-    },
-    "public/blocklab/dwg/DYNBLK-TXT-STOP.dwg": {
-      "before": "7b95da1f18c0f8bbbcfc3a29bdf5259f9cabb90d936b5d466827bfc51b1c621a",
-      "after": "e8e15b21eaa04a33c08f7707be3b884059332bb708c37860e7fc4fc4daaa392c"
-    },
-    "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg": {
-      "before": "1cbff1ab784e7c477fb08d1fedecd84015335fa0a6cbe4bc8b767a9a1420564c",
-      "after": "8de815922133178841c9cae7d30353ffaba4b881331933492c50455c6e45a4bc"
-    },
-    "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg": {
-      "before": "f2118a1eaa838493282fb3c483eec0660ea277be70711fe9ef40f337b1d8e035",
-      "after": "11beb6f25a9115328a7b315c0ccd7637e647002177fefb243f6b70a55553987b"
-    },
-    "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg": {
-      "before": "b236b6c614fbb2332363bdf089135b59663bd936f87eafbb83cefd421d7b2749",
-      "after": "cbe7c051cdd78bb1517e0b77a983c8a71022522555750feddeb24ed43555067b"
-    },
-    "public/js/map/cad-symbols.js": {
+    "pipeline/blocklab_design_vectors.py": {
       "before": null,
-      "after": "de644f0dc29d22b0ec5e64152070718b5fa9305c7b3d9c161703d97fceeb0f4b"
+      "after": "385e33db04a1717772fbd3e951f926fd481df2df3933564336d41b48b97a1f8a"
     },
-    "public/js/map/data-utils.js": {
-      "before": "0435b02cfbdb7917ba0b6e77a7d670fffbe5a0e9ef0dcef2ac863e3fe5e27837",
-      "after": "7ce394a3694be5742499643dceda241904201d4e1121d6e152e917674057a9c6"
+    "pipeline/landing_pages.py": {
+      "before": "5aec62ffdca3aa4e71ab7a610ff5e1b579571b5e408cb43607b056d0b205d6c7",
+      "after": "592ccc9d7fa108f3e667c5cc509e852dccb5bc30fe500982742925ad44f74e8f"
     },
-    "public/js/map/layers.js": {
-      "before": "746e9b32a2870bbcb1620998900d98aad1476414d4421e6058f2e7de1163486d",
-      "after": "bd68e28da2b7f7fdb9885618fe4737a1232522294a856661b3091f54c4a9f7a4"
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "d6ec698749d87fed88afbfd5bce64c10e905c8530afe4498c573f0aa317dd8c6",
+      "after": "4d694ebc3d131b344c2c4452ba7ed8281880b5aa24d88f35efa343bf2dd91cf9"
     },
-    "public/js/map/reference-layers.js": {
-      "before": "0f1187383449a7f37c589e0f5fa69292f9eaff8f5b11384b9b0a266af9c5314f",
-      "after": "c166ad97871282a4aeb46088ffb9170af43dcc14e4e7c417169d0e11cea450a3"
+    "pipeline/test_catalog_vector_previews_browser.py": {
+      "before": null,
+      "after": "c2db42f12c6ac1076f1b789175e9e5b328759440ce3ce6d394cac013b3bf65a2"
     },
-    "public/js/map/main.js": {
-      "before": "f037c3e79b5a647b5b678deacf1a7c61188cd9a3f0b62478012afbc1633f92b1",
-      "after": "b6eaa606ed89f336398d3b43f2b61a7ebf142d9ec819b5398ff0c42a4454e0be"
+    "public/blocklab/catalog-runtime.js": {
+      "before": "572f9a264b63ab04a6d714ba7bf70432cdff5a845777fa738786fd9995face97",
+      "after": "021b405f416f6419351352a2eba04af38d546e1506edd43aa0c1785fe139f606"
     },
-    "public/js/map/unified.css": {
-      "before": "c6c03f65573c36ed7734f042de8dde6b92dda0311dffcfbf6dabf6ee485917bc",
-      "after": "9c4001a863e5df7c5bee9be31b8205218642fc6e90f8099084d8ba00e31a8d06"
+    "public/blocklab/catalog-vectors.js": {
+      "before": null,
+      "after": "95c5e0b55035e5ec19d792f7fee2d1128de3e6048647e91c24c4c1ae1a273d23"
+    },
+    "public/blocklab/design-vectors.json.gz": {
+      "before": null,
+      "after": "72b2038846ff74e09bf06e3a835fcb7a86ff2a09db7e0e405aad3744be374c52"
+    },
+    "public/blocklab/index.html": {
+      "before": "bcb768716f7a1c3d1c180048fb1e4bccf23e519b954a6c65676f8de6e91703e8",
+      "after": "da02a770cf627c281607b61429d0bebfad0a5aee7f5eb1cedc88596dcf9d150a"
+    },
+    "public/js/block-cart.js": {
+      "before": "3af15b48e77c3c6b0dd385aa061538af65d1f1270f20eda9b2dc643d26e1f520",
+      "after": "a5b2880b5c4a66cea734a5845351bfd9c8ff6789b5aa3321e4d3fda19f860d14"
+    },
+    "public/js/catalog-drawing.css": {
+      "before": null,
+      "after": "92f48152abea99963dfbb14eb0fa7ceb4be3fa816bcfc73c8b7cc3061784cc55"
+    },
+    "public/js/catalog-drawing.js": {
+      "before": null,
+      "after": "a3e148c273f3a80aed9fd7297bda466d64aeddd4dce7e9501bd126e91417f8b5"
+    },
+    "public/js/site.js": {
+      "before": "ad2b284bc6b00b353d25df2e4ad80f6c22d32215c7e3a278e80c58ec18533782",
+      "after": "4cdf84b0e25f22e9868bbe58eadc0b7d5175e6b6e8bb7f0a610a591ead4990a0"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/dwg/DYNBLK-ARROW-LT.dwg",
-        "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg",
-        "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg",
-        "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg",
-        "public/blocklab/dwg/DYNBLK-CHEV-WHT.dwg",
-        "public/blocklab/dwg/DYNBLK-CSTOP-POST.dwg",
-        "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg",
-        "public/blocklab/dwg/DYNBLK-STOP-BAR.dwg",
-        "public/blocklab/dwg/DYNBLK-TXT-STOP.dwg",
-        "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg",
+        "public/blocklab/catalog-runtime.js",
+        "public/blocklab/catalog-vectors.js",
+        "public/blocklab/design-vectors.json.gz",
         "public/blocklab/index.html",
-        "public/blocklab/sds-shell.css",
-        "public/blocklab/sds-shell.js",
-        "public/cad/ctb/index.html",
-        "public/cad/linelab/index.html",
-        "public/cad/sds-studio-shell.css",
-        "public/cad/sds-studio-shell.js",
-        "public/js/map/cad-symbols.js",
-        "public/js/map/data-utils.js",
-        "public/js/map/layers.js",
-        "public/js/map/main.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/unified.css"
+        "public/js/block-cart.js",
+        "public/js/catalog-drawing.css",
+        "public/js/catalog-drawing.js",
+        "public/js/site.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/blocklab-site-links-patches.json"
+      "source": "data/reference/blocklab-vector-script-revisions.json"
     }
   ],
-  "checksum": "5a8e4dda1f655af4e077aa48a9d9ae0f6f10cc73401cc89527996064052132c8",
-  "base_commit": "ce8bdc1714d39013054987f617733bb73baa7d51"
+  "checksum": "e9be52ca122b6df8215fbddeba4b80b03ec76d819b94ddf3c5848ae6b307f0fe"
 }

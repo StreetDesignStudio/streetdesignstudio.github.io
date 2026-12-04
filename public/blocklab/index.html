@@ -5067,7 +5067,7 @@ function renderSignSeriesInspector() {
     ${!row && group.has_flip ? '<button type="button" class="btn btn-sm" id="sdsPrevFlipBtn">Flip</button>' : ''}</details>`;
   const reference = inspBody.querySelector('[data-block-reference]');
   if (row) {
-    reference.append(blockReferenceLink('Open catalog entry', row.page), ' · ', blockReferenceLink('View catalog image', row.preview));
+    reference.append(blockReferenceLink('Open catalog entry', row.page), ' · ', blockReferenceLink('View reference thumbnail', row.preview));
   } else {
     reference.append(sourceLabel, document.createElement('br'), blockReferenceLink('Archived project source', archive + encodeURIComponent(group.id) + '.json'));
   }

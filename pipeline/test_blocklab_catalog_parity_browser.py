@@ -1,6 +1,6 @@
-"""Exercise catalog previews, actual native downloads, family ZIPs and placed blocks in BlockLab.
+"""Verify native CAD rendering, PDF paths, single DWGs, family ZIPs and workspace references in BlockLab.
 
-Install Playwright, ezdxf and pypdf for Python and run against a served build or deployed Pages site.
+Install Playwright, ezdxf, Pillow, pypdf and PyMuPDF for Python and run against a served build or deployed Pages site.
 Pass --chrome or set CHROME_BIN to use a system Chromium executable.
 """
 import argparse
@@ -92,25 +92,16 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-# Fingerprint the source pixels of images actually drawn to the application canvas.
-# Both images are sampled by the same browser regardless of SVG or WebP inputs.
+# Catch raster substitutes even when the substitute is a data URL or an offscreen canvas.
 PROBE = """
-const draw = CanvasRenderingContext2D.prototype.drawImage;
-const marks = new WeakMap();
-window.parityImages = new Set();
-window.parityMark = function(image) {
-    if (!marks.has(image)) {
-        const sample = document.createElement('canvas');
-        sample.width = sample.height = 64;
-        draw.call(sample.getContext('2d'), image, 0, 0, 64, 64);
-        marks.set(image, sample.toDataURL());
-    }
-    return marks.get(image);
-};
-CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
-    if (this.canvas.id === 'cv') window.parityImages.add(window.parityMark(image));
-    return draw.call(this, image, ...args);
-};
+window.stockRasterCalls = [];
+for (const method of ['drawImage', 'putImageData', 'createPattern']) {
+  const original = CanvasRenderingContext2D.prototype[method];
+  CanvasRenderingContext2D.prototype[method] = function(...args) {
+    if (this.canvas.id === 'cv') window.stockRasterCalls.push(method);
+    return original.apply(this, args);
+  };
+}
 """
 
 
@@ -121,22 +112,180 @@ def fetch(page, path):
 
 
 def select(page, base, identity):
-    page.evaluate('window.parityImages.clear()')
     page.goto(f'{base}/blocklab/#catalog/{quote(identity, safe="")}', wait_until='domcontentloaded')
     page.wait_for_function("id => window.__blocklab?.getState().selectedSignCode === id", arg=identity)
     return page.locator('#btnSingleSeriesDwg')
 
 
-def expect_art(page, base, row):
-    expected = page.evaluate("""async url => {
-      const image = new Image(); image.src = url; await image.decode(); return window.parityMark(image);
-    }""", urljoin(base, row['preview']))
-    page.wait_for_function('image => window.parityImages.has(image)', arg=expected)
+def wait_for_plot(page, row):
+    # The normal editor requests this drawing on selection. Wait for the same
+    # asynchronous load and the following frame before reading the canvas.
+    page.evaluate("""async id => {
+      await BlockLabCatalog.drawing(id);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }""", row['id'])
+    assert not page.evaluate('window.stockRasterCalls'), f'{row["id"]}: stock drawing used a raster canvas operation'
+
+
+def native_art(page, row, dwg):
+    """Decode the downloaded original independently of the browser's CAD parser and plotter."""
+    from ezdxf import bbox, path
+    doc, _ = decode_dwg(page, dwg)
+    insert, = doc.modelspace().query('INSERT')
+    entities = list(insert.virtual_entities())
+    assert entities and all(e.dxftype() not in {'IMAGE', 'OLE2FRAME', 'PDFUNDERLAY'} for e in entities)
+    native = bbox.extents(entities)
+    unit = 1 / 12 if row['units'] == 'in' else 1
+    x0, y0, x1, y1 = (v * unit for v in row['bounds'])
+    # Sign DWGs store the face scaled in a catalog legend cell. Undo just
+    # that similarity transform. Design originals are already in drawing units.
+    factor = (x1 - x0) / native.size.x if row['kind'] == 'sign' else unit
+    ox, oy = (x0 - native.extmin.x * factor, y0 - native.extmin.y * factor) if row['kind'] == 'sign' else (0, 0)
+    assert math.isclose(native.size.y * factor, y1 - y0, rel_tol=0.001, abs_tol=0.0001), row['id']
+    if row['id'] == 'mutcd-sheet-r3-6l-10593':
+        assert all(e.dxftype() == 'HATCH' and e.dxf.extrusion.z == -1 for e in entities), (
+            'The handed-sign fixture must exercise negative CAD extrusion')
+    paths = []
+    for entity in entities:
+        layer = doc.layers.get(entity.dxf.layer)
+        if entity.dxf.get('invisible', 0) or not layer.dxf.plot or layer.is_off() or layer.is_frozen():
+            continue
+        filled = entity.dxftype() in ('HATCH', 'SOLID', 'TRACE')
+        contours = path.from_hatch(entity) if entity.dxftype() == 'HATCH' else [path.make_path(entity)]
+        # The reference mask samples curves at less than one quarter pixel even
+        # on the magnified speed-limit face; the tested app uses its own renderer.
+        rings = [[(p.x * factor + ox, p.y * factor + oy) for p in sub.flattening(max(native.size.x, native.size.y) / 50000)]
+                 for contour in contours for sub in contour.sub_paths()]
+        if rings:
+            width = entity.dxf.get('const_width', 0) * factor if entity.dxftype() == 'LWPOLYLINE' else 0
+            paths.append((filled, rings, entity.rgb, width))
+    assert paths, f'{row["id"]}: reference DWG has no drawable CAD paths'
+    return paths
+
+
+def check_speed_faces(samples, originals):
+    shared = set()
+    numbers = set()
+    for row in samples:
+        if not re.fullmatch(r'R2-1\(\d+\)', row['code']):
+            continue
+        common = []
+        digits = []
+        for filled, rings, _, _ in originals[row['id']]:
+            # Both borders surround the sign center. Only the speed numerals
+            # lie wholly below it. Compare native contours to 0.000001 feet.
+            assert filled, f'{row["code"]} lost its filled CAD lettering'
+            outline = tuple(tuple((round(x, 6), round(y, 6)) for x, y in ring) for ring in rings)
+            target = digits if max(y for ring in rings for _, y in ring) < 0 else common
+            target.append(outline)
+        assert (len(common), len(digits)) == (12, 2), f'{row["code"]} has an unexpected number of outlines'
+        shared.add(tuple(sorted(common)))
+        numbers.add(tuple(sorted(digits)))
+    assert len(shared) == 1 and len(numbers) == 9, 'R2-1 variants differ outside the speed or reuse a number'
+
+
+def native_mask(paths, size, project, pen_width=1):
+    from PIL import Image, ImageChops, ImageDraw
+    result = Image.new('1', size)
+    pixels_per_foot = math.dist(project(0, 0), project(1, 0))
+    for filled, rings, _, width in paths:
+        compound = Image.new('1', size)
+        for ring in rings:
+            points = [project(x, y) for x, y in ring]
+            if len(points) < 2:
+                continue
+            if filled:
+                # DXF hatch boundaries enclose islands such as letter counters.
+                boundary = Image.new('1', size)
+                ImageDraw.Draw(boundary).polygon(points, fill=1)
+                compound = ImageChops.logical_xor(compound, boundary)
+            else:
+                # DXF const_width is geometry in model units. Hairlines use
+                # the screen/PDF plot pen regardless of magnification.
+                stroke_width = width * pixels_per_foot if width else pen_width
+                ImageDraw.Draw(compound).line(points, fill=1, width=max(1, round(stroke_width)), joint='curve')
+        result = ImageChops.logical_or(result, compound)
+    return result.convert('L')
+
+
+def compare_ink(expected, actual, label):
+    from PIL import ImageChops, ImageFilter
+    # A two-pixel band admits antialiasing, ink widths and subpixel rounding.
+    # Require both directions: a blank sign and a filled rectangle both fail.
+    for reference, candidate, kind in [(expected, actual, 'missing'), (actual, expected, 'extra')]:
+        area = reference.histogram()[255]
+        assert area >= 30, f'{label}: no measurable vector artwork'
+        matched = ImageChops.darker(reference, candidate.filter(ImageFilter.MaxFilter(5))).histogram()[255]
+        assert matched / area >= .95, f'{label}: {(area - matched) / area:.1%} {kind} native ink'
+
+
+def capture_canvas(page):
+    from PIL import Image
+    encoded, cam = page.evaluate("""() => [document.querySelector('#cv').toDataURL('image/png').split(',')[1],
+                                           __blocklab.getState().cam]""")
+    return Image.open(io.BytesIO(base64.b64decode(encoded))).convert('RGBA'), cam
+
+
+def check_canvas(page, row, paths, check_digits=True):
+    wait_for_plot(page, row)
+    actual, cam = capture_canvas(page)
+    w, h = actual.size
+    # Test context fixes deviceScaleFactor to one. CAD X points right and Y up.
+
+    def pixels(x, y):
+        return (w / 2 + (x - cam['cx']) * cam['scale'], h / 2 - (y - cam['cy']) * cam['scale'])
+    expected = native_mask(paths, actual.size, pixels)
+    # A one-pixel CAD hairline on a pixel boundary covers each neighbor by
+    # half. Keep those pixels and discard the much lighter drafting grid.
+    ink = actual.getchannel('A').point(lambda alpha: 255 if alpha >= 112 else 0)
+    compare_ink(expected, ink, row['id'] + ' canvas')
+    if check_digits and row['code'].startswith('R2-1('):
+        # Compare each numeral by itself. A single wrong digit could occupy
+        # much less than five percent of the ink on the whole sign.
+        for _, rings, _, _ in paths:
+            if max(y for ring in rings for _, y in ring) >= 0:
+                continue
+            xs, ys = zip(*(pixels(x, y) for ring in rings for x, y in ring))
+            region = (math.floor(min(xs)) - 2, math.floor(min(ys)) - 2,
+                      math.ceil(max(xs)) + 2, math.ceil(max(ys)) + 2)
+            compare_ink(expected.crop(region), ink.crop(region), row['code'] + ' numeral')
+    source_colors = {tuple(rgb) for _, _, rgb, _ in paths if rgb is not None}
+    if source_colors:
+        samples = actual.convert('RGB').getcolors(w * h)
+        for color in source_colors:
+            assert any(n > 5 and all(abs(a - b) <= 2 for a, b in zip(pixel, color))
+                       for n, pixel in samples), f'{row["id"]}: source CAD truecolor {color} lost'
+    if row['id'] == 'PM-ARROW-SET-DYN':
+        # This DWG saves its 18 ft through-arrow state. Its hidden alternatives
+        # reach X=24 ft and Y=±5.73 ft. They must never enter fitting or snaps.
+        assert len(paths) == 8 and math.dist((cam['cx'], cam['cy']), (9, 0)) < 1e-4, (
+            'Fit did not center the saved 18 ft arrow')
+        extrema = page.evaluate("""async id => {
+          const {bounds, entities} = await BlockLabCatalog.drawing(id);
+          const points = entities.flatMap(e => e.type === 'LINE' ? [e.start, e.end] :
+            e.type === 'HATCH' ? [...e.boundary, ...e.holes.flat()] : e.points || [e.center]);
+          return [bounds, [Math.min(...points.map(p => p[0])), Math.min(...points.map(p => p[1])),
+                           Math.max(...points.map(p => p[0])), Math.max(...points.map(p => p[1]))]];
+        }""", row['id'])
+        for bounds in extrema:
+            assert math.dist(bounds, (0, -1.75, 18, 1.75)) < 1e-5, 'Hidden arrow states leaked into drawing or snaps'
+    return cam
+
+
+def magnified_canvas(page, row, paths, before):
+    # Zoom through the ordinary wheel handler at the counter of P in SPEED.
+    page.locator('#cv').evaluate("""(cv,cam) => {
+      const box=cv.getBoundingClientRect(), x=box.x+box.width/2+(-3.75/12-cam.cx)*cam.scale,
+            y=box.y+box.height/2-(9/12-cam.cy)*cam.scale;
+      for(let i=0;i<12;i++) cv.dispatchEvent(new WheelEvent('wheel',{deltaY:-40,clientX:x,clientY:y,cancelable:true}));
+    }""", before)
+    after = check_canvas(page, row, paths, check_digits=False)
+    assert after['scale'] > before['scale'] * 5, 'High-zoom CAD check did not exercise a magnified view'
 
 
 def check_catalog_links(page, base, row):
     inspector = page.locator('#inspBody')
-    for label, field in [('Open catalog entry', 'page'), ('View catalog image', 'preview')]:
+    for label, field in [('Open catalog entry', 'page'), ('View reference thumbnail', 'preview')]:
         target = inspector.get_by_role('link', name=label, exact=True).evaluate('a => a.href')
         assert target == urljoin(base, row[field]), f'{row["id"]}: {label} points to {target}'
     page.locator('#inspBadge').click()
@@ -172,7 +321,8 @@ def sample_records(records):
     assert len(duplicates) >= 3, 'Issued and historical R3-12 variants must stay distinct'
     return [by_id['official-r1-1'], *(speeds[n] for n in sorted(speeds)), *duplicates,
             by_id['pico-sign-a-12c80d1'], by_id['CT-A24A-TYPE-IV-L'], by_id['CT-A24A-TYPE-IV-R'],
-            by_id['SV-IRRIGATION-CONTROL-VALVE']]
+            by_id['SV-IRRIGATION-CONTROL-VALVE'], by_id['mutcd-sheet-r3-6l-10593'],
+            by_id['PM-BIKE-XING-GREEN-5FT'], by_id['PM-ARROW-SET-DYN']]
 
 
 def family_check(page, base, records):
@@ -234,40 +384,93 @@ def check_native_reference(page, package, host, insert, row, placement):
         assert any(point[i] < clip_min[i] or point[i] > clip_max[i] for i in (0, 1)), 'Catalog caption leaks onto plan'
 
 
-def check_pdf(page, base, rows):
+def plot_bounds(shape):
+    """MuPDF's path rectangle contains Bézier control points beyond the visible curve."""
+    import pymupdf
+    from fontTools.misc.bezierTools import calcCubicBounds
+    if not any(item[0] == 'c' for item in shape['items']):
+        return shape['rect']
+    xs, ys = [], []
+    for op, *args in shape['items']:
+        if op == 'c':
+            left, top, right, bottom = calcCubicBounds(*args)
+            xs.extend((left, right))
+            ys.extend((top, bottom))
+        elif op == 'l':
+            xs.extend(p.x for p in args)
+            ys.extend(p.y for p in args)
+        elif op in ('qu', 're'):
+            rect = args[0].rect if op == 'qu' else args[0]
+            xs.extend((rect.x0, rect.x1))
+            ys.extend((rect.y0, rect.y1))
+        else:
+            raise AssertionError(f'Unknown PDF path command {op}')
+    return pymupdf.Rect(min(xs), min(ys), max(xs), max(ys))
+
+
+def check_pdf(page, placed, has_line=False):
+    import pymupdf
+    from PIL import Image
     from pypdf import PdfReader
     _, drawing = download(page, page.locator('#btnHdrDwg'))
-    pdf = PdfReader(io.BytesIO(drawing), strict=True)
-    pictures = pdf.pages[0]['/Resources']['/XObject'].get_object()
-    assert len(pictures) == len(rows), 'Workspace PDF lost a placed catalog image'
-    actual = Counter()
-    content = pdf.pages[0]['/Contents'].get_object().get_data()
-    for name, ref in pictures.items():
-        assert (name + ' Do').encode() in content, 'Workspace PDF omitted a registered image from the rendered page'
-        image = ref.get_object()
-        w, h = image['/Width'], image['/Height']
-        alpha = image['/SMask'].get_object().get_data() if '/SMask' in image else bytes([255]) * (w * h)
-        actual[w, h, digest(image.get_data()), digest(alpha)] += 1
-    for row in rows:
-        # Read the published catalog image separately. Match native image RGB pixels at the PDF's actual resolution.
-        matches = page.evaluate("""async ({url,sizes}) => {
-          const image = new Image(); image.src = url; await image.decode();
-          return Promise.all(sizes.map(async ([w,h]) => {
-            const cv = document.createElement('canvas'); cv.width=w; cv.height=h;
-            const ctx=cv.getContext('2d'); ctx.drawImage(image,0,0,w,h);
-            const rgba=ctx.getImageData(0,0,w,h).data, rgb=new Uint8Array(w*h*3), alpha=new Uint8Array(w*h);
-            for(let i=0,j=0;i<rgba.length;i+=4,j+=3) { rgb.set(rgba.subarray(i,i+3),j); alpha[i/4]=rgba[i+3]; }
-            const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
-                                              b=>b.toString(16).padStart(2,'0')).join('');
-            return [w,h,await hash(rgb),await hash(alpha)];
-          }));
-        }""", {'url': urljoin(base, row['preview']), 'sizes': list({key[:2] for key in actual})})
-        matching = next((tuple(key) for key in matches if actual[tuple(key)]), None)
-        assert matching, f'{row["id"]}: PDF contains different artwork'
-        actual[matching] -= 1
+    assert len(PdfReader(io.BytesIO(drawing), strict=True).pages) == 1
+    with pymupdf.open(stream=drawing, filetype='pdf') as doc:
+        sheet = doc[0]
+        assert not sheet.get_images(full=True) and not sheet.get_image_info(), 'PDF contains a raster block or inline image'
+        shapes = sheet.get_drawings()
+        scale = re.search(r"""1"\s*=\s*(\d+(?:\.\d+)?)'""", sheet.get_text())
+        assert scale, 'Workspace PDF lost its engineering scale'
+        pt = 72 / float(scale[1])
+        # The plotted user line from (5,7) to (7,8) fixes the translation
+        # independently of the workspace's own camera and PDF implementation.
+        if has_line:
+            lines = [d['items'][0] for d in shapes if len(d['items']) == 1 and d['items'][0][0] == 'l']
+            anchors = [a for _, a, b in lines if math.dist((b.x - a.x, b.y - a.y), (2 * pt, -pt)) < .04]
+            assert len(anchors) == 1, 'PDF lost the native user line or its printed scale'
+            origin = (anchors[0].x - 5 * pt, anchors[0].y + 7 * pt)
+        else:
+            row = placed[0][0]
+            unit = 1 / 12 if row['units'] == 'in' else 1
+            x0, y0, x1, y1 = (v * unit for v in row['bounds'])
+            contours = [rect for d in shapes if (
+                abs((rect := plot_bounds(d)).width - (x1 - x0) * pt) < .04
+                and abs(rect.height - (y1 - y0) * pt) < .04)]
+            assert contours, f'{row["id"]}: PDF lacks the native outer contour'
+            origin = (contours[0].x0 - x0 * pt, contours[0].y0 + y1 * pt)
+
+        for row, paths, (x, y, magnification, angle) in placed:
+            c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+
+            def plot(u, v):
+                return (origin[0] + pt * (x + magnification * (c * u - s * v)), origin[1] - pt * (y + magnification * (s * u + c * v)))
+            unit = 1 / 12 if row['units'] == 'in' else 1
+            x0, y0, x1, y1 = (v * unit for v in row['bounds'])
+            corners = [plot(u, v) for u, v in [(x0, y0), (x0, y1), (x1, y0), (x1, y1)]]
+            left, top = map(min, zip(*corners))
+            right, bottom = map(max, zip(*corners))
+            clip = pymupdf.Rect(left - 1, top - 1, right + 1, bottom + 1)
+            inside = [d for d in shapes if d['items'] and clip.contains(plot_bounds(d))]
+            assert inside, f'{row["id"]}: PDF has no vector artwork at the selected placement'
+            if row['code'].startswith('R2-1('):
+                assert sum(len(d['items']) for d in inside if 'f' in d['type']) > 100, 'PDF lost native lettering outlines'
+            if row['id'] == 'SV-IRRIGATION-CONTROL-VALVE':
+                assert any(op[0] == 'c' for d in inside for op in d['items']), 'PDF lost the native circular curve'
+            for rgb in {tuple(color) for _, _, color, _ in paths if color is not None}:
+                assert any(tuple(round(v * 255) for v in (d['fill'] or d['color'] or [])) == rgb for d in inside), (
+                    f'{row["id"]}: PDF lost source CAD truecolor {rgb}')
+            zoom = max(2, min(14, 440 / max(clip.width, clip.height)))
+            pix = sheet.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip, colorspace=pymupdf.csGRAY)
+            actual = Image.frombytes('L', (pix.width, pix.height), pix.samples).point(lambda v: 255 if v < 214 else 0)
+
+            def pixel(u, v):
+                px, py = plot(u, v)
+                return (px * zoom - pix.x, py * zoom - pix.y)
+
+            expected = native_mask(paths, actual.size, pixel, pen_width=0.25 / 25.4 * 72 * zoom)
+            compare_ink(expected, actual, row['id'] + ' printed CAD vectors')
 
 
-def workspace_check(page, base, records):
+def workspace_check(page, base, records, originals):
     by_id = {r['id']: r for r in records}
     stop = by_id['official-r1-1']
     sign = next(r for r in records if r['code'] == 'R2-1(35)')
@@ -275,10 +478,11 @@ def workspace_check(page, base, records):
     select(page, base, stop['id'])
     page.locator('#btnPlaceInWs').click()
     page.wait_for_function("id => window.__blocklab.getState().wsItemsList.some(i => i.catalogId === id)", arg=stop['id'])
-    page.evaluate('window.parityImages.clear()')
     page.locator('#wsDynVisSel').select_option(sign['id'])
     page.wait_for_function("id => window.__blocklab.getState().wsItemsList[0]?.catalogId === id", arg=sign['id'])
-    expect_art(page, base, sign)
+    page.keyboard.press('Escape')
+    check_canvas(page, sign, originals[sign['id']])
+    check_pdf(page, [(sign, originals[sign['id']], (0,0,1,0))])
     assert page.evaluate("""async id => {
       const item = window.__blocklab.getState().wsItemsList[0];
       const original = await BlockLabCatalog.geometry(id);
@@ -290,13 +494,13 @@ def workspace_check(page, base, records):
         field = page.locator(selector)
         field.fill(value)
         field.press('Tab')
-    page.evaluate('window.parityImages.clear()')
     page.locator('#btnPlaceInWs').click()
     page.wait_for_function("() => window.__blocklab.getState().wsItems === 2")
-    expect_art(page, base, design)
-    check_pdf(page, base, [sign, design])
+    wait_for_plot(page, design)
     # A user-authored line makes this a mixed workspace and exercises the base-DWG merge.
     page.evaluate("__blocklab.setWsTool('line'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8);")
+    check_pdf(page, [(sign, originals[sign['id']], (0,0,1,0)),
+                     (design, originals[design['id']], (10,0,1.5,27))], has_line=True)
     name, payload = download(page, page.locator('#btnHdrSec'))
     assert name.lower().endswith('.zip'), 'The workspace is missing its original catalog DWG dependencies'
     with zipfile.ZipFile(io.BytesIO(payload)) as package:
@@ -350,7 +554,7 @@ def source_only_check(page, base):
     assert page.evaluate('__blocklab.getState().appMode') == 'blocks', 'Workspace palette placed a reference-only item'
 
 
-def failure_check(context, base, row):
+def failure_check(context, base, row, design):
     work = context.new_page()
     # Keep the server response syntactically valid. The expected SHA must catch the substitution.
     url = urljoin(base, row['dwg'])
@@ -371,19 +575,21 @@ def failure_check(context, base, row):
         work.wait_for_function("""() => !window.__blocklab?.getState().selectedSignCode""")
         assert not work.locator('#btnSingleSeriesDwg:visible:enabled').count(), 'An unknown ID selected an unrelated drawing'
 
-        geometry = urljoin(base, row['geometry'])
-        work.route(geometry, lambda route: route.fulfill(status=404, body='Missing catalog geometry'))
-        work.goto(base + '/blocklab/?parity=missing-geometry', wait_until='domcontentloaded')
-        select(work, base, row['id'])
-        work.locator('#btnRetryBlock').wait_for()
-        work.locator('#btnPlaceInWs').click()
-        work.wait_for_function("() => /could not place/i.test(document.querySelector('#toast').textContent)")
-        assert not work.evaluate('__blocklab.getState().wsItems'), 'A missing geometry file produced substitute stock'
-        work.unroute(geometry)
-        work.locator('#btnRetryBlock').click()
-        expect_art(work, base, row)
-        work.locator('#btnPlaceInWs').click()
-        work.wait_for_function("id => window.__blocklab.getState().wsItemsList[0]?.catalogId === id", arg=row['id'])
+        for stock, path, status in [(row, row['geometry'], 404), (design, '/blocklab/design-vectors.json.gz', 200)]:
+            # Fail a sign fragment and also return a corrupt (HTTP 200) design pack.
+            geometry = urljoin(base, path)
+            work.route(geometry, lambda route: route.fulfill(status=status, body='Bad plot data'))
+            work.goto(base + '/blocklab/?parity=missing-geometry', wait_until='domcontentloaded')
+            select(work, base, stock['id'])
+            work.locator('#btnRetryBlock').wait_for()
+            work.locator('#btnPlaceInWs').click()
+            work.wait_for_function("() => /could not place/i.test(document.querySelector('#toast').textContent)")
+            assert not work.evaluate('__blocklab.getState().wsItems'), 'Invalid vector data produced substitute stock'
+            work.unroute(geometry)
+            work.locator('#btnRetryBlock').click()
+            wait_for_plot(work, stock)
+            work.locator('#btnPlaceInWs').click()
+            work.wait_for_function("id => window.__blocklab.getState().wsItemsList[0]?.catalogId === id", arg=stock['id'])
     finally:
         work.close()
 
@@ -391,19 +597,50 @@ def failure_check(context, base, row):
 def all_geometry(page):
     result = page.evaluate("""async () => {
       const {blocks} = await BlockLabCatalog.load();
-      let next=0, entities=0;
+      const response = await fetch('/blocklab/design-vectors.json.gz');
+      if (!response.ok) throw Error('Design plot package failed to load: ' + response.status);
+      const compressed = new Uint8Array(await response.arrayBuffer());
+      const pack = JSON.parse(new TextDecoder().decode(fflate.gunzipSync(compressed)));
+      const designs = blocks.filter(row => row.kind !== 'sign');
+      if (pack.version !== 1 || Object.keys(pack.records).length !== designs.length)
+        throw Error('Design package and published catalog have different membership');
+      for (const row of designs) {
+        if (pack.records[row.id]?.sha256 !== row.sha256)
+          throw Error(row.id + ' did not come from its current catalog DWG');
+      }
+      let next = 0, entities = 0, paths = 0;
+      const arity = {M: 2, L: 2, C: 6, Z: 0};
       async function check() {
-        while(next<blocks.length) {
-          const row=blocks[next++];
-          const shapes=await BlockLabCatalog.geometry(row);
-          if(!shapes.length) throw Error(row.id + ' has no drawable catalog geometry');
-          entities+=shapes.length;
+        while (next < blocks.length) {
+          const row = blocks[next++];
+          const response = await fetch(row.geometry);
+          if (!response.ok) throw Error(row.id + ' is missing its geometry fragment');
+          const bytes = await response.arrayBuffer();
+          const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+          const hex = Array.from(hash, v => v.toString(16).padStart(2, '0')).join('');
+          if (hex !== row.geometrySha256 || !fflate.gunzipSync(new Uint8Array(bytes)).length)
+            throw Error(row.id + ' failed its original geometry checksum or decompression');
+          const shapes = await BlockLabCatalog.geometry(row);
+          if (!shapes.length) throw Error(row.id + ' has no snap geometry');
+          entities += shapes.length;
+          const drawing = await BlockLabCatalog.drawing(row);
+          if (drawing.id !== row.id || drawing.sha256 !== row.sha256 ||
+              drawing.geometrySha256 !== row.geometrySha256)
+            throw Error(row.id + ' returned a drawing for a different catalog record');
+          if (!drawing.paths?.length) throw Error(row.id + ' has an empty vector drawing');
+          for (const path of drawing.paths) {
+            if (!['stroke', 'fill'].includes(path.paint) || !path.commands?.length ||
+                !path.commands.every(([op, ...coords]) => coords.length === arity[op] && coords.every(Number.isFinite)))
+              throw Error(row.id + ' contains an invalid published vector path');
+          }
+          paths += drawing.paths.length;
         }
       }
-      await Promise.all(Array.from({length:6},check));
-      return [blocks.length,entities];
+      await Promise.all(Array.from({length: 6}, check));
+      return [blocks.length, entities, paths, designs.length];
     }""")
-    print(f'Authenticated and parsed {result[1]:,} workspace entities from all {result[0]:,} catalog blocks.')
+    print(f'Authenticated {result[2]:,} vector paths and {result[1]:,} snap entities across all '
+          f'{result[0]:,} catalog blocks, including {result[3]:,} DWG-verified design plots.')
 
 
 def run(base, chrome, check_every_geometry=False):
@@ -413,20 +650,44 @@ def run(base, chrome, check_every_geometry=False):
             context = browser.new_context(accept_downloads=True, viewport={'width': 1400, 'height': 920})
             context.add_init_script(PROBE)
             page = context.new_page()
-            page.goto(base + '/blocklab/', wait_until='domcontentloaded')
             records = fetch(page, base + '/data/blocklab-catalog.json').json()['blocks']
+            previews = {urlsplit(urljoin(base, r['preview'])).path for r in records}
+            forbidden = []
+
+            def abort_image(route):
+                forbidden.append(route.request.url)
+                route.abort()
+            context.route(lambda url: urlsplit(url).path in previews, abort_image)
+            page.goto(base + '/blocklab/', wait_until='domcontentloaded')
             samples = sample_records(records)
+            originals = {}
             for row in samples:
                 button = select(page, base, row['id'])
-                expect_art(page, base, row)
                 check_catalog_links(page, base, row)
-                checked_download(page, button, row)
+                native = checked_download(page, button, row)
+                assert not forbidden, f'{row["id"]}: drawing requested the catalog thumbnail {forbidden[0]}'
+                paths = originals[row['id']] = native_art(page, row, native)
+                cam = check_canvas(page, row, paths)
+                if row['code'] == 'R2-1(35)':
+                    magnified_canvas(page, row, paths, cam)
+                if row['id'] in ('PM-BIKE-XING-GREEN-5FT', 'SV-IRRIGATION-CONTROL-VALVE'):
+                    isolated = context.new_page()
+                    try:
+                        select(isolated, base, row['id'])
+                        isolated.locator('#btnPlaceInWs').click()
+                        isolated.wait_for_function('() => __blocklab.getState().wsItems === 1')
+                        check_pdf(isolated, [(row, paths, (0, 0, 1, 0))])
+                    finally:
+                        isolated.close()
+            check_speed_faces(samples, originals)
             family_size = family_check(page, base, records)
-            failure_check(context, base, samples[0])
+            failure_check(context, base, samples[0], next(r for r in samples if r['id'] == 'PM-ARROW-SET-DYN'))
             source_only_check(page, base)
-            block_name = workspace_check(page, base, records)
-            print(f'{len(samples)} interactive previews and single DWGs match. Verified {family_size} archive members, '
-                  f'{block_name} original sources and placement, PDF pixels, project guards, failed fetch/hash and retry.')
+            block_name = workspace_check(page, base, records, originals)
+            assert not forbidden, f'BlockLab requested catalog image assets while drafting: {forbidden[:3]}'
+            assert not page.evaluate('window.stockRasterCalls'), 'Workspace drew a stock block as a raster'
+            print(f'{len(samples)} canvas plots match decoded original DWGs. Verified {family_size} archive members, '
+                  f'{block_name} original sources and placement, vector PDFs, high zoom, project guards, failed fetch/hash and retry.')
             if check_every_geometry:
                 all_geometry(page)
         finally:
@@ -441,7 +702,7 @@ if __name__ == '__main__':
     parser.add_argument('--shard-origin', choices=[SHARD_ORIGIN],
                         help='Read missing declared media shard paths from the published SDS site')
     parser.add_argument('--chrome', default=os.environ.get('CHROME_BIN'))
-    parser.add_argument('--all-geometry', action='store_true', help='Fetch and parse every canonical workspace fragment')
+    parser.add_argument('--all-geometry', action='store_true', help='Verify every stock vector drawing and snap fragment')
     args = parser.parse_args()
     if args.site_root:
         with serve_site(args.site_root, args.shard_origin) as base:

@@ -47,7 +47,7 @@ jobs:
           node --check public/blocklab/catalog-runtime.js
           node --check public/blocklab/catalog-vectors.js
           node --check public/blocklab/catalog-workspace.js
-          python -m py_compile pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py
+          python -m py_compile pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -72,6 +72,7 @@ jobs:
           python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
           python -m pip install playwright ezdxf pypdf pymupdf pillow
           python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --all-geometry --chrome "$(command -v google-chrome)"
+          python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Preserve focused publication receipt
         if: steps.prepare.outputs.mode == 'fast'
         uses: actions/upload-artifact@v4
@@ -243,6 +244,7 @@ jobs:
           python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
           python -m pip install playwright ezdxf pypdf pymupdf pillow
           python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --all-geometry --chrome "$(command -v google-chrome)"
+          python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser

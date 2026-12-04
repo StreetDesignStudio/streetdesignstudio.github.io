@@ -31,17 +31,22 @@ def cad_tabs(current):
 
 
 def add_cad_tabs(root):
-    """Put the CAD Store band at the top of every CAD page."""
+    """Install the CAD Store navigation and current catalog controls."""
+    from sign_cart_ui import asset_url
+
+    block_cart = asset_url("block-cart.js")
     for route in ('cad', 'signs/cad', 'markings/cad', 'signals/cad', 'markings/line-types', 'cad/base-map'):
         page = next((p for p in (root / route / 'index.md', root / (route + '.md')) if p.is_file()), None)
         if page is None:
             continue
-        text = page.read_text()
-        text = re.sub(r'<nav class="cad-tabs".*?</nav>\n?', '', text, flags=re.S)
-        if 'class="cad-store ' in text:
-            continue
-        head, sep, body = text.partition('\n---\n')
-        page.write_text(head + sep + '\n' + cad_tabs(route) + '\n' + body)
+        original = page.read_text()
+        text = original.replace('src="/js/block-cart.js"', f'src="{block_cart}"')
+        without_tabs = re.sub(r'<nav class="cad-tabs".*?</nav>\n?', '', text, flags=re.S)
+        if 'class="cad-store ' not in without_tabs:
+            head, sep, body = without_tabs.partition('\n---\n')
+            text = head + sep + '\n' + cad_tabs(route) + '\n' + body
+        if text != original:
+            page.write_text(text)
 
 
 CATEGORY_LABELS = {
