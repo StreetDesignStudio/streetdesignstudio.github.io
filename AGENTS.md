@@ -56,3 +56,5 @@ Canonical policy: https://github.com/StreetDesignStudio/streetdesignstudio.githu
 ## Repository-specific controls
 
 Canonical SDS and BlockLab. Preserve all existing requirements about authentic MUTCD traffic arrows, engineering dimension readability, and orphaned sheets / blind-man text. Before UI changes, prioritize failing build/CI and existing PRs. Test journey: jurisdiction/source → exact edition/figure/sheet → usable CAD/DWG, sign legend, map data or download. Respect 1 GB Pages/storage shards and immutable asset paths. Current eight-round ledger is issue #60; never infer a successful deploy from a main push.
+
+The [SDS product brief](docs/quality/sds-product-operating-brief.md) gives representative standards, CAD and map tasks for testing interface changes. The [December 4 campaign handoff](docs/quality/recurring-agent-handoff.md) links its schedule, original build failures and current work ledger.
