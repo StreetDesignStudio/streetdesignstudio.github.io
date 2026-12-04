@@ -42,6 +42,141 @@
     applyFilter();
   }
 
+  // All other routes keep their author's heading and disclosure structure.
+  const catalog = location.pathname.replace(/\/$/, '');
+  const fileCatalog = ['/cad', '/markings/cad', '/signals/cad'].includes(catalog);
+  const compactCatalog = fileCatalog || ['/signs', '/markings', '/markings/line-types', '/topics/bikeways'].includes(catalog);
+  if (compactCatalog) prepareCatalog();
+
+  function prepareCatalog() {
+    const sections = [];
+    let current;
+    const pending = [];
+    for (const el of [...article.children]) {
+      if (el.matches('link, script, style')) continue;
+      const heading = el.matches('h2') ? el : el.matches('.sl-heading-wrapper, section') ? el.querySelector(':scope > h2') : null;
+      if (heading) {
+        const group = document.createElement('details');
+        group.className = 'page-sec';
+        const summary = document.createElement('summary');
+        if (el.matches('section')) {
+          el.append(group);
+          summary.append(heading);
+          group.append(summary, ...[...el.childNodes].filter(node => node !== group));
+          current = null;
+        } else {
+          el.before(group);
+          summary.append(el);
+          group.append(summary);
+          current = group;
+        }
+        sections.push(group);
+        pending.length = 0;
+      } else if (el.matches('section, .studio-visual-related, .studio-visual-home')) {
+        current = null;
+        pending.length = 0;
+      } else if (current) {
+        if (!el.textContent.trim() && el.querySelector('.anchor, [id]') && !el.querySelector('img, input, button')) pending.push(el);
+        else current.append(...pending.splice(0), el);
+      }
+    }
+    const compact = matchMedia('(max-width: 48rem)').matches;
+    sections.forEach((group, index) => { group.open = !compact || index === 0; });
+    if (sections.length > 1) {
+      // Keep a single contents menu. Its section selector already owns the jumps.
+      const tools = document.createElement('div');
+      tools.className = 'page-nav';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      const update = () => { toggle.textContent = sections.every(s => s.open) ? 'Close all catalog sections' : 'Open all catalog sections'; };
+      toggle.onclick = () => {
+        const open = !sections.every(s => s.open);
+        sections.forEach(s => { s.open = open; });
+        update();
+      };
+      tools.append(toggle);
+      const menu = document.querySelector('.page-navigation .nav-dropdown');
+      if (menu) menu.append(tools);
+      else sections[0].before(tools);
+      article.addEventListener('toggle', update, true);
+      update();
+      let beforePrint;
+      addEventListener('beforeprint', () => { beforePrint = sections.map(s => s.open); sections.forEach(s => { s.open = true; }); });
+      addEventListener('afterprint', () => { if (beforePrint) sections.forEach((s, i) => { s.open = beforePrint[i]; }); });
+    }
+
+    let previous;
+    function showMatches(active, matching) {
+      if (active && !previous) previous = sections.map(s => s.open);
+      sections.forEach((s, i) => {
+        s.hidden = active && matching && !matching.has(s);
+        if (active) s.open = !s.hidden;
+        else if (previous) s.open = previous[i];
+      });
+      if (!active) previous = null;
+    }
+
+    if (fileCatalog) {
+      const file = /\.(dwg|zip|lin|dwt|ctb|lsp|csv|dxf|pdf|xlsx|kmz|gpkg)(?:[?#]|$)/i;
+      const rows = new Map();
+      for (const link of article.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href');
+        if (!link.hasAttribute('download') && (!file.test(href) || href.includes('#page='))) continue;
+        const item = link.closest('.block-card, .cad-local-row, .mcard, tr, li, figure') || link.parentElement;
+        if (!rows.has(item)) rows.set(item, item.textContent.toLowerCase());
+        rows.set(item, rows.get(item) + ' ' + href.split('/').pop().toLowerCase());
+      }
+      if (!rows.size) return;
+      const bar = document.createElement('div');
+      bar.className = 'dl-filter not-content';
+      const query = document.createElement('input');
+      query.type = 'search';
+      query.placeholder = 'Filter files by name, code or type';
+      query.setAttribute('aria-label', 'Filter files');
+      const count = document.createElement('output');
+      count.className = 'dl-count';
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'ai-btn ghost';
+      clear.textContent = 'Clear filters';
+      bar.append(query, count, clear);
+      const first = sections[0] || rows.keys().next().value;
+      let top = first;
+      while (top.parentElement !== article) top = top.parentElement;
+      top.before(bar);
+      function search() {
+        const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const matching = new Set();
+        let shown = 0;
+        for (const [row, text] of rows) {
+          row.hidden = !words.every(word => text.includes(word));
+          if (!row.hidden) { shown++; matching.add(row.closest('details.page-sec')); }
+        }
+        const active = words.length > 0;
+        showMatches(active, matching);
+        document.documentElement.toggleAttribute('data-slide-off', active);
+        count.value = active ? shown+' of '+rows.size+' files' : rows.size+' files';
+        clear.disabled = !active;
+      }
+      query.addEventListener('input', search);
+      clear.onclick = () => { query.value = ''; search(); query.focus(); };
+      search();
+    } else {
+      const input = article.querySelector('#sq, #mq, #ltq');
+      if (!input) return;
+      const sync = () => {
+        const params = new URLSearchParams(location.search);
+        const active = Boolean(input.value.trim() || ['q','cat','ca','origin','fn','col','sp','ty'].some(key => params.get(key)));
+        showMatches(active);
+      };
+      for (const type of ['input', 'change', 'click']) article.addEventListener(type, (event) => {
+        if (event.target.closest('.sfilter, .lt-filter')) requestAnimationFrame(sync);
+      });
+      addEventListener('popstate', sync);
+      sync();
+    }
+  }
+
   function revealHash() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
