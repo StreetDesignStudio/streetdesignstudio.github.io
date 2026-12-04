@@ -17,6 +17,8 @@ on:
       - 'public/js/site.js'
       - 'pipeline/test_site_navigation.py'
       - 'pipeline/check_rendered_sources.sh'
+      - 'pipeline/media_shards.py'
+      - 'pipeline/test_storage_preservation.py'
       - 'pipeline/check_links.py'
       - 'pipeline/check_landings.py'
       - 'src/content/docs/details/index.md'
@@ -161,6 +163,7 @@ jobs:
       - name: Check the release package size before publishing media
         if: ${{ !cancelled() && steps.render.outcome == 'success' && startsWith(github.head_ref, 'release/') }}
         run: |
+          python pipeline/test_storage_preservation.py
           python pipeline/media_shards.py --plan
           python pipeline/asset_store.py
           python pipeline/site_budget.py

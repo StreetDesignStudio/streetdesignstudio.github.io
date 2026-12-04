@@ -35,6 +35,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import unquote
 from pathlib import Path
 
 from current_catalog import BASE
@@ -117,7 +118,9 @@ def rewrite_dist(rules):
 def check(rules, totals):
     fails = []
     stale = moved_path(rules)
-    refs = re.compile(r'/(?:\.\./)?(' + '|'.join(map(re.escape, rules['shards'])) + r')/([^"\'()\s?#<>]+)')
+    # Parenthesized sign codes are filenames; an unmatched ')' ends a CSS url().
+    path_token = r'''(?:[^"'()\s?#<>]|\([^"'()\s?#<>]*\))'''
+    refs = re.compile(r'/(?:\.\./)?(' + '|'.join(map(re.escape, rules['shards'])) + r')/(' + path_token + r'+)')
     missing = set()
     for f in DIST.rglob('*'):
         if not f.is_file() or f.suffix not in TEXT:
@@ -127,7 +130,7 @@ def check(rules, totals):
         if s:
             fails.append(f'{f}: still links {s[0]}')
         for m in refs.finditer(text):
-            target = MEDIA / m[1] / m[2]
+            target = MEDIA / m[1] / unquote(m[2])
             if not (target.is_file() or (m[2].endswith('/') and target.is_dir())):   # a folder a viewer pages through
                 missing.add(f'/{m[1]}/{m[2]}')
     for repo, (n, files) in totals.items():

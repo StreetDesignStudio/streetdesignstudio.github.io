@@ -250,6 +250,29 @@ class MediaLinkRewriting(unittest.TestCase):
                 self.assertEqual(json.loads(rewritten), expected)
                 self.assertEqual(rewrite(rewritten, True), rewritten)
 
+    def test_check_understands_encoded_and_literal_sign_codes_and_css_urls(self):
+        rules = {'shards': {'media-2': ['downloads/']}, 'limitBytes': 100000, 'warnBytes': 90000}
+        with tempfile.TemporaryDirectory(dir=RUNS) as temp:
+            dist, media_root = Path(temp) / 'dist', Path(temp) / 'media'
+            dist.mkdir()
+            downloads = media_root / 'media-2/downloads'
+            downloads.mkdir(parents=True)
+            for filename in ('D11-1(MOD).dwg', 'W20(CA).dwg', 'icon.svg'):
+                (downloads / filename).touch()
+            (dist / 'catalog.json').write_text(json.dumps([
+                '/media-2/downloads/D11-1%28MOD%29.dwg?edition=2026',
+                '/media-2/downloads/W20(CA).dwg',
+                '/media-2/downloads/missing%28CA%29.dwg',
+            ]))
+            (dist / 'style.css').write_text('a { background: url(/media-2/downloads/icon.svg); }')
+            (dist / 'viewer.js').write_text("const folder = '/media-2/downloads/';")
+            with mock.patch.object(media, 'DIST', dist), mock.patch.object(media, 'MEDIA', media_root), \
+                 mock.patch('builtins.print') as output:
+                media.check(rules, {'media-2': (0, 3)})
+            messages = [c.args[0] for c in output.call_args_list if 'did not produce' in c.args[0]]
+            self.assertEqual(len(messages), 1)
+            self.assertEqual(messages[0].split('first: ')[-1], "['/media-2/downloads/missing%28CA%29.dwg']")
+
     def test_root_build_rewrites_json_and_gzip_without_false_stale_paths(self):
         import gzip
         with tempfile.TemporaryDirectory(prefix='root-links-', dir=RUNS) as temp:

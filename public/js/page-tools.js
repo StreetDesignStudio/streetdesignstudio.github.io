@@ -82,6 +82,30 @@
     }
     const compact = matchMedia('(max-width: 48rem)').matches;
     sections.forEach((group, index) => { group.open = !compact || index === 0; });
+    const printGroups = [...sections];
+    if (compact && catalog === '/topics/bikeways') {
+      const facilities = document.getElementById('facility-types-and-applications')?.closest('details.page-sec');
+      if (facilities) {
+        facilities.open = true;
+        const alternatives = facilities.querySelector('.treatment-comparison');
+        function disclose(first, label, content) {
+          const details = document.createElement('details');
+          const summary = document.createElement('summary');
+          first.before(details);
+          summary.append(label);
+          details.append(summary, ...content);
+          printGroups.push(details);
+        }
+        if (alternatives) disclose(alternatives, 'Compare bikeway types and treatments', [alternatives]);
+        for (const figure of [...facilities.querySelectorAll('.studio-inline-comparison')].slice(1)) {
+          const explanation = figure.previousElementSibling;
+          const heading = explanation?.previousElementSibling;
+          if (heading?.matches('h3') && explanation.matches('.studio-treatment-explanation')) {
+            disclose(heading, heading, [explanation, figure]);
+          }
+        }
+      }
+    }
     if (sections.length > 1) {
       // Keep a single contents menu. Its section selector already owns the jumps.
       const tools = document.createElement('div');
@@ -101,8 +125,8 @@
       article.addEventListener('toggle', update, true);
       update();
       let beforePrint;
-      addEventListener('beforeprint', () => { beforePrint = sections.map(s => s.open); sections.forEach(s => { s.open = true; }); });
-      addEventListener('afterprint', () => { if (beforePrint) sections.forEach((s, i) => { s.open = beforePrint[i]; }); });
+      addEventListener('beforeprint', () => { beforePrint = printGroups.map(s => s.open); printGroups.forEach(s => { s.open = true; }); });
+      addEventListener('afterprint', () => { if (beforePrint) printGroups.forEach((s, i) => { s.open = beforePrint[i]; }); });
     }
 
     let previous;
@@ -182,10 +206,12 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = id && document.getElementById(id);
     if (!target || !article.contains(target)) return;
-    if (target.closest('.sign-plan-version[hidden]')) {
-      const query = versions.querySelector('#sign-version-query');
-      query.value = '';
-      query.dispatchEvent(new Event('input'));
+    if (target.closest('[hidden]')) {
+      const query = article.querySelector('.dl-filter input');
+      if (query?.value) {
+        query.value = '';
+        query.dispatchEvent(new Event('input', {bubbles: true}));
+      }
     }
     for (let detail = target.closest('details'); detail; detail = detail.parentElement?.closest('details')) detail.open = true;
     const gallery = target.closest('.slide-wrap');
