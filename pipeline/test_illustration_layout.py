@@ -102,6 +102,13 @@ class LayoutAndMarkingTests(unittest.TestCase):
         self.assertIn('10 ft illustrated clearance',markup)
         self.assertIn('check source conditions',markup)
         self.assertIn('diagram dimensions and rule status',markup)
+        combined={'dimension_rules':[{'label':'7 ft minimum','status':'Standard'}],
+                  'dimensions':{'measurements':[{'label':'7 ft minimum'},
+                                                {'label':'3 ft lateral offset'}]}}
+        combined_text=figure_readable_notes(combined)
+        self.assertIn('7 ft minimum',combined_text)
+        self.assertIn('3 ft lateral offset',combined_text)
+        self.assertEqual(combined_text.count('7 ft minimum'),1)
         self.assertEqual(figure_readable_notes({}),'')
 
 
