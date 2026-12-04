@@ -222,18 +222,7 @@ jobs:
           node pipeline/test_calculations.mjs
           for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do node --check "$f"; done
           python3 -I pipeline/check_links.py
-          python3 -I pipeline/check_link_targets.py
-          python3 -I pipeline/check_sign_names.py
-          python3 pipeline/test_native_sign_identity.py
-          python3 pipeline/test_truck_chart_choices.py
-          python3 pipeline/test_inline_lists.py
-          python3 pipeline/check_inline_lists.py dist --already-rendered --report artifacts/list-format-audit.json
-          python3 -I pipeline/check_ladot_markings.py
-          python3 -I pipeline/check_sheets.py
-          python3 pipeline/check_declutter.py
-          python3 pipeline/check_printed_citations.py
-          python3 -I pipeline/check_bike_refs.py
-          python pipeline/test_municipal_scope.py
+          bash pipeline/check_rendered_sources.sh
           python pipeline/check_reader.py
           python pipeline/check_editorial_flow.py
           python pipeline/check_illustrations.py

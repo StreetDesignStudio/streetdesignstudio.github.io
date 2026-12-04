@@ -37,6 +37,7 @@
   .panel { background: var(--sds-card); border-right: 1px solid var(--sds-border); display: flex; flex-direction: column; overflow: hidden; }
   .panel-r { border-right: none; border-left: 1px solid var(--sds-border); }
   .panel-head { padding: 11px 14px; border-bottom: 1px solid var(--sds-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1.panel-title { margin: 0; }
   .panel-title { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--sds-muted); text-transform: uppercase; }
   .panel-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
 
@@ -137,7 +138,7 @@
   <main class="main-col">
     <div class="plot-wrap">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <span class="panel-title">LIVE ENGINEERING PLOT HIERARCHY PREVIEW (WHITE SHEET · TRUE LINEWEIGHTS &amp; SCREENING)</span>
+        <h1 class="panel-title" aria-label="CTB Studio — live engineering plot hierarchy preview (white sheet · true lineweights and screening)">LIVE ENGINEERING PLOT HIERARCHY PREVIEW (WHITE SHEET · TRUE LINEWEIGHTS &amp; SCREENING)</h1>
         <span style="font-size:10.5px;font-weight:800;color:var(--sds-teal)" id="ctbFileLbl">SDS-PLAN.ctb</span>
       </div>
       <canvas id="plotCv" width="880" height="290"></canvas>

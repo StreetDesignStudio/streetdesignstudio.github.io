@@ -146,8 +146,13 @@ def collapse_truck_versions(page):
         return page
     details = etree.Element('details', {'id': 'plan-versions', 'class': 'sign-guidance'})
     etree.SubElement(details, 'summary').text = 'Plan versions and source records'
+    group = details
     for child in variants:
-        details.append(child)
+        if child.tag == 'h3' and (child.get('id') or '').startswith('plan-'):
+            group = etree.SubElement(details, 'section', {'class': 'sign-plan-version'})
+        elif child.tag in ('h2', 'h3'):
+            group = details
+        group.append(child)
     # Put the canonical CAD section and shared cart before the optional versions.
     root.append(details)
     rendered = escape(root.text or '', quote=False) + ''.join(

@@ -2,7 +2,7 @@
 :root{--sds-deep:#00242e;--sds-green:#00574a;--sds-sand:#eeeae0;--sds-line:#d3ded7}
 html,body{background:#eff2ee}
 #appRoot{--brand-slate:var(--sds-deep);--brand-emerald:var(--sds-green);--brand-cream:#f4f3ed;--border:var(--sds-line);--bg:#f7f8f5}
-#appRoot>header{background:#fff;border-bottom:1px solid var(--sds-line);box-shadow:0 1px 0 #d9e7df;gap:7px}
+#appRoot .app-main>header{background:#fff;border-bottom:1px solid var(--sds-line);box-shadow:0 1px 0 #d9e7df;gap:7px}
 .sds-site-brand{display:flex;align-items:center;flex:0 0 auto;width:120px;min-width:110px;padding-right:12px;border-right:1px solid var(--sds-line)}
 .sds-site-brand img{display:block;width:100%;height:auto;max-height:32px;object-fit:contain}
 #appRoot header .brand{gap:6px}
@@ -23,10 +23,10 @@ html,body{background:#eff2ee}
 #appRoot:fullscreen .stage-wrap,#appRoot.sds-maximized .stage-wrap{min-height:0}
 #appRoot.sds-library-hidden .workspace{grid-template-columns:0 minmax(0,1fr) minmax(300px,356px)}
 #appRoot.sds-library-hidden .palette{visibility:hidden;pointer-events:none;overflow:hidden}
-#appRoot .home-screen{background:radial-gradient(circle at 97% 0%,#dcefe0 0%,transparent 35%),#f5f4ee}
+#appRoot .home-screen{align-items:safe center;background:radial-gradient(circle at 97% 0%,#dcefe0 0%,transparent 35%),#f5f4ee}
 #appRoot .home-inner{max-width:1320px;margin-inline:auto}
 #appRoot .home-hero{border-bottom:2px solid var(--sds-green);padding-bottom:15px}
-#appRoot .home-hero h1{font-size:clamp(18px,2vw,27px);font-weight:800;letter-spacing:-.04em}
+#appRoot .home-hero h2{font-size:clamp(18px,2vw,27px);font-weight:800;letter-spacing:-.04em}
 #appRoot .task-grid{gap:10px}
 #appRoot .task-card{background:#fff;border:1px solid #c9d8ce;border-top:3px solid var(--sds-green);border-radius:6px}
 #appRoot .task-card:hover{border-color:var(--sds-green);background:#f9fcf8}
@@ -34,7 +34,7 @@ html,body{background:#eff2ee}
 #appRoot .task-title{letter-spacing:-.02em}
 #appRoot .quick-tile{border-color:#c9d8ce}
 #appRoot :where(button,a,input,select):focus-visible{outline:3px solid #ec8d46;outline-offset:2px}
-@media(max-width:1400px){#appRoot>header{overflow-x:auto;scrollbar-width:thin}#appRoot>header>*{flex-shrink:0}#appRoot>header>.spacer{flex:1}}
+@media(max-width:1400px){#appRoot .app-main>header{overflow-x:auto;scrollbar-width:thin}#appRoot .app-main>header>*{flex-shrink:0}#appRoot .app-main>header>.spacer{flex:1}}
 @media(max-width:920px){.sds-site-brand{width:100px;min-width:95px;padding-right:8px}#appRoot header .ladot-tag{display:none}}
 @media(max-width:720px){.sds-site-brand{width:85px;min-width:80px}.sds-app-controls{padding-left:4px}#appRoot header .sds-view-btn{padding:5px 6px}#appRoot.sds-library-hidden .workspace{grid-template-columns:0 minmax(0,1fr)}}
 /* Narrow workspaces: the two desktop side columns must not consume the

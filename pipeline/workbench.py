@@ -205,7 +205,7 @@ template: splash
   <div class="sds-hero">
     <div class="sds-hero-copy">
       <p class="sds-eyebrow"><span class="sds-status-dot"></span>STREET DESIGN STUDIO <span class="sds-eyebrow-sep">/</span> SOUTHERN CALIFORNIA</p>
-      <p class="sds-hero-lede">The working toolkit for transportation engineers. Find the right standard, automate the repetitive parts, and leave with something you can put in a plan.</p>
+      <p class="sds-hero-lede">Find a governing standard, check a design value, or prepare a drawing for your plans.</p>
       <div class="studio-search sds-search" aria-label="Search all standards">
         <label class="studio-search-label" for="studio-search-query">Find a standard, sign, detail, city, or CAD resource</label>
         <div class="home-search-wrap">
@@ -233,7 +233,7 @@ template: splash
   </div>
 
   <section class="sds-launch" aria-labelledby="sds-launch-title">
-    <div class="sds-section-top"><div><span class="sds-index">01 / START HERE</span><h2 id="sds-launch-title">What do you need to finish?</h2></div><p>Every route leads to a working tool or a specific source—not a generic information page.</p></div>
+    <div class="sds-section-top"><div><span class="sds-index">01 / START HERE</span><h2 id="sds-launch-title">What do you need to finish?</h2></div></div>
     <nav class="sds-outcomes" aria-label="Start a work task">
       <a class="sds-outcome sds-outcome-featured" href="{BASE}/blocklab/#workspace"><span class="sds-outcome-meta">DRAFT / DWG + PDF</span><strong>Work on a drawing</strong><span>Open the lightweight CAD canvas, use blocks and layers, and export.</span><em>CAD Workspace <b>↗</b></em></a>
       <a class="sds-outcome" href="{BASE}/blocklab/"><span class="sds-outcome-meta">CREATE / DYNAMIC DWG</span><strong>Make a CAD block</strong><span>Configure crosswalks, arrows, signs and other dynamic block families.</span><em>Open BlockLab <b>↗</b></em></a>
@@ -251,11 +251,11 @@ template: splash
   <section class="sds-reference-section" aria-labelledby="sds-reference-title">
     <div class="sds-section-top"><div><span class="sds-index">03 / VERIFY THE SOURCE</span><h2 id="sds-reference-title">Find what governs.</h2></div><p>Use the applicable issuing agency and original edition before finalizing design.</p></div>
     <div class="sds-reference-grid">
-      <div class="sds-place-block"><h3>Start with the location</h3><p>Jurisdiction first. Then standards, local details, and drawing requirements.</p><div class="studio-place-grid">{place}<!--home-agencies--></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
-      <div class="sds-topic-block"><h3>Or start with the treatment</h3><p>Follow the subject across manuals, standard plans, figures and related CAD resources.</p><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
+      <div class="sds-place-block"><h3>Start with the location</h3><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Common issuing agencies</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
+      <div class="sds-topic-block"><h3>Or start with the treatment</h3><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
     </div>
   </section>
   <section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
-  <footer class="sds-footer"><strong>STREET DESIGN STUDIO</strong><span>Practical tools for the everyday work of transportation design.</span><nav aria-label="About SDS"><a href="{BASE}/guide/">How SDS works</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Data provenance</a><a href="{BASE}/cad/">CAD library</a></nav></footer>
+  <footer class="sds-footer"><strong>STREET DESIGN STUDIO</strong><nav aria-label="About SDS"><a href="{BASE}/guide/">How SDS works</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Data provenance</a><a href="{BASE}/cad/">CAD library</a></nav></footer>
 </div>
 '''
