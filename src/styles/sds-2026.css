@@ -103,3 +103,30 @@ body:has([data-unified-map]) main>.content-panel:first-child{padding-top:.5rem}
 @media(max-width:760px){.sds-hero{grid-template-columns:1fr}.sds-graphic{min-height:11rem;max-height:14rem}.sds-hero-copy{order:0}.sds-graphic{order:1}.sds-reference-grid,.sds-hub-intro{grid-template-columns:1fr}.sds-section-top{align-items:start;flex-direction:column;gap:.35rem}.sds-outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}.sds-outcome{min-height:13rem}.sds-hub-intro nav{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.sds-outcomes,.sds-utility-grid{grid-template-columns:1fr}.sds-topic-grid{grid-template-columns:1fr 1fr}.sds-hub-intro nav{grid-template-columns:1fr}.sds-hero-actions>a{flex:1 1 100%}.sds-graphic{display:none}.sds-workbench-home .sds-place-block .home-map{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sds-outcome,.sds-hero-actions>a{transition:none}}
+
+
+/* The municipal atlas is a geographic workbench too, not a 96rem article.
+   Maintain an addressable inspector panel while maximizing cartographic area. */
+body:has([data-atlas]){--sl-content-width:100vw!important}
+body:has([data-atlas]) :is(.sidebar-pane,.right-sidebar-container,mobile-starlight-toc){display:none!important}
+body:has([data-atlas]) .main-frame{padding-inline-start:0!important}
+body:has([data-atlas]) .main-pane{width:100%!important;max-width:none!important;min-width:0}
+body:has([data-atlas]) main>.content-panel>.sl-container{max-width:none!important;width:100%!important;padding-inline:clamp(.5rem,1vw,1.1rem)!important}
+body:has([data-atlas]) .sl-markdown-content{max-width:none!important}
+body:has([data-atlas]) .atlas{width:100%;max-width:none;margin-inline:0}
+body:has([data-atlas]) .atlas-workspace{grid-template-columns:minmax(0,1fr) minmax(19rem,27%);width:100%;max-width:none}
+body:has([data-atlas]) #atlas-map{height:clamp(30rem,73dvh,66rem)}
+body:has([data-atlas]) .atlas-report{max-height:clamp(30rem,76dvh,68rem)}
+@media(max-width:760px){
+ body:has([data-atlas]) .atlas-workspace{grid-template-columns:minmax(0,1fr)}
+ body:has([data-atlas]) #atlas-map{height:clamp(22rem,59dvh,45rem)}
+ body:has([data-atlas]) .atlas-report{max-height:none}
+}
+/* Concept exporter is a geographic production tool; give its data grid room. */
+body:has([data-concept-export]){--sl-content-width:100vw!important}
+body:has([data-concept-export]) :is(.sidebar-pane,.right-sidebar-container,mobile-starlight-toc){display:none!important}
+body:has([data-concept-export]) .main-frame{padding-inline-start:0!important}
+body:has([data-concept-export]) .main-pane{width:100%!important;max-width:none!important;min-width:0}
+body:has([data-concept-export]) main>.content-panel>.sl-container{max-width:none!important;width:100%!important;padding-inline:clamp(.75rem,2vw,2rem)!important}
+body:has([data-concept-export]) .sl-markdown-content{max-width:none!important}
+body:has([data-concept-export]) .concept-export{width:100%;max-width:none!important}
