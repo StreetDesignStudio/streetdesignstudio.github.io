@@ -12,6 +12,10 @@ on:
       - 'pipeline/brand_shell.py'
       - 'src/components/Header.astro'
       - 'pipeline/test_cad_entry_browser.py'
+      - 'public/blocklab/sds-shell.css'
+      - 'public/js/reference-tools.js'
+      - 'pipeline/test_sheet_viewer.py'
+      - 'pipeline/test_ladot_drawings.py'
       - 'data/illustrations/dimensioned-lane-vehicle.json'
       - 'src/content/docs/bulletins/caltrans-dib-*.md'
       - 'src/content/docs/bulletins/lane-widths.md'
@@ -111,6 +115,12 @@ jobs:
           python -m pip install selenium
           python pipeline/test_cad_entry_browser.py
           python -I pipeline/check_links.py
+      - name: Verify sheet export feedback and native PDF fidelity
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
+        run: |
+          python -m pip install selenium
+          python pipeline/test_ladot_drawings.py
+          python pipeline/test_sheet_viewer.py
       - name: Preserve exact placement and integration evidence
         if: always()
         uses: actions/upload-artifact@v4
