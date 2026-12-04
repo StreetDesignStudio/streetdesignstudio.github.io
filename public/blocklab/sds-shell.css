@@ -37,4 +37,34 @@ html,body{background:#eff2ee}
 @media(max-width:1400px){#appRoot>header{overflow-x:auto;scrollbar-width:thin}#appRoot>header>*{flex-shrink:0}#appRoot>header>.spacer{flex:1}}
 @media(max-width:920px){.sds-site-brand{width:100px;min-width:95px;padding-right:8px}#appRoot header .ladot-tag{display:none}}
 @media(max-width:720px){.sds-site-brand{width:85px;min-width:80px}.sds-app-controls{padding-left:4px}#appRoot header .sds-view-btn{padding:5px 6px}#appRoot.sds-library-hidden .workspace{grid-template-columns:0 minmax(0,1fr)}}
+/* Narrow workspaces: the two desktop side columns must not consume the
+   drawing area. Keep DOM order (library, drawing, properties) and all tools;
+   the workspace scrolls vertically while dense CAD ribbons scroll locally. */
+@media(max-width:760px){
+  #appRoot .workspace{
+    display:flex;flex-direction:column;min-height:0;min-width:0;
+    overflow-x:hidden;overflow-y:auto
+  }
+  #appRoot .workspace>.palette{
+    flex:0 0 190px;min-height:0;overflow:hidden;
+    border-right:0;border-bottom:1px solid var(--sds-line)
+  }
+  #appRoot .workspace>.palette .pal-list{min-height:0}
+  #appRoot.sds-library-hidden .workspace>.palette{display:none}
+  #appRoot .workspace>.stage-wrap{
+    flex:0 0 auto;height:clamp(400px,65dvh,680px);min-width:0
+  }
+  #appRoot .workspace .stage{min-height:180px}
+  #appRoot .workspace>.inspector{
+    flex:0 0 clamp(340px,55dvh,600px);min-height:0;
+    border-left:0;border-top:1px solid var(--sds-line)
+  }
+  #appRoot .workspace .ws-bar{
+    flex-wrap:nowrap;overflow-x:auto;min-height:36px;scrollbar-width:thin
+  }
+  #appRoot .workspace .ws-bar>*{flex-shrink:0}
+  #appRoot .workspace .stage-bar{overflow-x:auto;scrollbar-width:thin}
+  #appRoot .workspace .ws-cmd-in{min-width:0}
+  #appRoot .workspace .ws-cmd-auto{left:0;min-width:0;width:min(360px,100%);max-width:100%}
+}
 @media(prefers-reduced-motion:reduce){#appRoot .task-card{transition:none}}
