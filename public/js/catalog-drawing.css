@@ -21,3 +21,9 @@
 @media(max-width:44rem) {
   .cad-hub-card > .catalog-thumb { height:3.6rem; }
 }
+.pv-imgs > .catalog-thumb { width:100%; height:180px; }
+.pv-tip.many .catalog-thumb { height:110px; }
+.pv-tip.nine .catalog-thumb { height:90px; }
+.sref-tip > .catalog-thumb { display:block; width:130px; height:130px; margin:0 auto 6px; }
+.bc-thumb > .catalog-thumb { width:100%; height:100%; }
+.legend-grid .catalog-thumb { width:82%; height:66%; }

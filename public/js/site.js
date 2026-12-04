@@ -33,7 +33,8 @@ window.__ready(() => {
   function show(a) {
     cur = a;
     tip.querySelector('img').src = a.dataset.svg;
-    tip.querySelector('span').textContent = a.textContent;
+    tip.lastElementChild.textContent = a.textContent;
+    watchCatalogTip(tip);
     const r = a.getBoundingClientRect();
     const top = r.bottom + 8 + 170 > innerHeight ? r.top - 178 : r.bottom + 8;
     tip.style.left = Math.min(innerWidth - 180, Math.max(8, r.left + r.width / 2 - 85)) + 'px';
@@ -80,6 +81,7 @@ window.__ready(() => {
     ptip.className = 'pv-tip' + (many ? ' many' + (e.i.length > 4 ? ' nine' : '') : '');
     ptip.innerHTML = `<div class="pv-imgs">${e.i.map((x) => `<img alt="" src="${BASEP + x}">`).join('')}</div><div class="pv-t"></div>`;
     ptip.querySelector('.pv-t').textContent = e.t;
+    watchCatalogTip(ptip);
     placeP(a, many ? (e.i.length > 4 ? 330 : 300) : 260, many ? (e.i.length > 4 ? 340 : 260) : 230);
     ptip.classList.add('on');
   }
@@ -532,8 +534,13 @@ window.__ready(() => {
 
 // Published catalog pages can upgrade their existing CAD rows without rewriting their HTML.
 const catalogDrawings = () => import('/js/catalog-drawing.js');
+function watchCatalogTip(region) {
+  if (region.querySelector('img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]')) {
+    catalogDrawings().then(api => api.watch(region));
+  }
+}
 window.__ready(() => {
-  if (document.querySelector('.cad-preview,.block-card,.sgrid,.sdetail,.cad-hub-card')) {
+  if (document.querySelector('.cad-preview,.block-card,.sgrid,.sdetail,.cad-hub-card,[data-sign-cart],script[src*="/js/block-cart.js"]')) {
     catalogDrawings().then(api => api.enhance());
   }
 });

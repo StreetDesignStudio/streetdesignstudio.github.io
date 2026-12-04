@@ -34,7 +34,8 @@ export function identity(image) {
   const selected = card?.querySelector('[data-catalog-hand]')?.value;
   if (selected) return {id: selected};
   const control = row?.querySelector(':scope > .cad-file-action [data-cart-select]');
-  return {path, id: control?.dataset.cartSelect || card?.querySelector('[data-block-add]')?.dataset.blockAdd};
+  const cell = image.closest('[data-legend-cell][data-record-id]');
+  return {path, id: control?.dataset.cartSelect || card?.querySelector('[data-block-add]')?.dataset.blockAdd || cell?.dataset.recordId};
 }
 
 // The buffer covers the viewport. Zoom and pan replot the paths at the requested scale.
@@ -140,14 +141,17 @@ const onScreen = new IntersectionObserver(entries => {
   drain();
 }, {rootMargin:'100px'});
 
+function forget(slot) {
+  onScreen.unobserve(slot);
+  queued.delete(slot);
+  thumbnails.get(slot)?.plot?.remove();
+  thumbnails.delete(slot);
+}
+
 function refresh(image) {
   let slot = image.parentElement;
   if (slot?.classList.contains('catalog-thumb')) {
-    const entry = thumbnails.get(slot);
-    onScreen.unobserve(slot);
-    queued.delete(slot);
-    entry?.plot?.remove();
-    thumbnails.delete(slot);
+    forget(slot);
     slot.replaceWith(image);
   }
   if (!identity(image)) return;
@@ -155,15 +159,54 @@ function refresh(image) {
   slot.className = 'catalog-thumb';
   image.replaceWith(slot);
   slot.append(image);
-  thumbnails.set(slot, {image});
+  thumbnails.set(slot, {image, path:image.getAttribute('src')});
   onScreen.observe(slot);
 }
 
+let stylesheet;
+function stylePlots() {
+  if (stylesheet) return;
+  stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = '/js/catalog-drawing.css';
+  document.head.append(stylesheet);
+}
+
+const watched = new WeakSet();
+// Hover previews and carts replace their contents. Observe only those small regions.
+export function watch(region) {
+  if (!region || watched.has(region)) return;
+  watched.add(region);
+  stylePlots();
+  const sync = image => {
+    const entry = thumbnails.get(image.parentElement);
+    if (entry?.path === image.getAttribute('src')) return;
+    if (entry || image.matches(sources)) refresh(image);
+  };
+  function matches(element, selector, visit) {
+    if (element.nodeType !== Node.ELEMENT_NODE) return;
+    if (element.matches(selector)) visit(element);
+    element.querySelectorAll(selector).forEach(visit);
+  }
+  new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes') { sync(change.target); continue; }
+      for (const node of change.removedNodes) matches(node, '.catalog-thumb', slot => {
+        if (!slot.isConnected) forget(slot);
+      });
+      for (const node of change.addedNodes) matches(node, sources, image => {
+        if (region.contains(image)) sync(image);
+      });
+    }
+  }).observe(region, {subtree:true, childList:true, attributes:true, attributeFilter:['src']});
+  region.querySelectorAll(sources).forEach(sync);
+}
+
 export function enhance() {
-  const style = document.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = '/js/catalog-drawing.css';
-  document.head.append(style);
+  stylePlots();
+  const carts = () => document.querySelectorAll('[data-legend-grid],.bc-items').forEach(watch);
+  carts();
+  document.addEventListener('DOMContentLoaded', carts, {once:true});
   for (const card of document.querySelectorAll('.block-card:has(.block-actions.handed)')) {
     const hand = document.createElement('select');
     hand.dataset.catalogHand = '';

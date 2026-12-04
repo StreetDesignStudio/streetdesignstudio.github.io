@@ -105,6 +105,15 @@ def run(base, chrome):
         assert not lightbox.get_by_text('Open in BlockLab').is_visible()
         page.keyboard.press('Escape')
 
+        fifteen = 'fp-signs-1b8b4'
+        pick = page.locator('[data-primary-cad] [data-cart-select="' + fifteen + '"]')
+        pick.evaluate('e=>{for(let n=e;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true}')
+        pick.check()
+        page.locator('[data-cart-open]').click()
+        sign_cart = page.locator('dialog[data-cart-dialog][open]')
+        check_plot(sign_cart.locator('[data-legend-cell][data-record-id="' + fifteen + '"]'),fifteen)
+        sign_cart.locator('[data-cart-close]').click()
+
         speed = page.locator('.mfig a[href="/figs/cad-blocks/speed-35.webp"]').first
         check_plot(speed,native)
         speed.click()
@@ -129,6 +138,10 @@ def run(base, chrome):
         viewer.get_by_role('button',name='Add to cart').click()
         assert viewer.get_by_role('button',name='In cart · remove').is_visible()
         viewer.get_by_role('button',name='Close').click()
+        page.locator('.bc-launch').click()
+        block_cart = page.locator('.bc-drawer')
+        check_plot(block_cart.locator('.bc-thumb'), 'CT-A24A-TYPE-IV-R')
+        block_cart.get_by_role('button',name='Close cart').click()
         card.get_by_role('combobox').select_option('CT-A24A-TYPE-IV-L')
         check_plot(card,'CT-A24A-TYPE-IV-L')
         assert card.locator('a[download]').count() == 2
@@ -161,6 +174,20 @@ def run(base, chrome):
         page.locator('#sq').fill('')
         assert modified.locator('.simg img').get_attribute('src').startswith('/signs/')
         assert not modified.locator('canvas').count()
+
+        hover = page.locator('a[href="/signs/r2-1/#plan-r2-135"]').first
+        hover.evaluate('e=>{for(let n=e;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true}')
+        def hover_link(link):
+            page.mouse.move(1,1)
+            link.evaluate('e=>e.scrollIntoView({block:"center",behavior:"instant"})')
+            page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+            link.hover()
+        hover_link(hover)
+        tip = page.locator('.pv-tip.on')
+        check_plot(tip, native)
+        hover_link(page.locator('a.scard[href="/signs/r1-1/"]').first)
+        tip.locator('img[src="/signs/R1-1.svg"]').wait_for()
+        assert not tip.locator('canvas').count()
 
         # Reject changed geometry, clearly surface it in the zoom viewer, then recover in place.
         identity = 'official-r2-1'

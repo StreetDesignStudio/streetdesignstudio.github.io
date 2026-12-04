@@ -14,7 +14,7 @@
     },
     "data/reference/blocklab-vector-script-revisions.json": {
       "before": null,
-      "after": "786de7108ef5e0e1df7e081c27ce1ca08b2d4a2a842044e48c8beb2e12937783"
+      "after": "97fd7cd424b9dd3df7991c6140d98dd5925fcaf58f63f5907f6bc80b74054fcd"
     },
     "data/reference/targeted-release.json": {
       "before": "22a2fb38b70f3dd3f3fff26cfee846fa28b80b7cbaff1b50ae55b89fa5a3168b",
@@ -34,7 +34,7 @@
     },
     "pipeline/test_catalog_vector_previews_browser.py": {
       "before": null,
-      "after": "c2db42f12c6ac1076f1b789175e9e5b328759440ce3ce6d394cac013b3bf65a2"
+      "after": "8413522b912383135f2b0881da96bce2c75b086ca7549f886310562971652138"
     },
     "public/blocklab/catalog-runtime.js": {
       "before": "572f9a264b63ab04a6d714ba7bf70432cdff5a845777fa738786fd9995face97",
@@ -58,15 +58,15 @@
     },
     "public/js/catalog-drawing.css": {
       "before": null,
-      "after": "92f48152abea99963dfbb14eb0fa7ceb4be3fa816bcfc73c8b7cc3061784cc55"
+      "after": "a7d7ed1e92c1d780e66980c42e0d48dc5eae40dcf2b6def9d1ea7f93d218eb3a"
     },
     "public/js/catalog-drawing.js": {
       "before": null,
-      "after": "a3e148c273f3a80aed9fd7297bda466d64aeddd4dce7e9501bd126e91417f8b5"
+      "after": "c745a0f4c968fcd8f4ca03f34b6595921906b227cf30b0dba62a198e055d12ab"
     },
     "public/js/site.js": {
       "before": "ad2b284bc6b00b353d25df2e4ad80f6c22d32215c7e3a278e80c58ec18533782",
-      "after": "4cdf84b0e25f22e9868bbe58eadc0b7d5175e6b6e8bb7f0a610a591ead4990a0"
+      "after": "0dd251027a5e4dfaeb84c8bea95beb28ea87d857870bfb49ec90050649155c3e"
     }
   },
   "operations": [
@@ -88,5 +88,5 @@
       "source": "data/reference/blocklab-vector-script-revisions.json"
     }
   ],
-  "checksum": "e9be52ca122b6df8215fbddeba4b80b03ec76d819b94ddf3c5848ae6b307f0fe"
+  "checksum": "a747cd3e20d3213436eeb50cdb7f8818b4a96eae60a60d224abde79bd80ca4a0"
 }
