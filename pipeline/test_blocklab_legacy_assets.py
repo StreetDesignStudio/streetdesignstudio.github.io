@@ -58,6 +58,8 @@ class ProjectReferences(unittest.TestCase):
                 expected.add('CENTER')
             self.assertEqual(set(family['codes']), expected)
             self.assertEqual(published['items'], {name: self.project_items[name] for name in expected})
+            self.assertEqual(family['title'], PROJECT_FAMILIES[family['id']])
+            self.assertEqual(family['labels'], {name: self.project_items[name]['label'] for name in expected})
 
     def test_rebuild_restores_newly_source_only_state_from_original(self):
         prepare_legacy_assets(self.public, self.rows)
@@ -71,7 +73,8 @@ class ProjectReferences(unittest.TestCase):
             self.assertIn('6-LOOP', family['codes'])
 
     def test_invalid_last_source_leaves_packs_and_references_untouched(self):
-        (self.previews / (PROJECT_FAMILIES[-1] + '.json')).write_text('{"blockName":"wrong","items":{}}')
+        last = next(reversed(PROJECT_FAMILIES))
+        (self.previews / (last + '.json')).write_text('{"blockName":"wrong","items":{}}')
         with self.assertRaisesRegex(ValueError, 'Invalid original'):
             prepare_legacy_assets(self.public, self.rows)
         self.assertEqual(len(list(self.drawings.glob('*.dwg'))), len(RETIRED_FAMILIES))

@@ -71,7 +71,7 @@ function referenceTransform(p) {
   const origin = world(-fit.x / fit.s, -fit.y / fit.s);
   // XCLIP uses coordinates of the source DWG. A small margin admits edge lineweights and
   // gives a finite clipping window for single-line blocks. The separate source caption sits outside.
-  const pad = Math.max(0.001, Math.min(0.05, 0.005 * fit.s * Math.max(x1 - x0, y1 - y0)));
+  const pad = p.row.kind === 'sign' ? 0.015 : Math.max(0.001, Math.min(0.05, 0.005 * Math.max(x1 - x0, y1 - y0)));
   const clip = [x0*fit.s+fit.x-pad, y0*fit.s+fit.y-pad, x1*fit.s+fit.x+pad, y1*fit.s+fit.y+pad];
   const corners = [[x0,y0], [x0,y1], [x1,y0], [x1,y1]].map(([u,v]) => world(u,v));
   return {origin, sx: sx / fit.s, sy: scale / fit.s, rot, clip, corners};
@@ -123,6 +123,12 @@ function addReferences(text, placements, hasBase) {
     definitions.push([[0,'BLOCK'],[5,handle()],[330,owner],[100,'AcDbEntity'],[8,'0'],[100,'AcDbBlockBegin'],
       [2,name],[70,20],[10,0],[20,0],[30,0],[3,name],[1,'sources/' + row.sha256 + '.dwg']]);
     definitions.push([[0,'ENDBLK'],[5,handle()],[330,owner],[100,'AcDbEntity'],[8,'0'],[100,'AcDbBlockEnd']]);
+    // The native sign caption lives on a separate layer. Persist an xref-layer override as well
+    // as the clip, so CAD font substitution cannot reflow a long catalog code into the sign face.
+    if (row.kind === 'sign') {
+      const caption = name + '|P-SIGN-TEXT';
+      addTableRecord('LAYER', caption, [[100,'AcDbLayerTableRecord'],[2,caption],[70,17],[62,-7],[6,'Continuous'],[290,0]]);
+    }
     registered.set(row.sha256, name);
     return name;
   }
@@ -169,6 +175,7 @@ function addReferences(text, placements, hasBase) {
   }
   headerValue(header, '$HANDSEED', [[5,handle()]]);
   headerValue(header, '$INSUNITS', [[70,2]]);
+  headerValue(header, '$VISRETAIN', [[70,1]]);
   headerValue(header, '$XCLIPFRAME', [[280,0]]);
   if (extentMin && extentMax) {
     for (const [name, extent] of [['$EXTMIN',extentMin],['$EXTMAX',extentMax],['$LIMMIN',extentMin],['$LIMMAX',extentMax]]) {

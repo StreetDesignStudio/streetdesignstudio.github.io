@@ -66,7 +66,10 @@ jobs:
         run: node pipeline/test_sign_cart_worker.mjs
       - name: Verify published BlockLab records match the CAD catalogs
         if: steps.prepare.outputs.mode == 'fast'
-        run: python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
+        run: |
+          python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
+          python -m pip install playwright ezdxf pypdf
+          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --chrome "$(command -v google-chrome)"
       - name: Preserve focused publication receipt
         if: steps.prepare.outputs.mode == 'fast'
         uses: actions/upload-artifact@v4
@@ -236,11 +239,7 @@ jobs:
       - name: Verify BlockLab previews and native downloads in Chrome
         run: |
           python -m pip install playwright ezdxf pypdf
-          python -m http.server 4174 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/blocklab-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid"' EXIT
-          curl --fail --silent --retry 5 --retry-connrefused --output /dev/null http://127.0.0.1:4174/blocklab/
-          python pipeline/test_blocklab_catalog_parity_browser.py --base-url http://127.0.0.1:4174 --chrome "$(command -v google-chrome)"
+          python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --all-geometry --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map
         if: ${{ !cancelled() && steps.site_build.outcome == 'success' }}
         id: map_browser

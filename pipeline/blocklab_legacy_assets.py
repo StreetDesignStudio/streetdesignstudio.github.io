@@ -17,9 +17,15 @@ DESIGN_PACKS = (
     'POLES', 'HEADS', 'LIGHTING', 'DETECTION', 'CABINETS', 'OVERHEAD',
     'SIGNPOSTS', 'ANNOT', 'SITE', 'SURVEY',
 )
-PROJECT_FAMILIES = tuple('DYNBLK-DRV-' + name for name in (
-    'SIG-POLES', 'SIG-HEADS', 'DETECTORS', 'MARKINGS', 'SIGNS', 'SITE-UTIL', 'ANNOT',
-))
+PROJECT_FAMILIES = {
+    'DYNBLK-DRV-SIG-POLES': 'DRIVE · SIGNAL POLES, MAST ARMS & LUMINAIRES',
+    'DYNBLK-DRV-SIG-HEADS': 'DRIVE · SIGNAL HEADS, PED HEADS & CABINETS',
+    'DYNBLK-DRV-DETECTORS': 'DRIVE · LOOPS & TRAFFIC DETECTORS',
+    'DYNBLK-DRV-MARKINGS': 'DRIVE · PAVEMENT MARKINGS, ARROWS & CALMING',
+    'DYNBLK-DRV-SIGNS': 'DRIVE · PLAN SIGNS & SIGN POSTS',
+    'DYNBLK-DRV-SITE-UTIL': 'DRIVE · SITE, UTILITY, TRANSIT & SURVEY',
+    'DYNBLK-DRV-ANNOT': 'DRIVE · PLAN DRAFTING & ANNOTATION SYMBOLS',
+}
 RETIRED_FAMILIES = (
     *(f'DYNBLK-SIGN-{name}' for name in SIGN_PACKS),
     *(f'DYNBLK-SDS-{name}' for name in DESIGN_PACKS),
@@ -84,7 +90,7 @@ def prepare_legacy_assets(public, blocks):
     destination = public / 'blocklab/project-sources'
     cache = public.parent / '.standards/blocklab-project-sources'
     originals, references, families = {}, {}, []
-    for family in PROJECT_FAMILIES:
+    for family, title in PROJECT_FAMILIES.items():
         raw = load_project_source(public, cache, family)
         data = json.loads(raw)
         if data['blockName'] != family or not isinstance(data['items'], dict) or not data['items']:
@@ -106,7 +112,8 @@ def prepare_legacy_assets(public, blocks):
         filename = family + '.json'
         originals[filename] = raw
         references[filename] = json_bytes({**data, 'items': kept})
-        families.append({'id': family, 'codes': list(kept)})
+        families.append({'id': family, 'title': title, 'codes': list(kept),
+                         'labels': {code: item['label'] for code, item in kept.items()}})
 
     # Validate all seven original families before changing the public folder.
     # The full JSON outside public lets retries restore a reference if a native

@@ -12,6 +12,11 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from .blocklab_legacy_assets import PROJECT_FAMILIES, RETIRED_FAMILIES
+else:
+    from blocklab_legacy_assets import PROJECT_FAMILIES, RETIRED_FAMILIES
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -30,6 +35,22 @@ def local_path(url, storage):
 
 def read(site, relative):
     return json.loads((site / relative).read_text())
+
+
+def check_retired_routes(site):
+    drawings = site / 'blocklab/dwg'
+    for family in RETIRED_FAMILIES:
+        for path in [drawings / (family + '.dwg'), drawings / 'previews' / (family + '.json')]:
+            assert not path.exists(), f'Retired catalog alternative still published: {path}'
+    sources = site / 'blocklab/project-sources'
+    families = read(sources, 'index.json')['families']
+    assert {row['id'] for row in families} == set(PROJECT_FAMILIES)
+    for row in families:
+        codes = row['codes']
+        bundle = read(sources, row['id'] + '.json')
+        assert len(set(codes)) == len(codes) and set(codes) == bundle['items'].keys(), row['id']
+        if row['id'] == 'DYNBLK-DRV-DETECTORS':
+            assert '6-X24-BUS-LOOP' in codes and '6-LOOP' not in codes, 'Original and remapped project references mixed'
 
 
 def expected_artifacts(site):
@@ -66,6 +87,7 @@ def expected_artifacts(site):
 
 def verify(site, published=False):
     storage = json.loads((ROOT / 'data/reference/storage.json').read_text())['shards']
+    check_retired_routes(site)
     records = read(site, 'data/blocklab-catalog.json')['blocks']
     by_id = {r['id']: r for r in records}
     assert len(by_id) == len(records), 'BlockLab merged two distinct catalog block identities'
