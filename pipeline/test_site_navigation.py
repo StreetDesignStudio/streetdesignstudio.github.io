@@ -376,6 +376,47 @@ def verify_inline_figures(driver, base):
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, 'dialog.studio-visual-dialog[open]'))
 
 
+
+
+def verify_technical_figure_scale(driver, base):
+    """Rendered-size regression: engineering labels must not live in 96px thumbnails."""
+    from selenium.webdriver.support.ui import WebDriverWait
+    wait = WebDriverWait(driver, 12)
+    measured = []
+    for width, height in ((1920, 1080), (1440, 900), (390, 844)):
+        driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+            "width": width, "height": height, "deviceScaleFactor": 1,
+            "mobile": width < 500,
+        })
+        driver.get(base + "ca-mutcd/3b/")
+        figure = driver.find_element(By.CSS_SELECTOR, ".mfig-inline.multi .mfig img")
+        driver.execute_script("""
+            let el=arguments[0];while(el){if(el.tagName==='DETAILS')el.open=true;el=el.parentElement;}
+        """, figure)
+        wait.until(lambda d: figure.rect["width"] > 0)
+        px = figure.rect["width"]
+        assert px >= (390 if width >= 1440 else 200), (
+            "MUTCD figure too small at reader scale", width, px)
+        assert driver.execute_script("return document.documentElement.scrollWidth") <= width + 1, (
+            "MUTCD horizontal overflow", width)
+        measured.append(("MUTCD Figure 3B-1", width, round(px)))
+
+        driver.get(base + "bulletins/lane-widths/")
+        table = driver.find_element(By.CSS_SELECTOR, ".sds-lane-table-scroll")
+        assert table.is_displayed(), "Lane-width table has no independent scroll viewport"
+        diagram = table.find_element(By.CSS_SELECTOR, "figure.row-diagram img")
+        driver.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})", diagram)
+        wait.until(lambda d: diagram.get_property("naturalWidth") > 900)
+        px = diagram.rect["width"]
+        assert px >= 220, ("Lane comparison source diagram too small", width, px)
+        assert "/thumbs/" not in diagram.get_attribute("src"), "Table displays a low-resolution thumbnail"
+        assert driver.execute_script("return document.documentElement.scrollWidth") <= width + 1, (
+            "Lane comparison horizontal overflow", width)
+        measured.append(("Lane-width source diagram", width, round(px)))
+
+    print("Readable-figure geometry samples:", measured)
+    capture_review(driver, "figure-scale-mobile390-lane-table.png")
+
 if __name__ == "__main__":
     options = webdriver.ChromeOptions()
     for flag in ("--headless=new", "--no-sandbox", "--disable-dev-shm-usage"):
@@ -392,4 +433,5 @@ if __name__ == "__main__":
         verify_header(browser, origin + "details/pasadena/pasadena-std-plans-s-709/", "Pasadena")
         verify_agency_exit(browser, origin)
         verify_inline_figures(browser, origin)
+        verify_technical_figure_scale(browser, origin)
     print("Verified navigation, bounded settings, reading preferences and agency exit at phone, tablet and desktop widths.")
