@@ -73,8 +73,32 @@ def verify_homepage(home, dist):
     lookup = search.getparent()
     assert 'quick-lookup' in lookup.get('class', '').split() and lookup.get('data-mode') == 'unified'
     assert lookup.xpath('./div[@class="ql-res" and @role="listbox"]'), 'Search suggestion hook missing'
-    journeys = home.xpath('//nav[@aria-label="Choose a workspace"]/a/@href')
-    assert journeys == [BASE+'/guides/', BASE+'/map/', BASE+'/cad/'], journeys
+    # Verify the current task-first navigation, not the retired three-card layout.
+    # These four links are direct actions, so keep them in the primary task nav.
+    journeys = home.xpath('//main//nav[@aria-label="Start a work task"]')
+    assert len(journeys) == 1, 'Homepage must have one primary task navigation'
+    cards = journeys[0].xpath('./a')
+    expected = [
+        ('/blocklab/#workspace', 'Work on a drawing'),
+        ('/blocklab/', 'Make a CAD block'),
+        ('/bulletins/lane-widths/', 'Check a design value'),
+        ('/map/', 'Get street data'),
+    ]
+    actual = [(a.get('href'), ' '.join(a.xpath('./strong')[0].text_content().split())
+               if a.xpath('./strong') else '') for a in cards]
+    assert actual == [(BASE + href, label) for href, label in expected], actual
+    for card in cards:
+        assert card.xpath('./em') and card.xpath('./em')[0].text_content().strip(), card.get('href')
+        assert not card.xpath('ancestor-or-self::*[@hidden or @aria-hidden="true"]'), card.get('href')
+        # A workspace hash may be interpreted by the app rather than a static ID.
+        path = dist / urlsplit(card.get('href')).path.removeprefix(BASE).strip('/') / 'index.html'
+        assert path.is_file(), ('Homepage task destination missing', path)
+    guide_links = home.xpath('//main//section[@aria-labelledby="sds-reference-title"]//a[@href=$url]',
+                             url=BASE+'/guides/')
+    assert len(guide_links) == 1 and 'Browse design guides' in guide_links[0].text_content(), \
+        'Find what governs must offer direct access to the design guides'
+    assert not guide_links[0].xpath('ancestor-or-self::*[@hidden or @aria-hidden="true"]')
+    assert (dist/'guides/index.html').is_file(), 'Design guides destination missing'
     assert home.xpath('//form[@method="get" and @action=$url]/select[@name="city" and @required]',
                       url=BASE+'/map/'), 'Municipality picker must retain its map GET route'
     for path in ('topics/bikeways/', 'regions/', 'sources/', 'tools/#calculators'):
