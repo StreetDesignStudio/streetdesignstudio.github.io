@@ -1,6 +1,7 @@
 /* Engineering geometry is a separate reference family, never an observation-year filter. */
 import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js';
 import {referenceState} from './state.js';
+import {matchCadSymbol} from './cad-symbols.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=value=>typeof value==='string'?value:value?.name||value?.title||'';
 export async function createReferenceLayers(ctx) {
@@ -15,8 +16,11 @@ export async function createReferenceLayers(ctx) {
   function downloads(spec){return Object.entries(spec.downloads||{}).map(([kind,value])=>{const href=safeURL(typeof value==='string'?value:value?.url,ctx.siteBase);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(kind.toUpperCase())}</a>`:'';}).filter(Boolean).join(' · ');}
   for(const spec of entries){
     if(!spec.id||specs.has(spec.id))continue;specs.set(spec.id,spec);
+    if(!isReady(spec))continue;
+    const sym=(spec.geom||spec.geometry)==='point'?matchCadSymbol(spec,null):null;
+    const symImg=sym?`<img class="esri-cad-sym" src="${esc(ctx.siteURL(sym.svg))}" alt="" width="14" height="14">`:'';
     const row=document.createElement('div');row.className='um-reference-row';
-    row.innerHTML=`<label><input type="checkbox" data-ref-layer="${esc(spec.id)}" ${isReady(spec)?'':'disabled'}><span>${esc(spec.name||spec.title||spec.id)}</span></label><small>${esc(spec.sourceDate||'Source vintage unreported')}${Number.isFinite(spec.count)?' · '+Number(spec.count).toLocaleString()+' '+esc(spec.countUnit||'features'):''}</small><div class="um-downloads">${downloads(spec)}</div><small data-ref-status>${isReady(spec)?'Engineering reference · loads when selected':'Download available; web layer is not published'}</small>`;
+    row.innerHTML=`<label><input type="checkbox" data-ref-layer="${esc(spec.id)}">${symImg}<span>${esc(spec.name||spec.title||spec.id)}</span></label><small>${esc(spec.sourceDate||'Source vintage unreported')}${Number.isFinite(spec.count)?' · '+Number(spec.count).toLocaleString()+' '+esc(spec.countUnit||'features'):''}</small><div class="um-downloads">${downloads(spec)}</div><small data-ref-status>Engineering reference · loads when selected</small>`;
     const input=row.querySelector('input');input.onchange=()=>set(spec.id,input.checked);
     host.append(row);spec.row=row;
   }
@@ -25,12 +29,14 @@ export async function createReferenceLayers(ctx) {
     spec.row.querySelector('input').checked=value;
     if(value&&!owned.has(id)){
       const ids=[];
+      const sym=(spec.geom||spec.geometry)==='point'?matchCadSymbol(spec,null):null;
+      const loadedSym=sym&&map.hasImage(sym.key)?sym:null;
       for(const [part,tiles] of tileSets(spec).entries()){
        const source='reference-'+id+'-'+part;
        ctx.prepareArchive?.(safeURL(tiles.url,ctx.siteBase));
        map.addSource(source,referenceSource(tiles,ctx.siteBase));
        for(const [i,sourceLayer] of [].concat(tiles.sourceLayer).entries()){
-        const layerId=source+'-'+i,layer=referenceStyleLayer(spec,tiles,source,sourceLayer,layerId);
+        const layerId=source+'-'+i,layer=referenceStyleLayer(spec,tiles,source,sourceLayer,layerId,loadedSym);
         map.addLayer(layer,map.getLayer('sss-overlay-anchor')?'sss-overlay-anchor':undefined);ids.push(layerId);
        }
       }
