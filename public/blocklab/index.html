@@ -201,6 +201,7 @@
   .stage-wrap.paper { background: var(--cad-paper); }
   .stage { flex: 1 1 auto; position: relative; overflow: hidden; min-height: 0; width: 100%; }
   canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  canvas.select-mode { cursor: default; }
   canvas.panning { cursor: grabbing; }
   canvas.hover-grip { cursor: pointer; }
   canvas.drag-grip { cursor: move; }
@@ -2645,6 +2646,7 @@ function setAppMode(mode) {
   closeCtxMenu(); closePopover();
   syncModeTabs();
   document.body.classList.toggle('mode-workspace', mode === 'workspace');
+  if (typeof cv !== 'undefined' && cv) cv.classList.toggle('select-mode', mode !== 'workspace' || ws.tool === 'select');
   document.getElementById('wsBar').classList.toggle('open', mode === 'workspace');
   document.getElementById('wsCmdBar')?.classList.toggle('open', mode === 'workspace');
   document.getElementById('wsInspTabs')?.classList.toggle('hidden', mode !== 'workspace');
@@ -4329,6 +4331,7 @@ function rotateSelectedWsItem(deltaDeg) {
 }
 
 function syncWsToolbar() {
+  if (typeof cv !== 'undefined' && cv) cv.classList.toggle('select-mode', appMode !== 'workspace' || ws.tool === 'select');
   document.querySelectorAll('[data-wstool]').forEach(b => b.classList.toggle('active', b.dataset.wstool === ws.tool));
   const hints = {
     select: 'DEL DELETE · ESC DESELECT · ENTER REPEAT LAST · RIGHT-CLICK MENU',
