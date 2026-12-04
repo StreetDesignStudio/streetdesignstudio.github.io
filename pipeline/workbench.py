@@ -175,43 +175,87 @@ def home_icon(name):
 
 
 def home_page(place):
-    """Render only the homepage; retain the later agency and geographic build hooks."""
-    # home-columns also tells the shared document controls not to turn this landing into accordions.
-    place=place.replace('Where is the project?', 'Choose a city or county.').replace(
+    """Task-first engineering landing page. Keep home-agencies and recent-page hooks."""
+    place = place.replace('Where is the project?', 'Choose a city or county.').replace(
         'Browse the municipal standards map →', 'Explore the map').replace('>Select city</option>', '>Choose a city</option>')
-    samples=''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
-        ('Bike lane width','bike lane width'), ('R3-17','R3-17'), ('S-481.0','S-481.0'), ('Burbank details','Burbank')])
-    topics=''.join(f'<a href="{BASE}/topics/{slug}/">{name}{home_icon("arrow")}</a>' for name,slug in [
-        ('Bikeways','bikeways'), ('Crosswalks','crosswalks'), ('Accessibility','accessibility'),
-        ('Striping & intersections','striping-intersections'), ('Signals','signals'),
-        ('Curb, parking & loading','curb-parking-loading'), ('Transit','transit'), ('Work zones','temporary-traffic-control')])
+    examples = ''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
+        ('R3-17','R3-17'), ('S-481.0','S-481.0'), ('Bike lane width','bike lane width'), ('Pasadena','Pasadena')])
+    utilities = [
+        ('01','BlockLab','Make a dynamic block','blocklab/'),
+        ('02','AutoLISP','Fix repetitive CAD work','cad/autolisp/'),
+        ('03','LineLab','Build a linetype','cad/linelab/'),
+        ('04','CTB Studio','Edit plot styles','cad/ctb/'),
+        ('05','Drawing finder','Get a local detail','details/'),
+        ('06','Engineering checks','Run a quick calculation','tools/#calculators'),
+    ]
+    utility_links = ''.join(f'<a href="{BASE}/{route}"><span class="sds-utility-no">{n}</span><span><strong>{escape(title)}</strong><small>{escape(description)}</small></span><span aria-hidden="true">↗</span></a>'
+                            for n,title,description,route in utilities)
+    topics = ''.join(f'<a href="{BASE}/topics/{slug}/">{escape(name)}</a>' for name,slug in [
+        ('Bikeways','bikeways'), ('Crosswalks','crosswalks'), ('Signals','signals'),
+        ('Accessibility','accessibility'), ('Striping','striping-intersections'),
+        ('Parking & curb','curb-parking-loading'), ('Transit','transit'),
+        ('Work zones','temporary-traffic-control')])
     return f'''---
-title: Street standards. Maps. CAD.
-description: A practical workspace for Southern California transportation design. Find standards, explore street data and get CAD resources.
+title: Less hunting. More designing.
+description: Street Design Studio brings Southern California transportation standards, map data, dynamic DWGs, CAD automation and engineering checks into one efficient workflow.
 template: splash
 ---
 
-<div class="studio-home home-columns">
-<div class="studio-intro"><p class="studio-kicker">Southern California</p><p class="studio-lead">Find a width, assemble a sign set, or get a local detail.</p></div>
-<section class="studio-search" aria-label="Search standards">
-<div class="home-search-wrap">
-<label class="studio-search-label" for="studio-search-query">What are you working on?</label>
-<div class="quick-lookup big" data-mode="unified">
-<form class="ql-box" action="{BASE}/search/" method="get" role="search" aria-label="Search all standards">
-{home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="Sign code, drawing, place or topic" autocomplete="off" aria-label="Sign code, drawing, place or topic" />
-<button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button><button type="submit" class="ql-full" data-open-search>Search</button>
-</form><div class="ql-res" role="listbox" aria-label="Suggested references"></div></div>
-<div class="ql-samples" aria-label="Example searches"><span>Try</span>{samples}<span class="studio-search-hint">Press <kbd>/</kbd> to search</span></div>
-</div></section>
-{home_tasks()}
-<section class="studio-place" aria-labelledby="studio-place-title">
-<div class="studio-section-heading"><div><p class="studio-kicker">Jurisdictions &amp; agencies</p><h2 id="studio-place-title">Start with the place.</h2></div><a href="{BASE}/regions/">All agencies{home_icon('arrow')}</a></div>
-<div class="studio-place-grid">{place}<!--home-agencies--></div>
-</section>
-<div class="studio-resource-grid"><section class="studio-topics" aria-labelledby="studio-topics-title"><div class="studio-section-heading"><div><p class="studio-kicker">Design guidance</p><h2 id="studio-topics-title">Work through a design.</h2></div><a href="{BASE}/topics/">All topics{home_icon('arrow')}</a></div><nav aria-label="Design topics">{topics}</nav><a class="studio-governing-link" href="{BASE}/bulletins/standards-status/">Which standard governs?{home_icon('arrow')}</a></section>{home_cad()}</div>
-<section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
-<footer class="studio-home-footer"><span>Street Design Studio</span><p>Standards, source documents and street data for practical transportation design.</p><nav aria-label="About this resource"><a href="{BASE}/guide/">How to use this site</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Map data &amp; downloads</a></nav></footer>
+<div class="studio-home home-columns sds-workbench-home">
+  <div class="sds-hero">
+    <div class="sds-hero-copy">
+      <p class="sds-eyebrow"><span class="sds-status-dot"></span>STREET DESIGN STUDIO <span class="sds-eyebrow-sep">/</span> SOUTHERN CALIFORNIA</p>
+      <p class="sds-hero-lede">The working toolkit for transportation engineers. Find the right standard, automate the repetitive parts, and leave with something you can put in a plan.</p>
+      <div class="studio-search sds-search" aria-label="Search all standards">
+        <label class="studio-search-label" for="studio-search-query">Find a standard, sign, detail, city, or CAD resource</label>
+        <div class="home-search-wrap">
+          <div class="quick-lookup big" data-mode="unified">
+            <form class="ql-box" action="{BASE}/search/" method="get" role="search">
+              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="Try a drawing number, sign code, or task..." autocomplete="off" aria-label="Search standards and drawing resources"/>
+              <button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button>
+              <button type="submit" class="ql-full" data-open-search>Search</button>
+            </form><div class="ql-res" role="listbox" aria-label="Suggested results"></div>
+          </div>
+          <div class="ql-samples" aria-label="Example searches"><span>Examples</span>{examples}<span class="studio-search-hint">Press <kbd>/</kbd></span></div>
+        </div>
+      </div>
+      <div class="sds-hero-actions"><a class="sds-primary-action" href="{BASE}/blocklab/#workspace">Open CAD Workspace <span aria-hidden="true">↗</span></a><a class="sds-secondary-action" href="{BASE}/map/">Explore street data</a></div>
+    </div>
+    <div class="sds-graphic" aria-label="Abstract plan-view illustration of a street crossing; conceptual artwork, not a standard drawing">
+      <div class="sds-graphic-head"><span>FIELD NOTES / 001</span><span>WORKFLOW: DESIGN → OUTPUT</span></div>
+      <div class="sds-graphic-road" aria-hidden="true">
+        <div class="sds-graphic-bike"></div>
+        <div class="sds-graphic-crossing"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sds-graphic-guide"></div>
+      </div>
+      <div class="sds-graphic-foot"><span>STANDARDS <b>+</b> DATA <b>+</b> CAD</span><span>SCHEMATIC / NTS</span></div>
+    </div>
+  </div>
+
+  <section class="sds-launch" aria-labelledby="sds-launch-title">
+    <div class="sds-section-top"><div><span class="sds-index">01 / START HERE</span><h2 id="sds-launch-title">What do you need to finish?</h2></div><p>Every route leads to a working tool or a specific source—not a generic information page.</p></div>
+    <nav class="sds-outcomes" aria-label="Start a work task">
+      <a class="sds-outcome sds-outcome-featured" href="{BASE}/blocklab/#workspace"><span class="sds-outcome-meta">DRAFT / DWG + PDF</span><strong>Work on a drawing</strong><span>Open the lightweight CAD canvas, use blocks and layers, and export.</span><em>CAD Workspace <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/blocklab/"><span class="sds-outcome-meta">CREATE / DYNAMIC DWG</span><strong>Make a CAD block</strong><span>Configure crosswalks, arrows, signs and other dynamic block families.</span><em>Open BlockLab <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/bulletins/lane-widths/"><span class="sds-outcome-meta">DECIDE / CITED CRITERION</span><strong>Check a design value</strong><span>Compare dimensions, conditions and governing sources.</span><em>Compare standards <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/map/"><span class="sds-outcome-meta">LOCATE / MAP + EXPORT</span><strong>Get street data</strong><span>Filter counts, signals, speeds and geometry; open in CAD.</span><em>Open map <b>↗</b></em></a>
+    </nav>
+  </section>
+
+  <section class="sds-utility-section" aria-labelledby="sds-utility-title">
+    <div class="sds-section-top"><div><span class="sds-index">02 / SKIP THE REPETITION</span><h2 id="sds-utility-title">Useful shortcuts.</h2></div><a href="{BASE}/tools/">All tools ↗</a></div>
+    <nav class="sds-utility-grid" aria-label="Production utilities">{utility_links}</nav>
+    <div class="sds-output-strip"><span>ALSO READY TO USE</span><a href="{BASE}/signs/?import=1">PDF → sign legend DWG ↗</a><a href="{BASE}/cad/">Block cart &amp; libraries ↗</a><a href="{BASE}/markings/cad/">Pavement marking DWGs ↗</a><a href="{BASE}/cad/base-map/">Base map template ↗</a></div>
+  </section>
+
+  <section class="sds-reference-section" aria-labelledby="sds-reference-title">
+    <div class="sds-section-top"><div><span class="sds-index">03 / VERIFY THE SOURCE</span><h2 id="sds-reference-title">Find what governs.</h2></div><p>Use the applicable issuing agency and original edition before finalizing design.</p></div>
+    <div class="sds-reference-grid">
+      <div class="sds-place-block"><h3>Start with the location</h3><p>Jurisdiction first. Then standards, local details, and drawing requirements.</p><div class="studio-place-grid">{place}<!--home-agencies--></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
+      <div class="sds-topic-block"><h3>Or start with the treatment</h3><p>Follow the subject across manuals, standard plans, figures and related CAD resources.</p><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
+    </div>
+  </section>
+  <section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
+  <footer class="sds-footer"><strong>STREET DESIGN STUDIO</strong><span>Practical tools for the everyday work of transportation design.</span><nav aria-label="About SDS"><a href="{BASE}/guide/">How SDS works</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Data provenance</a><a href="{BASE}/cad/">CAD library</a></nav></footer>
 </div>
 '''
-
-

@@ -3,10 +3,11 @@ import { agencyCatalogVersion } from '../lib/agency-catalog';
 const BASE = '';
 const path = Astro.url.pathname;
 const primary = [
-  ['Standards','guides'], ['Map','map'], ['CAD Store','cad'], ['Tools','tools'],
+  ['Standards','guides'], ['Street Map','map'], ['CAD Studio','blocklab'], ['CAD Library','cad'], ['Tools','tools'],
 ];
 const directories = [
   ['Start a task'],
+  ['Open CAD Workspace','blocklab/#workspace'], ['Create a dynamic block','blocklab'], ['Find an AutoLISP command','cad/autolisp'],
   ['Find an applicable width','bulletins/lane-widths'], ['Assemble a sign set','signs'], ['Find a local detail','regions'], ['Walk through an assignment','guide'],
   ['Find a reference'],
   ['Design topics','topics'], ['Design illustrations','illustrations'], ['Signs','signs'], ['Pavement markings','markings'], ['Drawings and details','details'],

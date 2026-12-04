@@ -134,6 +134,45 @@ def secure_links(root):
                 page.write_text(new)
 
 
+
+# SDS task-first second-level landing headers. Added after source generators have run.
+HUBS = {
+    'cad': ('CAD / PRODUCTION', 'Make it usable in AutoCAD.',
+      'Start in the workspace, customize a block, or take a verified drawing straight into the plan.',
+      [('Open CAD Workspace', '/blocklab/#workspace'), ('Make a dynamic block','/blocklab/'),
+       ('Browse blocks & downloads','/signs/cad/'), ('Fix a drawing with AutoLISP','/cad/autolisp/')]),
+    'tools': ('UTILITIES / TASKS', 'Choose the output, not the software.',
+      'Checks, conversions, drafting tools and drawing production in one practical index.',
+      [('CAD Workspace','/blocklab/#workspace'), ('Engineering calculators','/tools/#calculators'),
+       ('Build a sign legend','/signs/?import=1'), ('Street map','/map/')]),
+    'guides': ('REFERENCE / DESIGN', 'Confirm the criterion. Keep the source.',
+      'Start with applicability, then open the actual provision or drawing.',
+      [('Which standard governs?','/bulletins/standards-status/'), ('Compare lane widths','/bulletins/lane-widths/'),
+       ('California MUTCD','/ca-mutcd/'), ('Find a drawing','/details/')]),
+    'regions': ('JURISDICTIONS / REVIEW', 'Start with who owns the street.',
+      'Find municipal requirements, authoritative drawings and the correct review agency.',
+      [('Open street map','/map/'), ('Browse agencies','/regions/'),
+       ('LADOT','/regions/ladot/'), ('LA BOE','/regions/la-boe/')]),
+    'topics': ('REFERENCE / BY TREATMENT', 'Start with the street element.',
+      'Go from facility type to criteria, standard sheets and usable drafting resources.',
+      [('Crosswalks','/topics/crosswalks/'), ('Bikeways','/topics/bikeways/'),
+       ('Signals','/topics/signals/'), ('Pavement markings','/markings/')]),
+}
+def enhance_hub_landings(root):
+    for route,(kicker,heading,description,actions) in HUBS.items():
+        page = root / route / 'index.md'
+        if not page.is_file(): continue
+        source = page.read_text()
+        if 'sds-hub-intro' in source: continue
+        links = ''.join(f'<a href="{url}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+                        for label,url in actions)
+        intro = (f'<section class="sds-hub-intro" aria-label="{escape(route)} starting points">'
+                 f'<div><span class="sds-index">{escape(kicker)}</span>'
+                 f'<h2>{escape(heading)}</h2><p>{escape(description)}</p></div>'
+                 f'<nav aria-label="Common tasks">{links}</nav></section>\n')
+        head,sep,body=source.partition('\n---\n')
+        if sep: page.write_text(head+sep+'\n'+intro+body)
+
 def build(root):
     root = Path(root)
     secure_links(root)
@@ -142,3 +181,4 @@ def build(root):
     add_cad_tabs(root)
     markings_landing(root)
     signs_landing(root)
+    enhance_hub_landings(root)
