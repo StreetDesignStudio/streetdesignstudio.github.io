@@ -253,6 +253,7 @@
           <button type="button" data-view-mode="raw">Raw Source Data</button>
         </div>
         <div class="seg" role="group" aria-label="Canvas display options">
+          <button type="button" id="btnAerialMode">Aerial Photo</button>
           <button type="button" id="btnPaperMode">Light Sheet</button>
           <button type="button" id="btnGrid" class="active">Grid</button>
           <button type="button" id="btnFocusView">Intersection Zoom</button>
@@ -346,6 +347,7 @@ const state = {
   dataset: 'sunset-blvd',
   viewMode: 'overlay',
   paperMode: false,
+  showAerial: false,
   showGrid: true,
   enabledTypes: new Set(Object.keys(TYPE_META)),
   selectedId: null,
@@ -596,6 +598,63 @@ function drawNormalizedFeature(f) {
   ctx.restore();
 }
 
+const aerialTileCache = new Map();
+function tileToLonLat(tx, ty, z) {
+  const n = Math.pow(2, z);
+  const lon = (tx / n) * 360 - 180;
+  const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * ty) / n))) * 180) / Math.PI;
+  return [lon, lat];
+}
+function lonLatToTile(lon, lat, z) {
+  const n = Math.pow(2, z);
+  const x = Math.floor(((lon + 180) / 360) * n);
+  const rad = (lat * Math.PI) / 180;
+  const y = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
+  return [x, y];
+}
+function approxLocalToLonLat(wx, wy) {
+  // Exact local tangent approximation around corridor origin (LA lat ~34.05°: 1° lat = 364,000 ft, 1° lon = 301,800 ft)
+  const refLL = state.qaReport?.default_center_lonlat || [-118.2437, 34.0522];
+  const refXY = toLocal(refLL);
+  const dx = wx - refXY[0], dy = wy - refXY[1];
+  const cosLat = Math.cos((refLL[1] * Math.PI) / 180);
+  return [refLL[0] + dx / (364567.2 * cosLat), refLL[1] + dy / 364000.0];
+}
+function drawAerialBackdrop(vb) {
+  if (!state.showAerial || state.scale < 0.08) return;
+  const z = state.scale >= 1.2 ? 19 : (state.scale >= 0.4 ? 18 : 17);
+  const [lonW, latS] = approxLocalToLonLat(vb[0], vb[1]);
+  const [lonE, latN] = approxLocalToLonLat(vb[2], vb[3]);
+  const [x0, y1] = lonLatToTile(lonW, latS, z);
+  const [x1, y0] = lonLatToTile(lonE, latN, z);
+  const minX = Math.min(x0, x1), maxX = Math.max(x0, x1);
+  const minY = Math.min(y0, y1), maxY = Math.max(y0, y1);
+  if ((maxX - minX + 1) * (maxY - minY + 1) > 42) return;
+  ctx.save();
+  ctx.globalAlpha = state.paperMode ? 0.85 : 0.62;
+  for (let tx = minX; tx <= maxX; tx++) {
+    for (let ty = minY; ty <= maxY; ty++) {
+      const key = `${z}/${ty}/${tx}`;
+      let entry = aerialTileCache.get(key);
+      if (!entry) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        entry = { img, ok: false };
+        img.onload = () => { entry.ok = true; render(); };
+        img.onerror = () => { entry.ok = false; };
+        img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+        aerialTileCache.set(key, entry);
+      }
+      if (entry.ok) {
+        const [tlx, tly] = worldToScreen(...toLocal(tileToLonLat(tx, ty, z)));
+        const [brx, bry] = worldToScreen(...toLocal(tileToLonLat(tx + 1, ty + 1, z)));
+        ctx.drawImage(entry.img, tlx, tly, brx - tlx + 0.6, bry - tly + 0.6);
+      }
+    }
+  }
+  ctx.restore();
+}
+
 function render() {
   const dpr = window.devicePixelRatio || 1;
   const w = cv.clientWidth || 800, h = cv.clientHeight || 560;
@@ -605,6 +664,7 @@ function render() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const vb = viewportWorldBounds();
   drawGrid(vb);
+  drawAerialBackdrop(vb);
 
   if (state.viewMode === 'raw' || state.viewMode === 'overlay') {
     for (const f of state.rawFeatures) {
@@ -753,6 +813,11 @@ function renderDefaultInspector() {
   const body = document.getElementById('inspectorBody');
 
   if (fc) {
+    const icv = qa.imagery_cv_summary || {};
+    const mlyPhotos = icv.mapillary_streetview_photos_indexed || 0;
+    const mlyCount = icv.mapillary_3d_cv_features || 0;
+    const aerialTiles = icv.aerial_z20_tiles_processed || 0;
+    const aerialMarks = (icv.aerial_cv_by_type?.pavement_marking || 0) + (icv.aerial_cv_by_type?.crosswalk || 0);
     const interChips = (state.intersections || [])
       .filter((_, idx, arr) => arr.length <= 14 || idx % Math.max(1, Math.floor(arr.length / 12)) === 0)
       .slice(0, 12)
@@ -765,25 +830,24 @@ function renderDefaultInspector() {
         <div class="badge-row">
           <span class="badge">${fmtHalf(qa.corridor_length_miles)} miles</span>
           <span class="badge">${(fq?.normalized_asset_count || fc.total_real_assets).toLocaleString()} CAD features</span>
-          <span class="badge">Every Block Overhauled</span>
+          <span class="badge">${qa.asset_types_covered || 12}/16 asset types</span>
         </div>
         <table class="kv" style="margin-top:6px">
-          <tr><td>Curb lines (E-CURB)</td><td>${fc.curb_lines.toLocaleString()}</td></tr>
-          <tr><td>Back of sidewalk (E-PL)</td><td>${fc.back_of_sidewalk_lines.toLocaleString()}</td></tr>
+          <tr><td>Street-level photos</td><td>${mlyPhotos.toLocaleString()} (Mapillary)</td></tr>
+          <tr><td>Street-level 3D CV</td><td>${mlyCount.toLocaleString()} signs, poles, signals, hydrants</td></tr>
+          <tr><td>Aerial Z20 CV</td><td>${aerialMarks.toLocaleString()} markings/crosswalks (${aerialTiles} tiles)</td></tr>
           <tr><td>Driveways rebuilt @ 90°</td><td>${(fq?.driveways_rebuilt_90deg ?? fc.driveways).toLocaleString()}</td></tr>
           <tr><td>Curb ramps on curb line</td><td>${(fq?.curb_ramps_snapped_to_curb ?? fc.curb_ramps_present).toLocaleString()}</td></tr>
           <tr><td>Missing ramps flagged</td><td>${fc.curb_ramps_missing_flagged.toLocaleString()}</td></tr>
           <tr><td>Signalized intersections</td><td>${(qa.signalized_intersections_total || fc.ladot_traffic_signals).toLocaleString()}</td></tr>
-          <tr><td>Stop / yield signs</td><td>${fc.ladot_stop_yield_signs.toLocaleString()}</td></tr>
         </table>
       </div>
       <div class="insp-card">
-        <div class="panel-title">What Was Fixed Across the Entire Street</div>
+        <div class="panel-title">Built From Real Street-Level &amp; Aerial Imagery</div>
         <ul class="plain-list">
-          <li><strong>Back of sidewalk (yellow E-PL):</strong> ${(fq?.back_of_sidewalk_corners_closed || 0).toLocaleString()} lines extended to meet behind corners with zero gaps.</li>
-          <li><strong>Driveways (white E-CURB):</strong> ${(fq?.driveways_rebuilt_90deg || 0).toLocaleString()} driveways rebuilt straight at 90° from curb face to back of sidewalk.</li>
-          <li><strong>Curb ramps (white E-CURB):</strong> ${(fq?.curb_ramps_snapped_to_curb || 0).toLocaleString()} ramps moved onto the curb line (0.0 ft gap) using LADOT ramp lines.</li>
-          <li><strong>0.5 ft global rounding:</strong> Every radius, width, depth, and coordinate rounds cleanly to 0.5 or 0.0 ft.</li>
+          <li><strong>Street-level recognition (Mapillary 3D CV):</strong> ${mlyCount.toLocaleString()} signs, signal heads, ped signals, cabinets, streetlights, utility poles, hydrants, arrows &amp; crosswalks across ${mlyPhotos.toLocaleString()} real street-level photos.</li>
+          <li><strong>Aerial recognition (OpenCV Z20):</strong> Double-yellow lines, lane lines, stop bars &amp; crosswalks extracted directly from overhead photos — toggle <strong>Aerial Photo</strong> above to check alignment.</li>
+          <li><strong>LADOT CAD cleanup:</strong> ${(fq?.back_of_sidewalk_corners_closed || 0).toLocaleString()} sidewalk corners closed, ${(fq?.driveways_rebuilt_90deg || 0).toLocaleString()} driveways rebuilt at 90°, ${(fq?.curb_ramps_snapped_to_curb || 0).toLocaleString()} ramps snapped onto the curb line (0.5 ft rounding).</li>
         </ul>
       </div>
       ${interChips ? `<div class="insp-card"><div class="panel-title">Jump Along ${esc(qa.corridor)} (${state.intersections.length} Intersections)</div><div class="inter-chip-list">${interChips}</div></div>` : ''}
@@ -862,8 +926,12 @@ function selectAsset(id, panTo = false) {
     if (typeof v === 'number' && (k.endsWith('_ft') || k.endsWith('_deg'))) return `${fmtHalf(v)}${k.endsWith('_ft') ? ' ft' : '°'}`;
     return typeof v === 'object' ? JSON.stringify(v) : String(v);
   };
+  const svUrl = p.attributes?.streetview_url || '';
+  const svBtnHtml = svUrl
+    ? `<a class="btn btn-primary" href="${esc(svUrl)}" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:8px">View Real Street-Level Photo (Mapillary) ↗</a>`
+    : '';
   const attrRows = Object.entries(p.attributes || {})
-    .filter(([k]) => !['sign_svg','sign_url','osm_tags','cad_id','src_id','part_no','src_layer','geom_role','review','confid','n_arcs','err_ft','tan_deg','dataset','is_driveway'].includes(k))
+    .filter(([k]) => !['sign_svg','sign_url','streetview_url','mapillary_photo_id','osm_tags','cad_id','src_id','part_no','src_layer','geom_role','review','confid','n_arcs','err_ft','tan_deg','dataset','is_driveway'].includes(k))
     .slice(0, 7)
     .map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join('');
   const arcRow = norm.curb_return_arc
@@ -897,6 +965,7 @@ function selectAsset(id, panTo = false) {
         ${arcRow}
         ${attrRows}
       </table>
+      ${svBtnHtml}
       ${plainActions ? `<div style="margin-top:8px"><div class="panel-title">Changes Applied</div><ul class="plain-list">${plainActions}</ul></div>` : ''}
     </div>
     ${relBtns.length ? `<div class="insp-card"><div class="panel-title" style="margin-bottom:5px">Connected Objects</div>${relBtns.join('')}</div>` : ''}
@@ -993,6 +1062,11 @@ document.querySelectorAll('[data-view-mode]').forEach(btn => {
     render();
   };
 });
+document.getElementById('btnAerialMode').onclick = function () {
+  state.showAerial = !state.showAerial;
+  this.classList.toggle('active', state.showAerial);
+  render();
+};
 document.getElementById('btnPaperMode').onclick = function () {
   state.paperMode = !state.paperMode;
   this.classList.toggle('active', state.paperMode);

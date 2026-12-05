@@ -687,7 +687,117 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
                     "geometry": {"type": "Point", "coordinates": [round(pts[0][0], 6), round(pts[0][1], 6)]},
                 })
 
-        # RUN THE FULL LADOT CAD OVERHAUL ON 100% OF THE ENTIRE CORRIDOR!
+        # 1. REAL STREET-LEVEL IMAGERY 3D COMPUTER VISION (Mapillary across 100% of corridor)
+        from .aerial_cv import extract_aerial_cv_assets
+        from .mapillary_cv import fetch_mapillary_corridor_features
+
+        mly_res = fetch_mapillary_corridor_features(tiles_z14, seg_grid, max_dist_ft=65.0)
+        mly_cv_feats: list[dict[str, Any]] = []
+        if mly_res.get("available"):
+            for src in mly_res.get("sources", []):
+                atype = src["asset_type"]
+                for f in src["geojson"]["features"]:
+                    nf = dict(f)
+                    pr = dict(nf.get("properties") or {})
+                    pr["asset_type"] = atype
+                    # Align Mapillary point crosswalks perpendicular to nearest corridor segment
+                    if atype == "crosswalk" and nf["geometry"]["type"] == "Point":
+                        lon, lat = nf["geometry"]["coordinates"]
+                        xy = wgs84_to_epsg2229(lon, lat)
+                        gx, gy = int(math.floor(xy[0] / 300.0)), int(math.floor(xy[1] / 300.0))
+                        best_seg = None
+                        best_d = 1e9
+                        for dx in (-1, 0, 1):
+                            for dy in (-1, 0, 1):
+                                for a, b in seg_grid.get((gx + dx, gy + dy), ()):
+                                    _, d, _ = point_to_segment_projection(xy, a, b)
+                                    if d < best_d:
+                                        best_d, best_seg = d, (a, b)
+                        if best_seg is not None:
+                            pr["bearing_deg"] = round_half((bearing_deg(best_seg[0], best_seg[1]) + 90.0) % 180.0)
+                            pr.setdefault("length_ft", 48.0)
+                    nf["properties"] = pr
+                    mly_cv_feats.append(nf)
+            print(
+                f"  {cfg['name']} Mapillary Street-Level CV: {mly_res['photo_count']:,} real photos indexed, "
+                f"{mly_res['total_cv_features']:,} 3D CV assets -> {mly_res['feature_counts']}"
+            )
+        else:
+            print(f"  {cfg['name']} Mapillary Street-Level CV skipped: {mly_res.get('reason')}")
+
+        # 2. REAL OVERHEAD AERIAL IMAGERY COMPUTER VISION (OpenCV on live Zoom-20 Esri tiles)
+        #    Sample spaced major signalized intersections along the entire corridor + default focus intersection
+        cl_coords_list = [
+            f["geometry"]["coordinates"]
+            for f in cl_feats
+            if f.get("geometry", {}).get("type") == "LineString" and len(f["geometry"]["coordinates"]) >= 2
+        ]
+        curb_coords_list = [f["geometry"]["coordinates"] for f in curb_lines_ribbon]
+        aerial_targets: list[dict[str, Any]] = []
+        if intersections:
+            max_aerial = 10 if cfg["slug"] == "sunset-blvd" else 6
+            step = max(1, len(intersections) // max_aerial)
+            aerial_targets = intersections[::step][:max_aerial]
+            # Always include the featured default intersection
+            fx0, fy0 = wgs84_to_epsg2229(cfg["focus_center"][0], cfg["focus_center"][1])
+            best_def = min(intersections, key=lambda s: dist_ft((s["e_ft"], s["n_ft"]), (fx0, fy0)))
+            if best_def["id"] not in {t["id"] for t in aerial_targets}:
+                aerial_targets.append(best_def)
+
+        aerial_cv_feats: list[dict[str, Any]] = []
+        aerial_tiles_total = 0
+        aerial_counts = Counter()
+        for tgt in aerial_targets:
+            ares = extract_aerial_cv_assets(
+                tgt["lon"],
+                tgt["lat"],
+                centerline_coords=cl_coords_list,
+                curb_coords=curb_coords_list,
+                radius_ft=175.0,
+                z=20,
+            )
+            if not ares.get("available"):
+                continue
+            aerial_tiles_total += int(ares.get("tiles_loaded", 0))
+            for cw in ares.get("crosswalks", []):
+                pr = dict(cw["properties"])
+                pr["asset_type"] = "crosswalk"
+                pr["intersection"] = tgt["name"]
+                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{cw['id']}", "properties": pr, "geometry": cw["geometry"]})
+                aerial_counts["crosswalk"] += 1
+            for mk in ares.get("markings", []):
+                pr = dict(mk["properties"])
+                pr["asset_type"] = "pavement_marking"
+                pr["intersection"] = tgt["name"]
+                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{mk['id']}", "properties": pr, "geometry": mk["geometry"]})
+                aerial_counts["pavement_marking"] += 1
+            for rc in ares.get("curb_colors", []):
+                pr = dict(rc["properties"])
+                pr["asset_type"] = "curb_color"
+                pr["intersection"] = tgt["name"]
+                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{rc['id']}", "properties": pr, "geometry": rc["geometry"]})
+                aerial_counts["curb_color"] += 1
+        print(
+            f"  {cfg['name']} OpenCV Z20 Aerial CV: {len(aerial_targets)} intersections ({aerial_tiles_total} Z20 tiles) -> {dict(aerial_counts)}"
+        )
+
+        # RUN THE FULL LADOT CAD OVERHAUL FUSING MUNICIPAL GIS + MAPILLARY STREET-LEVEL CV + OPENCV AERIAL CV!
+        cv_bundles: list[dict[str, Any]] = []
+        if mly_cv_feats:
+            cv_bundles.append({
+                "source_system": "street_level_cv",
+                "model_name": "Mapillary-OpenSfM-3D-CV",
+                "capture_date": "2026-12",
+                "geojson": {"type": "FeatureCollection", "features": mly_cv_feats},
+            })
+        if aerial_cv_feats:
+            cv_bundles.append({
+                "source_system": "aerial_cv",
+                "model_name": "OpenCV-Z20-Aerial-CV",
+                "capture_date": "2026-12",
+                "geojson": {"type": "FeatureCollection", "features": aerial_cv_feats},
+            })
+
         bundle = {
             "municipal_gis": [
                 {"asset_type": "curb", "source_name": "LA BOE Mapped Curbs & Driveways (2026-11-30)", "capture_date": "2026-11-30",
@@ -701,9 +811,10 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
                 {"asset_type": "mutcd_sign", "source_name": "LADOT & OSM Stop/Yield Signs (2026-11-29)", "capture_date": "2026-11-29",
                  "geojson": {"type": "FeatureCollection", "features": sign_pts_in}},
             ],
+            "cv_detections": cv_bundles,
         }
 
-        result = run_pipeline(bundle, title=f"{cfg['name']} — Full LA Corridor Overhaul")
+        result = run_pipeline(bundle, title=f"{cfg['name']} — Full LA Corridor Imagery CV + LADOT CAD Overhaul")
 
         # Identify featured default intersection (closest signal to cfg["focus_center"])
         fx, fy = wgs84_to_epsg2229(cfg["focus_center"][0], cfg["focus_center"][1])
@@ -732,13 +843,22 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
                     "geometry": _round_geom(f["geometry"], 6),
                     "properties": {"asset_type": atype, "source_name": tag},
                 })
+        for idx, f in enumerate(aerial_cv_feats):
+            raw_overlay_feats.append({
+                "type": "Feature",
+                "id": f"raw-aerial-{idx}",
+                "geometry": _round_geom(f["geometry"], 6),
+                "properties": {"asset_type": f["properties"]["asset_type"], "source_name": "OpenCV Z20 Aerial Raw Detection"},
+            })
 
         # Write full-corridor deliverables
         cdir = out_root / cfg["slug"]
         cdir.mkdir(parents=True, exist_ok=True)
 
         action_counts = Counter()
+        type_counts = Counter()
         for a in result["assets"]:
+            type_counts[a["asset_type"]] += 1
             for act in (a.get("normalized") or {}).get("actions", []):
                 action_counts[act] += 1
 
@@ -749,7 +869,7 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         # Compact full-corridor GeoJSON
         compact_geo = _compact_geojson(result["geojson"])
 
-        # Overview GeoJSON (centerlines + signals + signs)
+        # Overview GeoJSON (centerlines + signals)
         overview_feats: list[dict[str, Any]] = []
         for f in cl_feats:
             overview_feats.append({
@@ -774,8 +894,18 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
             "default_intersection_id": default_inter_id,
             "default_center_lonlat": [round(epsg2229_to_wgs84(fx, fy)[0], 6), round(epsg2229_to_wgs84(fx, fy)[1], 6)],
             "default_center_epsg2229_ft": [round_half(fx), round_half(fy)],
-            "data_source": "Published LA BOE, NavigateLA, LADOT, LA County & OSM map archives (2026-11-30 snapshot)",
+            "data_source": "Mapillary Street-Level Imagery 3D CV + OpenCV Z20 Aerial Imagery CV + LA BOE / NavigateLA / LADOT GIS",
             "cad_standard": "LADOT CAD Standards (Feb 2005 Plates 8–16) · 0.5 ft rounding",
+            "imagery_cv_summary": {
+                "mapillary_streetview_photos_indexed": int(mly_res.get("photo_count", 0)),
+                "mapillary_3d_cv_features": int(mly_res.get("total_cv_features", 0)),
+                "mapillary_by_type": mly_res.get("feature_counts", {}),
+                "aerial_z20_intersections_scanned": len(aerial_targets),
+                "aerial_z20_tiles_processed": aerial_tiles_total,
+                "aerial_cv_by_type": dict(aerial_counts),
+            },
+            "asset_types_covered": len(type_counts),
+            "asset_type_counts": dict(sorted(type_counts.items())),
             "full_corridor_counts": {
                 "centerline_segments": len(cl_feats),
                 "curb_lines": len(curb_lines_ribbon),
@@ -820,14 +950,11 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         (cdir / "qa-report.json").write_text(json.dumps(qa_summary, indent=2), encoding="utf-8")
 
         index_entries.append({k: v for k, v in qa_summary.items() if k != "intersections"})
-        fc = qa_summary["full_corridor_counts"]
         fq = qa_summary["full_corridor_overhaul_qa"]
         print(
-            f"  DONE {cfg['name']}: {corridor_miles:.1f} mi | {fq['normalized_asset_count']:,} overhauled assets "
-            f"| {fq['back_of_sidewalk_corners_closed']} sidewalk corners closed "
-            f"| {fq['driveways_rebuilt_90deg']} driveways @ 90deg "
-            f"| {fq['curb_ramps_snapped_to_curb']} curb ramps snapped to curb "
-            f"| {len(intersections)} signalized intersections"
+            f"  DONE {cfg['name']}: {corridor_miles:.1f} mi | {fq['normalized_asset_count']:,} assets across {len(type_counts)} types "
+            f"| {mly_res.get('photo_count', 0):,} Mapillary photos + {aerial_tiles_total} Z20 aerial tiles "
+            f"| {fq['back_of_sidewalk_corners_closed']} sw corners | {fq['driveways_rebuilt_90deg']} 90° dwy | {fq['curb_ramps_snapped_to_curb']} ramps"
         )
 
     manifest = {
@@ -835,6 +962,7 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         "cad_standard": "LADOT Drafting Standards for Striping and Signal Plans (Feb 2005, Plates 8–16)",
         "global_rounding_ft": 0.5,
         "full_corridor_overhauled": True,
+        "imagery_cv_enabled": True,
     }
     (out_root / "corridors-index.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest

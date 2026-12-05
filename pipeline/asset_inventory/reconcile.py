@@ -83,6 +83,8 @@ def _build_asset_record(asset_type: str, group: list[dict[str, Any]], discrimina
 
 def reconcile_observations(observations: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Deduplicate multi-source observations and bind engineering infrastructure relationships."""
+    import math
+
     by_type: dict[str, list[dict[str, Any]]] = {}
     for obs in observations:
         by_type.setdefault(obs["asset_type"], []).append(obs)
@@ -91,30 +93,39 @@ def reconcile_observations(observations: list[dict[str, Any]]) -> list[dict[str,
     for asset_type, items in by_type.items():
         if _is_point_asset(asset_type):
             tol = float(ASSET_TAXONOMY[asset_type]["merge_radius_ft"])
-            # Sort highest authority first so clusters anchor to municipal GIS when present
+            cell = max(tol, 15.0)
             sorted_items = sorted(items, key=_rank_key, reverse=True)
             clusters: list[list[dict[str, Any]]] = []
+            cgrid: dict[tuple[int, int], list[int]] = {}
             for obs in sorted_items:
                 ox, oy = obs["centroid_xy_ft"]
+                gx, gy = int(math.floor(ox / cell)), int(math.floor(oy / cell))
                 placed = False
-                for cluster in clusters:
-                    cx, cy = cluster[0]["centroid_xy_ft"]
-                    # Keep distinct MUTCD sign codes on the same post separate!
-                    if asset_type == "mutcd_sign":
-                        c_code = str(cluster[0]["attributes"].get("mutcd_code") or "").upper()
-                        o_code = str(obs["attributes"].get("mutcd_code") or "").upper()
-                        if c_code and o_code and c_code != o_code:
-                            continue
-                    if dist_ft((ox, oy), (cx, cy)) <= tol:
-                        cluster.append(obs)
-                        placed = True
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for ci in cgrid.get((gx + dx, gy + dy), ()):
+                            cluster = clusters[ci]
+                            cx, cy = cluster[0]["centroid_xy_ft"]
+                            if asset_type == "mutcd_sign":
+                                c_code = str(cluster[0]["attributes"].get("mutcd_code") or "").upper()
+                                o_code = str(obs["attributes"].get("mutcd_code") or "").upper()
+                                if c_code and o_code and c_code != o_code:
+                                    continue
+                            if dist_ft((ox, oy), (cx, cy)) <= tol:
+                                cluster.append(obs)
+                                placed = True
+                                break
+                        if placed:
+                            break
+                    if placed:
                         break
                 if not placed:
+                    ci = len(clusters)
                     clusters.append([obs])
+                    cgrid.setdefault((gx, gy), []).append(ci)
             for cl in clusters:
                 assets.append(_build_asset_record(asset_type, cl))
         else:
-            # Linear/polygon features keep distinct segments (normalization merges faded collinear fragments)
             for idx, obs in enumerate(sorted(items, key=_rank_key, reverse=True)):
                 assets.append(_build_asset_record(asset_type, [obs], discriminator=f"{idx}:{obs['source_id']}"))
 

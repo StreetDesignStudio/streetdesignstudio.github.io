@@ -44,6 +44,7 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                 self.assertTrue(p.is_file() and p.stat().st_size > 100, f"Missing/empty {p}")
             fc = c["full_corridor_counts"]
             fq = c["full_corridor_overhaul_qa"]
+            icv = c.get("imagery_cv_summary") or {}
             self.assertTrue(c.get("full_corridor_overhauled"), f"{c['corridor']} not full-corridor overhauled")
             self.assertGreater(c["corridor_length_miles"], 2.0, f"{c['corridor']} length too short")
             self.assertEqual((c["corridor_length_miles"] * 2.0) % 1.0, 0.0, f"{c['corridor']} length not rounded to 0.5")
@@ -53,6 +54,11 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
             self.assertGreater(fq["driveways_rebuilt_90deg"], 20)
             self.assertGreater(fq["curb_ramps_snapped_to_curb"], 40)
             self.assertGreater(c["signalized_intersections_total"], 15)
+            # Real street-level + aerial computer vision coverage assertions
+            self.assertGreater(icv.get("mapillary_streetview_photos_indexed", 0), 500, f"{c['corridor']} missing real Mapillary streetview photos")
+            self.assertGreater(icv.get("mapillary_3d_cv_features", 0), 200, f"{c['corridor']} missing Mapillary 3D CV features")
+            self.assertGreater(icv.get("aerial_z20_tiles_processed", 0), 20, f"{c['corridor']} missing Z20 aerial CV tiles")
+            self.assertGreaterEqual(c.get("asset_types_covered", 0), 13, f"{c['corridor']} covered too few priority asset types")
 
         # 2. Detailed 16-asset + LADOT striping rules intersection
         dtla_dir = POC_DIR / "la-existing-conditions"
@@ -108,7 +114,7 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     page.on("console", lambda m: poc_console_errors.append(m.text) if (m.type == "error" and on_poc[0]) else None)
 
                     page.goto(f"http://127.0.0.1:{port}/poc/", wait_until="networkidle")
-                    page.wait_for_timeout(600)
+                    page.wait_for_timeout(900)
 
                     # 1. Default Sunset Blvd full corridor loaded cleanly on a single-row header
                     bar_h = page.locator(".poc-bar").bounding_box()["height"]
@@ -116,28 +122,31 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     sunset_body = page.locator("#inspectorBody").inner_text()
                     self.assertIn("Sunset Blvd", sunset_body)
                     self.assertIn("100% Full Corridor", sunset_body)
-                    self.assertIn("miles", sunset_body)
+                    self.assertIn("Mapillary", sunset_body)
                     inter_opts = page.locator("#intersectionSelect option").count()
                     self.assertGreater(inter_opts, 80, f"Sunset Blvd intersection jumper too small: {inter_opts}")
                     if shot_dir:
                         page.screenshot(path=str(shot_dir / "poc_sunset_blvd.png"))
 
-                    # Jump to another real intersection along Sunset Blvd (e.g. halfway along corridor)
+                    # Toggle Aerial Photo backdrop on & jump to another real intersection along Sunset Blvd
                     mid_val = page.locator("#intersectionSelect option").nth(inter_opts // 2).get_attribute("value")
                     page.select_option("#intersectionSelect", mid_val)
-                    page.wait_for_timeout(300)
+                    page.locator("#btnAerialMode").click()
+                    page.wait_for_timeout(900)
+                    self.assertIn("active", page.locator("#btnAerialMode").get_attribute("class") or "")
                     if shot_dir:
-                        page.screenshot(path=str(shot_dir / "poc_sunset_mid_intersection.png"))
+                        page.screenshot(path=str(shot_dir / "poc_sunset_aerial_overlay.png"))
+                    page.locator("#btnAerialMode").click()
 
                     # Click Full Corridor overview & verify clean zoom-out
                     page.locator("#btnFullCorridor").click()
-                    page.wait_for_timeout(250)
+                    page.wait_for_timeout(300)
                     if shot_dir:
                         page.screenshot(path=str(shot_dir / "poc_sunset_full_overview.png"))
 
-                    # 2. Switch to Westwood Blvd & verify
+                    # 2. Switch to Westwood Blvd & verify real CV + Aerial overlay
                     page.select_option("#corridorSelect", "westwood-blvd")
-                    page.wait_for_timeout(500)
+                    page.wait_for_timeout(700)
                     self.assertIn("Westwood Blvd", page.locator("#inspectorBody").inner_text())
                     self.assertGreater(page.locator("#intersectionSelect option").count(), 15)
                     if shot_dir:
@@ -145,7 +154,7 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
 
                     # 3. Switch to Cesar Chavez Ave & verify
                     page.select_option("#corridorSelect", "cesar-chavez-ave")
-                    page.wait_for_timeout(500)
+                    page.wait_for_timeout(700)
                     self.assertIn("Cesar Chavez Ave", page.locator("#inspectorBody").inner_text())
                     self.assertGreater(page.locator("#intersectionSelect option").count(), 20)
                     if shot_dir:

@@ -191,6 +191,9 @@ def _crosswalk_barrier_edges(crosswalks: list[dict[str, Any]]) -> list[tuple[tup
 def _enforce_striping_topology(
     markings: list[dict[str, Any]],
     crosswalks: list[dict[str, Any]],
+    *,
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    curb_grid: dict[tuple[int, int], list[int]] | None = None,
 ) -> None:
     """Enforce strict LADOT / CA MUTCD striping topology rules:
     1. Stop bars have zero gaps and connect cleanly to adjacent DYCL centerlines without crossing.
@@ -347,6 +350,125 @@ def _enforce_striping_topology(
                 notes.append("trimmed_at_perpendicular_line")
             if extended:
                 notes.append("dycl_terminated_cleanly_no_gap" if is_dycl else "terminated_at_stop_bar")
+
+    # Step 4: Trim any remaining linear striping that crosses a curb line or another perpendicular stripe
+    if curb_segs and curb_grid:
+        for m in markings:
+            if m["geometry"]["type"] != "LineString" or m["attributes"].get("symbol_type"):
+                continue
+            pts = _to_xy(m["geometry"]["coordinates"])
+            if len(pts) < 2:
+                continue
+            p0, p1 = pts[0], pts[-1]
+            m_len = dist_ft(p0, p1)
+            if m_len < 1.5:
+                continue
+            mid = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+            cand_ids = _query_segment_grid(curb_grid, mid, m_len * 0.6 + 10.0, cell_ft=60.0)
+            best_t0, best_t1 = 0.0, 1.0
+            for cid in cand_ids:
+                ca, cb = curb_segs[cid]
+                hit = line_intersection_2d(p0, p1, ca, cb)
+                if hit is None:
+                    continue
+                _, _, t, u = hit
+                if 0.0 <= u <= 1.0 and 0.01 < t < 0.99:
+                    if t <= 0.45 and t > best_t0:
+                        best_t0 = t
+                    elif t >= 0.55 and t < best_t1:
+                        best_t1 = t
+            if best_t0 > 0.0 or best_t1 < 1.0:
+                np0 = (p0[0] + best_t0 * (p1[0] - p0[0]), p0[1] + best_t0 * (p1[1] - p0[1]))
+                np1 = (p0[0] + best_t1 * (p1[0] - p0[0]), p0[1] + best_t1 * (p1[1] - p0[1]))
+                if dist_ft(np0, np1) >= 2.0:
+                    m["geometry"] = {"type": "LineString", "coordinates": _to_ll([np0, np1])}
+                    m.setdefault("_norm_notes", []).append("trimmed_at_curb_line")
+
+
+def _dedupe_and_clip_crosswalks(
+    assets: list[dict[str, Any]],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_grid: dict[tuple[int, int], list[int]],
+) -> list[dict[str, Any]]:
+    """Deduplicate overlapping crosswalks (preferring OpenCV Aerial CV over point-derived detections)
+    and clip each crosswalk cleanly between the actual opposite LA BOE curb faces (inset 1.0 ft)."""
+    cws = [a for a in assets if a["asset_type"] == "crosswalk"]
+    others = [a for a in assets if a["asset_type"] != "crosswalk"]
+    if not cws:
+        return assets
+
+    # Sort so OpenCV Aerial CV and LineString crosswalks take priority over Mapillary point clusters
+    def cw_priority(a: dict[str, Any]) -> tuple[int, float]:
+        src = str(a.get("primary_source") or "") + " " + str(a["attributes"].get("detection_source") or "")
+        is_aerial = 0 if "aerial" in src.lower() or "opencv" in src.lower() else 1
+        return (is_aerial, -float(a.get("confidence") or 0.0))
+
+    kept: list[dict[str, Any]] = []
+    kept_xy: list[tuple[float, float]] = []
+    cw_grid: dict[tuple[int, int], list[int]] = {}
+    for cw in sorted(cws, key=cw_priority):
+        cx, cy = cw["centroid_xy_ft"]
+        gx, gy = int(math.floor(cx / 35.0)), int(math.floor(cy / 35.0))
+        dup = False
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for ki in cw_grid.get((gx + dx, gy + dy), ()):
+                    kx, ky = kept_xy[ki]
+                    if math.hypot(cx - kx, cy - ky) <= 28.0:
+                        dup = True
+                        break
+                if dup:
+                    break
+            if dup:
+                break
+        if dup:
+            continue
+
+        # Clip crosswalk span strictly between opposite curb lines (never overhanging onto sidewalks)
+        g = cw["geometry"]
+        if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
+            pts = _to_xy(g["coordinates"])
+            a, b = pts[0], pts[-1]
+            mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+            hdg = bearing_deg(a, b)
+            half_orig = max(8.0, min(32.0, dist_ft(a, b) / 2.0))
+        else:
+            mid = (cx, cy)
+            hdg = float(cw["attributes"].get("bearing_deg") or 90.0)
+            half_orig = max(8.0, min(28.0, float(cw["attributes"].get("length_ft") or 30.0) / 2.0))
+
+        rad = math.radians(hdg)
+        ux, uy = math.sin(rad), math.cos(rad)
+        if curb_segs and curb_grid:
+            cand_ids = _query_segment_grid(curb_grid, mid, 50.0, cell_ft=60.0)
+            pos_hit = None
+            neg_hit = None
+            for cid in cand_ids:
+                ca, cb = curb_segs[cid]
+                h_pos = ray_to_segment_intersection(mid, (ux, uy), ca, cb, max_dist_ft=46.0)
+                if h_pos is not None and 5.0 <= h_pos[2] <= 46.0:
+                    if pos_hit is None or h_pos[2] < pos_hit:
+                        pos_hit = h_pos[2]
+                h_neg = ray_to_segment_intersection(mid, (-ux, -uy), ca, cb, max_dist_ft=46.0)
+                if h_neg is not None and 5.0 <= h_neg[2] <= 46.0:
+                    if neg_hit is None or h_neg[2] < neg_hit:
+                        neg_hit = h_neg[2]
+            d_pos = max(5.0, (pos_hit - 1.0)) if pos_hit is not None else min(half_orig, 18.0)
+            d_neg = max(5.0, (neg_hit - 1.0)) if neg_hit is not None else min(half_orig, 18.0)
+            # Only update span if reasonable roadway width (14 ft to 76 ft)
+            if 14.0 <= (d_pos + d_neg) <= 78.0:
+                p_start = (mid[0] - ux * d_neg, mid[1] - uy * d_neg)
+                p_end = (mid[0] + ux * d_pos, mid[1] + uy * d_pos)
+                cw["geometry"] = {"type": "LineString", "coordinates": _to_ll([p_start, p_end])}
+                cw["centroid_xy_ft"] = (0.5 * (p_start[0] + p_end[0]), 0.5 * (p_start[1] + p_end[1]))
+                cw.setdefault("_norm_notes", []).append("crosswalk_clipped_between_curbs")
+
+        ki = len(kept)
+        kept.append(cw)
+        kept_xy.append(cw["centroid_xy_ft"])
+        cw_grid.setdefault((gx, gy), []).append(ki)
+
+    return others + kept
 
 
 def _build_segment_spatial_grid(
@@ -1084,28 +1206,14 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     bridged_markings = _bridge_faded_solid_markings(markings)
     all_assets = bridged_markings + rest
 
-    # 2. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
-    #    stop bars have zero gaps; DYCL never ends in a gap or crosses a perpendicular line;
-    #    no longitudinal line extends perpendicularly through stop bars or crosswalks.
-    crosswalks = [a for a in all_assets if a["asset_type"] == "crosswalk"]
-    _enforce_striping_topology(bridged_markings, crosswalks)
-
-    # 3. Overhaul back-of-sidewalk lines so corners meet cleanly behind curb returns (zero gaps)
+    # 2. Overhaul back-of-sidewalk lines so corners meet cleanly behind curb returns (zero gaps)
     _overhaul_back_of_sidewalk(all_assets)
 
-    # 4. Normalize curbs first (fitting 0.5-ft rounded circular return arcs), plus markings/crosswalks/generic
+    # 3. Normalize curbs first (fitting 0.5-ft rounded circular return arcs) and build spatial grid
     for asset in all_assets:
-        atype = asset["asset_type"]
-        if atype == "pavement_marking":
-            _normalize_pavement_marking(asset)
-        elif atype == "crosswalk":
-            _normalize_crosswalk(asset)
-        elif atype == "curb":
+        if asset["asset_type"] == "curb":
             _normalize_curb(asset)
-        elif atype != "curb_ramp":
-            _normalize_generic(asset)
 
-    # 5. Collect cleaned curb faces & overhauled back-of-sidewalk lines for driveways & curb ramps
     curb_polylines = [
         _sample_curb_xy(a)
         for a in all_assets
@@ -1123,10 +1231,30 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
 
-    # 6. Recreate driveways as straight 90-degree perpendicular wings from curb to back of sidewalk
+    # 4. Deduplicate overlapping crosswalks (preferring Aerial CV) & clip cleanly between opposite curbs
+    all_assets = _dedupe_and_clip_crosswalks(all_assets, curb_segs, curb_grid)
+    bridged_markings = [a for a in all_assets if a["asset_type"] == "pavement_marking"]
+    crosswalks = [a for a in all_assets if a["asset_type"] == "crosswalk"]
+
+    # 5. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
+    #    stop bars have zero gaps; DYCL never ends in a gap or crosses a perpendicular line;
+    #    no longitudinal line extends perpendicularly through stop bars, crosswalks, or curbs.
+    _enforce_striping_topology(bridged_markings, crosswalks, curb_segs=curb_segs, curb_grid=curb_grid)
+
+    # 6. Normalize markings, crosswalks, and generic assets
+    for asset in all_assets:
+        atype = asset["asset_type"]
+        if atype == "pavement_marking":
+            _normalize_pavement_marking(asset)
+        elif atype == "crosswalk":
+            _normalize_crosswalk(asset)
+        elif atype not in ("curb", "curb_ramp"):
+            _normalize_generic(asset)
+
+    # 7. Recreate driveways as straight 90-degree perpendicular wings from curb to back of sidewalk
     _recreate_driveways(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
 
-    # 7. Snap curb ramps to reach the curb line cleanly & draw standard LADOT curb ramp geometry
+    # 8. Snap curb ramps to reach the curb line cleanly & draw standard LADOT curb ramp geometry
     _normalize_curb_ramps(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
 
     return all_assets
