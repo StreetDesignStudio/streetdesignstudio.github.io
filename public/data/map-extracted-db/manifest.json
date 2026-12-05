@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "updated_at": "2026-12-05T23:14:03Z",
+  "updated_at": "2026-12-05T23:59:09Z",
   "scope": "Citywide Los Angeles Arterial Roadway Inventory (100% Incorporated City of LA)",
   "total_records": 5062,
   "total_arterial_segments": 16257,
   "total_arterial_miles": 1496.99,
-  "aerial_verified_miles": 1489.73,
-  "aerial_verified_pct": 99.5,
+  "aerial_verified_miles": 1496.99,
+  "aerial_verified_pct": 100.0,
   "corridor_counts": {
     "Central Los Angeles": 1972,
     "Harbor Area": 224,
