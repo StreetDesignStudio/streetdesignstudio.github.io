@@ -81,7 +81,7 @@
   .sds-criteria-list dd{text-align:left}
 }
 @media(max-width:480px){
-  .sds-workbench-home .sds-kicker,.sds-workbench-home .sds-eyebrow{font-size:.66rem!important;letter-spacing:.05em!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  .sds-workbench-home .sds-kicker,.sds-workbench-home .sds-eyebrow{font-size:.66rem!important;letter-spacing:.04em!important;line-height:1.3!important;flex-wrap:wrap!important}
   .sds-hero-corridors{margin-top:.45rem;padding:.38rem .5rem;gap:.25rem .3rem;font-size:.72rem}
   .sds-hero-corridors a.sds-hc-all{display:none!important}
   .sds-desk-head{padding:.35rem .55rem}
@@ -367,19 +367,31 @@
     const strip = document.createElement('div');
     strip.id = 'sds-hero-corridors';
     strip.className = 'sds-hero-corridors';
-    strip.setAttribute('aria-label', 'Los Angeles LADOT corridor inventory');
+    strip.setAttribute('aria-label', 'Existing street extraction and LA CAD corridors');
     strip.innerHTML = `
-      <span class="sds-hero-corridors-label">LA CAD Corridors</span>
-      <a href="/poc/?corridor=sunset-blvd">Sunset Blvd (25 mi)</a>
-      <a href="/poc/?corridor=westwood-blvd">Westwood Blvd (3.5 mi)</a>
-      <a href="/poc/?corridor=cesar-chavez-ave">Cesar Chavez (5 mi)</a>
-      <a class="sds-hc-all" href="/poc/">Open POC ↗</a>
+      <span class="sds-hero-corridors-label">Map &amp; LA CAD</span>
+      <a href="/map/?flow=export">Extract any map area → CAD</a>
+      <a href="/poc/?corridor=sunset-blvd">Sunset Blvd</a>
+      <a href="/poc/?corridor=westwood-blvd">Westwood Blvd</a>
+      <a href="/poc/?corridor=cesar-chavez-ave">Cesar Chavez</a>
+      <a class="sds-hc-all" href="/poc/">373 verified intersections ↗</a>
     `;
     actions.after(strip);
   }
 
+  function scrubLegacyTagline() {
+    if (/less\s+hunting/i.test(document.title || '')) {
+      document.title = 'Street Design Studio | Southern California Transportation Engineering';
+    }
+    const h1 = document.querySelector('main h1');
+    if (h1 && /less\s+hunting/i.test(h1.textContent || '')) {
+      h1.textContent = 'Street Design Studio';
+    }
+  }
+
   function init() {
     injectWorkbenchStyles();
+    scrubLegacyTagline();
     const panel = document.querySelector('.sds-desk-panel, .sds-graphic');
     if (panel) mountDesk(panel);
     mountHeroCorridorStrip();

@@ -2,8 +2,16 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "3f28612c2572f4452bd36e11a13379f7ea9e0cbd",
-  "purpose": "Weighted Multi-Source Intersection Control (7 canonical types) & Lane Configuration Topology Fusion (LA GIS + Mapillary 3D CV + LA BOE curb geometry + OpenCV Z20 Road-Frame aerial CV) across 100% of all 364 controlled intersections & 1,366 legs on Sunset Blvd, Westwood Blvd, and Cesar Chavez Ave + zero-violation 28-invariant LADOT/LA BOE Inspector CAD audit across all 4 datasets + live Control & Lane Config UI card + reproducible playbook/skill.",
+  "purpose": "Package weighted multi-source control & lane configuration extractor (area_extractor.py + map_database.py + street-extractor.js) directly into /map/ with automatic Main Map DB feedback (373 verified intersections across 4 regions, 28/28 Inspector invariants PASS), plus remake live homepage to remove 'Less hunting. More designing.' tagline and decorative graphic.",
   "changes": {
+    ".github/workflows/extract-map-selection.yml": {
+      "before": null,
+      "after": "1e2ab8715eea00bc227f5259ec34dcd37b4678ff0c961a5568e81659eda5f8ff"
+    },
+    "data/reference/home-page-remake-patches.json": {
+      "before": null,
+      "after": "85ca28c39fa0cc1d8184c60276699eda8d69a25e4aa614c3faf6586af2cb9529"
+    },
     "data/reference/targeted-release.json": {
       "before": "1c5fa143547992a188206bcb18a7f1c1817b0b948a514e6a0732d578683ed3f7",
       "after": "$manifest"
@@ -16,13 +24,21 @@
       "before": "cd5831d3df6be8f6475a5d96e7534c5db2c381cd06c027381a8b13cb7416e2cd",
       "after": "d74389a67e65a3a345d19cfd1e6663e22071929e85889932fbc0b2e0fb1131fd"
     },
+    "pipeline/asset_inventory/area_extractor.py": {
+      "before": null,
+      "after": "1cb26aa5ecd2bc02ac92ba77ade8fef2b84c28c45ff0ba6add816a93fac47fe8"
+    },
     "pipeline/asset_inventory/corridor_priors.py": {
       "before": null,
       "after": "0cdeef9a5b285acb5a08593f3c911acc7cf0cfd9d9d419f3425d4e13367aeacf"
     },
     "pipeline/asset_inventory/la_corridors_poc.py": {
       "before": "9cdc6b66c52d102917689854599274c2e36da4a963c8c9e0838374c500daa15c",
-      "after": "ec85818702a3a6cb1f788cb150048661db0ea71ca25a932c7f637f8f0d05dbc3"
+      "after": "7e0e7ffbf7efc33434a68e4adebd0413e1e6d211963ac91ebf9eb91aa564eec4"
+    },
+    "pipeline/asset_inventory/map_database.py": {
+      "before": null,
+      "after": "2d7d3e42ae323d114cf1abc7e2cfaeabe40af311dc0658e072ed722de590482f"
     },
     "pipeline/asset_inventory/normalize.py": {
       "before": "bc6cdf7f219ecc60f3d5d72ce34daf7befeb1375a06ed9f8ecb96c04695bf265",
@@ -34,11 +50,47 @@
     },
     "pipeline/test_asset_inventory.py": {
       "before": "41e2adb11f2665f529bdec7b4d610b4505af75f3116cc0e5ab081360964fa687",
-      "after": "f422b7c0d86ea9b43eb61c0f8ef7d7026175f6cf974dfa0ff08f918d7a2d34fb"
+      "after": "64d92965ebc047d41dfe5430b41d8f45de404eaa8f77d9c7a456ec4ea66e0194"
+    },
+    "pipeline/test_homepage_workbench_browser.py": {
+      "before": "158e98a7959cfc95ea901294705233ed10c0d233f1877ed90bc39729e41ef320",
+      "after": "8f71713a6b173a71a3803d376f509ea1754017cd749d9b7efbe9748d005d3a19"
+    },
+    "pipeline/test_map_workbench_browser.py": {
+      "before": "89b8e71a38ffef992745321f3eab54a742562402033abdbf4f012cb264ad45be",
+      "after": "5c3fce15a81b0798ae30c0c0122a5d073848c64e822d34d3b82545be826f9d84"
     },
     "pipeline/test_poc_browser.py": {
       "before": "890f843c7d2d86454ab374ac871ef791f3bbc5a81ff7759253a4ac4b6941d04f",
       "after": "086965ac5c15cc2debd535733f65552ddf2307eeb24e6c20d393859be0ea8011"
+    },
+    "pipeline/workbench.py": {
+      "before": "92fd5b56e7569c3983acf2e7a823e0d35c735b0525fa5e9f659f36336f8c0a20",
+      "after": "14769cb2e22c06d1842f903b548c165c3e16a4f35e6af33af42d32dfd44ef0fd"
+    },
+    "public/data/map-extracted-db/intersections.geojson": {
+      "before": null,
+      "after": "1b75eb95599ef1b27a9ec94965eda851c4b0e297203c1568194e76cf600735ea"
+    },
+    "public/data/map-extracted-db/manifest.json": {
+      "before": null,
+      "after": "89b2711f66642fbdc66d321305fd1b0fcdb6b824213cb212ab7b51012a5b72f4"
+    },
+    "public/js/home-workbench.js": {
+      "before": "b0d1223083b081cc62acadbb8dbd8f0905eb0369d64fad7ad1cf1b6f5a86b6d8",
+      "after": "30b8dbc0e05bc05ec899734f845f0df595c761a226c97a0aa438064ddffae200"
+    },
+    "public/js/map/main.js": {
+      "before": "ddfabebbaffc8957b2a8b936d76d9879292715269ec4f2590fca319b399ba15e",
+      "after": "2a3e6038958a61549e9661b9a8f25da5687fd867eea4e53599e39f4ea0bf839d"
+    },
+    "public/js/map/street-extractor.js": {
+      "before": null,
+      "after": "81f70abc052c209b6549a8cf6e57ea5ecc49b1e8abba4c70a092832e6569ced6"
+    },
+    "public/js/map/unified.css": {
+      "before": "2fa7c499b89ae82b4985115ef51731391a455d7df06f87ead9e79434f8cd8f12",
+      "after": "a8e454520d83013d6cad46942e66f13f5197cc55efd2e588aab43719b8e3caf6"
     },
     "public/poc/cesar-chavez-ave/blocklab-transfer.json": {
       "before": "c44d59f116895b0641f6d49c8cc4d54447a20b3a88019725005fd45d780bf289",
@@ -113,6 +165,12 @@
     {
       "type": "copy_public",
       "paths": [
+        "public/data/map-extracted-db/intersections.geojson",
+        "public/data/map-extracted-db/manifest.json",
+        "public/js/home-workbench.js",
+        "public/js/map/main.js",
+        "public/js/map/street-extractor.js",
+        "public/js/map/unified.css",
         "public/poc/cesar-chavez-ave/blocklab-transfer.json",
         "public/poc/cesar-chavez-ave/existing-conditions.dxf",
         "public/poc/cesar-chavez-ave/existing-conditions.geojson",
@@ -131,7 +189,11 @@
         "public/poc/westwood-blvd/qa-report.json",
         "public/poc/westwood-blvd/raw-observations.geojson"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/home-page-remake-patches.json"
     }
   ],
-  "checksum": "6049826ac06666e5d3428eb33bfd0f24461b3d00d6780fdcd0fc3ff93a795393"
+  "checksum": "43d38bbaf5511e67db164d5ebc7dfdd37f8a9ed038ebebf48123fbf087031db0"
 }

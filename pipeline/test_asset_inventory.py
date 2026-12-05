@@ -798,6 +798,82 @@ class AssetInventoryTests(unittest.TestCase):
         self.assertEqual(rep_bad["violations"]["lane_count_exceeds_curb_envelope"], 1)
         self.assertEqual(rep_bad["violations"]["control_classification_completeness"], 1)
 
+    def test_map_database_upsert_and_area_bbox_validation(self):
+        import tempfile
+        from pipeline.asset_inventory.area_extractor import validate_selection_bbox
+        from pipeline.asset_inventory.map_database import load_map_db, upsert_extraction_into_db
+
+        # BBox validation rules
+        dims = validate_selection_bbox((-118.2945, 34.0600, -118.2885, 34.0640))
+        self.assertGreater(dims["area_sq_mi"], 0.05)
+        self.assertLess(dims["area_sq_mi"], 1.0)
+        with self.assertRaises(ValueError):
+            validate_selection_bbox((-118.50, 34.00, -118.20, 34.20))  # > 2 sq mi
+        with self.assertRaises(ValueError):
+            validate_selection_bbox((-118.25, 34.05, -118.25001, 34.05001))  # inverted/too small
+
+        # Main Map DB idempotent upsert & 65-ft spatial deduplication
+        with tempfile.TemporaryDirectory() as tmp:
+            db_root = Path(tmp)
+            m1 = upsert_extraction_into_db(
+                region_slug="region-a",
+                region_name="Region A",
+                bbox=[-118.29, 34.06, -118.28, 34.07],
+                intersections=[
+                    {
+                        "id": "sig-1",
+                        "name": "WILSHIRE BL / VERMONT AV",
+                        "lon": -118.2915,
+                        "lat": 34.0618,
+                        "control_type": "signalized",
+                        "control_label": "Traffic Signal",
+                        "fused_confidence": 0.99,
+                        "source_scores": {"gis_weighted_score": 1.6},
+                        "lane_configurations": [{"leg_dir": "N", "prior_vs_image_agreement": 0.85}],
+                    }
+                ],
+                cad_asset_count=120,
+                inspector_passed=True,
+                db_root=db_root,
+            )
+            self.assertEqual(m1["totals"]["intersections"], 1)
+            self.assertEqual(m1["totals"]["regions"], 1)
+
+            # Second region overlapping same intersection within 20 ft -> deduplicates to 1, keeps 28/28 verified record!
+            m2 = upsert_extraction_into_db(
+                region_slug="region-b",
+                region_name="Region B",
+                bbox=[-118.295, 34.06, -118.285, 34.07],
+                intersections=[
+                    {
+                        "id": "dup-1",
+                        "name": "WILSHIRE / VERMONT (LOWER CONF)",
+                        "lon": -118.29152,
+                        "lat": 34.06181,
+                        "control_type": "signalized",
+                        "fused_confidence": 0.70,
+                        "lane_configurations": [],
+                    },
+                    {
+                        "id": "twsc-2",
+                        "name": "6TH ST / SHATTO PL",
+                        "lon": -118.2930,
+                        "lat": 34.0630,
+                        "control_type": "two_way_stop",
+                        "fused_confidence": 0.91,
+                        "lane_configurations": [],
+                    },
+                ],
+                cad_asset_count=80,
+                inspector_passed=False,
+                db_root=db_root,
+            )
+            self.assertEqual(m2["totals"]["regions"], 2)
+            self.assertEqual(m2["totals"]["intersections"], 2)
+            _, feats = load_map_db(db_root)
+            wv = [f for f in feats if "WILSHIRE" in f["properties"]["name"]][0]
+            self.assertTrue(wv["properties"]["inspector_passed"], "Verified 28/28 record must never be downgraded")
+
 
 if __name__ == "__main__":
     unittest.main()

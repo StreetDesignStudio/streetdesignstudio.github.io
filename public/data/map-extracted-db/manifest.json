@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-05T21:55:51Z",
+  "database_role": "Canonical Street Design Studio Verified Control, Lane & CAD Map Database",
+  "source_weights": {
+    "control": {
+      "ladot_county_signals_gis": 0.95,
+      "ladot_stop_yield_gis": 0.88,
+      "mapillary_3d_signal_cv": 0.72,
+      "osm_control_gis": 0.65,
+      "mapillary_3d_sign_cv": 0.6,
+      "aerial_z20_cv": 0.45
+    },
+    "lanes": {
+      "aerial_z20_roadframe_cv": 0.9,
+      "la_boe_curb_width_geometry": 0.88,
+      "mapillary_3d_arrows_signs_cv": 0.78,
+      "ladot_meters_gis": 0.75,
+      "ladot_walkbike_gis": 0.7,
+      "ladot_tmc_adt_speeds_gis": 0.65,
+      "transit_routes_gis": 0.55,
+      "county_cl_class_gis": 0.5
+    }
+  },
+  "totals": {
+    "regions": 4,
+    "intersections": 373,
+    "cad_assets": 17004,
+    "control_breakdown": {
+      "all_way_stop": 3,
+      "pedestrian_signal": 4,
+      "signalized": 222,
+      "two_way_stop": 143,
+      "yield_controlled": 1
+    },
+    "prior_vs_image_agreement_pct": 70.8,
+    "all_regions_inspector_passed": true
+  },
+  "regions": [
+    {
+      "slug": "cesar-chavez-ave",
+      "name": "Cesar Chavez Ave",
+      "bbox": [
+        -118.246306,
+        34.040276,
+        -118.169197,
+        34.062663
+      ],
+      "intersection_count": 55,
+      "cad_asset_count": 2692,
+      "control_breakdown": {
+        "signalized": 39,
+        "two_way_stop": 16
+      },
+      "inspector_passed": true,
+      "inspector_invariants": 28,
+      "prior_vs_image_agreement_pct": 73.9,
+      "source_mode": "python_z20_mapillary_gis_fusion",
+      "updated_at": "2026-12-05T21:41:17Z",
+      "poc_url": "/poc/?corridor=cesar-chavez-ave"
+    },
+    {
+      "slug": "sel-wilshire-vermont",
+      "name": "Wilshire & Vermont",
+      "bbox": [
+        -118.2945,
+        34.06,
+        -118.2885,
+        34.064
+      ],
+      "intersection_count": 10,
+      "cad_asset_count": 545,
+      "control_breakdown": {
+        "signalized": 10
+      },
+      "inspector_passed": true,
+      "inspector_invariants": 28,
+      "prior_vs_image_agreement_pct": 69.8,
+      "source_mode": "python_z20_mapillary_gis_fusion",
+      "updated_at": "2026-12-05T21:55:51Z"
+    },
+    {
+      "slug": "sunset-blvd",
+      "name": "Sunset Blvd",
+      "bbox": [
+        -118.555812,
+        34.038376,
+        -118.246306,
+        34.098359
+      ],
+      "intersection_count": 274,
+      "cad_asset_count": 12528,
+      "control_breakdown": {
+        "all_way_stop": 3,
+        "pedestrian_signal": 3,
+        "signalized": 151,
+        "two_way_stop": 116,
+        "yield_controlled": 1
+      },
+      "inspector_passed": true,
+      "inspector_invariants": 28,
+      "prior_vs_image_agreement_pct": 69.4,
+      "source_mode": "python_z20_mapillary_gis_fusion",
+      "updated_at": "2026-12-05T21:41:17Z",
+      "poc_url": "/poc/?corridor=sunset-blvd"
+    },
+    {
+      "slug": "westwood-blvd",
+      "name": "Westwood Blvd",
+      "bbox": [
+        -118.44547,
+        34.020923,
+        -118.412718,
+        34.063681
+      ],
+      "intersection_count": 35,
+      "cad_asset_count": 1239,
+      "control_breakdown": {
+        "pedestrian_signal": 1,
+        "signalized": 23,
+        "two_way_stop": 11
+      },
+      "inspector_passed": true,
+      "inspector_invariants": 28,
+      "prior_vs_image_agreement_pct": 78.3,
+      "source_mode": "python_z20_mapillary_gis_fusion",
+      "updated_at": "2026-12-05T21:41:17Z",
+      "poc_url": "/poc/?corridor=westwood-blvd"
+    }
+  ]
+}

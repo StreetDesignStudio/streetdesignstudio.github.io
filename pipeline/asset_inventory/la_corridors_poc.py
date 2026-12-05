@@ -1560,6 +1560,11 @@ def generate_la_corridors_poc(
         "imagery_cv_enabled": True,
     }
     (out_root / "corridors-index.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    try:
+        from .map_database import seed_db_from_poc
+        seed_db_from_poc(poc_root=out_root)
+    except Exception as exc:
+        print(f"  WARN: could not refresh main map DB: {exc}")
     return manifest
 
 

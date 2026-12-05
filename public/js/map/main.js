@@ -8,6 +8,7 @@ import {createCADExport} from './cad-export.js';
 import {createProjector} from './cad-geometry.js';
 import {setupMapTaskPresets} from './task-presets.js';
 import {preloadCadSymbols} from './cad-symbols.js';
+import {createStreetExtractor} from './street-extractor.js';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -17,7 +18,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 async function start(){
   if(!root)return;
   const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
-  let map,municipal,layers,references,cad,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
+  let map,municipal,layers,references,cad,extractor,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
   const disposers=[];
   const rangeSources=new Set();
   const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
@@ -27,7 +28,7 @@ async function start(){
   $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
   foldLayers(innerWidth<760);
 
-  // SDS Geographic Workbench 4-Flow Switcher (Data & Layers | Agency Standards | Export .DWG | Open in CAD Workspace)
+  // SDS Geographic Workbench 4-Flow Switcher (Data & Layers | Agency Standards | Extract & .DWG | Open in CAD Workspace)
   root.classList.add('esri-arcgis-theme');
   root.dataset.mapFlow='data';
   const flowBar=document.createElement('nav');
@@ -38,7 +39,7 @@ async function start(){
     <div class="esri-flow-tabs" role="tablist">
       <button type="button" role="tab" class="esri-flow-btn active" data-flow="data" aria-selected="true">1 · Data &amp; Layers</button>
       <button type="button" role="tab" class="esri-flow-btn" data-flow="standards" aria-selected="false">2 · Agency Standards</button>
-      <button type="button" role="tab" class="esri-flow-btn" data-flow="export" aria-selected="false">3 · Export .DWG</button>
+      <button type="button" role="tab" class="esri-flow-btn" data-flow="export" aria-selected="false">3 · Extract &amp; .DWG</button>
       <button type="button" role="tab" class="esri-flow-btn esri-flow-cad" data-flow="cad-viewer" aria-selected="false">4 · Open in CAD Workspace →</button>
     </div>`;
   root.prepend(flowBar);
@@ -150,6 +151,7 @@ async function start(){
     const observer=new ResizeObserver(()=>map.resize());observer.observe($('#atlas-map'));disposers.push(()=>observer.disconnect());
     const onClick=event=>{
       if(cad?.hitTest(event))return;
+      if(extractor?.hitTest(event))return;
       if(drawing){points.push([event.lngLat.lng,event.lngLat.lat]);updateSketch();return;}
       if($('#atlas-inspect').checked){municipal?.choose(event.lngLat.lng,event.lngLat.lat,'',false);return;}
       if(layers?.hitTest(event)||references?.hitTest(event))return;
@@ -168,6 +170,7 @@ async function start(){
       getContextLayers:(bounds,options)=>municipal?.getExportLayers(bounds,options)||{layers:[],transferBytes:0},
       getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
     });app.controllers.cad=cad;
+    extractor=await createStreetExtractor(ctx,{cad});app.controllers.extractor=extractor;
     disposers.push(setupLayerFilter(root));
     disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
     // Live Spatial Coordinate & Active-Layer HUD (WGS84 + CA State Plane Zone 5 US ft)
@@ -214,6 +217,8 @@ async function start(){
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;
+    const initFlow=new URL(location.href).searchParams.get('flow');
+    if(initFlow&&['data','standards','export','cad-viewer'].includes(initFlow))setMapFlow(initFlow);
     app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
   }catch(error){
     console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
@@ -254,7 +259,7 @@ async function start(){
     $('#sketch-clear').onclick=()=>{stopDrawing();points=[];updateSketch();};
     $('#sketch-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sketch,null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='sss-map-sketch.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   }
-  app.destroy=()=>{if(destroyed)return;destroyed=true;cad?.destroy();for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
+  app.destroy=()=>{if(destroyed)return;destroyed=true;extractor?.destroy();cad?.destroy();for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
   window.addEventListener('pagehide',event=>{if(!event.persisted)app.destroy();},{once:true});
 }
 start().catch(error=>{console.error(error);if(root){const status=root.querySelector('#map-status');status.hidden=false;status.textContent='The map could not initialize. Open Sources and downloads or browse the municipal standards directory.';}});

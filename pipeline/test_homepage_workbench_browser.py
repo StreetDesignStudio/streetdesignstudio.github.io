@@ -148,9 +148,10 @@ class HomepageWorkbenchBrowserTests(unittest.TestCase):
                 page.wait_for_selector(".sds-desk-panel[data-desk-mounted='true']", timeout=10000)
                 page.wait_for_selector(".sds-sign-row", timeout=10000)
 
-                # 1. Verify check_inline_examples.py DOM contracts
+                # 1. Verify check_inline_examples.py DOM contracts & absence of retired marketing slogan
                 self.assertEqual(page.locator("main h1").count(), 1)
                 self.assertEqual(page.locator("main h1").inner_text().strip(), "Street Design Studio")
+                self.assertNotIn("less hunting", page.content().lower(), "Retired 'Less hunting' tagline must not appear on homepage")
                 self.assertEqual(page.locator(".quick-lookup[data-mode='unified'] form[action='/search/'][method='get']").count(), 1)
                 self.assertEqual(page.locator("nav[aria-label='Start a work task'] > a").count(), 4)
                 task_hrefs = [

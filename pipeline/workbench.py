@@ -206,7 +206,7 @@ template: splash
   <div class="sds-hero">
     <div class="sds-hero-copy">
       <p class="sds-eyebrow"><span class="sds-status-dot"></span>SOUTHERN CALIFORNIA TRANSPORTATION ENGINEERING WORKSPACE</p>
-      <p class="sds-hero-lede">Search standards, look up MUTCD signs and local drawings, inspect existing street geometry, or draft directly in CAD.</p>
+      <p class="sds-hero-lede">Search governing standards, look up MUTCD signs and local details, extract verified street geometry &amp; lane controls from any map selection, or draft directly in CAD.</p>
       <div class="studio-search sds-search" aria-label="Search all standards">
         <label class="studio-search-label" for="studio-search-query">Universal engineering search — code, drawing number, agency, or design question</label>
         <div class="home-search-wrap">
@@ -242,7 +242,7 @@ template: splash
       <a class="sds-outcome sds-outcome-featured" href="{BASE}/blocklab/#workspace"><span class="sds-outcome-meta">DRAFT / DWG + PDF</span><strong>Work on a drawing</strong><span>Draft with Polyline grips, AutoCAD commands, OSNAP/OTRACK, catalog blocks, and DWG/PDF export.</span><em>CAD Workspace <b>↗</b></em></a>
       <a class="sds-outcome" href="{BASE}/blocklab/"><span class="sds-outcome-meta">BLOCKS / DWG CATALOG</span><strong>Make a CAD block</strong><span>Browse catalog sign, marking and signal blocks, or configure parametric blocks in BlockLab.</span><em>Open BlockLab <b>↗</b></em></a>
       <a class="sds-outcome" href="{BASE}/bulletins/lane-widths/"><span class="sds-outcome-meta">STANDARDS / CITED CRITERIA</span><strong>Check a design value</strong><span>Compare lane, bikeway, and curb criteria across CA MUTCD, Caltrans DIB 94, LADOT, and LA BOE.</span><em>Compare standards <b>↗</b></em></a>
-      <a class="sds-outcome" href="{BASE}/map/"><span class="sds-outcome-meta">GEOGRAPHIC / MAP + DWG</span><strong>Get street data</strong><span>Inspect curbs, centerlines, signals, speeds and counts; export clipped State Plane geometry to CAD.</span><em>Open map <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/map/"><span class="sds-outcome-meta">GEOGRAPHIC / EXTRACT + DWG</span><strong>Get street data</strong><span>Inspect signals, speeds and curbs; extract control, lanes &amp; CAD from any map area into the shared DB.</span><em>Open map <b>↗</b></em></a>
     </nav>
   </section>
 

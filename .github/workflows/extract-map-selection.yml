@@ -1,0 +1,64 @@
+name: Extract Map Selection into Main Map DB
+on:
+  workflow_dispatch:
+    inputs:
+      bbox:
+        description: "Geographic bounding box: west,south,east,north (WGS84, <= 2 sq mi)"
+        required: true
+        type: string
+      area_name:
+        description: "Human-readable street / intersection label"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install extraction & OpenCV dependencies
+        run: python -m pip install pillow numpy opencv-python-headless
+      - name: Run 28-invariant Weighted Control + Lane + Z20 Aerial Extraction
+        env:
+          MAPILLARY_ACCESS_TOKEN: ${{ secrets.MAPILLARY_ACCESS_TOKEN }}
+        run: |
+          python3 -m pipeline.asset_inventory.area_extractor \
+            --bbox="${{ inputs.bbox }}" \
+            --name "${{ inputs.area_name }}" \
+            --out-dir /tmp/sds_extracted_area
+      - name: Verify 28-invariant audit passed before feeding DB
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          qa = json.loads(Path("/tmp/sds_extracted_area/qa-report.json").read_text())
+          insp = qa["inspector_audit"]
+          print(f"Inspector: passed={insp['passed']} invariants={insp['invariants_total']} violations={insp['violations_total']}")
+          if not insp["passed"]:
+              sys.exit(1)
+          PY
+      - name: Upload extracted CAD & QA bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extracted-map-selection
+          path: /tmp/sds_extracted_area
+      - name: Commit verified records into canonical Main Map DB
+        run: |
+          if git diff --quiet public/data/map-extracted-db/; then
+            echo "No new Main Map DB changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/map-extracted-db/
+          git commit -m "data(map-db): feed verified extraction (${{ inputs.area_name || inputs.bbox }})"
+          git push origin HEAD:main

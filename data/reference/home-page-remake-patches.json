@@ -1,0 +1,37 @@
+[
+  {
+    "path": "index.html",
+    "before": "<title>Less hunting. More designing. | Street Design Studio</title>",
+    "after": "<title>Street Design Studio | Southern California Transportation Engineering</title>"
+  },
+  {
+    "path": "index.html",
+    "before": "<meta property=\"og:title\" content=\"Less hunting. More designing.\"/>",
+    "after": "<meta property=\"og:title\" content=\"Street Design Studio\"/>"
+  },
+  {
+    "path": "index.html",
+    "before": "<h1 id=\"_top\" data-astro-cid-bebwqqxs>Less hunting. More designing.</h1>",
+    "after": "<h1 id=\"_top\" data-astro-cid-bebwqqxs>Street Design Studio</h1>"
+  },
+  {
+    "path": "index.html",
+    "before": "<p class=\"sds-eyebrow\"><span class=\"sds-status-dot\"></span>STREET DESIGN STUDIO <span class=\"sds-eyebrow-sep\">/</span> SOUTHERN CALIFORNIA</p><p class=\"sds-hero-lede\">Find a governing standard, check a design value, or prepare a drawing for your plans.</p>",
+    "after": "<p class=\"sds-eyebrow\"><span class=\"sds-status-dot\"></span>SOUTHERN CALIFORNIA TRANSPORTATION ENGINEERING WORKSPACE</p><p class=\"sds-hero-lede\">Search governing standards, look up MUTCD signs and local details, extract verified street geometry &amp; lane controls from any map selection, or draft directly in CAD.</p>"
+  },
+  {
+    "path": "index.html",
+    "before": "<div class=\"sds-hero-actions\"><a class=\"sds-primary-action\" href=\"/blocklab/#workspace\">Open CAD Workspace <span aria-hidden=\"true\">↗</span></a><a class=\"sds-secondary-action\" href=\"/map/\">Explore street data</a></div></div><div class=\"sds-graphic\" aria-label=\"Abstract plan-view illustration of a street crossing; conceptual artwork, not a standard drawing\"><div class=\"sds-graphic-head\"><span>FIELD NOTES / 001</span><span>WORKFLOW: DESIGN → OUTPUT</span></div><div class=\"sds-graphic-road\" aria-hidden=\"true\"><div class=\"sds-graphic-bike\"></div><div class=\"sds-graphic-crossing\"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"sds-graphic-guide\"></div></div><div class=\"sds-graphic-foot\"><span>STANDARDS <b>+</b> DATA <b>+</b> CAD</span><span>SCHEMATIC / NTS</span></div></div>",
+    "after": "<div class=\"sds-hero-actions\"><a class=\"sds-primary-action\" href=\"/blocklab/#workspace\">Open CAD Workspace <span aria-hidden=\"true\">↗</span></a><a class=\"sds-secondary-action\" href=\"/map/\">Open Street Map</a><a class=\"sds-secondary-action\" href=\"/signs/\">Sign Catalog</a></div><p class=\"sds-coverage-strip\"><span>1,468 indexed signs</span> · <span>7 SoCal counties</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p></div><aside class=\"sds-desk-panel\" aria-label=\"Interactive engineering workbench\"><div class=\"sds-desk-head\"><span class=\"sds-desk-title\">QUICK WORKBENCH</span><a class=\"sds-desk-mini-link\" href=\"/signs/\">1,468 signs ↗</a></div><div class=\"sds-desk-fallback\"><p>Quick lookup for CA MUTCD signs, SoCal street locations, and taper/daylighting checks.</p><div class=\"sds-loc-chips\"><a href=\"/signs/r2-1/\">R2-1 Speed Limit</a><a href=\"/signs/r1-1/\">R1-1 Stop</a><a href=\"/signs/r3-17/\">R3-17 Bike Lane</a><a href=\"/map/\">Street Map</a><a href=\"/tools/#calculators\">Calculators</a></div></div></aside>"
+  },
+  {
+    "path": "index.html",
+    "before": "<span class=\"sds-index\">01 / START HERE</span><h2 id=\"sds-launch-title\">What do you need to finish?</h2>",
+    "after": "<span class=\"sds-index\">01 / WORKFLOWS</span><h2 id=\"sds-launch-title\">Direct entry by engineering task</h2>"
+  },
+  {
+    "path": "index.html",
+    "before": "<a class=\"sds-outcome\" href=\"/map/\"><span class=\"sds-outcome-meta\">LOCATE / MAP + EXPORT</span><strong>Get street data</strong><span>Filter counts, signals, speeds and geometry; open in CAD.</span><em>Open map <b>↗</b></em></a>",
+    "after": "<a class=\"sds-outcome\" href=\"/map/\"><span class=\"sds-outcome-meta\">GEOGRAPHIC / EXTRACT + DWG</span><strong>Get street data</strong><span>Inspect signals, speeds and curbs; extract control, lanes &amp; CAD from any map area into the shared DB.</span><em>Open map <b>↗</b></em></a>"
+  }
+]
