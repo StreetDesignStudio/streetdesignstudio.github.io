@@ -16,7 +16,7 @@
     --sds-muted: #5A6B70;
     --sds-border: #D9E0DC;
     --sds-accent: #D95D24;
-    --canvas-dark: #071E26;
+    --canvas-dark: #212830;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; font-family: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--sds-bg); color: var(--sds-ink); height: 100%; }
@@ -103,15 +103,7 @@
 <body>
 <nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools"><a class="sds-eco-brand" href="/">← Street Design Studio</a><a class="sds-eco-link" href="/cad/">CAD Portal</a><a class="sds-eco-link" href="/blocklab/">BlockLab</a><a class="sds-eco-link" href="/blocklab/#workspace">CAD Workspace</a><a class="sds-eco-link active" href="/cad/linelab/">LineLab (.LIN)</a><a class="sds-eco-link" href="/cad/ctb/">CTB Studio</a><a class="sds-eco-link" href="/signs/cad/">Sign Library</a><a class="sds-eco-link" href="/map/">Street Map</a></nav>
 <nav class="sds-nav">
-  <a class="sds-brand" href="/"><span class="sds-brand-dot"></span>STREET DESIGN STUDIO</a>
-  <div class="sds-pills">
-    <a class="sds-pill" href="/cad/">CAD Portal</a>
-    <a class="sds-pill" href="/blocklab/">BlockLab</a>
-    <a class="sds-pill" href="/blocklab/#workspace">CAD Workspace</a>
-    <a class="sds-pill active" href="/cad/linelab/">LineLab</a>
-    <a class="sds-pill" href="/cad/ctb/">CTB Studio</a>
-    <a class="sds-pill" href="/map/">Street Map</a>
-  </div>
+  <span class="sds-brand"><span class="sds-brand-dot"></span>LineLab <small style="font-weight:600;color:var(--sds-muted);font-size:11px">AutoCAD .LIN Linetype Studio</small></span>
   <div class="spacer"></div>
   <button class="btn btn-sm" id="btnImportLin">Import .LIN</button>
   <input type="file" id="fileImportLin" accept=".lin,.txt" style="display:none" />
@@ -521,7 +513,7 @@ function drawPreview() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = paperMode ? '#FFFFFF' : '#071E26';
+  ctx.fillStyle = paperMode ? '#FFFFFF' : '#212830';
   ctx.fillRect(0, 0, W, H);
 
   // Subtle 10-ft engineering grid

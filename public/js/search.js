@@ -5,13 +5,57 @@
   const compact = s => clean(s).replace(/ /g, '');
   // Natural task questions share vocabulary without changing literal drawing/sign IDs.
   const filler = new Set(['a','an','and','are','be','can','do','does','for','how','i','is','of','should','the','to','what']);
-  const terms = {bike:'bicycle',bikes:'bicycle',bicycles:'bicycle',lanes:'lane',wide:'width',widths:'width',paths:'path',buffers:'buffer',markings:'marking'};
+  const terms = {
+    bike:'bicycle',bikes:'bicycle',bicycles:'bicycle',
+    lanes:'lane',wide:'width',widths:'width',dimension:'width',dimensions:'width',
+    paths:'path',buffers:'buffer',markings:'marking',striping:'marking',
+    crosswalks:'crosswalk',signals:'signal',poles:'pole',ramps:'ramp',
+    curbs:'curb',kerbs:'curb',kerb:'curb',lines:'line',
+    signs:'sign',blocks:'block',drawings:'drawing',plans:'plan',standards:'standard',
+    curves:'curve',dwg:'cad',dwgs:'cad',lisp:'autolisp'
+  };
   function taskWords(value) {
     return clean(value).replace(/\bcycle tracks?\b/g,'separated bicycle lane')
       .replace(/\bprotected (?:bike|bicycle) lanes?\b/g,'separated bicycle lane')
+      .replace(/\bhigh[- ]visibility crosswalks?\b/g,'continental crosswalk')
+      .replace(/\bada (?:curb )?ramps?\b/g,'curb ramp')
+      .replace(/\bstandard drawings?\b/g,'standard plan')
       .split(' ').filter(word=>word && !filler.has(word)).map(word=>terms[word]||word);
   }
   const taskKey = value => [...new Set(taskWords(value))].sort().join(' ');
+  // Verified SDS cross-tool destinations for common engineering task queries that span map, CAD, and standards.
+  const curatedTasks = [
+    {url:'/map/?r=county_street_centerlines,curbs,back_sidewalk,driveways', label:'Existing curb lines & street basemap (Map + DWG export)', tag:'Map',
+     triggers:['existing curb line','curb line','existing condition geometry','existing condition','street basemap','curb face geometry']},
+    {url:'/signals/cad/', label:'Traffic signal, mast arm, cabinet & survey CAD blocks (DWG library)', tag:'CAD',
+     triggers:['traffic signal cad block','signal cad block','signal block','traffic signal dwg','mast arm','signal cabinet','fire hydrant']},
+    {url:'/ladot/curb-paint/', label:'LADOT Curb Paint & Curb Color Standards (Red, Yellow, White, Green, Blue)', tag:'LADOT',
+     triggers:['curb color','curb paint','red curb']},
+    {url:'/cad/autolisp/', label:'AutoLISP commands & CAD automation toolkit', tag:'CAD',
+     triggers:['autolisp','autolisp command','cad lisp']},
+    {url:'/blocklab/', label:'BlockLab · Dynamic block configurator & CAD Workspace', tag:'CAD',
+     triggers:['blocklab','cad workspace','dynamic block','make a cad block']},
+    {url:'/cad/linelab/', label:'LineLab · Custom AutoCAD linetype (.LIN) builder', tag:'CAD',
+     triggers:['linelab','linetype builder','custom linetype']},
+    {url:'/cad/ctb/', label:'CTB Studio · Plot style table inspector & editor', tag:'CAD',
+     triggers:['ctb studio','plot style','ctb editor']},
+    {url:'/bulletins/lane-widths/', label:'Parking lane & travel lane width comparison (DIB 94, MPP 531, BOE)', tag:'Guides and references',
+     triggers:['parking lane width','on street parking width']},
+    {url:'/ada/curb-ramps/', label:'ADA Standards Ch. 4: Curb Ramp Dimensions & Slopes', tag:'Accessibility',
+     triggers:['curb ramp width','curb ramp slope','ada curb ramp']},
+    {url:'/details/ladot/mpp-531-s-481-1/', label:'LADOT S-481.1 Continental Crosswalks on Controlled Approaches', tag:'LADOT',
+     triggers:['continental crosswalk','ladder crosswalk']},
+    {url:'/ladot/mpp-531/', label:'LADOT MPP 531: Application and Design for Striping & Pavement Markings', tag:'LADOT',
+     triggers:['pavement marking','ladot pavement marking','striping','ladot striping']},
+    {url:'/caltrans/standard-plans-2026/', label:'Caltrans Standard Plans 2026 (ES-7 Signal Poles & Electrical)', tag:'Caltrans',
+     triggers:['signal pole','caltrans signal pole','traffic signal pole']},
+    {url:'/ca-mutcd/3b/', label:'CA MUTCD Chapter 3B · Pavement and Curb Markings (Figures 3B)', tag:'CA MUTCD',
+     triggers:['figure 3b','chapter 3b','3b']},
+    {url:'/details/pasadena/', label:'City of Pasadena Standard Plans & Drawings', tag:'Municipal',
+     triggers:['pasadena standard plan','pasadena standard drawing']},
+    {url:'/signs/w1-4/', label:'Sign W1-4 · Horizontal Alignment — Reverse Curve warning sign', tag:'Signs',
+     triggers:['reverse curve','reverse curve sign']}
+  ];
   // Hyphens distinguish California designations, e.g. G1-4(CA) and G14(CA).
   function designation(raw) {
     let id=raw.trim().toUpperCase().replace(/[–—−]/g,'-').replace(/\(([^()]*)\)/g,(_,part)=>{
@@ -71,7 +115,7 @@
         scope = source; query = query.replace(pattern, ''); break;
       }
     }
-    query=query.replace(/^fig\.\s+/i,'Figure ');
+    query=query.replace(/^fig\.?\s+/i,'Figure ');
     query = query.replace(/^(?:section|sec\.?|drawing|dwg\.?)\s+(?=\w*\d)/i, '');
     return {query, scope};
   }
@@ -124,6 +168,7 @@
     const intent = natural ? taskKey(query) : '';
     const priority = {'CA MUTCD': 6, LADOT: 5, Caltrans: 5, 'LA BOE': 4};
     const hits = [];
+    const seenUrls = new Set();
     const pool=(!scope||scope==='Signs')&&signIds.has(id)?signIds.get(id):records;
     for (const record of pool) {
       if (window.SSSAgency && !window.SSSAgency.inScope(record.url)) continue;
@@ -150,7 +195,26 @@
       if (record.url.includes('/keywords/#')) score -= 10;
       if (record.url.includes('/topics/') && !/\d/.test(query)) score += 5;
       if (record.url.endsWith('/standard-plans/') && phrase === clean(record.url.split('/').at(-3))) score += 42;
+      seenUrls.add(record.url);
       hits.push({signMatch:exact&&signCode&&record.tag==='Signs', exact, score: score+(priority[record.tag]||0), label:record.label, tag:record.tag, url:record.url, cls:'c'});
+    }
+    if (match !== 'exact' && !retired) {
+      const qTask = taskKey(query);
+      const qPhrase = clean(query);
+      for (const item of curatedTasks) {
+        const fullUrl = base + item.url;
+        if (seenUrls.has(fullUrl)) continue;
+        if (window.SSSAgency && !window.SSSAgency.inScope(fullUrl)) continue;
+        if (issuer && !window.SSSAgency.inScope(fullUrl, issuer)) continue;
+        if (scope && scope !== item.tag) continue;
+        const matched = item.triggers.some(tr => {
+          const tKey = taskKey(tr), tClean = clean(tr);
+          return qPhrase === tClean || (qTask && tKey && qTask === tKey) || qPhrase === 'figure ' + tClean;
+        });
+        if (!matched) continue;
+        seenUrls.add(fullUrl);
+        hits.push({signMatch:false, exact:false, score: 114 + (priority[item.tag] || 0), label:item.label, tag:item.tag, url:fullUrl, cls:'c'});
+      }
     }
     if(retired)hits.unshift({...retired,score:200,exact:true});
     const ranked=hits.some(hit=>hit.signMatch)?hits.filter(hit=>hit.exact):hits;

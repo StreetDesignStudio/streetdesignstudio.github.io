@@ -1,0 +1,268 @@
+"""Exporters for SDS Existing Conditions GeoJSON, BlockLab CAD Workspace Transfer v2, and ASCII DXF."""
+from __future__ import annotations
+
+from typing import Any
+
+from .geo import wgs84_to_epsg2229
+from .schema import SCHEMA_VERSION
+
+
+def export_existing_conditions_geojson(
+    assets: list[dict[str, Any]],
+    *,
+    corridor_title: str = "SDS Existing Conditions",
+) -> dict[str, Any]:
+    """Emit canonical sds.existing-conditions.v1 GeoJSON preserving raw observations & provenance."""
+    features = []
+    for a in assets:
+        norm = a.get("normalized") or {}
+        features.append({
+            "type": "Feature",
+            "id": a["id"],
+            "geometry": a["geometry"],
+            "properties": {
+                "id": a["id"],
+                "asset_type": a["asset_type"],
+                "confidence": a["confidence"],
+                "primary_source": a["primary_source"],
+                "capture_date": a["capture_date"],
+                "attributes": a["attributes"],
+                "relationships": a["relationships"],
+                "normalized": norm,
+                "raw_observations": a["raw_observations"],
+            },
+        })
+    return {
+        "type": "FeatureCollection",
+        "schema": SCHEMA_VERSION,
+        "title": corridor_title,
+        "crs": "EPSG:4326",
+        "cad_crs": "EPSG:2229",
+        "feature_count": len(features),
+        "features": features,
+    }
+
+
+def _collect_lonlat_bounds(assets: list[dict[str, Any]]) -> list[float]:
+    lons, lats = [], []
+
+    def walk(coords: Any) -> None:
+        if not isinstance(coords, list) or not coords:
+            return
+        if isinstance(coords[0], (int, float)):
+            lons.append(float(coords[0]))
+            lats.append(float(coords[1]))
+        else:
+            for item in coords:
+                walk(item)
+
+    for a in assets:
+        walk(a["geometry"].get("coordinates"))
+    if not lons:
+        return [-118.25, 34.05, -118.24, 34.06]
+    return [min(lons), min(lats), max(lons), max(lats)]
+
+
+def export_blocklab_transfer(
+    assets: list[dict[str, Any]],
+    *,
+    title: str = "SDS EXISTING CONDITIONS",
+) -> dict[str, Any]:
+    """Build a BlockLab CAD Workspace Transfer v2 payload in exact EPSG:2229 local US survey feet,
+    preserving circular-arc curb return bulges, CAD layers, and catalog block IDs."""
+    bounds = _collect_lonlat_bounds(assets)
+    cx_ll = 0.5 * (bounds[0] + bounds[2])
+    cy_ll = 0.5 * (bounds[1] + bounds[3])
+    origin_e, origin_n = wgs84_to_epsg2229(cx_ll, cy_ll)
+
+    def proj(coord: list[float]) -> list[float]:
+        e, n = wgs84_to_epsg2229(coord[0], coord[1])
+        return [round(e - origin_e, 2), round(n - origin_n, 2)]
+
+    layers_map: dict[str, dict[str, Any]] = {}
+    items: list[dict[str, Any]] = []
+
+    def reg_layer(name: str, color: str, aci: int, linetype: str) -> None:
+        if name not in layers_map:
+            layers_map[name] = {"name": name, "color": color, "aci": aci, "linetype": linetype}
+
+    for a in assets:
+        norm = a.get("normalized") or {}
+        layer = norm.get("cad_layer", "E-MAP-REF")
+        color = norm.get("color", "#94A3B8")
+        aci = int(norm.get("aci", 7))
+        linetype = norm.get("linetype", "CONTINUOUS")
+        reg_layer(layer, color, aci, linetype)
+
+        meta = {
+            "assetId": a["id"],
+            "assetType": a["asset_type"],
+            "standardRef": norm.get("standard_ref", ""),
+            "catalogBlockId": norm.get("catalog_block_id"),
+            "confidence": a["confidence"],
+        }
+        g = a["geometry"]
+        gt = g["type"]
+
+        if gt == "Point":
+            lbl = a["attributes"].get("mutcd_code") or norm.get("catalog_block_id") or a["asset_type"].upper()
+            items.append({
+                "kind": "point",
+                "layer": layer,
+                "color": color,
+                "aci": aci,
+                "pt": proj(g["coordinates"]),
+                "label": str(lbl),
+                "size": 2.2,
+                "assetMeta": meta,
+            })
+        elif gt == "LineString" and len(g["coordinates"]) >= 2:
+            pts = [proj(c) for c in g["coordinates"]]
+            bulges = norm.get("bulges")
+            if not isinstance(bulges, list) or len(bulges) != len(pts):
+                bulges = [0.0] * len(pts)
+            items.append({
+                "kind": "polygon",
+                "layer": layer,
+                "color": color,
+                "aci": aci,
+                "linetype": linetype,
+                "closed": False,
+                "pts": pts,
+                "bulges": bulges,
+                "assetMeta": meta,
+            })
+        elif gt == "MultiLineString":
+            for line in g["coordinates"]:
+                if len(line) >= 2:
+                    pts = [proj(c) for c in line]
+                    items.append({
+                        "kind": "polygon",
+                        "layer": layer,
+                        "color": color,
+                        "aci": aci,
+                        "linetype": linetype,
+                        "closed": False,
+                        "pts": pts,
+                        "bulges": [0.0] * len(pts),
+                        "assetMeta": meta,
+                    })
+        elif gt == "Polygon" and g["coordinates"] and len(g["coordinates"][0]) >= 4:
+            ring = [proj(c) for c in g["coordinates"][0][:-1]]
+            items.append({
+                "kind": "polygon",
+                "layer": layer,
+                "color": color,
+                "aci": aci,
+                "linetype": linetype,
+                "closed": True,
+                "pts": ring,
+                "bulges": [0.0] * len(ring),
+                "assetMeta": meta,
+            })
+        elif gt == "MultiPolygon":
+            for poly in g["coordinates"]:
+                if poly and len(poly[0]) >= 4:
+                    ring = [proj(c) for c in poly[0][:-1]]
+                    items.append({
+                        "kind": "polygon",
+                        "layer": layer,
+                        "color": color,
+                        "aci": aci,
+                        "linetype": linetype,
+                        "closed": True,
+                        "filled": a["asset_type"] == "crosswalk",
+                        "pts": ring,
+                        "bulges": [0.0] * len(ring),
+                        "assetMeta": meta,
+                    })
+
+    return {
+        "version": 2,
+        "schema": SCHEMA_VERSION,
+        "title": title,
+        "centerLonLat": [round(cx_ll, 6), round(cy_ll, 6)],
+        "boundsGeographic": [round(v, 6) for v in bounds],
+        "crs": "EPSG:2229",
+        "crsName": "NAD83 / California zone 5 (US survey feet)",
+        "units": "us-survey-feet",
+        "originProjected": [round(origin_e, 3), round(origin_n, 3)],
+        "clippedToBounds": True,
+        "source": "Street Design Studio Automated Existing Conditions Pipeline (Reconciled & Normalized)",
+        "accuracyNote": (
+            f"Normalized existing conditions projected via EPSG:2229 (CA Zone 5 US ft) relative to "
+            f"({origin_e:.1f}, {origin_n:.1f}). Preliminary basemap / engineering reference — verify in field before PS&E construction."
+        ),
+        "layers": list(layers_map.values()),
+        "items": items,
+    }
+
+
+def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> str:
+    """Export normalized assets to a standards-compliant ASCII DXF (AC1015 / R2000) in EPSG:2229 US survey feet.
+    Pure Python stdlib (no ezdxf required), supporting LWPOLYLINE arc bulges and per-asset CAD layers."""
+    bounds = _collect_lonlat_bounds(assets)
+    ox, oy = wgs84_to_epsg2229(0.5 * (bounds[0] + bounds[2]), 0.5 * (bounds[1] + bounds[3])) if local_origin else (0.0, 0.0)
+
+    def xy(coord: list[float]) -> tuple[float, float]:
+        e, n = wgs84_to_epsg2229(coord[0], coord[1])
+        return (e - ox, n - oy)
+
+    layer_defs: dict[str, int] = {"0": 7}
+    for a in assets:
+        norm = a.get("normalized") or {}
+        layer_defs[norm.get("cad_layer", "E-MAP-REF")] = int(norm.get("aci", 7))
+
+    lines: list[str] = [
+        "0", "SECTION", "2", "HEADER",
+        "9", "$ACADVER", "1", "AC1015",
+        "9", "$INSUNITS", "70", "2",  # 2 = Feet
+        "0", "ENDSEC",
+        "0", "SECTION", "2", "TABLES",
+        "0", "TABLE", "2", "LAYER", "70", str(len(layer_defs)),
+    ]
+    for lname, aci in sorted(layer_defs.items()):
+        lines.extend([
+            "0", "LAYER", "2", lname, "70", "0", "62", str(aci), "6", "CONTINUOUS",
+        ])
+    lines.extend(["0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"])
+
+    def emit_lwpoly(layer: str, aci: int, pts: list[tuple[float, float]], closed: bool, bulges: list[float] | None = None) -> None:
+        lines.extend([
+            "0", "LWPOLYLINE", "8", layer, "62", str(aci),
+            "90", str(len(pts)), "70", "1" if closed else "0",
+        ])
+        for idx, (px, py) in enumerate(pts):
+            lines.extend(["10", f"{px:.4f}", "20", f"{py:.4f}"])
+            if bulges and idx < len(bulges) and abs(bulges[idx]) > 1e-6:
+                lines.extend(["42", f"{bulges[idx]:.6f}"])
+
+    for a in assets:
+        norm = a.get("normalized") or {}
+        layer = norm.get("cad_layer", "E-MAP-REF")
+        aci = int(norm.get("aci", 7))
+        g = a["geometry"]
+        gt = g["type"]
+        if gt == "Point":
+            px, py = xy(g["coordinates"])
+            lbl = str(a["attributes"].get("mutcd_code") or norm.get("catalog_block_id") or a["asset_type"])
+            lines.extend([
+                "0", "CIRCLE", "8", layer, "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "1.5000",
+                "0", "TEXT", "8", layer, "62", str(aci), "10", f"{px + 2.0:.4f}", "20", f"{py + 1.0:.4f}", "40", "2.0000", "1", lbl,
+            ])
+        elif gt == "LineString" and len(g["coordinates"]) >= 2:
+            pts = [xy(c) for c in g["coordinates"]]
+            emit_lwpoly(layer, aci, pts, False, norm.get("bulges"))
+        elif gt == "MultiLineString":
+            for seg in g["coordinates"]:
+                if len(seg) >= 2:
+                    emit_lwpoly(layer, aci, [xy(c) for c in seg], False)
+        elif gt == "Polygon" and g["coordinates"] and len(g["coordinates"][0]) >= 4:
+            emit_lwpoly(layer, aci, [xy(c) for c in g["coordinates"][0][:-1]], True)
+        elif gt == "MultiPolygon":
+            for poly in g["coordinates"]:
+                if poly and len(poly[0]) >= 4:
+                    emit_lwpoly(layer, aci, [xy(c) for c in poly[0][:-1]], True)
+
+    lines.extend(["0", "ENDSEC", "0", "EOF", ""])
+    return "\n".join(lines)

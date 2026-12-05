@@ -2,21 +2,25 @@
 export const TASK_PRESETS={
   concept:{label:'Concept basemap',references:['county_street_centerlines','curbs','back_sidewalk','driveways'],
     detail:'Street centerlines, curb faces, sidewalks and driveways. Zoom in for detailed geometry.'},
-  signals:{label:'Traffic signals',references:['county_street_centerlines'],groups:['signals','inventory'],
-    detail:'Unified signalized intersections and controller inventory across local jurisdictions.'},
+  signals:{label:'Traffic signals',references:['county_street_centerlines'],streetIds:['county_signals','ladot_signals'],
+    detail:'Unified signalized intersections and controller inventory across LA County and LADOT.'},
   speeds:{label:'Speed limits & observed',references:['county_street_centerlines'],groups:['speeds'],
     detail:'Posted speed limits and observed 85th-percentile speed records.'},
-  traffic:{label:'Traffic counts',references:['county_street_centerlines'],groups:['volumes','tmc','active'],
-    detail:'ADT volumes, turning movement counts, and walk/bike counts.'},
+  traffic:{label:'Traffic observations',references:['county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
+    detail:'ADT volumes, turning movement counts, speed surveys, and walk/bike counts.'},
   curb:{label:'Curbs & sidewalks',references:['curbs','back_sidewalk','driveways','ramp_inventory','osm_kerbs','pasadena_curb_markings'],
     detail:'Curb faces, sidewalks, driveways and access ramp records. Coverage and source dates vary by place.'}
 };
 
 export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,referenceReady=()=>false}={}){
   const preset=TASK_PRESETS[id];if(!preset)return null;
-  const requestedStreet=Object.values(streetSpecs).filter(spec=>preset.groups?.includes(spec.group)).map(spec=>spec.id);
+  const requestedStreet=preset.streetIds
+    ? preset.streetIds.filter(layerId=>Boolean(streetSpecs[layerId]))
+    : Object.values(streetSpecs).filter(spec=>preset.groups?.includes(spec.group)).map(spec=>spec.id);
   const street=requestedStreet.filter(streetReady),reference=preset.references.filter(referenceReady);
-  return {...preset,street,reference,ready:Boolean(street.length||reference.length),
+  const needsStreet=Boolean(preset.groups||preset.streetIds);
+  const ready=needsStreet?Boolean(street.length):Boolean(reference.length);
+  return {...preset,street,reference,ready,
     unavailable:requestedStreet.length-street.length+preset.references.length-reference.length};
 }
 

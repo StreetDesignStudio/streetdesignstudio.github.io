@@ -79,4 +79,25 @@ assert.equal((await api.direct('G1-4(CA)'))[0]?.url,'/signs/g1-4ca/');
 assert.notEqual((await api.direct('G14(CA)'))[0]?.url,'/signs/g1-4ca/','hyphenated California designations stay distinct');
 assert.ok((await api.direct('G14(CA) DWG')).some(hit=>hit.url.includes('/signs/cad/#block-g14ca')));
 assert.notEqual(api.designation('G1-4(CA)'),api.designation('G14(CA)'));
-console.log('PASS: task comparison ranking, natural phrasing, source/prefix/agency/issuer filters, exact matching, and sign/CAD identity'+(artifact?' against '+rows.length+' catalog rows.':'.'));
+
+// Directive Section 7 representative engineering queries (direct routing & synonym resolution)
+for(const [query,expectedUrl] of [
+  ['Continental crosswalk','/details/ladot/mpp-531-s-481-1/'],
+  ['High-visibility crosswalk','/details/ladot/mpp-531-s-481-1/'],
+  ['Pasadena standard drawings','/details/pasadena/'],
+  ['LADOT pavement markings','/ladot/mpp-531/'],
+  ['Caltrans signal poles','/caltrans/standard-plans-2026/'],
+  ['Curb ramp dimensions','/ada/curb-ramps/'],
+  ['Parking lane width','/bulletins/lane-widths/'],
+  ['Traffic signal CAD block','/signals/cad/'],
+  ['Reverse curve','/signs/w1-4/'],
+  ['AutoLISP','/cad/autolisp/'],
+  ['CA MUTCD Figure 3B','/ca-mutcd/3b/'],
+  ['Existing curb lines','/map/?r=county_street_centerlines,curbs,back_sidewalk,driveways'],
+]){
+  const hits=await api.direct(query);
+  assert.ok(hits.some(hit=>hit.url===expectedUrl),query+' must surface '+expectedUrl+' (got '+hits.map(h=>h.url).join(', ')+')');
+}
+assert.equal((await api.direct('Existing curb lines','',12,'exact')).length,0,'curated cross-tool tasks must not bypass exact mode');
+assert.equal((await api.direct('AutoLISP','Caltrans')).length,0,'curated cross-tool tasks must respect source facet filters');
+console.log('PASS: task comparison ranking, natural phrasing, source/prefix/agency/issuer filters, exact matching, sign/CAD identity, and 13 engineering queries'+(artifact?' against '+rows.length+' catalog rows.':'.'));

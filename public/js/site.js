@@ -916,3 +916,44 @@ window.__ready(() => {
 
 // A deliberate download click starts its action immediately. Async exporters
 // expose progress and retain a save link when the browser blocks automatic saving.
+
+// Load the interactive homepage workbench and provide local Saved Favorites across reference pages.
+window.__ready(() => {
+  if (document.querySelector('.sds-workbench-home')) {
+    if (!document.querySelector('script[src*="/js/home-workbench.js"]')) {
+      const s = document.createElement('script');
+      s.src = '/js/home-workbench.js';
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+    return;
+  }
+  const path = location.pathname;
+  const h1 = document.querySelector('main h1');
+  if (!h1 || path === '/' || path.startsWith('/s/') || document.querySelector('[data-unified-map],[data-atlas]')) return;
+  const FAV_KEY = 'sds-saved-favorites-v1';
+  const readFavs = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(i => i && typeof i.path === 'string' && typeof i.title === 'string') : [];
+    } catch { return []; }
+  };
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sds-save-btn print:hidden';
+  const sync = () => {
+    const saved = readFavs().some(i => i.path === path);
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.textContent = saved ? '★ Saved to workbench' : '☆ Save to workbench';
+  };
+  btn.addEventListener('click', () => {
+    const list = readFavs();
+    const idx = list.findIndex(i => i.path === path);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift({ title: h1.textContent.trim(), path });
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0, 12))); } catch {}
+    sync();
+  });
+  sync();
+  (h1.closest('.section-heading') || h1.parentElement).append(btn);
+});

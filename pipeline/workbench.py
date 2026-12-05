@@ -2,7 +2,6 @@
 import json,re,io,zipfile
 from pathlib import Path
 from html import escape
-import pymupdf
 from current_catalog import BASE,save
 from regional_reader import write,slug
 from publisher_urls import transcript
@@ -35,6 +34,7 @@ def build(root,lookup):
             publisher=f'[August 2015 publisher PDF]({source}) · [RTA publications catalog](https://www.riversidetransit.com/index.php/news-a-publications/publications)'
         body=[instructions[key],f'{publisher} · [{county} County references]({countyurl})','']
         if pdf.is_file():
+            import pymupdf
             with pymupdf.open(pdf) as doc:
                 from PIL import Image
                 art=Path('public/operator-pages')/key;art.mkdir(exist_ok=True,parents=True)
@@ -175,18 +175,19 @@ def home_icon(name):
 
 
 def home_page(place):
-    """Task-first engineering landing page. Keep home-agencies and recent-page hooks."""
-    place = place.replace('Where is the project?', 'Choose a city or county.').replace(
-        'Browse the municipal standards map →', 'Explore the map').replace('>Select city</option>', '>Choose a city</option>')
+    """Engineering workbench homepage. Keeps home-agencies, recent-standards, and check_inline_examples hooks."""
+    place = place.replace('Where is the project?', 'Jurisdiction & local standards').replace(
+        'Browse the municipal standards map →', 'Open municipal map').replace('>Select city</option>', '>Choose a city</option>')
     examples = ''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
-        ('R3-17','R3-17'), ('S-481.0','S-481.0'), ('Bike lane width','bike lane width'), ('Pasadena','Pasadena')])
+        ('R2-1','R2-1'), ('Bike lane width','bike lane width'), ('Continental crosswalk','continental crosswalk'),
+        ('Pasadena','Pasadena'), ('S-481.0','S-481.0'), ('AutoLISP','AutoLISP')])
     utilities = [
-        ('01','BlockLab','Make a dynamic block','blocklab/'),
-        ('02','AutoLISP','Fix repetitive CAD work','cad/autolisp/'),
-        ('03','LineLab','Build a linetype','cad/linelab/'),
-        ('04','CTB Studio','Edit plot styles','cad/ctb/'),
-        ('05','Drawing finder','Get a local detail','details/'),
-        ('06','Engineering checks','Run a quick calculation','tools/#calculators'),
+        ('01','BlockLab','Configure dynamic blocks & download DWGs','blocklab/'),
+        ('02','AutoLISP','Automate striping, callouts & layer cleanup','cad/autolisp/'),
+        ('03','LineLab','Build custom .LIN pavement marking linetypes','cad/linelab/'),
+        ('04','CTB Studio','Inspect & adjust AutoCAD plot style tables','cad/ctb/'),
+        ('05','Standard Drawings','Browse agency standard plans & detail sheets','details/'),
+        ('06','Engineering Checks','Taper, sight distance, ADA & bikeway calculators','tools/#calculators'),
     ]
     utility_links = ''.join(f'<a href="{BASE}/{route}"><span class="sds-utility-no">{n}</span><span><strong>{escape(title)}</strong><small>{escape(description)}</small></span><span aria-hidden="true">↗</span></a>'
                             for n,title,description,route in utilities)
@@ -196,66 +197,70 @@ def home_page(place):
         ('Parking & curb','curb-parking-loading'), ('Transit','transit'),
         ('Work zones','temporary-traffic-control')])
     return f'''---
-title: Less hunting. More designing.
-description: Street Design Studio brings Southern California transportation standards, map data, dynamic DWGs, CAD automation and engineering checks into one efficient workflow.
+title: Street Design Studio
+description: Southern California transportation engineering workspace: CA MUTCD, Caltrans, LADOT, LA BOE and municipal standard drawings, CAD blocks, and existing-conditions street geometry.
 template: splash
 ---
 
 <div class="studio-home home-columns sds-workbench-home">
   <div class="sds-hero">
     <div class="sds-hero-copy">
-      <p class="sds-eyebrow"><span class="sds-status-dot"></span>STREET DESIGN STUDIO <span class="sds-eyebrow-sep">/</span> SOUTHERN CALIFORNIA</p>
-      <p class="sds-hero-lede">Find a governing standard, check a design value, or prepare a drawing for your plans.</p>
+      <p class="sds-eyebrow"><span class="sds-status-dot"></span>SOUTHERN CALIFORNIA TRANSPORTATION ENGINEERING WORKSPACE</p>
+      <p class="sds-hero-lede">Search standards, look up MUTCD signs and local drawings, inspect existing street geometry, or draft directly in CAD.</p>
       <div class="studio-search sds-search" aria-label="Search all standards">
-        <label class="studio-search-label" for="studio-search-query">Find a standard, sign, detail, city, or CAD resource</label>
+        <label class="studio-search-label" for="studio-search-query">Universal engineering search — code, drawing number, agency, or design question</label>
         <div class="home-search-wrap">
           <div class="quick-lookup big" data-mode="unified">
             <form class="ql-box" action="{BASE}/search/" method="get" role="search">
-              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="Try a drawing number, sign code, or task..." autocomplete="off" aria-label="Search standards and drawing resources"/>
+              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="R2-1, bike lane width, S-481.0, Pasadena, existing curb lines..." autocomplete="off" aria-label="Search standards and drawing resources"/>
               <button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button>
               <button type="submit" class="ql-full" data-open-search>Search</button>
             </form><div class="ql-res" role="listbox" aria-label="Suggested results"></div>
           </div>
-          <div class="ql-samples" aria-label="Example searches"><span>Examples</span>{examples}<span class="studio-search-hint">Press <kbd>/</kbd></span></div>
+          <div class="ql-samples" aria-label="Example searches"><span>Try</span>{examples}<span class="studio-search-hint">Press <kbd>/</kbd></span></div>
         </div>
       </div>
-      <div class="sds-hero-actions"><a class="sds-primary-action" href="{BASE}/blocklab/#workspace">Open CAD Workspace <span aria-hidden="true">↗</span></a><a class="sds-secondary-action" href="{BASE}/map/">Explore street data</a></div>
-    </div>
-    <div class="sds-graphic" aria-label="Abstract plan-view illustration of a street crossing; conceptual artwork, not a standard drawing">
-      <div class="sds-graphic-head"><span>FIELD NOTES / 001</span><span>WORKFLOW: DESIGN → OUTPUT</span></div>
-      <div class="sds-graphic-road" aria-hidden="true">
-        <div class="sds-graphic-bike"></div>
-        <div class="sds-graphic-crossing"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="sds-graphic-guide"></div>
+      <div class="sds-hero-actions">
+        <a class="sds-primary-action" href="{BASE}/blocklab/#workspace">Open CAD Workspace <span aria-hidden="true">↗</span></a>
+        <a class="sds-secondary-action" href="{BASE}/map/">Open Street Map</a>
+        <a class="sds-secondary-action" href="{BASE}/signs/">Sign Catalog</a>
       </div>
-      <div class="sds-graphic-foot"><span>STANDARDS <b>+</b> DATA <b>+</b> CAD</span><span>SCHEMATIC / NTS</span></div>
+      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>7 SoCal counties</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
     </div>
+    <aside class="sds-desk-panel" aria-label="Interactive engineering workbench">
+      <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">1,468 signs ↗</a></div>
+      <div class="sds-desk-fallback">
+        <p>Quick lookup for CA MUTCD signs, SoCal street locations, and taper/daylighting checks.</p>
+        <div class="sds-loc-chips"><a href="{BASE}/signs/r2-1/">R2-1 Speed Limit</a><a href="{BASE}/signs/r1-1/">R1-1 Stop</a><a href="{BASE}/signs/r3-17/">R3-17 Bike Lane</a><a href="{BASE}/map/">Street Map</a><a href="{BASE}/tools/#calculators">Calculators</a></div>
+      </div>
+    </aside>
   </div>
 
   <section class="sds-launch" aria-labelledby="sds-launch-title">
-    <div class="sds-section-top"><div><span class="sds-index">01 / START HERE</span><h2 id="sds-launch-title">What do you need to finish?</h2></div></div>
+    <div class="sds-section-top"><div><span class="sds-index">01 / WORKFLOWS</span><h2 id="sds-launch-title">Direct entry by engineering task</h2></div></div>
     <nav class="sds-outcomes" aria-label="Start a work task">
-      <a class="sds-outcome sds-outcome-featured" href="{BASE}/blocklab/#workspace"><span class="sds-outcome-meta">DRAFT / DWG + PDF</span><strong>Work on a drawing</strong><span>Open the lightweight CAD canvas, use blocks and layers, and export.</span><em>CAD Workspace <b>↗</b></em></a>
-      <a class="sds-outcome" href="{BASE}/blocklab/"><span class="sds-outcome-meta">CREATE / DYNAMIC DWG</span><strong>Make a CAD block</strong><span>Configure crosswalks, arrows, signs and other dynamic block families.</span><em>Open BlockLab <b>↗</b></em></a>
-      <a class="sds-outcome" href="{BASE}/bulletins/lane-widths/"><span class="sds-outcome-meta">DECIDE / CITED CRITERION</span><strong>Check a design value</strong><span>Compare dimensions, conditions and governing sources.</span><em>Compare standards <b>↗</b></em></a>
-      <a class="sds-outcome" href="{BASE}/map/"><span class="sds-outcome-meta">LOCATE / MAP + EXPORT</span><strong>Get street data</strong><span>Filter counts, signals, speeds and geometry; open in CAD.</span><em>Open map <b>↗</b></em></a>
+      <a class="sds-outcome sds-outcome-featured" href="{BASE}/blocklab/#workspace"><span class="sds-outcome-meta">DRAFT / DWG + PDF</span><strong>Work on a drawing</strong><span>Draft with Polyline grips, AutoCAD commands, OSNAP/OTRACK, catalog blocks, and DWG/PDF export.</span><em>CAD Workspace <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/blocklab/"><span class="sds-outcome-meta">BLOCKS / DWG CATALOG</span><strong>Make a CAD block</strong><span>Browse catalog sign, marking and signal blocks, or configure parametric blocks in BlockLab.</span><em>Open BlockLab <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/bulletins/lane-widths/"><span class="sds-outcome-meta">STANDARDS / CITED CRITERIA</span><strong>Check a design value</strong><span>Compare lane, bikeway, and curb criteria across CA MUTCD, Caltrans DIB 94, LADOT, and LA BOE.</span><em>Compare standards <b>↗</b></em></a>
+      <a class="sds-outcome" href="{BASE}/map/"><span class="sds-outcome-meta">GEOGRAPHIC / MAP + DWG</span><strong>Get street data</strong><span>Inspect curbs, centerlines, signals, speeds and counts; export clipped State Plane geometry to CAD.</span><em>Open map <b>↗</b></em></a>
     </nav>
   </section>
 
   <section class="sds-utility-section" aria-labelledby="sds-utility-title">
-    <div class="sds-section-top"><div><span class="sds-index">02 / SKIP THE REPETITION</span><h2 id="sds-utility-title">Useful shortcuts.</h2></div><a href="{BASE}/tools/">All tools ↗</a></div>
+    <div class="sds-section-top"><div><span class="sds-index">02 / CAD &amp; CALCULATION TOOLS</span><h2 id="sds-utility-title">Production utilities</h2></div><a href="{BASE}/tools/">All tools ↗</a></div>
     <nav class="sds-utility-grid" aria-label="Production utilities">{utility_links}</nav>
-    <div class="sds-output-strip"><span>ALSO READY TO USE</span><a href="{BASE}/signs/?import=1">PDF → sign legend DWG ↗</a><a href="{BASE}/cad/">Block cart &amp; libraries ↗</a><a href="{BASE}/markings/cad/">Pavement marking DWGs ↗</a><a href="{BASE}/cad/base-map/">Base map template ↗</a></div>
+    <div class="sds-output-strip"><span>DIRECT EXPORTS</span><a href="{BASE}/signs/?import=1">PDF → sign legend DWG ↗</a><a href="{BASE}/cad/">CAD Store &amp; block cart ↗</a><a href="{BASE}/markings/cad/">Pavement marking DWGs ↗</a><a href="{BASE}/signals/cad/">Signal CAD blocks ↗</a><a href="{BASE}/cad/base-map/">Base map template ↗</a></div>
   </section>
 
   <section class="sds-reference-section" aria-labelledby="sds-reference-title">
-    <div class="sds-section-top"><div><span class="sds-index">03 / VERIFY THE SOURCE</span><h2 id="sds-reference-title">Find what governs.</h2></div><p>Use the applicable issuing agency and original edition before finalizing design.</p></div>
+    <div class="sds-section-top"><div><span class="sds-index">03 / GOVERNING STANDARDS</span><h2 id="sds-reference-title">Browse by jurisdiction or street element</h2></div><p>Confirm the owning agency, applicable edition, and local supplement before issuing plans.</p></div>
     <div class="sds-reference-grid">
-      <div class="sds-place-block"><h3>Start with the location</h3><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Common issuing agencies</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
-      <div class="sds-topic-block"><h3>Or start with the treatment</h3><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
+      <div class="sds-place-block"><h3>By municipality or county</h3><div class="studio-place-grid">{place}<details class="studio-agency-directory"><summary>Issuing agencies &amp; supplements</summary><!--home-agencies--></details></div><a class="sds-text-link" href="{BASE}/regions/">All agencies and municipalities ↗</a></div>
+      <div class="sds-topic-block"><h3>By street element</h3><nav class="sds-topic-grid" aria-label="Design subjects">{topics}</nav><a class="sds-text-link" href="{BASE}/guides/">Browse design guides ↗</a> <a class="sds-text-link" href="{BASE}/bulletins/standards-status/">Which standard governs? ↗</a></div>
     </div>
   </section>
-  <section id="recent-standards" class="studio-recent" hidden><h2>Pick up where you left off.</h2><div class="recent-entries"></div></section>
+  <section id="sds-saved-panel" class="studio-recent sds-saved-panel" hidden><h2>Saved workbench references</h2><div class="saved-entries"></div></section>
+  <section id="recent-standards" class="studio-recent" hidden><h2>Recently viewed</h2><div class="recent-entries"></div></section>
   <footer class="sds-footer"><strong>STREET DESIGN STUDIO</strong><nav aria-label="About SDS"><a href="{BASE}/guide/">How SDS works</a><a href="{BASE}/sources/">Sources &amp; editions</a><a href="{BASE}/map/data/">Data provenance</a><a href="{BASE}/cad/">CAD library</a></nav></footer>
 </div>
 '''

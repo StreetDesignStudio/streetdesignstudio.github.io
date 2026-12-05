@@ -1,0 +1,354 @@
+"""Unit, geometric-accuracy, and Chromium BlockLab visual QA tests for pipeline.asset_inventory."""
+from __future__ import annotations
+
+import functools
+import http.server
+import json
+import math
+import os
+import socketserver
+import threading
+import unittest
+from pathlib import Path
+
+from pipeline.asset_inventory import (
+    ASSET_TAXONOMY,
+    SCHEMA_VERSION,
+    build_overpass_query,
+    resolve_mutcd_sign,
+)
+from pipeline.asset_inventory.cli import run_pipeline
+from pipeline.asset_inventory.geo import (
+    dist_ft,
+    epsg2229_to_wgs84,
+    wgs84_to_epsg2229,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+CHROME_PATH = "/usr/bin/google-chrome"
+SHOT_DIR = Path(os.environ.get("SDS_ASSET_QA_SHOT_DIR", "")) if os.environ.get("SDS_ASSET_QA_SHOT_DIR") else None
+
+# Real Los Angeles anchor (Downtown LA ~ 1st & Spring St) in EPSG:2229 US survey feet
+ORIGIN_LON, ORIGIN_LAT = -118.2437, 34.0522
+OX, OY = wgs84_to_epsg2229(ORIGIN_LON, ORIGIN_LAT)
+
+
+def ft_to_ll(dx: float, dy: float) -> list[float]:
+    lon, lat = epsg2229_to_wgs84(OX + dx, OY + dy)
+    return [round(lon, 7), round(lat, 7)]
+
+
+def build_realistic_la_intersection_bundle() -> dict:
+    """Build a multi-source LA intersection covering all 16 priority asset types."""
+    # Curved NE curb return: R = 20 ft centered at (40, 40), spanning west-to-north with ±0.10 ft jitter
+    arc_coords = []
+    for k in range(7):
+        ang = math.radians(180.0 + k * 15.0)  # 180 deg (20,40) -> 270 deg (40,20)
+        jitter = (0.08 if k % 2 == 0 else -0.08) if 0 < k < 6 else 0.0
+        px = 40.0 + (20.0 + jitter) * math.cos(ang)
+        py = 40.0 + (20.0 + jitter) * math.sin(ang)
+        arc_coords.append(ft_to_ll(px, py))
+
+    return {
+        "municipal_gis": [
+            {
+                "asset_type": "curb",
+                "source_name": "LA BOE Mapped Curbs",
+                "capture_date": "2024-06-01",
+                "geojson": {
+                    "type": "FeatureCollection",
+                    "features": [
+                        # Straight eastbound south curb from x=-80..20 at y=-20 (with minor noise vertices)
+                        {"id": "boe-curb-1", "type": "Feature", "properties": {},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-80, -20), ft_to_ll(-40, -19.95), ft_to_ll(0, -20.04), ft_to_ll(20, -20)]}},
+                        # Curved NE curb return (R=20 ft)
+                        {"id": "boe-curb-return-ne", "type": "Feature", "properties": {},
+                         "geometry": {"type": "LineString", "coordinates": arc_coords}},
+                    ],
+                },
+            },
+            {
+                "asset_type": "traffic_signal_pole",
+                "source_name": "LADOT Signals",
+                "capture_date": "2025-01-15",
+                "geojson": {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {"id": "ladot-sig-1", "type": "Feature", "properties": {"pole_type": "Type 19"},
+                         "geometry": {"type": "Point", "coordinates": ft_to_ll(24, 24)}},
+                    ],
+                },
+            },
+            {
+                "asset_type": "curb_ramp",
+                "source_name": "LA BOE Curb Ramp Inventory",
+                "capture_date": "2024-09-10",
+                "geojson": {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {"id": "boe-ramp-1", "type": "Feature", "properties": {"configuration": "perpendicular", "azimuth_deg": 225},
+                         "geometry": {"type": "Point", "coordinates": ft_to_ll(22, 22)}},
+                    ],
+                },
+            },
+            {
+                "asset_type": "sidewalk",
+                "source_name": "NavigateLA Sidewalks",
+                "capture_date": "2024-07-01",
+                "geojson": {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {"id": "navla-sw-1", "type": "Feature", "properties": {"presence_state": "present", "width_ft": 10.0},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-80, -28), ft_to_ll(20, -28)]}},
+                    ],
+                },
+            },
+        ],
+        "overpass_date": "2025-05-01",
+        "overpass": {
+            "elements": [
+                # Duplicate signal near LADOT signal (4 ft away -> must deduplicate to LADOT authority!)
+                {"type": "node", "id": 1001, "lon": ft_to_ll(27, 25)[0], "lat": ft_to_ll(27, 25)[1], "tags": {"highway": "traffic_signals"}},
+                {"type": "node", "id": 1002, "lon": ft_to_ll(-55, -24)[0], "lat": ft_to_ll(-55, -24)[1], "tags": {"emergency": "fire_hydrant"}},
+                {"type": "node", "id": 1003, "lon": ft_to_ll(-35, -23)[0], "lat": ft_to_ll(-35, -23)[1], "tags": {"highway": "street_lamp"}},
+                {"type": "node", "id": 1004, "lon": ft_to_ll(-68, -24)[0], "lat": ft_to_ll(-68, -24)[1], "tags": {"power": "pole"}},
+                # Confirmed absent sidewalk segment on north industrial alley
+                {"type": "way", "id": 2001, "tags": {"highway": "service", "sidewalk": "no"},
+                 "geometry": [{"lon": ft_to_ll(-80, 50)[0], "lat": ft_to_ll(-80, 50)[1]}, {"lon": ft_to_ll(-20, 50)[0], "lat": ft_to_ll(-20, 50)[1]}]},
+            ],
+        },
+        "mapillary": {
+            "type": "FeatureCollection",
+            "features": [
+                # Signpost + 2 signs mounted on the same post (R1-1 + R2-1 35 MPH)
+                {"id": "mp-post-1", "type": "Feature", "properties": {"object_value": "object--support--traffic-sign-frame", "last_seen_at": "2025-04-01"},
+                 "geometry": {"type": "Point", "coordinates": ft_to_ll(-15, -23)}},
+                {"id": "mp-sign-1", "type": "Feature", "properties": {"object_value": "regulatory--stop--g1", "aligned_direction": 270, "last_seen_at": "2025-04-01"},
+                 "geometry": {"type": "Point", "coordinates": ft_to_ll(-14, -22.5)}},
+                {"id": "mp-sign-2", "type": "Feature", "properties": {"object_value": "regulatory--maximum-speed-limit-35--g1", "aligned_direction": 270, "last_seen_at": "2025-04-01"},
+                 "geometry": {"type": "Point", "coordinates": ft_to_ll(-14.5, -23.5)}},
+                # Ped signal head near LADOT pole
+                {"id": "mp-ped-1", "type": "Feature", "properties": {"object_value": "object--traffic-light--pedestrians", "last_seen_at": "2025-04-01"},
+                 "geometry": {"type": "Point", "coordinates": ft_to_ll(25, 22)}},
+                # Signal cabinet near NE corner
+                {"id": "mp-cab-1", "type": "Feature", "properties": {"object_value": "object--junction-box", "last_seen_at": "2025-04-01"},
+                 "geometry": {"type": "Point", "coordinates": ft_to_ll(34, 30)}},
+            ],
+        },
+        "cv_detections": [
+            {
+                "source_system": "aerial_cv",
+                "model_name": "rt-detr+sam2",
+                "capture_date": "2025-03-20",
+                "geojson": {
+                    "type": "FeatureCollection",
+                    "features": [
+                        # Faded solid bike-lane buffer line (2 collinear fragments separated by 8 ft wear gap -> MUST BRIDGE!)
+                        {"id": "cv-solid-a", "type": "Feature",
+                         "properties": {"asset_type": "pavement_marking", "pattern": "solid", "color": "white", "width_in": 6, "confidence": 0.78},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-80, -14), ft_to_ll(-44, -14.1)]}},
+                        {"id": "cv-solid-b", "type": "Feature",
+                         "properties": {"asset_type": "pavement_marking", "pattern": "solid", "color": "white", "width_in": 6, "confidence": 0.74},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-36, -14.0), ft_to_ll(5, -14.05)]}},
+                        # Broken lane line (MUST REMAIN BROKEN, NEVER MADE SOLID!)
+                        {"id": "cv-broken-1", "type": "Feature",
+                         "properties": {"asset_type": "pavement_marking", "pattern": "broken", "color": "white", "confidence": 0.81},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-80, -8), ft_to_ll(5, -8)]}},
+                        # Double-yellow centerline -> paired parallel lines
+                        {"id": "cv-dy-1", "type": "Feature",
+                         "properties": {"asset_type": "pavement_marking", "pattern": "double_yellow", "color": "yellow", "confidence": 0.88},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-80, 0), ft_to_ll(5, 0)]}},
+                        # Pavement left-turn arrow -> official Caltrans CT-A24A-TYPE-IV-L block
+                        {"id": "cv-arr-1", "type": "Feature",
+                         "properties": {"asset_type": "pavement_marking", "symbol_type": "left_turn_arrow", "confidence": 0.86},
+                         "geometry": {"type": "Point", "coordinates": ft_to_ll(-20, -4)}},
+                        # Continental crosswalk across eastbound leg
+                        {"id": "cv-xw-1", "type": "Feature",
+                         "properties": {"asset_type": "crosswalk", "configuration": "continental", "width_ft": 10.0, "confidence": 0.91},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(12, -19), ft_to_ll(12, 19)]}},
+                        # Mast arm near LADOT signal pole (base 2 ft off -> MUST SNAP TO POLE!)
+                        {"id": "cv-arm-1", "type": "Feature",
+                         "properties": {"asset_type": "mast_arm", "confidence": 0.84},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(25.5, 23.0), ft_to_ll(24.0, -6.0)]}},
+                        # Signal head near mast arm -> MUST SNAP TO MAST ARM!
+                        {"id": "cv-head-1", "type": "Feature",
+                         "properties": {"asset_type": "traffic_signal_head", "configuration": "ryg_arrows", "confidence": 0.85},
+                         "geometry": {"type": "Point", "coordinates": ft_to_ll(26.0, 6.0)}},
+                        # Ped push-button near signal pole
+                        {"id": "cv-pb-1", "type": "Feature",
+                         "properties": {"asset_type": "pedestrian_signal_equipment", "equipment_type": "push_button", "confidence": 0.79},
+                         "geometry": {"type": "Point", "coordinates": ft_to_ll(23.5, 25.0)}},
+                        # Red curb zone slightly offset from south curb -> MUST SNAP TO PARENT CURB!
+                        {"id": "cv-redcurb-1", "type": "Feature",
+                         "properties": {"asset_type": "curb_color", "curb_color": "red", "confidence": 0.82},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-12, -18.5), ft_to_ll(18, -18.2)]}},
+                        # Occluded sidewalk observation (MUST REMAIN occluded_unknown, NOT confirmed_absent!)
+                        {"id": "cv-sw-occ", "type": "Feature",
+                         "properties": {"asset_type": "sidewalk", "presence_state": "occluded_unknown", "confidence": 0.40},
+                         "geometry": {"type": "LineString", "coordinates": [ft_to_ll(30, 50), ft_to_ll(80, 50)]}},
+                    ],
+                },
+            }
+        ],
+    }
+
+
+class AssetInventoryTests(unittest.TestCase):
+    def test_epsg2229_projection_matches_proj_and_roundtrips(self):
+        # Independent PROJ 9.6.0 check from test_map_cad_geometry.mjs
+        e, n = wgs84_to_epsg2229(-118.25, 34.05)
+        self.assertAlmostEqual(e, 6485936.669755765, places=4)
+        self.assertAlmostEqual(n, 1840672.3178556412, places=4)
+        lon, lat = epsg2229_to_wgs84(e, n)
+        self.assertAlmostEqual(lon, -118.25, places=8)
+        self.assertAlmostEqual(lat, 34.05, places=8)
+
+    def test_taxonomy_has_exact_16_priority_asset_types_and_overpass_builder(self):
+        self.assertEqual(len(ASSET_TAXONOMY), 16)
+        ql = build_overpass_query((-118.26, 34.04, -118.24, 34.06))
+        self.assertIn("traffic_signals", ql)
+        self.assertIn("fire_hydrant", ql)
+        self.assertIn("sidewalk", ql)
+        self.assertEqual(resolve_mutcd_sign("R2-1")["code"], "R2-1")
+
+    def test_full_la_intersection_reconciliation_normalization_and_dxf(self):
+        bundle = build_realistic_la_intersection_bundle()
+        res = run_pipeline(bundle, title="1st & Spring Existing Conditions")
+        assets = res["assets"]
+        by_type = {}
+        for a in assets:
+            by_type.setdefault(a["asset_type"], []).append(a)
+
+        # 1. All 16 priority asset types present!
+        self.assertEqual(set(by_type.keys()), set(ASSET_TAXONOMY.keys()))
+
+        # 2. LADOT + OSM duplicate signal poles deduplicated to 1 LADOT-anchored pole with 2 raw observations
+        self.assertEqual(len(by_type["traffic_signal_pole"]), 1)
+        pole = by_type["traffic_signal_pole"][0]
+        self.assertEqual(pole["primary_source"], "LADOT Signals")
+        self.assertEqual(len(pole["raw_observations"]), 2)
+        self.assertEqual(len(pole["relationships"]["mast_arm_ids"]), 1)
+
+        # 3. Two distinct MUTCD signs (R1-1 and R2-1 35 MPH) attached to same signpost (not collapsed!)
+        self.assertEqual(len(by_type["mutcd_sign"]), 2)
+        codes = {s["attributes"]["mutcd_code"] for s in by_type["mutcd_sign"]}
+        self.assertEqual(codes, {"R1-1", "R2-1"})
+        sp = by_type["signpost"][0]
+        self.assertEqual(len(sp["relationships"]["panel_ids"]), 2)
+
+        # 4. Mast arm snapped strictly to supporting pole; signal head snapped strictly to mast arm
+        arm = by_type["mast_arm"][0]
+        self.assertEqual(arm["relationships"]["supporting_pole_id"], pole["id"])
+        arm_base = wgs84_to_epsg2229(*arm["geometry"]["coordinates"][0])
+        self.assertLess(dist_ft(arm_base, tuple(pole["centroid_xy_ft"])), 0.1)
+        head = by_type["traffic_signal_head"][0]
+        self.assertEqual(head["relationships"]["mast_arm_id"], arm["id"])
+        self.assertEqual(head["normalized"]["catalog_block_id"], "SG-VEHICLE-HEAD-RYG-ARROWS-DYN")
+
+        # 5. Faded solid marking bridged across 8-ft wear gap; broken lane line stays broken!
+        markings = by_type["pavement_marking"]
+        bridged = [m for m in markings if "faded_solid_bridged" in m["normalized"]["actions"]]
+        self.assertEqual(len(bridged), 1)
+        self.assertEqual(len(bridged[0]["raw_observations"]), 2)
+        broken = [m for m in markings if "broken_pattern_regularized" in m["normalized"]["actions"]]
+        self.assertEqual(len(broken), 1)
+        self.assertEqual(broken[0]["geometry"]["type"], "MultiLineString")
+        self.assertGreaterEqual(len(broken[0]["geometry"]["coordinates"]), 3)
+
+        # 6. Double-yellow paired 4-in lines spaced ~0.333 ft apart
+        dy = [m for m in markings if "double_yellow_paired" in m["normalized"]["actions"]][0]
+        self.assertEqual(dy["geometry"]["type"], "MultiLineString")
+        self.assertEqual(len(dy["geometry"]["coordinates"]), 2)
+        p_left = wgs84_to_epsg2229(*dy["geometry"]["coordinates"][0][0])
+        p_right = wgs84_to_epsg2229(*dy["geometry"]["coordinates"][1][0])
+        self.assertAlmostEqual(dist_ft(p_left, p_right), 0.334, delta=0.04)
+
+        # 7. Pavement arrow bound to verified Caltrans CT-A24A-TYPE-IV-L block
+        arr = [m for m in markings if m["attributes"].get("symbol_type") == "left_turn_arrow"][0]
+        self.assertEqual(arr["normalized"]["catalog_block_id"], "CT-A24A-TYPE-IV-L")
+
+        # 8. Continental crosswalk regularized to clean 24-in bars
+        xw = by_type["crosswalk"][0]
+        self.assertEqual(xw["geometry"]["type"], "MultiPolygon")
+        self.assertGreaterEqual(xw["normalized"]["bar_count"], 6)
+
+        # 9. Curved NE curb return fitted to circular arc (R ≈ 20.0 ft) with AutoCAD bulge
+        arc_curbs = [c for c in by_type["curb"] if c["normalized"].get("curb_return_arc")]
+        self.assertEqual(len(arc_curbs), 1)
+        arc = arc_curbs[0]["normalized"]["curb_return_arc"]
+        self.assertAlmostEqual(arc["radius_ft"], 20.0, delta=0.35)
+        self.assertGreater(abs(arc["bulge"]), 0.3)
+
+        # 10. Red curb snapped onto parent south curb
+        rc = by_type["curb_color"][0]
+        self.assertIn("parent_curb_id", rc["relationships"])
+        self.assertIn("snapped_to_parent_curb", rc["normalized"]["actions"])
+
+        # 11. Sidewalk states strictly distinguished: present vs confirmed_absent vs occluded_unknown
+        sw_states = {s["attributes"]["presence_state"] for s in by_type["sidewalk"]}
+        self.assertEqual(sw_states, {"present", "confirmed_absent", "occluded_unknown"})
+
+        # 12. GeoJSON & DXF & BlockLab outputs valid
+        self.assertEqual(res["geojson"]["schema"], SCHEMA_VERSION)
+        self.assertIn("AC1015", res["dxf"])
+        self.assertIn("LWPOLYLINE", res["dxf"])
+        self.assertIn("\n42\n", res["dxf"])  # circular-arc bulge present in DXF!
+        self.assertEqual(res["blocklab"]["crs"], "EPSG:2229")
+
+    def test_normalized_intersection_renders_in_blocklab_cad_workspace(self):
+        from playwright.sync_api import sync_playwright
+
+        res = run_pipeline(build_realistic_la_intersection_bundle(), title="LA 1ST & SPRING EXISTING CONDITIONS")
+        payload_json = json.dumps(res["blocklab"])
+
+        class H(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+        socketserver.TCPServer.allow_reuse_address = True
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(H, directory=str(ROOT / "public")))
+        t = threading.Thread(target=httpd.serve_forever, daemon=True)
+        t.start()
+        errors: list[str] = []
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    executable_path=CHROME_PATH if Path(CHROME_PATH).is_file() else None,
+                    headless=True,
+                    args=["--no-sandbox"],
+                )
+                try:
+                    page = browser.new_page(viewport={"width": 1440, "height": 900})
+                    page.on("pageerror", lambda e: errors.append(str(e)))
+                    page.goto(f"http://127.0.0.1:{httpd.server_address[1]}/blocklab/", wait_until="domcontentloaded")
+                    page.evaluate("(raw) => localStorage.setItem('sds_map_to_cad_transfer_v1', raw)", payload_json)
+                    page.goto(f"http://127.0.0.1:{httpd.server_address[1]}/blocklab/#workspace&import=map", wait_until="networkidle")
+                    page.wait_for_timeout(500)
+
+                    info = page.evaluate("""() => ({
+                      count: ws.items.length,
+                      hasArcBulge: ws.items.some(it => it.kind === 'polygon' && Array.isArray(it.bulges) && it.bulges.some(b => Math.abs(b) > 0.2)),
+                      hasFilledCrosswalk: ws.items.some(it => it.layer === 'E-XWALK' && it.filled === true),
+                      layers: ws.layers.map(l => l.name),
+                      crs: ws.mapAttribution?.crs
+                    })""")
+                    self.assertGreaterEqual(info["count"], 20)
+                    self.assertTrue(info["hasArcBulge"], f"Curb return arc bulge lost on import: {info}")
+                    self.assertTrue(info["hasFilledCrosswalk"], f"Filled crosswalk bars lost on import: {info}")
+                    self.assertEqual(info["crs"], "EPSG:2229")
+                    for lyr in ("E-CURB", "E-XWALK", "E-PMARK-CL", "E-MAST-ARM", "E-SIGNAL-POLE", "E-CURB-COLOR", "E-SIGN"):
+                        self.assertIn(lyr, info["layers"])
+                    self.assertEqual(errors, [], f"BlockLab pageerrors: {errors}")
+
+                    if SHOT_DIR:
+                        SHOT_DIR.mkdir(parents=True, exist_ok=True)
+                        page.screenshot(path=str(SHOT_DIR / "asset_normalized_blocklab.png"))
+                finally:
+                    browser.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

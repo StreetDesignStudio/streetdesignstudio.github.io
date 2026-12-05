@@ -105,42 +105,51 @@ html:has(.unified-map) .sl-menu-button{display:none}
 @media print{.um-layer-panel,.um-map-actions,.um-code-filter,.um-search-row,.um-task-presets,.unified-map .maplibregl-ctrl{display:none}.um-workspace{height:24rem}.um-detail-panel{position:relative;max-height:none;width:auto;max-width:none;inset:auto;box-shadow:none}.unified-map #atlas-report,.unified-map #card-body{overflow:visible}.um-footer{display:block}}
 
 /* =========================================================================
-   Esri / ArcGIS Online Calcite Theme + 4 Distinct Workflow Flows
+   SDS Geographic Workbench Theme + 4 Workflow Flows + Live Spatial HUD
    ========================================================================= */
 .esri-arcgis-theme {
-  --esri-blue: #0079C1;
-  --esri-blue-dark: #005E95;
-  --esri-bg: #F8F8F8;
+  --esri-blue: #00574A;
+  --esri-blue-dark: #003E35;
+  --esri-bg: #F4F7F5;
   --esri-surface: #FFFFFF;
-  --esri-border: #D4D4D4;
-  --esri-ink: #2B2B2B;
-  --esri-muted: #595959;
-  font-family: "Avenir Next", "Albert Sans", system-ui, -apple-system, sans-serif;
+  --esri-border: #C6D5D0;
+  --esri-ink: #00242E;
+  --esri-muted: #4C6066;
+  font-family: var(--sl-font, 'Albert Sans', system-ui, -apple-system, sans-serif);
 }
 .esri-flow-bar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
   padding: 8px 14px; background: var(--esri-surface); border: 1px solid var(--esri-border);
-  border-bottom: 2px solid var(--esri-blue); border-radius: 4px 4px 0 0; margin-bottom: 0;
+  border-bottom: 2px solid var(--esri-blue); border-radius: 6px 6px 0 0; margin-bottom: 0;
 }
 .esri-brand { display: flex; align-items: center; gap: 8px; color: var(--esri-ink); }
 .esri-brand strong { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
 .esri-brand small { font-size: 11px; color: var(--esri-muted); border-left: 1px solid var(--esri-border); padding-left: 8px; }
-.esri-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--esri-blue); display: inline-block; }
+.esri-dot { width: 9px; height: 9px; border-radius: 2px; background: #E76535; display: inline-block; }
 .esri-flow-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .esri-flow-btn {
   border: 1px solid var(--esri-border); background: var(--esri-bg); color: var(--esri-ink);
-  padding: 6px 12px; border-radius: 2px; font-size: 12px; font-weight: 600; cursor: pointer;
+  padding: 6px 11px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer;
   transition: background .12s, border-color .12s, color .12s;
 }
-.esri-flow-btn:hover { background: #EDEDED; border-color: #B0B0B0; }
+.esri-flow-btn:hover { background: #E6F0EC; border-color: #8EB2A8; }
 .esri-arcgis-theme .esri-flow-btn.active { background: var(--esri-blue); border-color: var(--esri-blue); color: #FFFFFF; }
-.esri-flow-btn.esri-flow-cad { border-color: #00574A; color: #00574A; background: #F0F9F6; }
-.esri-flow-btn.esri-flow-cad.active { background: #00574A; border-color: #00574A; color: #FFFFFF; }
+.esri-flow-btn.esri-flow-cad { border-color: #00242E; color: #00242E; background: #EEF4F2; }
+.esri-flow-btn.esri-flow-cad.active { background: #00242E; border-color: #00242E; color: #FFFFFF; }
 
-/* Distinct workflow visibility: Standards picker surfaces cleanly in Standards flow; Feature Filters in Data flow */
-.esri-arcgis-theme:not([data-map-flow="standards"]) .um-place-controls { display: none; }
+/* Keep county/city jurisdiction jump available in Data & Standards flows; tuck away during DWG crop */
+.esri-arcgis-theme[data-map-flow="export"] .um-place-controls,
+.esri-arcgis-theme[data-map-flow="cad-viewer"] .um-place-controls { display: none; }
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls {
+  background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
+  padding: 5px 12px; margin-bottom: 0; gap: .5rem;
+}
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls label {
+  display: flex; align-items: center; gap: .4rem; font-size: .76rem; white-space: nowrap;
+}
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls select { min-height: 1.9rem; padding: .22rem .4rem; font-size: .8rem; }
 .esri-arcgis-theme[data-map-flow="standards"] .um-place-controls {
-  background: #F0F7FC; border: 1px solid #B6D8EE; border-top: none; padding: 10px 14px;
+  background: #EAF4F0; border: 1px solid #96C2B5; border-top: none; padding: 9px 14px; margin-bottom: 0;
 }
 .esri-arcgis-theme[data-map-flow="standards"] .um-task-presets,
 .esri-arcgis-theme[data-map-flow="export"] .um-task-presets,
@@ -148,11 +157,20 @@ html:has(.unified-map) .sl-menu-button{display:none}
 
 .esri-arcgis-theme .um-search-row {
   background: var(--esri-bg); border: 1px solid var(--esri-border); border-top: none;
-  padding: 7px 14px; border-radius: 0;
+  padding: 5px 12px; border-radius: 0; margin-bottom: 0;
 }
+.esri-arcgis-theme .um-search-row input[type=search] { min-height: 1.95rem; padding: .25rem .45rem; }
 .esri-arcgis-theme .um-task-presets {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem;
   background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
-  padding: 8px 14px; border-radius: 0;
+  padding: 5px 12px; border-radius: 0 0 4px 4px; margin: 0 0 .45rem;
+}
+.esri-arcgis-theme .um-task-presets .um-task-label { margin: 0; font-size: .78rem; color: var(--esri-muted); white-space: nowrap; }
+.esri-arcgis-theme .um-task-options button { min-height: 1.9rem; padding: .22rem .55rem; font-size: .78rem; }
+.esri-arcgis-theme .um-task-status { margin: 0; font-size: .74rem; flex-basis: 100%; }
+@media (max-width: 759px) {
+  .esri-arcgis-theme[data-map-flow="data"] .um-place-controls label { display: grid; gap: .15rem; }
+  .esri-arcgis-theme .um-task-presets { display: block; }
 }
 .esri-arcgis-theme [data-map-task][aria-pressed="true"] {
   background: var(--esri-blue) !important; border-color: var(--esri-blue) !important; color: #FFFFFF !important;
@@ -160,16 +178,36 @@ html:has(.unified-map) .sl-menu-button{display:none}
 .esri-arcgis-theme .um-layer-panel,
 .esri-arcgis-theme .um-cad-panel,
 .esri-arcgis-theme .um-detail-panel {
-  background: var(--esri-surface); border: 1px solid var(--esri-border); border-radius: 2px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+  background: var(--esri-surface); border: 1px solid var(--esri-border); border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 36, 46, .13);
 }
 .esri-arcgis-theme .um-cad-header {
   border-bottom: 2px solid var(--esri-blue); padding-bottom: 6px;
 }
 .esri-arcgis-theme .esri-primary-cta {
-  outline: 2px solid var(--esri-blue); outline-offset: 1px; font-weight: 800;
+  outline: 2px solid #E76535; outline-offset: 1px; font-weight: 700;
 }
 .esri-cad-sym {
   width: 15px; height: 15px; object-fit: contain; vertical-align: middle;
-  background: #FFFFFF; border: 1px solid #D4D4D4; border-radius: 50%; padding: 1px; margin-right: 4px;
+  background: #FFFFFF; border: 1px solid #C6D5D0; border-radius: 50%; padding: 1px; margin-right: 4px;
+}
+
+/* Live Spatial Coordinate & Viewport Inventory HUD */
+.um-spatial-hud {
+  position: absolute; z-index: 3; bottom: .55rem; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .6rem; flex-wrap: nowrap;
+  background: rgba(0, 36, 46, .92); color: #EAF4F0; border: 1px solid rgba(188, 239, 199, .28);
+  border-radius: 5px; padding: .28rem .6rem; font: 500 11.5px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 2px 10px rgba(0, 20, 26, .28); max-width: calc(100% - 14rem); white-space: nowrap;
+}
+.um-spatial-hud .um-hud-sep { opacity: .35; }
+.um-spatial-hud .um-hud-crs { color: #BCEFC7; font-weight: 700; }
+.um-spatial-hud .um-hud-btn {
+  background: rgba(255, 255, 255, .1); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 3px; padding: .15rem .42rem; font: 600 11px/1.2 var(--sl-font, 'Albert Sans', sans-serif);
+  min-height: 1.45rem; cursor: pointer;
+}
+.um-spatial-hud .um-hud-btn:hover { background: #00574A; border-color: #BCEFC7; }
+@media (max-width: 900px) {
+  .um-spatial-hud { display: none; }
 }

@@ -598,6 +598,11 @@ async function start(){
     const county=counties.find(c=>c.county===(issuer?.county||args.get('county')));
     setCityOptions(county?.county);overview(county,issuer,!hasCamera);
     if(args.has('city')&&!city)$('context').prepend(node('p','Municipality not found. Choose a city from the list.','atlas-empty'));
+    const q=args.get('q')?.trim();
+    if(q && searchInput){
+      searchInput.value=q;
+      queueMicrotask(()=>findLocation());
+    }
   }
   function restoreControls(){
     const state=contextState(new URL(location.href).searchParams);
