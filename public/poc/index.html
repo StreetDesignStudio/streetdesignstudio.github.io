@@ -857,6 +857,9 @@ function renderDefaultInspector() {
     const mlyPhotos = icv.mapillary_streetview_photos_indexed || 0;
     const mlyCount = icv.mapillary_3d_cv_features || 0;
     const aerialTiles = icv.aerial_z20_tiles_processed || 0;
+    const aerialScanned = icv.aerial_z20_intersections_scanned || 0;
+    const aerialTotal = icv.aerial_z20_intersections_total || state.intersections.length || aerialScanned;
+    const aerialLegs = icv.aerial_z20_legs_scanned || 0;
     const aerialMarks = (icv.aerial_cv_by_type?.pavement_marking || 0) + (icv.aerial_cv_by_type?.crosswalk || 0);
     const audit = qa.inspector_audit;
     const inf = audit?.inspector_findings || {};
@@ -897,7 +900,7 @@ function renderDefaultInspector() {
         <table class="kv" style="margin-top:6px">
           <tr><td>Street-level photos</td><td>${mlyPhotos.toLocaleString()} (Mapillary)</td></tr>
           <tr><td>Street-level 3D CV</td><td>${mlyCount.toLocaleString()} signs, poles, signals, hydrants</td></tr>
-          <tr><td>Aerial Z20 CV</td><td>${aerialMarks.toLocaleString()} markings/crosswalks (${aerialTiles} tiles)</td></tr>
+          <tr><td>Aerial Z20 Road-Frame</td><td>${aerialScanned}/${aerialTotal} intersections · ${aerialLegs.toLocaleString()} legs · ${aerialMarks.toLocaleString()} markings (${aerialTiles.toLocaleString()} tiles)</td></tr>
           <tr><td>Driveways rebuilt @ 90°</td><td>${(fq?.driveways_rebuilt_90deg ?? fc.driveways).toLocaleString()}</td></tr>
           <tr><td>Curb ramps on curb line</td><td>${(fq?.curb_ramps_snapped_to_curb ?? fc.curb_ramps_present).toLocaleString()}</td></tr>
           <tr><td>Missing ramps flagged</td><td>${fc.curb_ramps_missing_flagged.toLocaleString()}</td></tr>
@@ -909,7 +912,7 @@ function renderDefaultInspector() {
         <div class="panel-title">Built From Real Street-Level &amp; Aerial Imagery</div>
         <ul class="plain-list">
           <li><strong>Street-level recognition (Mapillary 3D CV):</strong> ${mlyCount.toLocaleString()} signs, signal heads, ped signals, cabinets, streetlights, utility poles, hydrants, arrows &amp; crosswalks across ${mlyPhotos.toLocaleString()} real street-level photos.</li>
-          <li><strong>Aerial recognition (OpenCV Z20):</strong> Double-yellow lines, lane lines, stop bars &amp; crosswalks extracted directly from overhead photos — toggle <strong>Aerial Photo</strong> above to check alignment.</li>
+          <li><strong>Aerial Road-Frame CV (OpenCV Z20):</strong> Every signalized intersection (${aerialScanned}/${aerialTotal}, ${aerialLegs.toLocaleString()} main + cross-street legs) rectified curb-to-curb to read white &amp; school-yellow crosswalks, stop bars, double-yellow centerlines &amp; lane lines with vehicle suppression.</li>
           <li><strong>LADOT CAD cleanup:</strong> ${(fq?.back_of_sidewalk_corners_closed || 0).toLocaleString()} sidewalk corners closed, ${(fq?.driveways_rebuilt_90deg || 0).toLocaleString()} driveways rebuilt at 90°, ${(fq?.curb_ramps_snapped_to_curb || 0).toLocaleString()} ramps snapped onto the curb line (0.5 ft rounding).</li>
         </ul>
       </div>

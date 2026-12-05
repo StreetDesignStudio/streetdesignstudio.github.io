@@ -71,11 +71,14 @@ Never reorder these passes — downstream passes depend on clean upstream geomet
   - Requires `MAPILLARY_ACCESS_TOKEN` in environment only (never committed or logged).
   - Pulls `mly_map_feature_traffic_sign`, `mly_map_feature_point`, and `image` layer (`only_layers`) across Z14 tiles. Drops duplicate `"object--traffic-sign--front"` signpost emission (retaining `"object--support--traffic-sign-frame"`).
   - Physical clustering radii: `mutcd_sign` `26 ft`, `signpost` `24 ft`, `traffic_signal_head` `28 ft`, `pedestrian_signal_equipment` `24 ft`, `traffic_signal_cabinet` `42 ft`, `fire_hydrant` `45 ft`, `streetlight` `40 ft`, `utility_pole` `35 ft`, `pavement_marking` `24 ft`, `crosswalk` `38 ft`.
-- **Overhead Aerial CV (`pipeline/asset_inventory/aerial_cv.py`):**
-  - Fetches live Esri World Imagery Z20 (~0.40 ft/px) tiles at major intersections.
-  - Excludes central **`38 ft`** intersection box for longitudinal DYCL & lane lines while keeping a **`20 ft`** mask during Section 6B white contour detection so real **2-line transverse crosswalks** (`18–70 ft` parallel bars spaced `8.0–15.5 ft` apart, `≥ 60%` overlap) are extracted cleanly; restricts `stop_bar` detections to `22–85 ft` from intersection centers.
+- **Overhead Aerial CV — Curb-Bounded Road-Frame `(s, n)` Image Reader (`pipeline/asset_inventory/aerial_cv.py`):**
+  - Scans **100% of all signalized intersections** along every corridor (main street + ALL intersecting cross-street legs + `30–75 ft` offset T-legs) using live Esri World Imagery Z20 (`~0.40 ft/px`) with thread-safe tile caching and dynamic per-leg `s_max_ft` capping (`0.48 × distance` to adjacent signal) so midblock striping never overlaps.
+  - Rectifies each outgoing street leg into a metric Road-Frame `(s, n)` strip bounded by exact LA BOE curb faces (`n_left`..`n_right`).
+  - Uses **luminance-first paint scoring** (`dL + 1.5·max(0, dB)`, rejecting green foliage & vivid red/blue cars) with **`4.5×6.5 ft` morphological vehicle-blob suppression** + **`3.2 ft` horizontal top-hat** so parked or moving cars never generate striping noise.
+  - Detects **White AND School-Yellow Continental/Ladder crosswalks** (skew-aware `-28°..+28°`, comparing 8-ft bar core against true outside asphalt `8–15 ft` out, preserving `bar_bearing_deg` parallel to travel lanes and styling School Yellow in `#FACC15` / ACI 2 on `E-STRP`), **Skew-aware 2-line Transverse crosswalks** (`-16°..+16°`), **Skew-aware Stop Bars** (`2–24 ft` upstream of crosswalk back edge on approaching half), **Double-Yellow Centerlines (DYCL)** via post-detection LAB yellow check, **White Solid & Broken Lane Lines**, and **Red Curb Paint**.
+  - Road-Frame crosswalks clamp longitudinal curb-ramp alignment shift to `≤ 2.5 ft` in `normalize.py` so pixel-verified crossings stay dead-on the painted aerial bars while still linking ADA ramps within `28 ft`.
 - **Browser CAD Viewer (`/poc/index.html`):**
-  - Renders **Inspector Audit (22/22 Hard Checks)** scorecard card + Quick Inspect buttons (`Crosswalk Linked to Both Ramps`, `Crosswalk Flagged Missing Ramp`) + ADA warning badges + per-frame **screen-space label collision avoidance (`placedLabels`)** with dark/light legibility pills on Aerial Photo mode.
+  - Renders **Inspector Audit (22/22 Hard Checks)** scorecard card + Quick Inspect buttons (`Crosswalk Linked to Both Ramps`, `Crosswalk Flagged Missing Ramp`) + ADA warning badges + `100%` Road-Frame intersection/leg coverage metrics + per-frame **screen-space label collision avoidance (`placedLabels`)** with dark/light legibility pills on Aerial Photo mode.
 
 ---
 

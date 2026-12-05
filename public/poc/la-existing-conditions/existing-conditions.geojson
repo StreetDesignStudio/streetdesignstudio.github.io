@@ -2428,6 +2428,8 @@
         },
         "normalized": {
           "actions": [
+            "crosswalk_clipped_between_curbs",
+            "crosswalk_aligned_to_curb_ramps",
             "continental_bars_regularized"
           ],
           "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
@@ -2435,6 +2437,7 @@
           "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "continental",
+          "paint_color": "white",
           "bar_count": 14,
           "width_ft": 10.0,
           "span_ft": 69.0,
@@ -2815,6 +2818,8 @@
         },
         "normalized": {
           "actions": [
+            "crosswalk_clipped_between_curbs",
+            "crosswalk_aligned_to_curb_ramps",
             "continental_bars_regularized"
           ],
           "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
@@ -2822,6 +2827,7 @@
           "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "continental",
+          "paint_color": "white",
           "bar_count": 13,
           "width_ft": 10.0,
           "span_ft": 66.0,
@@ -3116,6 +3122,8 @@
         },
         "normalized": {
           "actions": [
+            "crosswalk_clipped_between_curbs",
+            "crosswalk_aligned_to_curb_ramps",
             "transverse_bars_regularized"
           ],
           "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
@@ -3123,6 +3131,7 @@
           "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "transverse",
+          "paint_color": "white",
           "bar_count": 2,
           "width_ft": 10.0,
           "span_ft": 61.0,
@@ -3239,6 +3248,8 @@
         },
         "normalized": {
           "actions": [
+            "crosswalk_clipped_between_curbs",
+            "crosswalk_aligned_to_curb_ramps",
             "transverse_bars_regularized"
           ],
           "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
@@ -3246,6 +3257,7 @@
           "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "transverse",
+          "paint_color": "white",
           "bar_count": 2,
           "width_ft": 10.0,
           "span_ft": 69.0,

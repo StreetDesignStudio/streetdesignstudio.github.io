@@ -38,6 +38,8 @@
     "broken_pattern_regularized": 4,
     "circular_arc_return_fitted": 4,
     "continental_bars_regularized": 2,
+    "crosswalk_aligned_to_curb_ramps": 4,
+    "crosswalk_clipped_between_curbs": 4,
     "curb_ramp_s442_proportional_scale": 5,
     "curb_ramp_snapped_to_curb_line": 5,
     "double_yellow_paired": 4,

@@ -168,7 +168,12 @@ def _extract_corridor_centerlines(
     cfg: dict[str, Any],
     cl_north: RemotePMTiles,
     cl_south: RemotePMTiles,
-) -> tuple[list[dict[str, Any]], list[tuple[tuple[float, float], tuple[float, float]]], float]:
+) -> tuple[
+    list[dict[str, Any]],
+    list[tuple[tuple[float, float], tuple[float, float]]],
+    float,
+    list[tuple[tuple[float, float], tuple[float, float]]],
+]:
     tiles = _tiles_in_bbox(cfg["bbox"], 14)
     raw: list[dict[str, Any]] = []
     if cfg["bbox"][3] >= 34.085:
@@ -211,7 +216,127 @@ def _extract_corridor_centerlines(
                             total_len_ft += d
             matched.append(f)
 
-    return matched, segs_xy, total_len_ft
+    # Also retain EVERY intersecting cross-street centerline segment within 320 ft of the corridor
+    # so the Road-Frame (s, n) aerial image reader scans 100% of cross-street legs too!
+    corridor_grid = _build_segment_grid(segs_xy, cell_ft=300.0)
+    all_local_cl_segs_xy: list[tuple[tuple[float, float], tuple[float, float]]] = list(segs_xy)
+    seen_all_segs: set[tuple[int, int, int, int]] = set()
+    for a, b in segs_xy:
+        p0 = (int(round(a[0] * 0.5)), int(round(a[1] * 0.5)))
+        p1 = (int(round(b[0] * 0.5)), int(round(b[1] * 0.5)))
+        seen_all_segs.add((p0[0], p0[1], p1[0], p1[1]) if p0 <= p1 else (p1[0], p1[1], p0[0], p0[1]))
+
+    for f in raw:
+        g = f.get("geometry") or {}
+        parts = (
+            [g["coordinates"]]
+            if g.get("type") == "LineString"
+            else (g.get("coordinates") or [] if g.get("type") == "MultiLineString" else [])
+        )
+        for part in parts:
+            if len(part) < 2:
+                continue
+            pts_xy = [wgs84_to_epsg2229(c[0], c[1]) for c in part]
+            for i in range(len(pts_xy) - 1):
+                a, b = pts_xy[i], pts_xy[i + 1]
+                if dist_ft(a, b) < 1.0:
+                    continue
+                mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+                if (
+                    _min_dist_to_segments_grid(mid, corridor_grid) <= 320.0
+                    or _min_dist_to_segments_grid(a, corridor_grid) <= 320.0
+                    or _min_dist_to_segments_grid(b, corridor_grid) <= 320.0
+                ):
+                    p0 = (int(round(a[0] * 0.5)), int(round(a[1] * 0.5)))
+                    p1 = (int(round(b[0] * 0.5)), int(round(b[1] * 0.5)))
+                    skey = (p0[0], p0[1], p1[0], p1[1]) if p0 <= p1 else (p1[0], p1[1], p0[0], p0[1])
+                    if skey not in seen_all_segs:
+                        seen_all_segs.add(skey)
+                        all_local_cl_segs_xy.append((a, b))
+
+    return matched, segs_xy, total_len_ft, all_local_cl_segs_xy
+
+
+def _query_seg_grid_radius(
+    center_xy: tuple[float, float],
+    grid: dict[tuple[int, int], list[tuple[tuple[float, float], tuple[float, float]]]],
+    radius_ft: float,
+    cell_ft: float = 300.0,
+) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    gx = int(math.floor(center_xy[0] / cell_ft))
+    gy = int(math.floor(center_xy[1] / cell_ft))
+    span = max(1, int(math.ceil(radius_ft / cell_ft)))
+    out: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    seen_ids: set[int] = set()
+    for dx in range(-span, span + 1):
+        for dy in range(-span, span + 1):
+            for seg in grid.get((gx + dx, gy + dy), ()):
+                sid = id(seg)
+                if sid in seen_ids:
+                    continue
+                seen_ids.add(sid)
+                if min(dist_ft(center_xy, seg[0]), dist_ft(center_xy, seg[1])) <= radius_ft:
+                    out.append(seg)
+    return out
+
+
+def _dedup_aerial_markings(markings: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Collapse overlapping aerial striping emitted by closely spaced offset intersections."""
+    if len(markings) < 2:
+        return markings
+    parsed: list[tuple[float, str, tuple[float, float], tuple[float, float], float, dict[str, Any]]] = []
+    for f in markings:
+        coords = (f.get("geometry") or {}).get("coordinates") or []
+        if len(coords) < 2:
+            continue
+        p0 = wgs84_to_epsg2229(coords[0][0], coords[0][1])
+        p1 = wgs84_to_epsg2229(coords[-1][0], coords[-1][1])
+        L = dist_ft(p0, p1)
+        if L < 4.0:
+            continue
+        pat = str((f.get("properties") or {}).get("pattern") or "")
+        hdg = bearing_deg(p0, p1) % 180.0
+        parsed.append((L, pat, p0, p1, hdg, f))
+
+    # Keep longer markings first (and higher-coverage stop bars first)
+    parsed.sort(key=lambda x: -(x[0] + 20.0 * float((x[5].get("properties") or {}).get("coverage") or 0.0)))
+    kept: list[tuple[str, tuple[float, float], tuple[float, float], float, dict[str, Any]]] = []
+    for L, pat, p0, p1, hdg, f in parsed:
+        mid = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+        dup = False
+        rad = math.radians(hdg)
+        ux, uy = math.sin(rad), math.cos(rad)
+        nx, ny = math.cos(rad), -math.sin(rad)
+        s0 = p0[0] * ux + p0[1] * uy
+        s1 = p1[0] * ux + p1[1] * uy
+        if s1 < s0:
+            s0, s1 = s1, s0
+        for kpat, kp0, kp1, khdg, _kf in kept:
+            kmid = (0.5 * (kp0[0] + kp1[0]), 0.5 * (kp0[1] + kp1[1]))
+            if pat == "stop_bar" and kpat == "stop_bar":
+                if dist_ft(mid, kmid) <= 16.0:
+                    dup = True
+                    break
+                continue
+            if pat != kpat and not ({pat, kpat} <= {"solid", "broken"}):
+                continue
+            if angle_diff_deg(hdg, khdg, undirected=True) > 15.0:
+                continue
+            lat_sep = abs((mid[0] - kmid[0]) * nx + (mid[1] - kmid[1]) * ny)
+            if lat_sep > 3.5:
+                continue
+            ks0 = kp0[0] * ux + kp0[1] * uy
+            ks1 = kp1[0] * ux + kp1[1] * uy
+            if ks1 < ks0:
+                ks0, ks1 = ks1, ks0
+            ov = min(s1, ks1) - max(s0, ks0)
+            if ov >= 0.45 * min(s1 - s0, ks1 - ks0):
+                dup = True
+                break
+        if not dup:
+            kept.append((pat, p0, p1, hdg, f))
+    return [x[4] for x in kept]
+
 
 
 def _corridor_tiles_from_centerlines(centerline_feats: list[dict[str, Any]], z: int, pad_deg: float = 0.00065) -> list[tuple[int, int]]:
@@ -569,14 +694,18 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
 
     for cfg in CORRIDORS:
         print(f"Extracting & overhauling 100% of {cfg['name']} ...")
-        cl_feats, cl_segs_xy, total_len_ft = _extract_corridor_centerlines(cfg, cl_north, cl_south)
+        cl_feats, cl_segs_xy, total_len_ft, all_local_cl_segs_xy = _extract_corridor_centerlines(cfg, cl_north, cl_south)
         seg_grid = _build_segment_grid(cl_segs_xy, cell_ft=300.0)
+        all_cl_grid = _build_segment_grid(all_local_cl_segs_xy, cell_ft=300.0)
         corridor_miles = round_half(total_len_ft / 5280.0)
         ribbon_ft = float(cfg["ribbon_half_width_ft"])
 
         tiles_z16 = _corridor_tiles_from_centerlines(cl_feats, 16, pad_deg=0.00065)
         tiles_z14 = _corridor_tiles_from_centerlines(cl_feats, 14, pad_deg=0.00065)
-        print(f"  {cfg['name']}: {len(cl_feats)} centerline segs (~{corridor_miles:.1f} mi), {len(tiles_z16)} Z16 tiles")
+        print(
+            f"  {cfg['name']}: {len(cl_feats)} centerline segs (~{corridor_miles:.1f} mi), "
+            f"{len(all_local_cl_segs_xy)} local main+cross segs, {len(tiles_z16)} Z16 tiles"
+        )
 
         # Pull EVERY real corridor asset across EVERY tile along the full length
         raw_curbs = _fetch_tiles_parallel(pm_curb, 16, tiles_z16, "curb_face")
@@ -726,60 +855,76 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         else:
             print(f"  {cfg['name']} Mapillary Street-Level CV skipped: {mly_res.get('reason')}")
 
-        # 2. REAL OVERHEAD AERIAL IMAGERY COMPUTER VISION (OpenCV on live Zoom-20 Esri tiles)
-        #    Sample spaced major signalized intersections along the entire corridor + default focus intersection
-        cl_coords_list = [
-            f["geometry"]["coordinates"]
-            for f in cl_feats
-            if f.get("geometry", {}).get("type") == "LineString" and len(f["geometry"]["coordinates"]) >= 2
-        ]
-        curb_coords_list = [f["geometry"]["coordinates"] for f in curb_lines_ribbon]
-        aerial_targets: list[dict[str, Any]] = []
-        if intersections:
-            max_aerial = 10 if cfg["slug"] == "sunset-blvd" else 6
-            step = max(1, len(intersections) // max_aerial)
-            aerial_targets = intersections[::step][:max_aerial]
-            # Always include the featured default intersection
-            fx0, fy0 = wgs84_to_epsg2229(cfg["focus_center"][0], cfg["focus_center"][1])
-            best_def = min(intersections, key=lambda s: dist_ft((s["e_ft"], s["n_ft"]), (fx0, fy0)))
-            if best_def["id"] not in {t["id"] for t in aerial_targets}:
-                aerial_targets.append(best_def)
+        # 2. REAL OVERHEAD AERIAL IMAGERY COMPUTER VISION (Curb-Bounded Road-Frame (s, n) on 100% of intersections)
+        #    Build a spatial grid over ribbon curbs so each intersection queries local curbs & main+cross centerlines in <1 ms
+        curb_segs_xy: list[tuple[tuple[float, float], tuple[float, float]]] = []
+        for f in curb_lines_ribbon:
+            coords = (f.get("geometry") or {}).get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            pts_xy = [wgs84_to_epsg2229(c[0], c[1]) for c in coords]
+            for i in range(len(pts_xy) - 1):
+                if dist_ft(pts_xy[i], pts_xy[i + 1]) >= 0.5:
+                    curb_segs_xy.append((pts_xy[i], pts_xy[i + 1]))
+        curb_grid_aerial = _build_segment_grid(curb_segs_xy, cell_ft=300.0)
 
-        aerial_cv_feats: list[dict[str, Any]] = []
-        aerial_tiles_total = 0
-        aerial_counts = Counter()
-        for tgt in aerial_targets:
+        aerial_targets = list(intersections)
+        all_inter_xy = [(float(it["e_ft"]), float(it["n_ft"])) for it in intersections]
+
+        def _scan_one_intersection(tgt: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+            c_xy = (float(tgt["e_ft"]), float(tgt["n_ft"]))
+            local_cl = _query_seg_grid_radius(c_xy, all_cl_grid, radius_ft=260.0, cell_ft=300.0)
+            local_curbs = _query_seg_grid_radius(c_xy, curb_grid_aerial, radius_ft=320.0, cell_ft=300.0)
+            neighbors = [xy for xy in all_inter_xy if 40.0 <= dist_ft(c_xy, xy) <= 420.0]
             ares = extract_aerial_cv_assets(
                 tgt["lon"],
                 tgt["lat"],
-                centerline_coords=cl_coords_list,
-                curb_coords=curb_coords_list,
-                radius_ft=175.0,
+                all_centerline_segs_xy=local_cl,
+                curb_segs_xy=local_curbs,
+                neighbor_intersections_xy=neighbors,
+                radius_ft=215.0,
                 z=20,
             )
-            if not ares.get("available"):
-                continue
-            aerial_tiles_total += int(ares.get("tiles_loaded", 0))
-            for cw in ares.get("crosswalks", []):
-                pr = dict(cw["properties"])
-                pr["asset_type"] = "crosswalk"
-                pr["intersection"] = tgt["name"]
-                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{cw['id']}", "properties": pr, "geometry": cw["geometry"]})
-                aerial_counts["crosswalk"] += 1
-            for mk in ares.get("markings", []):
-                pr = dict(mk["properties"])
-                pr["asset_type"] = "pavement_marking"
-                pr["intersection"] = tgt["name"]
-                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{mk['id']}", "properties": pr, "geometry": mk["geometry"]})
-                aerial_counts["pavement_marking"] += 1
-            for rc in ares.get("curb_colors", []):
-                pr = dict(rc["properties"])
-                pr["asset_type"] = "curb_color"
-                pr["intersection"] = tgt["name"]
-                aerial_cv_feats.append({"type": "Feature", "id": f"{tgt['id']}-{rc['id']}", "properties": pr, "geometry": rc["geometry"]})
-                aerial_counts["curb_color"] += 1
+            return tgt, ares
+
+        aerial_cw_feats: list[dict[str, Any]] = []
+        aerial_mk_feats: list[dict[str, Any]] = []
+        aerial_rc_feats: list[dict[str, Any]] = []
+        aerial_tiles_total = 0
+        aerial_legs_total = 0
+        if aerial_targets:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for tgt, ares in pool.map(_scan_one_intersection, aerial_targets):
+                    if not ares.get("available"):
+                        continue
+                    aerial_tiles_total += int(ares.get("tiles_loaded", 0))
+                    aerial_legs_total += int(ares.get("legs_scanned", 0))
+                    for cw in ares.get("crosswalks", []):
+                        pr = dict(cw["properties"])
+                        pr["asset_type"] = "crosswalk"
+                        pr["intersection"] = tgt["name"]
+                        aerial_cw_feats.append({"type": "Feature", "id": f"{tgt['id']}-{cw['id']}", "properties": pr, "geometry": cw["geometry"]})
+                    for mk in ares.get("markings", []):
+                        pr = dict(mk["properties"])
+                        pr["asset_type"] = "pavement_marking"
+                        pr["intersection"] = tgt["name"]
+                        aerial_mk_feats.append({"type": "Feature", "id": f"{tgt['id']}-{mk['id']}", "properties": pr, "geometry": mk["geometry"]})
+                    for rc in ares.get("curb_colors", []):
+                        pr = dict(rc["properties"])
+                        pr["asset_type"] = "curb_color"
+                        pr["intersection"] = tgt["name"]
+                        aerial_rc_feats.append({"type": "Feature", "id": f"{tgt['id']}-{rc['id']}", "properties": pr, "geometry": rc["geometry"]})
+
+        aerial_mk_feats = _dedup_aerial_markings(aerial_mk_feats)
+        aerial_cv_feats = aerial_cw_feats + aerial_mk_feats + aerial_rc_feats
+        aerial_counts = Counter({
+            "crosswalk": len(aerial_cw_feats),
+            "pavement_marking": len(aerial_mk_feats),
+            "curb_color": len(aerial_rc_feats),
+        })
         print(
-            f"  {cfg['name']} OpenCV Z20 Aerial CV: {len(aerial_targets)} intersections ({aerial_tiles_total} Z20 tiles) -> {dict(aerial_counts)}"
+            f"  {cfg['name']} OpenCV Z20 Road-Frame Aerial CV: {len(aerial_targets)}/{len(intersections)} intersections "
+            f"({aerial_legs_total} legs, {aerial_tiles_total} Z20 tiles) -> {dict(aerial_counts)}"
         )
 
         # RUN THE FULL LADOT CAD OVERHAUL FUSING MUNICIPAL GIS + MAPILLARY STREET-LEVEL CV + OPENCV AERIAL CV!
@@ -794,7 +939,7 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         if aerial_cv_feats:
             cv_bundles.append({
                 "source_system": "aerial_cv",
-                "model_name": "OpenCV-Z20-Aerial-CV",
+                "model_name": "OpenCV-Z20-RoadFrame-Aerial-CV",
                 "capture_date": "2026-12",
                 "geojson": {"type": "FeatureCollection", "features": aerial_cv_feats},
             })
@@ -896,13 +1041,16 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
             "default_intersection_id": default_inter_id,
             "default_center_lonlat": [round(epsg2229_to_wgs84(fx, fy)[0], 6), round(epsg2229_to_wgs84(fx, fy)[1], 6)],
             "default_center_epsg2229_ft": [round_half(fx), round_half(fy)],
-            "data_source": "Mapillary Street-Level Imagery 3D CV + OpenCV Z20 Aerial Imagery CV + LA BOE / NavigateLA / LADOT GIS",
+            "data_source": "Mapillary Street-Level Imagery 3D CV + OpenCV Z20 Road-Frame Aerial CV + LA BOE / NavigateLA / LADOT GIS",
             "cad_standard": "LADOT CAD Standards (Feb 2005 Plates 8–16) · 0.5 ft rounding",
             "imagery_cv_summary": {
                 "mapillary_streetview_photos_indexed": int(mly_res.get("photo_count", 0)),
                 "mapillary_3d_cv_features": int(mly_res.get("total_cv_features", 0)),
                 "mapillary_by_type": mly_res.get("feature_counts", {}),
                 "aerial_z20_intersections_scanned": len(aerial_targets),
+                "aerial_z20_intersections_total": len(intersections),
+                "aerial_z20_coverage_pct": round(100.0 * len(aerial_targets) / max(1, len(intersections)), 1) if intersections else 0.0,
+                "aerial_z20_legs_scanned": aerial_legs_total,
                 "aerial_z20_tiles_processed": aerial_tiles_total,
                 "aerial_cv_by_type": dict(aerial_counts),
             },
