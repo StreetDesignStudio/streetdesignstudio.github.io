@@ -3,65 +3,1083 @@
   "corridor": "Sunset Blvd",
   "limits": "Pacific Coast Hwy to Figueroa St (City of Los Angeles)",
   "corridor_length_miles": 25.0,
-  "focus_intersection": "Sunset Blvd & Silver Lake Blvd (Silver Lake)",
-  "data_source": "Published LA BOE, NavigateLA, LADOT & OSM map archives (2026-11-30 snapshot)",
+  "full_corridor_overhauled": true,
+  "focus_intersection": "Sunset Blvd \u2014 MICHELTORENA ST / SUNSET BL",
+  "default_intersection_id": "1323",
+  "default_center_lonlat": [
+    -118.275842,
+    34.08753
+  ],
+  "default_center_epsg2229_ft": [
+    6478146.0,
+    1854350.5
+  ],
+  "data_source": "Published LA BOE, NavigateLA, LADOT, LA County & OSM map archives (2026-11-30 snapshot)",
   "cad_standard": "LADOT CAD Standards (Feb 2005 Plates 8\u201316) \u00b7 0.5 ft rounding",
   "full_corridor_counts": {
     "centerline_segments": 387,
-    "curb_lines": 459,
-    "back_of_sidewalk_lines": 946,
-    "driveways": 274,
-    "curb_ramps_present": 491,
+    "curb_lines": 959,
+    "back_of_sidewalk_lines": 1320,
+    "driveways": 305,
+    "curb_ramps_present": 509,
     "curb_ramps_missing_flagged": 84,
-    "ladot_traffic_signals": 117,
-    "ladot_stop_yield_signs": 159,
-    "osm_control_points": 512,
-    "total_real_assets": 3042
+    "ladot_traffic_signals": 129,
+    "ladot_stop_yield_signs": 251,
+    "total_real_assets": 3557
   },
-  "focus_intersection_qa": {
-    "raw_observation_count": 32,
-    "normalized_asset_count": 34,
-    "back_of_sidewalk_corners_closed": 4,
-    "driveways_rebuilt_90deg": 15,
-    "curb_ramps_snapped_to_curb": 1,
-    "curb_returns_fitted": 0,
+  "full_corridor_overhaul_qa": {
+    "normalized_asset_count": 3473,
+    "back_of_sidewalk_corners_closed": 780,
+    "driveways_rebuilt_90deg": 305,
+    "curb_ramps_snapped_to_curb": 509,
+    "curb_returns_fitted": 44,
     "actions": {
-      "back_of_sidewalk_corner_closed": 4,
-      "curb_ramp_snapped_to_curb_line": 1,
-      "driveway_rebuilt_90deg_curb_to_sidewalk": 15,
-      "ladot_curb_ramp_symbol": 1,
-      "ladot_driveway_symbol": 15,
-      "polyline_simplified": 7,
-      "sidewalk_state_present": 11
+      "back_of_sidewalk_corner_closed": 780,
+      "circular_arc_return_fitted": 44,
+      "curb_ramp_snapped_to_curb_line": 509,
+      "driveway_rebuilt_90deg_curb_to_sidewalk": 305,
+      "ladot_curb_ramp_symbol": 509,
+      "ladot_driveway_symbol": 305,
+      "polyline_simplified": 959,
+      "sidewalk_state_present": 1320,
+      "standardized_representation": 129,
+      "validated_mutcd_catalog_sign": 251
     }
   },
-  "signalized_intersections_sample": [
-    "ALEXANDRIA AV / SUNSET BL",
-    "ALLENFORD AV / SUNSET BL",
-    "ALVARADO ST / SUNSET BL",
-    "AMALFI DR / SUNSET BL",
-    "ANTIOCH ST / SUNSET BL",
-    "ARGYLE AV / SUNSET BL",
-    "BARRINGTON AV / SUNSET BL",
-    "BARRINGTON PL / SUNSET BL",
-    "BAYLOR ST / MARQUEZ AV & SUNSET BLVD / SUNSET BL",
-    "BEAUDRY AV / SUNSET BL",
-    "BEL AIR RD; W. BEVERLY GLEN BL / SUNSET BL / SUNSET BL",
-    "BELLAGIO DR & BELLAGIO WAY (PRIVATE DR) / SUNSET BLVD",
-    "BENTON WY / SUNSET BL",
-    "BIENVENEDA AV / SUNSET BL",
-    "BRONSON AV / SUNSET BL",
-    "BROOKTREE RD / SUNSET BL",
-    "BUNDY DR / SUNSET BL",
-    "BURLINGAME AV / SUNSET BL",
-    "CAHUENGA BL / SUNSET BL",
-    "CAPRI DR / SUNSET BL",
-    "CAREY ST / SUNSET BL",
-    "CAROLWOOD DR./CAROLWOOD PL. (PVT.) / SUNSENT BLVD.",
-    "CASTELLAMMARE DR / SUNSET BL",
-    "CESAR E CHAVEZ AV / FIGUEROA ST / SUNSET BL",
-    "CHAUTAUQUA BL / SUNSET BL / SUNSET BL"
+  "intersections": [
+    {
+      "id": "3010",
+      "name": "CASTELLAMMARE DR / SUNSET BL",
+      "lon": -118.554583,
+      "lat": 34.039596,
+      "e_ft": 6393652.0,
+      "n_ft": 1837255.5
+    },
+    {
+      "id": "2770",
+      "name": "LOS LIONES DR. / SUNSET BLVD.",
+      "lon": -118.553955,
+      "lat": 34.041836,
+      "e_ft": 6393847.0,
+      "n_ft": 1838069.5
+    },
+    {
+      "id": "4470",
+      "name": "PALISADES DR / SUNSET BL",
+      "lon": -118.552002,
+      "lat": 34.044392,
+      "e_ft": 6394443.5,
+      "n_ft": 1838996.5
+    },
+    {
+      "id": "2030",
+      "name": "MARQUEZ AV / SUNSET BL",
+      "lon": -118.549808,
+      "lat": 34.041543,
+      "e_ft": 6395102.5,
+      "n_ft": 1837956.0
+    },
+    {
+      "id": "986",
+      "name": "BAYLOR ST / MARQUEZ AV & SUNSET BLVD / SUNSET BL",
+      "lon": -118.543344,
+      "lat": 34.048095,
+      "e_ft": 6397074.0,
+      "n_ft": 1840329.5
+    },
+    {
+      "id": "2618",
+      "name": "BIENVENEDA AV / SUNSET BL",
+      "lon": -118.53968,
+      "lat": 34.048855,
+      "e_ft": 6398185.0,
+      "n_ft": 1840600.5
+    },
+    {
+      "id": "214",
+      "name": "EL MEDIO AV / SUNSET BL",
+      "lon": -118.533318,
+      "lat": 34.048761,
+      "e_ft": 6400112.0,
+      "n_ft": 1840556.0
+    },
+    {
+      "id": "485",
+      "name": "SUNSET BL / TEMESCAL CYN RD",
+      "lon": -118.529311,
+      "lat": 34.049748,
+      "e_ft": 6401328.0,
+      "n_ft": 1840908.5
+    },
+    {
+      "id": "4785",
+      "name": "SUNSET BL / VIA DE LA PAZ",
+      "lon": -118.526902,
+      "lat": 34.048015,
+      "e_ft": 6402054.5,
+      "n_ft": 1840274.0
+    },
+    {
+      "id": "3270",
+      "name": "SUNSET BL / SWARTHMORE AV",
+      "lon": -118.525824,
+      "lat": 34.047384,
+      "e_ft": 6402379.5,
+      "n_ft": 1840043.0
+    },
+    {
+      "id": "2551",
+      "name": "ANTIOCH ST / SUNSET BL",
+      "lon": -118.525078,
+      "lat": 34.04677,
+      "e_ft": 6402604.5,
+      "n_ft": 1839818.0
+    },
+    {
+      "id": "289",
+      "name": "LA CRUZ DR / MONUMENT ST & SUNSET BLVD / SUNSET BL",
+      "lon": -118.524258,
+      "lat": 34.046126,
+      "e_ft": 6402851.5,
+      "n_ft": 1839582.5
+    },
+    {
+      "id": "343",
+      "name": "CAREY ST / SUNSET BL",
+      "lon": -118.523002,
+      "lat": 34.045063,
+      "e_ft": 6403230.0,
+      "n_ft": 1839193.5
+    },
+    {
+      "id": "822",
+      "name": "DRUMMOND ST / SUNSET BL",
+      "lon": -118.520513,
+      "lat": 34.043014,
+      "e_ft": 6403980.5,
+      "n_ft": 1838444.0
+    },
+    {
+      "id": "5140",
+      "name": "CHAUTAUQUA BL / SUNSET BL / SUNSET BL",
+      "lon": -118.518223,
+      "lat": 34.041307,
+      "e_ft": 6404671.0,
+      "n_ft": 1837819.5
+    },
+    {
+      "id": "3779",
+      "name": "BROOKTREE RD / SUNSET BL",
+      "lon": -118.514977,
+      "lat": 34.045566,
+      "e_ft": 6405662.0,
+      "n_ft": 1839364.0
+    },
+    {
+      "id": "2004",
+      "name": "RIVAS CANYON ROAD / SUNSET BLVD",
+      "lon": -118.513979,
+      "lat": 34.04609,
+      "e_ft": 6405965.5,
+      "n_ft": 1839553.5
+    },
+    {
+      "id": "3207",
+      "name": "SUNSET BLVD. / S/O WILL ROGERS STATE PARK RD.",
+      "lon": -118.513561,
+      "lat": 34.046335,
+      "e_ft": 6406092.5,
+      "n_ft": 1839642.0
+    },
+    {
+      "id": "3405",
+      "name": "SUNSET BL / WILL ROGERS STATE PARK RD",
+      "lon": -118.513089,
+      "lat": 34.047059,
+      "e_ft": 6406237.0,
+      "n_ft": 1839904.5
+    },
+    {
+      "id": "4947",
+      "name": "SUNSET BLVD. / N/O WILL ROGERS STATE PARK RD.",
+      "lon": -118.51164,
+      "lat": 34.049939,
+      "e_ft": 6406681.0,
+      "n_ft": 1840950.5
+    },
+    {
+      "id": "1300",
+      "name": "AMALFI DR / SUNSET BL",
+      "lon": -118.509623,
+      "lat": 34.046317,
+      "e_ft": 6407285.5,
+      "n_ft": 1839629.0
+    },
+    {
+      "id": "3362",
+      "name": "CAPRI DR / SUNSET BL",
+      "lon": -118.502559,
+      "lat": 34.052868,
+      "e_ft": 6409437.0,
+      "n_ft": 1842002.5
+    },
+    {
+      "id": "1652",
+      "name": "ALLENFORD AV / SUNSET BL",
+      "lon": -118.497366,
+      "lat": 34.055455,
+      "e_ft": 6411015.0,
+      "n_ft": 1842936.0
+    },
+    {
+      "id": "4406",
+      "name": "SUNSET BLVD. / SOUTH OF WESTCOVE DR.",
+      "lon": -118.495976,
+      "lat": 34.057326,
+      "e_ft": 6411439.0,
+      "n_ft": 1843615.0
+    },
+    {
+      "id": "4322",
+      "name": "SUNSET BLVD. / NORTH OF WESTCOVE DR.",
+      "lon": -118.495778,
+      "lat": 34.058748,
+      "e_ft": 6411502.0,
+      "n_ft": 1844132.0
+    },
+    {
+      "id": "4841",
+      "name": "MANDEVILLE CYN RD / SUNSET BL",
+      "lon": -118.494034,
+      "lat": 34.060468,
+      "e_ft": 6412033.0,
+      "n_ft": 1844755.5
+    },
+    {
+      "id": "3452",
+      "name": "BURLINGAME AV / SUNSET BL",
+      "lon": -118.491508,
+      "lat": 34.056668,
+      "e_ft": 6412791.5,
+      "n_ft": 1843368.5
+    },
+    {
+      "id": "2497",
+      "name": "CLIFFWOOD AV / SUNSET BL",
+      "lon": -118.485607,
+      "lat": 34.057202,
+      "e_ft": 6414579.5,
+      "n_ft": 1843554.5
+    },
+    {
+      "id": "3218",
+      "name": "SUNSET BL. E/O / ANITA AV.",
+      "lon": -118.482828,
+      "lat": 34.057486,
+      "e_ft": 6415422.0,
+      "n_ft": 1843653.5
+    },
+    {
+      "id": "3219",
+      "name": "SUNSET BL. W/O / CARMELINA AVE.",
+      "lon": -118.480398,
+      "lat": 34.058064,
+      "e_ft": 6416159.0,
+      "n_ft": 1843860.5
+    },
+    {
+      "id": "4886",
+      "name": "KENTER AV / SUNSET BL / (FIRE STATION 19)",
+      "lon": -118.478252,
+      "lat": 34.058504,
+      "e_ft": 6416809.5,
+      "n_ft": 1844017.5
+    },
+    {
+      "id": "544",
+      "name": "BUNDY DR / SUNSET BL",
+      "lon": -118.475956,
+      "lat": 34.060326,
+      "e_ft": 6417508.5,
+      "n_ft": 1844677.5
+    },
+    {
+      "id": "2611",
+      "name": "SALTAIR AV / SUNSET BL",
+      "lon": -118.474696,
+      "lat": 34.061348,
+      "e_ft": 6417891.5,
+      "n_ft": 1845047.5
+    },
+    {
+      "id": "129",
+      "name": "BARRINGTON PL / SUNSET BL",
+      "lon": -118.470383,
+      "lat": 34.066463,
+      "e_ft": 6419206.5,
+      "n_ft": 1846902.5
+    },
+    {
+      "id": "3524",
+      "name": "BARRINGTON AV / SUNSET BL",
+      "lon": -118.470077,
+      "lat": 34.065094,
+      "e_ft": 6419297.0,
+      "n_ft": 1846404.0
+    },
+    {
+      "id": "3261",
+      "name": "SUNSET BL / WOODBURN DR",
+      "lon": -118.469616,
+      "lat": 34.0698,
+      "e_ft": 6419444.5,
+      "n_ft": 1848116.0
+    },
+    {
+      "id": "1866",
+      "name": "CHURCH LN / SUNSET BL",
+      "lon": -118.467491,
+      "lat": 34.072355,
+      "e_ft": 6420092.5,
+      "n_ft": 1849043.0
+    },
+    {
+      "id": "2092",
+      "name": "SAN DIEGO FWY N/B / SUNSET BL",
+      "lon": -118.465689,
+      "lat": 34.073271,
+      "e_ft": 6420640.0,
+      "n_ft": 1849373.5
+    },
+    {
+      "id": "4783",
+      "name": "SUNSET BL / THURSTON AV",
+      "lon": -118.464358,
+      "lat": 34.073968,
+      "e_ft": 6421044.0,
+      "n_ft": 1849625.5
+    },
+    {
+      "id": "3214",
+      "name": "GLENROY AVE. / SUNSET BL.",
+      "lon": -118.460249,
+      "lat": 34.073613,
+      "e_ft": 6422287.5,
+      "n_ft": 1849490.5
+    },
+    {
+      "id": "4145",
+      "name": "SUNSET BL 110' W/O / GREENFIELD AV",
+      "lon": -118.456612,
+      "lat": 34.074941,
+      "e_ft": 6423391.5,
+      "n_ft": 1849968.5
+    },
+    {
+      "id": "2728",
+      "name": "SUNSET BL / VETERAN AV",
+      "lon": -118.455502,
+      "lat": 34.075857,
+      "e_ft": 6423729.0,
+      "n_ft": 1850300.5
+    },
+    {
+      "id": "2305",
+      "name": "BELLAGIO DR & BELLAGIO WAY (PRIVATE DR) / SUNSET BLVD",
+      "lon": -118.45467,
+      "lat": 34.076546,
+      "e_ft": 6423982.0,
+      "n_ft": 1850550.0
+    },
+    {
+      "id": "1434",
+      "name": "SUNSET BL / WESTWOOD PLAZA",
+      "lon": -118.44524,
+      "lat": 34.073795,
+      "e_ft": 6426833.0,
+      "n_ft": 1849536.0
+    },
+    {
+      "id": "293",
+      "name": "MARYMOUNT PL / SUNSET BL",
+      "lon": -118.444172,
+      "lat": 34.07679,
+      "e_ft": 6427161.5,
+      "n_ft": 1850624.5
+    },
+    {
+      "id": "615",
+      "name": "SUNSET BL. / E/O UDINE WAY",
+      "lon": -118.44341,
+      "lat": 34.077199,
+      "e_ft": 6427393.0,
+      "n_ft": 1850772.5
+    },
+    {
+      "id": "2050",
+      "name": "ROYCE DR (PVT) / STONE CYN RD / SUNSET BL",
+      "lon": -118.442847,
+      "lat": 34.077425,
+      "e_ft": 6427563.5,
+      "n_ft": 1850854.0
+    },
+    {
+      "id": "4",
+      "name": "COPA DE ORO RD / HILGARD AV & SUNSET BL / SUNSET BL",
+      "lon": -118.439435,
+      "lat": 34.078252,
+      "e_ft": 6428598.5,
+      "n_ft": 1851150.5
+    },
+    {
+      "id": "4112",
+      "name": "BEL AIR RD; W. BEVERLY GLEN BL / SUNSET BL / SUNSET BL",
+      "lon": -118.435316,
+      "lat": 34.080815,
+      "e_ft": 6429849.5,
+      "n_ft": 1852078.0
+    },
+    {
+      "id": "3052",
+      "name": "E. BEVERLY GLEN BL / SUNSET BL.",
+      "lon": -118.434656,
+      "lat": 34.082508,
+      "e_ft": 6430052.0,
+      "n_ft": 1852693.0
+    },
+    {
+      "id": "5597",
+      "name": "CAROLWOOD DR./CAROLWOOD PL. (PVT.) / SUNSENT BLVD.",
+      "lon": -118.425987,
+      "lat": 34.080842,
+      "e_ft": 6432674.5,
+      "n_ft": 1852075.5
+    },
+    {
+      "id": "county_signals:391",
+      "name": "Sunset Blvd Signal #118",
+      "lon": -118.392325,
+      "lat": 34.090483,
+      "e_ft": 6442881.5,
+      "n_ft": 1855542.5
+    },
+    {
+      "id": "county_signals:396",
+      "name": "Sunset Blvd Signal #119",
+      "lon": -118.389756,
+      "lat": 34.09063,
+      "e_ft": 6443659.5,
+      "n_ft": 1855593.0
+    },
+    {
+      "id": "county_signals:689",
+      "name": "Sunset Blvd Signal #120",
+      "lon": -118.387636,
+      "lat": 34.090643,
+      "e_ft": 6444301.0,
+      "n_ft": 1855595.0
+    },
+    {
+      "id": "county_signals:394",
+      "name": "Sunset Blvd Signal #121",
+      "lon": -118.385544,
+      "lat": 34.090647,
+      "e_ft": 6444934.5,
+      "n_ft": 1855594.0
+    },
+    {
+      "id": "county_signals:690",
+      "name": "Sunset Blvd Signal #122",
+      "lon": -118.384461,
+      "lat": 34.090647,
+      "e_ft": 6445262.5,
+      "n_ft": 1855593.0
+    },
+    {
+      "id": "county_signals:389",
+      "name": "Sunset Blvd Signal #123",
+      "lon": -118.383302,
+      "lat": 34.090741,
+      "e_ft": 6445613.5,
+      "n_ft": 1855626.0
+    },
+    {
+      "id": "county_signals:778",
+      "name": "Sunset Blvd Signal #124",
+      "lon": -118.379595,
+      "lat": 34.092367,
+      "e_ft": 6446738.0,
+      "n_ft": 1856213.5
+    },
+    {
+      "id": "county_signals:393",
+      "name": "Sunset Blvd Signal #125",
+      "lon": -118.377777,
+      "lat": 34.093482,
+      "e_ft": 6447290.0,
+      "n_ft": 1856617.0
+    },
+    {
+      "id": "county_signals:777",
+      "name": "Sunset Blvd Signal #126",
+      "lon": -118.376291,
+      "lat": 34.094428,
+      "e_ft": 6447741.5,
+      "n_ft": 1856959.5
+    },
+    {
+      "id": "county_signals:808",
+      "name": "Sunset Blvd Signal #127",
+      "lon": -118.372697,
+      "lat": 34.095259,
+      "e_ft": 6448830.5,
+      "n_ft": 1857258.0
+    },
+    {
+      "id": "county_signals:400",
+      "name": "Sunset Blvd Signal #128",
+      "lon": -118.370331,
+      "lat": 34.096547,
+      "e_ft": 6449548.5,
+      "n_ft": 1857724.0
+    },
+    {
+      "id": "county_signals:781",
+      "name": "Sunset Blvd Signal #129",
+      "lon": -118.368673,
+      "lat": 34.097529,
+      "e_ft": 6450052.0,
+      "n_ft": 1858079.5
+    },
+    {
+      "id": "2145",
+      "name": "CRESCENT HEIGHTS BL / SUNSET BL",
+      "lon": -118.366463,
+      "lat": 34.097986,
+      "e_ft": 6450721.5,
+      "n_ft": 1858243.5
+    },
+    {
+      "id": "1805",
+      "name": "LAUREL AV / SUNSET BL",
+      "lon": -118.364478,
+      "lat": 34.098013,
+      "e_ft": 6451322.5,
+      "n_ft": 1858251.0
+    },
+    {
+      "id": "34",
+      "name": "HAYWORTH AVE / SUNSET BLVD",
+      "lon": -118.363019,
+      "lat": 34.098035,
+      "e_ft": 6451764.0,
+      "n_ft": 1858257.5
+    },
+    {
+      "id": "3511",
+      "name": "FAIRFAX AV / SUNSET BL",
+      "lon": -118.361565,
+      "lat": 34.098057,
+      "e_ft": 6452204.5,
+      "n_ft": 1858264.0
+    },
+    {
+      "id": "3704",
+      "name": "GENESEE AV / SUNSET BL",
+      "lon": -118.358191,
+      "lat": 34.098062,
+      "e_ft": 6453226.0,
+      "n_ft": 1858262.0
+    },
+    {
+      "id": "3859",
+      "name": "STANLEY AV / SUNSET BL",
+      "lon": -118.356115,
+      "lat": 34.098048,
+      "e_ft": 6453854.5,
+      "n_ft": 1858254.5
+    },
+    {
+      "id": "3285",
+      "name": "GARDNER ST / SUNSET BL",
+      "lon": -118.352843,
+      "lat": 34.098026,
+      "e_ft": 6454845.0,
+      "n_ft": 1858243.0
+    },
+    {
+      "id": "2362",
+      "name": "MARTEL AV., SUNSET BL. & / VISTA AV.",
+      "lon": -118.350826,
+      "lat": 34.098013,
+      "e_ft": 6455455.5,
+      "n_ft": 1858236.5
+    },
+    {
+      "id": "1794",
+      "name": "POINSETTIA PL / SUNSET BL",
+      "lon": -118.348358,
+      "lat": 34.097995,
+      "e_ft": 6456202.5,
+      "n_ft": 1858227.0
+    },
+    {
+      "id": "1871",
+      "name": "LA BREA AV / SUNSET BL",
+      "lon": -118.344131,
+      "lat": 34.097968,
+      "e_ft": 6457482.5,
+      "n_ft": 1858213.0
+    },
+    {
+      "id": "2564",
+      "name": "ORANGE DR / SUNSET BL",
+      "lon": -118.341572,
+      "lat": 34.097973,
+      "e_ft": 6458257.0,
+      "n_ft": 1858212.0
+    },
+    {
+      "id": "106",
+      "name": "HIGHLAND AV / SUNSET BL",
+      "lon": -118.33867,
+      "lat": 34.097977,
+      "e_ft": 6459135.5,
+      "n_ft": 1858210.5
+    },
+    {
+      "id": "2389",
+      "name": "LAS PALMAS AVE / SUNSET BLVD",
+      "lon": -118.33646,
+      "lat": 34.097977,
+      "e_ft": 6459804.5,
+      "n_ft": 1858208.5
+    },
+    {
+      "id": "3858",
+      "name": "CHEROKEE AV / SUNSET BL",
+      "lon": -118.335296,
+      "lat": 34.097986,
+      "e_ft": 6460157.0,
+      "n_ft": 1858210.5
+    },
+    {
+      "id": "1259",
+      "name": "SEWARD ST / SUNSET BL",
+      "lon": -118.333225,
+      "lat": 34.097986,
+      "e_ft": 6460784.0,
+      "n_ft": 1858208.5
+    },
+    {
+      "id": "914",
+      "name": "SUNSET BL / WILCOX AV",
+      "lon": -118.331026,
+      "lat": 34.097991,
+      "e_ft": 6461450.0,
+      "n_ft": 1858208.0
+    },
+    {
+      "id": "3623",
+      "name": "CAHUENGA BL / SUNSET BL",
+      "lon": -118.329524,
+      "lat": 34.097995,
+      "e_ft": 6461904.5,
+      "n_ft": 1858208.0
+    },
+    {
+      "id": "1118",
+      "name": "IVAR AV / SUNSET BL",
+      "lon": -118.328821,
+      "lat": 34.097995,
+      "e_ft": 6462117.5,
+      "n_ft": 1858207.5
+    },
+    {
+      "id": "1708",
+      "name": "SUNSET BL / VINE ST",
+      "lon": -118.32667,
+      "lat": 34.097999,
+      "e_ft": 6462768.5,
+      "n_ft": 1858206.5
+    },
+    {
+      "id": "79",
+      "name": "ARGYLE AV / SUNSET BL",
+      "lon": -118.325163,
+      "lat": 34.098008,
+      "e_ft": 6463225.0,
+      "n_ft": 1858208.5
+    },
+    {
+      "id": "1595",
+      "name": "EL CENTRO AV / SUNSET BL",
+      "lon": -118.32373,
+      "lat": 34.098017,
+      "e_ft": 6463658.5,
+      "n_ft": 1858210.5
+    },
+    {
+      "id": "1091",
+      "name": "GOWER ST / SUNSET BL",
+      "lon": -118.322303,
+      "lat": 34.098026,
+      "e_ft": 6464091.0,
+      "n_ft": 1858212.0
+    },
+    {
+      "id": "1258",
+      "name": "GORDON ST / SUNSET BL",
+      "lon": -118.320125,
+      "lat": 34.098039,
+      "e_ft": 6464750.0,
+      "n_ft": 1858215.0
+    },
+    {
+      "id": "3562",
+      "name": "BRONSON AV / SUNSET BL",
+      "lon": -118.317969,
+      "lat": 34.098053,
+      "e_ft": 6465403.0,
+      "n_ft": 1858218.0
+    },
+    {
+      "id": "4541",
+      "name": "SUNSET BL / VAN NESS AV",
+      "lon": -118.315791,
+      "lat": 34.098066,
+      "e_ft": 6466062.5,
+      "n_ft": 1858220.5
+    },
+    {
+      "id": "1560",
+      "name": "SUNSET BL / WILTON PL",
+      "lon": -118.313624,
+      "lat": 34.098079,
+      "e_ft": 6466718.5,
+      "n_ft": 1858223.0
+    },
+    {
+      "id": "3032",
+      "name": "ST ANDREWS PL / SUNSET BL",
+      "lon": -118.311456,
+      "lat": 34.098093,
+      "e_ft": 6467374.5,
+      "n_ft": 1858226.0
+    },
+    {
+      "id": "3370",
+      "name": "SUNSET BL / WESTERN AV",
+      "lon": -118.309252,
+      "lat": 34.098106,
+      "e_ft": 6468042.0,
+      "n_ft": 1858229.0
+    },
+    {
+      "id": "1806",
+      "name": "SERRANO AV / SUNSET BL",
+      "lon": -118.307074,
+      "lat": 34.098115,
+      "e_ft": 6468701.5,
+      "n_ft": 1858230.0
+    },
+    {
+      "id": "3340",
+      "name": "HOBART BL / SUNSET BL",
+      "lon": -118.305636,
+      "lat": 34.098115,
+      "e_ft": 6469136.5,
+      "n_ft": 1858229.0
+    },
+    {
+      "id": "4096",
+      "name": "KINGSLEY DR / SUNSET BL",
+      "lon": -118.303158,
+      "lat": 34.098124,
+      "e_ft": 6469887.0,
+      "n_ft": 1858230.0
+    },
+    {
+      "id": "3624",
+      "name": "NORMANDIE AV / SUNSET BL",
+      "lon": -118.300529,
+      "lat": 34.098128,
+      "e_ft": 6470683.0,
+      "n_ft": 1858229.0
+    },
+    {
+      "id": "1667",
+      "name": "ALEXANDRIA AV / SUNSET BL",
+      "lon": -118.298335,
+      "lat": 34.098137,
+      "e_ft": 6471347.0,
+      "n_ft": 1858230.0
+    },
+    {
+      "id": "188",
+      "name": "EDGEMONT ST / SUNSET BL",
+      "lon": -118.29613,
+      "lat": 34.098142,
+      "e_ft": 6472014.5,
+      "n_ft": 1858230.0
+    },
+    {
+      "id": "362",
+      "name": "L RON HUBBARD WY (BERENDO ST) / SUNSET BL",
+      "lon": -118.293942,
+      "lat": 34.098151,
+      "e_ft": 6472677.0,
+      "n_ft": 1858231.5
+    },
+    {
+      "id": "3781",
+      "name": "NEW HAMPSHIRE AV / SUNSET BL",
+      "lon": -118.292885,
+      "lat": 34.098155,
+      "e_ft": 6472997.0,
+      "n_ft": 1858232.0
+    },
+    {
+      "id": "158",
+      "name": "SUNSET BL / VERMONT AV",
+      "lon": -118.291769,
+      "lat": 34.098159,
+      "e_ft": 6473335.0,
+      "n_ft": 1858232.5
+    },
+    {
+      "id": "1929",
+      "name": "SUNSET BL BET / RODNEY DR & VERMONT AV. / VERMONT AV",
+      "lon": -118.290728,
+      "lat": 34.098159,
+      "e_ft": 6473650.0,
+      "n_ft": 1858231.5
+    },
+    {
+      "id": "806",
+      "name": "RODNEY DR / SUNSET BL",
+      "lon": -118.289591,
+      "lat": 34.098164,
+      "e_ft": 6473994.5,
+      "n_ft": 1858232.0
+    },
+    {
+      "id": "3698",
+      "name": "HILLHURST AV / HOLLYWOOD BL / SUNSET BL",
+      "lon": -118.287402,
+      "lat": 34.098359,
+      "e_ft": 6474657.0,
+      "n_ft": 1858301.5
+    },
+    {
+      "id": "1931",
+      "name": "FOUNTAIN AV / HOOVER ST, SUNSET BL. / SUNSET BL",
+      "lon": -118.284597,
+      "lat": 34.095818,
+      "e_ft": 6475504.0,
+      "n_ft": 1857374.0
+    },
+    {
+      "id": "4966",
+      "name": "SANBORN AV / SANTA MONICA BL / SUNSET BL",
+      "lon": -118.280386,
+      "lat": 34.092469,
+      "e_ft": 6476775.5,
+      "n_ft": 1856152.0
+    },
+    {
+      "id": "3363",
+      "name": "HYPERION AV / SUNSET BL",
+      "lon": -118.27964,
+      "lat": 34.091682,
+      "e_ft": 6477000.5,
+      "n_ft": 1855865.0
+    },
+    {
+      "id": "4462",
+      "name": "LUCILE AV / SUNSET BL",
+      "lon": -118.278792,
+      "lat": 34.090936,
+      "e_ft": 6477256.5,
+      "n_ft": 1855592.5
+    },
+    {
+      "id": "2896",
+      "name": "EDGECLIFFE DR. / SUNSET BL.",
+      "lon": -118.277746,
+      "lat": 34.090492,
+      "e_ft": 6477572.5,
+      "n_ft": 1855430.0
+    },
+    {
+      "id": "1787",
+      "name": "MALTMAN AV / SUNSET BL",
+      "lon": -118.276899,
+      "lat": 34.089754,
+      "e_ft": 6477828.5,
+      "n_ft": 1855161.0
+    },
+    {
+      "id": "1323",
+      "name": "MICHELTORENA ST / SUNSET BL",
+      "lon": -118.275842,
+      "lat": 34.087529,
+      "e_ft": 6478146.0,
+      "n_ft": 1854350.5
+    },
+    {
+      "id": "3043",
+      "name": "DESCANSO DR / SUNSET BL / WESTERLY TER",
+      "lon": -118.274834,
+      "lat": 34.085414,
+      "e_ft": 6478449.0,
+      "n_ft": 1853579.5
+    },
+    {
+      "id": "943",
+      "name": "PARKMAN AV / SUNSET BL / (RAMP - SILVER LAKE)",
+      "lon": -118.273369,
+      "lat": 34.082966,
+      "e_ft": 6478890.5,
+      "n_ft": 1852687.5
+    },
+    {
+      "id": "3875",
+      "name": "BENTON WY / SUNSET BL",
+      "lon": -118.270381,
+      "lat": 34.080531,
+      "e_ft": 6479793.0,
+      "n_ft": 1851799.0
+    },
+    {
+      "id": "3980",
+      "name": "CORONADO ST / SUNSET BL",
+      "lon": -118.269126,
+      "lat": 34.079336,
+      "e_ft": 6480171.5,
+      "n_ft": 1851363.0
+    },
+    {
+      "id": "4359",
+      "name": "ROSEMONT AV / SUNSET BL",
+      "lon": -118.266014,
+      "lat": 34.077878,
+      "e_ft": 6481112.5,
+      "n_ft": 1850830.0
+    },
+    {
+      "id": "2829",
+      "name": "MOHAWK ST. / SUNSET BLVD.",
+      "lon": -118.265328,
+      "lat": 34.077461,
+      "e_ft": 6481320.0,
+      "n_ft": 1850678.0
+    },
+    {
+      "id": "2512",
+      "name": "ALVARADO ST / SUNSET BL",
+      "lon": -118.263466,
+      "lat": 34.077625,
+      "e_ft": 6481884.0,
+      "n_ft": 1850736.0
+    },
+    {
+      "id": "546",
+      "name": "PARK AV / SUNSET BL",
+      "lon": -118.26175,
+      "lat": 34.07791,
+      "e_ft": 6482404.0,
+      "n_ft": 1850838.5
+    },
+    {
+      "id": "3884",
+      "name": "GLENDALE BL / RESERVOIR ST / (SMART XWALK)",
+      "lon": -118.260473,
+      "lat": 34.078118,
+      "e_ft": 6482790.5,
+      "n_ft": 1850913.0
+    },
+    {
+      "id": "4818",
+      "name": "LEMOYNE ST / SUNSET BL",
+      "lon": -118.259389,
+      "lat": 34.077647,
+      "e_ft": 6483118.5,
+      "n_ft": 1850741.0
+    },
+    {
+      "id": "4339",
+      "name": "LOGAN ST / SUNSET BL",
+      "lon": -118.258424,
+      "lat": 34.07723,
+      "e_ft": 6483410.5,
+      "n_ft": 1850588.5
+    },
+    {
+      "id": "2532",
+      "name": "ECHO PARK AV / SUNSET BL",
+      "lon": -118.257351,
+      "lat": 34.076763,
+      "e_ft": 6483735.0,
+      "n_ft": 1850417.5
+    },
+    {
+      "id": "3042",
+      "name": "LAVETA TER / SUNSET BL",
+      "lon": -118.25623,
+      "lat": 34.076274,
+      "e_ft": 6484074.0,
+      "n_ft": 1850238.5
+    },
+    {
+      "id": "2747",
+      "name": "PORTIA ST. / SUNSET BLVD.",
+      "lon": -118.254368,
+      "lat": 34.07547,
+      "e_ft": 6484637.0,
+      "n_ft": 1849944.5
+    },
+    {
+      "id": "230",
+      "name": "DOUGLAS ST / SUNSET BL",
+      "lon": -118.251987,
+      "lat": 34.074199,
+      "e_ft": 6485357.0,
+      "n_ft": 1849480.5
+    },
+    {
+      "id": "2653",
+      "name": "ELYSIAN PARK AV / SUNSET BL",
+      "lon": -118.251,
+      "lat": 34.072489,
+      "e_ft": 6485654.0,
+      "n_ft": 1848857.0
+    },
+    {
+      "id": "1222",
+      "name": "MARION AV / SUNSET BL",
+      "lon": -118.250195,
+      "lat": 34.068192,
+      "e_ft": 6485894.0,
+      "n_ft": 1847293.0
+    },
+    {
+      "id": "2639",
+      "name": "BEAUDRY AV / SUNSET BL",
+      "lon": -118.249417,
+      "lat": 34.065699,
+      "e_ft": 6486127.5,
+      "n_ft": 1846385.0
+    },
+    {
+      "id": "4443",
+      "name": "CESAR E CHAVEZ AV / FIGUEROA ST / SUNSET BL",
+      "lon": -118.246306,
+      "lat": 34.062663,
+      "e_ft": 6487067.0,
+      "n_ft": 1845278.0
+    }
   ],
-  "signalized_intersections_total": 117,
-  "tiles_processed_z16": 88
+  "signalized_intersections_total": 129,
+  "tiles_processed_z16": 113
 }

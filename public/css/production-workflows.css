@@ -188,7 +188,37 @@ body:has(.sds-workbench-home) main h1{font-size:clamp(1.75rem,2.6vw,2.4rem)!impo
 :root[data-theme=dark] .sds-sign-code,:root[data-theme=dark] .sds-criteria-list dt{color:#e9f3ee}
 :root[data-theme=dark] .sds-calc-metrics strong,:root[data-theme=dark] .sds-sign-acts a,:root[data-theme=dark] .sds-desk-foot a{color:#78dca5}
 @media(max-width:760px){
-  .sds-workbench-home .sds-hero{grid-template-columns:1fr}
+  .sds-workbench-home .sds-hero{grid-template-columns:1fr;gap:.65rem;padding:.35rem 0 .75rem}
   .sds-criteria-list>div{flex-direction:column;gap:.1rem}
   .sds-criteria-list dd{text-align:left}
+}
+@media(max-width:480px){
+  body:has(.sds-workbench-home) main>.content-panel:first-child{padding-top:.45rem}
+  body:has(.sds-workbench-home) main h1{font-size:1.5rem!important;margin-bottom:.2rem!important}
+  .sds-workbench-home .sds-eyebrow,.sds-workbench-home .sds-coverage-strip,.sds-workbench-home .ql-samples,.sds-workbench-home .sds-output-strip,.sds-workbench-home .sds-section-top>p,.sds-workbench-home .sds-desk-foot,.sds-workbench-home .sds-outcome>span:nth-of-type(2),.sds-workbench-home .sds-utility-grid small,.sds-workbench-home .sds-place-block .home-map svg{display:none!important}
+  .sds-workbench-home .sds-hero{padding:.25rem 0 .6rem;gap:.55rem}
+  .sds-workbench-home .sds-hero-lede{font-size:.9rem;line-height:1.35;margin:.25rem 0 .5rem}
+  .sds-workbench-home .sds-hero-actions{margin-top:.45rem;gap:.35rem}
+  .sds-workbench-home .sds-hero-actions>a{min-height:2.1rem;padding:.35rem .55rem;font-size:.78rem}
+  .sds-desk-head{padding:.35rem .55rem}
+  .sds-desk-pane,.sds-desk-fallback{padding:.45rem .55rem;gap:.35rem}
+  .sds-sign-results .sds-sign-row:nth-child(n+3){display:none}
+  .sds-sign-row{padding:.22rem .35rem;gap:.4rem}
+  .sds-sign-face{width:1.9rem;height:1.7rem}
+  .sds-workbench-home .sds-launch,.sds-workbench-home .sds-utility-section,.sds-workbench-home .sds-reference-section{padding:.6rem 0}
+  .sds-workbench-home .sds-section-top{padding-bottom:.4rem}
+  .sds-workbench-home .sds-section-top h2{font-size:1.1rem!important}
+  .sds-workbench-home .sds-outcomes{gap:.4rem}
+  .sds-workbench-home .sds-outcome{min-height:0;padding:.5rem .55rem;gap:.2rem}
+  .sds-workbench-home .sds-outcome strong{font-size:.92rem}
+  .sds-workbench-home .sds-outcome em{font-size:.74rem;padding-top:.1rem}
+  .sds-workbench-home .sds-utility-grid>a{padding:.45rem .5rem}
+  .sds-workbench-home .sds-utility-grid strong{font-size:.86rem}
+  .sds-workbench-home .sds-reference-grid{gap:.55rem}
+  .sds-workbench-home .sds-place-block,.sds-workbench-home .sds-topic-block{padding:.65rem}
+  .sds-workbench-home .sds-place-block .home-map{min-height:0}
+  .sds-workbench-home .sds-topic-grid{gap:.28rem}
+  .sds-workbench-home .sds-topic-grid a{padding:.42rem .5rem;font-size:.78rem}
+  .sds-workbench-home .sds-text-link{margin-top:.5rem;font-size:.78rem}
+  .sds-workbench-home .sds-footer{padding:.75rem 0 1rem;gap:.4rem .8rem}
 }

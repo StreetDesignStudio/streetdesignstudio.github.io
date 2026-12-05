@@ -3,62 +3,227 @@
   "corridor": "Westwood Blvd",
   "limits": "National Blvd to Le Conte Ave / UCLA (West Los Angeles)",
   "corridor_length_miles": 3.5,
-  "focus_intersection": "Westwood Blvd & Santa Monica Blvd (Westwood)",
-  "data_source": "Published LA BOE, NavigateLA, LADOT & OSM map archives (2026-11-30 snapshot)",
+  "full_corridor_overhauled": true,
+  "focus_intersection": "Westwood Blvd \u2014 SANTA MONICA BL / WESTWOOD BL",
+  "default_intersection_id": "1841",
+  "default_center_lonlat": [
+    -118.437032,
+    34.049846
+  ],
+  "default_center_epsg2229_ft": [
+    6429281.0,
+    1840810.0
+  ],
+  "data_source": "Published LA BOE, NavigateLA, LADOT, LA County & OSM map archives (2026-11-30 snapshot)",
   "cad_standard": "LADOT CAD Standards (Feb 2005 Plates 8\u201316) \u00b7 0.5 ft rounding",
   "full_corridor_counts": {
     "centerline_segments": 39,
-    "curb_lines": 62,
-    "back_of_sidewalk_lines": 166,
-    "driveways": 26,
-    "curb_ramps_present": 100,
+    "curb_lines": 130,
+    "back_of_sidewalk_lines": 238,
+    "driveways": 59,
+    "curb_ramps_present": 101,
     "curb_ramps_missing_flagged": 5,
     "ladot_traffic_signals": 22,
-    "ladot_stop_yield_signs": 22,
-    "osm_control_points": 99,
-    "total_real_assets": 502
+    "ladot_stop_yield_signs": 40,
+    "total_real_assets": 595
   },
-  "focus_intersection_qa": {
-    "raw_observation_count": 52,
-    "normalized_asset_count": 54,
-    "back_of_sidewalk_corners_closed": 4,
-    "driveways_rebuilt_90deg": 12,
-    "curb_ramps_snapped_to_curb": 8,
-    "curb_returns_fitted": 0,
+  "full_corridor_overhaul_qa": {
+    "normalized_asset_count": 590,
+    "back_of_sidewalk_corners_closed": 111,
+    "driveways_rebuilt_90deg": 59,
+    "curb_ramps_snapped_to_curb": 101,
+    "curb_returns_fitted": 3,
     "actions": {
-      "back_of_sidewalk_corner_closed": 4,
-      "curb_ramp_snapped_to_curb_line": 8,
-      "driveway_rebuilt_90deg_curb_to_sidewalk": 12,
-      "ladot_curb_ramp_symbol": 8,
-      "ladot_driveway_symbol": 12,
-      "polyline_simplified": 12,
-      "sidewalk_state_present": 22
+      "back_of_sidewalk_corner_closed": 111,
+      "circular_arc_return_fitted": 3,
+      "curb_ramp_snapped_to_curb_line": 101,
+      "driveway_rebuilt_90deg_curb_to_sidewalk": 59,
+      "ladot_curb_ramp_symbol": 101,
+      "ladot_driveway_symbol": 59,
+      "polyline_simplified": 130,
+      "sidewalk_state_present": 238,
+      "standardized_representation": 22,
+      "validated_mutcd_catalog_sign": 40
     }
   },
-  "signalized_intersections_sample": [
-    "COVENTRY PL / WESTWOOD BL",
-    "EXPOSIITION BLVD & ASHBY / WESTWOOD BLVD",
-    "KINROSS AV / WESTWOOD BL",
-    "LA GRANGE AV / WESTWOOD BL",
-    "LE CONTE AV / WESTWOOD BL & WESTWOOD PLAZA (PVT) / WESTWOOD PLAZA",
-    "LINDBROOK DR / WESTWOOD BL",
-    "MASSACHUSETTS AV / WESTWOOD BL",
-    "MISSOURI AVE / WESTWOOD BLVD",
-    "Mississippi Ave. / Westwood Blvd.",
-    "NATIONAL BL / WESTWOOD BL",
-    "OHIO AV / WESTWOOD BL",
-    "OLYMPIC BL / WESTWOOD BL",
-    "PICO BL / WESTWOOD BL",
-    "ROCHESTER AV / WESTWOOD BL",
-    "SANTA MONICA BL / WESTWOOD BL",
-    "TENNESEE AVE. / WESTWOOD BLVD",
-    "WELLWORTH AV / WESTWOOD BL",
-    "WESTSIDE PAVILION DWY / WESTWOOD BL / 255' S/O PICO BL",
-    "WESTWOOD BL / BET. KINROSS AV AND WEYBURN AV",
-    "WESTWOOD BL / WEYBURN AV",
-    "WESTWOOD BL / WILSHIRE BL",
-    "WESTWOOD BLVD / WILKINS AVE"
+  "intersections": [
+    {
+      "id": "3896",
+      "name": "NATIONAL BL / WESTWOOD BL",
+      "lon": -118.420966,
+      "lat": 34.030603,
+      "e_ft": 6434118.5,
+      "n_ft": 1833786.5
+    },
+    {
+      "id": "4484",
+      "name": "COVENTRY PL / WESTWOOD BL",
+      "lon": -118.423165,
+      "lat": 34.033403,
+      "e_ft": 6433456.5,
+      "n_ft": 1834808.0
+    },
+    {
+      "id": "3087",
+      "name": "EXPOSIITION BLVD & ASHBY / WESTWOOD BLVD",
+      "lon": -118.425853,
+      "lat": 34.036822,
+      "e_ft": 6432647.0,
+      "n_ft": 1836055.5
+    },
+    {
+      "id": "3162",
+      "name": "WESTSIDE PAVILION DWY / WESTWOOD BL / 255' S/O PICO BL",
+      "lon": -118.42817,
+      "lat": 34.039752,
+      "e_ft": 6431950.0,
+      "n_ft": 1837125.0
+    },
+    {
+      "id": "4546",
+      "name": "PICO BL / WESTWOOD BL",
+      "lon": -118.428503,
+      "lat": 34.04012,
+      "e_ft": 6431849.5,
+      "n_ft": 1837259.5
+    },
+    {
+      "id": "5381",
+      "name": "TENNESEE AVE. / WESTWOOD BLVD",
+      "lon": -118.430466,
+      "lat": 34.042401,
+      "e_ft": 6431258.5,
+      "n_ft": 1838092.0
+    },
+    {
+      "id": "4763",
+      "name": "OLYMPIC BL / WESTWOOD BL",
+      "lon": -118.431748,
+      "lat": 34.043885,
+      "e_ft": 6430872.5,
+      "n_ft": 1838633.5
+    },
+    {
+      "id": "5329",
+      "name": "Mississippi Ave. / Westwood Blvd.",
+      "lon": -118.432934,
+      "lat": 34.045254,
+      "e_ft": 6430515.0,
+      "n_ft": 1839133.5
+    },
+    {
+      "id": "3310",
+      "name": "LA GRANGE AV / WESTWOOD BL",
+      "lon": -118.434162,
+      "lat": 34.046686,
+      "e_ft": 6430145.5,
+      "n_ft": 1839656.0
+    },
+    {
+      "id": "714",
+      "name": "MISSOURI AVE / WESTWOOD BLVD",
+      "lon": -118.435455,
+      "lat": 34.048184,
+      "e_ft": 6429756.0,
+      "n_ft": 1840203.0
+    },
+    {
+      "id": "1841",
+      "name": "SANTA MONICA BL / WESTWOOD BL",
+      "lon": -118.437032,
+      "lat": 34.049846,
+      "e_ft": 6429281.0,
+      "n_ft": 1840810.0
+    },
+    {
+      "id": "57",
+      "name": "MASSACHUSETTS AV / WESTWOOD BL",
+      "lon": -118.438759,
+      "lat": 34.051855,
+      "e_ft": 6428761.0,
+      "n_ft": 1841543.5
+    },
+    {
+      "id": "187",
+      "name": "OHIO AV / WESTWOOD BL",
+      "lon": -118.440691,
+      "lat": 34.054091,
+      "e_ft": 6428179.5,
+      "n_ft": 1842359.5
+    },
+    {
+      "id": "4608",
+      "name": "WESTWOOD BLVD / WILKINS AVE",
+      "lon": -118.441753,
+      "lat": 34.055335,
+      "e_ft": 6427859.5,
+      "n_ft": 1842813.5
+    },
+    {
+      "id": "4833",
+      "name": "ROCHESTER AV / WESTWOOD BL",
+      "lon": -118.442273,
+      "lat": 34.056193,
+      "e_ft": 6427703.5,
+      "n_ft": 1843126.5
+    },
+    {
+      "id": "5068",
+      "name": "WELLWORTH AV / WESTWOOD BL",
+      "lon": -118.442761,
+      "lat": 34.057006,
+      "e_ft": 6427557.0,
+      "n_ft": 1843423.0
+    },
+    {
+      "id": "253",
+      "name": "WESTWOOD BL / WILSHIRE BL",
+      "lon": -118.443974,
+      "lat": 34.058757,
+      "e_ft": 6427192.5,
+      "n_ft": 1844062.0
+    },
+    {
+      "id": "1452",
+      "name": "LINDBROOK DR / WESTWOOD BL",
+      "lon": -118.444687,
+      "lat": 34.059615,
+      "e_ft": 6426978.0,
+      "n_ft": 1844375.0
+    },
+    {
+      "id": "1446",
+      "name": "KINROSS AV / WESTWOOD BL",
+      "lon": -118.44547,
+      "lat": 34.060792,
+      "e_ft": 6426742.5,
+      "n_ft": 1844804.5
+    },
+    {
+      "id": "2537",
+      "name": "WESTWOOD BL / BET. KINROSS AV AND WEYBURN AV",
+      "lon": -118.445385,
+      "lat": 34.061526,
+      "e_ft": 6426769.5,
+      "n_ft": 1845071.5
+    },
+    {
+      "id": "340",
+      "name": "WESTWOOD BL / WEYBURN AV",
+      "lon": -118.445438,
+      "lat": 34.062575,
+      "e_ft": 6426755.0,
+      "n_ft": 1845453.5
+    },
+    {
+      "id": "126",
+      "name": "LE CONTE AV / WESTWOOD BL & WESTWOOD PLAZA (PVT) / WESTWOOD PLAZA",
+      "lon": -118.445358,
+      "lat": 34.063681,
+      "e_ft": 6426781.0,
+      "n_ft": 1845855.5
+    }
   ],
   "signalized_intersections_total": 22,
-  "tiles_processed_z16": 15
+  "tiles_processed_z16": 18
 }

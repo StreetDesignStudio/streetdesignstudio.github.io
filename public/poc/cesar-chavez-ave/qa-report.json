@@ -3,65 +3,363 @@
   "corridor": "Cesar Chavez Ave",
   "limits": "Figueroa St / Sunset Blvd through Chinatown & Boyle Heights to Indiana St",
   "corridor_length_miles": 5.0,
-  "focus_intersection": "Cesar Chavez Ave & Soto St (Boyle Heights)",
-  "data_source": "Published LA BOE, NavigateLA, LADOT & OSM map archives (2026-11-30 snapshot)",
+  "full_corridor_overhauled": true,
+  "focus_intersection": "Cesar Chavez Ave \u2014 CESAR E CHAVEZ AV / CHICAGO ST",
+  "default_intersection_id": "1036",
+  "default_center_lonlat": [
+    -118.210622,
+    34.048068
+  ],
+  "default_center_epsg2229_ft": [
+    6497863.5,
+    1839942.0
+  ],
+  "data_source": "Published LA BOE, NavigateLA, LADOT, LA County & OSM map archives (2026-11-30 snapshot)",
   "cad_standard": "LADOT CAD Standards (Feb 2005 Plates 8\u201316) \u00b7 0.5 ft rounding",
   "full_corridor_counts": {
     "centerline_segments": 102,
-    "curb_lines": 98,
-    "back_of_sidewalk_lines": 234,
-    "driveways": 42,
-    "curb_ramps_present": 152,
+    "curb_lines": 175,
+    "back_of_sidewalk_lines": 307,
+    "driveways": 48,
+    "curb_ramps_present": 154,
     "curb_ramps_missing_flagged": 6,
-    "ladot_traffic_signals": 29,
-    "ladot_stop_yield_signs": 29,
-    "osm_control_points": 89,
-    "total_real_assets": 679
+    "ladot_traffic_signals": 39,
+    "ladot_stop_yield_signs": 44,
+    "total_real_assets": 773
   },
-  "focus_intersection_qa": {
-    "raw_observation_count": 52,
-    "normalized_asset_count": 52,
-    "back_of_sidewalk_corners_closed": 5,
-    "driveways_rebuilt_90deg": 28,
-    "curb_ramps_snapped_to_curb": 9,
-    "curb_returns_fitted": 0,
+  "full_corridor_overhaul_qa": {
+    "normalized_asset_count": 767,
+    "back_of_sidewalk_corners_closed": 194,
+    "driveways_rebuilt_90deg": 48,
+    "curb_ramps_snapped_to_curb": 154,
+    "curb_returns_fitted": 1,
     "actions": {
-      "back_of_sidewalk_corner_closed": 5,
-      "curb_ramp_snapped_to_curb_line": 9,
-      "driveway_rebuilt_90deg_curb_to_sidewalk": 28,
-      "ladot_curb_ramp_symbol": 9,
-      "ladot_driveway_symbol": 28,
-      "polyline_simplified": 6,
-      "sidewalk_state_present": 9
+      "back_of_sidewalk_corner_closed": 194,
+      "circular_arc_return_fitted": 1,
+      "curb_ramp_snapped_to_curb_line": 154,
+      "driveway_rebuilt_90deg_curb_to_sidewalk": 48,
+      "ladot_curb_ramp_symbol": 154,
+      "ladot_driveway_symbol": 48,
+      "polyline_simplified": 175,
+      "sidewalk_state_present": 307,
+      "standardized_representation": 39,
+      "validated_mutcd_catalog_sign": 44
     }
   },
-  "signalized_intersections_sample": [
-    "ALAMEDA ST / CESAR E. CHAVEZ AV",
-    "BOYLE AV / CESAR E CHAVEZ AV",
-    "BREED ST / CESAR E CHAVEZ AV",
-    "BRITTANIA ST / CESAR E CHAVEZ AV F/S 2 / GOLDEN STATE FWY N/B",
-    "CESAR E CHAVEZ AV / CHICAGO ST",
-    "CESAR E CHAVEZ AV / ECHANDIA ST",
-    "CESAR E CHAVEZ AV / EVERGREEN AV",
-    "CESAR E CHAVEZ AV / FICKETT ST",
-    "CESAR E CHAVEZ AV / FIGUEROA ST / SUNSET BL",
-    "CESAR E CHAVEZ AV / GRAND AV",
-    "CESAR E CHAVEZ AV / LYON ST",
-    "CESAR E CHAVEZ AV / MATHEWS ST",
-    "CESAR E CHAVEZ AV / MISSION RD",
-    "CESAR E CHAVEZ AV / MOTT ST",
-    "CESAR E CHAVEZ AV / NEW HIGH ST & NORTH SPRING ST / NORTH SPRING ST",
-    "CESAR E CHAVEZ AV / NORTH BROADWAY",
-    "CESAR E CHAVEZ AV / NORTH MAIN ST",
-    "CESAR E CHAVEZ AV / PLEASANT AV",
-    "CESAR E CHAVEZ AV / SOTO ST",
-    "CESAR E CHAVEZ AV / ST LOUIS ST",
-    "CESAR E CHAVEZ AV / STATE ST",
-    "CESAR E CHAVEZ AV / UNION STATION DWY / 275' E/O ALAMEDA ST",
-    "CESAR E CHAVEZ AV / VIGNES ST",
-    "CESAR E CHAVEZ AV / WARREN ST",
-    "CESAR E CHAVEZ AVE / FRESHNO ST"
+  "intersections": [
+    {
+      "id": "4443",
+      "name": "CESAR E CHAVEZ AV / FIGUEROA ST / SUNSET BL",
+      "lon": -118.246306,
+      "lat": 34.062663,
+      "e_ft": 6487067.0,
+      "n_ft": 1845278.0
+    },
+    {
+      "id": "2626",
+      "name": "CESAR E CHAVEZ AV / GRAND AV",
+      "lon": -118.243897,
+      "lat": 34.060628,
+      "e_ft": 6487795.0,
+      "n_ft": 1844535.5
+    },
+    {
+      "id": "1490",
+      "name": "CESAR E CHAVEZ AV / NORTH BROADWAY",
+      "lon": -118.240222,
+      "lat": 34.058557,
+      "e_ft": 6488906.0,
+      "n_ft": 1843779.0
+    },
+    {
+      "id": "1459",
+      "name": "CESAR E CHAVEZ AV / NEW HIGH ST & NORTH SPRING ST / NORTH SPRING ST",
+      "lon": -118.23952,
+      "lat": 34.058264,
+      "e_ft": 6489118.5,
+      "n_ft": 1843672.0
+    },
+    {
+      "id": "5059",
+      "name": "CESAR E CHAVEZ AV / NORTH MAIN ST",
+      "lon": -118.237851,
+      "lat": 34.05825,
+      "e_ft": 6489624.0,
+      "n_ft": 1843665.5
+    },
+    {
+      "id": "3388",
+      "name": "ALAMEDA ST / CESAR E. CHAVEZ AV",
+      "lon": -118.237084,
+      "lat": 34.058095,
+      "e_ft": 6489856.0,
+      "n_ft": 1843609.0
+    },
+    {
+      "id": "1621",
+      "name": "CESAR E CHAVEZ AV / UNION STATION DWY / 275' E/O ALAMEDA ST",
+      "lon": -118.235845,
+      "lat": 34.057739,
+      "e_ft": 6490231.0,
+      "n_ft": 1843478.5
+    },
+    {
+      "id": "2052",
+      "name": "CESAR E CHAVEZ AV / VIGNES ST",
+      "lon": -118.23195,
+      "lat": 34.056633,
+      "e_ft": 6491410.0,
+      "n_ft": 1843073.0
+    },
+    {
+      "id": "4860",
+      "name": "CESAR E CHAVEZ AV / LYON ST",
+      "lon": -118.23084,
+      "lat": 34.056304,
+      "e_ft": 6491746.0,
+      "n_ft": 1842952.5
+    },
+    {
+      "id": "1030",
+      "name": "CESAR E CHAVEZ AV / MISSION RD",
+      "lon": -118.225771,
+      "lat": 34.054344,
+      "e_ft": 6493279.5,
+      "n_ft": 1842236.0
+    },
+    {
+      "id": "3786",
+      "name": "CESAR E CHAVEZ AV / PLEASANT AV",
+      "lon": -118.22275,
+      "lat": 34.053086,
+      "e_ft": 6494193.5,
+      "n_ft": 1841776.0
+    },
+    {
+      "id": "1358",
+      "name": "CESAR E CHAVEZ AV / WARREN ST",
+      "lon": -118.220503,
+      "lat": 34.052499,
+      "e_ft": 6494874.0,
+      "n_ft": 1841561.0
+    },
+    {
+      "id": "1321",
+      "name": "CESAR E CHAVEZ AV / ECHANDIA ST",
+      "lon": -118.218834,
+      "lat": 34.051753,
+      "e_ft": 6495379.0,
+      "n_ft": 1841288.5
+    },
+    {
+      "id": "1834",
+      "name": "BOYLE AV / CESAR E CHAVEZ AV",
+      "lon": -118.217595,
+      "lat": 34.051197,
+      "e_ft": 6495753.5,
+      "n_ft": 1841085.0
+    },
+    {
+      "id": "394",
+      "name": "CESAR E CHAVEZ AV / STATE ST",
+      "lon": -118.215154,
+      "lat": 34.050099,
+      "e_ft": 6496492.5,
+      "n_ft": 1840684.0
+    },
+    {
+      "id": "2627",
+      "name": "BRITTANIA ST / CESAR E CHAVEZ AV F/S 2 / GOLDEN STATE FWY N/B",
+      "lon": -118.213304,
+      "lat": 34.049273,
+      "e_ft": 6497052.0,
+      "n_ft": 1840382.0
+    },
+    {
+      "id": "2810",
+      "name": "CESAR E CHAVEZ AVE. / CUMMINGS ST.",
+      "lon": -118.212698,
+      "lat": 34.048997,
+      "e_ft": 6497235.5,
+      "n_ft": 1840281.5
+    },
+    {
+      "id": "281",
+      "name": "CESAR E CHAVEZ AV / ST LOUIS ST",
+      "lon": -118.211496,
+      "lat": 34.048459,
+      "e_ft": 6497599.0,
+      "n_ft": 1840084.5
+    },
+    {
+      "id": "1036",
+      "name": "CESAR E CHAVEZ AV / CHICAGO ST",
+      "lon": -118.210622,
+      "lat": 34.048068,
+      "e_ft": 6497863.5,
+      "n_ft": 1839942.0
+    },
+    {
+      "id": "524",
+      "name": "BREED ST / CESAR E CHAVEZ AV",
+      "lon": -118.208964,
+      "lat": 34.047326,
+      "e_ft": 6498365.5,
+      "n_ft": 1839671.0
+    },
+    {
+      "id": "1330",
+      "name": "CESAR E CHAVEZ AV / SOTO ST",
+      "lon": -118.207794,
+      "lat": 34.046806,
+      "e_ft": 6498719.5,
+      "n_ft": 1839481.0
+    },
+    {
+      "id": "917",
+      "name": "CESAR E CHAVEZ AV / MATHEWS ST",
+      "lon": -118.206528,
+      "lat": 34.046246,
+      "e_ft": 6499102.5,
+      "n_ft": 1839276.5
+    },
+    {
+      "id": "3287",
+      "name": "CESAR E CHAVEZ AV / FICKETT ST",
+      "lon": -118.205826,
+      "lat": 34.045939,
+      "e_ft": 6499315.0,
+      "n_ft": 1839164.0
+    },
+    {
+      "id": "2036",
+      "name": "CESAR E. CHAVEZ AVE. / FICKETT  ST.",
+      "lon": -118.2053,
+      "lat": 34.045703,
+      "e_ft": 6499474.0,
+      "n_ft": 1839078.0
+    },
+    {
+      "id": "1944",
+      "name": "CESAR E CHAVEZ AV / MOTT ST",
+      "lon": -118.204061,
+      "lat": 34.045161,
+      "e_ft": 6499849.0,
+      "n_ft": 1838880.0
+    },
+    {
+      "id": "2397",
+      "name": "CESAR E. CHAVEZ AVE / FOREST AVE",
+      "lon": -118.202516,
+      "lat": 34.044481,
+      "e_ft": 6500316.5,
+      "n_ft": 1838631.5
+    },
+    {
+      "id": "2936",
+      "name": "CESAR E CHAVEZ AV / EVERGREEN AV",
+      "lon": -118.200413,
+      "lat": 34.043557,
+      "e_ft": 6500953.0,
+      "n_ft": 1838294.0
+    },
+    {
+      "id": "4431",
+      "name": "CESAR E CHAVEZ AVE / FRESHNO ST",
+      "lon": -118.196406,
+      "lat": 34.041765,
+      "e_ft": 6502165.5,
+      "n_ft": 1837639.5
+    },
+    {
+      "id": "2765",
+      "name": "CESAR E. CHAVEZ AVE. & / LORENA ST.",
+      "lon": -118.193069,
+      "lat": 34.040276,
+      "e_ft": 6503175.5,
+      "n_ft": 1837095.5
+    },
+    {
+      "id": "county_signals:935",
+      "name": "Cesar Chavez Ave Signal #30",
+      "lon": -118.192484,
+      "lat": 34.040325,
+      "e_ft": 6503352.5,
+      "n_ft": 1837113.0
+    },
+    {
+      "id": "county_signals:2129",
+      "name": "Cesar Chavez Ave Signal #31",
+      "lon": -118.191422,
+      "lat": 34.040516,
+      "e_ft": 6503674.5,
+      "n_ft": 1837182.0
+    },
+    {
+      "id": "county_signals:453",
+      "name": "Cesar Chavez Ave Signal #32",
+      "lon": -118.187018,
+      "lat": 34.040516,
+      "e_ft": 6505008.5,
+      "n_ft": 1837179.5
+    },
+    {
+      "id": "county_signals:452",
+      "name": "Cesar Chavez Ave Signal #33",
+      "lon": -118.184642,
+      "lat": 34.040525,
+      "e_ft": 6505728.5,
+      "n_ft": 1837181.5
+    },
+    {
+      "id": "county_signals:501",
+      "name": "Cesar Chavez Ave Signal #34",
+      "lon": -118.182271,
+      "lat": 34.040534,
+      "e_ft": 6506447.0,
+      "n_ft": 1837183.5
+    },
+    {
+      "id": "county_signals:497",
+      "name": "Cesar Chavez Ave Signal #35",
+      "lon": -118.179867,
+      "lat": 34.040543,
+      "e_ft": 6507175.0,
+      "n_ft": 1837185.5
+    },
+    {
+      "id": "county_signals:500",
+      "name": "Cesar Chavez Ave Signal #36",
+      "lon": -118.175737,
+      "lat": 34.040556,
+      "e_ft": 6508426.5,
+      "n_ft": 1837188.0
+    },
+    {
+      "id": "county_signals:528",
+      "name": "Cesar Chavez Ave Signal #37",
+      "lon": -118.173612,
+      "lat": 34.040565,
+      "e_ft": 6509070.0,
+      "n_ft": 1837190.0
+    },
+    {
+      "id": "county_signals:1148",
+      "name": "Cesar Chavez Ave Signal #38",
+      "lon": -118.171381,
+      "lat": 34.040574,
+      "e_ft": 6509746.0,
+      "n_ft": 1837192.0
+    },
+    {
+      "id": "county_signals:529",
+      "name": "Cesar Chavez Ave Signal #39",
+      "lon": -118.169197,
+      "lat": 34.040583,
+      "e_ft": 6510407.5,
+      "n_ft": 1837194.5
+    }
   ],
-  "signalized_intersections_total": 29,
-  "tiles_processed_z16": 20
+  "signalized_intersections_total": 39,
+  "tiles_processed_z16": 22
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LA Street Inventory — Proof of Concept | Street Design Studio</title>
-  <meta name="description" content="Existing street inventory proof of concept for Sunset Blvd, Westwood Blvd, Cesar Chavez Ave, and Downtown LA using LADOT CAD standards, closed sidewalk corners, 90-degree driveways, curb-reaching ramps, and 0.5 ft rounding." />
+  <title>LA Street Inventory — Full-Corridor Proof of Concept | Street Design Studio</title>
+  <meta name="description" content="Full-corridor existing street inventory for Sunset Blvd (25 mi), Westwood Blvd (3.5 mi), Cesar Chavez Ave (5 mi), and Downtown LA using LADOT CAD standards, closed sidewalk corners, 90-degree driveways, curb-reaching ramps, and 0.5 ft rounding." />
   <style>
     :root {
       --bg: #F5F4EF;
@@ -34,20 +34,23 @@
     .sds-eco-link.active { background: var(--emerald); color: #fff; font-weight: 700; }
 
     .poc-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
-      padding: 6px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap;
+      padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--border);
     }
-    .poc-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 1; }
-    .poc-title h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
-    .poc-corridor-select {
-      font: 700 12px/1 var(--sans); padding: 6px 10px; border-radius: 6px; max-width: 100%;
+    .poc-title { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
+    .poc-title h1 { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .poc-select {
+      font: 700 11.5px/1 var(--sans); padding: 6px 8px; border-radius: 6px; max-width: 235px;
       border: 1.5px solid var(--emerald); background: #EDF6F3; color: var(--emerald-dk); cursor: pointer;
     }
-    .poc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .poc-select.inter {
+      border-color: var(--border); background: #FFFFFF; color: var(--ink); font-weight: 600; max-width: 205px;
+    }
+    .poc-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .btn {
-      display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border);
-      background: #fff; color: var(--ink); font: 600 12px/1 var(--sans);
-      padding: 7px 10px; border-radius: 6px; cursor: pointer; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border);
+      background: #fff; color: var(--ink); font: 600 11.5px/1 var(--sans);
+      padding: 6px 8px; border-radius: 6px; cursor: pointer; text-decoration: none; white-space: nowrap;
     }
     .btn:hover { border-color: var(--emerald); color: var(--emerald); }
     .btn-primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
@@ -57,8 +60,8 @@
     .btn.active { background: #00574A; border-color: #00574A; color: #fff; }
 
     .poc-shell {
-      display: grid; grid-template-columns: 282px minmax(0, 1fr) 320px;
-      height: calc(100vh - 84px); min-height: 580px;
+      display: grid; grid-template-columns: 282px minmax(0, 1fr) 324px;
+      height: calc(100vh - 86px); min-height: 580px;
     }
     .poc-panel {
       background: var(--panel); border-right: 1px solid var(--border);
@@ -140,7 +143,7 @@
     .badge.raw { background: #FFF1EC; color: #A63612; border-color: #F4C4B3; }
     .kv { width: 100%; border-collapse: collapse; font-size: 11.5px; }
     .kv td { padding: 3px 0; vertical-align: top; border-top: 1px solid rgba(0,0,0,0.06); }
-    .kv td:first-child { color: var(--muted); font-weight: 600; width: 42%; padding-right: 6px; }
+    .kv td:first-child { color: var(--muted); font-weight: 600; width: 44%; padding-right: 6px; }
     .kv td:last-child { font-family: var(--mono); font-size: 11px; word-break: break-word; }
     .obs-item { padding: 6px 0; border-top: 1px solid var(--border); font-size: 11.5px; }
     .obs-item:first-child { border-top: 0; padding-top: 0; }
@@ -149,6 +152,12 @@
     .rel-btn:hover { background: var(--emerald); color: #fff; }
     .plain-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink); line-height: 1.5; }
     .plain-list li { margin-bottom: 4px; }
+    .inter-chip-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .inter-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 4px;
+      padding: 3px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .inter-chip:hover { border-color: var(--emerald); color: var(--emerald); background: #EDF6F3; }
 
     @media (max-width: 1080px) {
       .poc-shell { grid-template-columns: 1fr; height: auto; }
@@ -156,8 +165,8 @@
       .poc-panel { border-right: 0; border-bottom: 1px solid var(--border); max-height: none; }
       .poc-panel.right { border-left: 0; border-top: 1px solid var(--border); }
       .poc-bar { flex-wrap: wrap; padding: 8px 10px; }
-      .poc-title { flex-wrap: wrap; width: 100%; }
-      .poc-corridor-select { width: 100%; }
+      .poc-title { width: 100%; }
+      .poc-select, .poc-select.inter { width: 100%; max-width: none; }
       .poc-actions { width: 100%; }
     }
   </style>
@@ -179,17 +188,21 @@
   <div class="poc-title">
     <span style="width:9px;height:9px;border-radius:2px;background:var(--amber);display:inline-block;flex-shrink:0"></span>
     <h1>LA Street Inventory POC</h1>
-    <select id="corridorSelect" class="poc-corridor-select" aria-label="Choose Los Angeles corridor">
-      <option value="sunset-blvd">Sunset Blvd (Full LA Corridor)</option>
-      <option value="westwood-blvd">Westwood Blvd (Full LA Corridor)</option>
-      <option value="cesar-chavez-ave">Cesar Chavez Ave (Full LA Corridor)</option>
+    <select id="corridorSelect" class="poc-select" aria-label="Choose Los Angeles corridor">
+      <option value="sunset-blvd">Sunset Blvd (Full 25.0 mi Corridor)</option>
+      <option value="westwood-blvd">Westwood Blvd (Full 3.5 mi Corridor)</option>
+      <option value="cesar-chavez-ave">Cesar Chavez Ave (Full 5.0 mi Corridor)</option>
       <option value="la-existing-conditions">1st &amp; Spring (All 16 Types + Striping)</option>
+    </select>
+    <select id="intersectionSelect" class="poc-select inter" aria-label="Jump to intersection along corridor" hidden>
+      <option value="">Jump to intersection…</option>
     </select>
   </div>
   <div class="poc-actions">
-    <button type="button" class="btn btn-accent" id="btnOpenBlockLab">Open in CAD Workspace →</button>
-    <a class="btn btn-primary" id="btnDownloadDxf" href="/poc/sunset-blvd/existing-conditions.dxf" download>Download .DXF</a>
-    <a class="btn" id="btnDownloadGeo" href="/poc/sunset-blvd/existing-conditions.geojson" download>GeoJSON</a>
+    <button type="button" class="btn btn-accent" id="btnOpenBlockLab">Open View in CAD Workspace →</button>
+    <button type="button" class="btn btn-primary" id="btnDownloadViewDxf">Download View .DXF</button>
+    <a class="btn" id="btnDownloadFullDxf" href="/poc/sunset-blvd/existing-conditions.dxf" download>Full .DXF</a>
+    <a class="btn" id="btnDownloadGeo" href="/poc/sunset-blvd/existing-conditions.geojson" download>Full GeoJSON</a>
     <a class="btn" id="btnDownloadQa" href="/poc/sunset-blvd/qa-report.json" target="_blank" rel="noopener">Summary</a>
   </div>
 </header>
@@ -203,7 +216,7 @@
     <div class="panel-scroll">
       <div class="kpi-grid">
         <div class="kpi"><span id="kpiLabel1">Corridor Length</span><strong id="kpiVal1">—</strong></div>
-        <div class="kpi"><span id="kpiLabel2">Total Assets</span><strong id="kpiVal2">—</strong></div>
+        <div class="kpi"><span id="kpiLabel2">Overhauled Assets</span><strong id="kpiVal2">—</strong></div>
         <div class="kpi"><span id="kpiLabel3">90° Driveways</span><strong id="kpiVal3">—</strong></div>
         <div class="kpi"><span id="kpiLabel4">Curb Ramps</span><strong id="kpiVal4">—</strong></div>
       </div>
@@ -217,12 +230,12 @@
       <div id="layerList"></div>
 
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
-        <div class="panel-title">Quick Inspect</div>
+        <div class="panel-title">Quick Inspect (Nearest in View)</div>
         <div class="jump-list" id="jumpList">
-          <button type="button" class="btn" data-jump="curb_arc">Curb Return Radius (0.5' rounded) <span>→</span></button>
           <button type="button" class="btn" data-jump="sidewalk_corner">Closed Back-of-Sidewalk Corner <span>→</span></button>
           <button type="button" class="btn" data-jump="driveway">Rebuilt 90° Driveway <span>→</span></button>
           <button type="button" class="btn" data-jump="curb_ramp">Curb Ramp Reaching Curb Line <span>→</span></button>
+          <button type="button" class="btn" data-jump="curb_arc">Curb Return Radius (0.5' rounded) <span>→</span></button>
           <button type="button" class="btn" data-jump="dycl">Double Yellow + Stop Bar <span>→</span></button>
           <button type="button" class="btn" data-jump="signal">Traffic Signal <span>→</span></button>
           <button type="button" class="btn" data-jump="sign">Traffic Sign <span>→</span></button>
@@ -241,8 +254,9 @@
         </div>
         <div class="seg" role="group" aria-label="Canvas display options">
           <button type="button" id="btnPaperMode">Light Sheet</button>
-          <button type="button" id="btnGrid" class="active">10' Grid</button>
-          <button type="button" id="btnFit">Fit View</button>
+          <button type="button" id="btnGrid" class="active">Grid</button>
+          <button type="button" id="btnFocusView">Intersection Zoom</button>
+          <button type="button" id="btnFullCorridor">Full Corridor</button>
         </div>
       </div>
       <div style="font-size:11px;opacity:.85" id="canvasHint">Scroll: Zoom · Drag: Pan · Click any line or symbol</div>
@@ -250,7 +264,7 @@
     <canvas id="pocCv"></canvas>
     <div class="hud-bottom">
       <div class="hud-pill" id="hudCoords">CA Zone 5 (0.5' rounded) —</div>
-      <div class="hud-pill" id="hudLegend">ORANGE DASHED: Raw Data · SOLID LADOT COLORS: Cleaned Drawing</div>
+      <div class="hud-pill" id="hudLegend">ORANGE DASHED: Raw Source · SOLID LADOT COLORS: Overhauled CAD</div>
     </div>
   </section>
 
@@ -272,27 +286,25 @@ const fmtHalf = v => roundHalf(v).toFixed(1);
 
 // Official LADOT CAD Standards (Feb 2005, Plates 8–10)
 const TYPE_META = {
-  curb: { label: 'Curbs & 90° Driveways', color: '#00FFFF', layer: 'E-CURB' },
-  sidewalk: { label: 'Back of Sidewalk', color: '#FFFF00', layer: 'E-PL' },
-  curb_ramp: { label: 'Curb Ramps', color: '#FFFFFF', layer: 'E-CURB' },
-  curb_color: { label: 'Curb Paint (Red/Yel/Grn)', color: '#FF0000', layer: 'E-CURB' },
-  pavement_marking: { label: 'Striping & Stop Bars', color: '#FF00FF', layer: 'E-STRP' },
-  crosswalk: { label: 'Crosswalks', color: '#FF00FF', layer: 'E-STRP' },
-  mutcd_sign: { label: 'Traffic Signs', color: '#FFFFFF', layer: 'E-SIGN' },
-  signpost: { label: 'Signposts', color: '#FFFFFF', layer: 'E-SIGN' },
-  traffic_signal_pole: { label: 'Signal Poles', color: '#00A5DD', layer: 'E-SIGEQ' },
-  mast_arm: { label: 'Mast Arms', color: '#00A5DD', layer: 'E-SIGEQ' },
-  traffic_signal_head: { label: 'Signal Heads', color: '#00A5DD', layer: 'E-SIGEQ' },
-  traffic_signal_cabinet: { label: 'Signal Cabinets', color: '#00A5DD', layer: 'E-SIGEQ' },
-  pedestrian_signal_equipment: { label: 'Ped Signals', color: '#00A5DD', layer: 'E-SIGEQ' },
-  streetlight: { label: 'Streetlights', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
-  utility_pole: { label: 'Utility Poles', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
-  fire_hydrant: { label: 'Fire Hydrants', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
+  curb: { label: 'Curbs & 90° Driveways', color: '#00FFFF', layer: 'E-CURB', aci: 4 },
+  sidewalk: { label: 'Back of Sidewalk', color: '#FFFF00', layer: 'E-PL', aci: 2 },
+  curb_ramp: { label: 'Curb Ramps', color: '#FFFFFF', layer: 'E-CURB', aci: 7 },
+  curb_color: { label: 'Curb Paint (Red/Yel/Grn)', color: '#FF0000', layer: 'E-CURB', aci: 1 },
+  pavement_marking: { label: 'Striping & Stop Bars', color: '#FF00FF', layer: 'E-STRP', aci: 6 },
+  crosswalk: { label: 'Crosswalks', color: '#FF00FF', layer: 'E-STRP', aci: 6 },
+  mutcd_sign: { label: 'Traffic Signs', color: '#FFFFFF', layer: 'E-SIGN', aci: 7 },
+  signpost: { label: 'Signposts', color: '#FFFFFF', layer: 'E-SIGN', aci: 7 },
+  traffic_signal_pole: { label: 'Signal Poles', color: '#00A5DD', layer: 'E-SIGEQ', aci: 140 },
+  mast_arm: { label: 'Mast Arms', color: '#00A5DD', layer: 'E-SIGEQ', aci: 140 },
+  traffic_signal_head: { label: 'Signal Heads', color: '#00A5DD', layer: 'E-SIGEQ', aci: 140 },
+  traffic_signal_cabinet: { label: 'Signal Cabinets', color: '#00A5DD', layer: 'E-SIGEQ', aci: 140 },
+  pedestrian_signal_equipment: { label: 'Ped Signals', color: '#00A5DD', layer: 'E-SIGEQ', aci: 140 },
+  streetlight: { label: 'Streetlights', color: '#FFFFFF', layer: 'E-SIGCIVIL', aci: 7 },
+  utility_pole: { label: 'Utility Poles', color: '#FFFFFF', layer: 'E-SIGCIVIL', aci: 7 },
+  fire_hydrant: { label: 'Fire Hydrants', color: '#FFFFFF', layer: 'E-SIGCIVIL', aci: 7 },
 };
 
-const SIGN_SVG_OVERRIDES = {
-  'R6-1': '/signs/R6-1__Sheet_1_of_2.svg',
-};
+const SIGN_SVG_OVERRIDES = { 'R6-1': '/signs/R6-1__Sheet_1_of_2.svg' };
 
 const BLOCK_PREVIEW_PATH = id => {
   if (!id) return null;
@@ -339,13 +351,14 @@ const state = {
   selectedId: null,
   originE: 0,
   originN: 0,
-  extentSpan: 320,
-  scale: 2.2,
+  focusLocal: [0, 0],
+  corridorBBox: [-200, -200, 200, 200],
+  scale: 2.0,
   panX: 0,
   panY: 0,
   normFeatures: [],
   rawFeatures: [],
-  blocklabPayload: null,
+  intersections: [],
   qaReport: null,
   byId: new Map(),
 };
@@ -365,9 +378,65 @@ function screenToWorld(sx, sy) {
   const w = cv.clientWidth, h = cv.clientHeight;
   return [(sx - w / 2 - state.panX) / state.scale, -(sy - h / 2 - state.panY) / state.scale];
 }
+function viewportWorldBounds() {
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 560;
+  const [xMin, yMax] = screenToWorld(0, 0);
+  const [xMax, yMin] = screenToWorld(w, h);
+  return [xMin, yMin, xMax, yMax];
+}
+function bboxOverlaps(a, b) {
+  return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
+}
+
+function preprojectFeature(f) {
+  const g = f.geometry;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  const expand = pt => {
+    if (pt[0] < minX) minX = pt[0];
+    if (pt[0] > maxX) maxX = pt[0];
+    if (pt[1] < minY) minY = pt[1];
+    if (pt[1] > maxY) maxY = pt[1];
+    return pt;
+  };
+  let local = null;
+  if (g.type === 'Point') {
+    local = expand(toLocal(g.coordinates));
+  } else if (g.type === 'LineString') {
+    local = g.coordinates.map(c => expand(toLocal(c)));
+  } else if (g.type === 'MultiLineString') {
+    local = g.coordinates.map(seg => seg.map(c => expand(toLocal(c))));
+  } else if (g.type === 'Polygon') {
+    local = g.coordinates[0].map(c => expand(toLocal(c)));
+  } else if (g.type === 'MultiPolygon') {
+    local = g.coordinates.map(poly => poly[0].map(c => expand(toLocal(c))));
+  }
+  f._local = local;
+  f._bbox = [minX, minY, maxX, maxY];
+  return f;
+}
+
+function zoomToWorld(wx, wy, spanFt = 340) {
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 560;
+  state.scale = Math.min(w / spanFt, h / (spanFt * 0.82));
+  state.panX = -wx * state.scale;
+  state.panY = wy * state.scale;
+  render();
+}
+
+function fitFullCorridor() {
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 560;
+  const [minX, minY, maxX, maxY] = state.corridorBBox;
+  const dx = Math.max(260, (maxX - minX) * 1.08);
+  const dy = Math.max(220, (maxY - minY) * 1.12);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  state.scale = Math.max(0.004, Math.min(w / dx, h / dy));
+  state.panX = -cx * state.scale;
+  state.panY = cy * state.scale;
+  render();
+}
 
 function drawPolylineWithBulge(pts, bulges, closed = false) {
-  if (!pts.length) return;
+  if (!pts || !pts.length) return;
   ctx.beginPath();
   const [x0, y0] = worldToScreen(pts[0][0], pts[0][1]);
   ctx.moveTo(x0, y0);
@@ -375,7 +444,7 @@ function drawPolylineWithBulge(pts, bulges, closed = false) {
   for (let i = 0; i < segCount; i++) {
     const a = pts[i], b = pts[(i + 1) % pts.length];
     const bulge = bulges && bulges[i] ? Number(bulges[i]) : 0;
-    if (Math.abs(bulge) > 1e-4) {
+    if (Math.abs(bulge) > 1e-4 && state.scale > 0.25) {
       const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
       if (d > 1e-4) {
         const theta = 4 * Math.atan(bulge);
@@ -384,7 +453,7 @@ function drawPolylineWithBulge(pts, bulges, closed = false) {
         const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
         const cx = mx - (dy / d) * h, cy = my + (dx / d) * h;
         const a0 = Math.atan2(a[1] - cy, a[0] - cx);
-        const steps = 20;
+        const steps = 16;
         for (let k = 1; k <= steps; k++) {
           const ang = a0 + (theta * k) / steps;
           const [sx, sy] = worldToScreen(cx + r * Math.cos(ang), cy + r * Math.sin(ang));
@@ -410,14 +479,17 @@ function colorForCanvas(hex) {
   return hex;
 }
 
-function drawGrid() {
+function drawGrid(vb) {
   const w = cv.clientWidth, h = cv.clientHeight;
   ctx.fillStyle = state.paperMode ? '#FFFFFF' : '#212830';
   ctx.fillRect(0, 0, w, h);
   if (!state.showGrid) return;
-  const step = 10;
-  const [xMin, yMax] = screenToWorld(0, 0);
-  const [xMax, yMin] = screenToWorld(w, h);
+  const [xMin, yMin, xMax, yMax] = vb;
+  // Adaptive grid step so zooming out to 25 miles stays fast and clean
+  const targetPx = 40;
+  const rawStep = targetPx / Math.max(state.scale, 1e-4);
+  const niceSteps = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000];
+  const step = niceSteps.find(s => s >= rawStep) || 10000;
   ctx.save();
   ctx.lineWidth = 1;
   ctx.strokeStyle = state.paperMode ? 'rgba(15,32,39,0.06)' : 'rgba(148,174,200,0.09)';
@@ -437,24 +509,21 @@ function drawGrid() {
 function drawRawFeature(f) {
   const atype = f.properties?.asset_type;
   if (atype && !state.enabledTypes.has(atype)) return;
-  const g = f.geometry;
+  const g = f.geometry, loc = f._local;
+  if (!loc) return;
   ctx.save();
   ctx.strokeStyle = state.paperMode ? 'rgba(217, 119, 6, 0.72)' : 'rgba(251, 146, 60, 0.72)';
-  ctx.fillStyle = state.paperMode ? 'rgba(217, 119, 6, 0.30)' : 'rgba(251, 146, 60, 0.30)';
-  ctx.lineWidth = 1.6;
+  ctx.lineWidth = 1.5;
   ctx.setLineDash([5, 4]);
   if (g.type === 'Point') {
-    const [sx, sy] = worldToScreen(...toLocal(g.coordinates));
-    ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.stroke();
+    const [sx, sy] = worldToScreen(loc[0], loc[1]);
+    ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.5, Math.min(5.5, state.scale * 2.5)), 0, Math.PI * 2); ctx.stroke();
   } else if (g.type === 'LineString') {
-    const pts = g.coordinates.map(toLocal);
-    drawPolylineWithBulge(pts, null, false); ctx.stroke();
+    drawPolylineWithBulge(loc, null, false); ctx.stroke();
   } else if (g.type === 'MultiLineString') {
-    for (const seg of g.coordinates) {
-      drawPolylineWithBulge(seg.map(toLocal), null, false); ctx.stroke();
-    }
+    for (const seg of loc) { drawPolylineWithBulge(seg, null, false); ctx.stroke(); }
   } else if (g.type === 'Polygon') {
-    drawPolylineWithBulge(g.coordinates[0].map(toLocal), null, true); ctx.stroke();
+    drawPolylineWithBulge(loc, null, true); ctx.stroke();
   }
   ctx.restore();
 }
@@ -465,24 +534,23 @@ function drawNormalizedFeature(f) {
   const norm = p.normalized || {};
   const isSel = p.id === state.selectedId;
   const col = isSel ? '#3399FF' : colorForCanvas(norm.color || TYPE_META[p.asset_type]?.color || '#FFFFFF');
-  const g = f.geometry;
+  const g = f.geometry, loc = f._local;
+  if (!loc) return;
 
   ctx.save();
   ctx.strokeStyle = col;
   ctx.fillStyle = col;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  const isDash = norm.linetype === 'DASHED';
-  if (isDash) ctx.setLineDash([6, 4]);
+  if (norm.linetype === 'DASHED') ctx.setLineDash([6, 4]);
 
   if (g.type === 'LineString') {
-    const pts = g.coordinates.map(toLocal);
-    const lw = p.asset_type === 'curb_color' ? 3.5 : (p.asset_type === 'mast_arm' ? 2.4 : (p.attributes?.pattern === 'stop_bar' ? 3.0 : 1.9));
+    const lw = p.asset_type === 'curb_color' ? 3.4 : (p.asset_type === 'mast_arm' ? 2.4 : (p.attributes?.pattern === 'stop_bar' ? 3.0 : (state.scale < 0.2 ? 1.2 : 1.9)));
     ctx.lineWidth = isSel ? lw + 2 : lw;
-    drawPolylineWithBulge(pts, norm.bulges, false);
+    drawPolylineWithBulge(loc, norm.bulges, false);
     ctx.stroke();
-    if (norm.curb_return_arc && pts.length >= 2) {
-      const mid = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+    if (norm.curb_return_arc && loc.length >= 2 && state.scale >= 0.75) {
+      const mid = [(loc[0][0] + loc[1][0]) / 2, (loc[0][1] + loc[1][1]) / 2];
       const [mx, my] = worldToScreen(mid[0], mid[1]);
       ctx.setLineDash([]);
       ctx.font = '700 10px "JetBrains Mono", monospace';
@@ -490,33 +558,36 @@ function drawNormalizedFeature(f) {
       ctx.fillText(`R=${fmtHalf(norm.curb_return_arc.radius_ft)}'`, mx + 4, my - 4);
     }
   } else if (g.type === 'MultiLineString') {
-    ctx.lineWidth = isSel ? 3.5 : (p.asset_type === 'curb_ramp' ? 1.7 : 1.8);
-    for (const seg of g.coordinates) {
-      drawPolylineWithBulge(seg.map(toLocal), null, false);
-      ctx.stroke();
+    if (state.scale < 0.12 && !isSel && (p.asset_type === 'curb_ramp' || p.attributes?.subtype === 'driveway')) {
+      ctx.restore();
+      return;
     }
+    ctx.lineWidth = isSel ? 3.5 : (p.asset_type === 'curb_ramp' ? 1.7 : 1.8);
+    for (const seg of loc) { drawPolylineWithBulge(seg, null, false); ctx.stroke(); }
   } else if (g.type === 'Polygon') {
-    const pts = g.coordinates[0].map(toLocal);
     ctx.lineWidth = isSel ? 3 : 1.8;
-    drawPolylineWithBulge(pts, null, true);
+    drawPolylineWithBulge(loc, null, true);
     ctx.globalAlpha = 0.25; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
   } else if (g.type === 'MultiPolygon') {
     ctx.lineWidth = isSel ? 2.2 : 1.1;
-    for (const poly of g.coordinates) {
-      drawPolylineWithBulge(poly[0].map(toLocal), null, true);
+    for (const poly of loc) {
+      drawPolylineWithBulge(poly, null, true);
       ctx.fill();
       if (isSel) ctx.stroke();
     }
   } else if (g.type === 'Point') {
-    const [sx, sy] = worldToScreen(...toLocal(g.coordinates));
-    const r = p.asset_type === 'traffic_signal_pole' ? 6.0 : (p.asset_type === 'mutcd_sign' ? 5.2 : 4.2);
+    const [sx, sy] = worldToScreen(loc[0], loc[1]);
+    const baseR = p.asset_type === 'traffic_signal_pole' ? 5.8 : (p.asset_type === 'mutcd_sign' ? 4.8 : 4.0);
+    const r = state.scale < 0.15 ? Math.max(2.6, baseR * 0.6) : baseR;
     ctx.lineWidth = isSel ? 3 : 1.7;
     ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
     ctx.fillStyle = isSel ? '#3399FF' : (state.paperMode ? '#FFFFFF' : '#182028');
     ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sx - r - 2, sy); ctx.lineTo(sx + r + 2, sy); ctx.moveTo(sx, sy - r - 2); ctx.lineTo(sx, sy + r + 2); ctx.stroke();
+    if (state.scale >= 0.25 || isSel) {
+      ctx.beginPath(); ctx.moveTo(sx - r - 2, sy); ctx.lineTo(sx + r + 2, sy); ctx.moveTo(sx, sy - r - 2); ctx.lineTo(sx, sy + r + 2); ctx.stroke();
+    }
     const tag = p.attributes?.mutcd_code || (p.attributes?.symbol_type ? p.attributes.symbol_type.replace(/_/g, ' ') : '');
-    if (tag) {
+    if (tag && (state.scale >= 0.65 || isSel)) {
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       ctx.fillStyle = state.paperMode ? '#0F2027' : '#F8FAFC';
       ctx.fillText(tag, sx + r + 4, sy + 3);
@@ -532,70 +603,194 @@ function render() {
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawGrid();
+  const vb = viewportWorldBounds();
+  drawGrid(vb);
+
   if (state.viewMode === 'raw' || state.viewMode === 'overlay') {
-    for (const f of state.rawFeatures) drawRawFeature(f);
+    for (const f of state.rawFeatures) {
+      if (bboxOverlaps(f._bbox, vb)) drawRawFeature(f);
+    }
   }
   if (state.viewMode === 'normalized' || state.viewMode === 'overlay') {
-    const order = ['sidewalk', 'curb', 'curb_color', 'curb_ramp', 'crosswalk', 'pavement_marking', 'traffic_signal_cabinet', 'mast_arm'];
-    const ordered = [...state.normFeatures].sort((a, b) => {
-      const ia = order.indexOf(a.properties.asset_type);
-      const ib = order.indexOf(b.properties.asset_type);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-    for (const f of ordered) if (f.geometry.type !== 'Point') drawNormalizedFeature(f);
-    for (const f of ordered) if (f.geometry.type === 'Point') drawNormalizedFeature(f);
+    // Draw lines/polygons first, then points on top (already pre-sorted on load)
+    for (const f of state.normFeatures) {
+      if (bboxOverlaps(f._bbox, vb)) drawNormalizedFeature(f);
+    }
   }
 }
 
-function fitExtents() {
-  const w = cv.clientWidth || 800, h = cv.clientHeight || 600;
-  const span = Math.max(220, state.extentSpan || 300);
-  state.scale = Math.min(w / span, h / (span * 0.85));
-  state.panX = 0; state.panY = 0;
-  render();
+function visibleNormalizedFeatures(limit = 700) {
+  const vb = viewportWorldBounds();
+  const out = [];
+  for (const f of state.normFeatures) {
+    if (!state.enabledTypes.has(f.properties.asset_type)) continue;
+    if (bboxOverlaps(f._bbox, vb)) {
+      out.push(f);
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
+// Build a fresh BlockLab v2 CAD Workspace payload from the exact area currently on screen
+function buildCurrentViewBlockLabPayload() {
+  const vb = viewportWorldBounds();
+  const cx = (vb[0] + vb[2]) / 2, cy = (vb[1] + vb[3]) / 2;
+  const feats = visibleNormalizedFeatures(650);
+  const layersMap = new Map();
+  const regLayer = (name, color, aci, linetype) => {
+    if (!layersMap.has(name)) layersMap.set(name, { name, color, aci, linetype });
+  };
+  const items = [];
+  for (const f of feats) {
+    const p = f.properties, norm = p.normalized || {}, g = f.geometry, loc = f._local;
+    if (!loc) continue;
+    const layer = norm.cad_layer || TYPE_META[p.asset_type]?.layer || 'E-CURB';
+    const color = norm.color || TYPE_META[p.asset_type]?.color || '#00FFFF';
+    const aci = Number(norm.aci ?? TYPE_META[p.asset_type]?.aci ?? 7);
+    const linetype = norm.linetype || 'CONTINUOUS';
+    regLayer(layer, color, aci, linetype);
+    const meta = {
+      assetId: p.id,
+      assetType: p.asset_type,
+      standardRef: norm.standard_ref || '',
+      catalogBlockId: norm.catalog_block_id || null,
+      confidence: p.confidence || 0.9,
+    };
+    const rel = pt => [roundHalf(pt[0] - cx), roundHalf(pt[1] - cy)];
+    if (g.type === 'Point') {
+      const lbl = p.attributes?.mutcd_code || norm.catalog_block_id || p.asset_type.toUpperCase();
+      items.push({ kind: 'point', layer, color, aci, pt: rel(loc), label: String(lbl), size: 2.2, assetMeta: meta });
+    } else if (g.type === 'LineString' && loc.length >= 2) {
+      const pts = loc.map(rel);
+      const bulges = Array.isArray(norm.bulges) && norm.bulges.length === pts.length ? norm.bulges : pts.map(() => 0);
+      items.push({ kind: 'polygon', layer, color, aci, linetype, closed: false, pts, bulges, assetMeta: meta });
+    } else if (g.type === 'MultiLineString') {
+      for (const seg of loc) {
+        if (seg.length >= 2) {
+          const pts = seg.map(rel);
+          items.push({ kind: 'polygon', layer, color, aci, linetype, closed: false, pts, bulges: pts.map(() => 0), assetMeta: meta });
+        }
+      }
+    } else if (g.type === 'Polygon' && loc.length >= 3) {
+      const ring = loc.slice(0, -1).map(rel);
+      items.push({ kind: 'polygon', layer, color, aci, linetype, closed: true, pts: ring, bulges: ring.map(() => 0), assetMeta: meta });
+    } else if (g.type === 'MultiPolygon') {
+      for (const poly of loc) {
+        if (poly.length >= 3) {
+          const ring = poly.slice(0, -1).map(rel);
+          items.push({ kind: 'polygon', layer, color, aci, linetype, closed: true, filled: p.asset_type === 'crosswalk', pts: ring, bulges: ring.map(() => 0), assetMeta: meta });
+        }
+      }
+    }
+  }
+  const interSel = document.getElementById('intersectionSelect');
+  const interLabel = interSel && interSel.selectedIndex > 0 ? interSel.options[interSel.selectedIndex].text : (state.qaReport?.corridor || '1st St & Spring St');
+  const origE = roundHalf(state.originE + cx);
+  const origN = roundHalf(state.originN + cy);
+  return {
+    version: 2,
+    schema: '1.0.0',
+    title: `${interLabel} (LADOT CAD View)`,
+    crs: 'EPSG:2229',
+    crsName: 'NAD83 / California zone 5 (US survey feet)',
+    units: 'us-survey-feet',
+    originProjected: [origE, origN],
+    clippedToBounds: true,
+    source: 'Street Design Studio — LADOT Standard Existing Conditions',
+    accuracyNote: `LADOT CAD layers in CA State Plane Zone 5 feet (origin ${origE.toFixed(1)}, ${origN.toFixed(1)}). Preliminary reference drawing — verify in the field before construction.`,
+    layers: [...layersMap.values()],
+    items,
+  };
+}
+
+// Build a clean AutoCAD R2000 .DXF of the exact area currently visible on screen (EPSG:2229 ft, 0.5 ft rounded)
+function buildCurrentViewDxf() {
+  const feats = visibleNormalizedFeatures(1200);
+  const lines = [
+    '0', 'SECTION', '2', 'HEADER',
+    '9', '$INSUNITS', '70', '2',
+    '0', 'ENDSEC',
+    '0', 'SECTION', '2', 'TABLES',
+    '0', 'TABLE', '2', 'LAYER', '70', '6',
+  ];
+  const layers = [['E-CURB', 4], ['E-PL', 2], ['E-STRP', 6], ['E-SIGN', 7], ['E-SIGEQ', 140], ['E-SIGCIVIL', 7]];
+  for (const [name, aci] of layers) {
+    lines.push('0', 'LAYER', '2', name, '70', '0', '62', String(aci), '6', 'CONTINUOUS');
+  }
+  lines.push('0', 'ENDTAB', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES');
+
+  const emitPoly = (pts, layer, aci, closed = false, bulges = null) => {
+    if (!pts || pts.length < 2) return;
+    lines.push('0', 'LWPOLYLINE', '8', layer, '62', String(aci), '90', String(pts.length), '70', closed ? '1' : '0');
+    for (let i = 0; i < pts.length; i++) {
+      lines.push('10', fmtHalf(state.originE + pts[i][0]), '20', fmtHalf(state.originN + pts[i][1]));
+      if (bulges && bulges[i]) lines.push('42', String(bulges[i]));
+    }
+  };
+  for (const f of feats) {
+    const p = f.properties, norm = p.normalized || {}, g = f.geometry, loc = f._local;
+    if (!loc) continue;
+    const layer = norm.cad_layer || TYPE_META[p.asset_type]?.layer || 'E-CURB';
+    const aci = norm.aci || TYPE_META[p.asset_type]?.aci || 7;
+    if (g.type === 'LineString') emitPoly(loc, layer, aci, false, norm.bulges);
+    else if (g.type === 'MultiLineString') for (const seg of loc) emitPoly(seg, layer, aci, false);
+    else if (g.type === 'Polygon') emitPoly(loc, layer, aci, true);
+    else if (g.type === 'MultiPolygon') for (const poly of loc) emitPoly(poly, layer, aci, true);
+    else if (g.type === 'Point') {
+      lines.push('0', 'CIRCLE', '8', layer, '62', String(aci), '10', fmtHalf(state.originE + loc[0]), '20', fmtHalf(state.originN + loc[1]), '40', '2.0');
+    }
+  }
+  lines.push('0', 'ENDSEC', '0', 'EOF');
+  return lines.join('\n') + '\n';
 }
 
 function renderDefaultInspector() {
   const qa = state.qaReport || {};
   const fc = qa.full_corridor_counts;
-  const fq = qa.focus_intersection_qa;
+  const fq = qa.full_corridor_overhaul_qa || qa.focus_intersection_qa;
   document.getElementById('inspLayerBadge').textContent = 'LADOT';
   const body = document.getElementById('inspectorBody');
 
   if (fc) {
-    const sampleList = (qa.signalized_intersections_sample || []).slice(0, 8).map(n => `<li>${esc(n)}</li>`).join('');
+    const interChips = (state.intersections || [])
+      .filter((_, idx, arr) => arr.length <= 14 || idx % Math.max(1, Math.floor(arr.length / 12)) === 0)
+      .slice(0, 12)
+      .map(it => `<button type="button" class="inter-chip" data-jump-inter="${esc(it.id)}">${esc(it.name)}</button>`)
+      .join('');
     body.innerHTML = `
       <div class="insp-card">
-        <div class="insp-code">${esc(qa.corridor)} — Full LA Corridor</div>
+        <div class="insp-code">${esc(qa.corridor)} — 100% Full Corridor</div>
         <div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(qa.limits)}</div>
         <div class="badge-row">
           <span class="badge">${fmtHalf(qa.corridor_length_miles)} miles</span>
-          <span class="badge">${fc.total_real_assets.toLocaleString()} real assets</span>
-          <span class="badge">LADOT CAD Std</span>
+          <span class="badge">${(fq?.normalized_asset_count || fc.total_real_assets).toLocaleString()} CAD features</span>
+          <span class="badge">Every Block Overhauled</span>
         </div>
         <table class="kv" style="margin-top:6px">
-          <tr><td>Curb lines</td><td>${fc.curb_lines.toLocaleString()}</td></tr>
-          <tr><td>Back of sidewalk</td><td>${fc.back_of_sidewalk_lines.toLocaleString()}</td></tr>
-          <tr><td>Driveways</td><td>${fc.driveways.toLocaleString()}</td></tr>
-          <tr><td>Curb ramps (present)</td><td>${fc.curb_ramps_present.toLocaleString()}</td></tr>
+          <tr><td>Curb lines (E-CURB)</td><td>${fc.curb_lines.toLocaleString()}</td></tr>
+          <tr><td>Back of sidewalk (E-PL)</td><td>${fc.back_of_sidewalk_lines.toLocaleString()}</td></tr>
+          <tr><td>Driveways rebuilt @ 90°</td><td>${(fq?.driveways_rebuilt_90deg ?? fc.driveways).toLocaleString()}</td></tr>
+          <tr><td>Curb ramps on curb line</td><td>${(fq?.curb_ramps_snapped_to_curb ?? fc.curb_ramps_present).toLocaleString()}</td></tr>
           <tr><td>Missing ramps flagged</td><td>${fc.curb_ramps_missing_flagged.toLocaleString()}</td></tr>
-          <tr><td>LADOT traffic signals</td><td>${fc.ladot_traffic_signals.toLocaleString()}</td></tr>
+          <tr><td>Signalized intersections</td><td>${(qa.signalized_intersections_total || fc.ladot_traffic_signals).toLocaleString()}</td></tr>
           <tr><td>Stop / yield signs</td><td>${fc.ladot_stop_yield_signs.toLocaleString()}</td></tr>
         </table>
       </div>
       <div class="insp-card">
-        <div class="panel-title">What You See on Screen</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:4px">Close-up view: <strong>${esc(qa.focus_intersection)}</strong></div>
+        <div class="panel-title">What Was Fixed Across the Entire Street</div>
         <ul class="plain-list">
-          <li><strong>Back of sidewalk (yellow):</strong> ${fq.back_of_sidewalk_corners_closed} lines extended so corners meet cleanly behind curb returns.</li>
-          <li><strong>Driveways (white):</strong> ${fq.driveways_rebuilt_90deg} driveways rebuilt straight at 90° from curb to back of sidewalk.</li>
-          <li><strong>Curb ramps (white):</strong> ${fq.curb_ramps_snapped_to_curb} ramps moved onto the curb line with LADOT standard ramp lines.</li>
-          <li><strong>0.5 ft rounding:</strong> Every displayed radius, width, and coordinate rounds to 0.5 or 0.0 ft.</li>
+          <li><strong>Back of sidewalk (yellow E-PL):</strong> ${(fq?.back_of_sidewalk_corners_closed || 0).toLocaleString()} lines extended to meet behind corners with zero gaps.</li>
+          <li><strong>Driveways (white E-CURB):</strong> ${(fq?.driveways_rebuilt_90deg || 0).toLocaleString()} driveways rebuilt straight at 90° from curb face to back of sidewalk.</li>
+          <li><strong>Curb ramps (white E-CURB):</strong> ${(fq?.curb_ramps_snapped_to_curb || 0).toLocaleString()} ramps moved onto the curb line (0.0 ft gap) using LADOT ramp lines.</li>
+          <li><strong>0.5 ft global rounding:</strong> Every radius, width, depth, and coordinate rounds cleanly to 0.5 or 0.0 ft.</li>
         </ul>
       </div>
-      ${sampleList ? `<div class="insp-card"><div class="panel-title">Sample Signalized Intersections (${qa.signalized_intersections_total})</div><ul class="plain-list" style="font-size:11px">${sampleList}</ul></div>` : ''}
+      ${interChips ? `<div class="insp-card"><div class="panel-title">Jump Along ${esc(qa.corridor)} (${state.intersections.length} Intersections)</div><div class="inter-chip-list">${interChips}</div></div>` : ''}
     `;
+    body.querySelectorAll('[data-jump-inter]').forEach(btn => {
+      btn.onclick = () => jumpToIntersection(btn.dataset.jumpInter);
+    });
     return;
   }
 
@@ -620,24 +815,20 @@ function renderDefaultInspector() {
         <li><strong>Curb returns (cyan E-CURB):</strong> Rounded cleanly to 20.0 ft and 25.0 ft arcs.</li>
       </ul>
     </div>
-    <div class="insp-card">
-      <div class="panel-title">LADOT Layer Color Guide</div>
-      <table class="kv" style="margin-top:4px">
-        <tr><td><span class="swatch" style="background:#00FFFF;display:inline-block;margin-right:4px"></span>E-CURB</td><td>Curbs (cyan), driveways &amp; ramps (white), red curb (red)</td></tr>
-        <tr><td><span class="swatch" style="background:#FFFF00;display:inline-block;margin-right:4px"></span>E-PL</td><td>Back of sidewalk / property line (yellow)</td></tr>
-        <tr><td><span class="swatch" style="background:#FF00FF;display:inline-block;margin-right:4px"></span>E-STRP</td><td>Striping, stop bars &amp; crosswalks (magenta)</td></tr>
-        <tr><td><span class="swatch" style="background:#00A5DD;display:inline-block;margin-right:4px"></span>E-SIGEQ</td><td>Traffic signals, mast arms &amp; cabinets (blue)</td></tr>
-        <tr><td><span class="swatch" style="background:#FFFFFF;display:inline-block;margin-right:4px"></span>E-SIGN / CIVIL</td><td>Signs, streetlights, poles &amp; hydrants (white)</td></tr>
-      </table>
-    </div>
   `;
 }
 
-function selectAsset(id) {
+function selectAsset(id, panTo = false) {
   const feat = state.byId.get(id);
   if (!feat) return;
   state.selectedId = id;
-  render();
+  if (panTo && feat._bbox) {
+    const cx = (feat._bbox[0] + feat._bbox[2]) / 2;
+    const cy = (feat._bbox[1] + feat._bbox[3]) / 2;
+    zoomToWorld(cx, cy, Math.min(260, Math.max(140, (feat._bbox[2] - feat._bbox[0]) * 3)));
+  } else {
+    render();
+  }
   const p = feat.properties, norm = p.normalized || {}, rels = p.relationships || {};
   document.getElementById('inspLayerBadge').textContent = norm.cad_layer || 'E-CURB';
 
@@ -649,9 +840,7 @@ function selectAsset(id) {
   const artHtml = svgSrc
     ? `<div class="insp-art" title="${esc(speedVariantNote)}"><img src="${esc(svgSrc)}" alt="${esc(speedVariantNote)}" onerror="this.parentElement.style.display='none'"></div>`
     : '';
-  const artNoteHtml = svgSrc
-    ? `<div style="font-size:10px;color:#52616B;margin-top:2px">${esc(speedVariantNote)}</div>`
-    : '';
+  const artNoteHtml = svgSrc ? `<div style="font-size:10px;color:#52616B;margin-top:2px">${esc(speedVariantNote)}</div>` : '';
 
   const plainActions = (norm.actions || [])
     .map(a => PLAIN_ACTION[a] || a.replace(/_/g, ' '))
@@ -718,7 +907,7 @@ function selectAsset(id) {
     <button type="button" class="btn" id="btnBackSummary" style="width:100%;justify-content:center">← Back to Corridor Summary</button>
   `;
   body.querySelectorAll('[data-select-id]').forEach(btn => {
-    btn.onclick = () => selectAsset(btn.dataset.selectId);
+    btn.onclick = () => selectAsset(btn.dataset.selectId, true);
   });
   const backBtn = document.getElementById('btnBackSummary');
   if (backBtn) backBtn.onclick = () => { state.selectedId = null; render(); renderDefaultInspector(); };
@@ -726,7 +915,9 @@ function selectAsset(id) {
 
 function hitTest(sx, sy) {
   const [wx, wy] = screenToWorld(sx, sy);
-  let best = null, bestDist = 14 / state.scale;
+  const tol = 14 / state.scale;
+  const pickBox = [wx - tol, wy - tol, wx + tol, wy + tol];
+  let best = null, bestDist = tol;
   const distSeg = (px, py, a, b) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
     const t = l2 > 1e-9 ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / l2)) : 0;
@@ -734,40 +925,38 @@ function hitTest(sx, sy) {
   };
   for (const f of state.normFeatures) {
     if (!state.enabledTypes.has(f.properties.asset_type)) continue;
-    const g = f.geometry;
+    if (!bboxOverlaps(f._bbox, pickBox)) continue;
+    const g = f.geometry, loc = f._local;
     let d = Infinity;
     if (g.type === 'Point') {
-      const p = toLocal(g.coordinates);
-      d = Math.hypot(wx - p[0], wy - p[1]) * 0.75;
-    } else if (g.type === 'LineString') {
-      const pts = g.coordinates.map(toLocal);
-      for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
-    } else if (g.type === 'MultiLineString') {
-      for (const seg of g.coordinates) {
-        const pts = seg.map(toLocal);
-        for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
-      }
-    } else if (g.type === 'Polygon') {
-      const pts = g.coordinates[0].map(toLocal);
-      for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
-    } else if (g.type === 'MultiPolygon') {
-      for (const poly of g.coordinates) {
-        const pts = poly[0].map(toLocal);
-        for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
-      }
+      d = Math.hypot(wx - loc[0], wy - loc[1]) * 0.75;
+    } else if (g.type === 'LineString' || g.type === 'Polygon') {
+      for (let i = 0; i < loc.length - 1; i++) d = Math.min(d, distSeg(wx, wy, loc[i], loc[i + 1]));
+    } else if (g.type === 'MultiLineString' || g.type === 'MultiPolygon') {
+      for (const seg of loc) for (let i = 0; i < seg.length - 1; i++) d = Math.min(d, distSeg(wx, wy, seg[i], seg[i + 1]));
     }
     if (d < bestDist) { bestDist = d; best = f; }
   }
   return best;
 }
 
-// Pan, zoom, hover coords (0.5 ft rounded), click inspect
+function jumpToIntersection(interId) {
+  const inter = state.intersections.find(it => String(it.id) === String(interId));
+  if (!inter) return;
+  const sel = document.getElementById('intersectionSelect');
+  if (sel) sel.value = String(inter.id);
+  const [wx, wy] = toLocal([inter.lon, inter.lat]);
+  state.focusLocal = [wx, wy];
+  zoomToWorld(wx, wy, 320);
+}
+
+// Pan, zoom around cursor, hover coords (0.5 ft rounded), click inspect
 let dragging = false, moved = false, dragX = 0, dragY = 0;
 cv.addEventListener('pointerdown', e => { dragging = true; moved = false; dragX = e.clientX; dragY = e.clientY; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', e => {
   const r = cv.getBoundingClientRect();
   const [wx, wy] = screenToWorld(e.clientX - r.left, e.clientY - r.top);
-  document.getElementById('hudCoords').innerHTML = `<b>CA Z5</b> E ${Number(fmtHalf(state.originE + wx)).toLocaleString('en-US',{minimumFractionDigits:1})} N ${Number(fmtHalf(state.originN + wy)).toLocaleString('en-US',{minimumFractionDigits:1})} ft · (${fmtHalf(wx)}', ${fmtHalf(wy)}')`;
+  document.getElementById('hudCoords').innerHTML = `<b>CA Z5</b> E ${Number(fmtHalf(state.originE + wx)).toLocaleString('en-US',{minimumFractionDigits:1})} N ${Number(fmtHalf(state.originN + wy)).toLocaleString('en-US',{minimumFractionDigits:1})} ft`;
   if (!dragging) return;
   const dx = e.clientX - dragX, dy = e.clientY - dragY;
   if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
@@ -779,14 +968,20 @@ cv.addEventListener('pointerup', e => {
   if (!moved) {
     const r = cv.getBoundingClientRect();
     const hit = hitTest(e.clientX - r.left, e.clientY - r.top);
-    if (hit) selectAsset(hit.properties.id);
+    if (hit) selectAsset(hit.properties.id, false);
   }
   dragging = false;
 });
 cv.addEventListener('wheel', e => {
   e.preventDefault();
-  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-  state.scale = Math.max(0.4, Math.min(18, state.scale * factor));
+  const r = cv.getBoundingClientRect();
+  const sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const [wx, wy] = screenToWorld(sx, sy);
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  state.scale = Math.max(0.004, Math.min(24, state.scale * factor));
+  const w = cv.clientWidth, h = cv.clientHeight;
+  state.panX = sx - w / 2 - wx * state.scale;
+  state.panY = sy - h / 2 + wy * state.scale;
   render();
 }, { passive: false });
 
@@ -810,12 +1005,23 @@ document.getElementById('btnGrid').onclick = function () {
   this.classList.toggle('active', state.showGrid);
   render();
 };
-document.getElementById('btnFit').onclick = fitExtents;
+document.getElementById('btnFocusView').onclick = () => zoomToWorld(state.focusLocal[0], state.focusLocal[1], 320);
+document.getElementById('btnFullCorridor').onclick = fitFullCorridor;
 
 document.getElementById('btnOpenBlockLab').onclick = () => {
-  if (!state.blocklabPayload) return;
-  localStorage.setItem('sds_map_to_cad_transfer_v1', JSON.stringify(state.blocklabPayload));
+  const payload = buildCurrentViewBlockLabPayload();
+  localStorage.setItem('sds_map_to_cad_transfer_v1', JSON.stringify(payload));
   window.location.href = '/blocklab/#workspace&import=map';
+};
+document.getElementById('btnDownloadViewDxf').onclick = () => {
+  const dxf = buildCurrentViewDxf();
+  const blob = new Blob([dxf], { type: 'application/dxf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${state.dataset}-view-ladot.dxf`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
 function buildLayerControls() {
@@ -830,7 +1036,7 @@ function buildLayerControls() {
         <span class="swatch" style="background:${meta.color}"></span>
         <span class="layer-name">${esc(meta.label)}</span>
         <span class="layer-code">${esc(meta.layer)}</span>
-        <span class="layer-cnt">${counts[key] || 0}</span>
+        <span class="layer-cnt">${(counts[key] || 0).toLocaleString()}</span>
       </label>
     `).join('');
   list.querySelectorAll('input[data-type]').forEach(cb => {
@@ -851,22 +1057,33 @@ document.getElementById('btnAllLayers').onclick = () => setLayerSubset(Object.ke
 document.getElementById('btnCivilOnly').onclick = () => setLayerSubset(['curb', 'sidewalk', 'curb_ramp', 'curb_color', 'pavement_marking', 'crosswalk']);
 document.getElementById('btnSignalsOnly').onclick = () => setLayerSubset(['traffic_signal_pole', 'mast_arm', 'traffic_signal_head', 'traffic_signal_cabinet', 'pedestrian_signal_equipment', 'mutcd_sign', 'signpost']);
 
+// Quick Inspect picks the matching feature CLOSEST to the current viewport center
 document.querySelectorAll('[data-jump]').forEach(btn => {
   btn.onclick = () => {
     const kind = btn.dataset.jump;
-    let feat = null;
-    if (kind === 'curb_arc') feat = state.normFeatures.find(f => f.properties.normalized?.curb_return_arc);
-    else if (kind === 'sidewalk_corner') feat = state.normFeatures.find(f => (f.properties.normalized?.actions || []).includes('back_of_sidewalk_corner_closed'));
-    else if (kind === 'driveway') feat = state.normFeatures.find(f => f.properties.attributes?.subtype === 'driveway');
-    else if (kind === 'curb_ramp') feat = state.normFeatures.find(f => f.properties.asset_type === 'curb_ramp');
-    else if (kind === 'dycl') feat = state.normFeatures.find(f => f.properties.attributes?.pattern === 'double_yellow' || f.properties.attributes?.pattern === 'stop_bar');
-    else if (kind === 'signal') feat = state.normFeatures.find(f => f.properties.asset_type === 'traffic_signal_pole');
-    else if (kind === 'sign') feat = state.normFeatures.find(f => f.properties.asset_type === 'mutcd_sign' || f.properties.asset_type === 'signpost');
-    if (feat) {
-      state.enabledTypes.add(feat.properties.asset_type);
-      buildLayerControls();
-      selectAsset(feat.properties.id);
+    const vb = viewportWorldBounds();
+    const cx = (vb[0] + vb[2]) / 2, cy = (vb[1] + vb[3]) / 2;
+    const matches = state.normFeatures.filter(f => {
+      const p = f.properties;
+      if (kind === 'curb_arc') return Boolean(p.normalized?.curb_return_arc);
+      if (kind === 'sidewalk_corner') return (p.normalized?.actions || []).includes('back_of_sidewalk_corner_closed');
+      if (kind === 'driveway') return p.attributes?.subtype === 'driveway';
+      if (kind === 'curb_ramp') return p.asset_type === 'curb_ramp';
+      if (kind === 'dycl') return p.attributes?.pattern === 'double_yellow' || p.attributes?.pattern === 'stop_bar';
+      if (kind === 'signal') return p.asset_type === 'traffic_signal_pole';
+      if (kind === 'sign') return p.asset_type === 'mutcd_sign' || p.asset_type === 'signpost';
+      return false;
+    });
+    if (!matches.length) return;
+    let best = matches[0], bestD = Infinity;
+    for (const f of matches) {
+      const fx = (f._bbox[0] + f._bbox[2]) / 2, fy = (f._bbox[1] + f._bbox[3]) / 2;
+      const d = Math.hypot(fx - cx, fy - cy);
+      if (d < bestD) { bestD = d; best = f; }
     }
+    state.enabledTypes.add(best.properties.asset_type);
+    buildLayerControls();
+    selectAsset(best.properties.id, true);
   };
 });
 
@@ -875,47 +1092,83 @@ async function loadDataset(slug) {
   state.selectedId = null;
   state.enabledTypes = new Set(Object.keys(TYPE_META));
   const base = `/poc/${slug}`;
-  document.getElementById('btnDownloadDxf').href = `${base}/existing-conditions.dxf`;
+  document.getElementById('btnDownloadFullDxf').href = `${base}/existing-conditions.dxf`;
   document.getElementById('btnDownloadGeo').href = `${base}/existing-conditions.geojson`;
   document.getElementById('btnDownloadQa').href = `${base}/qa-report.json`;
+  document.getElementById('inspectorBody').innerHTML = '<div class="insp-card">Loading full corridor LADOT CAD geometry…</div>';
 
-  const [rawRes, normRes, blRes, qaRes] = await Promise.all([
+  const [rawRes, normRes, qaRes] = await Promise.all([
     fetch(`${base}/raw-observations.geojson`),
     fetch(`${base}/existing-conditions.geojson`),
-    fetch(`${base}/blocklab-transfer.json`),
     fetch(`${base}/qa-report.json`),
   ]);
-  const [rawGeo, normGeo, blPayload, qa] = await Promise.all([rawRes.json(), normRes.json(), blRes.json(), qaRes.json()]);
+  const [rawGeo, normGeo, qa] = await Promise.all([rawRes.json(), normRes.json(), qaRes.json()]);
 
-  state.rawFeatures = rawGeo.features || [];
-  state.normFeatures = normGeo.features || [];
-  state.blocklabPayload = blPayload;
   state.qaReport = qa;
+  state.intersections = qa.intersections || [];
+
+  // Set local State Plane origin near default focus center so coordinates stay crisp
+  if (qa.default_center_epsg2229_ft) {
+    state.originE = qa.default_center_epsg2229_ft[0];
+    state.originN = qa.default_center_epsg2229_ft[1];
+  } else if (qa.default_center_lonlat) {
+    const [e0, n0] = sp5(qa.default_center_lonlat);
+    state.originE = e0; state.originN = n0;
+  } else {
+    // 1st & Spring fallback
+    const [e0, n0] = sp5([-118.2437, 34.0522]);
+    state.originE = e0; state.originN = n0;
+  }
+
+  // Pre-project & sort normalized features (lines/polygons before points)
+  const order = ['sidewalk', 'curb', 'curb_color', 'curb_ramp', 'crosswalk', 'pavement_marking', 'traffic_signal_cabinet', 'mast_arm'];
+  state.rawFeatures = (rawGeo.features || []).map(preprojectFeature);
+  state.normFeatures = (normGeo.features || []).map(preprojectFeature).sort((a, b) => {
+    const ap = a.geometry.type === 'Point' ? 1 : 0;
+    const bp = b.geometry.type === 'Point' ? 1 : 0;
+    if (ap !== bp) return ap - bp;
+    const ia = order.indexOf(a.properties.asset_type);
+    const ib = order.indexOf(b.properties.asset_type);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
   state.byId = new Map(state.normFeatures.map(f => [f.properties.id, f]));
 
-  const [e0, n0] = blPayload.originProjected || sp5(blPayload.centerLonLat || [-118.2437, 34.0522]);
-  state.originE = e0;
-  state.originN = n0;
-
-  // Compute span from projected items so Fit View frames any intersection cleanly
-  let maxAbs = 140;
-  for (const it of (blPayload.items || [])) {
-    if (it.pt) maxAbs = Math.max(maxAbs, Math.abs(it.pt[0]), Math.abs(it.pt[1]));
-    if (it.pts) for (const pt of it.pts) maxAbs = Math.max(maxAbs, Math.abs(pt[0]), Math.abs(pt[1]));
+  // Compute full corridor bounding box
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const f of state.normFeatures) {
+    const b = f._bbox;
+    if (isFinite(b[0])) {
+      minX = Math.min(minX, b[0]); minY = Math.min(minY, b[1]);
+      maxX = Math.max(maxX, b[2]); maxY = Math.max(maxY, b[3]);
+    }
   }
-  state.extentSpan = Math.min(540, Math.max(240, maxAbs * 2.15));
+  state.corridorBBox = isFinite(minX) ? [minX, minY, maxX, maxY] : [-200, -200, 200, 200];
 
+  // Populate Intersection Jumper dropdown
+  const interSel = document.getElementById('intersectionSelect');
+  if (state.intersections.length) {
+    interSel.hidden = false;
+    interSel.innerHTML = `<option value="">Jump to intersection (${state.intersections.length})…</option>` +
+      state.intersections.map(it => `<option value="${esc(it.id)}">${esc(it.name)}</option>`).join('');
+    if (qa.default_intersection_id) interSel.value = String(qa.default_intersection_id);
+  } else {
+    interSel.hidden = true;
+    interSel.innerHTML = '';
+  }
+
+  // Update KPI strip
   if (qa.full_corridor_counts) {
     const fc = qa.full_corridor_counts;
+    const fq = qa.full_corridor_overhaul_qa || qa.focus_intersection_qa || {};
     document.getElementById('kpiLabel1').textContent = 'Corridor Length';
     document.getElementById('kpiVal1').textContent = `${fmtHalf(qa.corridor_length_miles)} mi`;
-    document.getElementById('kpiLabel2').textContent = 'Real LA Assets';
-    document.getElementById('kpiVal2').textContent = fc.total_real_assets.toLocaleString();
-    document.getElementById('kpiLabel3').textContent = 'Driveways';
-    document.getElementById('kpiVal3').textContent = fc.driveways.toLocaleString();
+    document.getElementById('kpiLabel2').textContent = 'Overhauled CAD';
+    document.getElementById('kpiVal2').textContent = (fq.normalized_asset_count || fc.total_real_assets).toLocaleString();
+    document.getElementById('kpiLabel3').textContent = '90° Driveways';
+    document.getElementById('kpiVal3').textContent = (fq.driveways_rebuilt_90deg ?? fc.driveways).toLocaleString();
     document.getElementById('kpiLabel4').textContent = 'Curb Ramps';
-    document.getElementById('kpiVal4').textContent = fc.curb_ramps_present.toLocaleString();
-    document.getElementById('assetCoverageBadge').textContent = `${fc.ladot_traffic_signals} Signals`;
+    document.getElementById('kpiVal4').textContent = (fq.curb_ramps_snapped_to_curb ?? fc.curb_ramps_present).toLocaleString();
+    document.getElementById('assetCoverageBadge').textContent = `${state.intersections.length} Signals`;
   } else {
     const acts = qa.normalization_actions || {};
     document.getElementById('kpiLabel1').textContent = 'Raw → Clean';
@@ -931,15 +1184,25 @@ async function loadDataset(slug) {
 
   buildLayerControls();
   renderDefaultInspector();
-  fitExtents();
+
+  // Zoom straight to the featured intersection (or fit extents for 1st & Spring)
+  if (qa.default_center_lonlat) {
+    state.focusLocal = [0, 0];
+    zoomToWorld(0, 0, 320);
+  } else {
+    state.focusLocal = [(minX + maxX) / 2, (minY + maxY) / 2];
+    fitFullCorridor();
+  }
 }
 
 const sel = document.getElementById('corridorSelect');
+const interSel = document.getElementById('intersectionSelect');
 const urlCorridor = new URLSearchParams(location.search).get('corridor');
 if (urlCorridor && [...sel.options].some(o => o.value === urlCorridor)) {
   sel.value = urlCorridor;
 }
 sel.onchange = () => loadDataset(sel.value);
+interSel.onchange = () => { if (interSel.value) jumpToIntersection(interSel.value); };
 window.addEventListener('resize', render);
 loadDataset(sel.value).catch(err => {
   document.getElementById('inspectorBody').innerHTML = `<div class="insp-card">Could not load corridor data: ${esc(err.message)}</div>`;

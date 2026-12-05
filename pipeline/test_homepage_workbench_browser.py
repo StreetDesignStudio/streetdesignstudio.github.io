@@ -216,13 +216,18 @@ class HomepageWorkbenchBrowserTests(unittest.TestCase):
                 if SHOT_DIR:
                     page.screenshot(path=str(SHOT_DIR / "home_desktop_checks.png"))
 
-                # 7. Verify Mobile 390x844 layout (zero horizontal overflow)
+                # 7. Verify Mobile 390x844 layout (zero horizontal overflow & <= 3-screen height budget)
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.click("#sds-tab-signs")
                 page.fill("#sds-sign-lookup", "")
                 page.wait_for_timeout(200)
-                mob_overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-                self.assertLessEqual(mob_overflow, 1, f"Mobile horizontal overflow: {mob_overflow}px")
+                mob_metrics = page.evaluate("""() => ({
+                    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                    height: document.documentElement.scrollHeight
+                })""")
+                self.assertLessEqual(mob_metrics["overflow"], 1, f"Mobile horizontal overflow: {mob_metrics['overflow']}px")
+                # check_landings.py allows 3 * 844 = 2532px including Starlight nav/footer (~180px)
+                self.assertLessEqual(mob_metrics["height"], 2250, f"Mobile homepage too tall ({mob_metrics['height']}px / {mob_metrics['height']/844:.2f} screens)")
                 if SHOT_DIR:
                     page.screenshot(path=str(SHOT_DIR / "home_mobile_390.png"))
 
