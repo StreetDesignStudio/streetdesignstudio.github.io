@@ -200,10 +200,36 @@ window.maplibregl = {
                     SHOT_DIR.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(SHOT_DIR / "map_desktop_1440.png"))
 
-                # 5. Switch to Export .DWG flow and verify CAD panel opens cleanly
+                # 4.5 Verify Main Map DB loads verified intersections & stays OFF by default (sparse map)
+                page.wait_for_selector("#map-db-toggle", timeout=5000)
+                self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "false")
+                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=8000)
+                page.click("#map-db-toggle")
+                self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "true")
+                self.assertIn("Main Map DB", page.locator("#map-task-status").inner_text())
+
+                # 4.6 Verify Centralized Imagery Registry & uncluttered collapsed Advanced Imagery drawer
+                page.wait_for_selector("#sds-imagery-panel", timeout=5000)
+                self.assertFalse(
+                    page.evaluate("document.getElementById('sds-advanced-imagery-drawer')?.open ?? true"),
+                    "Advanced Imagery & QA drawer must stay collapsed by default",
+                )
+                active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")
+                self.assertGreaterEqual(active_img_cnt, 15, "Centralized imagery registry must expose >=15 active public sources")
+                self.assertTrue(page.locator("#sds-la-arterials-toggle").count() == 1)
+
+                # 5. Switch to Extract & .DWG flow and verify integrated Extractor button + CAD panel open cleanly
                 page.click(".esri-flow-btn[data-flow='export']")
                 page.wait_for_selector("#map-cad-panel:not([hidden])", timeout=3000)
+                self.assertTrue(page.locator("#cad-extract-db").is_visible(), "Extract Control, Lanes & Feed DB button must be visible in Flow 3")
                 self.assertFalse(page.locator(".um-place-controls").is_visible())
+                # Select a small bounding box over Wilshire & Vermont (already in Main Map DB) and run live extractor
+                page.evaluate("window.SSSMap.controllers.cad.setBounds([-118.2945, 34.0600, -118.2885, 34.0640])")
+                page.click("#cad-extract-db")
+                page.wait_for_selector("#cad-extract-summary:not([hidden])", timeout=8000)
+                self.assertIn("Map DB", page.locator("#cad-extract-summary").inner_text())
+                if SHOT_DIR:
+                    page.screenshot(path=str(SHOT_DIR / "map_extract_flow3.png"))
 
                 # 6. Mobile 390x844 check
                 page.set_viewport_size({"width": 390, "height": 844})

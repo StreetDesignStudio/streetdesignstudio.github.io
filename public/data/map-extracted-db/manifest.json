@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-05T23:14:03Z",
+  "scope": "Citywide Los Angeles Arterial Roadway Inventory (100% Incorporated City of LA)",
+  "total_records": 5062,
+  "total_arterial_segments": 16257,
+  "total_arterial_miles": 1496.99,
+  "aerial_verified_miles": 1489.73,
+  "aerial_verified_pct": 99.5,
+  "corridor_counts": {
+    "Central Los Angeles": 1972,
+    "Harbor Area": 224,
+    "Northeast Los Angeles": 217,
+    "San Fernando Valley": 1523,
+    "South Los Angeles": 463,
+    "Westside": 663
+  },
+  "control_type_counts": {
+    "all_way_stop": 29,
+    "signalized": 4866,
+    "two_way_stop": 167
+  },
+  "mean_prior_vs_aerial_agreement": 0.717,
+  "qa_violations": 0,
+  "files": {
+    "intersections": "intersections.geojson",
+    "arterial_network": "arterial-network.geojson",
+    "coverage_report": "citywide-coverage-report.json",
+    "imagery_registry": "/data/imagery-registry.json"
+  }
+}

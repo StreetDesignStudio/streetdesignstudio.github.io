@@ -446,3 +446,56 @@ class RemotePMTiles:
                     raw = gzip.decompress(raw)
                 return decode_mvt_tile(raw, z, x, y)
         return {}
+
+
+class LocalPMTiles(RemotePMTiles):
+    """High-speed local-file PMTiles v3 reader (zero network I/O once cached locally)."""
+
+    def __init__(self, path: str | Any) -> None:
+        self._file_path = str(path)
+        self._file_lock = threading.Lock()
+        self._fh = open(self._file_path, "rb")
+        self.url = f"file://{self._file_path}"
+        self.timeout = 0.0
+        self._leaf_lock = threading.Lock()
+        self._leaf_cache: dict[tuple[int, int], list[tuple[int, int, int, int]]] = {}
+        head = self._fetch_range(0, 16384)
+        if head[:7] != b"PMTiles" or head[7] != 3:
+            raise ValueError(f"Not a PMTiles v3 archive: {self._file_path}")
+        (
+            self.root_dir_offset,
+            self.root_dir_length,
+            self.metadata_offset,
+            self.metadata_length,
+            self.leaf_dir_offset,
+            self.leaf_dir_length,
+            self.tile_data_offset,
+            self.tile_data_length,
+            self.num_addressed_tiles,
+            self.num_tile_entries,
+            self.num_tile_contents,
+        ) = struct.unpack("<11Q", head[8:96])
+        self.clustered = head[96]
+        self.internal_compression = head[97]
+        self.tile_compression = head[98]
+        self.tile_type = head[99]
+        self.min_zoom = head[100]
+        self.max_zoom = head[101]
+        root_end = self.root_dir_offset + self.root_dir_length
+        if root_end <= len(head):
+            root_bytes = head[self.root_dir_offset : root_end]
+        else:
+            root_bytes = self._fetch_range(self.root_dir_offset, self.root_dir_length)
+        self.root_dir = _parse_directory(_decompress(root_bytes, self.internal_compression))
+
+    def _fetch_range(self, offset: int, length: int) -> bytes:
+        with self._file_lock:
+            self._fh.seek(offset)
+            return self._fh.read(length)
+
+    def close(self) -> None:
+        try:
+            self._fh.close()
+        except Exception:
+            pass
+
