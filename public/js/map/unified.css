@@ -137,17 +137,10 @@ html:has(.unified-map) .sl-menu-button{display:none}
 .esri-flow-btn.esri-flow-cad { border-color: #00242E; color: #00242E; background: #EEF4F2; }
 .esri-flow-btn.esri-flow-cad.active { background: #00242E; border-color: #00242E; color: #FFFFFF; }
 
-/* Keep county/city jurisdiction jump available in Data & Standards flows; tuck away during DWG crop */
+/* Keep county/city jurisdiction jump focused inside the Agency Standards workflow */
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls,
 .esri-arcgis-theme[data-map-flow="export"] .um-place-controls,
 .esri-arcgis-theme[data-map-flow="cad-viewer"] .um-place-controls { display: none; }
-.esri-arcgis-theme[data-map-flow="data"] .um-place-controls {
-  background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
-  padding: 5px 12px; margin-bottom: 0; gap: .5rem;
-}
-.esri-arcgis-theme[data-map-flow="data"] .um-place-controls label {
-  display: flex; align-items: center; gap: .4rem; font-size: .76rem; white-space: nowrap;
-}
-.esri-arcgis-theme[data-map-flow="data"] .um-place-controls select { min-height: 1.9rem; padding: .22rem .4rem; font-size: .8rem; }
 .esri-arcgis-theme[data-map-flow="standards"] .um-place-controls {
   background: #EAF4F0; border: 1px solid #96C2B5; border-top: none; padding: 9px 14px; margin-bottom: 0;
 }

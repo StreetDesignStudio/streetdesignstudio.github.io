@@ -217,7 +217,14 @@ def _decode_mvt_geometry(geom_type: int, cmds: list[int], z: int, tx: int, ty: i
     return None
 
 
-def decode_mvt_tile(raw: bytes, z: int, tx: int, ty: int) -> dict[str, list[dict[str, Any]]]:
+def decode_mvt_tile(
+    raw: bytes,
+    z: int,
+    tx: int,
+    ty: int,
+    *,
+    only_layers: set[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
     """Decode an uncompressed MVT protobuf tile into {layer_name: [GeoJSON Features]}."""
     layers: dict[str, list[dict[str, Any]]] = {}
     pos, end = 0, len(raw)
@@ -228,8 +235,9 @@ def decode_mvt_tile(raw: bytes, z: int, tx: int, ty: int) -> dict[str, list[dict
             ln, pos = _read_varint(raw, pos)
             lbuf = raw[pos : pos + ln]
             pos += ln
-            name, feats = _decode_mvt_layer(lbuf, z, tx, ty)
-            layers[name] = feats
+            name, feats = _decode_mvt_layer(lbuf, z, tx, ty, only_layers=only_layers)
+            if only_layers is None or name in only_layers:
+                layers[name] = feats
         elif wt == 2:
             ln, pos = _read_varint(raw, pos)
             pos += ln
@@ -242,7 +250,14 @@ def decode_mvt_tile(raw: bytes, z: int, tx: int, ty: int) -> dict[str, list[dict
     return layers
 
 
-def _decode_mvt_layer(buf: bytes, z: int, tx: int, ty: int) -> tuple[str, list[dict[str, Any]]]:
+def _decode_mvt_layer(
+    buf: bytes,
+    z: int,
+    tx: int,
+    ty: int,
+    *,
+    only_layers: set[str] | None = None,
+) -> tuple[str, list[dict[str, Any]]]:
     name = ""
     extent = 4096
     keys: list[str] = []
@@ -256,6 +271,8 @@ def _decode_mvt_layer(buf: bytes, z: int, tx: int, ty: int) -> tuple[str, list[d
             ln, pos = _read_varint(buf, pos)
             name = buf[pos : pos + ln].decode("utf-8", errors="replace")
             pos += ln
+            if only_layers is not None and name not in only_layers:
+                return name, []
         elif field == 2 and wt == 2:
             ln, pos = _read_varint(buf, pos)
             raw_feats.append(buf[pos : pos + ln])
@@ -279,6 +296,9 @@ def _decode_mvt_layer(buf: bytes, z: int, tx: int, ty: int) -> tuple[str, list[d
             pos += 4
         elif wt == 1:
             pos += 8
+
+    if only_layers is not None and name not in only_layers:
+        return name, []
 
     features: list[dict[str, Any]] = []
     for fbuf in raw_feats:

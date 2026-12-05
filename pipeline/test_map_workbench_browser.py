@@ -177,11 +177,14 @@ window.maplibregl = {
                 # 1. Verify ?q=Pasadena auto-populated location search
                 self.assertEqual(page.locator("#atlas-query").input_value(), "Pasadena")
 
-                # 2. Verify SDS Emerald flow bar, always-visible jurisdiction picker, and enabled Traffic signals preset
+                # 2. Verify SDS Emerald flow bar, Agency Standards jurisdiction picker, and enabled Traffic signals preset
                 active_bg = page.evaluate("getComputedStyle(document.querySelector('.esri-flow-btn.active')).backgroundColor")
                 self.assertEqual(active_bg, "rgb(0, 87, 74)", f"Expected SDS emerald active tab, got {active_bg}")
-                self.assertTrue(page.locator(".um-place-controls").is_visible(), "Jurisdiction controls must stay visible in Data flow")
+                self.assertFalse(page.locator("#atlas-county").is_visible(), "County filter must stay inside Agency Standards flow")
                 self.assertFalse(page.locator("[data-map-task='signals']").is_disabled(), "Traffic signals preset must be enabled")
+                page.click(".esri-flow-btn[data-flow='standards']")
+                self.assertTrue(page.locator("#atlas-county").is_visible(), "County filter must appear in Agency Standards flow")
+                page.click(".esri-flow-btn[data-flow='data']")
 
                 # 3. Verify Live Spatial Coordinate HUD shows WGS84 + CA State Plane Zone 5 ft
                 hud_text = page.locator("#map-spatial-hud").inner_text()

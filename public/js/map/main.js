@@ -34,7 +34,7 @@ async function start(){
   flowBar.className='esri-flow-bar';
   flowBar.setAttribute('aria-label','Map workflow mode');
   flowBar.innerHTML=`
-    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>Southern California Infrastructure · CAD Geometry</small></div>
+    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>Southern California Infrastructure · <a href="${urls.siteURL('poc/')}" style="color:inherit;font-weight:700;text-decoration:underline">LA Corridors POC ↗</a></small></div>
     <div class="esri-flow-tabs" role="tablist">
       <button type="button" role="tab" class="esri-flow-btn active" data-flow="data" aria-selected="true">1 · Data &amp; Layers</button>
       <button type="button" role="tab" class="esri-flow-btn" data-flow="standards" aria-selected="false">2 · Agency Standards</button>

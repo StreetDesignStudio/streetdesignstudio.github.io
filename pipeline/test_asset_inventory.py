@@ -396,6 +396,27 @@ class AssetInventoryTests(unittest.TestCase):
             httpd.shutdown()
             httpd.server_close()
 
+    def test_mapillary_sign_and_point_taxonomy_mapping(self):
+        from pipeline.asset_inventory.mapillary_cv import MAPILLARY_POINT_MAP, map_sign_value
+
+        self.assertEqual(map_sign_value("regulatory--stop--g1"), ("R1-1", None))
+        self.assertEqual(map_sign_value("regulatory--maximum-speed-limit-35--g2"), ("R2-1", "35 MPH"))
+        self.assertEqual(map_sign_value("regulatory--bicycles-only--g2"), ("R3-17", None))
+        self.assertEqual(map_sign_value("warning--pedestrians-crossing--g4"), ("W11-2", None))
+        mapped_types = {v[0] for v in MAPILLARY_POINT_MAP.values()}
+        for req in (
+            "fire_hydrant",
+            "streetlight",
+            "utility_pole",
+            "traffic_signal_cabinet",
+            "traffic_signal_head",
+            "pedestrian_signal_equipment",
+            "signpost",
+            "pavement_marking",
+            "crosswalk",
+        ):
+            self.assertIn(req, mapped_types)
+
 
 if __name__ == "__main__":
     unittest.main()
