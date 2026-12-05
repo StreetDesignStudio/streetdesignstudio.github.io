@@ -33,7 +33,7 @@ jobs:
       - name: Verify focused publication safeguards
         run: |
           python -m pip install Pillow lxml
-          python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py pipeline/test_illustration_layout.py pipeline/test_lane_placement_qa.py
+          python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py pipeline/test_illustration_layout.py pipeline/test_lane_placement_qa.py pipeline/test_search_embeddings.py
           python -m unittest pipeline.test_blocklab_legacy_assets
       - uses: actions/setup-node@v4
         with:
@@ -47,7 +47,9 @@ jobs:
           node --check public/blocklab/catalog-runtime.js
           node --check public/blocklab/catalog-vectors.js
           node --check public/blocklab/catalog-workspace.js
-          python -m py_compile pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
+          node pipeline/test_search_tasks.mjs
+          node pipeline/test_search_semantic.mjs
+          python -m py_compile pipeline/search_embeddings.py pipeline/test_search_embeddings.py pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true
         run: |
@@ -224,12 +226,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Cache section-embedding model
+        uses: actions/cache@v4
+        with:
+          path: .embedding-cache
+          key: search-embeddings-model-v1-${{ hashFiles('pipeline/search_embeddings.py') }}
+          restore-keys: |
+            search-embeddings-model-v1-
       - name: Build the site
         id: site_build
         run: |
-          python -m py_compile pipeline/publish_map_review.py pipeline/test_unified_map_browser.py
+          python -m pip install onnxruntime tokenizers numpy
+          python -m py_compile pipeline/publish_map_review.py pipeline/test_unified_map_browser.py pipeline/search_embeddings.py
           npm ci
           npm run build
+          python pipeline/search_embeddings.py --check --output dist/data/search-embeddings.json
       - name: Verify JS syntax, internal links, and bike citations
         run: |
           node pipeline/test_calculations.mjs

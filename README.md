@@ -32,8 +32,6 @@ GitHub Pages serves at most 1 GB per site. The configured layout uses:
 - **Media shards**: figures, sheet images, publication PDFs and downloads, served by `streetdesignstudio.github.io/streetdesign-media-1/` and `streetdesign-media-2/`. `data/reference/storage.json` maps folders to repositories. After the tests, `pipeline/media_shards.py` prepares the split build and checks each shard's size. On `main` it publishes a normal fast-forward commit on `gh-pages`, retaining earlier paths and Git history. The main site deploys only after every changed shard serves its new manifest. `MEDIA_TOKEN` needs the media repositories' contents and Pages permissions.
 - **Download-store fallback**: when media shards are not configured, `pipeline/asset_store.py` moves eligible large downloads to immutable, content-hashed release assets. Earlier assets remain available. Missing `MEDIA_TOKEN` retains the real unsplit media payload, which must pass the size budget.
 
-Old drzkid96.github.io/SoCal-Super-Standards/ links forward to the same page here.
-
 ### Rebuilding the reference site
 
 Install `pymupdf`, `pillow`, and `lxml` in the project Python environment. Run `python pipeline/manual_art.py` to prepare missing original chart pages, then run `npm ci` and `npm run build`. Astro prepares the editorial pages and tracked catalog in a staging directory. The published drawing catalog is sourced from `data/catalog/details.json`. Edit the source catalog and curated Markdown when updating drawings. Run `node pipeline/test_calculations.mjs` and `python3 pipeline/check_links.py` after building.
