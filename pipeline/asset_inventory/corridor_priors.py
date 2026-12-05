@@ -636,9 +636,19 @@ def fuse_leg_lane_config(
     edge_ft = park_sides_obs * PARKING_LANE_FT + bike_sides_obs * BIKE_LANE_FT
     max_phys_lanes = max(1 if one_way else 2, int(math.floor(max(12.0, w_curb - edge_ft) / MIN_TRAVEL_LANE_FT)))
 
-    # Weighted fusion: Aerial Z20 (0.90) dominates when striping is actually observed;
-    # curb-width + GIS prior (0.88/0.65) anchors unmarked/shadowed streets and enforces envelope!
-    w_img = LANE_SOURCE_WEIGHTS["aerial_z20_roadframe_cv"]
+    # Shadow / tree-canopy occlusion discounting:
+    # When dark building shadows (L < 55) or green tree canopy cover a large fraction of the roadway,
+    # discount aerial image weight smoothly so GIS + StreetEye 3D + curb width anchor the cross-section
+    # instead of falsely penalizing Prior-vs-Aerial agreement.
+    occ_frac = max(0.0, min(1.0, float(aerial_det.get("occlusion_fraction") or 0.0)))
+    shadow_frac = max(0.0, min(1.0, float(aerial_det.get("shadow_fraction") or 0.0)))
+    canopy_frac = max(0.0, min(1.0, float(aerial_det.get("canopy_fraction") or 0.0)))
+    vis_factor = max(0.20, min(1.0, 1.0 - max(0.0, occ_frac - 0.12) * 1.35))
+    occlusion_discounted = occ_frac >= 0.25
+
+    # Weighted fusion: Aerial Z20 (0.90 * vis_factor) dominates on clear sunny pavement;
+    # curb-width + GIS prior (0.88/0.65) takes over smoothly on tree/shadow-occluded streets!
+    w_img = round(LANE_SOURCE_WEIGHTS["aerial_z20_roadframe_cv"] * vis_factor, 3)
     w_prior = 0.65
     has_aerial_striping = (dycl is not None) or (len(lane_lines) >= 1)
     prior_total = int(leg_prior["expected_through_lanes"]) + (1 if leg_prior["left_turn_pocket_prior"] else 0)
@@ -657,20 +667,29 @@ def fuse_leg_lane_config(
         est_lane_w_ft = round_half(max(MIN_TRAVEL_LANE_FT, min(MAX_TRAVEL_LANE_FT, (w_curb - edge_ft) / max(1, fused_lanes))))
         total_allocated_ft = round_half(fused_lanes * est_lane_w_ft + edge_ft)
 
-    # Compute Prior vs. Image Reading agreement (0.0 .. 1.0)
+    # Compute Prior vs. Image Reading agreement (0.0 .. 1.0), discounting missing-paint penalties
+    # proportionally when heavy shadow/canopy occlusion hides the pavement.
+    def _miss_score(clear_penalty: float) -> float:
+        if not occlusion_discounted:
+            return clear_penalty
+        return round(clear_penalty * vis_factor + 0.80 * (1.0 - vis_factor), 3)
+
     checks: list[float] = []
     if has_aerial_striping:
         lane_diff = abs(obs_total_lanes - prior_total)
-        checks.append(1.0 if lane_diff == 0 else (0.75 if lane_diff == 1 else 0.40))
+        raw_lane_ok = 1.0 if lane_diff == 0 else (0.75 if lane_diff == 1 else _miss_score(0.40))
+        checks.append(raw_lane_ok)
     if leg_prior["expected_dycl_weight"] >= 0.65:
-        checks.append(1.0 if dycl is not None else 0.35)
+        checks.append(1.0 if dycl is not None else _miss_score(0.35))
     if leg_prior["expected_crosswalk_weight"] >= 0.70:
-        checks.append(1.0 if has_cw else 0.35)
+        checks.append(1.0 if has_cw else _miss_score(0.35))
     if leg_prior["expected_stop_bar_weight"] >= 0.75:
-        checks.append(1.0 if has_sb else 0.55)
+        checks.append(1.0 if has_sb else _miss_score(0.55))
     agreement = round(sum(checks) / len(checks), 2) if checks else 0.75
 
     notes: list[str] = []
+    if occlusion_discounted:
+        notes.append(f"shadow_canopy_occlusion_{int(round(occ_frac * 100))}pct")
     if has_aerial_striping and abs(obs_total_lanes - prior_total) <= 1:
         notes.append("aerial_confirms_lane_prior")
     elif not has_aerial_striping:
@@ -699,6 +718,114 @@ def fuse_leg_lane_config(
         "has_stop_bar_observed": has_sb,
         "bike_lane_sides": bike_sides_obs or (1 if leg_prior["bike_lane_prior"] and one_way else (2 if leg_prior["bike_lane_prior"] else 0)),
         "parking_lane_sides": park_sides_obs or ((1 if leg_prior["parking_left_prior"] else 0) + (1 if leg_prior["parking_right_prior"] else 0)),
+        "left_turn_pocket": bool(leg_prior["left_turn_pocket_prior"]),
+        "occlusion_fraction": round(occ_frac, 3),
+        "shadow_fraction": round(shadow_frac, 3),
+        "canopy_fraction": round(canopy_frac, 3),
+        "aerial_effective_weight": w_img,
+        "shadow_canopy_discounted": occlusion_discounted,
         "prior_vs_image_agreement": agreement,
         "field_notes": notes,
     }
+
+
+def _clean_inter_street_token(raw: str) -> str:
+    """Normalize an intersection-label street token (e.g. 'LAUREL AV' -> 'Laurel Ave')."""
+    import re
+    s = re.sub(r"\([^)]*\)", "", str(raw or "")).strip(" .,-")
+    if not s or re.search(r"control\s*#\d+|signal\s*#\d+|f/s\s*\d+", s, re.I):
+        return ""
+    # Strip trailing direction modifiers like 'E/O', 'W/O', 'N/O', 'S/O', 'BET'
+    s = re.sub(r"\b(E/O|W/O|N/O|S/O|N/B|S/B|E/B|W/B|BET)\b\.?", "", s, flags=re.I)
+    s = " ".join(s.split()).strip(" .,-")
+    if not s:
+        return ""
+    repl = {
+        "BL": "Blvd", "BLVD": "Blvd", "AV": "Ave", "AVE": "Ave",
+        "ST": "St", "RD": "Rd", "DR": "Dr", "LN": "Ln", "PL": "Pl",
+        "CT": "Ct", "CIR": "Cir", "WY": "Way", "WAY": "Way",
+        "CYN": "Cyn", "PKWY": "Pkwy", "HWY": "Hwy", "FWY": "Fwy", "FRWY": "Fwy",
+    }
+    words = []
+    for w in s.split():
+        u = w.upper().rstrip(".")
+        if u in repl:
+            words.append(repl[u])
+        elif u in ("N", "S", "E", "W", "SR", "US", "I"):
+            words.append(u)
+        else:
+            words.append(w.capitalize())
+    return " ".join(words)
+
+
+def fill_missing_leg_street_names(
+    legs: list[dict[str, Any]],
+    intersection_name: str,
+    corridor_name: str = "",
+) -> None:
+    """Fill blank leg street_name fields by inheriting from opposite legs or the intersection label
+    (e.g. 'LAUREL AV / SUNSET BL') whenever a CAMS leg probe misses FullName."""
+    if not legs:
+        return
+
+    # 1. Opposite-leg inheritance (~180° ± 32°) when one side of the same street was named by CAMS
+    for lg in legs:
+        if str(lg.get("street_name") or "").strip():
+            continue
+        hdg = float(lg.get("hdg") or 0.0)
+        best_name = ""
+        best_diff = 33.0
+        for other in legs:
+            oname = str(other.get("street_name") or "").strip()
+            if not oname:
+                continue
+            opp_diff = angle_diff_deg((hdg + 180.0) % 360.0, float(other.get("hdg") or 0.0), undirected=False)
+            if opp_diff < best_diff:
+                best_diff = opp_diff
+                best_name = oname
+        if best_name:
+            lg["street_name"] = best_name
+
+    # 2. Parse distinct street names from intersection_name (e.g. "LAUREL AV / SUNSET BL")
+    parts = [p for p in (_clean_inter_street_token(tok) for tok in str(intersection_name or "").split("/")) if p]
+    dedup_parts: list[str] = []
+    for p in parts:
+        key = p.lower().split()[0]
+        if not any(d.lower().split()[0] == key for d in dedup_parts):
+            dedup_parts.append(p)
+    if not dedup_parts:
+        return
+
+    # Identify which parsed street matches already-named legs (usually the main corridor)
+    named_legs = [lg for lg in legs if str(lg.get("street_name") or "").strip()]
+    for lg in legs:
+        if str(lg.get("street_name") or "").strip():
+            continue
+        hdg = float(lg.get("hdg") or 0.0)
+        if named_legs:
+            # Find closest named leg bearing
+            same_axis = [o for o in named_legs if angle_diff_deg(hdg, float(o.get("hdg") or 0.0), undirected=True) <= 32.0]
+            if same_axis:
+                lg["street_name"] = str(same_axis[0]["street_name"]).strip()
+                continue
+            # Perpendicular to already-named street(s) -> inherit the OTHER street from intersection_name!
+            existing_tokens = {
+                w
+                for o in named_legs
+                for w in str(o.get("street_name") or "").lower().split()
+                if len(w) >= 3 and w not in ("blvd", "ave", "street", "road", "drive")
+            }
+            if corridor_name:
+                existing_tokens.update(
+                    w for w in corridor_name.lower().split()
+                    if len(w) >= 3 and w not in ("blvd", "ave", "street", "road", "drive")
+                )
+            other_cand = next(
+                (p for p in dedup_parts if not any(tok in p.lower() for tok in existing_tokens)),
+                "",
+            )
+            if other_cand:
+                lg["street_name"] = other_cand
+        else:
+            # No leg was named by CAMS; pick cross/corridor name cleanly if 1-2 streets parsed
+            lg["street_name"] = dedup_parts[0]

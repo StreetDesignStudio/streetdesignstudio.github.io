@@ -22,23 +22,23 @@
     },
     "pipeline/asset_inventory/aerial_cv.py": {
       "before": "cd5831d3df6be8f6475a5d96e7534c5db2c381cd06c027381a8b13cb7416e2cd",
-      "after": "d74389a67e65a3a345d19cfd1e6663e22071929e85889932fbc0b2e0fb1131fd"
+      "after": "41424408160911e600f73964d5e0a3f43f075e65db6bb0349dded282773ce9e3"
     },
     "pipeline/asset_inventory/area_extractor.py": {
       "before": null,
-      "after": "1cb26aa5ecd2bc02ac92ba77ade8fef2b84c28c45ff0ba6add816a93fac47fe8"
+      "after": "ad5ffb91943bc2717f2fa17ef6be3c54032a7cf981737dc6e76c925e12d9c905"
     },
     "pipeline/asset_inventory/corridor_priors.py": {
       "before": null,
-      "after": "0cdeef9a5b285acb5a08593f3c911acc7cf0cfd9d9d419f3425d4e13367aeacf"
+      "after": "4607dc37f4856d12dbc347995e45b079b535f6f682c1ff08ccb65be80b8ecf38"
     },
     "pipeline/asset_inventory/la_corridors_poc.py": {
       "before": "9cdc6b66c52d102917689854599274c2e36da4a963c8c9e0838374c500daa15c",
-      "after": "7e0e7ffbf7efc33434a68e4adebd0413e1e6d211963ac91ebf9eb91aa564eec4"
+      "after": "e84cf089d4fd0f19cbb983a29362044fc0f1baad4cba4638e9bbc396741eb7a1"
     },
     "pipeline/asset_inventory/map_database.py": {
       "before": null,
-      "after": "2d7d3e42ae323d114cf1abc7e2cfaeabe40af311dc0658e072ed722de590482f"
+      "after": "37e398d0cbfdf5940bd1d7d616b52ba0993a022bdd2e602bed6a72d6d9d9982f"
     },
     "pipeline/asset_inventory/normalize.py": {
       "before": "bc6cdf7f219ecc60f3d5d72ce34daf7befeb1375a06ed9f8ecb96c04695bf265",
@@ -50,7 +50,7 @@
     },
     "pipeline/test_asset_inventory.py": {
       "before": "41e2adb11f2665f529bdec7b4d610b4505af75f3116cc0e5ab081360964fa687",
-      "after": "64d92965ebc047d41dfe5430b41d8f45de404eaa8f77d9c7a456ec4ea66e0194"
+      "after": "3f40485e46369b8b2f9925ebf0ef4e30bdc5dfc75fd10ccf926e884b365d3c0d"
     },
     "pipeline/test_homepage_workbench_browser.py": {
       "before": "158e98a7959cfc95ea901294705233ed10c0d233f1877ed90bc39729e41ef320",
@@ -70,11 +70,11 @@
     },
     "public/data/map-extracted-db/intersections.geojson": {
       "before": null,
-      "after": "1b75eb95599ef1b27a9ec94965eda851c4b0e297203c1568194e76cf600735ea"
+      "after": "ad20b2ef58e515f6933e5ccbf03068d95505f764ec6acde130014d836ab54cfb"
     },
     "public/data/map-extracted-db/manifest.json": {
       "before": null,
-      "after": "89b2711f66642fbdc66d321305fd1b0fcdb6b824213cb212ab7b51012a5b72f4"
+      "after": "2b997c6e316ba9700ed0eed8e7068180934b1759a07c3f7b703321753bc1795e"
     },
     "public/js/home-workbench.js": {
       "before": "b0d1223083b081cc62acadbb8dbd8f0905eb0369d64fad7ad1cf1b6f5a86b6d8",
@@ -102,11 +102,11 @@
     },
     "public/poc/cesar-chavez-ave/existing-conditions.geojson": {
       "before": "743d0ec1ba1b95c6920e22141c80d39e0b5f797fe2995ba2d9c86b9a6b4fb683",
-      "after": "2cc41f3648b1bd967c1fa0093b96c229d4348be05a0f9542220dab506ce961de"
+      "after": "d7ffde9a8e266365df63b9f01b59f7f21822b0603b6ff860aa3c63b19df273ff"
     },
     "public/poc/cesar-chavez-ave/qa-report.json": {
       "before": "b3fac7367faca5bbdab1080a58f250d96edab08c2559bbf70be471fa885f23e8",
-      "after": "bec18ede6bcb975c7156b08c73ecad974e8af396282077b2c1b7a6b1486b6625"
+      "after": "a0ecb64d00d689536d49687f433c3ad441692b240507253fc988b08b190fed62"
     },
     "public/poc/cesar-chavez-ave/raw-observations.geojson": {
       "before": "1851bc04cb7e384b1b99e39b6425b65395eb38fc70e45b6736155beed3ce0d71",
@@ -114,31 +114,31 @@
     },
     "public/poc/corridors-index.json": {
       "before": "12d4a8f9ca8cae096a28829d49a1e601009405e0d7c466223d6cf0887b7d6289",
-      "after": "2c3c79a8af99800c16866ded3e0458bfa304395c456d6c8c8c96e1ab8a96ddd0"
+      "after": "1bcd868c4174f5e8bfc4d9a7605f0efd178edd61930ac4c0e6b8b9bec98e1353"
     },
     "public/poc/index.html": {
       "before": "9097c146db453a8ed52f3dab6d5bd86a28e4070ba4bd9d833bd9c17003935641",
-      "after": "66ebc7da35ab19960b6516e6d89321771879a893d0e01f1530047e73ba44384f"
+      "after": "e0d308ed9401559c87f9fe3134608b8a49ed51cd2f082e4c930837e23dd29268"
     },
     "public/poc/sunset-blvd/blocklab-transfer.json": {
       "before": "86b18d78dcfb48fe3f119a2f1dda548863de272be5e54c5fb219e756a4331a65",
-      "after": "c23712a37db3145da58a112f67b5a0e2e5b21a96c34764ed00def0d5111fad24"
+      "after": "628ba09895ec8e005462a743e31b1072a23c5ea9b9be0ab4da7925fd272bd298"
     },
     "public/poc/sunset-blvd/existing-conditions.dxf": {
       "before": "bfcf5ab79d3002626560315756d3f9ccfadd30823d9b5b7620a780ffc34f5996",
-      "after": "6cfa6b3b7b18a7a37ad72187ac49eeb97a69e86f914fa17ab574dfe1bbc33e9b"
+      "after": "1fc6a3452d762384ac169166a4d74a2a09005c56a9910597c9f5a6a9f36cce08"
     },
     "public/poc/sunset-blvd/existing-conditions.geojson": {
       "before": "3f6558ad437c7a20d32d6f7528ca85e099847aaaf3ecc922b0bc4135777395f6",
-      "after": "51ef08d8e1687e35e73c009d1fb29e18a86a336d4f3c4321126083fec46b46b1"
+      "after": "2fd7b0aad2465fa4dba710cd7c3056b60057bd5816d15a16007c53e1c6067b73"
     },
     "public/poc/sunset-blvd/qa-report.json": {
       "before": "b9ba8031f581c985fa3620291101eb8a193c60f26488ee6467421edb8f226fae",
-      "after": "7b475f32fba01efe6f9bce9b97d0836f6e2436a2af47efe38a524ec92225ba3f"
+      "after": "0671a7c9c94838176e4686a6b4cd7f02eccbddfa41f3f1ab99f595e1ff0d7958"
     },
     "public/poc/sunset-blvd/raw-observations.geojson": {
       "before": "5d1ccfb1ae71581ac3f69cba76bb19867d14cf09f20ada8476856ad3c9318ee2",
-      "after": "dae6fc935ea7f0ab9227825f304b680ddb4f0ac36e1086ab4adb2eefc2a879b1"
+      "after": "c3da85bf7945ef30d0cd6f1e6bbc19d0606b7162f53ebcb4116636818c8480a7"
     },
     "public/poc/westwood-blvd/blocklab-transfer.json": {
       "before": "7511538a4c8f6018396c6d262a86d01487fc3cfb34f8c8ef50542fb3aa5208b7",
@@ -154,7 +154,7 @@
     },
     "public/poc/westwood-blvd/qa-report.json": {
       "before": "994de85a905322a41df1180b1c096734c1d667740864cefab7aefe3c7f220c96",
-      "after": "1847af59fe49b97d1cb08f26054b44fdef474172c948ff416d6d7a3d96572557"
+      "after": "40839d4dfc0df1083ce8b398f157e31475c50b64f5be0f449cd9ac849d612661"
     },
     "public/poc/westwood-blvd/raw-observations.geojson": {
       "before": "db935adbc439474b0e6de7f6ca7029589af72dd008cbf248f30aef8bd180343e",
@@ -195,5 +195,5 @@
       "source": "data/reference/home-page-remake-patches.json"
     }
   ],
-  "checksum": "43d38bbaf5511e67db164d5ebc7dfdd37f8a9ed038ebebf48123fbf087031db0"
+  "checksum": "a195b08ba271b86510b05afc9f4df63ef7ab9bd5bbde2d06eeb915594f847595"
 }

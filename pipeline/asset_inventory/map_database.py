@@ -22,19 +22,30 @@ DEFAULT_DB_ROOT = ROOT / "public/data/map-extracted-db"
 
 def _compact_leg(leg: dict[str, Any]) -> dict[str, Any]:
     """Keep compact, high-signal per-leg lane config fields for fast browser map loading."""
+    fused_lanes = leg.get("fused_lanes")
+    if fused_lanes is None:
+        fused_lanes = leg.get("fused_lane_count")
+    bike_sides = int(leg.get("bike_lane_sides") or 0)
+    park_sides = int(leg.get("parking_lane_sides") or 0)
+    tpl = str(leg.get("expected_template") or "")
+    has_lt = bool(leg.get("left_turn_pocket") or leg.get("left_turn_pocket_prior") or ("+LT+" in tpl))
     return {
         "leg_dir": leg.get("leg_dir", ""),
         "leg_hdg_deg": leg.get("leg_hdg_deg"),
         "street_name": leg.get("street_name", ""),
         "curb_to_curb_ft": leg.get("curb_to_curb_ft"),
         "approach_control": leg.get("approach_control", ""),
-        "fused_lane_count": leg.get("fused_lane_count"),
-        "expected_template": leg.get("expected_template", ""),
+        "fused_lane_count": int(fused_lanes) if fused_lanes is not None else None,
+        "expected_template": tpl,
         "prior_vs_image_agreement": leg.get("prior_vs_image_agreement"),
         "one_way": bool(leg.get("one_way", False)),
         "divided_carriageway": bool(leg.get("divided_carriageway", False)),
-        "bike_lane": bool(leg.get("bike_lane_prior", False)),
-        "left_turn_pocket": bool(leg.get("left_turn_pocket_prior", False)),
+        "bike_lane_sides": bike_sides,
+        "parking_lane_sides": park_sides,
+        "bike_lane": bool(bike_sides > 0 or leg.get("bike_lane_prior") or leg.get("bike_lane")),
+        "left_turn_pocket": has_lt,
+        "occlusion_fraction": float(leg.get("occlusion_fraction") or 0.0),
+        "shadow_canopy_discounted": bool(leg.get("shadow_canopy_discounted", False)),
     }
 
 

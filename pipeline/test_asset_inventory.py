@@ -874,6 +874,76 @@ class AssetInventoryTests(unittest.TestCase):
             wv = [f for f in feats if "WILSHIRE" in f["properties"]["name"]][0]
             self.assertTrue(wv["properties"]["inspector_passed"], "Verified 28/28 record must never be downgraded")
 
+    def test_hardening_occlusion_naming_tile_and_db_mapping(self):
+        import numpy as np
+        from pipeline.asset_inventory.aerial_cv import _is_valid_imagery_tile
+        from pipeline.asset_inventory.corridor_priors import (
+            build_leg_lane_prior,
+            fill_missing_leg_street_names,
+            fuse_leg_lane_config,
+        )
+        from pipeline.asset_inventory.map_database import _compact_leg
+
+        # 1. Placeholder tile guard
+        flat = np.full((256, 256, 3), 215, dtype=np.uint8)
+        self.assertFalse(_is_valid_imagery_tile(flat))
+        textured = np.random.default_rng(7).integers(40, 210, size=(256, 256, 3), dtype=np.uint8)
+        self.assertTrue(_is_valid_imagery_tile(textured))
+
+        # 2. Cross-street naming fallback from intersection label + opposite leg
+        legs = [
+            {"hdg": 90.0, "street_name": "W Sunset Blvd"},
+            {"hdg": 270.0, "street_name": ""},
+            {"hdg": 180.0, "street_name": "N Laurel Ave"},
+            {"hdg": 0.0, "street_name": ""},
+        ]
+        fill_missing_leg_street_names(legs, "LAUREL AV / SUNSET BL", corridor_name="Sunset Blvd")
+        self.assertEqual(legs[1]["street_name"], "W Sunset Blvd")
+        self.assertEqual(legs[3]["street_name"], "N Laurel Ave")
+
+        legs2 = [
+            {"hdg": 90.0, "street_name": "W Sunset Blvd"},
+            {"hdg": 270.0, "street_name": "W Sunset Blvd"},
+            {"hdg": 0.0, "street_name": ""},
+        ]
+        fill_missing_leg_street_names(legs2, "LAUREL AV / SUNSET BL", corridor_name="Sunset Blvd")
+        self.assertEqual(legs2[2]["street_name"], "Laurel Ave")
+
+        # 3. Shadow/canopy confidence discounting shifts weight toward GIS prior & protects agreement
+        prior = build_leg_lane_prior(
+            {"hdg": 90.0, "half_w": 36.0, "divided_carriageway": False},
+            approach_control="signal",
+            intersection_control="signalized",
+            street_class="Primary",
+            street_name="W Sunset Blvd",
+            walkbike_facility="Lane",
+            tmc_left_vol=220,
+            has_ramp_left=True,
+            has_ramp_right=True,
+        )
+        clear_miss = fuse_leg_lane_config(
+            prior,
+            {"crosswalk": None, "stop_bar": None, "dycl": None, "lane_lines": [], "occlusion_fraction": 0.05},
+        )
+        shaded_miss = fuse_leg_lane_config(
+            prior,
+            {"crosswalk": None, "stop_bar": None, "dycl": None, "lane_lines": [], "occlusion_fraction": 0.62, "shadow_fraction": 0.40, "canopy_fraction": 0.22},
+        )
+        self.assertFalse(clear_miss["shadow_canopy_discounted"])
+        self.assertTrue(shaded_miss["shadow_canopy_discounted"])
+        self.assertLess(shaded_miss["aerial_effective_weight"], clear_miss["aerial_effective_weight"])
+        self.assertGreater(shaded_miss["prior_vs_image_agreement"], clear_miss["prior_vs_image_agreement"])
+
+        # 4. map_database._compact_leg maps fused_lanes, bike_lane_sides, left_turn_pocket, occlusion cleanly
+        compact = _compact_leg(shaded_miss)
+        self.assertEqual(compact["fused_lane_count"], shaded_miss["fused_lanes"])
+        self.assertIsNotNone(compact["fused_lane_count"])
+        self.assertTrue(compact["bike_lane"])
+        self.assertGreater(compact["bike_lane_sides"], 0)
+        self.assertTrue(compact["left_turn_pocket"])
+        self.assertTrue(compact["shadow_canopy_discounted"])
+        self.assertAlmostEqual(compact["occlusion_fraction"], 0.62, places=2)
+
 
 if __name__ == "__main__":
     unittest.main()

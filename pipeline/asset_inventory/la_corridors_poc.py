@@ -1109,6 +1109,8 @@ def generate_la_corridors_poc(
                         best_score, best_fn, best_ct = sc, fn, ct
                 lg["street_name"] = best_fn
                 lg["street_class"] = best_ct
+            from .corridor_priors import fill_missing_leg_street_names
+            fill_missing_leg_street_names(legs, str(tgt.get("name") or ""), corridor_name=str(cfg.get("name") or ""))
 
             # 2A. Weighted Intersection Control Classification (GIS + Mapillary 3D CV)
             near_stops = [obj for _xy, obj in _query_point_grid(c_xy, stops_grid, radius_ft=95.0)]

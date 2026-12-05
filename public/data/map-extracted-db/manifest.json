@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-05T21:55:51Z",
+  "updated_at": "2026-12-05T22:36:12Z",
   "database_role": "Canonical Street Design Studio Verified Control, Lane & CAD Map Database",
   "source_weights": {
     "control": {
@@ -25,15 +25,15 @@
   "totals": {
     "regions": 4,
     "intersections": 373,
-    "cad_assets": 17004,
+    "cad_assets": 16635,
     "control_breakdown": {
       "all_way_stop": 3,
-      "pedestrian_signal": 4,
-      "signalized": 222,
+      "pedestrian_signal": 9,
+      "signalized": 217,
       "two_way_stop": 143,
       "yield_controlled": 1
     },
-    "prior_vs_image_agreement_pct": 70.8,
+    "prior_vs_image_agreement_pct": 79.2,
     "all_regions_inspector_passed": true
   },
   "regions": [
@@ -54,9 +54,9 @@
       },
       "inspector_passed": true,
       "inspector_invariants": 28,
-      "prior_vs_image_agreement_pct": 73.9,
+      "prior_vs_image_agreement_pct": 83.2,
       "source_mode": "python_z20_mapillary_gis_fusion",
-      "updated_at": "2026-12-05T21:41:17Z",
+      "updated_at": "2026-12-05T22:35:57Z",
       "poc_url": "/poc/?corridor=cesar-chavez-ave"
     },
     {
@@ -75,9 +75,9 @@
       },
       "inspector_passed": true,
       "inspector_invariants": 28,
-      "prior_vs_image_agreement_pct": 69.8,
+      "prior_vs_image_agreement_pct": 82.7,
       "source_mode": "python_z20_mapillary_gis_fusion",
-      "updated_at": "2026-12-05T21:55:51Z"
+      "updated_at": "2026-12-05T22:36:12Z"
     },
     {
       "slug": "sunset-blvd",
@@ -89,19 +89,19 @@
         34.098359
       ],
       "intersection_count": 274,
-      "cad_asset_count": 12528,
+      "cad_asset_count": 12159,
       "control_breakdown": {
         "all_way_stop": 3,
-        "pedestrian_signal": 3,
-        "signalized": 151,
+        "pedestrian_signal": 8,
+        "signalized": 146,
         "two_way_stop": 116,
         "yield_controlled": 1
       },
       "inspector_passed": true,
       "inspector_invariants": 28,
-      "prior_vs_image_agreement_pct": 69.4,
+      "prior_vs_image_agreement_pct": 77.9,
       "source_mode": "python_z20_mapillary_gis_fusion",
-      "updated_at": "2026-12-05T21:41:17Z",
+      "updated_at": "2026-12-05T22:35:57Z",
       "poc_url": "/poc/?corridor=sunset-blvd"
     },
     {
@@ -122,9 +122,9 @@
       },
       "inspector_passed": true,
       "inspector_invariants": 28,
-      "prior_vs_image_agreement_pct": 78.3,
+      "prior_vs_image_agreement_pct": 82.4,
       "source_mode": "python_z20_mapillary_gis_fusion",
-      "updated_at": "2026-12-05T21:41:17Z",
+      "updated_at": "2026-12-05T22:35:57Z",
       "poc_url": "/poc/?corridor=westwood-blvd"
     }
   ]

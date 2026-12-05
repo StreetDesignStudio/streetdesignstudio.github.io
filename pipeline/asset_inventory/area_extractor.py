@@ -461,6 +461,8 @@ def extract_map_selection(
                     best_d, best_fn, best_ct = d, fn, ct
             lg["street_name"] = best_fn
             lg["street_class"] = best_ct
+        from .corridor_priors import fill_missing_leg_street_names
+        fill_missing_leg_street_names(legs, str(inter.get("name") or ""))
 
         dom_hdg = _dominant_bearing_at(c_xy, all_cl_meta)
         stops_near = [obj for _xy, obj in _query_point_grid(c_xy, stops_grid, radius_ft=95.0, cell_ft=200.0)]

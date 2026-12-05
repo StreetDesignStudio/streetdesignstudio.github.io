@@ -52,7 +52,7 @@
     }
   },
   "imagery_cv_summary": {
-    "mapillary_streetview_photos_indexed": 7569,
+    "mapillary_streetview_photos_indexed": 8769,
     "mapillary_3d_cv_features": 1732,
     "mapillary_by_type": {
       "crosswalk": 89,
@@ -202,7 +202,7 @@
         "signalized": 39,
         "two_way_stop": 16
       },
-      "mean_prior_vs_image_agreement": 0.74
+      "mean_prior_vs_image_agreement": 0.83
     }
   },
   "intersections": [
@@ -239,16 +239,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 9.5,
-          "allocated_width_ft": 74.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 74.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.82,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.518,
+          "shadow_fraction": 0.018,
+          "canopy_fraction": 0.516,
+          "aerial_effective_weight": 0.416,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -271,15 +278,22 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.69,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.66,
+          "shadow_fraction": 0.279,
+          "canopy_fraction": 0.465,
+          "aerial_effective_weight": 0.244,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.84,
           "field_notes": [
+            "shadow_canopy_occlusion_66pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
         {
           "leg_dir": "SE",
           "leg_hdg_deg": 135.5,
-          "street_name": "",
+          "street_name": "Sunset Blvd",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 75.5,
@@ -295,8 +309,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.676,
+          "shadow_fraction": 0.104,
+          "canopy_fraction": 0.651,
+          "aerial_effective_weight": 0.224,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -311,16 +332,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Bike, Transit)",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 67.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 75.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.719,
+          "shadow_fraction": 0.314,
+          "canopy_fraction": 0.581,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_72pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -351,7 +379,7 @@
         {
           "leg_dir": "NW",
           "leg_hdg_deg": 315.5,
-          "street_name": "",
+          "street_name": "W Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "free_flow",
           "curb_to_curb_ft": 71.5,
@@ -367,8 +395,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 2,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.671,
+          "shadow_fraction": 0.076,
+          "canopy_fraction": 0.651,
+          "aerial_effective_weight": 0.231,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -383,16 +418,23 @@
           "divided_carriageway": false,
           "expected_template": "1+1 (Transit)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 11.5,
-          "allocated_width_ft": 34.5,
+          "fused_lanes": 2,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 27.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.543,
+          "shadow_fraction": 0.127,
+          "canopy_fraction": 0.471,
+          "aerial_effective_weight": 0.386,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.68,
           "field_notes": [
+            "shadow_canopy_occlusion_54pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -415,8 +457,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.573,
+          "shadow_fraction": 0.055,
+          "canopy_fraction": 0.555,
+          "aerial_effective_weight": 0.35,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_57pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -439,8 +488,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.881,
+          "shadow_fraction": 0.663,
+          "canopy_fraction": 0.588,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_88pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         }
@@ -479,16 +535,23 @@
           "divided_carriageway": false,
           "expected_template": "3+LT+3",
           "aerial_observed_lanes": 6,
-          "fused_lanes": 6,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 77.0,
+          "fused_lanes": 7,
+          "est_lane_width_ft": 9.5,
+          "allocated_width_ft": 77.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.411,
+          "shadow_fraction": 0.034,
+          "canopy_fraction": 0.394,
+          "aerial_effective_weight": 0.546,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_41pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -503,16 +566,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 50.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.546,
+          "shadow_fraction": 0.123,
+          "canopy_fraction": 0.472,
+          "aerial_effective_weight": 0.382,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_55pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -527,16 +597,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 48.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 56.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.656,
+          "shadow_fraction": 0.209,
+          "canopy_fraction": 0.608,
+          "aerial_effective_weight": 0.249,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_66pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -551,16 +628,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 75.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 80.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.504,
+          "shadow_fraction": 0.004,
+          "canopy_fraction": 0.502,
+          "aerial_effective_weight": 0.433,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_50pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -606,8 +690,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.4,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.473,
+          "shadow_fraction": 0.054,
+          "canopy_fraction": 0.452,
+          "aerial_effective_weight": 0.471,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.59,
+          "field_notes": [
+            "shadow_canopy_occlusion_47pct"
+          ]
         },
         {
           "leg_dir": "SE",
@@ -620,16 +712,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 73.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 71.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.637,
+          "shadow_fraction": 0.01,
+          "canopy_fraction": 0.628,
+          "aerial_effective_weight": 0.272,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_64pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -644,16 +743,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (1-Side Parking)",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 10.5,
-          "allocated_width_ft": 73.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 75.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.592,
+          "shadow_fraction": 0.007,
+          "canopy_fraction": 0.589,
+          "aerial_effective_weight": 0.327,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -676,8 +782,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.544,
+          "shadow_fraction": 0.064,
+          "canopy_fraction": 0.54,
+          "aerial_effective_weight": 0.385,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_54pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -715,16 +828,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Parking, Transit)",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 67.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 2,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.516,
+          "shadow_fraction": 0.006,
+          "canopy_fraction": 0.513,
+          "aerial_effective_weight": 0.419,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.67,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -732,7 +852,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 22.5,
-          "street_name": "",
+          "street_name": "Hill St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 50.5,
@@ -748,6 +868,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.228,
+          "shadow_fraction": 0.153,
+          "canopy_fraction": 0.131,
+          "aerial_effective_weight": 0.769,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.55,
           "field_notes": [
             "unmarked_or_occluded_using_curb_prior"
@@ -756,7 +882,7 @@
         {
           "leg_dir": "NW",
           "leg_hdg_deg": 305.0,
-          "street_name": "",
+          "street_name": "W Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "free_flow",
           "curb_to_curb_ft": 34.5,
@@ -772,8 +898,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.403,
+          "shadow_fraction": 0.042,
+          "canopy_fraction": 0.38,
+          "aerial_effective_weight": 0.556,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_40pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -796,8 +929,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.38,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.336,
+          "shadow_fraction": 0.112,
+          "canopy_fraction": 0.293,
+          "aerial_effective_weight": 0.638,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.5,
           "field_notes": [
+            "shadow_canopy_occlusion_34pct",
             "expected_dycl_faded_or_occluded"
           ]
         }
@@ -828,7 +968,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 23.0,
-          "street_name": "",
+          "street_name": "N Broadway",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 69.0,
@@ -836,16 +976,23 @@
           "divided_carriageway": false,
           "expected_template": "3+LT+3",
           "aerial_observed_lanes": 6,
-          "fused_lanes": 6,
-          "est_lane_width_ft": 11.5,
-          "allocated_width_ft": 69.0,
+          "fused_lanes": 7,
+          "est_lane_width_ft": 10.0,
+          "allocated_width_ft": 70.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.59,
+          "shadow_fraction": 0.234,
+          "canopy_fraction": 0.5,
+          "aerial_effective_weight": 0.329,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -860,16 +1007,23 @@
           "divided_carriageway": false,
           "expected_template": "3+LT+3",
           "aerial_observed_lanes": 8,
-          "fused_lanes": 8,
-          "est_lane_width_ft": 12.0,
-          "allocated_width_ft": 96.0,
+          "fused_lanes": 7,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 94.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.82,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.409,
+          "shadow_fraction": 0.01,
+          "canopy_fraction": 0.407,
+          "aerial_effective_weight": 0.549,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_41pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -884,16 +1038,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 10.5,
-          "allocated_width_ft": 81.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 83.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.485,
+          "shadow_fraction": 0.015,
+          "canopy_fraction": 0.478,
+          "aerial_effective_weight": 0.457,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_48pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -916,8 +1077,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.569,
+          "shadow_fraction": 0.145,
+          "canopy_fraction": 0.52,
+          "aerial_effective_weight": 0.354,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_57pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -948,7 +1116,7 @@
         {
           "leg_dir": "N",
           "leg_hdg_deg": 22.0,
-          "street_name": "",
+          "street_name": "N New High St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 44.0,
@@ -956,16 +1124,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 44.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.393,
+          "shadow_fraction": 0.068,
+          "canopy_fraction": 0.357,
+          "aerial_effective_weight": 0.568,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_39pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -988,8 +1163,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.74,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.446,
+          "shadow_fraction": 0.002,
+          "canopy_fraction": 0.446,
+          "aerial_effective_weight": 0.504,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
+          "field_notes": [
+            "shadow_canopy_occlusion_45pct"
+          ]
         },
         {
           "leg_dir": "E",
@@ -1002,16 +1185,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 12.0,
-          "allocated_width_ft": 84.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 81.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.506,
+          "shadow_fraction": 0.078,
+          "canopy_fraction": 0.455,
+          "aerial_effective_weight": 0.431,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_51pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1026,16 +1216,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 4,
+          "fused_lanes": 5,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 59.5,
+          "allocated_width_ft": 73.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.767,
+          "shadow_fraction": 0.504,
+          "canopy_fraction": 0.613,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
+          "field_notes": [
+            "shadow_canopy_occlusion_77pct"
+          ]
         }
       ]
     },
@@ -1063,7 +1261,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 23.0,
-          "street_name": "",
+          "street_name": "North Spring St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 45.5,
@@ -1071,16 +1269,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 46.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.523,
+          "shadow_fraction": 0.243,
+          "canopy_fraction": 0.471,
+          "aerial_effective_weight": 0.41,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.72,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1095,16 +1300,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 4,
+          "fused_lanes": 5,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "allocated_width_ft": 67.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.38,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.741,
+          "shadow_fraction": 0.334,
+          "canopy_fraction": 0.678,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_74pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
@@ -1119,16 +1331,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 8,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 12.0,
-          "allocated_width_ft": 84.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 81.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.726,
+          "shadow_fraction": 0.256,
+          "canopy_fraction": 0.641,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
+          "field_notes": [
+            "shadow_canopy_occlusion_73pct"
+          ]
         }
       ]
     },
@@ -1157,7 +1377,7 @@
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 217.0,
-          "street_name": "",
+          "street_name": "North Main St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 50.0,
@@ -1165,21 +1385,29 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Bike)",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 50.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.747,
+          "shadow_fraction": 0.358,
+          "canopy_fraction": 0.631,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
+          "field_notes": [
+            "shadow_canopy_occlusion_75pct"
+          ]
         },
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 36.5,
-          "street_name": "",
+          "street_name": "North Main St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 60.5,
@@ -1195,8 +1423,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.89,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.324,
+          "shadow_fraction": 0.005,
+          "canopy_fraction": 0.321,
+          "aerial_effective_weight": 0.652,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.9,
           "field_notes": [
+            "shadow_canopy_occlusion_32pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1211,16 +1446,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Bike)",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 67.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 78.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.521,
+          "shadow_fraction": 0.042,
+          "canopy_fraction": 0.505,
+          "aerial_effective_weight": 0.413,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.68,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -1244,8 +1486,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.465,
+          "shadow_fraction": 0.06,
+          "canopy_fraction": 0.439,
+          "aerial_effective_weight": 0.481,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.9,
+          "field_notes": [
+            "shadow_canopy_occlusion_46pct"
+          ]
         }
       ]
     },
@@ -1282,23 +1532,30 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 10.0,
-          "allocated_width_ft": 70.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 72.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.82,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.51,
+          "shadow_fraction": 0.051,
+          "canopy_fraction": 0.474,
+          "aerial_effective_weight": 0.426,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_51pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "E",
           "leg_hdg_deg": 109.0,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 76.0,
@@ -1314,15 +1571,22 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.84,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.725,
+          "shadow_fraction": 0.145,
+          "canopy_fraction": 0.677,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
           "field_notes": [
+            "shadow_canopy_occlusion_72pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "S",
           "leg_hdg_deg": 190.5,
-          "street_name": "",
+          "street_name": "N Alameda St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 71.5,
@@ -1338,8 +1602,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.89,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.576,
+          "shadow_fraction": 0.124,
+          "canopy_fraction": 0.52,
+          "aerial_effective_weight": 0.346,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1354,16 +1625,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3 (Transit)",
           "aerial_observed_lanes": 7,
-          "fused_lanes": 7,
-          "est_lane_width_ft": 10.0,
-          "allocated_width_ft": 70.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 69.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.586,
+          "shadow_fraction": 0.038,
+          "canopy_fraction": 0.569,
+          "aerial_effective_weight": 0.334,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -1417,7 +1695,7 @@
         {
           "leg_dir": "S",
           "leg_hdg_deg": 189.0,
-          "street_name": "",
+          "street_name": "N Vignes St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 80.0,
@@ -1433,8 +1711,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.585,
+          "shadow_fraction": 0.031,
+          "canopy_fraction": 0.565,
+          "aerial_effective_weight": 0.335,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.83,
+          "field_notes": [
+            "shadow_canopy_occlusion_58pct"
+          ]
         },
         {
           "leg_dir": "W",
@@ -1455,8 +1741,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.534,
+          "shadow_fraction": 0.05,
+          "canopy_fraction": 0.515,
+          "aerial_effective_weight": 0.397,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_53pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1471,16 +1764,23 @@
           "divided_carriageway": false,
           "expected_template": "3+LT+3",
           "aerial_observed_lanes": 6,
-          "fused_lanes": 6,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 81.0,
+          "fused_lanes": 7,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 80.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.591,
+          "shadow_fraction": 0.112,
+          "canopy_fraction": 0.575,
+          "aerial_effective_weight": 0.328,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.77,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1495,16 +1795,23 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 4,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 55.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.42,
+          "shadow_fraction": 0.015,
+          "canopy_fraction": 0.408,
+          "aerial_effective_weight": 0.535,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
           "field_notes": [
+            "shadow_canopy_occlusion_42pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -1544,16 +1851,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 2,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 32.5,
+          "fused_lanes": 3,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 38.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.43,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.715,
+          "shadow_fraction": 0.481,
+          "canopy_fraction": 0.464,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.73,
+          "field_notes": [
+            "shadow_canopy_occlusion_72pct"
+          ]
         },
         {
           "leg_dir": "E",
@@ -1566,16 +1881,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 55.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.448,
+          "shadow_fraction": 0.113,
+          "canopy_fraction": 0.422,
+          "aerial_effective_weight": 0.501,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.74,
           "field_notes": [
+            "shadow_canopy_occlusion_45pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -1599,8 +1921,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.72,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.522,
+          "shadow_fraction": 0.029,
+          "canopy_fraction": 0.508,
+          "aerial_effective_weight": 0.412,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior",
             "expected_crosswalk_not_visible_in_aerial"
           ]
@@ -1647,8 +1976,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.303,
+          "shadow_fraction": 0.005,
+          "canopy_fraction": 0.299,
+          "aerial_effective_weight": 0.678,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.75,
+          "field_notes": [
+            "shadow_canopy_occlusion_30pct"
+          ]
         },
         {
           "leg_dir": "W",
@@ -1669,8 +2006,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.68,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.432,
+          "shadow_fraction": 0.11,
+          "canopy_fraction": 0.414,
+          "aerial_effective_weight": 0.521,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.77,
           "field_notes": [
+            "shadow_canopy_occlusion_43pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -1709,16 +2053,23 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 4,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.516,
+          "shadow_fraction": 0.016,
+          "canopy_fraction": 0.505,
+          "aerial_effective_weight": 0.419,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.76,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -1726,7 +2077,7 @@
         {
           "leg_dir": "SE",
           "leg_hdg_deg": 118.5,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 56.0,
@@ -1742,13 +2093,21 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.618,
+          "shadow_fraction": 0.194,
+          "canopy_fraction": 0.583,
+          "aerial_effective_weight": 0.295,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.8,
+          "field_notes": [
+            "shadow_canopy_occlusion_62pct"
+          ]
         },
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 64.0,
-          "street_name": "",
+          "street_name": "N Mission Rd",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 86.0,
@@ -1756,16 +2115,23 @@
           "divided_carriageway": false,
           "expected_template": "3+LT+3",
           "aerial_observed_lanes": 6,
-          "fused_lanes": 6,
-          "est_lane_width_ft": 13.0,
-          "allocated_width_ft": 86.0,
+          "fused_lanes": 7,
+          "est_lane_width_ft": 11.0,
+          "allocated_width_ft": 85.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.615,
+          "shadow_fraction": 0.229,
+          "canopy_fraction": 0.466,
+          "aerial_effective_weight": 0.299,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_62pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1788,8 +2154,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.48,
-          "field_notes": []
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.509,
+          "shadow_fraction": 0.132,
+          "canopy_fraction": 0.444,
+          "aerial_effective_weight": 0.427,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.65,
+          "field_notes": [
+            "shadow_canopy_occlusion_51pct"
+          ]
         }
       ]
     },
@@ -1817,7 +2191,7 @@
         {
           "leg_dir": "N",
           "leg_hdg_deg": 19.0,
-          "street_name": "",
+          "street_name": "Gallardo St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 40.0,
@@ -1833,8 +2207,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.394,
+          "shadow_fraction": 0.057,
+          "canopy_fraction": 0.379,
+          "aerial_effective_weight": 0.567,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_39pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1857,8 +2238,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.564,
+          "shadow_fraction": 0.148,
+          "canopy_fraction": 0.554,
+          "aerial_effective_weight": 0.361,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_56pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1881,8 +2269,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.579,
+          "shadow_fraction": 0.001,
+          "canopy_fraction": 0.579,
+          "aerial_effective_weight": 0.342,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -1913,7 +2308,7 @@
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 221.0,
-          "street_name": "",
+          "street_name": "I 10",
           "street_class": "Ramp",
           "approach_control": "signal",
           "curb_to_curb_ft": 41.0,
@@ -1929,8 +2324,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.68,
+          "shadow_fraction": 0.587,
+          "canopy_fraction": 0.365,
+          "aerial_effective_weight": 0.22,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.74,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -1953,8 +2355,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.77,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.305,
+          "shadow_fraction": 0.05,
+          "canopy_fraction": 0.294,
+          "aerial_effective_weight": 0.675,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_30pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -1977,8 +2386,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.554,
+          "shadow_fraction": 0.356,
+          "canopy_fraction": 0.419,
+          "aerial_effective_weight": 0.373,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_55pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2001,8 +2417,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.439,
+          "shadow_fraction": 0.018,
+          "canopy_fraction": 0.425,
+          "aerial_effective_weight": 0.512,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
           "field_notes": [
+            "shadow_canopy_occlusion_44pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2025,8 +2448,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.51,
+          "shadow_fraction": 0.085,
+          "canopy_fraction": 0.459,
+          "aerial_effective_weight": 0.426,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_51pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -2072,8 +2502,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.676,
+          "shadow_fraction": 0.283,
+          "canopy_fraction": 0.594,
+          "aerial_effective_weight": 0.224,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2088,16 +2525,23 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 50.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.38,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.741,
+          "shadow_fraction": 0.317,
+          "canopy_fraction": 0.736,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_74pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
@@ -2120,8 +2564,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.435,
+          "shadow_fraction": 0.307,
+          "canopy_fraction": 0.383,
+          "aerial_effective_weight": 0.517,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_44pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -2136,16 +2587,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 60.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.603,
+          "shadow_fraction": 0.208,
+          "canopy_fraction": 0.53,
+          "aerial_effective_weight": 0.313,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.83,
+          "field_notes": [
+            "shadow_canopy_occlusion_60pct"
+          ]
         },
         {
           "leg_dir": "SW",
@@ -2166,8 +2625,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.48,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.381,
+          "shadow_fraction": 0.187,
+          "canopy_fraction": 0.351,
+          "aerial_effective_weight": 0.583,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.59,
+          "field_notes": [
+            "shadow_canopy_occlusion_38pct"
+          ]
         },
         {
           "leg_dir": "E",
@@ -2188,8 +2655,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.6,
+          "shadow_fraction": 0.334,
+          "canopy_fraction": 0.505,
+          "aerial_effective_weight": 0.317,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.64,
           "field_notes": [
+            "shadow_canopy_occlusion_60pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -2236,8 +2710,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.567,
+          "shadow_fraction": 0.175,
+          "canopy_fraction": 0.464,
+          "aerial_effective_weight": 0.357,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_57pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2260,8 +2741,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.4,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.513,
+          "shadow_fraction": 0.174,
+          "canopy_fraction": 0.447,
+          "aerial_effective_weight": 0.423,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.61,
+          "field_notes": [
+            "shadow_canopy_occlusion_51pct"
+          ]
         },
         {
           "leg_dir": "W",
@@ -2282,8 +2771,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.825,
+          "shadow_fraction": 0.313,
+          "canopy_fraction": 0.818,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_82pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -2307,8 +2803,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.771,
+          "shadow_fraction": 0.189,
+          "canopy_fraction": 0.762,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_77pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -2316,7 +2819,7 @@
         {
           "leg_dir": "N",
           "leg_hdg_deg": 345.0,
-          "street_name": "",
+          "street_name": "Pennsylvania Ave",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 87.5,
@@ -2332,8 +2835,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.599,
+          "shadow_fraction": 0.314,
+          "canopy_fraction": 0.549,
+          "aerial_effective_weight": 0.318,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_60pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         }
@@ -2379,8 +2889,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.6,
+          "shadow_fraction": 0.184,
+          "canopy_fraction": 0.539,
+          "aerial_effective_weight": 0.317,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.91,
+          "field_notes": [
+            "shadow_canopy_occlusion_60pct"
+          ]
         },
         {
           "leg_dir": "S",
@@ -2401,8 +2919,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.506,
+          "shadow_fraction": 0.064,
+          "canopy_fraction": 0.489,
+          "aerial_effective_weight": 0.431,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
           "field_notes": [
+            "shadow_canopy_occlusion_51pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2417,16 +2942,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.726,
+          "shadow_fraction": 0.247,
+          "canopy_fraction": 0.703,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_73pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -2458,7 +2990,7 @@
         {
           "leg_dir": "NW",
           "leg_hdg_deg": 298.5,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 58.0,
@@ -2466,16 +2998,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.5,
-          "allocated_width_ft": 57.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 9.5,
+          "allocated_width_ft": 57.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.58,
+          "shadow_fraction": 0.08,
+          "canopy_fraction": 0.575,
+          "aerial_effective_weight": 0.341,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2490,16 +3029,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.67,
+          "shadow_fraction": 0.238,
+          "canopy_fraction": 0.611,
+          "aerial_effective_weight": 0.232,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
+          "field_notes": [
+            "shadow_canopy_occlusion_67pct"
+          ]
         },
         {
           "leg_dir": "SE",
@@ -2512,16 +3059,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Bike)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.681,
+          "shadow_fraction": 0.258,
+          "canopy_fraction": 0.619,
+          "aerial_effective_weight": 0.218,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -2537,16 +3091,23 @@
           "divided_carriageway": false,
           "expected_template": "1+1",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 33.0,
+          "fused_lanes": 2,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 27.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.77,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.478,
+          "shadow_fraction": 0.031,
+          "canopy_fraction": 0.462,
+          "aerial_effective_weight": 0.465,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
           "field_notes": [
+            "shadow_canopy_occlusion_48pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2561,16 +3122,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Bike)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.77,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.707,
+          "shadow_fraction": 0.263,
+          "canopy_fraction": 0.644,
+          "aerial_effective_weight": 0.187,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.83,
           "field_notes": [
+            "shadow_canopy_occlusion_71pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -2609,16 +3177,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.708,
+          "shadow_fraction": 0.174,
+          "canopy_fraction": 0.693,
+          "aerial_effective_weight": 0.186,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
+          "field_notes": [
+            "shadow_canopy_occlusion_71pct"
+          ]
         },
         {
           "leg_dir": "SW",
@@ -2631,16 +3207,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.0,
-          "allocated_width_ft": 39.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 10.0,
+          "allocated_width_ft": 40.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.82,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.769,
+          "shadow_fraction": 0.415,
+          "canopy_fraction": 0.545,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_77pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2663,8 +3246,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.764,
+          "shadow_fraction": 0.646,
+          "canopy_fraction": 0.54,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_76pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -2679,16 +3269,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 12.0,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 10.0,
           "allocated_width_ft": 65.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.82,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.624,
+          "shadow_fraction": 0.145,
+          "canopy_fraction": 0.569,
+          "aerial_effective_weight": 0.288,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.87,
           "field_notes": [
+            "shadow_canopy_occlusion_62pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -2727,16 +3324,23 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2 (Bike)",
           "aerial_observed_lanes": 6,
-          "fused_lanes": 6,
-          "est_lane_width_ft": 10.5,
-          "allocated_width_ft": 71.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 12.5,
+          "allocated_width_ft": 70.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 1,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.47,
+          "shadow_fraction": 0.031,
+          "canopy_fraction": 0.45,
+          "aerial_effective_weight": 0.475,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_47pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2759,8 +3363,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.369,
+          "shadow_fraction": 0.055,
+          "canopy_fraction": 0.336,
+          "aerial_effective_weight": 0.597,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_37pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2783,8 +3394,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.287,
+          "shadow_fraction": 0.016,
+          "canopy_fraction": 0.275,
+          "aerial_effective_weight": 0.697,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_29pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2807,8 +3425,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.376,
+          "shadow_fraction": 0.015,
+          "canopy_fraction": 0.368,
+          "aerial_effective_weight": 0.589,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_38pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -2857,8 +3482,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.456,
+          "shadow_fraction": 0.075,
+          "canopy_fraction": 0.437,
+          "aerial_effective_weight": 0.492,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
           "field_notes": [
+            "shadow_canopy_occlusion_46pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2873,16 +3505,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.581,
+          "shadow_fraction": 0.178,
+          "canopy_fraction": 0.567,
+          "aerial_effective_weight": 0.34,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.77,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -2897,16 +3536,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 60.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 9.0,
+          "allocated_width_ft": 59.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.464,
+          "shadow_fraction": 0.006,
+          "canopy_fraction": 0.462,
+          "aerial_effective_weight": 0.482,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.83,
           "field_notes": [
+            "shadow_canopy_occlusion_46pct",
             "aerial_confirms_lane_prior",
             "expected_crosswalk_not_visible_in_aerial"
           ]
@@ -2956,8 +3602,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.58,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.566,
+          "shadow_fraction": 0.176,
+          "canopy_fraction": 0.478,
+          "aerial_effective_weight": 0.358,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_57pct",
             "expected_crosswalk_not_visible_in_aerial"
           ]
         },
@@ -2972,16 +3625,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (1-Side Parking)",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.57,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.783,
+          "shadow_fraction": 0.327,
+          "canopy_fraction": 0.717,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_78pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
@@ -2996,16 +3656,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.5,
-          "allocated_width_ft": 57.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.516,
+          "shadow_fraction": 0.009,
+          "canopy_fraction": 0.51,
+          "aerial_effective_weight": 0.419,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.84,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -3044,23 +3711,30 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (1-Side Parking)",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.69,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.858,
+          "shadow_fraction": 0.422,
+          "canopy_fraction": 0.828,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_86pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "N Saint Louis St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 39.5,
@@ -3076,8 +3750,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.524,
+          "shadow_fraction": 0.277,
+          "canopy_fraction": 0.402,
+          "aerial_effective_weight": 0.409,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_52pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -3092,16 +3773,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 2,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 35.0,
+          "fused_lanes": 3,
+          "est_lane_width_ft": 10.5,
+          "allocated_width_ft": 39.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.659,
+          "shadow_fraction": 0.356,
+          "canopy_fraction": 0.563,
+          "aerial_effective_weight": 0.245,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
+          "field_notes": [
+            "shadow_canopy_occlusion_66pct"
+          ]
         },
         {
           "leg_dir": "SE",
@@ -3114,16 +3803,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.74,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.872,
+          "shadow_fraction": 0.627,
+          "canopy_fraction": 0.747,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.87,
+          "field_notes": [
+            "shadow_canopy_occlusion_87pct"
+          ]
         }
       ]
     },
@@ -3154,7 +3851,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Chicago St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 33.0,
@@ -3170,8 +3867,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.45,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.852,
+          "shadow_fraction": 0.388,
+          "canopy_fraction": 0.723,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.73,
           "field_notes": [
+            "shadow_canopy_occlusion_85pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_crosswalk_not_visible_in_aerial"
           ]
@@ -3195,8 +3899,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.42,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.932,
+          "shadow_fraction": 0.67,
+          "canopy_fraction": 0.877,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.72,
           "field_notes": [
+            "shadow_canopy_occlusion_93pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -3212,16 +3923,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.5,
-          "allocated_width_ft": 57.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.683,
+          "shadow_fraction": 0.315,
+          "canopy_fraction": 0.633,
+          "aerial_effective_weight": 0.216,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.8,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -3251,7 +3969,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Cornwell St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 40.0,
@@ -3267,8 +3985,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.567,
+          "shadow_fraction": 0.19,
+          "canopy_fraction": 0.492,
+          "aerial_effective_weight": 0.357,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
+          "field_notes": [
+            "shadow_canopy_occlusion_57pct"
+          ]
         },
         {
           "leg_dir": "NW",
@@ -3281,16 +4007,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Parking)",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 2,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.93,
+          "shadow_fraction": 0.43,
+          "canopy_fraction": 0.902,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
+          "field_notes": [
+            "shadow_canopy_occlusion_93pct"
+          ]
         },
         {
           "leg_dir": "SE",
@@ -3303,16 +4037,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.776,
+          "shadow_fraction": 0.309,
+          "canopy_fraction": 0.734,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_78pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -3342,7 +4083,7 @@
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 208.0,
-          "street_name": "",
+          "street_name": "Breed St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 39.5,
@@ -3358,8 +4099,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.718,
+          "shadow_fraction": 0.339,
+          "canopy_fraction": 0.623,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_72pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3374,21 +4122,29 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 60.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.74,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.656,
+          "shadow_fraction": 0.271,
+          "canopy_fraction": 0.621,
+          "aerial_effective_weight": 0.249,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
+          "field_notes": [
+            "shadow_canopy_occlusion_66pct"
+          ]
         },
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Breed St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 39.5,
@@ -3404,8 +4160,16 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.659,
+          "shadow_fraction": 0.258,
+          "canopy_fraction": 0.542,
+          "aerial_effective_weight": 0.245,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
+          "field_notes": [
+            "shadow_canopy_occlusion_66pct"
+          ]
         },
         {
           "leg_dir": "NW",
@@ -3426,8 +4190,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.619,
+          "shadow_fraction": 0.166,
+          "canopy_fraction": 0.61,
+          "aerial_effective_weight": 0.294,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.92,
+          "field_notes": [
+            "shadow_canopy_occlusion_62pct"
+          ]
         }
       ]
     },
@@ -3463,23 +4235,30 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (1-Side Parking)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 46.0,
+          "allocated_width_ft": 59.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.555,
+          "shadow_fraction": 0.15,
+          "canopy_fraction": 0.52,
+          "aerial_effective_weight": 0.371,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_56pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 208.0,
-          "street_name": "",
+          "street_name": "N Soto St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 55.5,
@@ -3487,16 +4266,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 55.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.329,
+          "shadow_fraction": 0.041,
+          "canopy_fraction": 0.312,
+          "aerial_effective_weight": 0.646,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.92,
           "field_notes": [
+            "shadow_canopy_occlusion_33pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3511,16 +4297,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 11.0,
-          "allocated_width_ft": 55.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.467,
+          "shadow_fraction": 0.096,
+          "canopy_fraction": 0.435,
+          "aerial_effective_weight": 0.478,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.83,
           "field_notes": [
+            "shadow_canopy_occlusion_47pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -3536,16 +4329,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 60.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.701,
+          "shadow_fraction": 0.295,
+          "canopy_fraction": 0.637,
+          "aerial_effective_weight": 0.194,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
+          "field_notes": [
+            "shadow_canopy_occlusion_70pct"
+          ]
         }
       ]
     },
@@ -3581,16 +4382,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Parking)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 2,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.668,
+          "shadow_fraction": 0.149,
+          "canopy_fraction": 0.623,
+          "aerial_effective_weight": 0.234,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3613,8 +4421,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.589,
+          "shadow_fraction": 0.103,
+          "canopy_fraction": 0.548,
+          "aerial_effective_weight": 0.33,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.9,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3629,16 +4444,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 46.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.824,
+          "shadow_fraction": 0.2,
+          "canopy_fraction": 0.823,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.8,
           "field_notes": [
+            "shadow_canopy_occlusion_82pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -3688,8 +4510,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.72,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.784,
+          "shadow_fraction": 0.129,
+          "canopy_fraction": 0.781,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_78pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3712,8 +4541,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.43,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.582,
+          "shadow_fraction": 0.155,
+          "canopy_fraction": 0.5,
+          "aerial_effective_weight": 0.339,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.66,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "expected_crosswalk_not_visible_in_aerial"
           ]
         },
@@ -3728,23 +4564,30 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (1-Side Parking)",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.67,
+          "shadow_fraction": 0.158,
+          "canopy_fraction": 0.641,
+          "aerial_effective_weight": 0.232,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 204.0,
-          "street_name": "",
+          "street_name": "N Fickett St",
           "street_class": "Driveway",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -3760,6 +4603,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.065,
+          "shadow_fraction": 0.006,
+          "canopy_fraction": 0.064,
+          "aerial_effective_weight": 0.9,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
             "unmarked_or_occluded_using_curb_prior"
@@ -3799,16 +4648,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2 (Parking)",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 2,
-          "prior_vs_image_agreement": 0.74,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.821,
+          "shadow_fraction": 0.408,
+          "canopy_fraction": 0.78,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.87,
+          "field_notes": [
+            "shadow_canopy_occlusion_82pct"
+          ]
         },
         {
           "leg_dir": "SW",
@@ -3829,8 +4686,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.599,
+          "shadow_fraction": 0.256,
+          "canopy_fraction": 0.492,
+          "aerial_effective_weight": 0.318,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.9,
           "field_notes": [
+            "shadow_canopy_occlusion_60pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3845,16 +4709,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.702,
+          "shadow_fraction": 0.212,
+          "canopy_fraction": 0.636,
+          "aerial_effective_weight": 0.193,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_70pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -3893,16 +4764,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.57,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.765,
+          "shadow_fraction": 0.215,
+          "canopy_fraction": 0.737,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_76pct",
             "expected_crosswalk_not_visible_in_aerial"
           ]
         },
@@ -3925,8 +4803,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.632,
+          "shadow_fraction": 0.098,
+          "canopy_fraction": 0.623,
+          "aerial_effective_weight": 0.278,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_63pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -3949,8 +4834,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.694,
+          "shadow_fraction": 0.361,
+          "canopy_fraction": 0.561,
+          "aerial_effective_weight": 0.203,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.87,
           "field_notes": [
+            "shadow_canopy_occlusion_69pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -3965,16 +4857,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 12.5,
-          "allocated_width_ft": 37.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 9.5,
+          "allocated_width_ft": 38.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.77,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.572,
+          "shadow_fraction": 0.048,
+          "canopy_fraction": 0.555,
+          "aerial_effective_weight": 0.351,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
           "field_notes": [
+            "shadow_canopy_occlusion_57pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -4023,8 +4922,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.667,
+          "shadow_fraction": 0.128,
+          "canopy_fraction": 0.658,
+          "aerial_effective_weight": 0.235,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior",
             "expected_crosswalk_not_visible_in_aerial"
           ]
@@ -4048,8 +4954,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.57,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.618,
+          "shadow_fraction": 0.042,
+          "canopy_fraction": 0.615,
+          "aerial_effective_weight": 0.295,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.76,
           "field_notes": [
+            "shadow_canopy_occlusion_62pct",
             "expected_crosswalk_not_visible_in_aerial"
           ]
         },
@@ -4072,8 +4985,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.89,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.609,
+          "shadow_fraction": 0.064,
+          "canopy_fraction": 0.6,
+          "aerial_effective_weight": 0.306,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -4111,16 +5031,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 46.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.822,
+          "shadow_fraction": 0.352,
+          "canopy_fraction": 0.805,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
+          "field_notes": [
+            "shadow_canopy_occlusion_82pct"
+          ]
         },
         {
           "leg_dir": "SW",
@@ -4141,8 +5069,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.436,
+          "shadow_fraction": 0.07,
+          "canopy_fraction": 0.413,
+          "aerial_effective_weight": 0.516,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_44pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4157,16 +5092,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 46.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.727,
+          "shadow_fraction": 0.047,
+          "canopy_fraction": 0.721,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_73pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -4207,16 +5149,23 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 4,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.667,
+          "shadow_fraction": 0.103,
+          "canopy_fraction": 0.649,
+          "aerial_effective_weight": 0.235,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.94,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4239,15 +5188,22 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.662,
+          "shadow_fraction": 0.015,
+          "canopy_fraction": 0.66,
+          "aerial_effective_weight": 0.241,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_66pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "SE",
           "leg_hdg_deg": 118.5,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 58.5,
@@ -4255,16 +5211,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.8,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.741,
+          "shadow_fraction": 0.14,
+          "canopy_fraction": 0.739,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.91,
+          "field_notes": [
+            "shadow_canopy_occlusion_74pct"
+          ]
         },
         {
           "leg_dir": "E",
@@ -4277,16 +5241,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 4,
+          "fused_lanes": 5,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "allocated_width_ft": 67.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.438,
+          "shadow_fraction": 0.018,
+          "canopy_fraction": 0.435,
+          "aerial_effective_weight": 0.514,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.74,
+          "field_notes": [
+            "shadow_canopy_occlusion_44pct"
+          ]
         },
         {
           "leg_dir": "SW",
@@ -4299,16 +5271,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 2,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 35.0,
+          "fused_lanes": 3,
+          "est_lane_width_ft": 10.5,
+          "allocated_width_ft": 39.5,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.85,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.36,
+          "shadow_fraction": 0.045,
+          "canopy_fraction": 0.332,
+          "aerial_effective_weight": 0.608,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.88,
+          "field_notes": [
+            "shadow_canopy_occlusion_36pct"
+          ]
         }
       ]
     },
@@ -4344,16 +5324,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 52.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.804,
+          "shadow_fraction": 0.275,
+          "canopy_fraction": 0.798,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_80pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4376,8 +5363,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.478,
+          "shadow_fraction": 0.016,
+          "canopy_fraction": 0.468,
+          "aerial_effective_weight": 0.465,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.84,
           "field_notes": [
+            "shadow_canopy_occlusion_48pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4392,16 +5386,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 13.0,
+          "allocated_width_ft": 52.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.861,
+          "shadow_fraction": 0.311,
+          "canopy_fraction": 0.856,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_86pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -4434,7 +5435,7 @@
         {
           "leg_dir": "NW",
           "leg_hdg_deg": 298.5,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 58.0,
@@ -4442,16 +5443,24 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 4,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 54.0,
+          "fused_lanes": 5,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 57.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.893,
+          "shadow_fraction": 0.437,
+          "canopy_fraction": 0.883,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
+          "field_notes": [
+            "shadow_canopy_occlusion_89pct"
+          ]
         },
         {
           "leg_dir": "NE",
@@ -4472,8 +5481,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.85,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.495,
+          "shadow_fraction": 0.205,
+          "canopy_fraction": 0.464,
+          "aerial_effective_weight": 0.444,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
           "field_notes": [
+            "shadow_canopy_occlusion_50pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4488,16 +5504,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.69,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.708,
+          "shadow_fraction": 0.256,
+          "canopy_fraction": 0.677,
+          "aerial_effective_weight": 0.186,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_71pct",
             "expected_dycl_faded_or_occluded"
           ]
         }
@@ -4527,7 +5550,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Ezra St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 29.5,
@@ -4543,8 +5566,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.614,
+          "shadow_fraction": 0.063,
+          "canopy_fraction": 0.603,
+          "aerial_effective_weight": 0.3,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -4567,8 +5597,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.854,
+          "shadow_fraction": 0.383,
+          "canopy_fraction": 0.844,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_85pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -4592,8 +5629,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.752,
+          "shadow_fraction": 0.344,
+          "canopy_fraction": 0.731,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_75pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -4632,23 +5676,30 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 48.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.38,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.924,
+          "shadow_fraction": 0.547,
+          "canopy_fraction": 0.9,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_92pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Concord St",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 29.0,
@@ -4664,8 +5715,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.926,
+          "shadow_fraction": 0.603,
+          "canopy_fraction": 0.916,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_93pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -4688,8 +5746,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.989,
+          "shadow_fraction": 0.695,
+          "canopy_fraction": 0.989,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_99pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -4736,8 +5801,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.68,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.702,
+          "shadow_fraction": 0.122,
+          "canopy_fraction": 0.675,
+          "aerial_effective_weight": 0.193,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_70pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -4745,7 +5817,7 @@
         {
           "leg_dir": "NE",
           "leg_hdg_deg": 28.0,
-          "street_name": "",
+          "street_name": "Bernal Ave",
           "street_class": "Unknown",
           "approach_control": "stop",
           "curb_to_curb_ft": 29.5,
@@ -4761,8 +5833,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.484,
+          "shadow_fraction": 0.041,
+          "canopy_fraction": 0.45,
+          "aerial_effective_weight": 0.458,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_48pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -4785,8 +5864,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.901,
+          "shadow_fraction": 0.483,
+          "canopy_fraction": 0.901,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_90pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -4833,15 +5919,22 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.57,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.347,
+          "shadow_fraction": 0.137,
+          "canopy_fraction": 0.251,
+          "aerial_effective_weight": 0.624,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.66,
           "field_notes": [
+            "shadow_canopy_occlusion_35pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
         {
           "leg_dir": "SW",
           "leg_hdg_deg": 208.0,
-          "street_name": "",
+          "street_name": "N Lorena St",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 55.5,
@@ -4857,6 +5950,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.124,
+          "shadow_fraction": 0.087,
+          "canopy_fraction": 0.048,
+          "aerial_effective_weight": 0.895,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -4873,16 +5972,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 67.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 11.5,
+          "allocated_width_ft": 69.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.608,
+          "shadow_fraction": 0.032,
+          "canopy_fraction": 0.598,
+          "aerial_effective_weight": 0.307,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.7,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -4905,8 +6011,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.591,
+          "shadow_fraction": 0.08,
+          "canopy_fraction": 0.565,
+          "aerial_effective_weight": 0.328,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.85,
           "field_notes": [
+            "shadow_canopy_occlusion_59pct",
             "unmarked_or_occluded_using_curb_prior"
           ]
         },
@@ -4921,16 +6034,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
+          "fused_lanes": 4,
           "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "allocated_width_ft": 54.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.57,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.714,
+          "shadow_fraction": 0.053,
+          "canopy_fraction": 0.694,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
+          "field_notes": [
+            "shadow_canopy_occlusion_71pct"
+          ]
         }
       ]
     },
@@ -4977,8 +6098,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.89,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.671,
+          "shadow_fraction": 0.035,
+          "canopy_fraction": 0.656,
+          "aerial_effective_weight": 0.231,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.93,
           "field_notes": [
+            "shadow_canopy_occlusion_67pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -5001,6 +6129,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.197,
+          "shadow_fraction": 0.149,
+          "canopy_fraction": 0.076,
+          "aerial_effective_weight": 0.806,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.41,
           "field_notes": [
             "expected_dycl_faded_or_occluded"
@@ -5017,16 +6151,24 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
-          "field_notes": []
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.716,
+          "shadow_fraction": 0.216,
+          "canopy_fraction": 0.633,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
+          "field_notes": [
+            "shadow_canopy_occlusion_72pct"
+          ]
         },
         {
           "leg_dir": "W",
@@ -5039,16 +6181,23 @@
           "divided_carriageway": false,
           "expected_template": "3+3",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 67.5,
+          "fused_lanes": 6,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 72.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.66,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.686,
+          "shadow_fraction": 0.052,
+          "canopy_fraction": 0.675,
+          "aerial_effective_weight": 0.212,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.8,
           "field_notes": [
+            "shadow_canopy_occlusion_69pct",
             "aerial_confirms_lane_prior",
             "expected_crosswalk_not_visible_in_aerial"
           ]
@@ -5087,16 +6236,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.8,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.795,
+          "shadow_fraction": 0.27,
+          "canopy_fraction": 0.732,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.91,
+          "field_notes": [
+            "shadow_canopy_occlusion_80pct"
+          ]
         },
         {
           "leg_dir": "N",
@@ -5117,8 +6274,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.64,
+          "shadow_fraction": 0.067,
+          "canopy_fraction": 0.63,
+          "aerial_effective_weight": 0.268,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.84,
+          "field_notes": [
+            "shadow_canopy_occlusion_64pct"
+          ]
         },
         {
           "leg_dir": "W",
@@ -5139,8 +6304,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.736,
+          "shadow_fraction": 0.235,
+          "canopy_fraction": 0.663,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_74pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -5155,16 +6327,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.729,
+          "shadow_fraction": 0.116,
+          "canopy_fraction": 0.718,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_73pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -5202,16 +6381,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 48.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 10.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.38,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.777,
+          "shadow_fraction": 0.69,
+          "canopy_fraction": 0.294,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_78pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
@@ -5234,8 +6420,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.63,
+          "shadow_fraction": 0.174,
+          "canopy_fraction": 0.567,
+          "aerial_effective_weight": 0.28,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.84,
+          "field_notes": [
+            "shadow_canopy_occlusion_63pct"
+          ]
         },
         {
           "leg_dir": "E",
@@ -5256,8 +6450,15 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.35,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.844,
+          "shadow_fraction": 0.783,
+          "canopy_fraction": 0.346,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_84pct",
             "unmarked_or_occluded_using_curb_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5281,6 +6482,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.165,
+          "shadow_fraction": 0.143,
+          "canopy_fraction": 0.048,
+          "aerial_effective_weight": 0.845,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.48,
           "field_notes": []
         }
@@ -5318,16 +6525,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 46.0,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 10.5,
+          "allocated_width_ft": 47.5,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.58,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.761,
+          "shadow_fraction": 0.587,
+          "canopy_fraction": 0.397,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
           "field_notes": [
+            "shadow_canopy_occlusion_76pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
@@ -5342,16 +6556,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.48,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.736,
+          "shadow_fraction": 0.639,
+          "canopy_fraction": 0.264,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.73,
+          "field_notes": [
+            "shadow_canopy_occlusion_74pct"
+          ]
         },
         {
           "leg_dir": "N",
@@ -5364,16 +6586,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.609,
+          "shadow_fraction": 0.248,
+          "canopy_fraction": 0.452,
+          "aerial_effective_weight": 0.306,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.73,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -5388,16 +6617,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.8,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.805,
+          "shadow_fraction": 0.763,
+          "canopy_fraction": 0.285,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.91,
+          "field_notes": [
+            "shadow_canopy_occlusion_80pct"
+          ]
         }
       ]
     },
@@ -5441,6 +6678,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.241,
+          "shadow_fraction": 0.163,
+          "canopy_fraction": 0.157,
+          "aerial_effective_weight": 0.753,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.78,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5457,23 +6700,30 @@
           "divided_carriageway": false,
           "expected_template": "2+LT+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.58,
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.83,
+          "shadow_fraction": 0.794,
+          "canopy_fraction": 0.275,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
           "field_notes": [
+            "shadow_canopy_occlusion_83pct",
             "expected_dycl_faded_or_occluded"
           ]
         },
         {
           "leg_dir": "S",
           "leg_hdg_deg": 180.0,
-          "street_name": "",
+          "street_name": "N Gage Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -5481,16 +6731,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.734,
+          "shadow_fraction": 0.615,
+          "canopy_fraction": 0.346,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.75,
           "field_notes": [
+            "shadow_canopy_occlusion_73pct",
             "aerial_confirms_lane_prior"
           ]
         },
@@ -5505,16 +6762,24 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 2,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.8,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.805,
+          "shadow_fraction": 0.751,
+          "canopy_fraction": 0.251,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.91,
+          "field_notes": [
+            "shadow_canopy_occlusion_80pct"
+          ]
         }
       ]
     },
@@ -5558,8 +6823,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 2,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.811,
+          "shadow_fraction": 0.777,
+          "canopy_fraction": 0.242,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.9,
           "field_notes": [
+            "shadow_canopy_occlusion_81pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5575,23 +6847,30 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 5,
-          "fused_lanes": 5,
-          "est_lane_width_ft": 9.5,
-          "allocated_width_ft": 47.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": true,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.65,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.499,
+          "shadow_fraction": 0.223,
+          "canopy_fraction": 0.388,
+          "aerial_effective_weight": 0.44,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.71,
           "field_notes": [
+            "shadow_canopy_occlusion_50pct",
             "aerial_confirms_lane_prior"
           ]
         },
         {
           "leg_dir": "S",
           "leg_hdg_deg": 180.0,
-          "street_name": "",
+          "street_name": "N Record Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -5607,6 +6886,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.166,
+          "shadow_fraction": 0.076,
+          "canopy_fraction": 0.103,
+          "aerial_effective_weight": 0.844,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.65,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5623,16 +6908,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.815,
+          "shadow_fraction": 0.749,
+          "canopy_fraction": 0.272,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
           "field_notes": [
+            "shadow_canopy_occlusion_82pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5679,6 +6971,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.152,
+          "shadow_fraction": 0.105,
+          "canopy_fraction": 0.053,
+          "aerial_effective_weight": 0.861,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5695,16 +6993,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.683,
+          "shadow_fraction": 0.642,
+          "canopy_fraction": 0.068,
+          "aerial_effective_weight": 0.216,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.81,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5720,16 +7025,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.732,
+          "shadow_fraction": 0.707,
+          "canopy_fraction": 0.131,
+          "aerial_effective_weight": 0.18,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.82,
           "field_notes": [
+            "shadow_canopy_occlusion_73pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5776,6 +7088,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.222,
+          "shadow_fraction": 0.121,
+          "canopy_fraction": 0.135,
+          "aerial_effective_weight": 0.776,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5792,16 +7110,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.611,
+          "shadow_fraction": 0.581,
+          "canopy_fraction": 0.041,
+          "aerial_effective_weight": 0.303,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.7,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5817,16 +7142,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": false,
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.55,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.539,
+          "shadow_fraction": 0.491,
+          "canopy_fraction": 0.066,
+          "aerial_effective_weight": 0.391,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.68,
           "field_notes": [
+            "shadow_canopy_occlusion_54pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5866,16 +7198,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.582,
+          "shadow_fraction": 0.557,
+          "canopy_fraction": 0.098,
+          "aerial_effective_weight": 0.339,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_58pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5899,6 +7238,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.138,
+          "shadow_fraction": 0.106,
+          "canopy_fraction": 0.041,
+          "aerial_effective_weight": 0.878,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.78,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5907,7 +7252,7 @@
         {
           "leg_dir": "S",
           "leg_hdg_deg": 180.5,
-          "street_name": "",
+          "street_name": "N Marianna Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -5923,6 +7268,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.237,
+          "shadow_fraction": 0.177,
+          "canopy_fraction": 0.095,
+          "aerial_effective_weight": 0.758,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.65,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -5939,16 +7290,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 40.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 12.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.609,
+          "shadow_fraction": 0.588,
+          "canopy_fraction": 0.059,
+          "aerial_effective_weight": 0.306,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.8,
           "field_notes": [
+            "shadow_canopy_occlusion_61pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -5995,6 +7353,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.239,
+          "shadow_fraction": 0.195,
+          "canopy_fraction": 0.061,
+          "aerial_effective_weight": 0.755,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -6011,16 +7375,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 48.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 10.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
-          "prior_vs_image_agreement": 0.7,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.541,
+          "shadow_fraction": 0.517,
+          "canopy_fraction": 0.07,
+          "aerial_effective_weight": 0.388,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.79,
           "field_notes": [
+            "shadow_canopy_occlusion_54pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -6044,8 +7415,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.8,
-          "field_notes": []
+          "left_turn_pocket": true,
+          "occlusion_fraction": 0.612,
+          "shadow_fraction": 0.605,
+          "canopy_fraction": 0.014,
+          "aerial_effective_weight": 0.302,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.89,
+          "field_notes": [
+            "shadow_canopy_occlusion_61pct"
+          ]
         },
         {
           "leg_dir": "S",
@@ -6066,8 +7445,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.324,
+          "shadow_fraction": 0.272,
+          "canopy_fraction": 0.064,
+          "aerial_effective_weight": 0.652,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_32pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -6113,8 +7499,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.78,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.503,
+          "shadow_fraction": 0.495,
+          "canopy_fraction": 0.021,
+          "aerial_effective_weight": 0.435,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.86,
           "field_notes": [
+            "shadow_canopy_occlusion_50pct",
             "aerial_confirms_lane_prior",
             "expected_dycl_faded_or_occluded"
           ]
@@ -6122,7 +7515,7 @@
         {
           "leg_dir": "S",
           "leg_hdg_deg": 179.5,
-          "street_name": "",
+          "street_name": "N Humphreys Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -6138,6 +7531,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.181,
+          "shadow_fraction": 0.122,
+          "canopy_fraction": 0.066,
+          "aerial_effective_weight": 0.826,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.78,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -6162,6 +7561,12 @@
           "has_stop_bar_observed": false,
           "bike_lane_sides": 1,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.1,
+          "shadow_fraction": 0.073,
+          "canopy_fraction": 0.03,
+          "aerial_effective_weight": 0.9,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.65,
           "field_notes": [
             "aerial_confirms_lane_prior"
@@ -6170,7 +7575,7 @@
         {
           "leg_dir": "E",
           "leg_hdg_deg": 89.5,
-          "street_name": "",
+          "street_name": "Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -6178,16 +7583,23 @@
           "divided_carriageway": false,
           "expected_template": "2+2",
           "aerial_observed_lanes": 3,
-          "fused_lanes": 3,
-          "est_lane_width_ft": 13.5,
-          "allocated_width_ft": 48.5,
+          "fused_lanes": 4,
+          "est_lane_width_ft": 10.0,
+          "allocated_width_ft": 48.0,
           "has_dycl_observed": false,
           "has_crosswalk_observed": true,
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.447,
+          "shadow_fraction": 0.44,
+          "canopy_fraction": 0.015,
+          "aerial_effective_weight": 0.503,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 0.88,
           "field_notes": [
+            "shadow_canopy_occlusion_45pct",
             "aerial_confirms_lane_prior"
           ]
         }
@@ -6233,13 +7645,19 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.07,
+          "shadow_fraction": 0.006,
+          "canopy_fraction": 0.068,
+          "aerial_effective_weight": 0.9,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.7,
           "field_notes": []
         },
         {
           "leg_dir": "W",
           "leg_hdg_deg": 269.5,
-          "street_name": "",
+          "street_name": "E Cesar E Chavez Ave",
           "street_class": "Unknown",
           "approach_control": "signal",
           "curb_to_curb_ft": 48.0,
@@ -6255,8 +7673,16 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
-          "prior_vs_image_agreement": 0.7,
-          "field_notes": []
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.434,
+          "shadow_fraction": 0.072,
+          "canopy_fraction": 0.427,
+          "aerial_effective_weight": 0.518,
+          "shadow_canopy_discounted": true,
+          "prior_vs_image_agreement": 0.78,
+          "field_notes": [
+            "shadow_canopy_occlusion_43pct"
+          ]
         },
         {
           "leg_dir": "N",
@@ -6277,6 +7703,12 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 1,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.151,
+          "shadow_fraction": 0.012,
+          "canopy_fraction": 0.148,
+          "aerial_effective_weight": 0.862,
+          "shadow_canopy_discounted": false,
           "prior_vs_image_agreement": 0.7,
           "field_notes": []
         },
@@ -6299,8 +7731,15 @@
           "has_stop_bar_observed": true,
           "bike_lane_sides": 0,
           "parking_lane_sides": 0,
+          "left_turn_pocket": false,
+          "occlusion_fraction": 0.68,
+          "shadow_fraction": 0.017,
+          "canopy_fraction": 0.675,
+          "aerial_effective_weight": 0.22,
+          "shadow_canopy_discounted": true,
           "prior_vs_image_agreement": 1.0,
           "field_notes": [
+            "shadow_canopy_occlusion_68pct",
             "aerial_confirms_lane_prior"
           ]
         }

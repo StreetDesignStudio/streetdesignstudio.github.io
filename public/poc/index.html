@@ -652,42 +652,99 @@ function lonLatToTile(lon, lat, z) {
   return [x, y];
 }
 function approxLocalToLonLat(wx, wy) {
-  // Exact local tangent approximation around corridor origin (LA lat ~34.05°: 1° lat = 364,000 ft, 1° lon = 301,800 ft)
-  const refLL = state.qaReport?.default_center_lonlat || [-118.2437, 34.0522];
-  const refXY = toLocal(refLL);
+  // Anchor tangent conversion to the nearest real intersection (exact lon/lat & local XY)
+  // so 25-mile corridors (e.g. Pacific Palisades) have zero Lambert projection drift.
+  let refLL = state.qaReport?.default_center_lonlat || [-118.2437, 34.0522];
+  let refXY = toLocal(refLL);
+  if (state.intersections && state.intersections.length) {
+    let bestD = Infinity;
+    for (const inter of state.intersections) {
+      if (inter.lon == null || inter.lat == null) continue;
+      const p = toLocal([inter.lon, inter.lat]);
+      const d = (p[0] - wx) * (p[0] - wx) + (p[1] - wy) * (p[1] - wy);
+      if (d < bestD) { bestD = d; refLL = [inter.lon, inter.lat]; refXY = p; }
+    }
+  }
   const dx = wx - refXY[0], dy = wy - refXY[1];
   const cosLat = Math.cos((refLL[1] * Math.PI) / 180);
   return [refLL[0] + dx / (364567.2 * cosLat), refLL[1] + dy / 364000.0];
 }
+function isBlankEsriTile(img) {
+  try {
+    const c = document.createElement('canvas');
+    c.width = 16; c.height = 16;
+    const g = c.getContext('2d');
+    if (!g) return false;
+    g.drawImage(img, 0, 0, 16, 16);
+    const d = g.getImageData(0, 0, 16, 16).data;
+    let sum = 0, sum2 = 0, n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) {
+      const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      sum += l; sum2 += l * l;
+    }
+    const mean = sum / n;
+    const std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
+    return std < 4.5;
+  } catch { return false; }
+}
+function requestAerialTile(z, tx, ty) {
+  const key = `${z}/${ty}/${tx}`;
+  let entry = aerialTileCache.get(key);
+  if (!entry) {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    entry = { img, ok: false, failed: false };
+    img.onload = () => {
+      if (z >= 19 && isBlankEsriTile(img)) {
+        entry.ok = false;
+        entry.failed = true;
+        requestAerialTile(z - 1, Math.floor(tx / 2), Math.floor(ty / 2));
+      } else {
+        entry.ok = true;
+      }
+      render();
+    };
+    img.onerror = () => {
+      entry.ok = false;
+      entry.failed = true;
+      if (z >= 19) requestAerialTile(z - 1, Math.floor(tx / 2), Math.floor(ty / 2));
+      render();
+    };
+    img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    aerialTileCache.set(key, entry);
+  }
+  return entry;
+}
 function drawAerialBackdrop(vb) {
   if (!state.showAerial || state.scale < 0.08) return;
-  const z = state.scale >= 1.2 ? 19 : (state.scale >= 0.4 ? 18 : 17);
+  const z = state.scale >= 2.2 ? 20 : (state.scale >= 1.1 ? 19 : (state.scale >= 0.4 ? 18 : 17));
   const [lonW, latS] = approxLocalToLonLat(vb[0], vb[1]);
   const [lonE, latN] = approxLocalToLonLat(vb[2], vb[3]);
   const [x0, y1] = lonLatToTile(lonW, latS, z);
   const [x1, y0] = lonLatToTile(lonE, latN, z);
   const minX = Math.min(x0, x1), maxX = Math.max(x0, x1);
   const minY = Math.min(y0, y1), maxY = Math.max(y0, y1);
-  if ((maxX - minX + 1) * (maxY - minY + 1) > 42) return;
+  if ((maxX - minX + 1) * (maxY - minY + 1) > 48) return;
   ctx.save();
   ctx.globalAlpha = state.paperMode ? 0.85 : 0.62;
   for (let tx = minX; tx <= maxX; tx++) {
     for (let ty = minY; ty <= maxY; ty++) {
-      const key = `${z}/${ty}/${tx}`;
-      let entry = aerialTileCache.get(key);
-      if (!entry) {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        entry = { img, ok: false };
-        img.onload = () => { entry.ok = true; render(); };
-        img.onerror = () => { entry.ok = false; };
-        img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
-        aerialTileCache.set(key, entry);
-      }
+      const entry = requestAerialTile(z, tx, ty);
+      const [tlx, tly] = worldToScreen(...toLocal(tileToLonLat(tx, ty, z)));
+      const [brx, bry] = worldToScreen(...toLocal(tileToLonLat(tx + 1, ty + 1, z)));
       if (entry.ok) {
-        const [tlx, tly] = worldToScreen(...toLocal(tileToLonLat(tx, ty, z)));
-        const [brx, bry] = worldToScreen(...toLocal(tileToLonLat(tx + 1, ty + 1, z)));
         ctx.drawImage(entry.img, tlx, tly, brx - tlx + 0.6, bry - tly + 0.6);
+      } else if (z >= 19) {
+        // Seamless Z20 -> Z19 (or Z19 -> Z18) parent-quadrant fallback for hillside areas (e.g. Pacific Palisades)
+        let fz = z - 1, ftx = Math.floor(tx / 2), fty = Math.floor(ty / 2), sx = (tx % 2) * 128, sy = (ty % 2) * 128, sw = 128;
+        let parent = requestAerialTile(fz, ftx, fty);
+        if (!parent.ok && parent.failed && fz >= 19) {
+          sx = (tx % 4) * 64; sy = (ty % 4) * 64; sw = 64;
+          parent = requestAerialTile(fz - 1, Math.floor(ftx / 2), Math.floor(fty / 2));
+        }
+        if (parent.ok) {
+          ctx.drawImage(parent.img, sx, sy, sw, sw, tlx, tly, brx - tlx + 0.6, bry - tly + 0.6);
+        }
       }
     }
   }

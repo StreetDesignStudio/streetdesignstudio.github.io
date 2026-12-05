@@ -67,7 +67,16 @@ def lonlat_to_tile_float(lon: float, lat: float, z: int) -> tuple[float, float]:
     return tx, ty
 
 
-def _download_tile(z: int, tx: int, ty: int) -> tuple[tuple[int, int], np.ndarray | None]:
+def _is_valid_imagery_tile(img: np.ndarray | None) -> bool:
+    """Reject corrupted tiles and Esri's flat uniform grey 'Map data not yet available' placeholders."""
+    if img is None or img.shape[:2] != (256, 256):
+        return False
+    # Real aerial street photography has strong luminance texture (std typically 25..75);
+    # Esri placeholder / blank tiles are nearly uniform (< 4.5 std).
+    return float(img.std()) >= 4.5
+
+
+def _download_tile(z: int, tx: int, ty: int, *, allow_fallback: bool = True) -> tuple[tuple[int, int], np.ndarray | None]:
     key = (z, tx, ty)
     with _TILE_LOCK:
         if key in _TILE_CACHE:
@@ -77,7 +86,7 @@ def _download_tile(z: int, tx: int, ty: int) -> tuple[tuple[int, int], np.ndarra
     if disk_path.exists():
         try:
             decoded = cv2.imread(str(disk_path), cv2.IMREAD_COLOR)
-            if decoded is not None and decoded.shape[:2] == (256, 256):
+            if _is_valid_imagery_tile(decoded):
                 with _TILE_LOCK:
                     _TILE_CACHE[key] = decoded
                 return (tx, ty), decoded
@@ -88,12 +97,12 @@ def _download_tile(z: int, tx: int, ty: int) -> tuple[tuple[int, int], np.ndarra
     img: np.ndarray | None = None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/2.5"})
+            req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/2.6"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw_bytes = resp.read()
                 arr = np.frombuffer(raw_bytes, dtype=np.uint8)
                 decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-                if decoded is not None and decoded.shape[:2] == (256, 256):
+                if _is_valid_imagery_tile(decoded):
                     img = decoded
                     try:
                         _DISK_CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -105,6 +114,15 @@ def _download_tile(z: int, tx: int, ty: int) -> tuple[tuple[int, int], np.ndarra
             if attempt < 2:
                 import time
                 time.sleep(0.35 * (attempt + 1))
+
+    # Z20 -> Z19 (and Z19 -> Z18) automatic parent-quadrant fallback for hillside areas (e.g. Pacific Palisades)
+    if img is None and allow_fallback and z >= 19:
+        _, parent = _download_tile(z - 1, tx // 2, ty // 2, allow_fallback=(z - 1 >= 19))
+        if _is_valid_imagery_tile(parent):
+            qx = (tx % 2) * 128
+            qy = (ty % 2) * 128
+            quad = parent[qy : qy + 128, qx : qx + 128]
+            img = cv2.resize(quad, (256, 256), interpolation=cv2.INTER_CUBIC)
 
     if img is not None:
         with _TILE_LOCK:
@@ -502,6 +520,22 @@ def analyze_rectified_leg(
     H_hsv = hsv[:, :, 0]
     S_hsv = hsv[:, :, 1]
 
+    # Measure dark shadow (L < 55) and green vegetation/tree canopy (Excess Green Index ExG = 2G - R - B)
+    # over the valid curb-to-curb road mask for occlusion-aware fusion weighting.
+    road_px = int(road.sum())
+    if road_px > 0:
+        B_ch = strip[:, :, 0].astype(np.float32)
+        G_ch = strip[:, :, 1].astype(np.float32)
+        R_ch = strip[:, :, 2].astype(np.float32)
+        exg = 2.0 * G_ch - R_ch - B_ch
+        dark_shadow_mask = road & (L < 55.0)
+        canopy_mask = road & (exg > 14.0) & (G_ch > R_ch + 4.0) & (G_ch > B_ch + 4.0) & (S_hsv >= 24.0) & (H_hsv >= 30.0) & (H_hsv <= 92.0)
+        shadow_frac = round(float(dark_shadow_mask.sum()) / road_px, 3)
+        canopy_frac = round(float(canopy_mask.sum()) / road_px, 3)
+        occ_frac = round(float((dark_shadow_mask | canopy_mask).sum()) / road_px, 3)
+    else:
+        shadow_frac = canopy_frac = occ_frac = 0.0
+
     bg_L = cv2.medianBlur(np.clip(L, 0, 255).astype(np.uint8), 41).astype(np.float32)
     bg_B = cv2.medianBlur(np.clip(B_lab, 0, 255).astype(np.uint8), 41).astype(np.float32)
     dL = np.maximum(0.0, L - bg_L)
@@ -529,7 +563,15 @@ def analyze_rectified_leg(
     k_cw = cv2.getStructuringElement(cv2.MORPH_RECT, (max(9, int(round(6.0 * ppf))), 1))
     cw_bar_map = cv2.morphologyEx(paint_raw, cv2.MORPH_TOPHAT, k_cw)
 
-    result: dict[str, Any] = {"crosswalk": None, "stop_bar": None, "dycl": None, "lane_lines": []}
+    result: dict[str, Any] = {
+        "crosswalk": None,
+        "stop_bar": None,
+        "dycl": None,
+        "lane_lines": [],
+        "shadow_fraction": shadow_frac,
+        "canopy_fraction": canopy_frac,
+        "occlusion_fraction": occ_frac,
+    }
 
     # =========================================================================
     # A. SKEW-AWARE CROSSWALK DETECTION (strictly pixel-verified — zero false concrete streaks!)
