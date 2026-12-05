@@ -25,6 +25,8 @@
   const taskKey = value => [...new Set(taskWords(value))].sort().join(' ');
   // Verified SDS cross-tool destinations for common engineering task queries that span map, CAD, and standards.
   const curatedTasks = [
+    {url:'/poc/', label:'Existing Conditions & 16-Asset Normalization Proof of Concept (DTLA · EPSG:2229 · DXF/BlockLab)', tag:'Map',
+     triggers:['existing conditions poc','asset collection','asset normalization','proof of concept']},
     {url:'/map/?r=county_street_centerlines,curbs,back_sidewalk,driveways', label:'Existing curb lines & street basemap (Map + DWG export)', tag:'Map',
      triggers:['existing curb line','curb line','existing condition geometry','existing condition','street basemap','curb face geometry']},
     {url:'/signals/cad/', label:'Traffic signal, mast arm, cabinet & survey CAD blocks (DWG library)', tag:'CAD',

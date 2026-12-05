@@ -1,0 +1,2479 @@
+{
+  "type": "FeatureCollection",
+  "schema": "sds.raw-observations.v1",
+  "feature_count": 83,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "raw-0",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.244129,
+            34.0521277
+          ],
+          [
+            -118.2439969,
+            34.0521282
+          ],
+          [
+            -118.2438979,
+            34.052128
+          ],
+          [
+            -118.243845,
+            34.0521283
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-sw-w",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "1st St (South)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441294,
+            34.0522706
+          ],
+          [
+            -118.2439808,
+            34.052271
+          ],
+          [
+            -118.2438455,
+            34.0522712
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-nw-w",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "1st St (North)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243538,
+            34.0521289
+          ],
+          [
+            -118.2434027,
+            34.052129
+          ],
+          [
+            -118.2432706,
+            34.0521294
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-se-e",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "1st St (South East)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243555,
+            34.0522717
+          ],
+          [
+            -118.2434097,
+            34.0522719
+          ],
+          [
+            -118.243271,
+            34.0522723
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-ne-e",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "1st St (North East)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-4",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437796,
+            34.0523262
+          ],
+          [
+            -118.24378,
+            34.0524087
+          ],
+          [
+            -118.2437801,
+            34.0524884
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-nw-n",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "Spring St (West North)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-5",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436211,
+            34.0523266
+          ],
+          [
+            -118.2436216,
+            34.0524145
+          ],
+          [
+            -118.2436216,
+            34.0524887
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-ne-n",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "Spring St (East North)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-6",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437789,
+            34.0520734
+          ],
+          [
+            -118.2437785,
+            34.0519938
+          ],
+          [
+            -118.2437784,
+            34.0519113
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-sw-s",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "Spring St (West South)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-7",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436204,
+            34.05206
+          ],
+          [
+            -118.24362,
+            34.0519858
+          ],
+          [
+            -118.2436199,
+            34.0519116
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-curb-se-s",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "street": "Spring St (East South)"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-8",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436211,
+            34.0523266
+          ],
+          [
+            -118.2436195,
+            34.0523159
+          ],
+          [
+            -118.2436164,
+            34.0523054
+          ],
+          [
+            -118.2436096,
+            34.0522962
+          ],
+          [
+            -118.2436019,
+            34.0522875
+          ],
+          [
+            -118.2435915,
+            34.0522812
+          ],
+          [
+            -118.2435804,
+            34.0522756
+          ],
+          [
+            -118.2435678,
+            34.052273
+          ],
+          [
+            -118.243555,
+            34.0522717
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-cr-ne",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "kind": "curb_return",
+          "corner": "NE"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2438455,
+            34.0522712
+          ],
+          [
+            -118.2438327,
+            34.0522725
+          ],
+          [
+            -118.2438201,
+            34.0522751
+          ],
+          [
+            -118.243809,
+            34.0522807
+          ],
+          [
+            -118.2437986,
+            34.0522871
+          ],
+          [
+            -118.2437909,
+            34.0522958
+          ],
+          [
+            -118.2437842,
+            34.0523051
+          ],
+          [
+            -118.2437812,
+            34.0523156
+          ],
+          [
+            -118.2437796,
+            34.0523262
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-cr-nw",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "kind": "curb_return",
+          "corner": "NW"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-10",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437789,
+            34.0520734
+          ],
+          [
+            -118.2437805,
+            34.0520841
+          ],
+          [
+            -118.2437836,
+            34.0520946
+          ],
+          [
+            -118.2437904,
+            34.0521038
+          ],
+          [
+            -118.2437981,
+            34.0521125
+          ],
+          [
+            -118.2438085,
+            34.0521188
+          ],
+          [
+            -118.2438196,
+            34.0521244
+          ],
+          [
+            -118.2438322,
+            34.052127
+          ],
+          [
+            -118.243845,
+            34.0521283
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-cr-sw",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "kind": "curb_return",
+          "corner": "SW"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-11",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243538,
+            34.0521289
+          ],
+          [
+            -118.2435541,
+            34.0521273
+          ],
+          [
+            -118.2435697,
+            34.0521239
+          ],
+          [
+            -118.2435837,
+            34.052117
+          ],
+          [
+            -118.2435966,
+            34.0521089
+          ],
+          [
+            -118.2436063,
+            34.0520981
+          ],
+          [
+            -118.2436145,
+            34.0520864
+          ],
+          [
+            -118.2436185,
+            34.0520734
+          ],
+          [
+            -118.2436204,
+            34.05206
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-cr-se",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "kind": "curb_return",
+          "corner": "SE"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435979,
+          34.0522909
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "municipal_gis",
+        "source_name": "LADOT ATSAC Signal Inventory",
+        "source_id": "ladot-pole-ne",
+        "authority_tier": 100,
+        "capture_date": "2025-02-01",
+        "confidence": 0.96,
+        "attributes": {
+          "pole_type": "Type 19-3-100",
+          "corner": "NE",
+          "luminaire": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2438021,
+          34.0521091
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "municipal_gis",
+        "source_name": "LADOT ATSAC Signal Inventory",
+        "source_id": "ladot-pole-sw",
+        "authority_tier": 100,
+        "capture_date": "2025-02-01",
+        "confidence": 0.96,
+        "attributes": {
+          "pole_type": "Type 19-3-100",
+          "corner": "SW",
+          "luminaire": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2438026,
+          34.0522905
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "municipal_gis",
+        "source_name": "LADOT ATSAC Signal Inventory",
+        "source_id": "ladot-pole-nw",
+        "authority_tier": 100,
+        "capture_date": "2025-02-01",
+        "confidence": 0.96,
+        "attributes": {
+          "pole_type": "Type 18-3-100",
+          "corner": "NW"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435908,
+          34.052104
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "municipal_gis",
+        "source_name": "LADOT ATSAC Signal Inventory",
+        "source_id": "ladot-pole-se",
+        "authority_tier": 100,
+        "capture_date": "2025-02-01",
+        "confidence": 0.96,
+        "attributes": {
+          "pole_type": "Type 18-3-100",
+          "corner": "SE"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436112,
+          34.0523101
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_ramp",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE ADA Curb Ramp Inventory",
+        "source_id": "boe-ramp-ne-w",
+        "authority_tier": 100,
+        "capture_date": "2024-11-12",
+        "confidence": 0.96,
+        "attributes": {
+          "configuration": "directional",
+          "azimuth_deg": 270,
+          "detectable_warning": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435715,
+          34.0522772
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_ramp",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE ADA Curb Ramp Inventory",
+        "source_id": "boe-ramp-ne-s",
+        "authority_tier": 100,
+        "capture_date": "2024-11-12",
+        "confidence": 0.96,
+        "attributes": {
+          "configuration": "directional",
+          "azimuth_deg": 180,
+          "detectable_warning": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243796,
+          34.0522822
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_ramp",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE ADA Curb Ramp Inventory",
+        "source_id": "boe-ramp-nw",
+        "authority_tier": 100,
+        "capture_date": "2024-11-12",
+        "confidence": 0.96,
+        "attributes": {
+          "configuration": "perpendicular",
+          "azimuth_deg": 135,
+          "detectable_warning": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437955,
+          34.0521174
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_ramp",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE ADA Curb Ramp Inventory",
+        "source_id": "boe-ramp-sw",
+        "authority_tier": 100,
+        "capture_date": "2024-11-12",
+        "confidence": 0.96,
+        "attributes": {
+          "configuration": "perpendicular",
+          "azimuth_deg": 45,
+          "detectable_warning": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435974,
+          34.0521095
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_ramp",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE ADA Curb Ramp Inventory",
+        "source_id": "boe-ramp-se",
+        "authority_tier": 100,
+        "capture_date": "2024-11-12",
+        "confidence": 0.96,
+        "attributes": {
+          "configuration": "blended",
+          "azimuth_deg": 315,
+          "detectable_warning": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-21",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441289,
+            34.052103
+          ],
+          [
+            -118.243845,
+            34.0521035
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Sidewalk Continuity",
+        "source_id": "navla-sw-s-w",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 12.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-22",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441294,
+            34.0522953
+          ],
+          [
+            -118.2438455,
+            34.0522959
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Sidewalk Continuity",
+        "source_id": "navla-sw-n-w",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 12.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-23",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243538,
+            34.0521042
+          ],
+          [
+            -118.2432706,
+            34.0521047
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Sidewalk Continuity",
+        "source_id": "navla-sw-s-e",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 12.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-24",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243555,
+            34.0522965
+          ],
+          [
+            -118.2432711,
+            34.052297
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Sidewalk Continuity",
+        "source_id": "navla-sw-n-e",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 12.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243588,
+          34.0522964
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5001",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.82,
+        "attributes": {
+          "osm_tags": {
+            "highway": "traffic_signals"
+          },
+          "direction": null
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243812,
+          34.0521036
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_pole",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5002",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.82,
+        "attributes": {
+          "osm_tags": {
+            "highway": "traffic_signals"
+          },
+          "direction": null
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439573,
+          34.052117
+        ]
+      },
+      "properties": {
+        "asset_type": "fire_hydrant",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5010",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.85,
+        "attributes": {
+          "hydrant_type": "pillar"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2434295,
+          34.052283
+        ]
+      },
+      "properties": {
+        "asset_type": "fire_hydrant",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5011",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.85,
+        "attributes": {
+          "hydrant_type": "pillar"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2440139,
+          34.0522818
+        ]
+      },
+      "properties": {
+        "asset_type": "streetlight",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5020",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.8,
+        "attributes": {
+          "osm_tags": {
+            "highway": "street_lamp"
+          },
+          "support": null
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2433861,
+          34.0521182
+        ]
+      },
+      "properties": {
+        "asset_type": "streetlight",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5021",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.8,
+        "attributes": {
+          "osm_tags": {
+            "highway": "street_lamp"
+          },
+          "support": null
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-31",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437931,
+          34.0524251
+        ]
+      },
+      "properties": {
+        "asset_type": "streetlight",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5022",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.8,
+        "attributes": {
+          "osm_tags": {
+            "highway": "street_lamp"
+          },
+          "support": null
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2440761,
+          34.0521141
+        ]
+      },
+      "properties": {
+        "asset_type": "utility_pole",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5030",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.8,
+        "attributes": {
+          "material": "wood"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-33",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2433239,
+          34.0522859
+        ]
+      },
+      "properties": {
+        "asset_type": "utility_pole",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:node/5031",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.8,
+        "attributes": {
+          "material": "wood"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-34",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2438094,
+            34.0523509
+          ],
+          [
+            -118.2438098,
+            34.0524883
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "osm_overpass",
+        "source_name": "OpenStreetMap (Overpass)",
+        "source_id": "osm:way/6001",
+        "authority_tier": 70,
+        "capture_date": "2025-05-10",
+        "confidence": 0.75,
+        "attributes": {
+          "presence_state": "confirmed_absent",
+          "sidewalk_tag": "no"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243911,
+          34.0521199
+        ]
+      },
+      "properties": {
+        "asset_type": "signpost",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-0",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mapillary_value": "object--support--traffic-sign-frame"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-36",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439084,
+          34.052121
+        ]
+      },
+      "properties": {
+        "asset_type": "mutcd_sign",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Traffic Signs",
+        "source_id": "mapillary-1",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mutcd_code": "R2-1",
+          "variant": "35 MPH",
+          "facing_deg": 270.0,
+          "mapillary_value": "regulatory--maximum-speed-limit-35--g1"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-37",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439094,
+          34.0521188
+        ]
+      },
+      "properties": {
+        "asset_type": "mutcd_sign",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Traffic Signs",
+        "source_id": "mapillary-2",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mutcd_code": "R3-17",
+          "variant": null,
+          "facing_deg": 270.0,
+          "mapillary_value": "regulatory--bicycles-only--g1"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-38",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2434823,
+          34.0522801
+        ]
+      },
+      "properties": {
+        "asset_type": "signpost",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-3",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mapillary_value": "object--support--traffic-sign-frame"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-39",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243484,
+          34.0522809
+        ]
+      },
+      "properties": {
+        "asset_type": "mutcd_sign",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Traffic Signs",
+        "source_id": "mapillary-4",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mutcd_code": "W11-2",
+          "variant": null,
+          "facing_deg": 90.0,
+          "mapillary_value": "warning--pedestrians-crossing--g4"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243607,
+          34.0520133
+        ]
+      },
+      "properties": {
+        "asset_type": "signpost",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-5",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mapillary_value": "object--support--traffic-sign-frame"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-41",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436057,
+          34.0520144
+        ]
+      },
+      "properties": {
+        "asset_type": "mutcd_sign",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Traffic Signs",
+        "source_id": "mapillary-6",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mutcd_code": "R6-1",
+          "variant": "Right",
+          "facing_deg": 180.0,
+          "mapillary_value": "regulatory--one-way-right--g1"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-42",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436012,
+          34.0522854
+        ]
+      },
+      "properties": {
+        "asset_type": "pedestrian_signal_equipment",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-7",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "equipment_type": "ped_head",
+          "mapillary_value": "object--traffic-light--pedestrians"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-43",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437988,
+          34.0521146
+        ]
+      },
+      "properties": {
+        "asset_type": "pedestrian_signal_equipment",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-8",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "equipment_type": "ped_head",
+          "mapillary_value": "object--traffic-light--pedestrians"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-44",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435551,
+          34.0523102
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_cabinet",
+        "source_system": "mapillary",
+        "source_name": "Mapillary v4 Map Features",
+        "source_id": "mapillary-9",
+        "authority_tier": 60,
+        "capture_date": "2025-04-12",
+        "confidence": 0.72,
+        "attributes": {
+          "mapillary_value": "object--junction-box"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-45",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.244129,
+            34.0521442
+          ],
+          [
+            -118.2439837,
+            34.0521442
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-eb-bike-a",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.77,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 6,
+          "confidence": 0.77
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-46",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243954,
+            34.0521447
+          ],
+          [
+            -118.2438517,
+            34.0521447
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-eb-bike-b",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.74,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 6,
+          "confidence": 0.74
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-47",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435483,
+            34.0522553
+          ],
+          [
+            -118.2434295,
+            34.0522557
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-wb-bike-a",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.79,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 6,
+          "confidence": 0.79
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-48",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2434063,
+            34.0522554
+          ],
+          [
+            -118.243271,
+            34.0522558
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-wb-bike-b",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.73,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 6,
+          "confidence": 0.73
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-49",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441291,
+            34.0521717
+          ],
+          [
+            -118.2438584,
+            34.0521722
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-eb-lane",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.83,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "broken",
+          "color": "white",
+          "confidence": 0.83
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-50",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435416,
+            34.0522278
+          ],
+          [
+            -118.2432709,
+            34.0522283
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-wb-lane",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.82,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "broken",
+          "color": "white",
+          "confidence": 0.82
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-51",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436595,
+            34.0519116
+          ],
+          [
+            -118.24366,
+            34.0520572
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-nb-lane",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.81,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "broken",
+          "color": "white",
+          "confidence": 0.81
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-52",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.24374,
+            34.0523428
+          ],
+          [
+            -118.2437405,
+            34.0524884
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-sb-lane",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.8,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "broken",
+          "color": "white",
+          "confidence": 0.8
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-53",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441292,
+            34.0521991
+          ],
+          [
+            -118.2438519,
+            34.0521997
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cl-w",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.9,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "double_yellow",
+          "color": "yellow",
+          "confidence": 0.9
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-54",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435481,
+            34.0522003
+          ],
+          [
+            -118.2432708,
+            34.0522009
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cl-e",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.89,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "double_yellow",
+          "color": "yellow",
+          "confidence": 0.89
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-55",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436992,
+            34.0519115
+          ],
+          [
+            -118.2436996,
+            34.0520626
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cl-s",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.88,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "double_yellow",
+          "color": "yellow",
+          "confidence": 0.88
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-56",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437004,
+            34.0523374
+          ],
+          [
+            -118.2437008,
+            34.0524885
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cl-n",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.88,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "double_yellow",
+          "color": "yellow",
+          "confidence": 0.88
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-57",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243855,
+            34.052131
+          ],
+          [
+            -118.2438552,
+            34.0521969
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-stop-w",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.87,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.87
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-58",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435448,
+            34.0522031
+          ],
+          [
+            -118.243545,
+            34.052269
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-stop-e",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.87,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "solid",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.87
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-59",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439178,
+          34.0521858
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arr-eb-lt",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "symbol_type": "left_turn_arrow",
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-60",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439178,
+          34.0521583
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arr-eb-th",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "symbol_type": "through_arrow",
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-61",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439177,
+          34.0521364
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-bike-eb",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.84,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "symbol_type": "bike_symbol",
+          "confidence": 0.84
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-62",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2434822,
+          34.0522142
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arr-wb-lt",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "symbol_type": "left_turn_arrow",
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-63",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2438186,
+            34.0521311
+          ],
+          [
+            -118.243819,
+            34.0522685
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "crosswalk",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-xw-w",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.92,
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "continental",
+          "width_ft": 10.0,
+          "confidence": 0.92
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-64",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243581,
+            34.0521315
+          ],
+          [
+            -118.2435814,
+            34.0522689
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "crosswalk",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-xw-e",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.92,
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "continental",
+          "width_ft": 10.0,
+          "confidence": 0.92
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-65",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437762,
+            34.0523043
+          ],
+          [
+            -118.2436244,
+            34.0523046
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "crosswalk",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-xw-n",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.89,
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "transverse",
+          "width_ft": 10.0,
+          "confidence": 0.89
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-66",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437756,
+            34.0520899
+          ],
+          [
+            -118.2436238,
+            34.0520902
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "crosswalk",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-xw-s",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.89,
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "transverse",
+          "width_ft": 10.0,
+          "confidence": 0.89
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-67",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243593,
+            34.0522881
+          ],
+          [
+            -118.2435976,
+            34.0521782
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "mast_arm",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arm-ne",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "mast_arm",
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-68",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243806,
+            34.0521124
+          ],
+          [
+            -118.2438024,
+            34.0522218
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "mast_arm",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arm-sw",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "mast_arm",
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-69",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437993,
+            34.0522946
+          ],
+          [
+            -118.2436606,
+            34.0522908
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "mast_arm",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arm-nw",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.84,
+        "attributes": {
+          "asset_type": "mast_arm",
+          "confidence": 0.84
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-70",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435941,
+            34.0520999
+          ],
+          [
+            -118.2437393,
+            34.0521037
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "mast_arm",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-arm-se",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.84,
+        "attributes": {
+          "asset_type": "mast_arm",
+          "confidence": 0.84
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-71",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243591,
+          34.0521947
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_head",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-hd-ne-1",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.87,
+        "attributes": {
+          "asset_type": "traffic_signal_head",
+          "configuration": "ryg_arrows",
+          "confidence": 0.87
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-72",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436027,
+          34.0522387
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_head",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-hd-ne-2",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "traffic_signal_head",
+          "configuration": "ryg_vertical",
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-73",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243809,
+          34.0522053
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_head",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-hd-sw-1",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "traffic_signal_head",
+          "configuration": "ryg_arrows",
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-74",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436871,
+          34.0522962
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_head",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-hd-nw-1",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "traffic_signal_head",
+          "configuration": "ryg_vertical",
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-75",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437129,
+          34.0521093
+        ]
+      },
+      "properties": {
+        "asset_type": "traffic_signal_head",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-hd-se-1",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "traffic_signal_head",
+          "configuration": "ryg_vertical",
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-76",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2437993,
+          34.0522932
+        ]
+      },
+      "properties": {
+        "asset_type": "pedestrian_signal_equipment",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-pb-nw",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.8,
+        "attributes": {
+          "asset_type": "pedestrian_signal_equipment",
+          "equipment_type": "push_button",
+          "confidence": 0.8
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-77",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2435941,
+          34.0521068
+        ]
+      },
+      "properties": {
+        "asset_type": "pedestrian_signal_equipment",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-pb-se",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.8,
+        "attributes": {
+          "asset_type": "pedestrian_signal_equipment",
+          "equipment_type": "push_button",
+          "confidence": 0.8
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-78",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2439243,
+            34.0521322
+          ],
+          [
+            -118.2438451,
+            34.0521327
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_color",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cc-red-sw",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "curb_color",
+          "curb_color": "red",
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-79",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2440563,
+            34.0521317
+          ],
+          [
+            -118.2439375,
+            34.0521322
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_color",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cc-yel-sw",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.82,
+        "attributes": {
+          "asset_type": "curb_color",
+          "curb_color": "yellow",
+          "confidence": 0.82
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-80",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435549,
+            34.0522676
+          ],
+          [
+            -118.2434625,
+            34.0522681
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_color",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cc-red-ne",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.84,
+        "attributes": {
+          "asset_type": "curb_color",
+          "curb_color": "red",
+          "confidence": 0.84
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-81",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2434493,
+            34.0522678
+          ],
+          [
+            -118.2433503,
+            34.0522683
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb_color",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-cc-grn-ne",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.8,
+        "attributes": {
+          "asset_type": "curb_color",
+          "curb_color": "green",
+          "confidence": 0.8
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-82",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435873,
+            34.0520491
+          ],
+          [
+            -118.2435869,
+            34.0519117
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-sw-occ-se",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.35,
+        "attributes": {
+          "asset_type": "sidewalk",
+          "presence_state": "occluded_unknown",
+          "occlusion_reason": "tree_canopy",
+          "confidence": 0.35
+        }
+      }
+    }
+  ]
+}

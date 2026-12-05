@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "e609efb707ce865d5f5a6d8de2fc8feb1e9655dd",
-  "purpose": "Cycles 1-3 balanced SDS modernization: (A) Modular 16-asset geographic collection, cross-source reconciliation & engineering normalization engine (pipeline/asset_inventory), open-source/license architecture, clipped PROJ-verified State Plane Map-to-CAD transfer, live Spatial Coordinate HUD, ?q= deep-link, SDS cartographic theme, repaired Traffic signals & Traffic observations presets, compact map toolbar & cross-repo PMTiles contract tests; (B) Functional Engineering Workbench homepage, universal search ranking, secondary landing de-sloganeering, LineLab/CTB Studio single-navbar & #212830 canvas alignment, and BlockLab Polyline grips, circular-arc curb return bulges, 60+ commands & honest copy.",
+  "purpose": "Cycles 1-4 balanced SDS modernization + Proof of Concept deliverable: (A) Live 16-asset DTLA Existing Conditions Proof of Concept workbench (/poc/) + 5 generated engineering artifacts (GeoJSON, AC1015 EPSG:2229 DXF, BlockLab Transfer v2, QA report) + 1-click BlockLab CAD Workspace handoff, modular 16-asset geographic collection/reconciliation/normalization engine (pipeline/asset_inventory), open-source/license architecture, clipped PROJ-verified State Plane Map-to-CAD transfer, live Spatial Coordinate HUD, ?q= deep-link, SDS cartographic theme, repaired Traffic signals & Traffic observations presets, compact map toolbar & cross-repo PMTiles contract tests; (B) Functional Engineering Workbench homepage, universal search ranking, secondary landing de-sloganeering, LineLab/CTB Studio single-navbar & #212830 canvas alignment, and BlockLab Polyline grips, circular-arc curb return bulges, 60+ commands & honest copy.",
   "changes": {
     "data/reference/targeted-release.json": {
       "before": "382abb0d71082df60872b36a137ea9eb047b569c9e251869c3210a75ec0ad3d0",
@@ -14,7 +14,7 @@
     },
     "docs/quality/development-ledger.md": {
       "before": null,
-      "after": "5e2b5d63b234ab8d2488e130b65922ef54f3591e0601260553f5f3338c1cb609"
+      "after": "188a6661d0f79fdd5501d3e478b2ea7f92a30269a0fa52e08283a2da6cba725e"
     },
     "pipeline/asset_inventory/__init__.py": {
       "before": null,
@@ -39,6 +39,10 @@
     "pipeline/asset_inventory/normalize.py": {
       "before": null,
       "after": "54f7ae9f2f9ed4b397258f855f5315f054a861e2a949d27ccbecb246ec4442c6"
+    },
+    "pipeline/asset_inventory/poc_la_corridor.py": {
+      "before": null,
+      "after": "499dcdf62748c768d5a25d243b2eb2fb0cb74551b5b41efee1b9ca696874de27"
     },
     "pipeline/asset_inventory/reconcile.py": {
       "before": null,
@@ -75,6 +79,10 @@
     "pipeline/test_map_workbench_browser.py": {
       "before": null,
       "after": "01ed15c86236d133a8e8933d041494f92e0e293fece8e588e78cdeaae13beea5"
+    },
+    "pipeline/test_poc_browser.py": {
+      "before": null,
+      "after": "74098cb0ca19c699400efb083d471ab8525399816fba697421b75b3a37719b03"
     },
     "pipeline/test_search_tasks.mjs": {
       "before": "5e705f4c92f3f8d6ff56457466dd1722d5bdfb04c40c454adc3071ec22a5fd1f",
@@ -130,11 +138,35 @@
     },
     "public/js/search.js": {
       "before": "e8237908c60ccf13c43dad7811a1991c9b788433e7714e2b37d3f79d54b3367b",
-      "after": "de788c2e9d29319514b969b814884211935b353740182b245891fbaf7626c3ba"
+      "after": "6a80724e4667ba877074d85081ad4d69a31479e7098de9ebf4684202f029f50e"
     },
     "public/js/site.js": {
       "before": "0dd251027a5e4dfaeb84c8bea95beb28ea87d857870bfb49ec90050649155c3e",
       "after": "e260294863644353e27fe381abd076b2feb31f7569e113f5ca4c58340f4d918b"
+    },
+    "public/poc/index.html": {
+      "before": null,
+      "after": "7a507d7560b45c099fc30c4318a781f3fad2d51cb6d8fa207dc61d8c3e16743d"
+    },
+    "public/poc/la-existing-conditions/blocklab-transfer.json": {
+      "before": null,
+      "after": "3618c1cd8d16db85ea5f23249111ccdebd4b1ecc5f3215418236aad5a22f4e97"
+    },
+    "public/poc/la-existing-conditions/existing-conditions.dxf": {
+      "before": null,
+      "after": "f13ecfdaea89e24d4f195ab36c5c9d2ee5f0e0e468dc714b965d87c221402274"
+    },
+    "public/poc/la-existing-conditions/existing-conditions.geojson": {
+      "before": null,
+      "after": "551add9396f464f7f89cbae468e96b7fa7bd429f656a982d3632e587ee67b74a"
+    },
+    "public/poc/la-existing-conditions/qa-report.json": {
+      "before": null,
+      "after": "3a74f0ea70e4358a02a904b3edb9c01b081b816314c68358a3a24aba9e7123e0"
+    },
+    "public/poc/la-existing-conditions/raw-observations.geojson": {
+      "before": null,
+      "after": "0ebb9307ebd34a60d6ef468bca3c986d621ab4496d915ab216eb9581e7142be5"
     },
     "src/map/unified.html": {
       "before": "a5c78de40a25389c29bc5c42e899d60999ed6a11ee8dfa2106b3fa6fc81faacc",
@@ -161,9 +193,15 @@
         "public/js/map/task-presets.js",
         "public/js/map/unified.css",
         "public/js/search.js",
-        "public/js/site.js"
+        "public/js/site.js",
+        "public/poc/index.html",
+        "public/poc/la-existing-conditions/blocklab-transfer.json",
+        "public/poc/la-existing-conditions/existing-conditions.dxf",
+        "public/poc/la-existing-conditions/existing-conditions.geojson",
+        "public/poc/la-existing-conditions/qa-report.json",
+        "public/poc/la-existing-conditions/raw-observations.geojson"
       ]
     }
   ],
-  "checksum": "180aab37196fa998dadd9cc3857245d09efd3fe91945ee03850c0e8253d19baa"
+  "checksum": "48774c9c1448c0539105ac27228eeb77a3d4ce83702273ab20cacfa467a33244"
 }
