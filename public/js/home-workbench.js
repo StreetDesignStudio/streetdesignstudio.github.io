@@ -95,7 +95,7 @@
           <a href="/map/?city=0608954">Burbank</a>
         </div>
         <div class="sds-desk-foot">
-          <span>10 SoCal counties · 43 published PMTiles layers</span>
+          <span>7 SoCal counties · 43 published PMTiles archives</span>
           <a href="/map/?r=county_street_centerlines,curbs,back_sidewalk,driveways">Curb basemap ↗</a>
         </div>
       </div>

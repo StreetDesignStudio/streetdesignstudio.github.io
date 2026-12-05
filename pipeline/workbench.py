@@ -225,7 +225,7 @@ template: splash
         <a class="sds-secondary-action" href="{BASE}/map/">Open Street Map</a>
         <a class="sds-secondary-action" href="{BASE}/signs/">Sign Catalog</a>
       </div>
-      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>10 SoCal counties</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
+      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>7 SoCal counties</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
     </div>
     <aside class="sds-desk-panel" aria-label="Interactive engineering workbench">
       <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">1,468 signs ↗</a></div>

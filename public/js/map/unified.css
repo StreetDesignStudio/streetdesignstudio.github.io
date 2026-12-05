@@ -142,8 +142,12 @@ html:has(.unified-map) .sl-menu-button{display:none}
 .esri-arcgis-theme[data-map-flow="cad-viewer"] .um-place-controls { display: none; }
 .esri-arcgis-theme[data-map-flow="data"] .um-place-controls {
   background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
-  padding: 6px 14px; margin-bottom: 0;
+  padding: 5px 12px; margin-bottom: 0; gap: .5rem;
 }
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls label {
+  display: flex; align-items: center; gap: .4rem; font-size: .76rem; white-space: nowrap;
+}
+.esri-arcgis-theme[data-map-flow="data"] .um-place-controls select { min-height: 1.9rem; padding: .22rem .4rem; font-size: .8rem; }
 .esri-arcgis-theme[data-map-flow="standards"] .um-place-controls {
   background: #EAF4F0; border: 1px solid #96C2B5; border-top: none; padding: 9px 14px; margin-bottom: 0;
 }
@@ -153,11 +157,20 @@ html:has(.unified-map) .sl-menu-button{display:none}
 
 .esri-arcgis-theme .um-search-row {
   background: var(--esri-bg); border: 1px solid var(--esri-border); border-top: none;
-  padding: 7px 14px; border-radius: 0; margin-bottom: 0;
+  padding: 5px 12px; border-radius: 0; margin-bottom: 0;
 }
+.esri-arcgis-theme .um-search-row input[type=search] { min-height: 1.95rem; padding: .25rem .45rem; }
 .esri-arcgis-theme .um-task-presets {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem;
   background: var(--esri-surface); border: 1px solid var(--esri-border); border-top: none;
-  padding: 8px 14px; border-radius: 0; margin: 0 0 .5rem;
+  padding: 5px 12px; border-radius: 0 0 4px 4px; margin: 0 0 .45rem;
+}
+.esri-arcgis-theme .um-task-presets .um-task-label { margin: 0; font-size: .78rem; color: var(--esri-muted); white-space: nowrap; }
+.esri-arcgis-theme .um-task-options button { min-height: 1.9rem; padding: .22rem .55rem; font-size: .78rem; }
+.esri-arcgis-theme .um-task-status { margin: 0; font-size: .74rem; flex-basis: 100%; }
+@media (max-width: 759px) {
+  .esri-arcgis-theme[data-map-flow="data"] .um-place-controls label { display: grid; gap: .15rem; }
+  .esri-arcgis-theme .um-task-presets { display: block; }
 }
 .esri-arcgis-theme [data-map-task][aria-pressed="true"] {
   background: var(--esri-blue) !important; border-color: var(--esri-blue) !important; color: #FFFFFF !important;

@@ -29,8 +29,12 @@
    - Verifies exact parity of all 43 published PMTiles archives (`bytes`, `sha256`, `gitBlobSha`), 22 street layers, and `STREET_CATALOG_SHA256` between `StreetDesignStudio/streetdesign-map-data/data/snapshot-20261130.json` and SDS map consumers (`public/js/map/cad-source-snapshots.js`, `data/reference/map/basemap-layers-20261130.json`, `data/reference/map/street-layer-snapshot-20261130.json`).
    - **Verification:** `python3 -m unittest pipeline/test_map_snapshot_contract.py` → **3/3 PASS**.
 
+5. **Cycle 2 Street Map Real-Browser QA, Permanently-Disabled Signals Preset Fix & Toolbar Compaction (`public/js/map/task-presets.js`, `public/js/map/unified.css`, `src/map/unified.html`, `pipeline/test_map_workbench_browser.py`):**
+   - Visual QA caught that the `Traffic signals` map preset button was permanently disabled because it queried non-existent groups (`signals`, `inventory`) instead of `county_signals` / `ladot_signals` (group `control`). Fixed `TASK_PRESETS.signals` to bind `streetIds: ['county_signals', 'ladot_signals']` and aligned `src/map/unified.html` label to `Traffic observations`.
+   - Compacted desktop map header chrome (inline County/City/Topic labels + inline Unified feature filter row) so the map canvas and live Spatial Coordinate HUD fit comfortably at `1440×900`.
+   - **Verification:** `pipeline/test_map_workbench_browser.py` (**PASS** in real Chromium at `1440×900` and `390×844` + visually inspected screenshots).
+
 #### Next Cycles Backlog (Workstream A)
-- Live browser visual verification of `/map/` against deployed `dist/` map HTML + real PMTiles range-request fixture.
 - Automated infrastructure inventory schema & extraction pipeline architecture (`streetdesign-map-data` v2 curated feature layers: crosswalks, curb ramps, traffic signs, bikeway markings with confidence & provenance fields).
 - Cartographic multi-zoom styling polish for high-density intersections (Z16–Z20 curb/sidewalk/driveway/signal hierarchy) and spatial query filtering by jurisdiction + attribute.
 
@@ -38,7 +42,7 @@
 
 ### Workstream B — Broader SDS Platform (50%)
 
-#### Completed & Verified (Prior + Cycle 1)
+#### Completed & Verified (Prior + Cycles 1–2)
 1. **BlockLab CAD Workspace Polyline Grips, AutoCAD Fidelity, 61 Commands & Honest Copy (`public/blocklab/index.html`):**
    - Polyline vertex/midpoint/arc-bulge grip editing, right-click multifunctional grip menu, exact CAD terminology, authentic AutoCAD Model/Paper Space colors (`#212830`, `#3399FF`, `#007FFF`, `#FF0000`, `#00FF00`), 3-mode CAD cursor, hover pre-select + selection blue highlight, 61 commands & `acad.pgp` aliases (`LAYFRZ`/`LF`, `LAYTHW`/`LT`, `PL`, `PE`, `X`, `J`, `C`, `CO`/`CP`, etc.), hover tooltip anti-interference.
    - Addressed Issue #60 live audit copy findings (honestly qualified in-browser AC1032 DWG dynamic grip verification vs desktop AutoCAD/Civil 3D; surfaced exact Map-to-CAD CRS & origin provenance on import).
@@ -55,6 +59,11 @@
    - **Verification:** `node pipeline/test_search_tasks.mjs` (**PASS**) + `node pipeline/test_search_semantic.mjs` (**PASS**).
 4. **Secondary Landing Page De-sloganeering (`pipeline/landing_pages.py`):**
    - Replaced slogan-style hub headings across `/cad/`, `/tools/`, `/guides/`, `/regions/`, `/topics/` with direct engineering titles and descriptions.
+5. **Cycle 2 CAD Studio Header Cleanup, AutoCAD Canvas Consistency & Factual County Audit (`public/cad/linelab/index.html`, `public/cad/ctb/index.html`, `pipeline/workbench.py`, `public/js/home-workbench.js`):**
+   - Visual QA caught redundant double navigation bars in both LineLab and CTB Studio; removed duplicate `.sds-pills` while preserving `sds-studio-shell.js` focus/fullscreen controls.
+   - Aligned LineLab dark canvas background (`--canvas-dark` + canvas JS fill) to authentic AutoCAD Model Space `#212830`.
+   - Corrected homepage coverage strip from `10 SoCal counties` to exact verified `7 SoCal counties` matching `data/reference/regional/counties.geojson`.
+   - **Verification:** `pipeline/test_map_workbench_browser.py` (**PASS** + visually inspected screenshots).
 
 #### Next Cycles Backlog (Workstream B)
 - Full Astro CI build verification (`full_build=true`) so `pipeline/workbench.py` and `pipeline/landing_pages.py` HTML changes publish natively into `dist/` (note: targeted release already delivers `home-workbench.js`, `site.js`, `search.js`, `production-workflows.css`, `blocklab/index.html`, and all `public/js/map/*` improvements immediately).
