@@ -19,6 +19,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import sys
 import tempfile
 import urllib.request
@@ -233,12 +234,11 @@ def ensure_model_files(cache_dir: Path) -> tuple[Path, Path]:
 
 
 def encode_int8_base64(vec) -> tuple[float, str]:
-    import numpy as np
-    arr = np.asarray(vec, dtype=np.float32)
-    max_abs = float(np.max(np.abs(arr))) if arr.size else 0.0
+    vals = [float(v) for v in vec]
+    max_abs = max((abs(v) for v in vals), default=0.0)
     scale = (max_abs / 127.0) if max_abs > 0.0 else 1.0
-    quantized = np.clip(np.rint(arr / scale), -127, 127).astype(np.int8)
-    return round(scale, 6), base64.b64encode(quantized.tobytes()).decode('ascii')
+    qvals = [max(-127, min(127, int(round(v / scale)))) for v in vals]
+    return round(scale, 6), base64.b64encode(struct.pack(f'{len(qvals)}b', *qvals)).decode('ascii')
 
 
 def embed_texts(texts: list[str], cache_dir: Path, batch_size: int = 64):

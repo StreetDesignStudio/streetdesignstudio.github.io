@@ -90,7 +90,7 @@
     },
     "pipeline/search_embeddings.py": {
       "before": null,
-      "after": "f2029eb268b6753c22f2c4fdd8327ce8561da929b5f3b26569c9645245f5267d"
+      "after": "33df9201cfa704fdfb31468e2627a3518a4ed38226725436818ec57c5ae932b0"
     },
     "pipeline/test_search_embeddings.py": {
       "before": null,
@@ -4746,5 +4746,5 @@
       "source": "data/reference/search-embeddings-release-patches.json"
     }
   ],
-  "checksum": "90039c8375f7a946a4d96d2cffa37d589db0ea3b22f314adb072bf209ebe0c74"
+  "checksum": "f6b5cf5c4d99687330d5b635eac09cd9c15d4eeb519d802a498cc2ebd428a2fa"
 }
