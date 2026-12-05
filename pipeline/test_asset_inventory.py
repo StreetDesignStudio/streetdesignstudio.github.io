@@ -312,9 +312,12 @@ class AssetInventoryTests(unittest.TestCase):
         from pipeline.asset_inventory.poc_la_corridor import build_la_corridor_source_bundle
         res = run_pipeline(build_la_corridor_source_bundle(), title="1st & Spring LADOT Rules Check")
         assets = res["assets"]
-        # Back-of-sidewalk corners closed behind curb returns
+        # Back-of-sidewalk corners closed & stitched continuously behind curb returns (zero curb crossings)
         sw_closed = [a for a in assets if a["asset_type"] == "sidewalk" and "back_of_sidewalk_corner_closed" in a["normalized"]["actions"]]
-        self.assertGreaterEqual(len(sw_closed), 4)
+        self.assertGreaterEqual(len(sw_closed), 2)
+        from pipeline.asset_inventory.topology_audit import audit_geojson
+        audit_rep = audit_geojson(res["geojson"], label="1st-and-spring-ladot")
+        self.assertTrue(audit_rep["passed"], f"Topology violations on 1st & Spring: {audit_rep['violations']}")
         # Driveways rebuilt straight at 90 deg from curb to back of sidewalk with 0.5 ft rounded widths
         dwys = [a for a in assets if a["asset_type"] == "curb" and a["attributes"].get("subtype") == "driveway"]
         self.assertEqual(len(dwys), 3)
@@ -416,6 +419,16 @@ class AssetInventoryTests(unittest.TestCase):
             "crosswalk",
         ):
             self.assertIn(req, mapped_types)
+
+    def test_topology_audit_zero_violations_on_synthetic_and_edge_cases(self):
+        from pipeline.asset_inventory.topology_audit import audit_geojson
+
+        bundle = build_realistic_la_intersection_bundle()
+        res = run_pipeline(bundle, title="Topology Gate Check")
+        rep = audit_geojson(res["geojson"], label="synthetic-la-intersection")
+        self.assertTrue(rep["passed"], f"Topology violations found: {rep['violations']}")
+        for k, v in rep["violations"].items():
+            self.assertEqual(v, 0, f"Invariant {k} failed with {v} violations")
 
 
 if __name__ == "__main__":

@@ -2,11 +2,15 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "2893ada678151e25e1389cc99a73a96c66d3d5e3",
-  "purpose": "Real open-source street-level 3D CV (Mapillary) + OpenCV Zoom-20 aerial imagery CV + LA BOE/LADOT CAD overhaul across 100% of Sunset Blvd (25.0 mi), Westwood Blvd (3.5 mi), and Cesar Chavez Ave (5.0 mi), live Aerial Photo overlay and 1-click Mapillary street-level photo verification links, live homepage broken-CSS fix (self-contained Quick Workbench styles + compact mobile layout), and full-build CI fixes.",
+  "purpose": "Zero-violation 14-invariant LADOT/LA BOE CAD topology audit & enforcement (zero back-of-SW crossing curb, continuous curbs & back-of-SW, proportional S-442 curb ramps, duplicate resolution, non-crossing striping, 0.5 ft rounding) + real Mapillary 3D street-level CV & OpenCV Z20 aerial CV across 100% of Sunset Blvd, Westwood Blvd, and Cesar Chavez Ave + reproducible topology rules & skill + refined desktop/mobile homepage.",
   "changes": {
     "data/reference/targeted-release.json": {
       "before": "af9f3babeb2e66232064dd1249946884ab41e99976d344ee2fdcf43f7cf3d605",
       "after": "$manifest"
+    },
+    "docs/quality/corridor-cad-topology-rules.md": {
+      "before": null,
+      "after": "e1e517d15ec190ac8d682ed82e49160b8a4c18343bd403938a57ed99ca6db529"
     },
     "pipeline/asset_inventory/aerial_cv.py": {
       "before": null,
@@ -22,7 +26,7 @@
     },
     "pipeline/asset_inventory/normalize.py": {
       "before": "7a82a589f7556fe016bd5faaba14e26cdad0bc9f31d6d58e3887ec3e06db5f0a",
-      "after": "a619f96824f8ed8b6b65d7c10ade43dfa0d968fbe384d9606006592b17faf8d9"
+      "after": "5409f4788a10c5181bf080bcccd7984cde9747f5edeff312aa146f515eae14f3"
     },
     "pipeline/asset_inventory/pmtiles_reader.py": {
       "before": "33bec6fa9f821ba84f2a4c73da9e8d5c2022def86c6a8414a5a9bb47c60c030c",
@@ -36,9 +40,13 @@
       "before": "c9befb303e5cbfa452a6d515233755b195c62df975cd23a0ed02560c0f832e94",
       "after": "9c817413826813575f3bce62ff08a1939112e4703573a5696806e5ff4a6e9e9b"
     },
+    "pipeline/asset_inventory/topology_audit.py": {
+      "before": null,
+      "after": "67a09a058f453c8459923a29242c0c4b39ed9eacbd21c5b613eec2fa5810af97"
+    },
     "pipeline/test_asset_inventory.py": {
       "before": "fdc1051468cf0024b58bb35aa5ab51f6aba39f9406d28cd6ef13a1a67559ea4a",
-      "after": "98225d0c6c51270eeafca86ee3cc51ba77c4acc9b43adab59af6f47dcef848f8"
+      "after": "55a5bce1ad0a293714860601fd0dcc549b72e3f193c9602d7d1c38814d789d76"
     },
     "pipeline/test_homepage_workbench_browser.py": {
       "before": "bd28f5529f09fe08d33aa615fcbe423ff6f872bca8dbfa527877da5daa061d8f",
@@ -50,15 +58,15 @@
     },
     "pipeline/test_poc_browser.py": {
       "before": "ecc251c72f23ea126fb0baea9826b4964223cf34916989b7e73bd946a16593fb",
-      "after": "3a92801c5aa1da8e4f4a504f3e7aa25f8bc457655987ba98240d9bf350b4e4e5"
+      "after": "8457aa4c8798f0d5f25f1655f29c53ffbb0951b1e01a5ac40a8efc973a820baa"
     },
     "public/css/production-workflows.css": {
       "before": "a744f1916bb0a967e490600fc2cf0ae8a47484b54bfa5c48f5cf2bee0b8a72bf",
-      "after": "a65be03bcf00c574006b2f3fe5a86989a397e91ca1cd3084ee09d46385d905eb"
+      "after": "117302084534331cc215c1e857c6d8b6b5c9c1abb0b0ff209332dee5f511b1f6"
     },
     "public/js/home-workbench.js": {
       "before": "c4b8b6178ab0e2e73781d57750226cc1fb96a7bb9150936381bd7c9e1fe8f361",
-      "after": "d5bded314ee711cc915ea0642f4c7f7e46e1c7e113e3c3b743880029b6ebdd19"
+      "after": "b0d1223083b081cc62acadbb8dbd8f0905eb0369d64fad7ad1cf1b6f5a86b6d8"
     },
     "public/js/map/main.js": {
       "before": "89f51ff9ceceeff8bafb1c62a2486e9a054a30a63d7f00276dbf88ecc1dba75e",
@@ -70,7 +78,7 @@
     },
     "public/poc/cesar-chavez-ave/blocklab-transfer.json": {
       "before": "b58c825efd25a491c9e4355a0b17fc2900da4e982d7190857b11d6c03c9d4932",
-      "after": "ae1dfe7f0279cc227c09c3762a0397818a7e7a73fb9d3231ef3cf4f445815cf2"
+      "after": "cb3db3d397ba6e331c23bd0f954de6290b36850667c5910781c02e77877e52a9"
     },
     "public/poc/cesar-chavez-ave/corridor-overview.geojson": {
       "before": "203fd6be82b07052d5429649d40691d0aaed845c9570b269e85356cd28f207e5",
@@ -78,15 +86,15 @@
     },
     "public/poc/cesar-chavez-ave/existing-conditions.dxf": {
       "before": "65dc5bafc1b0dd48f5838b35d991c76f94c5eb2988e7cebf96fd9100249a915f",
-      "after": "c8877f199715cfd04db24e94608cabde3fbeb5bfdeebfebc1ee8f6c6fbfd7ee5"
+      "after": "9d18baa26c27b71a326508de16a45835d985787f10546f4277f9ae3ac7fa26fb"
     },
     "public/poc/cesar-chavez-ave/existing-conditions.geojson": {
       "before": "5dd0486fa759f0083288972248533e730ad6153d7cc1b7ef9fb0959e99359102",
-      "after": "6dc00a0d12a429dc9b1a9da805b57ce1c7245a24d4438e589a75e1b93f63f375"
+      "after": "1c387470961782571c8f3d51de4a2c5f99c69c7f765fb93e5f8dc433b0a16fdd"
     },
     "public/poc/cesar-chavez-ave/qa-report.json": {
       "before": "e4a96562cd02c20dc4550302849498cc18ac7048edc2a3fb1841f16a28e08fca",
-      "after": "e8c8eb874736547a097d570b96d12dae7d0c9f702dd0e1c49b82e885438a73a8"
+      "after": "de3810e23f111807feb2136cba375a1001fa64823ad5e37a66fbed8022a76556"
     },
     "public/poc/cesar-chavez-ave/raw-observations.geojson": {
       "before": "b476bdffec763dee14b9a9ccf16c9920a0bdb0d3db4d819497634f379182ea3d",
@@ -94,15 +102,31 @@
     },
     "public/poc/corridors-index.json": {
       "before": "ac69a79607157ab01595ce14dcb00267d30cc8c51bb41e9d37bc9ef1220af6df",
-      "after": "78261a0c2f89351bf42694365d7c4e5014722b15026180a362d071e7113a0dc8"
+      "after": "4447f3a84897dee16e23f3f24d43bbedb6b3683cbb8be3576f4134fbcddf535c"
     },
     "public/poc/index.html": {
       "before": "e39eb740cc2c47b3726422ad9f46927e798c34692f27f943e877c0274b4ed2f8",
       "after": "e0687f6269265b8361e269e49cb5bed509328fc852ad5eb5862c5f775d9cffc3"
     },
+    "public/poc/la-existing-conditions/blocklab-transfer.json": {
+      "before": "ce40617293c0fe0c35a4dbf10c6df729791569cd1382724748491055c68dd491",
+      "after": "a99727f07382d01dc1dc7c2d4579789d0e0a534b8de91e35cddb7e6200348a52"
+    },
+    "public/poc/la-existing-conditions/existing-conditions.dxf": {
+      "before": "1f05e82c2b407de77836f3201c4d72efe6251ac71e6de8fc313ecf7ee2d1c2db",
+      "after": "541737dceb684204adc6d1ac52741a1676e93e11f4fa92229d0132c0bab511b3"
+    },
+    "public/poc/la-existing-conditions/existing-conditions.geojson": {
+      "before": "8e849c008df520b1e7debbb90f25a456c4c10cb654874d6e7beeb562814eb72d",
+      "after": "7ab1ab279bd41e3eeef6613f4840eeb7e30c72757d91d9fb27e22b564a41674c"
+    },
+    "public/poc/la-existing-conditions/qa-report.json": {
+      "before": "0975629a727ecb2c8b78f27b78b5855b4bca3b2c15477e01c294862497ef599e",
+      "after": "5a0a8d25e0914bd038a3cca26b13cd993f2c78095ce1aa05c905d9d2918437da"
+    },
     "public/poc/sunset-blvd/blocklab-transfer.json": {
       "before": "e571a6c9255613769a41aabc2a5f802c44393af339c54f3677e88ec66c262145",
-      "after": "7a745119492b4bc083bbc861db9196284d11d1c6204c480194ce9a250eed8102"
+      "after": "ab0c5d2ec93c401552423f745d4d073ba54ad2e7c54dc0b648e37513af18f93a"
     },
     "public/poc/sunset-blvd/corridor-overview.geojson": {
       "before": "5593b026e7dbaea1e4eb6eff92b29d04d513cb7b33ceea284ef219add9e171d2",
@@ -110,15 +134,15 @@
     },
     "public/poc/sunset-blvd/existing-conditions.dxf": {
       "before": "bd0b3684c507dffb8062f418d9a441fa1766325fc126e08498c46ed901c029d6",
-      "after": "7839a4347496622c7e0c7965b33e0148a705194a1886244c935df001db5c9d9f"
+      "after": "7b4ad234b1cdc5ee3695ef0a841a39ef2b0a06d18f52c729131f3a55630955c2"
     },
     "public/poc/sunset-blvd/existing-conditions.geojson": {
       "before": "7508111dd80ea1360c33382d609bab5461e6b071ae7416d047dfbca231f340fa",
-      "after": "737330e2daeb8e1622e1380536890a4334c00c4e5b1b7362cfcda98961581d31"
+      "after": "8c0487308910020dc1e94a3927d759b1b3441ee7e68b08436c62dcf4915cf39b"
     },
     "public/poc/sunset-blvd/qa-report.json": {
       "before": "40aad9e4ddc9e1a7872c50d70d88af35a109859a8659e02ba7a8648eda31d534",
-      "after": "956b0110ae2749deea408eba91b9d51a43b296e295c13f3cf46b14bc0996aa6c"
+      "after": "3123180a52d23c5033e180eebee3070c8b33132b8a9f1ed5f79985b3acc91884"
     },
     "public/poc/sunset-blvd/raw-observations.geojson": {
       "before": "3b07c699e3bf05d86fa1567756b4ad555b4a58674e80e45c5f0a1a053c69e165",
@@ -126,7 +150,7 @@
     },
     "public/poc/westwood-blvd/blocklab-transfer.json": {
       "before": "ca8fe0fe7d6ddb4af5353d68ebb06f2d11904e72833213f0df417f7217c01026",
-      "after": "03387f9706fba309f34a9726a58909b465f8e9f5fb0615b63d9715ae4ad5a065"
+      "after": "e28f4a74bc53c766b769a170585996b3b70d56988d3554a7eded45ea075bedd8"
     },
     "public/poc/westwood-blvd/corridor-overview.geojson": {
       "before": "304493a060d14e95ab91f07e6ae77aad5c81646e3604a724c15bb152aed4269f",
@@ -134,15 +158,15 @@
     },
     "public/poc/westwood-blvd/existing-conditions.dxf": {
       "before": "0082af4e82b53c54553794bc1a5fa11237d1dc4c5b9027e86d388b8ea2e5aa46",
-      "after": "690bd09ed8dea475002b2411a9cc3e1b9066c17010210685fb793d9218eb0ff7"
+      "after": "96c83b3293e94b1be9154fae33df525be8364e5f0bed6a533465bd2e05ff8636"
     },
     "public/poc/westwood-blvd/existing-conditions.geojson": {
       "before": "5d8a2d457ee849973e367a417b71f566ff346634a4f4c9a386a1a3c8c6656089",
-      "after": "1cca7211cf96f6604bee5b7061432491dcaa1be11668bf0db6a1dc3796c98c46"
+      "after": "6e6ec01f978f12e07b5066c6e4423351f790f1d8fdda5fe7b1dcc1e32601e2ce"
     },
     "public/poc/westwood-blvd/qa-report.json": {
       "before": "53b6f0a38a3aec360295223259226e3edd84f07e9a0adc9bc5eae27099b9a3dd",
-      "after": "6cd5da432ec9c788775a2a2c7016436552a43a471852dca1527d53cc590e57a9"
+      "after": "e1e12a5ad6e986e9230f3a43c8e42861675efc4f5b53351e55d4250f0a8c319c"
     },
     "public/poc/westwood-blvd/raw-observations.geojson": {
       "before": "23f1a7fb3b9c9ae76f5500902b097462aae374c954323beb657c9eef0aef8222",
@@ -165,6 +189,10 @@
         "public/poc/cesar-chavez-ave/raw-observations.geojson",
         "public/poc/corridors-index.json",
         "public/poc/index.html",
+        "public/poc/la-existing-conditions/blocklab-transfer.json",
+        "public/poc/la-existing-conditions/existing-conditions.dxf",
+        "public/poc/la-existing-conditions/existing-conditions.geojson",
+        "public/poc/la-existing-conditions/qa-report.json",
         "public/poc/sunset-blvd/blocklab-transfer.json",
         "public/poc/sunset-blvd/corridor-overview.geojson",
         "public/poc/sunset-blvd/existing-conditions.dxf",
@@ -180,5 +208,5 @@
       ]
     }
   ],
-  "checksum": "ae692692c037876299dc3e26f705097198cf638b8c402321bfd7d067bd3d480e"
+  "checksum": "79641e57409c3f36cda16690892a1d197f9510512902aaa08098fc51f87b2608"
 }

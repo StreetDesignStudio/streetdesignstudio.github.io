@@ -351,7 +351,7 @@ def _enforce_striping_topology(
             if extended:
                 notes.append("dycl_terminated_cleanly_no_gap" if is_dycl else "terminated_at_stop_bar")
 
-    # Step 4: Trim any remaining linear striping that crosses a curb line or another perpendicular stripe
+    # Step 4: Trim any remaining linear striping that crosses a curb line (zero striping x curb crossings)
     if curb_segs and curb_grid:
         for m in markings:
             if m["geometry"]["type"] != "LineString" or m["attributes"].get("symbol_type"):
@@ -365,24 +365,94 @@ def _enforce_striping_topology(
                 continue
             mid = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
             cand_ids = _query_segment_grid(curb_grid, mid, m_len * 0.6 + 10.0, cell_ft=60.0)
-            best_t0, best_t1 = 0.0, 1.0
+            cross_ts: list[float] = []
             for cid in cand_ids:
                 ca, cb = curb_segs[cid]
                 hit = line_intersection_2d(p0, p1, ca, cb)
-                if hit is None:
-                    continue
-                _, _, t, u = hit
-                if 0.0 <= u <= 1.0 and 0.01 < t < 0.99:
-                    if t <= 0.45 and t > best_t0:
-                        best_t0 = t
-                    elif t >= 0.55 and t < best_t1:
-                        best_t1 = t
-            if best_t0 > 0.0 or best_t1 < 1.0:
-                np0 = (p0[0] + best_t0 * (p1[0] - p0[0]), p0[1] + best_t0 * (p1[1] - p0[1]))
-                np1 = (p0[0] + best_t1 * (p1[0] - p0[0]), p0[1] + best_t1 * (p1[1] - p0[1]))
+                if hit is not None and 0.0 <= hit[3] <= 1.0 and 0.01 < hit[2] < 0.99:
+                    cross_ts.append(hit[2])
+            if cross_ts:
+                # Keep the longest non-crossing sub-interval strictly inside the roadway
+                cuts = sorted([0.0] + cross_ts + [1.0])
+                best_seg = max(
+                    ((cuts[k], cuts[k + 1]) for k in range(len(cuts) - 1)),
+                    key=lambda iv: iv[1] - iv[0],
+                )
+                inset = min(0.5 / max(1.0, m_len), 0.05)
+                t0 = best_seg[0] + (inset if best_seg[0] > 0.0 else 0.0)
+                t1 = best_seg[1] - (inset if best_seg[1] < 1.0 else 0.0)
+                np0 = (p0[0] + t0 * (p1[0] - p0[0]), p0[1] + t0 * (p1[1] - p0[1]))
+                np1 = (p0[0] + t1 * (p1[0] - p0[0]), p0[1] + t1 * (p1[1] - p0[1]))
                 if dist_ft(np0, np1) >= 2.0:
                     m["geometry"] = {"type": "LineString", "coordinates": _to_ll([np0, np1])}
                     m.setdefault("_norm_notes", []).append("trimmed_at_curb_line")
+                else:
+                    m["_drop_invalid"] = True
+
+    # Step 5: Guarantee ZERO perpendicular crossings between ANY two linear striping lines
+    # Priority order: stop_bar > double_yellow > solid > broken/dashed
+    def _stripe_prio(m: dict[str, Any]) -> int:
+        pat = str(m["attributes"].get("pattern") or "").lower()
+        if pat in ("stop_bar", "limit_line"):
+            return 0
+        if pat == "double_yellow":
+            return 1
+        if pat in ("solid", "faded_solid"):
+            return 2
+        return 3
+
+    linear_markings = [
+        m for m in markings
+        if not m.get("_drop_invalid")
+        and m["geometry"]["type"] == "LineString"
+        and not m["attributes"].get("symbol_type")
+        and len(m["geometry"]["coordinates"]) >= 2
+    ]
+    linear_markings.sort(key=_stripe_prio)
+    accepted_segs: list[tuple[tuple[float, float], tuple[float, float], float]] = []
+    acc_grid: dict[tuple[int, int], list[int]] = {}
+    for m in linear_markings:
+        pts = _to_xy(m["geometry"]["coordinates"])
+        p0, p1 = pts[0], pts[-1]
+        m_len = dist_ft(p0, p1)
+        if m_len < 1.5:
+            m["_drop_invalid"] = True
+            continue
+        hdg = bearing_deg(p0, p1)
+        mid = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+        cands = _query_segment_grid(acc_grid, mid, m_len * 0.6 + 15.0, cell_ft=60.0)
+        cross_ts = []
+        for idx in cands:
+            qa, qb, qhdg = accepted_segs[idx]
+            if angle_diff_deg(hdg, qhdg, undirected=True) < 38.0:
+                continue
+            hit = line_intersection_2d(p0, p1, qa, qb)
+            if hit is not None and -0.04 <= hit[2] <= 1.04 and -0.04 <= hit[3] <= 1.04:
+                cross_ts.append(max(0.0, min(1.0, hit[2])))
+        if cross_ts:
+            cuts = sorted([0.0] + cross_ts + [1.0])
+            best_iv = max(((cuts[k], cuts[k + 1]) for k in range(len(cuts) - 1)), key=lambda iv: iv[1] - iv[0])
+            inset = min(1.5 / max(1.0, m_len), 0.12)
+            t0 = best_iv[0] + (inset if best_iv[0] > 0.0 or any(c <= 0.02 for c in cross_ts) else 0.0)
+            t1 = best_iv[1] - (inset if best_iv[1] < 1.0 or any(c >= 0.98 for c in cross_ts) else 0.0)
+            np0 = (p0[0] + t0 * (p1[0] - p0[0]), p0[1] + t0 * (p1[1] - p0[1]))
+            np1 = (p0[0] + t1 * (p1[0] - p0[0]), p0[1] + t1 * (p1[1] - p0[1]))
+            if dist_ft(np0, np1) < 2.0:
+                m["_drop_invalid"] = True
+                continue
+            p0, p1 = np0, np1
+            m["geometry"] = {"type": "LineString", "coordinates": _to_ll([p0, p1])}
+            m.setdefault("_norm_notes", []).append("trimmed_at_perpendicular_line")
+        elif len(pts) > 2:
+            # Keep clean straight 2-point segment so DYCL +/-0.167 ft offset cannot self-cross at kinks
+            m["geometry"] = {"type": "LineString", "coordinates": _to_ll([p0, p1])}
+        idx_new = len(accepted_segs)
+        accepted_segs.append((p0, p1, hdg))
+        x0, x1 = int(math.floor(min(p0[0], p1[0]) / 60.0)), int(math.floor(max(p0[0], p1[0]) / 60.0))
+        y0, y1 = int(math.floor(min(p0[1], p1[1]) / 60.0)), int(math.floor(max(p0[1], p1[1]) / 60.0))
+        for gx in range(x0, x1 + 1):
+            for gy in range(y0, y1 + 1):
+                acc_grid.setdefault((gx, gy), []).append(idx_new)
 
 
 def _dedupe_and_clip_crosswalks(
@@ -506,10 +576,445 @@ def _query_segment_grid(
     return hits
 
 
-def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
-    """Overhaul back-of-sidewalk lines so collinear gaps close and perpendicular segments
-    meet cleanly at exact corner points behind every curb return (zero corner gaps).
-    Uses a spatial hash grid so 1,000+ segments across a 25-mile corridor run in <0.2s."""
+def _segment_crosses_any(
+    a: tuple[float, float],
+    b: tuple[float, float],
+    segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    grid: dict[tuple[int, int], list[int]],
+    *,
+    cell_ft: float = 60.0,
+    eps: float = 0.005,
+) -> bool:
+    if not segs or not grid:
+        return False
+    mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+    rad = dist_ft(a, b) * 0.55 + 4.0
+    for cid in _query_segment_grid(grid, mid, rad, cell_ft=cell_ft):
+        ca, cb = segs[cid]
+        hit = line_intersection_2d(a, b, ca, cb)
+        if hit is not None and eps < hit[2] < (1.0 - eps) and eps < hit[3] < (1.0 - eps):
+            return True
+    return False
+
+
+def _clean_polyline_against_curbs(
+    pts: list[tuple[float, float]],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_grid: dict[tuple[int, int], list[int]],
+) -> list[list[tuple[float, float]]]:
+    """Guarantee ZERO segments of a back-of-sidewalk polyline cross ANY curb segment.
+    Splits any crossing segment 1.5 ft clear of the curb face and discards tiny stubs."""
+    if not curb_segs or not curb_grid or len(pts) < 2:
+        return [pts] if len(pts) >= 2 else []
+
+    out_chains: list[list[tuple[float, float]]] = []
+    cur: list[tuple[float, float]] = [pts[0]]
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        L = dist_ft(a, b)
+        if L < 0.2:
+            continue
+        mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+        cross_ts: list[float] = []
+        for cid in _query_segment_grid(curb_grid, mid, L * 0.55 + 4.0, cell_ft=60.0):
+            ca, cb = curb_segs[cid]
+            hit = line_intersection_2d(a, b, ca, cb)
+            if hit is not None and 0.005 < hit[2] < 0.995 and 0.005 < hit[3] < 0.995:
+                cross_ts.append(hit[2])
+        if not cross_ts:
+            cur.append(b)
+        else:
+            # Trim back 1.5 ft before first crossing and start a new chain 1.5 ft after last crossing
+            cross_ts.sort()
+            inset = min(1.5 / max(1.0, L), 0.45)
+            t_before = cross_ts[0] - inset
+            if t_before > 0.05:
+                cur.append((a[0] + t_before * (b[0] - a[0]), a[1] + t_before * (b[1] - a[1])))
+            if len(cur) >= 2:
+                out_chains.append(cur)
+            t_after = cross_ts[-1] + inset
+            if t_after < 0.95:
+                p_after = (a[0] + t_after * (b[0] - a[0]), a[1] + t_after * (b[1] - a[1]))
+                cur = [p_after, b]
+            else:
+                cur = []
+    if len(cur) >= 2:
+        out_chains.append(cur)
+
+    # Keep only valid non-stub chains (>= 2.5 ft total length)
+    valid: list[list[tuple[float, float]]] = []
+    for ch in out_chains:
+        tot = sum(dist_ft(ch[k], ch[k + 1]) for k in range(len(ch) - 1))
+        if tot >= 2.5:
+            valid.append(ch)
+    return valid
+
+
+def _dedupe_and_stitch_polylines(
+    assets: list[dict[str, Any]],
+    asset_type: str,
+    *,
+    max_gap_ft: float = 8.5,
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    curb_grid: dict[tuple[int, int], list[int]] | None = None,
+) -> list[dict[str, Any]]:
+    """Remove duplicate overlapping polyline segments (Z16 tile overlaps / double-digitized GIS)
+    and stitch open endpoints within max_gap_ft into continuous polylines.
+    For sidewalks, every stitched bridge is strictly checked never to cross a curb line."""
+    def _is_target(a: dict[str, Any]) -> bool:
+        if a["asset_type"] != asset_type:
+            return False
+        if asset_type == "curb":
+            if str(a["attributes"].get("subtype") or "").lower() == "driveway" or a["attributes"].get("is_driveway"):
+                return False
+        elif asset_type == "sidewalk":
+            if a["attributes"].get("presence_state", "present") != "present":
+                return False
+        return a["geometry"]["type"] == "LineString" and len(a["geometry"]["coordinates"]) >= 2
+
+    targets = [a for a in assets if _is_target(a)]
+    others = [a for a in assets if not _is_target(a)]
+    if not targets:
+        return assets
+
+    # Step 1: Simplify and drop duplicate overlapping segments within each polyline and across polylines
+    # Sort longest polylines first so authoritative continuous runs keep priority over short tile fragments
+    polys: list[tuple[dict[str, Any], list[tuple[float, float]]]] = []
+    dp_tol = 0.03 if asset_type == "curb" else 0.15
+    for a in targets:
+        pts = douglas_peucker(_to_xy(a["geometry"]["coordinates"]), dp_tol)
+        if len(pts) >= 2:
+            # For back-of-sidewalk, immediately clean any raw GIS segment crossing a curb
+            if asset_type == "sidewalk" and curb_segs and curb_grid:
+                chains = _clean_polyline_against_curbs(pts, curb_segs, curb_grid)
+                for idx_c, ch in enumerate(chains):
+                    rec = a if idx_c == 0 else {
+                        **a,
+                        "id": f"{a['id']}_s{idx_c}",
+                        "attributes": dict(a["attributes"]),
+                        "relationships": dict(a.get("relationships", {})),
+                        "_norm_notes": list(a.get("_norm_notes", [])) + ["trimmed_before_curb_no_crossing"],
+                    }
+                    polys.append((rec, ch))
+            else:
+                polys.append((a, pts))
+
+    polys.sort(key=lambda pair: -sum(dist_ft(pair[1][k], pair[1][k + 1]) for k in range(len(pair[1]) - 1)))
+
+    # Segment-level spatial deduplication (removes Z16 tile overlaps & double-digitized runs)
+    kept_segs: list[tuple[tuple[float, float], tuple[float, float], float, float]] = []
+    seg_grid: dict[tuple[int, int], list[int]] = {}
+    deduped_polys: list[tuple[dict[str, Any], list[tuple[float, float]]]] = []
+
+    def _is_dup_seg(p0: tuple[float, float], p1: tuple[float, float]) -> bool:
+        L = dist_ft(p0, p1)
+        if L < 0.25:
+            return True
+        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        hdg = bearing_deg(p0, p1)
+        gx, gy = int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for si in seg_grid.get((gx + dx, gy + dy), ()):
+                    qa, qb, qhdg, qL = kept_segs[si]
+                    if angle_diff_deg(hdg, qhdg, undirected=True) > 10.5:
+                        continue
+                    # True duplicate/overlapping segment must have BOTH endpoints on top of (qa, qb)
+                    # (never falsely drops consecutive short chords along a circular curb return arc!)
+                    _, d0, _ = point_to_segment_projection(p0, qa, qb)
+                    _, d1, _ = point_to_segment_projection(p1, qa, qb)
+                    if d0 <= 1.2 and d1 <= 1.2:
+                        if L <= qL + 2.0:
+                            return True
+                        qmx, qmy = 0.5 * (qa[0] + qb[0]), 0.5 * (qa[1] + qb[1])
+                        if abs(L - qL) <= 2.5 and dist_ft((mx, my), (qmx, qmy)) <= 1.5:
+                            return True
+        return False
+
+    def _register_chain(chain: list[tuple[float, float]]) -> None:
+        for k in range(len(chain) - 1):
+            p0, p1 = chain[k], chain[k + 1]
+            L = dist_ft(p0, p1)
+            if L < 0.25:
+                continue
+            si = len(kept_segs)
+            kept_segs.append((p0, p1, bearing_deg(p0, p1), L))
+            mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+            seg_grid.setdefault((int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))), []).append(si)
+
+    for rec, pts in polys:
+        sub_chains: list[list[tuple[float, float]]] = []
+        cur_ch: list[tuple[float, float]] = []
+        for k in range(len(pts) - 1):
+            p0, p1 = pts[k], pts[k + 1]
+            if _is_dup_seg(p0, p1):
+                if len(cur_ch) >= 2:
+                    sub_chains.append(cur_ch)
+                cur_ch = []
+            else:
+                if not cur_ch:
+                    cur_ch = [p0, p1]
+                else:
+                    cur_ch.append(p1)
+        if len(cur_ch) >= 2:
+            sub_chains.append(cur_ch)
+        for idx_s, ch in enumerate(sub_chains):
+            if sum(dist_ft(ch[k], ch[k + 1]) for k in range(len(ch) - 1)) < 1.5:
+                continue
+            _register_chain(ch)
+            out_rec = rec if idx_s == 0 else {
+                **rec,
+                "id": f"{rec['id']}_d{idx_s}",
+                "attributes": dict(rec["attributes"]),
+                "relationships": dict(rec.get("relationships", {})),
+                "_norm_notes": list(rec.get("_norm_notes", [])),
+            }
+            deduped_polys.append((out_rec, ch))
+
+    # Step 2: Stitch consecutive endpoints within max_gap_ft into continuous polylines
+    # Iterative greedy merge of closest valid endpoint pairs (fast via 20-ft spatial grid)
+    active = [True] * len(deduped_polys)
+    chains = [list(pts) for _, pts in deduped_polys]
+    recs = [rec for rec, _ in deduped_polys]
+    merged_flags = [False] * len(deduped_polys)
+
+    for _pass in range(4):
+        ep_grid: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for i, ch in enumerate(chains):
+            if not active[i] or len(ch) < 2:
+                continue
+            for end_idx in (0, -1):
+                ep = ch[end_idx]
+                ep_grid.setdefault((int(math.floor(ep[0] / 20.0)), int(math.floor(ep[1] / 20.0))), []).append((i, end_idx))
+
+        any_merged = False
+        for i in range(len(chains)):
+            if not active[i] or len(chains[i]) < 2:
+                continue
+            for ei in (0, -1):
+                if not active[i]:
+                    break
+                pi = chains[i][ei]
+                gx, gy = int(math.floor(pi[0] / 20.0)), int(math.floor(pi[1] / 20.0))
+                best = None
+                best_d = max_gap_ft + 1.0
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for j, ej in ep_grid.get((gx + dx, gy + dy), ()):
+                            if j == i or not active[j] or len(chains[j]) < 2:
+                                continue
+                            pj = chains[j][ej]
+                            d = dist_ft(pi, pj)
+                            if d > max_gap_ft or d >= best_d:
+                                continue
+                            # For back-of-sidewalk, NEVER bridge across a curb line!
+                            if asset_type == "sidewalk" and curb_segs and curb_grid and d >= 0.25:
+                                if _segment_crosses_any(pi, pj, curb_segs, curb_grid):
+                                    continue
+                            best_d = d
+                            best = (j, ej)
+                if best is not None:
+                    j, ej = best
+                    ci_pts = chains[i]
+                    cj_pts = chains[j]
+                    # Orient ci_pts so ei is at the tail, and cj_pts so ej is at the head
+                    if ei == 0:
+                        ci_pts = list(reversed(ci_pts))
+                    if ej == -1:
+                        cj_pts = list(reversed(cj_pts))
+                    if dist_ft(ci_pts[-1], cj_pts[0]) <= 0.35:
+                        merged = ci_pts + cj_pts[1:]
+                    else:
+                        merged = ci_pts + cj_pts
+                    chains[i] = merged
+                    active[j] = False
+                    merged_flags[i] = True
+                    any_merged = True
+        if not any_merged:
+            break
+
+    # Step 3: Post-stitch duplicate & fold-back segment sweep (guarantees 0 duplicate segments)
+    final_kept: list[tuple[tuple[float, float], tuple[float, float], float, float]] = []
+    final_grid: dict[tuple[int, int], list[int]] = {}
+
+    def _is_final_dup(p0: tuple[float, float], p1: tuple[float, float]) -> bool:
+        L = dist_ft(p0, p1)
+        if L < 0.25:
+            return True
+        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        hdg = bearing_deg(p0, p1)
+        gx, gy = int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for si in final_grid.get((gx + dx, gy + dy), ()):
+                    qa, qb, qhdg, qL = final_kept[si]
+                    if angle_diff_deg(hdg, qhdg, undirected=True) > 10.5:
+                        continue
+                    _, d0, _ = point_to_segment_projection(p0, qa, qb)
+                    _, d1, _ = point_to_segment_projection(p1, qa, qb)
+                    if d0 <= 1.2 and d1 <= 1.2 and abs(L - qL) <= 2.5:
+                        return True
+        return False
+
+    result_targets: list[dict[str, Any]] = []
+    for i, rec in enumerate(recs):
+        if not active[i] or len(chains[i]) < 2:
+            continue
+        pts = douglas_peucker(chains[i], dp_tol)
+        if len(pts) < 2:
+            continue
+        # Remove any fold-back or duplicate segments created during stitching
+        clean_subs: list[list[tuple[float, float]]] = []
+        cur_sub: list[tuple[float, float]] = []
+        for k in range(len(pts) - 1):
+            p0, p1 = pts[k], pts[k + 1]
+            if _is_final_dup(p0, p1):
+                if len(cur_sub) >= 2:
+                    clean_subs.append(cur_sub)
+                cur_sub = []
+            else:
+                si = len(final_kept)
+                L = dist_ft(p0, p1)
+                final_kept.append((p0, p1, bearing_deg(p0, p1), L))
+                mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+                final_grid.setdefault((int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))), []).append(si)
+                if not cur_sub:
+                    cur_sub = [p0, p1]
+                else:
+                    cur_sub.append(p1)
+        if len(cur_sub) >= 2:
+            clean_subs.append(cur_sub)
+        for s_idx, sub in enumerate(clean_subs):
+            if sum(dist_ft(sub[k], sub[k + 1]) for k in range(len(sub) - 1)) < 1.5:
+                continue
+            out_rec = rec if s_idx == 0 else {
+                **rec,
+                "id": f"{rec['id']}_f{s_idx}",
+                "attributes": dict(rec["attributes"]),
+                "relationships": dict(rec.get("relationships", {})),
+                "_norm_notes": list(rec.get("_norm_notes", [])),
+            }
+            out_rec["geometry"] = {"type": "LineString", "coordinates": _to_ll(sub)}
+            out_rec["centroid_xy_ft"] = (sum(p[0] for p in sub) / len(sub), sum(p[1] for p in sub) / len(sub))
+            if merged_flags[i]:
+                out_rec.setdefault("_norm_notes", []).append(f"{asset_type}_continuity_stitched")
+            result_targets.append(out_rec)
+
+    # Step 4: Final continuity stitch on result_targets so removing a fold-back stub never leaves a 0.3-8.5 ft gap
+    r_chains = [_to_xy(r["geometry"]["coordinates"]) for r in result_targets]
+    r_active = [True] * len(result_targets)
+    for _p in range(3):
+        ep_g: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for i, ch in enumerate(r_chains):
+            if not r_active[i] or len(ch) < 2:
+                continue
+            for ei in (0, -1):
+                ep = ch[ei]
+                ep_g.setdefault((int(math.floor(ep[0] / 20.0)), int(math.floor(ep[1] / 20.0))), []).append((i, ei))
+        changed = False
+        for i in range(len(r_chains)):
+            if not r_active[i] or len(r_chains[i]) < 2:
+                continue
+            for ei in (0, -1):
+                if not r_active[i]:
+                    break
+                pi = r_chains[i][ei]
+                gx, gy = int(math.floor(pi[0] / 20.0)), int(math.floor(pi[1] / 20.0))
+                best = None
+                best_d = max_gap_ft + 1.0
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for j, ej in ep_g.get((gx + dx, gy + dy), ()):
+                            if j == i or not r_active[j] or len(r_chains[j]) < 2:
+                                continue
+                            pj = r_chains[j][ej]
+                            d = dist_ft(pi, pj)
+                            if d > max_gap_ft or d >= best_d:
+                                continue
+                            if asset_type == "sidewalk" and curb_segs and curb_grid and d >= 0.25:
+                                if _segment_crosses_any(pi, pj, curb_segs, curb_grid):
+                                    continue
+                            best_d = d
+                            best = (j, ej)
+                if best is not None:
+                    j, ej = best
+                    ci_p = list(reversed(r_chains[i])) if ei == 0 else r_chains[i]
+                    cj_p = list(reversed(r_chains[j])) if ej == -1 else r_chains[j]
+                    bridge_d = dist_ft(ci_p[-1], cj_p[0])
+                    if bridge_d <= 0.35:
+                        r_chains[i] = ci_p + cj_p[1:]
+                    else:
+                        b_hdg = bearing_deg(ci_p[-1], cj_p[0])
+                        fold_tail = len(ci_p) >= 2 and angle_diff_deg(b_hdg, bearing_deg(ci_p[-1], ci_p[-2]), undirected=False) < 35.0
+                        fold_head = len(cj_p) >= 2 and angle_diff_deg(bearing_deg(cj_p[0], ci_p[-1]), bearing_deg(cj_p[0], cj_p[1]), undirected=False) < 35.0
+                        dup_bridge = _is_final_dup(ci_p[-1], cj_p[0])
+                        if (fold_tail or dup_bridge) and len(ci_p) >= 2 and (asset_type != "sidewalk" or not (curb_segs and curb_grid and _segment_crosses_any(ci_p[-2], cj_p[0], curb_segs, curb_grid))):
+                            r_chains[i] = ci_p[:-1] + cj_p
+                        elif (fold_head or dup_bridge) and len(cj_p) >= 2 and (asset_type != "sidewalk" or not (curb_segs and curb_grid and _segment_crosses_any(ci_p[-1], cj_p[1], curb_segs, curb_grid))):
+                            r_chains[i] = ci_p + cj_p[1:]
+                        elif dup_bridge:
+                            # Midpoint snap when both polylines have only 2 points
+                            mid_p = (0.5 * (ci_p[-1][0] + cj_p[0][0]), 0.5 * (ci_p[-1][1] + cj_p[0][1]))
+                            r_chains[i] = ci_p[:-1] + [mid_p] + cj_p[1:]
+                        else:
+                            r_chains[i] = ci_p + cj_p
+                            si = len(final_kept)
+                            bL = dist_ft(ci_p[-1], cj_p[0])
+                            final_kept.append((ci_p[-1], cj_p[0], b_hdg, bL))
+                            bmx, bmy = 0.5 * (ci_p[-1][0] + cj_p[0][0]), 0.5 * (ci_p[-1][1] + cj_p[0][1])
+                            final_grid.setdefault((int(math.floor(bmx / 25.0)), int(math.floor(bmy / 25.0))), []).append(si)
+                    r_active[j] = False
+                    changed = True
+        if not changed:
+            break
+
+    final_targets: list[dict[str, Any]] = []
+    for i, rec in enumerate(result_targets):
+        if not r_active[i] or len(r_chains[i]) < 2:
+            continue
+        pts = list(r_chains[i])
+        # Collapse tiny intra-polyline hairpin spikes (<4.5 ft fold-back within 1.5 ft)
+        cleaned_pts: list[tuple[float, float]] = [pts[0]]
+        for pt in pts[1:]:
+            if len(cleaned_pts) >= 2:
+                a, b, c = cleaned_pts[-2], cleaned_pts[-1], pt
+                if (
+                    dist_ft(a, b) <= 5.0
+                    and dist_ft(b, c) <= 5.0
+                    and angle_diff_deg(bearing_deg(a, b), bearing_deg(b, c), undirected=True) <= 15.0
+                    and angle_diff_deg(bearing_deg(a, b), bearing_deg(b, c), undirected=False) >= 150.0
+                ):
+                    cleaned_pts[-1] = c
+                    continue
+            cleaned_pts.append(pt)
+        if len(cleaned_pts) < 2:
+            continue
+        if asset_type == "sidewalk" and curb_segs and curb_grid:
+            safe_chains = _clean_polyline_against_curbs(cleaned_pts, curb_segs, curb_grid)
+            if not safe_chains:
+                continue
+            cleaned_pts = max(safe_chains, key=lambda ch: sum(dist_ft(ch[k], ch[k + 1]) for k in range(len(ch) - 1)))
+        rec["geometry"] = {"type": "LineString", "coordinates": _to_ll(cleaned_pts)}
+        rec["centroid_xy_ft"] = (sum(p[0] for p in cleaned_pts) / len(cleaned_pts), sum(p[1] for p in cleaned_pts) / len(cleaned_pts))
+        final_targets.append(rec)
+
+    return others + final_targets
+
+
+def _overhaul_back_of_sidewalk(
+    assets: list[dict[str, Any]],
+    *,
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    curb_grid: dict[tuple[int, int], list[int]] | None = None,
+) -> list[dict[str, Any]]:
+    """Overhaul back-of-sidewalk lines so:
+    1. Duplicate overlapping segments are removed and small gaps (<=8.5 ft) are stitched continuously.
+    2. Perpendicular segments meet cleanly at exact corner points behind curb returns.
+    3. STRICT ZERO-CROSSING GUARANTEE: NO back-of-sidewalk line or corner extension may EVER
+       cross a curb line (E-CURB)."""
+    assets = _dedupe_and_stitch_polylines(
+        assets, "sidewalk", max_gap_ft=8.5, curb_segs=curb_segs, curb_grid=curb_grid
+    )
     sw_list = [
         a for a in assets
         if a["asset_type"] == "sidewalk"
@@ -518,7 +1023,7 @@ def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
         and len(a["geometry"]["coordinates"]) >= 2
     ]
     if not sw_list:
-        return
+        return assets
 
     xy_list = [douglas_peucker(_to_xy(a["geometry"]["coordinates"]), 0.15) for a in sw_list]
     closed_flags = [False] * len(sw_list)
@@ -567,7 +1072,7 @@ def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
                     if lj < 1.0:
                         continue
                     end_gap = dist_ft(vi, vj)
-                    if end_gap > 70.0 or end_gap < 0.05:
+                    if end_gap > 55.0 or end_gap < 0.05:
                         continue
                     ang = angle_diff_deg(bearing_deg(vi_prev, vi), bearing_deg(vj_prev, vj), undirected=True)
                     if 45.0 <= ang <= 135.0:
@@ -577,18 +1082,30 @@ def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
                         cx, cy, t, u = hit
                         ext_i = (t - 1.0) * li
                         ext_j = (u - 1.0) * lj
-                        if -2.0 <= ext_i <= 45.0 and -2.0 <= ext_j <= 45.0:
+                        if -2.0 <= ext_i <= 35.0 and -2.0 <= ext_j <= 35.0:
+                            corner = (cx, cy)
+                            # HARD GUARD: never close a corner if either extension crosses a curb line!
+                            if curb_segs and curb_grid:
+                                if _segment_crosses_any(vi_prev, corner, curb_segs, curb_grid):
+                                    continue
+                                if _segment_crosses_any(vj_prev, corner, curb_segs, curb_grid):
+                                    continue
+                                if _segment_crosses_any(vi, corner, curb_segs, curb_grid):
+                                    continue
+                                if _segment_crosses_any(vj, corner, curb_segs, curb_grid):
+                                    continue
                             score = abs(ext_i) + abs(ext_j)
                             if score < best_score:
                                 best_score = score
-                                best_pair = (ei, ej, (cx, cy))
+                                best_pair = (ei, ej, corner)
                     elif ang <= 20.0 and end_gap <= 12.0:
-                        # Close small collinear midblock gaps cleanly at midpoint
                         mid = (0.5 * (vi[0] + vj[0]), 0.5 * (vi[1] + vj[1]))
                         rad = math.radians(bearing_deg(vi_prev, vi))
                         ux, uy = math.sin(rad), math.cos(rad)
                         lat_err = abs((vj[0] - vi[0]) * uy - (vj[1] - vi[1]) * ux)
                         if lat_err <= 2.5 and end_gap < best_score:
+                            if curb_segs and curb_grid and _segment_crosses_any(vi, vj, curb_segs, curb_grid):
+                                continue
                             best_score = end_gap
                             best_pair = (ei, ej, mid)
             if best_pair is not None:
@@ -604,10 +1121,95 @@ def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
                 closed_flags[i] = True
                 closed_flags[j] = True
 
+    # Final verification pass: ensure ZERO back-of-sidewalk segments cross any curb line
+    dropped_ids: set[int] = set()
     for idx, a in enumerate(sw_list):
-        a["geometry"] = {"type": "LineString", "coordinates": _to_ll(xy_list[idx])}
+        pts = xy_list[idx]
+        if curb_segs and curb_grid:
+            cleaned = _clean_polyline_against_curbs(pts, curb_segs, curb_grid)
+            if not cleaned:
+                dropped_ids.add(id(a))
+                continue
+            pts = max(cleaned, key=lambda ch: sum(dist_ft(ch[k], ch[k + 1]) for k in range(len(ch) - 1)))
+        a["geometry"] = {"type": "LineString", "coordinates": _to_ll(pts)}
         if closed_flags[idx]:
             a.setdefault("_norm_notes", []).append("back_of_sidewalk_corner_closed")
+    if dropped_ids:
+        assets = [a for a in assets if id(a) not in dropped_ids]
+    # Run one final curb-guarded stitch & dedup pass to close any 0.3-8.5 ft gaps created by corner cleaning
+    assets = _dedupe_and_stitch_polylines(
+        assets, "sidewalk", max_gap_ft=8.5, curb_segs=curb_segs, curb_grid=curb_grid
+    )
+    return assets
+
+
+def _dedupe_point_and_derived_assets(assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Resolve remaining duplicates across multi-source assets:
+    - Same-code MUTCD signs within 19 ft (keeps LADOT/official record & merges Mapillary streetview_url)
+    - Duplicate curb ramps within 8.5 ft
+    - Duplicate driveways within 10.5 ft"""
+    signs = [a for a in assets if a["asset_type"] == "mutcd_sign"]
+    ramps = [a for a in assets if a["asset_type"] == "curb_ramp"]
+    dwys = [
+        a for a in assets
+        if a["asset_type"] == "curb"
+        and (str(a["attributes"].get("subtype") or "").lower() == "driveway" or a["attributes"].get("is_driveway"))
+    ]
+    dwy_ids = {id(a) for a in dwys}
+    others = [a for a in assets if a["asset_type"] not in ("mutcd_sign", "curb_ramp") and id(a) not in dwy_ids]
+
+    # 1. Deduplicate same-code MUTCD signs within 19 ft (official LADOT/OSM prioritized, photo URL merged)
+    def _sign_prio(a: dict[str, Any]) -> tuple[int, float]:
+        src = str(a.get("primary_source") or "").lower()
+        is_official = 0 if ("ladot" in src or "osm" in src) else 1
+        return (is_official, -float(a.get("confidence") or 0.0))
+
+    kept_signs: list[dict[str, Any]] = []
+    sign_grid: dict[tuple[int, int], list[int]] = {}
+    for s in sorted(signs, key=_sign_prio):
+        cx, cy = s["centroid_xy_ft"]
+        code = str(s["attributes"].get("mutcd_code") or "").upper()
+        gx, gy = int(math.floor(cx / 25.0)), int(math.floor(cy / 25.0))
+        merged_into = None
+        if code:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for ki in sign_grid.get((gx + dx, gy + dy), ()):
+                        ks = kept_signs[ki]
+                        if str(ks["attributes"].get("mutcd_code") or "").upper() != code:
+                            continue
+                        if dist_ft((cx, cy), ks["centroid_xy_ft"]) <= 19.0:
+                            merged_into = ks
+                            break
+                    if merged_into is not None:
+                        break
+                if merged_into is not None:
+                    break
+        if merged_into is not None:
+            # Preserve real Mapillary street-level photo link on the kept official sign!
+            if "streetview_url" in s["attributes"] and "streetview_url" not in merged_into["attributes"]:
+                merged_into["attributes"]["streetview_url"] = s["attributes"]["streetview_url"]
+                merged_into["attributes"]["mapillary_photo_id"] = s["attributes"].get("mapillary_photo_id")
+            continue
+        ki = len(kept_signs)
+        kept_signs.append(s)
+        sign_grid.setdefault((gx, gy), []).append(ki)
+
+    # 2. Deduplicate curb ramps within 8.5 ft
+    kept_ramps: list[dict[str, Any]] = []
+    for r in sorted(ramps, key=lambda x: -float(x.get("confidence") or 0.0)):
+        if any(dist_ft(r["centroid_xy_ft"], kr["centroid_xy_ft"]) < 8.5 for kr in kept_ramps):
+            continue
+        kept_ramps.append(r)
+
+    # 3. Deduplicate driveways within 10.5 ft
+    kept_dwys: list[dict[str, Any]] = []
+    for d in sorted(dwys, key=lambda x: -float(x.get("confidence") or 0.0)):
+        if any(dist_ft(d["centroid_xy_ft"], kd["centroid_xy_ft"]) < 10.5 for kd in kept_dwys):
+            continue
+        kept_dwys.append(d)
+
+    return others + kept_signs + kept_ramps + kept_dwys
 
 
 def _flatten_curb_segments(
@@ -800,13 +1402,25 @@ def _normalize_curb_ramps(
     sw_grid: dict[tuple[int, int], list[int]] | None = None,
 ) -> None:
     """Snap every curb ramp to reach the curb face line cleanly (0.0 ft gap) and draw
-    standard LADOT Plate 13 Handicapped Access Ramp radiating plan geometry."""
+    proportional LA BOE S-442-4 / LADOT Plate 13 / ADA Ch. 4 plan geometry:
+      - 4.0 ft minimum clear ramp throat (ADA 48 in)
+      - Ramp run depth scaled to actual local sidewalk width (6.0 ft standard 1:12 run on wide
+        sidewalks >= 10 ft leaving >= 4.0 ft top landing; proportionally scaled down to 2.5-5.5 ft
+        on narrower sidewalks so ZERO ramp lines ever cross back-of-sidewalk)
+      - Flared side wings proportional to depth (6.0-9.0 ft at curb, matching 1:10 max flare)
+      - Front vertices projected directly onto the curb face so curved curb returns hug cleanly."""
     if curb_segs is None:
         curb_segs = _flatten_curb_segments(curb_polylines)
     if curb_grid is None:
         curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     if sw_grid is None:
         sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
+
+    def _snap_to_curb(pt: tuple[float, float]) -> tuple[float, float]:
+        hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=12.0)
+        if hit is not None and hit[3] <= 3.5:
+            return hit[0]
+        return pt
 
     for a in assets:
         if a["asset_type"] != "curb_ramp":
@@ -816,19 +1430,19 @@ def _normalize_curb_ramps(
         curb_hit = _nearest_curb_projection((cx, cy), curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=45.0)
 
         lip_w = round_half(float(attrs.get("width_ft") or 4.0))
-        lip_w = max(4.0, min(6.0, lip_w))
+        lip_w = max(4.0, min(5.0, lip_w))
 
         if curb_hit is not None and curb_hit[3] <= 40.0:
             p_curb, (tx, ty), (nx, ny), snap_dist = curb_hit
             nearby_sw = [sidewalk_segments[idx] for idx in _query_segment_grid(sw_grid, p_curb, 35.0, cell_ft=60.0)]
             best_dir = (nx, ny)
-            sw_depth = 8.0
+            sw_depth = 10.0
             found_sw = False
             for sign in (1.0, -1.0):
                 dn = (nx * sign, ny * sign)
                 for sa, sb in nearby_sw:
-                    hit = ray_to_segment_intersection(p_curb, dn, sa, sb, max_dist_ft=28.0)
-                    if hit is not None and 2.5 <= hit[2] < sw_depth + 12.0:
+                    hit = ray_to_segment_intersection(p_curb, dn, sa, sb, max_dist_ft=24.0)
+                    if hit is not None and 2.5 <= hit[2] < 24.0:
                         if not found_sw or hit[2] < sw_depth:
                             sw_depth = hit[2]
                             best_dir = dn
@@ -838,46 +1452,93 @@ def _normalize_curb_ramps(
                 if vx * nx + vy * ny < 0:
                     best_dir = (-nx, -ny)
             nx, ny = best_dir
-            depth_ft = max(3.5, min(5.5, round_half(min(4.5, max(3.5, sw_depth - 1.5)))))
-            flare_w = round_half(lip_w + 3.0)
 
-            c_left = (p_curb[0] - tx * (lip_w / 2.0), p_curb[1] - ty * (lip_w / 2.0))
-            c_right = (p_curb[0] + tx * (lip_w / 2.0), p_curb[1] + ty * (lip_w / 2.0))
-            c_fl_l = (p_curb[0] - tx * (flare_w / 2.0), p_curb[1] - ty * (flare_w / 2.0))
-            c_fl_r = (p_curb[0] + tx * (flare_w / 2.0), p_curb[1] + ty * (flare_w / 2.0))
-            b_ctr = (p_curb[0] + nx * depth_ft, p_curb[1] + ny * depth_ft)
-            b_left = (b_ctr[0] - tx * (lip_w / 2.0), b_ctr[1] - ty * (lip_w / 2.0))
-            b_right = (b_ctr[0] + tx * (lip_w / 2.0), b_ctr[1] + ty * (lip_w / 2.0))
-            b_mid = b_ctr
+            # Proportional LA BOE S-442 / ADA Ch. 4 run depth based on real local sidewalk width (2.5-6.0 ft)
+            if sw_depth >= 10.0:
+                target_depth = 6.0  # Standard 6" curb @ 1:12 slope (6.0 ft run + >= 4.0 ft top landing)
+            elif sw_depth >= 6.5:
+                target_depth = max(3.5, min(6.0, round_half(sw_depth - 3.0)))
+            else:
+                target_depth = max(2.5, min(5.5, round_half(sw_depth - 1.0)))
 
-            ramp_lines = [
-                [c_fl_l, c_fl_r],
-                [b_left, b_right],
-                [c_fl_l, b_left],
-                [c_fl_r, b_right],
-                [c_left, b_left],
-                [p_curb, b_mid],
-                [c_right, b_right],
-            ]
+            def _ramp_crosses_sw(lines: list[list[tuple[float, float]]]) -> bool:
+                if not nearby_sw:
+                    return False
+                for seg in lines:
+                    # Check round-tripped 6-decimal coordinates so WGS84 export rounding never creates a crossing
+                    seg_rt = _to_xy(_to_ll(seg))
+                    for k in range(len(seg_rt) - 1):
+                        for sa, sb in nearby_sw:
+                            hit = line_intersection_2d(seg_rt[k], seg_rt[k + 1], sa, sb)
+                            if hit is not None and -0.05 < hit[2] < 1.05 and -0.05 < hit[3] < 1.05:
+                                return True
+                return False
+
+            # Build ramp geometry and step down cleanly if ANY edge crosses back-of-sidewalk
+            depth_ft = target_depth
+            flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
+            ramp_lines: list[list[tuple[float, float]]] = []
+            for _attempt in range(8):
+                flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
+                c_left = _snap_to_curb((p_curb[0] - tx * (lip_w / 2.0), p_curb[1] - ty * (lip_w / 2.0)))
+                c_right = _snap_to_curb((p_curb[0] + tx * (lip_w / 2.0), p_curb[1] + ty * (lip_w / 2.0)))
+                c_fl_l = _snap_to_curb((p_curb[0] - tx * (flare_w / 2.0), p_curb[1] - ty * (flare_w / 2.0)))
+                c_fl_r = _snap_to_curb((p_curb[0] + tx * (flare_w / 2.0), p_curb[1] + ty * (flare_w / 2.0)))
+                b_ctr = (p_curb[0] + nx * depth_ft, p_curb[1] + ny * depth_ft)
+                b_left = (b_ctr[0] - tx * (lip_w / 2.0), b_ctr[1] - ty * (lip_w / 2.0))
+                b_right = (b_ctr[0] + tx * (lip_w / 2.0), b_ctr[1] + ty * (lip_w / 2.0))
+                b_mid = b_ctr
+                cand_lines = [
+                    [c_fl_l, c_left, p_curb, c_right, c_fl_r],
+                    [b_left, b_right],
+                    [c_fl_l, b_left],
+                    [c_fl_r, b_right],
+                    [c_left, b_left],
+                    [p_curb, b_mid],
+                    [c_right, b_right],
+                ]
+                ramp_lines = cand_lines
+                if not _ramp_crosses_sw(cand_lines) or depth_ft <= 2.5:
+                    break
+                depth_ft = max(2.5, round_half(depth_ft - 0.5))
+
+            # If a skewed corner sidewalk still clips ANY segment at 2.5 ft, scale the ramp footprint
+            # cleanly inward around p_curb until ALL 7 segments have zero sidewalk crossings
+            if nearby_sw and _ramp_crosses_sw(ramp_lines):
+                for shrink in (0.85, 0.72, 0.60, 0.48, 0.36, 0.25):
+                    shrunk = [
+                        [(p_curb[0] + (pt[0] - p_curb[0]) * shrink, p_curb[1] + (pt[1] - p_curb[1]) * shrink) for pt in seg]
+                        for seg in ramp_lines
+                    ]
+                    if not _ramp_crosses_sw(shrunk):
+                        ramp_lines = shrunk
+                        break
+                else:
+                    # Final guarantee: drop only individual segments that still cross a skewed sidewalk edge
+                    ramp_lines = [seg for seg in ramp_lines if not _ramp_crosses_sw([seg])] or [[p_curb, (p_curb[0] + nx * 0.5, p_curb[1] + ny * 0.5)]]
+
             a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
             a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
             attrs["width_ft"] = lip_w
             attrs["depth_ft"] = depth_ft
+            attrs["flare_width_ft"] = flare_w
+            attrs["sidewalk_width_ft"] = round_half(sw_depth)
             attrs["reaches_curb_line"] = True
             attrs["curb_gap_ft"] = 0.0
             attrs["snap_adjustment_ft"] = round_half(snap_dist)
-            actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol"]
+            actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_proportional_scale"]
         else:
             attrs["reaches_curb_line"] = False
             actions = ["curb_ramp_no_nearby_curb"]
 
         a["normalized"] = {
             "actions": actions,
-            "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
+            "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
             "catalog_block_id": None,
             "cad_layer": "E-CURB",
             "linetype": "CONTINUOUS",
             "width_ft": lip_w,
+            "depth_ft": attrs.get("depth_ft"),
             "reaches_curb_line": bool(attrs.get("reaches_curb_line")),
             "color": "#FFFFFF",
             "aci": 7,
@@ -1106,6 +1767,50 @@ def _normalize_curb(asset: dict[str, Any]) -> None:
                     "bulge": round(b, 6),
                 }
 
+        # If continuous stitched curb contains an embedded circular return (tangent -> arc -> tangent),
+        # fit the interior curved run directly with an AutoCAD bulge while keeping the polyline continuous!
+        if arc_meta is None and len(raw_pts) >= 6:
+            # Find runs of consecutive short segments (<= 10 ft) with smooth turning
+            best_run: tuple[int, int, tuple[float, float], float, float, float] | None = None
+            n_pts = len(raw_pts)
+            i = 0
+            while i < n_pts - 3:
+                if dist_ft(raw_pts[i], raw_pts[i + 1]) <= 12.0:
+                    j = i + 1
+                    while j < n_pts - 1 and dist_ft(raw_pts[j], raw_pts[j + 1]) <= 12.0:
+                        j += 1
+                    if j - i >= 3:
+                        sub = raw_pts[i : j + 1]
+                        sub_fit = fit_circle_least_squares(sub)
+                        if sub_fit is not None:
+                            sc, sr, srmse = sub_fit
+                            sturn = angle_diff_deg(bearing_deg(sub[0], sub[1]), bearing_deg(sub[-2], sub[-1]), undirected=False)
+                            if 4.0 <= sr <= 65.0 and srmse <= 0.35 and sturn >= 30.0:
+                                sb = arc_bulge(sub[0], sub[-1], sc, sub[len(sub) // 2])
+                                if best_run is None or (j - i) > (best_run[1] - best_run[0]):
+                                    best_run = (i, j, sc, sr, srmse, sb)
+                    i = j + 1
+                else:
+                    i += 1
+            if best_run is not None:
+                bi, bj, sc, sr, srmse, sb = best_run
+                pre = douglas_peucker(raw_pts[: bi + 1], 0.15) if bi >= 1 else [raw_pts[0]]
+                post = douglas_peucker(raw_pts[bj:], 0.15) if bj < n_pts - 1 else [raw_pts[-1]]
+                # Ensure exact arc start/end vertices are preserved
+                pre[-1] = raw_pts[bi]
+                post[0] = raw_pts[bj]
+                clean_pts = pre + post
+                bulges = [0.0] * len(clean_pts)
+                bulges[len(pre) - 1] = round(sb, 6)
+                actions.append("circular_arc_return_fitted")
+                arc_meta = {
+                    "radius_ft": round_half(sr),
+                    "raw_radius_ft": round(sr, 2),
+                    "fit_rmse_ft": round_half(srmse) if srmse >= 0.25 else 0.0,
+                    "center_epsg2229_ft": [round_half(sc[0]), round_half(sc[1])],
+                    "bulge": round(sb, 6),
+                }
+
     asset["geometry"] = {"type": "LineString", "coordinates": _to_ll(clean_pts)}
     asset["normalized"] = {
         "actions": actions,
@@ -1198,37 +1903,48 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
 
 
 def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Run full LADOT-standard engineering normalization across all 16 reconciled asset types."""
+    """Run full LADOT-standard engineering normalization across all 16 reconciled asset types
+    in strict topological dependency order:
+      1. Bridge faded solid striping & deduplicate multi-source signs/ramps/driveways.
+      2. Deduplicate & stitch curbs into continuous polylines -> fit 0.5-ft return arcs.
+      3. Deduplicate, stitch & close back-of-sidewalk corners with HARD ZERO-CROSSING curb guard.
+      4. Deduplicate & clip crosswalks cleanly between opposite curbs (1.0 ft inset).
+      5. Enforce strict non-crossing striping topology (zero curb crossings, zero perpendicular stripe crossings).
+      6. Normalize markings, crosswalks, generic civil/signal assets, 90-deg driveways, & S-442 curb ramps."""
     markings = [a for a in reconciled_assets if a["asset_type"] == "pavement_marking"]
     rest = [a for a in reconciled_assets if a["asset_type"] != "pavement_marking"]
 
-    # 1. Bridge faded solid lines & close stop bar gaps
+    # 1. Bridge faded solid lines & resolve multi-source duplicate signs, ramps, and driveways
     bridged_markings = _bridge_faded_solid_markings(markings)
-    all_assets = bridged_markings + rest
+    all_assets = _dedupe_point_and_derived_assets(bridged_markings + rest)
 
-    # 2. Overhaul back-of-sidewalk lines so corners meet cleanly behind curb returns (zero gaps)
-    _overhaul_back_of_sidewalk(all_assets)
-
-    # 3. Normalize curbs first (fitting 0.5-ft rounded circular return arcs) and build spatial grid
+    # 2. Deduplicate & stitch curbs into continuous polylines, then fit 0.5-ft circular return arcs
+    all_assets = _dedupe_and_stitch_polylines(all_assets, "curb", max_gap_ft=8.5)
     for asset in all_assets:
         if asset["asset_type"] == "curb":
             _normalize_curb(asset)
 
-    curb_polylines = [
-        _sample_curb_xy(a)
-        for a in all_assets
+    curb_assets = [
+        a for a in all_assets
         if a["asset_type"] == "curb"
         and str(a["attributes"].get("subtype") or "").lower() != "driveway"
         and not a["attributes"].get("is_driveway")
     ]
-    curb_polylines = [p for p in curb_polylines if len(p) >= 2]
+    curb_polylines = [p for p in (_sample_curb_xy(a) for a in curb_assets) if len(p) >= 2]
+    curb_segs = _flatten_curb_segments(curb_polylines)
+    curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
+    # Guard back-of-sidewalk against BOTH curved return arcs AND raw GeoJSON vertex chords
+    curb_guard_segs = list(curb_segs)
+    for a in curb_assets:
+        curb_guard_segs.extend(_polyline_segments_xy(a))
+    curb_guard_grid = _build_segment_spatial_grid(curb_guard_segs, cell_ft=60.0)
+
+    # 3. Overhaul back-of-sidewalk: dedupe, stitch continuously, close corners — NEVER crossing a curb!
+    all_assets = _overhaul_back_of_sidewalk(all_assets, curb_segs=curb_guard_segs, curb_grid=curb_guard_grid)
     sidewalk_segments: list[tuple[tuple[float, float], tuple[float, float]]] = []
     for a in all_assets:
         if a["asset_type"] == "sidewalk" and a["attributes"].get("presence_state", "present") == "present":
             sidewalk_segments.extend(_polyline_segments_xy(a))
-
-    curb_segs = _flatten_curb_segments(curb_polylines)
-    curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
 
     # 4. Deduplicate overlapping crosswalks (preferring Aerial CV) & clip cleanly between opposite curbs
@@ -1237,9 +1953,9 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     crosswalks = [a for a in all_assets if a["asset_type"] == "crosswalk"]
 
     # 5. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
-    #    stop bars have zero gaps; DYCL never ends in a gap or crosses a perpendicular line;
-    #    no longitudinal line extends perpendicularly through stop bars, crosswalks, or curbs.
+    #    zero stop-bar gaps, zero DYCL floating gaps, zero striping x curb or striping x striping crossings
     _enforce_striping_topology(bridged_markings, crosswalks, curb_segs=curb_segs, curb_grid=curb_grid)
+    all_assets = [a for a in all_assets if not a.pop("_drop_invalid", False)]
 
     # 6. Normalize markings, crosswalks, and generic assets
     for asset in all_assets:
@@ -1254,7 +1970,7 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     # 7. Recreate driveways as straight 90-degree perpendicular wings from curb to back of sidewalk
     _recreate_driveways(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
 
-    # 8. Snap curb ramps to reach the curb line cleanly & draw standard LADOT curb ramp geometry
+    # 8. Snap curb ramps to reach the curb line cleanly & draw proportional LA BOE S-442 geometry
     _normalize_curb_ramps(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
 
     return all_assets

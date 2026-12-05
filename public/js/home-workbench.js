@@ -62,16 +62,28 @@
 .sds-saved-rm:hover{background:#fce7e4;color:#9e2a2b}
 .sds-save-btn{display:inline-flex;align-items:center;gap:.3rem;margin-top:.35rem;padding:.26rem .6rem;border:1px solid var(--sds-line,#b8cbc4);border-radius:.3rem;background:var(--sl-color-bg,#fff);color:var(--sl-color-text,#00242e);font-size:.78rem;font-weight:650;cursor:pointer}
 .sds-save-btn[aria-pressed="true"]{background:#eaf4f0;border-color:#00574a;color:#00574a}
-:root[data-theme=dark] .sds-desk-panel,:root[data-theme=dark] .sds-sign-row{background:#162629;border-color:#344b4f}
-:root[data-theme=dark] .sds-calc-out,:root[data-theme=dark] .sds-loc-chips a,:root[data-theme=dark] .sds-saved-chip{background:#1c3135;border-color:#344b4f}
-:root[data-theme=dark] .sds-sign-code,:root[data-theme=dark] .sds-criteria-list dt{color:#e9f3ee}
-:root[data-theme=dark] .sds-calc-metrics strong,:root[data-theme=dark] .sds-sign-acts a,:root[data-theme=dark] .sds-desk-foot a{color:#78dca5}
+.sds-hero-corridors{margin-top:.85rem;padding:.55rem .7rem;border:1px solid var(--sds-line,#c6d5d0);border-radius:.38rem;background:var(--sds-paper,#f5f4ef);display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem;font-size:.76rem}
+.sds-hero-corridors-label{font:800 .66rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sds-green,#00574a);margin-right:.15rem}
+.sds-hero-corridors a{padding:.18rem .46rem;border:1px solid var(--sds-line,#c6d5d0);border-radius:.24rem;background:var(--sl-color-bg,#fff);color:var(--sl-color-text,#00242e);text-decoration:none;font-weight:650;white-space:nowrap}
+.sds-hero-corridors a:hover{border-color:var(--sds-green,#00574a);color:var(--sds-green,#00574a);background:#eaf4f0}
+.sds-hero-corridors a.sds-hc-all{margin-left:auto;border-color:transparent;background:transparent;color:var(--sds-green,#00574a);font-weight:750;padding:.18rem .2rem}
+.sds-workbench-home .sds-place-block .home-map{align-items:center;min-height:0!important;padding-bottom:.85rem!important}
+.sds-workbench-home .sds-place-block .home-city-picker{display:flex;flex-wrap:nowrap;align-items:stretch;gap:.45rem}
+.sds-workbench-home .sds-place-block .home-city-picker select{flex:1 1 auto;min-width:0;max-width:none!important}
+.sds-workbench-home .sds-place-block .home-city-picker button{flex:none;margin:0!important}
+:root[data-theme=dark] .sds-desk-panel,:root[data-theme=dark] .sds-sign-row,:root[data-theme=dark] .sds-hero-corridors a{background:#162629;border-color:#344b4f}
+:root[data-theme=dark] .sds-calc-out,:root[data-theme=dark] .sds-loc-chips a,:root[data-theme=dark] .sds-saved-chip,:root[data-theme=dark] .sds-hero-corridors{background:#1c3135;border-color:#344b4f}
+:root[data-theme=dark] .sds-sign-code,:root[data-theme=dark] .sds-criteria-list dt,:root[data-theme=dark] .sds-hero-corridors a{color:#e9f3ee}
+:root[data-theme=dark] .sds-calc-metrics strong,:root[data-theme=dark] .sds-sign-acts a,:root[data-theme=dark] .sds-desk-foot a,:root[data-theme=dark] .sds-hero-corridors-label,:root[data-theme=dark] .sds-hero-corridors a.sds-hc-all{color:#78dca5}
 @media(max-width:760px){
   .sds-workbench-home .sds-hero{grid-template-columns:1fr!important;gap:.65rem}
   .sds-criteria-list>div{flex-direction:column;gap:.1rem}
   .sds-criteria-list dd{text-align:left}
 }
 @media(max-width:480px){
+  .sds-workbench-home .sds-kicker,.sds-workbench-home .sds-eyebrow{font-size:.66rem!important;letter-spacing:.05em!important;flex-wrap:nowrap!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+  .sds-hero-corridors{margin-top:.45rem;padding:.38rem .5rem;gap:.25rem .3rem;font-size:.72rem}
+  .sds-hero-corridors a.sds-hc-all{display:none!important}
   .sds-desk-head{padding:.35rem .55rem}
   .sds-desk-pane,.sds-desk-fallback{padding:.45rem .55rem;gap:.35rem}
   .sds-desk-foot{display:none!important}
@@ -80,7 +92,7 @@
   .sds-sign-face{width:1.9rem;height:1.7rem}
   .sds-workbench-home .sds-place-block .home-map{grid-template-columns:1fr!important;min-height:0!important}
   .sds-workbench-home .sds-place-block .home-map svg,.sds-workbench-home .sds-place-block .home-map .home-map-key{display:none!important}
-  .sds-workbench-home .sds-place-block .home-city-picker select{width:100%!important;max-width:none!important}
+  .sds-workbench-home .sds-place-block .home-city-picker select{width:auto!important;flex:1 1 auto!important;max-width:none!important}
   .sds-workbench-home .sds-outcome>span:nth-of-type(2),.sds-workbench-home .sds-utility-grid small{display:none!important}
   .sds-workbench-home .sds-outcome{min-height:0!important;padding:.5rem .55rem!important}
 }`;
@@ -349,10 +361,28 @@
     updateTaper();
   }
 
+  function mountHeroCorridorStrip() {
+    const actions = document.querySelector('.sds-workbench-home .sds-hero .sds-hero-actions, .sds-workbench-home .sds-hero .sds-actions');
+    if (!actions || document.getElementById('sds-hero-corridors')) return;
+    const strip = document.createElement('div');
+    strip.id = 'sds-hero-corridors';
+    strip.className = 'sds-hero-corridors';
+    strip.setAttribute('aria-label', 'Los Angeles LADOT corridor inventory');
+    strip.innerHTML = `
+      <span class="sds-hero-corridors-label">LA CAD Corridors</span>
+      <a href="/poc/?corridor=sunset-blvd">Sunset Blvd (25 mi)</a>
+      <a href="/poc/?corridor=westwood-blvd">Westwood Blvd (3.5 mi)</a>
+      <a href="/poc/?corridor=cesar-chavez-ave">Cesar Chavez (5 mi)</a>
+      <a class="sds-hc-all" href="/poc/">Open POC ↗</a>
+    `;
+    actions.after(strip);
+  }
+
   function init() {
     injectWorkbenchStyles();
     const panel = document.querySelector('.sds-desk-panel, .sds-graphic');
     if (panel) mountDesk(panel);
+    mountHeroCorridorStrip();
     renderFavorites();
     window.addEventListener('sds:favorites-changed', renderFavorites);
   }

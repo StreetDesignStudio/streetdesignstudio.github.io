@@ -4,7 +4,7 @@
   "title": "DTLA 1ST ST & SPRING ST \u2014 EXISTING CONDITIONS POC",
   "crs": "EPSG:4326",
   "cad_crs": "EPSG:2229",
-  "feature_count": 87,
+  "feature_count": 77,
   "features": [
     {
       "type": "Feature",
@@ -18,7 +18,7 @@
               34.0521996
             ],
             [
-              -118.2438551,
+              -118.2438601,
               34.0522002
             ]
           ],
@@ -28,7 +28,7 @@
               34.0521986
             ],
             [
-              -118.2438551,
+              -118.2438601,
               34.0521992
             ]
           ]
@@ -45,11 +45,12 @@
           "pattern": "double_yellow",
           "color": "yellow",
           "confidence": 0.9,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "trimmed_at_perpendicular_line",
             "double_yellow_paired"
           ],
@@ -59,7 +60,7 @@
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -102,7 +103,7 @@
         "coordinates": [
           [
             [
-              -118.2435449,
+              -118.2435399,
               34.0522008
             ],
             [
@@ -112,7 +113,7 @@
           ],
           [
             [
-              -118.2435449,
+              -118.2435399,
               34.0521998
             ],
             [
@@ -133,12 +134,13 @@
           "pattern": "double_yellow",
           "color": "yellow",
           "confidence": 0.89,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "dycl_terminated_cleanly_no_gap",
+            "trimmed_at_perpendicular_line",
             "double_yellow_paired"
           ],
           "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
@@ -147,7 +149,7 @@
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -195,7 +197,7 @@
             ],
             [
               -118.2437002,
-              34.0520654
+              34.0520613
             ]
           ],
           [
@@ -205,7 +207,7 @@
             ],
             [
               -118.243699,
-              34.0520654
+              34.0520613
             ]
           ]
         ]
@@ -221,12 +223,13 @@
           "pattern": "double_yellow",
           "color": "yellow",
           "confidence": 0.88,
-          "length_ft": 56.0
+          "length_ft": 54.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "dycl_terminated_cleanly_no_gap",
+            "trimmed_at_perpendicular_line",
             "double_yellow_paired"
           ],
           "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
@@ -235,7 +238,7 @@
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "length_ft": 56.0,
+          "length_ft": 54.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -279,7 +282,7 @@
           [
             [
               -118.243701,
-              34.0523291
+              34.0523332
             ],
             [
               -118.2437014,
@@ -289,7 +292,7 @@
           [
             [
               -118.2436998,
-              34.0523291
+              34.0523332
             ],
             [
               -118.2437002,
@@ -309,12 +312,13 @@
           "pattern": "double_yellow",
           "color": "yellow",
           "confidence": 0.88,
-          "length_ft": 58.0
+          "length_ft": 56.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "dycl_terminated_cleanly_no_gap",
+            "trimmed_at_perpendicular_line",
             "double_yellow_paired"
           ],
           "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
@@ -323,7 +327,7 @@
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "length_ft": 58.0,
+          "length_ft": 56.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -702,7 +706,7 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.243545,
+            -118.24354,
             34.0522553
           ],
           [
@@ -724,12 +728,13 @@
           "width_in": 6,
           "lane_role": "bike_lane",
           "confidence": 0.79,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "faded_solid_bridged",
+            "trimmed_at_perpendicular_line",
             "trimmed_at_perpendicular_line",
             "polyline_simplified"
           ],
@@ -738,7 +743,7 @@
           "cad_layer": "E-STRP",
           "linetype": "BIKELN",
           "width_in": 6.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -815,7 +820,7 @@
             34.0521442
           ],
           [
-            -118.243855,
+            -118.24386,
             34.0521447
           ]
         ]
@@ -833,12 +838,13 @@
           "width_in": 6,
           "lane_role": "bike_lane",
           "confidence": 0.77,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "faded_solid_bridged",
+            "trimmed_at_perpendicular_line",
             "trimmed_at_perpendicular_line",
             "polyline_simplified"
           ],
@@ -847,7 +853,7 @@
           "cad_layer": "E-STRP",
           "linetype": "BIKELN",
           "width_in": 6.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -1200,11 +1206,12 @@
           "pattern": "broken",
           "color": "white",
           "confidence": 0.83,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "trimmed_at_perpendicular_line",
             "broken_pattern_regularized"
           ],
@@ -1214,7 +1221,7 @@
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -1257,41 +1264,41 @@
         "coordinates": [
           [
             [
-              -118.2435449,
+              -118.2435399,
               34.0522278
             ],
             [
-              -118.2435218,
+              -118.2435168,
               34.0522278
             ]
           ],
           [
             [
-              -118.2434657,
+              -118.2434607,
               34.0522279
             ],
             [
-              -118.2434426,
+              -118.2434376,
               34.052228
             ]
           ],
           [
             [
-              -118.2433864,
+              -118.2433814,
               34.0522281
             ],
             [
-              -118.2433633,
+              -118.2433583,
               34.0522281
             ]
           ],
           [
             [
-              -118.2433072,
+              -118.2433022,
               34.0522282
             ],
             [
-              -118.2432841,
+              -118.2432791,
               34.0522283
             ]
           ]
@@ -1308,11 +1315,12 @@
           "pattern": "broken",
           "color": "white",
           "confidence": 0.82,
-          "length_ft": 83.0
+          "length_ft": 81.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "trimmed_at_perpendicular_line",
             "broken_pattern_regularized"
           ],
@@ -1322,7 +1330,7 @@
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "length_ft": 83.0,
+          "length_ft": 81.5,
           "color": "#FF00FF",
           "aci": 6
         },
@@ -1546,1363 +1554,6 @@
               "pattern": "broken",
               "color": "white",
               "confidence": 0.8
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648777_184144:d726b5d37d",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.244129,
-            34.0521277
-          ],
-          [
-            -118.243845,
-            34.0521283
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648777_184144:d726b5d37d",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "1st St (South)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-sw-w",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.244129,
-                  34.0521277
-                ],
-                [
-                  -118.2439969,
-                  34.0521282
-                ],
-                [
-                  -118.2438979,
-                  34.052128
-                ],
-                [
-                  -118.243845,
-                  34.0521283
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "1st St (South)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648776_184149:6050852eac",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2441294,
-            34.0522706
-          ],
-          [
-            -118.2438455,
-            34.0522712
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648776_184149:6050852eac",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "1st St (North)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-nw-w",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2441294,
-                  34.0522706
-                ],
-                [
-                  -118.2439808,
-                  34.052271
-                ],
-                [
-                  -118.2438455,
-                  34.0522712
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "1st St (North)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648794_184144:f50297cd59",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243538,
-            34.0521289
-          ],
-          [
-            -118.2432706,
-            34.0521294
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648794_184144:f50297cd59",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "1st St (South East)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-se-e",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.243538,
-                  34.0521289
-                ],
-                [
-                  -118.2434027,
-                  34.052129
-                ],
-                [
-                  -118.2432706,
-                  34.0521294
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "1st St (South East)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648793_184149:8a4ba51628",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243555,
-            34.0522717
-          ],
-          [
-            -118.243271,
-            34.0522723
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648793_184149:8a4ba51628",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "1st St (North East)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-ne-e",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.243555,
-                  34.0522717
-                ],
-                [
-                  -118.2434097,
-                  34.0522719
-                ],
-                [
-                  -118.243271,
-                  34.0522723
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "1st St (North East)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648782_184154:b776b96e83",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2437796,
-            34.0523262
-          ],
-          [
-            -118.2437801,
-            34.0524884
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648782_184154:b776b96e83",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "Spring St (West North)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-nw-n",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2437796,
-                  34.0523262
-                ],
-                [
-                  -118.24378,
-                  34.0524087
-                ],
-                [
-                  -118.2437801,
-                  34.0524884
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "Spring St (West North)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648787_184154:02a4430021",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2436211,
-            34.0523266
-          ],
-          [
-            -118.2436216,
-            34.0524887
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648787_184154:02a4430021",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "Spring St (East North)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-ne-n",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2436211,
-                  34.0523266
-                ],
-                [
-                  -118.2436216,
-                  34.0524145
-                ],
-                [
-                  -118.2436216,
-                  34.0524887
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "Spring St (East North)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648782_184139:029b7364c9",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2437789,
-            34.0520734
-          ],
-          [
-            -118.2437784,
-            34.0519113
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648782_184139:029b7364c9",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "Spring St (West South)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-sw-s",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2437789,
-                  34.0520734
-                ],
-                [
-                  -118.2437785,
-                  34.0519938
-                ],
-                [
-                  -118.2437784,
-                  34.0519113
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "Spring St (West South)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648787_184139:132f126b42",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2436204,
-            34.05206
-          ],
-          [
-            -118.2436199,
-            34.0519116
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648787_184139:132f126b42",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "street": "Spring St (East South)"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.0,
-            0.0
-          ],
-          "curb_return_arc": null,
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-curb-se-s",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2436204,
-                  34.05206
-                ],
-                [
-                  -118.24362,
-                  34.0519858
-                ],
-                [
-                  -118.2436199,
-                  34.0519116
-                ]
-              ]
-            },
-            "attributes": {
-              "street": "Spring St (East South)"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648788_184150:e61e20b2fa",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2436211,
-            34.0523266
-          ],
-          [
-            -118.243555,
-            34.0522717
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648788_184150:e61e20b2fa",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "kind": "curb_return",
-          "corner": "NE"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified",
-            "circular_arc_return_fitted"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.416807,
-            0.0
-          ],
-          "curb_return_arc": {
-            "radius_ft": 20.0,
-            "raw_radius_ft": 19.88,
-            "fit_rmse_ft": 0.0,
-            "center_epsg2229_ft": [
-              6487891.0,
-              1841514.0
-            ],
-            "bulge": 0.416807
-          },
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-cr-ne",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2436211,
-                  34.0523266
-                ],
-                [
-                  -118.2436195,
-                  34.0523159
-                ],
-                [
-                  -118.2436164,
-                  34.0523054
-                ],
-                [
-                  -118.2436096,
-                  34.0522962
-                ],
-                [
-                  -118.2436019,
-                  34.0522875
-                ],
-                [
-                  -118.2435915,
-                  34.0522812
-                ],
-                [
-                  -118.2435804,
-                  34.0522756
-                ],
-                [
-                  -118.2435678,
-                  34.052273
-                ],
-                [
-                  -118.243555,
-                  34.0522717
-                ]
-              ]
-            },
-            "attributes": {
-              "kind": "curb_return",
-              "corner": "NE"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648782_184150:a0e309a3ef",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2438455,
-            34.0522712
-          ],
-          [
-            -118.2437796,
-            34.0523262
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648782_184150:a0e309a3ef",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "kind": "curb_return",
-          "corner": "NW"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified",
-            "circular_arc_return_fitted"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.418417,
-            0.0
-          ],
-          "curb_return_arc": {
-            "radius_ft": 20.0,
-            "raw_radius_ft": 19.81,
-            "fit_rmse_ft": 0.0,
-            "center_epsg2229_ft": [
-              6487803.0,
-              1841514.0
-            ],
-            "bulge": 0.418417
-          },
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-cr-nw",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2438455,
-                  34.0522712
-                ],
-                [
-                  -118.2438327,
-                  34.0522725
-                ],
-                [
-                  -118.2438201,
-                  34.0522751
-                ],
-                [
-                  -118.243809,
-                  34.0522807
-                ],
-                [
-                  -118.2437986,
-                  34.0522871
-                ],
-                [
-                  -118.2437909,
-                  34.0522958
-                ],
-                [
-                  -118.2437842,
-                  34.0523051
-                ],
-                [
-                  -118.2437812,
-                  34.0523156
-                ],
-                [
-                  -118.2437796,
-                  34.0523262
-                ]
-              ]
-            },
-            "attributes": {
-              "kind": "curb_return",
-              "corner": "NW"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648782_184143:09af120624",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2437789,
-            34.0520734
-          ],
-          [
-            -118.243845,
-            34.0521283
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648782_184143:09af120624",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "kind": "curb_return",
-          "corner": "SW"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified",
-            "circular_arc_return_fitted"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.416806,
-            0.0
-          ],
-          "curb_return_arc": {
-            "radius_ft": 20.0,
-            "raw_radius_ft": 19.88,
-            "fit_rmse_ft": 0.0,
-            "center_epsg2229_ft": [
-              6487803.0,
-              1841422.5
-            ],
-            "bulge": 0.416806
-          },
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-cr-sw",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2437789,
-                  34.0520734
-                ],
-                [
-                  -118.2437805,
-                  34.0520841
-                ],
-                [
-                  -118.2437836,
-                  34.0520946
-                ],
-                [
-                  -118.2437904,
-                  34.0521038
-                ],
-                [
-                  -118.2437981,
-                  34.0521125
-                ],
-                [
-                  -118.2438085,
-                  34.0521188
-                ],
-                [
-                  -118.2438196,
-                  34.0521244
-                ],
-                [
-                  -118.2438322,
-                  34.052127
-                ],
-                [
-                  -118.243845,
-                  34.0521283
-                ]
-              ]
-            },
-            "attributes": {
-              "kind": "curb_return",
-              "corner": "SW"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648788_184143:05e852a805",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243538,
-            34.0521289
-          ],
-          [
-            -118.2436204,
-            34.05206
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648788_184143:05e852a805",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "kind": "curb_return",
-          "corner": "SE"
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "polyline_simplified",
-            "circular_arc_return_fitted"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "bulges": [
-            0.416792,
-            0.0
-          ],
-          "curb_return_arc": {
-            "radius_ft": 25.0,
-            "raw_radius_ft": 24.88,
-            "fit_rmse_ft": 0.0,
-            "center_epsg2229_ft": [
-              6487896.0,
-              1841417.5
-            ],
-            "bulge": 0.416792
-          },
-          "color": "#00FFFF",
-          "aci": 4
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-cr-se",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.243538,
-                  34.0521289
-                ],
-                [
-                  -118.2435541,
-                  34.0521273
-                ],
-                [
-                  -118.2435697,
-                  34.0521239
-                ],
-                [
-                  -118.2435837,
-                  34.052117
-                ],
-                [
-                  -118.2435966,
-                  34.0521089
-                ],
-                [
-                  -118.2436063,
-                  34.0520981
-                ],
-                [
-                  -118.2436145,
-                  34.0520864
-                ],
-                [
-                  -118.2436185,
-                  34.0520734
-                ],
-                [
-                  -118.2436204,
-                  34.05206
-                ]
-              ]
-            },
-            "attributes": {
-              "kind": "curb_return",
-              "corner": "SE"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648775_184144:6c566bab73",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2440365,
-              34.0521279
-            ],
-            [
-              -118.2440364,
-              34.0521004
-            ]
-          ],
-          [
-            [
-              -118.2439771,
-              34.052128
-            ],
-            [
-              -118.243977,
-              34.0521005
-            ]
-          ],
-          [
-            [
-              -118.2440365,
-              34.0521279
-            ],
-            [
-              -118.243977,
-              34.0521005
-            ]
-          ],
-          [
-            [
-              -118.2439771,
-              34.052128
-            ],
-            [
-              -118.2440364,
-              34.0521004
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648775_184144:6c566bab73",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "subtype": "driveway",
-          "width_ft": 18.0,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "driveway_rebuilt_90deg_curb_to_sidewalk",
-            "ladot_driveway_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 18.0,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-dwy-sw",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2440365,
-                  34.0521268
-                ],
-                [
-                  -118.243977,
-                  34.0521082
-                ]
-              ]
-            },
-            "attributes": {
-              "subtype": "driveway",
-              "width_ft": 18.2
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648794_184150:7ea0dbb45b",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2434171,
-              34.052272
-            ],
-            [
-              -118.2434172,
-              34.0522995
-            ]
-          ],
-          [
-            [
-              -118.2433428,
-              34.0522721
-            ],
-            [
-              -118.2433429,
-              34.0522996
-            ]
-          ],
-          [
-            [
-              -118.2434171,
-              34.052272
-            ],
-            [
-              -118.2433429,
-              34.0522996
-            ]
-          ],
-          [
-            [
-              -118.2433428,
-              34.0522721
-            ],
-            [
-              -118.2434172,
-              34.0522995
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648794_184150:7ea0dbb45b",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "subtype": "driveway",
-          "width_ft": 22.5,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "driveway_rebuilt_90deg_curb_to_sidewalk",
-            "ladot_driveway_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 22.5,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-dwy-ne",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2434163,
-                  34.0522734
-                ],
-                [
-                  -118.2433437,
-                  34.0522925
-                ]
-              ]
-            },
-            "attributes": {
-              "subtype": "driveway",
-              "width_ft": 22.3
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb:648788_184139:687602992d",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2436202,
-              34.0520023
-            ],
-            [
-              -118.2435871,
-              34.0520024
-            ]
-          ],
-          [
-            [
-              -118.2436201,
-              34.0519583
-            ],
-            [
-              -118.243587,
-              34.0519584
-            ]
-          ],
-          [
-            [
-              -118.2436202,
-              34.0520023
-            ],
-            [
-              -118.243587,
-              34.0519584
-            ]
-          ],
-          [
-            [
-              -118.2436201,
-              34.0519583
-            ],
-            [
-              -118.2435871,
-              34.0520024
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb:648788_184139:687602992d",
-        "asset_type": "curb",
-        "confidence": 0.96,
-        "primary_source": "LA BOE Mapped Curbs (2024)",
-        "capture_date": "2024-06-15",
-        "attributes": {
-          "subtype": "driveway",
-          "width_ft": 16.0,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "driveway_rebuilt_90deg_curb_to_sidewalk",
-            "ladot_driveway_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 16.0,
-          "depth_ft": 10.0,
-          "angle_curb_deg": 90.0,
-          "angle_sidewalk_deg": 90.0,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE Mapped Curbs (2024)",
-            "source_id": "boe-dwy-se-s",
-            "capture_date": "2024-06-15",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2436185,
-                  34.0520023
-                ],
-                [
-                  -118.2435937,
-                  34.0519584
-                ]
-              ]
-            },
-            "attributes": {
-              "subtype": "driveway",
-              "width_ft": 15.8
             }
           }
         ]
@@ -3211,1146 +1862,6 @@
             "attributes": {
               "pole_type": "Type 18-3-100",
               "corner": "SE"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb_ramp:648787_184151:c5c325bf5b",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2436213,
-              34.0523174
-            ],
-            [
-              -118.2436137,
-              34.0522992
-            ]
-          ],
-          [
-            [
-              -118.2436056,
-              34.0523175
-            ],
-            [
-              -118.2436013,
-              34.0523071
-            ]
-          ],
-          [
-            [
-              -118.2436213,
-              34.0523174
-            ],
-            [
-              -118.2436056,
-              34.0523175
-            ]
-          ],
-          [
-            [
-              -118.2436137,
-              34.0522992
-            ],
-            [
-              -118.2436013,
-              34.0523071
-            ]
-          ],
-          [
-            [
-              -118.2436197,
-              34.0523135
-            ],
-            [
-              -118.2436056,
-              34.0523175
-            ]
-          ],
-          [
-            [
-              -118.2436175,
-              34.0523083
-            ],
-            [
-              -118.2436035,
-              34.0523123
-            ]
-          ],
-          [
-            [
-              -118.2436153,
-              34.0523031
-            ],
-            [
-              -118.2436013,
-              34.0523071
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb_ramp:648787_184151:c5c325bf5b",
-        "asset_type": "curb_ramp",
-        "confidence": 0.96,
-        "primary_source": "LA BOE ADA Curb Ramp Inventory",
-        "capture_date": "2024-11-12",
-        "attributes": {
-          "configuration": "directional",
-          "azimuth_deg": 270,
-          "detectable_warning": true,
-          "width_ft": 4.0,
-          "depth_ft": 4.5,
-          "reaches_curb_line": true,
-          "curb_gap_ft": 0.0,
-          "snap_adjustment_ft": 2.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "curb_ramp_snapped_to_curb_line",
-            "ladot_curb_ramp_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 4.0,
-          "reaches_curb_line": true,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE ADA Curb Ramp Inventory",
-            "source_id": "boe-ramp-ne-w",
-            "capture_date": "2024-11-12",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2436112,
-                34.0523101
-              ]
-            },
-            "attributes": {
-              "configuration": "directional",
-              "azimuth_deg": 270,
-              "detectable_warning": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb_ramp:648789_184150:c85e770656",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2435839,
-              34.0522755
-            ],
-            [
-              -118.2435615,
-              34.0522708
-            ]
-          ],
-          [
-            [
-              -118.2435755,
-              34.0522865
-            ],
-            [
-              -118.2435627,
-              34.0522838
-            ]
-          ],
-          [
-            [
-              -118.2435839,
-              34.0522755
-            ],
-            [
-              -118.2435755,
-              34.0522865
-            ]
-          ],
-          [
-            [
-              -118.2435615,
-              34.0522708
-            ],
-            [
-              -118.2435627,
-              34.0522838
-            ]
-          ],
-          [
-            [
-              -118.2435791,
-              34.0522745
-            ],
-            [
-              -118.2435755,
-              34.0522865
-            ]
-          ],
-          [
-            [
-              -118.2435727,
-              34.0522731
-            ],
-            [
-              -118.2435691,
-              34.0522851
-            ]
-          ],
-          [
-            [
-              -118.2435663,
-              34.0522718
-            ],
-            [
-              -118.2435627,
-              34.0522838
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb_ramp:648789_184150:c85e770656",
-        "asset_type": "curb_ramp",
-        "confidence": 0.96,
-        "primary_source": "LA BOE ADA Curb Ramp Inventory",
-        "capture_date": "2024-11-12",
-        "attributes": {
-          "configuration": "directional",
-          "azimuth_deg": 180,
-          "detectable_warning": true,
-          "width_ft": 4.0,
-          "depth_ft": 4.5,
-          "reaches_curb_line": true,
-          "curb_gap_ft": 0.0,
-          "snap_adjustment_ft": 1.5
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "curb_ramp_snapped_to_curb_line",
-            "ladot_curb_ramp_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 4.0,
-          "reaches_curb_line": true,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE ADA Curb Ramp Inventory",
-            "source_id": "boe-ramp-ne-s",
-            "capture_date": "2024-11-12",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2435715,
-                34.0522772
-              ]
-            },
-            "attributes": {
-              "configuration": "directional",
-              "azimuth_deg": 180,
-              "detectable_warning": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb_ramp:648782_184150:2645103632",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2438091,
-              34.0522798
-            ],
-            [
-              -118.2437921,
-              34.0522929
-            ]
-          ],
-          [
-            [
-              -118.2437954,
-              34.0522735
-            ],
-            [
-              -118.2437857,
-              34.052281
-            ]
-          ],
-          [
-            [
-              -118.2438091,
-              34.0522798
-            ],
-            [
-              -118.2437954,
-              34.0522735
-            ]
-          ],
-          [
-            [
-              -118.2437921,
-              34.0522929
-            ],
-            [
-              -118.2437857,
-              34.052281
-            ]
-          ],
-          [
-            [
-              -118.2438054,
-              34.0522826
-            ],
-            [
-              -118.2437954,
-              34.0522735
-            ]
-          ],
-          [
-            [
-              -118.2438006,
-              34.0522863
-            ],
-            [
-              -118.2437905,
-              34.0522772
-            ]
-          ],
-          [
-            [
-              -118.2437957,
-              34.0522901
-            ],
-            [
-              -118.2437857,
-              34.052281
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb_ramp:648782_184150:2645103632",
-        "asset_type": "curb_ramp",
-        "confidence": 0.96,
-        "primary_source": "LA BOE ADA Curb Ramp Inventory",
-        "capture_date": "2024-11-12",
-        "attributes": {
-          "configuration": "perpendicular",
-          "azimuth_deg": 135,
-          "detectable_warning": true,
-          "width_ft": 4.0,
-          "depth_ft": 4.5,
-          "reaches_curb_line": true,
-          "curb_gap_ft": 0.0,
-          "snap_adjustment_ft": 2.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "curb_ramp_snapped_to_curb_line",
-            "ladot_curb_ramp_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 4.0,
-          "reaches_curb_line": true,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE ADA Curb Ramp Inventory",
-            "source_id": "boe-ramp-nw",
-            "capture_date": "2024-11-12",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.243796,
-                34.0522822
-              ]
-            },
-            "attributes": {
-              "configuration": "perpendicular",
-              "azimuth_deg": 135,
-              "detectable_warning": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb_ramp:648782_184144:7cb5b173c6",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.243791,
-              34.0521073
-            ],
-            [
-              -118.243808,
-              34.0521203
-            ]
-          ],
-          [
-            [
-              -118.2438047,
-              34.052101
-            ],
-            [
-              -118.2438144,
-              34.0521084
-            ]
-          ],
-          [
-            [
-              -118.243791,
-              34.0521073
-            ],
-            [
-              -118.2438047,
-              34.052101
-            ]
-          ],
-          [
-            [
-              -118.243808,
-              34.0521203
-            ],
-            [
-              -118.2438144,
-              34.0521084
-            ]
-          ],
-          [
-            [
-              -118.2437946,
-              34.0521101
-            ],
-            [
-              -118.2438047,
-              34.052101
-            ]
-          ],
-          [
-            [
-              -118.2437995,
-              34.0521138
-            ],
-            [
-              -118.2438095,
-              34.0521047
-            ]
-          ],
-          [
-            [
-              -118.2438044,
-              34.0521175
-            ],
-            [
-              -118.2438144,
-              34.0521084
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb_ramp:648782_184144:7cb5b173c6",
-        "asset_type": "curb_ramp",
-        "confidence": 0.96,
-        "primary_source": "LA BOE ADA Curb Ramp Inventory",
-        "capture_date": "2024-11-12",
-        "attributes": {
-          "configuration": "perpendicular",
-          "azimuth_deg": 45,
-          "detectable_warning": true,
-          "width_ft": 4.0,
-          "depth_ft": 4.5,
-          "reaches_curb_line": true,
-          "curb_gap_ft": 0.0,
-          "snap_adjustment_ft": 2.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "curb_ramp_snapped_to_curb_line",
-            "ladot_curb_ramp_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 4.0,
-          "reaches_curb_line": true,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE ADA Curb Ramp Inventory",
-            "source_id": "boe-ramp-sw",
-            "capture_date": "2024-11-12",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2437955,
-                34.0521174
-              ]
-            },
-            "attributes": {
-              "configuration": "perpendicular",
-              "azimuth_deg": 45,
-              "detectable_warning": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:curb_ramp:648788_184144:3c416f787e",
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [
-            [
-              -118.2435884,
-              34.0521157
-            ],
-            [
-              -118.2436038,
-              34.0521014
-            ]
-          ],
-          [
-            [
-              -118.2435831,
-              34.0521062
-            ],
-            [
-              -118.2435919,
-              34.052098
-            ]
-          ],
-          [
-            [
-              -118.2435884,
-              34.0521157
-            ],
-            [
-              -118.2435831,
-              34.0521062
-            ]
-          ],
-          [
-            [
-              -118.2436038,
-              34.0521014
-            ],
-            [
-              -118.2435919,
-              34.052098
-            ]
-          ],
-          [
-            [
-              -118.2435917,
-              34.0521126
-            ],
-            [
-              -118.2435831,
-              34.0521062
-            ]
-          ],
-          [
-            [
-              -118.2435961,
-              34.0521086
-            ],
-            [
-              -118.2435875,
-              34.0521021
-            ]
-          ],
-          [
-            [
-              -118.2436005,
-              34.0521045
-            ],
-            [
-              -118.2435919,
-              34.052098
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:curb_ramp:648788_184144:3c416f787e",
-        "asset_type": "curb_ramp",
-        "confidence": 0.96,
-        "primary_source": "LA BOE ADA Curb Ramp Inventory",
-        "capture_date": "2024-11-12",
-        "attributes": {
-          "configuration": "blended",
-          "azimuth_deg": 315,
-          "detectable_warning": true,
-          "width_ft": 4.0,
-          "depth_ft": 3.5,
-          "reaches_curb_line": true,
-          "curb_gap_ft": 0.0,
-          "snap_adjustment_ft": 0.5
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "curb_ramp_snapped_to_curb_line",
-            "ladot_curb_ramp_symbol"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
-          "catalog_block_id": null,
-          "cad_layer": "E-CURB",
-          "linetype": "CONTINUOUS",
-          "width_ft": 4.0,
-          "reaches_curb_line": true,
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "LA BOE ADA Curb Ramp Inventory",
-            "source_id": "boe-ramp-se",
-            "capture_date": "2024-11-12",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2435974,
-                34.0521095
-              ]
-            },
-            "attributes": {
-              "configuration": "blended",
-              "azimuth_deg": 315,
-              "detectable_warning": true
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648776_184143:a37465adc0",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2441289,
-            34.0521002
-          ],
-          [
-            -118.243812,
-            34.0521009
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648776_184143:a37465adc0",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-s-w",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2441289,
-                  34.0521002
-                ],
-                [
-                  -118.243845,
-                  34.0521008
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648776_184150:b2bfaac1cd",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2441295,
-            34.0522981
-          ],
-          [
-            -118.2438455,
-            34.0522986
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648776_184150:b2bfaac1cd",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-n-w",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2441295,
-                  34.0522981
-                ],
-                [
-                  -118.2438455,
-                  34.0522986
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648794_184143:a9ac9da502",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2435874,
-            34.0521013
-          ],
-          [
-            -118.2432705,
-            34.0521019
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648794_184143:a9ac9da502",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-s-e",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2435379,
-                  34.0521014
-                ],
-                [
-                  -118.2432705,
-                  34.0521019
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648793_184150:9d34eeaa59",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243588,
-            34.0522991
-          ],
-          [
-            -118.2432711,
-            34.0522998
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648793_184150:9d34eeaa59",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-n-e",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.243555,
-                  34.0522992
-                ],
-                [
-                  -118.2432711,
-                  34.0522998
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648781_184139:baa07f9144",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243812,
-            34.0521009
-          ],
-          [
-            -118.2438114,
-            34.0519112
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648781_184139:baa07f9144",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-w-s",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2438119,
-                  34.0520734
-                ],
-                [
-                  -118.2438114,
-                  34.0519112
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648788_184154:846e8e7f24",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243588,
-            34.0522991
-          ],
-          [
-            -118.2435886,
-            34.0524888
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648788_184154:846e8e7f24",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-e-n",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2435881,
-                  34.0523266
-                ],
-                [
-                  -118.2435886,
-                  34.0524888
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:sidewalk:648788_184139:bd5aa67eea",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2435874,
-            34.0521013
-          ],
-          [
-            -118.2435869,
-            34.0519117
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:sidewalk:648788_184139:bd5aa67eea",
-        "asset_type": "sidewalk",
-        "confidence": 0.96,
-        "primary_source": "NavigateLA Back of Sidewalk",
-        "capture_date": "2024-08-20",
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 10.0
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "back_of_sidewalk_corner_closed",
-            "sidewalk_state_present"
-          ],
-          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-          "catalog_block_id": null,
-          "cad_layer": "E-PL",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFF00",
-          "aci": 2
-        },
-        "raw_observations": [
-          {
-            "source_system": "municipal_gis",
-            "source_name": "NavigateLA Back of Sidewalk",
-            "source_id": "navla-sw-e-s",
-            "capture_date": "2024-08-20",
-            "confidence": 0.96,
-            "license": "Municipal Public Open Data (attribution retained)",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2435873,
-                  34.0520601
-                ],
-                [
-                  -118.2435869,
-                  34.0519117
-                ]
-              ]
-            },
-            "attributes": {
-              "presence_state": "present",
-              "width_ft": 10.0
             }
           }
         ]
@@ -5054,260 +2565,6 @@
     },
     {
       "type": "Feature",
-      "id": "sds:mutcd_sign:648778_184144:647d21112a",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -118.2439084,
-          34.052121
-        ]
-      },
-      "properties": {
-        "id": "sds:mutcd_sign:648778_184144:647d21112a",
-        "asset_type": "mutcd_sign",
-        "confidence": 0.72,
-        "primary_source": "Mapillary v4 Traffic Signs",
-        "capture_date": "2025-04-12",
-        "attributes": {
-          "mutcd_code": "R2-1",
-          "variant": "35 MPH",
-          "facing_deg": 270.0,
-          "mapillary_value": "regulatory--maximum-speed-limit-35--g1",
-          "sign_descriptor": "Speed Limit regulatory sign",
-          "sign_svg": "/signs/R2-1.svg",
-          "sign_url": "/signs/r2-1/"
-        },
-        "relationships": {
-          "signpost_id": "sds:signpost:648778_184144:4804071756"
-        },
-        "normalized": {
-          "actions": [
-            "validated_mutcd_catalog_sign"
-          ],
-          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R2-1)",
-          "catalog_block_id": "SIGN-R2-1",
-          "cad_layer": "E-SIGN",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "mapillary",
-            "source_name": "Mapillary v4 Traffic Signs",
-            "source_id": "mapillary-1",
-            "capture_date": "2025-04-12",
-            "confidence": 0.72,
-            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2439084,
-                34.052121
-              ]
-            },
-            "attributes": {
-              "mutcd_code": "R2-1",
-              "variant": "35 MPH",
-              "facing_deg": 270.0,
-              "mapillary_value": "regulatory--maximum-speed-limit-35--g1"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:mutcd_sign:648778_184144:2005b7e82e",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -118.2439094,
-          34.0521188
-        ]
-      },
-      "properties": {
-        "id": "sds:mutcd_sign:648778_184144:2005b7e82e",
-        "asset_type": "mutcd_sign",
-        "confidence": 0.72,
-        "primary_source": "Mapillary v4 Traffic Signs",
-        "capture_date": "2025-04-12",
-        "attributes": {
-          "mutcd_code": "R3-17",
-          "facing_deg": 270.0,
-          "mapillary_value": "regulatory--bicycles-only--g1",
-          "sign_descriptor": "Bike Lane regulatory sign",
-          "sign_svg": "/signs/R3-17.svg",
-          "sign_url": "/signs/r3-17/"
-        },
-        "relationships": {
-          "signpost_id": "sds:signpost:648778_184144:4804071756"
-        },
-        "normalized": {
-          "actions": [
-            "validated_mutcd_catalog_sign"
-          ],
-          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R3-17)",
-          "catalog_block_id": "SIGN-R3-17",
-          "cad_layer": "E-SIGN",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "mapillary",
-            "source_name": "Mapillary v4 Traffic Signs",
-            "source_id": "mapillary-2",
-            "capture_date": "2025-04-12",
-            "confidence": 0.72,
-            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2439094,
-                34.0521188
-              ]
-            },
-            "attributes": {
-              "mutcd_code": "R3-17",
-              "variant": null,
-              "facing_deg": 270.0,
-              "mapillary_value": "regulatory--bicycles-only--g1"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:mutcd_sign:648791_184150:01c8d634bc",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -118.243484,
-          34.0522809
-        ]
-      },
-      "properties": {
-        "id": "sds:mutcd_sign:648791_184150:01c8d634bc",
-        "asset_type": "mutcd_sign",
-        "confidence": 0.72,
-        "primary_source": "Mapillary v4 Traffic Signs",
-        "capture_date": "2025-04-12",
-        "attributes": {
-          "mutcd_code": "W11-2",
-          "facing_deg": 90.0,
-          "mapillary_value": "warning--pedestrians-crossing--g4",
-          "sign_descriptor": "Pedestrian warning sign",
-          "sign_svg": "/signs/W11-2.svg",
-          "sign_url": "/signs/w11-2/"
-        },
-        "relationships": {
-          "signpost_id": "sds:signpost:648791_184150:382aa58c8d"
-        },
-        "normalized": {
-          "actions": [
-            "validated_mutcd_catalog_sign"
-          ],
-          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (W11-2)",
-          "catalog_block_id": "SIGN-W11-2",
-          "cad_layer": "E-SIGN",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "mapillary",
-            "source_name": "Mapillary v4 Traffic Signs",
-            "source_id": "mapillary-4",
-            "capture_date": "2025-04-12",
-            "confidence": 0.72,
-            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.243484,
-                34.0522809
-              ]
-            },
-            "attributes": {
-              "mutcd_code": "W11-2",
-              "variant": null,
-              "facing_deg": 90.0,
-              "mapillary_value": "warning--pedestrians-crossing--g4"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:mutcd_sign:648788_184140:2750c5e98c",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -118.2436057,
-          34.0520144
-        ]
-      },
-      "properties": {
-        "id": "sds:mutcd_sign:648788_184140:2750c5e98c",
-        "asset_type": "mutcd_sign",
-        "confidence": 0.72,
-        "primary_source": "Mapillary v4 Traffic Signs",
-        "capture_date": "2025-04-12",
-        "attributes": {
-          "mutcd_code": "R6-1",
-          "variant": "Right",
-          "facing_deg": 180.0,
-          "mapillary_value": "regulatory--one-way-right--g1",
-          "sign_descriptor": "Regulatory sign",
-          "sign_svg": "/signs/R6-1__Sheet_1_of_2.svg",
-          "sign_url": "/signs/r6-1/"
-        },
-        "relationships": {
-          "signpost_id": "sds:signpost:648788_184140:8eab9908ba"
-        },
-        "normalized": {
-          "actions": [
-            "validated_mutcd_catalog_sign"
-          ],
-          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R6-1)",
-          "catalog_block_id": "SIGN-R6-1",
-          "cad_layer": "E-SIGN",
-          "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
-        },
-        "raw_observations": [
-          {
-            "source_system": "mapillary",
-            "source_name": "Mapillary v4 Traffic Signs",
-            "source_id": "mapillary-6",
-            "capture_date": "2025-04-12",
-            "confidence": 0.72,
-            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [
-                -118.2436057,
-                34.0520144
-              ]
-            },
-            "attributes": {
-              "mutcd_code": "R6-1",
-              "variant": "Right",
-              "facing_deg": 180.0,
-              "mapillary_value": "regulatory--one-way-right--g1"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "sds:pedestrian_signal_equipment:648788_184150:91a645d620",
       "geometry": {
         "type": "Point",
@@ -5606,850 +2863,6 @@
             },
             "attributes": {
               "mapillary_value": "object--junction-box"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:crosswalk:648781_184147:0429b0a61d",
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -118.2438351,
-                34.0521407
-              ],
-              [
-                -118.2438021,
-                34.0521408
-              ],
-              [
-                -118.2438021,
-                34.0521353
-              ],
-              [
-                -118.2438351,
-                34.0521352
-              ],
-              [
-                -118.2438351,
-                34.0521407
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438352,
-                34.0521544
-              ],
-              [
-                -118.2438022,
-                34.0521545
-              ],
-              [
-                -118.2438021,
-                34.052149
-              ],
-              [
-                -118.2438352,
-                34.0521489
-              ],
-              [
-                -118.2438352,
-                34.0521544
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438352,
-                34.0521682
-              ],
-              [
-                -118.2438022,
-                34.0521682
-              ],
-              [
-                -118.2438022,
-                34.0521627
-              ],
-              [
-                -118.2438352,
-                34.0521627
-              ],
-              [
-                -118.2438352,
-                34.0521682
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438353,
-                34.0521819
-              ],
-              [
-                -118.2438022,
-                34.052182
-              ],
-              [
-                -118.2438022,
-                34.0521765
-              ],
-              [
-                -118.2438352,
-                34.0521764
-              ],
-              [
-                -118.2438353,
-                34.0521819
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438353,
-                34.0521956
-              ],
-              [
-                -118.2438023,
-                34.0521957
-              ],
-              [
-                -118.2438023,
-                34.0521902
-              ],
-              [
-                -118.2438353,
-                34.0521901
-              ],
-              [
-                -118.2438353,
-                34.0521956
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438353,
-                34.0522094
-              ],
-              [
-                -118.2438023,
-                34.0522094
-              ],
-              [
-                -118.2438023,
-                34.052204
-              ],
-              [
-                -118.2438353,
-                34.0522039
-              ],
-              [
-                -118.2438353,
-                34.0522094
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438354,
-                34.0522231
-              ],
-              [
-                -118.2438024,
-                34.0522232
-              ],
-              [
-                -118.2438023,
-                34.0522177
-              ],
-              [
-                -118.2438354,
-                34.0522176
-              ],
-              [
-                -118.2438354,
-                34.0522231
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438354,
-                34.0522369
-              ],
-              [
-                -118.2438024,
-                34.0522369
-              ],
-              [
-                -118.2438024,
-                34.0522314
-              ],
-              [
-                -118.2438354,
-                34.0522314
-              ],
-              [
-                -118.2438354,
-                34.0522369
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438355,
-                34.0522506
-              ],
-              [
-                -118.2438024,
-                34.0522507
-              ],
-              [
-                -118.2438024,
-                34.0522452
-              ],
-              [
-                -118.2438354,
-                34.0522451
-              ],
-              [
-                -118.2438355,
-                34.0522506
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2438355,
-                34.0522643
-              ],
-              [
-                -118.2438025,
-                34.0522644
-              ],
-              [
-                -118.2438025,
-                34.0522589
-              ],
-              [
-                -118.2438355,
-                34.0522588
-              ],
-              [
-                -118.2438355,
-                34.0522643
-              ]
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:crosswalk:648781_184147:0429b0a61d",
-        "asset_type": "crosswalk",
-        "confidence": 0.92,
-        "primary_source": "aerial_cv:rt-detr+sam2",
-        "capture_date": "2025-03-28",
-        "attributes": {
-          "asset_type": "crosswalk",
-          "configuration": "continental",
-          "width_ft": 10.0,
-          "confidence": 0.92
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "continental_bars_regularized"
-          ],
-          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
-          "catalog_block_id": null,
-          "cad_layer": "E-STRP",
-          "linetype": "CONTINUOUS",
-          "configuration": "continental",
-          "bar_count": 10,
-          "width_ft": 10.0,
-          "span_ft": 50.0,
-          "color": "#FF00FF",
-          "aci": 6
-        },
-        "raw_observations": [
-          {
-            "source_system": "aerial_cv",
-            "source_name": "aerial_cv:rt-detr+sam2",
-            "source_id": "cv-xw-w",
-            "capture_date": "2025-03-28",
-            "confidence": 0.92,
-            "license": "SDS Derived Engineering Observation",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2438186,
-                  34.0521311
-                ],
-                [
-                  -118.243819,
-                  34.0522685
-                ]
-              ]
-            },
-            "attributes": {
-              "asset_type": "crosswalk",
-              "configuration": "continental",
-              "width_ft": 10.0,
-              "confidence": 0.92
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:crosswalk:648788_184147:df86f5af49",
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -118.2435975,
-                34.0521411
-              ],
-              [
-                -118.2435645,
-                34.0521412
-              ],
-              [
-                -118.2435645,
-                34.0521357
-              ],
-              [
-                -118.2435975,
-                34.0521356
-              ],
-              [
-                -118.2435975,
-                34.0521411
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435976,
-                34.0521548
-              ],
-              [
-                -118.2435646,
-                34.0521549
-              ],
-              [
-                -118.2435645,
-                34.0521494
-              ],
-              [
-                -118.2435976,
-                34.0521493
-              ],
-              [
-                -118.2435976,
-                34.0521548
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435976,
-                34.0521686
-              ],
-              [
-                -118.2435646,
-                34.0521686
-              ],
-              [
-                -118.2435646,
-                34.0521631
-              ],
-              [
-                -118.2435976,
-                34.0521631
-              ],
-              [
-                -118.2435976,
-                34.0521686
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435977,
-                34.0521823
-              ],
-              [
-                -118.2435646,
-                34.0521824
-              ],
-              [
-                -118.2435646,
-                34.0521769
-              ],
-              [
-                -118.2435976,
-                34.0521768
-              ],
-              [
-                -118.2435977,
-                34.0521823
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435977,
-                34.052196
-              ],
-              [
-                -118.2435647,
-                34.0521961
-              ],
-              [
-                -118.2435647,
-                34.0521906
-              ],
-              [
-                -118.2435977,
-                34.0521905
-              ],
-              [
-                -118.2435977,
-                34.052196
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435977,
-                34.0522098
-              ],
-              [
-                -118.2435647,
-                34.0522098
-              ],
-              [
-                -118.2435647,
-                34.0522044
-              ],
-              [
-                -118.2435977,
-                34.0522043
-              ],
-              [
-                -118.2435977,
-                34.0522098
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435978,
-                34.0522235
-              ],
-              [
-                -118.2435648,
-                34.0522236
-              ],
-              [
-                -118.2435647,
-                34.0522181
-              ],
-              [
-                -118.2435978,
-                34.052218
-              ],
-              [
-                -118.2435978,
-                34.0522235
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435978,
-                34.0522373
-              ],
-              [
-                -118.2435648,
-                34.0522373
-              ],
-              [
-                -118.2435648,
-                34.0522318
-              ],
-              [
-                -118.2435978,
-                34.0522318
-              ],
-              [
-                -118.2435978,
-                34.0522373
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435979,
-                34.052251
-              ],
-              [
-                -118.2435648,
-                34.0522511
-              ],
-              [
-                -118.2435648,
-                34.0522456
-              ],
-              [
-                -118.2435978,
-                34.0522455
-              ],
-              [
-                -118.2435979,
-                34.052251
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2435979,
-                34.0522647
-              ],
-              [
-                -118.2435649,
-                34.0522648
-              ],
-              [
-                -118.2435649,
-                34.0522593
-              ],
-              [
-                -118.2435979,
-                34.0522592
-              ],
-              [
-                -118.2435979,
-                34.0522647
-              ]
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:crosswalk:648788_184147:df86f5af49",
-        "asset_type": "crosswalk",
-        "confidence": 0.92,
-        "primary_source": "aerial_cv:rt-detr+sam2",
-        "capture_date": "2025-03-28",
-        "attributes": {
-          "asset_type": "crosswalk",
-          "configuration": "continental",
-          "width_ft": 10.0,
-          "confidence": 0.92
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "continental_bars_regularized"
-          ],
-          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
-          "catalog_block_id": null,
-          "cad_layer": "E-STRP",
-          "linetype": "CONTINUOUS",
-          "configuration": "continental",
-          "bar_count": 10,
-          "width_ft": 10.0,
-          "span_ft": 50.0,
-          "color": "#FF00FF",
-          "aci": 6
-        },
-        "raw_observations": [
-          {
-            "source_system": "aerial_cv",
-            "source_name": "aerial_cv:rt-detr+sam2",
-            "source_id": "cv-xw-e",
-            "capture_date": "2025-03-28",
-            "confidence": 0.92,
-            "license": "SDS Derived Engineering Observation",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.243581,
-                  34.0521315
-                ],
-                [
-                  -118.2435814,
-                  34.0522689
-                ]
-              ]
-            },
-            "attributes": {
-              "asset_type": "crosswalk",
-              "configuration": "continental",
-              "width_ft": 10.0,
-              "confidence": 0.92
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:crosswalk:648785_184151:9c949aef9e",
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -118.2437763,
-                34.0523194
-              ],
-              [
-                -118.2436244,
-                34.0523197
-              ],
-              [
-                -118.2436244,
-                34.052317
-              ],
-              [
-                -118.2437763,
-                34.0523167
-              ],
-              [
-                -118.2437763,
-                34.0523194
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2437762,
-                34.0522919
-              ],
-              [
-                -118.2436243,
-                34.0522922
-              ],
-              [
-                -118.2436243,
-                34.0522895
-              ],
-              [
-                -118.2437762,
-                34.0522892
-              ],
-              [
-                -118.2437762,
-                34.0522919
-              ]
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:crosswalk:648785_184151:9c949aef9e",
-        "asset_type": "crosswalk",
-        "confidence": 0.89,
-        "primary_source": "aerial_cv:rt-detr+sam2",
-        "capture_date": "2025-03-28",
-        "attributes": {
-          "asset_type": "crosswalk",
-          "configuration": "transverse",
-          "width_ft": 10.0,
-          "confidence": 0.89
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "transverse_bars_regularized"
-          ],
-          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
-          "catalog_block_id": null,
-          "cad_layer": "E-STRP",
-          "linetype": "CONTINUOUS",
-          "configuration": "transverse",
-          "bar_count": 2,
-          "width_ft": 10.0,
-          "span_ft": 46.0,
-          "color": "#FF00FF",
-          "aci": 6
-        },
-        "raw_observations": [
-          {
-            "source_system": "aerial_cv",
-            "source_name": "aerial_cv:rt-detr+sam2",
-            "source_id": "cv-xw-n",
-            "capture_date": "2025-03-28",
-            "confidence": 0.89,
-            "license": "SDS Derived Engineering Observation",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2437762,
-                  34.0523043
-                ],
-                [
-                  -118.2436244,
-                  34.0523046
-                ]
-              ]
-            },
-            "attributes": {
-              "asset_type": "crosswalk",
-              "configuration": "transverse",
-              "width_ft": 10.0,
-              "confidence": 0.89
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "sds:crosswalk:648785_184143:d0dc253bfc",
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -118.2437757,
-                34.052105
-              ],
-              [
-                -118.2436238,
-                34.0521053
-              ],
-              [
-                -118.2436238,
-                34.0521026
-              ],
-              [
-                -118.2437757,
-                34.0521023
-              ],
-              [
-                -118.2437757,
-                34.052105
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                -118.2437756,
-                34.0520775
-              ],
-              [
-                -118.2436237,
-                34.0520778
-              ],
-              [
-                -118.2436237,
-                34.0520751
-              ],
-              [
-                -118.2437756,
-                34.0520748
-              ],
-              [
-                -118.2437756,
-                34.0520775
-              ]
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "id": "sds:crosswalk:648785_184143:d0dc253bfc",
-        "asset_type": "crosswalk",
-        "confidence": 0.89,
-        "primary_source": "aerial_cv:rt-detr+sam2",
-        "capture_date": "2025-03-28",
-        "attributes": {
-          "asset_type": "crosswalk",
-          "configuration": "transverse",
-          "width_ft": 10.0,
-          "confidence": 0.89
-        },
-        "relationships": {},
-        "normalized": {
-          "actions": [
-            "transverse_bars_regularized"
-          ],
-          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
-          "catalog_block_id": null,
-          "cad_layer": "E-STRP",
-          "linetype": "CONTINUOUS",
-          "configuration": "transverse",
-          "bar_count": 2,
-          "width_ft": 10.0,
-          "span_ft": 46.0,
-          "color": "#FF00FF",
-          "aci": 6
-        },
-        "raw_observations": [
-          {
-            "source_system": "aerial_cv",
-            "source_name": "aerial_cv:rt-detr+sam2",
-            "source_id": "cv-xw-s",
-            "capture_date": "2025-03-28",
-            "confidence": 0.89,
-            "license": "SDS Derived Engineering Observation",
-            "geometry": {
-              "type": "LineString",
-              "coordinates": [
-                [
-                  -118.2437756,
-                  34.0520899
-                ],
-                [
-                  -118.2436238,
-                  34.0520902
-                ]
-              ]
-            },
-            "attributes": {
-              "asset_type": "crosswalk",
-              "configuration": "transverse",
-              "width_ft": 10.0,
-              "confidence": 0.89
             }
           }
         ]
@@ -7355,6 +3768,3009 @@
               "asset_type": "curb_color",
               "curb_color": "green",
               "confidence": 0.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:mutcd_sign:648778_184144:647d21112a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439084,
+          34.052121
+        ]
+      },
+      "properties": {
+        "id": "sds:mutcd_sign:648778_184144:647d21112a",
+        "asset_type": "mutcd_sign",
+        "confidence": 0.72,
+        "primary_source": "Mapillary v4 Traffic Signs",
+        "capture_date": "2025-04-12",
+        "attributes": {
+          "mutcd_code": "R2-1",
+          "variant": "35 MPH",
+          "facing_deg": 270.0,
+          "mapillary_value": "regulatory--maximum-speed-limit-35--g1",
+          "sign_descriptor": "Speed Limit regulatory sign",
+          "sign_svg": "/signs/R2-1.svg",
+          "sign_url": "/signs/r2-1/"
+        },
+        "relationships": {
+          "signpost_id": "sds:signpost:648778_184144:4804071756"
+        },
+        "normalized": {
+          "actions": [
+            "validated_mutcd_catalog_sign"
+          ],
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R2-1)",
+          "catalog_block_id": "SIGN-R2-1",
+          "cad_layer": "E-SIGN",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "mapillary",
+            "source_name": "Mapillary v4 Traffic Signs",
+            "source_id": "mapillary-1",
+            "capture_date": "2025-04-12",
+            "confidence": 0.72,
+            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2439084,
+                34.052121
+              ]
+            },
+            "attributes": {
+              "mutcd_code": "R2-1",
+              "variant": "35 MPH",
+              "facing_deg": 270.0,
+              "mapillary_value": "regulatory--maximum-speed-limit-35--g1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:mutcd_sign:648778_184144:2005b7e82e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2439094,
+          34.0521188
+        ]
+      },
+      "properties": {
+        "id": "sds:mutcd_sign:648778_184144:2005b7e82e",
+        "asset_type": "mutcd_sign",
+        "confidence": 0.72,
+        "primary_source": "Mapillary v4 Traffic Signs",
+        "capture_date": "2025-04-12",
+        "attributes": {
+          "mutcd_code": "R3-17",
+          "facing_deg": 270.0,
+          "mapillary_value": "regulatory--bicycles-only--g1",
+          "sign_descriptor": "Bike Lane regulatory sign",
+          "sign_svg": "/signs/R3-17.svg",
+          "sign_url": "/signs/r3-17/"
+        },
+        "relationships": {
+          "signpost_id": "sds:signpost:648778_184144:4804071756"
+        },
+        "normalized": {
+          "actions": [
+            "validated_mutcd_catalog_sign"
+          ],
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R3-17)",
+          "catalog_block_id": "SIGN-R3-17",
+          "cad_layer": "E-SIGN",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "mapillary",
+            "source_name": "Mapillary v4 Traffic Signs",
+            "source_id": "mapillary-2",
+            "capture_date": "2025-04-12",
+            "confidence": 0.72,
+            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2439094,
+                34.0521188
+              ]
+            },
+            "attributes": {
+              "mutcd_code": "R3-17",
+              "variant": null,
+              "facing_deg": 270.0,
+              "mapillary_value": "regulatory--bicycles-only--g1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:mutcd_sign:648791_184150:01c8d634bc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.243484,
+          34.0522809
+        ]
+      },
+      "properties": {
+        "id": "sds:mutcd_sign:648791_184150:01c8d634bc",
+        "asset_type": "mutcd_sign",
+        "confidence": 0.72,
+        "primary_source": "Mapillary v4 Traffic Signs",
+        "capture_date": "2025-04-12",
+        "attributes": {
+          "mutcd_code": "W11-2",
+          "facing_deg": 90.0,
+          "mapillary_value": "warning--pedestrians-crossing--g4",
+          "sign_descriptor": "Pedestrian warning sign",
+          "sign_svg": "/signs/W11-2.svg",
+          "sign_url": "/signs/w11-2/"
+        },
+        "relationships": {
+          "signpost_id": "sds:signpost:648791_184150:382aa58c8d"
+        },
+        "normalized": {
+          "actions": [
+            "validated_mutcd_catalog_sign"
+          ],
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (W11-2)",
+          "catalog_block_id": "SIGN-W11-2",
+          "cad_layer": "E-SIGN",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "mapillary",
+            "source_name": "Mapillary v4 Traffic Signs",
+            "source_id": "mapillary-4",
+            "capture_date": "2025-04-12",
+            "confidence": 0.72,
+            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.243484,
+                34.0522809
+              ]
+            },
+            "attributes": {
+              "mutcd_code": "W11-2",
+              "variant": null,
+              "facing_deg": 90.0,
+              "mapillary_value": "warning--pedestrians-crossing--g4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:mutcd_sign:648788_184140:2750c5e98c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -118.2436057,
+          34.0520144
+        ]
+      },
+      "properties": {
+        "id": "sds:mutcd_sign:648788_184140:2750c5e98c",
+        "asset_type": "mutcd_sign",
+        "confidence": 0.72,
+        "primary_source": "Mapillary v4 Traffic Signs",
+        "capture_date": "2025-04-12",
+        "attributes": {
+          "mutcd_code": "R6-1",
+          "variant": "Right",
+          "facing_deg": 180.0,
+          "mapillary_value": "regulatory--one-way-right--g1",
+          "sign_descriptor": "Regulatory sign",
+          "sign_svg": "/signs/R6-1__Sheet_1_of_2.svg",
+          "sign_url": "/signs/r6-1/"
+        },
+        "relationships": {
+          "signpost_id": "sds:signpost:648788_184140:8eab9908ba"
+        },
+        "normalized": {
+          "actions": [
+            "validated_mutcd_catalog_sign"
+          ],
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R6-1)",
+          "catalog_block_id": "SIGN-R6-1",
+          "cad_layer": "E-SIGN",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "mapillary",
+            "source_name": "Mapillary v4 Traffic Signs",
+            "source_id": "mapillary-6",
+            "capture_date": "2025-04-12",
+            "confidence": 0.72,
+            "license": "Mapillary API / CC BY-SA 4.0 (vector metadata)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2436057,
+                34.0520144
+              ]
+            },
+            "attributes": {
+              "mutcd_code": "R6-1",
+              "variant": "Right",
+              "facing_deg": 180.0,
+              "mapillary_value": "regulatory--one-way-right--g1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb_ramp:648787_184151:c5c325bf5b",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2435969,
+              34.0523065
+            ],
+            [
+              -118.2436016,
+              34.0523104
+            ],
+            [
+              -118.2436062,
+              34.0523142
+            ],
+            [
+              -118.2436109,
+              34.0523181
+            ],
+            [
+              -118.2436156,
+              34.052322
+            ]
+          ],
+          [
+            [
+              -118.2435899,
+              34.0523201
+            ],
+            [
+              -118.2435992,
+              34.0523279
+            ]
+          ],
+          [
+            [
+              -118.2435969,
+              34.0523065
+            ],
+            [
+              -118.2435899,
+              34.0523201
+            ]
+          ],
+          [
+            [
+              -118.2436156,
+              34.052322
+            ],
+            [
+              -118.2435992,
+              34.0523279
+            ]
+          ],
+          [
+            [
+              -118.2436016,
+              34.0523104
+            ],
+            [
+              -118.2435899,
+              34.0523201
+            ]
+          ],
+          [
+            [
+              -118.2436062,
+              34.0523142
+            ],
+            [
+              -118.2435946,
+              34.052324
+            ]
+          ],
+          [
+            [
+              -118.2436109,
+              34.0523181
+            ],
+            [
+              -118.2435992,
+              34.0523279
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb_ramp:648787_184151:c5c325bf5b",
+        "asset_type": "curb_ramp",
+        "confidence": 0.96,
+        "primary_source": "LA BOE ADA Curb Ramp Inventory",
+        "capture_date": "2024-11-12",
+        "attributes": {
+          "configuration": "directional",
+          "azimuth_deg": 270,
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 5.0,
+          "flare_width_ft": 8.0,
+          "sidewalk_width_ft": 8.0,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 2.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol",
+            "curb_ramp_s442_proportional_scale"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 4.0,
+          "depth_ft": 5.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE ADA Curb Ramp Inventory",
+            "source_id": "boe-ramp-ne-w",
+            "capture_date": "2024-11-12",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2436112,
+                34.0523101
+              ]
+            },
+            "attributes": {
+              "configuration": "directional",
+              "azimuth_deg": 270,
+              "detectable_warning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb_ramp:648789_184150:c85e770656",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2435561,
+              34.0522726
+            ],
+            [
+              -118.2435619,
+              34.0522774
+            ],
+            [
+              -118.2435666,
+              34.0522813
+            ],
+            [
+              -118.2435712,
+              34.0522852
+            ],
+            [
+              -118.2435771,
+              34.05229
+            ]
+          ],
+          [
+            [
+              -118.2435479,
+              34.0522891
+            ],
+            [
+              -118.2435573,
+              34.0522969
+            ]
+          ],
+          [
+            [
+              -118.2435561,
+              34.0522726
+            ],
+            [
+              -118.2435479,
+              34.0522891
+            ]
+          ],
+          [
+            [
+              -118.2435771,
+              34.05229
+            ],
+            [
+              -118.2435573,
+              34.0522969
+            ]
+          ],
+          [
+            [
+              -118.2435619,
+              34.0522774
+            ],
+            [
+              -118.2435479,
+              34.0522891
+            ]
+          ],
+          [
+            [
+              -118.2435666,
+              34.0522813
+            ],
+            [
+              -118.2435526,
+              34.052293
+            ]
+          ],
+          [
+            [
+              -118.2435712,
+              34.0522852
+            ],
+            [
+              -118.2435573,
+              34.0522969
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb_ramp:648789_184150:c85e770656",
+        "asset_type": "curb_ramp",
+        "confidence": 0.96,
+        "primary_source": "LA BOE ADA Curb Ramp Inventory",
+        "capture_date": "2024-11-12",
+        "attributes": {
+          "configuration": "directional",
+          "azimuth_deg": 180,
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "flare_width_ft": 9.0,
+          "sidewalk_width_ft": 9.0,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 2.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol",
+            "curb_ramp_s442_proportional_scale"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE ADA Curb Ramp Inventory",
+            "source_id": "boe-ramp-ne-s",
+            "capture_date": "2024-11-12",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2435715,
+                34.0522772
+              ]
+            },
+            "attributes": {
+              "configuration": "directional",
+              "azimuth_deg": 180,
+              "detectable_warning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb_ramp:648782_184150:2645103632",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2438037,
+              34.0523061
+            ],
+            [
+              -118.2438095,
+              34.0523012
+            ],
+            [
+              -118.2438142,
+              34.0522973
+            ],
+            [
+              -118.2438189,
+              34.0522934
+            ],
+            [
+              -118.2438247,
+              34.0522886
+            ]
+          ],
+          [
+            [
+              -118.2437955,
+              34.0522896
+            ],
+            [
+              -118.2438048,
+              34.0522818
+            ]
+          ],
+          [
+            [
+              -118.2438037,
+              34.0523061
+            ],
+            [
+              -118.2437955,
+              34.0522896
+            ]
+          ],
+          [
+            [
+              -118.2438247,
+              34.0522886
+            ],
+            [
+              -118.2438048,
+              34.0522818
+            ]
+          ],
+          [
+            [
+              -118.2438095,
+              34.0523012
+            ],
+            [
+              -118.2437955,
+              34.0522896
+            ]
+          ],
+          [
+            [
+              -118.2438142,
+              34.0522973
+            ],
+            [
+              -118.2438002,
+              34.0522857
+            ]
+          ],
+          [
+            [
+              -118.2438189,
+              34.0522934
+            ],
+            [
+              -118.2438048,
+              34.0522818
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb_ramp:648782_184150:2645103632",
+        "asset_type": "curb_ramp",
+        "confidence": 0.96,
+        "primary_source": "LA BOE ADA Curb Ramp Inventory",
+        "capture_date": "2024-11-12",
+        "attributes": {
+          "configuration": "perpendicular",
+          "azimuth_deg": 135,
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "flare_width_ft": 9.0,
+          "sidewalk_width_ft": 10.0,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 8.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol",
+            "curb_ramp_s442_proportional_scale"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE ADA Curb Ramp Inventory",
+            "source_id": "boe-ramp-nw",
+            "capture_date": "2024-11-12",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.243796,
+                34.0522822
+              ]
+            },
+            "attributes": {
+              "configuration": "perpendicular",
+              "azimuth_deg": 135,
+              "detectable_warning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb_ramp:648782_184144:7cb5b173c6",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2438031,
+              34.0521032
+            ],
+            [
+              -118.2438125,
+              34.052111
+            ]
+          ],
+          [
+            [
+              -118.2438207,
+              34.0521081
+            ],
+            [
+              -118.2438125,
+              34.052111
+            ]
+          ],
+          [
+            [
+              -118.2438183,
+              34.0521061
+            ],
+            [
+              -118.2438125,
+              34.052111
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb_ramp:648782_184144:7cb5b173c6",
+        "asset_type": "curb_ramp",
+        "confidence": 0.96,
+        "primary_source": "LA BOE ADA Curb Ramp Inventory",
+        "capture_date": "2024-11-12",
+        "attributes": {
+          "configuration": "perpendicular",
+          "azimuth_deg": 45,
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 2.5,
+          "flare_width_ft": 6.0,
+          "sidewalk_width_ft": 10.0,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 8.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol",
+            "curb_ramp_s442_proportional_scale"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 4.0,
+          "depth_ft": 2.5,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE ADA Curb Ramp Inventory",
+            "source_id": "boe-ramp-sw",
+            "capture_date": "2024-11-12",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2437955,
+                34.0521174
+              ]
+            },
+            "attributes": {
+              "configuration": "perpendicular",
+              "azimuth_deg": 45,
+              "detectable_warning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb_ramp:648788_184144:3c416f787e",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2435687,
+              34.0521032
+            ],
+            [
+              -118.2435746,
+              34.0520983
+            ],
+            [
+              -118.2435792,
+              34.0520944
+            ],
+            [
+              -118.2435839,
+              34.0520905
+            ],
+            [
+              -118.2435897,
+              34.0520857
+            ]
+          ],
+          [
+            [
+              -118.2435886,
+              34.05211
+            ],
+            [
+              -118.2435979,
+              34.0521022
+            ]
+          ],
+          [
+            [
+              -118.2435687,
+              34.0521032
+            ],
+            [
+              -118.2435886,
+              34.05211
+            ]
+          ],
+          [
+            [
+              -118.2435897,
+              34.0520857
+            ],
+            [
+              -118.2435979,
+              34.0521022
+            ]
+          ],
+          [
+            [
+              -118.2435746,
+              34.0520983
+            ],
+            [
+              -118.2435886,
+              34.05211
+            ]
+          ],
+          [
+            [
+              -118.2435792,
+              34.0520944
+            ],
+            [
+              -118.2435933,
+              34.0521061
+            ]
+          ],
+          [
+            [
+              -118.2435839,
+              34.0520905
+            ],
+            [
+              -118.2435979,
+              34.0521022
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb_ramp:648788_184144:3c416f787e",
+        "asset_type": "curb_ramp",
+        "confidence": 0.96,
+        "primary_source": "LA BOE ADA Curb Ramp Inventory",
+        "capture_date": "2024-11-12",
+        "attributes": {
+          "configuration": "blended",
+          "azimuth_deg": 315,
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "flare_width_ft": 9.0,
+          "sidewalk_width_ft": 10.0,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 8.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol",
+            "curb_ramp_s442_proportional_scale"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442-4 / ADA Ch. 4 Curb Ramp",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 4.0,
+          "depth_ft": 6.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE ADA Curb Ramp Inventory",
+            "source_id": "boe-ramp-se",
+            "capture_date": "2024-11-12",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -118.2435974,
+                34.0521095
+              ]
+            },
+            "attributes": {
+              "configuration": "blended",
+              "azimuth_deg": 315,
+              "detectable_warning": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648775_184144:6c566bab73",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2439771,
+              34.052128
+            ],
+            [
+              -118.243977,
+              34.0521005
+            ]
+          ],
+          [
+            [
+              -118.2440365,
+              34.0521279
+            ],
+            [
+              -118.2440364,
+              34.0521004
+            ]
+          ],
+          [
+            [
+              -118.2439771,
+              34.052128
+            ],
+            [
+              -118.2440364,
+              34.0521004
+            ]
+          ],
+          [
+            [
+              -118.2440365,
+              34.0521279
+            ],
+            [
+              -118.243977,
+              34.0521005
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648775_184144:6c566bab73",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 18.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 18.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-sw",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2440365,
+                  34.0521268
+                ],
+                [
+                  -118.243977,
+                  34.0521082
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 18.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648794_184150:7ea0dbb45b",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2433428,
+              34.0522721
+            ],
+            [
+              -118.2433429,
+              34.0522996
+            ]
+          ],
+          [
+            [
+              -118.2434171,
+              34.052272
+            ],
+            [
+              -118.2434172,
+              34.0522995
+            ]
+          ],
+          [
+            [
+              -118.2433428,
+              34.0522721
+            ],
+            [
+              -118.2434172,
+              34.0522995
+            ]
+          ],
+          [
+            [
+              -118.2434171,
+              34.052272
+            ],
+            [
+              -118.2433429,
+              34.0522996
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648794_184150:7ea0dbb45b",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 22.5,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 22.5,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-ne",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2434163,
+                  34.0522734
+                ],
+                [
+                  -118.2433437,
+                  34.0522925
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 22.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648788_184139:687602992d",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2436202,
+              34.0520023
+            ],
+            [
+              -118.2435871,
+              34.0520024
+            ]
+          ],
+          [
+            [
+              -118.2436201,
+              34.0519583
+            ],
+            [
+              -118.243587,
+              34.0519584
+            ]
+          ],
+          [
+            [
+              -118.2436202,
+              34.0520023
+            ],
+            [
+              -118.243587,
+              34.0519584
+            ]
+          ],
+          [
+            [
+              -118.2436201,
+              34.0519583
+            ],
+            [
+              -118.2435871,
+              34.0520024
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648788_184139:687602992d",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 16.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 16.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-se-s",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2436185,
+                  34.0520023
+                ],
+                [
+                  -118.2435937,
+                  34.0519584
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 15.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648793_184149:8a4ba51628",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243271,
+            34.0522723
+          ],
+          [
+            -118.243555,
+            34.0522717
+          ],
+          [
+            -118.2436211,
+            34.0523266
+          ],
+          [
+            -118.2436216,
+            34.0524887
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648793_184149:8a4ba51628",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "street": "1st St (North East)"
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "polyline_simplified",
+            "circular_arc_return_fitted"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "bulges": [
+            0.0,
+            -0.416807,
+            0.0,
+            0.0
+          ],
+          "curb_return_arc": {
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.88,
+            "fit_rmse_ft": 0.0,
+            "center_epsg2229_ft": [
+              6487891.0,
+              1841514.0
+            ],
+            "bulge": -0.416807
+          },
+          "color": "#00FFFF",
+          "aci": 4
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-curb-ne-e",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.243555,
+                  34.0522717
+                ],
+                [
+                  -118.2434097,
+                  34.0522719
+                ],
+                [
+                  -118.243271,
+                  34.0522723
+                ]
+              ]
+            },
+            "attributes": {
+              "street": "1st St (North East)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648794_184144:f50297cd59",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2432706,
+            34.0521294
+          ],
+          [
+            -118.243538,
+            34.0521289
+          ],
+          [
+            -118.2436204,
+            34.05206
+          ],
+          [
+            -118.2436199,
+            34.0519116
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648794_184144:f50297cd59",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "street": "1st St (South East)"
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "polyline_simplified",
+            "circular_arc_return_fitted"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "bulges": [
+            0.0,
+            0.416792,
+            0.0,
+            0.0
+          ],
+          "curb_return_arc": {
+            "radius_ft": 25.0,
+            "raw_radius_ft": 24.88,
+            "fit_rmse_ft": 0.0,
+            "center_epsg2229_ft": [
+              6487896.0,
+              1841417.5
+            ],
+            "bulge": 0.416792
+          },
+          "color": "#00FFFF",
+          "aci": 4
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-curb-se-e",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.243538,
+                  34.0521289
+                ],
+                [
+                  -118.2434027,
+                  34.052129
+                ],
+                [
+                  -118.2432706,
+                  34.0521294
+                ]
+              ]
+            },
+            "attributes": {
+              "street": "1st St (South East)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648782_184154:b776b96e83",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437801,
+            34.0524884
+          ],
+          [
+            -118.2437796,
+            34.0523262
+          ],
+          [
+            -118.2438455,
+            34.0522712
+          ],
+          [
+            -118.2441294,
+            34.0522706
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648782_184154:b776b96e83",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "street": "Spring St (West North)"
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "polyline_simplified",
+            "circular_arc_return_fitted"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "bulges": [
+            0.0,
+            -0.418417,
+            0.0,
+            0.0
+          ],
+          "curb_return_arc": {
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.81,
+            "fit_rmse_ft": 0.0,
+            "center_epsg2229_ft": [
+              6487803.0,
+              1841514.0
+            ],
+            "bulge": -0.418417
+          },
+          "color": "#00FFFF",
+          "aci": 4
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-curb-nw-n",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2437796,
+                  34.0523262
+                ],
+                [
+                  -118.24378,
+                  34.0524087
+                ],
+                [
+                  -118.2437801,
+                  34.0524884
+                ]
+              ]
+            },
+            "attributes": {
+              "street": "Spring St (West North)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648782_184139:029b7364c9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437784,
+            34.0519113
+          ],
+          [
+            -118.2437789,
+            34.0520734
+          ],
+          [
+            -118.243845,
+            34.0521283
+          ],
+          [
+            -118.244129,
+            34.0521277
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648782_184139:029b7364c9",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "street": "Spring St (West South)"
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "polyline_simplified",
+            "circular_arc_return_fitted"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "bulges": [
+            0.0,
+            0.416806,
+            0.0,
+            0.0
+          ],
+          "curb_return_arc": {
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.88,
+            "fit_rmse_ft": 0.0,
+            "center_epsg2229_ft": [
+              6487803.0,
+              1841422.5
+            ],
+            "bulge": 0.416806
+          },
+          "color": "#00FFFF",
+          "aci": 4
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-curb-sw-s",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2437789,
+                  34.0520734
+                ],
+                [
+                  -118.2437785,
+                  34.0519938
+                ],
+                [
+                  -118.2437784,
+                  34.0519113
+                ]
+              ]
+            },
+            "attributes": {
+              "street": "Spring St (West South)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648776_184143:a37465adc0",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441289,
+            34.0521002
+          ],
+          [
+            -118.243812,
+            34.0521009
+          ],
+          [
+            -118.2438114,
+            34.0519112
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648776_184143:a37465adc0",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "back_of_sidewalk_corner_closed",
+            "sidewalk_continuity_stitched",
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-s-w",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2441289,
+                  34.0521002
+                ],
+                [
+                  -118.243845,
+                  34.0521008
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648793_184150:9d34eeaa59",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2432711,
+            34.0522998
+          ],
+          [
+            -118.243588,
+            34.0522991
+          ],
+          [
+            -118.2435886,
+            34.0524888
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648793_184150:9d34eeaa59",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "back_of_sidewalk_corner_closed",
+            "sidewalk_continuity_stitched",
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-n-e",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.243555,
+                  34.0522992
+                ],
+                [
+                  -118.2432711,
+                  34.0522998
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648776_184150:b2bfaac1cd",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441295,
+            34.0522981
+          ],
+          [
+            -118.2438455,
+            34.0522986
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648776_184150:b2bfaac1cd",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-n-w",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2441295,
+                  34.0522981
+                ],
+                [
+                  -118.2438455,
+                  34.0522986
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648794_184143:a9ac9da502",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435379,
+            34.0521014
+          ],
+          [
+            -118.2432705,
+            34.0521019
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648794_184143:a9ac9da502",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-s-e",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2435379,
+                  34.0521014
+                ],
+                [
+                  -118.2432705,
+                  34.0521019
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648788_184139:bd5aa67eea",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435873,
+            34.0520601
+          ],
+          [
+            -118.2435869,
+            34.0519117
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648788_184139:bd5aa67eea",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-e-s",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2435873,
+                  34.0520601
+                ],
+                [
+                  -118.2435869,
+                  34.0519117
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:crosswalk:648781_184147:0429b0a61d",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -118.243835,
+                34.0521188
+              ],
+              [
+                -118.243802,
+                34.0521189
+              ],
+              [
+                -118.243802,
+                34.0521134
+              ],
+              [
+                -118.243835,
+                34.0521133
+              ],
+              [
+                -118.243835,
+                34.0521188
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438351,
+                34.0521327
+              ],
+              [
+                -118.2438021,
+                34.0521328
+              ],
+              [
+                -118.2438021,
+                34.0521273
+              ],
+              [
+                -118.2438351,
+                34.0521272
+              ],
+              [
+                -118.2438351,
+                34.0521327
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438351,
+                34.0521467
+              ],
+              [
+                -118.2438021,
+                34.0521468
+              ],
+              [
+                -118.2438021,
+                34.0521413
+              ],
+              [
+                -118.2438351,
+                34.0521412
+              ],
+              [
+                -118.2438351,
+                34.0521467
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438352,
+                34.0521606
+              ],
+              [
+                -118.2438022,
+                34.0521607
+              ],
+              [
+                -118.2438021,
+                34.0521552
+              ],
+              [
+                -118.2438352,
+                34.0521551
+              ],
+              [
+                -118.2438352,
+                34.0521606
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438352,
+                34.0521746
+              ],
+              [
+                -118.2438022,
+                34.0521747
+              ],
+              [
+                -118.2438022,
+                34.0521692
+              ],
+              [
+                -118.2438352,
+                34.0521691
+              ],
+              [
+                -118.2438352,
+                34.0521746
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438353,
+                34.0521885
+              ],
+              [
+                -118.2438023,
+                34.0521886
+              ],
+              [
+                -118.2438022,
+                34.0521831
+              ],
+              [
+                -118.2438353,
+                34.052183
+              ],
+              [
+                -118.2438353,
+                34.0521885
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438353,
+                34.0522025
+              ],
+              [
+                -118.2438023,
+                34.0522026
+              ],
+              [
+                -118.2438023,
+                34.0521971
+              ],
+              [
+                -118.2438353,
+                34.052197
+              ],
+              [
+                -118.2438353,
+                34.0522025
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438354,
+                34.0522164
+              ],
+              [
+                -118.2438023,
+                34.0522165
+              ],
+              [
+                -118.2438023,
+                34.052211
+              ],
+              [
+                -118.2438353,
+                34.0522109
+              ],
+              [
+                -118.2438354,
+                34.0522164
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438354,
+                34.0522304
+              ],
+              [
+                -118.2438024,
+                34.0522305
+              ],
+              [
+                -118.2438024,
+                34.052225
+              ],
+              [
+                -118.2438354,
+                34.0522249
+              ],
+              [
+                -118.2438354,
+                34.0522304
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438355,
+                34.0522443
+              ],
+              [
+                -118.2438024,
+                34.0522444
+              ],
+              [
+                -118.2438024,
+                34.0522389
+              ],
+              [
+                -118.2438354,
+                34.0522388
+              ],
+              [
+                -118.2438355,
+                34.0522443
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438355,
+                34.0522583
+              ],
+              [
+                -118.2438025,
+                34.0522584
+              ],
+              [
+                -118.2438025,
+                34.0522529
+              ],
+              [
+                -118.2438355,
+                34.0522528
+              ],
+              [
+                -118.2438355,
+                34.0522583
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438355,
+                34.0522722
+              ],
+              [
+                -118.2438025,
+                34.0522723
+              ],
+              [
+                -118.2438025,
+                34.0522668
+              ],
+              [
+                -118.2438355,
+                34.0522667
+              ],
+              [
+                -118.2438355,
+                34.0522722
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438356,
+                34.0522862
+              ],
+              [
+                -118.2438026,
+                34.0522863
+              ],
+              [
+                -118.2438026,
+                34.0522808
+              ],
+              [
+                -118.2438356,
+                34.0522807
+              ],
+              [
+                -118.2438356,
+                34.0522862
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:crosswalk:648781_184147:0429b0a61d",
+        "asset_type": "crosswalk",
+        "confidence": 0.92,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "continental",
+          "width_ft": 10.0,
+          "confidence": 0.92
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "continental_bars_regularized"
+          ],
+          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "configuration": "continental",
+          "bar_count": 13,
+          "width_ft": 10.0,
+          "span_ft": 66.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-xw-w",
+            "capture_date": "2025-03-28",
+            "confidence": 0.92,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2438186,
+                  34.0521311
+                ],
+                [
+                  -118.243819,
+                  34.0522685
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "crosswalk",
+              "configuration": "continental",
+              "width_ft": 10.0,
+              "confidence": 0.92
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:crosswalk:648788_184147:df86f5af49",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -118.2435974,
+                34.0521055
+              ],
+              [
+                -118.2435644,
+                34.0521056
+              ],
+              [
+                -118.2435644,
+                34.0521001
+              ],
+              [
+                -118.2435974,
+                34.0521
+              ],
+              [
+                -118.2435974,
+                34.0521055
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435975,
+                34.0521194
+              ],
+              [
+                -118.2435645,
+                34.0521195
+              ],
+              [
+                -118.2435644,
+                34.052114
+              ],
+              [
+                -118.2435975,
+                34.0521139
+              ],
+              [
+                -118.2435975,
+                34.0521194
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435975,
+                34.0521334
+              ],
+              [
+                -118.2435645,
+                34.0521334
+              ],
+              [
+                -118.2435645,
+                34.0521279
+              ],
+              [
+                -118.2435975,
+                34.0521279
+              ],
+              [
+                -118.2435975,
+                34.0521334
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435976,
+                34.0521473
+              ],
+              [
+                -118.2435646,
+                34.0521474
+              ],
+              [
+                -118.2435645,
+                34.0521419
+              ],
+              [
+                -118.2435975,
+                34.0521418
+              ],
+              [
+                -118.2435976,
+                34.0521473
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435976,
+                34.0521612
+              ],
+              [
+                -118.2435646,
+                34.0521613
+              ],
+              [
+                -118.2435646,
+                34.0521558
+              ],
+              [
+                -118.2435976,
+                34.0521557
+              ],
+              [
+                -118.2435976,
+                34.0521612
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435977,
+                34.0521752
+              ],
+              [
+                -118.2435646,
+                34.0521752
+              ],
+              [
+                -118.2435646,
+                34.0521697
+              ],
+              [
+                -118.2435976,
+                34.0521697
+              ],
+              [
+                -118.2435977,
+                34.0521752
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435977,
+                34.0521891
+              ],
+              [
+                -118.2435647,
+                34.0521892
+              ],
+              [
+                -118.2435647,
+                34.0521837
+              ],
+              [
+                -118.2435977,
+                34.0521836
+              ],
+              [
+                -118.2435977,
+                34.0521891
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435977,
+                34.052203
+              ],
+              [
+                -118.2435647,
+                34.0522031
+              ],
+              [
+                -118.2435647,
+                34.0521976
+              ],
+              [
+                -118.2435977,
+                34.0521975
+              ],
+              [
+                -118.2435977,
+                34.052203
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435978,
+                34.052217
+              ],
+              [
+                -118.2435648,
+                34.052217
+              ],
+              [
+                -118.2435647,
+                34.0522115
+              ],
+              [
+                -118.2435978,
+                34.0522115
+              ],
+              [
+                -118.2435978,
+                34.052217
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435978,
+                34.0522309
+              ],
+              [
+                -118.2435648,
+                34.052231
+              ],
+              [
+                -118.2435648,
+                34.0522255
+              ],
+              [
+                -118.2435978,
+                34.0522254
+              ],
+              [
+                -118.2435978,
+                34.0522309
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435979,
+                34.0522448
+              ],
+              [
+                -118.2435649,
+                34.0522449
+              ],
+              [
+                -118.2435648,
+                34.0522394
+              ],
+              [
+                -118.2435978,
+                34.0522393
+              ],
+              [
+                -118.2435979,
+                34.0522448
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2435979,
+                34.0522588
+              ],
+              [
+                -118.2435649,
+                34.0522588
+              ],
+              [
+                -118.2435649,
+                34.0522533
+              ],
+              [
+                -118.2435979,
+                34.0522533
+              ],
+              [
+                -118.2435979,
+                34.0522588
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.243598,
+                34.0522727
+              ],
+              [
+                -118.2435649,
+                34.0522728
+              ],
+              [
+                -118.2435649,
+                34.0522673
+              ],
+              [
+                -118.2435979,
+                34.0522672
+              ],
+              [
+                -118.243598,
+                34.0522727
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.243598,
+                34.0522866
+              ],
+              [
+                -118.243565,
+                34.0522867
+              ],
+              [
+                -118.243565,
+                34.0522812
+              ],
+              [
+                -118.243598,
+                34.0522811
+              ],
+              [
+                -118.243598,
+                34.0522866
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:crosswalk:648788_184147:df86f5af49",
+        "asset_type": "crosswalk",
+        "confidence": 0.92,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "continental",
+          "width_ft": 10.0,
+          "confidence": 0.92
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "continental_bars_regularized"
+          ],
+          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "configuration": "continental",
+          "bar_count": 14,
+          "width_ft": 10.0,
+          "span_ft": 71.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-xw-e",
+            "capture_date": "2025-03-28",
+            "confidence": 0.92,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.243581,
+                  34.0521315
+                ],
+                [
+                  -118.2435814,
+                  34.0522689
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "crosswalk",
+              "configuration": "continental",
+              "width_ft": 10.0,
+              "confidence": 0.92
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:crosswalk:648785_184151:9c949aef9e",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -118.2438027,
+                34.0523193
+              ],
+              [
+                -118.243598,
+                34.0523198
+              ],
+              [
+                -118.243598,
+                34.0523171
+              ],
+              [
+                -118.2438027,
+                34.0523166
+              ],
+              [
+                -118.2438027,
+                34.0523193
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2438026,
+                34.0522918
+              ],
+              [
+                -118.2435979,
+                34.0522923
+              ],
+              [
+                -118.2435979,
+                34.0522896
+              ],
+              [
+                -118.2438026,
+                34.0522891
+              ],
+              [
+                -118.2438026,
+                34.0522918
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:crosswalk:648785_184151:9c949aef9e",
+        "asset_type": "crosswalk",
+        "confidence": 0.89,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "transverse",
+          "width_ft": 10.0,
+          "confidence": 0.89
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "transverse_bars_regularized"
+          ],
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "configuration": "transverse",
+          "bar_count": 2,
+          "width_ft": 10.0,
+          "span_ft": 62.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-xw-n",
+            "capture_date": "2025-03-28",
+            "confidence": 0.89,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2437762,
+                  34.0523043
+                ],
+                [
+                  -118.2436244,
+                  34.0523046
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "crosswalk",
+              "configuration": "transverse",
+              "width_ft": 10.0,
+              "confidence": 0.89
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:crosswalk:648785_184143:d0dc253bfc",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -118.2437955,
+                34.052105
+              ],
+              [
+                -118.2435875,
+                34.0521054
+              ],
+              [
+                -118.2435875,
+                34.0521027
+              ],
+              [
+                -118.2437955,
+                34.0521023
+              ],
+              [
+                -118.2437955,
+                34.052105
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -118.2437954,
+                34.0520775
+              ],
+              [
+                -118.2435874,
+                34.0520779
+              ],
+              [
+                -118.2435874,
+                34.0520752
+              ],
+              [
+                -118.2437954,
+                34.0520748
+              ],
+              [
+                -118.2437954,
+                34.0520775
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:crosswalk:648785_184143:d0dc253bfc",
+        "asset_type": "crosswalk",
+        "confidence": 0.89,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "crosswalk",
+          "configuration": "transverse",
+          "width_ft": 10.0,
+          "confidence": 0.89
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "transverse_bars_regularized"
+          ],
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "configuration": "transverse",
+          "bar_count": 2,
+          "width_ft": 10.0,
+          "span_ft": 63.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-xw-s",
+            "capture_date": "2025-03-28",
+            "confidence": 0.89,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2437756,
+                  34.0520899
+                ],
+                [
+                  -118.2436238,
+                  34.0520902
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "crosswalk",
+              "configuration": "transverse",
+              "width_ft": 10.0,
+              "confidence": 0.89
             }
           }
         ]
