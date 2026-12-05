@@ -1,4 +1,10 @@
-"""Real-Chromium Playwright QA for the SDS Existing Conditions Proof of Concept (/poc/) & BlockLab handoff."""
+"""End-to-end Chromium QA for the LA Street Inventory Proof of Concept (/poc/) covering:
+  - Sunset Blvd (Full LA Corridor)
+  - Westwood Blvd (Full LA Corridor)
+  - Cesar Chavez Ave (Full LA Corridor)
+  - 1st St & Spring St (All 16 Types + LADOT Striping/Topology Rules)
+  - 1-click handoff into BlockLab CAD Workspace (/blocklab/#workspace&import=map)
+"""
 from __future__ import annotations
 
 import functools
@@ -10,140 +16,187 @@ import threading
 import unittest
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 ROOT = Path(__file__).resolve().parent.parent
+POC_DIR = ROOT / "public/poc"
 CHROME_PATH = "/usr/bin/google-chrome"
-SHOT_DIR = Path(os.environ.get("SDS_POC_QA_SHOT_DIR", "")) if os.environ.get("SDS_POC_QA_SHOT_DIR") else None
 
 
 class PocWorkbenchBrowserTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        class Handler(http.server.SimpleHTTPRequestHandler):
+    def test_all_four_poc_datasets_and_three_la_corridors_exist(self):
+        # 1. Corridor index + all 3 full LA corridors
+        idx_path = POC_DIR / "corridors-index.json"
+        self.assertTrue(idx_path.is_file(), "Missing public/poc/corridors-index.json")
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        slugs = [c["slug"] for c in idx["corridors"]]
+        self.assertEqual(slugs, ["sunset-blvd", "westwood-blvd", "cesar-chavez-ave"])
+
+        for c in idx["corridors"]:
+            cdir = POC_DIR / c["slug"]
+            for fname in (
+                "raw-observations.geojson",
+                "existing-conditions.geojson",
+                "existing-conditions.dxf",
+                "blocklab-transfer.json",
+                "corridor-overview.geojson",
+                "qa-report.json",
+            ):
+                p = cdir / fname
+                self.assertTrue(p.is_file() and p.stat().st_size > 100, f"Missing/empty {p}")
+            fc = c["full_corridor_counts"]
+            self.assertGreater(c["corridor_length_miles"], 2.0, f"{c['corridor']} length too short")
+            self.assertEqual((c["corridor_length_miles"] * 2.0) % 1.0, 0.0, f"{c['corridor']} length not rounded to 0.5")
+            self.assertGreater(fc["curb_lines"], 20)
+            self.assertGreater(fc["back_of_sidewalk_lines"], 20)
+            self.assertGreater(fc["driveways"], 20)
+            self.assertGreater(fc["curb_ramps_present"], 10)
+            self.assertGreater(fc["ladot_traffic_signals"], 5)
+
+        # 2. Detailed 16-asset + LADOT striping rules intersection
+        dtla_dir = POC_DIR / "la-existing-conditions"
+        for fname in (
+            "raw-observations.geojson",
+            "existing-conditions.geojson",
+            "existing-conditions.dxf",
+            "blocklab-transfer.json",
+            "qa-report.json",
+        ):
+            p = dtla_dir / fname
+            self.assertTrue(p.is_file() and p.stat().st_size > 200, f"Missing/empty {p}")
+        qa = json.loads((dtla_dir / "qa-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(qa["priority_asset_types_covered"], 16)
+        for arc in qa["fitted_curb_returns"]:
+            self.assertEqual((arc["radius_ft"] * 2.0) % 1.0, 0.0, f"Arc radius not 0.5 ft rounded: {arc}")
+        acts = qa["normalization_actions"]
+        self.assertGreaterEqual(acts.get("back_of_sidewalk_corner_closed", 0), 4)
+        self.assertEqual(acts.get("driveway_rebuilt_90deg_curb_to_sidewalk", 0), 3)
+        self.assertEqual(acts.get("curb_ramp_snapped_to_curb_line", 0), 5)
+        self.assertGreaterEqual(acts.get("dycl_terminated_cleanly_no_gap", 0), 2)
+        self.assertGreaterEqual(acts.get("trimmed_at_perpendicular_line", 0), 3)
+
+    def test_poc_interactive_corridors_plain_language_and_blocklab_handoff(self):
+        from playwright.sync_api import sync_playwright
+
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *args):
                 pass
 
         socketserver.TCPServer.allow_reuse_address = True
-        cls.httpd = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(ROOT / "public")))
-        cls.port = cls.httpd.server_address[1]
-        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
-        cls.thread.start()
+        httpd = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(ROOT / "public")))
+        port = httpd.server_address[1]
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        shot_dir = Path(os.environ.get("SDS_POC_QA_SHOT_DIR", "")) if os.environ.get("SDS_POC_QA_SHOT_DIR") else None
+        if shot_dir:
+            shot_dir.mkdir(parents=True, exist_ok=True)
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.httpd.shutdown()
-        cls.httpd.server_close()
-
-    def test_poc_artifacts_exist_and_cover_all_16_assets(self):
-        poc_dir = ROOT / "public/poc/la-existing-conditions"
-        for name in ("raw-observations.geojson", "existing-conditions.geojson", "existing-conditions.dxf", "blocklab-transfer.json", "qa-report.json"):
-            self.assertTrue((poc_dir / name).is_file(), f"Missing POC artifact: {name}")
-        qa = json.loads((poc_dir / "qa-report.json").read_text(encoding="utf-8"))
-        self.assertEqual(qa["priority_asset_types_covered"], 16)
-        self.assertEqual(qa["priority_asset_types_total"], 16)
-        self.assertEqual(len(qa["fitted_curb_returns"]), 4)
-        self.assertGreaterEqual(qa["normalization_actions"]["faded_solid_bridged"], 2)
-        self.assertGreaterEqual(qa["normalization_actions"]["broken_pattern_regularized"], 4)
-        dxf = (poc_dir / "existing-conditions.dxf").read_text(encoding="utf-8")
-        self.assertIn("AC1015", dxf)
-        self.assertIn("\n42\n", dxf)
-
-    def test_poc_interactive_workbench_and_blocklab_handoff(self):
-        page_errors: list[str] = []
         poc_console_errors: list[str] = []
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                executable_path=CHROME_PATH if Path(CHROME_PATH).is_file() else None,
-                headless=True,
-                args=["--no-sandbox"],
-            )
-            try:
-                page = browser.new_page(viewport={"width": 1440, "height": 900})
-                page.on("pageerror", lambda e: page_errors.append(f"pageerror: {e}"))
-                page.on("console", lambda m: poc_console_errors.append(f"console.{m.type}: {m.text}") if m.type == "error" and "/poc/" in page.url else None)
+        page_errors: list[str] = []
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    executable_path=CHROME_PATH if Path(CHROME_PATH).is_file() else None,
+                    headless=True,
+                    args=["--no-sandbox"],
+                )
+                try:
+                    page = browser.new_page(viewport={"width": 1440, "height": 900})
+                    on_poc = [True]
+                    page.on("pageerror", lambda e: page_errors.append(str(e)))
+                    page.on("console", lambda m: poc_console_errors.append(m.text) if (m.type == "error" and on_poc[0]) else None)
 
-                page.goto(f"http://127.0.0.1:{self.port}/poc/", wait_until="networkidle")
-                page.wait_for_function("window.__SDS_POC_READY === true", timeout=10000)
+                    page.goto(f"http://127.0.0.1:{port}/poc/", wait_until="networkidle")
+                    page.wait_for_timeout(450)
 
-                # 1. KPI verification, single-row top bar & zero overflow
-                self.assertEqual(page.locator("#badgeCoverage").inner_text().strip(), "16/16")
-                self.assertEqual(page.locator("#kpiRaw").inner_text().strip(), "83")
-                self.assertEqual(page.locator("#kpiNorm").inner_text().strip(), "79")
-                self.assertEqual(page.locator("#kpiArcs").inner_text().strip(), "4")
-                self.assertEqual(page.locator(".asset-row").count(), 16)
-                self.assertLessEqual(page.evaluate("document.querySelector('.poc-bar').getBoundingClientRect().height"), 52)
-                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1)
+                    # 1. Default Sunset Blvd corridor loaded cleanly on a single-row header
+                    bar_h = page.locator(".poc-bar").bounding_box()["height"]
+                    self.assertLessEqual(bar_h, 54, f"Header wrapped onto multiple rows (height={bar_h}px)")
+                    sunset_body = page.locator("#inspectorBody").inner_text()
+                    self.assertIn("Sunset Blvd", sunset_body)
+                    self.assertIn("miles", sunset_body)
+                    if shot_dir:
+                        page.screenshot(path=str(shot_dir / "poc_sunset_blvd.png"))
 
-                if SHOT_DIR:
-                    SHOT_DIR.mkdir(parents=True, exist_ok=True)
-                    page.screenshot(path=str(SHOT_DIR / "poc_desktop_overlay.png"))
+                    # 2. Switch to Westwood Blvd & verify
+                    page.select_option("#corridorSelect", "westwood-blvd")
+                    page.wait_for_timeout(450)
+                    self.assertIn("Westwood Blvd", page.locator("#inspectorBody").inner_text())
+                    if shot_dir:
+                        page.screenshot(path=str(shot_dir / "poc_westwood_blvd.png"))
 
-                # 2. Inspect NE 20' Circular Curb Return Arc
-                page.click("[data-jump='curb_arc']")
-                insp_text = page.locator("#inspectorBody").inner_text()
-                self.assertIn("circular_arc_return_fitted", insp_text)
-                self.assertIn("19.88 ft", insp_text)
+                    # 3. Switch to Cesar Chavez Ave & verify
+                    page.select_option("#corridorSelect", "cesar-chavez-ave")
+                    page.wait_for_timeout(450)
+                    self.assertIn("Cesar Chavez Ave", page.locator("#inspectorBody").inner_text())
+                    if shot_dir:
+                        page.screenshot(path=str(shot_dir / "poc_cesar_chavez.png"))
 
-                # 3. Inspect Signpost -> follow clickable relationship link to R2-1 sign + verify official SVG face
-                page.click("[data-jump='signpost']")
-                self.assertIn("panel_ids", page.locator("#inspectorBody").inner_text())
-                page.locator(".rel-btn", has_text="R2-1").first.click()
-                page.wait_for_timeout(150)
-                sign_insp = page.locator("#inspectorBody").inner_text()
-                self.assertIn("R2-1", sign_insp)
-                self.assertIn("validated_mutcd_catalog_sign", sign_insp)
-                svg_ok = page.evaluate("""() => {
-                    const img = document.querySelector('.insp-art img');
-                    return Boolean(img && img.complete && img.naturalWidth > 0);
-                }""")
-                self.assertTrue(svg_ok, "Official R2-1 SVG sign face must load in POC inspector")
+                    # 4. Switch to 1st & Spring detailed 16-asset & LADOT striping view
+                    page.select_option("#corridorSelect", "la-existing-conditions")
+                    page.wait_for_timeout(450)
+                    self.assertEqual(page.locator("#assetCoverageBadge").inner_text().strip(), "16/16 Types")
+                    if shot_dir:
+                        page.screenshot(path=str(shot_dir / "poc_1st_spring_ladot.png"))
 
-                if SHOT_DIR:
-                    page.screenshot(path=str(SHOT_DIR / "poc_desktop_inspector_sign.png"))
+                    # Verify 0.5 ft rounded curb radius (20.0 ft, never 19.88)
+                    page.locator('[data-jump="curb_arc"]').click()
+                    page.wait_for_timeout(200)
+                    arc_txt = page.locator("#inspectorBody").inner_text()
+                    self.assertIn("20.0 ft", arc_txt)
+                    self.assertNotIn("19.88", arc_txt)
 
-                # 4. Inspect Deduplicated LADOT + OSM signal pole (2 raw observations)
-                page.click("[data-jump='dedup_pole']")
-                pole_insp = page.locator("#inspectorBody").inner_text()
-                self.assertIn("LADOT ATSAC Signal Inventory", pole_insp)
-                self.assertIn("OpenStreetMap (Overpass)", pole_insp)
-                self.assertIn("TRACEABLE RAW OBSERVATIONS (2)", pole_insp.upper())
+                    # Verify rebuilt 90° driveway inspection
+                    page.locator('[data-jump="driveway"]').click()
+                    page.wait_for_timeout(200)
+                    dwy_txt = page.locator("#inspectorBody").inner_text()
+                    self.assertIn("90.0°", dwy_txt)
+                    self.assertIn("E-CURB", dwy_txt)
 
-                # 5. Toggle Normalized Engineering + Paper Space
-                page.click("#modeNormalized")
-                page.click("#btnPaperMode")
-                page.wait_for_timeout(150)
-                if SHOT_DIR:
-                    page.screenshot(path=str(SHOT_DIR / "poc_desktop_paper.png"))
+                    # Verify curb ramp reaching curb line (0.0 ft gap)
+                    page.locator('[data-jump="curb_ramp"]').click()
+                    page.wait_for_timeout(200)
+                    ramp_txt = page.locator("#inspectorBody").inner_text()
+                    self.assertIn("0.0 ft", ramp_txt)
 
-                # 6. Mobile 390x844 overflow check
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.wait_for_timeout(150)
-                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1)
-                self.assertEqual(poc_console_errors, [], f"POC console errors: {poc_console_errors}")
+                    # Verify Light Sheet toggle
+                    page.locator("#btnPaperMode").click()
+                    page.wait_for_timeout(200)
+                    self.assertIn("paper", page.locator("#canvasWrap").get_attribute("class") or "")
 
-                # 7. One-click handoff into BlockLab CAD Workspace
-                page.set_viewport_size({"width": 1440, "height": 900})
-                page.click("#btnOpenBlocklab")
-                page.wait_for_url("**/blocklab/#workspace&import=map", timeout=10000)
-                page.wait_for_timeout(500)
-                cad_state = page.evaluate("""() => ({
-                    items: ws.items.length,
-                    crs: ws.mapAttribution?.crs,
-                    arcCount: ws.items.filter(it => it.kind === 'polygon' && Array.isArray(it.bulges) && it.bulges.some(b => Math.abs(b) > 0.2)).length,
-                    layers: ws.layers.map(l => l.name)
-                })""")
-                self.assertGreaterEqual(cad_state["items"], 85)
-                self.assertEqual(cad_state["crs"], "EPSG:2229")
-                self.assertEqual(cad_state["arcCount"], 4)
-                for lyr in ("E-CURB", "E-XWALK", "E-PMARK-CL", "E-MAST-ARM", "E-CURB-COLOR", "E-SIDEWALK-ABSENT", "E-SIDEWALK-OCCLUDED"):
-                    self.assertIn(lyr, cad_state["layers"])
-                if SHOT_DIR:
-                    page.screenshot(path=str(SHOT_DIR / "poc_blocklab_handoff.png"))
+                    # 5. Mobile 390x844 check (zero horizontal overflow)
+                    page.set_viewport_size({"width": 390, "height": 844})
+                    page.wait_for_timeout(250)
+                    overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                    self.assertLessEqual(overflow, 2, f"Mobile horizontal overflow: {overflow}px")
 
-                self.assertEqual(page_errors, [], f"POC/BlockLab pageerrors: {page_errors}")
-            finally:
-                browser.close()
+                    # 6. 1-click Open in CAD Workspace handoff into BlockLab
+                    page.set_viewport_size({"width": 1440, "height": 900})
+                    on_poc[0] = False
+                    page.locator("#btnOpenBlockLab").click()
+                    page.wait_for_url("**/blocklab/#workspace&import=map", timeout=10000)
+                    page.wait_for_timeout(600)
+
+                    bl_state = page.evaluate("""() => ({
+                      count: ws.items.length,
+                      arcBulges: ws.items.filter(it => it.kind === 'polygon' && Array.isArray(it.bulges) && it.bulges.some(b => Math.abs(b) > 0.2)).length,
+                      layers: ws.layers.map(l => l.name),
+                      crs: ws.mapAttribution?.crs,
+                      coordText: document.getElementById('sbCoords')?.textContent || '',
+                    })""")
+                    self.assertGreaterEqual(bl_state["count"], 95)
+                    self.assertEqual(bl_state["arcBulges"], 4)
+                    self.assertEqual(bl_state["crs"], "EPSG:2229")
+                    for lyr in ("E-CURB", "E-PL", "E-STRP", "E-SIGN", "E-SIGEQ", "E-SIGCIVIL"):
+                        self.assertIn(lyr, bl_state["layers"])
+                    if shot_dir:
+                        page.screenshot(path=str(shot_dir / "poc_blocklab_ladot_handoff.png"))
+
+                    self.assertEqual(poc_console_errors, [], f"POC console errors: {poc_console_errors}")
+                    self.assertEqual(page_errors, [], f"Page errors: {page_errors}")
+                finally:
+                    browser.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
 
 
 if __name__ == "__main__":

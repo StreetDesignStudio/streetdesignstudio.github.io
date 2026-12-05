@@ -810,7 +810,7 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
         <button class="ws-tool ws-ico" data-wstool="rotate" data-tip="ROTATE — Rotate Objects (RO)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="20 4 20 9 15 9"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="mirror" data-tip="MIRROR — Mirror Objects (MI)"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2"/><polygon points="4 17 9 7 9 17"/><polygon points="20 17 15 7 15 17"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="offset" data-tip="OFFSET — Offset Polyline, Line, Arc, or Circle (O)"><svg viewBox="0 0 24 24"><path d="M4 18L18 4"/><path d="M8 20L20 8" stroke-dasharray="3 2"/></svg></button>
-        <span class="ws-mini-grp" data-tip="OFFSET Distance (ft)"><input id="wsOffsetDist" class="ws-mini-in" type="number" value="12" min="0.25" max="200" step="0.25" />'</span>
+        <span class="ws-mini-grp" data-tip="OFFSET Distance (ft)"><input id="wsOffsetDist" class="ws-mini-in" type="number" value="12" min="0.5" max="200" step="0.5" />'</span>
         <button class="ws-tool ws-ico" data-wstool="trim" data-tip="TRIM — Trim Objects at Intersections (TR)"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="21"/><line x1="4" y1="12" x2="12" y2="12"/><line x1="14" y1="12" x2="20" y2="12" stroke-dasharray="2 2"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="extend" data-tip="EXTEND — Extend Objects to Boundary (EX)"><svg viewBox="0 0 24 24"><line x1="18" y1="3" x2="18" y2="21"/><line x1="4" y1="12" x2="18" y2="12"/><polyline points="13 8 18 12 13 16"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="scale" data-tip="SCALE — Scale Objects (SC)"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="8" height="8"/><rect x="4" y="4" width="16" height="16" stroke-dasharray="3 2"/></svg></button>
@@ -837,7 +837,7 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
       </div>
       <div class="stage-bar">
         <span id="sbFile"><strong>DYNBLK-ARROW-LT.DWG</strong></span>
-        <span id="sbCoords">X <strong>0.00'</strong> Y <strong>0.00'</strong></span>
+        <span id="sbCoords">X <strong>0.0'</strong> Y <strong>0.0'</strong></span>
         <span id="sbZoom">ZOOM <strong>12×</strong></span>
         <span id="sbSnap" style="color:#4ADE80">OSNAP <strong>—</strong></span>
         <span id="sbBp">BP <strong>(0,0)</strong></span>
@@ -2158,6 +2158,10 @@ let trackGuides = [];    // [{ x1, y1, x2, y2 }]
 let hoverWorld = [0, 0];
 
 // Authentic AutoCAD Default Display Palette (Model Space #212830 vs Paper Space #FFFFFF)
+// Global sitewide rounding to 0.5 or 0.0 ft for all displayed CAD measurements & grips
+const roundHalf = v => Math.round(Number(v) * 2) / 2;
+const fmtHalf = v => roundHalf(v).toFixed(1);
+
 function getCadPalette() {
   if (paperCanvas) {
     return {
@@ -3939,20 +3943,25 @@ function draw() {
       ctx.stroke();
       ctx.restore();
     };
-    drawStaticGrid(1.0, pal.gridMinor, 0.75, 4.5);
-    drawStaticGrid(5.0, pal.gridMajor, 0.9, 6.0);
-    // World X (red) and Y (green) origin axes
-    ctx.save();
-    ctx.lineWidth = 1;
-    if (oy >= -1 && oy <= H + 1) {
-      const py = Math.round(oy) + 0.5;
-      ctx.strokeStyle = pal.axisX; ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+    if (appMode === 'workspace') {
+      drawStaticGrid(1.0, pal.gridMinor, 0.75, 4.5);
+      drawStaticGrid(5.0, pal.gridMajor, 0.9, 6.0);
+      // World X (red) and Y (green) origin axes (Workspace only — keeps Block Inspector native ink clean)
+      ctx.save();
+      ctx.lineWidth = 1;
+      if (oy >= -1 && oy <= H + 1) {
+        const py = Math.round(oy) + 0.5;
+        ctx.strokeStyle = pal.axisX; ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+      }
+      if (ox >= -1 && ox <= W + 1) {
+        const px = Math.round(ox) + 0.5;
+        ctx.strokeStyle = pal.axisY; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      // Block Inspector preview grid: keep alpha strictly below parity ink threshold (112/255)
+      drawStaticGrid(1.0, paperCanvas ? 'rgba(0,36,46,0.072)' : 'rgba(217,241,214,0.068)', 0.85, 2.5);
     }
-    if (ox >= -1 && ox <= W + 1) {
-      const px = Math.round(ox) + 0.5;
-      ctx.strokeStyle = pal.axisY; ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
-    }
-    ctx.restore();
   }
 
   // AutoCAD UCS Icon (origin-locked when on screen, else bottom-left)
@@ -5161,7 +5170,7 @@ function setWsTool(tool) {
     if (tool === 'area' && preSel.length === 1 && ['polygon', 'circle'].includes(preSel[0].kind)) {
       const tgt = preSel[0];
       const area = computePolylineArea(tgt), perim = computePolylineLength(tgt);
-      const msg = `AREA = ${area.toFixed(2)} sq ft · ${tgt.kind === 'circle' ? 'Circumference' : (tgt.closed ? 'Perimeter' : 'Length')} = ${perim.toFixed(2)}'`;
+      const msg = `AREA = ${fmtHalf(area)} sq ft · ${tgt.kind === 'circle' ? 'Circumference' : (tgt.closed ? 'Perimeter' : 'Length')} = ${fmtHalf(perim)}'`;
       toast(msg);
       finishWsToolToSelect(msg);
       return;
@@ -5211,7 +5220,7 @@ function finishWsDraft(forceClosed = false) {
     while (bulges.length < ws.draft.pts.length) bulges.push(0);
     const it = { id: ws.nextId++, kind: 'polygon', layer: ws.activeLayer || '0', pts: clone(ws.draft.pts), bulges, closed, filled: false, color: '#FFFFFF', width: 0 };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`PLINE: ${closed ? 'Closed ' : ''}Polyline created (${it.pts.length} vertices, L=${computePolylineLength(it).toFixed(2)}').`);
+    finishWsToolToSelect(`PLINE: ${closed ? 'Closed ' : ''}Polyline created (${it.pts.length} vertices, L=${fmtHalf(computePolylineLength(it))}').`);
   } else {
     const cadName = WS_TOOL_CAD_NAME[ws.draft.kind || ws.tool] || (ws.draft.kind || ws.tool).toUpperCase();
     finishWsToolToSelect(`${cadName} finished.`);
@@ -5221,7 +5230,7 @@ function finishWsDraft(forceClosed = false) {
 function commitWsPoint(wx, wy) {
   if (ws.tool === 'block') { placeCurrentBlockInWorkspace(wx, wy, false); return; }
   if (ws.tool === 'idpt') {
-    const msg = `ID: X = ${wx.toFixed(3)}'  Y = ${wy.toFixed(3)}'  Z = 0.000'`;
+    const msg = `ID: X = ${fmtHalf(wx)}'  Y = ${fmtHalf(wy)}'  Z = 0.0'`;
     toast(msg);
     finishWsToolToSelect(msg);
     return;
@@ -5237,7 +5246,7 @@ function commitWsPoint(wx, wy) {
         const it = { id: ws.nextId++, kind: 'line', layer: ws.activeLayer || '0', p1: [prev[0], prev[1]], p2: [wx, wy], color: '#FFFFFF', width: 0 };
         ws.items.push(it); setWsSelection([it.id]);
         ws.draft = { kind: 'line', pts: [[wx, wy]] };
-        wsLogCmd(`LINE created (${Math.hypot(wx - prev[0], wy - prev[1]).toFixed(2)}') — Specify next point or Enter to finish:`);
+        wsLogCmd(`LINE created (${fmtHalf(Math.hypot(wx - prev[0], wy - prev[1]))}') — Specify next point or Enter to finish:`);
         updateWorkspaceHeader(); renderInspector();
       }
     }
@@ -5274,7 +5283,7 @@ function commitWsPoint(wx, wy) {
       closed: true, filled: false, color: '#FFFFFF', width: 0,
     };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`RECTANG: Closed Polyline (${Math.abs(wx - x1).toFixed(2)}' × ${Math.abs(wy - y1).toFixed(2)}') created.`);
+    finishWsToolToSelect(`RECTANG: Closed Polyline (${fmtHalf(Math.abs(wx - x1))}' × ${fmtHalf(Math.abs(wy - y1))}') created.`);
     return;
   }
   if (ws.tool === 'ngon') {
@@ -5297,7 +5306,7 @@ function commitWsPoint(wx, wy) {
     pushWsUndo();
     const it = { id: ws.nextId++, kind: 'polygon', layer: ws.activeLayer || '0', pts, bulges, closed: true, filled: false, color: '#FFFFFF', width: 0 };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`POLYGON: ${sides}-sided closed Polyline (R=${r.toFixed(2)}') created.`);
+    finishWsToolToSelect(`POLYGON: ${sides}-sided closed Polyline (R=${fmtHalf(r)}') created.`);
     return;
   }
   if (ws.tool === 'circle') {
@@ -5311,7 +5320,7 @@ function commitWsPoint(wx, wy) {
     pushWsUndo();
     const it = { id: ws.nextId++, kind: 'circle', layer: ws.activeLayer || '0', cx, cy, r, filled: false, color: '#FFFFFF' };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`CIRCLE R=${r.toFixed(2)}' created.`);
+    finishWsToolToSelect(`CIRCLE R=${fmtHalf(r)}' created.`);
     return;
   }
   if (ws.tool === 'arc3') {
@@ -5322,14 +5331,14 @@ function commitWsPoint(wx, wy) {
     pushWsUndo();
     const it = { id: ws.nextId++, kind: 'arc', layer: ws.activeLayer || '0', cx: arc.cx, cy: arc.cy, r: arc.r, start_deg: arc.start_deg, end_deg: arc.end_deg, color: '#FFFFFF', width: 0 };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`ARC R=${arc.r.toFixed(2)}' created.`);
+    finishWsToolToSelect(`ARC R=${fmtHalf(arc.r)}' created.`);
     return;
   }
   if (ws.tool === 'dist') {
     if (!ws.draft) { ws.draft = { kind: 'dist', pts: [[wx, wy]] }; wsLogCmd('DIST Specify second point:'); draw(); return; }
     const [x1, y1] = ws.draft.pts[0];
-    const dx = wx - x1, dy = wy - y1, d = Math.hypot(dx, dy), ang = (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1);
-    const msg = `DIST = ${d.toFixed(2)}' | ΔX = ${dx.toFixed(2)}' | ΔY = ${dy.toFixed(2)}' | Angle = ${ang}°`;
+    const dx = wx - x1, dy = wy - y1, d = Math.hypot(dx, dy), ang = fmtHalf(Math.atan2(dy, dx) * 180 / Math.PI);
+    const msg = `DIST = ${fmtHalf(d)}' | ΔX = ${fmtHalf(dx)}' | ΔY = ${fmtHalf(dy)}' | Angle = ${ang}°`;
     toast(msg);
     finishWsToolToSelect(msg);
     return;
@@ -5349,7 +5358,7 @@ function commitWsPoint(wx, wy) {
       color: '#00FFFF', width: 0,
     };
     ws.items.push(it); setWsSelection([it.id]);
-    finishWsToolToSelect(`RCURVE: Polyline created · R=${rc.R.toFixed(2)}' · Sweep=${rc.sweepDeg.toFixed(1)}°`);
+    finishWsToolToSelect(`RCURVE: Polyline created · R=${fmtHalf(rc.R)}' · Sweep=${fmtHalf(rc.sweepDeg)}°`);
     return;
   }
   if (ws.tool === 'spline') {
@@ -5394,7 +5403,7 @@ function commitWsPoint(wx, wy) {
         const src = ws.items.find(x => x.id === id);
         if (src && !getWsLayer(src.layer).locked) translateWsItem(src, dx, dy);
       }
-      finishWsToolToSelect(`${ws.tool.toUpperCase()} completed (ΔX=${dx.toFixed(2)}', ΔY=${dy.toFixed(2)}').`);
+      finishWsToolToSelect(`${ws.tool.toUpperCase()} completed (ΔX=${fmtHalf(dx)}', ΔY=${fmtHalf(dy)}').`);
     } else {
       const newIds = [];
       for (const id of ids) {
@@ -5929,7 +5938,7 @@ cv.addEventListener('pointerdown', e => {
       const target = hitTestWorkspace(rawWx, rawWy, null, false);
       if (!target || !['polygon', 'circle'].includes(target.kind)) { wsLogCmd('AREA: Select a closed Polyline or Circle.'); return; }
       const area = computePolylineArea(target), perim = computePolylineLength(target);
-      const msg = `AREA = ${area.toFixed(2)} sq ft · ${target.kind === 'circle' ? 'Circumference' : (target.closed ? 'Perimeter' : 'Length')} = ${perim.toFixed(2)}'`;
+      const msg = `AREA = ${fmtHalf(area)} sq ft · ${target.kind === 'circle' ? 'Circumference' : (target.closed ? 'Perimeter' : 'Length')} = ${fmtHalf(perim)}'`;
       toast(msg);
       finishWsToolToSelect(msg); return;
     }
@@ -6006,7 +6015,7 @@ cv.addEventListener('pointermove', e => {
     if (ws.selBox) {
       ws.selBox.x2 = rawWx; ws.selBox.y2 = rawWy;
       ws.hoverItemId = null; ws.hoverGrip = null;
-      document.getElementById('sbCoords').innerHTML = `X <strong>${rawWx.toFixed(2)}'</strong> Y <strong>${rawWy.toFixed(2)}'</strong>`;
+      document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(rawWx)}'</strong> Y <strong>${fmtHalf(rawWy)}'</strong>`;
       draw(); return;
     }
     if (ws.activeGrip) {
@@ -6016,12 +6025,12 @@ cv.addEventListener('pointermove', e => {
       moveWsGripEdit(gx, gy);
       const dist = Math.hypot(gx - ws.activeGrip.startPt[0], gy - ws.activeGrip.startPt[1]);
       const ang = Math.round(Math.atan2(gy - ws.activeGrip.startPt[1], gx - ws.activeGrip.startPt[0]) * 180 / Math.PI);
-      document.getElementById('sbCoords').innerHTML = `X <strong>${gx.toFixed(2)}'</strong> Y <strong>${gy.toFixed(2)}'</strong>`;
+      document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(gx)}'</strong> Y <strong>${fmtHalf(gy)}'</strong>`;
       if (ws.typedBuf) {
         updateWsDynHud(`STRETCH <strong>${ws.typedBuf}'</strong> ↵ ENTER · ESC CANCEL`);
       } else {
         const modeLbl = ws.activeGrip.kind === 'poly_mid' && ws.activeGrip.isArc ? 'ARC BULGE' : 'STRETCH';
-        updateWsDynHud(`${modeLbl} <strong>${dist.toFixed(2)}'</strong> @ <strong>${ang}°</strong> · TYPE DIST + ↵`);
+        updateWsDynHud(`${modeLbl} <strong>${fmtHalf(dist)}'</strong> @ <strong>${ang}°</strong> · TYPE DIST + ↵`);
       }
       draw(); return;
     }
@@ -6035,7 +6044,7 @@ cv.addEventListener('pointermove', e => {
         }
         ws.dragMove.lastWx = rawWx; ws.dragMove.lastWy = rawWy; ws.dragMove.moved = true; draw();
       }
-      document.getElementById('sbCoords').innerHTML = `X <strong>${rawWx.toFixed(2)}'</strong> Y <strong>${rawWy.toFixed(2)}'</strong>`;
+      document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(rawWx)}'</strong> Y <strong>${fmtHalf(rawWy)}'</strong>`;
       return;
     }
     if (panDrag) { const dx = sx - panDrag.sx, dy = sy - panDrag.sy; if (Math.hypot(dx, dy) > 4) rightMoved = true; cam.cx = panDrag.cx - dx / cam.scale; cam.cy = panDrag.cy + dy / cam.scale; draw(); return; }
@@ -6056,20 +6065,20 @@ cv.addEventListener('pointermove', e => {
     const refPt = ws.draft && ws.draft.pts && ws.draft.pts.length ? ws.draft.pts[ws.draft.pts.length - 1]
       : (ws.draft && ws.draft.basePt ? ws.draft.basePt : null);
     const [dxW, dyW] = applyOrtho(globalSnap ? globalSnap.pt : [rawWx, rawWy], refPt);
-    document.getElementById('sbCoords').innerHTML = `X <strong>${dxW.toFixed(2)}'</strong> Y <strong>${dyW.toFixed(2)}'</strong>`;
+    document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(dxW)}'</strong> Y <strong>${fmtHalf(dyW)}'</strong>`;
 
     // Live CAD HUD for active drawing / RCURVE / typed distance (stays clear of cursor!)
     if (ws.typedBuf) {
       updateWsDynHud(`DIST <strong>${ws.typedBuf}'</strong> ↵ ENTER · ESC CANCEL`);
     } else if (ws.draft && ws.draft.kind === 'rcurve' && ws.draft.pts.length === 1) {
       const rc = computeReverseCurve(ws.draft.pts[0], [dxW, dyW], ws.rcurveTanDeg);
-      if (!rc.error) updateWsDynHud(`RCURVE <strong>R=${rc.R.toFixed(2)}'</strong> · SWEEP <strong>${rc.sweepDeg.toFixed(1)}°</strong> · TAN ${ws.rcurveTanDeg}°`);
+      if (!rc.error) updateWsDynHud(`RCURVE <strong>R=${fmtHalf(rc.R)}'</strong> · SWEEP <strong>${fmtHalf(rc.sweepDeg)}°</strong> · TAN ${ws.rcurveTanDeg}°`);
       else updateWsDynHud(`RCURVE <strong>OFFSET FROM TAN ${ws.rcurveTanDeg}°</strong>`);
     } else if (ws.draft && refPt) {
       const dist = Math.hypot(dxW - refPt[0], dyW - refPt[1]);
       const ang = Math.round(Math.atan2(dyW - refPt[1], dxW - refPt[0]) * 180 / Math.PI);
       const cadName = WS_TOOL_CAD_NAME[ws.draft.kind] || ws.draft.kind.toUpperCase();
-      updateWsDynHud(`${cadName} <strong>${dist.toFixed(2)}'</strong> @ <strong>${ang}°</strong> · TYPE DIST + ↵`);
+      updateWsDynHud(`${cadName} <strong>${fmtHalf(dist)}'</strong> @ <strong>${ang}°</strong> · TYPE DIST + ↵`);
     } else if (ws.hoverGrip) {
       updateWsDynHud(`GRIP <strong>${ws.hoverGrip.label}</strong>`);
     } else {
@@ -6085,25 +6094,25 @@ cv.addEventListener('pointermove', e => {
     const refPt = activeDrag.grip.p1 || activeDrag.grip.center || [0, 0];
     globalSnap = !free ? findGlobalSnap(rawWx, rawWy, refPt) : null;
     const [wx, wy] = globalSnap ? globalSnap.pt : [rawWx, rawWy];
-    document.getElementById('sbCoords').innerHTML = `X <strong>${wx.toFixed(2)}'</strong> Y <strong>${wy.toFixed(2)}'</strong>`;
+    document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(wx)}'</strong> Y <strong>${fmtHalf(wy)}'</strong>`;
     if (p.type === 'linear') {
       const g = activeDrag.grip, rad = g.angle_deg * Math.PI / 180, gm = g.grip_scale || 1;
       const proj = ((wx - g.p1[0]) * Math.cos(rad) + (wy - g.p1[1]) * Math.sin(rad)) / gm;
-      const inc = p.increment || ((p.unit || 'FT') === 'FT' ? 0.25 : 1);
-      const snapped = free ? Math.round(proj * 20) / 20 : Math.round(proj / inc) * inc;
+      const inc = p.increment || ((p.unit || 'FT') === 'FT' ? 0.5 : 1);
+      const snapped = free ? roundHalf(proj) : Math.round(proj / inc) * inc;
       state = resolveState(curSpec(), { ...state, [p.name]: snapped }, true); recompute();
-      dragTip.textContent = `${p.name}: ${state[p.name]} ${p.unit || 'FT'}${globalSnap ? ` [${globalSnap.kind}]` : ''}`;
+      dragTip.textContent = `${p.name}: ${fmtHalf(state[p.name])} ${p.unit || 'FT'}${globalSnap ? ` [${globalSnap.kind}]` : ''}`;
     } else if (p.type === 'polar') {
       const g = activeDrag.grip, dx = wx - g.p1[0], dy = wy - g.p1[1];
       const dist = Math.hypot(dx, dy) / (g.grip_scale || 1);
-      const inc = p.increment || 0.25;
-      const snDist = free ? Math.round(dist * 20) / 20 : Math.round(dist / inc) * inc;
+      const inc = p.increment || 0.5;
+      const snDist = free ? roundHalf(dist) : Math.round(dist / inc) * inc;
       let ang = Math.atan2(dy, dx) * 180 / Math.PI;
       ang = Math.max(-75, Math.min(75, Math.round(ang))); // Global 1-degree intervals
       const patch = { [p.name]: snDist };
       if (p.angle_name) patch[p.angle_name] = ang;
       state = resolveState(curSpec(), { ...state, ...patch }, true); recompute();
-      dragTip.textContent = `${p.name}: ${state[p.name]} FT @ ${ang}° (1° STEP)`;
+      dragTip.textContent = `${p.name}: ${fmtHalf(state[p.name])} FT @ ${ang}° (1° STEP)`;
     } else if (p.type === 'rotation') {
       const baseAng = activeDrag.grip.base_angle_deg != null ? activeDrag.grip.base_angle_deg : (p.base_angle || 0);
       let ang = Math.round(Math.atan2(wy - activeDrag.grip.center[1], wx - activeDrag.grip.center[0]) * 180 / Math.PI - baseAng);
@@ -6121,7 +6130,7 @@ cv.addEventListener('pointermove', e => {
   hoverGrip = hg; hoverBp = hb; cv.classList.toggle('hover-grip', !!(hg || hb));
   globalSnap = !hg && !hb ? findGlobalSnap(rawWx, rawWy) : null;
   const [dxW, dyW] = globalSnap ? globalSnap.pt : [rawWx, rawWy];
-  document.getElementById('sbCoords').innerHTML = `X <strong>${dxW.toFixed(2)}'</strong> Y <strong>${dyW.toFixed(2)}'</strong>`;
+  document.getElementById('sbCoords').innerHTML = `X <strong>${fmtHalf(dxW)}'</strong> Y <strong>${fmtHalf(dyW)}'</strong>`;
   draw();
 });
 
@@ -6427,11 +6436,11 @@ function renderWorkspaceInspector() {
     const typeLbl = multi ? 'MULTIPLE' : cadEntityTypeLabel(sel);
     const subVal = multi ? `${selList.length} objects`
       : (sel.kind === 'block' ? `${sel.rot || 0}°`
-      : (sel.kind === 'rcurve' ? `R=${(sel.R || 0).toFixed(2)}' · ${(sel.sweepDeg || 0).toFixed(1)}°`
-      : (sel.kind === 'circle' ? `R=${(sel.r || 0).toFixed(2)}'`
-      : (sel.kind === 'arc' ? `R=${(sel.r || 0).toFixed(2)}'`
-      : (sel.kind === 'polygon' ? `${(sel.pts || []).length} verts · L=${computePolylineLength(sel).toFixed(2)}'`
-      : (sel.kind === 'line' ? `L=${Math.hypot(sel.p2[0] - sel.p1[0], sel.p2[1] - sel.p1[1]).toFixed(2)}'` : ''))))));
+      : (sel.kind === 'rcurve' ? `R=${fmtHalf(sel.R || 0)}' · ${fmtHalf(sel.sweepDeg || 0)}°`
+      : (sel.kind === 'circle' ? `R=${fmtHalf(sel.r || 0)}'`
+      : (sel.kind === 'arc' ? `R=${fmtHalf(sel.r || 0)}'`
+      : (sel.kind === 'polygon' ? `${(sel.pts || []).length} verts · L=${fmtHalf(computePolylineLength(sel))}'`
+      : (sel.kind === 'line' ? `L=${fmtHalf(Math.hypot(sel.p2[0] - sel.p1[0], sel.p2[1] - sel.p1[1]))}'` : ''))))));
 
     // Polyline Geometry Properties (exact AutoCAD Properties palette fields)
     let polyPropsHtml = '';
@@ -6442,13 +6451,13 @@ function renderWorkspaceInspector() {
         <div style="font-size:9px;font-weight:800;color:var(--brand-emerald);margin-bottom:4px;letter-spacing:.04em">POLYLINE GEOMETRY (GRIP-EDITABLE)</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-family:var(--mono);font-size:9.5px;margin-bottom:5px">
           <span>Vertices: <strong>${(sel.pts || []).length}</strong></span>
-          <span>Length: <strong>${len.toFixed(2)}'</strong></span>
+          <span>Length: <strong>${fmtHalf(len)}'</strong></span>
           <span>Closed: <strong>${sel.closed ? 'Yes' : 'No'}</strong></span>
-          <span>Area: <strong>${sel.closed ? `${area.toFixed(1)} sf` : '—'}</strong></span>
+          <span>Area: <strong>${sel.closed ? `${fmtHalf(area)} sf` : '—'}</strong></span>
         </div>
         <div style="display:flex;gap:5px;align-items:center;margin-bottom:4px">
           <span style="font-size:9.5px;font-weight:700;color:var(--muted)">Global Width</span>
-          <input class="key-in" id="wsPolyWidthIn" type="number" min="0" max="6" step="0.05" value="${Number(sel.width || 0).toFixed(2)}" style="width:64px;padding:2px 5px;font-size:10px" />
+          <input class="key-in" id="wsPolyWidthIn" type="number" min="0" max="6" step="0.5" value="${fmtHalf(Number(sel.width || 0))}" style="width:64px;padding:2px 5px;font-size:10px" />
           <span style="font-size:9px;color:var(--muted)">ft</span>
           <button type="button" class="chip ${sel.closed ? 'active' : ''}" id="wsPolyClosedBtn" style="margin-left:auto" data-tip="Toggle Closed / Open Polyline (PEDIT)">${sel.closed ? 'Closed: Yes' : 'Closed: No'}</button>
         </div>
@@ -7833,9 +7842,9 @@ function executeCadCommand(entry) {
     const summary = sel.map(it => {
       const typ = cadEntityTypeLabel(it);
       const extra = it.kind === 'polygon'
-        ? `Verts=${it.pts.length}, Closed=${it.closed ? 'Yes' : 'No'}, L=${computePolylineLength(it).toFixed(2)}'${it.closed ? `, Area=${computePolylineArea(it).toFixed(1)} sf` : ''}`
-        : (it.kind === 'line' ? `L=${computePolylineLength(it).toFixed(2)}'`
-        : (it.kind === 'circle' ? `R=${it.r.toFixed(2)}', Area=${computePolylineArea(it).toFixed(1)} sf`
+        ? `Verts=${it.pts.length}, Closed=${it.closed ? 'Yes' : 'No'}, L=${fmtHalf(computePolylineLength(it))}'${it.closed ? `, Area=${fmtHalf(computePolylineArea(it))} sf` : ''}`
+        : (it.kind === 'line' ? `L=${fmtHalf(computePolylineLength(it))}'`
+        : (it.kind === 'circle' ? `R=${fmtHalf(it.r)}', Area=${fmtHalf(computePolylineArea(it))} sf`
         : (it.kind === 'block' ? `Name=${it.name}, Rot=${it.rot || 0}°` : '')));
       return `${typ} #${it.id} [Layer=${it.layer || '0'}] ${extra}`;
     }).join(' | ');
@@ -7980,7 +7989,7 @@ function runWsCommandString(raw) {
         pushWsUndo();
         const it = { id: ws.nextId++, kind: 'circle', layer: ws.activeLayer || '0', cx, cy, r: num, filled: false, color: '#FFFFFF' };
         ws.items.push(it); setWsSelection([it.id]);
-        finishWsToolToSelect(`CIRCLE R=${num.toFixed(2)}' created.`);
+        finishWsToolToSelect(`CIRCLE R=${fmtHalf(num)}' created.`);
         return true;
       }
       if (ws.draft.kind === 'ngon' && ws.draft.pts.length === 1 && num > 0) {

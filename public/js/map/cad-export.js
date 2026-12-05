@@ -127,8 +127,8 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
     layerCounts,
     source:'Street Design Studio Unified Map (Published PMTiles / Municipal GIS / OSM)',
     accuracyNote:usedFallback
-      ?'Approximate GIS/OSM geometry projected to local feet. Not survey-grade; verify field dimensions before design or construction.'
-      :`Projected via ${crsSpec.code} (${crsSpec.name}) into local workspace feet relative to bounds center (${originXY[0].toFixed(1)}, ${originXY[1].toFixed(1)}) and clipped to selection bounds. Reference GIS geometry — not survey-grade; verify field dimensions before design or construction.`,
+      ?'Approximate GIS/OSM geometry in local feet. Preliminary reference (not survey-grade) — verify in the field before construction.'
+      :`Projected in ${crsSpec.code} (${crsSpec.name}) into local workspace feet relative to bounds center (${(Math.round(originXY[0]*2)/2).toFixed(1)}, ${(Math.round(originXY[1]*2)/2).toFixed(1)}) and clipped to the selected area. Preliminary reference (not survey-grade) — verify in the field before construction.`,
     layers:[...layerMeta.values()],
     items
   };
@@ -149,7 +149,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
   }
   function areaLabel(value){
     if(!value)return 'No area selected · maximum 1 sq mi';
-    try{const size=measureBounds(value);return `${size.areaSqMi.toFixed(4)} sq mi · ${Math.round(size.widthM/.3048).toLocaleString()} × ${Math.round(size.heightM/.3048).toLocaleString()} ft`;}
+    try{const size=measureBounds(value);const wFt=(Math.round((size.widthM/.3048)*2)/2).toFixed(1);const hFt=(Math.round((size.heightM/.3048)*2)/2).toFixed(1);return `${size.areaSqMi.toFixed(4)} sq mi · ${wFt} × ${hFt} ft`;}
     catch{return 'Select two different corners of the export area.';}
   }
   function sketchLayer(){const features=getSketch()?.features||[];return features.length?[{id:'user-sketch',name:'Map sketch',color:'#FF6622',features,source:{name:'User-drawn map sketch'},geometryRole:'Unmeasured map sketch'}]:[];}

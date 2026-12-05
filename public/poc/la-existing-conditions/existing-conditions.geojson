@@ -4,7 +4,7 @@
   "title": "DTLA 1ST ST & SPRING ST \u2014 EXISTING CONDITIONS POC",
   "crs": "EPSG:4326",
   "cad_crs": "EPSG:2229",
-  "feature_count": 79,
+  "feature_count": 87,
   "features": [
     {
       "type": "Feature",
@@ -18,7 +18,7 @@
               34.0521996
             ],
             [
-              -118.2438519,
+              -118.2438551,
               34.0522002
             ]
           ],
@@ -28,7 +28,7 @@
               34.0521986
             ],
             [
-              -118.2438519,
+              -118.2438551,
               34.0521992
             ]
           ]
@@ -44,21 +44,24 @@
           "asset_type": "pavement_marking",
           "pattern": "double_yellow",
           "color": "yellow",
-          "confidence": 0.9
+          "confidence": 0.9,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "double_yellow_paired"
           ],
-          "standard_ref": "CA MUTCD Detail 21/22 (two 4-in yellow lines, 4-in gap)",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK-CL",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "color": "#FACC15",
-          "aci": 2
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -76,7 +79,7 @@
                   34.0521991
                 ],
                 [
-                  -118.2438519,
+                  -118.2438453,
                   34.0521997
                 ]
               ]
@@ -99,7 +102,7 @@
         "coordinates": [
           [
             [
-              -118.2435481,
+              -118.2435449,
               34.0522008
             ],
             [
@@ -109,7 +112,7 @@
           ],
           [
             [
-              -118.2435481,
+              -118.2435449,
               34.0521998
             ],
             [
@@ -129,21 +132,24 @@
           "asset_type": "pavement_marking",
           "pattern": "double_yellow",
           "color": "yellow",
-          "confidence": 0.89
+          "confidence": 0.89,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "dycl_terminated_cleanly_no_gap",
             "double_yellow_paired"
           ],
-          "standard_ref": "CA MUTCD Detail 21/22 (two 4-in yellow lines, 4-in gap)",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK-CL",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "color": "#FACC15",
-          "aci": 2
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -157,7 +163,7 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2435481,
+                  -118.2435316,
                   34.0522003
                 ],
                 [
@@ -189,7 +195,7 @@
             ],
             [
               -118.2437002,
-              34.0520626
+              34.0520654
             ]
           ],
           [
@@ -199,7 +205,7 @@
             ],
             [
               -118.243699,
-              34.0520626
+              34.0520654
             ]
           ]
         ]
@@ -214,21 +220,24 @@
           "asset_type": "pavement_marking",
           "pattern": "double_yellow",
           "color": "yellow",
-          "confidence": 0.88
+          "confidence": 0.88,
+          "length_ft": 56.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "dycl_terminated_cleanly_no_gap",
             "double_yellow_paired"
           ],
-          "standard_ref": "CA MUTCD Detail 21/22 (two 4-in yellow lines, 4-in gap)",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK-CL",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "color": "#FACC15",
-          "aci": 2
+          "length_ft": 56.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -247,7 +256,7 @@
                 ],
                 [
                   -118.2436996,
-                  34.0520626
+                  34.0520516
                 ]
               ]
             },
@@ -270,7 +279,7 @@
           [
             [
               -118.243701,
-              34.0523374
+              34.0523291
             ],
             [
               -118.2437014,
@@ -280,7 +289,7 @@
           [
             [
               -118.2436998,
-              34.0523374
+              34.0523291
             ],
             [
               -118.2437002,
@@ -299,21 +308,24 @@
           "asset_type": "pavement_marking",
           "pattern": "double_yellow",
           "color": "yellow",
-          "confidence": 0.88
+          "confidence": 0.88,
+          "length_ft": 58.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "dycl_terminated_cleanly_no_gap",
             "double_yellow_paired"
           ],
-          "standard_ref": "CA MUTCD Detail 21/22 (two 4-in yellow lines, 4-in gap)",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK-CL",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 4.0,
           "pair_gap_in": 4.0,
-          "color": "#FACC15",
-          "aci": 2
+          "length_ft": 58.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -328,7 +340,7 @@
               "coordinates": [
                 [
                   -118.2437004,
-                  34.0523374
+                  34.0523429
                 ],
                 [
                   -118.2437008,
@@ -348,7 +360,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648780_184146:1b633e2205",
+      "id": "sds:pavement_marking:648780_184145:31432e3b81",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -357,42 +369,46 @@
             34.052131
           ],
           [
-            -118.2438552,
-            34.0521969
+            -118.2438551,
+            34.0521997
           ]
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648780_184146:1b633e2205",
+        "id": "sds:pavement_marking:648780_184145:31432e3b81",
         "asset_type": "pavement_marking",
         "confidence": 0.87,
         "primary_source": "aerial_cv:rt-detr+sam2",
         "capture_date": "2025-03-28",
         "attributes": {
           "asset_type": "pavement_marking",
-          "pattern": "solid",
+          "pattern": "stop_bar",
           "color": "white",
           "width_in": 12,
-          "confidence": 0.87
+          "confidence": 0.87,
+          "length_ft": 25.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "polyline_simplified"
+            "stop_bar_gap_closed",
+            "stop_bar_closed_no_gap",
+            "stop_bar_continuous"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / LADOT MPP 531",
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 12.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 25.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
             "source_system": "aerial_cv",
             "source_name": "aerial_cv:rt-detr+sam2",
-            "source_id": "cv-stop-w",
+            "source_id": "cv-stop-w-a",
             "capture_date": "2025-03-28",
             "confidence": 0.87,
             "license": "SDS Derived Engineering Observation",
@@ -404,17 +420,45 @@
                   34.052131
                 ],
                 [
-                  -118.2438552,
-                  34.0521969
+                  -118.243855,
+                  34.0521612
                 ]
               ]
             },
             "attributes": {
               "asset_type": "pavement_marking",
-              "pattern": "solid",
+              "pattern": "stop_bar",
               "color": "white",
               "width_in": 12,
               "confidence": 0.87
+            }
+          },
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-stop-w-b",
+            "capture_date": "2025-03-28",
+            "confidence": 0.85,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2438551,
+                  34.0521722
+                ],
+                [
+                  -118.2438551,
+                  34.0521956
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "pavement_marking",
+              "pattern": "stop_bar",
+              "color": "white",
+              "width_in": 12,
+              "confidence": 0.85
             }
           }
         ]
@@ -427,8 +471,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435448,
-            34.0522031
+            -118.2435449,
+            34.0522003
           ],
           [
             -118.243545,
@@ -444,23 +488,26 @@
         "capture_date": "2025-03-28",
         "attributes": {
           "asset_type": "pavement_marking",
-          "pattern": "solid",
+          "pattern": "stop_bar",
           "color": "white",
           "width_in": 12,
-          "confidence": 0.87
+          "confidence": 0.87,
+          "length_ft": 25.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "polyline_simplified"
+            "stop_bar_closed_no_gap",
+            "stop_bar_continuous"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / LADOT MPP 531",
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "width_in": 12.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 25.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -474,8 +521,8 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2435448,
-                  34.0522031
+                  -118.2435449,
+                  34.0522044
                 ],
                 [
                   -118.243545,
@@ -485,7 +532,7 @@
             },
             "attributes": {
               "asset_type": "pavement_marking",
-              "pattern": "solid",
+              "pattern": "stop_bar",
               "color": "white",
               "width_in": 12,
               "confidence": 0.87
@@ -496,12 +543,166 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648791_184149:dc4f9c40fc",
+      "id": "sds:pavement_marking:648786_184142:8672b964c3",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435483,
+            -118.2436996,
+            34.0520654
+          ],
+          [
+            -118.2436237,
+            34.0520655
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:pavement_marking:648786_184142:8672b964c3",
+        "asset_type": "pavement_marking",
+        "confidence": 0.86,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "stop_bar",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.86,
+          "length_ft": 23.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "stop_bar_closed_no_gap",
+            "stop_bar_continuous"
+          ],
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "width_in": 12.0,
+          "length_ft": 23.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-stop-s",
+            "capture_date": "2025-03-28",
+            "confidence": 0.86,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2436963,
+                  34.0520654
+                ],
+                [
+                  -118.2436237,
+                  34.0520655
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "pavement_marking",
+              "pattern": "stop_bar",
+              "color": "white",
+              "width_in": 12,
+              "confidence": 0.86
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:pavement_marking:648784_184152:e63f74afb3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437763,
+            34.052329
+          ],
+          [
+            -118.2437004,
+            34.0523291
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:pavement_marking:648784_184152:e63f74afb3",
+        "asset_type": "pavement_marking",
+        "confidence": 0.86,
+        "primary_source": "aerial_cv:rt-detr+sam2",
+        "capture_date": "2025-03-28",
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "stop_bar",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.86,
+          "length_ft": 23.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "stop_bar_closed_no_gap",
+            "stop_bar_continuous"
+          ],
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+          "catalog_block_id": null,
+          "cad_layer": "E-STRP",
+          "linetype": "CONTINUOUS",
+          "width_in": 12.0,
+          "length_ft": 23.0,
+          "color": "#FF00FF",
+          "aci": 6
+        },
+        "raw_observations": [
+          {
+            "source_system": "aerial_cv",
+            "source_name": "aerial_cv:rt-detr+sam2",
+            "source_id": "cv-stop-n",
+            "capture_date": "2025-03-28",
+            "confidence": 0.86,
+            "license": "SDS Derived Engineering Observation",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2437763,
+                  34.052329
+                ],
+                [
+                  -118.2437037,
+                  34.0523291
+                ]
+              ]
+            },
+            "attributes": {
+              "asset_type": "pavement_marking",
+              "pattern": "stop_bar",
+              "color": "white",
+              "width_in": 12,
+              "confidence": 0.86
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:pavement_marking:648791_184149:5edbfc3be9",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243545,
             34.0522553
           ],
           [
@@ -511,7 +712,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648791_184149:dc4f9c40fc",
+        "id": "sds:pavement_marking:648791_184149:5edbfc3be9",
         "asset_type": "pavement_marking",
         "confidence": 0.79,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -521,21 +722,25 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
-          "confidence": 0.79
+          "lane_role": "bike_lane",
+          "confidence": 0.79,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "faded_solid_bridged",
+            "trimmed_at_perpendicular_line",
             "polyline_simplified"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / LADOT MPP 531",
+          "standard_ref": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
-          "linetype": "CONTINUOUS",
+          "cad_layer": "E-STRP",
+          "linetype": "BIKELN",
           "width_in": 6.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -549,7 +754,7 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2435483,
+                  -118.2435549,
                   34.0522553
                 ],
                 [
@@ -563,6 +768,7 @@
               "pattern": "solid",
               "color": "white",
               "width_in": 6,
+              "lane_role": "bike_lane",
               "confidence": 0.79
             }
           },
@@ -591,6 +797,7 @@
               "pattern": "solid",
               "color": "white",
               "width_in": 6,
+              "lane_role": "bike_lane",
               "confidence": 0.73
             }
           }
@@ -599,7 +806,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648774_184145:57c8879d2a",
+      "id": "sds:pavement_marking:648774_184145:ba75e4ca60",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -608,13 +815,13 @@
             34.0521442
           ],
           [
-            -118.2438517,
+            -118.243855,
             34.0521447
           ]
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648774_184145:57c8879d2a",
+        "id": "sds:pavement_marking:648774_184145:ba75e4ca60",
         "asset_type": "pavement_marking",
         "confidence": 0.77,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -624,21 +831,25 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
-          "confidence": 0.77
+          "lane_role": "bike_lane",
+          "confidence": 0.77,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "faded_solid_bridged",
+            "trimmed_at_perpendicular_line",
             "polyline_simplified"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / LADOT MPP 531",
+          "standard_ref": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
-          "linetype": "CONTINUOUS",
+          "cad_layer": "E-STRP",
+          "linetype": "BIKELN",
           "width_in": 6.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -666,6 +877,7 @@
               "pattern": "solid",
               "color": "white",
               "width_in": 6,
+              "lane_role": "bike_lane",
               "confidence": 0.77
             }
           },
@@ -684,7 +896,7 @@
                   34.0521447
                 ],
                 [
-                  -118.2438517,
+                  -118.2438451,
                   34.0521447
                 ]
               ]
@@ -694,6 +906,7 @@
               "pattern": "solid",
               "color": "white",
               "width_in": 6,
+              "lane_role": "bike_lane",
               "confidence": 0.74
             }
           }
@@ -702,7 +915,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648778_184146:cc436173c8",
+      "id": "sds:pavement_marking:648778_184146:d3d3305004",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -711,7 +924,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648778_184146:cc436173c8",
+        "id": "sds:pavement_marking:648778_184146:d3d3305004",
         "asset_type": "pavement_marking",
         "confidence": 0.86,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -726,12 +939,12 @@
           "actions": [
             "snapped_to_official_marking_block"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / Caltrans Standard Plans A24A-A24E",
+          "standard_ref": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
           "catalog_block_id": "CT-A24A-TYPE-IV-L",
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -759,7 +972,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648791_184147:c8d5a6b775",
+      "id": "sds:pavement_marking:648791_184147:f54dc1fa8e",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -768,7 +981,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648791_184147:c8d5a6b775",
+        "id": "sds:pavement_marking:648791_184147:f54dc1fa8e",
         "asset_type": "pavement_marking",
         "confidence": 0.86,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -783,12 +996,12 @@
           "actions": [
             "snapped_to_official_marking_block"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / Caltrans Standard Plans A24A-A24E",
+          "standard_ref": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
           "catalog_block_id": "CT-A24A-TYPE-IV-L",
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -816,7 +1029,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648778_184145:8773e41426",
+      "id": "sds:pavement_marking:648778_184145:82fb6bd5e9",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -825,7 +1038,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648778_184145:8773e41426",
+        "id": "sds:pavement_marking:648778_184145:82fb6bd5e9",
         "asset_type": "pavement_marking",
         "confidence": 0.85,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -840,12 +1053,12 @@
           "actions": [
             "snapped_to_official_marking_block"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / Caltrans Standard Plans A24A-A24E",
+          "standard_ref": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
           "catalog_block_id": "CT-A24A-TYPE-I-18FT",
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -873,7 +1086,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648778_184145:3e3a5631f7",
+      "id": "sds:pavement_marking:648778_184145:0d48741091",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -882,7 +1095,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648778_184145:3e3a5631f7",
+        "id": "sds:pavement_marking:648778_184145:0d48741091",
         "asset_type": "pavement_marking",
         "confidence": 0.84,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -897,12 +1110,12 @@
           "actions": [
             "snapped_to_official_marking_block"
           ],
-          "standard_ref": "CA MUTCD Ch. 3B / Caltrans Standard Plans A24A-A24E",
+          "standard_ref": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
           "catalog_block_id": "CT-A24C-BIKE-SYMBOL",
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -930,7 +1143,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648776_184146:37350da759",
+      "id": "sds:pavement_marking:648776_184146:aca5522473",
       "geometry": {
         "type": "MultiLineString",
         "coordinates": [
@@ -977,7 +1190,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648776_184146:37350da759",
+        "id": "sds:pavement_marking:648776_184146:aca5522473",
         "asset_type": "pavement_marking",
         "confidence": 0.83,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -986,21 +1199,24 @@
           "asset_type": "pavement_marking",
           "pattern": "broken",
           "color": "white",
-          "confidence": 0.83
+          "confidence": 0.83,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "broken_pattern_regularized"
           ],
-          "standard_ref": "CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -1018,7 +1234,7 @@
                   34.0521717
                 ],
                 [
-                  -118.2438584,
+                  -118.2438485,
                   34.0521722
                 ]
               ]
@@ -1035,54 +1251,54 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648794_184148:137cd4cdfb",
+      "id": "sds:pavement_marking:648793_184148:98c131054d",
       "geometry": {
         "type": "MultiLineString",
         "coordinates": [
           [
             [
-              -118.2435416,
+              -118.2435449,
               34.0522278
             ],
             [
-              -118.2435185,
+              -118.2435218,
               34.0522278
             ]
           ],
           [
             [
-              -118.2434624,
+              -118.2434657,
               34.0522279
             ],
             [
-              -118.2434393,
+              -118.2434426,
               34.052228
             ]
           ],
           [
             [
-              -118.2433831,
+              -118.2433864,
               34.0522281
             ],
             [
-              -118.24336,
+              -118.2433633,
               34.0522281
             ]
           ],
           [
             [
-              -118.2433039,
+              -118.2433072,
               34.0522282
             ],
             [
-              -118.2432808,
+              -118.2432841,
               34.0522283
             ]
           ]
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648794_184148:137cd4cdfb",
+        "id": "sds:pavement_marking:648793_184148:98c131054d",
         "asset_type": "pavement_marking",
         "confidence": 0.82,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -1091,21 +1307,24 @@
           "asset_type": "pavement_marking",
           "pattern": "broken",
           "color": "white",
-          "confidence": 0.82
+          "confidence": 0.82,
+          "length_ft": 83.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "trimmed_at_perpendicular_line",
             "broken_pattern_regularized"
           ],
-          "standard_ref": "CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 83.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -1119,7 +1338,7 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2435416,
+                  -118.2435515,
                   34.0522278
                 ],
                 [
@@ -1140,7 +1359,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648786_184139:4f69fb001f",
+      "id": "sds:pavement_marking:648786_184139:75757877ab",
       "geometry": {
         "type": "MultiLineString",
         "coordinates": [
@@ -1177,7 +1396,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648786_184139:4f69fb001f",
+        "id": "sds:pavement_marking:648786_184139:75757877ab",
         "asset_type": "pavement_marking",
         "confidence": 0.81,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -1186,21 +1405,23 @@
           "asset_type": "pavement_marking",
           "pattern": "broken",
           "color": "white",
-          "confidence": 0.81
+          "confidence": 0.81,
+          "length_ft": 53.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "broken_pattern_regularized"
           ],
-          "standard_ref": "CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 53.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -1235,7 +1456,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:pavement_marking:648784_184155:6160292527",
+      "id": "sds:pavement_marking:648784_184155:4672401ff4",
       "geometry": {
         "type": "MultiLineString",
         "coordinates": [
@@ -1272,7 +1493,7 @@
         ]
       },
       "properties": {
-        "id": "sds:pavement_marking:648784_184155:6160292527",
+        "id": "sds:pavement_marking:648784_184155:4672401ff4",
         "asset_type": "pavement_marking",
         "confidence": 0.8,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -1281,21 +1502,23 @@
           "asset_type": "pavement_marking",
           "pattern": "broken",
           "color": "white",
-          "confidence": 0.8
+          "confidence": 0.8,
+          "length_ft": 53.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "broken_pattern_regularized"
           ],
-          "standard_ref": "CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+          "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
           "catalog_block_id": null,
-          "cad_layer": "E-PMARK",
+          "cad_layer": "E-STRP",
           "linetype": "LANELN",
           "dash_ft": 7.0,
           "gap_ft": 17.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "length_ft": 53.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -1358,7 +1581,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1367,8 +1590,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1436,7 +1659,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1445,8 +1668,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1510,7 +1733,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1519,8 +1742,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1584,7 +1807,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1593,8 +1816,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1658,7 +1881,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1667,8 +1890,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1732,7 +1955,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1741,8 +1964,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1806,7 +2029,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1815,8 +2038,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1880,7 +2103,7 @@
           "actions": [
             "polyline_simplified"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1889,8 +2112,8 @@
             0.0
           ],
           "curb_return_arc": null,
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -1956,7 +2179,7 @@
             "polyline_simplified",
             "circular_arc_return_fitted"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -1965,16 +2188,17 @@
             0.0
           ],
           "curb_return_arc": {
-            "radius_ft": 19.88,
-            "fit_rmse_ft": 0.094,
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.88,
+            "fit_rmse_ft": 0.0,
             "center_epsg2229_ft": [
-              6487890.92,
-              1841514.15
+              6487891.0,
+              1841514.0
             ],
             "bulge": 0.416807
           },
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -2065,7 +2289,7 @@
             "polyline_simplified",
             "circular_arc_return_fitted"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -2074,16 +2298,17 @@
             0.0
           ],
           "curb_return_arc": {
-            "radius_ft": 19.81,
-            "fit_rmse_ft": 0.091,
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.81,
+            "fit_rmse_ft": 0.0,
             "center_epsg2229_ft": [
-              6487803.15,
-              1841514.11
+              6487803.0,
+              1841514.0
             ],
             "bulge": 0.418417
           },
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -2174,7 +2399,7 @@
             "polyline_simplified",
             "circular_arc_return_fitted"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -2183,16 +2408,17 @@
             0.0
           ],
           "curb_return_arc": {
-            "radius_ft": 19.88,
-            "fit_rmse_ft": 0.094,
+            "radius_ft": 20.0,
+            "raw_radius_ft": 19.88,
+            "fit_rmse_ft": 0.0,
             "center_epsg2229_ft": [
-              6487803.08,
-              1841422.35
+              6487803.0,
+              1841422.5
             ],
             "bulge": 0.416806
           },
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -2283,7 +2509,7 @@
             "polyline_simplified",
             "circular_arc_return_fitted"
           ],
-          "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+          "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
           "catalog_block_id": null,
           "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
@@ -2292,16 +2518,17 @@
             0.0
           ],
           "curb_return_arc": {
-            "radius_ft": 24.88,
-            "fit_rmse_ft": 0.089,
+            "radius_ft": 25.0,
+            "raw_radius_ft": 24.88,
+            "fit_rmse_ft": 0.0,
             "center_epsg2229_ft": [
-              6487895.9,
-              1841417.36
+              6487896.0,
+              1841417.5
             ],
             "bulge": 0.416792
           },
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#00FFFF",
+          "aci": 4
         },
         "raw_observations": [
           {
@@ -2362,6 +2589,327 @@
     },
     {
       "type": "Feature",
+      "id": "sds:curb:648775_184144:6c566bab73",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2440365,
+              34.0521279
+            ],
+            [
+              -118.2440364,
+              34.0521004
+            ]
+          ],
+          [
+            [
+              -118.2439771,
+              34.052128
+            ],
+            [
+              -118.243977,
+              34.0521005
+            ]
+          ],
+          [
+            [
+              -118.2440365,
+              34.0521279
+            ],
+            [
+              -118.243977,
+              34.0521005
+            ]
+          ],
+          [
+            [
+              -118.2439771,
+              34.052128
+            ],
+            [
+              -118.2440364,
+              34.0521004
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648775_184144:6c566bab73",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 18.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 18.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-sw",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2440365,
+                  34.0521268
+                ],
+                [
+                  -118.243977,
+                  34.0521082
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 18.2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648794_184150:7ea0dbb45b",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2434171,
+              34.052272
+            ],
+            [
+              -118.2434172,
+              34.0522995
+            ]
+          ],
+          [
+            [
+              -118.2433428,
+              34.0522721
+            ],
+            [
+              -118.2433429,
+              34.0522996
+            ]
+          ],
+          [
+            [
+              -118.2434171,
+              34.052272
+            ],
+            [
+              -118.2433429,
+              34.0522996
+            ]
+          ],
+          [
+            [
+              -118.2433428,
+              34.0522721
+            ],
+            [
+              -118.2434172,
+              34.0522995
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648794_184150:7ea0dbb45b",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 22.5,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 22.5,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-ne",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2434163,
+                  34.0522734
+                ],
+                [
+                  -118.2433437,
+                  34.0522925
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 22.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:curb:648788_184139:687602992d",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -118.2436202,
+              34.0520023
+            ],
+            [
+              -118.2435871,
+              34.0520024
+            ]
+          ],
+          [
+            [
+              -118.2436201,
+              34.0519583
+            ],
+            [
+              -118.243587,
+              34.0519584
+            ]
+          ],
+          [
+            [
+              -118.2436202,
+              34.0520023
+            ],
+            [
+              -118.243587,
+              34.0519584
+            ]
+          ],
+          [
+            [
+              -118.2436201,
+              34.0519583
+            ],
+            [
+              -118.2435871,
+              34.0520024
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:curb:648788_184139:687602992d",
+        "asset_type": "curb",
+        "confidence": 0.96,
+        "primary_source": "LA BOE Mapped Curbs (2024)",
+        "capture_date": "2024-06-15",
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 16.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "driveway_rebuilt_90deg_curb_to_sidewalk",
+            "ladot_driveway_symbol"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway \u2014 E-CURB, White ACI 7, 90\u00b0 curb to back of sidewalk)",
+          "catalog_block_id": null,
+          "cad_layer": "E-CURB",
+          "linetype": "CONTINUOUS",
+          "width_ft": 16.0,
+          "depth_ft": 10.0,
+          "angle_curb_deg": 90.0,
+          "angle_sidewalk_deg": 90.0,
+          "color": "#FFFFFF",
+          "aci": 7
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "LA BOE Mapped Curbs (2024)",
+            "source_id": "boe-dwy-se-s",
+            "capture_date": "2024-06-15",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2436185,
+                  34.0520023
+                ],
+                [
+                  -118.2435937,
+                  34.0519584
+                ]
+              ]
+            },
+            "attributes": {
+              "subtype": "driveway",
+              "width_ft": 15.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "sds:traffic_signal_pole:648788_184150:1cfcf3d346",
       "geometry": {
         "type": "Point",
@@ -2398,12 +2946,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-SIGNAL-POLE",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FACC15",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -2488,12 +3036,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-SIGNAL-POLE",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FACC15",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -2574,12 +3122,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-SIGNAL-POLE",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FACC15",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -2638,12 +3186,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-SIGNAL-POLE",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FACC15",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -2672,10 +3220,78 @@
       "type": "Feature",
       "id": "sds:curb_ramp:648787_184151:c5c325bf5b",
       "geometry": {
-        "type": "Point",
+        "type": "MultiLineString",
         "coordinates": [
-          -118.2436112,
-          34.0523101
+          [
+            [
+              -118.2436213,
+              34.0523174
+            ],
+            [
+              -118.2436137,
+              34.0522992
+            ]
+          ],
+          [
+            [
+              -118.2436056,
+              34.0523175
+            ],
+            [
+              -118.2436013,
+              34.0523071
+            ]
+          ],
+          [
+            [
+              -118.2436213,
+              34.0523174
+            ],
+            [
+              -118.2436056,
+              34.0523175
+            ]
+          ],
+          [
+            [
+              -118.2436137,
+              34.0522992
+            ],
+            [
+              -118.2436013,
+              34.0523071
+            ]
+          ],
+          [
+            [
+              -118.2436197,
+              34.0523135
+            ],
+            [
+              -118.2436056,
+              34.0523175
+            ]
+          ],
+          [
+            [
+              -118.2436175,
+              34.0523083
+            ],
+            [
+              -118.2436035,
+              34.0523123
+            ]
+          ],
+          [
+            [
+              -118.2436153,
+              34.0523031
+            ],
+            [
+              -118.2436013,
+              34.0523071
+            ]
+          ]
         ]
       },
       "properties": {
@@ -2687,19 +3303,27 @@
         "attributes": {
           "configuration": "directional",
           "azimuth_deg": 270,
-          "detectable_warning": true
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 4.5,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 2.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "standardized_representation"
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol"
           ],
-          "standard_ref": "ADA Standards Ch. 4 / Caltrans Standard Plan A88A",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
           "catalog_block_id": null,
-          "cad_layer": "E-RAMP",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EC4899",
-          "aci": 210
+          "width_ft": 4.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -2729,10 +3353,78 @@
       "type": "Feature",
       "id": "sds:curb_ramp:648789_184150:c85e770656",
       "geometry": {
-        "type": "Point",
+        "type": "MultiLineString",
         "coordinates": [
-          -118.2435715,
-          34.0522772
+          [
+            [
+              -118.2435839,
+              34.0522755
+            ],
+            [
+              -118.2435615,
+              34.0522708
+            ]
+          ],
+          [
+            [
+              -118.2435755,
+              34.0522865
+            ],
+            [
+              -118.2435627,
+              34.0522838
+            ]
+          ],
+          [
+            [
+              -118.2435839,
+              34.0522755
+            ],
+            [
+              -118.2435755,
+              34.0522865
+            ]
+          ],
+          [
+            [
+              -118.2435615,
+              34.0522708
+            ],
+            [
+              -118.2435627,
+              34.0522838
+            ]
+          ],
+          [
+            [
+              -118.2435791,
+              34.0522745
+            ],
+            [
+              -118.2435755,
+              34.0522865
+            ]
+          ],
+          [
+            [
+              -118.2435727,
+              34.0522731
+            ],
+            [
+              -118.2435691,
+              34.0522851
+            ]
+          ],
+          [
+            [
+              -118.2435663,
+              34.0522718
+            ],
+            [
+              -118.2435627,
+              34.0522838
+            ]
+          ]
         ]
       },
       "properties": {
@@ -2744,19 +3436,27 @@
         "attributes": {
           "configuration": "directional",
           "azimuth_deg": 180,
-          "detectable_warning": true
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 4.5,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 1.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "standardized_representation"
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol"
           ],
-          "standard_ref": "ADA Standards Ch. 4 / Caltrans Standard Plan A88A",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
           "catalog_block_id": null,
-          "cad_layer": "E-RAMP",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EC4899",
-          "aci": 210
+          "width_ft": 4.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -2786,10 +3486,78 @@
       "type": "Feature",
       "id": "sds:curb_ramp:648782_184150:2645103632",
       "geometry": {
-        "type": "Point",
+        "type": "MultiLineString",
         "coordinates": [
-          -118.243796,
-          34.0522822
+          [
+            [
+              -118.2438091,
+              34.0522798
+            ],
+            [
+              -118.2437921,
+              34.0522929
+            ]
+          ],
+          [
+            [
+              -118.2437954,
+              34.0522735
+            ],
+            [
+              -118.2437857,
+              34.052281
+            ]
+          ],
+          [
+            [
+              -118.2438091,
+              34.0522798
+            ],
+            [
+              -118.2437954,
+              34.0522735
+            ]
+          ],
+          [
+            [
+              -118.2437921,
+              34.0522929
+            ],
+            [
+              -118.2437857,
+              34.052281
+            ]
+          ],
+          [
+            [
+              -118.2438054,
+              34.0522826
+            ],
+            [
+              -118.2437954,
+              34.0522735
+            ]
+          ],
+          [
+            [
+              -118.2438006,
+              34.0522863
+            ],
+            [
+              -118.2437905,
+              34.0522772
+            ]
+          ],
+          [
+            [
+              -118.2437957,
+              34.0522901
+            ],
+            [
+              -118.2437857,
+              34.052281
+            ]
+          ]
         ]
       },
       "properties": {
@@ -2801,19 +3569,27 @@
         "attributes": {
           "configuration": "perpendicular",
           "azimuth_deg": 135,
-          "detectable_warning": true
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 4.5,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 2.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "standardized_representation"
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol"
           ],
-          "standard_ref": "ADA Standards Ch. 4 / Caltrans Standard Plan A88A",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
           "catalog_block_id": null,
-          "cad_layer": "E-RAMP",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EC4899",
-          "aci": 210
+          "width_ft": 4.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -2843,10 +3619,78 @@
       "type": "Feature",
       "id": "sds:curb_ramp:648782_184144:7cb5b173c6",
       "geometry": {
-        "type": "Point",
+        "type": "MultiLineString",
         "coordinates": [
-          -118.2437955,
-          34.0521174
+          [
+            [
+              -118.243791,
+              34.0521073
+            ],
+            [
+              -118.243808,
+              34.0521203
+            ]
+          ],
+          [
+            [
+              -118.2438047,
+              34.052101
+            ],
+            [
+              -118.2438144,
+              34.0521084
+            ]
+          ],
+          [
+            [
+              -118.243791,
+              34.0521073
+            ],
+            [
+              -118.2438047,
+              34.052101
+            ]
+          ],
+          [
+            [
+              -118.243808,
+              34.0521203
+            ],
+            [
+              -118.2438144,
+              34.0521084
+            ]
+          ],
+          [
+            [
+              -118.2437946,
+              34.0521101
+            ],
+            [
+              -118.2438047,
+              34.052101
+            ]
+          ],
+          [
+            [
+              -118.2437995,
+              34.0521138
+            ],
+            [
+              -118.2438095,
+              34.0521047
+            ]
+          ],
+          [
+            [
+              -118.2438044,
+              34.0521175
+            ],
+            [
+              -118.2438144,
+              34.0521084
+            ]
+          ]
         ]
       },
       "properties": {
@@ -2858,19 +3702,27 @@
         "attributes": {
           "configuration": "perpendicular",
           "azimuth_deg": 45,
-          "detectable_warning": true
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 4.5,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 2.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "standardized_representation"
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol"
           ],
-          "standard_ref": "ADA Standards Ch. 4 / Caltrans Standard Plan A88A",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
           "catalog_block_id": null,
-          "cad_layer": "E-RAMP",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EC4899",
-          "aci": 210
+          "width_ft": 4.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -2900,10 +3752,78 @@
       "type": "Feature",
       "id": "sds:curb_ramp:648788_184144:3c416f787e",
       "geometry": {
-        "type": "Point",
+        "type": "MultiLineString",
         "coordinates": [
-          -118.2435974,
-          34.0521095
+          [
+            [
+              -118.2435884,
+              34.0521157
+            ],
+            [
+              -118.2436038,
+              34.0521014
+            ]
+          ],
+          [
+            [
+              -118.2435831,
+              34.0521062
+            ],
+            [
+              -118.2435919,
+              34.052098
+            ]
+          ],
+          [
+            [
+              -118.2435884,
+              34.0521157
+            ],
+            [
+              -118.2435831,
+              34.0521062
+            ]
+          ],
+          [
+            [
+              -118.2436038,
+              34.0521014
+            ],
+            [
+              -118.2435919,
+              34.052098
+            ]
+          ],
+          [
+            [
+              -118.2435917,
+              34.0521126
+            ],
+            [
+              -118.2435831,
+              34.0521062
+            ]
+          ],
+          [
+            [
+              -118.2435961,
+              34.0521086
+            ],
+            [
+              -118.2435875,
+              34.0521021
+            ]
+          ],
+          [
+            [
+              -118.2436005,
+              34.0521045
+            ],
+            [
+              -118.2435919,
+              34.052098
+            ]
+          ]
         ]
       },
       "properties": {
@@ -2915,19 +3835,27 @@
         "attributes": {
           "configuration": "blended",
           "azimuth_deg": 315,
-          "detectable_warning": true
+          "detectable_warning": true,
+          "width_ft": 4.0,
+          "depth_ft": 3.5,
+          "reaches_curb_line": true,
+          "curb_gap_ft": 0.0,
+          "snap_adjustment_ft": 0.5
         },
         "relationships": {},
         "normalized": {
           "actions": [
-            "standardized_representation"
+            "curb_ramp_snapped_to_curb_line",
+            "ladot_curb_ramp_symbol"
           ],
-          "standard_ref": "ADA Standards Ch. 4 / Caltrans Standard Plan A88A",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
           "catalog_block_id": null,
-          "cad_layer": "E-RAMP",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EC4899",
-          "aci": 210
+          "width_ft": 4.0,
+          "reaches_curb_line": true,
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -2961,11 +3889,11 @@
         "coordinates": [
           [
             -118.2441289,
-            34.052103
+            34.0521002
           ],
           [
-            -118.243845,
-            34.0521035
+            -118.243812,
+            34.0521009
           ]
         ]
       },
@@ -2973,28 +3901,29 @@
         "id": "sds:sidewalk:648776_184143:a37465adc0",
         "asset_type": "sidewalk",
         "confidence": 0.96,
-        "primary_source": "NavigateLA Sidewalk Continuity",
+        "primary_source": "NavigateLA Back of Sidewalk",
         "capture_date": "2024-08-20",
         "attributes": {
           "presence_state": "present",
-          "width_ft": 12.0
+          "width_ft": 10.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "back_of_sidewalk_corner_closed",
             "sidewalk_state_present"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK",
+          "cad_layer": "E-PL",
           "linetype": "CONTINUOUS",
-          "color": "#CBD5E1",
-          "aci": 9
+          "color": "#FFFF00",
+          "aci": 2
         },
         "raw_observations": [
           {
             "source_system": "municipal_gis",
-            "source_name": "NavigateLA Sidewalk Continuity",
+            "source_name": "NavigateLA Back of Sidewalk",
             "source_id": "navla-sw-s-w",
             "capture_date": "2024-08-20",
             "confidence": 0.96,
@@ -3004,17 +3933,17 @@
               "coordinates": [
                 [
                   -118.2441289,
-                  34.052103
+                  34.0521002
                 ],
                 [
                   -118.243845,
-                  34.0521035
+                  34.0521008
                 ]
               ]
             },
             "attributes": {
               "presence_state": "present",
-              "width_ft": 12.0
+              "width_ft": 10.0
             }
           }
         ]
@@ -3027,12 +3956,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.2441294,
-            34.0522953
+            -118.2441295,
+            34.0522981
           ],
           [
             -118.2438455,
-            34.0522959
+            34.0522986
           ]
         ]
       },
@@ -3040,28 +3969,28 @@
         "id": "sds:sidewalk:648776_184150:b2bfaac1cd",
         "asset_type": "sidewalk",
         "confidence": 0.96,
-        "primary_source": "NavigateLA Sidewalk Continuity",
+        "primary_source": "NavigateLA Back of Sidewalk",
         "capture_date": "2024-08-20",
         "attributes": {
           "presence_state": "present",
-          "width_ft": 12.0
+          "width_ft": 10.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
             "sidewalk_state_present"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK",
+          "cad_layer": "E-PL",
           "linetype": "CONTINUOUS",
-          "color": "#CBD5E1",
-          "aci": 9
+          "color": "#FFFF00",
+          "aci": 2
         },
         "raw_observations": [
           {
             "source_system": "municipal_gis",
-            "source_name": "NavigateLA Sidewalk Continuity",
+            "source_name": "NavigateLA Back of Sidewalk",
             "source_id": "navla-sw-n-w",
             "capture_date": "2024-08-20",
             "confidence": 0.96,
@@ -3070,18 +3999,18 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2441294,
-                  34.0522953
+                  -118.2441295,
+                  34.0522981
                 ],
                 [
                   -118.2438455,
-                  34.0522959
+                  34.0522986
                 ]
               ]
             },
             "attributes": {
               "presence_state": "present",
-              "width_ft": 12.0
+              "width_ft": 10.0
             }
           }
         ]
@@ -3094,12 +4023,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.243538,
-            34.0521042
+            -118.2435874,
+            34.0521013
           ],
           [
-            -118.2432706,
-            34.0521047
+            -118.2432705,
+            34.0521019
           ]
         ]
       },
@@ -3107,28 +4036,29 @@
         "id": "sds:sidewalk:648794_184143:a9ac9da502",
         "asset_type": "sidewalk",
         "confidence": 0.96,
-        "primary_source": "NavigateLA Sidewalk Continuity",
+        "primary_source": "NavigateLA Back of Sidewalk",
         "capture_date": "2024-08-20",
         "attributes": {
           "presence_state": "present",
-          "width_ft": 12.0
+          "width_ft": 10.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "back_of_sidewalk_corner_closed",
             "sidewalk_state_present"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK",
+          "cad_layer": "E-PL",
           "linetype": "CONTINUOUS",
-          "color": "#CBD5E1",
-          "aci": 9
+          "color": "#FFFF00",
+          "aci": 2
         },
         "raw_observations": [
           {
             "source_system": "municipal_gis",
-            "source_name": "NavigateLA Sidewalk Continuity",
+            "source_name": "NavigateLA Back of Sidewalk",
             "source_id": "navla-sw-s-e",
             "capture_date": "2024-08-20",
             "confidence": 0.96,
@@ -3137,18 +4067,18 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.243538,
-                  34.0521042
+                  -118.2435379,
+                  34.0521014
                 ],
                 [
-                  -118.2432706,
-                  34.0521047
+                  -118.2432705,
+                  34.0521019
                 ]
               ]
             },
             "attributes": {
               "presence_state": "present",
-              "width_ft": 12.0
+              "width_ft": 10.0
             }
           }
         ]
@@ -3161,12 +4091,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -118.243555,
-            34.0522965
+            -118.243588,
+            34.0522991
           ],
           [
             -118.2432711,
-            34.052297
+            34.0522998
           ]
         ]
       },
@@ -3174,28 +4104,29 @@
         "id": "sds:sidewalk:648793_184150:9d34eeaa59",
         "asset_type": "sidewalk",
         "confidence": 0.96,
-        "primary_source": "NavigateLA Sidewalk Continuity",
+        "primary_source": "NavigateLA Back of Sidewalk",
         "capture_date": "2024-08-20",
         "attributes": {
           "presence_state": "present",
-          "width_ft": 12.0
+          "width_ft": 10.0
         },
         "relationships": {},
         "normalized": {
           "actions": [
+            "back_of_sidewalk_corner_closed",
             "sidewalk_state_present"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK",
+          "cad_layer": "E-PL",
           "linetype": "CONTINUOUS",
-          "color": "#CBD5E1",
-          "aci": 9
+          "color": "#FFFF00",
+          "aci": 2
         },
         "raw_observations": [
           {
             "source_system": "municipal_gis",
-            "source_name": "NavigateLA Sidewalk Continuity",
+            "source_name": "NavigateLA Back of Sidewalk",
             "source_id": "navla-sw-n-e",
             "capture_date": "2024-08-20",
             "confidence": 0.96,
@@ -3205,17 +4136,17 @@
               "coordinates": [
                 [
                   -118.243555,
-                  34.0522965
+                  34.0522992
                 ],
                 [
                   -118.2432711,
-                  34.052297
+                  34.0522998
                 ]
               ]
             },
             "attributes": {
               "presence_state": "present",
-              "width_ft": 12.0
+              "width_ft": 10.0
             }
           }
         ]
@@ -3223,22 +4154,226 @@
     },
     {
       "type": "Feature",
-      "id": "sds:sidewalk:648781_184155:09813eda8c",
+      "id": "sds:sidewalk:648781_184139:baa07f9144",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2438094,
+            -118.243812,
+            34.0521009
+          ],
+          [
+            -118.2438114,
+            34.0519112
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648781_184139:baa07f9144",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "back_of_sidewalk_corner_closed",
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-w-s",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2438119,
+                  34.0520734
+                ],
+                [
+                  -118.2438114,
+                  34.0519112
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648788_184154:846e8e7f24",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243588,
+            34.0522991
+          ],
+          [
+            -118.2435886,
+            34.0524888
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648788_184154:846e8e7f24",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "back_of_sidewalk_corner_closed",
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-e-n",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2435881,
+                  34.0523266
+                ],
+                [
+                  -118.2435886,
+                  34.0524888
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648788_184139:bd5aa67eea",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435874,
+            34.0521013
+          ],
+          [
+            -118.2435869,
+            34.0519117
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sds:sidewalk:648788_184139:bd5aa67eea",
+        "asset_type": "sidewalk",
+        "confidence": 0.96,
+        "primary_source": "NavigateLA Back of Sidewalk",
+        "capture_date": "2024-08-20",
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        },
+        "relationships": {},
+        "normalized": {
+          "actions": [
+            "back_of_sidewalk_corner_closed",
+            "sidewalk_state_present"
+          ],
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+          "catalog_block_id": null,
+          "cad_layer": "E-PL",
+          "linetype": "CONTINUOUS",
+          "color": "#FFFF00",
+          "aci": 2
+        },
+        "raw_observations": [
+          {
+            "source_system": "municipal_gis",
+            "source_name": "NavigateLA Back of Sidewalk",
+            "source_id": "navla-sw-e-s",
+            "capture_date": "2024-08-20",
+            "confidence": 0.96,
+            "license": "Municipal Public Open Data (attribution retained)",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  -118.2435873,
+                  34.0520601
+                ],
+                [
+                  -118.2435869,
+                  34.0519117
+                ]
+              ]
+            },
+            "attributes": {
+              "presence_state": "present",
+              "width_ft": 10.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sds:sidewalk:648781_184155:f995438a08",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2438127,
             34.0523509
           ],
           [
-            -118.2438098,
+            -118.2438131,
             34.0524883
           ]
         ]
       },
       "properties": {
-        "id": "sds:sidewalk:648781_184155:09813eda8c",
+        "id": "sds:sidewalk:648781_184155:f995438a08",
         "asset_type": "sidewalk",
         "confidence": 0.75,
         "primary_source": "OpenStreetMap (Overpass)",
@@ -3252,9 +4387,9 @@
           "actions": [
             "sidewalk_state_confirmed_absent"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK-ABSENT",
+          "cad_layer": "E-PL-ABSENT",
           "linetype": "DASHED",
           "color": "#F97316",
           "aci": 30
@@ -3271,11 +4406,11 @@
               "type": "LineString",
               "coordinates": [
                 [
-                  -118.2438094,
+                  -118.2438127,
                   34.0523509
                 ],
                 [
-                  -118.2438098,
+                  -118.2438131,
                   34.0524883
                 ]
               ]
@@ -3290,7 +4425,7 @@
     },
     {
       "type": "Feature",
-      "id": "sds:sidewalk:648788_184139:265feeca0b",
+      "id": "sds:sidewalk:648788_184139:db49c98fd2",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -3305,7 +4440,7 @@
         ]
       },
       "properties": {
-        "id": "sds:sidewalk:648788_184139:265feeca0b",
+        "id": "sds:sidewalk:648788_184139:db49c98fd2",
         "asset_type": "sidewalk",
         "confidence": 0.35,
         "primary_source": "aerial_cv:rt-detr+sam2",
@@ -3321,11 +4456,11 @@
           "actions": [
             "sidewalk_state_occluded_unknown"
           ],
-          "standard_ref": "ADA PROWAG / LA BOE Sidewalk Continuity",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
           "catalog_block_id": null,
-          "cad_layer": "E-SIDEWALK-OCCLUDED",
+          "cad_layer": "E-PL-OCCLUDED",
           "linetype": "DASHED",
-          "color": "#64748B",
+          "color": "#94A3B8",
           "aci": 8
         },
         "raw_observations": [
@@ -3383,12 +4518,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-FIRE-HYDRANT-DYN",
-          "cad_layer": "E-HYDRANT",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#EF4444",
-          "aci": 1
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3436,12 +4571,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-FIRE-HYDRANT-DYN",
-          "cad_layer": "E-HYDRANT",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#EF4444",
-          "aci": 1
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3491,12 +4626,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "LA BSL / Caltrans ES-1A Luminaire Standard",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-STREET-LIGHT-DYN",
-          "cad_layer": "E-LIGHT",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#FBBF24",
-          "aci": 40
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3549,12 +4684,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "LA BSL / Caltrans ES-1A Luminaire Standard",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-STREET-LIGHT-DYN",
-          "cad_layer": "E-LIGHT",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#FBBF24",
-          "aci": 40
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3607,12 +4742,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "LA BSL / Caltrans ES-1A Luminaire Standard",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-STREET-LIGHT-DYN",
-          "cad_layer": "E-LIGHT",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#FBBF24",
-          "aci": 40
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3663,12 +4798,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-UTILITY-POLE-DYN",
-          "cad_layer": "E-UTIL-POLE",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#9CA3AF",
-          "aci": 8
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3716,12 +4851,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
           "catalog_block_id": "SV-UTILITY-POLE-DYN",
-          "cad_layer": "E-UTIL-POLE",
+          "cad_layer": "E-SIGCIVIL",
           "linetype": "CONTINUOUS",
-          "color": "#9CA3AF",
-          "aci": 8
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3774,12 +4909,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
           "catalog_block_id": "SN-SIGN-POST-DYN",
-          "cad_layer": "E-SIGNPOST",
+          "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3831,12 +4966,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
           "catalog_block_id": "SN-SIGN-POST-DYN",
-          "cad_layer": "E-SIGNPOST",
+          "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3888,12 +5023,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
           "catalog_block_id": "SN-SIGN-POST-DYN",
-          "cad_layer": "E-SIGNPOST",
+          "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#94A3B8",
-          "aci": 8
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -3949,12 +5084,12 @@
           "actions": [
             "validated_mutcd_catalog_sign"
           ],
-          "standard_ref": "CA MUTCD / Federal MUTCD (R2-1)",
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R2-1)",
           "catalog_block_id": "SIGN-R2-1",
           "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#2DD4BF",
-          "aci": 4
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -4012,12 +5147,12 @@
           "actions": [
             "validated_mutcd_catalog_sign"
           ],
-          "standard_ref": "CA MUTCD / Federal MUTCD (R3-17)",
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R3-17)",
           "catalog_block_id": "SIGN-R3-17",
           "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#2DD4BF",
-          "aci": 4
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -4075,12 +5210,12 @@
           "actions": [
             "validated_mutcd_catalog_sign"
           ],
-          "standard_ref": "CA MUTCD / Federal MUTCD (W11-2)",
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (W11-2)",
           "catalog_block_id": "SIGN-W11-2",
           "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#2DD4BF",
-          "aci": 4
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -4139,12 +5274,12 @@
           "actions": [
             "validated_mutcd_catalog_sign"
           ],
-          "standard_ref": "CA MUTCD / Federal MUTCD (R6-1)",
+          "standard_ref": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R6-1)",
           "catalog_block_id": "SIGN-R6-1",
           "cad_layer": "E-SIGN",
           "linetype": "CONTINUOUS",
-          "color": "#2DD4BF",
-          "aci": 4
+          "color": "#FFFFFF",
+          "aci": 7
         },
         "raw_observations": [
           {
@@ -4198,12 +5333,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-PED-HEAD-DYN",
-          "cad_layer": "E-PED-SIGNAL",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#C084FC",
-          "aci": 6
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -4255,12 +5390,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-PED-HEAD-DYN",
-          "cad_layer": "E-PED-SIGNAL",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#C084FC",
-          "aci": 6
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -4313,12 +5448,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-PED-PUSH-BUTTON-DYN",
-          "cad_layer": "E-PED-SIGNAL",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#C084FC",
-          "aci": 6
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -4372,12 +5507,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-PED-PUSH-BUTTON-DYN",
-          "cad_layer": "E-PED-SIGNAL",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#C084FC",
-          "aci": 6
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -4447,12 +5582,12 @@
           "actions": [
             "oriented_cabinet_footprint_fitted"
           ],
-          "standard_ref": "Caltrans ES-1B / Type 332/336 Controller Cabinet",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Controller Cabinet \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-NCNTRLCAB",
-          "cad_layer": "E-SIGNAL-CAB",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FB923C",
-          "aci": 30
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -4610,7 +5745,7 @@
               ],
               [
                 -118.2438023,
-                34.0522095
+                34.0522094
               ],
               [
                 -118.2438023,
@@ -4741,16 +5876,16 @@
           "actions": [
             "continental_bars_regularized"
           ],
-          "standard_ref": "LADOT S-481.1 / CA MUTCD \u00a73C.03 (Continental 24-in bars)",
+          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
           "catalog_block_id": null,
-          "cad_layer": "E-XWALK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "continental",
           "bar_count": 10,
           "width_ft": 10.0,
           "span_ft": 50.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -4917,7 +6052,7 @@
               ],
               [
                 -118.2435647,
-                34.0522099
+                34.0522098
               ],
               [
                 -118.2435647,
@@ -5048,16 +6183,16 @@
           "actions": [
             "continental_bars_regularized"
           ],
-          "standard_ref": "LADOT S-481.1 / CA MUTCD \u00a73C.03 (Continental 24-in bars)",
+          "standard_ref": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
           "catalog_block_id": null,
-          "cad_layer": "E-XWALK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "continental",
           "bar_count": 10,
           "width_ft": 10.0,
           "span_ft": 50.0,
-          "color": "#FFFFFF",
-          "aci": 7
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -5099,7 +6234,7 @@
           [
             [
               [
-                -118.2437762,
+                -118.2437763,
                 34.0523194
               ],
               [
@@ -5111,11 +6246,11 @@
                 34.052317
               ],
               [
-                -118.2437762,
+                -118.2437763,
                 34.0523167
               ],
               [
-                -118.2437762,
+                -118.2437763,
                 34.0523194
               ]
             ]
@@ -5127,11 +6262,11 @@
                 34.0522919
               ],
               [
-                -118.2436244,
+                -118.2436243,
                 34.0522922
               ],
               [
-                -118.2436244,
+                -118.2436243,
                 34.0522895
               ],
               [
@@ -5163,16 +6298,16 @@
           "actions": [
             "transverse_bars_regularized"
           ],
-          "standard_ref": "LADOT S-481.0 / CA MUTCD \u00a73C.03 (Transverse 12-in lines)",
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
           "catalog_block_id": null,
-          "cad_layer": "E-XWALK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "transverse",
           "bar_count": 2,
           "width_ft": 10.0,
-          "span_ft": 45.98,
-          "color": "#FFFFFF",
-          "aci": 7
+          "span_ft": 46.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -5214,7 +6349,7 @@
           [
             [
               [
-                -118.2437756,
+                -118.2437757,
                 34.052105
               ],
               [
@@ -5226,11 +6361,11 @@
                 34.0521026
               ],
               [
-                -118.2437756,
+                -118.2437757,
                 34.0521023
               ],
               [
-                -118.2437756,
+                -118.2437757,
                 34.052105
               ]
             ]
@@ -5242,11 +6377,11 @@
                 34.0520775
               ],
               [
-                -118.2436238,
+                -118.2436237,
                 34.0520778
               ],
               [
-                -118.2436238,
+                -118.2436237,
                 34.0520751
               ],
               [
@@ -5278,16 +6413,16 @@
           "actions": [
             "transverse_bars_regularized"
           ],
-          "standard_ref": "LADOT S-481.0 / CA MUTCD \u00a73C.03 (Transverse 12-in lines)",
+          "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
           "catalog_block_id": null,
-          "cad_layer": "E-XWALK",
+          "cad_layer": "E-STRP",
           "linetype": "CONTINUOUS",
           "configuration": "transverse",
           "bar_count": 2,
           "width_ft": 10.0,
-          "span_ft": 45.98,
-          "color": "#FFFFFF",
-          "aci": 7
+          "span_ft": 46.0,
+          "color": "#FF00FF",
+          "aci": 6
         },
         "raw_observations": [
           {
@@ -5359,12 +6494,12 @@
           "actions": [
             "anchored_to_supporting_pole"
           ],
-          "standard_ref": "Caltrans Standard Plans ES-7 / LADOT Signal Mast Arm",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-MAST-ARM",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FDE047",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5433,12 +6568,12 @@
           "actions": [
             "anchored_to_supporting_pole"
           ],
-          "standard_ref": "Caltrans Standard Plans ES-7 / LADOT Signal Mast Arm",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-MAST-ARM",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FDE047",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5507,12 +6642,12 @@
           "actions": [
             "anchored_to_supporting_pole"
           ],
-          "standard_ref": "Caltrans Standard Plans ES-7 / LADOT Signal Mast Arm",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-MAST-ARM",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FDE047",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5581,12 +6716,12 @@
           "actions": [
             "anchored_to_supporting_pole"
           ],
-          "standard_ref": "Caltrans Standard Plans ES-7 / LADOT Signal Mast Arm",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-          "cad_layer": "E-MAST-ARM",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#FDE047",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5646,12 +6781,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-          "cad_layer": "E-SIGNAL-HEAD",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#F59E0B",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5706,12 +6841,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-          "cad_layer": "E-SIGNAL-HEAD",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#F59E0B",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5766,12 +6901,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-VEHICLE-HEAD-RYG-DYN",
-          "cad_layer": "E-SIGNAL-HEAD",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#F59E0B",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5826,12 +6961,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-VEHICLE-HEAD-RYG-DYN",
-          "cad_layer": "E-SIGNAL-HEAD",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#F59E0B",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5886,12 +7021,12 @@
           "actions": [
             "standardized_representation"
           ],
-          "standard_ref": "SDS Existing Conditions Schema v1",
+          "standard_ref": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
           "catalog_block_id": "SG-VEHICLE-HEAD-RYG-DYN",
-          "cad_layer": "E-SIGNAL-HEAD",
+          "cad_layer": "E-SIGEQ",
           "linetype": "CONTINUOUS",
-          "color": "#F59E0B",
-          "aci": 2
+          "color": "#00A5DD",
+          "aci": 140
         },
         "raw_observations": [
           {
@@ -5948,7 +7083,8 @@
           "curb_color": "red",
           "confidence": 0.85,
           "station_start_ft": 62.0,
-          "station_end_ft": 86.01
+          "station_end_ft": 86.01,
+          "length_ft": 24.0
         },
         "relationships": {
           "parent_curb_id": "sds:curb:648777_184144:d726b5d37d"
@@ -5957,11 +7093,11 @@
           "actions": [
             "snapped_to_parent_curb"
           ],
-          "standard_ref": "CA Vehicle Code \u00a721458 / LADOT Curb Paint",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
           "catalog_block_id": null,
-          "cad_layer": "E-CURB-COLOR",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EF4444",
+          "color": "#FF0000",
           "aci": 1
         },
         "raw_observations": [
@@ -6021,7 +7157,8 @@
           "curb_color": "red",
           "confidence": 0.84,
           "station_start_ft": 0.03,
-          "station_end_ft": 28.02
+          "station_end_ft": 28.02,
+          "length_ft": 28.0
         },
         "relationships": {
           "parent_curb_id": "sds:curb:648793_184149:8a4ba51628"
@@ -6030,11 +7167,11 @@
           "actions": [
             "snapped_to_parent_curb"
           ],
-          "standard_ref": "CA Vehicle Code \u00a721458 / LADOT Curb Paint",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
           "catalog_block_id": null,
-          "cad_layer": "E-CURB-COLOR",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
-          "color": "#EF4444",
+          "color": "#FF0000",
           "aci": 1
         },
         "raw_observations": [
@@ -6098,7 +7235,8 @@
           "curb_color": "yellow",
           "confidence": 0.82,
           "station_start_ft": 22.03,
-          "station_end_ft": 58.0
+          "station_end_ft": 58.0,
+          "length_ft": 36.0
         },
         "relationships": {
           "parent_curb_id": "sds:curb:648777_184144:d726b5d37d"
@@ -6107,9 +7245,9 @@
           "actions": [
             "snapped_to_parent_curb"
           ],
-          "standard_ref": "CA Vehicle Code \u00a721458 / LADOT Curb Paint",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
           "catalog_block_id": null,
-          "cad_layer": "E-CURB-COLOR",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
           "color": "#EAB308",
           "aci": 2
@@ -6175,7 +7313,8 @@
           "curb_color": "green",
           "confidence": 0.8,
           "station_start_ft": 32.02,
-          "station_end_ft": 62.0
+          "station_end_ft": 62.0,
+          "length_ft": 30.0
         },
         "relationships": {
           "parent_curb_id": "sds:curb:648793_184149:8a4ba51628"
@@ -6184,9 +7323,9 @@
           "actions": [
             "snapped_to_parent_curb"
           ],
-          "standard_ref": "CA Vehicle Code \u00a721458 / LADOT Curb Paint",
+          "standard_ref": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
           "catalog_block_id": null,
-          "cad_layer": "E-CURB-COLOR",
+          "cad_layer": "E-CURB",
           "linetype": "CONTINUOUS",
           "color": "#22C55E",
           "aci": 3

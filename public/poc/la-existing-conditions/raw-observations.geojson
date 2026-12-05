@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "schema": "sds.raw-observations.v1",
-  "feature_count": 83,
+  "feature_count": 92,
   "features": [
     {
       "type": "Feature",
@@ -507,6 +507,96 @@
       "type": "Feature",
       "id": "raw-12",
       "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2440365,
+            34.0521268
+          ],
+          [
+            -118.243977,
+            34.0521082
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-dwy-sw",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 18.2
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-13",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2434163,
+            34.0522734
+          ],
+          [
+            -118.2433437,
+            34.0522925
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-dwy-ne",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 22.3
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-14",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436185,
+            34.0520023
+          ],
+          [
+            -118.2435937,
+            34.0519584
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "curb",
+        "source_system": "municipal_gis",
+        "source_name": "LA BOE Mapped Curbs (2024)",
+        "source_id": "boe-dwy-se-s",
+        "authority_tier": 100,
+        "capture_date": "2024-06-15",
+        "confidence": 0.96,
+        "attributes": {
+          "subtype": "driveway",
+          "width_ft": 15.8
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-15",
+      "geometry": {
         "type": "Point",
         "coordinates": [
           -118.2435979,
@@ -530,7 +620,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-13",
+      "id": "raw-16",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -555,7 +645,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-14",
+      "id": "raw-17",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -579,7 +669,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-15",
+      "id": "raw-18",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -603,7 +693,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-16",
+      "id": "raw-19",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -628,7 +718,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-17",
+      "id": "raw-20",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -653,7 +743,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-18",
+      "id": "raw-21",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -678,7 +768,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-19",
+      "id": "raw-22",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -703,7 +793,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-20",
+      "id": "raw-23",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -728,127 +818,217 @@
     },
     {
       "type": "Feature",
-      "id": "raw-21",
+      "id": "raw-24",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
             -118.2441289,
-            34.052103
+            34.0521002
           ],
           [
             -118.243845,
-            34.0521035
+            34.0521008
           ]
         ]
       },
       "properties": {
         "asset_type": "sidewalk",
         "source_system": "municipal_gis",
-        "source_name": "NavigateLA Sidewalk Continuity",
+        "source_name": "NavigateLA Back of Sidewalk",
         "source_id": "navla-sw-s-w",
         "authority_tier": 100,
         "capture_date": "2024-08-20",
         "confidence": 0.96,
         "attributes": {
           "presence_state": "present",
-          "width_ft": 12.0
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "raw-22",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.2441294,
-            34.0522953
-          ],
-          [
-            -118.2438455,
-            34.0522959
-          ]
-        ]
-      },
-      "properties": {
-        "asset_type": "sidewalk",
-        "source_system": "municipal_gis",
-        "source_name": "NavigateLA Sidewalk Continuity",
-        "source_id": "navla-sw-n-w",
-        "authority_tier": 100,
-        "capture_date": "2024-08-20",
-        "confidence": 0.96,
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 12.0
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "raw-23",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243538,
-            34.0521042
-          ],
-          [
-            -118.2432706,
-            34.0521047
-          ]
-        ]
-      },
-      "properties": {
-        "asset_type": "sidewalk",
-        "source_system": "municipal_gis",
-        "source_name": "NavigateLA Sidewalk Continuity",
-        "source_id": "navla-sw-s-e",
-        "authority_tier": 100,
-        "capture_date": "2024-08-20",
-        "confidence": 0.96,
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 12.0
-        }
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "raw-24",
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -118.243555,
-            34.0522965
-          ],
-          [
-            -118.2432711,
-            34.052297
-          ]
-        ]
-      },
-      "properties": {
-        "asset_type": "sidewalk",
-        "source_system": "municipal_gis",
-        "source_name": "NavigateLA Sidewalk Continuity",
-        "source_id": "navla-sw-n-e",
-        "authority_tier": 100,
-        "capture_date": "2024-08-20",
-        "confidence": 0.96,
-        "attributes": {
-          "presence_state": "present",
-          "width_ft": 12.0
+          "width_ft": 10.0
         }
       }
     },
     {
       "type": "Feature",
       "id": "raw-25",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2441295,
+            34.0522981
+          ],
+          [
+            -118.2438455,
+            34.0522986
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-n-w",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-26",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435379,
+            34.0521014
+          ],
+          [
+            -118.2432705,
+            34.0521019
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-s-e",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-27",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.243555,
+            34.0522992
+          ],
+          [
+            -118.2432711,
+            34.0522998
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-n-e",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-28",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2438119,
+            34.0520734
+          ],
+          [
+            -118.2438114,
+            34.0519112
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-w-s",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-29",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435881,
+            34.0523266
+          ],
+          [
+            -118.2435886,
+            34.0524888
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-e-n",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-30",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435873,
+            34.0520601
+          ],
+          [
+            -118.2435869,
+            34.0519117
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "sidewalk",
+        "source_system": "municipal_gis",
+        "source_name": "NavigateLA Back of Sidewalk",
+        "source_id": "navla-sw-e-s",
+        "authority_tier": 100,
+        "capture_date": "2024-08-20",
+        "confidence": 0.96,
+        "attributes": {
+          "presence_state": "present",
+          "width_ft": 10.0
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-31",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -874,7 +1054,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-26",
+      "id": "raw-32",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -900,7 +1080,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-27",
+      "id": "raw-33",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -923,7 +1103,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-28",
+      "id": "raw-34",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -946,7 +1126,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-29",
+      "id": "raw-35",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -972,7 +1152,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-30",
+      "id": "raw-36",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -998,7 +1178,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-31",
+      "id": "raw-37",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1024,7 +1204,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-32",
+      "id": "raw-38",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1047,7 +1227,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-33",
+      "id": "raw-39",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1070,16 +1250,16 @@
     },
     {
       "type": "Feature",
-      "id": "raw-34",
+      "id": "raw-40",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2438094,
+            -118.2438127,
             34.0523509
           ],
           [
-            -118.2438098,
+            -118.2438131,
             34.0524883
           ]
         ]
@@ -1100,7 +1280,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-35",
+      "id": "raw-41",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1123,7 +1303,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-36",
+      "id": "raw-42",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1149,7 +1329,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-37",
+      "id": "raw-43",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1175,7 +1355,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-38",
+      "id": "raw-44",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1198,7 +1378,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-39",
+      "id": "raw-45",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1224,7 +1404,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-40",
+      "id": "raw-46",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1247,7 +1427,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-41",
+      "id": "raw-47",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1273,7 +1453,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-42",
+      "id": "raw-48",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1297,7 +1477,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-43",
+      "id": "raw-49",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1321,7 +1501,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-44",
+      "id": "raw-50",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1344,7 +1524,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-45",
+      "id": "raw-51",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1371,13 +1551,14 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
+          "lane_role": "bike_lane",
           "confidence": 0.77
         }
       }
     },
     {
       "type": "Feature",
-      "id": "raw-46",
+      "id": "raw-52",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1386,7 +1567,7 @@
             34.0521447
           ],
           [
-            -118.2438517,
+            -118.2438451,
             34.0521447
           ]
         ]
@@ -1404,18 +1585,19 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
+          "lane_role": "bike_lane",
           "confidence": 0.74
         }
       }
     },
     {
       "type": "Feature",
-      "id": "raw-47",
+      "id": "raw-53",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435483,
+            -118.2435549,
             34.0522553
           ],
           [
@@ -1437,13 +1619,14 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
+          "lane_role": "bike_lane",
           "confidence": 0.79
         }
       }
     },
     {
       "type": "Feature",
-      "id": "raw-48",
+      "id": "raw-54",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1470,13 +1653,14 @@
           "pattern": "solid",
           "color": "white",
           "width_in": 6,
+          "lane_role": "bike_lane",
           "confidence": 0.73
         }
       }
     },
     {
       "type": "Feature",
-      "id": "raw-49",
+      "id": "raw-55",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1485,7 +1669,7 @@
             34.0521717
           ],
           [
-            -118.2438584,
+            -118.2438485,
             34.0521722
           ]
         ]
@@ -1508,12 +1692,12 @@
     },
     {
       "type": "Feature",
-      "id": "raw-50",
+      "id": "raw-56",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435416,
+            -118.2435515,
             34.0522278
           ],
           [
@@ -1540,7 +1724,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-51",
+      "id": "raw-57",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1572,7 +1756,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-52",
+      "id": "raw-58",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1604,7 +1788,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-53",
+      "id": "raw-59",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1613,7 +1797,7 @@
             34.0521991
           ],
           [
-            -118.2438519,
+            -118.2438453,
             34.0521997
           ]
         ]
@@ -1636,12 +1820,12 @@
     },
     {
       "type": "Feature",
-      "id": "raw-54",
+      "id": "raw-60",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435481,
+            -118.2435316,
             34.0522003
           ],
           [
@@ -1668,7 +1852,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-55",
+      "id": "raw-61",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1678,7 +1862,7 @@
           ],
           [
             -118.2436996,
-            34.0520626
+            34.0520516
           ]
         ]
       },
@@ -1700,13 +1884,13 @@
     },
     {
       "type": "Feature",
-      "id": "raw-56",
+      "id": "raw-62",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
             -118.2437004,
-            34.0523374
+            34.0523429
           ],
           [
             -118.2437008,
@@ -1732,7 +1916,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-57",
+      "id": "raw-63",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1741,8 +1925,8 @@
             34.052131
           ],
           [
-            -118.2438552,
-            34.0521969
+            -118.243855,
+            34.0521612
           ]
         ]
       },
@@ -1750,13 +1934,13 @@
         "asset_type": "pavement_marking",
         "source_system": "aerial_cv",
         "source_name": "aerial_cv:rt-detr+sam2",
-        "source_id": "cv-stop-w",
+        "source_id": "cv-stop-w-a",
         "authority_tier": 50,
         "capture_date": "2025-03-28",
         "confidence": 0.87,
         "attributes": {
           "asset_type": "pavement_marking",
-          "pattern": "solid",
+          "pattern": "stop_bar",
           "color": "white",
           "width_in": 12,
           "confidence": 0.87
@@ -1765,13 +1949,46 @@
     },
     {
       "type": "Feature",
-      "id": "raw-58",
+      "id": "raw-64",
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -118.2435448,
-            34.0522031
+            -118.2438551,
+            34.0521722
+          ],
+          [
+            -118.2438551,
+            34.0521956
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-stop-w-b",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.85,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "stop_bar",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.85
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-65",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2435449,
+            34.0522044
           ],
           [
             -118.243545,
@@ -1789,7 +2006,7 @@
         "confidence": 0.87,
         "attributes": {
           "asset_type": "pavement_marking",
-          "pattern": "solid",
+          "pattern": "stop_bar",
           "color": "white",
           "width_in": 12,
           "confidence": 0.87
@@ -1798,7 +2015,73 @@
     },
     {
       "type": "Feature",
-      "id": "raw-59",
+      "id": "raw-66",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2436963,
+            34.0520654
+          ],
+          [
+            -118.2436237,
+            34.0520655
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-stop-s",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "stop_bar",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-67",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -118.2437763,
+            34.052329
+          ],
+          [
+            -118.2437037,
+            34.0523291
+          ]
+        ]
+      },
+      "properties": {
+        "asset_type": "pavement_marking",
+        "source_system": "aerial_cv",
+        "source_name": "aerial_cv:rt-detr+sam2",
+        "source_id": "cv-stop-n",
+        "authority_tier": 50,
+        "capture_date": "2025-03-28",
+        "confidence": 0.86,
+        "attributes": {
+          "asset_type": "pavement_marking",
+          "pattern": "stop_bar",
+          "color": "white",
+          "width_in": 12,
+          "confidence": 0.86
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raw-68",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1823,7 +2106,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-60",
+      "id": "raw-69",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1848,7 +2131,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-61",
+      "id": "raw-70",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1873,7 +2156,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-62",
+      "id": "raw-71",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -1898,7 +2181,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-63",
+      "id": "raw-72",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1930,7 +2213,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-64",
+      "id": "raw-73",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1962,7 +2245,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-65",
+      "id": "raw-74",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -1994,7 +2277,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-66",
+      "id": "raw-75",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2026,7 +2309,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-67",
+      "id": "raw-76",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2056,7 +2339,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-68",
+      "id": "raw-77",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2086,7 +2369,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-69",
+      "id": "raw-78",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2116,7 +2399,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-70",
+      "id": "raw-79",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2146,7 +2429,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-71",
+      "id": "raw-80",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2171,7 +2454,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-72",
+      "id": "raw-81",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2196,7 +2479,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-73",
+      "id": "raw-82",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2221,7 +2504,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-74",
+      "id": "raw-83",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2246,7 +2529,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-75",
+      "id": "raw-84",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2271,7 +2554,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-76",
+      "id": "raw-85",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2296,7 +2579,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-77",
+      "id": "raw-86",
       "geometry": {
         "type": "Point",
         "coordinates": [
@@ -2321,7 +2604,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-78",
+      "id": "raw-87",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2352,7 +2635,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-79",
+      "id": "raw-88",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2383,7 +2666,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-80",
+      "id": "raw-89",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2414,7 +2697,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-81",
+      "id": "raw-90",
       "geometry": {
         "type": "LineString",
         "coordinates": [
@@ -2445,7 +2728,7 @@
     },
     {
       "type": "Feature",
-      "id": "raw-82",
+      "id": "raw-91",
       "geometry": {
         "type": "LineString",
         "coordinates": [

@@ -1,7 +1,13 @@
 """Engineering geometry normalization & reconstruction layer for SDS existing-conditions assets.
 
 Converts raw GIS/OSM/Mapillary/CV observations into clean, standardized CAD-ready engineering geometry
-without inventing missing infrastructure or redesigning observed nonstandard conditions.
+following LADOT Drafting Standards for Striping and Signal Plans (Feb 2005, Plates 8–16):
+- Back-of-sidewalk lines meet cleanly behind intersection corners with zero gaps.
+- Driveways are rebuilt as straight, 90-degree perpendicular wings connecting curb face to back of sidewalk.
+- Curb ramps reach the curb line cleanly and use standard LADOT radiating ramp plan geometry.
+- Stop bars span cleanly with zero gaps; DYCL and lane lines meet stop bars/crosswalks cleanly without
+  gaps and without passing perpendicularly through another line.
+- All engineering dimensions, radii, widths, and lengths are rounded globally to 0.5 or 0.0 ft.
 """
 from __future__ import annotations
 
@@ -16,9 +22,13 @@ from .geo import (
     douglas_peucker,
     epsg2229_to_wgs84,
     fit_circle_least_squares,
+    line_intersection_2d,
     offset_polyline,
     oriented_rectangle,
     point_to_segment_projection,
+    ray_to_segment_intersection,
+    round_half,
+    segment_intersection_2d,
     wgs84_to_epsg2229,
 )
 from .schema import ASSET_TAXONOMY, CURB_COLOR_STYLE, resolve_catalog_block, resolve_mutcd_sign
@@ -32,15 +42,53 @@ def _to_ll(pts: list[tuple[float, float]]) -> list[list[float]]:
     return [[round(lon, 7), round(lat, 7)] for lon, lat in (epsg2229_to_wgs84(x, y) for x, y in pts)]
 
 
+def _polyline_segments_xy(asset: dict[str, Any]) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    g = asset.get("geometry") or {}
+    gt = g.get("type")
+    segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    if gt == "LineString" and len(g.get("coordinates", [])) >= 2:
+        pts = _to_xy(g["coordinates"])
+        for i in range(len(pts) - 1):
+            if dist_ft(pts[i], pts[i + 1]) > 0.05:
+                segs.append((pts[i], pts[i + 1]))
+    elif gt == "MultiLineString":
+        for line in g.get("coordinates", []):
+            if len(line) >= 2:
+                pts = _to_xy(line)
+                for i in range(len(pts) - 1):
+                    if dist_ft(pts[i], pts[i + 1]) > 0.05:
+                        segs.append((pts[i], pts[i + 1]))
+    return segs
+
+
+def _sample_curb_xy(asset: dict[str, Any]) -> list[tuple[float, float]]:
+    """Return dense XY polyline along a curb (including circular-arc curb return sampling)."""
+    g = asset.get("geometry") or {}
+    if g.get("type") != "LineString" or len(g.get("coordinates", [])) < 2:
+        return []
+    pts = _to_xy(g["coordinates"])
+    norm = asset.get("normalized") or {}
+    arc = norm.get("curb_return_arc")
+    bulges = norm.get("bulges") or []
+    if arc and len(pts) == 2 and bulges and abs(bulges[0]) > 1e-5:
+        cx, cy = arc["center_epsg2229_ft"]
+        r = math.hypot(pts[0][0] - cx, pts[0][1] - cy)
+        a0 = math.atan2(pts[0][1] - cy, pts[0][0] - cx)
+        sweep = 4.0 * math.atan(bulges[0])
+        steps = 16
+        return [(cx + r * math.cos(a0 + sweep * k / steps), cy + r * math.sin(a0 + sweep * k / steps)) for k in range(steps + 1)]
+    return pts
+
+
 def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Bridge collinear faded solid line fragments across small wear gaps (<=12 ft).
-    Never converts observed broken/dashed markings into solid lines."""
+    """Bridge collinear faded solid line fragments across small wear gaps (<=12 ft) and merge
+    gapped stop bars (<=15 ft). Never converts observed broken/dashed markings into solid lines."""
     solids: list[dict[str, Any]] = []
     others: list[dict[str, Any]] = []
     for m in markings:
         attrs = m["attributes"]
         pat = str(attrs.get("pattern") or "").lower()
-        if m["geometry"]["type"] == "LineString" and pat in ("solid", "faded_solid", "double_yellow"):
+        if m["geometry"]["type"] == "LineString" and pat in ("solid", "faded_solid", "double_yellow", "stop_bar", "limit_line"):
             solids.append(m)
         else:
             others.append(m)
@@ -54,6 +102,7 @@ def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[st
         b_attrs = base["attributes"]
         b_color = str(b_attrs.get("color") or "white").lower()
         b_pat = str(b_attrs.get("pattern") or "solid").lower()
+        max_gap = 15.0 if b_pat in ("stop_bar", "limit_line") else 12.0
         pts = douglas_peucker(_to_xy(base["geometry"]["coordinates"]), 0.12)
         if len(pts) < 2:
             merged.append(base)
@@ -79,7 +128,6 @@ def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[st
                 c_hdg = bearing_deg(c_pts[0], c_pts[-1])
                 if angle_diff_deg(b_hdg, c_hdg, undirected=True) > 6.0:
                     continue
-                # Check end-to-end wear gap <= 12 ft and lateral offset <= 0.75 ft
                 pairs = [
                     (pts[-1], c_pts[0], lambda: pts + c_pts),
                     (pts[-1], c_pts[-1], lambda: pts + list(reversed(c_pts))),
@@ -88,8 +136,7 @@ def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[st
                 ]
                 for ea, eb, join_fn in pairs:
                     gap = dist_ft(ea, eb)
-                    if gap <= 12.0:
-                        # Verify collinearity (lateral deviation of eb from base axis)
+                    if gap <= max_gap:
                         rad = math.radians(b_hdg)
                         ux, uy = math.sin(rad), math.cos(rad)
                         lat_err = abs((eb[0] - ea[0]) * uy - (eb[1] - ea[1]) * ux)
@@ -109,10 +156,492 @@ def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[st
         rec["geometry"] = {"type": "LineString", "coordinates": _to_ll(pts)}
         rec.setdefault("_norm_notes", [])
         if bridged:
-            rec["_norm_notes"].append("faded_solid_bridged")
+            rec["_norm_notes"].append("stop_bar_gap_closed" if b_pat in ("stop_bar", "limit_line") else "faded_solid_bridged")
         merged.append(rec)
 
     return merged + others
+
+
+def _crosswalk_barrier_edges(crosswalks: list[dict[str, Any]]) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """Return both outer boundary lines of every crosswalk so striping never passes through crosswalks."""
+    barriers: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    for cw in crosswalks:
+        attrs = cw["attributes"]
+        width_ft = round_half(float(attrs.get("width_ft") or 10.0))
+        g = cw["geometry"]
+        if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
+            pts = _to_xy(g["coordinates"])
+            a, b = pts[0], pts[-1]
+        else:
+            cx, cy = cw["centroid_xy_ft"]
+            hdg = float(attrs.get("bearing_deg") or 90.0)
+            span = round_half(float(attrs.get("length_ft") or 36.0))
+            rad = math.radians(hdg)
+            a = (cx - math.sin(rad) * span / 2.0, cy - math.cos(rad) * span / 2.0)
+            b = (cx + math.sin(rad) * span / 2.0, cy + math.cos(rad) * span / 2.0)
+        hdg = bearing_deg(a, b)
+        rad = math.radians(hdg)
+        vx, vy = math.cos(rad), -math.sin(rad)
+        for sign in (-1.0, 1.0):
+            off = sign * (width_ft / 2.0)
+            barriers.append(((a[0] + vx * off, a[1] + vy * off), (b[0] + vx * off, b[1] + vy * off)))
+    return barriers
+
+
+def _enforce_striping_topology(
+    markings: list[dict[str, Any]],
+    crosswalks: list[dict[str, Any]],
+) -> None:
+    """Enforce strict LADOT / CA MUTCD striping topology rules:
+    1. Stop bars have zero gaps and connect cleanly to adjacent DYCL centerlines without crossing.
+    2. DYCL never stops short in a floating gap and never passes perpendicularly through a stop bar or crosswalk.
+    3. Longitudinal lane/bike/solid markings never extend perpendicularly through stop bars or crosswalks."""
+    stop_bars = [
+        m for m in markings
+        if m["geometry"]["type"] == "LineString"
+        and str(m["attributes"].get("pattern") or "").lower() in ("stop_bar", "limit_line")
+        and len(m["geometry"]["coordinates"]) >= 2
+    ]
+    dycls = [
+        m for m in markings
+        if m["geometry"]["type"] == "LineString"
+        and str(m["attributes"].get("pattern") or "").lower() == "double_yellow"
+        and len(m["geometry"]["coordinates"]) >= 2
+    ]
+
+    # Step 1: Snap stop bar ends cleanly to any nearby DYCL axis (close small gaps, trim overshoots)
+    dycl_lines_xy = [douglas_peucker(_to_xy(d["geometry"]["coordinates"]), 0.15) for d in dycls]
+    for sb in stop_bars:
+        pts = douglas_peucker(_to_xy(sb["geometry"]["coordinates"]), 0.12)
+        if len(pts) < 2:
+            continue
+        a, b = pts[0], pts[-1]
+        sb_hdg = bearing_deg(a, b)
+        changed = False
+        for d_pts in dycl_lines_xy:
+            if len(d_pts) < 2:
+                continue
+            d_hdg = bearing_deg(d_pts[0], d_pts[-1])
+            if angle_diff_deg(sb_hdg, d_hdg, undirected=True) < 45.0:
+                continue
+            hit = line_intersection_2d(a, b, d_pts[0], d_pts[-1])
+            if hit is None:
+                continue
+            hx, hy, t, _ = hit
+            # Verify intersection is near the approach (within 18 ft of DYCL endpoint)
+            if min(dist_ft((hx, hy), d_pts[0]), dist_ft((hx, hy), d_pts[-1])) > 24.0:
+                continue
+            L = dist_ft(a, b)
+            if L < 2.0:
+                continue
+            # Extend stop bar to touch DYCL cleanly if gap <= 6 ft
+            if -6.0 / L <= t < 0.0:
+                a = (hx, hy)
+                changed = True
+            elif 1.0 < t <= 1.0 + 6.0 / L:
+                b = (hx, hy)
+                changed = True
+            # Trim stop bar if it barely overshoots past DYCL into opposing lanes (<= 6 ft overshoot)
+            elif 0.0 < t <= min(0.25, 6.0 / L):
+                a = (hx, hy)
+                changed = True
+            elif max(0.75, 1.0 - 6.0 / L) <= t < 1.0:
+                b = (hx, hy)
+                changed = True
+        if changed:
+            sb["geometry"] = {"type": "LineString", "coordinates": _to_ll([a, b])}
+            sb.setdefault("_norm_notes", []).append("stop_bar_closed_no_gap")
+
+    # Step 2: Build transverse barriers (all stop bars + crosswalk outer boundaries)
+    transverse_barriers: list[tuple[tuple[float, float], tuple[float, float], str]] = []
+    for sb in stop_bars:
+        pts = _to_xy(sb["geometry"]["coordinates"])
+        if len(pts) >= 2:
+            transverse_barriers.append((pts[0], pts[-1], "stop_bar"))
+    for ba, bb in _crosswalk_barrier_edges(crosswalks):
+        transverse_barriers.append((ba, bb, "crosswalk"))
+
+    if not transverse_barriers:
+        return
+
+    # Step 3: Trim & terminate every longitudinal striping line cleanly at transverse barriers
+    for m in markings:
+        attrs = m["attributes"]
+        pat = str(attrs.get("pattern") or "").lower()
+        if m["geometry"]["type"] != "LineString" or pat in ("stop_bar", "limit_line") or attrs.get("symbol_type"):
+            continue
+        pts = douglas_peucker(_to_xy(m["geometry"]["coordinates"]), 0.12)
+        if len(pts) < 2:
+            continue
+        p0, p1 = pts[0], pts[-1]
+        m_len = dist_ft(p0, p1)
+        if m_len < 1.0:
+            continue
+        m_hdg = bearing_deg(p0, p1)
+        is_dycl = pat == "double_yellow"
+        is_solid = pat in ("solid", "faded_solid", "double_yellow")
+        max_extend = 24.0 if is_dycl else (12.0 if is_solid else 0.0)
+        notes = m.setdefault("_norm_notes", [])
+
+        # Check each barrier for (a) perpendicular crossing to trim or (b) nearby gap to close
+        best_trim_start: float | None = None  # t in (0, 0.45] to move p0 forward
+        best_trim_end: float | None = None    # t in [0.55, 1.0) to move p1 backward
+        best_ext_start: tuple[float, float, float] | None = None  # (dist, hx, hy)
+        best_ext_end: tuple[float, float, float] | None = None    # (dist, hx, hy)
+
+        for ba, bb, b_kind in transverse_barriers:
+            b_hdg = bearing_deg(ba, bb)
+            # Only interact with approximately perpendicular lines (>= 45 deg angle difference)
+            if angle_diff_deg(m_hdg, b_hdg, undirected=True) < 45.0:
+                continue
+            hit = line_intersection_2d(p0, p1, ba, bb)
+            if hit is None:
+                continue
+            hx, hy, t, u = hit
+            b_len = max(1e-6, dist_ft(ba, bb))
+            # Allow a small margin (3 ft) on barrier ends so DYCL on road centerline meets half-width stop bars
+            u_margin = (3.5 if is_dycl else 1.5) / b_len
+            if not (-u_margin <= u <= 1.0 + u_margin):
+                continue
+
+            if 0.001 < t < 0.999:
+                # Line passes perpendicularly THROUGH the stop bar / crosswalk -> trim cleanly!
+                if t <= 0.45:
+                    if best_trim_start is None or t > best_trim_start:
+                        best_trim_start = t
+                elif t >= 0.55:
+                    if best_trim_end is None or t < best_trim_end:
+                        best_trim_end = t
+            elif max_extend > 0.0:
+                if t <= 0.001:
+                    gap = abs(t) * m_len
+                    if 0.05 < gap <= max_extend:
+                        if best_ext_start is None or gap < best_ext_start[0]:
+                            best_ext_start = (gap, hx, hy)
+                elif t >= 0.999:
+                    gap = (t - 1.0) * m_len
+                    if 0.05 < gap <= max_extend:
+                        if best_ext_end is None or gap < best_ext_end[0]:
+                            best_ext_end = (gap, hx, hy)
+
+        new_p0, new_p1 = p0, p1
+        trimmed = False
+        extended = False
+        if best_trim_start is not None:
+            new_p0 = (p0[0] + best_trim_start * (p1[0] - p0[0]), p0[1] + best_trim_start * (p1[1] - p0[1]))
+            trimmed = True
+        elif best_ext_start is not None:
+            new_p0 = (best_ext_start[1], best_ext_start[2])
+            extended = True
+
+        if best_trim_end is not None:
+            new_p1 = (p0[0] + best_trim_end * (p1[0] - p0[0]), p0[1] + best_trim_end * (p1[1] - p0[1]))
+            trimmed = True
+        elif best_ext_end is not None:
+            new_p1 = (best_ext_end[1], best_ext_end[2])
+            extended = True
+
+        if (trimmed or extended) and dist_ft(new_p0, new_p1) >= 2.0:
+            m["geometry"] = {"type": "LineString", "coordinates": _to_ll([new_p0, new_p1])}
+            if trimmed:
+                notes.append("trimmed_at_perpendicular_line")
+            if extended:
+                notes.append("dycl_terminated_cleanly_no_gap" if is_dycl else "terminated_at_stop_bar")
+
+
+def _overhaul_back_of_sidewalk(assets: list[dict[str, Any]]) -> None:
+    """Overhaul back-of-sidewalk lines so collinear gaps close and perpendicular segments
+    meet cleanly at exact corner points behind every curb return (zero corner gaps)."""
+    sw_list = [
+        a for a in assets
+        if a["asset_type"] == "sidewalk"
+        and a["attributes"].get("presence_state", "present") == "present"
+        and a["geometry"]["type"] == "LineString"
+        and len(a["geometry"]["coordinates"]) >= 2
+    ]
+    if not sw_list:
+        return
+
+    xy_list = [douglas_peucker(_to_xy(a["geometry"]["coordinates"]), 0.15) for a in sw_list]
+    closed_flags = [False] * len(sw_list)
+
+    # Connect every pair of approaching corner endpoints behind curb returns
+    n = len(sw_list)
+    for i in range(n):
+        pi = xy_list[i]
+        if len(pi) < 2:
+            continue
+        for j in range(i + 1, n):
+            pj = xy_list[j]
+            if len(pj) < 2:
+                continue
+            # Check all 4 endpoint combinations (end_idx in {0, -1})
+            best_pair = None
+            best_score = 1e9
+            for ei in (0, -1):
+                vi = pi[ei]
+                vi_prev = pi[1] if ei == 0 else pi[-2]
+                # Outward ray from vi_prev -> vi
+                di_x, di_y = vi[0] - vi_prev[0], vi[1] - vi_prev[1]
+                li = math.hypot(di_x, di_y)
+                if li < 1.0:
+                    continue
+                for ej in (0, -1):
+                    vj = pj[ej]
+                    vj_prev = pj[1] if ej == 0 else pj[-2]
+                    dj_x, dj_y = vj[0] - vj_prev[0], vj[1] - vj_prev[1]
+                    lj = math.hypot(dj_x, dj_y)
+                    if lj < 1.0:
+                        continue
+                    end_gap = dist_ft(vi, vj)
+                    if end_gap > 70.0 or end_gap < 0.05:
+                        continue
+                    ang = angle_diff_deg(bearing_deg(vi_prev, vi), bearing_deg(vj_prev, vj), undirected=True)
+                    if 45.0 <= ang <= 135.0:
+                        hit = line_intersection_2d(vi_prev, vi, vj_prev, vj)
+                        if hit is None:
+                            continue
+                        cx, cy, t, u = hit
+                        ext_i = (t - 1.0) * li
+                        ext_j = (u - 1.0) * lj
+                        # Corner point must lie on forward extension (or within 2 ft trim) and <= 45 ft away
+                        if -2.0 <= ext_i <= 45.0 and -2.0 <= ext_j <= 45.0:
+                            score = abs(ext_i) + abs(ext_j)
+                            if score < best_score:
+                                best_score = score
+                                best_pair = (ei, ej, (cx, cy))
+            if best_pair is not None:
+                ei, ej, corner = best_pair
+                if ei == 0:
+                    pi[0] = corner
+                else:
+                    pi[-1] = corner
+                if ej == 0:
+                    pj[0] = corner
+                else:
+                    pj[-1] = corner
+                closed_flags[i] = True
+                closed_flags[j] = True
+
+    for idx, a in enumerate(sw_list):
+        a["geometry"] = {"type": "LineString", "coordinates": _to_ll(xy_list[idx])}
+        if closed_flags[idx]:
+            a.setdefault("_norm_notes", []).append("back_of_sidewalk_corner_closed")
+
+
+def _nearest_curb_projection(
+    pt: tuple[float, float],
+    curb_polylines: list[list[tuple[float, float]]],
+) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float], float] | None:
+    """Return (proj_pt, unit_tangent, unit_normal, dist_ft) for the closest curb segment."""
+    best = None
+    best_d = 1e9
+    for pts in curb_polylines:
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            L = dist_ft(a, b)
+            if L < 0.2:
+                continue
+            proj, d, _ = point_to_segment_projection(pt, a, b)
+            if d < best_d:
+                best_d = d
+                tx, ty = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+                nx, ny = -ty, tx
+                best = (proj, (tx, ty), (nx, ny), d)
+    return best
+
+
+def _recreate_driveways(
+    assets: list[dict[str, Any]],
+    curb_polylines: list[list[tuple[float, float]]],
+    sidewalk_segments: list[tuple[tuple[float, float], tuple[float, float]]],
+) -> None:
+    """Overhaul and recreate every driveway as straight 90-degree perpendicular lines between
+    the curb face and the back-of-sidewalk line, with LADOT Plate 13 bowtie diagonals."""
+    for a in assets:
+        if a["asset_type"] != "curb":
+            continue
+        attrs = a["attributes"]
+        if str(attrs.get("subtype") or "").lower() != "driveway" and not attrs.get("is_driveway"):
+            continue
+
+        # Determine driveway center and approximate opening width from input geometry or attributes
+        g = a["geometry"]
+        raw_width = float(attrs.get("width_ft") or 16.0)
+        if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
+            pts = _to_xy(g["coordinates"])
+            cx = sum(p[0] for p in pts) / len(pts)
+            cy = sum(p[1] for p in pts) / len(pts)
+            if "width_ft" not in attrs:
+                raw_width = max(10.0, min(36.0, dist_ft(pts[0], pts[-1])))
+        elif g["type"] == "MultiLineString" and g["coordinates"]:
+            all_pts = [p for seg in g["coordinates"] for p in _to_xy(seg)]
+            cx = sum(p[0] for p in all_pts) / len(all_pts)
+            cy = sum(p[1] for p in all_pts) / len(all_pts)
+        else:
+            cx, cy = a["centroid_xy_ft"]
+
+        width_ft = max(10.0, min(36.0, round_half(raw_width)))
+        curb_hit = _nearest_curb_projection((cx, cy), curb_polylines)
+        if curb_hit is None:
+            continue
+        proj, (tx, ty), (nx, ny), _ = curb_hit
+
+        # Pick which normal direction (+n or -n) faces the back-of-sidewalk line
+        best_dir = (nx, ny)
+        best_sw_hit = None
+        best_sw_dist = 1e9
+        for sign in (1.0, -1.0):
+            dn = (nx * sign, ny * sign)
+            for sa, sb in sidewalk_segments:
+                hit = ray_to_segment_intersection(proj, dn, sa, sb, max_dist_ft=25.0)
+                if hit is not None and 2.5 <= hit[2] < best_sw_dist:
+                    best_sw_dist = hit[2]
+                    best_dir = dn
+                    best_sw_hit = (sa, sb, hit[2])
+
+        nx, ny = best_dir
+        half_w = width_ft / 2.0
+        c1 = (proj[0] - tx * half_w, proj[1] - ty * half_w)
+        c2 = (proj[0] + tx * half_w, proj[1] + ty * half_w)
+
+        # Cast exact 90-degree perpendicular rays from both curb wing roots to back of sidewalk
+        fallback_depth = round_half(best_sw_dist) if best_sw_hit is not None else 10.0
+
+        def cast_to_sidewalk(origin: tuple[float, float]) -> tuple[tuple[float, float], float]:
+            best_pt = None
+            best_d = 1e9
+            best_ang = 90.0
+            for sa, sb in sidewalk_segments:
+                hit = ray_to_segment_intersection(origin, (nx, ny), sa, sb, max_dist_ft=25.0)
+                if hit is not None and 2.5 <= hit[2] < best_d:
+                    best_d = hit[2]
+                    best_pt = (hit[0], hit[1])
+                    sw_hdg = bearing_deg(sa, sb)
+                    wing_hdg = bearing_deg(origin, best_pt)
+                    best_ang = round_half(angle_diff_deg(wing_hdg, sw_hdg, undirected=True))
+            if best_pt is not None:
+                return best_pt, best_ang
+            return (origin[0] + nx * fallback_depth, origin[1] + ny * fallback_depth), 90.0
+
+        s1, ang1 = cast_to_sidewalk(c1)
+        s2, ang2 = cast_to_sidewalk(c2)
+        depth_ft = round_half(0.5 * (dist_ft(c1, s1) + dist_ft(c2, s2)))
+
+        # Standard LADOT Geometric Driveway symbol (Plate 13):
+        # Two straight 90-deg wing lines (c1->s1, c2->s2) + interior bowtie X diagonals (c1->s2, c2->s1)
+        lines_xy = [
+            [c1, s1],
+            [c2, s2],
+            [c1, s2],
+            [c2, s1],
+        ]
+        a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in lines_xy]}
+        attrs["width_ft"] = width_ft
+        attrs["depth_ft"] = depth_ft
+        attrs["angle_curb_deg"] = 90.0
+        attrs["angle_sidewalk_deg"] = round_half(0.5 * (ang1 + ang2))
+        a["normalized"] = {
+            "actions": ["driveway_rebuilt_90deg_curb_to_sidewalk", "ladot_driveway_symbol"],
+            "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway — E-CURB, White ACI 7, 90° curb to back of sidewalk)",
+            "catalog_block_id": None,
+            "cad_layer": "E-CURB",
+            "linetype": "CONTINUOUS",
+            "width_ft": width_ft,
+            "depth_ft": depth_ft,
+            "angle_curb_deg": 90.0,
+            "angle_sidewalk_deg": round_half(0.5 * (ang1 + ang2)),
+            "color": "#FFFFFF",
+            "aci": 7,
+        }
+
+
+def _normalize_curb_ramps(
+    assets: list[dict[str, Any]],
+    curb_polylines: list[list[tuple[float, float]]],
+    sidewalk_segments: list[tuple[tuple[float, float], tuple[float, float]]],
+) -> None:
+    """Snap every curb ramp to reach the curb face line cleanly (0.0 ft gap) and draw
+    standard LADOT Plate 13 Handicapped Access Ramp radiating plan geometry."""
+    for a in assets:
+        if a["asset_type"] != "curb_ramp":
+            continue
+        attrs = a["attributes"]
+        cx, cy = a["centroid_xy_ft"]
+        curb_hit = _nearest_curb_projection((cx, cy), curb_polylines)
+
+        lip_w = round_half(float(attrs.get("width_ft") or 4.0))
+        lip_w = max(4.0, min(6.0, lip_w))
+
+        if curb_hit is not None:
+            p_curb, (tx, ty), (nx, ny), snap_dist = curb_hit
+            # Orient outward normal into sidewalk (toward nearest back-of-sidewalk segment)
+            best_dir = (nx, ny)
+            sw_depth = 8.0
+            found_sw = False
+            for sign in (1.0, -1.0):
+                dn = (nx * sign, ny * sign)
+                for sa, sb in sidewalk_segments:
+                    hit = ray_to_segment_intersection(p_curb, dn, sa, sb, max_dist_ft=28.0)
+                    if hit is not None and 2.5 <= hit[2] < sw_depth + 12.0:
+                        if not found_sw or hit[2] < sw_depth:
+                            sw_depth = hit[2]
+                            best_dir = dn
+                            found_sw = True
+            if not found_sw:
+                # Fallback: point from curb toward original ramp centroid (sidewalk side)
+                vx, vy = cx - p_curb[0], cy - p_curb[1]
+                if vx * nx + vy * ny < 0:
+                    best_dir = (-nx, -ny)
+            nx, ny = best_dir
+            depth_ft = max(3.5, min(5.5, round_half(min(4.5, max(3.5, sw_depth - 1.5)))))
+            flare_w = round_half(lip_w + 3.0)
+
+            # Standard LADOT Plate 13 Curb Ramp fan geometry touching curb line at p_curb:
+            # - Flush lip directly on curb line (c_left -> c_right)
+            # - Back throat/landing line inside sidewalk (b_left -> b_right)
+            # - Outer flared wings (c_flare_l -> b_left, c_flare_r -> b_right) + 3 inner ramp lines reaching curb
+            c_left = (p_curb[0] - tx * (lip_w / 2.0), p_curb[1] - ty * (lip_w / 2.0))
+            c_right = (p_curb[0] + tx * (lip_w / 2.0), p_curb[1] + ty * (lip_w / 2.0))
+            c_fl_l = (p_curb[0] - tx * (flare_w / 2.0), p_curb[1] - ty * (flare_w / 2.0))
+            c_fl_r = (p_curb[0] + tx * (flare_w / 2.0), p_curb[1] + ty * (flare_w / 2.0))
+            b_ctr = (p_curb[0] + nx * depth_ft, p_curb[1] + ny * depth_ft)
+            b_left = (b_ctr[0] - tx * (lip_w / 2.0), b_ctr[1] - ty * (lip_w / 2.0))
+            b_right = (b_ctr[0] + tx * (lip_w / 2.0), b_ctr[1] + ty * (lip_w / 2.0))
+            b_mid = b_ctr
+
+            ramp_lines = [
+                [c_fl_l, c_fl_r],  # flush along curb lip
+                [b_left, b_right],  # top of ramp / landing edge
+                [c_fl_l, b_left],  # left flared wing reaching curb
+                [c_fl_r, b_right],  # right flared wing reaching curb
+                [c_left, b_left],  # left ramp cheek
+                [p_curb, b_mid],   # center ramp slope ray reaching curb
+                [c_right, b_right],  # right ramp cheek
+            ]
+            a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
+            a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
+            attrs["width_ft"] = lip_w
+            attrs["depth_ft"] = depth_ft
+            attrs["reaches_curb_line"] = True
+            attrs["curb_gap_ft"] = 0.0
+            attrs["snap_adjustment_ft"] = round_half(snap_dist)
+            actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol"]
+        else:
+            attrs["reaches_curb_line"] = False
+            actions = ["curb_ramp_no_nearby_curb"]
+
+        a["normalized"] = {
+            "actions": actions,
+            "standard_ref": "LADOT CAD Standards Plate 8 & 13 / LA BOE S-442 / ADA Ch. 4 Curb Ramp",
+            "catalog_block_id": None,
+            "cad_layer": "E-CURB",
+            "linetype": "CONTINUOUS",
+            "width_ft": lip_w,
+            "reaches_curb_line": bool(attrs.get("reaches_curb_line")),
+            "color": "#FFFFFF",
+            "aci": 7,
+        }
 
 
 def _normalize_pavement_marking(asset: dict[str, Any]) -> None:
@@ -121,58 +650,75 @@ def _normalize_pavement_marking(asset: dict[str, Any]) -> None:
     pat = str(attrs.get("pattern") or "").lower()
     sym = attrs.get("symbol_type")
 
-    # 1. Pavement arrows & legends -> bind official SDS Caltrans A24A-E catalog block
+    # 1. Pavement arrows & legends -> bind official SDS Caltrans A24A-E catalog block on LADOT E-STRP
     if sym:
         block = resolve_catalog_block("pavement_marking", attrs)
         asset["normalized"] = {
             "actions": notes + ["snapped_to_official_marking_block"],
-            "standard_ref": "CA MUTCD Ch. 3B / Caltrans Standard Plans A24A-A24E",
+            "standard_ref": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
             "catalog_block_id": block,
-            "cad_layer": "E-PMARK",
+            "cad_layer": "E-STRP",
             "linetype": "CONTINUOUS",
-            "color": "#FFFFFF",
-            "aci": 7,
+            "color": "#FF00FF",
+            "aci": 6,
         }
         return
 
     if asset["geometry"]["type"] != "LineString" or len(asset["geometry"]["coordinates"]) < 2:
         asset["normalized"] = {
             "actions": notes,
-            "standard_ref": "CA MUTCD Ch. 3B",
+            "standard_ref": "LADOT CAD Standards Plate 9 (E-STRP, Magenta ACI 6)",
             "catalog_block_id": None,
-            "cad_layer": "E-PMARK",
+            "cad_layer": "E-STRP",
             "linetype": "CONTINUOUS",
-            "color": "#FFFFFF",
-            "aci": 7,
+            "color": "#FF00FF",
+            "aci": 6,
         }
         return
 
     pts = douglas_peucker(_to_xy(asset["geometry"]["coordinates"]), 0.15)
-    color_name = str(attrs.get("color") or ("yellow" if "yellow" in pat else "white")).lower()
-    hex_col, aci = ("#FACC15", 2) if color_name == "yellow" else ("#FFFFFF", 7)
+    length_ft = round_half(sum(dist_ft(pts[i], pts[i + 1]) for i in range(len(pts) - 1)))
+    attrs["length_ft"] = length_ft
 
-    # 2. Double-yellow centerline -> paired parallel lines spaced 4 in (0.333 ft -> ±0.167 ft)
+    # 2. Double-yellow centerline (DYCL) -> paired parallel lines spaced 4 in (0.333 ft) on LADOT E-STRP
     if pat == "double_yellow":
         left_line = offset_polyline(pts, -0.167)
         right_line = offset_polyline(pts, 0.167)
         asset["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(left_line), _to_ll(right_line)]}
         asset["normalized"] = {
             "actions": notes + ["double_yellow_paired"],
-            "standard_ref": "CA MUTCD Detail 21/22 (two 4-in yellow lines, 4-in gap)",
+            "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL — E-STRP, Magenta ACI 6)",
             "catalog_block_id": None,
-            "cad_layer": "E-PMARK-CL",
+            "cad_layer": "E-STRP",
             "linetype": "CONTINUOUS",
             "width_in": 4.0,
             "pair_gap_in": 4.0,
-            "color": "#FACC15",
-            "aci": 2,
+            "length_ft": length_ft,
+            "color": "#FF00FF",
+            "aci": 6,
         }
         return
 
-    # 3. Broken / dashed lane lines -> clean uniform dash/gap pattern along observed axis (NEVER made solid)
+    # 3. Stop bar / limit line -> solid continuous line on LADOT E-STRP, zero gaps
+    if pat in ("stop_bar", "limit_line"):
+        asset["geometry"] = {"type": "LineString", "coordinates": _to_ll(pts)}
+        asset["normalized"] = {
+            "actions": notes + ["stop_bar_continuous"],
+            "standard_ref": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line — E-STRP, Magenta ACI 6)",
+            "catalog_block_id": None,
+            "cad_layer": "E-STRP",
+            "linetype": "CONTINUOUS",
+            "width_in": float(attrs.get("width_in") or 12.0),
+            "length_ft": length_ft,
+            "color": "#FF00FF",
+            "aci": 6,
+        }
+        return
+
+    # 4. Broken / dashed lane lines -> clean uniform dash/gap pattern (NEVER made solid)
     if pat in ("broken", "dashed", "bike_dashed", "lane_line"):
-        dash_ft = float(attrs.get("dash_ft") or (4.0 if pat == "bike_dashed" else 7.0))
-        gap_ft = float(attrs.get("gap_ft") or (8.0 if pat == "bike_dashed" else 17.0))
+        dash_ft = round_half(float(attrs.get("dash_ft") or (4.0 if pat == "bike_dashed" else 7.0)))
+        gap_ft = round_half(float(attrs.get("gap_ft") or (8.0 if pat == "bike_dashed" else 17.0)))
         a, b = pts[0], pts[-1]
         total_len = dist_ft(a, b)
         ux = (b[0] - a[0]) / max(1e-6, total_len)
@@ -190,36 +736,39 @@ def _normalize_pavement_marking(asset: dict[str, Any]) -> None:
         lt = "BIKELN" if pat == "bike_dashed" else "LANELN"
         asset["normalized"] = {
             "actions": notes + ["broken_pattern_regularized"],
-            "standard_ref": "CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')" if pat != "bike_dashed" else "CA MUTCD Detail 39A (4' stripe / 8' gap)",
+            "standard_ref": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
             "catalog_block_id": None,
-            "cad_layer": "E-PMARK",
+            "cad_layer": "E-STRP",
             "linetype": lt,
             "dash_ft": dash_ft,
             "gap_ft": gap_ft,
-            "color": hex_col,
-            "aci": aci,
+            "length_ft": length_ft,
+            "color": "#FF00FF",
+            "aci": 6,
         }
         return
 
-    # 4. Solid line
+    # 5. Solid line
+    lt = "BIKELN" if "bike" in str(attrs.get("lane_role") or "").lower() else "CONTINUOUS"
     asset["geometry"] = {"type": "LineString", "coordinates": _to_ll(pts)}
     asset["normalized"] = {
         "actions": notes + ["polyline_simplified"],
-        "standard_ref": "CA MUTCD Ch. 3B / LADOT MPP 531",
+        "standard_ref": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
         "catalog_block_id": None,
-        "cad_layer": "E-PMARK",
-        "linetype": "CONTINUOUS",
-        "width_in": float(attrs.get("width_in") or 4.0),
-        "color": hex_col,
-        "aci": aci,
+        "cad_layer": "E-STRP",
+        "linetype": lt,
+        "width_in": float(attrs.get("width_in") or 6.0),
+        "length_ft": length_ft,
+        "color": "#FF00FF",
+        "aci": 6,
     }
 
 
 def _normalize_crosswalk(asset: dict[str, Any]) -> None:
-    """Regularize crosswalk into clean transverse (2 parallel bars) or continental (24-in bars) polygons."""
+    """Regularize crosswalk into clean transverse or continental bars on LADOT E-STRP with 0.5 ft rounding."""
     attrs = asset["attributes"]
     cfg = str(attrs.get("configuration") or "continental").lower()
-    width_ft = float(attrs.get("width_ft") or 10.0)
+    width_ft = round_half(float(attrs.get("width_ft") or 10.0))
     g = asset["geometry"]
     if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
         pts = _to_xy(g["coordinates"])
@@ -227,21 +776,21 @@ def _normalize_crosswalk(asset: dict[str, Any]) -> None:
     else:
         cx, cy = asset["centroid_xy_ft"]
         hdg = float(attrs.get("bearing_deg") or 90.0)
-        span = float(attrs.get("length_ft") or 36.0)
+        span = round_half(float(attrs.get("length_ft") or 36.0))
         rad = math.radians(hdg)
         a = (cx - math.sin(rad) * span / 2.0, cy - math.cos(rad) * span / 2.0)
         b = (cx + math.sin(rad) * span / 2.0, cy + math.cos(rad) * span / 2.0)
 
-    span_ft = max(6.0, dist_ft(a, b))
+    span_ft = max(6.0, round_half(dist_ft(a, b)))
     hdg = bearing_deg(a, b)
     rad = math.radians(hdg)
     ux, uy = math.sin(rad), math.cos(rad)
-    vx, vy = math.cos(rad), -math.sin(rad)  # perpendicular
+    vx, vy = math.cos(rad), -math.sin(rad)
 
     bars_ll: list[list[list[list[float]]]] = []
     if cfg in ("continental", "high_visibility", "ladder"):
-        bar_w = float(attrs.get("bar_width_ft") or 2.0)  # 24 in per LADOT S-481.1 / CA MUTCD 3C.03
-        pitch = float(attrs.get("bar_pitch_ft") or 5.0)  # 2 ft bar + 3 ft gap (or 2'+4'=6')
+        bar_w = round_half(float(attrs.get("bar_width_ft") or 2.0))
+        pitch = round_half(float(attrs.get("bar_pitch_ft") or 5.0))
         count = max(2, int(round(span_ft / pitch)))
         actual_pitch = span_ft / count
         for i in range(count):
@@ -249,10 +798,9 @@ def _normalize_crosswalk(asset: dict[str, Any]) -> None:
             ctr = (a[0] + ux * dist_along, a[1] + uy * dist_along)
             rect = oriented_rectangle(ctr, width_ft, bar_w, (hdg + 90.0) % 360.0)
             bars_ll.append([_to_ll(rect)])
-        std_ref = "LADOT S-481.1 / CA MUTCD §3C.03 (Continental 24-in bars)"
+        std_ref = "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars — E-STRP)"
         action = "continental_bars_regularized"
     else:
-        # Transverse 2-line crosswalk (12-in bars along both edges of crosswalk width)
         line_w = 1.0
         mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
         for sign in (-1.0, 1.0):
@@ -260,7 +808,7 @@ def _normalize_crosswalk(asset: dict[str, Any]) -> None:
             ctr = (mid[0] + vx * off, mid[1] + vy * off)
             rect = oriented_rectangle(ctr, span_ft, line_w, hdg)
             bars_ll.append([_to_ll(rect)])
-        std_ref = "LADOT S-481.0 / CA MUTCD §3C.03 (Transverse 12-in lines)"
+        std_ref = "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines — E-STRP)"
         action = "transverse_bars_regularized"
 
     asset["geometry"] = {"type": "MultiPolygon", "coordinates": bars_ll}
@@ -268,21 +816,31 @@ def _normalize_crosswalk(asset: dict[str, Any]) -> None:
         "actions": [action],
         "standard_ref": std_ref,
         "catalog_block_id": None,
-        "cad_layer": "E-XWALK",
+        "cad_layer": "E-STRP",
         "linetype": "CONTINUOUS",
         "configuration": cfg,
         "bar_count": len(bars_ll),
-        "width_ft": round(width_ft, 2),
-        "span_ft": round(span_ft, 2),
-        "color": "#FFFFFF",
-        "aci": 7,
+        "width_ft": width_ft,
+        "span_ft": span_ft,
+        "color": "#FF00FF",
+        "aci": 6,
     }
 
 
 def _normalize_curb(asset: dict[str, Any]) -> None:
-    """Simplify curb polyline and fit circular-arc curb return when >=3 corner vertices support it."""
+    """Simplify curb polyline and fit circular-arc curb return with global 0.5 ft radius rounding
+    on LADOT E-CURB (Cyan ACI 4)."""
+    if str(asset["attributes"].get("subtype") or "").lower() == "driveway" or asset["attributes"].get("is_driveway"):
+        return  # handled by _recreate_driveways after curb & back-of-sidewalk overhaul
     if asset["geometry"]["type"] != "LineString" or len(asset["geometry"]["coordinates"]) < 2:
-        asset["normalized"] = {"actions": [], "standard_ref": "LA BOE / Caltrans Curb", "cad_layer": "E-CURB", "color": "#94A3B8", "aci": 8}
+        asset["normalized"] = {
+            "actions": [],
+            "standard_ref": "LADOT CAD Standards Plate 8 (Concrete Curb — E-CURB, Cyan ACI 4)",
+            "cad_layer": "E-CURB",
+            "linetype": "CONTINUOUS",
+            "color": "#00FFFF",
+            "aci": 4,
+        }
         return
     raw_pts = _to_xy(asset["geometry"]["coordinates"])
     clean_pts = douglas_peucker(raw_pts, 0.15)
@@ -290,36 +848,35 @@ def _normalize_curb(asset: dict[str, Any]) -> None:
     bulges = [0.0] * len(clean_pts)
     arc_meta: dict[str, Any] | None = None
 
-    # Detect circular curb return if polyline has >= 4 vertices and turns smoothly (>= 30 deg total turn)
     if len(raw_pts) >= 4:
         fit = fit_circle_least_squares(raw_pts)
         if fit is not None:
             center, radius, rmse = fit
             total_turn = angle_diff_deg(bearing_deg(raw_pts[0], raw_pts[1]), bearing_deg(raw_pts[-2], raw_pts[-1]), undirected=False)
             if 4.0 <= radius <= 65.0 and rmse <= 0.35 and total_turn >= 30.0:
-                # Replace dense noisy corner vertices with exact 2-vertex AutoCAD arc segment (start->end + bulge)!
                 b = arc_bulge(raw_pts[0], raw_pts[-1], center, raw_pts[len(raw_pts) // 2])
                 clean_pts = [raw_pts[0], raw_pts[-1]]
                 bulges = [round(b, 6), 0.0]
                 actions.append("circular_arc_return_fitted")
                 arc_meta = {
-                    "radius_ft": round(radius, 2),
-                    "fit_rmse_ft": round(rmse, 3),
-                    "center_epsg2229_ft": [round(center[0], 2), round(center[1], 2)],
+                    "radius_ft": round_half(radius),
+                    "raw_radius_ft": round(radius, 2),
+                    "fit_rmse_ft": round_half(rmse) if rmse >= 0.25 else 0.0,
+                    "center_epsg2229_ft": [round_half(center[0]), round_half(center[1])],
                     "bulge": round(b, 6),
                 }
 
     asset["geometry"] = {"type": "LineString", "coordinates": _to_ll(clean_pts)}
     asset["normalized"] = {
         "actions": actions,
-        "standard_ref": "LA BOE Standard Plan S-410 / Curb Return Geometry",
+        "standard_ref": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb — E-CURB, Cyan ACI 4)",
         "catalog_block_id": None,
         "cad_layer": "E-CURB",
         "linetype": "CONTINUOUS",
         "bulges": bulges,
         "curb_return_arc": arc_meta,
-        "color": "#94A3B8",
-        "aci": 8,
+        "color": "#00FFFF",
+        "aci": 4,
     }
 
 
@@ -327,10 +884,12 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
     atype = asset["asset_type"]
     spec = ASSET_TAXONOMY[atype]
     attrs = asset["attributes"]
-    actions: list[str] = []
+    actions: list[str] = list(asset.pop("_norm_notes", []))
     block_id = resolve_catalog_block(atype, attrs)
     color, aci = spec["color"], spec["aci"]
-    std_ref = "SDS Existing Conditions Schema v1"
+    cad_layer = spec["cad_layer"]
+    linetype = spec["linetype"]
+    std_ref = "LADOT CAD Standards (Feb 2005)"
 
     if atype == "mutcd_sign":
         sign = resolve_mutcd_sign(attrs.get("mutcd_code"))
@@ -340,45 +899,52 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
             attrs["sign_svg"] = sign.get("svg")
             attrs["sign_url"] = sign.get("url")
             actions.append("validated_mutcd_catalog_sign")
-            std_ref = f"CA MUTCD / Federal MUTCD ({sign['code']})"
+            std_ref = f"LADOT Plate 8 (E-SIGN) / CA MUTCD ({sign['code']})"
+    elif atype == "signpost":
+        std_ref = "LADOT CAD Standards Plate 8 & 12 (Sign Post — E-SIGN, White ACI 7)"
     elif atype == "curb_color":
         c_name = str(attrs.get("curb_color") or attrs.get("color") or "red").lower()
-        color, aci = CURB_COLOR_STYLE.get(c_name, ("#EF4444", 1))
+        color, aci = CURB_COLOR_STYLE.get(c_name, ("#FF0000", 1))
+        if c_name == "red":
+            color, aci = "#FF0000", 1
+        if asset["geometry"]["type"] == "LineString" and len(asset["geometry"]["coordinates"]) >= 2:
+            pts = _to_xy(asset["geometry"]["coordinates"])
+            attrs["length_ft"] = round_half(sum(dist_ft(pts[i], pts[i + 1]) for i in range(len(pts) - 1)))
         if "parent_curb_id" in asset.get("relationships", {}):
             actions.append("snapped_to_parent_curb")
-        std_ref = "CA Vehicle Code §21458 / LADOT Curb Paint"
+        std_ref = "LADOT CAD Standards Plate 8 (Red Curb — E-CURB, Red ACI 1) / CVC §21458"
     elif atype == "mast_arm":
         if "supporting_pole_id" in asset.get("relationships", {}):
             actions.append("anchored_to_supporting_pole")
         if asset["geometry"]["type"] == "LineString" and len(asset["geometry"]["coordinates"]) >= 2:
             pts = _to_xy(asset["geometry"]["coordinates"])
-            attrs["length_ft"] = round(dist_ft(pts[0], pts[-1]), 1)
-            attrs["bearing_deg"] = round(bearing_deg(pts[0], pts[-1]), 1)
-        std_ref = "Caltrans Standard Plans ES-7 / LADOT Signal Mast Arm"
+            attrs["length_ft"] = round_half(dist_ft(pts[0], pts[-1]))
+            attrs["bearing_deg"] = round_half(bearing_deg(pts[0], pts[-1]))
+        std_ref = "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm — E-SIGEQ, ACI 140)"
+    elif atype in ("traffic_signal_pole", "traffic_signal_head", "pedestrian_signal_equipment"):
+        std_ref = "LADOT CAD Standards Plate 10 & 15 (Signal Equipment — E-SIGEQ, ACI 140)"
     elif atype == "traffic_signal_cabinet":
         if asset["geometry"]["type"] == "Point":
             cx, cy = asset["centroid_xy_ft"]
             hdg = float(attrs.get("bearing_deg") or 0.0)
-            w = float(attrs.get("width_ft") or 2.5)
-            l = float(attrs.get("length_ft") or 3.5)
+            w = round_half(float(attrs.get("width_ft") or 2.5))
+            l = round_half(float(attrs.get("length_ft") or 3.5))
             rect = oriented_rectangle((cx, cy), l, w, hdg)
             asset["geometry"] = {"type": "Polygon", "coordinates": [_to_ll(rect)]}
             actions.append("oriented_cabinet_footprint_fitted")
-        std_ref = "Caltrans ES-1B / Type 332/336 Controller Cabinet"
-    cad_layer = spec["cad_layer"]
-    linetype = spec["linetype"]
-    if atype == "sidewalk":
-        state = attrs.get("presence_state", "occluded_unknown")
+        std_ref = "LADOT CAD Standards Plate 10 & 15 (Controller Cabinet — E-SIGEQ, ACI 140)"
+    elif atype == "sidewalk":
+        state = attrs.get("presence_state", "present")
         actions.append(f"sidewalk_state_{state}")
         if state == "confirmed_absent":
-            color, aci, cad_layer, linetype = "#F97316", 30, "E-SIDEWALK-ABSENT", "DASHED"
+            color, aci, cad_layer, linetype = "#F97316", 30, "E-PL-ABSENT", "DASHED"
         elif state == "occluded_unknown":
-            color, aci, cad_layer, linetype = "#64748B", 8, "E-SIDEWALK-OCCLUDED", "DASHED"
-        std_ref = "ADA PROWAG / LA BOE Sidewalk Continuity"
-    elif atype == "curb_ramp":
-        std_ref = "ADA Standards Ch. 4 / Caltrans Standard Plan A88A"
-    elif atype == "streetlight":
-        std_ref = "LA BSL / Caltrans ES-1A Luminaire Standard"
+            color, aci, cad_layer, linetype = "#94A3B8", 8, "E-PL-OCCLUDED", "DASHED"
+        else:
+            color, aci, cad_layer, linetype = "#FFFF00", 2, "E-PL", "CONTINUOUS"
+        std_ref = "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line — E-PL, Yellow ACI 2)"
+    elif atype in ("streetlight", "utility_pole", "fire_hydrant"):
+        std_ref = "LADOT CAD Standards Plate 10 & 16 (Civil Element — E-SIGCIVIL, White ACI 7)"
 
     asset["normalized"] = {
         "actions": actions or ["standardized_representation"],
@@ -392,13 +958,24 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
 
 
 def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Run full engineering normalization across all 16 reconciled asset types."""
+    """Run full LADOT-standard engineering normalization across all 16 reconciled asset types."""
     markings = [a for a in reconciled_assets if a["asset_type"] == "pavement_marking"]
     rest = [a for a in reconciled_assets if a["asset_type"] != "pavement_marking"]
 
+    # 1. Bridge faded solid lines & close stop bar gaps
     bridged_markings = _bridge_faded_solid_markings(markings)
     all_assets = bridged_markings + rest
 
+    # 2. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
+    #    stop bars have zero gaps; DYCL never ends in a gap or crosses a perpendicular line;
+    #    no longitudinal line extends perpendicularly through stop bars or crosswalks.
+    crosswalks = [a for a in all_assets if a["asset_type"] == "crosswalk"]
+    _enforce_striping_topology(bridged_markings, crosswalks)
+
+    # 3. Overhaul back-of-sidewalk lines so corners meet cleanly behind curb returns (zero gaps)
+    _overhaul_back_of_sidewalk(all_assets)
+
+    # 4. Normalize curbs first (fitting 0.5-ft rounded circular return arcs), plus markings/crosswalks/generic
     for asset in all_assets:
         atype = asset["asset_type"]
         if atype == "pavement_marking":
@@ -407,7 +984,27 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
             _normalize_crosswalk(asset)
         elif atype == "curb":
             _normalize_curb(asset)
-        else:
+        elif atype != "curb_ramp":
             _normalize_generic(asset)
+
+    # 5. Collect cleaned curb faces & overhauled back-of-sidewalk lines for driveways & curb ramps
+    curb_polylines = [
+        _sample_curb_xy(a)
+        for a in all_assets
+        if a["asset_type"] == "curb"
+        and str(a["attributes"].get("subtype") or "").lower() != "driveway"
+        and not a["attributes"].get("is_driveway")
+    ]
+    curb_polylines = [p for p in curb_polylines if len(p) >= 2]
+    sidewalk_segments: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    for a in all_assets:
+        if a["asset_type"] == "sidewalk" and a["attributes"].get("presence_state", "present") == "present":
+            sidewalk_segments.extend(_polyline_segments_xy(a))
+
+    # 6. Recreate driveways as straight 90-degree perpendicular wings from curb to back of sidewalk
+    _recreate_driveways(all_assets, curb_polylines, sidewalk_segments)
+
+    # 7. Snap curb ramps to reach the curb line cleanly & draw standard LADOT curb ramp geometry
+    _normalize_curb_ramps(all_assets, curb_polylines, sidewalk_segments)
 
     return all_assets

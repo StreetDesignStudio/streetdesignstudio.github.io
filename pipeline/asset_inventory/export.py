@@ -188,10 +188,10 @@ def export_blocklab_transfer(
         "units": "us-survey-feet",
         "originProjected": [round(origin_e, 3), round(origin_n, 3)],
         "clippedToBounds": True,
-        "source": "Street Design Studio Automated Existing Conditions Pipeline (Reconciled & Normalized)",
+        "source": "Street Design Studio — LADOT Standard Existing Conditions",
         "accuracyNote": (
-            f"Normalized existing conditions projected via EPSG:2229 (CA Zone 5 US ft) relative to "
-            f"({origin_e:.1f}, {origin_n:.1f}). Preliminary basemap / engineering reference — verify in field before PS&E construction."
+            f"LADOT CAD layers (E-CURB, E-PL, E-STRP, E-SIGN, E-SIGEQ, E-SIGCIVIL) in CA State Plane Zone 5 feet "
+            f"(origin {round(origin_e * 2) / 2:.1f}, {round(origin_n * 2) / 2:.1f}). Preliminary reference drawing — verify in the field before construction."
         ),
         "layers": list(layers_map.values()),
         "items": items,
@@ -199,8 +199,8 @@ def export_blocklab_transfer(
 
 
 def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> str:
-    """Export normalized assets to a standards-compliant ASCII DXF (AC1015 / R2000) in EPSG:2229 US survey feet.
-    Pure Python stdlib (no ezdxf required), supporting LWPOLYLINE arc bulges and per-asset CAD layers."""
+    """Export normalized assets to a standards-compliant ASCII DXF (AC1015 / R2000) in EPSG:2229 US survey feet
+    using LADOT CAD Standards layers, ACI colors, linetypes, and LWPOLYLINE arc bulges."""
     bounds = _collect_lonlat_bounds(assets)
     ox, oy = wgs84_to_epsg2229(0.5 * (bounds[0] + bounds[2]), 0.5 * (bounds[1] + bounds[3])) if local_origin else (0.0, 0.0)
 
@@ -211,7 +211,9 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
     layer_defs: dict[str, int] = {"0": 7}
     for a in assets:
         norm = a.get("normalized") or {}
-        layer_defs[norm.get("cad_layer", "E-MAP-REF")] = int(norm.get("aci", 7))
+        lname = norm.get("cad_layer", "E-CURB")
+        if lname not in layer_defs:
+            layer_defs[lname] = int(norm.get("aci", 7))
 
     lines: list[str] = [
         "0", "SECTION", "2", "HEADER",
@@ -227,9 +229,9 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
         ])
     lines.extend(["0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES"])
 
-    def emit_lwpoly(layer: str, aci: int, pts: list[tuple[float, float]], closed: bool, bulges: list[float] | None = None) -> None:
+    def emit_lwpoly(layer: str, aci: int, pts: list[tuple[float, float]], closed: bool, bulges: list[float] | None = None, linetype: str = "CONTINUOUS") -> None:
         lines.extend([
-            "0", "LWPOLYLINE", "8", layer, "62", str(aci),
+            "0", "LWPOLYLINE", "8", layer, "6", linetype, "62", str(aci),
             "90", str(len(pts)), "70", "1" if closed else "0",
         ])
         for idx, (px, py) in enumerate(pts):
@@ -239,8 +241,9 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
 
     for a in assets:
         norm = a.get("normalized") or {}
-        layer = norm.get("cad_layer", "E-MAP-REF")
+        layer = norm.get("cad_layer", "E-CURB")
         aci = int(norm.get("aci", 7))
+        lt = str(norm.get("linetype") or "CONTINUOUS")
         g = a["geometry"]
         gt = g["type"]
         if gt == "Point":
@@ -252,17 +255,17 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
             ])
         elif gt == "LineString" and len(g["coordinates"]) >= 2:
             pts = [xy(c) for c in g["coordinates"]]
-            emit_lwpoly(layer, aci, pts, False, norm.get("bulges"))
+            emit_lwpoly(layer, aci, pts, False, norm.get("bulges"), lt)
         elif gt == "MultiLineString":
             for seg in g["coordinates"]:
                 if len(seg) >= 2:
-                    emit_lwpoly(layer, aci, [xy(c) for c in seg], False)
+                    emit_lwpoly(layer, aci, [xy(c) for c in seg], False, None, lt)
         elif gt == "Polygon" and g["coordinates"] and len(g["coordinates"][0]) >= 4:
-            emit_lwpoly(layer, aci, [xy(c) for c in g["coordinates"][0][:-1]], True)
+            emit_lwpoly(layer, aci, [xy(c) for c in g["coordinates"][0][:-1]], True, None, lt)
         elif gt == "MultiPolygon":
             for poly in g["coordinates"]:
                 if poly and len(poly[0]) >= 4:
-                    emit_lwpoly(layer, aci, [xy(c) for c in poly[0][:-1]], True)
+                    emit_lwpoly(layer, aci, [xy(c) for c in poly[0][:-1]], True, None, lt)
 
     lines.extend(["0", "ENDSEC", "0", "EOF", ""])
     return "\n".join(lines)
