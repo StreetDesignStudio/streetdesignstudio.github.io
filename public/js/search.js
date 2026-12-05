@@ -171,13 +171,170 @@
     const hits = await api.search(query,{filters});
     return hits.results;
   }
-  function fullRow(d) {
+  function fullRow(d, pfScore = 0) {
     const sub = d.sub_results?.find(s => s.url && s.url.includes('#'));
     const text = new DOMParser().parseFromString(sub?.excerpt || d.excerpt || '', 'text/html').body.textContent || '';
     return {label: sub ? sub.title+' · '+d.meta.title : d.meta.title, url: sub?.url || d.url,
-      tag: d.filters?.source?.[0] || 'Full text', excerpt: text};
+      tag: d.filters?.source?.[0] || 'Full text', excerpt: text, pfScore: Number(pfScore) || 0};
   }
-  window.SSSSearch = {direct, full, fullRow, urlFor, designation};
+
+  /* Browser-side semantic ranking (Transformers.js) + Pagefind score blending */
+  const TRANSFORMERS_CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm';
+  const BLEND_WINDOW = 40;
+  let embeddingPromise, embedderPromise;
+  const queryVecCache = new Map();
+  function decodeInt8Base64(b64, dims) {
+    const bin = atob(b64);
+    const out = new Int8Array(dims);
+    let sq = 0;
+    for (let i = 0; i < dims && i < bin.length; i++) {
+      const b = bin.charCodeAt(i);
+      const v = b > 127 ? b - 256 : b;
+      out[i] = v;
+      sq += v * v;
+    }
+    return {vec: out, invNorm: sq > 0 ? 1 / Math.sqrt(sq) : 0};
+  }
+  function normalizeUrlKey(raw) {
+    try {
+      const u = new URL(raw, location.origin);
+      const path = u.pathname.endsWith('/') ? u.pathname : u.pathname + '/';
+      return {full: path + u.hash, page: path};
+    } catch {
+      const [p, h = ''] = String(raw || '').split('#');
+      const path = p.endsWith('/') ? p : p + '/';
+      return {full: path + (h ? '#' + h : ''), page: path};
+    }
+  }
+  function semanticIndex() {
+    return embeddingPromise ||= json('search-embeddings').then(payload => {
+      const dims = Number(payload.dims) || 384;
+      const sections = (payload.sections || []).map(row => {
+        const {vec, invNorm} = decodeInt8Base64(row.v, dims);
+        const url = base + row.u;
+        const keys = normalizeUrlKey(url);
+        const label = row.t === row.p ? row.p : row.t + ' · ' + row.p;
+        return {url, fullKey: keys.full, pageKey: keys.page, label, heading: row.t,
+          pageTitle: row.p, tag: row.s, excerpt: row.x || '', vec, invNorm};
+      });
+      return {model: payload.model, dtype: payload.dtype || 'q8', dims, sections};
+    }).catch(error => { embeddingPromise = null; throw error; });
+  }
+  async function loadEmbedder(meta, onProgress) {
+    if (!embedderPromise) {
+      embedderPromise = (async () => {
+        const loader = window.__sdsTransformersLoader || (() => import(TRANSFORMERS_CDN));
+        const mod = await loader();
+        if (mod.env) {
+          mod.env.allowLocalModels = false;
+          mod.env.useBrowserCache = true;
+        }
+        return mod.pipeline('feature-extraction', meta.model, {
+          dtype: meta.dtype || 'q8',
+          progress_callback: onProgress,
+        });
+      })().catch(error => { embedderPromise = null; throw error; });
+    }
+    return embedderPromise;
+  }
+  async function embedQuery(query, meta, onProgress) {
+    const key = meta.model + '::' + query;
+    if (queryVecCache.has(key)) return queryVecCache.get(key);
+    const embedder = await loadEmbedder(meta, onProgress);
+    const output = await embedder(query, {pooling: 'mean', normalize: true});
+    const raw = output?.data || output;
+    const vec = raw instanceof Float32Array ? raw : Float32Array.from(raw);
+    if (queryVecCache.size >= 32) queryVecCache.delete(queryVecCache.keys().next().value);
+    queryVecCache.set(key, vec);
+    return vec;
+  }
+  async function semantic(raw, facet = '', issuer = '', options = {}) {
+    const {query, scope} = parse(raw, facet);
+    if (!query) return {hits: [], scoresByUrl: new Map(), scoresByPage: new Map()};
+    const indexData = await semanticIndex();
+    const qVec = await embedQuery(query, indexData, options.onProgress);
+    const dims = indexData.dims, limit = options.limit ?? 60, minCos = options.minCos ?? 0.22;
+    const scoresByUrl = new Map(), scoresByPage = new Map(), candidates = [];
+    for (const sec of indexData.sections) {
+      if (window.SSSAgency && !window.SSSAgency.inScope(sec.url)) continue;
+      if (issuer && window.SSSAgency && !window.SSSAgency.inScope(sec.url, issuer)) continue;
+      if (scope && scope !== sec.tag) continue;
+      let dot = 0;
+      const vec = sec.vec;
+      for (let j = 0; j < dims; j++) dot += qVec[j] * vec[j];
+      const cos = dot * sec.invNorm;
+      const prevUrl = scoresByUrl.get(sec.fullKey);
+      if (prevUrl === undefined || cos > prevUrl) scoresByUrl.set(sec.fullKey, cos);
+      const prevPage = scoresByPage.get(sec.pageKey);
+      if (prevPage === undefined || cos > prevPage) scoresByPage.set(sec.pageKey, cos);
+      if (cos >= minCos) {
+        candidates.push({url: sec.url, fullKey: sec.fullKey, pageKey: sec.pageKey,
+          label: sec.label, tag: sec.tag, excerpt: sec.excerpt, semanticScore: cos});
+      }
+    }
+    candidates.sort((a, b) => b.semanticScore - a.semanticScore || a.label.localeCompare(b.label));
+    return {hits: candidates.slice(0, limit), scoresByUrl, scoresByPage, model: indexData.model};
+  }
+  function blendResults(pagefindItems, semanticData, options = {}) {
+    const pfWeight = options.pfWeight ?? 0.55;
+    const semWeight = options.semWeight ?? 0.45;
+    const semFloor = options.semFloor ?? 0.15;
+    const semCeil = options.semCeil ?? 0.80;
+    const semanticOnlyMinCos = options.semanticOnlyMinCos ?? 0.30;
+    const scoresByUrl = semanticData?.scoresByUrl || new Map();
+    const scoresByPage = semanticData?.scoresByPage || new Map();
+    const normSem = cos => cos > semFloor ? Math.min(1, (cos - semFloor) / (semCeil - semFloor)) : 0;
+    let maxPf = 0;
+    for (const item of pagefindItems) {
+      const s = Number(item.pfScore) || 0;
+      if (s > maxPf) maxPf = s;
+    }
+    const normPf = s => maxPf > 0 && s > 0 ? Math.min(1, s / maxPf) : 0;
+    const byKey = new Map();
+    const seenPagesFromPf = new Set();
+    for (const item of pagefindItems) {
+      const keys = normalizeUrlKey(item.url);
+      const pfScore = Number(item.pfScore) || 0;
+      const semCos = Math.max(scoresByUrl.get(keys.full) ?? 0, scoresByPage.get(keys.page) ?? 0);
+      const pfNorm = normPf(pfScore);
+      const semNorm = normSem(semCos);
+      const blendedScore = pfWeight * pfNorm + semWeight * semNorm;
+      seenPagesFromPf.add(keys.page);
+      const existing = byKey.get(keys.full);
+      if (!existing || blendedScore > existing.blendedScore) {
+        byKey.set(keys.full, {...item, pfScore, semanticScore: semCos, pfNorm, semNorm, blendedScore,
+          matchKind: semCos >= semFloor ? 'blended' : 'pagefind'});
+      }
+    }
+    for (const hit of (semanticData?.hits || [])) {
+      const keys = hit.fullKey ? {full: hit.fullKey, page: hit.pageKey} : normalizeUrlKey(hit.url);
+      const semCos = Number(hit.semanticScore) || 0;
+      const semNorm = normSem(semCos);
+      const existing = byKey.get(keys.full);
+      if (existing) {
+        if (semCos > existing.semanticScore) {
+          existing.semanticScore = semCos;
+          existing.semNorm = semNorm;
+          existing.blendedScore = pfWeight * existing.pfNorm + semWeight * semNorm;
+          existing.matchKind = 'blended';
+        }
+        continue;
+      }
+      if (semCos < semanticOnlyMinCos) continue;
+      // Avoid duplicating a page already matched by Pagefind unless this section has strong distinct relevance.
+      if (seenPagesFromPf.has(keys.page) && semCos < semanticOnlyMinCos + 0.12) continue;
+      byKey.set(keys.full, {
+        url: hit.url, label: hit.label, tag: hit.tag, excerpt: hit.excerpt || '',
+        pfScore: 0, semanticScore: semCos, pfNorm: 0, semNorm,
+        blendedScore: semWeight * semNorm, matchKind: 'semantic',
+      });
+    }
+    return [...byKey.values()].sort((a, b) =>
+      b.blendedScore - a.blendedScore || b.semanticScore - a.semanticScore || b.pfScore - a.pfScore || a.label.localeCompare(b.label)
+    );
+  }
+
+  window.SSSSearch = {direct, full, fullRow, semantic, blendResults, urlFor, designation};
   window.__openSiteSearch = q => {
     if (location.pathname === base+'/search/' && !q) { document.getElementById('standards-query')?.focus(); return; }
     location.assign(urlFor(q || ''));
@@ -215,7 +372,7 @@
   source.addEventListener('change',complete);
   issuer.addEventListener('change',complete);
   matching.addEventListener('change',()=>{clearTimeout(timer);run();});
-  let generation = 0, timer, ready = [], pages = [], seen, index, fullUnavailable, directUnavailable;
+  let generation = 0, timer, ready = [], pages = [], seen, index, fullUnavailable, directUnavailable, semanticMode = '';
   function showRows(rows) {
     for (const hit of rows) {
       const url = new URL(hit.url, location.href);
@@ -229,42 +386,84 @@
       results.append(item);
     }
   }
+  function renderStatus() {
+    const suffix = semanticMode === 'blended'
+      ? ' (Pagefind + semantic ranking).'
+      : semanticMode === 'loading'
+        ? ' · refining with semantic search…'
+        : '.';
+    status.textContent = seen.size
+      ? seen.size+' result'+(seen.size===1?'':'s')+' shown'+suffix
+      : semanticMode === 'loading'
+        ? 'Searching with semantic ranking…'
+        : 'No matches. Try another code, fewer words, or a different source.';
+    if (fullUnavailable || directUnavailable) status.textContent += ' '+(fullUnavailable && directUnavailable ? 'Search indexes are unavailable.' : fullUnavailable ? 'Full-text results are unavailable.' : 'Code and title results are unavailable.')+' Submit again to retry.';
+  }
   async function append(id) {
     more.disabled = true;
     showRows(ready.splice(0,15));
     if (!ready.length && index < pages.length) {
       const chunk = pages.slice(index,index+15); index += chunk.length;
-      const batch = await Promise.allSettled(chunk.map(p => p.data()));
+      const batch = await Promise.allSettled(chunk.map(p => p.data().then(d => fullRow(d, p.score))));
       if (id !== generation) return;
       fullUnavailable ||= batch.some(row => row.status !== 'fulfilled');
-      showRows(batch.filter(row=>row.status==='fulfilled').map(row=>fullRow(row.value)));
+      showRows(batch.filter(row=>row.status==='fulfilled').map(row=>row.value));
     }
     if (id !== generation) return;
     more.disabled = false; more.hidden = !ready.length && index >= pages.length;
-    status.textContent = seen.size ? seen.size+' result'+(seen.size===1?'':'s')+' shown.' : 'No matches. Try another code, fewer words, or a different source.';
-    if (fullUnavailable || directUnavailable) status.textContent += ' '+(fullUnavailable && directUnavailable ? 'Search indexes are unavailable.' : fullUnavailable ? 'Full-text results are unavailable.' : 'Code and title results are unavailable.')+' Submit again to retry.';
+    renderStatus();
   }
   async function run(restore = null) {
     const id = ++generation, q = input.value.trim(), scope = source.value;
     const dest=new URL(location.href);
     for(const [key,value] of Object.entries({q,source:scope,issuer:issuer.disabled?'':issuer.value,match:matching.value==='all'?'':matching.value}))value?dest.searchParams.set(key,value):dest.searchParams.delete(key);
     history.replaceState({...history.state, searchReturn:null},'',dest);
-    results.replaceChildren(); more.hidden=true; seen=new Set(); index=0;ready=[];pages=[];
+    results.replaceChildren(); more.hidden=true; seen=new Set(); index=0; ready=[]; pages=[]; semanticMode='';
     if(clear)clear.disabled=!(q||scope||(!issuer.disabled&&issuer.value)||matching.value!=='all');
     if (!q) { status.textContent='Enter a drawing number, section, or design question.'; return; }
     status.textContent='Searching…';
     const matches = direct(q,scope,250,matching.value,issuer.value);
     // Exact drawing and sign identifiers can resolve from the local catalog alone.
     const identifier=sheetQualifier.test(q)||/^(?:sign\s+)?[a-z]{1,5}\s*-?\d|^(?:CAD|DWG)\s|\s(?:CAD|DWG)$/i.test(q);
-    const text = matching.value!=='all' ? Promise.resolve([]) : identifier
+    const useFull = matching.value === 'all';
+    const text = !useFull ? Promise.resolve([]) : identifier
       ? matches.then(hits => hits[0]?.sheetMatch||hits[0]?.signMatch||hits[0]?.tag==='Retired' ? [] : full(q,scope,issuer.value), () => full(q,scope,issuer.value))
       : full(q,scope,issuer.value);
+    const shouldSemantic = useFull && !identifier;
+    const semPromise = shouldSemantic ? semantic(q, scope, issuer.value).catch(() => null) : Promise.resolve(null);
     const [d,f] = await Promise.allSettled([matches, text]);
     if (id !== generation) return;
     directUnavailable=d.status==='rejected'; fullUnavailable=f.status==='rejected';
-    ready=d.value || []; pages=f.value || [];
-    if (ready[0]?.tag==='Retired') pages=[];
+    const directHits = d.value || [];
+    const pagefindRaw = (directHits[0]?.tag==='Retired') ? [] : (f.value || []);
+    ready = [...directHits];
+    pages = [...pagefindRaw];
+    if (shouldSemantic && directHits[0]?.tag !== 'Retired') semanticMode = 'loading';
     await append(id);
+    if (shouldSemantic && directHits[0]?.tag !== 'Retired') {
+      const semData = await semPromise;
+      if (id !== generation) return;
+      if (semData && (semData.hits.length || pagefindRaw.length)) {
+        const pfTop = pagefindRaw.slice(0, BLEND_WINDOW);
+        const resolved = await Promise.allSettled(pfTop.map(p => p.data().then(row => fullRow(row, p.score))));
+        if (id !== generation) return;
+        const pfRows = resolved.filter(r => r.status === 'fulfilled').map(r => r.value);
+        const blended = blendResults(pfRows, semData);
+        const shownTarget = Math.max(15, seen.size);
+        results.replaceChildren();
+        seen = new Set();
+        ready = [...directHits, ...blended];
+        pages = pagefindRaw.slice(pfTop.length);
+        index = 0;
+        semanticMode = 'blended';
+        while (seen.size < shownTarget && (ready.length || index < pages.length) && id === generation) {
+          await append(id);
+        }
+      } else {
+        semanticMode = '';
+        renderStatus();
+      }
+    }
     if (restore?.q === q && restore.scope === scope && id === generation) {
       while (seen.size < restore.count && !more.hidden && id === generation) await append(id);
       if (id !== generation) return;

@@ -4,7 +4,7 @@
 
 ## Why the site exists
 
-Street Design Studio grew from SoCal Super Standards into a **free practical transportation engineering workbench**, built around Southern California municipal, LADOT, Caltrans, federal, accessibility and transit guidance. It is not a subscription product, sales funnel, landing-page portfolio or a substitute for an official engineering source.
+Street Design Studio is a **free practical transportation engineering workbench**, built around Southern California municipal, LADOT, Caltrans, federal, accessibility and transit guidance. It is not a subscription product, sales funnel, landing-page portfolio or a substitute for an official engineering source.
 
 **North-star workflow:** user has a real street-design question → identify relevant jurisdiction and controlling source → understand the applicable provision and exceptions alongside the correct figure or original sheet → retrieve or generate a usable drawing, block, legend, calculation, export or reference → verify what is authoritative, editable and ready to incorporate in a project. The site succeeds when the engineer finishes work accurately and faster, rather than merely seeing more material.
 
@@ -12,7 +12,7 @@ Street Design Studio grew from SoCal Super Standards into a **free practical tra
 
 ## Project history to preserve
 
-- Earlier SoCal Super Standards focused on finding and citing standards across a very large page catalog, LADOT and municipal details, federal/CA MUTCD, sheet viewers, drawings, signs, and maps.
+- Earlier site releases focused on finding and citing standards across a very large page catalog, LADOT and municipal details, federal/CA MUTCD, sheet viewers, drawings, signs, and maps.
 - The subsequent Street Design Studio identity expanded toward production workflows: CAD Store, AutoLISP toolkit, BlockLab, CAD Workspace, LineLab, CTB Studio, sign-cart legends, map-to-CAD and plan/section figures.
 - December 4, 2026 commits revised the homepage, CAD integration, full-width geography and BlockLab framing. Check the latest [Pages workflow](https://github.com/StreetDesignStudio/streetdesignstudio.github.io/actions/workflows/deploy.yml) and the published site for release status.
 - Prior feedback rejected cluttered maps, detached/out-of-order sheets, unexplained technical text, thousands of low-value decorative illustrations, fake or unverified CAD assets, hard-to-see custom options, tiny viewers and advanced settings dumped into the default view.

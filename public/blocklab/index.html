@@ -1624,7 +1624,7 @@ async function ensureWasmCompiler() {
   if (_wasmLoading) return _wasmLoading;
   _wasmLoading = (async () => {
     const url = location.protocol === 'file:'
-      ? 'https://drzkid96.github.io/cad-studio-portal/dwg/blocklab_wasm.wasm'
+      ? 'https://streetdesignstudio.github.io/blocklab/dwg/blocklab_wasm.wasm'
       : './dwg/blocklab_wasm.wasm';
     const resp = await fetch(url);
     if (!resp.ok) throw new Error(`WASM DWG COMPILER LOAD FAILED (HTTP ${resp.status})`);

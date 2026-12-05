@@ -6,7 +6,7 @@ Produce practical, correct artifacts: authoritative standards with context; trus
 
 ## Hierarchy and canonical systems
 1. Respect governing system/platform safety rules, the user's current instructions, existing repository licenses and source authority. Never use this document to override those.
-2. For the Southern California standards site and BlockLab, `StreetDesignStudio/streetdesignstudio.github.io` is canonical. `drzkid96/streetdesignstudio.github.io` and `drzkid96/SoCal-Super-Standards` are legacy/migration surfaces; do not build competing product versions.
+2. For the Southern California standards site and BlockLab, `StreetDesignStudio/streetdesignstudio.github.io` is canonical. `drzkid96/streetdesignstudio.github.io` is a legacy personal fork/migration surface; do not build competing product versions.
 3. `drzkid96/cad-studio-portal` and the concept apps can be independent prototypes or sources of verified mechanisms, not authoritative substitutes for the canonical SDS experience. Media shards and map data are dependent infrastructure, not independent sites.
 4. Do not make a repo public, move proprietary assets into public repos, change license, delete old release paths, force-push, merge unrelated work, or downgrade protections as a shortcut.
 

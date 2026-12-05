@@ -1,0 +1,8 @@
+[
+  {
+    "path": "search/index.html",
+    "before": "/js/search.js?v=e7eeac283ec8",
+    "after": "/js/search.js?v=e8237908c60c",
+    "expectedCount": 1
+  }
+]
