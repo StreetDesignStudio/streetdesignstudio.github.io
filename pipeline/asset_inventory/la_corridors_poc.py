@@ -33,6 +33,7 @@ from .geo import (
     wgs84_to_epsg2229,
 )
 from .pmtiles_reader import RemotePMTiles, lonlat_to_tile
+from .topology_audit import audit_geojson
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 MAP_DATA_BASE = "https://streetdesignstudio.github.io/streetdesign-map-data"
@@ -866,8 +867,9 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
         focus_assets = _filter_assets_near_point(result["assets"], fx, fy, 360.0)
         focus_bl = export_blocklab_transfer(focus_assets or result["assets"][:250], title=focus_signal_name)
 
-        # Compact full-corridor GeoJSON
+        # Compact full-corridor GeoJSON + 22-invariant Inspector audit
         compact_geo = _compact_geojson(result["geojson"])
+        insp_audit = audit_geojson(compact_geo, label=cfg["slug"])
 
         # Overview GeoJSON (centerlines + signals)
         overview_feats: list[dict[str, Any]] = []
@@ -925,6 +927,13 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
                 "curb_returns_fitted": action_counts.get("circular_arc_return_fitted", 0),
                 "actions": dict(sorted(action_counts.items())),
             },
+            "inspector_audit": {
+                "passed": insp_audit["passed"],
+                "invariants_total": insp_audit["invariants_total"],
+                "violations_total": insp_audit["violations_total"],
+                "violations": insp_audit["violations"],
+                "inspector_findings": insp_audit["inspector_findings"],
+            },
             "intersections": intersections,
             "signalized_intersections_total": len(intersections),
             "tiles_processed_z16": len(tiles_z16),
@@ -951,10 +960,14 @@ def generate_la_corridors_poc(out_root: Path | None = None) -> dict[str, Any]:
 
         index_entries.append({k: v for k, v in qa_summary.items() if k != "intersections"})
         fq = qa_summary["full_corridor_overhaul_qa"]
+        inf = qa_summary["inspector_audit"]["inspector_findings"]
+        insp_tag = "PASS" if insp_audit["passed"] else f"FAIL({insp_audit['violations_total']})"
         print(
             f"  DONE {cfg['name']}: {corridor_miles:.1f} mi | {fq['normalized_asset_count']:,} assets across {len(type_counts)} types "
             f"| {mly_res.get('photo_count', 0):,} Mapillary photos + {aerial_tiles_total} Z20 aerial tiles "
-            f"| {fq['back_of_sidewalk_corners_closed']} sw corners | {fq['driveways_rebuilt_90deg']} 90° dwy | {fq['curb_ramps_snapped_to_curb']} ramps"
+            f"| Inspector {insp_tag} ({insp_audit['invariants_total']} checks): "
+            f"CW {inf['crosswalks_total']} (2-ramp={inf['crosswalks_ada_both_ramps']}, 1-ramp={inf['crosswalks_missing_one_ramp']}, 0-ramp={inf['crosswalks_missing_both_ramps']}) "
+            f"| parkway snap={inf['roadside_assets_snapped_to_parkway']}"
         )
 
     manifest = {

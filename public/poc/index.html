@@ -235,6 +235,8 @@
           <button type="button" class="btn" data-jump="sidewalk_corner">Closed Back-of-Sidewalk Corner <span>→</span></button>
           <button type="button" class="btn" data-jump="driveway">Rebuilt 90° Driveway <span>→</span></button>
           <button type="button" class="btn" data-jump="curb_ramp">Curb Ramp Reaching Curb Line <span>→</span></button>
+          <button type="button" class="btn" data-jump="cw_with_ramps">Crosswalk Linked to Both Ramps <span>→</span></button>
+          <button type="button" class="btn" data-jump="cw_missing_ramp">Crosswalk Flagged Missing Ramp <span>→</span></button>
           <button type="button" class="btn" data-jump="curb_arc">Curb Return Radius (0.5' rounded) <span>→</span></button>
           <button type="button" class="btn" data-jump="dycl">Double Yellow + Stop Bar <span>→</span></button>
           <button type="button" class="btn" data-jump="signal">Traffic Signal <span>→</span></button>
@@ -334,6 +336,15 @@ const PLAIN_ACTION = {
   double_yellow_paired: 'Paired 4-in double yellow centerline',
   continental_bars_regularized: 'Continental crosswalk bars aligned',
   transverse_bars_regularized: 'Transverse crosswalk lines aligned',
+  crosswalk_clipped_between_curbs: 'Clipped cleanly between opposite curb faces',
+  crosswalk_aligned_to_curb_ramps: 'Aligned to ADA curb ramps at both ends',
+  crosswalk_nudged_from_sidewalk_into_roadway: 'Corrected from sidewalk into street travelway',
+  inspector_flag_missing_ramp_one_end: 'Inspector ADA flag: curb ramp missing at one end',
+  inspector_flag_missing_ramps_both_ends: 'Inspector ADA flag: curb ramps missing at both ends',
+  snapped_from_roadway_to_parkway: 'Snapped out of travel lane onto sidewalk parkway',
+  cleared_from_driveway_apron: 'Shifted clear of 90° driveway apron',
+  curb_ramp_cleared_from_driveway: 'Ramp shifted clear of adjacent driveway apron',
+  curb_ramp_s442_proportional_scale: 'Sized proportionally to LA BOE S-442 & sidewalk width',
   anchored_to_supporting_pole: 'Connected to signal pole',
   snapped_to_parent_curb: 'Aligned along curb face',
   validated_mutcd_catalog_sign: 'Matched to official CA MUTCD sign',
@@ -530,7 +541,18 @@ function drawRawFeature(f) {
   ctx.restore();
 }
 
-function drawNormalizedFeature(f) {
+function canPlaceLabel(placed, x, y, w, h, force = false) {
+  const box = [x - 2, y - 2, x + w + 2, y + h + 2];
+  if (!force && placed) {
+    for (const b of placed) {
+      if (!(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3])) return false;
+    }
+  }
+  if (placed) placed.push(box);
+  return true;
+}
+
+function drawNormalizedFeature(f, placedLabels = null) {
   const p = f.properties;
   if (!state.enabledTypes.has(p.asset_type)) return;
   const norm = p.normalized || {};
@@ -556,8 +578,16 @@ function drawNormalizedFeature(f) {
       const [mx, my] = worldToScreen(mid[0], mid[1]);
       ctx.setLineDash([]);
       ctx.font = '700 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = isSel ? '#3399FF' : (state.paperMode ? '#00574A' : '#A7F3D0');
-      ctx.fillText(`R=${fmtHalf(norm.curb_return_arc.radius_ft)}'`, mx + 4, my - 4);
+      const rTxt = `R=${fmtHalf(norm.curb_return_arc.radius_ft)}'`;
+      const tw = ctx.measureText(rTxt).width;
+      if (canPlaceLabel(placedLabels, mx + 4, my - 13, tw, 12, isSel)) {
+        if (state.showAerial || state.paperMode) {
+          ctx.fillStyle = state.paperMode ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.78)';
+          ctx.fillRect(mx + 2, my - 14, tw + 4, 13);
+        }
+        ctx.fillStyle = isSel ? '#3399FF' : (state.paperMode ? '#00574A' : '#A7F3D0');
+        ctx.fillText(rTxt, mx + 4, my - 4);
+      }
     }
   } else if (g.type === 'MultiLineString') {
     if (state.scale < 0.12 && !isSel && (p.asset_type === 'curb_ramp' || p.attributes?.subtype === 'driveway')) {
@@ -591,8 +621,17 @@ function drawNormalizedFeature(f) {
     const tag = p.attributes?.mutcd_code || (p.attributes?.symbol_type ? p.attributes.symbol_type.replace(/_/g, ' ') : '');
     if (tag && (state.scale >= 0.65 || isSel)) {
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = state.paperMode ? '#0F2027' : '#F8FAFC';
-      ctx.fillText(tag, sx + r + 4, sy + 3);
+      const tw = ctx.measureText(tag).width;
+      const lx = sx + r + 4;
+      const ly = sy + 3;
+      if (canPlaceLabel(placedLabels, lx, ly - 9, tw, 11, isSel)) {
+        if (state.showAerial || state.paperMode) {
+          ctx.fillStyle = state.paperMode ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.78)';
+          ctx.fillRect(lx - 2, ly - 9, tw + 4, 12);
+        }
+        ctx.fillStyle = state.paperMode ? '#0F2027' : '#F8FAFC';
+        ctx.fillText(tag, lx, ly);
+      }
     }
   }
   ctx.restore();
@@ -672,9 +711,10 @@ function render() {
     }
   }
   if (state.viewMode === 'normalized' || state.viewMode === 'overlay') {
-    // Draw lines/polygons first, then points on top (already pre-sorted on load)
+    // Draw lines/polygons first, then points on top; screen-space collision box list avoids stacked text
+    const placedLabels = [];
     for (const f of state.normFeatures) {
-      if (bboxOverlaps(f._bbox, vb)) drawNormalizedFeature(f);
+      if (bboxOverlaps(f._bbox, vb)) drawNormalizedFeature(f, placedLabels);
     }
   }
 }
@@ -818,6 +858,28 @@ function renderDefaultInspector() {
     const mlyCount = icv.mapillary_3d_cv_features || 0;
     const aerialTiles = icv.aerial_z20_tiles_processed || 0;
     const aerialMarks = (icv.aerial_cv_by_type?.pavement_marking || 0) + (icv.aerial_cv_by_type?.crosswalk || 0);
+    const audit = qa.inspector_audit;
+    const inf = audit?.inspector_findings || {};
+    const passBadge = audit
+      ? (audit.passed
+          ? '<span class="badge">0 Violations — PASS</span>'
+          : `<span class="badge" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D">${audit.violations_total || 0} Violation(s)</span>`)
+      : '';
+    const auditCardHtml = audit ? `
+      <div class="insp-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+          <div class="panel-title">Inspector Audit (${audit.invariants_total}/${audit.invariants_total} Hard Checks)</div>
+          ${passBadge}
+        </div>
+        <table class="kv" style="margin-top:4px">
+          <tr><td>Crosswalks w/ 2 ADA ramps</td><td>${(inf.crosswalks_ada_both_ramps || 0).toLocaleString()}</td></tr>
+          <tr><td>Flagged missing 1 ramp</td><td>${(inf.crosswalks_missing_one_ramp || 0).toLocaleString()}</td></tr>
+          <tr><td>Flagged missing both ramps</td><td>${(inf.crosswalks_missing_both_ramps || 0).toLocaleString()}</td></tr>
+          <tr><td>Roadside moved off lanes</td><td>${(inf.roadside_assets_snapped_to_parkway || 0).toLocaleString()}</td></tr>
+          <tr><td>Ramps cleared of driveways</td><td>${(inf.curb_ramps_cleared_from_driveways || 0).toLocaleString()}</td></tr>
+        </table>
+      </div>
+    ` : '';
     const interChips = (state.intersections || [])
       .filter((_, idx, arr) => arr.length <= 14 || idx % Math.max(1, Math.floor(arr.length / 12)) === 0)
       .slice(0, 12)
@@ -842,6 +904,7 @@ function renderDefaultInspector() {
           <tr><td>Signalized intersections</td><td>${(qa.signalized_intersections_total || fc.ladot_traffic_signals).toLocaleString()}</td></tr>
         </table>
       </div>
+      ${auditCardHtml}
       <div class="insp-card">
         <div class="panel-title">Built From Real Street-Level &amp; Aerial Imagery</div>
         <ul class="plain-list">
@@ -930,8 +993,17 @@ function selectAsset(id, panTo = false) {
   const svBtnHtml = svUrl
     ? `<a class="btn btn-primary" href="${esc(svUrl)}" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:8px">View Real Street-Level Photo (Mapillary) ↗</a>`
     : '';
+  const inspFlag = p.attributes?.inspector_flag;
+  let adaBadgeHtml = '';
+  if (inspFlag === 'ADA_MISSING_RAMP_ONE_END') {
+    adaBadgeHtml = '<div style="margin-top:5px"><span class="badge" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D">ADA Flag: Missing Ramp (1 end)</span></div>';
+  } else if (inspFlag === 'ADA_MISSING_RAMPS_BOTH_ENDS') {
+    adaBadgeHtml = '<div style="margin-top:5px"><span class="badge" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D">ADA Flag: Missing Ramps (both ends)</span></div>';
+  } else if (p.asset_type === 'crosswalk' && p.attributes?.ramp_status === 'both_ends') {
+    adaBadgeHtml = '<div style="margin-top:5px"><span class="badge">ADA Verified: Ramps Both Ends</span></div>';
+  }
   const attrRows = Object.entries(p.attributes || {})
-    .filter(([k]) => !['sign_svg','sign_url','streetview_url','mapillary_photo_id','osm_tags','cad_id','src_id','part_no','src_layer','geom_role','review','confid','n_arcs','err_ft','tan_deg','dataset','is_driveway'].includes(k))
+    .filter(([k]) => !['sign_svg','sign_url','streetview_url','mapillary_photo_id','osm_tags','cad_id','src_id','part_no','src_layer','geom_role','review','confid','n_arcs','err_ft','tan_deg','dataset','is_driveway','inspector_flag'].includes(k))
     .slice(0, 7)
     .map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join('');
   const arcRow = norm.curb_return_arc
@@ -957,6 +1029,7 @@ function selectAsset(id, panTo = false) {
           <div class="insp-code">${esc(titleLabel)}</div>
           <div class="insp-id">Layer: ${esc(norm.cad_layer || 'E-CURB')} · Linetype: ${esc(norm.linetype || 'CONTINUOUS')}</div>
           ${artNoteHtml}
+          ${adaBadgeHtml}
         </div>
       </div>
       <table class="kv">
@@ -1143,6 +1216,8 @@ document.querySelectorAll('[data-jump]').forEach(btn => {
       if (kind === 'sidewalk_corner') return (p.normalized?.actions || []).includes('back_of_sidewalk_corner_closed');
       if (kind === 'driveway') return p.attributes?.subtype === 'driveway';
       if (kind === 'curb_ramp') return p.asset_type === 'curb_ramp';
+      if (kind === 'cw_with_ramps') return p.asset_type === 'crosswalk' && p.attributes?.ramp_status === 'both_ends';
+      if (kind === 'cw_missing_ramp') return p.asset_type === 'crosswalk' && (p.attributes?.ramp_status === 'missing_one_end' || p.attributes?.ramp_status === 'missing_both_ends');
       if (kind === 'dycl') return p.attributes?.pattern === 'double_yellow' || p.attributes?.pattern === 'stop_bar';
       if (kind === 'signal') return p.asset_type === 'traffic_signal_pole';
       if (kind === 'sign') return p.asset_type === 'mutcd_sign' || p.asset_type === 'signpost';

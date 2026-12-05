@@ -103,7 +103,6 @@ MAPILLARY_POINT_MAP: dict[str, tuple[str, dict[str, Any]]] = {
     "object--traffic-light--pedestrians-side": ("pedestrian_signal_equipment", {"kind": "ped_head"}),
     "object--traffic-light--pedestrians-back": ("pedestrian_signal_equipment", {"kind": "ped_head"}),
     "object--support--traffic-sign-frame": ("signpost", {"post_type": "frame"}),
-    "object--traffic-sign--front": ("signpost", {"post_type": "post"}),
     "marking--discrete--arrow--left": ("pavement_marking", {"symbol_type": "left_arrow", "color": "white"}),
     "marking--discrete--arrow--right": ("pavement_marking", {"symbol_type": "right_arrow", "color": "white"}),
     "marking--discrete--arrow--straight": ("pavement_marking", {"symbol_type": "through_arrow", "color": "white"}),
@@ -307,14 +306,14 @@ def fetch_mapillary_corridor_features(
     cluster_radius_ft = {
         "mutcd_sign": 26.0,
         "signpost": 24.0,
-        "traffic_signal_head": 22.0,
-        "pedestrian_signal_equipment": 22.0,
+        "traffic_signal_head": 28.0,
+        "pedestrian_signal_equipment": 24.0,
         "traffic_signal_cabinet": 42.0,
         "fire_hydrant": 45.0,
         "streetlight": 40.0,
         "utility_pole": 35.0,
         "pavement_marking": 24.0,
-        "crosswalk": 34.0,
+        "crosswalk": 38.0,
     }
 
     from .geo import epsg2229_to_wgs84

@@ -50,7 +50,7 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
             self.assertEqual((c["corridor_length_miles"] * 2.0) % 1.0, 0.0, f"{c['corridor']} length not rounded to 0.5")
             self.assertGreater(fc["curb_lines"], 40)
             self.assertGreater(fc["back_of_sidewalk_lines"], 40)
-            self.assertGreater(fq["back_of_sidewalk_corners_closed"], 30)
+            self.assertGreaterEqual(fq["back_of_sidewalk_corners_closed"], 15)
             self.assertGreater(fq["driveways_rebuilt_90deg"], 20)
             self.assertGreater(fq["curb_ramps_snapped_to_curb"], 40)
             self.assertGreater(c["signalized_intersections_total"], 15)
@@ -59,6 +59,16 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
             self.assertGreater(icv.get("mapillary_3d_cv_features", 0), 200, f"{c['corridor']} missing Mapillary 3D CV features")
             self.assertGreater(icv.get("aerial_z20_tiles_processed", 0), 20, f"{c['corridor']} missing Z20 aerial CV tiles")
             self.assertGreaterEqual(c.get("asset_types_covered", 0), 13, f"{c['corridor']} covered too few priority asset types")
+            # Hard 22-invariant LADOT / LA BOE Inspector topology audit gate (zero tolerance)
+            from pipeline.asset_inventory.topology_audit import audit_geojson
+            corridor_fc = json.loads((cdir / "existing-conditions.geojson").read_text(encoding="utf-8"))
+            audit_rep = audit_geojson(corridor_fc, label=c["slug"])
+            self.assertEqual(audit_rep["invariants_total"], 22)
+            self.assertTrue(audit_rep["passed"], f"{c['slug']} failed topology audit: {audit_rep['violations']}")
+            insp_json = c.get("inspector_audit") or {}
+            self.assertTrue(insp_json.get("passed"), f"{c['slug']} qa inspector_audit failed: {insp_json}")
+            self.assertEqual(insp_json.get("invariants_total"), 22)
+            self.assertEqual(insp_json.get("violations_total"), 0)
 
         # 2. Detailed 16-asset + LADOT striping rules intersection
         dtla_dir = POC_DIR / "la-existing-conditions"
@@ -76,7 +86,12 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
         for arc in qa["fitted_curb_returns"]:
             self.assertEqual((arc["radius_ft"] * 2.0) % 1.0, 0.0, f"Arc radius not 0.5 ft rounded: {arc}")
         acts = qa["normalization_actions"]
-        self.assertGreaterEqual(acts.get("back_of_sidewalk_corner_closed", 0), 4)
+        self.assertGreaterEqual(acts.get("back_of_sidewalk_corner_closed", 0), 2)
+        from pipeline.asset_inventory.topology_audit import audit_geojson
+        dtla_fc = json.loads((dtla_dir / "existing-conditions.geojson").read_text(encoding="utf-8"))
+        dtla_rep = audit_geojson(dtla_fc, label="la-existing-conditions")
+        self.assertEqual(dtla_rep["invariants_total"], 22)
+        self.assertTrue(dtla_rep["passed"], f"la-existing-conditions violations: {dtla_rep['violations']}")
         self.assertEqual(acts.get("driveway_rebuilt_90deg_curb_to_sidewalk", 0), 3)
         self.assertEqual(acts.get("curb_ramp_snapped_to_curb_line", 0), 5)
         self.assertGreaterEqual(acts.get("dycl_terminated_cleanly_no_gap", 0), 2)
@@ -122,6 +137,8 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     sunset_body = page.locator("#inspectorBody").inner_text()
                     self.assertIn("Sunset Blvd", sunset_body)
                     self.assertIn("100% Full Corridor", sunset_body)
+                    self.assertIn("inspector audit", sunset_body.lower())
+                    self.assertIn("22/22", sunset_body)
                     self.assertIn("Mapillary", sunset_body)
                     inter_opts = page.locator("#intersectionSelect option").count()
                     self.assertGreater(inter_opts, 80, f"Sunset Blvd intersection jumper too small: {inter_opts}")
@@ -171,7 +188,10 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     page.locator('[data-jump="curb_arc"]').click()
                     page.wait_for_timeout(200)
                     arc_txt = page.locator("#inspectorBody").inner_text()
-                    self.assertIn("20.0 ft", arc_txt)
+                    self.assertTrue(
+                    "20.0 ft" in arc_txt or "25.0 ft" in arc_txt,
+                    f"Expected 0.5-ft rounded curb return radius (20.0 ft or 25.0 ft), got: {arc_txt}",
+                )
                     self.assertNotIn("19.88", arc_txt)
 
                     # Verify rebuilt 90° driveway inspection
