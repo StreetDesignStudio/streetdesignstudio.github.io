@@ -519,9 +519,16 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
         p = f.get("properties") or {}
         atype = p.get("asset_type")
         g = f.get("geometry") or {}
-        if g.get("type") != "Point":
+        if g.get("type") == "Point":
+            pt = wgs84_to_epsg2229(g["coordinates"][0], g["coordinates"][1])
+        elif atype == "traffic_signal_cabinet" and g.get("type") == "Polygon" and g.get("coordinates"):
+            ring = g["coordinates"][0]
+            rxy = [wgs84_to_epsg2229(c[0], c[1]) for c in ring[:-1]] if len(ring) > 1 else []
+            if not rxy:
+                continue
+            pt = (sum(x for x, _ in rxy) / len(rxy), sum(y for _, y in rxy) / len(rxy))
+        else:
             continue
-        pt = wgs84_to_epsg2229(g["coordinates"][0], g["coordinates"][1])
 
         if atype == "traffic_signal_cabinet":
             sig_cab_count += 1

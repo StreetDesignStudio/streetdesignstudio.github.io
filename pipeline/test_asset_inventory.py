@@ -559,6 +559,115 @@ class AssetInventoryTests(unittest.TestCase):
         self.assertEqual(len(syms), 1)
         self.assertEqual(syms[0]["attributes"]["symbol_type"], "through_left_arrow")
 
+    def test_roadframe_aerial_cv_and_yellow_school_crosswalk(self) -> None:
+        import math
+        import numpy as np
+        from pipeline.asset_inventory.aerial_cv import analyze_rectified_leg, extract_intersection_legs
+        from pipeline.asset_inventory.normalize import _normalize_crosswalk
+
+        # 1. Verify midblock leg capping against neighbor intersection
+        cl_segs = [((0.0, 0.0), (0.0, 260.0)), ((-100.0, 0.0), (100.0, 0.0))]
+        curb_segs = [((-24.0, 30.0), (-24.0, 200.0)), ((24.0, 30.0), (24.0, 200.0))]
+        legs = extract_intersection_legs(0.0, 0.0, cl_segs, curb_segs, neighbor_intersections_xy=[(0.0, 220.0)])
+        north_legs = [lg for lg in legs if abs(lg["hdg"] - 0.0) <= 15.0 or abs(lg["hdg"] - 360.0) <= 15.0]
+        self.assertEqual(len(north_legs), 1)
+        self.assertLessEqual(north_legs[0]["s_max_ft"], 108.0)
+
+        # 2. Build a synthetic rectified metric Road-Frame strip (3 px/ft, s=10..170 ft, n=-36..+36 ft)
+        ppf = 3.0
+        s_min, s_max, n_half = 10.0, 170.0, 36.0
+        h_s = int(round((s_max - s_min) * ppf))
+        w_n = int(round(2.0 * n_half * ppf))
+        s_vals = s_min + (np.arange(h_s, dtype=np.float64) + 0.5) / ppf
+        n_vals = -n_half + (np.arange(w_n, dtype=np.float64) + 0.5) / ppf
+        strip = np.full((h_s, w_n, 3), (88, 90, 92), dtype=np.uint8)  # dark asphalt BGR
+
+        def _paint_rect(s0: float, s1: float, n0: float, n1: float, bgr: tuple[int, int, int]) -> None:
+            r0 = max(0, int(round((s0 - s_min) * ppf)))
+            r1 = min(h_s, int(round((s1 - s_min) * ppf)))
+            c0 = max(0, int(round((n0 + n_half) * ppf)))
+            c1 = min(w_n, int(round((n1 + n_half) * ppf)))
+            if r1 > r0 and c1 > c0:
+                strip[r0:r1, c0:c1] = bgr
+
+        # Paint a -14 deg skewed YELLOW school continental crosswalk around s=44 ft (bars every 5 ft)
+        slope = math.tan(math.radians(-14.0))
+        yellow_bgr = (95, 198, 228)  # realistic slightly-desaturated Esri school yellow
+        white_bgr = (225, 228, 230)
+        for n_bar in np.arange(-20.0, 21.0, 5.0):
+            s_c = 44.0 + n_bar * slope
+            _paint_rect(s_c - 5.0, s_c + 5.0, n_bar - 1.0, n_bar + 1.0, white_bgr if False else yellow_bgr)
+
+        # Paint a skewed white stop bar 8 ft behind crosswalk back edge on approaching half (n=-22..-1.5)
+        for n_col in np.arange(-21.5, -1.5, 0.4):
+            s_sb = 57.0 + n_col * slope
+            _paint_rect(s_sb - 0.6, s_sb + 0.6, n_col - 0.25, n_col + 0.25, white_bgr)
+
+        # Paint double-yellow centerline at n=0 (s=75..162 ft)
+        _paint_rect(75.0, 162.0, -0.55, -0.15, yellow_bgr)
+        _paint_rect(75.0, 162.0, 0.15, 0.55, yellow_bgr)
+
+        # Paint dashed white lane line at n=-11.5 ft (7 ft dash / 17 ft gap) & solid white lane at n=+12 ft
+        for s_dash in (78.0, 102.0, 126.0, 150.0):
+            _paint_rect(s_dash, s_dash + 7.5, -11.75, -11.25, white_bgr)
+        _paint_rect(76.0, 162.0, 11.75, 12.25, white_bgr)
+
+        # Park a large bright white SUV (6 ft x 16 ft) at n=+6 ft, s=110..126 ft (must NOT emit a false lane line!)
+        _paint_rect(110.0, 126.0, 3.0, 9.0, (240, 240, 242))
+
+        leg = {"hdg": 0.0, "ux": 0.0, "uy": 1.0, "rx": 1.0, "ry": 0.0, "ox": 0.0, "oy": 0.0, "half_w": 24.0, "n_left": -24.0, "n_right": 24.0}
+        road_mask = (np.abs(n_vals)[None, :] <= 22.8) & np.ones((h_s, w_n), dtype=bool)
+        wdata = {
+            "strip": strip,
+            "road_mask": road_mask,
+            "s_vals": s_vals,
+            "n_vals": n_vals,
+            "n_left": np.full(h_s, -24.0),
+            "n_right": np.full(h_s, 24.0),
+            "s_min": s_min,
+            "s_max": s_max,
+            "n_half": n_half,
+            "px_per_ft": ppf,
+        }
+        det = analyze_rectified_leg(leg, wdata, cross_half_w=24.0)
+        self.assertIsNotNone(det["crosswalk"])
+        self.assertEqual(det["crosswalk"]["configuration"], "continental")
+        self.assertEqual(det["crosswalk"]["color"], "yellow")
+        self.assertLessEqual(abs(det["crosswalk"]["skew_deg"] - (-14.0)), 7.0)
+        self.assertIsNotNone(det["stop_bar"], "Skewed stop bar must be detected")
+        self.assertIsNotNone(det["dycl"], "Double-yellow centerline must be detected")
+        self.assertLess(abs(det["dycl"]["n_ft"]), 2.0)
+        pats = {ln["pattern"] for ln in det["lane_lines"]}
+        self.assertIn("broken", pats)
+        self.assertIn("solid", pats)
+        # Ensure the white SUV at n=+6 ft did NOT create a bogus lane line near n=6
+        self.assertFalse(any(abs(ln["n_ft"] - 6.0) <= 2.5 for ln in det["lane_lines"]), f"SUV false lane line: {det['lane_lines']}")
+
+        # 3. Verify 2-line transverse crosswalk detection
+        strip_t = np.full((h_s, w_n, 3), (88, 90, 92), dtype=np.uint8)
+        strip_t[int((38.0 - s_min) * ppf) : int((39.2 - s_min) * ppf), int((-21.0 + n_half) * ppf) : int((21.0 + n_half) * ppf)] = white_bgr
+        strip_t[int((48.0 - s_min) * ppf) : int((49.2 - s_min) * ppf), int((-21.0 + n_half) * ppf) : int((21.0 + n_half) * ppf)] = white_bgr
+        det_t = analyze_rectified_leg(leg, dict(wdata, strip=strip_t), cross_half_w=24.0)
+        self.assertIsNotNone(det_t["crosswalk"])
+        self.assertEqual(det_t["crosswalk"]["configuration"], "transverse")
+        self.assertEqual(det_t["crosswalk"]["color"], "white")
+
+        # 4. Verify yellow school crosswalk normalization preserves ACI 2 (#FACC15) & bar_bearing_deg
+        asset = {
+            "id": "cw-school-test",
+            "asset_type": "crosswalk",
+            "geometry": {"type": "LineString", "coordinates": [[-118.2100, 34.0450], [-118.2098, 34.0450]]},
+            "centroid_xy_ft": [6498000.0, 1838900.0],
+            "attributes": {"configuration": "continental", "color": "yellow", "width_ft": 10.0, "bar_bearing_deg": 15.0},
+            "_norm_notes": ["crosswalk_clipped_between_curbs"],
+        }
+        _normalize_crosswalk(asset)
+        self.assertEqual(asset["normalized"]["color"], "#FACC15")
+        self.assertEqual(asset["normalized"]["aci"], 2)
+        self.assertEqual(asset["normalized"]["paint_color"], "yellow")
+        self.assertIn("crosswalk_clipped_between_curbs", asset["normalized"]["actions"])
+
 
 if __name__ == "__main__":
     unittest.main()
+

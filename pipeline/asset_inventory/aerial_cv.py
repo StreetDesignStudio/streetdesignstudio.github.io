@@ -1,21 +1,24 @@
-"""Real OpenCV Aerial Imagery Computer-Vision Extractor (Zoom-20 ~12cm/px Esri World Imagery).
+"""Curb-Bounded Road-Frame (s, n) OpenCV Aerial Imagery Computer-Vision Extractor (Zoom-20 Esri World Imagery).
 
-Downloads live georeferenced Zoom-20 overhead aerial tiles for a street corridor or
-intersection, masks the image to the roadway pavement corridor defined by real street
-centerlines / curb lines, and runs real OpenCV + NumPy + Shapely image recognition to
-extract:
-  1. Double-yellow centerlines (DYCL) from yellow HSV/LAB pavement paint + Hough/PCA fitting
-  2. Crosswalks (continental high-visibility bars vs transverse lines) from white bar clusters
-  3. Stop bars / limit lines (transverse solid white bars ahead of crosswalks)
-  4. White longitudinal lane lines & bike lane lines (measuring real dash/gap duty cycle)
-  5. Red / yellow / green curb paint extents sampled directly along the real curb face pixels
+Downloads live georeferenced Zoom-20 (~0.40 ft/px) overhead aerial tiles around each signalized
+intersection with thread-safe tile caching, identifies ALL radiating street legs (main corridor,
+intersecting cross streets, and 30–75 ft offset T-legs) from real LA County street centerlines and
+LA BOE curb faces, warps each leg into a metric curb-bounded Road-Frame (s, n) strip, and runs
+luminance-first directional morphological top-hat + skew-aware comb analysis to extract:
+  1. White AND Yellow (school) Continental/Ladder crosswalks (skew-aware -28..+28 deg, preserving bar_bearing_deg)
+  2. Skew-aware 2-line Transverse crosswalks (-16..+16 deg)
+  3. Skew-aware Stop bars / limit lines (2–24 ft upstream of crosswalk back edge on approaching half)
+  4. Double-yellow centerlines (DYCL) via luminance-first ridge detection + post-detection LAB yellow check
+  5. White solid & broken/dashed lane lines with 4.5x6.5 ft vehicle-blob rejection + 3.2 ft top-hat
+  6. Red curb paint extents sampled directly along real curb face pixels
 
 Zero fabricated geometry: every extracted feature comes directly from real Z20 aerial pixels
-and carries exact image-tile provenance and pixel confidence.
+and carries exact image-tile provenance and Road-Frame measurements.
 """
 from __future__ import annotations
 
 import math
+import threading
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -23,10 +26,23 @@ from typing import Any
 import cv2
 import numpy as np
 
-from .geo import angle_diff_deg, bearing_deg, dist_ft, epsg2229_to_wgs84, round_half, wgs84_to_epsg2229
+from .geo import (
+    angle_diff_deg,
+    bearing_deg,
+    dist_ft,
+    epsg2229_to_wgs84,
+    point_to_segment_projection,
+    ray_to_segment_intersection,
+    round_half,
+    wgs84_to_epsg2229,
+)
 from .pmtiles_reader import lonlat_to_tile
 
 ESRI_AERIAL_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+
+# Thread-safe in-process cache for Esri Z20 tiles so adjacent intersections share downloaded tiles
+_TILE_CACHE: dict[tuple[int, int, int], np.ndarray | None] = {}
+_TILE_LOCK = threading.Lock()
 
 
 def tile_to_lonlat(x: float, y: float, z: int) -> tuple[float, float]:
@@ -43,6 +59,29 @@ def lonlat_to_tile_float(lon: float, lat: float, z: int) -> tuple[float, float]:
     lat_rad = math.radians(lat)
     ty = (1.0 - math.asinh(math.tan(lat_rad)) / math.pi) / 2.0 * n
     return tx, ty
+
+
+def _download_tile(z: int, tx: int, ty: int) -> tuple[tuple[int, int], np.ndarray | None]:
+    key = (z, tx, ty)
+    with _TILE_LOCK:
+        if key in _TILE_CACHE:
+            return (tx, ty), _TILE_CACHE[key]
+
+    url = ESRI_AERIAL_TILE_URL.format(z=z, x=tx, y=ty)
+    img: np.ndarray | None = None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/2.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            arr = np.frombuffer(resp.read(), dtype=np.uint8)
+            decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+            if decoded is not None and decoded.shape[:2] == (256, 256):
+                img = decoded
+    except Exception:
+        img = None
+
+    with _TILE_LOCK:
+        _TILE_CACHE[key] = img
+    return (tx, ty), img
 
 
 def fetch_aerial_mosaic(
@@ -64,36 +103,39 @@ def fetch_aerial_mosaic(
 
     nx = x_max - x_min + 1
     ny = y_max - y_min + 1
-    if nx * ny > 64:
+    if nx * ny > 81:
         return None  # Safety cap per single mosaic call
 
     tiles = [(tx, ty) for tx in range(x_min, x_max + 1) for ty in range(y_min, y_max + 1)]
 
-    def _dl(xy: tuple[int, int]) -> tuple[tuple[int, int], np.ndarray | None]:
-        url = ESRI_AERIAL_TILE_URL.format(z=z, x=xy[0], y=xy[1])
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/1.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                arr = np.frombuffer(resp.read(), dtype=np.uint8)
-                img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-                return xy, img
-        except Exception:
-            return xy, None
+    # Split cached vs uncached tiles to avoid spinning up threads unnecessarily
+    cached_imgs: list[tuple[tuple[int, int], np.ndarray | None]] = []
+    missing_tiles: list[tuple[int, int]] = []
+    with _TILE_LOCK:
+        for xy in tiles:
+            key = (z, xy[0], xy[1])
+            if key in _TILE_CACHE:
+                cached_imgs.append((xy, _TILE_CACHE[key]))
+            else:
+                missing_tiles.append(xy)
+
+    if missing_tiles:
+        with ThreadPoolExecutor(max_workers=min(12, len(missing_tiles))) as pool:
+            fetched = list(pool.map(lambda xy: _download_tile(z, xy[0], xy[1]), missing_tiles))
+        cached_imgs.extend(fetched)
 
     mosaic = np.zeros((ny * 256, nx * 256, 3), dtype=np.uint8)
     loaded = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for (tx, ty), img in pool.map(_dl, tiles):
-            if img is not None and img.shape[:2] == (256, 256):
-                px = (tx - x_min) * 256
-                py = (ty - y_min) * 256
-                mosaic[py:py + 256, px:px + 256] = img
-                loaded += 1
+    for (tx, ty), img in cached_imgs:
+        if img is not None and img.shape[:2] == (256, 256):
+            px = (tx - x_min) * 256
+            py = (ty - y_min) * 256
+            mosaic[py : py + 256, px : px + 256] = img
+            loaded += 1
 
     if loaded == 0:
         return None
 
-    # Pixel <-> geographic coordinate helpers
     top_left_lon, top_left_lat = tile_to_lonlat(x_min, y_min, z)
     bot_right_lon, bot_right_lat = tile_to_lonlat(x_max + 1, y_max + 1, z)
     tl_e, tl_n = wgs84_to_epsg2229(top_left_lon, top_left_lat)
@@ -122,27 +164,685 @@ def fetch_aerial_mosaic(
     }
 
 
-def _dominant_road_bearing_deg(
-    centerline_coords_list: list[list[list[float]]],
+def extract_intersection_legs(
+    cx_e: float,
+    cy_n: float,
+    all_cl_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    neighbor_intersections_xy: list[tuple[float, float]] | None = None,
+    default_s_max_ft: float = 185.0,
+) -> list[dict[str, Any]]:
+    """Find ALL outgoing street legs radiating from an intersection (main + cross streets + 30–75 ft offset T-legs)."""
+    cand_rays: list[tuple[float, float, tuple[float, float]]] = []  # (dir_deg, weight, anchor_pt)
+    for a, b in all_cl_segs:
+        L = dist_ft(a, b)
+        if L < 8.0:
+            continue
+        proj, d_min, _ = point_to_segment_projection((cx_e, cy_n), a, b)
+        if d_min > 85.0:
+            continue
+        hdg_ab = bearing_deg(a, b) % 360.0
+        hdg_ba = (hdg_ab + 180.0) % 360.0
+        da = dist_ft((cx_e, cy_n), a)
+        db = dist_ft((cx_e, cy_n), b)
+        if dist_ft(proj, b) >= 18.0 and (db > da - 5.0 or d_min <= 45.0):
+            cand_rays.append((hdg_ab, min(dist_ft(proj, b), 160.0) * (1.0 / (1.0 + d_min / 60.0)), proj))
+        if dist_ft(proj, a) >= 18.0 and (da > db - 5.0 or d_min <= 45.0):
+            cand_rays.append((hdg_ba, min(dist_ft(proj, a), 160.0) * (1.0 / (1.0 + d_min / 60.0)), proj))
+
+    # Cluster outgoing rays within 25 deg AND within 35 ft laterally
+    clusters: list[list[tuple[float, float, tuple[float, float]]]] = []
+    for deg, w, anc in sorted(cand_rays, key=lambda x: -x[1]):
+        placed = False
+        for cl in clusters:
+            ref_deg, _, ref_anc = cl[0]
+            if angle_diff_deg(deg, ref_deg, undirected=False) <= 25.0 and dist_ft(anc, ref_anc) <= 35.0:
+                cl.append((deg, w, anc))
+                placed = True
+                break
+        if not placed:
+            clusters.append([(deg, w, anc)])
+
+    raw_legs: list[dict[str, Any]] = []
+    for cl in clusters:
+        tot_w = sum(w for _, w, _ in cl)
+        sx = sum(w * math.sin(math.radians(d)) for d, w, _ in cl)
+        sy = sum(w * math.cos(math.radians(d)) for d, w, _ in cl)
+        hdg = math.degrees(math.atan2(sx, sy)) % 360.0
+        rad = math.radians(hdg)
+        ux, uy = math.sin(rad), math.cos(rad)
+        rx, ry = math.cos(rad), -math.sin(rad)
+        ax = sum(w * p[0] for _, w, p in cl) / tot_w
+        ay = sum(w * p[1] for _, w, p in cl) / tot_w
+        t_along = (cx_e - ax) * ux + (cy_n - ay) * uy
+        ox = ax + ux * t_along
+        oy = ay + uy * t_along
+        if dist_ft((ox, oy), (cx_e, cy_n)) > 75.0:
+            continue
+
+        left_hits: list[float] = []
+        right_hits: list[float] = []
+        for s_ft in (45.0, 70.0, 100.0, 130.0):
+            origin = (ox + ux * s_ft, oy + uy * s_ft)
+            best_r, best_l = None, None
+            for ca, cb in curb_segs:
+                hr = ray_to_segment_intersection(origin, (rx, ry), ca, cb, max_dist_ft=65.0)
+                if hr is not None and 6.0 <= hr[2] <= 65.0:
+                    if best_r is None or hr[2] < best_r:
+                        best_r = hr[2]
+                hl = ray_to_segment_intersection(origin, (-rx, -ry), ca, cb, max_dist_ft=65.0)
+                if hl is not None and 6.0 <= hl[2] <= 65.0:
+                    if best_l is None or hl[2] < best_l:
+                        best_l = hl[2]
+            if best_r is not None:
+                right_hits.append(best_r)
+            if best_l is not None:
+                left_hits.append(best_l)
+
+        w_right = float(np.median(right_hits)) if right_hits else 24.0
+        w_left = float(np.median(left_hits)) if left_hits else 24.0
+        lat_shift = 0.5 * (w_right - w_left)
+        half_w = 0.5 * (w_right + w_left)
+        if abs(lat_shift) <= 18.0:
+            ox += rx * lat_shift
+            oy += ry * lat_shift
+
+        # Dynamically cap s_max_ft against adjacent signalized intersections so midblock legs never overlap
+        s_max_ft = float(default_s_max_ft)
+        if neighbor_intersections_xy:
+            for nx, ny in neighbor_intersections_xy:
+                dx_n, dy_n = nx - ox, ny - oy
+                d_n = math.hypot(dx_n, dy_n)
+                if d_n < 40.0 or d_n > default_s_max_ft * 2.2:
+                    continue
+                along_n = dx_n * ux + dy_n * uy
+                lat_n = abs(dx_n * rx + dy_n * ry)
+                if along_n > 35.0 and lat_n <= max(45.0, half_w + 20.0):
+                    s_max_ft = min(s_max_ft, max(65.0, 0.48 * along_n))
+
+        raw_legs.append({
+            "hdg": hdg,
+            "ux": ux,
+            "uy": uy,
+            "rx": rx,
+            "ry": ry,
+            "ox": ox,
+            "oy": oy,
+            "half_w": half_w,
+            "n_left": -half_w,
+            "n_right": half_w,
+            "s_max_ft": s_max_ft,
+            "weight": tot_w,
+        })
+
+    # Deduplicate legs pointing in the same direction within 28 deg & overlapping curb corridors
+    legs: list[dict[str, Any]] = []
+    for lg in sorted(raw_legs, key=lambda x: -x["weight"]):
+        dup = False
+        for prev in legs:
+            if angle_diff_deg(lg["hdg"], prev["hdg"], undirected=False) <= 28.0:
+                lat_sep = abs((lg["ox"] - prev["ox"]) * prev["rx"] + (lg["oy"] - prev["oy"]) * prev["ry"])
+                if lat_sep <= max(20.0, 0.8 * (lg["half_w"] + prev["half_w"])):
+                    dup = True
+                    break
+        if not dup:
+            legs.append(lg)
+    return legs
+
+
+def warp_leg_strip(
+    img_bgr: np.ndarray,
+    ll_to_px,
+    leg: dict[str, Any],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    *,
+    s_min: float = 10.0,
+    s_max: float | None = None,
+    n_half: float = 58.0,
+    px_per_ft: float = 3.0,
+) -> dict[str, Any]:
+    """Rectify an aerial mosaic into a metric curb-bounded Road-Frame (s, n) strip for one street leg."""
+    s_max_val = float(s_max if s_max is not None else leg.get("s_max_ft", 185.0))
+    if s_max_val <= s_min + 20.0:
+        s_max_val = s_min + 25.0
+    h_s = int(round((s_max_val - s_min) * px_per_ft))
+    w_n = int(round(2.0 * n_half * px_per_ft))
+    s_vals = s_min + (np.arange(h_s, dtype=np.float64) + 0.5) / px_per_ft
+    n_vals = -n_half + (np.arange(w_n, dtype=np.float64) + 0.5) / px_per_ft
+
+    ox, oy = leg["ox"], leg["oy"]
+    px0, py0 = ll_to_px(*epsg2229_to_wgs84(ox, oy))
+    pxe, pye = ll_to_px(*epsg2229_to_wgs84(ox + 100.0, oy))
+    pxn, pyn = ll_to_px(*epsg2229_to_wgs84(ox, oy + 100.0))
+    dpx_de, dpy_de = (pxe - px0) / 100.0, (pye - py0) / 100.0
+    dpx_dn, dpy_dn = (pxn - px0) / 100.0, (pyn - py0) / 100.0
+
+    S, N = np.meshgrid(s_vals, n_vals, indexing="ij")
+    dE = S * leg["ux"] + N * leg["rx"]
+    dN = S * leg["uy"] + N * leg["ry"]
+    map_x = (px0 + dE * dpx_de + dN * dpx_dn).astype(np.float32)
+    map_y = (py0 + dE * dpy_de + dN * dpy_dn).astype(np.float32)
+
+    strip = cv2.remap(
+        img_bgr,
+        map_x,
+        map_y,
+        interpolation=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(0, 0, 0),
+    )
+    valid_img = (map_x >= 1) & (map_x < img_bgr.shape[1] - 2) & (map_y >= 1) & (map_y < img_bgr.shape[0] - 2)
+
+    # Exact curb-to-curb bounds every 3 ft along s
+    sample_s = np.arange(s_min, s_max_val + 1.0, 3.0)
+    l_pts, r_pts = [], []
+    max_ray = min(65.0, leg["half_w"] + 16.0)
+    for sv in sample_s:
+        orig = (ox + leg["ux"] * sv, oy + leg["uy"] * sv)
+        bl, br = None, None
+        for ca, cb in curb_segs:
+            hr = ray_to_segment_intersection(orig, (leg["rx"], leg["ry"]), ca, cb, max_dist_ft=max_ray)
+            if hr is not None and 5.0 <= hr[2] <= max_ray:
+                if br is None or hr[2] < br:
+                    br = hr[2]
+            hl = ray_to_segment_intersection(orig, (-leg["rx"], -leg["ry"]), ca, cb, max_dist_ft=max_ray)
+            if hl is not None and 5.0 <= hl[2] <= max_ray:
+                if bl is None or hl[2] < bl:
+                    bl = hl[2]
+        l_pts.append(-bl if bl is not None else leg["n_left"])
+        r_pts.append(br if br is not None else leg["n_right"])
+    n_left_arr = np.interp(s_vals, sample_s, l_pts)
+    n_right_arr = np.interp(s_vals, sample_s, r_pts)
+
+    # Clamp wide intersection flare openings near s < 55 ft back to leg median half_w + 5 ft
+    n_left_clamped = np.maximum(n_left_arr, leg["n_left"] - 5.0)
+    n_right_clamped = np.minimum(n_right_arr, leg["n_right"] + 5.0)
+    road_mask = valid_img & (N >= (n_left_clamped[:, None] + 1.2)) & (N <= (n_right_clamped[:, None] - 1.2))
+    return {
+        "strip": strip,
+        "road_mask": road_mask,
+        "s_vals": s_vals,
+        "n_vals": n_vals,
+        "n_left": n_left_clamped,
+        "n_right": n_right_clamped,
+        "s_min": s_min,
+        "s_max": s_max_val,
+        "n_half": n_half,
+        "px_per_ft": px_per_ft,
+    }
+
+
+def _sn_to_ll(leg: dict[str, Any], s_ft: float, n_ft: float) -> list[float]:
+    e = leg["ox"] + leg["ux"] * s_ft + leg["rx"] * n_ft
+    n = leg["oy"] + leg["uy"] * s_ft + leg["ry"] * n_ft
+    lon, lat = epsg2229_to_wgs84(e, n)
+    return [round(lon, 6), round(lat, 6)]
+
+
+def _skew_shift(arr: np.ndarray, n_vals: np.ndarray, slope: float, ppf: float) -> np.ndarray:
+    """Shift each column j vertically by round(n_vals[j] * slope * ppf) rows to deskew a crosswalk."""
+    if abs(slope) < 1e-4:
+        return arr
+    h, w = arr.shape
+    shifts = np.round(n_vals * slope * ppf).astype(np.int32)
+    rows = np.arange(h, dtype=np.int32)[:, None]
+    src_r = rows + shifts[None, :]
+    valid = (src_r >= 0) & (src_r < h)
+    src_r_c = np.clip(src_r, 0, h - 1)
+    cols = np.arange(w, dtype=np.int32)[None, :]
+    return np.where(valid, arr[src_r_c, cols], 0.0)
+
+
+def analyze_rectified_leg(
+    leg: dict[str, Any],
+    wdata: dict[str, Any],
+    *,
+    cross_half_w: float = 28.0,
+) -> dict[str, Any]:
+    """Detect crosswalks (continental white/yellow + transverse), skew-aware stop bars, DYCL, and lane lines
+    directly inside a rectified metric Road-Frame (s, n) strip."""
+    strip = wdata["strip"]
+    road = wdata["road_mask"]
+    s_vals = wdata["s_vals"]
+    n_vals = wdata["n_vals"]
+    n_left = wdata["n_left"]
+    n_right = wdata["n_right"]
+    ppf = float(wdata["px_per_ft"])
+    h_s, w_n = strip.shape[:2]
+
+    lab = cv2.cvtColor(strip, cv2.COLOR_BGR2LAB).astype(np.float32)
+    hsv = cv2.cvtColor(strip, cv2.COLOR_BGR2HSV).astype(np.float32)
+    L = lab[:, :, 0]
+    B_lab = lab[:, :, 2]
+    H_hsv = hsv[:, :, 0]
+    S_hsv = hsv[:, :, 1]
+
+    # Local asphalt baselines
+    bg_L = cv2.medianBlur(np.clip(L, 0, 255).astype(np.uint8), 41).astype(np.float32)
+    bg_B = cv2.medianBlur(np.clip(B_lab, 0, 255).astype(np.uint8), 41).astype(np.float32)
+    dL = np.maximum(0.0, L - bg_L)
+    dB = B_lab - bg_B
+
+    # Reject green foliage & vivid red/blue vehicles (pavement paint is white or yellow: S < 38 or H in 10..42)
+    not_foliage_or_color_car = (S_hsv < 38.0) | ((H_hsv >= 10.0) & (H_hsv <= 42.0) & (S_hsv <= 180.0))
+
+    # Vehicle / big-object blob suppression for longitudinal striping (4.5 ft x 6.5 ft solid blobs)
+    car_cand = ((np.abs(L - bg_L) > 22.0) | (S_hsv > 55.0)).astype(np.uint8) * 255
+    k_car = cv2.getStructuringElement(cv2.MORPH_RECT, (max(5, int(round(4.5 * ppf))), max(5, int(round(6.5 * ppf)))))
+    car_blobs = cv2.morphologyEx(car_cand, cv2.MORPH_OPEN, k_car)
+    car_blobs = cv2.dilate(car_blobs, np.ones((max(3, int(round(2.5 * ppf))), max(3, int(round(2.5 * ppf)))), np.uint8)) > 0
+
+    # Luminance-first paint score (captures BOTH white AND desaturated Esri yellow paint!)
+    paint_raw = np.where(
+        road & not_foliage_or_color_car & (L >= 112.0),
+        dL + np.maximum(0.0, dB) * 1.5,
+        0.0,
+    ).astype(np.float32)
+
+    # 1D directional top-hats:
+    # Vertical top-hat (height=3.0 ft): thin transverse lines (2-line crosswalks & stop bars)
+    k_v = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(5, int(round(3.0 * ppf)))))
+    v_tophat = cv2.morphologyEx(paint_raw, cv2.MORPH_TOPHAT, k_v)
+
+    # Horizontal top-hat (width=3.2 ft): thin longitudinal lines (DYCL & lane lines) — cancels 6-ft cars!
+    k_h = cv2.getStructuringElement(cv2.MORPH_RECT, (max(5, int(round(3.2 * ppf))), 1))
+    h_tophat = cv2.morphologyEx(np.where(car_blobs, 0.0, paint_raw).astype(np.float32), cv2.MORPH_TOPHAT, k_h)
+
+    # Horizontal top-hat (width=6.0 ft): isolates 1.5–3.0 ft wide continental crosswalk bars
+    k_cw = cv2.getStructuringElement(cv2.MORPH_RECT, (max(9, int(round(6.0 * ppf))), 1))
+    cw_bar_map = cv2.morphologyEx(paint_raw, cv2.MORPH_TOPHAT, k_cw)
+
+    result: dict[str, Any] = {"crosswalk": None, "stop_bar": None, "dycl": None, "lane_lines": []}
+
+    # =========================================================================
+    # A. SKEW-AWARE CROSSWALK DETECTION (Continental white/yellow + Transverse 2-line)
+    # =========================================================================
+    s_cw_lo = max(14.0, cross_half_w - 14.0)
+    s_cw_hi = min(wdata["s_max"] - 14.0, max(78.0, cross_half_w + 48.0))
+
+    best_cont = None
+    best_cont_score = 0.0
+    best_trans = None
+    best_trans_score = 0.0
+
+    for skew_deg in (0.0, -7.0, 7.0, -14.0, 14.0, -21.0, 21.0, -28.0, 28.0):
+        slope = math.tan(math.radians(skew_deg))
+        cw_deskew = _skew_shift(cw_bar_map, n_vals, slope, ppf)
+        vt_deskew = _skew_shift(v_tophat, n_vals, slope, ppf)
+        dB_deskew = _skew_shift(dB, n_vals, slope, ppf)
+        B_deskew = _skew_shift(B_lab, n_vals, slope, ppf)
+
+        # A1. Continental / Ladder comb scan
+        for s_ctr in np.arange(s_cw_lo + 4.0, s_cw_hi - 4.0, 2.0):
+            r0 = int(round((s_ctr - 4.0 - wdata["s_min"]) * ppf))
+            r1 = int(round((s_ctr + 4.0 - wdata["s_min"]) * ppf))
+            if r0 < 0 or r1 >= h_s:
+                continue
+            rm = (r0 + r1) // 2
+            nl_ft = max(float(n_left[rm]), leg["n_left"]) + 1.5
+            nr_ft = min(float(n_right[rm]), leg["n_right"]) - 1.5
+            span_avail = nr_ft - nl_ft
+            if span_avail < 16.0:
+                continue
+            c0 = max(0, int(round((nl_ft + wdata["n_half"]) * ppf)))
+            c1 = min(w_n, int(round((nr_ft + wdata["n_half"]) * ppf)))
+            if c1 - c0 < int(14 * ppf):
+                continue
+
+            band = cw_deskew[r0:r1, c0:c1]
+            bar_present = (band >= 15.0).astype(np.float32)
+            col_persist = bar_present.mean(axis=0)
+            col_mean = band.mean(axis=0)
+
+            # Compare inside 8-ft bar core vs TRUE outside asphalt 8..15 ft from s_ctr (clear of 12-ft bars!)
+            gap_px = int(round(4.0 * ppf))
+            win_px = int(round(7.0 * ppf))
+            r_pre1 = max(0, r0 - gap_px)
+            r_pre0 = max(0, r_pre1 - win_px)
+            r_post0 = min(h_s, r1 + gap_px)
+            r_post1 = min(h_s, r_post0 + win_px)
+            out_pre = float((cw_deskew[r_pre0:r_pre1, c0:c1] >= 15.0).mean()) if r_pre1 > r_pre0 + 3 else 0.0
+            out_post = float((cw_deskew[r_post0:r_post1, c0:c1] >= 15.0).mean()) if r_post1 > r_post0 + 3 else 0.0
+            outside_persist = 0.5 * (out_pre + out_post)
+
+            active = col_persist >= 0.42
+            bars = []
+            in_bar, bs = False, 0
+            for idx_c, val in enumerate(active):
+                if val and not in_bar:
+                    in_bar, bs = True, idx_c
+                elif not val and in_bar:
+                    in_bar = False
+                    bw_ft = (idx_c - bs) / ppf
+                    if 0.8 <= bw_ft <= 4.2:
+                        bars.append((0.5 * (bs + idx_c) / ppf + nl_ft, bw_ft, float(col_mean[bs:idx_c].mean())))
+            if in_bar:
+                bw_ft = (len(active) - bs) / ppf
+                if 0.8 <= bw_ft <= 4.2:
+                    bars.append((0.5 * (bs + len(active)) / ppf + nl_ft, bw_ft, float(col_mean[bs:].mean())))
+
+            min_bars = 3 if span_avail <= 38.0 else 4
+            min_gaps = 2 if span_avail <= 38.0 else 3
+            if len(bars) >= min_bars:
+                gaps = [bars[k + 1][0] - bars[k][0] for k in range(len(bars) - 1)]
+                valid_gaps = [g for g in gaps if 2.8 <= g <= 8.5]
+                cw_span = bars[-1][0] - bars[0][0] + 2.0
+                span_frac = cw_span / max(1.0, span_avail)
+                mean_in = float(col_persist.mean())
+                if len(valid_gaps) >= min_gaps and span_frac >= 0.38 and mean_in > outside_persist * 1.40 + 0.04:
+                    mask_bars = bar_present > 0.5
+                    mean_dB_bars = float(dB_deskew[r0:r1, c0:c1][mask_bars].mean()) if mask_bars.any() else 0.0
+                    mean_B_bars = float(B_deskew[r0:r1, c0:c1][mask_bars].mean()) if mask_bars.any() else 128.0
+                    cw_color = "yellow" if (mean_dB_bars >= 3.0 or mean_B_bars >= 142.0) else "white"
+                    score = (
+                        len(valid_gaps) * 11.0
+                        + span_frac * 28.0
+                        + (mean_in - outside_persist) * 50.0
+                        - abs(skew_deg) * 0.10
+                    )
+                    if score > best_cont_score:
+                        best_cont_score = score
+                        best_cont = {
+                            "configuration": "continental",
+                            "color": cw_color,
+                            "s_ctr": float(s_ctr),
+                            "skew_deg": skew_deg,
+                            "slope": slope,
+                            "width_ft": 10.0,
+                            "n0": nl_ft,
+                            "n1": nr_ft,
+                            "detected_bars": len(bars),
+                            "score": round(score, 1),
+                        }
+
+        # A2. Transverse 2-Line Crosswalk scan (-16..+16 deg)
+        if abs(skew_deg) <= 16.0:
+            r_lo = max(0, int(round((s_cw_lo - wdata["s_min"]) * ppf)))
+            r_hi = min(h_s - 1, int(round((s_cw_hi - wdata["s_min"]) * ppf)))
+            if r_hi > r_lo + int(10 * ppf):
+                row_cov = np.zeros(h_s, dtype=np.float32)
+                for r in range(r_lo, r_hi):
+                    nl_ft = max(float(n_left[r]), leg["n_left"]) + 2.0
+                    nr_ft = min(float(n_right[r]), leg["n_right"]) - 2.0
+                    c0 = max(0, int(round((nl_ft + wdata["n_half"]) * ppf)))
+                    c1 = min(w_n, int(round((nr_ft + wdata["n_half"]) * ppf)))
+                    if c1 - c0 >= int(14 * ppf):
+                        row_cov[r] = float((vt_deskew[r, c0:c1] >= 14.0).mean())
+                row_smooth = np.convolve(row_cov, np.array([0.25, 0.5, 0.25], dtype=np.float32), mode="same")
+                peaks = []
+                for r in range(r_lo + 2, r_hi - 2):
+                    if row_smooth[r] >= 0.38 and row_smooth[r] >= row_smooth[r - 1] and row_smooth[r] >= row_smooth[r + 1]:
+                        if not peaks or (r - peaks[-1][0]) >= int(round(3.0 * ppf)):
+                            peaks.append((r, float(row_smooth[r])))
+                        elif row_smooth[r] > peaks[-1][1]:
+                            peaks[-1] = (r, float(row_smooth[r]))
+                for i in range(len(peaks)):
+                    for j in range(i + 1, len(peaks)):
+                        r1, v1 = peaks[i]
+                        r2, v2 = peaks[j]
+                        sep_ft = (r2 - r1) / ppf
+                        if 7.5 <= sep_ft <= 16.0:
+                            mid_band = row_smooth[r1 + int(2.0 * ppf) : r2 - int(2.0 * ppf)]
+                            mid_val = float(mid_band.mean()) if len(mid_band) else 0.0
+                            if mid_val < 0.42 * min(v1, v2):
+                                s_ctr = 0.5 * (s_vals[r1] + s_vals[r2])
+                                rm = (r1 + r2) // 2
+                                nl_ft = max(float(n_left[rm]), leg["n_left"]) + 1.5
+                                nr_ft = min(float(n_right[rm]), leg["n_right"]) - 1.5
+                                # Check if transverse crosswalk is school yellow
+                                cw_band_rows = slice(max(0, r1 - 2), min(h_s, r2 + 3))
+                                c0m = max(0, int(round((nl_ft + wdata["n_half"]) * ppf)))
+                                c1m = min(w_n, int(round((nr_ft + wdata["n_half"]) * ppf)))
+                                pm = vt_deskew[cw_band_rows, c0m:c1m] >= 14.0
+                                mean_dB_t = float(dB_deskew[cw_band_rows, c0m:c1m][pm].mean()) if pm.any() else 0.0
+                                mean_B_t = float(B_deskew[cw_band_rows, c0m:c1m][pm].mean()) if pm.any() else 128.0
+                                t_color = "yellow" if (mean_dB_t >= 3.0 or mean_B_t >= 142.0) else "white"
+                                sc = (v1 + v2) * 50.0 - mid_val * 30.0 - abs(skew_deg) * 0.2
+                                if sc > best_trans_score:
+                                    best_trans_score = sc
+                                    best_trans = {
+                                        "configuration": "transverse",
+                                        "color": t_color,
+                                        "s_ctr": float(s_ctr),
+                                        "skew_deg": skew_deg,
+                                        "slope": slope,
+                                        "width_ft": round_half(sep_ft),
+                                        "n0": nl_ft,
+                                        "n1": nr_ft,
+                                        "detected_bars": 2,
+                                        "score": round(sc, 1),
+                                    }
+
+    chosen_cw = best_cont if best_cont is not None else best_trans
+    if chosen_cw is not None:
+        result["crosswalk"] = chosen_cw
+        cw_slope = float(chosen_cw["slope"])
+        s_cw_back = float(chosen_cw["s_ctr"]) + float(chosen_cw["width_ft"]) * 0.5
+        skew_pad = abs(cw_slope) * 0.5 * (chosen_cw["n1"] - chosen_cw["n0"])
+        s_approach_start = s_cw_back + skew_pad + 2.5
+    else:
+        cw_slope = 0.0
+        s_cw_back = max(30.0, cross_half_w + 8.0)
+        skew_pad = 0.0
+        s_approach_start = max(32.0, cross_half_w + 10.0)
+
+    # =========================================================================
+    # B. SKEW-AWARE STOP BAR / LIMIT LINE DETECTION (2–24 ft upstream of crosswalk back edge)
+    # =========================================================================
+    vt_sb = _skew_shift(v_tophat, n_vals, cw_slope, ppf)
+    sb_lo_s = s_cw_back + 2.0
+    sb_hi_s = min(wdata["s_max"] - 8.0, s_cw_back + 24.0)
+    r_s0 = max(0, int(round((sb_lo_s - wdata["s_min"]) * ppf)))
+    r_s1 = min(h_s - 1, int(round((sb_hi_s - wdata["s_min"]) * ppf)))
+    best_sb = None
+    best_sb_cov = 0.0
+    for r in range(r_s0, r_s1):
+        nl_r = max(float(n_left[r]), leg["n_left"])
+        nr_r = min(float(n_right[r]), leg["n_right"])
+        for n_a, n_b in ((nl_r + 2.0, -1.0), (nl_r + 2.0, nr_r - 2.0)):
+            if n_b - n_a < 9.0:
+                continue
+            c0 = max(0, int(round((n_a + wdata["n_half"]) * ppf)))
+            c1 = min(w_n, int(round((n_b + wdata["n_half"]) * ppf)))
+            if c1 - c0 < int(8 * ppf):
+                continue
+            cov = float((vt_sb[r, c0:c1] >= 16.0).mean())
+            if cov >= 0.52 and cov > best_sb_cov:
+                best_sb_cov = cov
+                best_sb = {
+                    "s_ft": float(s_vals[r]),
+                    "n0": n_a,
+                    "n1": n_b,
+                    "slope": cw_slope,
+                    "cov": round(cov, 2),
+                }
+    if best_sb is not None:
+        result["stop_bar"] = best_sb
+        s_long_start = max(s_approach_start, best_sb["s_ft"] + skew_pad + 2.0)
+    else:
+        s_long_start = s_approach_start + 2.0
+
+    # =========================================================================
+    # C. LONGITUDINAL STRIPING (DYCL + SOLID / BROKEN WHITE LANE LINES)
+    # =========================================================================
+    r_l0 = max(0, int(round((s_long_start - wdata["s_min"]) * ppf)))
+    r_l1 = h_s - 2
+    if r_l1 - r_l0 >= int(20 * ppf):
+        w_hit = (h_tophat[r_l0:r_l1, :] >= 14.0).astype(np.float32)
+        nl_med = max(float(np.median(n_left[r_l0:r_l1])), leg["n_left"]) + 3.5
+        nr_med = min(float(np.median(n_right[r_l0:r_l1])), leg["n_right"]) - 3.5
+        c_w0 = max(0, int(round((nl_med + wdata["n_half"]) * ppf)))
+        c_w1 = min(w_n, int(round((nr_med + wdata["n_half"]) * ppf)))
+        if c_w1 > c_w0 + int(10 * ppf):
+            prof = w_hit[:, c_w0:c_w1].mean(axis=0)
+            prof_s = np.convolve(prof, np.array([0.2, 0.6, 0.2], dtype=np.float32), mode="same")
+            cand_peaks = []
+            for idx_c in range(2, len(prof_s) - 2):
+                val = float(prof_s[idx_c])
+                if val >= 0.14 and val >= prof_s[idx_c - 1] and val >= prof_s[idx_c + 1]:
+                    cand_peaks.append((val, c_w0 + idx_c, float(n_vals[c_w0 + idx_c])))
+
+            detected_lines = []
+            for _val, col_i, n_pos in sorted(cand_peaks, key=lambda x: -x[0]):
+                if any(abs(n_pos - dl["n_ft"]) < 4.5 for dl in detected_lines):
+                    continue
+                col_slice = slice(max(0, col_i - 1), min(w_n, col_i + 2))
+                sig = w_hit[:, col_slice].max(axis=1)
+                sig_cl = cv2.morphologyEx(
+                    (sig > 0.5).astype(np.uint8).reshape(-1, 1),
+                    cv2.MORPH_CLOSE,
+                    np.ones((max(3, int(round(2.5 * ppf))), 1), np.uint8),
+                ).ravel()
+                runs = []
+                in_r, rs = False, 0
+                for idx_r, v in enumerate(sig_cl):
+                    if v and not in_r:
+                        in_r, rs = True, idx_r
+                    elif not v and in_r:
+                        in_r = False
+                        if (idx_r - rs) / ppf >= 3.5:
+                            runs.append((rs, idx_r, (idx_r - rs) / ppf))
+                if in_r and (len(sig_cl) - rs) / ppf >= 3.5:
+                    runs.append((rs, len(sig_cl), (len(sig_cl) - rs) / ppf))
+                if not runs:
+                    continue
+                s0_l = float(s_vals[r_l0 + runs[0][0]])
+                s1_l = float(s_vals[r_l0 + runs[-1][1] - 1])
+                span_l = s1_l - s0_l
+                if span_l < 18.0:
+                    continue
+                max_run = max(r[2] for r in runs)
+                duty = sum(r[2] for r in runs) / max(1.0, span_l)
+                if max_run >= 26.0 or duty >= 0.58:
+                    pat = "solid"
+                elif len(runs) >= 2 and 0.14 <= duty < 0.58:
+                    pat = "broken"
+                else:
+                    continue
+
+                paint_mask = w_hit[:, col_slice] > 0.5
+                dB_line = float(dB[r_l0:r_l1, col_slice][paint_mask].mean()) if paint_mask.any() else 0.0
+                B_line = float(B_lab[r_l0:r_l1, col_slice][paint_mask].mean()) if paint_mask.any() else 128.0
+                is_yellow_tint = (dB_line >= 1.6 and B_line >= 134.0) or (B_line >= 139.0)
+                detected_lines.append({
+                    "n_ft": n_pos,
+                    "s0": s0_l,
+                    "s1": s1_l,
+                    "pattern": pat,
+                    "duty": round(duty, 2),
+                    "dB": round(dB_line, 2),
+                    "B": round(B_line, 1),
+                    "is_yellow": is_yellow_tint,
+                })
+
+            # Pick the best solid centerline candidate (within |n| <= 7.5 ft) as DYCL
+            dycl_cands = [
+                dl for dl in detected_lines
+                if dl["pattern"] == "solid" and abs(dl["n_ft"]) <= 7.5 and (dl["is_yellow"] or abs(dl["n_ft"]) <= 3.5)
+            ]
+            if dycl_cands:
+                best_dy = max(
+                    dycl_cands,
+                    key=lambda dl: (1 if dl["is_yellow"] else 0, dl["dB"] * 2.0 - abs(dl["n_ft"]) * 0.4),
+                )
+                result["dycl"] = best_dy
+                detected_lines = [
+                    dl for dl in detected_lines
+                    if dl is not best_dy and abs(dl["n_ft"] - best_dy["n_ft"]) >= 4.5
+                ]
+
+            result["lane_lines"] = detected_lines
+
+    return result
+
+
+def _coords_to_local_segs_xy(
+    coords_list: list[list[list[float]]] | None,
     center_xy: tuple[float, float],
-    radius_ft: float = 250.0,
-) -> float:
-    """Compute dominant corridor bearing near an intersection from real street centerlines."""
-    sx, sy = 0.0, 0.0
-    for coords in centerline_coords_list:
-        for i in range(len(coords) - 1):
-            a = wgs84_to_epsg2229(coords[i][0], coords[i][1])
-            b = wgs84_to_epsg2229(coords[i + 1][0], coords[i + 1][1])
-            mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
-            if dist_ft(mid, center_xy) <= radius_ft:
-                L = dist_ft(a, b)
-                if L > 2.0:
-                    ang = math.radians(2.0 * (bearing_deg(a, b) % 180.0))
-                    sx += L * math.cos(ang)
-                    sy += L * math.sin(ang)
-    if math.hypot(sx, sy) < 1e-3:
-        return 90.0
-    return (math.degrees(math.atan2(sy, sx)) / 2.0) % 180.0
+    max_dist_ft: float,
+) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    if not coords_list:
+        return segs
+    for coords in coords_list:
+        if len(coords) < 2:
+            continue
+        pts = [wgs84_to_epsg2229(c[0], c[1]) for c in coords]
+        for i in range(len(pts) - 1):
+            if min(dist_ft(center_xy, pts[i]), dist_ft(center_xy, pts[i + 1])) <= max_dist_ft:
+                segs.append((pts[i], pts[i + 1]))
+    return segs
+
+
+def _sample_red_curb_paint(
+    img_bgr: np.ndarray,
+    ll_to_px,
+    px_to_ll,
+    curb_segs_xy: list[tuple[tuple[float, float], tuple[float, float]]],
+    z: int,
+) -> list[dict[str, Any]]:
+    """Sample red curb paint directly along real curb face segments inside the Z20 aerial mosaic."""
+    curb_colors_out: list[dict[str, Any]] = []
+    if not curb_segs_xy:
+        return curb_colors_out
+    h, w = img_bgr.shape[:2]
+    lab = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2LAB)
+    hsv = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2HSV)
+    A_ch = lab[:, :, 1]
+    H_ch, S_ch, V_ch = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    red_mask = (
+        ((H_ch <= 10) | (H_ch >= 170))
+        & (S_ch >= 95)
+        & (V_ch >= 75)
+        & (A_ch >= 148)
+    ).astype(np.uint8) * 255
+
+    for ca, cb in curb_segs_xy:
+        p0_px = ll_to_px(*epsg2229_to_wgs84(*ca))
+        p1_px = ll_to_px(*epsg2229_to_wgs84(*cb))
+        if (
+            max(p0_px[0], p1_px[0]) < 3
+            or min(p0_px[0], p1_px[0]) >= w - 3
+            or max(p0_px[1], p1_px[1]) < 3
+            or min(p0_px[1], p1_px[1]) >= h - 3
+        ):
+            continue
+        seg_px = math.hypot(p1_px[0] - p0_px[0], p1_px[1] - p0_px[1])
+        steps = max(2, min(200, int(seg_px / 3.0)))
+        run_pts: list[list[float]] = []
+        for s in range(steps + 1):
+            t = s / steps
+            sx = int(round(p0_px[0] + t * (p1_px[0] - p0_px[0])))
+            sy = int(round(p0_px[1] + t * (p1_px[1] - p0_px[1])))
+            if 3 <= sx < w - 3 and 3 <= sy < h - 3:
+                patch = red_mask[sy - 3 : sy + 4, sx - 3 : sx + 4]
+                if int(np.count_nonzero(patch)) >= 5:
+                    run_pts.append(px_to_ll(sx, sy))
+                    continue
+            if len(run_pts) >= 4:
+                if dist_ft(wgs84_to_epsg2229(*run_pts[0]), wgs84_to_epsg2229(*run_pts[-1])) >= 8.0:
+                    curb_colors_out.append({
+                        "type": "Feature",
+                        "id": f"aerial-redcurb-{len(curb_colors_out)+1}",
+                        "properties": {
+                            "curb_color": "red",
+                            "detection_source": f"OpenCV Z{z} Road-Frame Aerial CV",
+                        },
+                        "geometry": {"type": "LineString", "coordinates": [run_pts[0], run_pts[-1]]},
+                    })
+            run_pts = []
+        if len(run_pts) >= 4:
+            if dist_ft(wgs84_to_epsg2229(*run_pts[0]), wgs84_to_epsg2229(*run_pts[-1])) >= 8.0:
+                curb_colors_out.append({
+                    "type": "Feature",
+                    "id": f"aerial-redcurb-{len(curb_colors_out)+1}",
+                    "properties": {
+                        "curb_color": "red",
+                        "detection_source": f"OpenCV Z{z} Road-Frame Aerial CV",
+                    },
+                    "geometry": {"type": "LineString", "coordinates": [run_pts[0], run_pts[-1]]},
+                })
+    return curb_colors_out
 
 
 def extract_aerial_cv_assets(
@@ -151,219 +851,102 @@ def extract_aerial_cv_assets(
     *,
     centerline_coords: list[list[list[float]]] | None = None,
     curb_coords: list[list[list[float]]] | None = None,
-    radius_ft: float = 200.0,
+    all_centerline_segs_xy: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    curb_segs_xy: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    neighbor_intersections_xy: list[tuple[float, float]] | None = None,
+    radius_ft: float = 215.0,
     z: int = 20,
     debug_out_path: str | None = None,
 ) -> dict[str, Any]:
-    """Run real OpenCV computer vision on a live Zoom-20 aerial mosaic to detect:
-      - Yellow pavement markings (DYCL)
-      - White crosswalks (continental bar clusters)
-      - White stop bars / limit lines
-      - White longitudinal lane lines (solid & broken/dashed)
-      - Red / yellow painted curb zones sampled along real curb faces
-    """
+    """Run Curb-Bounded Road-Frame (s, n) OpenCV computer vision on a live Zoom-20 aerial mosaic."""
     mosaic_info = fetch_aerial_mosaic(center_lon, center_lat, radius_ft=radius_ft, z=z)
     if mosaic_info is None:
-        return {"available": False, "markings": [], "crosswalks": [], "curb_colors": []}
+        return {"available": False, "markings": [], "crosswalks": [], "curb_colors": [], "legs_scanned": 0}
 
     img = mosaic_info["image_bgr"]
-    h, w = img.shape[:2]
     ft_per_px = mosaic_info["ft_per_px"]
     px_to_ll = mosaic_info["px_to_lonlat"]
     ll_to_px = mosaic_info["lonlat_to_px"]
-    center_xy = wgs84_to_epsg2229(center_lon, center_lat)
+    cx_e, cy_n = wgs84_to_epsg2229(center_lon, center_lat)
 
-    # 1. Build a strict roadway pavement mask inside +-26 ft of real street centerlines
-    #    (eliminates rooftops, dirt lots, and adjacent parking lots completely!)
-    road_mask = np.zeros((h, w), dtype=np.uint8)
-    centerline_mask = np.zeros((h, w), dtype=np.uint8)
-    cl_list = centerline_coords or []
-    road_half_px = max(10, int(round(26.0 / ft_per_px)))
-    dycl_half_px = max(6, int(round(12.0 / ft_per_px)))
-    if cl_list:
-        for coords in cl_list:
-            pts_px = np.array([ll_to_px(c[0], c[1]) for c in coords], dtype=np.int32)
-            if len(pts_px) >= 2:
-                cv2.polylines(road_mask, [pts_px], False, 255, thickness=road_half_px * 2)
-                cv2.polylines(centerline_mask, [pts_px], False, 255, thickness=dycl_half_px * 2)
-    else:
-        road_mask[:, :] = 255
-        centerline_mask[:, :] = 255
+    local_cl_segs = (
+        all_centerline_segs_xy
+        if all_centerline_segs_xy is not None
+        else _coords_to_local_segs_xy(centerline_coords, (cx_e, cy_n), max_dist_ft=260.0)
+    )
+    local_curb_segs = (
+        curb_segs_xy
+        if curb_segs_xy is not None
+        else _coords_to_local_segs_xy(curb_coords, (cx_e, cy_n), max_dist_ft=320.0)
+    )
 
-    # Estimate local asphalt luminance to isolate painted markings from dark road surface
-    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    L_ch, A_ch, B_ch = cv2.split(lab)
-    H_ch, S_ch, V_ch = cv2.split(hsv)
+    legs = extract_intersection_legs(
+        cx_e,
+        cy_n,
+        local_cl_segs,
+        local_curb_segs,
+        neighbor_intersections_xy=neighbor_intersections_xy,
+        default_s_max_ft=min(185.0, max(95.0, radius_ft - 25.0)),
+    )
 
-    bg_L = cv2.medianBlur(L_ch, 31)
-    delta_L = cv2.subtract(L_ch, bg_L)
-    asphalt_ok = ((bg_L >= 42) & (bg_L <= 155)).astype(np.uint8) * 255
-    valid_road = cv2.bitwise_and(road_mask, asphalt_ok)
-    valid_center = cv2.bitwise_and(centerline_mask, asphalt_ok)
-
-    # 2. WHITE PAVEMENT MARKINGS MASK (strictly inside paved roadway)
-    white_mask = (
-        (valid_road > 0)
-        & (delta_L >= 28)
-        & (L_ch >= 148)
-        & (S_ch <= 50)
-    ).astype(np.uint8) * 255
-    white_mask = cv2.morphologyEx(white_mask, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
-
-    # 3. YELLOW PAVEMENT MARKINGS MASK (strictly inside +-12 ft of centerline!)
-    yellow_mask = (
-        (valid_center > 0)
-        & (H_ch >= 14) & (H_ch <= 38)
-        & (S_ch >= 30)
-        & (B_ch >= 135)
-        & (delta_L >= 12)
-    ).astype(np.uint8) * 255
-    yellow_mask = cv2.morphologyEx(yellow_mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
-
-    corridor_hdg = _dominant_road_bearing_deg(cl_list, center_xy)
-    cross_hdg = (corridor_hdg + 90.0) % 180.0
-
-    # 4. DETECT CONTINENTAL & LADDER CROSSWALKS (both individual bars AND connected ladder grids!)
-    num_lbl, lbl_img, stats, centroids = cv2.connectedComponentsWithStats(white_mask, connectivity=8)
-    bar_candidates: list[dict[str, Any]] = []
-    crosswalk_mask_used = np.zeros((h, w), dtype=np.uint8)
     crosswalks_out: list[dict[str, Any]] = []
-
-    for i in range(1, num_lbl):
-        area_px = stats[i, cv2.CC_STAT_AREA]
-        area_ft2 = area_px * (ft_per_px ** 2)
-        bx = int(stats[i, cv2.CC_STAT_LEFT])
-        by = int(stats[i, cv2.CC_STAT_TOP])
-        bw = int(stats[i, cv2.CC_STAT_WIDTH])
-        bh = int(stats[i, cv2.CC_STAT_HEIGHT])
-
-        # Case A: Connected LADDER crosswalk (single large connected component ~70-360 ft2, 8-14 ft x 20-60 ft)
-        if 65.0 <= area_ft2 <= 380.0:
-            sub = lbl_img[by:by + bh, bx:bx + bw]
-            ys, xs = np.where(sub == i)
-            pts = np.column_stack((xs + bx, ys + by)).astype(np.float32)
-            (rcx, rcy), (rw, rh), _ = cv2.minAreaRect(pts)
-            short_ft = min(rw, rh) * ft_per_px
-            long_ft = max(rw, rh) * ft_per_px
-            fill = area_px / max(1.0, rw * rh)
-            if 7.0 <= short_ft <= 16.0 and 20.0 <= long_ft <= 75.0 and 0.25 <= fill <= 0.72:
-                _, eigvecs = cv2.PCACompute(pts, mean=None)
-                vx, vy = float(eigvecs[0, 0]), float(eigvecs[0, 1])
-                span_hdg = (math.degrees(math.atan2(vx, -vy))) % 180.0
-                if (
-                    angle_diff_deg(span_hdg, cross_hdg, undirected=True) <= 22.0
-                    or angle_diff_deg(span_hdg, corridor_hdg, undirected=True) <= 22.0
-                ):
-                    half_px = (long_ft / ft_per_px) / 2.0
-                    p0 = (rcx - vx * half_px, rcy - vy * half_px)
-                    p1 = (rcx + vx * half_px, rcy + vy * half_px)
-                    crosswalk_mask_used[by:by + bh, bx:bx + bw][sub == i] = 255
-                    crosswalks_out.append({
-                        "type": "Feature",
-                        "id": f"aerial-cw-{len(crosswalks_out)+1}",
-                        "properties": {
-                            "configuration": "continental",
-                            "width_ft": max(8.0, min(14.0, round_half(short_ft))),
-                            "span_ft": round_half(long_ft),
-                            "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                        },
-                        "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p0), px_to_ll(*p1)]},
-                    })
-                    continue
-
-        # Case B: Separate continental crosswalk bars (~8-48 ft2 each)
-        if not (8.0 <= area_ft2 <= 48.0):
-            continue
-        sub = lbl_img[by:by + bh, bx:bx + bw]
-        ys, xs = np.where(sub == i)
-        pts = np.column_stack((xs + bx, ys + by)).astype(np.float32)
-        (_, _), (rw, rh), _ = cv2.minAreaRect(pts)
-        short_ft = min(rw, rh) * ft_per_px
-        long_ft = max(rw, rh) * ft_per_px
-        fill_ratio = area_px / max(1.0, rw * rh)
-        if 1.2 <= short_ft <= 3.6 and 5.5 <= long_ft <= 14.5 and fill_ratio >= 0.55:
-            _, eigvecs = cv2.PCACompute(pts, mean=None)
-            vx, vy = float(eigvecs[0, 0]), float(eigvecs[0, 1])
-            bar_hdg = (math.degrees(math.atan2(vx, -vy))) % 180.0
-            if (
-                angle_diff_deg(bar_hdg, corridor_hdg, undirected=True) <= 22.0
-                or angle_diff_deg(bar_hdg, cross_hdg, undirected=True) <= 22.0
-            ):
-                cx_px, cy_px = float(centroids[i, 0]), float(centroids[i, 1])
-                bar_candidates.append({
-                    "id": i, "bx": bx, "by": by, "bw": bw, "bh": bh,
-                    "cx": cx_px, "cy": cy_px, "hdg": bar_hdg, "width_ft": long_ft,
-                })
-
-    used_bar = [False] * len(bar_candidates)
-    for i, b0 in enumerate(bar_candidates):
-        if used_bar[i]:
-            continue
-        cluster = [b0]
-        used_bar[i] = True
-        changed = True
-        while changed:
-            changed = False
-            for j, bj in enumerate(bar_candidates):
-                if used_bar[j] or angle_diff_deg(b0["hdg"], bj["hdg"], undirected=True) > 15.0:
-                    continue
-                for mem in cluster:
-                    if math.hypot(bj["cx"] - mem["cx"], bj["cy"] - mem["cy"]) * ft_per_px <= 11.0:
-                        cluster.append(bj)
-                        used_bar[j] = True
-                        changed = True
-                        break
-        if len(cluster) >= 3:
-            bar_rad = math.radians(b0["hdg"])
-            perp_x, perp_y = math.cos(bar_rad), math.sin(bar_rad)
-            projs = [b["cx"] * perp_x + b["cy"] * perp_y for b in cluster]
-            p_start = (cluster[int(np.argmin(projs))]["cx"], cluster[int(np.argmin(projs))]["cy"])
-            p_end = (cluster[int(np.argmax(projs))]["cx"], cluster[int(np.argmax(projs))]["cy"])
-            span_ft = round_half(math.hypot(p_end[0] - p_start[0], p_end[1] - p_start[1]) * ft_per_px + 3.0)
-            cw_w = max(8.0, min(14.0, round_half(float(np.median([b["width_ft"] for b in cluster])))))
-            if span_ft >= 16.0:
-                for b in cluster:
-                    sub = lbl_img[b["by"]:b["by"] + b["bh"], b["bx"]:b["bx"] + b["bw"]]
-                    crosswalk_mask_used[b["by"]:b["by"] + b["bh"], b["bx"]:b["bx"] + b["bw"]][sub == b["id"]] = 255
-                crosswalks_out.append({
-                    "type": "Feature",
-                    "id": f"aerial-cw-{len(crosswalks_out)+1}",
-                    "properties": {
-                        "configuration": "continental",
-                        "width_ft": cw_w,
-                        "span_ft": span_ft,
-                        "detected_bars": len(cluster),
-                        "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                    },
-                    "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p_start), px_to_ll(*p_end)]},
-                })
-
-    # 5. DETECT DOUBLE-YELLOW CENTERLINES (DYCL) from yellow_mask strictly inside +-12 ft of centerline
-    #    Exclude the interior 38-ft intersection box (DYCL never runs through the middle of an intersection)
-    ibox_38_mask = np.full((h, w), 255, dtype=np.uint8)
-    icx, icy = ll_to_px(center_lon, center_lat)
-    cv2.circle(ibox_38_mask, (int(round(icx)), int(round(icy))), max(12, int(round(38.0 / ft_per_px))), 0, -1)
-    ibox_20_mask = np.full((h, w), 255, dtype=np.uint8)
-    cv2.circle(ibox_20_mask, (int(round(icx)), int(round(icy))), max(8, int(round(20.0 / ft_per_px))), 0, -1)
-    yellow_approach = cv2.bitwise_and(yellow_mask, ibox_38_mask)
-
     markings_out: list[dict[str, Any]] = []
-    min_y_px = max(14, int(round(12.0 / ft_per_px)))
-    y_lines = cv2.HoughLinesP(yellow_approach, 1, np.pi / 180.0, threshold=16, minLineLength=min_y_px, maxLineGap=int(round(8.0 / ft_per_px)))
-    if y_lines is not None:
-        raw_y: list[tuple[tuple[float, float], tuple[float, float], float]] = []
-        for l in y_lines.reshape(-1, 4):
-            p0, p1 = (float(l[0]), float(l[1])), (float(l[2]), float(l[3]))
-            hdg = (math.degrees(math.atan2(p1[0] - p0[0], -(p1[1] - p0[1])))) % 180.0
-            if angle_diff_deg(hdg, corridor_hdg, undirected=True) <= 15.0:
-                raw_y.append((p0, p1, hdg))
-        kept_y: list[tuple[tuple[float, float], tuple[float, float], float]] = []
-        for p0, p1, hdg in sorted(raw_y, key=lambda x: -math.hypot(x[1][0] - x[0][0], x[1][1] - x[0][1])):
-            mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-            if any(math.hypot(mx - 0.5 * (q0[0] + q1[0]), my - 0.5 * (q0[1] + q1[1])) * ft_per_px <= 16.0 for q0, q1, _ in kept_y):
-                continue
-            kept_y.append((p0, p1, hdg))
+    src_label = f"OpenCV Z{z} Road-Frame Aerial CV"
+
+    for leg in legs:
+        ortho_ws = [
+            ol["half_w"]
+            for ol in legs
+            if 55.0 <= angle_diff_deg(leg["hdg"], ol["hdg"], undirected=True) <= 125.0
+        ]
+        cross_hw = float(np.median(ortho_ws)) if ortho_ws else 26.0
+        wdata = warp_leg_strip(img, ll_to_px, leg, local_curb_segs)
+        det = analyze_rectified_leg(leg, wdata, cross_half_w=cross_hw)
+
+        if det["crosswalk"] is not None:
+            cw = det["crosswalk"]
+            slp = float(cw["slope"])
+            p0_ll = _sn_to_ll(leg, cw["s_ctr"] + cw["n0"] * slp, cw["n0"])
+            p1_ll = _sn_to_ll(leg, cw["s_ctr"] + cw["n1"] * slp, cw["n1"])
+            span_ft = round_half(dist_ft(wgs84_to_epsg2229(*p0_ll), wgs84_to_epsg2229(*p1_ll)))
+            crosswalks_out.append({
+                "type": "Feature",
+                "id": f"aerial-cw-{len(crosswalks_out)+1}",
+                "properties": {
+                    "configuration": cw["configuration"],
+                    "color": cw["color"],
+                    "width_ft": cw["width_ft"],
+                    "span_ft": span_ft,
+                    "detected_bars": cw["detected_bars"],
+                    "skew_deg": cw["skew_deg"],
+                    "bar_bearing_deg": round_half(leg["hdg"] % 180.0),
+                    "detection_source": src_label,
+                },
+                "geometry": {"type": "LineString", "coordinates": [p0_ll, p1_ll]},
+            })
+
+        if det["stop_bar"] is not None:
+            sb = det["stop_bar"]
+            slp = float(sb.get("slope", 0.0))
+            p0_ll = _sn_to_ll(leg, sb["s_ft"] + sb["n0"] * slp, sb["n0"])
+            p1_ll = _sn_to_ll(leg, sb["s_ft"] + sb["n1"] * slp, sb["n1"])
+            markings_out.append({
+                "type": "Feature",
+                "id": f"aerial-sb-{len(markings_out)+1}",
+                "properties": {
+                    "color": "white",
+                    "pattern": "stop_bar",
+                    "width_in": 12.0,
+                    "coverage": sb["cov"],
+                    "detection_source": src_label,
+                },
+                "geometry": {"type": "LineString", "coordinates": [p0_ll, p1_ll]},
+            })
+
+        if det["dycl"] is not None:
+            dy = det["dycl"]
+            p0_ll = _sn_to_ll(leg, dy["s0"], dy["n_ft"])
+            p1_ll = _sn_to_ll(leg, dy["s1"], dy["n_ft"])
             markings_out.append({
                 "type": "Feature",
                 "id": f"aerial-dycl-{len(markings_out)+1}",
@@ -371,266 +954,40 @@ def extract_aerial_cv_assets(
                     "color": "yellow",
                     "pattern": "double_yellow",
                     "width_in": 4.0,
-                    "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
+                    "detection_source": src_label,
                 },
-                "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p0), px_to_ll(*p1)]},
+                "geometry": {"type": "LineString", "coordinates": [p0_ll, p1_ll]},
             })
 
-    # 6. DETECT WHITE CROSSWALKS (CONTINENTAL & TRANSVERSE), LANE LINES & STOP BARS
-    white_non_cw = cv2.bitwise_and(cv2.bitwise_and(white_mask, cv2.bitwise_not(crosswalk_mask_used)), ibox_20_mask)
-    min_w_px = max(14, int(round(10.0 / ft_per_px)))
-    w_lines = cv2.HoughLinesP(white_non_cw, 1, np.pi / 180.0, threshold=18, minLineLength=min_w_px, maxLineGap=int(round(4.0 / ft_per_px)))
-    if w_lines is not None:
-        kept_w: list[tuple[tuple[float, float], tuple[float, float], float]] = []
-        for l in sorted(w_lines.reshape(-1, 4), key=lambda seg: -math.hypot(seg[2] - seg[0], seg[3] - seg[1])):
-            p0, p1 = (float(l[0]), float(l[1])), (float(l[2]), float(l[3]))
-            len_ft = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
-            if len_ft < 10.0:
-                continue
-            hdg = (math.degrees(math.atan2(p1[0] - p0[0], -(p1[1] - p0[1])))) % 180.0
-            is_corridor = angle_diff_deg(hdg, corridor_hdg, undirected=True) <= 14.0
-            is_cross = angle_diff_deg(hdg, cross_hdg, undirected=True) <= 14.0
-            if not (is_corridor or is_cross):
-                continue
-            mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-            if any(
-                angle_diff_deg(hdg, qh, undirected=True) <= 12.0
-                and math.hypot(mx - 0.5 * (q0[0] + q1[0]), my - 0.5 * (q0[1] + q1[1])) * ft_per_px <= 7.0
-                for q0, q1, qh in kept_w
-            ):
-                continue
-            kept_w.append((p0, p1, hdg))
-
-        # 6A. Cluster parallel short corridor-aligned white bars (6-15 ft) spaced 3-9 ft laterally -> continental crosswalk!
-        used_w = [False] * len(kept_w)
-        for i, (p0, p1, hdg) in enumerate(kept_w):
-            if used_w[i]:
-                continue
-            len_i = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
-            if not (6.0 <= len_i <= 16.0):
-                continue
-            cluster = [i]
-            used_w[i] = True
-            changed = True
-            while changed:
-                changed = False
-                for j, (q0, q1, qh) in enumerate(kept_w):
-                    if used_w[j] or angle_diff_deg(hdg, qh, undirected=True) > 12.0:
-                        continue
-                    len_j = math.hypot(q1[0] - q0[0], q1[1] - q0[1]) * ft_per_px
-                    if not (6.0 <= len_j <= 16.0):
-                        continue
-                    qmx, qmy = 0.5 * (q0[0] + q1[0]), 0.5 * (q0[1] + q1[1])
-                    for idx_m in cluster:
-                        a0, a1, _ = kept_w[idx_m]
-                        amx, amy = 0.5 * (a0[0] + a1[0]), 0.5 * (a0[1] + a1[1])
-                        if math.hypot(qmx - amx, qmy - amy) * ft_per_px <= 11.0:
-                            cluster.append(j)
-                            used_w[j] = True
-                            changed = True
-                            break
-            if len(cluster) >= 4:
-                mids = [(0.5 * (kept_w[k][0][0] + kept_w[k][1][0]), 0.5 * (kept_w[k][0][1] + kept_w[k][1][1])) for k in cluster]
-                rad = math.radians(hdg)
-                px_dir, py_dir = math.cos(rad), math.sin(rad)
-                projs = [m[0] * px_dir + m[1] * py_dir for m in mids]
-                p_start = mids[int(np.argmin(projs))]
-                p_end = mids[int(np.argmax(projs))]
-                span_ft = round_half(math.hypot(p_end[0] - p_start[0], p_end[1] - p_start[1]) * ft_per_px + 3.0)
-                cw_w = max(8.0, min(14.0, round_half(float(np.median([math.hypot(kept_w[k][1][0] - kept_w[k][0][0], kept_w[k][1][1] - kept_w[k][0][1]) * ft_per_px for k in cluster])))))
-                if span_ft >= 16.0:
-                    crosswalks_out.append({
-                        "type": "Feature",
-                        "id": f"aerial-cw-{len(crosswalks_out)+1}",
-                        "properties": {
-                            "configuration": "continental",
-                            "width_ft": cw_w,
-                            "span_ft": span_ft,
-                            "detected_bars": len(cluster),
-                            "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                        },
-                        "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p_start), px_to_ll(*p_end)]},
-                    })
-                    continue
-            # Not a crosswalk cluster -> release flags so they emit as regular markings
-            for k in cluster:
-                used_w[k] = False
-
-        # 6B. Pair parallel 18-70 ft white bars spaced 8.0-15.5 ft apart around intersection -> TRANSVERSE crosswalk!
-        for i in range(len(kept_w)):
-            if used_w[i]:
-                continue
-            p0, p1, hdg = kept_w[i]
-            len_i = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
-            if not (18.0 <= len_i <= 70.0):
-                continue
-            rad = math.radians(hdg)
-            ux, uy = math.sin(rad), -math.cos(rad)  # along-line unit vector in image coords
-            nx_u, ny_u = math.cos(rad), math.sin(rad)  # perpendicular normal in image coords
-            s0_i = p0[0] * ux + p0[1] * uy
-            s1_i = p1[0] * ux + p1[1] * uy
-            if s1_i < s0_i:
-                s0_i, s1_i = s1_i, s0_i
-                p0, p1 = p1, p0
-            best_j = -1
-            best_sep = 1e9
-            best_endpoints = None
-            for j in range(i + 1, len(kept_w)):
-                if used_w[j]:
-                    continue
-                q0, q1, qh = kept_w[j]
-                if angle_diff_deg(hdg, qh, undirected=True) > 10.0:
-                    continue
-                len_j = math.hypot(q1[0] - q0[0], q1[1] - q0[1]) * ft_per_px
-                if not (18.0 <= len_j <= 70.0):
-                    continue
-                t0_j = q0[0] * ux + q0[1] * uy
-                t1_j = q1[0] * ux + q1[1] * uy
-                if t1_j < t0_j:
-                    t0_j, t1_j = t1_j, t0_j
-                    q0, q1 = q1, q0
-                ov = min(s1_i, t1_j) - max(s0_i, t0_j)
-                min_span = min(s1_i - s0_i, t1_j - t0_j)
-                if min_span <= 1e-3 or (ov / min_span) < 0.60:
-                    continue
-                qmx, qmy = 0.5 * (q0[0] + q1[0]), 0.5 * (q0[1] + q1[1])
-                pmx, pmy = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-                lat_sep_ft = abs((qmx - pmx) * nx_u + (qmy - pmy) * ny_u) * ft_per_px
-                if not (8.0 <= lat_sep_ft <= 15.5):
-                    continue
-                comb_mx, comb_my = 0.5 * (pmx + qmx), 0.5 * (pmy + qmy)
-                dist_ctr_ft = math.hypot(comb_mx - icx, comb_my - icy) * ft_per_px
-                if not (20.0 <= dist_ctr_ft <= 75.0):
-                    continue
-                if lat_sep_ft < best_sep:
-                    best_sep = lat_sep_ft
-                    best_j = j
-                    best_endpoints = (
-                        (0.5 * (p0[0] + q0[0]), 0.5 * (p0[1] + q0[1])),
-                        (0.5 * (p1[0] + q1[0]), 0.5 * (p1[1] + q1[1])),
-                        round_half(0.5 * (len_i + len_j)),
-                    )
-            if best_j >= 0 and best_endpoints is not None:
-                used_w[i] = True
-                used_w[best_j] = True
-                c_a, c_b, avg_span_ft = best_endpoints
-                crosswalks_out.append({
-                    "type": "Feature",
-                    "id": f"aerial-cw-{len(crosswalks_out)+1}",
-                    "properties": {
-                        "configuration": "transverse",
-                        "width_ft": round_half(best_sep),
-                        "span_ft": avg_span_ft,
-                        "detected_bars": 2,
-                        "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                    },
-                    "geometry": {"type": "LineString", "coordinates": [px_to_ll(*c_a), px_to_ll(*c_b)]},
-                })
-
-        # 6C. Emit remaining non-crosswalk white lines (stop bars within 22-85 ft, lane lines outside 38-ft interior box)
-        for i, (p0, p1, hdg) in enumerate(kept_w):
-            if used_w[i]:
-                continue
-            len_ft = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
-            mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
-            dist_ctr_ft = math.hypot(mx - icx, my - icy) * ft_per_px
-            is_cross = angle_diff_deg(hdg, cross_hdg, undirected=True) <= 14.0
-            if is_cross and 10.0 <= len_ft <= 38.0 and (22.0 <= dist_ctr_ft <= 85.0):
-                pat = "stop_bar"
-                width_in = 12.0
-            elif dist_ctr_ft < 38.0:
-                # Never emit stray longitudinal lane lines inside the 38-ft interior intersection box
-                continue
-            elif len_ft >= 24.0:
-                pat = "solid"
-                width_in = 6.0
-            else:
-                pat = "broken"
-                width_in = 4.0
+        for ln in det["lane_lines"]:
+            p0_ll = _sn_to_ll(leg, ln["s0"], ln["n_ft"])
+            p1_ll = _sn_to_ll(leg, ln["s1"], ln["n_ft"])
+            pat = ln["pattern"]
             markings_out.append({
                 "type": "Feature",
                 "id": f"aerial-w-{len(markings_out)+1}",
                 "properties": {
                     "color": "white",
                     "pattern": pat,
-                    "width_in": width_in,
-                    "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
+                    "width_in": 6.0 if pat == "solid" else 4.0,
+                    "duty_cycle": ln["duty"],
+                    "detection_source": src_label,
                 },
-                "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p0), px_to_ll(*p1)]},
+                "geometry": {"type": "LineString", "coordinates": [p0_ll, p1_ll]},
             })
 
-    # 7. DETECT RED CURB PAINT along real curb face geometry (HSV red mask sampled along curb)
-    curb_colors_out: list[dict[str, Any]] = []
-    red_mask = (
-        ((H_ch <= 10) | (H_ch >= 170))
-        & (S_ch >= 95)
-        & (V_ch >= 75)
-        & (A_ch >= 148)
-    ).astype(np.uint8) * 255
-    if curb_coords:
-        for c_idx, coords in enumerate(curb_coords):
-            if len(coords) < 2:
-                continue
-            run_pts: list[list[float]] = []
-            for i in range(len(coords) - 1):
-                p0_px = ll_to_px(coords[i][0], coords[i][1])
-                p1_px = ll_to_px(coords[i + 1][0], coords[i + 1][1])
-                if (
-                    max(p0_px[0], p1_px[0]) < 3
-                    or min(p0_px[0], p1_px[0]) >= w - 3
-                    or max(p0_px[1], p1_px[1]) < 3
-                    or min(p0_px[1], p1_px[1]) >= h - 3
-                ):
-                    continue
-                seg_px = math.hypot(p1_px[0] - p0_px[0], p1_px[1] - p0_px[1])
-                steps = max(2, min(400, int(seg_px / 3.0)))
-                for s in range(steps + 1):
-                    t = s / steps
-                    sx = int(round(p0_px[0] + t * (p1_px[0] - p0_px[0])))
-                    sy = int(round(p0_px[1] + t * (p1_px[1] - p0_px[1])))
-                    if 3 <= sx < w - 3 and 3 <= sy < h - 3:
-                        patch = red_mask[sy - 3:sy + 4, sx - 3:sx + 4]
-                        if int(np.count_nonzero(patch)) >= 5:
-                            run_pts.append(px_to_ll(sx, sy))
-                            continue
-                    if len(run_pts) >= 4:
-                        xy0 = wgs84_to_epsg2229(*run_pts[0])
-                        xy1 = wgs84_to_epsg2229(*run_pts[-1])
-                        if dist_ft(xy0, xy1) >= 8.0:
-                            curb_colors_out.append({
-                                "type": "Feature",
-                                "id": f"aerial-redcurb-{len(curb_colors_out)+1}",
-                                "properties": {
-                                    "curb_color": "red",
-                                    "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                                },
-                                "geometry": {"type": "LineString", "coordinates": [run_pts[0], run_pts[-1]]},
-                            })
-                    run_pts = []
-            if len(run_pts) >= 4:
-                xy0 = wgs84_to_epsg2229(*run_pts[0])
-                xy1 = wgs84_to_epsg2229(*run_pts[-1])
-                if dist_ft(xy0, xy1) >= 8.0:
-                    curb_colors_out.append({
-                        "type": "Feature",
-                        "id": f"aerial-redcurb-{len(curb_colors_out)+1}",
-                        "properties": {
-                            "curb_color": "red",
-                            "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
-                        },
-                        "geometry": {"type": "LineString", "coordinates": [run_pts[0], run_pts[-1]]},
-                    })
+    curb_colors_out = _sample_red_curb_paint(img, ll_to_px, px_to_ll, local_curb_segs, z)
 
-    # Optional debug visualization overlay saved to disk for visual QA
     if debug_out_path:
         vis = img.copy()
         for cw in crosswalks_out:
             c0, c1 = cw["geometry"]["coordinates"]
-            cv2.line(vis, tuple(map(int, ll_to_px(*c0))), tuple(map(int, ll_to_px(*c1))), (255, 0, 255), 5)
+            col = (0, 230, 255) if cw["properties"].get("color") == "yellow" else (255, 0, 255)
+            cv2.line(vis, tuple(map(int, ll_to_px(*c0))), tuple(map(int, ll_to_px(*c1))), col, 5)
         for m in markings_out:
             c0, c1 = m["geometry"]["coordinates"]
             pat = m["properties"]["pattern"]
-            col = (0, 255, 255) if pat == "double_yellow" else ((0, 140, 255) if pat == "stop_bar" else (255, 255, 0))
+            col = (0, 215, 255) if pat == "double_yellow" else ((0, 255, 0) if pat == "stop_bar" else (255, 180, 255))
             cv2.line(vis, tuple(map(int, ll_to_px(*c0))), tuple(map(int, ll_to_px(*c1))), col, 3)
         for rc in curb_colors_out:
             c0, c1 = rc["geometry"]["coordinates"]
@@ -642,6 +999,7 @@ def extract_aerial_cv_assets(
         "z": z,
         "tiles_loaded": mosaic_info["tiles_loaded"],
         "ft_per_px": round(ft_per_px, 3),
+        "legs_scanned": len(legs),
         "markings": markings_out,
         "crosswalks": crosswalks_out,
         "curb_colors": curb_colors_out,
