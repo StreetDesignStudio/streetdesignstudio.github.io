@@ -685,7 +685,7 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
         <div class="home-meta-badges">
           <span class="badge badge-ok">10 parametric tools</span>
           <span class="badge badge-ok" id="homeCatalogCount">CAD catalog</span>
-          <span class="badge">Verified .DWG Only</span>
+          <span class="badge">Catalog Original .DWG + Parametric</span>
         </div>
       </div>
 
@@ -1098,7 +1098,7 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
             <label class="chk-row"><input type="checkbox" id="nbFlip" /> FLIP GRIP</label>
           </div>
           <div class="note-box" style="margin-top:6px">
-            COMPILES DIRECTLY IN-BROWSER TO A VERIFIED NATIVE AC1032 DYNAMIC <strong>.DWG</strong> (LAYER 0, FEET, ZOOM EXTENTS).
+            Generates an AC1032 <strong>.DWG</strong> in-browser (Layer 0, feet, Zoom Extents). Verify dynamic grip behavior in desktop AutoCAD or Civil 3D before issuing plans.
           </div>
         </div>
       </div>
@@ -1114,17 +1114,17 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
 <div class="modal-bg" id="guideModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>HOW BLOCKLAB NATIVE .DWG EXPORTS WORK</h3>
+      <h3>HOW BLOCKLAB .DWG EXPORTS WORK</h3>
       <button class="btn btn-sm" id="btnCloseGuide">CLOSE</button>
     </div>
     <div class="modal-body">
       <div class="step-card">
         <h4>1 · CATALOG DWGs AND PARAMETRIC TOOLS</h4>
-        <p>BlockLab draws and plots each catalog block from its CAD geometry. Single downloads preserve the original DWG, and group downloads include those same files in a ZIP. The parametric tools and custom block editor generate separate drawings.</p>
+        <p>BlockLab draws and plots each catalog block from its verified CAD entities. Single downloads serve the original catalog DWG bytes, and family downloads package those same files in a ZIP. Parametric tools and the custom block creator generate separate AC1032 DWG drawings.</p>
       </div>
       <div class="step-card">
-        <h4>2 · SIMPLE CAD WORKSPACE (.DWG + SCALED .PDF)</h4>
-        <p>ASSEMBLE BLOCKS &amp; SIGNS WITH STRAIGHT LINES, 2-LINE TANGENT CURVES, SPLINES, AND STRAIGHT/CURVED POLYGONS USING GLOBAL OSNAP (ENDPOINT, PERPENDICULAR, NEAREST, CIRCLE &amp; GEO CENTER) AND LIGHTWEIGHT TRACKLINES. Export a scaled PDF or a native DWG. A workspace containing catalog blocks downloads as a ZIP. Extract the drawing and its source files together before opening it in CAD.</p>
+        <h4>2 · CAD WORKSPACE (.DWG + VECTOR .PDF)</h4>
+        <p>Draft with Lines, Polylines (including Polyline vertex &amp; midpoint grip editing), Circles, Arcs, Splines, and catalog Block References using OSNAP, OTRACK, and AutoCAD commands. Export a vector PDF or native DWG; a workspace containing catalog blocks downloads as a ZIP preserving the original source DWGs by relative reference.</p>
       </div>
       <div class="step-card">
         <h4>3 · PARAMETRIC DESIGN TOOLS (.DWG)</h4>
@@ -7551,14 +7551,17 @@ function importMapPayloadToWorkspace() {
     }
     ws.mapAttribution = {
       count: added,
-      source: pkg.source || 'Street Design Studio Map (OSM / Municipal GIS)',
-      accuracyNote: pkg.accuracyNote || 'Approximate GIS/OSM geometry projected to local feet. Not survey-grade; verify field dimensions before construction.',
+      crs: pkg.crs || 'LOCAL',
+      originProjected: Array.isArray(pkg.originProjected) ? pkg.originProjected : null,
+      source: pkg.source || 'Street Design Studio Map (Published PMTiles / Municipal GIS)',
+      accuracyNote: pkg.accuracyNote || 'Reference GIS geometry projected to local feet. Not survey-grade; verify field dimensions before design or construction.',
     };
     if (pkg.title) ws.sheet.project = String(pkg.title).toUpperCase().slice(0, 48);
     updateWorkspaceHeader();
     renderInspector();
     fitView({ overrideZoomLimit: true });
-    toast(`IMPORTED ${added} MAP FEATURES INTO CAD WORKSPACE (NON-SURVEY REFERENCE)`);
+    const crsTag = pkg.crs ? ` · ${pkg.crs}` : '';
+    toast(`IMPORTED ${added} CLIPPED MAP FEATURES${crsTag} (NON-SURVEY REFERENCE)`);
     return true;
   } catch (err) {
     console.error('Map import error:', err);

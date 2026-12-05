@@ -5,6 +5,7 @@ import {createReferenceLayers} from './reference-layers.js?v=20261202-cad';
 import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
+import {createProjector} from './cad-geometry.js';
 import {setupMapTaskPresets} from './task-presets.js';
 import {preloadCadSymbols} from './cad-symbols.js';
 
@@ -26,19 +27,19 @@ async function start(){
   $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
   foldLayers(innerWidth<760);
 
-  // Esri / ArcGIS Online Calcite 4-Flow Switcher (Data View | Standards | Export .DWG | Open in CAD Viewer)
+  // SDS Geographic Workbench 4-Flow Switcher (Data & Layers | Agency Standards | Export .DWG | Open in CAD Workspace)
   root.classList.add('esri-arcgis-theme');
   root.dataset.mapFlow='data';
   const flowBar=document.createElement('nav');
   flowBar.className='esri-flow-bar';
   flowBar.setAttribute('aria-label','Map workflow mode');
   flowBar.innerHTML=`
-    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>ArcGIS-style Viewer · Survey CAD Symbols</small></div>
+    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>Southern California Infrastructure · CAD Geometry</small></div>
     <div class="esri-flow-tabs" role="tablist">
       <button type="button" role="tab" class="esri-flow-btn active" data-flow="data" aria-selected="true">1 · Data &amp; Layers</button>
       <button type="button" role="tab" class="esri-flow-btn" data-flow="standards" aria-selected="false">2 · Agency Standards</button>
       <button type="button" role="tab" class="esri-flow-btn" data-flow="export" aria-selected="false">3 · Export .DWG</button>
-      <button type="button" role="tab" class="esri-flow-btn esri-flow-cad" data-flow="cad-viewer" aria-selected="false">4 · Open in CAD Viewer →</button>
+      <button type="button" role="tab" class="esri-flow-btn esri-flow-cad" data-flow="cad-viewer" aria-selected="false">4 · Open in CAD Workspace →</button>
     </div>`;
   root.prepend(flowBar);
   function setMapFlow(flow){
@@ -139,7 +140,7 @@ async function start(){
     await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Map canvas did not initialize')),20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
     await preloadCadSymbols(map, urls.siteURL);
     map.addSource('sss-anchor',{type:'geojson',data:empty()});map.addLayer({id:'sss-basemap-anchor',type:'circle',source:'sss-anchor'});map.addLayer({id:'sss-overlay-anchor',type:'circle',source:'sss-anchor'});
-    map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#0079C1','circle-stroke-width':3}});
+    map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#00574A','circle-stroke-width':3}});
     // Basemap sources are created only on explicit selection; local geometry is the default.
     const onError=event=>{
       if(event.sourceId?.startsWith('sss-base-')&&basemap!=='local'){setBasemap('local');message('The imagery provider is unavailable. Minimal map restored.');}
@@ -169,6 +170,46 @@ async function start(){
     });app.controllers.cad=cad;
     disposers.push(setupLayerFilter(root));
     disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
+    // Live Spatial Coordinate & Active-Layer HUD (WGS84 + CA State Plane Zone 5 US ft)
+    const wsBox=$('.um-workspace');
+    if(wsBox){
+      const hud=document.createElement('div');
+      hud.className='um-spatial-hud';
+      hud.id='map-spatial-hud';
+      hud.setAttribute('aria-label','Live spatial coordinates and active layers');
+      hud.innerHTML='<span id="hud-ll">34.05000, -118.25000</span><span class="um-hud-sep">|</span><span class="um-hud-crs" id="hud-sp">EPSG:2229 —</span><span class="um-hud-sep">|</span><span id="hud-zoom">Z9.3</span><span class="um-hud-sep">|</span><span id="hud-layers">0 layers</span><button type="button" class="um-hud-btn" id="hud-copy" title="Copy WGS84 and EPSG:2229 coordinates">Copy</button><button type="button" class="um-hud-btn" id="hud-cad" title="Send current view clipped to bounds into CAD Workspace">→ CAD</button>';
+      wsBox.append(hud);
+      const sp5=createProjector('EPSG:2229');
+      let lastPt=[-118.25,34.05];
+      const llEl=hud.querySelector('#hud-ll'),spEl=hud.querySelector('#hud-sp'),zEl=hud.querySelector('#hud-zoom'),lEl=hud.querySelector('#hud-layers'),copyBtn=hud.querySelector('#hud-copy'),cadBtn=hud.querySelector('#hud-cad');
+      const fmtCoords=([lon,lat])=>{
+        lastPt=[lon,lat];
+        llEl.textContent=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+        try{
+          const [e,n]=sp5([lon,lat]);
+          spEl.textContent=`CA Z5 E ${Math.round(e).toLocaleString()} N ${Math.round(n).toLocaleString()} ft`;
+        }catch{spEl.textContent='EPSG:2229 out of zone';}
+      };
+      const fmtView=()=>{
+        zEl.textContent='Z'+map.getZoom().toFixed(1);
+        const activeCount=(layers?.getState?.().length||0)+(references?.getState?.().length||0);
+        lEl.textContent=`${activeCount} ${activeCount===1?'layer':'layers'}`;
+      };
+      const onHudMove=ev=>fmtCoords([ev.lngLat.lng,ev.lngLat.lat]);
+      const onHudEnd=()=>{const c=map.getCenter();fmtCoords([c.lng,c.lat]);fmtView();};
+      const onHudClick=()=>queueMicrotask(fmtView);
+      map.on('mousemove',onHudMove);map.on('moveend',onHudEnd);
+      root.addEventListener('click',onHudClick);root.addEventListener('change',onHudClick);
+      copyBtn.onclick=async()=>{
+        let txt=`WGS84: ${lastPt[1].toFixed(6)}, ${lastPt[0].toFixed(6)}`;
+        try{const [e,n]=sp5(lastPt);txt+=` | EPSG:2229 (US ft): E ${e.toFixed(2)}, N ${n.toFixed(2)}`;}catch{}
+        try{await navigator.clipboard.writeText(txt);copyBtn.textContent='Copied';setTimeout(()=>{copyBtn.textContent='Copy';},1400);}
+        catch{message(txt);}
+      };
+      cadBtn.onclick=()=>cad?.sendToCadWorkspace();
+      onHudEnd();
+      disposers.push(()=>{map.off('mousemove',onHudMove);map.off('moveend',onHudEnd);root.removeEventListener('click',onHudClick);root.removeEventListener('change',onHudClick);hud.remove();});
+    }
     const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;

@@ -2,28 +2,105 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "e609efb707ce865d5f5a6d8de2fc8feb1e9655dd",
-  "purpose": "Add AutoCAD-faithful Polyline grip editing (vertex/midpoint/bulge + multifunctional grip menu), exact CAD terminology, authentic Model/Paper Space colors, 3-mode CAD cursor, hover pre-select and selection highlights, 60+ CAD commands/aliases (LAYFRZ/LF etc.), and hover tooltip anti-interference in BlockLab CAD Workspace.",
+  "purpose": "Cycle 1 balanced SDS modernization: (A) Clipped PROJ-verified State Plane Map-to-CAD transfer, live Spatial Coordinate HUD, ?q= deep-link, SDS cartographic theme, task-preset fix & cross-repo PMTiles contract tests; (B) Functional Engineering Workbench homepage (Sign/CAD lookup, Location->Map, CA MUTCD Quick Checks, Saved Favorites), universal search ranking for 13 engineering queries, secondary landing de-sloganeering, and BlockLab Polyline grips, AutoCAD fidelity, 60+ commands & honest copy.",
   "changes": {
     "data/reference/targeted-release.json": {
       "before": "382abb0d71082df60872b36a137ea9eb047b569c9e251869c3210a75ec0ad3d0",
       "after": "$manifest"
     },
+    "docs/quality/development-ledger.md": {
+      "before": null,
+      "after": "22e9b699f4e288f4cf3b1c460f70e3a55240f0a56a8449d9f8c459f059f5b52b"
+    },
+    "pipeline/landing_pages.py": {
+      "before": "592ccc9d7fa108f3e667c5cc509e852dccb5bc30fe500982742925ad44f74e8f",
+      "after": "3edf14223de5e7f3baea707b481327034256197fe566f5eb89c351fd332f7163"
+    },
     "pipeline/test_blocklab_cad_workspace_browser.py": {
       "before": null,
       "after": "09444c039874ef0a0cdd06edbeab9ef6933ef59edba8907a9c8d103a5919e2a0"
     },
+    "pipeline/test_homepage_workbench_browser.py": {
+      "before": null,
+      "after": "79ea9a7989314dc39d979ecb4b69ac568b1dae36435d3b789b3330e9d35f4a9f"
+    },
+    "pipeline/test_map_cad_transfer.mjs": {
+      "before": null,
+      "after": "77dd5bc5cf41163087341482e068b2453960ed7a0fbfa233b6fcb6e2c010461c"
+    },
+    "pipeline/test_map_snapshot_contract.py": {
+      "before": null,
+      "after": "8fa5417af2411f13a17f2ccc77385202c172f9f9c60c54525e53848922c2e53f"
+    },
+    "pipeline/test_search_tasks.mjs": {
+      "before": "5e705f4c92f3f8d6ff56457466dd1722d5bdfb04c40c454adc3071ec22a5fd1f",
+      "after": "1996436796f39db0bfe28e336c45da9583ce62116e540aa697741d64669c5a6e"
+    },
+    "pipeline/workbench.py": {
+      "before": "c0cd1300aaac422035138417728509302b6d020e29408ae57052e7a4729f41e2",
+      "after": "5e2b8ce38f7e39ca9af88cc8eea5f8be6892e438ba98649eb0e625da4349136c"
+    },
     "public/blocklab/index.html": {
       "before": "69e46d3eb861756badf3fb69d7ef572be956a8e728360014f4e736de0dd76faa",
-      "after": "92e23340d8399e97d590797e257a4dcd038edffffe983d82d7ded04089f7cb46"
+      "after": "aab81a77d31e6a1514e570630b4a83c5924f31a95120482764eb7da8fe87fa1e"
+    },
+    "public/css/production-workflows.css": {
+      "before": "7d8ef0f29931586def89b8ddf3b2e567aa04d844d85b0f626ff013f531c99a2f",
+      "after": "a744f1916bb0a967e490600fc2cf0ae8a47484b54bfa5c48f5cf2bee0b8a72bf"
+    },
+    "public/js/home-workbench.js": {
+      "before": null,
+      "after": "d254b830d99a3d3eab76949bf0163edbb2dd87002f70b1edf558a48f83d8ca2c"
+    },
+    "public/js/map/cad-export.js": {
+      "before": "eaa85681c5482a2002bbe4a662db31d9e9e8bf5bd0da660301f119a21e95bb26",
+      "after": "c0f1d3864f6c4d644786a259b0146c1a843ead5292b0665ff021ee3872ec54de"
+    },
+    "public/js/map/main.js": {
+      "before": "b6eaa606ed89f336398d3b43f2b61a7ebf142d9ec819b5398ff0c42a4454e0be",
+      "after": "7fe16cbb7bca095d9a38a9b47d39eccd045ca9c498bda3378361f426b52769b4"
+    },
+    "public/js/map/municipal.js": {
+      "before": "40c919b9f69c81314a6234a9f081499e88258fb12fea6ca52b03dd0d7b5fb7e1",
+      "after": "b093fc26d57807572f6f891016c905363dac5f161340add043adcc1e693c5e55"
+    },
+    "public/js/map/task-presets.js": {
+      "before": "f98c6222b7f9f027db1ce17272451c21d36538df9cbdb21e43594c55686e5e6d",
+      "after": "9d75ec5952f657e97a96330681363c0514467d6cf5b86efbb5a49bc74a51a93a"
+    },
+    "public/js/map/unified.css": {
+      "before": "e997bc47eb0dd7bb94b0e724e1f6865e4f24ed24c5dbc302fc077c783b222e61",
+      "after": "1f875904225b6b50c07d217aa72d7ed3a71e0eacd1592028b7cb1c463326c6b5"
+    },
+    "public/js/search.js": {
+      "before": "e8237908c60ccf13c43dad7811a1991c9b788433e7714e2b37d3f79d54b3367b",
+      "after": "27fc99d11d204f79392b1fadace8bf9aa26fdce9a4feb3af24d26c38be6cb83c"
+    },
+    "public/js/site.js": {
+      "before": "0dd251027a5e4dfaeb84c8bea95beb28ea87d857870bfb49ec90050649155c3e",
+      "after": "e260294863644353e27fe381abd076b2feb31f7569e113f5ca4c58340f4d918b"
+    },
+    "src/styles/sds-2026.css": {
+      "before": "dce741f2d21dba33541591c168d6543bb5321f96636a25ae51115d07d9a4dfe9",
+      "after": "a2289d970d451b3e6daf29c3b03f91cca8c122623aaec8a476ec086b9107f7ea"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/index.html"
+        "public/blocklab/index.html",
+        "public/css/production-workflows.css",
+        "public/js/home-workbench.js",
+        "public/js/map/cad-export.js",
+        "public/js/map/main.js",
+        "public/js/map/municipal.js",
+        "public/js/map/task-presets.js",
+        "public/js/map/unified.css",
+        "public/js/search.js",
+        "public/js/site.js"
       ]
     }
   ],
-  "checksum": "02daa778deb458350611e605b3b9c7d880e5c8b764eb846082087b3b30648672"
+  "checksum": "99cc66a1f279c13463f8e55ffb059871775c98a319958639f33f694ff039301f"
 }
