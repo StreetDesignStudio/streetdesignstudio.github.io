@@ -63,7 +63,7 @@
           const chars = Array.from(line);
           const widths = chars.map(c => c === ' ' ? wide : A[c].w * H);
           const total = widths.reduce((t, w) => t + w, 0) + gap * Math.max(chars.length - 1, 0);
-          if (total > PAVE_MAX_WIDTH + 1e-9) throw Error(`${line} is ${total.toFixed(1)} ft across. Keep each line within ${PAVE_MAX_WIDTH} ft: lower the letter height.`);
+          if (total > PAVE_MAX_WIDTH + 1e-9) throw Error(`${line} is ${(Math.round(total * 2) / 2).toFixed(1)} ft across. Keep each line within ${PAVE_MAX_WIDTH} ft: lower the letter height.`);
           let x = -total / 2;
           const y = li * (H + p.lines);
           chars.forEach((c, i) => {

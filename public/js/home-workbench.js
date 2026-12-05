@@ -247,11 +247,12 @@
     const taperOut = panel.querySelector('#sds-taper-out');
     function updateTaper() {
       const r = calcTaper(wInput.value, sInput.value);
+      const half = v => (Math.round(Number(v) * 2) / 2).toFixed(1);
       taperOut.innerHTML = `
         <div class="sds-calc-metrics">
-          <div><span>Merging (L)</span><strong>${r.merging} ft</strong></div>
-          <div><span>Shifting (½L)</span><strong>${r.shifting} ft</strong></div>
-          <div><span>Shoulder (⅓L)</span><strong>${r.shoulder} ft</strong></div>
+          <div><span>Merging (L)</span><strong>${half(r.merging)} ft</strong></div>
+          <div><span>Shifting (½L)</span><strong>${half(r.shifting)} ft</strong></div>
+          <div><span>Shoulder (⅓L)</span><strong>${half(r.shoulder)} ft</strong></div>
         </div>
         <small class="sds-calc-formula">${esc(r.formula)} · CA MUTCD §3B.09 / Table 6C-4</small>
       `;

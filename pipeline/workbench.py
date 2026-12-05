@@ -198,7 +198,7 @@ def home_page(place):
         ('Work zones','temporary-traffic-control')])
     return f'''---
 title: Street Design Studio
-description: Southern California transportation engineering workspace: CA MUTCD, Caltrans, LADOT, LA BOE and municipal standard drawings, CAD blocks, and existing-conditions street geometry.
+description: "Southern California transportation engineering workspace: CA MUTCD, Caltrans, LADOT, LA BOE and municipal standard drawings, CAD blocks, and existing-conditions street geometry."
 template: splash
 ---
 

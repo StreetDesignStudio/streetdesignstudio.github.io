@@ -272,28 +272,75 @@ class AssetInventoryTests(unittest.TestCase):
         self.assertEqual(xw["geometry"]["type"], "MultiPolygon")
         self.assertGreaterEqual(xw["normalized"]["bar_count"], 6)
 
-        # 9. Curved NE curb return fitted to circular arc (R ≈ 20.0 ft) with AutoCAD bulge
+        # 9. Curved NE curb return fitted to circular arc (R = 20.0 ft rounded to 0.5 ft) with AutoCAD bulge
         arc_curbs = [c for c in by_type["curb"] if c["normalized"].get("curb_return_arc")]
         self.assertEqual(len(arc_curbs), 1)
         arc = arc_curbs[0]["normalized"]["curb_return_arc"]
-        self.assertAlmostEqual(arc["radius_ft"], 20.0, delta=0.35)
+        self.assertEqual(arc["radius_ft"], 20.0)
+        self.assertEqual((arc["radius_ft"] * 2.0) % 1.0, 0.0)
         self.assertGreater(abs(arc["bulge"]), 0.3)
 
-        # 10. Red curb snapped onto parent south curb
+        # 9b. Curb ramp reaches the curb line cleanly in standard LADOT radiating ramp geometry
+        ramp = by_type["curb_ramp"][0]
+        self.assertEqual(ramp["geometry"]["type"], "MultiLineString")
+        self.assertTrue(ramp["attributes"]["reaches_curb_line"])
+        self.assertEqual(ramp["attributes"]["curb_gap_ft"], 0.0)
+        self.assertEqual(ramp["normalized"]["cad_layer"], "E-CURB")
+        self.assertEqual(ramp["normalized"]["aci"], 7)
+
+        # 10. Red curb snapped onto parent south curb on LADOT E-CURB (Red ACI 1)
         rc = by_type["curb_color"][0]
         self.assertIn("parent_curb_id", rc["relationships"])
         self.assertIn("snapped_to_parent_curb", rc["normalized"]["actions"])
+        self.assertEqual(rc["normalized"]["cad_layer"], "E-CURB")
+        self.assertEqual(rc["normalized"]["aci"], 1)
 
-        # 11. Sidewalk states strictly distinguished: present vs confirmed_absent vs occluded_unknown
+        # 11. Sidewalk states strictly distinguished on LADOT E-PL / E-PL-ABSENT / E-PL-OCCLUDED
         sw_states = {s["attributes"]["presence_state"] for s in by_type["sidewalk"]}
         self.assertEqual(sw_states, {"present", "confirmed_absent", "occluded_unknown"})
+        sw_layers = {s["normalized"]["cad_layer"] for s in by_type["sidewalk"]}
+        self.assertEqual(sw_layers, {"E-PL", "E-PL-ABSENT", "E-PL-OCCLUDED"})
 
-        # 12. GeoJSON & DXF & BlockLab outputs valid
+        # 12. GeoJSON & DXF & BlockLab outputs valid with LADOT CAD layers
         self.assertEqual(res["geojson"]["schema"], SCHEMA_VERSION)
         self.assertIn("AC1015", res["dxf"])
         self.assertIn("LWPOLYLINE", res["dxf"])
         self.assertIn("\n42\n", res["dxf"])  # circular-arc bulge present in DXF!
         self.assertEqual(res["blocklab"]["crs"], "EPSG:2229")
+
+    def test_ladot_topology_back_of_sidewalk_driveways_and_striping_rules(self):
+        from pipeline.asset_inventory.poc_la_corridor import build_la_corridor_source_bundle
+        res = run_pipeline(build_la_corridor_source_bundle(), title="1st & Spring LADOT Rules Check")
+        assets = res["assets"]
+        # Back-of-sidewalk corners closed behind curb returns
+        sw_closed = [a for a in assets if a["asset_type"] == "sidewalk" and "back_of_sidewalk_corner_closed" in a["normalized"]["actions"]]
+        self.assertGreaterEqual(len(sw_closed), 4)
+        # Driveways rebuilt straight at 90 deg from curb to back of sidewalk with 0.5 ft rounded widths
+        dwys = [a for a in assets if a["asset_type"] == "curb" and a["attributes"].get("subtype") == "driveway"]
+        self.assertEqual(len(dwys), 3)
+        for d in dwys:
+            self.assertEqual(d["normalized"]["angle_curb_deg"], 90.0)
+            self.assertEqual(d["normalized"]["cad_layer"], "E-CURB")
+            self.assertEqual(d["normalized"]["aci"], 7)
+            self.assertEqual((d["normalized"]["width_ft"] * 2.0) % 1.0, 0.0)
+            self.assertEqual(d["geometry"]["type"], "MultiLineString")
+            self.assertEqual(len(d["geometry"]["coordinates"]), 4)
+        # Stop bars closed with zero gaps; DYCL terminated cleanly with zero overshoots
+        stop_bars = [a for a in assets if a["asset_type"] == "pavement_marking" and a["attributes"].get("pattern") == "stop_bar"]
+        self.assertEqual(len(stop_bars), 4)
+        for sb in stop_bars:
+            self.assertEqual(sb["geometry"]["type"], "LineString")
+        dycls = [a for a in assets if a["asset_type"] == "pavement_marking" and a["attributes"].get("pattern") == "double_yellow"]
+        self.assertEqual(len(dycls), 4)
+        # Verify west DYCL was trimmed at stop bar (x = -47) and did NOT overshoot to -44
+        west_dy = min(dycls, key=lambda a: a["centroid_xy_ft"][0])
+        xs = [wgs84_to_epsg2229(c[0], c[1])[0] - wgs84_to_epsg2229(-118.2437, 34.0522)[0] for line in west_dy["geometry"]["coordinates"] for c in line]
+        self.assertLessEqual(max(xs), -46.7)
+        # Verify all fitted curb return radii are rounded to 0.5 or 0.0 ft
+        for c in assets:
+            arc = c["normalized"].get("curb_return_arc")
+            if arc:
+                self.assertEqual((arc["radius_ft"] * 2.0) % 1.0, 0.0)
 
     def test_normalized_intersection_renders_in_blocklab_cad_workspace(self):
         from playwright.sync_api import sync_playwright
@@ -328,7 +375,7 @@ class AssetInventoryTests(unittest.TestCase):
                     info = page.evaluate("""() => ({
                       count: ws.items.length,
                       hasArcBulge: ws.items.some(it => it.kind === 'polygon' && Array.isArray(it.bulges) && it.bulges.some(b => Math.abs(b) > 0.2)),
-                      hasFilledCrosswalk: ws.items.some(it => it.layer === 'E-XWALK' && it.filled === true),
+                      hasFilledCrosswalk: ws.items.some(it => it.layer === 'E-STRP' && it.filled === true),
                       layers: ws.layers.map(l => l.name),
                       crs: ws.mapAttribution?.crs
                     })""")
@@ -336,7 +383,7 @@ class AssetInventoryTests(unittest.TestCase):
                     self.assertTrue(info["hasArcBulge"], f"Curb return arc bulge lost on import: {info}")
                     self.assertTrue(info["hasFilledCrosswalk"], f"Filled crosswalk bars lost on import: {info}")
                     self.assertEqual(info["crs"], "EPSG:2229")
-                    for lyr in ("E-CURB", "E-XWALK", "E-PMARK-CL", "E-MAST-ARM", "E-SIGNAL-POLE", "E-CURB-COLOR", "E-SIGN"):
+                    for lyr in ("E-CURB", "E-PL", "E-STRP", "E-SIGN", "E-SIGEQ", "E-SIGCIVIL"):
                         self.assertIn(lyr, info["layers"])
                     self.assertEqual(errors, [], f"BlockLab pageerrors: {errors}")
 

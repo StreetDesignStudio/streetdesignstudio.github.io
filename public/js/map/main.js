@@ -182,12 +182,13 @@ async function start(){
       const sp5=createProjector('EPSG:2229');
       let lastPt=[-118.25,34.05];
       const llEl=hud.querySelector('#hud-ll'),spEl=hud.querySelector('#hud-sp'),zEl=hud.querySelector('#hud-zoom'),lEl=hud.querySelector('#hud-layers'),copyBtn=hud.querySelector('#hud-copy'),cadBtn=hud.querySelector('#hud-cad');
+      const fmtHalf=v=>(Math.round(Number(v)*2)/2).toFixed(1);
       const fmtCoords=([lon,lat])=>{
         lastPt=[lon,lat];
         llEl.textContent=`${lat.toFixed(5)}, ${lon.toFixed(5)}`;
         try{
           const [e,n]=sp5([lon,lat]);
-          spEl.textContent=`CA Z5 E ${Math.round(e).toLocaleString()} N ${Math.round(n).toLocaleString()} ft`;
+          spEl.textContent=`CA Z5 E ${Number(fmtHalf(e)).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} N ${Number(fmtHalf(n)).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})} ft`;
         }catch{spEl.textContent='EPSG:2229 out of zone';}
       };
       const fmtView=()=>{
@@ -202,7 +203,7 @@ async function start(){
       root.addEventListener('click',onHudClick);root.addEventListener('change',onHudClick);
       copyBtn.onclick=async()=>{
         let txt=`WGS84: ${lastPt[1].toFixed(6)}, ${lastPt[0].toFixed(6)}`;
-        try{const [e,n]=sp5(lastPt);txt+=` | EPSG:2229 (US ft): E ${e.toFixed(2)}, N ${n.toFixed(2)}`;}catch{}
+        try{const [e,n]=sp5(lastPt);txt+=` | EPSG:2229 (US ft): E ${fmtHalf(e)}, N ${fmtHalf(n)}`;}catch{}
         try{await navigator.clipboard.writeText(txt);copyBtn.textContent='Copied';setTimeout(()=>{copyBtn.textContent='Copy';},1400);}
         catch{message(txt);}
       };

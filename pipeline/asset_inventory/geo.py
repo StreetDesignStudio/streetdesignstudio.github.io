@@ -245,3 +245,63 @@ def oriented_rectangle(
     ]
     corners.append(corners[0])
     return corners
+
+
+def round_half(value: float) -> float:
+    """Global sitewide engineering rounding to the nearest 0.5 or 0.0."""
+    return round(float(value) * 2.0) / 2.0
+
+
+def line_intersection_2d(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    p4: tuple[float, float],
+) -> tuple[float, float, float, float] | None:
+    """Intersect infinite lines (p1->p2) and (p3->p4). Returns (x, y, t, u) or None if parallel."""
+    dx1, dy1 = p2[0] - p1[0], p2[1] - p1[1]
+    dx2, dy2 = p4[0] - p3[0], p4[1] - p3[1]
+    denom = dx1 * dy2 - dy1 * dx2
+    if abs(denom) < 1e-9:
+        return None
+    rx, ry = p3[0] - p1[0], p3[1] - p1[1]
+    t = (rx * dy2 - ry * dx2) / denom
+    u = (rx * dy1 - ry * dx1) / denom
+    return (p1[0] + t * dx1, p1[1] + t * dy1, t, u)
+
+
+def segment_intersection_2d(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    p4: tuple[float, float],
+    tol: float = 1e-6,
+) -> tuple[float, float, float, float] | None:
+    """Intersect finite segments [p1, p2] and [p3, p4]. Returns (x, y, t, u) if both in [0, 1]."""
+    hit = line_intersection_2d(p1, p2, p3, p4)
+    if hit is None:
+        return None
+    x, y, t, u = hit
+    if -tol <= t <= 1.0 + tol and -tol <= u <= 1.0 + tol:
+        return (x, y, max(0.0, min(1.0, t)), max(0.0, min(1.0, u)))
+    return None
+
+
+def ray_to_segment_intersection(
+    origin: tuple[float, float],
+    direction: tuple[float, float],
+    a: tuple[float, float],
+    b: tuple[float, float],
+    max_dist_ft: float = 30.0,
+) -> tuple[float, float, float] | None:
+    """Cast a ray from origin along unit direction to finite segment [a, b].
+    Returns (x, y, distance_ft) for the forward hit within max_dist_ft, or None."""
+    p2 = (origin[0] + direction[0], origin[1] + direction[1])
+    hit = line_intersection_2d(origin, p2, a, b)
+    if hit is None:
+        return None
+    x, y, t, u = hit
+    if 0.0 <= t <= max_dist_ft and -1e-4 <= u <= 1.0 + 1e-4:
+        return (x, y, t)
+    return None
+

@@ -1,0 +1,118 @@
+{
+  "schema": "sds.existing-conditions.v1",
+  "corridor": "1st St & Spring St, Downtown Los Angeles, CA",
+  "crs": "EPSG:2229 (NAD83 / California zone 5, US survey feet)",
+  "anchor_wgs84": [
+    -118.2437,
+    34.0522
+  ],
+  "anchor_epsg2229_ft": [
+    6487847.003,
+    1841468.252
+  ],
+  "raw_observation_count": 92,
+  "normalized_asset_count": 87,
+  "priority_asset_types_covered": 16,
+  "priority_asset_types_total": 16,
+  "counts_by_type": {
+    "crosswalk": 4,
+    "curb": 15,
+    "curb_color": 4,
+    "curb_ramp": 5,
+    "fire_hydrant": 2,
+    "mast_arm": 4,
+    "mutcd_sign": 4,
+    "pavement_marking": 18,
+    "pedestrian_signal_equipment": 4,
+    "sidewalk": 9,
+    "signpost": 3,
+    "streetlight": 3,
+    "traffic_signal_cabinet": 1,
+    "traffic_signal_head": 5,
+    "traffic_signal_pole": 4,
+    "utility_pole": 2
+  },
+  "normalization_actions": {
+    "anchored_to_supporting_pole": 4,
+    "back_of_sidewalk_corner_closed": 6,
+    "broken_pattern_regularized": 4,
+    "circular_arc_return_fitted": 4,
+    "continental_bars_regularized": 2,
+    "curb_ramp_snapped_to_curb_line": 5,
+    "double_yellow_paired": 4,
+    "driveway_rebuilt_90deg_curb_to_sidewalk": 3,
+    "dycl_terminated_cleanly_no_gap": 3,
+    "faded_solid_bridged": 2,
+    "ladot_curb_ramp_symbol": 5,
+    "ladot_driveway_symbol": 3,
+    "oriented_cabinet_footprint_fitted": 1,
+    "polyline_simplified": 14,
+    "sidewalk_state_confirmed_absent": 1,
+    "sidewalk_state_occluded_unknown": 1,
+    "sidewalk_state_present": 7,
+    "snapped_to_official_marking_block": 4,
+    "snapped_to_parent_curb": 4,
+    "standardized_representation": 23,
+    "stop_bar_closed_no_gap": 4,
+    "stop_bar_continuous": 4,
+    "stop_bar_gap_closed": 1,
+    "transverse_bars_regularized": 2,
+    "trimmed_at_perpendicular_line": 5,
+    "validated_mutcd_catalog_sign": 4
+  },
+  "fitted_curb_returns": [
+    {
+      "id": "sds:curb:648788_184150:e61e20b2fa",
+      "corner": "NE",
+      "radius_ft": 20.0,
+      "raw_radius_ft": 19.88,
+      "fit_rmse_ft": 0.0,
+      "center_epsg2229_ft": [
+        6487891.0,
+        1841514.0
+      ],
+      "bulge": 0.416807
+    },
+    {
+      "id": "sds:curb:648782_184150:a0e309a3ef",
+      "corner": "NW",
+      "radius_ft": 20.0,
+      "raw_radius_ft": 19.81,
+      "fit_rmse_ft": 0.0,
+      "center_epsg2229_ft": [
+        6487803.0,
+        1841514.0
+      ],
+      "bulge": 0.418417
+    },
+    {
+      "id": "sds:curb:648782_184143:09af120624",
+      "corner": "SW",
+      "radius_ft": 20.0,
+      "raw_radius_ft": 19.88,
+      "fit_rmse_ft": 0.0,
+      "center_epsg2229_ft": [
+        6487803.0,
+        1841422.5
+      ],
+      "bulge": 0.416806
+    },
+    {
+      "id": "sds:curb:648788_184143:05e852a805",
+      "corner": "SE",
+      "radius_ft": 25.0,
+      "raw_radius_ft": 24.88,
+      "fit_rmse_ft": 0.0,
+      "center_epsg2229_ft": [
+        6487896.0,
+        1841417.5
+      ],
+      "bulge": 0.416792
+    }
+  ],
+  "sidewalk_states": {
+    "confirmed_absent": 1,
+    "occluded_unknown": 1,
+    "present": 7
+  }
+}

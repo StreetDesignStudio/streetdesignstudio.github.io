@@ -135,8 +135,9 @@
       : 'Enter a positive lateral offset and a listed speed.';
     // 2. ADA Curb Ramp Run
     const run = window.SSSCalculations.rampRun(input('#c-ch'), input('#c-sl'));
+    const runHalf = run === null ? null : (Math.round(run * 2) / 2).toFixed(1);
     $('#c-ramp-out').innerHTML = run === null ? 'Enter a positive rise and slope.' :
-      `Horizontal run <b>${run.toFixed(2)} ft</b>. Landing length is additional.
+      `Horizontal run <b>${runHalf} ft</b>. Landing length is additional.
       <a href="https://www.access-board.gov/ada/guides/chapter-4-ramps-and-curb-ramps/">Ramp and landing criteria</a> ·
       <a href="${BASE}/santa-monica/standard-plans/">Santa Monica design criteria</a>`;
 

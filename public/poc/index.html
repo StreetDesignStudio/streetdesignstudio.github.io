@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LA Street Inventory — Proof of Concept | Street Design Studio</title>
+  <meta name="description" content="Existing street inventory proof of concept for Sunset Blvd, Westwood Blvd, Cesar Chavez Ave, and Downtown LA using LADOT CAD standards, closed sidewalk corners, 90-degree driveways, curb-reaching ramps, and 0.5 ft rounding." />
+  <style>
+    :root {
+      --bg: #F5F4EF;
+      --panel: #FFFFFF;
+      --ink: #0F2027;
+      --muted: #52616B;
+      --border: #D7D2C8;
+      --emerald: #00574A;
+      --emerald-dk: #003F36;
+      --amber: #E76535;
+      --cad-dark: #212830;
+      --cad-paper: #FFFFFF;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Albert Sans", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+    .sds-eco-nav {
+      display: flex; align-items: center; gap: 6px; padding: 6px 14px;
+      background: #F5F4EF; border-bottom: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; overflow-x: auto; white-space: nowrap;
+    }
+    .sds-eco-brand { color: var(--ink); font-weight: 800; text-decoration: none; padding: 3px 6px; }
+    .sds-eco-sep { width: 1px; height: 14px; background: var(--border); flex-shrink: 0; }
+    .sds-eco-link { color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 5px; }
+    .sds-eco-link:hover { color: var(--emerald); background: #EAE7DF; }
+    .sds-eco-link.active { background: var(--emerald); color: #fff; font-weight: 700; }
+
+    .poc-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+      padding: 6px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .poc-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 1; }
+    .poc-title h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .poc-corridor-select {
+      font: 700 12px/1 var(--sans); padding: 6px 10px; border-radius: 6px; max-width: 100%;
+      border: 1.5px solid var(--emerald); background: #EDF6F3; color: var(--emerald-dk); cursor: pointer;
+    }
+    .poc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border);
+      background: #fff; color: var(--ink); font: 600 12px/1 var(--sans);
+      padding: 7px 10px; border-radius: 6px; cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn-primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-dk); color: #fff; }
+    .btn-accent { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-accent:hover { background: #C85024; color: #fff; }
+    .btn.active { background: #00574A; border-color: #00574A; color: #fff; }
+
+    .poc-shell {
+      display: grid; grid-template-columns: 282px minmax(0, 1fr) 320px;
+      height: calc(100vh - 84px); min-height: 580px;
+    }
+    .poc-panel {
+      background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .poc-panel.right { border-right: 0; border-left: 1px solid var(--border); }
+    .panel-head {
+      padding: 9px 12px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .panel-title { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .panel-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 7px 8px; }
+    .kpi span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .kpi strong { display: block; font-size: 15px; font-weight: 800; font-family: var(--mono); color: var(--emerald-dk); margin-top: 1px; }
+
+    .layer-row {
+      display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-radius: 5px;
+      font-size: 12px; cursor: pointer; user-select: none;
+    }
+    .layer-row:hover { background: var(--bg); }
+    .layer-row input { margin: 0; accent-color: var(--emerald); cursor: pointer; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.35); }
+    .layer-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .layer-code { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .layer-cnt { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--emerald); background: #EDF6F3; padding: 1px 6px; border-radius: 10px; }
+
+    .canvas-wrap { position: relative; background: var(--cad-dark); display: flex; flex-direction: column; overflow: hidden; }
+    .canvas-wrap.paper { background: var(--cad-paper); }
+    .canvas-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 6px 10px; background: rgba(15, 23, 30, 0.92); color: #E2E8F0; border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 4;
+    }
+    .canvas-wrap.paper .canvas-toolbar { background: #F5F4EF; color: var(--ink); border-bottom: 1px solid var(--border); }
+    .seg { display: inline-flex; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; overflow: hidden; }
+    .canvas-wrap.paper .seg { border-color: var(--border); }
+    .seg button {
+      border: 0; background: transparent; color: inherit; font: 600 11.5px/1 var(--sans);
+      padding: 6px 9px; cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: var(--emerald); color: #fff; }
+    .seg button + button { border-left: 1px solid rgba(255,255,255,0.18); }
+    .canvas-wrap.paper .seg button + button { border-left-color: var(--border); }
+
+    canvas#pocCv { flex: 1; width: 100%; height: 100%; display: block; cursor: grab; }
+    canvas#pocCv:active { cursor: grabbing; }
+
+    .hud-bottom {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; pointer-events: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(15, 23, 30, 0.88); color: #E2E8F0;
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 6px;
+      padding: 4px 9px; font: 600 11px/1.3 var(--mono); max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+    }
+    .canvas-wrap.paper .hud-pill { background: rgba(255,255,255,0.94); color: var(--ink); border-color: var(--border); }
+
+    .jump-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+    .jump-list button { justify-content: space-between; width: 100%; font-size: 11.5px; padding: 6px 8px; text-align: left; }
+
+    .insp-card { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 10px; margin-bottom: 10px; }
+    .insp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .insp-art {
+      width: 46px; height: 46px; border-radius: 6px; background: #fff; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+    }
+    .insp-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .insp-code { font-size: 14px; font-weight: 800; }
+    .insp-id { font-family: var(--mono); font-size: 10px; color: var(--muted); word-break: break-all; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    .badge {
+      display: inline-block; font: 700 10px/1.2 var(--mono); padding: 2px 6px; border-radius: 4px;
+      background: #E6F2EE; color: var(--emerald-dk); border: 1px solid #B7DDD2;
+    }
+    .badge.raw { background: #FFF1EC; color: #A63612; border-color: #F4C4B3; }
+    .kv { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .kv td { padding: 3px 0; vertical-align: top; border-top: 1px solid rgba(0,0,0,0.06); }
+    .kv td:first-child { color: var(--muted); font-weight: 600; width: 42%; padding-right: 6px; }
+    .kv td:last-child { font-family: var(--mono); font-size: 11px; word-break: break-word; }
+    .obs-item { padding: 6px 0; border-top: 1px solid var(--border); font-size: 11.5px; }
+    .obs-item:first-child { border-top: 0; padding-top: 0; }
+    .obs-item small { display: block; color: var(--muted); font-family: var(--mono); font-size: 10px; margin-top: 2px; }
+    .rel-btn { display: inline-block; margin: 2px 4px 2px 0; padding: 3px 7px; font: 600 11px/1.2 var(--mono); border-radius: 4px; border: 1px solid var(--emerald); color: var(--emerald); background: #fff; cursor: pointer; }
+    .rel-btn:hover { background: var(--emerald); color: #fff; }
+    .plain-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink); line-height: 1.5; }
+    .plain-list li { margin-bottom: 4px; }
+
+    @media (max-width: 1080px) {
+      .poc-shell { grid-template-columns: 1fr; height: auto; }
+      .canvas-wrap { height: 480px; }
+      .poc-panel { border-right: 0; border-bottom: 1px solid var(--border); max-height: none; }
+      .poc-panel.right { border-left: 0; border-top: 1px solid var(--border); }
+      .poc-bar { flex-wrap: wrap; padding: 8px 10px; }
+      .poc-title { flex-wrap: wrap; width: 100%; }
+      .poc-corridor-select { width: 100%; }
+      .poc-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<nav class="sds-eco-nav" aria-label="Street Design Studio tools">
+  <a class="sds-eco-brand" href="/">← Street Design Studio</a>
+  <span class="sds-eco-sep"></span>
+  <a class="sds-eco-link" href="/map/">Street Map</a>
+  <a class="sds-eco-link active" href="/poc/">LA Inventory POC</a>
+  <a class="sds-eco-link" href="/blocklab/">BlockLab</a>
+  <a class="sds-eco-link" href="/blocklab/#workspace">CAD Workspace</a>
+  <a class="sds-eco-link" href="/cad/linelab/">LineLab (.LIN)</a>
+  <a class="sds-eco-link" href="/cad/ctb/">CTB Studio</a>
+  <a class="sds-eco-link" href="/signs/">Sign Catalog</a>
+</nav>
+
+<header class="poc-bar">
+  <div class="poc-title">
+    <span style="width:9px;height:9px;border-radius:2px;background:var(--amber);display:inline-block;flex-shrink:0"></span>
+    <h1>LA Street Inventory POC</h1>
+    <select id="corridorSelect" class="poc-corridor-select" aria-label="Choose Los Angeles corridor">
+      <option value="sunset-blvd">Sunset Blvd (Full LA Corridor)</option>
+      <option value="westwood-blvd">Westwood Blvd (Full LA Corridor)</option>
+      <option value="cesar-chavez-ave">Cesar Chavez Ave (Full LA Corridor)</option>
+      <option value="la-existing-conditions">1st &amp; Spring (All 16 Types + Striping)</option>
+    </select>
+  </div>
+  <div class="poc-actions">
+    <button type="button" class="btn btn-accent" id="btnOpenBlockLab">Open in CAD Workspace →</button>
+    <a class="btn btn-primary" id="btnDownloadDxf" href="/poc/sunset-blvd/existing-conditions.dxf" download>Download .DXF</a>
+    <a class="btn" id="btnDownloadGeo" href="/poc/sunset-blvd/existing-conditions.geojson" download>GeoJSON</a>
+    <a class="btn" id="btnDownloadQa" href="/poc/sunset-blvd/qa-report.json" target="_blank" rel="noopener">Summary</a>
+  </div>
+</header>
+
+<main class="poc-shell">
+  <aside class="poc-panel">
+    <div class="panel-head">
+      <span class="panel-title">LADOT CAD Layers</span>
+      <span class="badge" id="assetCoverageBadge">LADOT Std</span>
+    </div>
+    <div class="panel-scroll">
+      <div class="kpi-grid">
+        <div class="kpi"><span id="kpiLabel1">Corridor Length</span><strong id="kpiVal1">—</strong></div>
+        <div class="kpi"><span id="kpiLabel2">Total Assets</span><strong id="kpiVal2">—</strong></div>
+        <div class="kpi"><span id="kpiLabel3">90° Driveways</span><strong id="kpiVal3">—</strong></div>
+        <div class="kpi"><span id="kpiLabel4">Curb Ramps</span><strong id="kpiVal4">—</strong></div>
+      </div>
+
+      <div style="display:flex;gap:5px;margin-bottom:8px">
+        <button type="button" class="btn" style="flex:1;justify-content:center;padding:5px;font-size:11px" id="btnAllLayers">Show All</button>
+        <button type="button" class="btn" style="flex:1;justify-content:center;padding:5px;font-size:11px" id="btnCivilOnly">Curbs &amp; SW</button>
+        <button type="button" class="btn" style="flex:1;justify-content:center;padding:5px;font-size:11px" id="btnSignalsOnly">Signals &amp; Signs</button>
+      </div>
+
+      <div id="layerList"></div>
+
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        <div class="panel-title">Quick Inspect</div>
+        <div class="jump-list" id="jumpList">
+          <button type="button" class="btn" data-jump="curb_arc">Curb Return Radius (0.5' rounded) <span>→</span></button>
+          <button type="button" class="btn" data-jump="sidewalk_corner">Closed Back-of-Sidewalk Corner <span>→</span></button>
+          <button type="button" class="btn" data-jump="driveway">Rebuilt 90° Driveway <span>→</span></button>
+          <button type="button" class="btn" data-jump="curb_ramp">Curb Ramp Reaching Curb Line <span>→</span></button>
+          <button type="button" class="btn" data-jump="dycl">Double Yellow + Stop Bar <span>→</span></button>
+          <button type="button" class="btn" data-jump="signal">Traffic Signal <span>→</span></button>
+          <button type="button" class="btn" data-jump="sign">Traffic Sign <span>→</span></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="canvas-wrap" id="canvasWrap">
+    <div class="canvas-toolbar">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="View comparison mode">
+          <button type="button" class="active" data-view-mode="overlay">Before &amp; After</button>
+          <button type="button" data-view-mode="normalized">Clean LADOT CAD</button>
+          <button type="button" data-view-mode="raw">Raw Source Data</button>
+        </div>
+        <div class="seg" role="group" aria-label="Canvas display options">
+          <button type="button" id="btnPaperMode">Light Sheet</button>
+          <button type="button" id="btnGrid" class="active">10' Grid</button>
+          <button type="button" id="btnFit">Fit View</button>
+        </div>
+      </div>
+      <div style="font-size:11px;opacity:.85" id="canvasHint">Scroll: Zoom · Drag: Pan · Click any line or symbol</div>
+    </div>
+    <canvas id="pocCv"></canvas>
+    <div class="hud-bottom">
+      <div class="hud-pill" id="hudCoords">CA Zone 5 (0.5' rounded) —</div>
+      <div class="hud-pill" id="hudLegend">ORANGE DASHED: Raw Data · SOLID LADOT COLORS: Cleaned Drawing</div>
+    </div>
+  </section>
+
+  <aside class="poc-panel right">
+    <div class="panel-head">
+      <span class="panel-title">What Changed &amp; Details</span>
+      <span class="badge" id="inspLayerBadge">LADOT</span>
+    </div>
+    <div class="panel-scroll" id="inspectorBody"></div>
+  </aside>
+</main>
+
+<script type="module">
+import { createProjector } from '/js/map/cad-geometry.js';
+
+// Global sitewide 0.5 / 0.0 rounding
+const roundHalf = v => Math.round(Number(v) * 2) / 2;
+const fmtHalf = v => roundHalf(v).toFixed(1);
+
+// Official LADOT CAD Standards (Feb 2005, Plates 8–10)
+const TYPE_META = {
+  curb: { label: 'Curbs & 90° Driveways', color: '#00FFFF', layer: 'E-CURB' },
+  sidewalk: { label: 'Back of Sidewalk', color: '#FFFF00', layer: 'E-PL' },
+  curb_ramp: { label: 'Curb Ramps', color: '#FFFFFF', layer: 'E-CURB' },
+  curb_color: { label: 'Curb Paint (Red/Yel/Grn)', color: '#FF0000', layer: 'E-CURB' },
+  pavement_marking: { label: 'Striping & Stop Bars', color: '#FF00FF', layer: 'E-STRP' },
+  crosswalk: { label: 'Crosswalks', color: '#FF00FF', layer: 'E-STRP' },
+  mutcd_sign: { label: 'Traffic Signs', color: '#FFFFFF', layer: 'E-SIGN' },
+  signpost: { label: 'Signposts', color: '#FFFFFF', layer: 'E-SIGN' },
+  traffic_signal_pole: { label: 'Signal Poles', color: '#00A5DD', layer: 'E-SIGEQ' },
+  mast_arm: { label: 'Mast Arms', color: '#00A5DD', layer: 'E-SIGEQ' },
+  traffic_signal_head: { label: 'Signal Heads', color: '#00A5DD', layer: 'E-SIGEQ' },
+  traffic_signal_cabinet: { label: 'Signal Cabinets', color: '#00A5DD', layer: 'E-SIGEQ' },
+  pedestrian_signal_equipment: { label: 'Ped Signals', color: '#00A5DD', layer: 'E-SIGEQ' },
+  streetlight: { label: 'Streetlights', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
+  utility_pole: { label: 'Utility Poles', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
+  fire_hydrant: { label: 'Fire Hydrants', color: '#FFFFFF', layer: 'E-SIGCIVIL' },
+};
+
+const SIGN_SVG_OVERRIDES = {
+  'R6-1': '/signs/R6-1__Sheet_1_of_2.svg',
+};
+
+const BLOCK_PREVIEW_PATH = id => {
+  if (!id) return null;
+  if (id.startsWith('CT-A24')) return `/block-previews/markings/cad/${id}.svg`;
+  if (id.startsWith('SIGN-')) {
+    const code = id.slice(5);
+    return SIGN_SVG_OVERRIDES[code] || `/signs/${code}.svg`;
+  }
+  return `/block-previews/signals/cad/${id}.svg`;
+};
+
+const PLAIN_ACTION = {
+  back_of_sidewalk_corner_closed: 'Connected behind corner (no gap)',
+  driveway_rebuilt_90deg_curb_to_sidewalk: 'Rebuilt straight at 90° from curb to sidewalk',
+  ladot_driveway_symbol: 'Drawn with LADOT driveway symbol (Plate 13)',
+  curb_ramp_snapped_to_curb_line: 'Snapped to touch curb line (0.0 ft gap)',
+  ladot_curb_ramp_symbol: 'Drawn with LADOT curb ramp lines (Plate 13)',
+  circular_arc_return_fitted: 'Curb return fitted to smooth arc (0.5 ft radius)',
+  stop_bar_gap_closed: 'Stop bar gap closed',
+  stop_bar_closed_no_gap: 'Stop bar meets centerline cleanly',
+  stop_bar_continuous: 'Solid stop bar (no gaps)',
+  dycl_terminated_cleanly_no_gap: 'Double yellow stops cleanly at stop bar (no gap)',
+  trimmed_at_perpendicular_line: 'Trimmed cleanly — does not cross perpendicular line',
+  faded_solid_bridged: 'Faded solid line bridged cleanly',
+  broken_pattern_regularized: 'Dashed lane line kept dashed',
+  double_yellow_paired: 'Paired 4-in double yellow centerline',
+  continental_bars_regularized: 'Continental crosswalk bars aligned',
+  transverse_bars_regularized: 'Transverse crosswalk lines aligned',
+  anchored_to_supporting_pole: 'Connected to signal pole',
+  snapped_to_parent_curb: 'Aligned along curb face',
+  validated_mutcd_catalog_sign: 'Matched to official CA MUTCD sign',
+  snapped_to_official_marking_block: 'Matched to official Caltrans marking symbol',
+};
+
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const sp5 = createProjector('EPSG:2229');
+
+const state = {
+  dataset: 'sunset-blvd',
+  viewMode: 'overlay',
+  paperMode: false,
+  showGrid: true,
+  enabledTypes: new Set(Object.keys(TYPE_META)),
+  selectedId: null,
+  originE: 0,
+  originN: 0,
+  extentSpan: 320,
+  scale: 2.2,
+  panX: 0,
+  panY: 0,
+  normFeatures: [],
+  rawFeatures: [],
+  blocklabPayload: null,
+  qaReport: null,
+  byId: new Map(),
+};
+
+const cv = document.getElementById('pocCv');
+const ctx = cv.getContext('2d');
+
+function toLocal(ll) {
+  const [e, n] = sp5(ll);
+  return [e - state.originE, n - state.originN];
+}
+function worldToScreen(wx, wy) {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  return [w / 2 + state.panX + wx * state.scale, h / 2 + state.panY - wy * state.scale];
+}
+function screenToWorld(sx, sy) {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  return [(sx - w / 2 - state.panX) / state.scale, -(sy - h / 2 - state.panY) / state.scale];
+}
+
+function drawPolylineWithBulge(pts, bulges, closed = false) {
+  if (!pts.length) return;
+  ctx.beginPath();
+  const [x0, y0] = worldToScreen(pts[0][0], pts[0][1]);
+  ctx.moveTo(x0, y0);
+  const segCount = closed ? pts.length : pts.length - 1;
+  for (let i = 0; i < segCount; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const bulge = bulges && bulges[i] ? Number(bulges[i]) : 0;
+    if (Math.abs(bulge) > 1e-4) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+      if (d > 1e-4) {
+        const theta = 4 * Math.atan(bulge);
+        const r = Math.abs(d / (2 * Math.sin(theta / 2)));
+        const h = (d / 2) * ((1 - bulge * bulge) / (2 * bulge));
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        const cx = mx - (dy / d) * h, cy = my + (dx / d) * h;
+        const a0 = Math.atan2(a[1] - cy, a[0] - cx);
+        const steps = 20;
+        for (let k = 1; k <= steps; k++) {
+          const ang = a0 + (theta * k) / steps;
+          const [sx, sy] = worldToScreen(cx + r * Math.cos(ang), cy + r * Math.sin(ang));
+          ctx.lineTo(sx, sy);
+        }
+        continue;
+      }
+    }
+    const [sx, sy] = worldToScreen(b[0], b[1]);
+    ctx.lineTo(sx, sy);
+  }
+  if (closed) ctx.closePath();
+}
+
+function colorForCanvas(hex) {
+  if (!state.paperMode) return hex;
+  const low = (hex || '').toLowerCase();
+  if (low === '#ffffff' || low === '#f8fafc') return '#111827';
+  if (low === '#ffff00' || low === '#facc15') return '#9A6700';
+  if (low === '#00ffff') return '#007C8C';
+  if (low === '#ff00ff') return '#A21CAF';
+  if (low === '#00a5dd') return '#0369A1';
+  return hex;
+}
+
+function drawGrid() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  ctx.fillStyle = state.paperMode ? '#FFFFFF' : '#212830';
+  ctx.fillRect(0, 0, w, h);
+  if (!state.showGrid) return;
+  const step = 10;
+  const [xMin, yMax] = screenToWorld(0, 0);
+  const [xMax, yMin] = screenToWorld(w, h);
+  ctx.save();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = state.paperMode ? 'rgba(15,32,39,0.06)' : 'rgba(148,174,200,0.09)';
+  ctx.beginPath();
+  for (let x = Math.floor(xMin / step) * step; x <= xMax; x += step) {
+    const [sx] = worldToScreen(x, 0);
+    ctx.moveTo(Math.round(sx) + 0.5, 0); ctx.lineTo(Math.round(sx) + 0.5, h);
+  }
+  for (let y = Math.floor(yMin / step) * step; y <= yMax; y += step) {
+    const [, sy] = worldToScreen(0, y);
+    ctx.moveTo(0, Math.round(sy) + 0.5); ctx.lineTo(w, Math.round(sy) + 0.5);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawRawFeature(f) {
+  const atype = f.properties?.asset_type;
+  if (atype && !state.enabledTypes.has(atype)) return;
+  const g = f.geometry;
+  ctx.save();
+  ctx.strokeStyle = state.paperMode ? 'rgba(217, 119, 6, 0.72)' : 'rgba(251, 146, 60, 0.72)';
+  ctx.fillStyle = state.paperMode ? 'rgba(217, 119, 6, 0.30)' : 'rgba(251, 146, 60, 0.30)';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([5, 4]);
+  if (g.type === 'Point') {
+    const [sx, sy] = worldToScreen(...toLocal(g.coordinates));
+    ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.stroke();
+  } else if (g.type === 'LineString') {
+    const pts = g.coordinates.map(toLocal);
+    drawPolylineWithBulge(pts, null, false); ctx.stroke();
+  } else if (g.type === 'MultiLineString') {
+    for (const seg of g.coordinates) {
+      drawPolylineWithBulge(seg.map(toLocal), null, false); ctx.stroke();
+    }
+  } else if (g.type === 'Polygon') {
+    drawPolylineWithBulge(g.coordinates[0].map(toLocal), null, true); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawNormalizedFeature(f) {
+  const p = f.properties;
+  if (!state.enabledTypes.has(p.asset_type)) return;
+  const norm = p.normalized || {};
+  const isSel = p.id === state.selectedId;
+  const col = isSel ? '#3399FF' : colorForCanvas(norm.color || TYPE_META[p.asset_type]?.color || '#FFFFFF');
+  const g = f.geometry;
+
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.fillStyle = col;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const isDash = norm.linetype === 'DASHED';
+  if (isDash) ctx.setLineDash([6, 4]);
+
+  if (g.type === 'LineString') {
+    const pts = g.coordinates.map(toLocal);
+    const lw = p.asset_type === 'curb_color' ? 3.5 : (p.asset_type === 'mast_arm' ? 2.4 : (p.attributes?.pattern === 'stop_bar' ? 3.0 : 1.9));
+    ctx.lineWidth = isSel ? lw + 2 : lw;
+    drawPolylineWithBulge(pts, norm.bulges, false);
+    ctx.stroke();
+    if (norm.curb_return_arc && pts.length >= 2) {
+      const mid = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+      const [mx, my] = worldToScreen(mid[0], mid[1]);
+      ctx.setLineDash([]);
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = isSel ? '#3399FF' : (state.paperMode ? '#00574A' : '#A7F3D0');
+      ctx.fillText(`R=${fmtHalf(norm.curb_return_arc.radius_ft)}'`, mx + 4, my - 4);
+    }
+  } else if (g.type === 'MultiLineString') {
+    ctx.lineWidth = isSel ? 3.5 : (p.asset_type === 'curb_ramp' ? 1.7 : 1.8);
+    for (const seg of g.coordinates) {
+      drawPolylineWithBulge(seg.map(toLocal), null, false);
+      ctx.stroke();
+    }
+  } else if (g.type === 'Polygon') {
+    const pts = g.coordinates[0].map(toLocal);
+    ctx.lineWidth = isSel ? 3 : 1.8;
+    drawPolylineWithBulge(pts, null, true);
+    ctx.globalAlpha = 0.25; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+  } else if (g.type === 'MultiPolygon') {
+    ctx.lineWidth = isSel ? 2.2 : 1.1;
+    for (const poly of g.coordinates) {
+      drawPolylineWithBulge(poly[0].map(toLocal), null, true);
+      ctx.fill();
+      if (isSel) ctx.stroke();
+    }
+  } else if (g.type === 'Point') {
+    const [sx, sy] = worldToScreen(...toLocal(g.coordinates));
+    const r = p.asset_type === 'traffic_signal_pole' ? 6.0 : (p.asset_type === 'mutcd_sign' ? 5.2 : 4.2);
+    ctx.lineWidth = isSel ? 3 : 1.7;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
+    ctx.fillStyle = isSel ? '#3399FF' : (state.paperMode ? '#FFFFFF' : '#182028');
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx - r - 2, sy); ctx.lineTo(sx + r + 2, sy); ctx.moveTo(sx, sy - r - 2); ctx.lineTo(sx, sy + r + 2); ctx.stroke();
+    const tag = p.attributes?.mutcd_code || (p.attributes?.symbol_type ? p.attributes.symbol_type.replace(/_/g, ' ') : '');
+    if (tag) {
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = state.paperMode ? '#0F2027' : '#F8FAFC';
+      ctx.fillText(tag, sx + r + 4, sy + 3);
+    }
+  }
+  ctx.restore();
+}
+
+function render() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 560;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawGrid();
+  if (state.viewMode === 'raw' || state.viewMode === 'overlay') {
+    for (const f of state.rawFeatures) drawRawFeature(f);
+  }
+  if (state.viewMode === 'normalized' || state.viewMode === 'overlay') {
+    const order = ['sidewalk', 'curb', 'curb_color', 'curb_ramp', 'crosswalk', 'pavement_marking', 'traffic_signal_cabinet', 'mast_arm'];
+    const ordered = [...state.normFeatures].sort((a, b) => {
+      const ia = order.indexOf(a.properties.asset_type);
+      const ib = order.indexOf(b.properties.asset_type);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    for (const f of ordered) if (f.geometry.type !== 'Point') drawNormalizedFeature(f);
+    for (const f of ordered) if (f.geometry.type === 'Point') drawNormalizedFeature(f);
+  }
+}
+
+function fitExtents() {
+  const w = cv.clientWidth || 800, h = cv.clientHeight || 600;
+  const span = Math.max(220, state.extentSpan || 300);
+  state.scale = Math.min(w / span, h / (span * 0.85));
+  state.panX = 0; state.panY = 0;
+  render();
+}
+
+function renderDefaultInspector() {
+  const qa = state.qaReport || {};
+  const fc = qa.full_corridor_counts;
+  const fq = qa.focus_intersection_qa;
+  document.getElementById('inspLayerBadge').textContent = 'LADOT';
+  const body = document.getElementById('inspectorBody');
+
+  if (fc) {
+    const sampleList = (qa.signalized_intersections_sample || []).slice(0, 8).map(n => `<li>${esc(n)}</li>`).join('');
+    body.innerHTML = `
+      <div class="insp-card">
+        <div class="insp-code">${esc(qa.corridor)} — Full LA Corridor</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(qa.limits)}</div>
+        <div class="badge-row">
+          <span class="badge">${fmtHalf(qa.corridor_length_miles)} miles</span>
+          <span class="badge">${fc.total_real_assets.toLocaleString()} real assets</span>
+          <span class="badge">LADOT CAD Std</span>
+        </div>
+        <table class="kv" style="margin-top:6px">
+          <tr><td>Curb lines</td><td>${fc.curb_lines.toLocaleString()}</td></tr>
+          <tr><td>Back of sidewalk</td><td>${fc.back_of_sidewalk_lines.toLocaleString()}</td></tr>
+          <tr><td>Driveways</td><td>${fc.driveways.toLocaleString()}</td></tr>
+          <tr><td>Curb ramps (present)</td><td>${fc.curb_ramps_present.toLocaleString()}</td></tr>
+          <tr><td>Missing ramps flagged</td><td>${fc.curb_ramps_missing_flagged.toLocaleString()}</td></tr>
+          <tr><td>LADOT traffic signals</td><td>${fc.ladot_traffic_signals.toLocaleString()}</td></tr>
+          <tr><td>Stop / yield signs</td><td>${fc.ladot_stop_yield_signs.toLocaleString()}</td></tr>
+        </table>
+      </div>
+      <div class="insp-card">
+        <div class="panel-title">What You See on Screen</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Close-up view: <strong>${esc(qa.focus_intersection)}</strong></div>
+        <ul class="plain-list">
+          <li><strong>Back of sidewalk (yellow):</strong> ${fq.back_of_sidewalk_corners_closed} lines extended so corners meet cleanly behind curb returns.</li>
+          <li><strong>Driveways (white):</strong> ${fq.driveways_rebuilt_90deg} driveways rebuilt straight at 90° from curb to back of sidewalk.</li>
+          <li><strong>Curb ramps (white):</strong> ${fq.curb_ramps_snapped_to_curb} ramps moved onto the curb line with LADOT standard ramp lines.</li>
+          <li><strong>0.5 ft rounding:</strong> Every displayed radius, width, and coordinate rounds to 0.5 or 0.0 ft.</li>
+        </ul>
+      </div>
+      ${sampleList ? `<div class="insp-card"><div class="panel-title">Sample Signalized Intersections (${qa.signalized_intersections_total})</div><ul class="plain-list" style="font-size:11px">${sampleList}</ul></div>` : ''}
+    `;
+    return;
+  }
+
+  const acts = qa.normalization_actions || {};
+  body.innerHTML = `
+    <div class="insp-card">
+      <div class="insp-code">1st St &amp; Spring St — All 16 Types</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">Click any line or symbol on the drawing to inspect its LADOT CAD layer, measurements, and original source.</div>
+      <div class="badge-row">
+        <span class="badge">LADOT CAD Colors</span>
+        <span class="badge">0.5 ft Rounding</span>
+        <span class="badge">All 16 Asset Types</span>
+      </div>
+    </div>
+    <div class="insp-card">
+      <div class="panel-title">What Was Cleaned Up (Visible on Screen)</div>
+      <ul class="plain-list">
+        <li><strong>Back of sidewalk (yellow E-PL):</strong> ${acts.back_of_sidewalk_corner_closed || 0} sidewalk lines extended to meet behind every corner — zero corner gaps.</li>
+        <li><strong>Driveways (white E-CURB):</strong> ${acts.driveway_rebuilt_90deg_curb_to_sidewalk || 0} driveways rebuilt as straight 90° lines from curb to back of sidewalk.</li>
+        <li><strong>Curb ramps (white E-CURB):</strong> ${acts.curb_ramp_snapped_to_curb_line || 0} ramps reach all the way to the curb line using LADOT ramp lines.</li>
+        <li><strong>Stop bars &amp; double yellow (magenta E-STRP):</strong> Stop bars have zero gaps; double yellow lines stop cleanly at the stop bar and never pass through another line.</li>
+        <li><strong>Curb returns (cyan E-CURB):</strong> Rounded cleanly to 20.0 ft and 25.0 ft arcs.</li>
+      </ul>
+    </div>
+    <div class="insp-card">
+      <div class="panel-title">LADOT Layer Color Guide</div>
+      <table class="kv" style="margin-top:4px">
+        <tr><td><span class="swatch" style="background:#00FFFF;display:inline-block;margin-right:4px"></span>E-CURB</td><td>Curbs (cyan), driveways &amp; ramps (white), red curb (red)</td></tr>
+        <tr><td><span class="swatch" style="background:#FFFF00;display:inline-block;margin-right:4px"></span>E-PL</td><td>Back of sidewalk / property line (yellow)</td></tr>
+        <tr><td><span class="swatch" style="background:#FF00FF;display:inline-block;margin-right:4px"></span>E-STRP</td><td>Striping, stop bars &amp; crosswalks (magenta)</td></tr>
+        <tr><td><span class="swatch" style="background:#00A5DD;display:inline-block;margin-right:4px"></span>E-SIGEQ</td><td>Traffic signals, mast arms &amp; cabinets (blue)</td></tr>
+        <tr><td><span class="swatch" style="background:#FFFFFF;display:inline-block;margin-right:4px"></span>E-SIGN / CIVIL</td><td>Signs, streetlights, poles &amp; hydrants (white)</td></tr>
+      </table>
+    </div>
+  `;
+}
+
+function selectAsset(id) {
+  const feat = state.byId.get(id);
+  if (!feat) return;
+  state.selectedId = id;
+  render();
+  const p = feat.properties, norm = p.normalized || {}, rels = p.relationships || {};
+  document.getElementById('inspLayerBadge').textContent = norm.cad_layer || 'E-CURB';
+
+  const svgSrc = p.attributes?.sign_svg || BLOCK_PREVIEW_PATH(norm.catalog_block_id);
+  const isSignRefArt = Boolean(svgSrc && svgSrc.startsWith('/signs/'));
+  const speedVariantNote = (p.attributes?.mutcd_code === 'R2-1' && p.attributes?.variant)
+    ? `Series ref art · detected ${p.attributes.variant} · CAD ID fp-signs-6940`
+    : (isSignRefArt ? 'Issued sign series art (not CAD preview)' : 'CAD block preview');
+  const artHtml = svgSrc
+    ? `<div class="insp-art" title="${esc(speedVariantNote)}"><img src="${esc(svgSrc)}" alt="${esc(speedVariantNote)}" onerror="this.parentElement.style.display='none'"></div>`
+    : '';
+  const artNoteHtml = svgSrc
+    ? `<div style="font-size:10px;color:#52616B;margin-top:2px">${esc(speedVariantNote)}</div>`
+    : '';
+
+  const plainActions = (norm.actions || [])
+    .map(a => PLAIN_ACTION[a] || a.replace(/_/g, ' '))
+    .map(txt => `<li>${esc(txt)}</li>`)
+    .join('');
+
+  const relBtns = [];
+  for (const [k, v] of Object.entries(rels)) {
+    const ids = Array.isArray(v) ? v : [v];
+    for (const tid of ids) {
+      if (state.byId.has(tid)) {
+        const target = state.byId.get(tid).properties;
+        relBtns.push(`<button type="button" class="rel-btn" data-select-id="${esc(tid)}">${esc(k.replace(/_/g, ' '))}: ${esc(target.attributes?.mutcd_code || TYPE_META[target.asset_type]?.label || target.asset_type)}</button>`);
+      }
+    }
+  }
+
+  const fmtVal = (k, v) => {
+    if (typeof v === 'number' && (k.endsWith('_ft') || k.endsWith('_deg'))) return `${fmtHalf(v)}${k.endsWith('_ft') ? ' ft' : '°'}`;
+    return typeof v === 'object' ? JSON.stringify(v) : String(v);
+  };
+  const attrRows = Object.entries(p.attributes || {})
+    .filter(([k]) => !['sign_svg','sign_url','osm_tags','cad_id','src_id','part_no','src_layer','geom_role','review','confid','n_arcs','err_ft','tan_deg','dataset','is_driveway'].includes(k))
+    .slice(0, 7)
+    .map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join('');
+  const arcRow = norm.curb_return_arc
+    ? `<tr><td>Curb Radius</td><td><strong>${fmtHalf(norm.curb_return_arc.radius_ft)} ft</strong> (rounded to 0.5 ft)</td></tr>`
+    : '';
+  const obsHtml = (p.raw_observations || []).map(o => `
+    <div class="obs-item">
+      <strong>${esc(o.source_name)}</strong>
+      <small>Date: ${esc(o.capture_date || 'n/a')} · Record: ${esc(o.source_id)}</small>
+    </div>
+  `).join('');
+
+  const titleLabel = p.attributes?.subtype === 'driveway'
+    ? 'Driveway (90° Rebuilt)'
+    : (p.attributes?.mutcd_code ? `${p.attributes.mutcd_code} · ${TYPE_META[p.asset_type]?.label || p.asset_type}` : (TYPE_META[p.asset_type]?.label || p.asset_type));
+
+  const body = document.getElementById('inspectorBody');
+  body.innerHTML = `
+    <div class="insp-card">
+      <div class="insp-head">
+        ${artHtml}
+        <div style="min-width:0">
+          <div class="insp-code">${esc(titleLabel)}</div>
+          <div class="insp-id">Layer: ${esc(norm.cad_layer || 'E-CURB')} · Linetype: ${esc(norm.linetype || 'CONTINUOUS')}</div>
+          ${artNoteHtml}
+        </div>
+      </div>
+      <table class="kv">
+        <tr><td>Standard</td><td>${esc(norm.standard_ref || 'LADOT CAD Standards')}</td></tr>
+        <tr><td>Primary Source</td><td>${esc(p.primary_source)}</td></tr>
+        ${arcRow}
+        ${attrRows}
+      </table>
+      ${plainActions ? `<div style="margin-top:8px"><div class="panel-title">Changes Applied</div><ul class="plain-list">${plainActions}</ul></div>` : ''}
+    </div>
+    ${relBtns.length ? `<div class="insp-card"><div class="panel-title" style="margin-bottom:5px">Connected Objects</div>${relBtns.join('')}</div>` : ''}
+    <div class="insp-card">
+      <div class="panel-title">Original Source Records (${(p.raw_observations || []).length})</div>
+      ${obsHtml}
+    </div>
+    <button type="button" class="btn" id="btnBackSummary" style="width:100%;justify-content:center">← Back to Corridor Summary</button>
+  `;
+  body.querySelectorAll('[data-select-id]').forEach(btn => {
+    btn.onclick = () => selectAsset(btn.dataset.selectId);
+  });
+  const backBtn = document.getElementById('btnBackSummary');
+  if (backBtn) backBtn.onclick = () => { state.selectedId = null; render(); renderDefaultInspector(); };
+}
+
+function hitTest(sx, sy) {
+  const [wx, wy] = screenToWorld(sx, sy);
+  let best = null, bestDist = 14 / state.scale;
+  const distSeg = (px, py, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 > 1e-9 ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / l2)) : 0;
+    return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
+  };
+  for (const f of state.normFeatures) {
+    if (!state.enabledTypes.has(f.properties.asset_type)) continue;
+    const g = f.geometry;
+    let d = Infinity;
+    if (g.type === 'Point') {
+      const p = toLocal(g.coordinates);
+      d = Math.hypot(wx - p[0], wy - p[1]) * 0.75;
+    } else if (g.type === 'LineString') {
+      const pts = g.coordinates.map(toLocal);
+      for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
+    } else if (g.type === 'MultiLineString') {
+      for (const seg of g.coordinates) {
+        const pts = seg.map(toLocal);
+        for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
+      }
+    } else if (g.type === 'Polygon') {
+      const pts = g.coordinates[0].map(toLocal);
+      for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
+    } else if (g.type === 'MultiPolygon') {
+      for (const poly of g.coordinates) {
+        const pts = poly[0].map(toLocal);
+        for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, distSeg(wx, wy, pts[i], pts[i + 1]));
+      }
+    }
+    if (d < bestDist) { bestDist = d; best = f; }
+  }
+  return best;
+}
+
+// Pan, zoom, hover coords (0.5 ft rounded), click inspect
+let dragging = false, moved = false, dragX = 0, dragY = 0;
+cv.addEventListener('pointerdown', e => { dragging = true; moved = false; dragX = e.clientX; dragY = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect();
+  const [wx, wy] = screenToWorld(e.clientX - r.left, e.clientY - r.top);
+  document.getElementById('hudCoords').innerHTML = `<b>CA Z5</b> E ${Number(fmtHalf(state.originE + wx)).toLocaleString('en-US',{minimumFractionDigits:1})} N ${Number(fmtHalf(state.originN + wy)).toLocaleString('en-US',{minimumFractionDigits:1})} ft · (${fmtHalf(wx)}', ${fmtHalf(wy)}')`;
+  if (!dragging) return;
+  const dx = e.clientX - dragX, dy = e.clientY - dragY;
+  if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+  dragX = e.clientX; dragY = e.clientY;
+  state.panX += dx; state.panY += dy;
+  render();
+});
+cv.addEventListener('pointerup', e => {
+  if (!moved) {
+    const r = cv.getBoundingClientRect();
+    const hit = hitTest(e.clientX - r.left, e.clientY - r.top);
+    if (hit) selectAsset(hit.properties.id);
+  }
+  dragging = false;
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  state.scale = Math.max(0.4, Math.min(18, state.scale * factor));
+  render();
+}, { passive: false });
+
+document.querySelectorAll('[data-view-mode]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-view-mode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.viewMode = btn.dataset.viewMode;
+    render();
+  };
+});
+document.getElementById('btnPaperMode').onclick = function () {
+  state.paperMode = !state.paperMode;
+  this.classList.toggle('active', state.paperMode);
+  this.textContent = state.paperMode ? 'Dark CAD' : 'Light Sheet';
+  document.getElementById('canvasWrap').classList.toggle('paper', state.paperMode);
+  render();
+};
+document.getElementById('btnGrid').onclick = function () {
+  state.showGrid = !state.showGrid;
+  this.classList.toggle('active', state.showGrid);
+  render();
+};
+document.getElementById('btnFit').onclick = fitExtents;
+
+document.getElementById('btnOpenBlockLab').onclick = () => {
+  if (!state.blocklabPayload) return;
+  localStorage.setItem('sds_map_to_cad_transfer_v1', JSON.stringify(state.blocklabPayload));
+  window.location.href = '/blocklab/#workspace&import=map';
+};
+
+function buildLayerControls() {
+  const counts = {};
+  for (const f of state.normFeatures) counts[f.properties.asset_type] = (counts[f.properties.asset_type] || 0) + 1;
+  const list = document.getElementById('layerList');
+  list.innerHTML = Object.entries(TYPE_META)
+    .filter(([key]) => (counts[key] || 0) > 0 || state.dataset === 'la-existing-conditions')
+    .map(([key, meta]) => `
+      <label class="layer-row">
+        <input type="checkbox" data-type="${key}" ${state.enabledTypes.has(key) ? 'checked' : ''} />
+        <span class="swatch" style="background:${meta.color}"></span>
+        <span class="layer-name">${esc(meta.label)}</span>
+        <span class="layer-code">${esc(meta.layer)}</span>
+        <span class="layer-cnt">${counts[key] || 0}</span>
+      </label>
+    `).join('');
+  list.querySelectorAll('input[data-type]').forEach(cb => {
+    cb.onchange = () => {
+      if (cb.checked) state.enabledTypes.add(cb.dataset.type);
+      else state.enabledTypes.delete(cb.dataset.type);
+      render();
+    };
+  });
+}
+
+function setLayerSubset(keys) {
+  state.enabledTypes = new Set(keys);
+  buildLayerControls();
+  render();
+}
+document.getElementById('btnAllLayers').onclick = () => setLayerSubset(Object.keys(TYPE_META));
+document.getElementById('btnCivilOnly').onclick = () => setLayerSubset(['curb', 'sidewalk', 'curb_ramp', 'curb_color', 'pavement_marking', 'crosswalk']);
+document.getElementById('btnSignalsOnly').onclick = () => setLayerSubset(['traffic_signal_pole', 'mast_arm', 'traffic_signal_head', 'traffic_signal_cabinet', 'pedestrian_signal_equipment', 'mutcd_sign', 'signpost']);
+
+document.querySelectorAll('[data-jump]').forEach(btn => {
+  btn.onclick = () => {
+    const kind = btn.dataset.jump;
+    let feat = null;
+    if (kind === 'curb_arc') feat = state.normFeatures.find(f => f.properties.normalized?.curb_return_arc);
+    else if (kind === 'sidewalk_corner') feat = state.normFeatures.find(f => (f.properties.normalized?.actions || []).includes('back_of_sidewalk_corner_closed'));
+    else if (kind === 'driveway') feat = state.normFeatures.find(f => f.properties.attributes?.subtype === 'driveway');
+    else if (kind === 'curb_ramp') feat = state.normFeatures.find(f => f.properties.asset_type === 'curb_ramp');
+    else if (kind === 'dycl') feat = state.normFeatures.find(f => f.properties.attributes?.pattern === 'double_yellow' || f.properties.attributes?.pattern === 'stop_bar');
+    else if (kind === 'signal') feat = state.normFeatures.find(f => f.properties.asset_type === 'traffic_signal_pole');
+    else if (kind === 'sign') feat = state.normFeatures.find(f => f.properties.asset_type === 'mutcd_sign' || f.properties.asset_type === 'signpost');
+    if (feat) {
+      state.enabledTypes.add(feat.properties.asset_type);
+      buildLayerControls();
+      selectAsset(feat.properties.id);
+    }
+  };
+});
+
+async function loadDataset(slug) {
+  state.dataset = slug;
+  state.selectedId = null;
+  state.enabledTypes = new Set(Object.keys(TYPE_META));
+  const base = `/poc/${slug}`;
+  document.getElementById('btnDownloadDxf').href = `${base}/existing-conditions.dxf`;
+  document.getElementById('btnDownloadGeo').href = `${base}/existing-conditions.geojson`;
+  document.getElementById('btnDownloadQa').href = `${base}/qa-report.json`;
+
+  const [rawRes, normRes, blRes, qaRes] = await Promise.all([
+    fetch(`${base}/raw-observations.geojson`),
+    fetch(`${base}/existing-conditions.geojson`),
+    fetch(`${base}/blocklab-transfer.json`),
+    fetch(`${base}/qa-report.json`),
+  ]);
+  const [rawGeo, normGeo, blPayload, qa] = await Promise.all([rawRes.json(), normRes.json(), blRes.json(), qaRes.json()]);
+
+  state.rawFeatures = rawGeo.features || [];
+  state.normFeatures = normGeo.features || [];
+  state.blocklabPayload = blPayload;
+  state.qaReport = qa;
+  state.byId = new Map(state.normFeatures.map(f => [f.properties.id, f]));
+
+  const [e0, n0] = blPayload.originProjected || sp5(blPayload.centerLonLat || [-118.2437, 34.0522]);
+  state.originE = e0;
+  state.originN = n0;
+
+  // Compute span from projected items so Fit View frames any intersection cleanly
+  let maxAbs = 140;
+  for (const it of (blPayload.items || [])) {
+    if (it.pt) maxAbs = Math.max(maxAbs, Math.abs(it.pt[0]), Math.abs(it.pt[1]));
+    if (it.pts) for (const pt of it.pts) maxAbs = Math.max(maxAbs, Math.abs(pt[0]), Math.abs(pt[1]));
+  }
+  state.extentSpan = Math.min(540, Math.max(240, maxAbs * 2.15));
+
+  if (qa.full_corridor_counts) {
+    const fc = qa.full_corridor_counts;
+    document.getElementById('kpiLabel1').textContent = 'Corridor Length';
+    document.getElementById('kpiVal1').textContent = `${fmtHalf(qa.corridor_length_miles)} mi`;
+    document.getElementById('kpiLabel2').textContent = 'Real LA Assets';
+    document.getElementById('kpiVal2').textContent = fc.total_real_assets.toLocaleString();
+    document.getElementById('kpiLabel3').textContent = 'Driveways';
+    document.getElementById('kpiVal3').textContent = fc.driveways.toLocaleString();
+    document.getElementById('kpiLabel4').textContent = 'Curb Ramps';
+    document.getElementById('kpiVal4').textContent = fc.curb_ramps_present.toLocaleString();
+    document.getElementById('assetCoverageBadge').textContent = `${fc.ladot_traffic_signals} Signals`;
+  } else {
+    const acts = qa.normalization_actions || {};
+    document.getElementById('kpiLabel1').textContent = 'Raw → Clean';
+    document.getElementById('kpiVal1').textContent = `${qa.raw_observation_count} → ${qa.normalized_asset_count}`;
+    document.getElementById('kpiLabel2').textContent = 'Asset Types';
+    document.getElementById('kpiVal2').textContent = `${qa.priority_asset_types_covered}/${qa.priority_asset_types_total}`;
+    document.getElementById('kpiLabel3').textContent = '90° Driveways';
+    document.getElementById('kpiVal3').textContent = String(acts.driveway_rebuilt_90deg_curb_to_sidewalk || 0);
+    document.getElementById('kpiLabel4').textContent = 'Curb Ramps';
+    document.getElementById('kpiVal4').textContent = String(acts.curb_ramp_snapped_to_curb_line || 0);
+    document.getElementById('assetCoverageBadge').textContent = '16/16 Types';
+  }
+
+  buildLayerControls();
+  renderDefaultInspector();
+  fitExtents();
+}
+
+const sel = document.getElementById('corridorSelect');
+const urlCorridor = new URLSearchParams(location.search).get('corridor');
+if (urlCorridor && [...sel.options].some(o => o.value === urlCorridor)) {
+  sel.value = urlCorridor;
+}
+sel.onchange = () => loadDataset(sel.value);
+window.addEventListener('resize', render);
+loadDataset(sel.value).catch(err => {
+  document.getElementById('inspectorBody').innerHTML = `<div class="insp-card">Could not load corridor data: ${esc(err.message)}</div>`;
+});
+</script>
+</body>
+</html>

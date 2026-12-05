@@ -199,14 +199,14 @@ class HomepageWorkbenchBrowserTests(unittest.TestCase):
                 page.click("#sds-tab-checks")
                 self.assertTrue(page.locator("#sds-pane-checks").is_visible())
                 out_35 = page.locator("#sds-taper-out").inner_text()
-                self.assertIn("245 ft", out_35)  # 12 * 35^2 / 60 = 245
-                self.assertIn("123 ft", out_35)  # ceil(245 * 0.5)
+                self.assertIn("245.0 ft", out_35)  # 12 * 35^2 / 60 = 245.0
+                self.assertIn("123.0 ft", out_35)  # ceil(245 * 0.5)
                 page.fill("#sds-taper-s", "45")
                 page.wait_for_timeout(100)
                 out_45 = page.locator("#sds-taper-out").inner_text()
-                self.assertIn("540 ft", out_45)  # 12 * 45 = 540
-                self.assertIn("270 ft", out_45)
-                self.assertIn("180 ft", out_45)
+                self.assertIn("540.0 ft", out_45)  # 12 * 45 = 540.0
+                self.assertIn("270.0 ft", out_45)
+                self.assertIn("180.0 ft", out_45)
 
                 # 6. Verify Saved Workbench References
                 page.evaluate("window.SDSFavorites.toggle('Lane Width Comparison', '/bulletins/lane-widths/')")
