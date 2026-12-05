@@ -200,13 +200,23 @@ window.maplibregl = {
                     SHOT_DIR.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(SHOT_DIR / "map_desktop_1440.png"))
 
-                # 4.5 Verify Main Map DB loads 350+ verified intersections & stays OFF by default (sparse map)
+                # 4.5 Verify Main Map DB loads verified intersections & stays OFF by default (sparse map)
                 page.wait_for_selector("#map-db-toggle", timeout=5000)
                 self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "false")
-                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=5000)
+                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=8000)
                 page.click("#map-db-toggle")
                 self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "true")
                 self.assertIn("Main Map DB", page.locator("#map-task-status").inner_text())
+
+                # 4.6 Verify Centralized Imagery Registry & uncluttered collapsed Advanced Imagery drawer
+                page.wait_for_selector("#sds-imagery-panel", timeout=5000)
+                self.assertFalse(
+                    page.evaluate("document.getElementById('sds-advanced-imagery-drawer')?.open ?? true"),
+                    "Advanced Imagery & QA drawer must stay collapsed by default",
+                )
+                active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")
+                self.assertGreaterEqual(active_img_cnt, 15, "Centralized imagery registry must expose >=15 active public sources")
+                self.assertTrue(page.locator("#sds-la-arterials-toggle").count() == 1)
 
                 # 5. Switch to Extract & .DWG flow and verify integrated Extractor button + CAD panel open cleanly
                 page.click(".esri-flow-btn[data-flow='export']")

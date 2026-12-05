@@ -256,6 +256,9 @@
         </div>
         <div class="seg" role="group" aria-label="Canvas display options">
           <button type="button" id="btnAerialMode">Aerial Photo</button>
+          <select id="pocImagerySelect" aria-label="Aerial imagery source" style="font-size:11px;padding:3px 6px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#0f172a;">
+            <option value="esri_world_imagery">Esri Current (Z20)</option>
+          </select>
           <button type="button" id="btnPaperMode">Light Sheet</button>
           <button type="button" id="btnGrid" class="active">Grid</button>
           <button type="button" id="btnFocusView">Intersection Zoom</button>
@@ -687,8 +690,41 @@ function isBlankEsriTile(img) {
     return std < 4.5;
   } catch { return false; }
 }
+let pocImagerySources = [
+  { id: 'esri_world_imagery', short_name: 'Esri Current (Z20)', tile_url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', max_meaningful_zoom: 20 }
+];
+let activeAerialSourceId = 'esri_world_imagery';
+function getActivePocImagery() {
+  return pocImagerySources.find(s => s.id === activeAerialSourceId) || pocImagerySources[0];
+}
+(function initPocImageryRegistry() {
+  fetch('/data/imagery-registry.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : null)
+    .then(reg => {
+      if (!reg || !Array.isArray(reg.sources)) return;
+      const laActive = reg.sources.filter(s => s.status === 'active' && s.browser_compatible && s.tile_url && Array.isArray(s.counties) && s.counties.includes('Los Angeles'));
+      if (!laActive.length) return;
+      pocImagerySources = laActive;
+      const sel = document.getElementById('pocImagerySelect');
+      if (sel) {
+        sel.innerHTML = laActive.map(s => `<option value="${s.id}">${s.short_name || s.name} (${s.acquisition_year || 'Current'} · ${s.native_gsd_ft} ft)</option>`).join('');
+        sel.value = activeAerialSourceId;
+        sel.onchange = () => {
+          activeAerialSourceId = sel.value;
+          if (!state.showAerial) {
+            state.showAerial = true;
+            document.getElementById('btnAerialMode')?.classList.add('active');
+          }
+          render();
+        };
+      }
+    })
+    .catch(() => {});
+})();
+
 function requestAerialTile(z, tx, ty) {
-  const key = `${z}/${ty}/${tx}`;
+  const src = getActivePocImagery();
+  const key = `${src.id}:${z}/${ty}/${tx}`;
   let entry = aerialTileCache.get(key);
   if (!entry) {
     const img = new Image();
@@ -710,14 +746,19 @@ function requestAerialTile(z, tx, ty) {
       if (z >= 19) requestAerialTile(z - 1, Math.floor(tx / 2), Math.floor(ty / 2));
       render();
     };
-    img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    img.src = (src.tile_url || 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}')
+      .replace('{z}', String(z))
+      .replace('{y}', String(ty))
+      .replace('{x}', String(tx));
     aerialTileCache.set(key, entry);
   }
   return entry;
 }
 function drawAerialBackdrop(vb) {
   if (!state.showAerial || state.scale < 0.08) return;
-  const z = state.scale >= 2.2 ? 20 : (state.scale >= 1.1 ? 19 : (state.scale >= 0.4 ? 18 : 17));
+  const maxZ = Number(getActivePocImagery().max_meaningful_zoom || 20);
+  const rawZ = state.scale >= 2.2 ? 20 : (state.scale >= 1.1 ? 19 : (state.scale >= 0.4 ? 18 : 17));
+  const z = Math.min(rawZ, maxZ);
   const [lonW, latS] = approxLocalToLonLat(vb[0], vb[1]);
   const [lonE, latN] = approxLocalToLonLat(vb[2], vb[3]);
   const [x0, y1] = lonLatToTile(lonW, latS, z);

@@ -331,7 +331,9 @@ function mergeFeaturesSpatial(baseFeatures, incomingFeatures, projector) {
 }
 
 export function renderIntersectionDetailHTML(props) {
-  const meta = CONTROL_LABELS[props.control_type] || CONTROL_LABELS.uncontrolled;
+  const ctrlNorm = props.control_type === 'pedestrian_beacon_hawkorrfb' ? 'pedestrian_signal'
+    : (props.control_type === 'yield_or_channelized' ? 'yield_controlled' : props.control_type);
+  const meta = CONTROL_LABELS[ctrlNorm] || CONTROL_LABELS.uncontrolled;
   let scores = props.source_scores || {};
   if (typeof scores === 'string') { try { scores = JSON.parse(scores); } catch { scores = {}; } }
   let legs = props.lane_configurations || [];
@@ -339,7 +341,13 @@ export function renderIntersectionDetailHTML(props) {
   let flags = props.discrepancies || [];
   if (typeof flags === 'string') { try { flags = JSON.parse(flags); } catch { flags = []; } }
 
-  const confPct = Math.round((Number(props.fused_confidence) || 0) * 100);
+  const rawConf = props.fused_confidence ?? props.control_confidence ?? 0;
+  const confPct = Math.round((Number(rawConf) || 0) * 100);
+  const displayName = props.name || props.label || 'Controlled Intersection';
+  const regionLabel = props.region_name || props.region || props.corridor || props.region_slug || 'City of LA';
+  const reviewStatus = props.review_status || (props.inspector_passed ? 'verified' : 'authoritative_gis_only');
+  const agreePct = props.prior_vs_aerial_agreement != null ? `${Math.round(Number(props.prior_vs_aerial_agreement) * 100)}%` : '—';
+  const shadowPct = props.shadow_canopy_frac != null ? `${Math.round(Number(props.shadow_canopy_frac) * 100)}%` : '—';
   const legRows = legs.map(l => `
     <tr>
       <td><strong>${esc(l.leg_dir || '')}</strong> ${esc(l.street_name || '')}<br><small>${esc(l.approach_control || '')}</small></td>
@@ -348,26 +356,76 @@ export function renderIntersectionDetailHTML(props) {
       <td>${l.prior_vs_image_agreement != null ? `${Math.round(Number(l.prior_vs_image_agreement) * 100)}%` : '—'}</td>
     </tr>`).join('');
 
+  const citywideBlock = !legs.length ? `
+      <div class="um-db-scores" style="flex-wrap:wrap;gap:6px;">
+        <span>Lanes <strong>${esc(props.fused_lanes ?? '—')}L</strong> <small>(${esc(props.lanes_provenance || 'inferred')})</small></span>
+        <span>Curb W <strong>${props.curb_width_ft ? `${esc(props.curb_width_ft)}'` : '—'}</strong></span>
+        <span>Agree <strong>${agreePct}</strong></span>
+        <span>Shadow <strong>${shadowPct}</strong></span>
+      </div>
+      <div class="um-db-scores" style="flex-wrap:wrap;gap:6px;margin-top:4px;">
+        <span>CW <strong>${esc(props.observed_crosswalks ?? 0)}</strong></span>
+        <span>Stop Bars <strong>${esc(props.observed_stop_bars ?? 0)}</strong></span>
+        <span>Lane Lines <strong>${esc(props.observed_lane_lines ?? 0)}</strong></span>
+        <span>DYCL <strong>${esc(props.observed_dycl ?? 0)}</strong></span>
+        <span>ADA Ramps <strong>${esc(props.ada_ramps_count ?? 0)}</strong></span>
+      </div>
+      <p class="um-db-sub" style="margin-top:6px;">
+        Provenance: <strong>${esc(props.control_provenance || 'authoritative')}</strong> (${esc(props.control_evidence || 'LADOT / LA BOE')})<br>
+        Status: <strong>${esc(reviewStatus)}</strong> · Bike: ${props.bike_lane || (props.bike_lane_sides && props.bike_lane_sides.length) ? 'Yes' : 'No'} · Bus: ${props.bus_lane ? 'Yes' : 'No'} · Left-Turn Pocket: ${props.left_turn_pocket ? 'Yes' : 'No'}
+      </p>` : '';
+
   return `
     <div class="um-db-card">
       <div class="um-db-head">
         <span class="um-db-badge" style="background:${meta.color}">${esc(meta.label)}</span>
-        <span class="um-db-conf">${confPct}% conf · ${props.inspector_passed ? '28/28 PASS' : 'Live browser fusion'}</span>
+        <span class="um-db-conf">${confPct}% conf · ${props.inspector_passed ? '28/28 PASS' : esc(reviewStatus)}</span>
       </div>
-      <h3>${esc(props.name || 'Controlled Intersection')}</h3>
-      <p class="um-db-sub">${esc(props.standard_ref || meta.ref)} · Region: <strong>${esc(props.region_name || props.region_slug || 'Map DB')}</strong></p>
+      <h3>${esc(displayName)}</h3>
+      <p class="um-db-sub">${esc(props.standard_ref || meta.ref)} · Region: <strong>${esc(regionLabel)}</strong></p>
+      ${legs.length ? `
       <div class="um-db-scores">
         <span>GIS <strong>${esc(scores.gis_weighted_score ?? 0)}</strong></span>
         <span>Street CV <strong>${esc(scores.street_cv_weighted_score ?? 0)}</strong></span>
         <span>Aerial Z20 <strong>${esc(scores.aerial_cv_weighted_score ?? 0)}</strong></span>
-      </div>
+      </div>` : citywideBlock}
       ${flags.length ? `<p class="um-db-flag">Flags: ${esc(flags.join(', '))}</p>` : ''}
       ${legs.length ? `
         <table class="um-db-table">
           <thead><tr><th>Approach</th><th>Width</th><th>Fused Lanes</th><th>Agree</th></tr></thead>
           <tbody>${legRows}</tbody>
-        </table>` : '<p class="um-db-sub">No leg geometry recorded.</p>'}
-      <p class="um-db-foot">Source: Main Map Database (${esc(props.source_mode || 'verified')})</p>
+        </table>` : ''}
+      ${props.engineer_notes ? `<p class="um-db-sub"><strong>Engineer note:</strong> ${esc(props.engineer_notes)}</p>` : ''}
+      <details style="margin-top:8px;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;background:#f8fafc;">
+        <summary style="font-size:12px;font-weight:600;cursor:pointer;">Manual Review &amp; Correction (Standalone)</summary>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:12px;">
+          <label>Control Type
+            <select id="sds-edit-control" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:4px;">
+              ${Object.entries(CONTROL_LABELS).map(([k, v]) => `<option value="${k}" ${ctrlNorm === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label>Fused Travel Lanes
+            <input type="number" id="sds-edit-lanes" min="1" max="10" value="${esc(props.fused_lanes ?? props.prior_lanes ?? 4)}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:4px;" />
+          </label>
+          <label>Review Status
+            <select id="sds-edit-status" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:4px;">
+              <option value="verified" ${reviewStatus === 'verified' ? 'selected' : ''}>Verified</option>
+              <option value="corrected_by_engineer" ${reviewStatus === 'corrected_by_engineer' ? 'selected' : ''}>Corrected by Engineer</option>
+              <option value="needs_manual_review" ${reviewStatus === 'needs_manual_review' ? 'selected' : ''}>Needs Manual Review</option>
+              <option value="occluded_imagery" ${reviewStatus === 'occluded_imagery' ? 'selected' : ''}>Occluded Imagery</option>
+            </select>
+          </label>
+          <label>Engineer Notes
+            <input type="text" id="sds-edit-notes" value="${esc(props.engineer_notes || '')}" placeholder="e.g. Verified 5L + bike lane on 2025 aerial" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:4px;" />
+          </label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="sds-save-correction" style="flex:1;padding:5px 8px;background:#00574A;color:#fff;border:none;border-radius:4px;font-weight:600;cursor:pointer;">Save Correction</button>
+            <button type="button" id="sds-export-corrections" style="flex:1;padding:5px 8px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:4px;font-weight:600;cursor:pointer;">Export Patch</button>
+          </div>
+          <span id="sds-edit-msg" style="font-size:11px;color:#0f766e;"></span>
+        </div>
+      </details>
+      <p class="um-db-foot">Source: Main Map Database (${esc(props.source_mode || props.aerial_source || 'verified')})</p>
     </div>`;
 }
 
@@ -392,19 +450,21 @@ export async function createStreetExtractor(ctx, {cad}) {
     source: SRC_ID,
     layout: {visibility: 'none'},
     paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4, 15, 7, 18, 10],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3.2, 14, 6, 18, 9.5],
       'circle-color': [
         'match', ['get', 'control_type'],
         'signalized', '#00574A',
         'pedestrian_signal', '#D97706',
+        'pedestrian_beacon_hawkorrfb', '#D97706',
         'all_way_stop', '#B0322C',
         'two_way_stop', '#2563EB',
         'yield_controlled', '#7C3AED',
+        'yield_or_channelized', '#7C3AED',
         'roundabout', '#0D9488',
         '#64748B',
       ],
       'circle-stroke-color': '#ffffff',
-      'circle-stroke-width': 1.8,
+      'circle-stroke-width': 1.5,
       'circle-opacity': 0.92,
     },
   });
@@ -761,7 +821,60 @@ export async function createStreetExtractor(ctx, {cad}) {
     const feat = hits[0];
     setSelection?.(feat);
     const body = $('#card-body');
-    if (body) body.innerHTML = renderIntersectionDetailHTML(feat.properties || {});
+    if (body) {
+      body.innerHTML = renderIntersectionDetailHTML(feat.properties || {});
+      const saveBtn = body.querySelector('#sds-save-correction');
+      const expBtn = body.querySelector('#sds-export-corrections');
+      const msgEl = body.querySelector('#sds-edit-msg');
+      if (saveBtn) {
+        saveBtn.onclick = () => {
+          const ctrlVal = body.querySelector('#sds-edit-control')?.value || feat.properties?.control_type;
+          const lanesVal = Number(body.querySelector('#sds-edit-lanes')?.value || feat.properties?.fused_lanes || 4);
+          const statVal = body.querySelector('#sds-edit-status')?.value || 'corrected_by_engineer';
+          const notesVal = (body.querySelector('#sds-edit-notes')?.value || '').trim();
+          const updatedFeat = {
+            type: 'Feature',
+            id: feat.properties?.id || feat.id || `manual-${Date.now()}`,
+            geometry: feat.geometry,
+            properties: {
+              ...(feat.properties || {}),
+              control_type: ctrlVal,
+              fused_lanes: lanesVal,
+              lanes_provenance: 'manual_engineer_verified',
+              review_status: statVal,
+              engineer_notes: notesVal,
+              fused_confidence: 1.0,
+              inspector_passed: true,
+              source_mode: 'manual_engineer_correction',
+              updated_at: new Date().toISOString().slice(0, 19) + 'Z',
+            },
+          };
+          const localDB = readLocalDB();
+          const mergedLocal = mergeFeaturesSpatial(localDB.features || [], [updatedFeat], projector);
+          writeLocalDB({...localDB, type: 'FeatureCollection', features: mergedLocal.features});
+          syncDBSource();
+          if (msgEl) msgEl.textContent = `Saved (${ctrlVal}, ${lanesVal}L, ${statVal}) to local DB.`;
+        };
+      }
+      if (expBtn) {
+        expBtn.onclick = () => {
+          const localDB = readLocalDB();
+          const patch = {
+            schema_version: '2.0.0',
+            exported_at: new Date().toISOString(),
+            kind: 'manual_engineer_corrections',
+            feature_count: (localDB.features || []).length,
+            features: localDB.features || [],
+          };
+          const url = URL.createObjectURL(new Blob([JSON.stringify(patch, null, 2) + '\n'], {type: 'application/json'}));
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'sds-manual-corrections.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+      }
+    }
     showRecord?.();
     return true;
   }

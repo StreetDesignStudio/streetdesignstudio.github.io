@@ -41,12 +41,13 @@ from .geo import (
     round_half,
     wgs84_to_epsg2229,
 )
+from .imagery_registry import load_imagery_registry, resolve_tile_url, sources_for_point
 from .pmtiles_reader import lonlat_to_tile
 
 ESRI_AERIAL_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 
-# Thread-safe in-process + local /tmp disk cache for Esri Z20 tiles
-_TILE_CACHE: dict[tuple[int, int, int], np.ndarray | None] = {}
+# Thread-safe in-process + local /tmp disk cache for Z20/Z19 tiles
+_TILE_CACHE: dict[tuple[str, int, int, int], np.ndarray | None] = {}
 _TILE_LOCK = threading.Lock()
 _DISK_CACHE_DIR = Path(os.environ.get("SDS_AERIAL_TILE_CACHE_DIR", "/tmp/sds_z20_tile_cache"))
 
@@ -71,18 +72,48 @@ def _is_valid_imagery_tile(img: np.ndarray | None) -> bool:
     """Reject corrupted tiles and Esri's flat uniform grey 'Map data not yet available' placeholders."""
     if img is None or img.shape[:2] != (256, 256):
         return False
-    # Real aerial street photography has strong luminance texture (std typically 25..75);
-    # Esri placeholder / blank tiles are nearly uniform (< 4.5 std).
     return float(img.std()) >= 4.5
 
 
-def _download_tile(z: int, tx: int, ty: int, *, allow_fallback: bool = True) -> tuple[tuple[int, int], np.ndarray | None]:
-    key = (z, tx, ty)
+def _fetch_tile_url(url: str, disk_path: Path | None = None) -> np.ndarray | None:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/2.7"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw_bytes = resp.read()
+                arr = np.frombuffer(raw_bytes, dtype=np.uint8)
+                decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+                if _is_valid_imagery_tile(decoded):
+                    if disk_path is not None:
+                        try:
+                            disk_path.parent.mkdir(parents=True, exist_ok=True)
+                            disk_path.write_bytes(raw_bytes)
+                        except Exception:
+                            pass
+                    return decoded
+        except Exception:
+            if attempt < 2:
+                import time
+                time.sleep(0.35 * (attempt + 1))
+    return None
+
+
+def _download_tile(
+    z: int,
+    tx: int,
+    ty: int,
+    *,
+    allow_fallback: bool = True,
+    source_id: str = "esri_world_imagery",
+) -> tuple[tuple[int, int], np.ndarray | None]:
+    key = (source_id, z, tx, ty)
     with _TILE_LOCK:
         if key in _TILE_CACHE:
             return (tx, ty), _TILE_CACHE[key]
 
-    disk_path = _DISK_CACHE_DIR / f"{z}_{tx}_{ty}.jpg"
+    # Preserve existing flat cache filename for esri_world_imagery to reuse cached tiles
+    fname = f"{z}_{tx}_{ty}.jpg" if source_id == "esri_world_imagery" else f"{source_id}_{z}_{tx}_{ty}.jpg"
+    disk_path = _DISK_CACHE_DIR / fname
     if disk_path.exists():
         try:
             decoded = cv2.imread(str(disk_path), cv2.IMREAD_COLOR)
@@ -93,31 +124,35 @@ def _download_tile(z: int, tx: int, ty: int, *, allow_fallback: bool = True) -> 
         except Exception:
             pass
 
-    url = ESRI_AERIAL_TILE_URL.format(z=z, x=tx, y=ty)
-    img: np.ndarray | None = None
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "StreetDesignStudio-AerialCV/2.6"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                raw_bytes = resp.read()
-                arr = np.frombuffer(raw_bytes, dtype=np.uint8)
-                decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-                if _is_valid_imagery_tile(decoded):
-                    img = decoded
-                    try:
-                        _DISK_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                        disk_path.write_bytes(raw_bytes)
-                    except Exception:
-                        pass
+    if source_id == "esri_world_imagery":
+        url = ESRI_AERIAL_TILE_URL.format(z=z, x=tx, y=ty)
+    else:
+        reg = load_imagery_registry()
+        src_obj = next((s for s in reg.get("sources", []) if s.get("id") == source_id), None)
+        url = resolve_tile_url(src_obj, z, tx, ty) if src_obj else None
+        if not url:
+            url = ESRI_AERIAL_TILE_URL.format(z=z, x=tx, y=ty)
+
+    img = _fetch_tile_url(url, disk_path=disk_path)
+
+    # Automatic registry fallback: if Esri Z20 is blank/unavailable, try local high-res (e.g. LA LARIAC6 4-in Z20)
+    if img is None and allow_fallback and source_id == "esri_world_imagery" and z >= 19:
+        lon_c, lat_c = tile_to_lonlat(tx + 0.5, ty + 0.5, z)
+        for alt in sources_for_point(lon_c, lat_c, task="striping", python_cv_only=True, include_historical=False):
+            if alt.get("id") == source_id:
+                continue
+            if int(alt.get("max_meaningful_zoom") or 0) < z:
+                continue
+            alt_url = resolve_tile_url(alt, z, tx, ty)
+            if alt_url:
+                alt_disk = _DISK_CACHE_DIR / f"{alt['id']}_{z}_{tx}_{ty}.jpg"
+                img = _fetch_tile_url(alt_url, disk_path=alt_disk)
+                if img is not None:
                     break
-        except Exception:
-            if attempt < 2:
-                import time
-                time.sleep(0.35 * (attempt + 1))
 
     # Z20 -> Z19 (and Z19 -> Z18) automatic parent-quadrant fallback for hillside areas (e.g. Pacific Palisades)
     if img is None and allow_fallback and z >= 19:
-        _, parent = _download_tile(z - 1, tx // 2, ty // 2, allow_fallback=(z - 1 >= 19))
+        _, parent = _download_tile(z - 1, tx // 2, ty // 2, allow_fallback=(z - 1 >= 19), source_id=source_id)
         if _is_valid_imagery_tile(parent):
             qx = (tx % 2) * 128
             qy = (ty % 2) * 128
