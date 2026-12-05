@@ -195,7 +195,7 @@ body:has(.sds-workbench-home) main h1{font-size:clamp(1.75rem,2.6vw,2.4rem)!impo
 @media(max-width:480px){
   body:has(.sds-workbench-home) main>.content-panel:first-child{padding-top:.45rem}
   body:has(.sds-workbench-home) main h1{font-size:1.5rem!important;margin-bottom:.2rem!important}
-  .sds-workbench-home .sds-eyebrow,.sds-workbench-home .sds-coverage-strip,.sds-workbench-home .ql-samples,.sds-workbench-home .sds-output-strip,.sds-workbench-home .sds-section-top>p,.sds-workbench-home .sds-desk-foot,.sds-workbench-home .sds-outcome>span:nth-of-type(2),.sds-workbench-home .sds-utility-grid small,.sds-workbench-home .sds-place-block .home-map svg{display:none!important}
+  .sds-workbench-home .sds-eyebrow,.sds-workbench-home .sds-coverage-strip,.sds-workbench-home .ql-samples,.sds-workbench-home .sds-output-strip,.sds-workbench-home .sds-section-top>p,.sds-workbench-home .sds-desk-foot,.sds-workbench-home .sds-outcome>span:nth-of-type(2),.sds-workbench-home .sds-utility-grid small,.sds-workbench-home .sds-place-block .home-map svg,.sds-workbench-home .sds-place-block .home-map .home-map-key{display:none!important}
   .sds-workbench-home .sds-hero{padding:.25rem 0 .6rem;gap:.55rem}
   .sds-workbench-home .sds-hero-lede{font-size:.9rem;line-height:1.35;margin:.25rem 0 .5rem}
   .sds-workbench-home .sds-hero-actions{margin-top:.45rem;gap:.35rem}
