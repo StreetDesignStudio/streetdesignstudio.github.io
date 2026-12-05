@@ -427,8 +427,137 @@ class AssetInventoryTests(unittest.TestCase):
         res = run_pipeline(bundle, title="Topology Gate Check")
         rep = audit_geojson(res["geojson"], label="synthetic-la-intersection")
         self.assertTrue(rep["passed"], f"Topology violations found: {rep['violations']}")
+        self.assertEqual(rep["invariants_total"], 22)
         for k, v in rep["violations"].items():
             self.assertEqual(v, 0, f"Invariant {k} failed with {v} violations")
+
+    def test_inspector_crosswalk_ramps_parkway_and_signal_rules(self):
+        from pipeline.asset_inventory.topology_audit import audit_geojson
+
+        # 64-ft street (-32..32 curbs, sidewalks -42..42) spanning x = -140..140
+        bundle = {
+            "municipal_gis": [
+                {
+                    "asset_type": "curb",
+                    "source_name": "LA BOE Mapped Curbs",
+                    "capture_date": "2025-01-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"id": "curb-n", "type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-140, 32), ft_to_ll(140, 32)]}},
+                            {"id": "curb-s", "type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-140, -32), ft_to_ll(140, -32)]}},
+                            {"id": "dwy-s1", "type": "Feature", "properties": {"subtype": "driveway", "width_ft": 14.0}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-55, -32), ft_to_ll(-41, -32)]}},
+                        ],
+                    },
+                },
+                {
+                    "asset_type": "sidewalk",
+                    "source_name": "LA BOE Sidewalks",
+                    "capture_date": "2025-01-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"id": "sw-n", "type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-140, 42), ft_to_ll(140, 42)]}},
+                            {"id": "sw-s", "type": "Feature", "properties": {}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-140, -42), ft_to_ll(140, -42)]}},
+                        ],
+                    },
+                },
+                {
+                    "asset_type": "curb_ramp",
+                    "source_name": "NavigateLA Curb Ramps",
+                    "capture_date": "2025-01-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"id": "ramp-x0-n", "type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": ft_to_ll(-2, 32)}},
+                            {"id": "ramp-x0-s", "type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": ft_to_ll(1, -32)}},
+                            {"id": "ramp-x60-n", "type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": ft_to_ll(60, 32)}},
+                            # Overlapping driveway apron at (-48, -32) -> must shift clear of driveway
+                            {"id": "ramp-dwy-conflict", "type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": ft_to_ll(-48, -32)}},
+                        ],
+                    },
+                },
+                {
+                    "asset_type": "traffic_signal_pole",
+                    "source_name": "LADOT Signals",
+                    "capture_date": "2025-01-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"id": "sig-0", "type": "Feature", "properties": {"intersection": "Main & Test"}, "geometry": {"type": "Point", "coordinates": ft_to_ll(0, 0)}},
+                        ],
+                    },
+                },
+            ],
+            "cv_detections": [
+                {
+                    "source_system": "aerial_cv",
+                    "model_name": "opencv_z20",
+                    "capture_date": "2025-05-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"id": "cw-2ramps", "type": "Feature", "properties": {"asset_type": "crosswalk", "style": "continental", "confidence": 0.9}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(-1, -30), ft_to_ll(-1, 30)]}},
+                            {"id": "cw-1ramp", "type": "Feature", "properties": {"asset_type": "crosswalk", "style": "transverse", "confidence": 0.88}, "geometry": {"type": "LineString", "coordinates": [ft_to_ll(60, -30), ft_to_ll(60, 30)]}},
+                        ],
+                    },
+                },
+                {
+                    "source_system": "street_level_cv",
+                    "model_name": "mapillary_3d_cv",
+                    "capture_date": "2025-05-01",
+                    "geojson": {
+                        "type": "FeatureCollection",
+                        "features": [
+                            # Unverified 0-ramp phantom crosswalk -> must be dropped
+                            {"id": "cw-mly-phantom", "type": "Feature", "properties": {"asset_type": "crosswalk", "confidence": 0.8}, "geometry": {"type": "Point", "coordinates": ft_to_ll(-105, 0)}},
+                            {"id": "hyd-lane", "type": "Feature", "properties": {"asset_type": "fire_hydrant", "confidence": 0.85}, "geometry": {"type": "Point", "coordinates": ft_to_ll(20, -22)}},
+                            {"id": "hyd-dwy", "type": "Feature", "properties": {"asset_type": "fire_hydrant", "confidence": 0.85}, "geometry": {"type": "Point", "coordinates": ft_to_ll(-48, -24)}},
+                            # Deep inside 64-ft street center (dc=32 ft > 26 ft) -> dropped
+                            {"id": "up-mid-road", "type": "Feature", "properties": {"asset_type": "utility_pole", "confidence": 0.82}, "geometry": {"type": "Point", "coordinates": ft_to_ll(28, 0)}},
+                            # Orphan midblock > 85 ft from signal pole -> dropped
+                            {"id": "cab-orphan", "type": "Feature", "properties": {"asset_type": "traffic_signal_cabinet", "confidence": 0.84}, "geometry": {"type": "Point", "coordinates": ft_to_ll(125, -34)}},
+                            # Orphan head > 95 ft from signal pole -> dropped
+                            {"id": "head-orphan", "type": "Feature", "properties": {"asset_type": "traffic_signal_head", "confidence": 0.86}, "geometry": {"type": "Point", "coordinates": ft_to_ll(125, -10)}},
+                            # Off-road on north sidewalk -> dropped
+                            {"id": "arr-offroad", "type": "Feature", "properties": {"asset_type": "pavement_marking", "symbol_type": "left_turn_arrow", "confidence": 0.85}, "geometry": {"type": "Point", "coordinates": ft_to_ll(10, 37)}},
+                            # Stacked CV arrows within 4 ft -> keep compound through_left_arrow only
+                            {"id": "arr-stack-straight", "type": "Feature", "properties": {"asset_type": "pavement_marking", "symbol_type": "through_arrow", "confidence": 0.85}, "geometry": {"type": "Point", "coordinates": ft_to_ll(24, -18)}},
+                            {"id": "arr-stack-combo", "type": "Feature", "properties": {"asset_type": "pavement_marking", "symbol_type": "through_left_arrow", "confidence": 0.85}, "geometry": {"type": "Point", "coordinates": ft_to_ll(28, -18)}},
+                        ],
+                    },
+                },
+            ],
+        }
+        res = run_pipeline(bundle, title="Inspector Rules Check")
+        rep = audit_geojson(res["geojson"], label="inspector-unit-test")
+        self.assertEqual(rep["invariants_total"], 22)
+        self.assertTrue(rep["passed"], f"Inspector audit failed: {rep['violations']}")
+
+        by_id = {a["id"]: a for a in res["assets"]}
+        # Crosswalks: phantom dropped, 2 remain (1 both_ends, 1 missing_one_end), ramps back-linked
+        cws = [a for a in res["assets"] if a["asset_type"] == "crosswalk"]
+        self.assertEqual(len(cws), 2)
+        cw_flags = {c["attributes"].get("ramp_status"): c for c in cws}
+        self.assertIn("both_ends", cw_flags)
+        self.assertIn("missing_one_end", cw_flags)
+        self.assertEqual(cw_flags["missing_one_end"]["attributes"].get("inspector_flag"), "ADA_MISSING_RAMP_ONE_END")
+        linked_ramps = [r for r in res["assets"] if r["asset_type"] == "curb_ramp" and r.get("relationships", {}).get("crosswalk_id")]
+        self.assertEqual(len(linked_ramps), 3)
+
+        # Hydrants snapped off lanes and cleared from driveway apron
+        hyds = [a for a in res["assets"] if a["asset_type"] == "fire_hydrant"]
+        self.assertEqual(len(hyds), 2)
+        self.assertTrue(all("snapped_from_roadway_to_parkway" in a["normalized"]["actions"] for a in hyds))
+        self.assertEqual(rep["inspector_findings"]["curb_ramps_cleared_from_driveways"], 1)
+
+        # Midblock utility pole, orphan cabinet/head, and off-road/stacked arrows eliminated
+        self.assertEqual(len([a for a in res["assets"] if a["asset_type"] == "utility_pole"]), 0)
+        self.assertEqual(len([a for a in res["assets"] if a["asset_type"] == "traffic_signal_cabinet"]), 0)
+        self.assertEqual(len([a for a in res["assets"] if a["asset_type"] == "traffic_signal_head"]), 0)
+        syms = [a for a in res["assets"] if a["asset_type"] == "pavement_marking" and a["attributes"].get("symbol_type")]
+        self.assertEqual(len(syms), 1)
+        self.assertEqual(syms[0]["attributes"]["symbol_type"], "through_left_arrow")
 
 
 if __name__ == "__main__":

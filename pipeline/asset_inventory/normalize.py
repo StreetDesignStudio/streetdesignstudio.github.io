@@ -455,92 +455,6 @@ def _enforce_striping_topology(
                 acc_grid.setdefault((gx, gy), []).append(idx_new)
 
 
-def _dedupe_and_clip_crosswalks(
-    assets: list[dict[str, Any]],
-    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
-    curb_grid: dict[tuple[int, int], list[int]],
-) -> list[dict[str, Any]]:
-    """Deduplicate overlapping crosswalks (preferring OpenCV Aerial CV over point-derived detections)
-    and clip each crosswalk cleanly between the actual opposite LA BOE curb faces (inset 1.0 ft)."""
-    cws = [a for a in assets if a["asset_type"] == "crosswalk"]
-    others = [a for a in assets if a["asset_type"] != "crosswalk"]
-    if not cws:
-        return assets
-
-    # Sort so OpenCV Aerial CV and LineString crosswalks take priority over Mapillary point clusters
-    def cw_priority(a: dict[str, Any]) -> tuple[int, float]:
-        src = str(a.get("primary_source") or "") + " " + str(a["attributes"].get("detection_source") or "")
-        is_aerial = 0 if "aerial" in src.lower() or "opencv" in src.lower() else 1
-        return (is_aerial, -float(a.get("confidence") or 0.0))
-
-    kept: list[dict[str, Any]] = []
-    kept_xy: list[tuple[float, float]] = []
-    cw_grid: dict[tuple[int, int], list[int]] = {}
-    for cw in sorted(cws, key=cw_priority):
-        cx, cy = cw["centroid_xy_ft"]
-        gx, gy = int(math.floor(cx / 35.0)), int(math.floor(cy / 35.0))
-        dup = False
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for ki in cw_grid.get((gx + dx, gy + dy), ()):
-                    kx, ky = kept_xy[ki]
-                    if math.hypot(cx - kx, cy - ky) <= 28.0:
-                        dup = True
-                        break
-                if dup:
-                    break
-            if dup:
-                break
-        if dup:
-            continue
-
-        # Clip crosswalk span strictly between opposite curb lines (never overhanging onto sidewalks)
-        g = cw["geometry"]
-        if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
-            pts = _to_xy(g["coordinates"])
-            a, b = pts[0], pts[-1]
-            mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
-            hdg = bearing_deg(a, b)
-            half_orig = max(8.0, min(32.0, dist_ft(a, b) / 2.0))
-        else:
-            mid = (cx, cy)
-            hdg = float(cw["attributes"].get("bearing_deg") or 90.0)
-            half_orig = max(8.0, min(28.0, float(cw["attributes"].get("length_ft") or 30.0) / 2.0))
-
-        rad = math.radians(hdg)
-        ux, uy = math.sin(rad), math.cos(rad)
-        if curb_segs and curb_grid:
-            cand_ids = _query_segment_grid(curb_grid, mid, 50.0, cell_ft=60.0)
-            pos_hit = None
-            neg_hit = None
-            for cid in cand_ids:
-                ca, cb = curb_segs[cid]
-                h_pos = ray_to_segment_intersection(mid, (ux, uy), ca, cb, max_dist_ft=46.0)
-                if h_pos is not None and 5.0 <= h_pos[2] <= 46.0:
-                    if pos_hit is None or h_pos[2] < pos_hit:
-                        pos_hit = h_pos[2]
-                h_neg = ray_to_segment_intersection(mid, (-ux, -uy), ca, cb, max_dist_ft=46.0)
-                if h_neg is not None and 5.0 <= h_neg[2] <= 46.0:
-                    if neg_hit is None or h_neg[2] < neg_hit:
-                        neg_hit = h_neg[2]
-            d_pos = max(5.0, (pos_hit - 1.0)) if pos_hit is not None else min(half_orig, 18.0)
-            d_neg = max(5.0, (neg_hit - 1.0)) if neg_hit is not None else min(half_orig, 18.0)
-            # Only update span if reasonable roadway width (14 ft to 76 ft)
-            if 14.0 <= (d_pos + d_neg) <= 78.0:
-                p_start = (mid[0] - ux * d_neg, mid[1] - uy * d_neg)
-                p_end = (mid[0] + ux * d_pos, mid[1] + uy * d_pos)
-                cw["geometry"] = {"type": "LineString", "coordinates": _to_ll([p_start, p_end])}
-                cw["centroid_xy_ft"] = (0.5 * (p_start[0] + p_end[0]), 0.5 * (p_start[1] + p_end[1]))
-                cw.setdefault("_norm_notes", []).append("crosswalk_clipped_between_curbs")
-
-        ki = len(kept)
-        kept.append(cw)
-        kept_xy.append(cw["centroid_xy_ft"])
-        cw_grid.setdefault((gx, gy), []).append(ki)
-
-    return others + kept
-
-
 def _build_segment_spatial_grid(
     segments: list[tuple[tuple[float, float], tuple[float, float]]],
     cell_ft: float = 60.0,
@@ -574,6 +488,639 @@ def _query_segment_grid(
             if bucket:
                 hits.update(bucket)
     return hits
+
+
+def classify_point_zone(
+    pt: tuple[float, float],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_grid: dict[tuple[int, int], list[int]],
+    sw_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    sw_grid: dict[tuple[int, int], list[int]],
+) -> tuple[str, dict[str, Any] | None]:
+    """Shared roadway / sidewalk-parkway / private-property zone classifier used by both
+    normalize.py and topology_audit.py so inspector placement and audits always agree 100%."""
+    if not curb_segs or not curb_grid or not sw_segs or not sw_grid:
+        return ("unknown", None)
+
+    best_c = None
+    best_dc = 55.1
+    for cid in _query_segment_grid(curb_grid, pt, 55.0, cell_ft=60.0):
+        ca, cb = curb_segs[cid]
+        c_proj, d, _ = point_to_segment_projection(pt, ca, cb)
+        if d < best_dc:
+            best_dc = d
+            best_c = (c_proj, ca, cb, d)
+
+    if best_c is None:
+        return ("unknown", None)
+
+    c_proj, ca, cb, dc = best_c
+
+    best_s = None
+    best_dcs = 28.01
+    for sid in _query_segment_grid(sw_grid, c_proj, 30.0, cell_ft=60.0):
+        sa, sb = sw_segs[sid]
+        s_proj, d_cs, _ = point_to_segment_projection(c_proj, sa, sb)
+        if 1.5 <= d_cs < best_dcs:
+            if _segment_crosses_any(c_proj, s_proj, curb_segs, curb_grid, eps=0.05):
+                continue
+            best_dcs = d_cs
+            best_s = (s_proj, sa, sb, d_cs)
+
+    if best_s is None:
+        return ("unknown", None)
+
+    s_proj, sa, sb, d_cs = best_s
+    vx, vy = s_proj[0] - c_proj[0], s_proj[1] - c_proj[1]
+    sw_w = d_cs
+    v2 = sw_w * sw_w
+    if v2 < 1.5:
+        return ("unknown", None)
+    px, py = pt[0] - c_proj[0], pt[1] - c_proj[1]
+    proj_t = (px * vx + py * vy) / v2
+    ds = dist_ft(pt, s_proj)
+    meta = {
+        "c_proj": c_proj,
+        "ca": ca,
+        "cb": cb,
+        "dc": dc,
+        "s_proj": s_proj,
+        "sw_dir": (vx / sw_w, vy / sw_w),
+        "sw_w": sw_w,
+        "proj_t": proj_t,
+    }
+    if proj_t < -0.15 and dc > 2.5:
+        return ("roadway", meta)
+    if proj_t > 1.30 and ds > 4.0 and ds < dc:
+        return ("private_property", meta)
+    if dc <= sw_w + 5.0 and ds <= sw_w + 5.0:
+        return ("sidewalk_parkway", meta)
+    return ("unknown", meta)
+
+
+def _validate_and_align_crosswalks(
+    assets: list[dict[str, Any]],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_grid: dict[tuple[int, int], list[int]],
+    sw_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    sw_grid: dict[tuple[int, int], list[int]],
+) -> list[dict[str, Any]]:
+    """Inspector-grade crosswalk verification & alignment:
+      - Ensures crosswalks sit in the roadway (nudges off sidewalks or rejects ungrounded noise)
+      - Tests both crossing axis orientations to match real cross-street legs & curb ramps
+      - Links crosswalks to NavigateLA / LA BOE curb ramps at both ends (aligns longitudinally)
+      - Explicitly flags ADA missing ramps (one end or both ends) on aerial/official crosswalks,
+        and drops unverified Mapillary-only phantom detections with zero connected ramps
+      - Deduplicates to 1 clean curb-clipped crosswalk per crossing leg (inset 1.0 ft)."""
+    cws = [a for a in assets if a["asset_type"] == "crosswalk"]
+    others = [a for a in assets if a["asset_type"] != "crosswalk"]
+    if not cws:
+        return assets
+
+    ramps = [a for a in assets if a["asset_type"] == "curb_ramp"]
+    ramp_pts: list[tuple[dict[str, Any], tuple[float, float]]] = [
+        (r, tuple(r.get("_curb_lip_xy") or r["centroid_xy_ft"])) for r in ramps
+    ]
+    # Intersection-center signal poles have attributes["intersection"] (LA corridor signals)
+    sig_centers: list[tuple[float, float]] = [
+        tuple(a["centroid_xy_ft"])
+        for a in assets
+        if a["asset_type"] == "traffic_signal_pole" and a["attributes"].get("intersection")
+    ]
+
+    def _cw_source_flags(a: dict[str, Any]) -> tuple[bool, bool]:
+        src = (str(a.get("primary_source") or "") + " " + str(a["attributes"].get("detection_source") or "")).lower()
+        is_mly = "mapillary" in src
+        is_aerial = ("opencv" in src) or ("aerial_cv" in src)
+        is_official = (not is_mly) and ("ladot" in src or "boe" in src or "rt-detr" in src or "manual" in src or is_aerial)
+        return is_aerial, is_official
+
+    def _clip_and_match_ramps(
+        m_pt: tuple[float, float],
+        hdg: float,
+        half_orig: float,
+    ) -> dict[str, Any] | None:
+        rad = math.radians(hdg)
+        ux, uy = math.sin(rad), math.cos(rad)
+        pos_hit = None
+        neg_hit = None
+        if curb_segs and curb_grid:
+            cand_ids = _query_segment_grid(curb_grid, m_pt, 56.0, cell_ft=60.0)
+            for cid in cand_ids:
+                ca, cb = curb_segs[cid]
+                h_pos = ray_to_segment_intersection(m_pt, (ux, uy), ca, cb, max_dist_ft=54.0)
+                if h_pos is not None and 5.0 <= h_pos[2] <= 54.0:
+                    if pos_hit is None or h_pos[2] < pos_hit:
+                        pos_hit = h_pos[2]
+                h_neg = ray_to_segment_intersection(m_pt, (-ux, -uy), ca, cb, max_dist_ft=54.0)
+                if h_neg is not None and 5.0 <= h_neg[2] <= 54.0:
+                    if neg_hit is None or h_neg[2] < neg_hit:
+                        neg_hit = h_neg[2]
+        if pos_hit is not None and neg_hit is not None and 14.0 <= (pos_hit + neg_hit) <= 92.0:
+            d_pos = max(5.0, pos_hit - 1.0)
+            d_neg = max(5.0, neg_hit - 1.0)
+            valid_curbs = True
+        else:
+            d_pos = min(half_orig, 22.0)
+            d_neg = min(half_orig, 22.0)
+            valid_curbs = False
+        p0 = (m_pt[0] - ux * d_neg, m_pt[1] - uy * d_neg)
+        p1 = (m_pt[0] + ux * d_pos, m_pt[1] + uy * d_pos)
+        new_mid = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+
+        # Match distinct closest curb ramps within 28.0 ft of p0 and p1
+        best_r0 = None
+        d_r0 = 28.1
+        for r, rxy in ramp_pts:
+            d = dist_ft(p0, rxy)
+            if d < d_r0:
+                d_r0 = d
+                best_r0 = (r, rxy, d)
+        best_r1 = None
+        d_r1 = 28.1
+        for r, rxy in ramp_pts:
+            if best_r0 is not None and r["id"] == best_r0[0]["id"]:
+                continue
+            d = dist_ft(p1, rxy)
+            if d < d_r1:
+                d_r1 = d
+                best_r1 = (r, rxy, d)
+        # Also allow finding best_r1 first in case p0/p1 share competition
+        if best_r0 is None or best_r1 is None:
+            alt_r1 = None
+            da1 = 28.1
+            for r, rxy in ramp_pts:
+                d = dist_ft(p1, rxy)
+                if d < da1:
+                    da1 = d
+                    alt_r1 = (r, rxy, d)
+            if alt_r1 is not None:
+                alt_r0 = None
+                da0 = 28.1
+                for r, rxy in ramp_pts:
+                    if r["id"] == alt_r1[0]["id"]:
+                        continue
+                    d = dist_ft(p0, rxy)
+                    if d < da0:
+                        da0 = d
+                        alt_r0 = (r, rxy, d)
+                n_first = (1 if best_r0 else 0) + (1 if best_r1 else 0)
+                n_alt = (1 if alt_r0 else 0) + (1 if alt_r1 else 0)
+                if n_alt > n_first:
+                    best_r0, best_r1 = alt_r0, alt_r1
+
+        n_ramps = (1 if best_r0 else 0) + (1 if best_r1 else 0)
+        return {
+            "hdg": hdg % 180.0,
+            "p0": p0,
+            "p1": p1,
+            "mid": new_mid,
+            "valid_curbs": valid_curbs,
+            "symmetry_err": abs((pos_hit or 25.0) - (neg_hit or 25.0)),
+            "n_ramps": n_ramps,
+            "r0": best_r0,
+            "r1": best_r1,
+        }
+
+    validated: list[tuple[tuple[int, int, float], float, dict[str, Any]]] = []
+    for cw in cws:
+        attrs = cw["attributes"]
+        rels = cw.setdefault("relationships", {})
+        is_aerial, is_official = _cw_source_flags(cw)
+        g = cw["geometry"]
+        if g["type"] == "LineString" and len(g["coordinates"]) >= 2:
+            pts = _to_xy(g["coordinates"])
+            a, b = pts[0], pts[-1]
+            mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+            hdg_a = bearing_deg(a, b) % 180.0
+            half_orig = max(8.0, min(32.0, dist_ft(a, b) / 2.0))
+        else:
+            mid = tuple(cw["centroid_xy_ft"])
+            hdg_a = float(attrs.get("bearing_deg") or 90.0) % 180.0
+            half_orig = max(8.0, min(28.0, float(attrs.get("length_ft") or 30.0) / 2.0))
+
+        # Step 1: Ensure crosswalk center sits on the street roadway, not on sidewalk or private property
+        zone, zmeta = classify_point_zone(mid, curb_segs, curb_grid, sw_segs, sw_grid)
+        if zone in ("sidewalk_parkway", "private_property"):
+            if zmeta is not None:
+                c_proj = zmeta["c_proj"]
+                sdx, sdy = zmeta["sw_dir"]
+                nudged = (c_proj[0] - sdx * 16.0, c_proj[1] - sdy * 16.0)
+                nz, _ = classify_point_zone(nudged, curb_segs, curb_grid, sw_segs, sw_grid)
+                if nz in ("roadway", "unknown"):
+                    mid = nudged
+                    cw.setdefault("_norm_notes", []).append("crosswalk_nudged_from_sidewalk_into_roadway")
+                elif not is_official:
+                    continue
+            elif not is_official:
+                continue
+
+        # Step 2: Try primary heading & cross-street perpendicular heading to hit opposite curbs + ramps
+        res_a = _clip_and_match_ramps(mid, hdg_a, half_orig)
+        res_b = _clip_and_match_ramps(mid, (hdg_a + 90.0) % 180.0, half_orig)
+
+        if is_aerial or is_official:
+            # Aerial CV and authoritative crossings already know painted bar orientation; only flip if primary fails curbs and cross hits curbs
+            if res_a["valid_curbs"]:
+                chosen = res_a
+            elif res_b["valid_curbs"]:
+                chosen = res_b
+            else:
+                chosen = res_a
+        else:
+            # For point-derived Mapillary crosswalks, pick the curb-hitting orientation with most ramps
+            candidates = [r for r in (res_a, res_b) if r["valid_curbs"]]
+            if not candidates:
+                continue  # Mapillary point not bounded between valid curbs -> drop
+            chosen = max(candidates, key=lambda r: (r["n_ramps"], -r["symmetry_err"]))
+
+        mid = chosen["mid"]
+        hdg = chosen["hdg"]
+
+        # Step 3: Align crosswalk longitudinally to matched curb ramps (up to 18 ft for 2 ramps, 14 ft for 1 ramp)
+        rad = math.radians(hdg)
+        lx, ly = math.cos(rad), -math.sin(rad)
+        if chosen["r0"] is not None and chosen["r1"] is not None:
+            r0_xy, r1_xy = chosen["r0"][1], chosen["r1"][1]
+            rmid = (0.5 * (r0_xy[0] + r1_xy[0]), 0.5 * (r0_xy[1] + r1_xy[1]))
+            dl = max(-18.0, min(18.0, (rmid[0] - mid[0]) * lx + (rmid[1] - mid[1]) * ly))
+            shifted = (mid[0] + dl * lx, mid[1] + dl * ly)
+            sz, _ = classify_point_zone(shifted, curb_segs, curb_grid, sw_segs, sw_grid)
+            if sz in ("roadway", "unknown"):
+                re_clip = _clip_and_match_ramps(shifted, hdg, half_orig)
+                if re_clip["valid_curbs"] and re_clip["n_ramps"] >= 1:
+                    chosen = re_clip
+                    mid = chosen["mid"]
+        elif chosen["r0"] is not None or chosen["r1"] is not None:
+            r_only_xy = (chosen["r0"] or chosen["r1"])[1]
+            dl = max(-14.0, min(14.0, (r_only_xy[0] - mid[0]) * lx + (r_only_xy[1] - mid[1]) * ly))
+            shifted = (mid[0] + dl * lx, mid[1] + dl * ly)
+            sz, _ = classify_point_zone(shifted, curb_segs, curb_grid, sw_segs, sw_grid)
+            if sz in ("roadway", "unknown"):
+                re_clip = _clip_and_match_ramps(shifted, hdg, half_orig)
+                if re_clip["valid_curbs"] and re_clip["n_ramps"] >= 1:
+                    chosen = re_clip
+                    mid = chosen["mid"]
+
+        # Step 4: Reject Mapillary phantom crosswalks sitting dead center in intersection box (< 18 ft of signal pole)
+        if not is_official and not is_aerial and sig_centers:
+            if min(dist_ft(mid, sc) for sc in sig_centers) < 18.0:
+                continue
+
+        # Final roadway containment guard after longitudinal alignment
+        final_z, _ = classify_point_zone(mid, curb_segs, curb_grid, sw_segs, sw_grid)
+        if final_z in ("sidewalk_parkway", "private_property") and not is_official:
+            continue
+
+        # Step 5: Link curb ramps & stamp ADA inspection flags
+        matched_ids: list[str] = []
+        if chosen["r0"] is not None:
+            matched_ids.append(chosen["r0"][0]["id"])
+        if chosen["r1"] is not None:
+            matched_ids.append(chosen["r1"][0]["id"])
+
+        n_ramps = len(matched_ids)
+        if n_ramps == 0 and not (is_aerial or is_official):
+            # Drop unverified Mapillary-only crosswalks with zero connected ramps
+            continue
+
+        notes = cw.setdefault("_norm_notes", [])
+        if chosen["valid_curbs"]:
+            notes.append("crosswalk_clipped_between_curbs")
+        if n_ramps >= 2:
+            attrs["ramp_status"] = "both_ends"
+            attrs["ramps_connected"] = 2
+            attrs.pop("inspector_flag", None)
+            rels["curb_ramp_ids"] = matched_ids
+            notes.append("crosswalk_aligned_to_curb_ramps")
+        elif n_ramps == 1:
+            attrs["ramp_status"] = "missing_one_end"
+            attrs["ramps_connected"] = 1
+            attrs["inspector_flag"] = "ADA_MISSING_RAMP_ONE_END"
+            rels["curb_ramp_ids"] = matched_ids
+            notes.append("inspector_flag_missing_ramp_one_end")
+        else:
+            attrs["ramp_status"] = "missing_both_ends"
+            attrs["ramps_connected"] = 0
+            attrs["inspector_flag"] = "ADA_MISSING_RAMPS_BOTH_ENDS"
+            rels["curb_ramp_ids"] = []
+            notes.append("inspector_flag_missing_ramps_both_ends")
+
+        cw["geometry"] = {"type": "LineString", "coordinates": _to_ll([chosen["p0"], chosen["p1"]])}
+        cw["centroid_xy_ft"] = mid
+        attrs["bearing_deg"] = round_half(hdg)
+        prio = (0 if (is_official or is_aerial) else 1, -n_ramps, -float(cw.get("confidence") or 0.0))
+        validated.append((prio, hdg, cw))
+
+    # Step 6: Deduplicate to at most 1 clean crosswalk per crossing leg
+    kept_cws: list[dict[str, Any]] = []
+    kept_meta: list[tuple[tuple[float, float], float]] = []
+    for _prio, hdg, cw in sorted(validated, key=lambda item: item[0]):
+        mid = tuple(cw["centroid_xy_ft"])
+        dup = False
+        for kmid, khdg in kept_meta:
+            d = dist_ft(mid, kmid)
+            if d < 25.0:
+                dup = True
+                break
+            if d < 43.0 and angle_diff_deg(hdg, khdg, undirected=True) <= 29.0:
+                dup = True
+                break
+        if dup:
+            continue
+        kept_cws.append(cw)
+        kept_meta.append((mid, hdg))
+
+    # Back-link each connected curb_ramp to its validated crosswalk
+    ramp_by_id = {r["id"]: r for r in ramps}
+    for cw in kept_cws:
+        for rid in cw.get("relationships", {}).get("curb_ramp_ids", []):
+            r = ramp_by_id.get(rid)
+            if r is not None:
+                r.setdefault("relationships", {})["crosswalk_id"] = cw["id"]
+
+    return others + kept_cws
+
+
+def _enforce_inspector_placement_rules(
+    assets: list[dict[str, Any]],
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    curb_grid: dict[tuple[int, int], list[int]],
+    sw_segs: list[tuple[tuple[float, float], tuple[float, float]]],
+    sw_grid: dict[tuple[int, int], list[int]],
+    driveway_zones: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Inspector placement enforcement across all corridor assets:
+      1. Signal equipment proximity gate (no midblock orphan cabinets / ped signals / signal heads).
+      2. Roadside furniture (hydrants, streetlights, poles, signs, signposts, ped signals, cabinets)
+         snapped cleanly out of roadway travel lanes into parkways (<=26 ft) and cleared out of driveway aprons;
+         deep midblock roadway CV scatter (>26 ft) rejected.
+      3. Post-snap same-code MUTCD sign & signal cabinet re-deduplication.
+      4. Stop bars validated against crosswalks/signals/R1-1 signs; off-road pavement symbols rejected;
+         redundant stacked pavement arrows within 16 ft collapsed cleanly."""
+    sig_poles = [a for a in assets if a["asset_type"] == "traffic_signal_pole"]
+    sig_pts = [tuple(s["centroid_xy_ft"]) for s in sig_poles]
+    cws = [a for a in assets if a["asset_type"] == "crosswalk"]
+    cw_pts = [tuple(c["centroid_xy_ft"]) for c in cws]
+    r11_pts = [
+        tuple(a["centroid_xy_ft"])
+        for a in assets
+        if a["asset_type"] == "mutcd_sign" and str(a["attributes"].get("mutcd_code") or "").upper() == "R1-1"
+    ]
+
+    ROADSIDE_TYPES = {
+        "fire_hydrant",
+        "streetlight",
+        "utility_pole",
+        "traffic_signal_cabinet",
+        "pedestrian_signal_equipment",
+        "signpost",
+        "mutcd_sign",
+    }
+
+    def _is_live_mly_cv(a: dict[str, Any]) -> bool:
+        src = (str(a.get("primary_source") or "") + " " + str(a["attributes"].get("detection_source") or "")).lower()
+        return "mapillary street-level" in src or "street_level_cv" in src
+
+    def _is_live_aerial_cv(a: dict[str, Any]) -> bool:
+        src = (str(a.get("primary_source") or "") + " " + str(a["attributes"].get("detection_source") or "")).lower()
+        return "opencv z" in src or "aerial imagery cv" in src
+
+    def _in_any_driveway(pt: tuple[float, float], pad_w: float = 1.0, pad_d: float = 1.5) -> dict[str, Any] | None:
+        for dz in driveway_zones:
+            px, py = pt[0] - dz["proj"][0], pt[1] - dz["proj"][1]
+            along = px * dz["tx"] + py * dz["ty"]
+            perp = px * dz["nx"] + py * dz["ny"]
+            if abs(along) <= dz["half_w"] + pad_w and (-pad_d <= perp <= dz["depth_ft"] + pad_d):
+                return dz
+        return None
+
+    def _clear_from_driveways(
+        pt: tuple[float, float],
+        parkway_off: float,
+    ) -> tuple[tuple[float, float], bool, bool]:
+        if not driveway_zones:
+            return pt, False, False
+        hit_d = _in_any_driveway(pt, pad_w=2.0, pad_d=2.5)
+        if hit_d is None:
+            return pt, False, False
+        along = (pt[0] - hit_d["proj"][0]) * hit_d["tx"] + (pt[1] - hit_d["proj"][1]) * hit_d["ty"]
+        s0 = 1.0 if along >= 0.0 else -1.0
+        for sgn in (s0, -s0):
+            for off_w in (hit_d["half_w"] + 3.5, hit_d["half_w"] + 6.0, hit_d["half_w"] + 10.0):
+                cand_curb = (hit_d["proj"][0] + sgn * hit_d["tx"] * off_w, hit_d["proj"][1] + sgn * hit_d["ty"] * off_w)
+                _, new_m = classify_point_zone(cand_curb, curb_segs, curb_grid, sw_segs, sw_grid)
+                if new_m is not None:
+                    cp = new_m["c_proj"]
+                    sdx, sdy = new_m["sw_dir"]
+                    poff = min(parkway_off, max(0.8, new_m["sw_w"] * 0.35))
+                    cand_pt = (cp[0] + sdx * poff, cp[1] + sdy * poff)
+                else:
+                    cand_pt = (cand_curb[0] + hit_d["nx"] * parkway_off, cand_curb[1] + hit_d["ny"] * parkway_off)
+                if _in_any_driveway(cand_pt, pad_w=1.5, pad_d=2.0) is None:
+                    return cand_pt, True, False
+        return pt, False, True
+
+    out_assets: list[dict[str, Any]] = []
+    kept_cabs_xy: list[tuple[float, float]] = []
+
+    # Process cabinets in priority order (non-CV / higher sightings first) so intersection cabinet dedup is deterministic
+    ordered_assets = sorted(
+        assets,
+        key=lambda x: (
+            0 if x["asset_type"] != "traffic_signal_cabinet" else 1,
+            -int(x["attributes"].get("cv_sightings") or 1),
+            -float(x.get("confidence") or 0.0),
+        ),
+    )
+
+    sym_candidates: list[dict[str, Any]] = []
+    sign_candidates: list[dict[str, Any]] = []
+
+    for a in ordered_assets:
+        atype = a["asset_type"]
+        attrs = a["attributes"]
+        is_mly = _is_live_mly_cv(a)
+        is_aer = _is_live_aerial_cv(a)
+
+        # 1a. Mast-arm signal heads do not snap to parkways; enforce proximity immediately
+        if atype == "traffic_signal_head" and sig_pts:
+            pt = tuple(a["centroid_xy_ft"])
+            if min(dist_ft(pt, sp) for sp in sig_pts) > 95.0:
+                continue
+
+        # 2. Roadside furniture parkway placement & driveway clearance (2-pass convergence), then post-snap signal proximity
+        if atype in ROADSIDE_TYPES and a["geometry"].get("type") == "Point":
+            orig_pt = tuple(a["centroid_xy_ft"])
+            cur_pt = orig_pt
+            parkway_off = 1.5 if atype == "traffic_signal_cabinet" else 2.0
+            drop_me = False
+            snapped_to_parkway = False
+            cleared_any_dwy = False
+            last_meta = None
+
+            for _pass in range(2):
+                zone, meta = classify_point_zone(cur_pt, curb_segs, curb_grid, sw_segs, sw_grid)
+                if meta is None:
+                    break
+                last_meta = meta
+                if zone == "roadway":
+                    if _pass == 0 and meta["dc"] > 26.0 and is_mly:
+                        drop_me = True
+                        break
+                    sdx, sdy = meta["sw_dir"]
+                    poff = min(parkway_off, max(0.8, meta["sw_w"] * 0.35))
+                    cand = (meta["c_proj"][0] + sdx * poff, meta["c_proj"][1] + sdy * poff)
+                    cand, cleared_dwy, still_blocked = _clear_from_driveways(cand, poff)
+                    if still_blocked and is_mly:
+                        drop_me = True
+                        break
+                    cur_pt = cand
+                    snapped_to_parkway = True
+                    if cleared_dwy:
+                        cleared_any_dwy = True
+                    if atype == "traffic_signal_cabinet":
+                        attrs["bearing_deg"] = round_half(bearing_deg(meta["ca"], meta["cb"]))
+                else:
+                    poff = min(parkway_off, max(0.8, meta["sw_w"] * 0.35))
+                    cleared_pt, cleared_dwy, still_blocked = _clear_from_driveways(cur_pt, poff)
+                    if still_blocked and is_mly:
+                        drop_me = True
+                        break
+                    if cleared_dwy:
+                        cur_pt = cleared_pt
+                        cleared_any_dwy = True
+                    else:
+                        break
+
+            if drop_me:
+                continue
+            final_z, _ = classify_point_zone(cur_pt, curb_segs, curb_grid, sw_segs, sw_grid)
+            if final_z == "roadway" and is_mly:
+                continue
+            final_pt = cur_pt
+            if final_pt != orig_pt:
+                lon, lat = epsg2229_to_wgs84(final_pt[0], final_pt[1])
+                a["geometry"] = {"type": "Point", "coordinates": [round(lon, 7), round(lat, 7)]}
+                a["centroid_xy_ft"] = final_pt
+            if snapped_to_parkway:
+                attrs["parkway_snap_ft"] = round_half(dist_ft(orig_pt, final_pt))
+                a.setdefault("_norm_notes", []).append("snapped_from_roadway_to_parkway")
+            if cleared_any_dwy:
+                a.setdefault("_norm_notes", []).append("cleared_from_driveway_apron")
+            if atype == "traffic_signal_cabinet" and last_meta is not None:
+                attrs["_sw_max_w"] = max(1.5, last_meta["sw_w"] - 0.5)
+
+            if sig_pts:
+                min_sig_after = min(dist_ft(final_pt, sp) for sp in sig_pts)
+                if atype == "traffic_signal_cabinet":
+                    if min_sig_after > 85.0:
+                        continue
+                    if any(dist_ft(final_pt, kp) <= 65.0 for kp in kept_cabs_xy):
+                        continue
+                elif atype == "pedestrian_signal_equipment":
+                    min_cw_after = min((dist_ft(final_pt, cp) for cp in cw_pts), default=999.0)
+                    if min_sig_after > 85.0 and min_cw_after > 25.0:
+                        continue
+
+            if atype == "traffic_signal_cabinet":
+                kept_cabs_xy.append(final_pt)
+            if atype == "mutcd_sign":
+                sign_candidates.append(a)
+                continue
+            out_assets.append(a)
+            continue
+
+        # 3. Stop bars & aerial striping roadway-containment checks
+        if atype == "pavement_marking":
+            pat = str(attrs.get("pattern") or "").lower()
+            sym = attrs.get("symbol_type")
+            if sym:
+                pt = tuple(a["centroid_xy_ft"])
+                zone, _ = classify_point_zone(pt, curb_segs, curb_grid, sw_segs, sw_grid)
+                if zone in ("sidewalk_parkway", "private_property") and (is_mly or is_aer):
+                    continue
+                sym_candidates.append(a)
+                continue
+            if a["geometry"].get("type") == "LineString" and len(a["geometry"]["coordinates"]) >= 2:
+                pts = _to_xy(a["geometry"]["coordinates"])
+                mid = (0.5 * (pts[0][0] + pts[-1][0]), 0.5 * (pts[0][1] + pts[-1][1]))
+                if pat in ("stop_bar", "limit_line"):
+                    if is_aer or is_mly:
+                        d_cw = min((dist_ft(mid, cp) for cp in cw_pts), default=999.0)
+                        d_sig = min((dist_ft(mid, sp) for sp in sig_pts), default=999.0)
+                        d_r11 = min((dist_ft(mid, rp) for rp in r11_pts), default=999.0)
+                        if d_cw < 3.5:
+                            continue  # stop bar directly inside crosswalk bars
+                        if d_cw > 35.0 and d_sig > 85.0 and d_r11 > 45.0:
+                            continue  # floating midblock false stop bar
+                elif is_aer:
+                    z_st, zm_st = classify_point_zone(mid, curb_segs, curb_grid, sw_segs, sw_grid)
+                    if z_st == "private_property" or (z_st == "sidewalk_parkway" and zm_st and zm_st["proj_t"] >= 0.25 and zm_st["dc"] > 2.5):
+                        continue
+
+        out_assets.append(a)
+
+    # 4. Post-snap same-code MUTCD sign re-deduplication (<= 19 ft after snapping onto parkway)
+    def _sign_prio(s: dict[str, Any]) -> tuple[int, float]:
+        src = str(s.get("primary_source") or "").lower()
+        is_official = 0 if ("ladot" in src or "osm" in src or not _is_live_mly_cv(s)) else 1
+        return (is_official, -float(s.get("confidence") or 0.0))
+
+    kept_signs: list[dict[str, Any]] = []
+    sign_grid: dict[tuple[int, int], list[int]] = {}
+    for s in sorted(sign_candidates, key=_sign_prio):
+        cx, cy = s["centroid_xy_ft"]
+        code = str(s["attributes"].get("mutcd_code") or "").upper()
+        gx, gy = int(math.floor(cx / 25.0)), int(math.floor(cy / 25.0))
+        merged = None
+        if code:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for ki in sign_grid.get((gx + dx, gy + dy), ()):
+                        ks = kept_signs[ki]
+                        if str(ks["attributes"].get("mutcd_code") or "").upper() == code and dist_ft((cx, cy), ks["centroid_xy_ft"]) <= 19.0:
+                            merged = ks
+                            break
+                    if merged is not None:
+                        break
+                if merged is not None:
+                    break
+        if merged is not None:
+            if "streetview_url" in s["attributes"] and "streetview_url" not in merged["attributes"]:
+                merged["attributes"]["streetview_url"] = s["attributes"]["streetview_url"]
+                merged["attributes"]["mapillary_photo_id"] = s["attributes"].get("mapillary_photo_id")
+            continue
+        ki = len(kept_signs)
+        kept_signs.append(s)
+        sign_grid.setdefault((gx, gy), []).append(ki)
+
+    # 5. Pavement symbol deduplication (prefer compound arrows; collapse stacked CV symbols <= 16 ft)
+    def _sym_prio(m: dict[str, Any]) -> tuple[int, int, int, float]:
+        sym_name = str(m["attributes"].get("symbol_type") or "")
+        is_compound = 0 if ("through_" in sym_name and ("left" in sym_name or "right" in sym_name)) else 1
+        is_official = 0 if not _is_live_mly_cv(m) else 1
+        sightings = int(m["attributes"].get("cv_sightings") or 1)
+        return (is_official, is_compound, -sightings, -float(m.get("confidence") or 0.0))
+
+    kept_syms: list[dict[str, Any]] = []
+    for m in sorted(sym_candidates, key=_sym_prio):
+        pt = tuple(m["centroid_xy_ft"])
+        m_is_cv = _is_live_mly_cv(m)
+        dup = False
+        for km in kept_syms:
+            d = dist_ft(pt, km["centroid_xy_ft"])
+            if d < 7.5:
+                dup = True
+                break
+            if (m_is_cv or _is_live_mly_cv(km)) and d <= 16.0:
+                dup = True
+                break
+        if dup:
+            continue
+        kept_syms.append(m)
+
+    return out_assets + kept_signs + kept_syms
 
 
 def _segment_crosses_any(
@@ -854,6 +1401,9 @@ def _dedupe_and_stitch_polylines(
                     _, d1, _ = point_to_segment_projection(p1, qa, qb)
                     if d0 <= 1.2 and d1 <= 1.2 and abs(L - qL) <= 2.5:
                         return True
+                    qmx, qmy = 0.5 * (qa[0] + qb[0]), 0.5 * (qa[1] + qb[1])
+                    if abs(L - qL) <= 2.2 and dist_ft((mx, my), (qmx, qmy)) <= 1.65:
+                        return True
         return False
 
     result_targets: list[dict[str, Any]] = []
@@ -941,6 +1491,13 @@ def _dedupe_and_stitch_polylines(
                     ci_p = list(reversed(r_chains[i])) if ei == 0 else r_chains[i]
                     cj_p = list(reversed(r_chains[j])) if ej == -1 else r_chains[j]
                     bridge_d = dist_ft(ci_p[-1], cj_p[0])
+                    if (
+                        len(ci_p) >= 2
+                        and len(cj_p) >= 2
+                        and bridge_d <= 2.5
+                        and angle_diff_deg(bearing_deg(ci_p[-2], ci_p[-1]), bearing_deg(cj_p[0], cj_p[1]), undirected=False) >= 160.0
+                    ):
+                        continue
                     if bridge_d <= 0.35:
                         r_chains[i] = ci_p + cj_p[1:]
                     else:
@@ -999,6 +1556,227 @@ def _dedupe_and_stitch_polylines(
         final_targets.append(rec)
 
     return others + final_targets
+
+
+def _sweep_duplicate_polyline_segments(
+    assets: list[dict[str, Any]],
+    asset_type: str,
+    *,
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
+    curb_grid: dict[tuple[int, int], list[int]] | None = None,
+) -> list[dict[str, Any]]:
+    """Deterministic post-normalization sweep removing any remaining duplicate or self-fold-back
+    segments (matching topology_audit._count_duplicate_segments with rounding headroom),
+    followed by curb-safe closure of any small continuity gaps created by splitting duplicates."""
+    def _is_target(a: dict[str, Any]) -> bool:
+        if a["asset_type"] != asset_type:
+            return False
+        if asset_type == "curb":
+            if str(a["attributes"].get("subtype") or "").lower() == "driveway" or a["attributes"].get("is_driveway"):
+                return False
+        elif asset_type == "sidewalk":
+            if a["attributes"].get("presence_state", "present") != "present":
+                return False
+        g = a.get("geometry") or {}
+        return g.get("type") == "LineString" and len(g.get("coordinates") or []) >= 2
+
+    targets = [a for a in assets if _is_target(a)]
+    others = [a for a in assets if not _is_target(a)]
+    if not targets:
+        return assets
+
+    prepared: list[tuple[float, str, dict[str, Any], list[tuple[float, float]], list[float]]] = []
+    for a in targets:
+        pts = _to_xy(a["geometry"]["coordinates"])
+        if len(pts) < 2:
+            continue
+        tot_len = sum(dist_ft(pts[k], pts[k + 1]) for k in range(len(pts) - 1))
+        norm = a.get("normalized") or {}
+        raw_b = norm.get("bulges")
+        bulges = list(raw_b) if isinstance(raw_b, list) and len(raw_b) == len(pts) else [0.0] * len(pts)
+        prepared.append((tot_len, str(a.get("id") or ""), a, pts, bulges))
+
+    prepared.sort(key=lambda item: (-item[0], item[1]))
+
+    kept_segs: list[tuple[float, float, float, float]] = []
+    seg_grid: dict[tuple[int, int], list[int]] = {}
+
+    def _is_dup_edge(p0: tuple[float, float], p1: tuple[float, float]) -> bool:
+        L = dist_ft(p0, p1)
+        if L < 0.2:
+            return True
+        if L < 0.5:
+            return False
+        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        hdg = bearing_deg(p0, p1)
+        gx, gy = int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for si in seg_grid.get((gx + dx, gy + dy), ()):
+                    qmx, qmy, qhdg, qL = kept_segs[si]
+                    if (
+                        angle_diff_deg(hdg, qhdg, undirected=True) <= 10.5
+                        and abs(L - qL) <= 2.5
+                        and dist_ft((mx, my), (qmx, qmy)) <= 1.85
+                    ):
+                        return True
+        return False
+
+    def _reg_edge(p0: tuple[float, float], p1: tuple[float, float]) -> None:
+        L = dist_ft(p0, p1)
+        if L < 0.2:
+            return
+        mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        si = len(kept_segs)
+        kept_segs.append((mx, my, bearing_deg(p0, p1), L))
+        seg_grid.setdefault((int(math.floor(mx / 25.0)), int(math.floor(my / 25.0))), []).append(si)
+
+    out_targets: list[dict[str, Any]] = []
+    chain_pts: list[list[tuple[float, float]]] = []
+    chain_bulges: list[list[float]] = []
+
+    for _tot, _aid, rec, pts, bulges in prepared:
+        sub_chains: list[tuple[list[tuple[float, float]], list[float]]] = []
+        cur_pts: list[tuple[float, float]] = []
+        cur_bulges: list[float] = []
+
+        for k in range(len(pts) - 1):
+            p0, p1 = pts[k], pts[k + 1]
+            L = dist_ft(p0, p1)
+            bval = float(bulges[k])
+            if L >= 0.5 and _is_dup_edge(p0, p1):
+                if len(cur_pts) >= 2:
+                    sub_chains.append((cur_pts, cur_bulges))
+                cur_pts = []
+                cur_bulges = []
+            else:
+                _reg_edge(p0, p1)
+                if not cur_pts:
+                    cur_pts = [p0, p1]
+                    cur_bulges = [bval, 0.0]
+                else:
+                    cur_pts.append(p1)
+                    cur_bulges[-1] = bval
+                    cur_bulges.append(0.0)
+
+        if len(cur_pts) >= 2:
+            sub_chains.append((cur_pts, cur_bulges))
+
+        for s_idx, (c_pts, c_bulges) in enumerate(sub_chains):
+            if sum(dist_ft(c_pts[m], c_pts[m + 1]) for m in range(len(c_pts) - 1)) < 1.5:
+                continue
+            if s_idx == 0:
+                out_rec = rec
+            else:
+                out_rec = {
+                    **rec,
+                    "id": f"{rec['id']}_w{s_idx}",
+                    "attributes": dict(rec["attributes"]),
+                    "relationships": dict(rec.get("relationships", {})),
+                    "normalized": dict(rec.get("normalized") or {}),
+                    "_norm_notes": list(rec.get("_norm_notes", [])),
+                }
+            if isinstance(out_rec.get("normalized"), dict) and "curb_return_arc" in out_rec["normalized"]:
+                if not any(abs(b) > 1e-4 for b in c_bulges):
+                    out_rec["normalized"]["curb_return_arc"] = None
+            out_targets.append(out_rec)
+            chain_pts.append(c_pts)
+            chain_bulges.append(c_bulges)
+
+    # 2-pass post-sweep continuity gap closer on remaining open endpoints (0.3..8.5 ft)
+    active = [True] * len(out_targets)
+
+    def _rev_chain(pts_in: list[tuple[float, float]], b_in: list[float]) -> tuple[list[tuple[float, float]], list[float]]:
+        return list(reversed(pts_in)), [-float(b) for b in reversed(b_in[:-1])] + [0.0]
+
+    for _pass in range(2):
+        ep_grid: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for i, pts_i in enumerate(chain_pts):
+            if not active[i] or len(pts_i) < 2 or dist_ft(pts_i[0], pts_i[-1]) < 0.5:
+                continue
+            for ei in (0, -1):
+                ep = pts_i[ei]
+                ep_grid.setdefault((int(math.floor(ep[0] / 20.0)), int(math.floor(ep[1] / 20.0))), []).append((i, ei))
+        changed = False
+        for i in range(len(chain_pts)):
+            if not active[i] or len(chain_pts[i]) < 2 or dist_ft(chain_pts[i][0], chain_pts[i][-1]) < 0.5:
+                continue
+            for ei in (0, -1):
+                if not active[i]:
+                    break
+                pi = chain_pts[i][ei]
+                gx, gy = int(math.floor(pi[0] / 20.0)), int(math.floor(pi[1] / 20.0))
+                best = None
+                best_d = 8.51
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for j, ej in ep_grid.get((gx + dx, gy + dy), ()):
+                            if j == i or not active[j] or len(chain_pts[j]) < 2:
+                                continue
+                            pj = chain_pts[j][ej]
+                            d = dist_ft(pi, pj)
+                            if d < 0.3 or d >= best_d:
+                                continue
+                            if asset_type == "sidewalk" and curb_segs and curb_grid:
+                                if _segment_crosses_any(pi, pj, curb_segs, curb_grid):
+                                    continue
+                            best_d = d
+                            best = (j, ej)
+                if best is None:
+                    continue
+                j, ej = best
+                ci, bi = _rev_chain(chain_pts[i], chain_bulges[i]) if ei == 0 else (list(chain_pts[i]), list(chain_bulges[i]))
+                cj, bj = _rev_chain(chain_pts[j], chain_bulges[j]) if ej == -1 else (list(chain_pts[j]), list(chain_bulges[j]))
+
+                def _curb_ok(pa: tuple[float, float], pb: tuple[float, float]) -> bool:
+                    return not (asset_type == "sidewalk" and curb_segs and curb_grid and _segment_crosses_any(pa, pb, curb_segs, curb_grid))
+
+                is_fold = (
+                    (len(ci) >= 2 and angle_diff_deg(bearing_deg(ci[-2], ci[-1]), bearing_deg(ci[-1], cj[0]), undirected=False) >= 155.0)
+                    or (len(cj) >= 2 and angle_diff_deg(bearing_deg(ci[-1], cj[0]), bearing_deg(cj[0], cj[1]), undirected=False) >= 155.0)
+                )
+                if (not is_fold) and (not _is_dup_edge(ci[-1], cj[0])):
+                    _reg_edge(ci[-1], cj[0])
+                    chain_pts[i] = ci + cj
+                    chain_bulges[i] = bi[:-1] + [0.0] + bj
+                elif len(ci) >= 2 and abs(bi[-2]) <= 1e-4 and _curb_ok(ci[-2], cj[0]) and not _is_dup_edge(ci[-2], cj[0]):
+                    _reg_edge(ci[-2], cj[0])
+                    chain_pts[i] = ci[:-1] + cj
+                    chain_bulges[i] = bi[:-2] + [0.0] + bj
+                elif len(cj) >= 2 and abs(bj[0]) <= 1e-4 and _curb_ok(ci[-1], cj[1]) and not _is_dup_edge(ci[-1], cj[1]):
+                    _reg_edge(ci[-1], cj[1])
+                    chain_pts[i] = ci + cj[1:]
+                    chain_bulges[i] = bi[:-1] + [0.0] + bj[1:]
+                elif len(ci) >= 2 and len(cj) >= 2 and abs(bi[-2]) <= 1e-4 and abs(bj[0]) <= 1e-4:
+                    mid_p = (0.5 * (ci[-1][0] + cj[0][0]), 0.5 * (ci[-1][1] + cj[0][1]))
+                    if _curb_ok(ci[-2], mid_p) and _curb_ok(mid_p, cj[1]):
+                        chain_pts[i] = ci[:-1] + [mid_p] + cj[1:]
+                        chain_bulges[i] = bi[:-1] + [0.0] + bj[1:]
+                    else:
+                        continue
+                else:
+                    continue
+                active[j] = False
+                changed = True
+        if not changed:
+            break
+
+    final_out: list[dict[str, Any]] = []
+    for i, rec in enumerate(out_targets):
+        if not active[i] or len(chain_pts[i]) < 2:
+            continue
+        c_pts = chain_pts[i]
+        c_bulges = chain_bulges[i]
+        rec["geometry"] = {"type": "LineString", "coordinates": _to_ll(c_pts)}
+        rec["centroid_xy_ft"] = (sum(p[0] for p in c_pts) / len(c_pts), sum(p[1] for p in c_pts) / len(c_pts))
+        if isinstance(rec.get("normalized"), dict):
+            if "bulges" in rec["normalized"]:
+                rec["normalized"]["bulges"] = c_bulges
+            if "curb_return_arc" in rec["normalized"] and not any(abs(b) > 1e-4 for b in c_bulges):
+                rec["normalized"]["curb_return_arc"] = None
+        final_out.append(rec)
+
+    return others + final_out
 
 
 def _overhaul_back_of_sidewalk(
@@ -1270,15 +2048,18 @@ def _recreate_driveways(
     curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
     curb_grid: dict[tuple[int, int], list[int]] | None = None,
     sw_grid: dict[tuple[int, int], list[int]] | None = None,
-) -> None:
+) -> list[dict[str, Any]]:
     """Overhaul and recreate every driveway as straight 90-degree perpendicular lines between
-    the curb face and the back-of-sidewalk line, with LADOT Plate 13 bowtie diagonals."""
+    the curb face and the back-of-sidewalk line, with LADOT Plate 13 bowtie diagonals.
+    Returns driveway zone metadata for downstream ramp/furniture conflict checks."""
     if curb_segs is None:
         curb_segs = _flatten_curb_segments(curb_polylines)
     if curb_grid is None:
         curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     if sw_grid is None:
         sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
+
+    driveway_zones: list[dict[str, Any]] = []
 
     for a in assets:
         if a["asset_type"] != "curb":
@@ -1373,6 +2154,7 @@ def _recreate_driveways(
             [c2, s1],
         ]
         a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in lines_xy]}
+        a["centroid_xy_ft"] = (proj[0] + nx * (depth_ft * 0.5), proj[1] + ny * (depth_ft * 0.5))
         attrs["width_ft"] = width_ft
         attrs["depth_ft"] = depth_ft
         attrs["angle_curb_deg"] = 90.0
@@ -1390,6 +2172,18 @@ def _recreate_driveways(
             "color": "#FFFFFF",
             "aci": 7,
         }
+        driveway_zones.append({
+            "id": a["id"],
+            "proj": proj,
+            "tx": tx,
+            "ty": ty,
+            "nx": nx,
+            "ny": ny,
+            "half_w": half_w,
+            "depth_ft": depth_ft,
+        })
+
+    return driveway_zones
 
 
 def _normalize_curb_ramps(
@@ -1400,9 +2194,10 @@ def _normalize_curb_ramps(
     curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
     curb_grid: dict[tuple[int, int], list[int]] | None = None,
     sw_grid: dict[tuple[int, int], list[int]] | None = None,
+    driveway_zones: list[dict[str, Any]] | None = None,
 ) -> None:
-    """Snap every curb ramp to reach the curb face line cleanly (0.0 ft gap) and draw
-    proportional LA BOE S-442-4 / LADOT Plate 13 / ADA Ch. 4 plan geometry:
+    """Snap every curb ramp to reach the curb face line cleanly (0.0 ft gap), clear any overlap
+    with 90-deg driveways, and draw proportional LA BOE S-442-4 / LADOT Plate 13 / ADA Ch. 4 plan geometry:
       - 4.0 ft minimum clear ramp throat (ADA 48 in)
       - Ramp run depth scaled to actual local sidewalk width (6.0 ft standard 1:12 run on wide
         sidewalks >= 10 ft leaving >= 4.0 ft top landing; proportionally scaled down to 2.5-5.5 ft
@@ -1422,6 +2217,8 @@ def _normalize_curb_ramps(
             return hit[0]
         return pt
 
+    placed_ramp_pts: list[tuple[float, float]] = []
+
     for a in assets:
         if a["asset_type"] != "curb_ramp":
             continue
@@ -1431,9 +2228,45 @@ def _normalize_curb_ramps(
 
         lip_w = round_half(float(attrs.get("width_ft") or 4.0))
         lip_w = max(4.0, min(5.0, lip_w))
+        cleared_dwy = False
 
         if curb_hit is not None and curb_hit[3] <= 40.0:
             p_curb, (tx, ty), (nx, ny), snap_dist = curb_hit
+
+            # Clear any curb ramp that overlaps an active 90-degree driveway apron
+            if driveway_zones:
+                def _hits_any_dwy(pt: tuple[float, float]) -> dict[str, Any] | None:
+                    for dz in driveway_zones:
+                        ddx, ddy = pt[0] - dz["proj"][0], pt[1] - dz["proj"][1]
+                        da = ddx * dz["tx"] + ddy * dz["ty"]
+                        dp = ddx * dz["nx"] + ddy * dz["ny"]
+                        if abs(da) <= dz["half_w"] + 3.0 and -3.0 <= dp <= dz["depth_ft"] + 3.0:
+                            return dz
+                    return None
+
+                hit_d = _hits_any_dwy(p_curb)
+                if hit_d is not None:
+                    along = (p_curb[0] - hit_d["proj"][0]) * hit_d["tx"] + (p_curb[1] - hit_d["proj"][1]) * hit_d["ty"]
+                    s0 = 1.0 if along >= 0.0 else -1.0
+                    found_clear = None
+                    for sgn in (s0, -s0):
+                        for off_d in (hit_d["half_w"] + 5.5, hit_d["half_w"] + 8.0):
+                            cand = (hit_d["proj"][0] + sgn * hit_d["tx"] * off_d, hit_d["proj"][1] + sgn * hit_d["ty"] * off_d)
+                            new_hit = _nearest_curb_projection(cand, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=18.0)
+                            if (
+                                new_hit is not None
+                                and _hits_any_dwy(new_hit[0]) is None
+                                and not any(dist_ft(new_hit[0], rp) < 8.5 for rp in placed_ramp_pts)
+                            ):
+                                found_clear = new_hit
+                                break
+                        if found_clear is not None:
+                            break
+                    if found_clear is not None:
+                        p_curb, (tx, ty), (nx, ny), _ = found_clear
+                        snap_dist = dist_ft((cx, cy), p_curb)
+                        cleared_dwy = True
+
             nearby_sw = [sidewalk_segments[idx] for idx in _query_segment_grid(sw_grid, p_curb, 35.0, cell_ft=60.0)]
             best_dir = (nx, ny)
             sw_depth = 10.0
@@ -1519,6 +2352,8 @@ def _normalize_curb_ramps(
 
             a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
             a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
+            a["_curb_lip_xy"] = p_curb
+            placed_ramp_pts.append(p_curb)
             attrs["width_ft"] = lip_w
             attrs["depth_ft"] = depth_ft
             attrs["flare_width_ft"] = flare_w
@@ -1527,6 +2362,8 @@ def _normalize_curb_ramps(
             attrs["curb_gap_ft"] = 0.0
             attrs["snap_adjustment_ft"] = round_half(snap_dist)
             actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_proportional_scale"]
+            if cleared_dwy:
+                actions.append("curb_ramp_cleared_from_driveway")
         else:
             attrs["reaches_curb_line"] = False
             actions = ["curb_ramp_no_nearby_curb"]
@@ -1872,11 +2709,14 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
         if asset["geometry"]["type"] == "Point":
             cx, cy = asset["centroid_xy_ft"]
             hdg = float(attrs.get("bearing_deg") or 0.0)
-            w = round_half(float(attrs.get("width_ft") or 2.5))
+            max_w = float(attrs.pop("_sw_max_w", 99.0))
+            w = round_half(max(1.5, min(float(attrs.get("width_ft") or 2.5), max_w)))
             l = round_half(float(attrs.get("length_ft") or 3.5))
             rect = oriented_rectangle((cx, cy), l, w, hdg)
             asset["geometry"] = {"type": "Polygon", "coordinates": [_to_ll(rect)]}
             actions.append("oriented_cabinet_footprint_fitted")
+        else:
+            attrs.pop("_sw_max_w", None)
         std_ref = "LADOT CAD Standards Plate 10 & 15 (Controller Cabinet — E-SIGEQ, ACI 140)"
     elif atype == "sidewalk":
         state = attrs.get("presence_state", "present")
@@ -1903,14 +2743,16 @@ def _normalize_generic(asset: dict[str, Any]) -> None:
 
 
 def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Run full LADOT-standard engineering normalization across all 16 reconciled asset types
+    """Run full LADOT-standard engineering & plan-check inspector normalization across all 16 asset types
     in strict topological dependency order:
-      1. Bridge faded solid striping & deduplicate multi-source signs/ramps/driveways.
+      1. Bridge faded solid striping & pre-deduplicate multi-source signs/ramps/driveways.
       2. Deduplicate & stitch curbs into continuous polylines -> fit 0.5-ft return arcs.
       3. Deduplicate, stitch & close back-of-sidewalk corners with HARD ZERO-CROSSING curb guard.
-      4. Deduplicate & clip crosswalks cleanly between opposite curbs (1.0 ft inset).
-      5. Enforce strict non-crossing striping topology (zero curb crossings, zero perpendicular stripe crossings).
-      6. Normalize markings, crosswalks, generic civil/signal assets, 90-deg driveways, & S-442 curb ramps."""
+      4. Rebuild 90-degree driveways curb-to-sidewalk; snap & scale S-442 curb ramps clear of driveways.
+      5. Validate, orient, align & link crosswalks to curb ramps (ADA flags + phantom drop, 1.0 ft curb inset).
+      6. Enforce inspector placement rules (signal proximity, parkway snapping, driveway clearance, arrow dedup).
+      7. Enforce strict non-crossing striping topology (zero curb crossings, zero perpendicular stripe crossings).
+      8. Normalize markings, crosswalks, and generic civil/signal assets."""
     markings = [a for a in reconciled_assets if a["asset_type"] == "pavement_marking"]
     rest = [a for a in reconciled_assets if a["asset_type"] != "pavement_marking"]
 
@@ -1918,11 +2760,12 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     bridged_markings = _bridge_faded_solid_markings(markings)
     all_assets = _dedupe_point_and_derived_assets(bridged_markings + rest)
 
-    # 2. Deduplicate & stitch curbs into continuous polylines, then fit 0.5-ft circular return arcs
+    # 2. Deduplicate & stitch curbs into continuous polylines, fit 0.5-ft arcs, and sweep any post-fit duplicates
     all_assets = _dedupe_and_stitch_polylines(all_assets, "curb", max_gap_ft=8.5)
     for asset in all_assets:
         if asset["asset_type"] == "curb":
             _normalize_curb(asset)
+    all_assets = _sweep_duplicate_polyline_segments(all_assets, "curb")
 
     curb_assets = [
         a for a in all_assets
@@ -1933,32 +2776,50 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     curb_polylines = [p for p in (_sample_curb_xy(a) for a in curb_assets) if len(p) >= 2]
     curb_segs = _flatten_curb_segments(curb_polylines)
     curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
+    raw_curb_segs = [s for a in curb_assets for s in _polyline_segments_xy(a)]
+    raw_curb_grid = _build_segment_spatial_grid(raw_curb_segs, cell_ft=60.0)
     # Guard back-of-sidewalk against BOTH curved return arcs AND raw GeoJSON vertex chords
-    curb_guard_segs = list(curb_segs)
-    for a in curb_assets:
-        curb_guard_segs.extend(_polyline_segments_xy(a))
+    curb_guard_segs = list(curb_segs) + raw_curb_segs
     curb_guard_grid = _build_segment_spatial_grid(curb_guard_segs, cell_ft=60.0)
 
     # 3. Overhaul back-of-sidewalk: dedupe, stitch continuously, close corners — NEVER crossing a curb!
     all_assets = _overhaul_back_of_sidewalk(all_assets, curb_segs=curb_guard_segs, curb_grid=curb_guard_grid)
+    all_assets = _sweep_duplicate_polyline_segments(
+        all_assets, "sidewalk", curb_segs=curb_guard_segs, curb_grid=curb_guard_grid
+    )
     sidewalk_segments: list[tuple[tuple[float, float], tuple[float, float]]] = []
     for a in all_assets:
         if a["asset_type"] == "sidewalk" and a["attributes"].get("presence_state", "present") == "present":
             sidewalk_segments.extend(_polyline_segments_xy(a))
     sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
 
-    # 4. Deduplicate overlapping crosswalks (preferring Aerial CV) & clip cleanly between opposite curbs
-    all_assets = _dedupe_and_clip_crosswalks(all_assets, curb_segs, curb_grid)
+    # 4. Recreate driveways at 90 deg curb-to-sidewalk; snap & scale S-442 curb ramps clear of driveways
+    driveway_zones = _recreate_driveways(
+        all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid
+    )
+    _normalize_curb_ramps(
+        all_assets, curb_polylines, sidewalk_segments,
+        curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid, driveway_zones=driveway_zones
+    )
+
+    # 5. Validate, orient, align & link crosswalks to curb ramps (ADA missing-ramp flags, 1 per leg)
+    all_assets = _validate_and_align_crosswalks(all_assets, raw_curb_segs, raw_curb_grid, sidewalk_segments, sw_grid)
+
+    # 6. Enforce inspector placement rules (signal proximity, parkway snapping, driveway clearance, arrow dedup)
+    all_assets = _enforce_inspector_placement_rules(
+        all_assets, raw_curb_segs, raw_curb_grid, sidewalk_segments, sw_grid, driveway_zones
+    )
+
+    # 7. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
+    #    zero stop-bar gaps, zero DYCL floating gaps, zero striping x curb or striping x striping crossings
     bridged_markings = [a for a in all_assets if a["asset_type"] == "pavement_marking"]
     crosswalks = [a for a in all_assets if a["asset_type"] == "crosswalk"]
-
-    # 5. Enforce strict striping topology BEFORE offsetting DYCL pairs or dashing broken lines:
-    #    zero stop-bar gaps, zero DYCL floating gaps, zero striping x curb or striping x striping crossings
     _enforce_striping_topology(bridged_markings, crosswalks, curb_segs=curb_segs, curb_grid=curb_grid)
     all_assets = [a for a in all_assets if not a.pop("_drop_invalid", False)]
 
-    # 6. Normalize markings, crosswalks, and generic assets
+    # 8. Normalize markings, crosswalks, and generic assets
     for asset in all_assets:
+        asset.pop("_curb_lip_xy", None)
         atype = asset["asset_type"]
         if atype == "pavement_marking":
             _normalize_pavement_marking(asset)
@@ -1966,11 +2827,5 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
             _normalize_crosswalk(asset)
         elif atype not in ("curb", "curb_ramp"):
             _normalize_generic(asset)
-
-    # 7. Recreate driveways as straight 90-degree perpendicular wings from curb to back of sidewalk
-    _recreate_driveways(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
-
-    # 8. Snap curb ramps to reach the curb line cleanly & draw proportional LA BOE S-442 geometry
-    _normalize_curb_ramps(all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid)
 
     return all_assets

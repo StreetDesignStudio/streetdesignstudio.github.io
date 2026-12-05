@@ -52,9 +52,10 @@
     "sidewalk_state_confirmed_absent": 1,
     "sidewalk_state_occluded_unknown": 1,
     "sidewalk_state_present": 5,
+    "snapped_from_roadway_to_parkway": 2,
     "snapped_to_official_marking_block": 4,
     "snapped_to_parent_curb": 4,
-    "standardized_representation": 23,
+    "standardized_representation": 21,
     "stop_bar_closed_no_gap": 4,
     "stop_bar_continuous": 4,
     "stop_bar_gap_closed": 1,
@@ -63,6 +64,18 @@
     "validated_mutcd_catalog_sign": 4
   },
   "fitted_curb_returns": [
+    {
+      "id": "sds:curb:648782_184139:029b7364c9",
+      "corner": null,
+      "radius_ft": 20.0,
+      "raw_radius_ft": 19.88,
+      "fit_rmse_ft": 0.0,
+      "center_epsg2229_ft": [
+        6487803.0,
+        1841422.5
+      ],
+      "bulge": 0.416806
+    },
     {
       "id": "sds:curb:648793_184149:8a4ba51628",
       "corner": null,
@@ -74,18 +87,6 @@
         1841514.0
       ],
       "bulge": -0.416807
-    },
-    {
-      "id": "sds:curb:648794_184144:f50297cd59",
-      "corner": null,
-      "radius_ft": 25.0,
-      "raw_radius_ft": 24.88,
-      "fit_rmse_ft": 0.0,
-      "center_epsg2229_ft": [
-        6487896.0,
-        1841417.5
-      ],
-      "bulge": 0.416792
     },
     {
       "id": "sds:curb:648782_184154:b776b96e83",
@@ -100,16 +101,16 @@
       "bulge": -0.418417
     },
     {
-      "id": "sds:curb:648782_184139:029b7364c9",
+      "id": "sds:curb:648794_184144:f50297cd59",
       "corner": null,
-      "radius_ft": 20.0,
-      "raw_radius_ft": 19.88,
+      "radius_ft": 25.0,
+      "raw_radius_ft": 24.88,
       "fit_rmse_ft": 0.0,
       "center_epsg2229_ft": [
-        6487803.0,
-        1841422.5
+        6487896.0,
+        1841417.5
       ],
-      "bulge": 0.416806
+      "bulge": 0.416792
     }
   ],
   "sidewalk_states": {

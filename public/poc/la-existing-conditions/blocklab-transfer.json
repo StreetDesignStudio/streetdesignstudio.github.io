@@ -24,15 +24,33 @@
   "accuracyNote": "LADOT CAD layers (E-CURB, E-PL, E-STRP, E-SIGN, E-SIGEQ, E-SIGCIVIL) in CA State Plane Zone 5 feet (origin 6487847.0, 1841468.5). Preliminary reference drawing \u2014 verify in the field before construction.",
   "layers": [
     {
+      "name": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS"
+    },
+    {
+      "name": "E-CURB",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "linetype": "CONTINUOUS"
+    },
+    {
+      "name": "E-PL",
+      "color": "#FFFF00",
+      "aci": 2,
+      "linetype": "CONTINUOUS"
+    },
+    {
       "name": "E-STRP",
       "color": "#FF00FF",
       "aci": 6,
       "linetype": "CONTINUOUS"
     },
     {
-      "name": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
+      "name": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
       "linetype": "CONTINUOUS"
     },
     {
@@ -42,925 +60,19 @@
       "linetype": "DASHED"
     },
     {
-      "name": "E-PL-OCCLUDED",
-      "color": "#94A3B8",
-      "aci": 8,
-      "linetype": "DASHED"
-    },
-    {
-      "name": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "linetype": "CONTINUOUS"
-    },
-    {
       "name": "E-SIGN",
       "color": "#FFFFFF",
       "aci": 7,
       "linetype": "CONTINUOUS"
     },
     {
-      "name": "E-CURB",
-      "color": "#FF0000",
-      "aci": 1,
-      "linetype": "CONTINUOUS"
-    },
-    {
-      "name": "E-PL",
-      "color": "#FFFF00",
-      "aci": 2,
-      "linetype": "CONTINUOUS"
+      "name": "E-PL-OCCLUDED",
+      "color": "#94A3B8",
+      "aci": 8,
+      "linetype": "DASHED"
     }
   ],
   "items": [
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -130.01,
-          0.17
-        ],
-        [
-          -48.5,
-          0.19
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184147:d75a545e44",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.9
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -130.01,
-          -0.19
-        ],
-        [
-          -48.5,
-          -0.17
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184147:d75a545e44",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.9
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          48.5,
-          0.17
-        ],
-        [
-          130.01,
-          0.19
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648794_184147:a49a41e7e2",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.89
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          48.5,
-          -0.19
-        ],
-        [
-          130.01,
-          -0.17
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648794_184147:a49a41e7e2",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.89
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -0.19,
-          -104.99
-        ],
-        [
-          -0.18,
-          -50.48
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648785_184139:a11ba816c7",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.88
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          0.17,
-          -104.99
-        ],
-        [
-          0.18,
-          -50.48
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648785_184139:a11ba816c7",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.88
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -0.19,
-          48.47
-        ],
-        [
-          -0.17,
-          104.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648785_184155:2119c00aa8",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.88
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          0.18,
-          48.47
-        ],
-        [
-          0.19,
-          104.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648785_184155:2119c00aa8",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.88
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -47.01,
-          -25.0
-        ],
-        [
-          -46.98,
-          0.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648780_184145:31432e3b81",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.87
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          46.98,
-          -0.0
-        ],
-        [
-          47.01,
-          25.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648789_184148:7a8c74d02c",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.87
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          0.0,
-          -48.98
-        ],
-        [
-          22.99,
-          -49.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648786_184142:8672b964c3",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -23.0,
-          47.0
-        ],
-        [
-          -0.01,
-          46.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648784_184152:e63f74afb3",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "BIKELN",
-      "closed": false,
-      "pts": [
-        [
-          48.51,
-          20.01
-        ],
-        [
-          130.0,
-          19.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648791_184149:5edbfc3be9",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.79
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "BIKELN",
-      "closed": false,
-      "pts": [
-        [
-          -130.0,
-          -19.99
-        ],
-        [
-          -48.51,
-          -20.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648774_184145:ba75e4ca60",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": null,
-        "confidence": 0.77
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "pt": [
-        -65.99,
-        -5.01
-      ],
-      "label": "CT-A24A-TYPE-IV-L",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648778_184146:d3d3305004",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": "CT-A24A-TYPE-IV-L",
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "pt": [
-        65.99,
-        5.01
-      ],
-      "label": "CT-A24A-TYPE-IV-L",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648791_184147:f54dc1fa8e",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": "CT-A24A-TYPE-IV-L",
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "pt": [
-        -66.01,
-        -15.02
-      ],
-      "label": "CT-A24A-TYPE-I-18FT",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648778_184145:82fb6bd5e9",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": "CT-A24A-TYPE-I-18FT",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "pt": [
-        -66.0,
-        -22.99
-      ],
-      "label": "CT-A24C-BIKE-SYMBOL",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648778_184145:0d48741091",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
-        "catalogBlockId": "CT-A24C-BIKE-SYMBOL",
-        "confidence": 0.84
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -130.0,
-          -9.98
-        ],
-        [
-          -123.01,
-          -10.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.83
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -106.01,
-          -10.01
-        ],
-        [
-          -99.02,
-          -9.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.83
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -81.99,
-          -9.99
-        ],
-        [
-          -75.0,
-          -10.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.83
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -58.0,
-          -10.01
-        ],
-        [
-          -51.0,
-          -9.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.83
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          48.52,
-          10.0
-        ],
-        [
-          55.52,
-          9.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.82
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          72.51,
-          9.98
-        ],
-        [
-          79.51,
-          10.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.82
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          96.53,
-          9.99
-        ],
-        [
-          103.53,
-          9.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.82
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          120.52,
-          9.97
-        ],
-        [
-          127.52,
-          9.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.82
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          12.01,
-          -104.98
-        ],
-        [
-          12.0,
-          -98.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.81
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          12.01,
-          -81.0
-        ],
-        [
-          12.0,
-          -73.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.81
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          11.98,
-          -56.98
-        ],
-        [
-          11.99,
-          -52.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.81
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -11.99,
-          52.0
-        ],
-        [
-          -12.0,
-          58.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -11.99,
-          75.98
-        ],
-        [
-          -12.01,
-          83.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-STRP",
-      "color": "#FF00FF",
-      "aci": 6,
-      "linetype": "LANELN",
-      "closed": false,
-      "pts": [
-        [
-          -12.03,
-          100.0
-        ],
-        [
-          -12.01,
-          104.98
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
-        "assetType": "pavement_marking",
-        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
-        "catalogBlockId": null,
-        "confidence": 0.8
-      }
-    },
     {
       "kind": "point",
       "layer": "E-SIGEQ",
@@ -1035,787 +147,6 @@
         "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
         "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
         "confidence": 0.96
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-PL-ABSENT",
-      "color": "#F97316",
-      "aci": 30,
-      "linetype": "DASHED",
-      "closed": false,
-      "pts": [
-        [
-          -34.0,
-          55.0
-        ],
-        [
-          -34.0,
-          105.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:sidewalk:648781_184155:f995438a08",
-        "assetType": "sidewalk",
-        "standardRef": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-        "catalogBlockId": null,
-        "confidence": 0.75
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-PL-OCCLUDED",
-      "color": "#94A3B8",
-      "aci": 8,
-      "linetype": "DASHED",
-      "closed": false,
-      "pts": [
-        [
-          34.01,
-          -55.0
-        ],
-        [
-          34.01,
-          -105.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:sidewalk:648788_184139:db49c98fd2",
-        "assetType": "sidewalk",
-        "standardRef": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
-        "catalogBlockId": null,
-        "confidence": 0.35
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -78.01,
-        -30.02
-      ],
-      "label": "SV-FIRE-HYDRANT-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:fire_hydrant:648777_184144:4695d9a9a0",
-        "assetType": "fire_hydrant",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-FIRE-HYDRANT-DYN",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        82.01,
-        30.01
-      ],
-      "label": "SV-FIRE-HYDRANT-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:fire_hydrant:648793_184150:f41f659e73",
-        "assetType": "fire_hydrant",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-FIRE-HYDRANT-DYN",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -95.01,
-        30.0
-      ],
-      "label": "SV-STREET-LIGHT-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:streetlight:648775_184150:1675ca4e36",
-        "assetType": "streetlight",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-STREET-LIGHT-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        95.01,
-        -30.0
-      ],
-      "label": "SV-STREET-LIGHT-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:streetlight:648794_184144:890bdd4dc1",
-        "assetType": "streetlight",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-STREET-LIGHT-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -28.0,
-        81.99
-      ],
-      "label": "SV-STREET-LIGHT-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:streetlight:648782_184155:86b67c1906",
-        "assetType": "streetlight",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-STREET-LIGHT-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -114.0,
-        -30.98
-      ],
-      "label": "SV-UTILITY-POLE-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:utility_pole:648773_184144:ae33a61783",
-        "assetType": "utility_pole",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-UTILITY-POLE-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGCIVIL",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        114.0,
-        30.98
-      ],
-      "label": "SV-UTILITY-POLE-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:utility_pole:648796_184150:3e08f97124",
-        "assetType": "utility_pole",
-        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
-        "catalogBlockId": "SV-UTILITY-POLE-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -63.99,
-        -28.99
-      ],
-      "label": "SN-SIGN-POST-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:signpost:648778_184144:4804071756",
-        "assetType": "signpost",
-        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
-        "catalogBlockId": "SN-SIGN-POST-DYN",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        66.01,
-        28.99
-      ],
-      "label": "SN-SIGN-POST-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:signpost:648791_184150:382aa58c8d",
-        "assetType": "signpost",
-        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
-        "catalogBlockId": "SN-SIGN-POST-DYN",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        28.01,
-        -68.01
-      ],
-      "label": "SN-SIGN-POST-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:signpost:648788_184140:8eab9908ba",
-        "assetType": "signpost",
-        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
-        "catalogBlockId": "SN-SIGN-POST-DYN",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        30.0,
-        31.01
-      ],
-      "label": "SG-PED-HEAD-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pedestrian_signal_equipment:648788_184150:91a645d620",
-        "assetType": "pedestrian_signal_equipment",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-PED-HEAD-DYN",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        -30.0,
-        -31.01
-      ],
-      "label": "SG-PED-HEAD-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pedestrian_signal_equipment:648782_184144:5adf392c02",
-        "assetType": "pedestrian_signal_equipment",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-PED-HEAD-DYN",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        -30.0,
-        33.99
-      ],
-      "label": "SG-PED-PUSH-BUTTON-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pedestrian_signal_equipment:648782_184150:ebba978c46",
-        "assetType": "pedestrian_signal_equipment",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-PED-PUSH-BUTTON-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        32.0,
-        -33.99
-      ],
-      "label": "SG-PED-PUSH-BUTTON-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:pedestrian_signal_equipment:648788_184143:bf845ccebc",
-        "assetType": "pedestrian_signal_equipment",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-PED-PUSH-BUTTON-DYN",
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "linetype": "CONTINUOUS",
-      "closed": true,
-      "pts": [
-        [
-          42.74,
-          38.25
-        ],
-        [
-          42.75,
-          41.75
-        ],
-        [
-          45.24,
-          41.74
-        ],
-        [
-          45.23,
-          38.25
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0,
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_cabinet:648789_184151:bd020533b9",
-        "assetType": "traffic_signal_cabinet",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Controller Cabinet \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "CT-ES1B-NCNTRLCAB",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          31.01,
-          33.01
-        ],
-        [
-          31.0,
-          -8.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:mast_arm:648788_184148:b16442d8d0",
-        "assetType": "mast_arm",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -31.01,
-          -33.01
-        ],
-        [
-          -31.0,
-          8.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:mast_arm:648782_184146:214e54ef9d",
-        "assetType": "mast_arm",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -31.0,
-          33.01
-        ],
-        [
-          12.01,
-          33.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:mast_arm:648784_184150:8c15f2a37e",
-        "assetType": "mast_arm",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-        "confidence": 0.84
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          32.99,
-          -35.02
-        ],
-        [
-          -11.99,
-          -35.02
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:mast_arm:648786_184143:852f8e958e",
-        "assetType": "mast_arm",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
-        "confidence": 0.84
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        31.0,
-        -2.01
-      ],
-      "label": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_head:648788_184147:496c225997",
-        "assetType": "traffic_signal_head",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-        "confidence": 0.87
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        -31.0,
-        2.01
-      ],
-      "label": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_head:648781_184147:0f64bfd61d",
-        "assetType": "traffic_signal_head",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
-        "confidence": 0.86
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        31.0,
-        14.01
-      ],
-      "label": "SG-VEHICLE-HEAD-RYG-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_head:648788_184148:e1bbcf2c17",
-        "assetType": "traffic_signal_head",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        3.99,
-        33.01
-      ],
-      "label": "SG-VEHICLE-HEAD-RYG-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_head:648785_184150:e7bba0f837",
-        "assetType": "traffic_signal_head",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGEQ",
-      "color": "#00A5DD",
-      "aci": 140,
-      "pt": [
-        -3.99,
-        -35.02
-      ],
-      "label": "SG-VEHICLE-HEAD-RYG-DYN",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:traffic_signal_head:648784_184144:97c6048c07",
-        "assetType": "traffic_signal_head",
-        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
-        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-CURB",
-      "color": "#FF0000",
-      "aci": 1,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -68.01,
-          -26.02
-        ],
-        [
-          -60.01,
-          -26.06
-        ],
-        [
-          -44.0,
-          -25.99
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:curb_color:648779_184144:a1ef11a1ea",
-        "assetType": "curb_color",
-        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
-        "catalogBlockId": null,
-        "confidence": 0.85
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-CURB",
-      "color": "#FF0000",
-      "aci": 1,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          44.01,
-          25.99
-        ],
-        [
-          72.0,
-          25.96
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:curb_color:648791_184149:f0bdae10f7",
-        "assetType": "curb_color",
-        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
-        "catalogBlockId": null,
-        "confidence": 0.84
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-CURB",
-      "color": "#EAB308",
-      "aci": 2,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          -107.98,
-          -25.95
-        ],
-        [
-          -90.0,
-          -25.91
-        ],
-        [
-          -72.01,
-          -26.0
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:curb_color:648776_184144:eaab8b062b",
-        "assetType": "curb_color",
-        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
-        "catalogBlockId": null,
-        "confidence": 0.82
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-CURB",
-      "color": "#22C55E",
-      "aci": 3,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          76.0,
-          25.96
-        ],
-        [
-          88.0,
-          25.95
-        ],
-        [
-          105.99,
-          25.97
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:curb_color:648794_184149:8056943103",
-        "assetType": "curb_color",
-        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
-        "catalogBlockId": null,
-        "confidence": 0.8
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -63.2,
-        -28.6
-      ],
-      "label": "R2-1",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:mutcd_sign:648778_184144:647d21112a",
-        "assetType": "mutcd_sign",
-        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R2-1)",
-        "catalogBlockId": "SIGN-R2-1",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        -63.5,
-        -29.4
-      ],
-      "label": "R3-17",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:mutcd_sign:648778_184144:2005b7e82e",
-        "assetType": "mutcd_sign",
-        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R3-17)",
-        "catalogBlockId": "SIGN-R3-17",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        65.5,
-        29.28
-      ],
-      "label": "W11-2",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:mutcd_sign:648791_184150:01c8d634bc",
-        "assetType": "mutcd_sign",
-        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (W11-2)",
-        "catalogBlockId": "SIGN-W11-2",
-        "confidence": 0.72
-      }
-    },
-    {
-      "kind": "point",
-      "layer": "E-SIGN",
-      "color": "#FFFFFF",
-      "aci": 7,
-      "pt": [
-        28.4,
-        -67.61
-      ],
-      "label": "R6-1",
-      "size": 2.2,
-      "assetMeta": {
-        "assetId": "sds:mutcd_sign:648788_184140:2750c5e98c",
-        "assetType": "mutcd_sign",
-        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R6-1)",
-        "catalogBlockId": "SIGN-R6-1",
-        "confidence": 0.72
       }
     },
     {
@@ -3134,6 +1465,45 @@
       "closed": false,
       "pts": [
         [
+          -24.0,
+          -105.01
+        ],
+        [
+          -24.01,
+          -46.01
+        ],
+        [
+          -43.99,
+          -25.99
+        ],
+        [
+          -130.01,
+          -26.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.416806,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:curb:648782_184139:029b7364c9",
+        "assetType": "curb",
+        "standardRef": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
+        "catalogBlockId": null,
+        "confidence": 0.96
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-CURB",
+      "color": "#00FFFF",
+      "aci": 4,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
           130.01,
           26.0
         ],
@@ -3158,45 +1528,6 @@
       ],
       "assetMeta": {
         "assetId": "sds:curb:648793_184149:8a4ba51628",
-        "assetType": "curb",
-        "standardRef": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
-        "catalogBlockId": null,
-        "confidence": 0.96
-      }
-    },
-    {
-      "kind": "polygon",
-      "layer": "E-CURB",
-      "color": "#00FFFF",
-      "aci": 4,
-      "linetype": "CONTINUOUS",
-      "closed": false,
-      "pts": [
-        [
-          130.01,
-          -26.01
-        ],
-        [
-          49.01,
-          -25.99
-        ],
-        [
-          23.99,
-          -51.01
-        ],
-        [
-          24.01,
-          -105.01
-        ]
-      ],
-      "bulges": [
-        0.0,
-        0.416792,
-        0.0,
-        0.0
-      ],
-      "assetMeta": {
-        "assetId": "sds:curb:648794_184144:f50297cd59",
         "assetType": "curb",
         "standardRef": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
         "catalogBlockId": null,
@@ -3251,30 +1582,30 @@
       "closed": false,
       "pts": [
         [
-          -24.0,
-          -105.01
+          130.01,
+          -26.01
         ],
         [
-          -24.01,
-          -46.01
-        ],
-        [
-          -43.99,
+          49.01,
           -25.99
         ],
         [
-          -130.01,
-          -26.0
+          23.99,
+          -51.01
+        ],
+        [
+          24.01,
+          -105.01
         ]
       ],
       "bulges": [
         0.0,
-        0.416806,
+        0.416792,
         0.0,
         0.0
       ],
       "assetMeta": {
-        "assetId": "sds:curb:648782_184139:029b7364c9",
+        "assetId": "sds:curb:648794_184144:f50297cd59",
         "assetType": "curb",
         "standardRef": "LADOT CAD Standards Plate 8 / LA BOE S-410 (Concrete Curb \u2014 E-CURB, Cyan ACI 4)",
         "catalogBlockId": null,
@@ -3446,20 +1777,20 @@
       "filled": true,
       "pts": [
         [
-          -40.96,
-          -29.45
+          -39.51,
+          -31.02
         ],
         [
-          -30.97,
-          -29.44
+          -29.52,
+          -31.04
         ],
         [
-          -30.97,
-          -31.44
+          -29.52,
+          -33.01
         ],
         [
-          -40.97,
-          -31.45
+          -39.52,
+          -33.02
         ]
       ],
       "bulges": [
@@ -3486,20 +1817,20 @@
       "filled": true,
       "pts": [
         [
-          -40.98,
-          -24.39
+          -39.53,
+          -26.11
         ],
         [
-          -30.99,
-          -24.38
+          -29.54,
+          -26.09
         ],
         [
-          -30.99,
-          -26.38
+          -29.51,
+          -28.1
         ],
         [
-          -40.99,
-          -26.39
+          -39.54,
+          -28.11
         ]
       ],
       "bulges": [
@@ -3526,20 +1857,20 @@
       "filled": true,
       "pts": [
         [
-          -40.97,
-          -19.3
+          -39.52,
+          -21.16
         ],
         [
-          -30.97,
-          -19.29
+          -29.52,
+          -21.18
         ],
         [
-          -30.98,
-          -21.29
+          -29.53,
+          -23.18
         ],
         [
-          -40.98,
-          -21.3
+          -39.53,
+          -23.16
         ]
       ],
       "bulges": [
@@ -3566,20 +1897,20 @@
       "filled": true,
       "pts": [
         [
-          -40.99,
-          -14.24
+          -39.51,
+          -16.24
         ],
         [
-          -30.99,
-          -14.23
-        ],
-        [
-          -30.97,
+          -29.51,
           -16.23
         ],
         [
-          -40.99,
-          -16.24
+          -29.52,
+          -18.23
+        ],
+        [
+          -39.51,
+          -18.25
         ]
       ],
       "bulges": [
@@ -3606,20 +1937,20 @@
       "filled": true,
       "pts": [
         [
-          -40.98,
-          -9.14
+          -39.53,
+          -11.29
         ],
         [
-          -30.98,
-          -9.13
+          -29.53,
+          -11.32
         ],
         [
-          -30.98,
-          -11.13
+          -29.51,
+          -13.32
         ],
         [
-          -40.98,
-          -11.15
+          -39.53,
+          -13.3
         ]
       ],
       "bulges": [
@@ -3646,20 +1977,20 @@
       "filled": true,
       "pts": [
         [
-          -40.99,
-          -4.09
+          -39.52,
+          -6.38
         ],
         [
-          -31.0,
-          -4.07
+          -29.52,
+          -6.37
         ],
         [
-          -30.97,
-          -6.08
+          -29.52,
+          -8.37
         ],
         [
-          -41.0,
-          -6.09
+          -39.52,
+          -8.38
         ]
       ],
       "bulges": [
@@ -3686,20 +2017,20 @@
       "filled": true,
       "pts": [
         [
-          -40.98,
-          1.01
+          -39.5,
+          -1.47
         ],
         [
-          -30.99,
-          1.02
+          -29.51,
+          -1.46
         ],
         [
-          -30.99,
-          -0.98
+          -29.51,
+          -3.46
         ],
         [
-          -40.99,
-          -0.99
+          -39.51,
+          -3.43
         ]
       ],
       "bulges": [
@@ -3726,20 +2057,20 @@
       "filled": true,
       "pts": [
         [
-          -41.0,
-          6.07
+          -39.52,
+          3.48
         ],
         [
-          -30.97,
-          6.08
+          -29.53,
+          3.49
         ],
         [
-          -30.98,
-          4.08
+          -29.53,
+          1.49
         ],
         [
-          -40.97,
-          4.07
+          -39.53,
+          1.48
         ]
       ],
       "bulges": [
@@ -3766,20 +2097,20 @@
       "filled": true,
       "pts": [
         [
-          -40.99,
-          11.16
+          -39.51,
+          8.39
         ],
         [
-          -30.99,
-          11.17
+          -29.51,
+          8.41
         ],
         [
-          -31.0,
-          9.17
+          -29.52,
+          6.4
         ],
         [
-          -40.99,
-          9.16
+          -39.51,
+          6.39
         ]
       ],
       "bulges": [
@@ -3806,20 +2137,20 @@
       "filled": true,
       "pts": [
         [
-          -41.01,
-          16.22
+          -39.53,
+          13.34
         ],
         [
-          -30.98,
-          16.23
+          -29.5,
+          13.32
         ],
         [
-          -30.98,
-          14.23
+          -29.51,
+          11.32
         ],
         [
-          -40.98,
-          14.22
+          -39.5,
+          11.34
         ]
       ],
       "bulges": [
@@ -3846,20 +2177,20 @@
       "filled": true,
       "pts": [
         [
-          -40.99,
-          21.32
+          -39.52,
+          18.26
         ],
         [
-          -31.0,
-          21.33
+          -29.52,
+          18.27
         ],
         [
-          -31.0,
-          19.33
+          -29.52,
+          16.27
         ],
         [
-          -41.0,
-          19.31
+          -39.52,
+          16.25
         ]
       ],
       "bulges": [
@@ -3886,20 +2217,20 @@
       "filled": true,
       "pts": [
         [
-          -40.98,
-          26.37
+          -39.5,
+          23.2
         ],
         [
-          -30.98,
-          26.39
+          -29.51,
+          23.18
         ],
         [
-          -30.99,
-          24.39
+          -29.51,
+          21.18
         ],
         [
-          -40.99,
-          24.37
+          -39.51,
+          21.2
         ]
       ],
       "bulges": [
@@ -3926,20 +2257,20 @@
       "filled": true,
       "pts": [
         [
-          -41.0,
-          31.47
+          -39.52,
+          28.12
         ],
         [
-          -31.0,
-          31.48
+          -29.5,
+          28.13
         ],
         [
-          -31.01,
-          29.48
+          -29.5,
+          26.13
         ],
         [
-          -41.0,
-          29.47
+          -39.5,
+          26.12
         ]
       ],
       "bulges": [
@@ -3966,20 +2297,60 @@
       "filled": true,
       "pts": [
         [
-          31.0,
-          -34.47
+          -39.51,
+          33.03
         ],
         [
-          40.99,
-          -34.45
+          -29.51,
+          33.04
         ],
         [
-          40.99,
-          -36.46
+          -29.52,
+          31.04
         ],
         [
-          30.99,
-          -36.47
+          -39.52,
+          31.07
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:crosswalk:648781_184147:0429b0a61d",
+        "assetType": "crosswalk",
+        "standardRef": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
+        "catalogBlockId": null,
+        "confidence": 0.92
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": true,
+      "filled": true,
+      "pts": [
+        [
+          33.52,
+          -31.96
+        ],
+        [
+          43.51,
+          -31.95
+        ],
+        [
+          43.51,
+          -33.95
+        ],
+        [
+          33.51,
+          -33.96
         ]
       ],
       "bulges": [
@@ -4006,20 +2377,20 @@
       "filled": true,
       "pts": [
         [
-          30.98,
-          -29.41
+          33.5,
+          -26.9
         ],
         [
-          40.97,
-          -29.39
+          43.49,
+          -26.89
         ],
         [
-          41.0,
-          -31.4
+          43.49,
+          -28.89
         ],
         [
-          30.97,
-          -31.41
+          33.49,
+          -28.9
         ]
       ],
       "bulges": [
@@ -4046,20 +2417,20 @@
       "filled": true,
       "pts": [
         [
-          30.99,
-          -24.31
+          33.51,
+          -21.81
         ],
         [
-          40.99,
-          -24.34
+          43.51,
+          -21.8
         ],
         [
-          40.98,
-          -26.34
+          43.5,
+          -23.8
         ],
         [
-          30.98,
-          -26.31
+          33.51,
+          -23.81
         ]
       ],
       "bulges": [
@@ -4086,20 +2457,20 @@
       "filled": true,
       "pts": [
         [
-          30.97,
-          -19.25
+          33.49,
+          -16.75
         ],
         [
-          40.97,
-          -19.24
+          43.49,
+          -16.74
         ],
         [
-          40.99,
-          -21.24
+          43.51,
+          -18.74
         ],
         [
-          31.0,
-          -21.26
+          33.49,
+          -18.75
         ]
       ],
       "bulges": [
@@ -4126,20 +2497,20 @@
       "filled": true,
       "pts": [
         [
-          30.98,
-          -14.2
+          33.5,
+          -11.65
         ],
         [
-          40.98,
-          -14.18
+          43.5,
+          -11.64
         ],
         [
-          40.98,
-          -16.18
+          43.5,
+          -13.64
         ],
         [
-          30.98,
-          -16.2
+          33.5,
+          -13.66
         ]
       ],
       "bulges": [
@@ -4166,20 +2537,20 @@
       "filled": true,
       "pts": [
         [
-          30.97,
-          -9.1
+          33.49,
+          -6.6
         ],
         [
-          40.99,
-          -9.12
+          43.48,
+          -6.58
         ],
         [
-          40.99,
-          -11.13
+          43.51,
+          -8.58
         ],
         [
-          30.99,
-          -11.1
+          33.48,
+          -8.6
         ]
       ],
       "bulges": [
@@ -4206,20 +2577,20 @@
       "filled": true,
       "pts": [
         [
-          30.98,
-          -4.04
+          33.5,
+          -1.5
         ],
         [
-          40.97,
-          -4.03
+          43.49,
+          -1.49
         ],
         [
-          40.97,
-          -6.03
+          43.49,
+          -3.49
         ],
         [
-          30.97,
-          -6.04
+          33.49,
+          -3.5
         ]
       ],
       "bulges": [
@@ -4246,20 +2617,20 @@
       "filled": true,
       "pts": [
         [
-          30.99,
-          1.02
+          33.48,
+          3.56
         ],
         [
-          40.99,
-          1.03
+          43.51,
+          3.57
         ],
         [
-          40.98,
-          -0.97
+          43.5,
+          1.57
         ],
         [
-          30.99,
-          -0.98
+          33.51,
+          1.56
         ]
       ],
       "bulges": [
@@ -4286,20 +2657,20 @@
       "filled": true,
       "pts": [
         [
-          30.97,
-          6.11
+          33.49,
+          8.65
         ],
         [
-          40.97,
-          6.09
+          43.49,
+          8.67
         ],
         [
-          40.99,
-          4.09
+          43.48,
+          6.66
         ],
         [
-          30.97,
-          4.11
+          33.49,
+          6.65
         ]
       ],
       "bulges": [
@@ -4326,20 +2697,20 @@
       "filled": true,
       "pts": [
         [
-          30.98,
-          11.17
+          33.47,
+          13.71
         ],
         [
-          40.98,
-          11.18
+          43.5,
+          13.72
         ],
         [
-          40.98,
-          9.18
+          43.5,
+          11.72
         ],
         [
-          30.98,
-          9.17
+          33.5,
+          11.71
         ]
       ],
       "bulges": [
@@ -4366,20 +2737,20 @@
       "filled": true,
       "pts": [
         [
-          30.97,
-          16.23
+          33.49,
+          18.81
         ],
         [
-          40.96,
-          16.24
+          43.48,
+          18.82
         ],
         [
-          40.99,
-          14.24
+          43.48,
+          16.82
         ],
         [
-          30.99,
-          14.23
+          33.48,
+          16.8
         ]
       ],
       "bulges": [
@@ -4406,20 +2777,20 @@
       "filled": true,
       "pts": [
         [
-          30.98,
-          21.32
+          33.5,
+          23.86
         ],
         [
-          40.98,
-          21.3
+          43.5,
+          23.88
         ],
         [
-          40.97,
-          19.3
+          43.49,
+          21.88
         ],
         [
-          30.97,
-          19.32
+          33.49,
+          21.86
         ]
       ],
       "bulges": [
@@ -4446,20 +2817,20 @@
       "filled": true,
       "pts": [
         [
-          30.96,
-          26.38
+          33.48,
+          28.96
         ],
         [
-          40.99,
-          26.39
+          43.48,
+          28.97
         ],
         [
-          40.98,
-          24.39
+          43.47,
+          26.97
         ],
         [
-          30.99,
-          24.38
+          33.48,
+          26.96
         ]
       ],
       "bulges": [
@@ -4482,38 +2853,114 @@
       "color": "#FF00FF",
       "aci": 6,
       "linetype": "CONTINUOUS",
-      "closed": true,
-      "filled": true,
+      "closed": false,
       "pts": [
         [
-          30.97,
-          31.44
+          -130.01,
+          0.17
         ],
         [
-          40.97,
-          31.45
-        ],
-        [
-          40.96,
-          29.45
-        ],
-        [
-          30.97,
-          29.44
+          -48.5,
+          0.19
         ]
       ],
       "bulges": [
         0.0,
-        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648776_184147:d75a545e44",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.9
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -130.01,
+          -0.19
+        ],
+        [
+          -48.5,
+          -0.17
+        ]
+      ],
+      "bulges": [
         0.0,
         0.0
       ],
       "assetMeta": {
-        "assetId": "sds:crosswalk:648788_184147:df86f5af49",
-        "assetType": "crosswalk",
-        "standardRef": "LADOT S-481.1 / CAD Standards Plate 9 (Continental 24-in bars \u2014 E-STRP)",
+        "assetId": "sds:pavement_marking:648776_184147:d75a545e44",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
         "catalogBlockId": null,
-        "confidence": 0.92
+        "confidence": 0.9
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          48.5,
+          0.17
+        ],
+        [
+          130.01,
+          0.19
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648794_184147:a49a41e7e2",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.89
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          48.5,
+          -0.19
+        ],
+        [
+          130.01,
+          -0.17
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648794_184147:a49a41e7e2",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.89
       }
     },
     {
@@ -4526,20 +2973,20 @@
       "filled": true,
       "pts": [
         [
-          -31.0,
-          43.49
+          -30.49,
+          44.0
         ],
         [
-          31.0,
-          43.52
+          30.49,
+          44.0
         ],
         [
-          31.0,
-          42.54
+          30.52,
+          43.01
         ],
         [
-          -31.01,
-          42.51
+          -30.49,
+          43.02
         ]
       ],
       "bulges": [
@@ -4566,20 +3013,20 @@
       "filled": true,
       "pts": [
         [
-          -31.0,
-          33.48
+          -30.51,
+          33.99
         ],
         [
-          31.01,
-          33.51
+          30.49,
+          33.99
         ],
         [
-          31.01,
-          32.53
+          30.49,
+          33.01
         ],
         [
-          -31.0,
-          32.5
+          -30.48,
+          33.01
         ]
       ],
       "bulges": [
@@ -4606,20 +3053,20 @@
       "filled": true,
       "pts": [
         [
-          -29.01,
-          -34.5
+          -32.0,
+          -31.51
         ],
         [
-          33.99,
-          -34.51
+          36.97,
+          -31.5
         ],
         [
-          33.99,
-          -35.49
+          37.0,
+          -32.48
         ],
         [
-          -29.01,
-          -35.48
+          -32.01,
+          -32.49
         ]
       ],
       "bulges": [
@@ -4646,20 +3093,20 @@
       "filled": true,
       "pts": [
         [
-          -29.01,
-          -44.51
+          -32.03,
+          -41.52
         ],
         [
-          34.0,
-          -44.52
+          36.98,
+          -41.5
         ],
         [
-          34.0,
-          -45.5
+          36.97,
+          -42.49
         ],
         [
-          -29.01,
-          -45.49
+          -32.0,
+          -42.5
         ]
       ],
       "bulges": [
@@ -4674,6 +3121,1559 @@
         "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Transverse 12-in lines \u2014 E-STRP)",
         "catalogBlockId": null,
         "confidence": 0.89
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -0.19,
+          -104.99
+        ],
+        [
+          -0.18,
+          -50.48
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648785_184139:a11ba816c7",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.88
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          0.17,
+          -104.99
+        ],
+        [
+          0.18,
+          -50.48
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648785_184139:a11ba816c7",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.88
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -0.19,
+          48.47
+        ],
+        [
+          -0.17,
+          104.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648785_184155:2119c00aa8",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.88
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          0.18,
+          48.47
+        ],
+        [
+          0.19,
+          104.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648785_184155:2119c00aa8",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 21/22 (DYCL \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.88
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -47.01,
+          -25.0
+        ],
+        [
+          -46.98,
+          0.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648780_184145:31432e3b81",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.87
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          46.98,
+          -0.0
+        ],
+        [
+          47.01,
+          25.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648789_184148:7a8c74d02c",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.87
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        31.0,
+        -2.01
+      ],
+      "label": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_head:648788_184147:496c225997",
+        "assetType": "traffic_signal_head",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+        "confidence": 0.87
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          0.0,
+          -48.98
+        ],
+        [
+          22.99,
+          -49.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648786_184142:8672b964c3",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -23.0,
+          47.0
+        ],
+        [
+          -0.01,
+          46.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648784_184152:e63f74afb3",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT S-481.0 / CAD Standards Plate 9 (Limit Line \u2014 E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          31.01,
+          33.01
+        ],
+        [
+          31.0,
+          -8.01
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:mast_arm:648788_184148:b16442d8d0",
+        "assetType": "mast_arm",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -31.01,
+          -33.01
+        ],
+        [
+          -31.0,
+          8.01
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:mast_arm:648782_184146:214e54ef9d",
+        "assetType": "mast_arm",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        -31.0,
+        2.01
+      ],
+      "label": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_head:648781_184147:0f64bfd61d",
+        "assetType": "traffic_signal_head",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-ARROWS-DYN",
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -78.01,
+        -30.02
+      ],
+      "label": "SV-FIRE-HYDRANT-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:fire_hydrant:648777_184144:4695d9a9a0",
+        "assetType": "fire_hydrant",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-FIRE-HYDRANT-DYN",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        82.01,
+        30.01
+      ],
+      "label": "SV-FIRE-HYDRANT-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:fire_hydrant:648793_184150:f41f659e73",
+        "assetType": "fire_hydrant",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-FIRE-HYDRANT-DYN",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        31.0,
+        14.01
+      ],
+      "label": "SG-VEHICLE-HEAD-RYG-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_head:648788_184148:e1bbcf2c17",
+        "assetType": "traffic_signal_head",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        3.99,
+        33.01
+      ],
+      "label": "SG-VEHICLE-HEAD-RYG-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_head:648785_184150:e7bba0f837",
+        "assetType": "traffic_signal_head",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        -3.99,
+        -35.02
+      ],
+      "label": "SG-VEHICLE-HEAD-RYG-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_head:648784_184144:97c6048c07",
+        "assetType": "traffic_signal_head",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-VEHICLE-HEAD-RYG-DYN",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-CURB",
+      "color": "#FF0000",
+      "aci": 1,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -68.01,
+          -26.02
+        ],
+        [
+          -60.01,
+          -26.06
+        ],
+        [
+          -44.0,
+          -25.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:curb_color:648779_184144:a1ef11a1ea",
+        "assetType": "curb_color",
+        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
+        "catalogBlockId": null,
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -31.0,
+          33.01
+        ],
+        [
+          12.01,
+          33.01
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:mast_arm:648784_184150:8c15f2a37e",
+        "assetType": "mast_arm",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "confidence": 0.84
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          32.99,
+          -35.02
+        ],
+        [
+          -11.99,
+          -35.02
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:mast_arm:648786_184143:852f8e958e",
+        "assetType": "mast_arm",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Mast Arm \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "CT-ES1B-E-STANDARD-WITH-SIGNAL-MAST-ARM",
+        "confidence": 0.84
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-CURB",
+      "color": "#FF0000",
+      "aci": 1,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          44.01,
+          25.99
+        ],
+        [
+          72.0,
+          25.96
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:curb_color:648791_184149:f0bdae10f7",
+        "assetType": "curb_color",
+        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
+        "catalogBlockId": null,
+        "confidence": 0.84
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -130.0,
+          -9.98
+        ],
+        [
+          -123.01,
+          -10.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.83
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -106.01,
+          -10.01
+        ],
+        [
+          -99.02,
+          -9.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.83
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -81.99,
+          -9.99
+        ],
+        [
+          -75.0,
+          -10.01
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.83
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -58.0,
+          -10.01
+        ],
+        [
+          -51.0,
+          -9.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648776_184146:aca5522473",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.83
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          48.52,
+          10.0
+        ],
+        [
+          55.52,
+          9.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.82
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          72.51,
+          9.98
+        ],
+        [
+          79.51,
+          10.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.82
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          96.53,
+          9.99
+        ],
+        [
+          103.53,
+          9.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.82
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          120.52,
+          9.97
+        ],
+        [
+          127.52,
+          9.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648793_184148:98c131054d",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.82
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-CURB",
+      "color": "#EAB308",
+      "aci": 2,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          -107.98,
+          -25.95
+        ],
+        [
+          -90.0,
+          -25.91
+        ],
+        [
+          -72.01,
+          -26.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:curb_color:648776_184144:eaab8b062b",
+        "assetType": "curb_color",
+        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
+        "catalogBlockId": null,
+        "confidence": 0.82
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          12.01,
+          -104.98
+        ],
+        [
+          12.0,
+          -98.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.81
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          12.01,
+          -81.0
+        ],
+        [
+          12.0,
+          -73.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.81
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          11.98,
+          -56.98
+        ],
+        [
+          11.99,
+          -52.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648786_184139:75757877ab",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.81
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -11.99,
+          52.0
+        ],
+        [
+          -12.0,
+          58.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -11.99,
+          75.98
+        ],
+        [
+          -12.01,
+          83.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "LANELN",
+      "closed": false,
+      "pts": [
+        [
+          -12.03,
+          100.0
+        ],
+        [
+          -12.01,
+          104.98
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648784_184155:4672401ff4",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / CA MUTCD Detail 9 (7'/17') / Detail 39A (4'/8')",
+        "catalogBlockId": null,
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -95.01,
+        30.0
+      ],
+      "label": "SV-STREET-LIGHT-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:streetlight:648775_184150:1675ca4e36",
+        "assetType": "streetlight",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-STREET-LIGHT-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        95.01,
+        -30.0
+      ],
+      "label": "SV-STREET-LIGHT-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:streetlight:648794_184144:890bdd4dc1",
+        "assetType": "streetlight",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-STREET-LIGHT-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -28.0,
+        81.99
+      ],
+      "label": "SV-STREET-LIGHT-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:streetlight:648782_184155:86b67c1906",
+        "assetType": "streetlight",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-STREET-LIGHT-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -114.0,
+        -30.98
+      ],
+      "label": "SV-UTILITY-POLE-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:utility_pole:648773_184144:ae33a61783",
+        "assetType": "utility_pole",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-UTILITY-POLE-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGCIVIL",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        114.0,
+        30.98
+      ],
+      "label": "SV-UTILITY-POLE-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:utility_pole:648796_184150:3e08f97124",
+        "assetType": "utility_pole",
+        "standardRef": "LADOT CAD Standards Plate 10 & 16 (Civil Element \u2014 E-SIGCIVIL, White ACI 7)",
+        "catalogBlockId": "SV-UTILITY-POLE-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        -34.99,
+        36.8
+      ],
+      "label": "SG-PED-PUSH-BUTTON-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pedestrian_signal_equipment:648782_184150:ebba978c46",
+        "assetType": "pedestrian_signal_equipment",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-PED-PUSH-BUTTON-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        36.1,
+        -40.45
+      ],
+      "label": "SG-PED-PUSH-BUTTON-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pedestrian_signal_equipment:648788_184143:bf845ccebc",
+        "assetType": "pedestrian_signal_equipment",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-PED-PUSH-BUTTON-DYN",
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-CURB",
+      "color": "#22C55E",
+      "aci": 3,
+      "linetype": "CONTINUOUS",
+      "closed": false,
+      "pts": [
+        [
+          76.0,
+          25.96
+        ],
+        [
+          88.0,
+          25.95
+        ],
+        [
+          105.99,
+          25.97
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:curb_color:648794_184149:8056943103",
+        "assetType": "curb_color",
+        "standardRef": "LADOT CAD Standards Plate 8 (Red Curb \u2014 E-CURB, Red ACI 1) / CVC \u00a721458",
+        "catalogBlockId": null,
+        "confidence": 0.8
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "BIKELN",
+      "closed": false,
+      "pts": [
+        [
+          48.51,
+          20.01
+        ],
+        [
+          130.0,
+          19.99
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648791_184149:5edbfc3be9",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.79
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "linetype": "BIKELN",
+      "closed": false,
+      "pts": [
+        [
+          -130.0,
+          -19.99
+        ],
+        [
+          -48.51,
+          -20.01
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648774_184145:ba75e4ca60",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 / MPP 531 (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": null,
+        "confidence": 0.77
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-PL-ABSENT",
+      "color": "#F97316",
+      "aci": 30,
+      "linetype": "DASHED",
+      "closed": false,
+      "pts": [
+        [
+          -34.0,
+          55.0
+        ],
+        [
+          -34.0,
+          105.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:sidewalk:648781_184155:f995438a08",
+        "assetType": "sidewalk",
+        "standardRef": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+        "catalogBlockId": null,
+        "confidence": 0.75
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -63.99,
+        -28.99
+      ],
+      "label": "SN-SIGN-POST-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:signpost:648778_184144:4804071756",
+        "assetType": "signpost",
+        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
+        "catalogBlockId": "SN-SIGN-POST-DYN",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        66.01,
+        28.99
+      ],
+      "label": "SN-SIGN-POST-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:signpost:648791_184150:382aa58c8d",
+        "assetType": "signpost",
+        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
+        "catalogBlockId": "SN-SIGN-POST-DYN",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        28.01,
+        -68.01
+      ],
+      "label": "SN-SIGN-POST-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:signpost:648788_184140:8eab9908ba",
+        "assetType": "signpost",
+        "standardRef": "LADOT CAD Standards Plate 8 & 12 (Sign Post \u2014 E-SIGN, White ACI 7)",
+        "catalogBlockId": "SN-SIGN-POST-DYN",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        30.0,
+        31.01
+      ],
+      "label": "SG-PED-HEAD-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pedestrian_signal_equipment:648788_184150:91a645d620",
+        "assetType": "pedestrian_signal_equipment",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-PED-HEAD-DYN",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "pt": [
+        -30.0,
+        -31.01
+      ],
+      "label": "SG-PED-HEAD-DYN",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pedestrian_signal_equipment:648782_184144:5adf392c02",
+        "assetType": "pedestrian_signal_equipment",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Signal Equipment \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "SG-PED-HEAD-DYN",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-PL-OCCLUDED",
+      "color": "#94A3B8",
+      "aci": 8,
+      "linetype": "DASHED",
+      "closed": false,
+      "pts": [
+        [
+          34.01,
+          -55.0
+        ],
+        [
+          34.01,
+          -105.0
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:sidewalk:648788_184139:db49c98fd2",
+        "assetType": "sidewalk",
+        "standardRef": "LADOT CAD Standards Plate 8 (Back of Sidewalk / Property Line \u2014 E-PL, Yellow ACI 2)",
+        "catalogBlockId": null,
+        "confidence": 0.35
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "E-SIGEQ",
+      "color": "#00A5DD",
+      "aci": 140,
+      "linetype": "CONTINUOUS",
+      "closed": true,
+      "pts": [
+        [
+          42.74,
+          38.25
+        ],
+        [
+          42.75,
+          41.75
+        ],
+        [
+          45.24,
+          41.74
+        ],
+        [
+          45.23,
+          38.25
+        ]
+      ],
+      "bulges": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "assetMeta": {
+        "assetId": "sds:traffic_signal_cabinet:648789_184151:bd020533b9",
+        "assetType": "traffic_signal_cabinet",
+        "standardRef": "LADOT CAD Standards Plate 10 & 15 (Controller Cabinet \u2014 E-SIGEQ, ACI 140)",
+        "catalogBlockId": "CT-ES1B-NCNTRLCAB",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -63.2,
+        -28.6
+      ],
+      "label": "R2-1",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:mutcd_sign:648778_184144:647d21112a",
+        "assetType": "mutcd_sign",
+        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R2-1)",
+        "catalogBlockId": "SIGN-R2-1",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        -63.5,
+        -29.4
+      ],
+      "label": "R3-17",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:mutcd_sign:648778_184144:2005b7e82e",
+        "assetType": "mutcd_sign",
+        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R3-17)",
+        "catalogBlockId": "SIGN-R3-17",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        65.5,
+        29.28
+      ],
+      "label": "W11-2",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:mutcd_sign:648791_184150:01c8d634bc",
+        "assetType": "mutcd_sign",
+        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (W11-2)",
+        "catalogBlockId": "SIGN-W11-2",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-SIGN",
+      "color": "#FFFFFF",
+      "aci": 7,
+      "pt": [
+        28.4,
+        -67.61
+      ],
+      "label": "R6-1",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:mutcd_sign:648788_184140:2750c5e98c",
+        "assetType": "mutcd_sign",
+        "standardRef": "LADOT Plate 8 (E-SIGN) / CA MUTCD (R6-1)",
+        "catalogBlockId": "SIGN-R6-1",
+        "confidence": 0.72
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "pt": [
+        -65.99,
+        -5.01
+      ],
+      "label": "CT-A24A-TYPE-IV-L",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648778_184146:d3d3305004",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": "CT-A24A-TYPE-IV-L",
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "pt": [
+        65.99,
+        5.01
+      ],
+      "label": "CT-A24A-TYPE-IV-L",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648791_184147:f54dc1fa8e",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": "CT-A24A-TYPE-IV-L",
+        "confidence": 0.86
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "pt": [
+        -66.01,
+        -15.02
+      ],
+      "label": "CT-A24A-TYPE-I-18FT",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648778_184145:82fb6bd5e9",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": "CT-A24A-TYPE-I-18FT",
+        "confidence": 0.85
+      }
+    },
+    {
+      "kind": "point",
+      "layer": "E-STRP",
+      "color": "#FF00FF",
+      "aci": 6,
+      "pt": [
+        -66.0,
+        -22.99
+      ],
+      "label": "CT-A24C-BIKE-SYMBOL",
+      "size": 2.2,
+      "assetMeta": {
+        "assetId": "sds:pavement_marking:648778_184145:0d48741091",
+        "assetType": "pavement_marking",
+        "standardRef": "LADOT CAD Standards Plate 9 & 12 / Caltrans A24A-E (E-STRP, Magenta ACI 6)",
+        "catalogBlockId": "CT-A24C-BIKE-SYMBOL",
+        "confidence": 0.84
       }
     }
   ]

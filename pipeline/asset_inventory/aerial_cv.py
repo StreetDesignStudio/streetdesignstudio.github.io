@@ -340,11 +340,13 @@ def extract_aerial_cv_assets(
                 })
 
     # 5. DETECT DOUBLE-YELLOW CENTERLINES (DYCL) from yellow_mask strictly inside +-12 ft of centerline
-    #    Exclude the interior 22-ft intersection box (DYCL never runs through the middle of an intersection)
-    ibox_mask = np.full((h, w), 255, dtype=np.uint8)
+    #    Exclude the interior 38-ft intersection box (DYCL never runs through the middle of an intersection)
+    ibox_38_mask = np.full((h, w), 255, dtype=np.uint8)
     icx, icy = ll_to_px(center_lon, center_lat)
-    cv2.circle(ibox_mask, (int(round(icx)), int(round(icy))), max(8, int(round(22.0 / ft_per_px))), 0, -1)
-    yellow_approach = cv2.bitwise_and(yellow_mask, ibox_mask)
+    cv2.circle(ibox_38_mask, (int(round(icx)), int(round(icy))), max(12, int(round(38.0 / ft_per_px))), 0, -1)
+    ibox_20_mask = np.full((h, w), 255, dtype=np.uint8)
+    cv2.circle(ibox_20_mask, (int(round(icx)), int(round(icy))), max(8, int(round(20.0 / ft_per_px))), 0, -1)
+    yellow_approach = cv2.bitwise_and(yellow_mask, ibox_38_mask)
 
     markings_out: list[dict[str, Any]] = []
     min_y_px = max(14, int(round(12.0 / ft_per_px)))
@@ -374,8 +376,8 @@ def extract_aerial_cv_assets(
                 "geometry": {"type": "LineString", "coordinates": [px_to_ll(*p0), px_to_ll(*p1)]},
             })
 
-    # 6. DETECT WHITE LANE LINES & STOP BARS (strictly inside +-26 ft roadway, excluding crosswalks & intersection box)
-    white_non_cw = cv2.bitwise_and(cv2.bitwise_and(white_mask, cv2.bitwise_not(crosswalk_mask_used)), ibox_mask)
+    # 6. DETECT WHITE CROSSWALKS (CONTINENTAL & TRANSVERSE), LANE LINES & STOP BARS
+    white_non_cw = cv2.bitwise_and(cv2.bitwise_and(white_mask, cv2.bitwise_not(crosswalk_mask_used)), ibox_20_mask)
     min_w_px = max(14, int(round(10.0 / ft_per_px)))
     w_lines = cv2.HoughLinesP(white_non_cw, 1, np.pi / 180.0, threshold=18, minLineLength=min_w_px, maxLineGap=int(round(4.0 / ft_per_px)))
     if w_lines is not None:
@@ -399,7 +401,7 @@ def extract_aerial_cv_assets(
                 continue
             kept_w.append((p0, p1, hdg))
 
-        # Cluster parallel short corridor-aligned white bars (6-15 ft) spaced 3-9 ft laterally -> continental crosswalk!
+        # 6A. Cluster parallel short corridor-aligned white bars (6-15 ft) spaced 3-9 ft laterally -> continental crosswalk!
         used_w = [False] * len(kept_w)
         for i, (p0, p1, hdg) in enumerate(kept_w):
             if used_w[i]:
@@ -454,15 +456,91 @@ def extract_aerial_cv_assets(
             for k in cluster:
                 used_w[k] = False
 
-        # Emit remaining non-crosswalk white lines (stop bars, solid lane lines, broken lane lines)
+        # 6B. Pair parallel 18-70 ft white bars spaced 8.0-15.5 ft apart around intersection -> TRANSVERSE crosswalk!
+        for i in range(len(kept_w)):
+            if used_w[i]:
+                continue
+            p0, p1, hdg = kept_w[i]
+            len_i = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
+            if not (18.0 <= len_i <= 70.0):
+                continue
+            rad = math.radians(hdg)
+            ux, uy = math.sin(rad), -math.cos(rad)  # along-line unit vector in image coords
+            nx_u, ny_u = math.cos(rad), math.sin(rad)  # perpendicular normal in image coords
+            s0_i = p0[0] * ux + p0[1] * uy
+            s1_i = p1[0] * ux + p1[1] * uy
+            if s1_i < s0_i:
+                s0_i, s1_i = s1_i, s0_i
+                p0, p1 = p1, p0
+            best_j = -1
+            best_sep = 1e9
+            best_endpoints = None
+            for j in range(i + 1, len(kept_w)):
+                if used_w[j]:
+                    continue
+                q0, q1, qh = kept_w[j]
+                if angle_diff_deg(hdg, qh, undirected=True) > 10.0:
+                    continue
+                len_j = math.hypot(q1[0] - q0[0], q1[1] - q0[1]) * ft_per_px
+                if not (18.0 <= len_j <= 70.0):
+                    continue
+                t0_j = q0[0] * ux + q0[1] * uy
+                t1_j = q1[0] * ux + q1[1] * uy
+                if t1_j < t0_j:
+                    t0_j, t1_j = t1_j, t0_j
+                    q0, q1 = q1, q0
+                ov = min(s1_i, t1_j) - max(s0_i, t0_j)
+                min_span = min(s1_i - s0_i, t1_j - t0_j)
+                if min_span <= 1e-3 or (ov / min_span) < 0.60:
+                    continue
+                qmx, qmy = 0.5 * (q0[0] + q1[0]), 0.5 * (q0[1] + q1[1])
+                pmx, pmy = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+                lat_sep_ft = abs((qmx - pmx) * nx_u + (qmy - pmy) * ny_u) * ft_per_px
+                if not (8.0 <= lat_sep_ft <= 15.5):
+                    continue
+                comb_mx, comb_my = 0.5 * (pmx + qmx), 0.5 * (pmy + qmy)
+                dist_ctr_ft = math.hypot(comb_mx - icx, comb_my - icy) * ft_per_px
+                if not (20.0 <= dist_ctr_ft <= 75.0):
+                    continue
+                if lat_sep_ft < best_sep:
+                    best_sep = lat_sep_ft
+                    best_j = j
+                    best_endpoints = (
+                        (0.5 * (p0[0] + q0[0]), 0.5 * (p0[1] + q0[1])),
+                        (0.5 * (p1[0] + q1[0]), 0.5 * (p1[1] + q1[1])),
+                        round_half(0.5 * (len_i + len_j)),
+                    )
+            if best_j >= 0 and best_endpoints is not None:
+                used_w[i] = True
+                used_w[best_j] = True
+                c_a, c_b, avg_span_ft = best_endpoints
+                crosswalks_out.append({
+                    "type": "Feature",
+                    "id": f"aerial-cw-{len(crosswalks_out)+1}",
+                    "properties": {
+                        "configuration": "transverse",
+                        "width_ft": round_half(best_sep),
+                        "span_ft": avg_span_ft,
+                        "detected_bars": 2,
+                        "detection_source": f"OpenCV Z{z} Aerial Imagery CV",
+                    },
+                    "geometry": {"type": "LineString", "coordinates": [px_to_ll(*c_a), px_to_ll(*c_b)]},
+                })
+
+        # 6C. Emit remaining non-crosswalk white lines (stop bars within 22-85 ft, lane lines outside 38-ft interior box)
         for i, (p0, p1, hdg) in enumerate(kept_w):
             if used_w[i]:
                 continue
             len_ft = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * ft_per_px
+            mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+            dist_ctr_ft = math.hypot(mx - icx, my - icy) * ft_per_px
             is_cross = angle_diff_deg(hdg, cross_hdg, undirected=True) <= 14.0
-            if is_cross and 10.0 <= len_ft <= 38.0:
+            if is_cross and 10.0 <= len_ft <= 38.0 and (22.0 <= dist_ctr_ft <= 85.0):
                 pat = "stop_bar"
                 width_in = 12.0
+            elif dist_ctr_ft < 38.0:
+                # Never emit stray longitudinal lane lines inside the 38-ft interior intersection box
+                continue
             elif len_ft >= 24.0:
                 pat = "solid"
                 width_in = 6.0

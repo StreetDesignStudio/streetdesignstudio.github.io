@@ -1,31 +1,44 @@
-# Corridor CAD Topology Rules & Scaling Playbook
+# Corridor CAD Topology & Inspector Rules Playbook
 
 **Applies to:** Street Design Studio existing-conditions CAD extraction, LADOT/LA BOE corridor overhauls, `/poc/` datasets, and citywide basemap regeneration (`pipeline/asset_inventory/`).  
 **Governing standards:** LADOT CAD Standards (Feb 2005, Plates 8–16), LA BOE Standard Plans (`S-410`, `S-442-4`, `S-481.0`, `S-481.1`), CA MUTCD (2026 / 2014 Rev. 8), and ADA Chapter 4.
 
 ---
 
-## 1. Plain-Language Engineering Invariants (Zero-Tolerance Rules)
+## 1. Plain-Language Engineering & Inspector Invariants (Zero-Tolerance Rules)
 
-Every corridor or intersection GeoJSON and `.DXF` produced by SDS must pass **all 14 automated checks** in `pipeline/asset_inventory/topology_audit.py` with **0 violations** before release:
+Every corridor or intersection GeoJSON and `.DXF` produced by SDS must pass **all 22 hard cross-asset checks** in `pipeline/asset_inventory/topology_audit.py` with **0 violations** before release:
 
 | # | Rule | Why It Matters on a Real Plan Sheet | Hard Audit Limit |
 | :-: | :--- | :--- | :---: |
 | 1 | **Back of sidewalk never crosses a curb line** | Property/back-of-sidewalk (`E-PL`) sits behind the sidewalk; crossing a curb (`E-CURB`) puts the property line in the street. | `0` crossings |
 | 2 | **Curb lines are continuous** | Tile boundaries and tiny GIS breaks (`0.3–8.0 ft`) must stitch into continuous curb runs with `0.5 ft`-rounded circular curb return arcs. | `0` seam gaps |
 | 3 | **Back-of-sidewalk lines are continuous & corners meet cleanly** | Collinear gaps stitch continuously (without ever bridging across a curb), and corner lines extend to meet cleanly behind curb returns only when neither ray crosses a curb. | `0` seam gaps |
-| 4 | **Zero duplicate curb or back-of-sidewalk segments** | Overlapping Z16 vector tile segments and double-digitized runs must be collapsed before export. | `0` duplicate segments |
-| 5 | **Curb ramps reach the curb line (0.0 ft gap) & hug curved returns** | Front lip and flared wing corners project directly onto the curb face polyline so ramps never float in the sidewalk or poke into the gutter. | `0` floating ramps |
-| 6 | **Curb ramps are proportionally to scale (LA BOE S-442-4 / ADA Ch. 4)** | `4.0 ft` clear throat; run depth scales to real local sidewalk width (`6.0 ft` standard 1:12 run on sidewalks `≥ 10 ft`, stepping cleanly down to `2.5–5.5 ft` on narrower sidewalks) with proportional `6.0–9.0 ft` flared wings. Zero ramps may cross back-of-sidewalk. | `0` out-of-scale / `0` SW crossings |
-| 7 | **Driveways are straight 90° curb-to-sidewalk connections** | Rebuilt perpendicular to the curb face (`90.0°`) directly to the back-of-sidewalk line with LADOT Plate 13 bowtie diagonals. | `0` duplicates (`< 10 ft`) |
-| 8 | **Crosswalks stay strictly inside opposite curbs** | Multi-pass detections collapse to one crosswalk per leg, oriented perpendicular to the street and clipped `1.0 ft` inside opposite curb faces (preferring OpenCV Aerial CV when available). | `0` stacked / overhanging |
-| 9 | **No striping crosses a curb or another line perpendicularly** | Stop bars have zero gaps; DYCL never ends in a floating gap; no lane line, bike line, or DYCL passes perpendicularly through a stop bar, crosswalk, curb, or intersecting stripe. | `0` stripe×stripe / `0` stripe×curb |
-| 10 | **Multi-source duplicate assets resolved** | Same-code MUTCD signs within `19 ft` merge (keeping LADOT/official attributes while preserving Mapillary `streetview_url`), curb ramps dedupe within `8.5 ft`, driveways within `10.5 ft`, and Mapillary 3D point detections cluster by physical separation. | `0` duplicates |
-| 11 | **Global `0.5 / 0.0 ft` rounding** | Every normalized length, width, depth, span, and curb-return radius rounds to the nearest `0.5 ft` (`0.0` or `0.5`). | `0` unrounded dimensions |
+| 4 | **Zero duplicate curb segments** | Overlapping Z16 vector tile curb segments must be collapsed before export. | `0` duplicate segments |
+| 5 | **Zero duplicate back-of-sidewalk segments** | Overlapping or double-digitized back-of-sidewalk segments must be collapsed before export. | `0` duplicate segments |
+| 6 | **Zero duplicate curb ramps** | Curb ramps within `8.0 ft` of an already-placed ramp collapse to a single clean ramp. | `0` duplicates |
+| 7 | **Curb ramps reach the curb line (0.0 ft gap)** | Front lip and flared wing corners project directly onto the curb face polyline so ramps never float in the sidewalk or poke into the gutter. | `0` floating ramps |
+| 8 | **Curb ramps never cross back of sidewalk** | Ramp run depth steps down and scales inward if needed so zero segments clip the `E-PL` line. | `0` SW crossings |
+| 9 | **Curb ramps are proportionally to scale (LA BOE S-442-4 / ADA Ch. 4)** | `4.0 ft` clear throat; run depth (`2.5–6.5 ft`) scales to real local sidewalk width (`6.0 ft` standard 1:12 run on sidewalks `≥ 10 ft`) with proportional flared wings. | `0` out-of-scale |
+| 10 | **Curb ramps clear of active 90° driveways** | No curb ramp lip overlaps a rebuilt driveway apron; conflicting ramps shift cleanly along the curb face outside the driveway wings. | `0` overlaps |
+| 11 | **Driveways are straight 90° curb-to-sidewalk connections** | Rebuilt perpendicular to the curb face (`90.0°`) directly to the back-of-sidewalk line with LADOT Plate 13 bowtie diagonals and zero duplicates (`< 10 ft`). | `0` duplicates |
+| 12 | **Same-code MUTCD sign deduplication (`≤ 18 ft`)** | Multi-source duplicate signs merge post-snap, keeping official LADOT codes/text while preserving Mapillary `streetview_url` links. | `0` duplicates |
+| 13 | **No striping crosses another line perpendicularly** | Stop bars have zero gaps; DYCL never ends in a gap; no lane line or DYCL crosses perpendicularly (`≥ 40°`) through another stripe. | `0` stripe×stripe |
+| 14 | **No striping crosses a curb line** | Lane lines, DYCL, and stop bars trim cleanly before every curb face (`E-CURB`). | `0` stripe×curb |
+| 15 | **Crosswalks verified against ADA curb ramps** | Every kept crosswalk records `ramp_status` (`both_ends`, `missing_one_end`, or `missing_both_ends`). Aerial/official crossings with missing ramps get explicit `ADA_MISSING_RAMP_*` inspector flags; unverified 0-ramp Mapillary-only phantoms are dropped. Connected ramps back-link via `crosswalk_id`. | `0` unverified 0-ramp Mapillary phantoms |
+| 16 | **Crosswalks stay inside the street roadway** | Crosswalks off the street (in sidewalk/private property) are nudged back to roadway or dropped; ends clip `1.0 ft` inside opposite curb faces. | `0` off-road crosswalks |
+| 17 | **At most 1 crosswalk per intersection leg** | Multi-pass detections collapse cleanly (`25 ft` any angle / `43 ft` parallel `≤ 29°`), preferring aerial/official + 2-ramp crossings. | `0` stacked legs |
+| 18 | **Roadside furniture sits in parkways, never travel lanes** | Hydrants, streetlights, utility poles, cabinets, ped signals, signposts, and signs `≤ 26 ft` into travel lanes snap cleanly onto `sidewalk_parkway`; Mapillary points `> 26 ft` out in wide lanes drop. | `0` items in lanes |
+| 19 | **Roadside furniture clear of 90° driveway aprons** | Any furniture landing inside a driveway apron shifts cleanly past the driveway edge (both directions tested across `driveway_zones`). | `0` items in driveways |
+| 20 | **Signal equipment anchored to real intersections** | Cabinets (`≤ 85 ft`, 1 per `65 ft` post-snap), ped signals (`≤ 85 ft` of signal or `≤ 25 ft` of crosswalk), and mast-arm signal heads (`≤ 95 ft`) reject midblock CV false alarms. | `0` orphaned equipment |
+| 21 | **Pavement arrows/symbols inside lanes with zero stacked collisions** | Off-road sidewalk symbols drop; stacked CV symbols within `16 ft` collapse (`7.5 ft` global min), preferring compound `through_left`/`through_right` arrows. | `0` off-road / stacked |
+| 22 | **Global `0.5 / 0.0 ft` rounding** | Every normalized length, width, depth, span, and curb-return radius rounds to the nearest `0.5 ft` (`0.0` or `0.5`). | `0` unrounded dimensions |
 
 ---
 
-## 2. Exact LADOT CAD Layer & Color Mapping
+## 2. Shared Spatial Classifier & Exact LADOT CAD Layers
+
+- **`classify_point_zone(pt, curb_segs, curb_grid, sw_segs, sw_grid)`** (`normalize.py`): Pairs `pt`'s nearest curb projection `c_proj` (`≤ 55 ft`) ONLY with the nearest same-block back-of-sidewalk `s_proj` within `1.5–28.0 ft` of `c_proj` (never crossing another curb segment), classifying `"roadway"`, `"sidewalk_parkway"`, `"private_property"`, or `"unknown"`. Both `normalize.py` and `topology_audit.py` call this exact shared function.
 
 | Asset Category | LADOT Layer | Color / ACI | Linetype |
 | :--- | :--- | :--- | :--- |
@@ -42,43 +55,41 @@ Every corridor or intersection GeoJSON and `.DXF` produced by SDS must pass **al
 
 Never reorder these passes — downstream passes depend on clean upstream geometry:
 
-1. **Pre-deduplicate & bridge striping:** Bridge faded solid markings and resolve multi-source duplicate same-code signs (`≤ 19 ft`), curb ramps (`< 8.5 ft`), and driveways (`< 10.5 ft`).
-2. **Curb continuity & arcs FIRST:** Remove duplicate curb segments, stitch open curb endpoints (`≤ 8.5 ft`), fit `0.5 ft`-rounded circular curb returns, and index all curbs in a 60-ft spatial hash grid (`curb_segs`, `curb_grid`).
-3. **Curb-guarded back-of-sidewalk overhaul:** Split/trim any raw GIS back-of-sidewalk segment that crosses a curb `1.5 ft` clear; remove duplicate segments; stitch open sidewalk endpoints (`≤ 8.5 ft`) ONLY if the bridge never crosses a curb; close perpendicular corners ONLY if neither extension crosses a curb; run a final zero-crossing sweep.
-4. **Crosswalk deduplication & curb clipping:** Prefer OpenCV Aerial CV over point-derived Mapillary clusters within `28 ft`; clip each crosswalk `1.0 ft` inside opposite curb faces.
-5. **Non-crossing striping topology:** Snap stop bars cleanly to DYCL; extend/trim DYCL and longitudinal lines to transverse barriers; trim any stripe crossing a curb; run all-pairs perpendicular striping trim (`stop_bar > double_yellow > solid > broken`) so zero stripes cross perpendicularly.
-6. **Derived geometry:** Rebuild 90° driveways curb-to-sidewalk; snap & scale LA BOE S-442 curb ramps to local sidewalk width with zero back-of-sidewalk crossings.
+1. **Pre-deduplicate & bridge striping:** Bridge faded solid markings and merge pre-snap duplicate signs (`≤ 19 ft`), curb ramps (`< 8.5 ft`), and driveways (`< 10.5 ft`).
+2. **Curb continuity & arcs FIRST:** Remove duplicate curb segments, stitch open curb endpoints (`≤ 8.5 ft`), fit `0.5 ft`-rounded circular curb returns, and index `curb_segs`, `curb_grid`.
+3. **Curb-guarded back-of-sidewalk overhaul:** Split/trim any raw GIS back-of-sidewalk segment crossing a curb `1.5 ft` clear; remove duplicate segments; stitch open endpoints (`≤ 8.5 ft`) without crossing curbs; close perpendicular corners only when curb-clear; final zero-crossing sweep. Index `sw_segs`, `sw_grid`.
+4. **Derived 90° driveways & cleared curb ramps:** Rebuild 90° driveways curb-to-sidewalk returning `driveway_zones`; snap S-442 curb ramps onto curb lines, clear any ramp overlapping a driveway apron, enforce zero back-of-sidewalk crossings, and record `_curb_lip_xy`.
+5. **Crosswalk ↔ Curb Ramp Inspector pass (`_validate_and_align_crosswalks`):** Enforce roadway containment (nudge `16 ft` off sidewalk), test primary & perpendicular `90°` orientations between opposite curbs (`14–92 ft`), align longitudinally to matched ramps (`≤ 28 ft`), drop intersection-box (`< 18 ft`) and unverified `0-ramp` Mapillary phantoms, stamp `ADA_MISSING_RAMP_*` on aerial/official crossings missing ramps, collapse stacked crossings to 1 per leg, and back-link `crosswalk_id` onto ramps.
+6. **Roadside Parkway, Driveway & Signal Inspector pass (`_enforce_inspector_placement_rules`):** Guard signal head proximity (`≤ 95 ft`); snap `ROADSIDE_TYPES` `≤ 26 ft` inside lanes onto parkways (drop Mapillary `> 26 ft`), clear driveway aprons across `driveway_zones`, re-check post-snap signal proximity/cabinet dedup (`≤ 65 ft`), clamp cabinets to `_sw_max_w`, re-dedupe post-snap signs (`≤ 19 ft`), validate stop bars/aerial striping, drop off-road symbols, and collapse stacked CV arrows (`≤ 16 ft`, compound-preferred).
+7. **Non-crossing striping & final normalizers:** Snap stop bars cleanly to DYCL; trim striping at curbs and perpendicular stripes (`stop_bar > double_yellow > solid > broken`); assign final `normalized` CAD metadata (all dimensions rounded to `0.5 ft`); strip transient internal fields (`_curb_lip_xy`, `_sw_max_w`).
 
 ---
 
-## 4. Imagery Computer Vision Fusion & Physical Clustering Radii
-
-When scaling to new corridors or citywide LA with open-source imagery:
+## 4. Imagery Computer Vision Fusion & Viewer Legibility
 
 - **Street-level 3D CV (`pipeline/asset_inventory/mapillary_cv.py`):**
-  - Requires `MAPILLARY_ACCESS_TOKEN` in the environment (never hardcoded or committed).
-  - Pulls `mly_map_feature_traffic_sign`, `mly_map_feature_point`, and `mly1_public` (`image` layer only via `only_layers` filter) across Z14 tiles, clipped to **`65 ft`** of corridor centerlines (`36 ft` for pavement markings/crosswalks).
-  - Physical clustering radii to collapse multi-pass sightings cleanly:
-    - `mutcd_sign` (same code): `26 ft` · `signpost`: `24 ft` · `traffic_signal_head`: `22 ft` · `pedestrian_signal_equipment`: `22 ft`
-    - `traffic_signal_cabinet`: `42 ft` · `fire_hydrant`: `45 ft` · `streetlight`: `40 ft` · `utility_pole`: `35 ft`
-    - `pavement_marking` (same symbol): `24 ft` · `crosswalk`: `34 ft` (oriented perpendicular to nearest street centerline).
-  - Every detected feature stores the nearest geotagged `streetview_url` (`https://www.mapillary.com/app/?pKey=<id>`) for 1-click field verification.
+  - Requires `MAPILLARY_ACCESS_TOKEN` in environment only (never committed or logged).
+  - Pulls `mly_map_feature_traffic_sign`, `mly_map_feature_point`, and `image` layer (`only_layers`) across Z14 tiles. Drops duplicate `"object--traffic-sign--front"` signpost emission (retaining `"object--support--traffic-sign-frame"`).
+  - Physical clustering radii: `mutcd_sign` `26 ft`, `signpost` `24 ft`, `traffic_signal_head` `28 ft`, `pedestrian_signal_equipment` `24 ft`, `traffic_signal_cabinet` `42 ft`, `fire_hydrant` `45 ft`, `streetlight` `40 ft`, `utility_pole` `35 ft`, `pavement_marking` `24 ft`, `crosswalk` `38 ft`.
 - **Overhead Aerial CV (`pipeline/asset_inventory/aerial_cv.py`):**
-  - Fetches live Esri World Imagery Zoom-20 (~0.40 ft/px) tiles at major intersections.
-  - Masks strictly to `±26 ft` of street centerlines (`±12 ft` for DYCL) and excludes the central `22 ft` intersection box for longitudinal striping so DYCL and lane lines stop cleanly at approaches.
+  - Fetches live Esri World Imagery Z20 (~0.40 ft/px) tiles at major intersections.
+  - Excludes central **`38 ft`** intersection box for longitudinal DYCL & lane lines while keeping a **`20 ft`** mask during Section 6B white contour detection so real **2-line transverse crosswalks** (`18–70 ft` parallel bars spaced `8.0–15.5 ft` apart, `≥ 60%` overlap) are extracted cleanly; restricts `stop_bar` detections to `22–85 ft` from intersection centers.
+- **Browser CAD Viewer (`/poc/index.html`):**
+  - Renders **Inspector Audit (22/22 Hard Checks)** scorecard card + Quick Inspect buttons (`Crosswalk Linked to Both Ramps`, `Crosswalk Flagged Missing Ramp`) + ADA warning badges + per-frame **screen-space label collision avoidance (`placedLabels`)** with dark/light legibility pills on Aerial Photo mode.
 
 ---
 
 ## 5. Reproducible Commands to Scale & Verify
 
 ```bash
-# 1. Regenerate a single corridor or all 3 flagship LA corridors with real imagery CV
+# 1. Regenerate 1st & Spring + all 3 flagship LA corridors with real imagery CV
+python3 -m pipeline.asset_inventory.poc_la_corridor
 MAPILLARY_ACCESS_TOKEN="<token>" python3 -m pipeline.asset_inventory.la_corridors_poc
 
 # 2. Rebuild any arbitrary LA corridor / bounding box using the reusable CLI
 python3 -m pipeline.asset_inventory.rebuild_basemap_overhaul --bbox <minLon,minLat,maxLon,maxLat> --out out.geojson
 
-# 3. Run the hard 14-invariant LADOT/LA BOE Topology Audit Gate (must exit 0!)
+# 3. Run the hard 22-invariant LADOT/LA BOE Inspector Audit Gate (must exit 0!)
 python3 -m pipeline.asset_inventory.topology_audit --all-corridors
 
 # 4. Run unit tests + real-Chromium visual QA (inspect screenshots!)
@@ -86,4 +97,4 @@ python3 -m unittest pipeline/test_asset_inventory.py -v
 SDS_POC_QA_SHOT_DIR=/tmp/sds_qa python3 -m unittest pipeline/test_poc_browser.py -v
 ```
 
-**Never skip visual inspection:** Automated topology checks prove zero geometric violations, while Chromium screenshots with the **Aerial Photo** toggle ON prove real-world alignment and drawing legibility.
+**Never skip visual inspection:** Automated 22-invariant checks prove zero geometric/cross-asset violations, while Chromium screenshots with **Aerial Photo** toggled ON prove real-world alignment and drawing legibility.

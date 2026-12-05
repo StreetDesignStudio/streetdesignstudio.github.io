@@ -1,17 +1,14 @@
-"""Reproducible LADOT / LA BOE CAD Topology Audit Gate for Street Design Studio.
+"""Reproducible LADOT / LA BOE CAD Inspector Audit Gate for Street Design Studio.
 
-Checks every corridor or intersection GeoJSON against hard engineering topology invariants:
-  1. Back-of-sidewalk (E-PL) NEVER crosses curb line (E-CURB).
-  2. Curb lines and back-of-sidewalk lines are continuous (no stray 0.3-8.0 ft seam gaps)
-     and contain zero duplicate overlapping segments.
-  3. Curb ramps reach the curb line (0.0 ft gap), follow proportional LA BOE S-442 / ADA Ch. 4
-     dimensions scaled to actual local sidewalk width, never cross back-of-sidewalk, and have
-     zero duplicates within 8 ft.
-  4. Driveways are straight 90-degree curb-to-sidewalk connections with zero duplicates within 10 ft.
-  5. Same-code MUTCD signs have zero duplicates within 18 ft.
-  6. Striping lines (DYCL, lane lines, stop bars) never cross perpendicularly through another
-     striping line or across a curb face.
-  7. Global 0.5 / 0.0 ft rounding is enforced on normalized engineering dimensions.
+Checks every corridor or intersection GeoJSON against 22 hard cross-asset engineering invariants:
+  1-14. Curb/sidewalk topology (zero back-of-SW crossing curb, continuous lines, 0 dups),
+        S-442 proportional curb ramps reaching curb (0.0 ft gap), 90-deg driveways,
+        same-code sign dedup, non-crossing striping, and 0.5/0.0 ft global rounding.
+  15-17. Crosswalk <-> Curb Ramp ADA linkage: explicit ramp_status flags, zero unverified
+        0-ramp Mapillary phantoms, roadway containment, and 1-per-leg deduplication.
+  18-21. Curb ramps & roadside furniture clear of driveway aprons and snapped out of
+        roadway lanes into parkways; signal cabinets/heads/ped-signals anchored near poles.
+  22. Pavement arrows/symbols inside travel lanes with zero stacked CV overlaps.
 
 Usage:
   python3 -m pipeline.asset_inventory.topology_audit public/poc/sunset-blvd/existing-conditions.geojson
@@ -159,7 +156,123 @@ def _count_continuity_gaps(
     return len(gap_pairs)
 
 
+ROADSIDE_TYPES = {
+    "fire_hydrant",
+    "streetlight",
+    "utility_pole",
+    "traffic_signal_cabinet",
+    "pedestrian_signal_equipment",
+    "signpost",
+    "mutcd_sign",
+}
+
+
+def _is_mly_cv_feat(f: dict[str, Any]) -> bool:
+    p = f.get("properties") or {}
+    attrs = p.get("attributes") or {}
+    src = (str(p.get("primary_source") or "") + " " + str(attrs.get("detection_source") or "")).lower()
+    return "mapillary street-level" in src or "street_level_cv" in src
+
+
+def _is_cw_aerial_or_official(f: dict[str, Any]) -> bool:
+    p = f.get("properties") or {}
+    attrs = p.get("attributes") or {}
+    src = (str(p.get("primary_source") or "") + " " + str(attrs.get("detection_source") or "")).lower()
+    if "opencv" in src or "aerial" in src:
+        return True
+    if "mapillary" in src and not ("ladot" in src or "boe" in src):
+        return False
+    return ("ladot" in src or "boe" in src or "rt-detr" in src or "manual" in src or "mock" in src or "osm" in src)
+
+
+def _poly_centroid_xy(ring: list[list[float]]) -> tuple[float, float] | None:
+    if not ring:
+        return None
+    pts = [wgs84_to_epsg2229(c[0], c[1]) for c in ring]
+    if len(pts) >= 2 and dist_ft(pts[0], pts[-1]) < 0.05:
+        pts = pts[:-1]
+    if not pts:
+        return None
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
+def _cw_axis_and_center(g: dict[str, Any]) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float], float] | None:
+    t = g.get("type")
+    c = g.get("coordinates") or []
+    if t == "LineString" and len(c) >= 2:
+        pts = [wgs84_to_epsg2229(p[0], p[1]) for p in c]
+        e0, e1 = pts[0], pts[-1]
+        mid = (0.5 * (e0[0] + e1[0]), 0.5 * (e0[1] + e1[1]))
+        return e0, e1, mid, bearing_deg(e0, e1) % 180.0
+    if t == "MultiPolygon" and c:
+        bars = [b for b in (_poly_centroid_xy(poly[0]) for poly in c if poly) if b is not None]
+        if bars:
+            e0, e1 = bars[0], bars[-1]
+            mid = (0.5 * (e0[0] + e1[0]), 0.5 * (e0[1] + e1[1]))
+            if len(bars) == 2 and c[0] and len(c[0][0]) >= 3:
+                bpts = [wgs84_to_epsg2229(p[0], p[1]) for p in c[0][0]]
+                best_pair = None
+                best_l = 0.0
+                for k in range(len(bpts) - 1):
+                    lk = dist_ft(bpts[k], bpts[k + 1])
+                    if lk > best_l:
+                        best_l = lk
+                        best_pair = (bpts[k], bpts[k + 1])
+                if best_pair is not None and best_l > dist_ft(bars[0], bars[1]) * 1.15:
+                    va, vb = best_pair
+                    return va, vb, mid, bearing_deg(va, vb) % 180.0
+            hdg = bearing_deg(e0, e1) % 180.0 if dist_ft(e0, e1) > 0.5 else 0.0
+            return e0, e1, mid, hdg
+    if t == "MultiLineString" and c:
+        lines = [[wgs84_to_epsg2229(p[0], p[1]) for p in seg] for seg in c if len(seg) >= 2]
+        if lines:
+            c0 = (sum(p[0] for p in lines[0]) / len(lines[0]), sum(p[1] for p in lines[0]) / len(lines[0]))
+            c1 = (sum(p[0] for p in lines[-1]) / len(lines[-1]), sum(p[1] for p in lines[-1]) / len(lines[-1]))
+            mid = (0.5 * (c0[0] + c1[0]), 0.5 * (c0[1] + c1[1]))
+            hdg = bearing_deg(c0, c1) % 180.0 if dist_ft(c0, c1) > 0.5 else 0.0
+            return c0, c1, mid, hdg
+    if t == "Polygon" and c:
+        mid = _poly_centroid_xy(c[0])
+        if mid is not None:
+            return mid, mid, mid, 0.0
+    if t == "Point" and len(c) >= 2:
+        pt = wgs84_to_epsg2229(c[0], c[1])
+        return pt, pt, pt, 0.0
+    return None
+
+
+def _extract_driveway_boxes(dwys: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    boxes: list[dict[str, Any]] = []
+    for d in dwys:
+        g = d.get("geometry") or {}
+        if g.get("type") == "MultiLineString" and len(g.get("coordinates") or []) >= 2:
+            segs = g["coordinates"]
+            if len(segs[0]) >= 2 and len(segs[1]) >= 2:
+                c1 = wgs84_to_epsg2229(segs[0][0][0], segs[0][0][1])
+                s1 = wgs84_to_epsg2229(segs[0][-1][0], segs[0][-1][1])
+                c2 = wgs84_to_epsg2229(segs[1][0][0], segs[1][0][1])
+                s2 = wgs84_to_epsg2229(segs[1][-1][0], segs[1][-1][1])
+                w = dist_ft(c1, c2)
+                depth = 0.5 * (dist_ft(c1, s1) + dist_ft(c2, s2))
+                if w >= 2.0 and depth >= 1.5:
+                    tx, ty = (c2[0] - c1[0]) / w, (c2[1] - c1[1]) / w
+                    dn = dist_ft(c1, s1)
+                    nx, ny = ((s1[0] - c1[0]) / dn, (s1[1] - c1[1]) / dn) if dn > 0.5 else (-ty, tx)
+                    boxes.append({
+                        "proj": (0.5 * (c1[0] + c2[0]), 0.5 * (c1[1] + c2[1])),
+                        "tx": tx,
+                        "ty": ty,
+                        "nx": nx,
+                        "ny": ny,
+                        "half_w": w * 0.5,
+                        "depth_ft": depth,
+                    })
+    return boxes
+
+
 def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any]:
+    from .normalize import classify_point_zone
+
     feats = data.get("features") or []
     curbs = [
         f for f in feats
@@ -181,12 +294,19 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
         and f["properties"].get("attributes", {}).get("presence_state", "present") == "present"
     ]
     ramps = [f for f in feats if f["properties"].get("asset_type") == "curb_ramp"]
+    cws = [f for f in feats if f["properties"].get("asset_type") == "crosswalk"]
     stripes = [
         f for f in feats
         if f["properties"].get("asset_type") == "pavement_marking"
         and not f["properties"].get("attributes", {}).get("symbol_type")
     ]
+    syms = [
+        f for f in feats
+        if f["properties"].get("asset_type") == "pavement_marking"
+        and f["properties"].get("attributes", {}).get("symbol_type")
+    ]
     signs = [f for f in feats if f["properties"].get("asset_type") == "mutcd_sign"]
+    sig_poles = [f for f in feats if f["properties"].get("asset_type") == "traffic_signal_pole"]
 
     curb_segs = [s for f in curbs for s in _segs_from_geom(f["geometry"])]
     sw_segs = [s for f in sws for s in _segs_from_geom(f["geometry"])]
@@ -195,6 +315,7 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
     c_grid = _grid_segs(curb_segs)
     sw_grid = _grid_segs(sw_segs)
     s_grid = _grid_segs(stripe_segs)
+    dwy_boxes = _extract_driveway_boxes(dwys)
 
     # 1. Back-of-sidewalk crossing curb (MUST BE 0)
     sw_cross_curb = 0
@@ -211,10 +332,11 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
     dup_curb_segs = _count_duplicate_segments(curb_segs)
     dup_sw_segs = _count_duplicate_segments(sw_segs)
 
-    # 3. Curb ramps: reach curb, never cross back-of-SW, proportional scale, zero duplicates (<8 ft)
+    # 3. Curb ramps: reach curb, never cross back-of-SW, proportional scale, zero duplicates (<8 ft), driveway overlap
     ramps_not_reaching_curb = 0
     ramps_cross_sw = 0
     ramps_bad_scale = 0
+    ramps_overlap_dwys = 0
     ramp_pts: list[tuple[float, float]] = []
     for r in ramps:
         attrs = r["properties"].get("attributes") or {}
@@ -225,11 +347,26 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
         if not (3.5 <= w <= 5.0 and 2.5 <= d <= 6.5):
             ramps_bad_scale += 1
         r_segs = _segs_from_geom(r["geometry"])
+        r_center = None
         if r_segs:
-            ramp_pts.append((
+            r_center = (
                 sum(0.5 * (a[0] + b[0]) for a, b in r_segs) / len(r_segs),
                 sum(0.5 * (a[1] + b[1]) for a, b in r_segs) / len(r_segs),
-            ))
+            )
+            ramp_pts.append(r_center)
+        g = r.get("geometry") or {}
+        lip_pt = r_center
+        if g.get("type") == "MultiLineString" and g.get("coordinates") and len(g["coordinates"][0]) >= 3:
+            c_lip = g["coordinates"][0][2]
+            lip_pt = wgs84_to_epsg2229(c_lip[0], c_lip[1])
+        if lip_pt is not None and dwy_boxes:
+            for db in dwy_boxes:
+                dx, dy = lip_pt[0] - db["proj"][0], lip_pt[1] - db["proj"][1]
+                along = dx * db["tx"] + dy * db["ty"]
+                perp = dx * db["nx"] + dy * db["ny"]
+                if abs(along) < db["half_w"] + 2.0 and -2.5 <= perp <= db["depth_ft"] + 2.0:
+                    ramps_overlap_dwys += 1
+                    break
         crossed = False
         for a, b in r_segs:
             for sid in _query_grid(sw_grid, a, b):
@@ -308,6 +445,142 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
                 if abs(val * 2.0 - round(val * 2.0)) > 1e-6:
                     unrounded_dims += 1
 
+    # 8. Crosswalk <-> Curb Ramp ADA verification, roadway containment & 1-per-leg deduplication (#15-17)
+    cw_unverified_zero_ramps = 0
+    cw_on_sw_or_off_road = 0
+    cw_stacked_parallel = 0
+    cw_both = 0
+    cw_missing_one = 0
+    cw_missing_both = 0
+    cw_meta: list[tuple[tuple[float, float], float]] = []
+
+    for cw in cws:
+        p = cw.get("properties") or {}
+        attrs = p.get("attributes") or {}
+        rels = p.get("relationships") or {}
+        ramp_status = attrs.get("ramp_status")
+        n_ramps = int(attrs.get("ramps_connected") or 0)
+        is_aer_or_off = _is_cw_aerial_or_official(cw)
+
+        if ramp_status not in ("both_ends", "missing_one_end", "missing_both_ends"):
+            cw_unverified_zero_ramps += 1
+        elif (not is_aer_or_off) and n_ramps == 0:
+            cw_unverified_zero_ramps += 1
+        elif n_ramps > 0 and len(rels.get("curb_ramp_ids") or []) < min(n_ramps, 2):
+            cw_unverified_zero_ramps += 1
+        elif n_ramps == 0 and attrs.get("inspector_flag") != "ADA_MISSING_RAMPS_BOTH_ENDS":
+            cw_unverified_zero_ramps += 1
+
+        if ramp_status == "both_ends":
+            cw_both += 1
+        elif ramp_status == "missing_one_end":
+            cw_missing_one += 1
+        elif ramp_status == "missing_both_ends":
+            cw_missing_both += 1
+
+        ax = _cw_axis_and_center(cw.get("geometry") or {})
+        if ax is not None:
+            _, _, mid, hdg = ax
+            cw_meta.append((mid, hdg))
+            if curb_segs and sw_segs:
+                z, _ = classify_point_zone(mid, curb_segs, c_grid, sw_segs, sw_grid)
+                if z in ("sidewalk_parkway", "private_property") and not is_aer_or_off:
+                    cw_on_sw_or_off_road += 1
+                elif z in ("sidewalk_parkway", "private_property") and is_aer_or_off:
+                    # Even aerial crossings must not sit off-road unless manually pinned official polygon without street bounds
+                    src_l = str(p.get("primary_source") or "").lower()
+                    if "opencv" in src_l or "aerial" in src_l:
+                        cw_on_sw_or_off_road += 1
+
+    for i in range(len(cw_meta)):
+        mid_i, hdg_i = cw_meta[i]
+        for j in range(i + 1, len(cw_meta)):
+            mid_j, hdg_j = cw_meta[j]
+            d = dist_ft(mid_i, mid_j)
+            if d < 22.0 or (d < 40.0 and angle_diff_deg(hdg_i, hdg_j, undirected=True) <= 27.0):
+                cw_stacked_parallel += 1
+
+    # 9. Roadside furniture parkway containment, driveway clearance & signal proximity (#19-21)
+    roadside_in_roadway = 0
+    roadside_in_driveways = 0
+    sig_orphaned = 0
+    sig_pts = [
+        wgs84_to_epsg2229(*f["geometry"]["coordinates"])
+        for f in sig_poles
+        if (f.get("geometry") or {}).get("type") == "Point"
+    ]
+    cw_centers = [m for m, _ in cw_meta]
+    cab_pts: list[tuple[float, float]] = []
+    sig_cab_count = 0
+    ped_sig_count = 0
+    sig_head_count = 0
+
+    for f in feats:
+        p = f.get("properties") or {}
+        atype = p.get("asset_type")
+        g = f.get("geometry") or {}
+        if g.get("type") != "Point":
+            continue
+        pt = wgs84_to_epsg2229(g["coordinates"][0], g["coordinates"][1])
+
+        if atype == "traffic_signal_cabinet":
+            sig_cab_count += 1
+        elif atype == "pedestrian_signal_equipment":
+            ped_sig_count += 1
+        elif atype == "traffic_signal_head":
+            sig_head_count += 1
+
+        if atype in ROADSIDE_TYPES:
+            if curb_segs and sw_segs:
+                z, _ = classify_point_zone(pt, curb_segs, c_grid, sw_segs, sw_grid)
+                if z == "roadway":
+                    roadside_in_roadway += 1
+            for db in dwy_boxes:
+                dx, dy = pt[0] - db["proj"][0], pt[1] - db["proj"][1]
+                along = dx * db["tx"] + dy * db["ty"]
+                perp = dx * db["nx"] + dy * db["ny"]
+                if abs(along) < db["half_w"] + 1.0 and -1.5 <= perp <= db["depth_ft"] + 1.5:
+                    roadside_in_driveways += 1
+                    break
+
+        if sig_pts:
+            min_sig = min(dist_ft(pt, sp) for sp in sig_pts)
+            if atype == "traffic_signal_cabinet":
+                if min_sig > 86.0 or any(dist_ft(pt, kp) <= 64.0 for kp in cab_pts):
+                    sig_orphaned += 1
+                else:
+                    cab_pts.append(pt)
+            elif atype == "pedestrian_signal_equipment":
+                min_cw = min((dist_ft(pt, cp) for cp in cw_centers), default=999.0)
+                if min_sig > 86.0 and min_cw > 26.0:
+                    sig_orphaned += 1
+            elif atype == "traffic_signal_head":
+                if min_sig > 96.0:
+                    sig_orphaned += 1
+
+    # 10. Pavement symbol off-road & stacked label collision check (#22)
+    sym_off_road_or_stacked = 0
+    sym_pts: list[tuple[tuple[float, float], bool]] = []
+    for f in syms:
+        g = f.get("geometry") or {}
+        if g.get("type") != "Point":
+            continue
+        pt = wgs84_to_epsg2229(g["coordinates"][0], g["coordinates"][1])
+        is_mly = _is_mly_cv_feat(f)
+        if curb_segs and sw_segs:
+            z, _ = classify_point_zone(pt, curb_segs, c_grid, sw_segs, sw_grid)
+            if z in ("sidewalk_parkway", "private_property"):
+                sym_off_road_or_stacked += 1
+        sym_pts.append((pt, is_mly))
+
+    for i in range(len(sym_pts)):
+        pt_i, mly_i = sym_pts[i]
+        for j in range(i + 1, len(sym_pts)):
+            pt_j, mly_j = sym_pts[j]
+            d = dist_ft(pt_i, pt_j)
+            if d < 7.4 or ((mly_i or mly_j) and d <= 15.8):
+                sym_off_road_or_stacked += 1
+
     violations = {
         "back_of_sw_crossing_curb": sw_cross_curb,
         "curb_continuity_gaps": curb_gaps,
@@ -318,31 +591,69 @@ def audit_geojson(data: dict[str, Any], label: str = "dataset") -> dict[str, Any
         "curb_ramps_not_reaching_curb": ramps_not_reaching_curb,
         "curb_ramps_crossing_back_of_sw": ramps_cross_sw,
         "curb_ramps_out_of_scale": ramps_bad_scale,
+        "curb_ramps_overlapping_driveways": ramps_overlap_dwys,
         "duplicate_driveways": dup_dwys,
         "duplicate_same_code_signs": dup_same_code_signs,
         "striping_crossing_striping": stripe_cross_stripe,
         "striping_crossing_curb": stripe_cross_curb,
         "unrounded_dimensions": unrounded_dims,
+        "crosswalks_unverified_zero_ramps": cw_unverified_zero_ramps,
+        "crosswalks_on_sidewalk_or_off_road": cw_on_sw_or_off_road,
+        "crosswalks_stacked_parallel": cw_stacked_parallel,
+        "roadside_furniture_in_roadway": roadside_in_roadway,
+        "roadside_furniture_in_driveways": roadside_in_driveways,
+        "signal_equipment_orphaned_midblock": sig_orphaned,
+        "pavement_symbols_off_road_or_stacked": sym_off_road_or_stacked,
     }
     passed = all(v == 0 for v in violations.values())
+    inspector_findings = {
+        "crosswalks_total": len(cws),
+        "crosswalks_ada_both_ramps": cw_both,
+        "crosswalks_missing_one_ramp": cw_missing_one,
+        "crosswalks_missing_both_ramps": cw_missing_both,
+        "crosswalks_flagged_ada_deficiency": cw_missing_one + cw_missing_both,
+        "ramps_linked_to_crosswalk": sum(
+            1 for r in ramps if (r.get("properties", {}).get("relationships") or {}).get("crosswalk_id")
+        ),
+        "ramps_unlinked_midblock_or_corner": sum(
+            1 for r in ramps if not (r.get("properties", {}).get("relationships") or {}).get("crosswalk_id")
+        ),
+        "pavement_symbols_total": len(sym_pts),
+        "signal_cabinets_total": sig_cab_count,
+        "pedestrian_signals_total": ped_sig_count,
+        "signal_heads_total": sig_head_count,
+        "roadside_assets_snapped_to_parkway": sum(
+            1 for f in feats
+            if "snapped_from_roadway_to_parkway" in ((f.get("properties", {}).get("normalized") or {}).get("actions") or [])
+        ),
+        "curb_ramps_cleared_from_driveways": sum(
+            1 for r in ramps
+            if "curb_ramp_cleared_from_driveway" in ((r.get("properties", {}).get("normalized") or {}).get("actions") or [])
+        ),
+    }
     return {
         "label": label,
         "passed": passed,
+        "invariants_total": len(violations),
+        "violations_total": sum(violations.values()),
         "feature_count": len(feats),
         "counts": {
             "curbs": len(curbs),
             "sidewalks": len(sws),
             "driveways": len(dwys),
             "curb_ramps": len(ramps),
+            "crosswalks": len(cws),
             "striping": len(stripes),
+            "pavement_symbols": len(sym_pts),
             "mutcd_signs": len(signs),
         },
         "violations": violations,
+        "inspector_findings": inspector_findings,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Audit LADOT / LA BOE CAD topology invariants.")
+    parser = argparse.ArgumentParser(description="Audit LADOT / LA BOE CAD Inspector topology invariants.")
     parser.add_argument("paths", nargs="*", help="GeoJSON paths to audit")
     parser.add_argument("--all-corridors", action="store_true", help="Audit all 3 LA corridors + 1st & Spring demo")
     parser.add_argument("--json", action="store_true", help="Print JSON output")
@@ -376,11 +687,18 @@ def main(argv: list[str] | None = None) -> int:
             status = "PASS" if rep["passed"] else "FAIL"
             print(f"[{status}] {rep['label']} ({rep['feature_count']} features)")
             for k, v in rep["violations"].items():
-                mark = "ok" if v == 0 else f"FAIL ({v})"
                 if v != 0:
-                    print(f"  - {k}: {mark}")
+                    print(f"  - {k}: FAIL ({v})")
             if rep["passed"]:
-                print("  - All 14 hard LADOT/LA BOE topology invariants: 0 violations")
+                print(f"  - All {rep['invariants_total']} hard LADOT/LA BOE Inspector invariants: 0 violations")
+            inf = rep.get("inspector_findings") or {}
+            print(
+                f"  - Crosswalks: {inf.get('crosswalks_total', 0)} "
+                f"(2-ramp ADA ok={inf.get('crosswalks_ada_both_ramps', 0)}, "
+                f"1-ramp flag={inf.get('crosswalks_missing_one_ramp', 0)}, "
+                f"0-ramp flag={inf.get('crosswalks_missing_both_ramps', 0)}) | "
+                f"Snapped to parkway={inf.get('roadside_assets_snapped_to_parkway', 0)}"
+            )
     return 0 if all_ok else 1
 
 
