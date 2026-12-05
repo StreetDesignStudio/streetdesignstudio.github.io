@@ -2,19 +2,59 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "e609efb707ce865d5f5a6d8de2fc8feb1e9655dd",
-  "purpose": "Cycles 1-2 balanced SDS modernization: (A) Clipped PROJ-verified State Plane Map-to-CAD transfer, live Spatial Coordinate HUD, ?q= deep-link, SDS cartographic theme, repaired Traffic signals & Traffic observations presets, compact map toolbar & cross-repo PMTiles contract tests; (B) Functional Engineering Workbench homepage (Sign/CAD lookup, Location->Map, CA MUTCD Quick Checks, Saved Favorites, factual 7-county coverage), universal search ranking for 13 engineering queries, secondary landing de-sloganeering, LineLab/CTB Studio single-navbar & #212830 canvas alignment, and BlockLab Polyline grips, AutoCAD fidelity, 60+ commands & honest copy.",
+  "purpose": "Cycles 1-3 balanced SDS modernization: (A) Modular 16-asset geographic collection, cross-source reconciliation & engineering normalization engine (pipeline/asset_inventory), open-source/license architecture, clipped PROJ-verified State Plane Map-to-CAD transfer, live Spatial Coordinate HUD, ?q= deep-link, SDS cartographic theme, repaired Traffic signals & Traffic observations presets, compact map toolbar & cross-repo PMTiles contract tests; (B) Functional Engineering Workbench homepage, universal search ranking, secondary landing de-sloganeering, LineLab/CTB Studio single-navbar & #212830 canvas alignment, and BlockLab Polyline grips, circular-arc curb return bulges, 60+ commands & honest copy.",
   "changes": {
     "data/reference/targeted-release.json": {
       "before": "382abb0d71082df60872b36a137ea9eb047b569c9e251869c3210a75ec0ad3d0",
       "after": "$manifest"
     },
+    "docs/quality/asset-collection-architecture.md": {
+      "before": null,
+      "after": "9718392e16ce8a010df71b174ab85cba7ad33eb9752b18c3b41c30392898fe06"
+    },
     "docs/quality/development-ledger.md": {
       "before": null,
-      "after": "f85ff663f4613d031c1639766ad9e47624ad70e9d0a723a7aabc18683fc6564d"
+      "after": "5e2b5d63b234ab8d2488e130b65922ef54f3591e0601260553f5f3338c1cb609"
+    },
+    "pipeline/asset_inventory/__init__.py": {
+      "before": null,
+      "after": "c326b80d47c68da9f1aad3bfda67f79eb90423858c620929e69a2b7122306532"
+    },
+    "pipeline/asset_inventory/cli.py": {
+      "before": null,
+      "after": "a05ae29a695777061acb2ed2509498b325bec96425c55fc3040cfcd2f9a77b2b"
+    },
+    "pipeline/asset_inventory/connectors.py": {
+      "before": null,
+      "after": "e56638ff48a91290dde266a06e859c9f40f32e8f28e2439921ee4fa10255fb28"
+    },
+    "pipeline/asset_inventory/export.py": {
+      "before": null,
+      "after": "0bc9783cb68d8460fbaf3b03a79657147407e749b0f8915df396cf46b352bbf1"
+    },
+    "pipeline/asset_inventory/geo.py": {
+      "before": null,
+      "after": "838ffe9d780909b86eb8d6f97bbe1e2870455475098b60bea53756fecf1faf1e"
+    },
+    "pipeline/asset_inventory/normalize.py": {
+      "before": null,
+      "after": "54f7ae9f2f9ed4b397258f855f5315f054a861e2a949d27ccbecb246ec4442c6"
+    },
+    "pipeline/asset_inventory/reconcile.py": {
+      "before": null,
+      "after": "c9befb303e5cbfa452a6d515233755b195c62df975cd23a0ed02560c0f832e94"
+    },
+    "pipeline/asset_inventory/schema.py": {
+      "before": null,
+      "after": "2f59e70d40a201aa7786c2cbe433740f7587180d5674c066afb1c19bca211804"
     },
     "pipeline/landing_pages.py": {
       "before": "592ccc9d7fa108f3e667c5cc509e852dccb5bc30fe500982742925ad44f74e8f",
       "after": "3edf14223de5e7f3baea707b481327034256197fe566f5eb89c351fd332f7163"
+    },
+    "pipeline/test_asset_inventory.py": {
+      "before": null,
+      "after": "8c4aefadc59220ad0a48fbfed0689c773b49162d6b91e6c7e13d7d79bb70616e"
     },
     "pipeline/test_blocklab_cad_workspace_browser.py": {
       "before": null,
@@ -46,7 +86,7 @@
     },
     "public/blocklab/index.html": {
       "before": "69e46d3eb861756badf3fb69d7ef572be956a8e728360014f4e736de0dd76faa",
-      "after": "aab81a77d31e6a1514e570630b4a83c5924f31a95120482764eb7da8fe87fa1e"
+      "after": "023863846c6eab639ffb20c8f6cf982d08ceaf6cf2569972baa22e0cb73e9a9d"
     },
     "public/cad/ctb/index.html": {
       "before": "12bb37090f91e63da4080746c9b6e21ca1db1751209088e3a5591670de1f31e8",
@@ -68,6 +108,10 @@
       "before": "eaa85681c5482a2002bbe4a662db31d9e9e8bf5bd0da660301f119a21e95bb26",
       "after": "c0f1d3864f6c4d644786a259b0146c1a843ead5292b0665ff021ee3872ec54de"
     },
+    "public/js/map/cad-symbols.js": {
+      "before": "de644f0dc29d22b0ec5e64152070718b5fa9305c7b3d9c161703d97fceeb0f4b",
+      "after": "ce456538f796e15988b657dfda960420b687b2f724fb521e54f128f44e8cc8a8"
+    },
     "public/js/map/main.js": {
       "before": "b6eaa606ed89f336398d3b43f2b61a7ebf142d9ec819b5398ff0c42a4454e0be",
       "after": "7fe16cbb7bca095d9a38a9b47d39eccd045ca9c498bda3378361f426b52769b4"
@@ -86,7 +130,7 @@
     },
     "public/js/search.js": {
       "before": "e8237908c60ccf13c43dad7811a1991c9b788433e7714e2b37d3f79d54b3367b",
-      "after": "27fc99d11d204f79392b1fadace8bf9aa26fdce9a4feb3af24d26c38be6cb83c"
+      "after": "de788c2e9d29319514b969b814884211935b353740182b245891fbaf7626c3ba"
     },
     "public/js/site.js": {
       "before": "0dd251027a5e4dfaeb84c8bea95beb28ea87d857870bfb49ec90050649155c3e",
@@ -111,6 +155,7 @@
         "public/css/production-workflows.css",
         "public/js/home-workbench.js",
         "public/js/map/cad-export.js",
+        "public/js/map/cad-symbols.js",
         "public/js/map/main.js",
         "public/js/map/municipal.js",
         "public/js/map/task-presets.js",
@@ -120,5 +165,5 @@
       ]
     }
   ],
-  "checksum": "d47cac4bf9ab381a728ba5e9cbc4f2104c74350488ab6b2f59ef2b763c9c42a8"
+  "checksum": "180aab37196fa998dadd9cc3857245d09efd3fe91945ee03850c0e8253d19baa"
 }

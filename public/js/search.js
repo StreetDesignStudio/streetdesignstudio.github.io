@@ -26,9 +26,11 @@
   // Verified SDS cross-tool destinations for common engineering task queries that span map, CAD, and standards.
   const curatedTasks = [
     {url:'/map/?r=county_street_centerlines,curbs,back_sidewalk,driveways', label:'Existing curb lines & street basemap (Map + DWG export)', tag:'Map',
-     triggers:['existing curb line','curb line','existing condition geometry','street basemap','curb face geometry']},
-    {url:'/signals/cad/', label:'Traffic signal & survey CAD blocks (DWG library)', tag:'CAD',
-     triggers:['traffic signal cad block','signal cad block','signal block','traffic signal dwg']},
+     triggers:['existing curb line','curb line','existing condition geometry','existing condition','street basemap','curb face geometry']},
+    {url:'/signals/cad/', label:'Traffic signal, mast arm, cabinet & survey CAD blocks (DWG library)', tag:'CAD',
+     triggers:['traffic signal cad block','signal cad block','signal block','traffic signal dwg','mast arm','signal cabinet','fire hydrant']},
+    {url:'/ladot/curb-paint/', label:'LADOT Curb Paint & Curb Color Standards (Red, Yellow, White, Green, Blue)', tag:'LADOT',
+     triggers:['curb color','curb paint','red curb']},
     {url:'/cad/autolisp/', label:'AutoLISP commands & CAD automation toolkit', tag:'CAD',
      triggers:['autolisp','autolisp command','cad lisp']},
     {url:'/blocklab/', label:'BlockLab · Dynamic block configurator & CAD Workspace', tag:'CAD',

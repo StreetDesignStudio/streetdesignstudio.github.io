@@ -33,9 +33,15 @@
    - Visual QA caught that the `Traffic signals` map preset button was permanently disabled because it queried non-existent groups (`signals`, `inventory`) instead of `county_signals` / `ladot_signals` (group `control`). Fixed `TASK_PRESETS.signals` to bind `streetIds: ['county_signals', 'ladot_signals']` and aligned `src/map/unified.html` label to `Traffic observations`.
    - Compacted desktop map header chrome (inline County/City/Topic labels + inline Unified feature filter row) so the map canvas and live Spatial Coordinate HUD fit comfortably at `1440×900`.
    - **Verification:** `pipeline/test_map_workbench_browser.py` (**PASS** in real Chromium at `1440×900` and `390×844` + visually inspected screenshots).
+6. **Cycle 3 Automated 16-Asset Geographic Collection, Reconciliation & Engineering Normalization (`docs/quality/asset-collection-architecture.md`, `pipeline/asset_inventory/`, `public/js/map/cad-symbols.js`, `public/blocklab/index.html`, `pipeline/test_asset_inventory.py`):**
+   - Completed license/capability evaluation of open-source imagery, CV detection/segmentation, sign OCR, photogrammetry/3D localization, aerial extraction, and GIS/CAD interoperability tools.
+   - Built modular zero-dependency Python backend package (`pipeline/asset_inventory/{geo,schema,connectors,reconcile,normalize,export,cli}.py`) implementing the exact 16-asset taxonomy (`sds.existing-conditions.v1`), Municipal GIS → OSM Overpass → Mapillary v4 → Aerial/Street CV connectors, spatial deduplication by authority tier, relational graph binding (signs→posts, mast arms→poles, heads→arms/poles, ped equipment→poles, curb colors→parent curbs), engineering normalization (bridging faded solid markings without altering broken lines, double-yellow pairing, continental/transverse crosswalk regularization, circular-arc curb returns with AutoCAD bulges, official MUTCD/Caltrans catalog block binding, distinct `E-SIDEWALK` / `E-SIDEWALK-ABSENT` / `E-SIDEWALK-OCCLUDED` CAD sublayers), and GeoJSON + BlockLab Transfer v2 + ASCII DXF exporters.
+   - Expanded `public/js/map/cad-symbols.js` and BlockLab's `importMapPayloadToWorkspace()` to render circular-arc curb return bulges, filled crosswalk bars, and asset provenance metadata directly on the CAD canvas.
+   - **Verification:** `pipeline/test_asset_inventory.py` (**4/4 PASS** including Chromium BlockLab visual inspection of all 16 asset types at a downtown LA intersection).
 
 #### Next Cycles Backlog (Workstream A)
-- Automated infrastructure inventory schema & extraction pipeline architecture (`streetdesign-map-data` v2 curated feature layers: crosswalks, curb ramps, traffic signs, bikeway markings with confidence & provenance fields).
+- Execute live LA corridor batch ingestion (LA BOE + LADOT + Overpass + Mapillary v4) in an outbound-network-enabled ETL runner / GitHub Actions workflow and publish incremental PMTiles shards to `streetdesign-map-data`.
+- Wire RT-DETR + SAM 2 + PaddleOCR + OpenSfM/LightGlue GPU inference wrapper feeding directly into `pipeline.asset_inventory.connectors.ingest_cv_observations()`.
 - Cartographic multi-zoom styling polish for high-density intersections (Z16–Z20 curb/sidewalk/driveway/signal hierarchy) and spatial query filtering by jurisdiction + attribute.
 
 ---
