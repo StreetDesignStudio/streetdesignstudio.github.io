@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "055283410d13a14cae2e8fb0fbe61ef23ddffe00",
-  "purpose": "Enforce fire hydrant (FH) placement strictly between curb face and back-of-sidewalk across all 60,767 LA hydrants (both CAD normalize.py and 2026-12-06 citywide_physical_assets.pmtiles).",
+  "purpose": "Enforce fire hydrant (FH) placement strictly between curb face and back-of-sidewalk across all 60,767 LA hydrants and tag citywide Mapillary v4 3D street-level corroboration (11,663/60,767 <=35 ft).",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "6de5af56919dfa79c8613b68d23750aad56714b2bd6ecdf787625e9b8d3fc109",
-      "after": "9dd5e055d83c52f5f0d72d26f12cec2a692e3fc54cc2b87a4ed9be2a015fb5ed"
+      "after": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b"
     },
     "data/reference/targeted-release.json": {
       "before": "f7d0664d412d9d9a0c8a0ea950dfef0860572bba15bd4c4c9eeff71604b2a595",
@@ -14,7 +14,7 @@
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": "4d04a62197fa4b6f5ca04b2fb120b5bb88330971f1350bce22d99926cbaddc94",
-      "after": "4a2419e66ea5d639a79c33f269b1b5fbd0fd49d30dfb72615f2c90fbf3c42e2e"
+      "after": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40"
     },
     "pipeline/asset_inventory/normalize.py": {
       "before": "a1885da31e63fb724de0d63675805101269f8043518bd84f42af9f1ed34ccc9b",
@@ -36,5 +36,5 @@
       ]
     }
   ],
-  "checksum": "0b82d54c515486cea582ee08b64001963c29ccdeb436f98c9307c7ad84c17d6f"
+  "checksum": "1f60599fdc31f7947846d278a3841d1fb2cc7ad30b2cd5fc72b80d090e51ed53"
 }
