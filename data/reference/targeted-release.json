@@ -1,40 +1,62 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "055283410d13a14cae2e8fb0fbe61ef23ddffe00",
-  "purpose": "Enforce fire hydrant (FH) placement strictly between curb face and back-of-sidewalk across all 60,767 LA hydrants and tag citywide Mapillary v4 3D street-level corroboration (11,663/60,767 <=35 ft).",
+  "baseline_commit": "70318988256279bffa406fcf642ff683e0137f92",
+  "purpose": "Publish the 2026-12-05 street-layer snapshot (28 layers, adds 6 SoCal traffic count and 85th percentile speed layers) as the /map/ fallback catalog, with export mirrors pinned to map-data commit a554845a.",
   "changes": {
-    "data/reference/map/basemap-layers-20261206.json": {
-      "before": "6de5af56919dfa79c8613b68d23750aad56714b2bd6ecdf787625e9b8d3fc109",
-      "after": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b"
+    "data/reference/map/street-layer-snapshot-20261205.json": {
+      "before": null,
+      "after": "920720be9ed8cebe1493073277f42d5cc8d9ea6f52c70f17b5042981066150a3"
+    },
+    "pipeline/test_map_cad_sources.mjs": {
+      "before": "0a24dc43a50e91edc1e49cd8e10d1a25e9461763376f52ab66ea6fec0c1a277b",
+      "after": "38b69f50e2391849f61daec3bb30d4f879eab1d929a2d42f1fc4aa77f73c9f15"
+    },
+    "pipeline/test_map_snapshot_contract.py": {
+      "before": "8fa5417af2411f13a17f2ccc77385202c172f9f9c60c54525e53848922c2e53f",
+      "after": "245ad7550c82e3e3ca61b481ca5fcbc29c99d5e029d49131b6a5d2d6afbde6ad"
+    },
+    "pipeline/test_map_task_presets.mjs": {
+      "before": "efeb810d9714d48c9e0bfd8a98393bd53184dfebf0f29ee11f060e17f08d1f58",
+      "after": "c99d8d5d883084621861b5daab1c5997b457acf65f9703899abee05666d84887"
+    },
+    "pipeline/test_map_workbench_browser.py": {
+      "before": "c9975a1544c40b7e7f237fda08a047d96479b8a493dbd7c643d843a32401c327",
+      "after": "5b6ff574ad0664220808f6c8758d21a7326a853e5d5bc9e47efca430ea65b432"
+    },
+    "pipeline/test_unified_map_policies.mjs": {
+      "before": "17a8679e81a3c8cc3b9e7bfee0aed96a07d44876b614a5a01d9d2d738b9531ee",
+      "after": "d5f4cb6b5a8ff2b5435a4b450542011820794b3b5b9b719674759bf79d77ae76"
+    },
+    "pipeline/unified_map.py": {
+      "before": "13ddce45dbd0f8e784d7a4fe6fd98ac48198a8d50ca462eb3464519d14208463",
+      "after": "e747b679b3cc5a91095e0f3cce5769280fe1e6a285d3d80e4dc38e12ab22ec42"
+    },
+    "public/js/map/cad-source-snapshots.js": {
+      "before": "7fabbd0ebf4b9dc1ad299fc95d349107411830eac24626fe2b8993a035cf0d20",
+      "after": "759eb1dab8539a7c2e4849d0f89e1dd5de8f5929c12009c84cc66a89124008a1"
     },
     "data/reference/targeted-release.json": {
-      "before": "f7d0664d412d9d9a0c8a0ea950dfef0860572bba15bd4c4c9eeff71604b2a595",
+      "before": "88e63c8218c42dca8d679fa2378c7f411cfa12fdb345876779edd17a979bbe23",
       "after": "$manifest"
-    },
-    "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
-      "before": "4d04a62197fa4b6f5ca04b2fb120b5bb88330971f1350bce22d99926cbaddc94",
-      "after": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40"
-    },
-    "pipeline/asset_inventory/normalize.py": {
-      "before": "a1885da31e63fb724de0d63675805101269f8043518bd84f42af9f1ed34ccc9b",
-      "after": "c286c5374b0e23e9dee6519bc8cd5310f54c846e56135a9a99f781ededcc7f87"
-    },
-    "pipeline/test_citywide_la_arterials.py": {
-      "before": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52",
-      "after": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f"
     }
   },
   "operations": [
     {
+      "type": "copy_public",
+      "paths": [
+        "public/js/map/cad-source-snapshots.js"
+      ]
+    },
+    {
       "type": "copy_files",
       "files": [
         {
-          "source": "data/reference/map/basemap-layers-20261206.json",
-          "path": "data/basemap-layers.json"
+          "source": "data/reference/map/street-layer-snapshot-20261205.json",
+          "path": "data/street-layer-snapshot.json"
         }
       ]
     }
   ],
-  "checksum": "1f60599fdc31f7947846d278a3841d1fb2cc7ad30b2cd5fc72b80d090e51ed53"
+  "checksum": "76f17c0fb5d43413e3427e1f70e533350c4be1ba090dd2e8738307c33fbd7467"
 }
