@@ -274,5 +274,77 @@ class TestRepresentationRulesAndRelationalQA(unittest.TestCase):
             self.assertEqual(audit["lwpolyline_entities"], 1)
 
 
+class TestCriticalCourseCorrectionGates(unittest.TestCase):
+    def test_reference_qa_actually_fails_on_missing_critical_assets_and_raw_lines(self) -> None:
+        from pipeline.asset_inventory.reference_qa import evaluate_against_reference_inventory
+
+        with tempfile.TemporaryDirectory() as td:
+            dxf_empty = Path(td) / "empty.dxf"
+            dxf_empty.write_text("0\nSECTION\n2\nENTITIES\n0\nENDSEC\n0\nEOF\n", encoding="utf-8")
+            fc = {"type": "FeatureCollection", "features": []}
+            res = evaluate_against_reference_inventory(
+                fc,
+                dxf_empty,
+                center_lonlat=(-118.309032, 34.043574),
+                core_radius_ft=320.0,
+                reference_inventory={
+                    "driveways": {"label": "Driveways", "reference_count": 13, "critical": True},
+                    "signal_poles": {"label": "Signal Poles", "reference_count": 4, "critical": True},
+                },
+                street_level_available=False,
+            )
+            self.assertTrue(res["can_fail"])
+            self.assertEqual(res["overall_status"], "FAIL")
+            self.assertEqual(res["error_ledger"][0]["missing"], 13)
+            self.assertEqual(res["error_ledger"][0]["status"], "FAIL")
+
+    def test_mutcd_arrow_contour_dxf_and_blocklab_zero_raw_lines(self) -> None:
+        from pipeline.asset_inventory.export import export_blocklab_transfer, export_dxf
+
+        arrow_asset = {
+            "id": "sds:pavement_marking:test:arr",
+            "asset_type": "pavement_marking",
+            "geometry": {"type": "Point", "coordinates": [-118.3095, 34.0435]},
+            "confidence": 0.9,
+            "primary_source": "LARIAC6",
+            "capture_date": "2026-12",
+            "attributes": {"symbol_type": "left_turn_arrow", "bearing_deg": 90.0},
+            "relationships": {},
+            "normalized": {"cad_layer": "E-STRP", "aci": 6, "color": "#FF00FF", "linetype": "CONTINUOUS"},
+            "raw_observations": [],
+        }
+        dxf = export_dxf([arrow_asset])
+        self.assertIn("LWPOLYLINE", dxf)
+        self.assertNotIn("\n0\nLINE\n", dxf)
+        bl = export_blocklab_transfer([arrow_asset])
+        self.assertEqual(len(bl["items"]), 1)
+        self.assertEqual(bl["items"][0]["kind"], "polygon")
+        self.assertTrue(bl["items"][0]["closed"])
+        self.assertGreaterEqual(len(bl["items"][0]["pts"]), 50)
+        self.assertIn("mutcdArrowSha256", bl["items"][0]["assetMeta"])
+
+    def test_four_distinct_corner_signal_poles_and_directed_angle_diff(self) -> None:
+        from pipeline.asset_inventory.la_municipal_collectors import _directed_angle_diff, build_corner_signal_equipment
+        from pipeline.asset_inventory.geo import wgs84_to_epsg2229
+
+        self.assertAlmostEqual(_directed_angle_diff(45.0, 225.0), 180.0, places=3)
+        ex, ny = wgs84_to_epsg2229(-118.309032, 34.043574)
+        res = build_corner_signal_equipment(
+            [{"id": "ix1", "name": "TEST", "control_type": "signalized", "e_ft": ex, "n_ft": ny, "lane_configurations": [{"leg_hdg_deg": 0.0, "curb_to_curb_ft": 60.0}]}],
+            [],
+        )
+        self.assertEqual(len(res["poles"]), 4)
+        self.assertEqual(len(res["mast_arms"]), 4)
+        self.assertEqual(len(res["ped_equipment"]), 4)
+        coords = {tuple(p["geometry"]["coordinates"]) for p in res["poles"]}
+        self.assertEqual(len(coords), 4, "All 4 corner signal poles MUST have distinct coordinates")
+
+    def test_blocklab_zero_residual_line_tool_hints(self) -> None:
+        html = (ROOT / "public" / "blocklab" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("L=Line", html)
+        self.assertNotIn("L Line", html)
+
+
 if __name__ == "__main__":
     unittest.main()
+

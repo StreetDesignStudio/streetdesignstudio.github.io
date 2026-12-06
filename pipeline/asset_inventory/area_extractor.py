@@ -161,6 +161,7 @@ def extract_map_selection(
     pm_tmc = RemotePMTiles(f"{MAP_DATA_BASE}/data/layers/lacity_tmc.pmtiles")
     pm_speeds = RemotePMTiles(f"{MAP_DATA_BASE}/data/layers/lacity_speeds.pmtiles")
     pm_transit = RemotePMTiles(f"{MAP_DATA_BASE}/data/layers/transit_routes.pmtiles")
+    pm_tstops = RemotePMTiles(f"{MAP_DATA_BASE}/data/layers/transit_stops.pmtiles")
 
     tiles_z14 = _tiles_in_bbox(padded, 14)
     tiles_z16 = _tiles_in_bbox(padded, 16)
@@ -215,6 +216,7 @@ def extract_map_selection(
     raw_tmc = [f for f in _fetch_tiles_parallel(pm_tmc, min(14, pm_tmc.max_zoom), tiles_z14, "lacity_tmc") if _in_bbox_feat(f, (w, s, e, n), pad_deg=pad_deg)]
     raw_speeds = [f for f in _fetch_tiles_parallel(pm_speeds, min(14, pm_speeds.max_zoom), tiles_z14, "lacity_speeds") if _in_bbox_feat(f, (w, s, e, n), pad_deg=pad_deg)]
     raw_transit = [f for f in _fetch_tiles_parallel(pm_transit, min(14, pm_transit.max_zoom), tiles_z14, "transit_routes") if _in_bbox_feat(f, (w, s, e, n), pad_deg=pad_deg)]
+    raw_tstops = [f for f in _fetch_tiles_parallel(pm_tstops, min(14, pm_tstops.max_zoom), tiles_z14, "transit_stops") if _in_bbox_feat(f, (w, s, e, n), pad_deg=0.00015)]
 
     # Stitch Z16 tile seams & deduplicate cleanly just like la_corridors_poc.py
     curb_lines = _ribbon_linestrings(raw_curbs, cl_grid, 140.0)
@@ -233,6 +235,7 @@ def extract_map_selection(
     tmc_dedup = _dedup_by_key_and_corridor(raw_tmc, cl_grid, max_dist_ft=180.0, key_fields=("src_id", "id"))
     speeds_dedup = _dedup_by_key_and_corridor(raw_speeds, cl_grid, max_dist_ft=180.0, key_fields=("src_id", "id"))
     transit_dedup = _dedup_by_key_and_corridor(raw_transit, cl_grid, max_dist_ft=120.0, key_fields=("src_id", "id"))
+    tstops_dedup = _dedup_by_key_and_corridor(raw_tstops, cl_grid, max_dist_ft=120.0, key_fields=("code", "src_id", "id"))
 
     ramp_pts_in = [
         {
@@ -581,19 +584,80 @@ def extract_map_selection(
                 inter["lane_configurations"] = fused_legs
                 inter.pop("_has_agency_signal", None)
                 inter.pop("_agency_signal_source", None)
-                aerial_tiles_total += int(ares.get("tiles_processed", 0))
+                aerial_tiles_total += int(ares.get("tiles_loaded") or ares.get("tiles_processed") or 0)
                 aerial_legs_total += int(ares.get("legs_scanned", 0))
-                for asrc in ares.get("sources", []):
-                    at = asrc.get("asset_type")
-                    feats = (asrc.get("geojson") or {}).get("features", [])
-                    if at == "crosswalk":
-                        aerial_cw_feats.extend(feats)
-                    elif at == "pavement_marking":
-                        aerial_mk_feats.extend(feats)
-                    elif at == "curb_color":
-                        aerial_cc_feats.extend(feats)
+                # Read ACTUAL extract_aerial_cv_assets keys (crosswalks, markings, curb_colors) & stamp canonical asset_type!
+                for cw in (ares.get("crosswalks") or []):
+                    pr = dict(cw.get("properties") or {})
+                    pr["asset_type"] = "crosswalk"
+                    aerial_cw_feats.append({"type": "Feature", "id": f"{inter['id']}-{cw.get('id', len(aerial_cw_feats))}", "properties": pr, "geometry": cw["geometry"]})
+                for mk in (ares.get("markings") or []):
+                    pr = dict(mk.get("properties") or {})
+                    pr["asset_type"] = "pavement_marking"
+                    aerial_mk_feats.append({"type": "Feature", "id": f"{inter['id']}-{mk.get('id', len(aerial_mk_feats))}", "properties": pr, "geometry": mk["geometry"]})
+                for rc in (ares.get("curb_colors") or []):
+                    pr = dict(rc.get("properties") or {})
+                    pr["asset_type"] = "curb_color"
+                    aerial_cc_feats.append({"type": "Feature", "id": f"{inter['id']}-{rc.get('id', len(aerial_cc_feats))}", "properties": pr, "geometry": rc["geometry"]})
 
-    aerial_mk_feats = _dedup_aerial_markings(aerial_mk_feats)
+    # 6b. Harvest live authoritative City of LA NavigateLA layers (streetlights, hydrants, regulatory signs,
+    #     LADOT crosswalks, access ramps, driveways, red curbs) + 4-in LARIAC6 commercial driveways, turn arrows & DWS ramps!
+    from .la_municipal_collectors import (
+        build_corner_signal_equipment,
+        detect_aerial_driveways_and_arrows,
+        fetch_la_municipal_assets_in_bbox,
+    )
+    muni = fetch_la_municipal_assets_in_bbox((w, s, e, n))
+    aerial_extra = detect_aerial_driveways_and_arrows(
+        (w, s, e, n),
+        curb_lines,
+        dwy_clean + muni.get("driveway", []),
+        intersections,
+        all_cl_segs_xy,
+        building_footprints=muni.get("building_footprints", []),
+        existing_ramps=ramp_pts_in + muni.get("curb_ramp", []),
+    )
+    corner_sig = build_corner_signal_equipment(intersections, curb_lines)
+
+    # Convert authoritative Metro/LADOT transit stops + NavigateLA bus benches into CA MUTCD R7-107(CA) Bus Stop signs
+    bus_stop_signs: list[dict[str, Any]] = []
+    for i_ts, ts in enumerate(tstops_dedup):
+        pts = _feature_coords_flat(ts["geometry"])
+        if not pts:
+            continue
+        lon, lat = round(pts[0][0], 6), round(pts[0][1], 6)
+        pr = ts.get("properties") or {}
+        code_str = str(pr.get("code") or "").strip()
+        stop_lbl = str(pr.get("stop") or "Bus Stop").strip()
+        bus_stop_signs.append({
+            "type": "Feature",
+            "id": f"metro-stop-{code_str or i_ts}",
+            "properties": {
+                "mutcd_code": "R7-107(CA)",
+                "variant": f"Bus #{code_str}" if code_str else "Bus Stop",
+                "legend_text": f"BUS STOP - {stop_lbl}",
+                "operator": str(pr.get("operator") or "LA Metro"),
+                "provenance": "authoritative",
+            },
+            "geometry": {"type": "Point", "coordinates": [lon, lat]},
+        })
+
+    # Merge authoritative LADOT regulatory + stop/yield + Metro bus stop signs (deduped by reconcile.py)
+    all_signs_in = sign_pts_in + muni.get("mutcd_sign", []) + bus_stop_signs
+    # Merge LA BOE access ramps [322] + PMTiles ramps + 4-in aerial yellow DWS ramps
+    all_ramps_in = ramp_pts_in + muni.get("curb_ramp", []) + aerial_extra.get("corner_ramps", [])
+    # Merge LA BOE driveway_sides + [325] driveways + 4-in LARIAC6 commercial driveways (all rebuilt as 90-deg + LADOT Driveway X!)
+    all_dwys_in = dwy_clean + muni.get("driveway", []) + aerial_extra.get("driveways", [])
+    # Merge LADOT authoritative crosswalks [161] + aerial RoadFrame crosswalks
+    all_cw_in = muni.get("crosswalk", []) + aerial_cw_feats
+    # Merge aerial striping + 4-in aerial painted turn arrows
+    aerial_mk_feats = _dedup_aerial_markings(aerial_mk_feats) + aerial_extra.get("arrows", [])
+    # Merge LADOT red curbs [431] + aerial red curbs
+    all_rc_in = muni.get("curb_color", []) + aerial_cc_feats
+    # Replace single centroid signal dot with corner-anchored signal poles, mast arms & pedestrian signal equipment
+    all_sig_poles = corner_sig["poles"] if corner_sig["poles"] else sig_pts_in
+    all_mast_arms = corner_sig["mast_arms"]
+    all_ped_eq = corner_sig.get("ped_equipment", [])
 
     # 7. Assemble canonical multi-source bundle & run full LADOT normalization + 28-invariant Inspector audit
     cv_bundles: list[dict[str, Any]] = []
@@ -603,27 +667,49 @@ def extract_map_selection(
             "capture_date": "2026-12",
             "geojson": {"type": "FeatureCollection", "features": mly_cv_feats},
         })
-    aerial_cv_all = aerial_cw_feats + aerial_mk_feats + aerial_cc_feats
+    aerial_cv_all = all_cw_in + aerial_mk_feats + all_rc_in
     if aerial_cv_all:
         cv_bundles.append({
-            "source_name": "Esri World Imagery Z20 OpenCV Road-Frame CV (2026-12)",
+            "source_name": "LA County LARIAC6 4-in & Esri Z20 Road-Frame CV + LADOT Crosswalks (2026-12)",
             "capture_date": "2026-12",
             "geojson": {"type": "FeatureCollection", "features": aerial_cv_all},
         })
 
+    municipal_layers: list[dict[str, Any]] = [
+        {"asset_type": "curb", "source_name": "LA BOE Curbs & Driveways + 4-in LARIAC6 Commercial Driveways", "capture_date": "2026-12",
+         "geojson": {"type": "FeatureCollection", "features": curb_lines + all_dwys_in}},
+        {"asset_type": "sidewalk", "source_name": "LA BOE Back of Sidewalk (2026-11-30)", "capture_date": "2026-11-30",
+         "geojson": {"type": "FeatureCollection", "features": sw_lines}},
+        {"asset_type": "curb_ramp", "source_name": "LA BOE Access Ramps [322] + Aerial DWS Corroboration", "capture_date": "2026-12",
+         "geojson": {"type": "FeatureCollection", "features": all_ramps_in}},
+        {"asset_type": "traffic_signal_pole", "source_name": "LADOT Traffic Signals (Corner-Anchored Poles)", "capture_date": "2026-12",
+         "geojson": {"type": "FeatureCollection", "features": all_sig_poles}},
+        {"asset_type": "mutcd_sign", "source_name": "LADOT Regulatory [177], Stop/Yield [178] & LA Metro Bus Stops", "capture_date": "2026-12",
+         "geojson": {"type": "FeatureCollection", "features": all_signs_in}},
+    ]
+    if all_mast_arms:
+        municipal_layers.append({
+            "asset_type": "mast_arm", "source_name": "LADOT Signal Mast Arms (Corner-Anchored)", "capture_date": "2026-12",
+            "geojson": {"type": "FeatureCollection", "features": all_mast_arms},
+        })
+    if all_ped_eq:
+        municipal_layers.append({
+            "asset_type": "pedestrian_signal_equipment", "source_name": "LADOT Pedestrian Signal Equipment (Corner-Anchored)", "capture_date": "2026-12",
+            "geojson": {"type": "FeatureCollection", "features": all_ped_eq},
+        })
+    if muni.get("streetlight"):
+        municipal_layers.append({
+            "asset_type": "streetlight", "source_name": "LA Bureau of Street Lighting [41]", "capture_date": "2026-12",
+            "geojson": {"type": "FeatureCollection", "features": muni["streetlight"]},
+        })
+    if muni.get("fire_hydrant"):
+        municipal_layers.append({
+            "asset_type": "fire_hydrant", "source_name": "LADWP Fire Hydrants [107]", "capture_date": "2026-12",
+            "geojson": {"type": "FeatureCollection", "features": muni["fire_hydrant"]},
+        })
+
     bundle = {
-        "municipal_gis": [
-            {"asset_type": "curb", "source_name": "LA BOE Mapped Curbs & Driveways (2026-11-30)", "capture_date": "2026-11-30",
-             "geojson": {"type": "FeatureCollection", "features": curb_lines + dwy_clean}},
-            {"asset_type": "sidewalk", "source_name": "LA BOE Back of Sidewalk (2026-11-30)", "capture_date": "2026-11-30",
-             "geojson": {"type": "FeatureCollection", "features": sw_lines}},
-            {"asset_type": "curb_ramp", "source_name": "NavigateLA Access Ramp Inventory (2026-11-30)", "capture_date": "2026-11-30",
-             "geojson": {"type": "FeatureCollection", "features": ramp_pts_in}},
-            {"asset_type": "traffic_signal_pole", "source_name": "LADOT & LA County Traffic Signals (2026-11-29)", "capture_date": "2026-11-29",
-             "geojson": {"type": "FeatureCollection", "features": sig_pts_in}},
-            {"asset_type": "mutcd_sign", "source_name": "LADOT & OSM Stop/Yield Signs (2026-11-29)", "capture_date": "2026-11-29",
-             "geojson": {"type": "FeatureCollection", "features": sign_pts_in}},
-        ],
+        "municipal_gis": municipal_layers,
         "cv_detections": cv_bundles,
     }
 
@@ -631,6 +717,7 @@ def extract_map_selection(
     insp_audit = audit_geojson(result["geojson"], label=region_slug, intersection_controls=intersections)
 
     ctrl_summary = Counter(i.get("control_type", "uncontrolled") for i in intersections)
+    street_level_avail = bool(mly_res.get("photo_count", 0) > 0)
     qa_report = {
         "region_slug": region_slug,
         "region_name": region_name,
@@ -644,6 +731,18 @@ def extract_map_selection(
             "mapillary_3d_cv_features": len(mly_cv_feats),
             "aerial_z20_tiles_processed": aerial_tiles_total,
             "aerial_z20_legs_scanned": aerial_legs_total,
+            "aerial_driveways_detected": len(aerial_extra.get("driveways", [])),
+            "aerial_turn_arrows_detected": len(aerial_extra.get("arrows", [])),
+            "aerial_dws_ramps_corroborated": len(aerial_extra.get("corner_ramps", [])),
+            "street_level_imagery_available": street_level_avail,
+            "collection_completeness_honest_status": (
+                "COMPLETE_MULTISOURCE" if street_level_avail else "PARTIAL_NO_STREET_LEVEL_IMAGERY"
+            ),
+            "known_source_limitations": (
+                [] if street_level_avail else [
+                    "Street-level imagery unavailable in runtime (no Mapillary token / KartaView 0 photos): parking/time-limit sign panels, overhead signal head counts, and APS push-button verification require street-level imagery or field review."
+                ]
+            ),
         },
         "normalized_asset_count": len(result["assets"]),
         "inspector_audit": {

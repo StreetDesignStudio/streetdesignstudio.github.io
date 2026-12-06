@@ -328,13 +328,14 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
         const artMi = cov.arterial_miles ?? cov.total_target_arterial_miles;
         const colMi = cov.collector_miles ?? 0;
         const qaLine = qa3
-          ? `<br><strong>3-Pillar QA:</strong> Collect ${esc(qa3.collection_qa?.status)} · Interpret ${esc(qa3.interpretation_qa?.status)} · Represent ${esc(qa3.representation_qa?.status)}`
+          ? `<br><strong>3-Pillar QA:</strong> Collect ${esc(qa3.collection_qa?.status)} · Interpret ${esc(qa3.interpretation_qa?.status)} · Represent ${esc(qa3.representation_qa?.status)}` +
+            `<br><span style="font-size:10px;color:#64748b;">Note: Aerial &amp; LA GIS coverage ≠ complete street-level sign/signal-head inventory.</span>`
           : '';
         statsEl.innerHTML =
-          `<strong>City of LA Arterial &amp; Collector Inventory</strong><br>` +
+          `<strong>City of LA Arterial &amp; Collector Network</strong><br>` +
           `Total Network: <strong>${esc(netMi)} mi</strong> (${esc(netSegs)} segs)<br>` +
           (colMi ? `Arterials: <strong>${esc(artMi)} mi</strong> · Collectors: <strong>${esc(colMi)} mi</strong><br>` : '') +
-          `Aerial Verified: <strong>${esc(cov.miles_stage_b_z20_aerial_cv_processed)} mi</strong> (${esc(cov.z20_aerial_cv_coverage_pct)}%)<br>` +
+          `Aerial Scanned: <strong>${esc(cov.miles_stage_b_z20_aerial_cv_processed)} mi</strong> (${esc(cov.z20_aerial_cv_coverage_pct)}%)<br>` +
           `LA BOE Curb Widths: <strong>${esc(cov.curb_width_coverage_pct)}%</strong> · Intersections: <strong>${esc(ix.total_arterial_intersections)}</strong>` +
           qaLine;
       }

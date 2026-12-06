@@ -564,7 +564,7 @@ def analyze_rectified_leg(
         R_ch = strip[:, :, 2].astype(np.float32)
         exg = 2.0 * G_ch - R_ch - B_ch
         dark_shadow_mask = road & (L < 55.0)
-        canopy_mask = road & (exg > 14.0) & (G_ch > R_ch + 4.0) & (G_ch > B_ch + 4.0) & (S_hsv >= 24.0) & (H_hsv >= 30.0) & (H_hsv <= 92.0)
+        canopy_mask = road & (exg > 24.0) & (G_ch > R_ch + 10.0) & (G_ch > B_ch + 10.0) & (S_hsv >= 35.0) & (H_hsv >= 32.0) & (H_hsv <= 90.0)
         shadow_frac = round(float(dark_shadow_mask.sum()) / road_px, 3)
         canopy_frac = round(float(canopy_mask.sum()) / road_px, 3)
         occ_frac = round(float((dark_shadow_mask | canopy_mask).sum()) / road_px, 3)
