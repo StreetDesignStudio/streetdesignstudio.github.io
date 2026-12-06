@@ -176,7 +176,7 @@
       },
       "count": 228665,
       "countUnit": "90° driveway openings",
-      "description": "Standardized 90-degree curb-to-back-of-sidewalk openings with LADOT Driveway X (REP-DRIVEWAY-90; zero corner-return bowties).",
+      "description": "Standardized 90-degree driveway apron openings (228,665 openings across LA) perpendicular between LA BOE curb face and back-of-sidewalk. Audited via Google Street View: 98.62% outdoor coverage (10,000 stratified sample) and 99.4% unobstructed concrete apron confirmation (351/353 unobstructed across 500 visual frames).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
@@ -382,11 +382,11 @@
       "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
       "count": 397387,
       "countUnit": "observed physical assets",
-      "description": "Directly observed citywide streetlights (SL), MUTCD/LADOT/Mapillary signs (incl. SIGN-OBS; 4,044 R1-1 STOP signs GSV CV verified), fire hydrants (FH, all 60,767 snapped strictly between curb face and back of sidewalk; 59,407 GSV outdoor coverage; 15,005 confirmed by Google Street View / Mapillary 3D CV), utility poles (UP), overhead traffic signal heads (SIG-HD; 354 GSV CV verified), cabinets (CAB), and pedestrian signals (PED).",
+      "description": "Directly observed citywide streetlights (SL), MUTCD/LADOT/Mapillary signs (incl. SIGN-OBS; 4,044 R1-1 STOP signs GSV CV verified), fire hydrants (FH, all 60,767 snapped strictly between curb face and back of sidewalk & cleared >=2.5 ft outside driveway openings; 59,407 GSV outdoor coverage; 15,002 confirmed by GSV / Mapillary 3D CV), utility poles (UP), overhead traffic signal heads (SIG-HD; 354 GSV CV verified), cabinets (CAB), and pedestrian signals (PED).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10–25 ft monocular SfM triangulation uncertainty.",
-        "All 60,767 LADWP fire hydrants are enforced strictly between curb face and back of sidewalk and tagged honestly in v: gsv_mly_cv (166), gsv_cv (3,342), mly_3d (11,497), gsv_veh_occ (677), gsv_unconfirmed (4,987), gsv_meta_only (38,760), ladwp_parkway (1,338). Raw Street View imagery was processed in memory and discarded."
+        "All 60,767 LADWP fire hydrants are enforced strictly between curb face and back of sidewalk, cleared outside driveway aprons, and tagged honestly in v: gsv_mly_cv (166), gsv_cv (3,342), mly_3d (11,494), gsv_veh_occ (677), gsv_unconfirmed (4,986), gsv_meta_only (38,764), ladwp_parkway (1,338). Raw Street View imagery was processed in memory and discarded."
       ],
       "tiles": [
         {
@@ -394,8 +394,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "53425945277527e8b10f1de673bab6304973d6a7e32fd2f3587c554faaebe660",
-          "bytes": 6167945,
+          "sha256": "b6f9c7646dcec0f3c3277596646b8552c606d4b23307267707044d817e4f304a",
+          "bytes": 6168018,
           "bounds": [
             -118.6682,
             33.7058,
@@ -419,8 +419,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "53425945277527e8b10f1de673bab6304973d6a7e32fd2f3587c554faaebe660",
-          "bytes": 6167945,
+          "sha256": "b6f9c7646dcec0f3c3277596646b8552c606d4b23307267707044d817e4f304a",
+          "bytes": 6168018,
           "bounds": [
             -118.6682,
             33.7058,

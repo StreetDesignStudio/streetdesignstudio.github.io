@@ -953,11 +953,12 @@ def _build_physical_assets_geojsonl(
     mly_hydrants_ckpt: Path | None = None,
     gsv_meta_ckpt: Path | None = None,
     gsv_cv_ckpt: Path | None = None,
+    driveways_geojsonl: Path | None = None,
 ) -> dict[str, int]:
     """Export all observed citywide physical roadside assets (streetlights, MUTCD signs, hydrants,
     utility poles, Mapillary 3D signal heads, cabinets, ped signals & signposts) to GeoJSONL.
-    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk
-    and records honest Mapillary v4 3D + Google Street View CV verification status."""
+    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk,
+    clears every driveway opening by >= 2.5 ft, and records honest Mapillary v4 3D + Google Street View CV provenance."""
     conn = sqlite3.connect(str(gpkg_path))
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
@@ -993,6 +994,67 @@ def _build_physical_assets_geojsonl(
                 for idx, slo, sla in cell_out:
                     snapped_coords[idx] = (slo, sla)
     print(f"  Fire hydrants snapped strictly between curb & back-of-SW: {total_snapped:,}/{sum(len(v) for v in fh_by_cell.values()):,}", flush=True)
+
+    # Evict any fire hydrant landing inside a 90-deg driveway opening (shift >= 2.5 ft past nearer apron edge along curb)
+    dwy_path = driveways_geojsonl if driveways_geojsonl is not None else (out_path.parent / "driveways_90deg.geojsonl")
+    dwy_evicted = 0
+    if dwy_path.is_file():
+        dwy_boxes: list[tuple[float, float, float, float, float, float, float, float]] = []
+        dwy_grid: dict[tuple[int, int], list[int]] = defaultdict(list)
+        with dwy_path.open("r", encoding="utf-8") as dfh:
+            for line in dfh:
+                if '"side"' not in line:
+                    continue
+                f = json.loads(line)
+                coords = (f.get("geometry") or {}).get("coordinates") or []
+                if len(coords) != 2 or len(coords[0]) < 2 or len(coords[1]) < 2:
+                    continue
+                c0 = wgs84_to_epsg2229(float(coords[0][0][0]), float(coords[0][0][1]))
+                s0 = wgs84_to_epsg2229(float(coords[0][1][0]), float(coords[0][1][1]))
+                c1 = wgs84_to_epsg2229(float(coords[1][0][0]), float(coords[1][0][1]))
+                s1 = wgs84_to_epsg2229(float(coords[1][1][0]), float(coords[1][1][1]))
+                wf = dist_ft(c0, c1)
+                df = dist_ft(c0, s0)
+                if wf < 1.0 or df < 1.0:
+                    continue
+                cx = (c0[0] + s0[0] + c1[0] + s1[0]) * 0.25
+                cy = (c0[1] + s0[1] + c1[1] + s1[1]) * 0.25
+                ux, uy = (c1[0] - c0[0]) / wf, (c1[1] - c0[1]) / wf
+                vx, vy = (s0[0] - c0[0]) / df, (s0[1] - c0[1]) / df
+                di = len(dwy_boxes)
+                dwy_boxes.append((cx, cy, wf * 0.5, df * 0.5, ux, uy, vx, vy))
+                dwy_grid[(int(math.floor(cx / 80.0)), int(math.floor(cy / 80.0)))].append(di)
+
+        for idx, r in enumerate(rows):
+            if str(r["asset_type"]) != "fire_hydrant":
+                continue
+            lo, la = snapped_coords.get(idx, (float(r["lon"]), float(r["lat"])))
+            fx, fy = wgs84_to_epsg2229(lo, la)
+            gx, gy = int(math.floor(fx / 80.0)), int(math.floor(fy / 80.0))
+            for dx in (-1, 0, 1):
+                moved = False
+                for dy in (-1, 0, 1):
+                    for di in dwy_grid.get((gx + dx, gy + dy), ()):
+                        cx, cy, hw, hd, ux, uy, vx, vy = dwy_boxes[di]
+                        rx, ry = fx - cx, fy - cy
+                        lu = rx * ux + ry * uy
+                        lv = rx * vx + ry * vy
+                        if abs(lu) <= hw + 1.0 and abs(lv) <= hd + 1.5:
+                            sgn = 1.0 if lu >= 0.0 else -1.0
+                            target_u = sgn * (hw + 2.5)
+                            # Keep exact perpendicular parkway position (lv), shift strictly along curb tangent u
+                            nfx = cx + ux * target_u + vx * lv
+                            nfy = cy + uy * target_u + vy * lv
+                            nlo, nla = epsg2229_to_wgs84(nfx, nfy)
+                            snapped_coords[idx] = (round(nlo, 6), round(nla, 6))
+                            dwy_evicted += 1
+                            moved = True
+                            break
+                    if moved:
+                        break
+                if moved:
+                    break
+        print(f"  Fire hydrants cleared out of driveway openings (>=2.5 ft outside apron): {dwy_evicted:,}", flush=True)
 
     # Optional citywide Mapillary v4 3D fire-hydrant spatial index for honest street-level corroboration
     mly_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)

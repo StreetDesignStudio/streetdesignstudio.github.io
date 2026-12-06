@@ -530,6 +530,44 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
             self.assertEqual(counts["verified_sig_head:gsv_cv"], 1)
             self.assertEqual(counts["verified_stop_sign:gsv_cv"], 1)
 
+    def test_fire_hydrant_evicted_from_driveway_opening(self) -> None:
+        import json, sqlite3
+        from pipeline.asset_inventory.build_citywide_basemap_pmtiles import _build_physical_assets_geojsonl
+        from pipeline.asset_inventory.geo import epsg2229_to_wgs84, wgs84_to_epsg2229
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            x0, y0 = wgs84_to_epsg2229(-118.376, 34.053)
+            # Driveway 20 ft wide (x0-10..x0+10), 10 ft deep (y0..y0+10)
+            c0 = epsg2229_to_wgs84(x0 - 10.0, y0)
+            s0 = epsg2229_to_wgs84(x0 - 10.0, y0 + 10.0)
+            c1 = epsg2229_to_wgs84(x0 + 10.0, y0)
+            s1 = epsg2229_to_wgs84(x0 + 10.0, y0 + 10.0)
+            dwy = root / "driveways_90deg.geojsonl"
+            dwy.write_text(json.dumps({
+                "type": "Feature",
+                "geometry": {"type": "MultiLineString", "coordinates": [[list(c0), list(s0)], [list(c1), list(s1)]]},
+                "properties": {"part": "side", "w": 20.0, "d": 10.0},
+            }) + "\n")
+
+            # Hydrant placed at x0+2, y0+2 (inside driveway apron!)
+            hlo, hla = epsg2229_to_wgs84(x0 + 2.0, y0 + 2.0)
+            gpkg = root / "test.gpkg"
+            conn = sqlite3.connect(str(gpkg))
+            conn.execute("CREATE TABLE citywide_physical_assets (asset_uid TEXT, asset_type TEXT, code_or_subtype TEXT, lon REAL, lat REAL)")
+            conn.execute("INSERT INTO citywide_physical_assets VALUES (?, ?, ?, ?, ?)", ("fh:dwy", "fire_hydrant", "", hlo, hla))
+            conn.commit()
+            conn.close()
+
+            out_jl = root / "out.geojsonl"
+            _build_physical_assets_geojsonl(
+                gpkg, out_jl, workers=1, driveways_geojsonl=dwy,
+                mly_hydrants_ckpt=root / "none1", gsv_meta_ckpt=root / "none2", gsv_cv_ckpt=root / "none3",
+            )
+            feat = json.loads(out_jl.read_text().strip())
+            nx, ny = wgs84_to_epsg2229(*feat["geometry"]["coordinates"])
+            self.assertGreaterEqual(abs(nx - x0), 12.0, f"FH still inside/too close to 20ft driveway: dx={nx-x0}")
+
 
 if __name__ == "__main__":
     unittest.main()
