@@ -220,6 +220,10 @@ def fetch_la_municipal_assets_in_bbox(bbox: tuple[float, float, float, float]) -
         p = f.get("properties") or {}
         desc = str(p.get("DESCRIPTIO") or p.get("LegendDesc") or "").strip()
         stk = str(p.get("STKNUMBER") or "").strip()
+        # Skip non-sign internal LADOT signal-hardware / corrective-strip records that sit at intersection centers
+        desc_up = desc.upper()
+        if any(k in desc_up for k in ("SIGNAL 3-WAY", "SIGNAL 2-WAY", "CORRECTIVE STRIP", "SIGNAL HEAD")):
+            continue
         code, variant = map_ladot_regulatory_to_mutcd(desc, stk)
         lon, lat = round(float(g["coordinates"][0]), 6), round(float(g["coordinates"][1]), 6)
         out["mutcd_sign"].append({
@@ -734,8 +738,11 @@ def detect_aerial_driveways_and_arrows(
                     else:
                         k += 1
 
-    # --- B & C. Per-Intersection 4-Inch Z20 (+-215 ft) Turn-Arrow & Yellow DWS Ramp Detectors ---
+    # --- B & C. Per-Intersection 4-Inch Z20 (+-215 ft) Individual-Lane Turn-Arrow, Continuous Limit-Line & DWS Ramp Detectors ---
+    from .lane_model import build_approach_lane_model, build_continuous_limit_line, snap_arrow_to_individual_lane_center
+
     seen_arrow_xy: list[tuple[float, float]] = []
+    continuous_limit_lines: list[dict[str, Any]] = []
     for ix in intersections:
         if ix.get("control_type") != "signalized":
             continue
@@ -756,20 +763,62 @@ def detect_aerial_driveways_and_arrows(
             tx_f, ty_f = lonlat_to_tile_float(lo, la, z_i)
             return ((tx_f - x0_i) * 256.0, (ty_f - y0_i) * 256.0)
 
-        # B. Left-Turn Painted Arrows anchored to EXACT curb-to-curb geometric centerline!
-        for lg in (ix.get("lane_configurations") or []):
+        # B. Individual-Lane Roadway Model -> Lane-Centered CA MUTCD Turn Arrows & Continuous Approach Limit Lines
+        tophat_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
+        leg_list = list(ix.get("lane_configurations") or [])
+        built_models: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for lg in leg_list:
             hdg = float(lg.get("leg_hdg_deg") or 0.0)
-            rad = math.radians(hdg)
-            fx, fy = math.sin(rad), math.cos(rad)  # Outgoing along leg
-            lx, ly = -fy, fx                       # Left of outgoing = approaching lanes in right-hand traffic!
+            has_lt = bool(lg.get("left_turn_pocket"))
+            total_l = lg.get("fused_lanes") or lg.get("total_lanes")
+            approach_model = build_approach_lane_model(
+                (cx, cy),
+                hdg,
+                curb_segs_xy,
+                has_left_turn_pocket=has_lt,
+                total_lanes_prior=int(total_l) if total_l else None,
+            )
+            built_models.append((lg, approach_model))
 
-            # Shift origin laterally onto exact midpoint between left and right curbs (removes signal point offset!)
-            lat_shift = _leg_curb_center_offset(cx, cy, fx, fy, lx, ly, curb_segs_xy)
-            ox_c = cx + lat_shift * lx
-            oy_c = cy + lat_shift * ly
+        for lg, approach_model in built_models:
+            hdg = float(lg.get("leg_hdg_deg") or 0.0)
+            ox_c, oy_c = approach_model["origin_xy"]
+            fx, fy = approach_model["fx"], approach_model["fy"]
+            lx, ly = approach_model["lx"], approach_model["ly"]
+            n_left = float(approach_model["n_left_bound"])
+            n_right = float(approach_model["n_right_curb"])
 
-            s_vals = np.linspace(58.0, 188.0, 261, dtype=np.float32)  # 0.5 ft/px
-            n_vals = np.linspace(1.0, 12.0, 23, dtype=np.float32)     # Exact left-turn pocket corridor [1..12 ft]
+            # Compute perpendicular cross-street half-width so s_stop lands ~5 ft BEHIND the crosswalk, never inside it!
+            perp_widths = [
+                float(m2["curb_to_curb_ft"]) * 0.5
+                for _lg2, m2 in built_models
+                if 50.0 <= abs(((float(m2["leg_hdg_deg"]) - hdg + 180.0) % 360.0) - 180.0) <= 130.0
+            ]
+            cross_half = max(28.0, min(48.0, max(perp_widths) if perp_widths else float(approach_model["curb_to_curb_ft"]) * 0.5))
+            s_stop = round_half(cross_half + 19.0)
+            lim_line = build_continuous_limit_line(approach_model, s_stop, curb_inset_ft=1.0)
+            continuous_limit_lines.append({
+                "type": "Feature",
+                "id": f"cont-stopbar-{ix['id']}-{int(round(hdg))}",
+                "properties": {
+                    "asset_type": "pavement_marking",
+                    "pattern": "stop_bar",
+                    "color": "white",
+                    "width_in": 12,
+                    "length_ft": lim_line["length_ft"],
+                    "continuous_approach_reconstructed": True,
+                    "provenance": "reconstructed_from_approach_lane_model_and_signal_control",
+                },
+                "geometry": lim_line["geometry"],
+            })
+
+            # Scan approaching inner lanes [n_left+0.5 .. min(n_right-2, n_left+15)] at 0.5 ft/px using
+            # morphological white top-hat filtering (works cleanly on BOTH bright weathered asphalt AND shadows!)
+            n_lo_scan = n_left + 0.5
+            n_hi_scan = max(n_lo_scan + 10.0, min(n_right - 2.0, n_left + 15.0))
+            s_vals = np.linspace(58.0, 200.0, 285, dtype=np.float32)  # 0.5 ft/px
+            n_cnt = max(21, int(round((n_hi_scan - n_lo_scan) * 2.0)) + 1)
+            n_vals = np.linspace(n_lo_scan, n_hi_scan, n_cnt, dtype=np.float32)
             S, N = np.meshgrid(s_vals, n_vals, indexing="ij")
 
             px00, py00 = xy_to_px_i(ox_c, oy_c)
@@ -783,47 +832,64 @@ def detect_aerial_driveways_and_arrows(
             valid = Ls > 10.0
             if float(valid.mean()) < 0.60:
                 continue
+
+            # Morphological white top-hat isolates local bright paint markings even on bright concrete (L~130) or shadows (L~50)!
+            L_u8 = np.clip(Ls, 0, 255).astype(np.uint8)
+            tophat = cv2.morphologyEx(L_u8, cv2.MORPH_TOPHAT, tophat_kernel).astype(np.float32)
             asphalt_med = float(np.median(Ls[valid]))
-            # Adaptive paint-vs-pavement contrast: weathered bright asphalt/concrete (L>=118) compresses
-            # white-paint contrast to ~23..30 LAB units vs ~35+ on dark fresh asphalt.
-            delta_L = 23.0 if asphalt_med >= 118.0 else 33.0
-            wm = ((Ls > max(145.0, asphalt_med + delta_L)) & (bs < 140.0)).astype(np.uint8) * 255
+            delta_L = 22.0 if asphalt_med >= 115.0 else 30.0
+            wm = (
+                (
+                    (Ls > max(142.0, asphalt_med + delta_L))
+                    | ((tophat >= 20.0) & (Ls > max(72.0, asphalt_med + 10.0)))
+                )
+                & (bs < 142.0)
+            ).astype(np.uint8) * 255
             num_lbl, _lbls, stats, cents = cv2.connectedComponentsWithStats(wm, connectivity=8)
 
-            pocket_candidates: list[tuple[float, float, float]] = []
+            pocket_candidates: list[tuple[float, float, float, str]] = []
             for c_i in range(1, num_lbl):
                 area_ft2 = float(stats[c_i, cv2.CC_STAT_AREA]) * 0.25
                 bw_ft = float(stats[c_i, cv2.CC_STAT_WIDTH]) * 0.5
                 bh_ft = float(stats[c_i, cv2.CC_STAT_HEIGHT]) * 0.5
-                # Calibrated CA MUTCD left-turn arrow bounds (rejects white vehicles >= 5.6 ft wide or >= 26 sq ft)
-                if 4.5 <= area_ft2 <= 25.0 and 1.8 <= bw_ft <= 5.5 and 4.5 <= bh_ft <= 13.5:
-                    c_n = float(cents[c_i][0]) * 0.5 + 1.0
+                bbox_area = max(0.1, bw_ft * bh_ft)
+                fill_ratio = area_ft2 / bbox_area
+                # Calibrated CA MUTCD A24A arrow bounds (exclusive left AND combo through+left);
+                # fill_ratio <= 0.56 cleanly rejects solid white vehicle roofs (which have fill_ratio > 0.70)!
+                if 4.2 <= area_ft2 <= 28.0 and 1.8 <= bw_ft <= 7.2 and 4.5 <= bh_ft <= 15.0 and fill_ratio <= 0.56:
+                    c_n = float(cents[c_i][0]) * 0.5 + n_lo_scan
                     c_s = float(cents[c_i][1]) * 0.5 + 58.0
-                    if 1.5 <= c_n <= 10.0:
-                        pocket_candidates.append((area_ft2, c_s, c_n))
+                    if n_left + 1.0 <= c_n <= n_left + 12.5:
+                        sym_kind = "through_left_arrow" if (bw_ft >= 4.2 and bh_ft >= 9.0) else "left_turn_arrow"
+                        pocket_candidates.append((area_ft2, c_s, c_n, sym_kind))
 
-            # Emit detected left-turn arrow(s) at their EXACT observed paint centroid (never artificially shifted!)
+            # Assign each detected turn arrow to its individual lane and center strictly on THAT lane's centerline!
             pocket_candidates.sort(key=lambda t: t[0], reverse=True)
-            for _area, c_s, c_n in pocket_candidates:
-                n_final = max(4.2, min(8.5, c_n))  # Keep inside pocket without touching DYCL
-                ax = ox_c + c_s * fx + n_final * lx
-                ay = oy_c + c_s * fy + n_final * ly
+            for _area, c_s, c_n, sym_kind in pocket_candidates:
+                raw_ax = ox_c + c_s * fx + c_n * lx
+                raw_ay = oy_c + c_s * fy + c_n * ly
+                snapped = snap_arrow_to_individual_lane_center((raw_ax, raw_ay), sym_kind, approach_model)
+                ax, ay = snapped["xy"]
                 if any(dist_ft((ax, ay), prev) < 55.0 for prev in seen_arrow_xy):
                     continue
                 seen_arrow_xy.append((ax, ay))
-                alon, alat = epsg2229_to_wgs84(ax, ay)
                 detected_arrows.append({
                     "type": "Feature",
                     "id": f"aerial-arr-{len(detected_arrows)+1}",
                     "properties": {
                         "asset_type": "pavement_marking",
-                        "symbol_type": "left_turn_arrow",
+                        "symbol_type": sym_kind,
                         "color": "white",
-                        "bearing_deg": round((hdg + 180.0) % 360.0, 1),
-                        "provenance": "observed_aerial_4in_lariac6",
-                        "detection_method": "lariac6_4in_z20_curb_centered_pocket_arrow_cv",
+                        "bearing_deg": snapped["bearing_deg"],
+                        "lane_index": snapped["lane_index"],
+                        "lane_role": snapped["lane_role"],
+                        "lane_width_ft": snapped["lane_width_ft"],
+                        "centered_in_individual_lane": True,
+                        "transverse_centering_shift_ft": snapped["transverse_shift_ft"],
+                        "provenance": "observed_aerial_4in_lariac6_tophat",
+                        "detection_method": "lariac6_4in_z20_tophat_lane_centered_cv",
                     },
-                    "geometry": {"type": "Point", "coordinates": [round(alon, 6), round(alat, 6)]},
+                    "geometry": {"type": "Point", "coordinates": snapped["lonlat"]},
                 })
 
         # C. Yellow ADA Truncated-Dome DWS Curb Ramp Corroboration (ONLY where GIS has NO ramp within 25 ft!)
@@ -863,7 +929,12 @@ def detect_aerial_driveways_and_arrows(
                     "geometry": {"type": "Point", "coordinates": [round(rlon, 6), round(rlat, 6)]},
                 })
 
-    return {"driveways": detected_dwys, "arrows": detected_arrows, "corner_ramps": corner_ramps}
+    return {
+        "driveways": detected_dwys,
+        "arrows": detected_arrows,
+        "corner_ramps": corner_ramps,
+        "continuous_limit_lines": continuous_limit_lines,
+    }
 
 
 def build_corner_signal_equipment(

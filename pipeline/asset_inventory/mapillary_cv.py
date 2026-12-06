@@ -63,6 +63,7 @@ MAPILLARY_SIGN_TO_MUTCD: list[tuple[str, str, str | None]] = [
     ("regulatory--wrong-way", "R5-1a", None),
     ("regulatory--one-way-left", "R6-1", "Left"),
     ("regulatory--one-way-right", "R6-1", "Right"),
+    ("regulatory--no-parking-or-no-stopping", "R7-1", "No Parking/Stopping"),
     ("regulatory--no-parking", "R7-1", None),
     ("regulatory--no-stopping", "R7-1", "No Stopping"),
     ("regulatory--do-not-block-intersection", "R10-7", None),
@@ -98,13 +99,19 @@ MAPILLARY_POINT_MAP: dict[str, tuple[str, dict[str, Any]]] = {
     "object--traffic-light--general-upright-front": ("traffic_signal_head", {"mount": "upright", "facing": "front"}),
     "object--traffic-light--general-upright-side": ("traffic_signal_head", {"mount": "upright", "facing": "side"}),
     "object--traffic-light--general-upright-back": ("traffic_signal_head", {"mount": "upright", "facing": "back"}),
+    "object--traffic-light--general-single-front": ("traffic_signal_head", {"mount": "single", "facing": "front"}),
+    "object--traffic-light--general-single-side": ("traffic_signal_head", {"mount": "single", "facing": "side"}),
+    "object--traffic-light--general-single-back": ("traffic_signal_head", {"mount": "single", "facing": "back"}),
+    "object--traffic-light--general-horizontal-front": ("traffic_signal_head", {"mount": "horizontal", "facing": "front"}),
+    "object--traffic-light--general-horizontal-side": ("traffic_signal_head", {"mount": "horizontal", "facing": "side"}),
+    "object--traffic-light--general-horizontal-back": ("traffic_signal_head", {"mount": "horizontal", "facing": "back"}),
     "object--traffic-light--cyclists-side": ("traffic_signal_head", {"mount": "bike_signal"}),
     "object--traffic-light--pedestrians-front": ("pedestrian_signal_equipment", {"kind": "ped_head"}),
     "object--traffic-light--pedestrians-side": ("pedestrian_signal_equipment", {"kind": "ped_head"}),
     "object--traffic-light--pedestrians-back": ("pedestrian_signal_equipment", {"kind": "ped_head"}),
     "object--support--traffic-sign-frame": ("signpost", {"post_type": "frame"}),
-    "marking--discrete--arrow--left": ("pavement_marking", {"symbol_type": "left_arrow", "color": "white"}),
-    "marking--discrete--arrow--right": ("pavement_marking", {"symbol_type": "right_arrow", "color": "white"}),
+    "marking--discrete--arrow--left": ("pavement_marking", {"symbol_type": "left_turn_arrow", "color": "white"}),
+    "marking--discrete--arrow--right": ("pavement_marking", {"symbol_type": "right_turn_arrow", "color": "white"}),
     "marking--discrete--arrow--straight": ("pavement_marking", {"symbol_type": "through_arrow", "color": "white"}),
     "marking--discrete--arrow--split-left-or-straight": ("pavement_marking", {"symbol_type": "through_left_arrow", "color": "white"}),
     "marking--discrete--arrow--split-right-or-straight": ("pavement_marking", {"symbol_type": "through_right_arrow", "color": "white"}),
@@ -149,16 +156,103 @@ def _fetch_vtp_tile(
         return {}
 
 
+def _tile_bounds_wgs84(z: int, x: int, y: int) -> tuple[float, float, float, float]:
+    n = 2.0 ** z
+    w = x / n * 360.0 - 180.0
+    e = (x + 1) / n * 360.0 - 180.0
+    lat_n = math.degrees(math.atan(math.sinh(math.pi * (1.0 - 2.0 * y / n))))
+    lat_s = math.degrees(math.atan(math.sinh(math.pi * (1.0 - 2.0 * (y + 1) / n))))
+    return (w, lat_s, e, lat_n)
+
+
+def _fetch_graph_api_bbox(
+    bbox: tuple[float, float, float, float],
+    token: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Query Mapillary v4 Graph API (/map_features & /images) using Authorization: Bearer header
+    (works seamlessly with proxy-swapped HTTP secrets and standard Mapillary client tokens)."""
+    import json as _json
+
+    w, s, e, n = bbox
+    hdrs = {"Authorization": f"Bearer {token}", "User-Agent": "StreetDesignStudio-MapillaryCV/4.0"}
+    signs_out: list[dict[str, Any]] = []
+    pts_out: list[dict[str, Any]] = []
+    imgs_out: list[dict[str, Any]] = []
+
+    def _get_json(url: str) -> dict[str, Any]:
+        try:
+            req = urllib.request.Request(url, headers=hdrs)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return _json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return {}
+
+    mf_url = (
+        f"https://graph.mapillary.com/map_features"
+        f"?fields=id,object_value,object_type,geometry,aligned_direction,first_seen_at,last_seen_at"
+        f"&bbox={w:.6f},{s:.6f},{e:.6f},{n:.6f}&limit=1000"
+    )
+    im_url = (
+        f"https://graph.mapillary.com/images"
+        f"?fields=id,captured_at,compass_angle,geometry,thumb_1024_url"
+        f"&bbox={w:.6f},{s:.6f},{e:.6f},{n:.6f}&limit=250"
+    )
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_mf = pool.submit(_get_json, mf_url)
+        f_im = pool.submit(_get_json, im_url)
+        mf_data = f_mf.result().get("data") or []
+        im_data = f_im.result().get("data") or []
+
+    for row in mf_data:
+        geom = row.get("geometry")
+        if not geom or geom.get("type") != "Point":
+            continue
+        val = str(row.get("object_value") or "")
+        otype = str(row.get("object_type") or "")
+        feat = {
+            "type": "Feature",
+            "geometry": geom,
+            "properties": {
+                "id": str(row.get("id") or ""),
+                "value": val,
+                "aligned_direction": row.get("aligned_direction"),
+                "first_seen_at": row.get("first_seen_at"),
+                "last_seen_at": row.get("last_seen_at"),
+            },
+        }
+        if otype == "trafficsign" or any(val.startswith(p) for p in ("regulatory--", "warning--", "complementary--", "information--")):
+            signs_out.append(feat)
+        else:
+            pts_out.append(feat)
+
+    for row in im_data:
+        geom = row.get("geometry")
+        if not geom or geom.get("type") != "Point":
+            continue
+        imgs_out.append({
+            "type": "Feature",
+            "geometry": geom,
+            "properties": {
+                "id": str(row.get("id") or ""),
+                "captured_at": row.get("captured_at") or 0,
+                "compass_angle": row.get("compass_angle") or 0.0,
+                "thumb_1024_url": row.get("thumb_1024_url") or "",
+            },
+        })
+    return signs_out, pts_out, imgs_out
+
+
 def fetch_mapillary_corridor_features(
     tiles_z14: list[tuple[int, int]],
     corridor_seg_grid: dict[tuple[int, int], list[tuple[tuple[float, float], tuple[float, float]]]],
     *,
     token: str | None = None,
     max_dist_ft: float = 65.0,
+    bbox: tuple[float, float, float, float] | None = None,
 ) -> dict[str, Any]:
     """Pull real Mapillary 3D street-level CV detections and street-level photo index across
-    all Z14 tiles covering a corridor, filtered tightly to the corridor right-of-way and
-    deduplicated by physical separation so multi-pass sightings resolve to crisp real assets."""
+    a corridor via Mapillary v4 Graph API (Bearer auth) or VTP vector tiles, filtered tightly to the
+    corridor right-of-way and deduplicated by physical separation."""
     tok = token or os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip()
     if not tok:
         return {"available": False, "reason": "MAPILLARY_ACCESS_TOKEN not set", "sources": [], "photo_count": 0}
@@ -181,21 +275,37 @@ def fetch_mapillary_corridor_features(
                             best_hdg = (math.degrees(math.atan2(vx, vy))) % 180.0
         return best_d, best_hdg
 
-    # Fetch signs, 3D points, and photo metadata tiles in parallel (skipping unused sequence polylines)
-    def fetch_bundle(xy: tuple[int, int]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-        s_tile = _fetch_vtp_tile("mly_map_feature_traffic_sign", 14, xy[0], xy[1], tok, only_layers={"traffic_sign"})
-        p_tile = _fetch_vtp_tile("mly_map_feature_point", 14, xy[0], xy[1], tok, only_layers={"point"})
-        i_tile = _fetch_vtp_tile("mly1_public", 14, xy[0], xy[1], tok, only_layers={"image"})
-        return (s_tile.get("traffic_sign", []), p_tile.get("point", []), i_tile.get("image", []))
-
+    # Prefer Graph API directly when bbox is provided (works with proxy-swapped Bearer tokens & avoids VTP 403);
+    # otherwise try VTP tiles and automatically fall back to Graph API if VTP returns empty.
     all_signs: list[dict[str, Any]] = []
     all_pts: list[dict[str, Any]] = []
     all_imgs: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for s_list, p_list, i_list in pool.map(fetch_bundle, tiles_z14):
-            all_signs.extend(s_list)
-            all_pts.extend(p_list)
-            all_imgs.extend(i_list)
+
+    if bbox is not None:
+        all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(bbox, tok)
+
+    if not all_signs and not all_pts and not all_imgs and tiles_z14:
+        def fetch_bundle(xy: tuple[int, int]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+            s_tile = _fetch_vtp_tile("mly_map_feature_traffic_sign", 14, xy[0], xy[1], tok, only_layers={"traffic_sign"})
+            p_tile = _fetch_vtp_tile("mly_map_feature_point", 14, xy[0], xy[1], tok, only_layers={"point"})
+            i_tile = _fetch_vtp_tile("mly1_public", 14, xy[0], xy[1], tok, only_layers={"image"})
+            return (s_tile.get("traffic_sign", []), p_tile.get("point", []), i_tile.get("image", []))
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for s_list, p_list, i_list in pool.map(fetch_bundle, tiles_z14):
+                all_signs.extend(s_list)
+                all_pts.extend(p_list)
+                all_imgs.extend(i_list)
+
+        if not all_signs and not all_pts and not all_imgs:
+            bxs = [_tile_bounds_wgs84(14, tx, ty) for tx, ty in tiles_z14]
+            union_bb = (
+                min(b[0] for b in bxs),
+                min(b[1] for b in bxs),
+                max(b[2] for b in bxs),
+                max(b[3] for b in bxs),
+            )
+            all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(union_bb, tok)
 
     # Index recent corridor street-level photos in a 100-ft spatial grid for 1-click photo provenance links
     photo_grid: dict[tuple[int, int], list[tuple[float, float, str, int, float]]] = {}
@@ -258,18 +368,20 @@ def fetch_mapillary_corridor_features(
             continue
         val = str(pr.get("value") or "")
         code, variant = map_sign_value(val)
-        if code.endswith("-OTHER"):
-            continue
         seen_ids.add(fid)
         raw_total_sightings += 1
+        is_unresolved = code.endswith("-OTHER")
+        final_code = "SIGN-OBS" if is_unresolved else code
         attrs: dict[str, Any] = {
-            "mutcd_code": code,
+            "mutcd_code": final_code,
             "mapillary_class": val,
             "detection_source": "Mapillary Street-Level 3D CV",
+            "unresolved": is_unresolved,
+            "provenance": "observed_mapillary_3d_unresolved" if is_unresolved else "observed_mapillary_3d",
         }
         if variant:
-            attrs["variant"] = variant
-        raw_by_type.setdefault("mutcd_sign", []).append((xy, code, {"id": f"mly-sign-{fid}", "attrs": attrs}))
+            attrs["variant"] = variant if not is_unresolved else "Observed Sign"
+        raw_by_type.setdefault("mutcd_sign", []).append((xy, final_code, {"id": f"mly-sign-{fid}", "attrs": attrs}))
 
     # 2. Street furniture, signal heads, ped signals, hydrants, streetlights, utility poles, arrows & crosswalks
     for idx, f in enumerate(all_pts):

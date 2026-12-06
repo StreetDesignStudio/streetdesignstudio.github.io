@@ -344,6 +344,96 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertNotIn("L=Line", html)
         self.assertNotIn("L Line", html)
 
+    def test_curb_ramp_touches_curved_return_arc_and_2ft_back_of_sw(self) -> None:
+        from pipeline.asset_inventory.geo import epsg2229_to_wgs84, wgs84_to_epsg2229
+        from pipeline.asset_inventory.normalize import _normalize_curb_ramps, _sample_curb_xy
+
+        cx, cy = wgs84_to_epsg2229(-118.376141, 34.053326)
+        # Multi-vertex curb with a 90-degree circular return bulge (bulge = tan(pi/8) ~ 0.41421356)
+        pts_xy = [(cx - 40.0, cy), (cx - 12.0, cy), (cx, cy + 12.0), (cx, cy + 40.0)]
+        curb_asset = {
+            "id": "curb:arc",
+            "asset_type": "curb",
+            "geometry": {"type": "LineString", "coordinates": [list(epsg2229_to_wgs84(*p)) for p in pts_xy]},
+            "attributes": {"subtype": "curb_face"},
+            "normalized": {"bulges": [0.0, -0.41421356, 0.0, 0.0]},
+        }
+        sampled = _sample_curb_xy(curb_asset)
+        self.assertGreater(len(sampled), 8, "Multi-vertex code-42 curb return bulges MUST be tessellated")
+
+        # Back-of-sidewalk 14 ft behind curb corner (leaves >= 2 ft top landing behind 4-6 ft ramp run)
+        sw_segs = [((cx - 40.0, cy + 14.0), (cx - 14.0, cy + 14.0)), ((cx - 14.0, cy + 14.0), (cx - 14.0, cy + 40.0))]
+        ramp_xy = (cx - 4.0, cy + 4.0)
+        ramp = {
+            "id": "ramp:nw",
+            "asset_type": "curb_ramp",
+            "geometry": {"type": "Point", "coordinates": list(epsg2229_to_wgs84(*ramp_xy))},
+            "centroid_xy_ft": ramp_xy,
+            "attributes": {"width_ft": 4.0, "has_ramp": "Yes"},
+            "relationships": {},
+        }
+        _normalize_curb_ramps([curb_asset, ramp], [sampled], sw_segs)
+        self.assertLessEqual(float(ramp["attributes"].get("curb_gap_ft", 99.0)), 0.05)
+        self.assertTrue(ramp["attributes"].get("meets_2ft_back_of_sw_rule"))
+        self.assertGreaterEqual(float(ramp["attributes"].get("back_of_sw_clearance_ft", 0.0)), 2.0)
+
+    def test_lane_model_individual_lane_centering_and_continuous_limit_line(self) -> None:
+        from pipeline.asset_inventory.geo import wgs84_to_epsg2229
+        from pipeline.asset_inventory.lane_model import build_approach_lane_model, build_continuous_limit_line, snap_arrow_to_individual_lane_center
+
+        cx, cy = wgs84_to_epsg2229(-118.376141, 34.053326)
+        # Straight N-S street (60 ft curb-to-curb, +/- 30 ft from cx)
+        curb_segs = [
+            ((cx - 30.0, cy + 20.0), (cx - 30.0, cy + 250.0)),
+            ((cx + 30.0, cy + 20.0), (cx + 30.0, cy + 250.0)),
+        ]
+        model = build_approach_lane_model((cx, cy), 0.0, curb_segs, has_left_turn_pocket=True, total_lanes_prior=4)
+        self.assertAlmostEqual(model["curb_to_curb_ft"], 60.0, delta=1.0)
+        self.assertGreaterEqual(len(model["lanes"]), 2)
+
+        lim = build_continuous_limit_line(model, 58.0, curb_inset_ft=1.0)
+        self.assertGreaterEqual(lim["length_ft"], 26.0)
+        snapped = snap_arrow_to_individual_lane_center((cx - 3.5, cy + 110.0), "left_turn_arrow", model)
+        self.assertEqual(snapped["lane_index"], 0)
+        self.assertAlmostEqual(snapped["bearing_deg"], 180.0, delta=0.5)
+
+    def test_mapillary_unresolved_sign_preserved_as_sign_obs(self) -> None:
+        from pipeline.asset_inventory.mapillary_cv import MAPILLARY_SIGN_TO_MUTCD, map_sign_value
+
+        prefixes = [p for p, _c, _v in MAPILLARY_SIGN_TO_MUTCD]
+        self.assertIn("regulatory--no-parking-or-no-stopping", prefixes)
+        code, variant = map_sign_value("regulatory--no-parking-or-no-stopping--g1")
+        self.assertEqual(code, "R7-1")
+        self.assertEqual(variant, "No Parking/Stopping")
+        other_code, _ = map_sign_value("regulatory--unlisted-california-sign--g1")
+        self.assertEqual(other_code, "R-OTHER")
+
+    def test_local_roadway_dxf_layer_zero_raw_line(self) -> None:
+        from pipeline.asset_inventory.gpkg_export import export_network_dxf
+
+        with tempfile.TemporaryDirectory() as td:
+            dxf_p = Path(td) / "local_test.dxf"
+            segs = [
+                {
+                    "type": "Feature",
+                    "id": "la-loc-1",
+                    "geometry": {"type": "LineString", "coordinates": [[-118.376, 34.053], [-118.375, 34.053]]},
+                    "properties": {
+                        "street": "S SAWYER ST",
+                        "functional_class": "Local",
+                        "designation": "Local Street - Standard",
+                        "region": "Central Los Angeles",
+                        "state_route": False,
+                    },
+                }
+            ]
+            res = export_network_dxf(segs, [], dxf_p, region_filter="Central Los Angeles")
+            self.assertEqual(res["segments_written"], 1)
+            txt = dxf_p.read_text(encoding="utf-8")
+            self.assertIn("C-ROAD-CNTR-LOCAL", txt)
+            self.assertIn("LWPOLYLINE", txt)
+            self.assertNotIn("\n0\nLINE\n", txt)
+
 
 if __name__ == "__main__":
     unittest.main()
