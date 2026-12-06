@@ -314,6 +314,14 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
                 lbl, r_sym = str(attrs.get("ramp_family") or "RMP"), 1.3
             elif at == "pedestrian_signal_equipment":
                 lbl, r_sym = "PED", 1.1
+            elif at == "traffic_signal_head":
+                lbl, r_sym = "SIG-HD", 1.2
+            elif at == "traffic_signal_cabinet":
+                lbl, r_sym = "CAB", 1.8
+            elif at == "utility_pole":
+                lbl, r_sym = "UP", 1.2
+            elif at == "signpost":
+                lbl, r_sym = "SP", 1.0
             elif at == "pavement_marking" and attrs.get("symbol_type"):
                 # Standing MUTCD rule: emit authentic verified Caltrans A24A / CA MUTCD Figure 3B-21(CA)
                 # closed LWPOLYLINE contour (zero invented arrowheads, zero raw LINE entities).

@@ -23,7 +23,7 @@ import pathlib
 import sys
 from typing import Any
 
-from .geo import angle_diff_deg, bearing_deg, dist_ft, line_intersection_2d, wgs84_to_epsg2229
+from .geo import angle_diff_deg, bearing_deg, dist_ft, line_intersection_2d, point_to_segment_projection, wgs84_to_epsg2229
 
 
 def _segs_from_geom(g: dict[str, Any]) -> list[tuple[tuple[float, float], tuple[float, float]]]:
@@ -312,7 +312,26 @@ def audit_geojson(
     signs = [f for f in feats if f["properties"].get("asset_type") == "mutcd_sign"]
     sig_poles = [f for f in feats if f["properties"].get("asset_type") == "traffic_signal_pole"]
 
+    # Expand native DXF arc bulges on curbs so audit checks ramps against true circular curb returns!
+    from .normalize import _tessellate_dxf_bulge
+
     curb_segs = [s for f in curbs for s in _segs_from_geom(f["geometry"])]
+    curb_arc_segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    for f in curbs:
+        g = f.get("geometry") or {}
+        bulges = ((f.get("properties") or {}).get("normalized") or {}).get("bulges") or []
+        if g.get("type") == "LineString" and len(g.get("coordinates") or []) >= 2:
+            pts_c = [wgs84_to_epsg2229(c[0], c[1]) for c in g["coordinates"]]
+            for idx_c in range(len(pts_c) - 1):
+                b_val = float(bulges[idx_c]) if idx_c < len(bulges) and bulges[idx_c] is not None else 0.0
+                arc_pts = _tessellate_dxf_bulge(pts_c[idx_c], pts_c[idx_c + 1], b_val, steps=16)
+                for k_a in range(len(arc_pts) - 1):
+                    curb_arc_segs.append((arc_pts[k_a], arc_pts[k_a + 1]))
+        else:
+            curb_arc_segs.extend(_segs_from_geom(g))
+    if not curb_arc_segs:
+        curb_arc_segs = list(curb_segs)
+    c_arc_grid = _grid_segs(curb_arc_segs)
     sw_segs = [s for f in sws for s in _segs_from_geom(f["geometry"])]
     stripe_segs = [s for f in stripes for s in _segs_from_geom(f["geometry"])]
 
@@ -336,7 +355,7 @@ def audit_geojson(
     dup_curb_segs = _count_duplicate_segments(curb_segs)
     dup_sw_segs = _count_duplicate_segments(sw_segs)
 
-    # 3. Curb ramps: reach curb, never cross back-of-SW, proportional scale, zero duplicates (<8 ft), driveway overlap
+    # 3. Curb ramps: MUST touch the actual tessellated curb arc directly (<=0.40 ft), never cross back-of-SW
     ramps_not_reaching_curb = 0
     ramps_cross_sw = 0
     ramps_bad_scale = 0
@@ -344,13 +363,12 @@ def audit_geojson(
     ramp_pts: list[tuple[float, float]] = []
     for r in ramps:
         attrs = r["properties"].get("attributes") or {}
-        if not attrs.get("reaches_curb_line", False):
-            ramps_not_reaching_curb += 1
+        g = r.get("geometry") or {}
         w = float(attrs.get("width_ft") or 0.0)
         d = float(attrs.get("depth_ft") or 0.0)
         if not (3.5 <= w <= 5.0 and 2.5 <= d <= 6.5):
             ramps_bad_scale += 1
-        r_segs = _segs_from_geom(r["geometry"])
+        r_segs = _segs_from_geom(g)
         r_center = None
         if r_segs:
             r_center = (
@@ -358,11 +376,30 @@ def audit_geojson(
                 sum(0.5 * (a[1] + b[1]) for a, b in r_segs) / len(r_segs),
             )
             ramp_pts.append(r_center)
-        g = r.get("geometry") or {}
         lip_pt = r_center
-        if g.get("type") == "MultiLineString" and g.get("coordinates") and len(g["coordinates"][0]) >= 3:
-            c_lip = g["coordinates"][0][2]
-            lip_pt = wgs84_to_epsg2229(c_lip[0], c_lip[1])
+        front_pts_xy: list[tuple[float, float]] = []
+        if g.get("type") == "MultiLineString" and g.get("coordinates") and len(g["coordinates"][0]) >= 2:
+            front_pts_xy = [wgs84_to_epsg2229(p[0], p[1]) for p in g["coordinates"][0]]
+            lip_pt = front_pts_xy[len(front_pts_xy) // 2]
+        elif lip_pt is not None:
+            front_pts_xy = [lip_pt]
+        # Geometric curb-arc contact check (not a rubber-stamp boolean!)
+        touches_curb = bool(attrs.get("reaches_curb_line", False))
+        if curb_arc_segs and front_pts_xy:
+            min_lip_d = 999.0
+            for fp in front_pts_xy:
+                d_fp = 999.0
+                for cid in _query_grid(c_arc_grid, fp, fp):
+                    ca, cb = curb_arc_segs[cid]
+                    _, dist_c, _ = point_to_segment_projection(fp, ca, cb)
+                    if dist_c < d_fp:
+                        d_fp = dist_c
+                if d_fp < min_lip_d:
+                    min_lip_d = d_fp
+            if min_lip_d > 0.45:
+                touches_curb = False
+        if not touches_curb:
+            ramps_not_reaching_curb += 1
         if lip_pt is not None and dwy_boxes:
             for db in dwy_boxes:
                 dx, dy = lip_pt[0] - db["proj"][0], lip_pt[1] - db["proj"][1]

@@ -229,7 +229,8 @@ window.maplibregl = {
                 page.wait_for_function("() => (document.getElementById('sds-citywide-stats')?.innerText || '').includes('2519.58')", timeout=5000)
                 stats_txt = page.locator("#sds-citywide-stats").inner_text()
                 self.assertIn("1023.12 mi", stats_txt)
-                self.assertIn("Collect PASS", stats_txt)
+                self.assertIn("PARTIAL_AERIAL_AND_GIS_ONLY", stats_txt)
+                self.assertNotIn("Collect PASS", stats_txt)
                 self.assertIn("Represent PASS", stats_txt)
                 page.locator("#sds-advanced-imagery-drawer summary").click()  # re-collapse cleanly
                 active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")

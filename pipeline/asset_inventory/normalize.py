@@ -67,23 +67,58 @@ def _polyline_segments_xy(asset: dict[str, Any]) -> list[tuple[tuple[float, floa
     return segs
 
 
+def _tessellate_dxf_bulge(
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    bulge: float,
+    steps: int = 16,
+) -> list[tuple[float, float]]:
+    """Expand an exact AutoCAD DXF LWPOLYLINE arc bulge (code 42 = tan(theta/4)) into arc points."""
+    if abs(bulge) < 1e-5:
+        return [p0, p1]
+    dx = p1[0] - p0[0]
+    dy = p1[1] - p0[1]
+    chord = math.hypot(dx, dy)
+    if chord < 1e-6:
+        return [p0, p1]
+    theta = 4.0 * math.atan(bulge)
+    sin_half = math.sin(theta / 2.0)
+    if abs(sin_half) < 1e-6:
+        return [p0, p1]
+    radius = chord / (2.0 * abs(sin_half))
+    sag_offset = (chord / 2.0) / math.tan(theta / 2.0)
+    mx, my = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+    nx, ny = -dy / chord, dx / chord
+    cx = mx + nx * sag_offset
+    cy = my + ny * sag_offset
+    a0 = math.atan2(p0[1] - cy, p0[0] - cx)
+    out = [p0]
+    for k in range(1, steps):
+        ak = a0 + theta * (k / steps)
+        out.append((cx + radius * math.cos(ak), cy + radius * math.sin(ak)))
+    out.append(p1)
+    return out
+
+
 def _sample_curb_xy(asset: dict[str, Any]) -> list[tuple[float, float]]:
-    """Return dense XY polyline along a curb (including circular-arc curb return sampling)."""
+    """Return dense XY polyline along a curb, expanding EVERY circular-arc bulge (2-vertex OR multi-vertex)."""
     g = asset.get("geometry") or {}
     if g.get("type") != "LineString" or len(g.get("coordinates", [])) < 2:
         return []
     pts = _to_xy(g["coordinates"])
     norm = asset.get("normalized") or {}
-    arc = norm.get("curb_return_arc")
     bulges = norm.get("bulges") or []
-    if arc and len(pts) == 2 and bulges and abs(bulges[0]) > 1e-5:
-        cx, cy = arc["center_epsg2229_ft"]
-        r = math.hypot(pts[0][0] - cx, pts[0][1] - cy)
-        a0 = math.atan2(pts[0][1] - cy, pts[0][0] - cx)
-        sweep = 4.0 * math.atan(bulges[0])
-        steps = 16
-        return [(cx + r * math.cos(a0 + sweep * k / steps), cy + r * math.sin(a0 + sweep * k / steps)) for k in range(steps + 1)]
-    return pts
+    if not bulges or not any(abs(float(b or 0.0)) > 1e-5 for b in bulges):
+        return pts
+    out: list[tuple[float, float]] = []
+    for i in range(len(pts) - 1):
+        b = float(bulges[i]) if i < len(bulges) and bulges[i] is not None else 0.0
+        seg_pts = _tessellate_dxf_bulge(pts[i], pts[i + 1], b, steps=16)
+        if out:
+            out.extend(seg_pts[1:])
+        else:
+            out.extend(seg_pts)
+    return out
 
 
 def _bridge_faded_solid_markings(markings: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -260,6 +295,61 @@ def _enforce_striping_topology(
         if changed:
             sb["geometry"] = {"type": "LineString", "coordinates": _to_ll([a, b])}
             sb.setdefault("_norm_notes", []).append("stop_bar_closed_no_gap")
+
+    # Step 1B: CA MUTCD Section 3B.16 / 5-ft stop-bar setback behind crosswalk —
+    # never allow a limit line to sit inside or within 4.5 ft of a parallel crosswalk band.
+    cw_axes: list[tuple[tuple[float, float], tuple[float, float], float]] = []
+    for cw in crosswalks:
+        cg = cw["geometry"]
+        if cg["type"] == "LineString" and len(cg["coordinates"]) >= 2:
+            cpts = _to_xy(cg["coordinates"])
+            cw_axes.append((cpts[0], cpts[-1], float(cw["attributes"].get("width_ft") or 10.0) * 0.5))
+    for sb in stop_bars:
+        pts = douglas_peucker(_to_xy(sb["geometry"]["coordinates"]), 0.12)
+        if len(pts) < 2:
+            continue
+        a, b = pts[0], pts[-1]
+        sb_mid = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+        sb_hdg = bearing_deg(a, b)
+        for ca, cb, cw_half_w in cw_axes:
+            cw_hdg = bearing_deg(ca, cb)
+            if angle_diff_deg(sb_hdg, cw_hdg, undirected=True) > 25.0:
+                continue
+            proj, d_axis, t_proj = point_to_segment_projection(sb_mid, ca, cb)
+            if not (-0.15 <= t_proj <= 1.15):
+                continue
+            min_clear = cw_half_w + 5.0  # 5.0 ft behind crosswalk outer edge
+            if d_axis < min_clear:
+                # Determine which side of the crosswalk has the approaching DYCL / lane lines
+                cw_len = dist_ft(ca, cb)
+                if cw_len < 1.0:
+                    continue
+                tx, ty = (cb[0] - ca[0]) / cw_len, (cb[1] - ca[1]) / cw_len
+                nx, ny = -ty, tx
+                # Test +n vs -n: pick side closer to a nearby DYCL endpoint (the approaching leg side!)
+                side_scores = []
+                for sign in (1.0, -1.0):
+                    probe = (proj[0] + sign * (cw_half_w + 18.0) * nx, proj[1] + sign * (cw_half_w + 18.0) * ny)
+                    best_d = 999.0
+                    for d_pts in dycl_lines_xy:
+                        if len(d_pts) >= 2:
+                            _, dd, _ = point_to_segment_projection(probe, d_pts[0], d_pts[-1])
+                            best_d = min(best_d, dd)
+                    side_scores.append((best_d, sign))
+                side_scores.sort(key=lambda x: x[0])
+                chosen_sign = side_scores[0][1]
+                # Shift stop bar along chosen_sign * (nx, ny) to sit exactly min_clear from crosswalk axis
+                cur_signed = (sb_mid[0] - proj[0]) * (chosen_sign * nx) + (sb_mid[1] - proj[1]) * (chosen_sign * ny)
+                shift = min_clear - cur_signed
+                if abs(shift) > 0.25:
+                    dx_s = chosen_sign * nx * shift
+                    dy_s = chosen_sign * ny * shift
+                    a = (a[0] + dx_s, a[1] + dy_s)
+                    b = (b[0] + dx_s, b[1] + dy_s)
+                    sb["geometry"] = {"type": "LineString", "coordinates": _to_ll([a, b])}
+                    sb["centroid_xy_ft"] = (0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]))
+                    sb.setdefault("_norm_notes", []).append("stop_bar_setback_5ft_behind_crosswalk")
+                break
 
     # Step 2: Build transverse barriers (all stop bars + crosswalk outer boundaries)
     transverse_barriers: list[tuple[tuple[float, float], tuple[float, float], str]] = []
@@ -2172,6 +2262,14 @@ def _recreate_driveways(
 
     driveway_zones: list[dict[str, Any]] = []
 
+    # Pre-collect signal pole coordinates so false aerial driveways on signalized corner returns are rejected
+    # (straight-curb driveways adjacent to midblock ramps stay intact; curved returns are rejected by h1/h2 > 2.5 ft below)
+    corner_anchors: list[tuple[float, float]] = [
+        tuple(a["centroid_xy_ft"])
+        for a in assets
+        if a["asset_type"] == "traffic_signal_pole"
+    ]
+
     for a in assets:
         if a["asset_type"] != "curb":
             continue
@@ -2197,18 +2295,25 @@ def _recreate_driveways(
         width_ft = max(10.0, min(36.0, round_half(raw_width)))
         curb_hit = _nearest_curb_projection((cx, cy), curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=45.0)
         if curb_hit is None or curb_hit[3] > 35.0:
-            a["normalized"] = {
-                "actions": ["driveway_no_nearby_curb"],
-                "standard_ref": "LADOT CAD Standards Plate 8 & 13 (Driveway — E-CURB, White ACI 7)",
-                "catalog_block_id": None,
-                "cad_layer": "E-CURB",
-                "linetype": "CONTINUOUS",
-                "width_ft": width_ft,
-                "color": "#FFFFFF",
-                "aci": 7,
-            }
+            a["_drop_invalid"] = True
             continue
         proj, (tx, ty), (nx, ny), _ = curb_hit
+
+        # LAMC 62.105.1 / LADOT standard: driveways are prohibited inside curved intersection curb returns.
+        # Reject candidates within 14 ft of an intersection curb ramp / signal pole OR whose curb opening
+        # endpoints deviate > 2.5 ft off the physical curb line (diagnostic of a 45-deg curved return tangent).
+        if any(dist_ft(proj, anchor) < 14.0 for anchor in corner_anchors):
+            a["_drop_invalid"] = True
+            continue
+
+        half_w = width_ft / 2.0
+        c1_chk = (proj[0] - tx * half_w, proj[1] - ty * half_w)
+        c2_chk = (proj[0] + tx * half_w, proj[1] + ty * half_w)
+        h1 = _nearest_curb_projection(c1_chk, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=12.0)
+        h2 = _nearest_curb_projection(c2_chk, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=12.0)
+        if h1 is None or h2 is None or h1[3] > 2.5 or h2[3] > 2.5:
+            a["_drop_invalid"] = True
+            continue
 
         nearby_sw_ids = _query_segment_grid(sw_grid, proj, 45.0, cell_ft=60.0)
         nearby_sw = [sidewalk_segments[idx] for idx in nearby_sw_ids]
@@ -2232,13 +2337,12 @@ def _recreate_driveways(
                 best_dir = (-nx, -ny)
 
         nx, ny = best_dir
-        half_w = width_ft / 2.0
-        c1 = (proj[0] - tx * half_w, proj[1] - ty * half_w)
-        c2 = (proj[0] + tx * half_w, proj[1] + ty * half_w)
+        c1 = c1_chk
+        c2 = c2_chk
 
-        fallback_depth = round_half(best_sw_dist) if best_sw_hit is not None else 10.0
+        fallback_depth = max(6.0, min(20.0, round_half(best_sw_dist))) if best_sw_hit is not None else 10.0
 
-        def cast_to_sidewalk(origin: tuple[float, float]) -> tuple[tuple[float, float], float]:
+        def cast_to_sidewalk(origin: tuple[float, float]) -> tuple[tuple[float, float], float, float]:
             best_pt = None
             best_d = 1e9
             best_ang = 90.0
@@ -2250,12 +2354,18 @@ def _recreate_driveways(
                     sw_hdg = bearing_deg(sa, sb)
                     wing_hdg = bearing_deg(origin, best_pt)
                     best_ang = round_half(angle_diff_deg(wing_hdg, sw_hdg, undirected=True))
-            if best_pt is not None:
-                return best_pt, best_ang
-            return (origin[0] + nx * fallback_depth, origin[1] + ny * fallback_depth), 90.0
+            if best_pt is not None and abs(best_d - fallback_depth) <= 2.5 and best_ang >= 70.0:
+                return best_pt, best_ang, best_d
+            return (origin[0] + nx * fallback_depth, origin[1] + ny * fallback_depth), 90.0, fallback_depth
 
-        s1, ang1 = cast_to_sidewalk(c1)
-        s2, ang2 = cast_to_sidewalk(c2)
+        s1, ang1, d1 = cast_to_sidewalk(c1)
+        s2, ang2, d2 = cast_to_sidewalk(c2)
+        # Keep true 90-deg rectangular opening: if wings disagree by > 1.5 ft, snap both to uniform perpendicular depth
+        if abs(d1 - d2) > 1.5:
+            uni_d = fallback_depth
+            s1 = (c1[0] + nx * uni_d, c1[1] + ny * uni_d)
+            s2 = (c2[0] + nx * uni_d, c2[1] + ny * uni_d)
+            ang1 = ang2 = 90.0
         depth_ft = round_half(0.5 * (dist_ft(c1, s1) + dist_ft(c2, s2)))
 
         lines_xy = [
@@ -2323,10 +2433,14 @@ def _normalize_curb_ramps(
         sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
 
     def _snap_to_curb(pt: tuple[float, float]) -> tuple[float, float]:
-        hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=12.0)
-        if hit is not None and hit[3] <= 3.5:
+        hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=14.0)
+        if hit is not None and hit[3] <= 7.5:
             return hit[0]
         return pt
+
+    def _dist_to_curb(pt: tuple[float, float]) -> float:
+        hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=18.0)
+        return float(hit[3]) if hit is not None else 999.0
 
     placed_ramp_pts: list[tuple[float, float]] = []
 
@@ -2397,13 +2511,14 @@ def _normalize_curb_ramps(
                     best_dir = (-nx, -ny)
             nx, ny = best_dir
 
-            # Proportional LA BOE S-442 / ADA Ch. 4 run depth based on real local sidewalk width (2.5-6.0 ft)
-            if sw_depth >= 10.0:
-                target_depth = 6.0  # Standard 6" curb @ 1:12 slope (6.0 ft run + >= 4.0 ft top landing)
-            elif sw_depth >= 6.5:
-                target_depth = max(3.5, min(6.0, round_half(sw_depth - 3.0)))
+            # Mandatory Section 11 Drafting Rule: minimum 2.0 ft represented clearance between rear edge of ramp
+            # and back-of-sidewalk line (not a claim of legal ADA compliance; observed width preserved separately).
+            if sw_depth >= 8.0:
+                target_depth = 6.0  # Standard 6" curb @ 1:12 slope (leaves >= 2.0 ft clearance behind ramp)
+            elif sw_depth >= 4.5:
+                target_depth = max(2.5, min(6.0, round_half(sw_depth - 2.0)))
             else:
-                target_depth = max(2.5, min(5.5, round_half(sw_depth - 1.0)))
+                target_depth = 2.5
 
             def _ramp_crosses_sw(lines: list[list[tuple[float, float]]]) -> bool:
                 if not nearby_sw:
@@ -2418,10 +2533,26 @@ def _normalize_curb_ramps(
                                 return True
                 return False
 
-            # Build ramp geometry and step down cleanly if ANY edge crosses back-of-sidewalk
+            def _min_rear_sw_clearance(b_pts: list[tuple[float, float]]) -> float:
+                if not nearby_sw:
+                    return 99.0
+                best_cl = 99.0
+                for bp in b_pts:
+                    for sa, sb in nearby_sw:
+                        hit = ray_to_segment_intersection(bp, (nx, ny), sa, sb, max_dist_ft=25.0)
+                        if hit is not None and hit[2] < best_cl:
+                            best_cl = hit[2]
+                        else:
+                            _, d_seg, _ = point_to_segment_projection(bp, sa, sb)
+                            if d_seg < best_cl:
+                                best_cl = d_seg
+                return best_cl
+
+            # Build ramp geometry and step down cleanly if ANY edge crosses back-of-sidewalk OR leaves < 2.0 ft clearance
             depth_ft = target_depth
             flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
             ramp_lines: list[list[tuple[float, float]]] = []
+            rear_clearance_ft = 99.0
             for _attempt in range(8):
                 flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
                 c_left = _snap_to_curb((p_curb[0] - tx * (lip_w / 2.0), p_curb[1] - ty * (lip_w / 2.0)))
@@ -2442,24 +2573,77 @@ def _normalize_curb_ramps(
                     [c_right, b_right],
                 ]
                 ramp_lines = cand_lines
-                if not _ramp_crosses_sw(cand_lines) or depth_ft <= 2.5:
+                rear_clearance_ft = _min_rear_sw_clearance([b_left, b_mid, b_right])
+                if (not _ramp_crosses_sw(cand_lines) and rear_clearance_ft >= 2.0) or depth_ft <= 2.5:
                     break
                 depth_ft = max(2.5, round_half(depth_ft - 0.5))
 
-            # If a skewed corner sidewalk still clips ANY segment at 2.5 ft, scale the ramp footprint
-            # cleanly inward around p_curb until ALL 7 segments have zero sidewalk crossings
-            if nearby_sw and _ramp_crosses_sw(ramp_lines):
+            # If a skewed corner sidewalk still clips ANY segment or leaves < 2.0 ft behind rear edge,
+            # scale the ramp footprint cleanly inward around p_curb while RE-SNAPPING EVERY FRONT LIP VERTEX
+            # DIRECTLY ONTO THE CURB ARC so a curb ramp NEVER detaches from the curb line!
+            if nearby_sw and (_ramp_crosses_sw(ramp_lines) or rear_clearance_ft < 2.0):
                 for shrink in (0.85, 0.72, 0.60, 0.48, 0.36, 0.25):
+                    lw_s = lip_w * shrink
+                    fw_s = flare_w * shrink
+                    d_s = max(1.0, depth_ft * shrink)
+                    cl_s = _snap_to_curb((p_curb[0] - tx * (lw_s / 2.0), p_curb[1] - ty * (lw_s / 2.0)))
+                    cr_s = _snap_to_curb((p_curb[0] + tx * (lw_s / 2.0), p_curb[1] + ty * (lw_s / 2.0)))
+                    cfl_s = _snap_to_curb((p_curb[0] - tx * (fw_s / 2.0), p_curb[1] - ty * (fw_s / 2.0)))
+                    cfr_s = _snap_to_curb((p_curb[0] + tx * (fw_s / 2.0), p_curb[1] + ty * (fw_s / 2.0)))
+                    bc_s = (p_curb[0] + nx * d_s, p_curb[1] + ny * d_s)
+                    bl_s = (bc_s[0] - tx * (lw_s / 2.0), bc_s[1] - ty * (lw_s / 2.0))
+                    br_s = (bc_s[0] + tx * (lw_s / 2.0), bc_s[1] + ty * (lw_s / 2.0))
                     shrunk = [
-                        [(p_curb[0] + (pt[0] - p_curb[0]) * shrink, p_curb[1] + (pt[1] - p_curb[1]) * shrink) for pt in seg]
-                        for seg in ramp_lines
+                        [cfl_s, cl_s, p_curb, cr_s, cfr_s],
+                        [bl_s, br_s],
+                        [cfl_s, bl_s],
+                        [cfr_s, br_s],
+                        [cl_s, bl_s],
+                        [p_curb, bc_s],
+                        [cr_s, br_s],
                     ]
-                    if not _ramp_crosses_sw(shrunk):
+                    rc_s = _min_rear_sw_clearance([bl_s, bc_s, br_s])
+                    if not _ramp_crosses_sw(shrunk) and rc_s >= 2.0:
                         ramp_lines = shrunk
+                        rear_clearance_ft = rc_s
                         break
                 else:
-                    # Final guarantee: drop only individual segments that still cross a skewed sidewalk edge
-                    ramp_lines = [seg for seg in ramp_lines if not _ramp_crosses_sw([seg])] or [[p_curb, (p_curb[0] + nx * 0.5, p_curb[1] + ny * 0.5)]]
+                    # Still ensure zero crossings; record actual rear clearance for transparent QA
+                    for shrink in (0.85, 0.72, 0.60, 0.48, 0.36, 0.25):
+                        lw_s = lip_w * shrink
+                        fw_s = flare_w * shrink
+                        d_s = max(1.0, depth_ft * shrink)
+                        cl_s = _snap_to_curb((p_curb[0] - tx * (lw_s / 2.0), p_curb[1] - ty * (lw_s / 2.0)))
+                        cr_s = _snap_to_curb((p_curb[0] + tx * (lw_s / 2.0), p_curb[1] + ty * (lw_s / 2.0)))
+                        cfl_s = _snap_to_curb((p_curb[0] - tx * (fw_s / 2.0), p_curb[1] - ty * (fw_s / 2.0)))
+                        cfr_s = _snap_to_curb((p_curb[0] + tx * (fw_s / 2.0), p_curb[1] + ty * (fw_s / 2.0)))
+                        bc_s = (p_curb[0] + nx * d_s, p_curb[1] + ny * d_s)
+                        bl_s = (bc_s[0] - tx * (lw_s / 2.0), bc_s[1] - ty * (lw_s / 2.0))
+                        br_s = (bc_s[0] + tx * (lw_s / 2.0), bc_s[1] + ty * (lw_s / 2.0))
+                        shrunk = [
+                            [cfl_s, cl_s, p_curb, cr_s, cfr_s],
+                            [bl_s, br_s],
+                            [cfl_s, bl_s],
+                            [cfr_s, br_s],
+                            [cl_s, bl_s],
+                            [p_curb, bc_s],
+                            [cr_s, br_s],
+                        ]
+                        if not _ramp_crosses_sw(shrunk):
+                            ramp_lines = shrunk
+                            rear_clearance_ft = _min_rear_sw_clearance([bl_s, bc_s, br_s])
+                            break
+                    else:
+                        kept = [seg for seg in ramp_lines if not _ramp_crosses_sw([seg])]
+                        ramp_lines = kept if kept else [[p_curb, (p_curb[0] + nx * 0.5, p_curb[1] + ny * 0.5)]]
+
+            # Verify measured front-lip distance to actual tessellated curb arc (MUST touch curb directly!)
+            front_lip = ramp_lines[0] if ramp_lines else [p_curb]
+            max_lip_gap = max(_dist_to_curb(pt) for pt in front_lip)
+            if max_lip_gap > 0.30:
+                snapped_lip = [_snap_to_curb(pt) for pt in front_lip]
+                ramp_lines[0] = snapped_lip
+                max_lip_gap = max(_dist_to_curb(pt) for pt in snapped_lip)
 
             a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
             a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
@@ -2469,15 +2653,25 @@ def _normalize_curb_ramps(
             attrs["depth_ft"] = depth_ft
             attrs["flare_width_ft"] = flare_w
             attrs["sidewalk_width_ft"] = round_half(sw_depth)
-            attrs["reaches_curb_line"] = True
-            attrs["curb_gap_ft"] = 0.0
+            attrs["back_of_sw_clearance_ft"] = round(rear_clearance_ft, 2) if rear_clearance_ft < 90.0 else None
+            attrs["meets_2ft_back_of_sw_rule"] = rear_clearance_ft >= 2.0
+            attrs["reaches_curb_line"] = max_lip_gap <= 0.35
+            attrs["curb_gap_ft"] = round(max_lip_gap, 3)
             attrs["snap_adjustment_ft"] = round_half(snap_dist)
             actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_proportional_scale"]
             if cleared_dwy:
                 actions.append("curb_ramp_cleared_from_driveway")
+            if rear_clearance_ft >= 2.0:
+                actions.append("back_of_sw_min_2ft_clearance_met")
+            if max_lip_gap > 0.35 and curb_polylines:
+                a["_drop_invalid"] = True
         else:
             attrs["reaches_curb_line"] = False
+            attrs["curb_gap_ft"] = 999.0
             actions = ["curb_ramp_no_nearby_curb"]
+            if curb_polylines:
+                # Never emit a floating curb ramp that does not touch the curb line directly
+                a["_drop_invalid"] = True
 
         a["normalized"] = {
             "actions": actions,
@@ -2926,6 +3120,7 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     driveway_zones = _recreate_driveways(
         all_assets, curb_polylines, sidewalk_segments, curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid
     )
+    all_assets = [a for a in all_assets if not a.pop("_drop_invalid", False)]
     _normalize_curb_ramps(
         all_assets, curb_polylines, sidewalk_segments,
         curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid, driveway_zones=driveway_zones

@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-06T04:00:12Z",
+  "elapsed_sec": 413.8,
+  "total_physical_assets_collected": 500673,
+  "totals_by_asset_type": {
+    "crosswalk": 23009,
+    "curb_ramp": 80277,
+    "fire_hydrant": 60767,
+    "mutcd_sign": 95141,
+    "pavement_marking": 643,
+    "pedestrian_signal_equipment": 427,
+    "signpost": 257,
+    "streetlight": 225271,
+    "traffic_signal_cabinet": 476,
+    "traffic_signal_head": 2427,
+    "utility_pole": 11978
+  },
+  "totals_by_provenance": {
+    "authoritative_municipal_gis": 477623,
+    "observed_mapillary_3d": 23050
+  },
+  "totals_by_region": {
+    "Central Los Angeles": {
+      "crosswalk": 8570,
+      "curb_ramp": 24038,
+      "fire_hydrant": 14368,
+      "mutcd_sign": 27771,
+      "pavement_marking": 114,
+      "pedestrian_signal_equipment": 88,
+      "signpost": 46,
+      "streetlight": 71298,
+      "traffic_signal_cabinet": 81,
+      "traffic_signal_head": 447,
+      "utility_pole": 2356
+    },
+    "Harbor Area": {
+      "crosswalk": 1073,
+      "curb_ramp": 4428,
+      "fire_hydrant": 2964,
+      "mutcd_sign": 5577,
+      "pavement_marking": 21,
+      "pedestrian_signal_equipment": 31,
+      "signpost": 27,
+      "streetlight": 10904,
+      "traffic_signal_cabinet": 30,
+      "traffic_signal_head": 150,
+      "utility_pole": 989
+    },
+    "Northeast Los Angeles": {
+      "crosswalk": 995,
+      "curb_ramp": 3487,
+      "fire_hydrant": 2560,
+      "mutcd_sign": 4157,
+      "pavement_marking": 41,
+      "pedestrian_signal_equipment": 51,
+      "signpost": 3,
+      "streetlight": 8316,
+      "traffic_signal_cabinet": 22,
+      "traffic_signal_head": 225,
+      "utility_pole": 312
+    },
+    "San Fernando Valley": {
+      "crosswalk": 7200,
+      "curb_ramp": 31542,
+      "fire_hydrant": 27740,
+      "mutcd_sign": 33859,
+      "pavement_marking": 122,
+      "pedestrian_signal_equipment": 135,
+      "signpost": 98,
+      "streetlight": 80335,
+      "traffic_signal_cabinet": 165,
+      "traffic_signal_head": 943,
+      "utility_pole": 4068
+    },
+    "South Los Angeles": {
+      "crosswalk": 2409,
+      "curb_ramp": 7585,
+      "fire_hydrant": 4218,
+      "mutcd_sign": 8098,
+      "pavement_marking": 97,
+      "pedestrian_signal_equipment": 50,
+      "signpost": 44,
+      "streetlight": 21086,
+      "traffic_signal_cabinet": 37,
+      "traffic_signal_head": 161,
+      "utility_pole": 2624
+    },
+    "Westside": {
+      "crosswalk": 2762,
+      "curb_ramp": 9197,
+      "fire_hydrant": 8917,
+      "mutcd_sign": 15679,
+      "pavement_marking": 248,
+      "pedestrian_signal_equipment": 72,
+      "signpost": 39,
+      "streetlight": 33332,
+      "traffic_signal_cabinet": 141,
+      "traffic_signal_head": 501,
+      "utility_pole": 1629
+    }
+  },
+  "cell_work_queue": {
+    "total_cells": 87,
+    "muni_exported_cells": 87,
+    "mapillary_exported_cells": 87,
+    "mapillary_photos_indexed": 18657
+  },
+  "honest_citywide_stage_status": {
+    "municipal_gis_physical_assets": "EXPORTED_100PCT_OF_LA_CELLS",
+    "mapillary_street_level_3d_cv": "EXPORTED_100PCT_OF_LA_CELLS",
+    "aerial_roadframe_striping_and_curbs": "PROCESSED_100PCT_OF_2519_58_MI"
+  },
+  "regional_infrastructure_dxfs": {
+    "Central Los Angeles": {
+      "physical_assets": 149177,
+      "bytes": 9155780,
+      "raw_lines": 0
+    },
+    "Harbor Area": {
+      "physical_assets": 26194,
+      "bytes": 1605908,
+      "raw_lines": 0
+    },
+    "Northeast Los Angeles": {
+      "physical_assets": 20169,
+      "bytes": 1236018,
+      "raw_lines": 0
+    },
+    "San Fernando Valley": {
+      "physical_assets": 186207,
+      "bytes": 11438915,
+      "raw_lines": 0
+    },
+    "South Los Angeles": {
+      "physical_assets": 46409,
+      "bytes": 2850988,
+      "raw_lines": 0
+    },
+    "Westside": {
+      "physical_assets": 72517,
+      "bytes": 4456558,
+      "raw_lines": 0
+    }
+  }
+}

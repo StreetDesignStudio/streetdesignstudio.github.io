@@ -373,7 +373,7 @@ def extract_map_selection(
     mly_res: dict[str, Any] = {"available": False, "photo_count": 0, "total_cv_features": 0, "feature_counts": {}}
     mly_cv_feats: list[dict[str, Any]] = []
     if use_mapillary:
-        mly_res = fetch_mapillary_corridor_features(tiles_z14, cl_grid, max_dist_ft=65.0)
+        mly_res = fetch_mapillary_corridor_features(tiles_z14, cl_grid, max_dist_ft=65.0, bbox=padded)
         if mly_res.get("available"):
             for src in mly_res.get("sources", []):
                 atype = src["asset_type"]
@@ -650,8 +650,30 @@ def extract_map_selection(
     all_dwys_in = dwy_clean + muni.get("driveway", []) + aerial_extra.get("driveways", [])
     # Merge LADOT authoritative crosswalks [161] + aerial RoadFrame crosswalks
     all_cw_in = muni.get("crosswalk", []) + aerial_cw_feats
-    # Merge aerial striping + 4-in aerial painted turn arrows
-    aerial_mk_feats = _dedup_aerial_markings(aerial_mk_feats) + aerial_extra.get("arrows", [])
+    # Replace fragmented partial stop-bar detections on signalized approaches with ONE continuous DYCL-to-curb limit line!
+    cont_stops = aerial_extra.get("continuous_limit_lines", [])
+    if cont_stops:
+        cont_mids = []
+        for cs in cont_stops:
+            cpts = cs["geometry"]["coordinates"]
+            p0 = wgs84_to_epsg2229(cpts[0][0], cpts[0][1])
+            p1 = wgs84_to_epsg2229(cpts[-1][0], cpts[-1][1])
+            cont_mids.append((0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])))
+        filtered_mk = []
+        for mk in aerial_mk_feats:
+            pat = str((mk.get("properties") or {}).get("pattern") or "").lower()
+            if pat in ("stop_bar", "limit_line"):
+                cpts = (mk.get("geometry") or {}).get("coordinates") or []
+                if len(cpts) >= 2:
+                    p0 = wgs84_to_epsg2229(cpts[0][0], cpts[0][1])
+                    p1 = wgs84_to_epsg2229(cpts[-1][0], cpts[-1][1])
+                    mm = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
+                    if any(dist_ft(mm, cm) <= 35.0 for cm in cont_mids):
+                        continue  # Replaced by clean continuous DYCL-to-curb limit line!
+            filtered_mk.append(mk)
+        aerial_mk_feats = _dedup_aerial_markings(filtered_mk) + cont_stops + aerial_extra.get("arrows", [])
+    else:
+        aerial_mk_feats = _dedup_aerial_markings(aerial_mk_feats) + aerial_extra.get("arrows", [])
     # Merge LADOT red curbs [431] + aerial red curbs
     all_rc_in = muni.get("curb_color", []) + aerial_cc_feats
     # Replace single centroid signal dot with corner-anchored signal poles, mast arms & pedestrian signal equipment
