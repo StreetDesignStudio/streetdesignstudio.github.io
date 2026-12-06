@@ -608,6 +608,104 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertIn(dims["labels"][0]["label"], dxf_txt)
         self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
 
+    def test_ladot_land_use_all_caps_classification(self) -> None:
+        from pipeline.asset_inventory.parcel_topology import LADOT_LAND_USE_LABELS, classify_ladot_land_use
+
+        cases = [
+            ([{"UseCode": "0100", "UseType": "Residential", "UseDescription": "Single"}], None, "RESIDENTIAL"),
+            ([{"UseCode": "0500", "UseType": "Residential", "UseDescription": "Five or more apartments"}], None, "APARTMENTS"),
+            ([{"UseCode": "010C", "UseType": "Residential", "UseDescription": "Single"}] * 4, None, "APARTMENTS"),
+            ([{"UseCode": "1100", "UseType": "Commercial", "UseDescription": "Stores"}], None, "COMMERCIAL"),
+            ([{"UseCode": "1700", "UseType": "Commercial", "UseDescription": "Office Buildings"}], None, "OFFICE"),
+            ([{"UseCode": "3100", "UseType": "Industrial", "UseDescription": "Warehousing, Distribution, Storage"}], None, "INDUSTRIAL"),
+            ([{"UseCode": "2700", "UseType": "Commercial", "UseDescription": "Parking Lots (Commercial Use Properties)"}], None, "PARKING"),
+            ([{"UseCode": "7200", "UseType": "Institutional", "UseDescription": "Schools (Private)"}], None, "SCHOOL"),
+            ([{"UseCode": "7100", "UseType": "Institutional", "UseDescription": "Churches"}], None, "CHURCH"),
+            ([{"UseCode": "7400", "UseType": "Institutional", "UseDescription": "Hospitals"}], None, "HOSPITAL"),
+            ([{"UseCode": "7500", "UseType": "Institutional", "UseDescription": "Homes For Aged & Others"}], None, "RESIDENTIAL"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], {"park"}, "PARK"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], {"school"}, "SCHOOL"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], None, "PUBLIC"),
+            ([{"UseCode": "010V", "UseType": "Residential", "UseDescription": "Single"}], None, "VACANT"),
+        ]
+        for recs, tags, expected in cases:
+            lu, _, _ = classify_ladot_land_use(recs, tags)
+            self.assertEqual(lu, expected)
+            self.assertEqual(lu, lu.upper())
+            self.assertIn(lu, LADOT_LAND_USE_LABELS)
+
+    def test_strict_parcel_topology_snaps_to_bsw_clips_overshoot_and_separates_labels(self) -> None:
+        from shapely.geometry import LineString, Polygon
+        from pipeline.asset_inventory.parcel_topology import reconstruct_cell_parcels
+
+        # Street curb at y=0, back of sidewalk at y=10, rear alley at y=110..125
+        curb = [LineString([(-20.0, 0.0), (140.0, 0.0)])]
+        bsw = [LineString([(-20.0, 10.0), (140.0, 10.0)])]
+        alley = [Polygon([(-20.0, 110.0), (140.0, 110.0), (140.0, 125.0), (-20.0, 125.0)])]
+
+        # Parcel 1: stops 4 ft short of BSW (y=14..108) -> must extend flush to y=10 and rear alley y=110
+        p1 = Polygon([(0.0, 14.0), (50.0, 14.0), (50.0, 108.0), (0.0, 108.0)])
+        # Parcel 2: overshoots 3 ft PAST BSW into sidewalk (y=7..113) -> must clip flush at y=10 and y=110
+        p2 = Polygon([(50.0, 7.0), (100.0, 7.0), (100.0, 113.0), (50.0, 113.0)])
+        # Street ROW remnant straddling curb -> must be dropped
+        row_remnant = Polygon([(-10.0, -25.0), (110.0, -25.0), (110.0, 5.0), (-10.0, 5.0)])
+
+        owned = [
+            {"poly": p1, "pin": "P1", "lu": "COMMERCIAL", "ain": "1001", "use_desc": "Stores"},
+            {"poly": p2, "pin": "P2", "lu": "RESIDENTIAL", "ain": "1002", "use_desc": "Single"},
+            {"poly": row_remnant, "pin": "ROW", "lu": "", "ain": "", "use_desc": ""},
+        ]
+        rects, labels, stats = reconstruct_cell_parcels(owned, [], bsw, curb, alley)
+
+        self.assertEqual(len(rects), 2, f"Expected 2 clean parcels (ROW dropped), got {len(rects)}")
+        self.assertEqual(len(labels), 2, "Expected 2 separated label points")
+        self.assertEqual(stats["cross_bsw_after"], 0)
+        self.assertEqual(stats["cross_curb_after"], 0)
+        self.assertEqual(stats["overlaps_after"], 0)
+        self.assertEqual(stats["touching_bsw"], 2)
+
+        # Verify both parcels touch y=10.0 (BSW) and y=110.0 (alley) flush with 0 overlap
+        r1, r2 = rects[0]["poly"], rects[1]["poly"]
+        self.assertAlmostEqual(r1.bounds[1], 10.0, delta=0.1)
+        self.assertAlmostEqual(r2.bounds[1], 10.0, delta=0.1)
+        self.assertAlmostEqual(r1.bounds[3], 110.0, delta=0.1)
+        self.assertAlmostEqual(r2.bounds[3], 110.0, delta=0.1)
+        self.assertLess(r1.intersection(r2).area, 0.05)
+
+        # Verify labels are strictly separated Point geometries inside their parcels and ALL CAPS
+        for r, lb in zip(rects, labels):
+            self.assertTrue(r["poly"].contains(lb["pt"]))
+            self.assertEqual(lb["label"], r["lu"])
+            self.assertEqual(lb["label"], lb["label"].upper())
+
+    def test_parcel_dxf_separates_rectangles_and_labels(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+
+        assets = [
+            {
+                "id": "parcel-1",
+                "asset_type": "parcel",
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-118.376, 34.053], [-118.3758, 34.053], [-118.3758, 34.0532], [-118.376, 34.0532], [-118.376, 34.053]]],
+                },
+                "normalized": {"cad_layer": "E-PARC", "aci": 8},
+                "attributes": {"lu": "COMMERCIAL"},
+            },
+            {
+                "id": "parcel-lbl-1",
+                "asset_type": "parcel_label",
+                "geometry": {"type": "Point", "coordinates": [-118.3759, 34.0531]},
+                "normalized": {"cad_layer": "E-PARC-TEXT", "aci": 7},
+                "attributes": {"label": "COMMERCIAL"},
+            },
+        ]
+        dxf_txt = export_dxf(assets)
+        self.assertIn("E-PARC", dxf_txt)
+        self.assertIn("E-PARC-TEXT", dxf_txt)
+        self.assertIn("COMMERCIAL", dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

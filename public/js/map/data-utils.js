@@ -76,8 +76,8 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
         visibility: 'none',
         'text-field': ['to-string', ['coalesce', ['get', tile.labelField || 'label'], '']],
         'text-font': ['Noto Sans Bold'],
-        'text-size': 10,
-        'text-offset': [0, -1.2],
+        'text-size': tile.textSize ?? 10,
+        'text-offset': tile.textOffset ?? [0, -1.2],
         'text-allow-overlap': false,
         'text-optional': true,
       };
@@ -97,7 +97,7 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
     }
   } else if (geom === 'polygon') {
     layer.type = 'fill';
-    layer.paint = {'fill-color': color, 'fill-opacity': .18, 'fill-outline-color': color};
+    layer.paint = {'fill-color': color, 'fill-opacity': tile.fillOpacity ?? .18, 'fill-outline-color': color};
   } else {
     layer.type = 'line';
     Object.assign(layer.layout, {'line-cap': tile.cap || 'round', 'line-join': 'round'});
