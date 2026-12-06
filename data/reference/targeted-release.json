@@ -2,8 +2,12 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "2e6765bdc5aa1044e26ee0873840790defbb7551",
-  "purpose": "Full City of Los Angeles Roadway Coverage (7,080.02 mi: 1,523.18 mi Arterials + 1,023.12 mi Collectors + 4,533.72 mi ALL Local Roadways; 79,182 segments; 40,426 intersections; 500,673 physical infrastructure assets across all 87/87 LA cells), live Mapillary v4 Bearer 3D CV, 0.000-ft curb-ramp arc contact, continuous 5-ft limit lines, lane-centered CA MUTCD arrows, and 0-LINE regional DXFs.",
+  "purpose": "Full City of Los Angeles Roadway Coverage (7,080.02 mi: 1,523.18 mi Arterials + 1,023.12 mi Collectors + 4,533.72 mi ALL Local Roadways; 79,182 segments; 40,426 intersections; 500,673 physical infrastructure assets) + 2026-12-06 Normalized Citywide /map/ PMTiles v3 (stitched back-of-sidewalk, 90-deg full-depth driveways + X, curb-attached S-442 ADA ramps, all-leg crosswalks/5-ft limit lines/DYCL/lanes, and 397,387 roadside assets).",
   "changes": {
+    "data/reference/map/basemap-layers-20261206.json": {
+      "before": null,
+      "after": "9ed51ba7aff9129036c56933add40279162d8f0db3373b4337fb5b304d25039c"
+    },
     "data/reference/targeted-release.json": {
       "before": "c2a485c9aea7d893b95e5110086268daa6a6aa170f353fe711ccb1499e92f812",
       "after": "$manifest"
@@ -15,6 +19,10 @@
     "pipeline/asset_inventory/area_extractor.py": {
       "before": "ad5ffb91943bc2717f2fa17ef6be3c54032a7cf981737dc6e76c925e12d9c905",
       "after": "2e75a59069900c17bc33acf44e13ace33de596675d0fadcdb35af96b54bde9ed"
+    },
+    "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
+      "before": null,
+      "after": "7ba86199c5cef94a7a5d21ac02421cd53e3e7bf0bf48ec6f312370adaf80ae77"
     },
     "pipeline/asset_inventory/citywide_infra_batch.py": {
       "before": null,
@@ -88,6 +96,10 @@
       "before": "55ecea004971f6208130d5db3a9e1bab95140b165b9bf2ca49f8de50995f9361",
       "after": "c7537c3c0e9dae3ca0edb6887597cbd6eecc4c4033225f52e16c8bdf2225243b"
     },
+    "pipeline/unified_map.py": {
+      "before": "7f93cf6c079f6f1ecdcae5386b373e4a194ea81b9cc47c6d4f61f561c6edd0b5",
+      "after": "13ddce45dbd0f8e784d7a4fe6fd98ac48198a8d50ca462eb3464519d14208463"
+    },
     "public/blocklab/index.html": {
       "before": "f34b149b0c4bbfc6e7b655478f3118fbef7461ce1ef9a3a1b1c94874ffedde23",
       "after": "69b4a70bfc152fa5b4ccb7c175392034eaf1a78fc3c7375889d67d99756578a6"
@@ -120,9 +132,17 @@
       "before": "0f72e82d746ea3f1d7d67f59d0b7ba6bd213a573064ed36ba1589bd140f6cd7e",
       "after": "11354e2586f62b591c7695430903bb902190f7eb1c9e9f2920090c9bbfc320db"
     },
+    "public/js/map/data-utils.js": {
+      "before": "7ce394a3694be5742499643dceda241904201d4e1121d6e152e917674057a9c6",
+      "after": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b"
+    },
     "public/js/map/imagery-panel.js": {
       "before": "fd2a71627419499098ec7dbd2a20c7105b6fe7b5056f6a656f08e0d3d0a22b31",
       "after": "b1108af5acdeba631c79f6849b9084ba096eb7e0e3fe739c24860aef4b3800a1"
+    },
+    "public/js/map/reference-layers.js": {
+      "before": "c166ad97871282a4aeb46088ffb9170af43dcc14e4e7c417169d0e11cea450a3",
+      "after": "ad2ccee937335e4f50f914972873a74edd2f2992dc86f549edb42500b3b24dca"
     },
     "public/js/map/representation-rules.js": {
       "before": null,
@@ -131,6 +151,10 @@
     "public/js/map/street-extractor.js": {
       "before": "96da8af6ea99def63534e1ac72fbd9fac82c9c99cd757a98ad3712c5bedf3f03",
       "after": "c43cd081314545a46287a475fc852e62e05370d0fb9e7e800803fab192054d54"
+    },
+    "public/js/map/task-presets.js": {
+      "before": "9ae47a59b59d781a4b06c6a3f4c2f7dd558c20320fcf5fcad1f112898d59c048",
+      "after": "f23180fb4ca5bddaec4b209f7f876433e5c512534d7da5117d9df458efa920f1"
     },
     "public/js/sign-legend-dxf.js": {
       "before": "c0056666b052345b7c5f126f8ae84881dd01b3dbd2ecb482ee45868cfec17499",
@@ -149,12 +173,24 @@
         "public/data/map-extracted-db/manifest.json",
         "public/data/representation-rules.json",
         "public/js/block-library-worker.js",
+        "public/js/map/data-utils.js",
         "public/js/map/imagery-panel.js",
+        "public/js/map/reference-layers.js",
         "public/js/map/representation-rules.js",
         "public/js/map/street-extractor.js",
+        "public/js/map/task-presets.js",
         "public/js/sign-legend-dxf.js"
+      ]
+    },
+    {
+      "type": "copy_files",
+      "files": [
+        {
+          "source": "data/reference/map/basemap-layers-20261206.json",
+          "path": "data/basemap-layers.json"
+        }
       ]
     }
   ],
-  "checksum": "a5d2a0eb0d43bcfb2a05a9d0df3415ee5a010d70c3eaf03f58a3aa8d458d91ba"
+  "checksum": "15c1db9ad826e63823a4e9e67ac64fc6888d86236ede13a68d31f0821d4ceac7"
 }

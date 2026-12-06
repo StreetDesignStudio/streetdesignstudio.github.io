@@ -31,12 +31,18 @@ export async function createReferenceLayers(ctx) {
       const ids=[];
       const sym=(spec.geom||spec.geometry)==='point'?matchCadSymbol(spec,null):null;
       const loadedSym=sym&&map.hasImage(sym.key)?sym:null;
+      const srcByUrl=new Map();
       for(const [part,tiles] of tileSets(spec).entries()){
-       const source='reference-'+id+'-'+part;
-       ctx.prepareArchive?.(safeURL(tiles.url,ctx.siteBase));
-       map.addSource(source,referenceSource(tiles,ctx.siteBase));
+       const urlKey=safeURL(tiles.url,ctx.siteBase);
+       let source=srcByUrl.get(urlKey);
+       if(!source){
+        source='reference-'+id+'-'+part;
+        ctx.prepareArchive?.(urlKey);
+        map.addSource(source,referenceSource(tiles,ctx.siteBase));
+        srcByUrl.set(urlKey,source);
+       }
        for(const [i,sourceLayer] of [].concat(tiles.sourceLayer).entries()){
-        const layerId=source+'-'+i,layer=referenceStyleLayer(spec,tiles,source,sourceLayer,layerId,loadedSym);
+        const layerId='reference-'+id+'-'+part+'-'+i,layer=referenceStyleLayer(spec,tiles,source,sourceLayer,layerId,loadedSym);
         map.addLayer(layer,map.getLayer('sss-overlay-anchor')?'sss-overlay-anchor':undefined);ids.push(layerId);
        }
       }
