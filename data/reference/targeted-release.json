@@ -12,6 +12,10 @@
       "before": "c2a485c9aea7d893b95e5110086268daa6a6aa170f353fe711ccb1499e92f812",
       "after": "$manifest"
     },
+    "docs/access-check.md": {
+      "before": null,
+      "after": "2728b8ca512b09fda2a720aa6f6d09a793dde1363705ccce0d3c14a27a95223b"
+    },
     "pipeline/asset_inventory/aerial_cv.py": {
       "before": "c3a05e2745fda428238fcb174ca20cff931922aa4142c77632cb2b5bfd3179e9",
       "after": "ef183ac2a6d552acb52a6255df62f7835c7e7b747d8828dc822d381c0755fed3"
@@ -196,5 +200,5 @@
       ]
     }
   ],
-  "checksum": "d76cef9b6b217cebbf506667a5369ca95814522832a593ac4ef9c3e13194d669"
+  "checksum": "6282feadbba8d0c6a72c48cdbd5445e1480a37f2818e8499876f0098a1768896"
 }
