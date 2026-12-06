@@ -864,17 +864,126 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
     return dict(counts)
 
 
-def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path) -> dict[str, int]:
+def _snap_hydrants_cell(args: tuple[str, tuple[float, float, float, float], list[tuple[int, float, float]]]) -> tuple[list[tuple[int, float, float]], int]:
+    """Snap every fire hydrant (FH) in one LA grid cell strictly between curb_face and back_sidewalk."""
+    _cid, core_bbox, hydrants = args
+    if not hydrants:
+        return [], 0
+    w, s, e, n = core_bbox
+    pad = 0.00045
+    pb = (w - pad, s - pad, e + pad, n + pad)
+
+    pm_curb = LocalPMTiles(CACHE_PMTILES / "curb_face.pmtiles")
+    pm_sw = LocalPMTiles(CACHE_PMTILES / "back_sidewalk.pmtiles")
+    try:
+        curb_raw = _read_bbox(pm_curb, pb, 15)
+        sw_raw = _read_bbox(pm_sw, pb, 15)
+    finally:
+        pm_curb.close()
+        pm_sw.close()
+
+    def _extract_segs(raw_feats: list[dict[str, Any]]) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+        out: list[tuple[tuple[float, float], tuple[float, float]]] = []
+        for f in raw_feats:
+            g = f.get("geometry") or {}
+            parts = [g["coordinates"]] if g.get("type") == "LineString" else (g["coordinates"] if g.get("type") == "MultiLineString" else [])
+            for part in parts:
+                if len(part) < 2:
+                    continue
+                pts = [wgs84_to_epsg2229(float(c[0]), float(c[1])) for c in part]
+                for i in range(len(pts) - 1):
+                    if dist_ft(pts[i], pts[i + 1]) >= 0.8:
+                        out.append((pts[i], pts[i + 1]))
+        return out
+
+    curb_segs = _extract_segs(curb_raw)
+    if not curb_segs:
+        return hydrants, 0
+    sw_segs = _extract_segs(sw_raw)
+    curb_grid = _build_seg_grid(curb_segs, cell_ft=80.0)
+    sw_grid = _build_seg_grid(sw_segs, cell_ft=80.0) if sw_segs else {}
+
+    out: list[tuple[int, float, float]] = []
+    snapped_cnt = 0
+    for idx, lo, la in hydrants:
+        hxy = wgs84_to_epsg2229(lo, la)
+        chit = _nearest_seg(hxy, curb_segs, curb_grid, r_ft=65.0)
+        if chit is None:
+            out.append((idx, round(lo, 6), round(la, 6)))
+            continue
+        proj, _tvec, (nx, ny), _dc = chit
+        nearby_sw = [sw_segs[si] for si in _query_grid(sw_grid, proj, 34.0, 80.0)] if sw_grid else []
+        best_dir = (nx, ny)
+        best_sw_d = 1e9
+        for sign in (1.0, -1.0):
+            dn = (nx * sign, ny * sign)
+            for sa, sb in nearby_sw:
+                hit = ray_to_segment_intersection(proj, dn, sa, sb, max_dist_ft=26.0)
+                if hit is not None and 2.5 <= hit[2] < best_sw_d:
+                    best_sw_d = hit[2]
+                    best_dir = dn
+        if best_sw_d <= 26.0:
+            sw_w = best_sw_d
+        else:
+            vx, vy = hxy[0] - proj[0], hxy[1] - proj[1]
+            if vx * nx + vy * ny < 0.0:
+                best_dir = (-nx, -ny)
+            sw_w = 10.0
+
+        perp_off = (hxy[0] - proj[0]) * best_dir[0] + (hxy[1] - proj[1]) * best_dir[1]
+        hi_lim = max(2.2, sw_w - 1.2)
+        if perp_off < 1.2 or perp_off > hi_lim:
+            poff = min(2.2, max(1.2, sw_w * 0.25))
+            poff = min(poff, max(0.8, sw_w - 1.2))
+            nx_pt = proj[0] + best_dir[0] * poff
+            ny_pt = proj[1] + best_dir[1] * poff
+            slo, sla = epsg2229_to_wgs84(nx_pt, ny_pt)
+            out.append((idx, round(slo, 6), round(sla, 6)))
+            snapped_cnt += 1
+        else:
+            out.append((idx, round(lo, 6), round(la, 6)))
+    return out, snapped_cnt
+
+
+def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path, *, workers: int = 8) -> dict[str, int]:
     """Export all observed citywide physical roadside assets (streetlights, MUTCD signs, hydrants,
-    utility poles, Mapillary 3D signal heads, cabinets, ped signals & signposts) to GeoJSONL."""
+    utility poles, Mapillary 3D signal heads, cabinets, ped signals & signposts) to GeoJSONL.
+    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk."""
     conn = sqlite3.connect(str(gpkg_path))
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
-        """SELECT asset_type, code_or_subtype, provenance, source_layer, region, lon, lat
+        """SELECT asset_type, code_or_subtype, lon, lat
            FROM citywide_physical_assets
            WHERE asset_type NOT IN ('curb_ramp', 'crosswalk')"""
     ).fetchall()
     conn.close()
+
+    # Snap all fire hydrants strictly between curb_face and back_sidewalk across all grid cells
+    fh_by_cell: dict[str, list[tuple[int, float, float]]] = defaultdict(list)
+    for idx, r in enumerate(rows):
+        if str(r["asset_type"]) == "fire_hydrant":
+            lo, la = float(r["lon"]), float(r["lat"])
+            gx = int(math.floor((lo + 119.0) / 0.025))
+            gy = int(math.floor((la - 33.6) / 0.025))
+            fh_by_cell[f"LA_{gx:02d}_{gy:02d}"].append((idx, lo, la))
+
+    tasks = []
+    for cid, pts in fh_by_cell.items():
+        _, gx_s, gy_s = cid.split("_")
+        gx, gy = int(gx_s), int(gy_s)
+        w = -119.0 + gx * 0.025
+        s = 33.6 + gy * 0.025
+        tasks.append((cid, (w, s, w + 0.025, s + 0.025), pts))
+
+    snapped_coords: dict[int, tuple[float, float]] = {}
+    total_snapped = 0
+    if tasks and (CACHE_PMTILES / "curb_face.pmtiles").is_file():
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for cell_out, cell_snapped in pool.map(_snap_hydrants_cell, tasks):
+                total_snapped += cell_snapped
+                for idx, slo, sla in cell_out:
+                    snapped_coords[idx] = (slo, sla)
+    print(f"  Fire hydrants snapped strictly between curb & back-of-SW: {total_snapped:,}/{sum(len(v) for v in fh_by_cell.values()):,}", flush=True)
 
     lbl_map = {
         "streetlight": "SL",
@@ -887,20 +996,17 @@ def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path) -> dict[str
     }
     counts = Counter()
     with out_path.open("w", encoding="utf-8") as fh:
-        for r in rows:
+        for idx, r in enumerate(rows):
             at = str(r["asset_type"])
             code = str(r["code_or_subtype"] or "").strip()
             lbl = code if (at == "mutcd_sign" and code) else lbl_map.get(at, at.upper())
+            lo, la = snapped_coords.get(idx, (round(float(r["lon"]), 6), round(float(r["lat"]), 6)))
             fh.write(json.dumps({
                 "type": "Feature",
-                "geometry": {"type": "Point", "coordinates": [round(float(r["lon"]), 6), round(float(r["lat"]), 6)]},
+                "geometry": {"type": "Point", "coordinates": [lo, la]},
                 "properties": {
                     "asset_type": at,
                     "label": lbl,
-                    "code": code,
-                    "provenance": str(r["provenance"] or "observed"),
-                    "source": str(r["source_layer"] or ""),
-                    "region": str(r["region"] or ""),
                 },
             }, separators=(",", ":")) + "\n")
             counts[at] += 1

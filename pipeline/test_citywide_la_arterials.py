@@ -434,6 +434,41 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
             self.assertIn("LWPOLYLINE", txt)
             self.assertNotIn("\n0\nLINE\n", txt)
 
+    def test_fire_hydrant_always_between_curb_and_back_of_sidewalk(self) -> None:
+        from pipeline.asset_inventory.geo import epsg2229_to_wgs84, wgs84_to_epsg2229
+        from pipeline.asset_inventory.normalize import _build_segment_spatial_grid, _enforce_inspector_placement_rules
+
+        # Straight E-W curb at y=y0, back-of-sidewalk 10 ft north at y=y0+10
+        x0, y0 = wgs84_to_epsg2229(-118.376, 34.053)
+        curb_segs = [((x0 - 100.0, y0), (x0 + 100.0, y0))]
+        sw_segs = [((x0 - 100.0, y0 + 10.0), (x0 + 100.0, y0 + 10.0))]
+        curb_grid = _build_segment_spatial_grid(curb_segs)
+        sw_grid = _build_segment_spatial_grid(sw_segs)
+
+        # Hydrant 1: 18 ft behind curb (8 ft past back-of-sidewalk on private property!)
+        # Hydrant 2: 6 ft south of curb (inside the roadway!)
+        raw_pts = [(x0 - 10.0, y0 + 18.0), (x0 + 15.0, y0 - 6.0)]
+        assets = []
+        for idx, xy in enumerate(raw_pts, 1):
+            lo, la = epsg2229_to_wgs84(*xy)
+            assets.append({
+                "id": f"fh-{idx}",
+                "asset_type": "fire_hydrant",
+                "primary_source": "LADWP",
+                "confidence": 0.95,
+                "geometry": {"type": "Point", "coordinates": [lo, la]},
+                "centroid_xy_ft": xy,
+                "attributes": {"agency": "LADWP"},
+            })
+
+        fixed = _enforce_inspector_placement_rules(assets, curb_segs, curb_grid, sw_segs, sw_grid, [])
+        self.assertEqual(len(fixed), 2)
+        for a in fixed:
+            _, fy = a["centroid_xy_ft"]
+            off = fy - y0
+            self.assertGreaterEqual(off, 1.2, f"FH {a['id']} too close to / inside roadway: off={off}")
+            self.assertLessEqual(off, 8.8, f"FH {a['id']} behind back-of-sidewalk: off={off}")
+
 
 if __name__ == "__main__":
     unittest.main()

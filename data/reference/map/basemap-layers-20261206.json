@@ -393,8 +393,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
-          "bytes": 5807333,
+          "sha256": "bfdaa268420f73ae6eebd60ad3e1533adb540982042dda165fe51335c05b5e8d",
+          "bytes": 5798032,
           "bounds": [
             -118.6682,
             33.7058,
@@ -418,8 +418,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
-          "bytes": 5807333,
+          "sha256": "bfdaa268420f73ae6eebd60ad3e1533adb540982042dda165fe51335c05b5e8d",
+          "bytes": 5798032,
           "bounds": [
             -118.6682,
             33.7058,
