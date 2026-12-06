@@ -1,19 +1,15 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "70318988256279bffa406fcf642ff683e0137f92",
-  "purpose": "Publish PR #89 (2026-12-05 SoCal traffic/speed snapshot) + Google Street View free-tier multi-asset & driveway CV audit (19,400 street-level verified assets, driveway-cleared FHs).",
+  "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
+  "purpose": "Publish Google Street View free-tier multi-asset & driveway CV audit (19,400 street-level verified assets, driveway-cleared FHs, basemap-layers.json).",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
       "after": "c8f72c1fc4e194bd548070737e1988362de352a82f9bcde3033868123f5e6303"
     },
-    "data/reference/map/street-layer-snapshot-20261205.json": {
-      "before": null,
-      "after": "920720be9ed8cebe1493073277f42d5cc8d9ea6f52c70f17b5042981066150a3"
-    },
     "data/reference/targeted-release.json": {
-      "before": "88e63c8218c42dca8d679fa2378c7f411cfa12fdb345876779edd17a979bbe23",
+      "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
       "after": "$manifest"
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
@@ -23,34 +19,6 @@
     "pipeline/test_citywide_la_arterials.py": {
       "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
       "after": "6ccd0f5020d75b9a2455ee5008a08e95b4d4f0746fc744e283ba8339e66ff09e"
-    },
-    "pipeline/test_map_cad_sources.mjs": {
-      "before": "0a24dc43a50e91edc1e49cd8e10d1a25e9461763376f52ab66ea6fec0c1a277b",
-      "after": "38b69f50e2391849f61daec3bb30d4f879eab1d929a2d42f1fc4aa77f73c9f15"
-    },
-    "pipeline/test_map_snapshot_contract.py": {
-      "before": "8fa5417af2411f13a17f2ccc77385202c172f9f9c60c54525e53848922c2e53f",
-      "after": "245ad7550c82e3e3ca61b481ca5fcbc29c99d5e029d49131b6a5d2d6afbde6ad"
-    },
-    "pipeline/test_map_task_presets.mjs": {
-      "before": "efeb810d9714d48c9e0bfd8a98393bd53184dfebf0f29ee11f060e17f08d1f58",
-      "after": "c99d8d5d883084621861b5daab1c5997b457acf65f9703899abee05666d84887"
-    },
-    "pipeline/test_map_workbench_browser.py": {
-      "before": "c9975a1544c40b7e7f237fda08a047d96479b8a493dbd7c643d843a32401c327",
-      "after": "5b6ff574ad0664220808f6c8758d21a7326a853e5d5bc9e47efca430ea65b432"
-    },
-    "pipeline/test_unified_map_policies.mjs": {
-      "before": "17a8679e81a3c8cc3b9e7bfee0aed96a07d44876b614a5a01d9d2d738b9531ee",
-      "after": "d5f4cb6b5a8ff2b5435a4b450542011820794b3b5b9b719674759bf79d77ae76"
-    },
-    "pipeline/unified_map.py": {
-      "before": "13ddce45dbd0f8e784d7a4fe6fd98ac48198a8d50ca462eb3464519d14208463",
-      "after": "e747b679b3cc5a91095e0f3cce5769280fe1e6a285d3d80e4dc38e12ab22ec42"
-    },
-    "public/js/map/cad-source-snapshots.js": {
-      "before": "7fabbd0ebf4b9dc1ad299fc95d349107411830eac24626fe2b8993a035cf0d20",
-      "after": "759eb1dab8539a7c2e4849d0f89e1dd5de8f5929c12009c84cc66a89124008a1"
     }
   },
   "operations": [
@@ -60,17 +28,9 @@
         {
           "source": "data/reference/map/basemap-layers-20261206.json",
           "path": "data/basemap-layers.json"
-        },
-        {
-          "source": "data/reference/map/street-layer-snapshot-20261205.json",
-          "path": "data/street-layer-snapshot.json"
-        },
-        {
-          "source": "public/js/map/cad-source-snapshots.js",
-          "path": "js/map/cad-source-snapshots.js"
         }
       ]
     }
   ],
-  "checksum": "94e50a7f293b9b5b18a7eee5e9e15043aa5d38a585bdaf3407b8de90c0ef6ed8"
+  "checksum": "19b769e6259a7191314889403e68905faaca8191da05226dff4d28d0f8db6ed1"
 }
