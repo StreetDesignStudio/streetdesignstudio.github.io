@@ -33,7 +33,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -101,7 +101,7 @@
     },
     {
       "id": "driveways",
-      "name": "Driveways (90\u00b0 full-depth + LADOT X)",
+      "name": "Driveways (90° full-depth + LADOT X)",
       "category": "Engineering references",
       "geom": "line",
       "tiles": [
@@ -166,7 +166,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2026-12-06 normalized 90\u00b0 curb-to-back-of-sidewalk",
+      "sourceDate": "2026-12-06 normalized 90° curb-to-back-of-sidewalk",
       "extractedAt": "2026-12-06",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -175,7 +175,7 @@
         "shp": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
       },
       "count": 228665,
-      "countUnit": "90\u00b0 driveway openings",
+      "countUnit": "90° driveway openings",
       "description": "Standardized 90-degree curb-to-back-of-sidewalk openings with LADOT Driveway X (REP-DRIVEWAY-90; zero corner-return bowties).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
@@ -382,10 +382,11 @@
       "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
       "count": 397387,
       "countUnit": "observed physical assets",
-      "description": "Directly observed citywide streetlights (SL), MUTCD/LADOT/Mapillary signs (incl. SIGN-OBS), fire hydrants (FH), utility poles (UP), overhead traffic signal heads (SIG-HD), cabinets (CAB), and pedestrian signals (PED).",
+      "description": "Directly observed citywide streetlights (SL), MUTCD/LADOT/Mapillary signs (incl. SIGN-OBS), fire hydrants (FH, all 60,767 snapped strictly between LA BOE curb face and back of sidewalk; 11,663 corroborated <=35 ft by Mapillary v4 3D street-level CV), utility poles (UP), overhead traffic signal heads (SIG-HD), cabinets (CAB), and pedestrian signals (PED).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
-        "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty."
+        "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10–25 ft monocular SfM triangulation uncertainty.",
+        "All 60,767 LADWP fire hydrants are enforced strictly between curb face and back of sidewalk; 11,663 (19.2%) are corroborated <=35 ft (14,754 / 24.3% <=50 ft) by citywide Mapillary v4 3D street-level detections (v='mly_3d'); remaining hydrants lack Mapillary coverage (v='ladwp_parkway') and Google Street View was unavailable."
       ],
       "tiles": [
         {
@@ -393,8 +394,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
-          "bytes": 5807333,
+          "sha256": "5d7d897edc3a2389a26015d1f7863cdaddc7ffcb93a23ec165544dd57d000a7a",
+          "bytes": 6008840,
           "bounds": [
             -118.6682,
             33.7058,
@@ -418,8 +419,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
-          "bytes": 5807333,
+          "sha256": "5d7d897edc3a2389a26015d1f7863cdaddc7ffcb93a23ec165544dd57d000a7a",
+          "bytes": 6008840,
           "bounds": [
             -118.6682,
             33.7058,
@@ -472,7 +473,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -516,7 +517,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -1071,7 +1072,7 @@
         "name": "NOAA LARIAC LiDAR",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -1116,7 +1117,7 @@
         "name": "NOAA LARIAC DEM",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {

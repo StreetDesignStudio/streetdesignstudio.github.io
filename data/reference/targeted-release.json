@@ -1,195 +1,31 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2e6765bdc5aa1044e26ee0873840790defbb7551",
-  "purpose": "Full City of Los Angeles Roadway Coverage (7,080.02 mi: 1,523.18 mi Arterials + 1,023.12 mi Collectors + 4,533.72 mi ALL Local Roadways; 79,182 segments; 40,426 intersections; 500,673 physical infrastructure assets) + 2026-12-06 Normalized Citywide /map/ PMTiles v3 (stitched back-of-sidewalk, 90-deg full-depth driveways + X, curb-attached S-442 ADA ramps, all-leg crosswalks/5-ft limit lines/DYCL/lanes, and 397,387 roadside assets).",
+  "baseline_commit": "055283410d13a14cae2e8fb0fbe61ef23ddffe00",
+  "purpose": "Enforce fire hydrant (FH) placement strictly between curb face and back-of-sidewalk across all 60,767 LA hydrants and tag citywide Mapillary v4 3D street-level corroboration (11,663/60,767 <=35 ft).",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
-      "before": null,
-      "after": "6de5af56919dfa79c8613b68d23750aad56714b2bd6ecdf787625e9b8d3fc109"
+      "before": "6de5af56919dfa79c8613b68d23750aad56714b2bd6ecdf787625e9b8d3fc109",
+      "after": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b"
     },
     "data/reference/targeted-release.json": {
-      "before": "c2a485c9aea7d893b95e5110086268daa6a6aa170f353fe711ccb1499e92f812",
+      "before": "f7d0664d412d9d9a0c8a0ea950dfef0860572bba15bd4c4c9eeff71604b2a595",
       "after": "$manifest"
     },
-    "docs/access-check.md": {
-      "before": null,
-      "after": "2728b8ca512b09fda2a720aa6f6d09a793dde1363705ccce0d3c14a27a95223b"
-    },
-    "pipeline/asset_inventory/aerial_cv.py": {
-      "before": "c3a05e2745fda428238fcb174ca20cff931922aa4142c77632cb2b5bfd3179e9",
-      "after": "ef183ac2a6d552acb52a6255df62f7835c7e7b747d8828dc822d381c0755fed3"
-    },
-    "pipeline/asset_inventory/area_extractor.py": {
-      "before": "ad5ffb91943bc2717f2fa17ef6be3c54032a7cf981737dc6e76c925e12d9c905",
-      "after": "2e75a59069900c17bc33acf44e13ace33de596675d0fadcdb35af96b54bde9ed"
-    },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
-      "before": null,
-      "after": "4d04a62197fa4b6f5ca04b2fb120b5bb88330971f1350bce22d99926cbaddc94"
-    },
-    "pipeline/asset_inventory/citywide_infra_batch.py": {
-      "before": null,
-      "after": "63789cfc3a4818ba75bcf324626a8906f141d8baf8b12f74059040f4ca11a010"
-    },
-    "pipeline/asset_inventory/citywide_la_arterials.py": {
-      "before": "2d710fdacee3e9034756e16bf5375326cbbc65d2c1651180a98869f8135bdfdb",
-      "after": "1cb6c78f9247157e307478e59d801693576eae5811f9227c7fd0160ebbe80492"
-    },
-    "pipeline/asset_inventory/dxf_visual_qa.py": {
-      "before": null,
-      "after": "290fbe25c0babb4cc541b9bae89df5f876e5bf35c103c5dc653aada0b3609ab4"
-    },
-    "pipeline/asset_inventory/export.py": {
-      "before": "c94ec64e51190d77a7d7076f963be9bfd89a50b61bca6b51734610678aba08c4",
-      "after": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946"
-    },
-    "pipeline/asset_inventory/gpkg_export.py": {
-      "before": "52f7e38c1c7429386f8d282f9be097365b239e09df034ef83e77d6c902aeec65",
-      "after": "17f7feb7df67315a959d81798427c659a2a7cd47752ea8df6de3d961acab52f0"
-    },
-    "pipeline/asset_inventory/la_arterial_network.py": {
-      "before": "14b80cb8372eb23d2e18d8de2f17d85b067cf56053852eefda21a57b5fa99bdf",
-      "after": "bcea18b94d74cca27a6ac192fe8f8c424448bb8ff71acda4bb0feff93b6bc0f9"
-    },
-    "pipeline/asset_inventory/la_municipal_collectors.py": {
-      "before": null,
-      "after": "758c4b3dcf36cf5e688c6b4b72146733e2b53284d6dd6cbcd45bc712b95e64a1"
-    },
-    "pipeline/asset_inventory/lane_model.py": {
-      "before": null,
-      "after": "0a8b866707c07420db789d1fdc6fea50b94a37c167b4b0376f8ae71b60d6a4fa"
-    },
-    "pipeline/asset_inventory/mapillary_cv.py": {
-      "before": "3816ab509be714949969d4f911204f3d4f49e388413a5650e7e9b75c0c37a5e5",
-      "after": "2f0751ecc06b8a40780c766def29ca5b64ed4aff9ba8a41d568d3df30fd148c8"
+      "before": "4d04a62197fa4b6f5ca04b2fb120b5bb88330971f1350bce22d99926cbaddc94",
+      "after": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40"
     },
     "pipeline/asset_inventory/normalize.py": {
-      "before": "099d7086734b15510831580c857095372b5c91c01060854489b6ae463ababe0d",
-      "after": "a1885da31e63fb724de0d63675805101269f8043518bd84f42af9f1ed34ccc9b"
-    },
-    "pipeline/asset_inventory/reference_qa.py": {
-      "before": null,
-      "after": "b2b3d623423871459352c96117e6a953854ad9a30232aebc8da48d1552d75247"
-    },
-    "pipeline/asset_inventory/relational_engine.py": {
-      "before": null,
-      "after": "f073e23410d690f5cb4d0e003f5f2707931aea1bf1ecaecd62ebfabf0b3531dd"
-    },
-    "pipeline/asset_inventory/representation_rules.py": {
-      "before": null,
-      "after": "74e5f85d6bc8bebcf3ed48e247a4104d6c10d31960365ee93d3ad4665fcaa71a"
-    },
-    "pipeline/asset_inventory/three_pillar_qa.py": {
-      "before": null,
-      "after": "d51fd32d65dd3960633b59e86bee745d1cc742197a1e1dc42897187a63bedebf"
-    },
-    "pipeline/asset_inventory/topology_audit.py": {
-      "before": "f67ec1f8de6fc4256a9c5dede9e7ea4f849dc5b1ad44837e36c9ae4df50d69ff",
-      "after": "04d6a994b57aa6ec490316f0f2582179f65b1eae582547ee8cf6de416d01ebb8"
-    },
-    "pipeline/test_blocklab_cad_workspace_browser.py": {
-      "before": "09444c039874ef0a0cdd06edbeab9ef6933ef59edba8907a9c8d103a5919e2a0",
-      "after": "159f7bdabf7182ecf0b978eaa3c46a7aafc29b454f546a7fbc37f0e5be5863fd"
-    },
-    "pipeline/test_blocklab_catalog_parity_browser.py": {
-      "before": "4d694ebc3d131b344c2c4452ba7ed8281880b5aa24d88f35efa343bf2dd91cf9",
-      "after": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8"
+      "before": "a1885da31e63fb724de0d63675805101269f8043518bd84f42af9f1ed34ccc9b",
+      "after": "c286c5374b0e23e9dee6519bc8cd5310f54c846e56135a9a99f781ededcc7f87"
     },
     "pipeline/test_citywide_la_arterials.py": {
-      "before": "855cbb0bf24a5f6d2d188aa5748ca63505795bb7139ccf136474ddd05c74ef0e",
-      "after": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52"
-    },
-    "pipeline/test_map_workbench_browser.py": {
-      "before": "55ecea004971f6208130d5db3a9e1bab95140b165b9bf2ca49f8de50995f9361",
-      "after": "c9975a1544c40b7e7f237fda08a047d96479b8a493dbd7c643d843a32401c327"
-    },
-    "pipeline/unified_map.py": {
-      "before": "7f93cf6c079f6f1ecdcae5386b373e4a194ea81b9cc47c6d4f61f561c6edd0b5",
-      "after": "13ddce45dbd0f8e784d7a4fe6fd98ac48198a8d50ca462eb3464519d14208463"
-    },
-    "public/blocklab/index.html": {
-      "before": "f34b149b0c4bbfc6e7b655478f3118fbef7461ce1ef9a3a1b1c94874ffedde23",
-      "after": "69b4a70bfc152fa5b4ccb7c175392034eaf1a78fc3c7375889d67d99756578a6"
-    },
-    "public/data/map-extracted-db/arterial-network.geojson": {
-      "before": "00ccc7a20c632beb3faf9e595c9b34497930e3c1ed5b070a1d3b4b84a50a53a2",
-      "after": "c1dcc3d61a6aa7a4e9205deaa82a044d439e58487a091709ad7d4c4bd3d99ec1"
-    },
-    "public/data/map-extracted-db/citywide-coverage-report.json": {
-      "before": "ce50dd521d92e88687bc79d7360bc0d4edab5e8a27cbfd3fa42120c2425cbcd4",
-      "after": "2a503153878899f7ac2124283716ed3f178c48809dd98224912e34c513398585"
-    },
-    "public/data/map-extracted-db/citywide-physical-infrastructure-report.json": {
-      "before": null,
-      "after": "e78a61a28ffdde45b7b5c43849b620c3c5546e8e11df09f9827d2f1721dfed7a"
-    },
-    "public/data/map-extracted-db/intersections.geojson": {
-      "before": "a1710d8d0c49ea68e96ae0b936cab86e835d56e527379930da5bac73fa45ff5a",
-      "after": "cda2a839133e6b25d94d7c19c6de1e1f1791c467eb38b2b47212cb0ae373701f"
-    },
-    "public/data/map-extracted-db/manifest.json": {
-      "before": "4c8c548c1b66be5ec9c5fea9a4010c3cc4dde7cac16735fe7b93a3ee8aecac3c",
-      "after": "23e5eae02b1655cb34b3dfdc337484f6a24fe024ca2144172dea7d19476a74f3"
-    },
-    "public/data/representation-rules.json": {
-      "before": null,
-      "after": "231b35b1074e265a0b589ecc4c1d16db2cee0585ec613c9d1395628d9bf96a3c"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "0f72e82d746ea3f1d7d67f59d0b7ba6bd213a573064ed36ba1589bd140f6cd7e",
-      "after": "11354e2586f62b591c7695430903bb902190f7eb1c9e9f2920090c9bbfc320db"
-    },
-    "public/js/map/data-utils.js": {
-      "before": "7ce394a3694be5742499643dceda241904201d4e1121d6e152e917674057a9c6",
-      "after": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b"
-    },
-    "public/js/map/imagery-panel.js": {
-      "before": "fd2a71627419499098ec7dbd2a20c7105b6fe7b5056f6a656f08e0d3d0a22b31",
-      "after": "47012fdb0492a5711f87284160a97f2c00758906f7a113e1117372b88f2e7529"
-    },
-    "public/js/map/reference-layers.js": {
-      "before": "c166ad97871282a4aeb46088ffb9170af43dcc14e4e7c417169d0e11cea450a3",
-      "after": "ad2ccee937335e4f50f914972873a74edd2f2992dc86f549edb42500b3b24dca"
-    },
-    "public/js/map/representation-rules.js": {
-      "before": null,
-      "after": "e4a86f57ac4310f91bcaf73bab0a37c456f06a823e32e24b21d2043584bbbd70"
-    },
-    "public/js/map/street-extractor.js": {
-      "before": "96da8af6ea99def63534e1ac72fbd9fac82c9c99cd757a98ad3712c5bedf3f03",
-      "after": "e3240ce7f9642db040b713a9cc99821e406f87cfa299edebb2421c3c04430064"
-    },
-    "public/js/map/task-presets.js": {
-      "before": "9ae47a59b59d781a4b06c6a3f4c2f7dd558c20320fcf5fcad1f112898d59c048",
-      "after": "f23180fb4ca5bddaec4b209f7f876433e5c512534d7da5117d9df458efa920f1"
-    },
-    "public/js/sign-legend-dxf.js": {
-      "before": "c0056666b052345b7c5f126f8ae84881dd01b3dbd2ecb482ee45868cfec17499",
-      "after": "40dacdb471ebc8f5ea30406ce73cf7736ce350631e43804ed477fdbe6568de79"
+      "before": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52",
+      "after": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f"
     }
   },
   "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/blocklab/index.html",
-        "public/data/map-extracted-db/arterial-network.geojson",
-        "public/data/map-extracted-db/citywide-coverage-report.json",
-        "public/data/map-extracted-db/citywide-physical-infrastructure-report.json",
-        "public/data/map-extracted-db/intersections.geojson",
-        "public/data/map-extracted-db/manifest.json",
-        "public/data/representation-rules.json",
-        "public/js/block-library-worker.js",
-        "public/js/map/data-utils.js",
-        "public/js/map/imagery-panel.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/representation-rules.js",
-        "public/js/map/street-extractor.js",
-        "public/js/map/task-presets.js",
-        "public/js/sign-legend-dxf.js"
-      ]
-    },
     {
       "type": "copy_files",
       "files": [
@@ -200,5 +36,5 @@
       ]
     }
   ],
-  "checksum": "6282feadbba8d0c6a72c48cdbd5445e1480a37f2818e8499876f0098a1768896"
+  "checksum": "1f60599fdc31f7947846d278a3841d1fb2cc7ad30b2cd5fc72b80d090e51ed53"
 }

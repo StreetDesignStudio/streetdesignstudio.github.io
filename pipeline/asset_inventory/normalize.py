@@ -1108,12 +1108,22 @@ def _enforce_inspector_placement_rules(
                 if meta is None:
                     break
                 last_meta = meta
-                if zone == "roadway":
-                    if _pass == 0 and meta["dc"] > 26.0 and is_mly:
+                sdx, sdy = meta["sw_dir"]
+                sw_w = float(meta["sw_w"])
+                perp_off = (cur_pt[0] - meta["c_proj"][0]) * sdx + (cur_pt[1] - meta["c_proj"][1]) * sdy
+                fh_outside_sw = (
+                    atype == "fire_hydrant"
+                    and (zone != "sidewalk" or perp_off < 1.2 or perp_off > max(2.2, sw_w - 1.2))
+                )
+                if zone == "roadway" or fh_outside_sw:
+                    if _pass == 0 and zone == "roadway" and meta["dc"] > 26.0 and is_mly:
                         drop_me = True
                         break
-                    sdx, sdy = meta["sw_dir"]
-                    poff = min(parkway_off, max(0.8, meta["sw_w"] * 0.35))
+                    if atype == "fire_hydrant":
+                        poff = min(2.2, max(1.2, sw_w * 0.25))
+                        poff = min(poff, max(0.8, sw_w - 1.2))
+                    else:
+                        poff = min(parkway_off, max(0.8, sw_w * 0.35))
                     cand = (meta["c_proj"][0] + sdx * poff, meta["c_proj"][1] + sdy * poff)
                     cand, cleared_dwy, still_blocked = _clear_from_driveways(cand, poff)
                     if still_blocked and is_mly:
@@ -1126,7 +1136,7 @@ def _enforce_inspector_placement_rules(
                     if atype == "traffic_signal_cabinet":
                         attrs["bearing_deg"] = round_half(bearing_deg(meta["ca"], meta["cb"]))
                 else:
-                    poff = min(parkway_off, max(0.8, meta["sw_w"] * 0.35))
+                    poff = min(parkway_off, max(0.8, sw_w * 0.35))
                     cleared_pt, cleared_dwy, still_blocked = _clear_from_driveways(cur_pt, poff)
                     if still_blocked and is_mly:
                         drop_me = True
@@ -1150,6 +1160,8 @@ def _enforce_inspector_placement_rules(
             if snapped_to_parkway:
                 attrs["parkway_snap_ft"] = round_half(dist_ft(orig_pt, final_pt))
                 a.setdefault("_norm_notes", []).append("snapped_from_roadway_to_parkway")
+                if atype == "fire_hydrant":
+                    a["_norm_notes"].append("snapped_fh_between_curb_and_back_of_sidewalk")
             if cleared_any_dwy:
                 a.setdefault("_norm_notes", []).append("cleared_from_driveway_apron")
             if atype == "traffic_signal_cabinet" and last_meta is not None:
