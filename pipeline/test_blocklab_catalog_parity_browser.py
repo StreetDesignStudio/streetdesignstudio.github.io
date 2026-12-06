@@ -497,8 +497,8 @@ def workspace_check(page, base, records, originals):
     page.locator('#btnPlaceInWs').click()
     page.wait_for_function("() => window.__blocklab.getState().wsItems === 2")
     wait_for_plot(page, design)
-    # A user-authored line makes this a mixed workspace and exercises the base-DWG merge.
-    page.evaluate("__blocklab.setWsTool('line'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8);")
+    # A user-authored 2-vertex polyline makes this a mixed workspace (Polyline-Only CAD) and exercises the base-DWG merge.
+    page.evaluate("__blocklab.setWsTool('polyline'); __blocklab.commitWsPoint(5,7); __blocklab.commitWsPoint(7,8); __blocklab.finishWsDraft(false);")
     check_pdf(page, [(sign, originals[sign['id']], (0,0,1,0)),
                      (design, originals[design['id']], (10,0,1.5,27))], has_line=True)
     name, payload = download(page, page.locator('#btnHdrSec'))
@@ -506,8 +506,15 @@ def workspace_check(page, base, records, originals):
     with zipfile.ZipFile(io.BytesIO(payload)) as package:
         main, = [f for f in package.namelist() if '/' not in f and f.lower().endswith('.dwg')]
         host, _ = decode_dwg(page, package.read(main))
-        assert host.units == 2 and any(tuple(line.dxf.start) == (5,7,0) and tuple(line.dxf.end) == (7,8,0)
-                                      for line in host.modelspace().query('LINE')), 'Workspace base drawing changed'
+        has_user_seg = any(
+            tuple(line.dxf.start) == (5,7,0) and tuple(line.dxf.end) == (7,8,0)
+            for line in host.modelspace().query('LINE')
+        ) or any(
+            len(pts := [(round(p[0], 6), round(p[1], 6)) for p in pl.get_points('xy')]) == 2
+            and pts[0] == (5.0, 7.0) and pts[1] == (7.0, 8.0)
+            for pl in host.modelspace().query('LWPOLYLINE')
+        )
+        assert host.units == 2 and has_user_seg, 'Workspace base drawing changed'
         placements = {sign['sha256']: (sign, (0,0,1,0)), design['sha256']: (design, (10,0,1.5,27))}
         for insert in host.modelspace().query('INSERT'):
             block = host.blocks[insert.dxf.name].block

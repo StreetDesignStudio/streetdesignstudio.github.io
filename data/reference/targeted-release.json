@@ -88,6 +88,10 @@
       "before": "09444c039874ef0a0cdd06edbeab9ef6933ef59edba8907a9c8d103a5919e2a0",
       "after": "159f7bdabf7182ecf0b978eaa3c46a7aafc29b454f546a7fbc37f0e5be5863fd"
     },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "4d694ebc3d131b344c2c4452ba7ed8281880b5aa24d88f35efa343bf2dd91cf9",
+      "after": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8"
+    },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "855cbb0bf24a5f6d2d188aa5748ca63505795bb7139ccf136474ddd05c74ef0e",
       "after": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52"
@@ -192,5 +196,5 @@
       ]
     }
   ],
-  "checksum": "15c1db9ad826e63823a4e9e67ac64fc6888d86236ede13a68d31f0821d4ceac7"
+  "checksum": "172cdfd07c69481d098a71052f7ac8facf71e1184df07b4316a4278021cce72f"
 }
