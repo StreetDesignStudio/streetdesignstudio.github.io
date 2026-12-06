@@ -125,10 +125,19 @@ def evaluate_three_pillar_qa(
 
     conn.close()
 
-    # Pillar 1: Collection QA (did we find the real infrastructure & track omissions?)
+    # Pillar 1: Collection QA (honestly separate network/aerial processing from complete street-level inventory!)
+    # NEVER claim unconditional PASS when street-level sign/signal-equipment collection is partial/unverified.
+    aerial_network_complete = total_segs > 0 and intx_scanned == total_intx and aerial_mi >= total_mi * 0.999
     collection_qa = {
         "pillar": "Collection QA",
-        "status": "PASS" if (total_segs > 0 and intx_scanned == total_intx and aerial_mi >= total_mi * 0.999) else "REVIEW",
+        "status": "PARTIAL_AERIAL_AND_GIS_ONLY" if aerial_network_complete else "INCOMPLETE",
+        "network_aerial_coverage_status": "COMPLETE" if aerial_network_complete else "INCOMPLETE",
+        "street_level_inventory_status": "PENDING_STREET_LEVEL_IMAGERY",
+        "completeness_disclaimer": (
+            "Network centerline, LA BOE curb/ramp/driveway GIS, and Z20 aerial striping scans cover 100% of "
+            "City of LA arterials and collectors; street-level sign panels (parking/time-limit), overhead signal "
+            "head counts, and APS push-button verification require street-level imagery or field survey."
+        ),
         "total_network_segments": total_segs,
         "total_network_miles": round(total_mi, 2),
         "aerial_imagery_processed_pct": round(100.0 * aerial_mi / max(0.01, total_mi), 2),
@@ -148,7 +157,7 @@ def evaluate_three_pillar_qa(
     valid_ramp_families = all(k in CURB_RAMP_FAMILIES for k in ramp_family_counter.keys())
     interpretation_qa = {
         "pillar": "Interpretation QA",
-        "status": "PASS" if (valid_ramp_families and mean_agree >= 65.0) else "REVIEW",
+        "status": "VERIFIED_AERIAL_AND_GIS" if (valid_ramp_families and mean_agree >= 65.0) else "REVIEW",
         "authoritative_control_pct": round(100.0 * authoritative_ctrl / max(1, total_intx), 1),
         "mean_prior_vs_aerial_agreement_pct": mean_agree,
         "curb_ramp_families_valid": valid_ramp_families,

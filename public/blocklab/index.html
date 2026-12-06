@@ -709,7 +709,7 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
           <div class="task-body">
             <div class="task-kicker">AUTOCAD LT WORKSPACE · COMMAND LINE · .DWG / .PDF</div>
             <div class="task-title">OPEN CAD WORKSPACE</div>
-            <div class="task-desc">Draft with Command Line (C=Copy, L=Line, CI=Circle), 15° polar, 2-item tracking &amp; intersection snap, dynamic visibility, layers, curbs &amp; Map-to-CAD.</div>
+            <div class="task-desc">Draft with Command Line (PL=Polyline, CO=Copy, C=Circle), 15° polar, 2-item tracking &amp; intersection snap, dynamic visibility, layers, curbs &amp; Map-to-CAD.</div>
           </div>
           <span class="task-arrow">→</span>
         </button>
@@ -828,10 +828,10 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
       </div>
       <div class="ws-cmd-bar" id="wsCmdBar">
         <div class="ws-cmd-auto" id="wsCmdAuto"></div>
-        <div class="ws-cmd-hist" id="wsCmdHist">Ready — PL=Polyline · L=Line · C=Circle · CO=Copy · M=Move · RO=Rotate · O=Offset · TR=Trim · EX=Extend · S=Stretch · X=Explode · J=Join · LF=LAYFRZ · LT=LAYTHW · MA=Matchprop · ?=Commands</div>
+        <div class="ws-cmd-hist" id="wsCmdHist">Ready — PL=Polyline · C=Circle · CO=Copy · M=Move · RO=Rotate · O=Offset · TR=Trim · EX=Extend · S=Stretch · X=Explode · J=Join · LF=LAYFRZ · LT=LAYTHW · MA=Matchprop · ?=Commands</div>
         <div class="ws-cmd-row">
           <span class="ws-cmd-prompt" id="wsCmdPrompt">Command:</span>
-          <input type="text" class="ws-cmd-in" id="wsCmdInput" autocomplete="off" spellcheck="false" placeholder="Type command or alias (PL, L, C, CO, M, RO, O, TR, EX, LF, LT, PE, X, J, MA, DI, AA, ?) + Enter" />
+          <input type="text" class="ws-cmd-in" id="wsCmdInput" autocomplete="off" spellcheck="false" placeholder="Type command or alias (PL, C, CO, M, RO, O, TR, EX, LF, LT, PE, X, J, MA, DI, AA, ?) + Enter" />
         </div>
       </div>
       <div class="stage-bar">
@@ -6522,7 +6522,7 @@ function renderWorkspaceInspector() {
       </div>`;
   } else {
     selHtml += `<div class="note-box" style="margin-top:0;margin-bottom:8px">
-      <strong>AutoCAD Commands:</strong> <strong>PL</strong> Pline · <strong>L</strong> Line · <strong>C</strong> Circle · <strong>REC</strong> Rectang · <strong>CO</strong> Copy · <strong>M</strong> Move · <strong>RO</strong> Rotate · <strong>O</strong> Offset · <strong>TR</strong> Trim · <strong>EX</strong> Extend · <strong>PE</strong> Pedit · <strong>X</strong> Explode · <strong>J</strong> Join · <strong>LF</strong> Layfrz · <strong>LT</strong> Laythw · <strong>?</strong> Glossary.<br/>
+      <strong>AutoCAD Commands:</strong> <strong>PL</strong> Pline · <strong>C</strong> Circle · <strong>REC</strong> Rectang · <strong>CO</strong> Copy · <strong>M</strong> Move · <strong>RO</strong> Rotate · <strong>O</strong> Offset · <strong>TR</strong> Trim · <strong>EX</strong> Extend · <strong>PE</strong> Pedit · <strong>X</strong> Explode · <strong>J</strong> Join · <strong>LF</strong> Layfrz · <strong>LT</strong> Laythw · <strong>?</strong> Glossary.<br/>
       <strong>Click</strong> object for Grips · <strong>Middle-drag</strong> pans · <strong>L→R</strong> Window · <strong>R→L</strong> Crossing.
     </div>`;
   }

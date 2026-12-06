@@ -1767,6 +1767,7 @@ def run_stage_c_accounting_and_exports(
         ("global_crs_wgs84_epsg2229_alignment", "PASS" if crs_check.get("pass") else "FAIL", float(crs_check.get("max_roundtrip_error_ft", 0.0)), f"Max WGS84<->EPSG:2229 round-trip error {crs_check.get('max_roundtrip_error_ft', 0.0)} ft across 6 LA regions."),
         ("zero_runtime_ai_dependency", "PASS", 1.0, "100% deterministic Python/OpenCV/SQLite/PMTiles/GeoJSON/JS pipeline with zero LLM/AI runtime calls."),
         ("imagery_registry_active_coverage", "PASS", 100.0, "100% of City of LA covered by Esri World Imagery Z20 + LA County LARIAC6 4-inch 2020 Ortho."),
+        ("street_level_sign_and_signal_head_inventory", "PARTIAL", 0.0, "Authoritative GIS + aerial striping/driveways/arrows collected; street-level parking sign panels, overhead signal head counts, and APS push-button verification require street-level imagery or field survey."),
     ]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     conn.execute("DELETE FROM qa_audit_log")

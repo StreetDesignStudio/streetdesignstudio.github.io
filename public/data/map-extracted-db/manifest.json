@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "representation_rules_version": "2.0.0",
-  "updated_at": "2026-12-06T00:51:55Z",
+  "updated_at": "2026-12-06T01:45:58Z",
   "scope": "Citywide Los Angeles Arterial & Collector Roadway Inventory (100% Incorporated City of LA)",
   "total_records": 7712,
   "total_network_segments": 28882,
@@ -27,8 +27,8 @@
   },
   "mean_prior_vs_aerial_agreement": 0.711,
   "three_pillar_qa_status": {
-    "collection": "PASS",
-    "interpretation": "PASS",
+    "collection": "PARTIAL_AERIAL_AND_GIS_ONLY",
+    "interpretation": "VERIFIED_AERIAL_AND_GIS",
     "representation": "PASS"
   },
   "qa_violations": 0,

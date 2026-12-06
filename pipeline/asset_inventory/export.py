@@ -3,8 +3,34 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..mutcd_arrows import arrow_points
 from .geo import wgs84_to_epsg2229
 from .schema import SCHEMA_VERSION
+
+
+def _mutcd_arrow_cad_contour(
+    px: float,
+    py: float,
+    symbol_type: str,
+    heading_deg: float,
+) -> tuple[list[tuple[float, float]], dict[str, Any]]:
+    """Return a closed CAD-space (Easting-right, Northing-up) MUTCD pavement arrow contour
+    using verified Caltrans A24A / CA MUTCD 2026 Figure 3B-21(CA) source geometry only."""
+    sym = str(symbol_type or "through").lower().replace("_", "-")
+    if "through" in sym and "left" in sym:
+        kind, length_ft = "through-left", 12.5
+    elif "through" in sym and "right" in sym:
+        kind, length_ft = "through-right", 12.5
+    elif "left" in sym:
+        kind, length_ft = "left", 9.5
+    elif "right" in sym:
+        kind, length_ft = "right", 9.5
+    else:
+        kind, length_ft = "through", 9.5
+    pts_img, src = arrow_points(0.0, 0.0, kind=kind, length=length_ft, heading=float(heading_deg or 0.0))
+    # Source catalog is image-space (X=East, Y=South); convert strictly to CAD (X=East, Y=North)
+    cad_pts = [(round(px + dx, 4), round(py - dy, 4)) for dx, dy in pts_img]
+    return cad_pts, src
 
 
 def export_existing_conditions_geojson(
@@ -105,7 +131,29 @@ def export_blocklab_transfer(
         gt = g["type"]
 
         if gt == "Point":
-            lbl = a["attributes"].get("mutcd_code") or norm.get("catalog_block_id") or a["asset_type"].upper()
+            attrs = a.get("attributes") or {}
+            if a["asset_type"] == "pavement_marking" and attrs.get("symbol_type"):
+                pt_loc = proj(g["coordinates"])
+                contour, src = _mutcd_arrow_cad_contour(
+                    pt_loc[0], pt_loc[1], str(attrs["symbol_type"]), float(attrs.get("bearing_deg") or 0.0)
+                )
+                meta_arr = dict(meta)
+                meta_arr["mutcdArrowSource"] = src["id"]
+                meta_arr["mutcdArrowSha256"] = src["source_contour_sha256"]
+                items.append({
+                    "kind": "polygon",
+                    "layer": layer,
+                    "color": color,
+                    "aci": aci,
+                    "linetype": "CONTINUOUS",
+                    "closed": True,
+                    "filled": True,
+                    "pts": [[round(x, 2), round(y, 2)] for x, y in contour],
+                    "bulges": [0.0] * len(contour),
+                    "assetMeta": meta_arr,
+                })
+                continue
+            lbl = attrs.get("mutcd_code") or norm.get("catalog_block_id") or a["asset_type"].upper()
             items.append({
                 "kind": "point",
                 "layer": layer,
@@ -248,10 +296,38 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
         gt = g["type"]
         if gt == "Point":
             px, py = xy(g["coordinates"])
-            lbl = str(a["attributes"].get("mutcd_code") or norm.get("catalog_block_id") or a["asset_type"])
+            attrs = a.get("attributes") or {}
+            at = a["asset_type"]
+            if at == "mutcd_sign":
+                code = str(attrs.get("mutcd_code") or "SIGN")
+                var = str(attrs.get("variant") or "").strip()
+                lbl = f"{code} ({var})" if var else code
+                r_sym = 1.6
+            elif at == "streetlight":
+                lbl, r_sym = "SL", 1.4
+            elif at == "fire_hydrant":
+                lbl, r_sym = "FH", 1.5
+            elif at == "traffic_signal_pole":
+                c_lbl = str(attrs.get("corner") or "")
+                lbl, r_sym = (f"SIG-{c_lbl}" if c_lbl else "SIG"), 2.0
+            elif at == "curb_ramp":
+                lbl, r_sym = str(attrs.get("ramp_family") or "RMP"), 1.3
+            elif at == "pedestrian_signal_equipment":
+                lbl, r_sym = "PED", 1.1
+            elif at == "pavement_marking" and attrs.get("symbol_type"):
+                # Standing MUTCD rule: emit authentic verified Caltrans A24A / CA MUTCD Figure 3B-21(CA)
+                # closed LWPOLYLINE contour (zero invented arrowheads, zero raw LINE entities).
+                contour_xy, _src = _mutcd_arrow_cad_contour(
+                    px, py, str(attrs["symbol_type"]), float(attrs.get("bearing_deg") or 0.0)
+                )
+                emit_lwpoly(layer, aci, contour_xy, True, None, "CONTINUOUS")
+                continue
+            else:
+                lbl = str(attrs.get("mutcd_code") or norm.get("catalog_block_id") or at)
+                r_sym = 1.5
             lines.extend([
-                "0", "CIRCLE", "8", layer, "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "1.5000",
-                "0", "TEXT", "8", layer, "62", str(aci), "10", f"{px + 2.0:.4f}", "20", f"{py + 1.0:.4f}", "40", "2.0000", "1", lbl,
+                "0", "CIRCLE", "8", layer, "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", f"{r_sym:.4f}",
+                "0", "TEXT", "8", layer, "62", str(aci), "10", f"{px + 2.2:.4f}", "20", f"{py + 1.2:.4f}", "40", "2.2000", "1", lbl,
             ])
         elif gt == "LineString" and len(g["coordinates"]) >= 2:
             pts = [xy(c) for c in g["coordinates"]]

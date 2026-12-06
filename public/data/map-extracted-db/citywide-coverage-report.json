@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0.0",
   "representation_rules_version": "2.0.0",
-  "generated_at": "2026-12-06T00:51:55Z",
+  "generated_at": "2026-12-06T01:45:58Z",
   "jurisdiction": "City of Los Angeles (Incorporated Boundary \u2014 NavigateLA [414])",
   "scope": "100% Incorporated City of Los Angeles Arterials, State Surface Arterials, and Collectors",
   "standalone_zero_ai": true,
@@ -65,7 +65,10 @@
     "qa_framework": "Three-Pillar Engineering QA/QC (Collection \u00b7 Interpretation \u00b7 Representation)",
     "collection_qa": {
       "pillar": "Collection QA",
-      "status": "PASS",
+      "status": "PARTIAL_AERIAL_AND_GIS_ONLY",
+      "network_aerial_coverage_status": "COMPLETE",
+      "street_level_inventory_status": "PENDING_STREET_LEVEL_IMAGERY",
+      "completeness_disclaimer": "Network centerline, LA BOE curb/ramp/driveway GIS, and Z20 aerial striping scans cover 100% of City of LA arterials and collectors; street-level sign panels (parking/time-limit), overhead signal head counts, and APS push-button verification require street-level imagery or field survey.",
       "total_network_segments": 28882,
       "total_network_miles": 2519.58,
       "aerial_imagery_processed_pct": 100.0,
@@ -84,7 +87,7 @@
     },
     "interpretation_qa": {
       "pillar": "Interpretation QA",
-      "status": "PASS",
+      "status": "VERIFIED_AERIAL_AND_GIS",
       "authoritative_control_pct": 94.5,
       "mean_prior_vs_aerial_agreement_pct": 71.1,
       "curb_ramp_families_valid": true,
@@ -370,6 +373,12 @@
       "status": "PASS",
       "value": 100.0,
       "details": "100% of City of LA covered by Esri World Imagery Z20 + LA County LARIAC6 4-inch 2020 Ortho."
+    },
+    {
+      "name": "street_level_sign_and_signal_head_inventory",
+      "status": "PARTIAL",
+      "value": 0.0,
+      "details": "Authoritative GIS + aerial striping/driveways/arrows collected; street-level parking sign panels, overhead signal head counts, and APS push-button verification require street-level imagery or field survey."
     }
   ],
   "exports": {
