@@ -6,7 +6,7 @@
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": null,
-      "after": "9ed51ba7aff9129036c56933add40279162d8f0db3373b4337fb5b304d25039c"
+      "after": "6de5af56919dfa79c8613b68d23750aad56714b2bd6ecdf787625e9b8d3fc109"
     },
     "data/reference/targeted-release.json": {
       "before": "c2a485c9aea7d893b95e5110086268daa6a6aa170f353fe711ccb1499e92f812",
@@ -22,7 +22,7 @@
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": null,
-      "after": "7ba86199c5cef94a7a5d21ac02421cd53e3e7bf0bf48ec6f312370adaf80ae77"
+      "after": "4d04a62197fa4b6f5ca04b2fb120b5bb88330971f1350bce22d99926cbaddc94"
     },
     "pipeline/asset_inventory/citywide_infra_batch.py": {
       "before": null,
@@ -88,13 +88,17 @@
       "before": "09444c039874ef0a0cdd06edbeab9ef6933ef59edba8907a9c8d103a5919e2a0",
       "after": "159f7bdabf7182ecf0b978eaa3c46a7aafc29b454f546a7fbc37f0e5be5863fd"
     },
+    "pipeline/test_blocklab_catalog_parity_browser.py": {
+      "before": "4d694ebc3d131b344c2c4452ba7ed8281880b5aa24d88f35efa343bf2dd91cf9",
+      "after": "542b279199ecad90f717997459f71e80b2a8f1031a58ec7a4fe322b6b8bad2d8"
+    },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "855cbb0bf24a5f6d2d188aa5748ca63505795bb7139ccf136474ddd05c74ef0e",
       "after": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52"
     },
     "pipeline/test_map_workbench_browser.py": {
       "before": "55ecea004971f6208130d5db3a9e1bab95140b165b9bf2ca49f8de50995f9361",
-      "after": "c7537c3c0e9dae3ca0edb6887597cbd6eecc4c4033225f52e16c8bdf2225243b"
+      "after": "c9975a1544c40b7e7f237fda08a047d96479b8a493dbd7c643d843a32401c327"
     },
     "pipeline/unified_map.py": {
       "before": "7f93cf6c079f6f1ecdcae5386b373e4a194ea81b9cc47c6d4f61f561c6edd0b5",
@@ -138,7 +142,7 @@
     },
     "public/js/map/imagery-panel.js": {
       "before": "fd2a71627419499098ec7dbd2a20c7105b6fe7b5056f6a656f08e0d3d0a22b31",
-      "after": "b1108af5acdeba631c79f6849b9084ba096eb7e0e3fe739c24860aef4b3800a1"
+      "after": "47012fdb0492a5711f87284160a97f2c00758906f7a113e1117372b88f2e7529"
     },
     "public/js/map/reference-layers.js": {
       "before": "c166ad97871282a4aeb46088ffb9170af43dcc14e4e7c417169d0e11cea450a3",
@@ -150,7 +154,7 @@
     },
     "public/js/map/street-extractor.js": {
       "before": "96da8af6ea99def63534e1ac72fbd9fac82c9c99cd757a98ad3712c5bedf3f03",
-      "after": "c43cd081314545a46287a475fc852e62e05370d0fb9e7e800803fab192054d54"
+      "after": "e3240ce7f9642db040b713a9cc99821e406f87cfa299edebb2421c3c04430064"
     },
     "public/js/map/task-presets.js": {
       "before": "9ae47a59b59d781a4b06c6a3f4c2f7dd558c20320fcf5fcad1f112898d59c048",
@@ -192,5 +196,5 @@
       ]
     }
   ],
-  "checksum": "15c1db9ad826e63823a4e9e67ac64fc6888d86236ede13a68d31f0821d4ceac7"
+  "checksum": "d76cef9b6b217cebbf506667a5369ca95814522832a593ac4ef9c3e13194d669"
 }

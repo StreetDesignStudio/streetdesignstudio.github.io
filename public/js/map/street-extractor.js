@@ -487,12 +487,34 @@ export async function createStreetExtractor(ctx, {cad}) {
     updateToggleBadge();
   }
 
-  function setDBVisible(on) {
+  let dbLoadPromise = null;
+  async function ensureDBLoaded() {
+    if (publishedFeatures.length) return publishedFeatures;
+    if (!dbLoadPromise) {
+      dbLoadPromise = fetch(siteURL('data/map-extracted-db/intersections.geojson'))
+        .then(r => (r.ok ? r.json() : null))
+        .then(fc => {
+          if (fc?.features) {
+            publishedFeatures = fc.features;
+            syncDBSource();
+          }
+          return publishedFeatures;
+        })
+        .catch(() => { dbLoadPromise = null; return []; });
+    }
+    return dbLoadPromise;
+  }
+
+  async function setDBVisible(on) {
     dbVisible = Boolean(on);
-    if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', dbVisible ? 'visible' : 'none');
     const btn = $('#map-db-toggle');
     if (btn) btn.setAttribute('aria-pressed', String(dbVisible));
     const status = $('#map-task-status');
+    if (dbVisible && !publishedFeatures.length) {
+      if (status) status.textContent = 'Main Map DB · Loading verified intersections…';
+      await ensureDBLoaded();
+    }
+    if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', dbVisible ? 'visible' : 'none');
     if (status && dbVisible) {
       status.textContent = `Main Map DB · ${allFeatures.length} verified intersections (Signals, Ped Signals, AWSC, TWSC, Yield). Click any dot to inspect control & lanes.`;
     }
@@ -500,7 +522,8 @@ export async function createStreetExtractor(ctx, {cad}) {
 
   function updateToggleBadge() {
     const btn = $('#map-db-toggle');
-    if (btn) btn.textContent = allFeatures.length ? `Control & lanes (${allFeatures.length})` : 'Control & lanes (DB)';
+    const count = allFeatures.length || Number(publishedManifest?.counts?.intersections || publishedManifest?.intersections || 0);
+    if (btn) btn.textContent = count ? `Control & lanes (${count})` : 'Control & lanes (DB)';
   }
 
   // 2. Add ONE clean toggle chip into existing preset bar (no extra toolbar or visual clutter)
@@ -535,23 +558,15 @@ export async function createStreetExtractor(ctx, {cad}) {
     $('#cad-status')?.after(extractBox);
   }
 
-  // Load canonical Main Map Database asynchronously (never blocks map ready!)
-  fetch(siteURL('data/map-extracted-db/intersections.geojson'))
-    .then(r => (r.ok ? r.json() : null))
-    .then(fc => {
-      if (fc?.features) {
-        publishedFeatures = fc.features;
-        syncDBSource();
-      }
-    })
-    .catch(() => {});
+  // Load only the lightweight 1.5 KB manifest on page load; 25.8 MB intersections.geojson is lazy-loaded on toggle/extract!
   fetch(siteURL('data/map-extracted-db/manifest.json'))
     .then(r => (r.ok ? r.json() : null))
-    .then(m => { publishedManifest = m; })
+    .then(m => { publishedManifest = m; updateToggleBadge(); })
     .catch(() => {});
 
   // 4. Core Any-Selection Extraction Engine (reads published PMTiles + Esri Z20 + Main Map DB)
   async function extractSelection() {
+    await ensureDBLoaded();
     const b = cad?.getBounds?.() || (() => {
       const mb = map.getBounds();
       return [mb.getWest(), mb.getSouth(), mb.getEast(), mb.getNorth()];
