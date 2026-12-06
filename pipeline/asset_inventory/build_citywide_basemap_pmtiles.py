@@ -945,10 +945,17 @@ def _snap_hydrants_cell(args: tuple[str, tuple[float, float, float, float], list
     return out, snapped_cnt
 
 
-def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path, *, workers: int = 8) -> dict[str, int]:
+def _build_physical_assets_geojsonl(
+    gpkg_path: Path,
+    out_path: Path,
+    *,
+    workers: int = 8,
+    mly_hydrants_ckpt: Path | None = None,
+) -> dict[str, int]:
     """Export all observed citywide physical roadside assets (streetlights, MUTCD signs, hydrants,
     utility poles, Mapillary 3D signal heads, cabinets, ped signals & signposts) to GeoJSONL.
-    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk."""
+    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk
+    and records honest Mapillary v4 3D street-level corroboration status per hydrant."""
     conn = sqlite3.connect(str(gpkg_path))
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
@@ -985,6 +992,20 @@ def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path, *, workers:
                     snapped_coords[idx] = (slo, sla)
     print(f"  Fire hydrants snapped strictly between curb & back-of-SW: {total_snapped:,}/{sum(len(v) for v in fh_by_cell.values()):,}", flush=True)
 
+    # Optional citywide Mapillary v4 3D fire-hydrant spatial index for honest street-level corroboration
+    mly_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+    ckpt_path = mly_hydrants_ckpt or Path("/tmp/sds_citywide_mly_hydrants_ckpt.jsonl")
+    if ckpt_path.is_file():
+        seen_mly: dict[str, tuple[float, float]] = {}
+        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                for mid, mlo, mla in json.loads(line).get("pts", []):
+                    seen_mly[str(mid)] = (float(mlo), float(mla))
+        for mlo, mla in seen_mly.values():
+            mx, my = wgs84_to_epsg2229(mlo, mla)
+            mly_grid[(int(math.floor(mx / 80.0)), int(math.floor(my / 80.0)))].append((mx, my))
+        print(f"  Loaded {len(seen_mly):,} unique Mapillary v4 3D fire hydrants for corroboration", flush=True)
+
     lbl_map = {
         "streetlight": "SL",
         "fire_hydrant": "FH",
@@ -995,21 +1016,45 @@ def _build_physical_assets_geojsonl(gpkg_path: Path, out_path: Path, *, workers:
         "signpost": "SP",
     }
     counts = Counter()
+    fh_mly_corroborated = 0
     with out_path.open("w", encoding="utf-8") as fh:
         for idx, r in enumerate(rows):
             at = str(r["asset_type"])
             code = str(r["code_or_subtype"] or "").strip()
             lbl = code if (at == "mutcd_sign" and code) else lbl_map.get(at, at.upper())
             lo, la = snapped_coords.get(idx, (round(float(r["lon"]), 6), round(float(r["lat"]), 6)))
+            props: dict[str, Any] = {
+                "asset_type": at,
+                "label": lbl,
+            }
+            if at == "fire_hydrant" and mly_grid:
+                sx, sy = wgs84_to_epsg2229(lo, la)
+                gx, gy = int(math.floor(sx / 80.0)), int(math.floor(sy / 80.0))
+                corrob = False
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for mx, my in mly_grid.get((gx + dx, gy + dy), ()):
+                            if dist_ft((sx, sy), (mx, my)) <= 35.0:
+                                corrob = True
+                                break
+                        if corrob:
+                            break
+                    if corrob:
+                        break
+                if corrob:
+                    props["v"] = "mly_3d"
+                    fh_mly_corroborated += 1
+                else:
+                    props["v"] = "ladwp_parkway"
             fh.write(json.dumps({
                 "type": "Feature",
                 "geometry": {"type": "Point", "coordinates": [lo, la]},
-                "properties": {
-                    "asset_type": at,
-                    "label": lbl,
-                },
+                "properties": props,
             }, separators=(",", ":")) + "\n")
             counts[at] += 1
+    if mly_grid:
+        counts["fire_hydrant_mly_3d_corroborated"] = fh_mly_corroborated
+        print(f"  Fire hydrants corroborated by Mapillary 3D street-level (<=35 ft): {fh_mly_corroborated:,}/{counts['fire_hydrant']:,}", flush=True)
     return dict(counts)
 
 
