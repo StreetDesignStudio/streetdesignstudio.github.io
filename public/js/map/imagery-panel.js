@@ -265,7 +265,7 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
 
   async function ensureArterialsLoaded() {
     if (!arterialData) {
-      const resp = await fetch(siteURL('data/map-extracted-db/arterial-network.geojson'), {cache: 'no-cache'});
+      const resp = await fetch(siteURL('data/map-extracted-db/arterial-network.geojson'));
       if (resp.ok) arterialData = await resp.json();
     }
     if (!arterialData || !map) return;

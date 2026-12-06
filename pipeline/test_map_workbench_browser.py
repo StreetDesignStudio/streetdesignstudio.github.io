@@ -200,12 +200,13 @@ window.maplibregl = {
                     SHOT_DIR.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(SHOT_DIR / "map_desktop_1440.png"))
 
-                # 4.5 Verify Main Map DB loads verified intersections & stays OFF by default (sparse map)
+                # 4.5 Verify Main Map DB stays OFF & lazy by default (zero 25 MB eager fetch), then loads on toggle click
                 page.wait_for_selector("#map-db-toggle", timeout=5000)
                 self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "false")
-                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=8000)
+                self.assertEqual(page.evaluate("() => window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0"), 0)
                 page.click("#map-db-toggle")
                 self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "true")
+                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=10000)
                 self.assertIn("Main Map DB", page.locator("#map-task-status").inner_text())
 
                 # 4.6 Verify Centralized Imagery Registry, left #panel mount (zero map shift), Rules v2.0.0 & 3-Pillar QA

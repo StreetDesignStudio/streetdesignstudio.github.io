@@ -917,11 +917,13 @@ def _run_tippecanoe(geojsonl: Path, out_pmtiles: Path, layer_name: str, minz: in
         "-z", str(maxz),
         "--read-parallel",
         "--no-tile-size-limit",
+        "--full-detail=12",
+        "--low-detail=12",
     ]
     if is_point:
         cmd.extend(["-r1", "--drop-densest-as-needed"])
     else:
-        cmd.extend(["--no-feature-limit", "--no-line-simplification"])
+        cmd.extend(["--no-feature-limit", "--simplification=1.5", "--detect-shared-borders"])
     cmd.append(str(geojsonl))
     subprocess.run(cmd, check=True)
     raw = out_pmtiles.read_bytes()
@@ -1002,14 +1004,14 @@ def main() -> None:
     pa_counts = _build_physical_assets_geojsonl(args.gpkg, pa_jl)
     print(f"  Physical assets exported ({time.time() - t0:.1f}s): {pa_counts}", flush=True)
 
-    print(f"[4/4] Building 5 production PMTiles v3 archives with tippecanoe v2.49...", flush=True)
+    print(f"[4/4] Building 5 optimized Z16-overzoom PMTiles v3 archives with tippecanoe v2.49...", flush=True)
     outputs = {}
     specs = [
-        ("back_sidewalk", sw_jl, args.out_dir / "back_sidewalk_normalized.pmtiles", 14, 17, False),
-        ("driveways_90deg", dwy_jl, args.out_dir / "driveways_90deg.pmtiles", 15, 17, False),
-        ("curb_ramps", rmp_jl, args.out_dir / "curb_ramps_standardized.pmtiles", 14, 17, False),
-        ("pavement_markings", pm_jl, args.out_dir / "pavement_markings.pmtiles", 14, 17, False),
-        ("physical_assets", pa_jl, args.out_dir / "citywide_physical_assets.pmtiles", 15, 17, True),
+        ("back_sidewalk", sw_jl, args.out_dir / "back_sidewalk_normalized.pmtiles", 14, 16, False),
+        ("driveways_90deg", dwy_jl, args.out_dir / "driveways_90deg.pmtiles", 15, 16, False),
+        ("curb_ramps", rmp_jl, args.out_dir / "curb_ramps_standardized.pmtiles", 14, 16, False),
+        ("pavement_markings", pm_jl, args.out_dir / "pavement_markings.pmtiles", 14, 16, False),
+        ("physical_assets", pa_jl, args.out_dir / "citywide_physical_assets.pmtiles", 15, 16, True),
     ]
     for lname, jl_path, pm_path, minz, maxz, is_pt in specs:
         t_s = time.time()
