@@ -64,23 +64,50 @@ export function referenceSource(tile, base) {
 }
 
 export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym = null) {
-  const color = spec.color || '#0079C1', geom = spec.geom || spec.geometry || 'line';
+  const baseColor = tile.color || spec.color || '#0079C1', geom = tile.geom || spec.geom || spec.geometry || 'line';
+  const colorBy = tile.colorBy || spec.colorBy, colors = tile.colors || spec.colors;
+  const color = (colorBy && colors) ? ['match', ['get', colorBy], ...Object.entries(colors).flat(), baseColor] : baseColor;
   const layer = {id, source, 'source-layer': sourceLayer, minzoom: tile.minzoom ?? 13, layout: {visibility: 'none'}};
+  if (tile.filter) layer.filter = tile.filter;
   if (geom === 'point') {
-    if (cadSym) {
+    if (tile.labelOnly) {
+      layer.type = 'symbol';
+      layer.layout = {
+        visibility: 'none',
+        'text-field': ['to-string', ['coalesce', ['get', tile.labelField || 'label'], '']],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': 10,
+        'text-offset': [0, -1.2],
+        'text-allow-overlap': false,
+        'text-optional': true,
+      };
+      layer.paint = {'text-color': color, 'text-halo-color': '#ffffff', 'text-halo-width': 1.8};
+    } else if (cadSym && !colorBy) {
       layer.type = 'symbol';
       layer.layout = {visibility: 'none', 'icon-image': cadSym.key, 'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.55, 16, 0.92, 19, 1.2], 'icon-allow-overlap': true, 'icon-ignore-placement': false};
     } else {
       layer.type = 'circle';
-      layer.paint = {'circle-color': color, 'circle-radius': 4, 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.4};
+      layer.paint = {
+        'circle-color': color,
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 2.5, 17, 4.0, 19, 5.2],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 1.2,
+        'circle-opacity': 0.92,
+      };
     }
   } else if (geom === 'polygon') {
     layer.type = 'fill';
     layer.paint = {'fill-color': color, 'fill-opacity': .18, 'fill-outline-color': color};
   } else {
     layer.type = 'line';
-    Object.assign(layer.layout, {'line-cap': 'round', 'line-join': 'round'});
-    layer.paint = {'line-color': color, 'line-width': tile.width || spec.width || (/side/i.test(sourceLayer) ? 2.2 : 1.5), 'line-opacity': .9};
+    Object.assign(layer.layout, {'line-cap': tile.cap || 'round', 'line-join': 'round'});
+    const w = tile.width || spec.width || (/side/i.test(sourceLayer) ? 2.2 : 1.5);
+    layer.paint = {
+      'line-color': color,
+      'line-width': tile.zoomWidth ? ['interpolate', ['linear'], ['zoom'], 14, w * 0.55, 16, w, 18, w * 1.65, 20, w * 2.4] : w,
+      'line-opacity': tile.opacity ?? 0.92,
+    };
+    if (Array.isArray(tile.dasharray)) layer.paint['line-dasharray'] = tile.dasharray;
   }
   return layer;
 }
