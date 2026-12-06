@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
-  "purpose": "Publish exhaustive LA BOE [325] driveways (483,601 openings), marked-lane dimensioning (34,431 dims / 113,908 labels + CAD C-ANNO-DIMS), and GSV+Mapillary CV asset provenance.",
+  "purpose": "Publish exhaustive LA BOE [325] driveways (483,601), marked-lane + PC/PT curb-to-curb dimensions (99,099), Google Z20 Satellite verified crosswalks (28,646), and 703,565 LA infrastructure assets.",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
-      "after": "ca745f5b3f6f2ddc6673fc6f324664eed8c3bca6ad8e74a13617408481121300"
+      "after": "f69f9862146f69fb1835e3150517ec59f4964a89a5116c5fb0e46a633ce80be6"
     },
     "data/reference/targeted-release.json": {
       "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
@@ -14,7 +14,7 @@
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40",
-      "after": "704dd2cf37e16bc1775e943434ec7520f0ad4b8e1577a6ecd91433b9d60f13e0"
+      "after": "0a0f2e378f1e31c97e308b545bba266211d0dd6f26a99225b458ba623994a325"
     },
     "pipeline/asset_inventory/export.py": {
       "before": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946",
@@ -44,5 +44,5 @@
       ]
     }
   ],
-  "checksum": "0975eea9675006d7ed206973df80450ecb1bbf2cb52c12a3f54c0345a197789f"
+  "checksum": "02dff3e4d13ac3c6fee8f6ce9bbc6997fbf88a0e5d859fb36fe8d1121748b3d8"
 }
