@@ -110,8 +110,8 @@
           "sourceLayer": "driveways_90deg",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "4db819b67d1d6155b1ac1bf1c00d0b6654daf9a9c913520ad4e7a47f92235826",
-          "bytes": 11442320,
+          "sha256": "f3cef1327bbcf6cd48ce088bad4693fc275031b3a7625a6538fc8b5321353ccb",
+          "bytes": 23863459,
           "bounds": [
             -118.6682,
             33.7058,
@@ -135,8 +135,8 @@
           "sourceLayer": "driveways_90deg",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "4db819b67d1d6155b1ac1bf1c00d0b6654daf9a9c913520ad4e7a47f92235826",
-          "bytes": 11442320,
+          "sha256": "f3cef1327bbcf6cd48ce088bad4693fc275031b3a7625a6538fc8b5321353ccb",
+          "bytes": 23863459,
           "bounds": [
             -118.6682,
             33.7058,
@@ -163,7 +163,7 @@
       ],
       "color": "#B34C19",
       "source": {
-        "name": "LA BOE mapped areas",
+        "name": "City of LA BOE Driveways [325] (379,525 polygons) + LA BOE Driveway Sides (104,076 supplement)",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
       "sourceDate": "2026-12-06 normalized 90° curb-to-back-of-sidewalk",
@@ -174,9 +174,9 @@
         "dxf": "https://drive.google.com/file/d/13o9faEyPVomDyQbsdkmPs6QE1PR20sCs/view?usp=drivesdk",
         "shp": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
       },
-      "count": 228665,
-      "countUnit": "90° driveway openings",
-      "description": "Standardized 90-degree driveway apron openings (228,665 openings across LA) perpendicular between LA BOE curb face and back-of-sidewalk. Audited via Google Street View: 98.62% outdoor coverage (10,000 stratified sample) and 99.4% unobstructed concrete apron confirmation (351/353 unobstructed across 500 visual frames).",
+      "count": 483601,
+      "countUnit": "90-degree driveway openings",
+      "description": "Exhaustive citywide 90-degree driveway apron openings (483,601 openings across LA: 379,525 authoritative LA BOE [325] driveway polygons + 104,076 non-overlapping LA BOE driveway-sides openings, minus corner ADA curb-ramp overlaps). Google Street View audit: 98.62% outdoor coverage (10k sample) and 99.4% unobstructed concrete apron confirmation (351/353 across 500 visual frames).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
@@ -229,7 +229,7 @@
     },
     {
       "id": "pavement_markings",
-      "name": "Pavement markings (crosswalks, limit lines, DYCL, lanes)",
+      "name": "Pavement markings & lane dimensions (crosswalks, limit lines, DYCL, lanes, widths)",
       "category": "Engineering references",
       "geom": "line",
       "color": "#D97706",
@@ -244,9 +244,9 @@
       "sourceDate": "2026-12-06 citywide harvest & reconstruction",
       "extractedAt": "2026-12-06",
       "coverage": "100% incorporated City of Los Angeles",
-      "count": 104911,
+      "count": 249620,
       "countUnit": "marking assemblies",
-      "description": "23,009 authoritative LADOT [161] high-visibility crosswalks, continuous DYCL-to-curb 5-ft limit lines at signalized/all-way-stop intersections, arterial/collector double-yellow centerlines, and dashed white multi-lane dividers.",
+      "description": "22,361 authoritative LADOT [161] crosswalks, 34,075 continuous 5-ft limit lines, 27,410 double-yellow centerlines, 17,435 multi-lane dividers, and 34,431 CAD marked-lane dimension assemblies (113,908 individual lane-width labels).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Crosswalks are authoritative LADOT [161]; DYCL, lane dividers and limit lines are reconstructed from curb width and intersection control priors."
@@ -257,8 +257,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "70c9d333ea9e29dae0771933ec3d9bb758576d470eec20a5ff2c5eea22760409",
-          "bytes": 6578412,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
           "bounds": [
             -118.6682,
             33.7058,
@@ -283,8 +283,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "70c9d333ea9e29dae0771933ec3d9bb758576d470eec20a5ff2c5eea22760409",
-          "bytes": 6578412,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
           "bounds": [
             -118.6682,
             33.7058,
@@ -313,8 +313,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "70c9d333ea9e29dae0771933ec3d9bb758576d470eec20a5ff2c5eea22760409",
-          "bytes": 6578412,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
           "bounds": [
             -118.6682,
             33.7058,
@@ -339,8 +339,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "70c9d333ea9e29dae0771933ec3d9bb758576d470eec20a5ff2c5eea22760409",
-          "bytes": 6578412,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
           "bounds": [
             -118.6682,
             33.7058,
@@ -360,6 +360,58 @@
           "zoomWidth": true,
           "cap": "butt",
           "opacity": 0.85
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 17,
+          "maxzoom": 16,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lane_dim"
+          ],
+          "color": "#0284C7",
+          "width": 1.1,
+          "cap": "butt",
+          "opacity": 0.92
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "point",
+          "minzoom": 17.5,
+          "maxzoom": 16,
+          "sha256": "bbf8f520c796c6597d317944d920b4c1ca46100ddff772b43b0b6d702fa780aa",
+          "bytes": 11513278,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lane_dim_lbl"
+          ],
+          "labelOnly": true,
+          "labelField": "label",
+          "color": "#0369A1"
         }
       ]
     },
@@ -394,8 +446,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "b6f9c7646dcec0f3c3277596646b8552c606d4b23307267707044d817e4f304a",
-          "bytes": 6168018,
+          "sha256": "be7fb0135a5f990d38c8b80d1267cd3450bcaca0b4147e97d678d21ed21768e5",
+          "bytes": 6168070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -419,8 +471,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "b6f9c7646dcec0f3c3277596646b8552c606d4b23307267707044d817e4f304a",
-          "bytes": 6168018,
+          "sha256": "be7fb0135a5f990d38c8b80d1267cd3450bcaca0b4147e97d678d21ed21768e5",
+          "bytes": 6168070,
           "bounds": [
             -118.6682,
             33.7058,

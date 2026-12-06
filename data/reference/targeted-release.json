@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
-  "purpose": "Publish Google Street View free-tier multi-asset & driveway CV audit (19,400 street-level verified assets, driveway-cleared FHs, basemap-layers.json).",
+  "purpose": "Publish exhaustive LA BOE [325] driveways (483,601 openings), marked-lane dimensioning (34,431 dims / 113,908 labels + CAD C-ANNO-DIMS), and GSV+Mapillary CV asset provenance.",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
-      "after": "c8f72c1fc4e194bd548070737e1988362de352a82f9bcde3033868123f5e6303"
+      "after": "ca745f5b3f6f2ddc6673fc6f324664eed8c3bca6ad8e74a13617408481121300"
     },
     "data/reference/targeted-release.json": {
       "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
@@ -14,11 +14,23 @@
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40",
-      "after": "ea7a25e53d4bf1734403e18b269ef4af928db74827648bdd520080de94613199"
+      "after": "704dd2cf37e16bc1775e943434ec7520f0ad4b8e1577a6ecd91433b9d60f13e0"
+    },
+    "pipeline/asset_inventory/export.py": {
+      "before": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946",
+      "after": "6166fe19f5be631bf5becdb3a51c9c14ffa1f78ebe46c6faddbbc145fe824507"
+    },
+    "pipeline/asset_inventory/la_municipal_collectors.py": {
+      "before": "758c4b3dcf36cf5e688c6b4b72146733e2b53284d6dd6cbcd45bc712b95e64a1",
+      "after": "c6fdab9d99e36afe329bbe1bc43eb36b3c22e25e8146716fe27e6ca92d2715c9"
+    },
+    "pipeline/asset_inventory/lane_model.py": {
+      "before": "0a8b866707c07420db789d1fdc6fea50b94a37c167b4b0376f8ae71b60d6a4fa",
+      "after": "94c2beeb842fc54052fca452f484b5ac1b6734d7c44f7762159aee67a5b3dbed"
     },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
-      "after": "6ccd0f5020d75b9a2455ee5008a08e95b4d4f0746fc744e283ba8339e66ff09e"
+      "after": "78e160ea94796e9c2c28aadff45c5d60c204888a3fdb50f66bd4a054574aa84d"
     }
   },
   "operations": [
@@ -32,5 +44,5 @@
       ]
     }
   ],
-  "checksum": "19b769e6259a7191314889403e68905faaca8191da05226dff4d28d0f8db6ed1"
+  "checksum": "0975eea9675006d7ed206973df80450ecb1bbf2cb52c12a3f54c0345a197789f"
 }

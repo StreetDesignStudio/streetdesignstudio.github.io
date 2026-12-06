@@ -739,7 +739,12 @@ def detect_aerial_driveways_and_arrows(
                         k += 1
 
     # --- B & C. Per-Intersection 4-Inch Z20 (+-215 ft) Individual-Lane Turn-Arrow, Continuous Limit-Line & DWS Ramp Detectors ---
-    from .lane_model import build_approach_lane_model, build_continuous_limit_line, snap_arrow_to_individual_lane_center
+    from .lane_model import (
+        build_approach_lane_model,
+        build_continuous_limit_line,
+        build_marked_lane_dimensions,
+        snap_arrow_to_individual_lane_center,
+    )
 
     seen_arrow_xy: list[tuple[float, float]] = []
     continuous_limit_lines: list[dict[str, Any]] = []
@@ -763,7 +768,7 @@ def detect_aerial_driveways_and_arrows(
             tx_f, ty_f = lonlat_to_tile_float(lo, la, z_i)
             return ((tx_f - x0_i) * 256.0, (ty_f - y0_i) * 256.0)
 
-        # B. Individual-Lane Roadway Model -> Lane-Centered CA MUTCD Turn Arrows & Continuous Approach Limit Lines
+        # B. Individual-Lane Roadway Model -> Lane-Centered CA MUTCD Turn Arrows, Continuous Limit Lines & Marked-Lane Dimensions
         tophat_kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
         leg_list = list(ix.get("lane_configurations") or [])
         built_models: list[tuple[dict[str, Any], dict[str, Any]]] = []
@@ -811,6 +816,37 @@ def detect_aerial_driveways_and_arrows(
                 },
                 "geometry": lim_line["geometry"],
             })
+
+            # Emit C-ANNO-DIMS marked-lane width dimensioning across every individual lane on this approach
+            lane_dims = build_marked_lane_dimensions(approach_model, s_stop + 24.0)
+            if lane_dims["line_coords"]:
+                continuous_limit_lines.append({
+                    "type": "Feature",
+                    "id": f"lane-dim-line-{ix['id']}-{int(round(hdg))}",
+                    "properties": {
+                        "asset_type": "lane_dimension",
+                        "cad_layer": "C-ANNO-DIMS",
+                        "aci": 2,
+                        "total_width_ft": lane_dims["total_width_ft"],
+                        "provenance": "computed_from_approach_lane_model",
+                    },
+                    "geometry": {"type": "MultiLineString", "coordinates": lane_dims["line_coords"]},
+                })
+                for idx_lb, lb in enumerate(lane_dims["labels"]):
+                    continuous_limit_lines.append({
+                        "type": "Feature",
+                        "id": f"lane-dim-lbl-{ix['id']}-{int(round(hdg))}-{idx_lb}",
+                        "properties": {
+                            "asset_type": "lane_dimension",
+                            "cad_layer": "C-ANNO-DIMS",
+                            "aci": 2,
+                            "label": lb["label"],
+                            "width_ft": lb["width_ft"],
+                            "role": lb["role"],
+                            "provenance": "computed_from_approach_lane_model",
+                        },
+                        "geometry": {"type": "Point", "coordinates": lb["coordinates"]},
+                    })
 
             # Scan approaching inner lanes [n_left+0.5 .. min(n_right-2, n_left+15)] at 0.5 ft/px using
             # morphological white top-hat filtering (works cleanly on BOTH bright weathered asphalt AND shadows!)

@@ -568,6 +568,46 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
             nx, ny = wgs84_to_epsg2229(*feat["geometry"]["coordinates"])
             self.assertGreaterEqual(abs(nx - x0), 12.0, f"FH still inside/too close to 20ft driveway: dx={nx-x0}")
 
+    def test_marked_lane_dimensions_emits_ticks_and_dxf_text(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+        from pipeline.asset_inventory.geo import wgs84_to_epsg2229
+        from pipeline.asset_inventory.lane_model import build_approach_lane_model, build_marked_lane_dimensions
+
+        x0, y0 = wgs84_to_epsg2229(-118.376, 34.053)
+        # Straight E-W 64-ft arterial (curbs at y0-32 and y0+32)
+        curbs = [
+            ((x0, y0 + 32.0), (x0 + 250.0, y0 + 32.0)),
+            ((x0, y0 - 32.0), (x0 + 250.0, y0 - 32.0)),
+        ]
+        model = build_approach_lane_model((x0, y0), 90.0, curbs, total_lanes_prior=4)
+        dims = build_marked_lane_dimensions(model, 80.0)
+        self.assertGreaterEqual(len(dims["line_coords"]), 4)
+        self.assertEqual(len(dims["labels"]), len(model["lanes"]))
+        for lb in dims["labels"]:
+            self.assertTrue(lb["label"].endswith("'"), f"Bad lane dim label: {lb}")
+
+        # Verify DXF exports C-ANNO-DIMS LWPOLYLINE ticks + clean circle-free TEXT
+        assets = [
+            {
+                "id": "dim-line",
+                "asset_type": "lane_dimension",
+                "geometry": {"type": "MultiLineString", "coordinates": dims["line_coords"]},
+                "normalized": {"cad_layer": "C-ANNO-DIMS", "aci": 2},
+                "attributes": {},
+            },
+            {
+                "id": "dim-lbl-0",
+                "asset_type": "lane_dimension",
+                "geometry": {"type": "Point", "coordinates": dims["labels"][0]["coordinates"]},
+                "normalized": {"cad_layer": "C-ANNO-DIMS", "aci": 2},
+                "attributes": {"label": dims["labels"][0]["label"]},
+            },
+        ]
+        dxf_txt = export_dxf(assets)
+        self.assertIn("C-ANNO-DIMS", dxf_txt)
+        self.assertIn(dims["labels"][0]["label"], dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

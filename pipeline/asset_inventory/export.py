@@ -322,6 +322,13 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
                 lbl, r_sym = "UP", 1.2
             elif at == "signpost":
                 lbl, r_sym = "SP", 1.0
+            elif at == "lane_dimension":
+                lbl = str(attrs.get("label") or "")
+                if lbl:
+                    lines.extend([
+                        "0", "TEXT", "8", layer, "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "2.4000", "1", lbl,
+                    ])
+                continue
             elif at == "pavement_marking" and attrs.get("symbol_type"):
                 # Standing MUTCD rule: emit authentic verified Caltrans A24A / CA MUTCD Figure 3B-21(CA)
                 # closed LWPOLYLINE contour (zero invented arrowheads, zero raw LINE entities).
