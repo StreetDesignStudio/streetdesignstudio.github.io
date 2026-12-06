@@ -706,6 +706,77 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertIn("COMMERCIAL", dxf_txt)
         self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
 
+    def test_parking_restriction_time_labels_and_red_curb_centerline(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+        from pipeline.asset_inventory.parking_and_red_curb import (
+            curb_polygon_to_centerline,
+            format_meter_policy_label,
+            format_reg_timed_sign_label,
+            format_sweeping_and_ppd_label,
+        )
+
+        # Peak-hour Tow-Away No Stopping + Metered Time Limit + Street Cleaning
+        k1, l1 = format_meter_policy_label("2HR", "TANS 7A-9A, 4P-7P Mon-Fri | PKG 9A-4P Mon-Fri, 8A-8P Sat", "8A-10A Tue")
+        self.assertEqual(k1, "tans")
+        self.assertIn("TANS 7AM-9AM 4PM-7PM M-F", l1)
+        self.assertIn("2HR 9AM-4PM M-F", l1)
+        self.assertIn("SWEEP 8AM-10AM TUE", l1)
+        self.assertEqual(l1, l1.upper())
+
+        # Standard metered policy with hours
+        k2, l2 = format_meter_policy_label("1HR", "8A-6P Mon-Sat", None)
+        self.assertEqual(k2, "meter")
+        self.assertEqual(l2, "1HR PKG 8AM-6PM M-SAT")
+
+        # StreetsLA biweekly sweeping + PPD
+        k3, l3 = format_sweeping_and_ppd_label([("8 am - 10 am", "Wed"), ("8 am - 10 am", "Thu")], "38")
+        self.assertEqual(k3, "ppd")
+        self.assertEqual(l3, "PPD 38 · NO PKG 8AM-10AM WED/THU")
+
+        # Sweeping without PPD
+        k4, l4 = format_sweeping_and_ppd_label([("1 am - 4 am", "Monday to Friday")], None)
+        self.assertEqual(k4, "sweep")
+        self.assertEqual(l4, "NO PKG 1AM-4AM M-F (SWEEP)")
+
+        # Timed LADOT regulatory sign
+        l5 = format_reg_timed_sign_label("No Left Turn, Symbol, 7-9 AM, 4-6 PM Except Saturday/Sunday, Transit Buses Exempted")
+        self.assertEqual(l5, "NO LT 7AM-9AM 4PM-6PM M-F")
+
+        # Narrow 0.5-ft x 30-ft BOE curb polygon -> ~30 ft curb centerline
+        ring = [
+            [-118.376000, 34.051000],
+            [-118.375900, 34.051000],
+            [-118.375900, 34.051002],
+            [-118.376000, 34.051002],
+            [-118.376000, 34.051000],
+        ]
+        cl, len_ft = curb_polygon_to_centerline(ring)
+        self.assertIsNotNone(cl)
+        self.assertGreater(len_ft, 25.0)
+        self.assertLess(len_ft, 35.0)
+
+        # CAD DXF exports red curb on E-CURB-RED and timed label on E-CURB-PKG-TEXT without circles
+        dxf_txt = export_dxf([
+            {
+                "id": "rc-1",
+                "asset_type": "red_curb",
+                "geometry": {"type": "LineString", "coordinates": [[-118.376, 34.051], [-118.3759, 34.051]]},
+                "normalized": {"cad_layer": "E-CURB-RED", "aci": 1},
+                "attributes": {},
+            },
+            {
+                "id": "pkg-lbl-1",
+                "asset_type": "parking_restriction_label",
+                "geometry": {"type": "Point", "coordinates": [-118.37595, 34.05101]},
+                "normalized": {"cad_layer": "E-CURB-PKG-TEXT", "aci": 5},
+                "attributes": {"label": l2},
+            },
+        ])
+        self.assertIn("E-CURB-RED", dxf_txt)
+        self.assertIn("E-CURB-PKG-TEXT", dxf_txt)
+        self.assertIn("1HR PKG 8AM-6PM M-SAT", dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

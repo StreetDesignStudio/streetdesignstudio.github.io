@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
-  "purpose": "Publish strict-topology LA parcels (824,467) + separated ALL CAPS LADOT land-use labels (668,257), exhaustive driveways (483,601), marked-lane + PC/PT C-C dims (99,099), Google Sat crosswalks (28,646), and 703,565 LA assets.",
+  "purpose": "Publish LA red curbs (259,254) + timed parking restrictions (40,082), strict-topology parcels (824,467) + LADOT labels (668,257), exhaustive driveways (483,601), marked-lane + PC/PT C-C dims (99,099), Google Sat crosswalks (28,646), and 703,565 LA assets.",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
-      "after": "485dcf3bef9b1550799d801630e597e9e031be6a22af0d656ca1761e2946a064"
+      "after": "225abf28eaeab08701a945e5812be67720820b9100c7d26a143a2e8b92d253c0"
     },
     "data/reference/targeted-release.json": {
       "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
@@ -18,7 +18,7 @@
     },
     "pipeline/asset_inventory/export.py": {
       "before": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946",
-      "after": "9879af83efa5b9739cd8a307ca52b2af329886d805813cf84668a692a364ad2b"
+      "after": "95d024532e9883f21001316bc030402e88bada700272c4191de3338c4bab0969"
     },
     "pipeline/asset_inventory/la_municipal_collectors.py": {
       "before": "758c4b3dcf36cf5e688c6b4b72146733e2b53284d6dd6cbcd45bc712b95e64a1",
@@ -32,9 +32,13 @@
       "before": null,
       "after": "a2037a0fc2a8acf60f80d6a34b2e0bb146f6dc63beb5bb460b1ab608e93c5fc5"
     },
+    "pipeline/asset_inventory/parking_and_red_curb.py": {
+      "before": null,
+      "after": "77913ddfc146102de554ab17bc2ac854057289988f2e61ff70a6b0eb65492dc3"
+    },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
-      "after": "d15c92d4a52aae7d57258b380e35a09e39cfa4e6e884613a41b13dd635956254"
+      "after": "51734535993a368c7b380f97a42f24be7868dc5750338d5d761e07d60021780b"
     },
     "public/js/map/data-utils.js": {
       "before": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b",
@@ -56,5 +60,5 @@
       ]
     }
   ],
-  "checksum": "55d50453110ee6109733312f79b33d3fc7976186b2a4d52214495354cff61886"
+  "checksum": "04d78c185ac435b30f28baebde2ddcf4203a11ded073e2e4f84c5395521fd088"
 }
