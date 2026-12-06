@@ -22,6 +22,7 @@ import {
   sourcesForPoint,
 } from './imagery-registry.js';
 import {createProjector} from './cad-geometry.js';
+import {formatRuleSummaryLine, loadRepresentationRules} from './representation-rules.js';
 
 const COMPARE_SOURCE_ID = 'sds-imagery-compare';
 const COMPARE_LAYER_ID = 'sds-imagery-compare-layer';
@@ -40,6 +41,7 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
   const {map, root, siteURL} = ctx;
   const setBasemap = opts.setBasemap;
   let registry = null;
+  let repRules = null;
   let arterialData = null;
   let coverageReport = null;
   let activeSourceId = 'esri_world_imagery';
@@ -51,26 +53,30 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
   let arterialFilter = 'all';
 
   try {
-    registry = await loadImageryRegistry();
+    [registry, repRules] = await Promise.all([
+      loadImageryRegistry(),
+      loadRepresentationRules(siteURL),
+    ]);
   } catch (err) {
-    console.warn('Imagery registry unavailable:', err);
+    console.warn('Imagery / representation registry unavailable:', err);
   }
 
-  // Locate basemap selector container inside Layers panel to mount cleanly without cluttering map canvas
+  // Mount cleanly inside the collapsible left Layers sidebar (#panel) so expanding drawers never shifts the map canvas
   const basemapSelect = root.querySelector('#atlas-basemap');
-  const mountHost = basemapSelect?.closest('.um-control, .um-group, section, div') || root.querySelector('#panel');
+  const mountHost = root.querySelector('#panel') || basemapSelect?.closest('.um-control, .um-group, section, div');
 
   const wrap = document.createElement('div');
   wrap.className = 'sds-imagery-panel';
   wrap.id = 'sds-imagery-panel';
+  wrap.style.cssText = 'border-top:1px solid #e2e8f0;margin-top:8px;padding-top:8px;';
   wrap.innerHTML = `
-    <div class="sds-img-meta-line" id="sds-img-meta" style="font-size:11px;color:#475569;margin-top:6px;line-height:1.35;">
+    <div class="sds-img-meta-line" id="sds-img-meta" style="font-size:11px;color:#475569;line-height:1.35;">
       Imagery registry ready · Auto-detects SoCal public ortho
     </div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;">
       <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;cursor:pointer;">
         <input type="checkbox" id="sds-la-arterials-toggle" />
-        <span>LA City Arterials (1,497 mi)</span>
+        <span id="sds-la-arterials-label">LA City Arterials &amp; Collectors</span>
       </label>
     </div>
     <details id="sds-advanced-imagery-drawer" style="margin-top:8px;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;background:#f8fafc;">
@@ -106,17 +112,22 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
           <input type="range" id="sds-compare-opacity" min="0" max="100" value="50" />
         </label>
         <label style="display:flex;flex-direction:column;gap:3px;">
-          <span style="color:#475569;font-weight:600;">Arterial network filter</span>
+          <span style="color:#475569;font-weight:600;">Roadway network filter</span>
           <select id="sds-arterial-filter" style="padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;">
-            <option value="all">All City of LA Arterials</option>
-            <option value="verified">Z20 Aerial-Verified Segments</option>
-            <option value="bike">Existing Bikeways on Arterials</option>
+            <option value="all">All LA City Arterials &amp; Collectors</option>
+            <option value="arterials">Arterials Only (Blvd I/II, Ave I–III, SR)</option>
+            <option value="collectors">Collectors Only (Collector / Ind / Hillside)</option>
+            <option value="verified">Aerial-Verified Segments</option>
+            <option value="bike">Existing Bikeways</option>
             <option value="bus">Bus Priority Lanes</option>
             <option value="state">Caltrans State Surface Arterials</option>
           </select>
         </label>
+        <div id="sds-rep-rules-badge" style="font-size:10.5px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:6px;padding:5px 6px;line-height:1.35;">
+          ${esc(formatRuleSummaryLine(repRules))}
+        </div>
         <div id="sds-citywide-stats" style="font-size:11px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:6px;line-height:1.4;">
-          Loading Citywide LA coverage summary…
+          Loading Citywide LA coverage &amp; 3-Pillar QA summary…
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" id="sds-export-view-geojson" style="flex:1;padding:5px 8px;border:1px solid #0f766e;background:#0f766e;color:#fff;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;">Export View GeoJSON</button>
@@ -271,10 +282,11 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
               ['==', ['get', 'u'], 1], '#dc2626',
               ['==', ['get', 'b'], 1], '#059669',
               ['==', ['get', 'sr'], 1], '#7c3aed',
+              ['==', ['get', 'fc'], 'C'], '#6366f1',
               ['==', ['get', 'q'], 1], '#0284c7',
               '#d97706',
             ],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.4, 13, 2.8, 17, 5.2],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.3, 13, 2.5, 17, 4.8],
             'line-opacity': 0.85,
           },
         },
@@ -287,7 +299,9 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
     if (!map || !map.getLayer(ARTERIAL_LAYER_ID)) return;
     map.setLayoutProperty(ARTERIAL_LAYER_ID, 'visibility', arterialsVisible ? 'visible' : 'none');
     let flt = null;
-    if (arterialFilter === 'verified') flt = ['==', ['get', 'q'], 1];
+    if (arterialFilter === 'arterials') flt = ['!=', ['get', 'fc'], 'C'];
+    else if (arterialFilter === 'collectors') flt = ['==', ['get', 'fc'], 'C'];
+    else if (arterialFilter === 'verified') flt = ['==', ['get', 'q'], 1];
     else if (arterialFilter === 'bike') flt = ['==', ['get', 'b'], 1];
     else if (arterialFilter === 'bus') flt = ['==', ['get', 'u'], 1];
     else if (arterialFilter === 'state') flt = ['==', ['get', 'sr'], 1];
@@ -301,12 +315,28 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
       coverageReport = await r.json();
       const cov = coverageReport.coverage_accounting_miles || {};
       const ix = coverageReport.intersections_summary || {};
+      const qa3 = coverageReport.three_pillar_qa || null;
+      const lblEl = wrap.querySelector('#sds-la-arterials-label');
+      if (lblEl && cov.total_target_network_miles) {
+        lblEl.textContent = `LA City Arterials & Collectors (${Math.round(cov.total_target_network_miles).toLocaleString()} mi)`;
+      } else if (lblEl && cov.total_target_arterial_miles) {
+        lblEl.textContent = `LA City Arterials (${Math.round(cov.total_target_arterial_miles).toLocaleString()} mi)`;
+      }
       if (statsEl) {
+        const netMi = cov.total_target_network_miles ?? cov.total_target_arterial_miles;
+        const netSegs = cov.total_target_network_segments ?? cov.total_target_arterial_segments;
+        const artMi = cov.arterial_miles ?? cov.total_target_arterial_miles;
+        const colMi = cov.collector_miles ?? 0;
+        const qaLine = qa3
+          ? `<br><strong>3-Pillar QA:</strong> Collect ${esc(qa3.collection_qa?.status)} · Interpret ${esc(qa3.interpretation_qa?.status)} · Represent ${esc(qa3.representation_qa?.status)}`
+          : '';
         statsEl.innerHTML =
-          `<strong>City of LA Arterial Inventory</strong><br>` +
-          `Total Network: <strong>${esc(cov.total_target_arterial_miles)} mi</strong> (${esc(cov.total_target_arterial_segments)} segs)<br>` +
-          `Z20 Aerial Verified: <strong>${esc(cov.miles_stage_b_z20_aerial_cv_processed)} mi</strong> (${esc(cov.z20_aerial_cv_coverage_pct)}%)<br>` +
-          `LA BOE Curb Widths: <strong>${esc(cov.curb_width_coverage_pct)}%</strong> · Intersections: <strong>${esc(ix.total_arterial_intersections)}</strong>`;
+          `<strong>City of LA Arterial &amp; Collector Inventory</strong><br>` +
+          `Total Network: <strong>${esc(netMi)} mi</strong> (${esc(netSegs)} segs)<br>` +
+          (colMi ? `Arterials: <strong>${esc(artMi)} mi</strong> · Collectors: <strong>${esc(colMi)} mi</strong><br>` : '') +
+          `Aerial Verified: <strong>${esc(cov.miles_stage_b_z20_aerial_cv_processed)} mi</strong> (${esc(cov.z20_aerial_cv_coverage_pct)}%)<br>` +
+          `LA BOE Curb Widths: <strong>${esc(cov.curb_width_coverage_pct)}%</strong> · Intersections: <strong>${esc(ix.total_arterial_intersections)}</strong>` +
+          qaLine;
       }
     } catch {
       if (statsEl) statsEl.textContent = 'Citywide coverage ledger ready after Stage C export.';

@@ -143,5 +143,136 @@ class TestStandaloneZeroAIDependency(unittest.TestCase):
                     self.assertNotIn(tok, content, f"Forbidden runtime AI dependency '{tok}' found in {p}")
 
 
+class TestRepresentationRulesAndRelationalQA(unittest.TestCase):
+    def test_precedence_hierarchy_and_published_rules_json(self) -> None:
+        from pipeline.asset_inventory.representation_rules import (
+            CURB_RAMP_FAMILIES,
+            REPRESENTATION_LIBRARY,
+            RULE_PRECEDENCE_HIERARCHY,
+            RULES_REGISTRY_PATH,
+            build_representation_rules_registry,
+        )
+
+        reg = build_representation_rules_registry()
+        self.assertEqual(len(RULE_PRECEDENCE_HIERARCHY), 8)
+        self.assertEqual(RULE_PRECEDENCE_HIERARCHY[0]["rank"], 1)
+        self.assertEqual(RULE_PRECEDENCE_HIERARCHY[-1]["rank"], 8)
+        self.assertEqual(len(CURB_RAMP_FAMILIES), 10)
+        self.assertGreaterEqual(len(REPRESENTATION_LIBRARY), 25)
+        self.assertTrue(reg["summary"]["polyline_only_enforced"])
+        self.assertTrue(reg["cad_geometry_policy"]["line_command_removed"])
+        self.assertFalse(reg["cad_geometry_policy"]["raw_line_entities_permitted"])
+        self.assertTrue(RULES_REGISTRY_PATH.is_file(), "public/data/representation-rules.json must exist")
+        disk = json.loads(RULES_REGISTRY_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(disk["curb_ramp_typology"]), 10)
+
+    def test_standardized_90_degree_driveway_lwpolyline(self) -> None:
+        from pipeline.asset_inventory.representation_rules import standardize_driveway_opening
+
+        res = standardize_driveway_opening(
+            {"type": "Point", "coordinates": [-118.4487, 34.1509]},
+            curb_bearing_deg=90.0,
+            observed_width_ft=24.3,
+            sidewalk_depth_ft=10.2,
+            side_sign=1.0,
+        )
+        self.assertEqual(res["rule_id"], "REP-DRIVEWAY-90")
+        self.assertEqual(res["cad_entity"], "LWPOLYLINE")
+        self.assertEqual(res["vertex_count"], 4)
+        self.assertEqual(res["width_ft"], 24.5)
+        self.assertEqual(res["depth_ft"], 10.0)
+        self.assertEqual(len(res["standardized_geometry"]["coordinates"]), 4)
+        self.assertIn("source_geometry", res)
+        self.assertIn("interpreted_geometry", res)
+        self.assertIn("standardized_geometry", res)
+
+    def test_ten_curb_ramp_families_never_infer_ada_compliance(self) -> None:
+        from pipeline.asset_inventory.representation_rules import CURB_RAMP_FAMILIES, classify_curb_ramp_family
+
+        cases = [
+            ({"RAMP_TYPE": "Perpendicular"}, 1, False, False, "RMP-PERP-SINGLE"),
+            ({"RAMP_TYPE": "Case B Dual"}, 2, False, False, "RMP-PERP-DUAL"),
+            ({"RAMP_TYPE": "Diagonal Apex Case A"}, 1, False, False, "RMP-DIAG-CORNER"),
+            ({"RAMP_TYPE": "Parallel Case F"}, 1, False, False, "RMP-PARALLEL"),
+            ({"RAMP_TYPE": "Combination"}, 1, False, False, "RMP-COMBINATION"),
+            ({"RAMP_TYPE": "Depressed Corner Case D"}, 1, False, False, "RMP-DEPRESSED-CORNER"),
+            ({"RAMP_TYPE": "Blended Transition"}, 1, False, False, "RMP-BLENDED"),
+            ({"RAMP_TYPE": "Directional Midblock"}, 1, False, True, "RMP-DIRECTIONAL"),
+            ({"RAMP_TYPE": "Median Refuge Ramp"}, 1, True, False, "RMP-MEDIAN-REFUGE"),
+            ({"RAMP_TYPE": "Median Cut-Through"}, 1, True, False, "RMP-MEDIAN-CUTTHROUGH"),
+        ]
+        seen = set()
+        for props, n_corner, is_med, is_mid, expected in cases:
+            fam = classify_curb_ramp_family(props, ramps_on_same_corner=n_corner, is_median_location=is_med, is_midblock=is_mid)
+            self.assertEqual(fam["family_id"], expected)
+            self.assertFalse(fam["infers_ada_compliance"], "Must NEVER infer legal ADA compliance")
+            seen.add(fam["family_id"])
+        self.assertEqual(seen, set(CURB_RAMP_FAMILIES.keys()))
+
+    def test_tangential_curb_return_arc_bulge(self) -> None:
+        from pipeline.asset_inventory.representation_rules import fit_tangential_curb_return_arc
+
+        arc = fit_tangential_curb_return_arc((0.0, 50.0), (0.0, 0.0), (50.0, 0.0), observed_radius_ft=20.2)
+        self.assertTrue(arc["valid"])
+        self.assertEqual(arc["rule_id"], "REP-CURB-RETURN")
+        self.assertEqual(arc["cad_entity"], "LWPOLYLINE")
+        self.assertEqual(arc["radius_ft"], 20.0)
+        self.assertAlmostEqual(abs(arc["bulge"]), 0.414214, places=4)
+
+    def test_relational_engine_endpoint_crosswalks_and_missing_assets(self) -> None:
+        from pipeline.asset_inventory.geo import epsg2229_to_wgs84, wgs84_to_epsg2229
+        from pipeline.asset_inventory.relational_engine import build_intersection_relationship_graph
+
+        ix_lon, ix_lat = -118.4487, 34.1509
+        cx, cy = wgs84_to_epsg2229(ix_lon, ix_lat)
+        # Place paired opposing ramps on North leg (+30N, +-25E) and a lone ramp on East leg
+        ramp_pts = [
+            (cx - 25.0, cy + 30.0, {"RAMP_TYPE": "Perpendicular"}),
+            (cx + 25.0, cy + 30.0, {"RAMP_TYPE": "Perpendicular"}),
+        ]
+        ramps = []
+        for rx, ry, pr in ramp_pts:
+            rlon, rlat = epsg2229_to_wgs84(rx, ry)
+            ramps.append({"lon": rlon, "lat": rlat, "x": rx, "y": ry, "props": pr})
+
+        g = build_intersection_relationship_graph(
+            {"id": "ix-test", "lon": ix_lon, "lat": ix_lat, "control_type": "signalized", "shadow_canopy_frac": 0.1},
+            ramps,
+            observed_crosswalks=1,
+            observed_stop_bars=0,
+            leg_bearings=[0.0, 90.0, 180.0, 270.0],
+        )
+        self.assertEqual(g["crossing_classifications"].get("observed_marked_crosswalk"), 1)
+        codes = {m["code"] for m in g["missing_asset_investigations"]}
+        self.assertIn("controlled_approach_missing_stop_bar", codes)
+        self.assertIn("signal_missing_ped_equipment_verification", codes)
+
+    def test_dxf_polyline_only_and_collector_layer_and_crs_roundtrip(self) -> None:
+        from pipeline.asset_inventory.three_pillar_qa import audit_dxf_polyline_only, verify_global_crs_roundtrip
+
+        crs = verify_global_crs_roundtrip()
+        self.assertTrue(crs["pass"])
+        self.assertLess(crs["max_roundtrip_error_ft"], 0.01)
+
+        with tempfile.TemporaryDirectory() as td:
+            dxf_p = Path(td) / "collector_test.dxf"
+            export_network_dxf(
+                [
+                    {
+                        "geometry": {"type": "LineString", "coordinates": [[-118.26, 34.05], [-118.25, 34.05]]},
+                        "properties": {"functional_class": "Collector", "designation": "Collector", "region": "Central Los Angeles", "state_route": False},
+                    }
+                ],
+                [],
+                dxf_p,
+            )
+            txt = dxf_p.read_text(encoding="utf-8")
+            self.assertIn("C-ROAD-CNTR-COLL", txt)
+            audit = audit_dxf_polyline_only([dxf_p])
+            self.assertTrue(audit["polyline_only_pass"])
+            self.assertEqual(audit["raw_line_entities"], 0)
+            self.assertEqual(audit["lwpolyline_entities"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

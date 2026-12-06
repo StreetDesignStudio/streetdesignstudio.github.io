@@ -1,31 +1,42 @@
 {
-  "schema_version": "2.0.0",
-  "updated_at": "2026-12-05T23:59:09Z",
-  "scope": "Citywide Los Angeles Arterial Roadway Inventory (100% Incorporated City of LA)",
-  "total_records": 5062,
-  "total_arterial_segments": 16257,
-  "total_arterial_miles": 1496.99,
-  "aerial_verified_miles": 1496.99,
+  "schema_version": "3.0.0",
+  "representation_rules_version": "2.0.0",
+  "updated_at": "2026-12-06T00:51:55Z",
+  "scope": "Citywide Los Angeles Arterial & Collector Roadway Inventory (100% Incorporated City of LA)",
+  "total_records": 7712,
+  "total_network_segments": 28882,
+  "total_arterial_segments": 16256,
+  "total_collector_segments": 12626,
+  "total_network_miles": 2519.58,
+  "total_arterial_miles": 1496.46,
+  "total_collector_miles": 1023.12,
+  "aerial_verified_miles": 2519.58,
   "aerial_verified_pct": 100.0,
   "corridor_counts": {
-    "Central Los Angeles": 1972,
-    "Harbor Area": 224,
-    "Northeast Los Angeles": 217,
-    "San Fernando Valley": 1523,
-    "South Los Angeles": 463,
-    "Westside": 663
+    "Central Los Angeles": 2601,
+    "Harbor Area": 384,
+    "Northeast Los Angeles": 294,
+    "San Fernando Valley": 2901,
+    "South Los Angeles": 624,
+    "Westside": 908
   },
   "control_type_counts": {
-    "all_way_stop": 29,
-    "signalized": 4866,
-    "two_way_stop": 167
+    "all_way_stop": 573,
+    "signalized": 5350,
+    "two_way_stop": 1789
   },
-  "mean_prior_vs_aerial_agreement": 0.717,
+  "mean_prior_vs_aerial_agreement": 0.711,
+  "three_pillar_qa_status": {
+    "collection": "PASS",
+    "interpretation": "PASS",
+    "representation": "PASS"
+  },
   "qa_violations": 0,
   "files": {
     "intersections": "intersections.geojson",
     "arterial_network": "arterial-network.geojson",
     "coverage_report": "citywide-coverage-report.json",
-    "imagery_registry": "/data/imagery-registry.json"
+    "imagery_registry": "/data/imagery-registry.json",
+    "representation_rules": "/data/representation-rules.json"
   }
 }

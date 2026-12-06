@@ -60,7 +60,7 @@
     const recordParts=[],blockParts=[],model=[];
     const width=CELL.width*k,height=CELL.height*k,tableWidth=width*layout.columns,tableHeight=height*layout.rows,gap=0.4*k;
     const ent=(type,layer,sub,...attrs)=>tag(0,type,5,handle(),330,'17',100,'AcDbEntity',8,layer,100,sub,...attrs);
-    const line=(x,y,ex,ey)=>ent('LINE','P-SIGN-TABL','AcDbLine',10,x,20,y,30,0,11,ex,21,ey,31,0);
+    const line=(x,y,ex,ey)=>ent('LWPOLYLINE','P-SIGN-TABL','AcDbPolyline',90,2,70,0,10,x,20,y,10,ex,20,ey);
     const mtext=(value,x,y,size,layer,attachment)=>ent('MTEXT',layer,'AcDbMText',10,x,20,y,30,0,40,size,41,0,71,attachment,72,1,1,mtextString(value),7,'ROMANS');
     const blockRecord=name=>{const bh=handle(); recordParts.push(tag(0,'BLOCK_RECORD',5,bh,330,'9',100,'AcDbSymbolTableRecord',100,'AcDbBlockTableRecord',2,name,340,'0')); return bh;};
     const begin=(name,bh)=>blockParts.push(tag(0,'BLOCK',5,handle(),330,bh,100,'AcDbEntity',8,'0',100,'AcDbBlockBegin',2,name,70,0,10,0,20,0,30,0,3,name,1,''));

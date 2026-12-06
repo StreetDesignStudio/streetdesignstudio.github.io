@@ -1,0 +1,1055 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-06T00:32:27Z",
+  "standalone_zero_ai": true,
+  "governing_principle": "Comprehensive collection, intelligent engineering interpretation, standardized representation, and accurate geographic placement.",
+  "three_stage_architecture": {
+    "collection": "Capture maximum real infrastructure evidence across aerial, street-level, 3D, and authoritative GIS sources.",
+    "interpretation": "Understand asset identity, orientation, functional relationships, intersection graph, and missing-asset gaps.",
+    "representation": "Translate interpreted infrastructure into clean, simplified, standardized transportation engineering geometry."
+  },
+  "cad_geometry_policy": {
+    "linear_entity": "LWPOLYLINE",
+    "line_command_removed": true,
+    "raw_line_entities_permitted": false,
+    "arc_representation": "native_lwpolyline_bulge",
+    "coordinate_rounding_ft": 0.5,
+    "default_crs": "EPSG:2229",
+    "web_crs": "EPSG:4326"
+  },
+  "precedence_hierarchy": [
+    {
+      "rank": 1,
+      "id": "user_drafting_rule",
+      "label": "Explicit user-defined drafting and representation rules",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 2,
+      "id": "project_convention",
+      "label": "Explicitly established project conventions",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 3,
+      "id": "observed_location_attribute",
+      "label": "Geographic location and directly observed asset attributes",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 4,
+      "id": "standardized_representation",
+      "label": "Standardized engineering representation",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 5,
+      "id": "engineering_standard",
+      "label": "Applicable engineering standards and standard details",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 6,
+      "id": "empirical_typical",
+      "label": "Empirically established typical configurations",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 7,
+      "id": "contextual_inference",
+      "label": "Contextual geometric inference",
+      "can_be_overridden_by_raw_detection": false
+    },
+    {
+      "rank": 8,
+      "id": "raw_detection",
+      "label": "Raw detection geometry (preserved in source_geometry only)",
+      "can_be_overridden_by_raw_detection": true
+    }
+  ],
+  "rule_categories": [
+    "mandatory_user_representation_convention",
+    "mandatory_data_integrity_requirement",
+    "standardized_drafting_convention",
+    "engineering_relationship",
+    "regulatory_or_design_requirement",
+    "empirical_expectation",
+    "detection_heuristic",
+    "exception_condition"
+  ],
+  "driveway_standard": {
+    "default_rule_id": "REP-DRIVEWAY-90",
+    "default_geometry": "standardized_90_degree_curb_opening_lwpolyline",
+    "vertex_count": 4,
+    "preserve_observed_width_and_location": true,
+    "forbid_flared_aprons_in_default": true,
+    "rare_exception_criteria": [
+      "functions_as_roadway_intersection",
+      "has_channelized_island"
+    ]
+  },
+  "curb_ramp_typology": {
+    "RMP-PERP-SINGLE": {
+      "family_id": "RMP-PERP-SINGLE",
+      "name": "Single Perpendicular Curb Ramp",
+      "standard_ref": "LA BOE Standard Plan S-442-5 (Case A/C) \u00b7 Caltrans A88A (Case A)",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "perpendicular_to_local_curb_aligned_to_crossing",
+      "infers_ada_compliance": false,
+      "summary": "Single curb ramp running perpendicular to the curb face serving one crossing direction."
+    },
+    "RMP-PERP-DUAL": {
+      "family_id": "RMP-PERP-DUAL",
+      "name": "Dual Perpendicular Curb Ramps",
+      "standard_ref": "LA BOE Standard Plan S-442-5 (Case B \u2014 Directional Pair) \u00b7 Caltrans A88A",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "paired_perpendicular_ramps_each_aligned_to_own_crossing",
+      "infers_ada_compliance": false,
+      "summary": "Two separate directional perpendicular ramps on one corner serving orthogonal crossings."
+    },
+    "RMP-DIAG-CORNER": {
+      "family_id": "RMP-DIAG-CORNER",
+      "name": "Diagonal Corner Curb Ramp",
+      "standard_ref": "LA BOE Standard Plan S-442-5 (Case A Diagonal) \u00b7 Caltrans A88A (Case C)",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.5,
+      "default_depth_ft": 6.0,
+      "shared_crossings": true,
+      "orientation_rule": "bisect_curb_return_apex_45deg",
+      "infers_ada_compliance": false,
+      "summary": "Single corner-apex ramp oriented diagonally to serve two orthogonal pedestrian crossings."
+    },
+    "RMP-PARALLEL": {
+      "family_id": "RMP-PARALLEL",
+      "name": "Parallel Curb Ramp",
+      "standard_ref": "LA BOE Standard Plan S-442-5 (Case F) \u00b7 Caltrans A88A (Case D)",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.0,
+      "default_depth_ft": 5.0,
+      "shared_crossings": false,
+      "orientation_rule": "parallel_to_curb_with_lower_turning_landing",
+      "infers_ada_compliance": false,
+      "summary": "Two sloped sidewalk runs parallel to the curb descending to a level turning landing at the crossing."
+    },
+    "RMP-COMBINATION": {
+      "family_id": "RMP-COMBINATION",
+      "name": "Combination Curb Ramp",
+      "standard_ref": "Caltrans Standard Plan A88A (Case F) \u00b7 PROWAG R304",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "perpendicular_lower_run_plus_parallel_sidewalk_transition",
+      "infers_ada_compliance": false,
+      "summary": "Hybrid perpendicular + parallel transition used in constrained sidewalk widths or steeper grades."
+    },
+    "RMP-DEPRESSED-CORNER": {
+      "family_id": "RMP-DEPRESSED-CORNER",
+      "name": "Depressed Corner Configuration",
+      "standard_ref": "LA BOE Standard Plan S-442-5 (Case D \u2014 Depressed Corner)",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 10.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": true,
+      "orientation_rule": "conforms_to_curb_return_arc",
+      "infers_ada_compliance": false,
+      "summary": "Entire corner sidewalk depressed to street grade along the curb return arc."
+    },
+    "RMP-BLENDED": {
+      "family_id": "RMP-BLENDED",
+      "name": "Blended Transition",
+      "standard_ref": "PROWAG R304.4 \u00b7 Caltrans DIB 82-06",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 8.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": true,
+      "orientation_rule": "flush_curb_edge_transition",
+      "infers_ada_compliance": false,
+      "summary": "Raised-intersection or flush curb transition (<=5% slope) connecting sidewalk smoothly to street."
+    },
+    "RMP-DIRECTIONAL": {
+      "family_id": "RMP-DIRECTIONAL",
+      "name": "Directional Midblock / Offset Ramp",
+      "standard_ref": "LA BOE S-442-5 \u00b7 LADOT Crosswalk Guidelines",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 4.5,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "aligned_strictly_with_crossing_axis",
+      "infers_ada_compliance": false,
+      "summary": "Standalone directional ramp aligned directly to a midblock, HAWK, or offset pedestrian crossing."
+    },
+    "RMP-MEDIAN-REFUGE": {
+      "family_id": "RMP-MEDIAN-REFUGE",
+      "name": "Median / Pedestrian Refuge Ramp",
+      "standard_ref": "Caltrans A88B (Median Passageway) \u00b7 LA BOE",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 5.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "aligned_with_crosswalk_through_raised_median",
+      "infers_ada_compliance": false,
+      "summary": "Ramped pedestrian access ascending onto a raised median or pedestrian refuge island."
+    },
+    "RMP-MEDIAN-CUTTHROUGH": {
+      "family_id": "RMP-MEDIAN-CUTTHROUGH",
+      "name": "Cut-Through Pedestrian Refuge",
+      "standard_ref": "Caltrans A88B (Case G Cut-Through) \u00b7 NACTO Urban Street Design",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "canonical_entity": "LWPOLYLINE",
+      "default_width_ft": 6.0,
+      "default_depth_ft": 6.0,
+      "shared_crossings": false,
+      "orientation_rule": "flush_at_grade_channel_aligned_with_crosswalk",
+      "infers_ada_compliance": false,
+      "summary": "Flush at-grade pedestrian passage cut through a raised median or channelization island."
+    }
+  },
+  "crosswalk_classifications": [
+    "observed_marked_crosswalk",
+    "inferred_pedestrian_connection",
+    "unmarked_crossing",
+    "unresolved_crossing"
+  ],
+  "relational_rules": [
+    {
+      "id": "REL-DRW-CURB",
+      "primary": "driveway",
+      "related": [
+        "curb",
+        "sidewalk",
+        "parcel_access"
+      ],
+      "category": "mandatory_user_representation_convention",
+      "rule": "Every ordinary driveway is represented as a clean 90-degree curb opening interrupting the curb face and crossing the sidewalk perpendicular to the local curb alignment."
+    },
+    {
+      "id": "REL-RMP-CW",
+      "primary": "curb_ramp",
+      "related": [
+        "curb",
+        "sidewalk",
+        "crosswalk",
+        "landing"
+      ],
+      "category": "engineering_relationship",
+      "rule": "Every curb ramp snaps onto the curb face (0.0 ft gap), belongs to one of the 10 finite LA BOE/Caltrans families, and triggers opposing-curb pedestrian crossing investigation."
+    },
+    {
+      "id": "REL-CW-ENDPOINTS",
+      "primary": "crosswalk",
+      "related": [
+        "curb_ramp",
+        "curb",
+        "pedestrian_refuge",
+        "stop_bar",
+        "pedestrian_signal"
+      ],
+      "category": "mandatory_user_representation_convention",
+      "rule": "Crosswalks connect compatible opposing pedestrian endpoints, terminate at roadway edges or refuge islands, never cross sidewalks or raised medians, and distinguish observed_marked vs inferred_connection vs unmarked vs unresolved."
+    },
+    {
+      "id": "REL-SB-APPROACH",
+      "primary": "stop_bar",
+      "related": [
+        "crosswalk",
+        "lane_marking",
+        "intersection_control"
+      ],
+      "category": "regulatory_or_design_requirement",
+      "rule": "Stop bars align perpendicular to approaching controlled travel lanes 4\u20135 ft ahead of the crosswalk and are suppressed on uncontrolled free-flow legs."
+    },
+    {
+      "id": "REL-SIG-EQUIP",
+      "primary": "traffic_signal_pole",
+      "related": [
+        "mast_arm",
+        "traffic_signal_head",
+        "pedestrian_signal",
+        "push_button",
+        "mutcd_sign"
+      ],
+      "category": "engineering_relationship",
+      "rule": "Signalized intersections with marked crosswalks trigger missing-asset investigation for pedestrian signal heads, push buttons, curb ramps, and approach stop bars."
+    },
+    {
+      "id": "REL-CAD-POLYLINE",
+      "primary": "all_linear_geometry",
+      "related": [
+        "curb",
+        "sidewalk",
+        "driveway",
+        "curb_return",
+        "crosswalk",
+        "pavement_marking",
+        "mast_arm"
+      ],
+      "category": "mandatory_user_representation_convention",
+      "rule": "100% of linear CAD geometry uses native LWPOLYLINE (with native circular arc bulge segments where curved). The LINE command is removed from the CAD Workspace and forbidden in linear CAD exports."
+    },
+    {
+      "id": "REL-CURB-ARC",
+      "primary": "curb_return",
+      "related": [
+        "curb",
+        "sidewalk",
+        "curb_ramp"
+      ],
+      "category": "mandatory_user_representation_convention",
+      "rule": "Curb returns are fitted as clean tangential circular arcs (0.5 ft rounded radius, native LWPOLYLINE bulge) rather than trapezoidal chords or pixel-traced segments."
+    },
+    {
+      "id": "REL-THREE-TIER",
+      "primary": "all_assets",
+      "related": [
+        "source_geometry",
+        "interpreted_geometry",
+        "standardized_geometry"
+      ],
+      "category": "mandatory_data_integrity_requirement",
+      "rule": "Retain original source_geometry, georeferenced interpreted_geometry, and clean standardized_geometry linked by persistent asset_id; default map and CAD outputs always render standardized_geometry."
+    }
+  ],
+  "representation_library": [
+    {
+      "id": "REP-DRIVEWAY-90",
+      "asset_type": "driveway",
+      "name": "Standard 90-Degree Driveway Opening",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "curb_opening_midpoint",
+      "orientation_rule": "perpendicular_to_local_curb",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 16.0,
+        "depth": 10.0
+      },
+      "parameterized": [
+        "width_ft",
+        "sidewalk_depth_ft"
+      ],
+      "simplification_level": "high_standardized_90deg",
+      "standard_ref": "LA BOE S-440-4 (simplified 90\u00b0 basemap convention)",
+      "relationships": [
+        "curb",
+        "sidewalk",
+        "parcel_access"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-CURB-RAMP",
+      "asset_type": "curb_ramp",
+      "name": "Standardized ADA Curb Ramp (10 Families)",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "curb_face_midpoint",
+      "orientation_rule": "aligned_to_curb_or_crossing",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 4.0,
+        "depth": 6.0
+      },
+      "parameterized": [
+        "family_id",
+        "width_ft",
+        "depth_ft"
+      ],
+      "simplification_level": "finite_10_family_library",
+      "standard_ref": "LA BOE S-442-5 \u00b7 Caltrans A88A/A88B",
+      "relationships": [
+        "curb",
+        "sidewalk",
+        "crosswalk",
+        "landing"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-CURB-RETURN",
+      "asset_type": "curb_return",
+      "name": "Tangential Circular Curb Return",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "arc_center_and_tangency_pts",
+      "orientation_rule": "tangent_to_incoming_and_outgoing_curbs",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "radius": 20.0
+      },
+      "parameterized": [
+        "radius_ft_rounded_0_5",
+        "bulge"
+      ],
+      "simplification_level": "clean_tangential_circular_arc",
+      "standard_ref": "LA BOE Standard Curb Return \u00b7 LADOT Plate 8",
+      "relationships": [
+        "curb",
+        "sidewalk",
+        "curb_ramp"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-BACK-OF-SW",
+      "asset_type": "sidewalk",
+      "name": "Continuous Back-of-Sidewalk / R/W Line",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "continuous_block_perimeter",
+      "orientation_rule": "parallel_to_curb_never_crossing",
+      "cad_layer": "E-PL",
+      "aci": 2,
+      "default_dims_ft": {
+        "offset_from_curb": 10.0
+      },
+      "parameterized": [
+        "sidewalk_width_ft"
+      ],
+      "simplification_level": "clean_continuous_polyline",
+      "standard_ref": "LADOT CAD Standards Plate 8 (E-PL, ACI 2)",
+      "relationships": [
+        "curb",
+        "driveway",
+        "curb_ramp"
+      ],
+      "rule_category": "mandatory_data_integrity_requirement"
+    },
+    {
+      "id": "REP-MEDIAN-NOSE",
+      "asset_type": "median_nose",
+      "name": "Standard Rounded Raised Median Nose",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "nose_apex",
+      "orientation_rule": "aligned_with_roadway_centerline",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 6.0,
+        "nose_radius": 3.0
+      },
+      "parameterized": [
+        "width_ft",
+        "nose_radius_ft"
+      ],
+      "simplification_level": "clean_arc_polyline",
+      "standard_ref": "Caltrans HDM \u00a7405.4 \u00b7 LA BOE",
+      "relationships": [
+        "raised_median",
+        "crosswalk",
+        "turn_pocket"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-RAISED-ISLAND",
+      "asset_type": "raised_island",
+      "name": "Channelization / Raised Traffic Island",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "island_centroid",
+      "orientation_rule": "aligned_with_channelized_movement",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "min_area_sqft": 75.0
+      },
+      "parameterized": [
+        "polygon_with_arc_noses"
+      ],
+      "simplification_level": "clean_closed_polyline_with_arcs",
+      "standard_ref": "CA MUTCD \u00a73I \u00b7 Caltrans HDM \u00a7405.4",
+      "relationships": [
+        "curb",
+        "crosswalk",
+        "curb_ramp",
+        "turn_pocket"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-PED-REFUGE",
+      "asset_type": "pedestrian_refuge",
+      "name": "Pedestrian Refuge Island w/ Cut-Through",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "cut_through_center",
+      "orientation_rule": "aligned_with_crosswalk_axis",
+      "cad_layer": "E-CURB",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 6.0,
+        "cut_width": 6.0
+      },
+      "parameterized": [
+        "width_ft",
+        "cut_width_ft"
+      ],
+      "simplification_level": "standardized_refuge_island",
+      "standard_ref": "Caltrans A88B \u00b7 FHWA Proven Safety Countermeasure",
+      "relationships": [
+        "crosswalk",
+        "curb_ramp",
+        "raised_median"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-CROSSWALK-CONT",
+      "asset_type": "crosswalk",
+      "name": "Endpoint-Anchored Continental Crosswalk",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "crossing_centerline_midpoint",
+      "orientation_rule": "connect_opposing_pedestrian_endpoints_bars_parallel_to_travel",
+      "cad_layer": "E-STRP",
+      "aci": 6,
+      "default_dims_ft": {
+        "width": 12.0,
+        "bar_width": 2.0,
+        "bar_gap": 2.0
+      },
+      "parameterized": [
+        "crossing_length_ft",
+        "width_ft",
+        "color",
+        "style"
+      ],
+      "simplification_level": "standardized_endpoint_anchored",
+      "standard_ref": "LADOT S-481.0 \u00b7 CA MUTCD \u00a73C.03",
+      "relationships": [
+        "curb_ramp",
+        "sidewalk",
+        "curb",
+        "stop_bar",
+        "ped_signal"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-STOP-BAR",
+      "asset_type": "stop_bar",
+      "name": "Approach Stop Bar / Limit Line",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "approach_lane_group_center",
+      "orientation_rule": "perpendicular_to_approach_4ft_to_5ft_setback_from_crosswalk",
+      "cad_layer": "E-STRP",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 1.0,
+        "setback": 5.0
+      },
+      "parameterized": [
+        "span_ft",
+        "setback_ft"
+      ],
+      "simplification_level": "clean_polyline_bar",
+      "standard_ref": "CA MUTCD \u00a73B.16 \u00b7 LADOT S-481.0 (5 ft setback)",
+      "relationships": [
+        "crosswalk",
+        "lane_marking",
+        "intersection_control"
+      ],
+      "rule_category": "regulatory_or_design_requirement"
+    },
+    {
+      "id": "REP-LANE-MARKING",
+      "asset_type": "pavement_marking",
+      "name": "Standard Longitudinal Lane / Centerline Striping",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "segment_start",
+      "orientation_rule": "parallel_to_curb_and_centerline",
+      "cad_layer": "E-STRP",
+      "aci": 7,
+      "default_dims_ft": {
+        "dash": 10.0,
+        "gap": 30.0
+      },
+      "parameterized": [
+        "caltrans_detail_code",
+        "color"
+      ],
+      "simplification_level": "clean_continuous_polyline",
+      "standard_ref": "Caltrans Standard Plans A20A\u2013A20D \u00b7 CA MUTCD \u00a73B",
+      "relationships": [
+        "curb",
+        "turn_pocket",
+        "bike_lane",
+        "stop_bar"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-TURN-POCKET",
+      "asset_type": "turn_pocket",
+      "name": "Auxiliary Turn Lane w/ Bay Taper & Storage",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "taper_start",
+      "orientation_rule": "parallel_to_adjacent_travel_lane",
+      "cad_layer": "E-STRP",
+      "aci": 7,
+      "default_dims_ft": {
+        "width": 10.0,
+        "taper": 90.0,
+        "storage": 100.0
+      },
+      "parameterized": [
+        "width_ft",
+        "taper_ft",
+        "storage_ft",
+        "movement"
+      ],
+      "simplification_level": "clean_taper_storage_polyline",
+      "standard_ref": "Caltrans HDM \u00a7405.2 \u00b7 LADOT S-481.0",
+      "relationships": [
+        "lane_marking",
+        "pavement_arrow",
+        "stop_bar",
+        "raised_median"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-PAVEMENT-ARROW",
+      "asset_type": "pavement_arrow",
+      "name": "Authentic MUTCD / CA MUTCD Pavement Arrow",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "lane_center_arrow_base",
+      "orientation_rule": "approaching_driver_direction_uniform_scale_only",
+      "cad_layer": "E-STRP",
+      "aci": 7,
+      "default_dims_ft": {
+        "length": 8.0
+      },
+      "parameterized": [
+        "mutcd_arrow_id",
+        "mirror"
+      ],
+      "simplification_level": "canonical_mutcd_contour_block",
+      "standard_ref": "CA MUTCD Fig 3B-24 \u00b7 Caltrans A24A (MUTCD contours only)",
+      "relationships": [
+        "lane_marking",
+        "turn_pocket"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-PAVEMENT-LEGEND",
+      "asset_type": "pavement_legend",
+      "name": "Standard Pavement Word Legend (ONLY/STOP/XING/BUS)",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "lane_center_baseline",
+      "orientation_rule": "approaching_driver_direction",
+      "cad_layer": "E-STRP",
+      "aci": 7,
+      "default_dims_ft": {
+        "height": 8.0
+      },
+      "parameterized": [
+        "legend_text"
+      ],
+      "simplification_level": "canonical_fhwa_legend_block",
+      "standard_ref": "Caltrans A24C/A24D \u00b7 CA MUTCD \u00a73B.20",
+      "relationships": [
+        "lane_marking",
+        "stop_bar",
+        "crosswalk"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-TRAFFIC-SIGN",
+      "asset_type": "mutcd_sign",
+      "name": "Canonical SDS Catalog Traffic Sign Panel",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "post_mount_anchor",
+      "orientation_rule": "facing_approaching_movement",
+      "cad_layer": "E-SIGN",
+      "aci": 30,
+      "default_dims_ft": {
+        "scale": 1.0
+      },
+      "parameterized": [
+        "mutcd_code",
+        "variant",
+        "rotation_deg"
+      ],
+      "simplification_level": "canonical_sds_catalog_block",
+      "standard_ref": "CA MUTCD \u00b7 SDS Sign Catalog (BlockLab canonical)",
+      "relationships": [
+        "signpost",
+        "regulated_movement"
+      ],
+      "rule_category": "mandatory_user_representation_convention"
+    },
+    {
+      "id": "REP-SIGNPOST",
+      "asset_type": "signpost",
+      "name": "Sign Support Post / U-Channel / Square Tube",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "post_center",
+      "orientation_rule": "parkway_offset_2ft_behind_curb",
+      "cad_layer": "E-SIGN",
+      "aci": 30,
+      "default_dims_ft": {
+        "diameter": 1.0
+      },
+      "parameterized": [
+        "mount_type"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "LADOT S-442 \u00b7 Caltrans RS1",
+      "relationships": [
+        "mutcd_sign",
+        "curb",
+        "sidewalk"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-SIGNAL-POLE",
+      "asset_type": "traffic_signal_pole",
+      "name": "Traffic Signal Standard Pole",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "pole_foundation_center",
+      "orientation_rule": "corner_parkway_behind_curb_return",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "diameter": 2.0
+      },
+      "parameterized": [
+        "pole_type"
+      ],
+      "simplification_level": "canonical_blocklab_symbol",
+      "standard_ref": "LADOT Plate 10 & 15 \u00b7 Caltrans ES-7",
+      "relationships": [
+        "mast_arm",
+        "signal_head",
+        "ped_signal",
+        "push_button",
+        "mutcd_sign"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-MAST-ARM",
+      "asset_type": "mast_arm",
+      "name": "Traffic Signal Mast Arm",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "pole_attachment",
+      "orientation_rule": "perpendicular_over_approach_lanes",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "length": 35.0
+      },
+      "parameterized": [
+        "arm_length_ft",
+        "bearing_deg"
+      ],
+      "simplification_level": "clean_single_polyline",
+      "standard_ref": "LADOT Plate 15 \u00b7 Caltrans ES-7D",
+      "relationships": [
+        "traffic_signal_pole",
+        "signal_head",
+        "approach_lanes"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-SIGNAL-HEAD",
+      "asset_type": "traffic_signal_head",
+      "name": "Vehicular Traffic Signal Head",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "arm_or_pole_mount",
+      "orientation_rule": "facing_controlled_approach",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "size": 2.0
+      },
+      "parameterized": [
+        "indications",
+        "mount"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "CA MUTCD \u00a74D \u00b7 LADOT S-481",
+      "relationships": [
+        "mast_arm",
+        "traffic_signal_pole",
+        "approach_lanes"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-PED-SIGNAL",
+      "asset_type": "pedestrian_signal",
+      "name": "Pedestrian Countdown Signal Head",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "pole_mount",
+      "orientation_rule": "aligned_with_served_crosswalk",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "size": 1.5
+      },
+      "parameterized": [
+        "crossing_bearing_deg"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "CA MUTCD \u00a74E \u00b7 LADOT Plate 15",
+      "relationships": [
+        "crosswalk",
+        "traffic_signal_pole",
+        "push_button"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-PUSH-BUTTON",
+      "asset_type": "push_button",
+      "name": "APS Pedestrian Push Button & Sign",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "pole_or_pp_post",
+      "orientation_rule": "parallel_to_served_crosswalk",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "size": 1.0
+      },
+      "parameterized": [
+        "aps_accessible"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "CA MUTCD \u00a74E.08 \u00b7 Caltrans ES-5C",
+      "relationships": [
+        "pedestrian_signal",
+        "crosswalk",
+        "curb_ramp"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-CABINET",
+      "asset_type": "signal_cabinet",
+      "name": "Traffic Signal Controller Cabinet",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "cabinet_center",
+      "orientation_rule": "parallel_to_back_of_sidewalk",
+      "cad_layer": "E-SIGEQ",
+      "aci": 140,
+      "default_dims_ft": {
+        "width": 4.0,
+        "depth": 2.5
+      },
+      "parameterized": [
+        "cabinet_type"
+      ],
+      "simplification_level": "canonical_rectangle_block",
+      "standard_ref": "LADOT Plate 15 \u00b7 Caltrans ES-3",
+      "relationships": [
+        "traffic_signal_pole",
+        "sidewalk"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-STREETLIGHT",
+      "asset_type": "streetlight",
+      "name": "Bureau of Street Lighting Electrolier",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "pole_center",
+      "orientation_rule": "luminaire_arm_toward_roadway",
+      "cad_layer": "E-SIGCIVIL",
+      "aci": 140,
+      "default_dims_ft": {
+        "arm": 6.0
+      },
+      "parameterized": [
+        "arm_bearing_deg"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "LA BSL Standard Plan \u00b7 LADOT Plate 10",
+      "relationships": [
+        "curb",
+        "sidewalk"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-FIRE-HYDRANT",
+      "asset_type": "fire_hydrant",
+      "name": "LADWP Fire Hydrant",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "hydrant_center",
+      "orientation_rule": "parkway_2ft_behind_curb",
+      "cad_layer": "E-SIGCIVIL",
+      "aci": 1,
+      "default_dims_ft": {
+        "radius": 1.5
+      },
+      "parameterized": [],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "LADOT Plate 10 \u00b7 LADWP Standard",
+      "relationships": [
+        "curb",
+        "red_curb"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-UTILITY-POLE",
+      "asset_type": "utility_pole",
+      "name": "Overhead Utility / Power Pole",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "pole_center",
+      "orientation_rule": "parkway_or_back_of_sw",
+      "cad_layer": "E-SIGCIVIL",
+      "aci": 8,
+      "default_dims_ft": {
+        "radius": 1.2
+      },
+      "parameterized": [],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "LADOT Plate 10",
+      "relationships": [
+        "curb",
+        "sidewalk"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-BOLLARD",
+      "asset_type": "bollard",
+      "name": "Protective Bollard / Flexible Delineator",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "post_center",
+      "orientation_rule": "buffer_or_curb_line",
+      "cad_layer": "E-STRP",
+      "aci": 2,
+      "default_dims_ft": {
+        "radius": 0.5
+      },
+      "parameterized": [
+        "rigid_or_flexible"
+      ],
+      "simplification_level": "canonical_symbol_block",
+      "standard_ref": "CA MUTCD \u00a73H \u00b7 LADOT Quick-Build",
+      "relationships": [
+        "bike_lane",
+        "curb",
+        "pedestrian_refuge"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-DRAINAGE-INLET",
+      "asset_type": "drainage_inlet",
+      "name": "Curb Opening Catch Basin / Drainage Inlet",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "curb_inlet_center",
+      "orientation_rule": "flush_along_curb_face",
+      "cad_layer": "E-STRM",
+      "aci": 5,
+      "default_dims_ft": {
+        "length": 7.0,
+        "depth": 3.0
+      },
+      "parameterized": [
+        "inlet_length_ft"
+      ],
+      "simplification_level": "clean_rectangle_polyline",
+      "standard_ref": "LA BOE Standard Plan S-301",
+      "relationships": [
+        "curb",
+        "curb_ramp"
+      ],
+      "rule_category": "standardized_drafting_convention"
+    },
+    {
+      "id": "REP-BIKE-LANE",
+      "asset_type": "bike_lane",
+      "name": "Standard Class II / IV Bikeway & Buffer",
+      "canonical_entity": "LWPOLYLINE",
+      "insertion_point": "curb_or_parking_edge_offset",
+      "orientation_rule": "parallel_to_curb_direction_of_travel",
+      "cad_layer": "E-STRP",
+      "aci": 94,
+      "default_dims_ft": {
+        "width": 5.0,
+        "buffer": 3.0
+      },
+      "parameterized": [
+        "bike_class",
+        "width_ft",
+        "buffer_ft"
+      ],
+      "simplification_level": "clean_parallel_polyline",
+      "standard_ref": "Caltrans HDM Ch 1000 \u00b7 CA MUTCD \u00a79C",
+      "relationships": [
+        "curb",
+        "lane_marking",
+        "parking_lane",
+        "bollard"
+      ],
+      "rule_category": "engineering_relationship"
+    },
+    {
+      "id": "REP-BUS-STOP",
+      "asset_type": "bus_stop",
+      "name": "Transit Bus Stop Zone & Boarding Pad",
+      "canonical_entity": "BLOCK_REF",
+      "insertion_point": "flag_pole_or_zone_center",
+      "orientation_rule": "curbside_aligned_with_route_direction",
+      "cad_layer": "E-TRANSIT",
+      "aci": 20,
+      "default_dims_ft": {
+        "zone_length": 80.0
+      },
+      "parameterized": [
+        "zone_length_ft",
+        "routes"
+      ],
+      "simplification_level": "canonical_zone_and_symbol",
+      "standard_ref": "LA Metro Bus Stop Guidelines \u00b7 LADOT",
+      "relationships": [
+        "curb",
+        "red_curb",
+        "sidewalk",
+        "crosswalk"
+      ],
+      "rule_category": "engineering_relationship"
+    }
+  ],
+  "summary": {
+    "precedence_levels": 8,
+    "rule_categories": 8,
+    "curb_ramp_families": 10,
+    "canonical_asset_representations": 28,
+    "relational_rules": 8,
+    "polyline_only_enforced": true,
+    "line_command_removed": true
+  }
+}
