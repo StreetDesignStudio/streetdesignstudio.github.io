@@ -206,6 +206,20 @@ def build_authoritative_la_arterial_network(
         cache_path=cdir / "la_collectors_341.json",
     )
 
+    print("2c. Fetching 100% of City of Los Angeles Local roadways (NavigateLA [341] Complete Public Street Centerlines) ...")
+    local_raw = fetch_arcgis_layer_all(
+        341,
+        where=(
+            "Street_Designation NOT IN ('Outside City', 'Private') "
+            "AND Street_Designation NOT LIKE '%Collector%' "
+            "AND Street_Designation NOT LIKE '%Avenue%' "
+            "AND Street_Designation NOT LIKE '%Boulevard%'"
+        ),
+        out_fields="AutoID,OBJECTID,ASSETID,TDIR,STNAME,STSFX,SFXDIR,TYPE,MODIFIED,Street_Designation,Street_Designation_WO_Mod",
+        page_size=4000,
+        cache_path=cdir / "la_locals_341.json",
+    )
+
     print("3. Fetching State Highways (NavigateLA [345]) to reconcile state-maintained surface arterials inside City limits ...")
     state_raw = fetch_arcgis_layer_all(
         345,
@@ -256,10 +270,13 @@ def build_authoritative_la_arterial_network(
             cell_id = f"LA_{int(math.floor((mid[0] + 119.0) / 0.025)):02d}_{int(math.floor((mid[1] - 33.6) / 0.025)):02d}"
             miles = length_ft / 5280.0
 
+            # Scenic Parkway / Modified Scenic Arterial Mountain in [341] are Arterial-class roadways
+            actual_fc = "Arterial" if (func_class == "Local" and ("Scenic" in desig or "Arterial" in desig)) else func_class
+
             by_designation[desig] += 1
             miles_by_designation[desig] += miles
-            by_func_class[func_class] += 1
-            miles_by_func_class[func_class] += miles
+            by_func_class[actual_fc] += 1
+            miles_by_func_class[actual_fc] += miles
             by_region[region] += 1
             miles_by_region[region] += miles
 
@@ -270,7 +287,7 @@ def build_authoritative_la_arterial_network(
                 "properties": {
                     "asset_id": aid,
                     "street_name": sname,
-                    "functional_class": func_class,
+                    "functional_class": actual_fc,
                     "designation": desig,
                     "base_designation": base_desig,
                     "modified": bool(pr.get("MODIFIED")),
@@ -287,9 +304,10 @@ def build_authoritative_la_arterial_network(
                 },
             })
 
-    # Ingest 100% of Arterials [342] first, then 100% of Collectors [341] (deduplicated by ASSETID)
+    # Ingest 100% of Arterials [342], 100% of Collectors [341], and 100% of public Local Roadways [341] (deduped by ASSETID)
     _ingest_centerlines(art_raw, func_class="Arterial", id_prefix="la-art", source_lbl="LA BOE NavigateLA [342] Mobility Plan 2035")
     _ingest_centerlines(col_raw, func_class="Collector", id_prefix="la-col", source_lbl="LA BOE NavigateLA [341] Mobility Plan 2035 (Collectors)")
+    _ingest_centerlines(local_raw, func_class="Local", id_prefix="la-loc", source_lbl="LA BOE NavigateLA [341] Public Street Centerlines (Local Roadways)")
 
     # Reconcile state-maintained surface highways (exclude grade-separated freeways, keep surface state routes inside City limits)
     # Surface state routes in LA City: SR-1 (PCH/Lincoln/Sepulveda), SR-2 (Santa Monica Blvd), SR-27 (Topanga Cyn),
@@ -382,10 +400,11 @@ def build_authoritative_la_arterial_network(
     total_miles = round(sum(miles_by_region.values()), 2)
     arterial_miles = round(miles_by_func_class["Arterial"] + miles_by_func_class["State Surface Arterial"], 2)
     collector_miles = round(miles_by_func_class["Collector"], 2)
+    local_miles = round(miles_by_func_class["Local"], 2)
     cells = sorted({s["properties"]["grid_cell"] for s in segments})
     summary = {
         "jurisdiction": "City of Los Angeles (Incorporated Boundary — NavigateLA [414])",
-        "scope": "All Incorporated City of LA Arterials + State Surface Arterials + Collectors",
+        "scope": "100% Incorporated City of LA Public Roadways: Arterials + State Surface Arterials + Collectors + All Local Roadways",
         "city_bbox_wgs84": city_bbox,
         "city_polygon_parts": len(city_poly.geoms) if hasattr(city_poly, "geoms") else 1,
         "total_network_segments": len(segments),
@@ -394,6 +413,8 @@ def build_authoritative_la_arterial_network(
         "total_arterial_miles": arterial_miles,
         "total_collector_segments": by_func_class["Collector"],
         "total_collector_miles": collector_miles,
+        "total_local_segments": by_func_class["Local"],
+        "total_local_miles": local_miles,
         "state_surface_arterial_segments_added": state_surface_added,
         "state_surface_arterial_miles_added": round(state_surface_miles, 2),
         "segments_outside_city_dropped": outside_dropped,

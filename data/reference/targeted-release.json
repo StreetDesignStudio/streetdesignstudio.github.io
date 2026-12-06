@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "2e6765bdc5aa1044e26ee0873840790defbb7551",
-  "purpose": "Engineering Production Overhaul + Rules v2.0.0: live Mapillary v4 Bearer Graph API 3D CV (signs, SIGN-OBS, overhead signal heads & street photos), 0.000-ft curb-ramp direct arc contact + >=2.0-ft back-of-sidewalk clearance + geometric topology audit, corner-return driveway rejection + clean 90-deg LADOT Driveway X, individual lane-centered CA MUTCD A24A turn arrows + continuous DYCL-to-curb limit lines with 5-ft crosswalk setback, resumable 87-cell Citywide LA physical infrastructure batch (500,673 assets + 6 regional 0-LINE DXFs), and honest reference-inventory QA.",
+  "purpose": "Full City of Los Angeles Roadway Coverage (7,080.02 mi: 1,523.18 mi Arterials + 1,023.12 mi Collectors + 4,533.72 mi ALL Local Roadways; 79,182 segments; 40,426 intersections; 500,673 physical infrastructure assets across all 87/87 LA cells), live Mapillary v4 Bearer 3D CV, 0.000-ft curb-ramp arc contact, continuous 5-ft limit lines, lane-centered CA MUTCD arrows, and 0-LINE regional DXFs.",
   "changes": {
     "data/reference/targeted-release.json": {
       "before": "c2a485c9aea7d893b95e5110086268daa6a6aa170f353fe711ccb1499e92f812",
@@ -22,7 +22,7 @@
     },
     "pipeline/asset_inventory/citywide_la_arterials.py": {
       "before": "2d710fdacee3e9034756e16bf5375326cbbc65d2c1651180a98869f8135bdfdb",
-      "after": "e758dd26ce4932d74319dd772dd0b9d01831884daa2b8ceacfce8f63457e1216"
+      "after": "1cb6c78f9247157e307478e59d801693576eae5811f9227c7fd0160ebbe80492"
     },
     "pipeline/asset_inventory/dxf_visual_qa.py": {
       "before": null,
@@ -34,11 +34,11 @@
     },
     "pipeline/asset_inventory/gpkg_export.py": {
       "before": "52f7e38c1c7429386f8d282f9be097365b239e09df034ef83e77d6c902aeec65",
-      "after": "6c333c9ae6f82c24d6666ae995971ef49230a99c35d681f1aff15bd40ac6c992"
+      "after": "17f7feb7df67315a959d81798427c659a2a7cd47752ea8df6de3d961acab52f0"
     },
     "pipeline/asset_inventory/la_arterial_network.py": {
       "before": "14b80cb8372eb23d2e18d8de2f17d85b067cf56053852eefda21a57b5fa99bdf",
-      "after": "a6f43770ffa944a38cc52ab87f13c6df2b10c22a921ed44095dccb331d301d4a"
+      "after": "bcea18b94d74cca27a6ac192fe8f8c424448bb8ff71acda4bb0feff93b6bc0f9"
     },
     "pipeline/asset_inventory/la_municipal_collectors.py": {
       "before": null,
@@ -82,11 +82,11 @@
     },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "855cbb0bf24a5f6d2d188aa5748ca63505795bb7139ccf136474ddd05c74ef0e",
-      "after": "12bcdb2e5ae8af6b600e0c55cd3338ea535bfb86c4e10c74af494c8ce750be46"
+      "after": "130ec3cecf489896b5646dd900eb944a4087d511eabbdbdb5e381d4719337e52"
     },
     "pipeline/test_map_workbench_browser.py": {
       "before": "55ecea004971f6208130d5db3a9e1bab95140b165b9bf2ca49f8de50995f9361",
-      "after": "31202cd3d252c0f03450b87db75d212adb915b39ceaf4ce5cef5f23759d41b53"
+      "after": "c7537c3c0e9dae3ca0edb6887597cbd6eecc4c4033225f52e16c8bdf2225243b"
     },
     "public/blocklab/index.html": {
       "before": "f34b149b0c4bbfc6e7b655478f3118fbef7461ce1ef9a3a1b1c94874ffedde23",
@@ -94,11 +94,11 @@
     },
     "public/data/map-extracted-db/arterial-network.geojson": {
       "before": "00ccc7a20c632beb3faf9e595c9b34497930e3c1ed5b070a1d3b4b84a50a53a2",
-      "after": "0719e65a183a5b0a9b316cf2e9716383c99d40617f026c81b6aad13ce0b3d1e6"
+      "after": "c1dcc3d61a6aa7a4e9205deaa82a044d439e58487a091709ad7d4c4bd3d99ec1"
     },
     "public/data/map-extracted-db/citywide-coverage-report.json": {
       "before": "ce50dd521d92e88687bc79d7360bc0d4edab5e8a27cbfd3fa42120c2425cbcd4",
-      "after": "b73f2fbc9f83a943c3f6a3b4a95ae4b9be004cc90e6eff3749fe87b6079e4d46"
+      "after": "2a503153878899f7ac2124283716ed3f178c48809dd98224912e34c513398585"
     },
     "public/data/map-extracted-db/citywide-physical-infrastructure-report.json": {
       "before": null,
@@ -106,11 +106,11 @@
     },
     "public/data/map-extracted-db/intersections.geojson": {
       "before": "a1710d8d0c49ea68e96ae0b936cab86e835d56e527379930da5bac73fa45ff5a",
-      "after": "843df5737291eeb7545ba4bd4b604f93ada416ebbfeb2c30c7cace074a3f048e"
+      "after": "cda2a839133e6b25d94d7c19c6de1e1f1791c467eb38b2b47212cb0ae373701f"
     },
     "public/data/map-extracted-db/manifest.json": {
       "before": "4c8c548c1b66be5ec9c5fea9a4010c3cc4dde7cac16735fe7b93a3ee8aecac3c",
-      "after": "f6b297e47f5f330a6406a8d0a4ed5a066cbfb3daeca145cffe5c50a43fe4ac19"
+      "after": "23e5eae02b1655cb34b3dfdc337484f6a24fe024ca2144172dea7d19476a74f3"
     },
     "public/data/representation-rules.json": {
       "before": null,
@@ -122,7 +122,7 @@
     },
     "public/js/map/imagery-panel.js": {
       "before": "fd2a71627419499098ec7dbd2a20c7105b6fe7b5056f6a656f08e0d3d0a22b31",
-      "after": "a46acdee2777cdac81514345dc3a2ccd1380b3ba384c4862c13ba4736058e964"
+      "after": "b1108af5acdeba631c79f6849b9084ba096eb7e0e3fe739c24860aef4b3800a1"
     },
     "public/js/map/representation-rules.js": {
       "before": null,
@@ -156,5 +156,5 @@
       ]
     }
   ],
-  "checksum": "e9cfcbcda37e5ce857820145fb0bba9c8e71d3a902be87e4395a5bba0931beb8"
+  "checksum": "a5d2a0eb0d43bcfb2a05a9d0df3415ee5a010d70c3eaf03f58a3aa8d458d91ba"
 }

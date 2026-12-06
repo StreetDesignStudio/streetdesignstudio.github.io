@@ -408,6 +408,32 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         other_code, _ = map_sign_value("regulatory--unlisted-california-sign--g1")
         self.assertEqual(other_code, "R-OTHER")
 
+    def test_local_roadway_dxf_layer_zero_raw_line(self) -> None:
+        from pipeline.asset_inventory.gpkg_export import export_network_dxf
+
+        with tempfile.TemporaryDirectory() as td:
+            dxf_p = Path(td) / "local_test.dxf"
+            segs = [
+                {
+                    "type": "Feature",
+                    "id": "la-loc-1",
+                    "geometry": {"type": "LineString", "coordinates": [[-118.376, 34.053], [-118.375, 34.053]]},
+                    "properties": {
+                        "street": "S SAWYER ST",
+                        "functional_class": "Local",
+                        "designation": "Local Street - Standard",
+                        "region": "Central Los Angeles",
+                        "state_route": False,
+                    },
+                }
+            ]
+            res = export_network_dxf(segs, [], dxf_p, region_filter="Central Los Angeles")
+            self.assertEqual(res["segments_written"], 1)
+            txt = dxf_p.read_text(encoding="utf-8")
+            self.assertIn("C-ROAD-CNTR-LOCAL", txt)
+            self.assertIn("LWPOLYLINE", txt)
+            self.assertNotIn("\n0\nLINE\n", txt)
+
 
 if __name__ == "__main__":
     unittest.main()

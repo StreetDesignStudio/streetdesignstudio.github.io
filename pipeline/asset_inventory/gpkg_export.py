@@ -249,6 +249,7 @@ def export_network_dxf(
         ("C-ROAD-CNTR-BLVD", 1),
         ("C-ROAD-CNTR-AVE", 3),
         ("C-ROAD-CNTR-COLL", 4),
+        ("C-ROAD-CNTR-LOCAL", 8),
         ("C-ROAD-CNTR-STATE", 6),
         ("C-ROAD-BIKE", 94),
         ("C-ROAD-BUS", 20),
@@ -285,6 +286,8 @@ def export_network_dxf(
         desig = str(p.get("designation") or "")
         if p.get("state_route"):
             layer = "C-ROAD-CNTR-STATE"
+        elif p.get("functional_class") == "Local" or "Local" in desig or desig in ("Alley", "Modified Alley", "Unidentified"):
+            layer = "C-ROAD-CNTR-LOCAL"
         elif "Collector" in desig or p.get("functional_class") == "Collector":
             layer = "C-ROAD-CNTR-COLL"
         elif "Boulevard" in desig:

@@ -226,12 +226,18 @@ window.maplibregl = {
                 rules_badge = page.locator("#sds-rep-rules-badge").inner_text()
                 self.assertIn("Rules v2.0.0", rules_badge)
                 self.assertIn("Polyline-Only (No LINE)", rules_badge)
-                page.wait_for_function("() => (document.getElementById('sds-citywide-stats')?.innerText || '').includes('2519.58')", timeout=5000)
+                page.wait_for_function("() => (document.getElementById('sds-citywide-stats')?.innerText || '').includes('Local:')", timeout=10000)
                 stats_txt = page.locator("#sds-citywide-stats").inner_text()
-                self.assertIn("1023.12 mi", stats_txt)
-                self.assertIn("PARTIAL_AERIAL_AND_GIS_ONLY", stats_txt)
+                self.assertIn("Complete Roadway Network", stats_txt)
+                self.assertIn("Collectors:", stats_txt)
+                self.assertIn("Local:", stats_txt)
+                self.assertTrue(
+                    ("PARTIAL_AERIAL_AND_GIS_ONLY" in stats_txt) or ("Collect INCOMPLETE" in stats_txt),
+                    f"Expected honest partial/incomplete Collection QA status, got: {stats_txt}",
+                )
                 self.assertNotIn("Collect PASS", stats_txt)
                 self.assertIn("Represent PASS", stats_txt)
+                self.assertGreaterEqual(page.locator("#sds-arterial-filter option[value='locals']").count(), 1)
                 page.locator("#sds-advanced-imagery-drawer summary").click()  # re-collapse cleanly
                 active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")
                 self.assertGreaterEqual(active_img_cnt, 15, "Centralized imagery registry must expose >=15 active public sources")

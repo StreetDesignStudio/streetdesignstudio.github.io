@@ -1,33 +1,37 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "4.0.0",
   "representation_rules_version": "2.0.0",
-  "updated_at": "2026-12-06T01:45:58Z",
-  "scope": "Citywide Los Angeles Arterial & Collector Roadway Inventory (100% Incorporated City of LA)",
-  "total_records": 7712,
-  "total_network_segments": 28882,
-  "total_arterial_segments": 16256,
+  "updated_at": "2026-12-06T04:36:25Z",
+  "scope": "Entire City of Los Angeles Public Roadway Inventory (Arterials + Collectors + All Local Roadways)",
+  "total_records": 26688,
+  "total_citywide_intersections": 40426,
+  "total_network_segments": 79182,
+  "total_arterial_segments": 16419,
   "total_collector_segments": 12626,
-  "total_network_miles": 2519.58,
-  "total_arterial_miles": 1496.46,
+  "total_local_segments": 50137,
+  "total_network_miles": 7080.02,
+  "total_arterial_miles": 1523.18,
   "total_collector_miles": 1023.12,
-  "aerial_verified_miles": 2519.58,
-  "aerial_verified_pct": 100.0,
+  "total_local_miles": 4533.72,
+  "aerial_verified_miles": 2519.35,
+  "aerial_verified_pct": 35.6,
   "corridor_counts": {
-    "Central Los Angeles": 2601,
-    "Harbor Area": 384,
-    "Northeast Los Angeles": 294,
-    "San Fernando Valley": 2901,
-    "South Los Angeles": 624,
-    "Westside": 908
+    "Central Los Angeles": 9594,
+    "Harbor Area": 2121,
+    "Northeast Los Angeles": 2198,
+    "San Fernando Valley": 17278,
+    "South Los Angeles": 3054,
+    "Westside": 6181
   },
   "control_type_counts": {
-    "all_way_stop": 573,
-    "signalized": 5350,
-    "two_way_stop": 1789
+    "all_way_stop": 3868,
+    "signalized": 5944,
+    "two_way_stop": 24364,
+    "uncontrolled": 6250
   },
   "mean_prior_vs_aerial_agreement": 0.711,
   "three_pillar_qa_status": {
-    "collection": "PARTIAL_AERIAL_AND_GIS_ONLY",
+    "collection": "INCOMPLETE",
     "interpretation": "VERIFIED_AERIAL_AND_GIS",
     "representation": "PASS"
   },
@@ -36,6 +40,7 @@
     "intersections": "intersections.geojson",
     "arterial_network": "arterial-network.geojson",
     "coverage_report": "citywide-coverage-report.json",
+    "physical_infrastructure_report": "citywide-physical-infrastructure-report.json",
     "imagery_registry": "/data/imagery-registry.json",
     "representation_rules": "/data/representation-rules.json"
   }
