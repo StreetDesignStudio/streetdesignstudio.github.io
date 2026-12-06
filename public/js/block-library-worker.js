@@ -60,7 +60,7 @@ function compose(template, list, options) {
   const records = [], defs = [], model = [];
   const ent = (type, layer, sub, ...a) => tag(0, type, 5, handle(), 330, '17', 100, 'AcDbEntity', 8, layer, 100, sub, ...a);
   const mtext = (value, x, y, h, layer, attach) => ent('MTEXT', layer, 'AcDbMText', 10, n(x), 20, n(y), 30, 0, 40, n(h), 41, 0, 71, attach, 72, 1, 1, cad(value), 7, 'ROMANS');
-  const line = (x, y, ex, ey, layer) => ent('LINE', layer, 'AcDbLine', 10, n(x), 20, n(y), 30, 0, 11, n(ex), 21, n(ey), 31, 0);
+  const line = (x, y, ex, ey, layer) => ent('LWPOLYLINE', layer, 'AcDbPolyline', 90, 2, 70, 0, 10, n(x), 20, n(y), 10, n(ex), 20, n(ey));
   const seen = new Set();
   for (const b of list) {
     if (seen.has(b.name)) continue;

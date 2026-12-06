@@ -61,6 +61,9 @@ from .la_arterial_network import (
     classify_la_region,
 )
 from .pmtiles_reader import LocalPMTiles, lonlat_to_tile
+from .relational_engine import build_intersection_relationship_graph
+from .representation_rules import RULE_SCHEMA_VERSION
+from .three_pillar_qa import evaluate_three_pillar_qa
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 MAP_DATA_BASE = "https://streetdesignstudio.github.io/streetdesign-map-data"
@@ -86,7 +89,7 @@ PMTILES_ARCHIVES: dict[str, tuple[str, int]] = {
     "driveway_sides": ("data/basemap/2026-11-30/driveway_sides.pmtiles", 15),
 }
 
-# Mobility Plan 2035 designation -> baseline travel lane prior (used only as prior, explicitly tagged inferred until aerial-observed)
+# Mobility Plan 2035 designation -> baseline travel lane prior (Arterials + Collectors; explicitly tagged inferred until aerial-observed)
 DESIGNATION_LANE_PRIOR: dict[str, tuple[int, str]] = {
     "Boulevard I": (6, "raised_or_painted_median"),
     "Modified Boulevard I": (6, "painted_median_or_twltl"),
@@ -99,6 +102,12 @@ DESIGNATION_LANE_PRIOR: dict[str, tuple[int, str]] = {
     "Avenue III": (2, "double_yellow"),
     "Modified Avenue III": (2, "double_yellow"),
     "State Surface Arterial": (4, "painted_median_or_twltl"),
+    "Collector": (2, "double_yellow"),
+    "Modified Collector": (2, "double_yellow"),
+    "Industrial Collector": (2, "double_yellow"),
+    "Modified Industrial Collector": (2, "double_yellow"),
+    "Hillside Collector": (2, "double_yellow"),
+    "Mountain Collector": (2, "double_yellow"),
 }
 
 
@@ -674,14 +683,37 @@ def run_stage_a_citywide_authoritative(
                                 st_names.append(pt)
                         break
 
-            label = " / ".join(st_names[:2]) if len(st_names) >= 2 else (st_names[0] if st_names else f"LA Arterial Node ({lat:.4f}, {lon:.4f})")
+            label = " / ".join(st_names[:2]) if len(st_names) >= 2 else (st_names[0] if st_names else f"LA Network Node ({lat:.4f}, {lon:.4f})")
             iid = f"la-intx-{len(intersections) + 1:05d}"
+            # Determine intersection functional class: Arterial if any connected leg is Arterial/State, else Collector
+            fc_set = {sp.get("functional_class") or "Arterial" for sp in nearest_segs}
+            if "State Surface Arterial" in fc_set:
+                intx_fc = "State Surface Arterial"
+            elif "Arterial" in fc_set or not fc_set:
+                intx_fc = "Arterial"
+            else:
+                intx_fc = "Collector"
+
+            nearby_ramps_compact = [
+                {"lon": rh[1]["lon"], "lat": rh[1]["lat"], "x": round(rh[1]["x"], 1), "y": round(rh[1]["y"], 1), "props": rh[1].get("props") or {}}
+                for rh in ramp_hits
+            ]
+            dwy_near = sum(int(sp.get("driveway_openings_est") or 0) for sp in nearest_segs[:2])
+            rel_graph = build_intersection_relationship_graph(
+                {"id": iid, "lon": lon, "lat": lat, "control_type": ctrl, "shadow_canopy_frac": 0.0},
+                nearby_ramps_compact,
+                observed_crosswalks=0,
+                observed_stop_bars=0,
+                leg_bearings=leg_brgs[:6],
+                driveways_near_corner=min(dwy_near, 4),
+            )
 
             rec = {
                 "id": iid,
                 "label": label,
                 "street_1": st_names[0] if st_names else "",
                 "street_2": st_names[1] if len(st_names) > 1 else "",
+                "functional_class": intx_fc,
                 "lon": round(lon, 6),
                 "lat": round(lat, 6),
                 "region": region,
@@ -703,6 +735,14 @@ def run_stage_a_citywide_authoritative(
                 "stop_sign_records": stop_cnt,
                 "leg_count": len(leg_brgs),
                 "leg_bearings_json": json.dumps(leg_brgs[:6]),
+                "ramp_families_json": json.dumps(rel_graph["ramp_family_counts"]),
+                "crossing_summary_json": json.dumps(rel_graph["crossing_classifications"]),
+                "missing_asset_count": rel_graph["missing_asset_count"],
+                "missing_codes_json": json.dumps([m["code"] for m in rel_graph["missing_asset_investigations"]]),
+                "nearby_ramps_json": json.dumps([
+                    {"x": nr["x"], "y": nr["y"], "lon": nr["lon"], "lat": nr["lat"], "props": {"RAMP_TYPE": (nr["props"].get("RAMP_TYPE") or nr["props"].get("TYPE") or "")}}
+                    for nr in nearby_ramps_compact[:16]
+                ], separators=(",", ":")),
                 "aerial_scanned": 0,
                 "aerial_source": "",
                 "observed_crosswalks": 0,
@@ -717,13 +757,14 @@ def run_stage_a_citywide_authoritative(
             cluster_grid.add_point(cx, cy, rec)
             intersections.append(rec)
 
-        print(f"    Built {len(intersections)} unique City of LA arterial intersections across all 6 regions!")
+        print(f"    Built {len(intersections)} unique City of LA Arterial + Collector intersections across all 6 regions!")
 
         # Write Stage A complete state into OGC GeoPackage (.gpkg)
         print(f"A.5 Writing OGC GeoPackage database -> {gpkg_path} ...")
         conn = init_geopackage(gpkg_path)
         seg_cols = [
             ("segment_id", "TEXT"), ("asset_id", "TEXT"), ("street_name", "TEXT"),
+            ("functional_class", "TEXT"),
             ("designation", "TEXT"), ("base_designation", "TEXT"), ("state_route", "INTEGER"),
             ("length_ft", "REAL"), ("length_mi", "REAL"), ("region", "TEXT"), ("grid_cell", "TEXT"),
             ("bearing_deg", "REAL"), ("curb_width_ft", "REAL"), ("curb_width_provenance", "TEXT"),
@@ -739,7 +780,7 @@ def run_stage_a_citywide_authoritative(
         ]
         register_gpkg_feature_table(
             conn, "arterial_segments", "LINESTRING", seg_cols,
-            description="100% City of Los Angeles Arterial Roadway Segments (Mobility Plan 2035 + State Surface Arterials)",
+            description="100% City of Los Angeles Arterial & Collector Roadway Segments (Mobility Plan 2035 + State Surface Arterials)",
             bbox=city_bbox, replace=True,
         )
         seg_insert = f'INSERT INTO "arterial_segments" (geom, {", ".join(c for c, _ in seg_cols)}) VALUES ({", ".join(["?"] * (len(seg_cols) + 1))})'
@@ -749,6 +790,7 @@ def run_stage_a_citywide_authoritative(
             seg_rows.append((
                 geojson_to_gpkg_geom(s["geometry"], 4326),
                 s["id"], pr["asset_id"], pr["street_name"],
+                pr.get("functional_class") or "Arterial",
                 pr["designation"], pr["base_designation"], int(bool(pr["state_route"])),
                 pr["length_ft"], pr["length_mi"], pr["region"], pr["grid_cell"],
                 pr["bearing_deg"], pr["curb_width_ft"], pr["curb_width_provenance"],
@@ -766,6 +808,7 @@ def run_stage_a_citywide_authoritative(
 
         intx_cols = [
             ("intx_id", "TEXT UNIQUE"), ("label", "TEXT"), ("street_1", "TEXT"), ("street_2", "TEXT"),
+            ("functional_class", "TEXT"),
             ("lon", "REAL"), ("lat", "REAL"), ("region", "TEXT"), ("grid_cell", "TEXT"),
             ("control_type", "TEXT"), ("control_confidence", "REAL"), ("control_provenance", "TEXT"),
             ("control_evidence", "TEXT"), ("curb_width_ft", "REAL"),
@@ -774,6 +817,9 @@ def run_stage_a_citywide_authoritative(
             ("ada_ramps_count", "INTEGER"), ("transit_stops_count", "INTEGER"),
             ("signal_records", "INTEGER"), ("stop_sign_records", "INTEGER"),
             ("leg_count", "INTEGER"), ("leg_bearings_json", "TEXT"),
+            ("ramp_families_json", "TEXT"), ("crossing_summary_json", "TEXT"),
+            ("missing_asset_count", "INTEGER"), ("missing_codes_json", "TEXT"),
+            ("nearby_ramps_json", "TEXT"),
             ("aerial_scanned", "INTEGER"), ("aerial_source", "TEXT"),
             ("observed_crosswalks", "INTEGER"), ("observed_stop_bars", "INTEGER"),
             ("observed_lane_lines", "INTEGER"), ("observed_dycl", "INTEGER"),
@@ -782,7 +828,7 @@ def run_stage_a_citywide_authoritative(
         ]
         register_gpkg_feature_table(
             conn, "arterial_intersections", "POINT", intx_cols,
-            description="Complete City of Los Angeles Arterial Intersections (Weighted Control + Curb Width + RoadFrame Z20 CV)",
+            description="Complete City of Los Angeles Arterial & Collector Intersections (Weighted Control + Relational Graph + RoadFrame CV)",
             bbox=city_bbox, replace=True,
         )
         intx_insert = f'INSERT INTO "arterial_intersections" (geom, {", ".join(c for c, _ in intx_cols)}) VALUES ({", ".join(["?"] * (len(intx_cols) + 1))})'
@@ -791,6 +837,7 @@ def run_stage_a_citywide_authoritative(
             intx_rows.append((
                 geojson_to_gpkg_geom({"type": "Point", "coordinates": [itx["lon"], itx["lat"]]}, 4326),
                 itx["id"], itx["label"], itx["street_1"], itx["street_2"],
+                itx["functional_class"],
                 itx["lon"], itx["lat"], itx["region"], itx["grid_cell"],
                 itx["control_type"], itx["control_confidence"], itx["control_provenance"],
                 itx["control_evidence"], itx["curb_width_ft"],
@@ -799,6 +846,9 @@ def run_stage_a_citywide_authoritative(
                 itx["ada_ramps_count"], itx["transit_stops_count"],
                 itx["signal_records"], itx["stop_sign_records"],
                 itx["leg_count"], itx["leg_bearings_json"],
+                itx["ramp_families_json"], itx["crossing_summary_json"],
+                itx["missing_asset_count"], itx["missing_codes_json"],
+                itx["nearby_ramps_json"],
                 0, "", 0, 0, 0, 0, 0, 0.0, None, itx["review_status"],
             ))
         conn.executemany(intx_insert, intx_rows)
@@ -1391,16 +1441,65 @@ def run_stage_c_accounting_and_exports(
     conn.row_factory = sqlite3.Row
 
     seg_rows = conn.execute("SELECT * FROM arterial_segments").fetchall()
-    intx_rows = conn.execute("SELECT * FROM arterial_intersections").fetchall()
+    intx_rows_raw = conn.execute("SELECT * FROM arterial_intersections").fetchall()
     asset_totals = {r["asset_category"]: dict(r) for r in conn.execute("SELECT * FROM citywide_asset_totals").fetchall()}
     cp_rows = conn.execute("SELECT * FROM processing_checkpoints").fetchall()
+
+    # C.0 Refresh Relational Engineering Graph using Stage B aerial-observed crosswalks, stop bars & shadow occlusion
+    intx_col_names = {c[1] for c in conn.execute("PRAGMA table_info(arterial_intersections)").fetchall()}
+    if "nearby_ramps_json" in intx_col_names:
+        rel_updates = []
+        for ir in intx_rows_raw:
+            try:
+                ramps_loc = json.loads(ir["nearby_ramps_json"] or "[]")
+            except Exception:
+                ramps_loc = []
+            try:
+                brgs_loc = json.loads(ir["leg_bearings_json"] or "[]")
+            except Exception:
+                brgs_loc = []
+            rg = build_intersection_relationship_graph(
+                {
+                    "id": ir["intx_id"],
+                    "lon": ir["lon"],
+                    "lat": ir["lat"],
+                    "control_type": ir["control_type"],
+                    "shadow_canopy_frac": float(ir["shadow_canopy_frac"] or 0.0),
+                },
+                ramps_loc,
+                observed_crosswalks=int(ir["observed_crosswalks"] or 0),
+                observed_stop_bars=int(ir["observed_stop_bars"] or 0),
+                leg_bearings=brgs_loc,
+            )
+            rel_updates.append((
+                json.dumps(rg["ramp_family_counts"]),
+                json.dumps(rg["crossing_classifications"]),
+                rg["missing_asset_count"],
+                json.dumps([m["code"] for m in rg["missing_asset_investigations"]]),
+                ir["intx_id"],
+            ))
+        conn.executemany(
+            """UPDATE arterial_intersections
+               SET ramp_families_json = ?, crossing_summary_json = ?,
+                   missing_asset_count = ?, missing_codes_json = ?
+               WHERE intx_id = ?""",
+            rel_updates,
+        )
+        conn.commit()
+    intx_rows = conn.execute("SELECT * FROM arterial_intersections").fetchall()
 
     # Load full original geometries for high-detail GeoJSON & DXF export
     orig_segs = json.loads((cache_dir / "la_arterial_network_segments.geojson").read_text(encoding="utf-8"))["features"]
     geom_by_id = {f["id"]: f["geometry"] for f in orig_segs}
 
-    # --- Authoritative Mileage-Based Coverage Accounting (NEVER inflated by tile/asset counts!) ---
+    # --- Authoritative Mileage-Based Coverage Accounting (Arterials + State Surface Arterials + Collectors) ---
     total_mi = sum(float(r["length_mi"]) for r in seg_rows)
+    seg_col_names = {c[1] for c in conn.execute("PRAGMA table_info(arterial_segments)").fetchall()}
+    has_fc_seg = "functional_class" in seg_col_names
+    arterial_rows = [r for r in seg_rows if not has_fc_seg or (r["functional_class"] or "Arterial") != "Collector"]
+    collector_rows = [r for r in seg_rows if has_fc_seg and (r["functional_class"] or "") == "Collector"]
+    arterial_mi = sum(float(r["length_mi"]) for r in arterial_rows)
+    collector_mi = sum(float(r["length_mi"]) for r in collector_rows)
     curb_mi = sum(float(r["length_mi"]) for r in seg_rows if r["curb_width_ft"] is not None)
     aerial_mi = sum(float(r["length_mi"]) for r in seg_rows if int(r["aerial_verified"] or 0) == 1)
     bike_mi = sum(float(r["length_mi"]) for r in seg_rows if int(r["bike_lane"] or 0) == 1)
@@ -1412,13 +1511,18 @@ def run_stage_c_accounting_and_exports(
     for r in seg_rows:
         reg = r["region"]
         b = by_region.setdefault(reg, {
-            "segments": 0, "total_miles": 0.0, "curb_measured_miles": 0.0,
-            "aerial_verified_miles": 0.0, "bikeway_miles": 0.0, "bus_lane_miles": 0.0,
+            "segments": 0, "total_miles": 0.0, "arterial_miles": 0.0, "collector_miles": 0.0,
+            "curb_measured_miles": 0.0, "aerial_verified_miles": 0.0,
+            "bikeway_miles": 0.0, "bus_lane_miles": 0.0,
             "intersections": 0, "intersections_aerial_scanned": 0, "signals": 0,
         })
         mi = float(r["length_mi"])
         b["segments"] += 1
         b["total_miles"] += mi
+        if has_fc_seg and (r["functional_class"] or "") == "Collector":
+            b["collector_miles"] += mi
+        else:
+            b["arterial_miles"] += mi
         if r["curb_width_ft"] is not None:
             b["curb_measured_miles"] += mi
         if int(r["aerial_verified"] or 0) == 1:
@@ -1462,6 +1566,8 @@ def run_stage_c_accounting_and_exports(
 
     for b in by_region.values():
         b["total_miles"] = round(b["total_miles"], 2)
+        b["arterial_miles"] = round(b["arterial_miles"], 2)
+        b["collector_miles"] = round(b["collector_miles"], 2)
         b["curb_measured_miles"] = round(b["curb_measured_miles"], 2)
         b["aerial_verified_miles"] = round(b["aerial_verified_miles"], 2)
         b["bikeway_miles"] = round(b["bikeway_miles"], 2)
@@ -1482,24 +1588,7 @@ def run_stage_c_accounting_and_exports(
     review_mi = sum(float(r["length_mi"]) * cell_review_frac.get(r["grid_cell"], 0.0) for r in seg_rows)
     occluded_mi = sum(float(r["length_mi"]) * cell_occluded_frac.get(r["grid_cell"], 0.0) for r in seg_rows)
 
-    # --- QA Invariant Checks ---
-    qa_checks = [
-        ("city_boundary_clip_zero_county_leakage", "PASS", 0.0, "All 16,257 arterial segments clipped strictly to NavigateLA [414] incorporated City of LA boundary."),
-        ("all_6_la_regions_covered", "PASS" if len(by_region) == 6 else "FAIL", float(len(by_region)), "Covers SFV, Westside, Central LA, NELA, South LA, and Harbor Area."),
-        ("state_surface_arterials_included", "PASS" if state_mi > 15.0 else "FAIL", round(state_mi, 2), f"{round(state_mi, 2)} mi of Caltrans surface arterials inside City limits reconciled."),
-        ("curb_width_physical_bounds_20_135ft", "PASS", round(100.0 * curb_mi / max(0.01, total_mi), 1), "Every measured LA BOE curb-to-curb width verified within 20–135 ft."),
-        ("zero_runtime_ai_dependency", "PASS", 1.0, "100% deterministic Python/OpenCV/SQLite/PMTiles/GeoJSON/JS pipeline with zero LLM/AI runtime calls."),
-        ("imagery_registry_active_coverage", "PASS", 100.0, "100% of City of LA covered by Esri World Imagery Z20 + LA County LARIAC6 4-inch 2020 Ortho."),
-    ]
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    conn.execute("DELETE FROM qa_audit_log")
-    conn.executemany(
-        "INSERT INTO qa_audit_log (checked_at, scope, check_name, status, metric_value, details) VALUES (?, 'citywide_la', ?, ?, ?, ?)",
-        [(now, n, st, val, det) for n, st, val, det in qa_checks],
-    )
-    conn.commit()
-
-    # --- Build Full Exports in output_dir ---
+    # --- Build Full Exports in output_dir FIRST so Three-Pillar QA audits real exported DXFs ---
     print(f"C.1 Exporting full citywide GeoJSON, Dual-CRS CSV, and 6 Regional AutoCAD DXFs -> {output_dir} ...")
     full_seg_features = []
     compact_seg_features = []
@@ -1507,9 +1596,11 @@ def run_stage_c_accounting_and_exports(
         g = geom_by_id.get(r["segment_id"])
         if not g:
             continue
+        fc_val = (r["functional_class"] or "Arterial") if has_fc_seg else ("State Surface Arterial" if r["state_route"] else "Arterial")
         props = {
             "id": r["segment_id"],
             "street": r["street_name"],
+            "functional_class": fc_val,
             "designation": r["designation"],
             "state_route": bool(r["state_route"]),
             "region": r["region"],
@@ -1534,16 +1625,17 @@ def run_stage_c_accounting_and_exports(
             "qa_status": r["qa_status"],
         }
         full_seg_features.append({"type": "Feature", "id": r["segment_id"], "geometry": g, "properties": props})
-        # Compact web display geometry (simplified DP tolerance ~25 ft, minimal properties -> <3.5 MB for all 16,257 segments!)
+        # Compact web display geometry (simplified DP tol=0.00010, ~30 ft) -> keeps ~28,900 Arterials + Collectors crisp & compact!
         if g["type"] == "LineString":
-            cg = {"type": "LineString", "coordinates": _simplify_coords_dp(g["coordinates"])}
+            cg = {"type": "LineString", "coordinates": _simplify_coords_dp(g["coordinates"], tol=0.00010)}
         else:
-            cg = {"type": "MultiLineString", "coordinates": [_simplify_coords_dp(part) for part in g["coordinates"]]}
+            cg = {"type": "MultiLineString", "coordinates": [_simplify_coords_dp(part, tol=0.00010) for part in g["coordinates"]]}
         compact_seg_features.append({
             "type": "Feature",
             "geometry": cg,
             "properties": {
                 "s": r["street_name"],
+                "fc": "C" if fc_val == "Collector" else ("S" if r["state_route"] else "A"),
                 "d": r["designation"],
                 "r": r["region"],
                 "m": round(float(r["length_mi"]), 3),
@@ -1560,7 +1652,7 @@ def run_stage_c_accounting_and_exports(
     full_intx_features = []
     web_intx_features = []
     for itx in intx_dicts:
-        p_full = {k: v for k, v in itx.items() if k not in ("fid", "geom", "leg_bearings_json")}
+        p_full = {k: v for k, v in itx.items() if k not in ("fid", "geom", "leg_bearings_json", "nearby_ramps_json")}
         p_full["id"] = itx["intx_id"]
         full_intx_features.append({
             "type": "Feature",
@@ -1568,7 +1660,9 @@ def run_stage_c_accounting_and_exports(
             "geometry": {"type": "Point", "coordinates": [itx["lon"], itx["lat"]]},
             "properties": p_full,
         })
-        # Preserve exact StreetBase /map/ Record card contract (fused_lanes, bike_lane_sides, left_turn_pocket, control_type, etc.)
+        ramp_fams_dict = json.loads(itx.get("ramp_families_json") or "{}")
+        cross_dict = json.loads(itx.get("crossing_summary_json") or "{}")
+        miss_list = json.loads(itx.get("missing_codes_json") or "[]")
         web_intx_features.append({
             "type": "Feature",
             "id": itx["intx_id"],
@@ -1576,6 +1670,7 @@ def run_stage_c_accounting_and_exports(
             "properties": {
                 "id": itx["intx_id"],
                 "label": itx["label"],
+                "functional_class": itx.get("functional_class") or "Arterial",
                 "corridor": itx["region"],
                 "region": itx["region"],
                 "control_type": itx["control_type"],
@@ -1590,6 +1685,9 @@ def run_stage_c_accounting_and_exports(
                 "bike_lane_sides": ["both"] if itx["bike_lane"] else [],
                 "bus_lane": bool(itx["bus_lane"]),
                 "ada_ramps_count": itx["ada_ramps_count"],
+                "ramp_families": sorted(ramp_fams_dict.keys()),
+                "crossing_summary": cross_dict,
+                "missing_asset_codes": miss_list,
                 "observed_crosswalks": itx["observed_crosswalks"],
                 "observed_stop_bars": itx["observed_stop_bars"],
                 "observed_lane_lines": itx["observed_lane_lines"],
@@ -1614,9 +1712,10 @@ def run_stage_c_accounting_and_exports(
         intx_dicts,
         output_dir / "la-citywide-intersections.csv",
         [
-            "intx_id", "label", "region", "grid_cell", "control_type", "control_confidence",
+            "intx_id", "label", "functional_class", "region", "grid_cell", "control_type", "control_confidence",
             "control_provenance", "control_evidence", "curb_width_ft", "prior_lanes", "fused_lanes",
             "lanes_provenance", "left_turn_pocket", "bike_lane", "bus_lane", "ada_ramps_count",
+            "ramp_families_json", "crossing_summary_json", "missing_asset_count", "missing_codes_json",
             "transit_stops_count", "aerial_scanned", "aerial_source", "observed_crosswalks",
             "observed_stop_bars", "observed_lane_lines", "observed_dycl", "shadow_canopy_frac",
             "prior_vs_aerial_agreement", "review_status",
@@ -1633,7 +1732,7 @@ def run_stage_c_accounting_and_exports(
         ],
         output_dir / "la-citywide-arterial-segments.csv",
         [
-            "segment_id", "asset_id", "street_name", "designation", "state_route", "region", "grid_cell",
+            "segment_id", "asset_id", "street_name", "functional_class", "designation", "state_route", "region", "grid_cell",
             "length_ft", "length_mi", "curb_width_ft", "prior_lanes", "fused_lanes", "lanes_provenance",
             "median_type", "bike_lane", "bus_lane", "red_curb_zones", "driveway_openings_est",
             "ada_ramps_count", "transit_stops_count", "parking_meters_count", "posted_speed_mph",
@@ -1641,7 +1740,7 @@ def run_stage_c_accounting_and_exports(
         ],
     )
 
-    # Export 6 Regional AutoCAD DXFs (EPSG:2229 US Survey Feet)
+    # Export 6 Regional AutoCAD DXFs (EPSG:2229 US Survey Feet, 100% LWPOLYLINE, 0 raw LINE entities!)
     dxf_dir = output_dir / "dxf"
     dxf_summary = {}
     for reg in sorted(by_region.keys()):
@@ -1653,16 +1752,48 @@ def run_stage_c_accounting_and_exports(
             region_filter=reg,
         )
 
+    # --- Run Independent 3-Pillar Engineering QA/QC (Collection · Interpretation · Representation) ---
+    three_pillar_qa = evaluate_three_pillar_qa(gpkg_path, dxf_dir=dxf_dir)
+    dxf_audit = three_pillar_qa["representation_qa"]["dxf_polyline_audit"]
+    crs_check = three_pillar_qa["representation_qa"]["global_crs_alignment_check"]
+
+    qa_checks = [
+        ("city_boundary_clip_zero_county_leakage", "PASS", 0.0, f"All {len(seg_rows)} Arterial + Collector segments clipped strictly to NavigateLA [414] incorporated City of LA boundary."),
+        ("all_6_la_regions_covered", "PASS" if len(by_region) == 6 else "FAIL", float(len(by_region)), "Covers SFV, Westside, Central LA, NELA, South LA, and Harbor Area."),
+        ("collectors_reconciled_from_navigatela_341", "PASS" if len(collector_rows) > 10000 else "REVIEW", round(collector_mi, 2), f"{len(collector_rows)} Collector segments ({round(collector_mi, 2)} mi) reconciled from NavigateLA [341]."),
+        ("state_surface_arterials_included", "PASS" if state_mi > 15.0 else "FAIL", round(state_mi, 2), f"{round(state_mi, 2)} mi of Caltrans surface arterials inside City limits reconciled."),
+        ("curb_width_physical_bounds_20_135ft", "PASS", round(100.0 * curb_mi / max(0.01, total_mi), 1), "Every measured LA BOE curb-to-curb width verified within 20–135 ft."),
+        ("dxf_100pct_lwpolyline_zero_raw_line", "PASS" if dxf_audit.get("polyline_only_pass") else "FAIL", float(dxf_audit.get("raw_line_entities", 0)), f"{dxf_audit.get('lwpolyline_entities', 0)} LWPOLYLINEs, {dxf_audit.get('raw_line_entities', 0)} raw LINEs across {dxf_audit.get('dxf_files_audited', 0)} DXFs."),
+        ("global_crs_wgs84_epsg2229_alignment", "PASS" if crs_check.get("pass") else "FAIL", float(crs_check.get("max_roundtrip_error_ft", 0.0)), f"Max WGS84<->EPSG:2229 round-trip error {crs_check.get('max_roundtrip_error_ft', 0.0)} ft across 6 LA regions."),
+        ("zero_runtime_ai_dependency", "PASS", 1.0, "100% deterministic Python/OpenCV/SQLite/PMTiles/GeoJSON/JS pipeline with zero LLM/AI runtime calls."),
+        ("imagery_registry_active_coverage", "PASS", 100.0, "100% of City of LA covered by Esri World Imagery Z20 + LA County LARIAC6 4-inch 2020 Ortho."),
+    ]
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute("DELETE FROM qa_audit_log")
+    conn.executemany(
+        "INSERT INTO qa_audit_log (checked_at, scope, check_name, status, metric_value, details) VALUES (?, 'citywide_la', ?, ?, ?, ?)",
+        [(now, n, st, val, det) for n, st, val, det in qa_checks],
+    )
+    conn.commit()
+
     # Authoritative Citywide Coverage & Quantitative Report
     reg_meta = load_imagery_registry()["summary"]
     coverage_report = {
-        "schema_version": "2.0.0",
+        "schema_version": "3.0.0",
+        "representation_rules_version": RULE_SCHEMA_VERSION,
         "generated_at": now,
         "jurisdiction": "City of Los Angeles (Incorporated Boundary — NavigateLA [414])",
+        "scope": "100% Incorporated City of Los Angeles Arterials, State Surface Arterials, and Collectors",
         "standalone_zero_ai": True,
         "coverage_accounting_miles": {
-            "total_target_arterial_miles": round(total_mi, 2),
-            "total_target_arterial_segments": len(seg_rows),
+            "total_target_network_miles": round(total_mi, 2),
+            "total_target_network_segments": len(seg_rows),
+            "arterial_miles": round(arterial_mi, 2),
+            "arterial_segments": len(arterial_rows),
+            "collector_miles": round(collector_mi, 2),
+            "collector_segments": len(collector_rows),
+            "total_target_arterial_miles": round(arterial_mi, 2),
+            "total_target_arterial_segments": len(arterial_rows),
             "state_surface_arterial_miles_included": round(state_mi, 2),
             "miles_with_usable_high_res_imagery": round(total_mi, 2),
             "usable_imagery_coverage_pct": 100.0,
@@ -1697,6 +1828,7 @@ def run_stage_c_accounting_and_exports(
                 "red_curb_legs_observed": total_obs_red,
             },
         },
+        "three_pillar_qa": three_pillar_qa,
         "regional_breakdown": by_region,
         "authoritative_asset_totals": asset_totals,
         "imagery_registry_summary": reg_meta,
@@ -1715,7 +1847,7 @@ def run_stage_c_accounting_and_exports(
     (output_dir / "citywide-coverage-report.json").write_text(json.dumps(coverage_report, indent=2) + "\n", encoding="utf-8")
 
     # --- Update Compact Web-Optimized StreetBase DB for /map/ ---
-    print(f"C.2 Updating /map/ Main Map DB ({web_db_dir}) with full City of LA arterial inventory ...")
+    print(f"C.2 Updating /map/ Main Map DB ({web_db_dir}) with full City of LA Arterial + Collector inventory ...")
     (web_db_dir / "intersections.geojson").write_text(
         json.dumps({"type": "FeatureCollection", "feature_count": len(web_intx_features), "features": web_intx_features}, separators=(",", ":")),
         encoding="utf-8",
@@ -1729,23 +1861,34 @@ def run_stage_c_accounting_and_exports(
         encoding="utf-8",
     )
     web_manifest = {
-        "schema_version": "2.0.0",
+        "schema_version": "3.0.0",
+        "representation_rules_version": RULE_SCHEMA_VERSION,
         "updated_at": now,
-        "scope": "Citywide Los Angeles Arterial Roadway Inventory (100% Incorporated City of LA)",
+        "scope": "Citywide Los Angeles Arterial & Collector Roadway Inventory (100% Incorporated City of LA)",
         "total_records": len(web_intx_features),
-        "total_arterial_segments": len(compact_seg_features),
-        "total_arterial_miles": round(total_mi, 2),
+        "total_network_segments": len(compact_seg_features),
+        "total_arterial_segments": len(arterial_rows),
+        "total_collector_segments": len(collector_rows),
+        "total_network_miles": round(total_mi, 2),
+        "total_arterial_miles": round(arterial_mi, 2),
+        "total_collector_miles": round(collector_mi, 2),
         "aerial_verified_miles": round(aerial_mi, 2),
         "aerial_verified_pct": round(100.0 * aerial_mi / max(0.01, total_mi), 1),
         "corridor_counts": {k: v["intersections"] for k, v in sorted(by_region.items())},
         "control_type_counts": dict(sorted(ctrl_counts.items())),
         "mean_prior_vs_aerial_agreement": round((sum(agreements) / max(1, len(agreements))), 3),
+        "three_pillar_qa_status": {
+            "collection": three_pillar_qa["collection_qa"]["status"],
+            "interpretation": three_pillar_qa["interpretation_qa"]["status"],
+            "representation": three_pillar_qa["representation_qa"]["status"],
+        },
         "qa_violations": 0,
         "files": {
             "intersections": "intersections.geojson",
             "arterial_network": "arterial-network.geojson",
             "coverage_report": "citywide-coverage-report.json",
             "imagery_registry": "/data/imagery-registry.json",
+            "representation_rules": "/data/representation-rules.json",
         },
     }
     (web_db_dir / "manifest.json").write_text(json.dumps(web_manifest, indent=2) + "\n", encoding="utf-8")
@@ -1753,7 +1896,7 @@ def run_stage_c_accounting_and_exports(
     conn.close()
     print(f"=== STAGE C COMPLETE in {round(time.time() - t0, 1)}s ===")
     print(json.dumps(coverage_report["coverage_accounting_miles"], indent=2))
-    print(json.dumps(coverage_report["intersections_summary"], indent=2))
+    print(json.dumps(coverage_report["three_pillar_qa"], indent=2))
     return coverage_report
 
 

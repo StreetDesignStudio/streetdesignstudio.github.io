@@ -197,6 +197,15 @@ def build_authoritative_la_arterial_network(
         cache_path=cdir / "la_arterials_342.json",
     )
 
+    print("2b. Fetching 100% of City of Los Angeles Collector roadways (NavigateLA [341] Mobility Plan 2035) ...")
+    col_raw = fetch_arcgis_layer_all(
+        341,
+        where="Street_Designation LIKE '%Collector%'",
+        out_fields="AutoID,OBJECTID,ASSETID,TDIR,STNAME,STSFX,SFXDIR,TYPE,MODIFIED,Street_Designation,Street_Designation_WO_Mod",
+        page_size=4000,
+        cache_path=cdir / "la_collectors_341.json",
+    )
+
     print("3. Fetching State Highways (NavigateLA [345]) to reconcile state-maintained surface arterials inside City limits ...")
     state_raw = fetch_arcgis_layer_all(
         345,
@@ -214,64 +223,73 @@ def build_authoritative_la_arterial_network(
     seen_asset_ids: set[str] = set()
     by_designation: Counter[str] = Counter()
     miles_by_designation: Counter[str] = Counter()
+    by_func_class: Counter[str] = Counter()
+    miles_by_func_class: Counter[str] = Counter()
     by_region: Counter[str] = Counter()
     miles_by_region: Counter[str] = Counter()
     outside_dropped = 0
 
-    # Process all NavigateLA [342] City of LA arterial segments
-    for f in art_raw:
-        g = f.get("geometry")
-        if not g:
-            continue
-        pr = f.get("properties") or {}
-        aid = str(pr.get("ASSETID") or pr.get("OBJECTID") or "")
-        if aid and aid in seen_asset_ids:
-            continue
-        length_ft, mid = _geom_length_ft_and_mid(g)
-        if not mid or length_ft < 1.0:
-            continue
-        shp = shape(g)
-        if not city_prep.intersects(shp):
-            outside_dropped += 1
-            continue
-        if aid:
-            seen_asset_ids.add(aid)
+    def _ingest_centerlines(raw_list: list[dict[str, Any]], *, func_class: str, id_prefix: str, source_lbl: str) -> None:
+        nonlocal outside_dropped
+        for f in raw_list:
+            g = f.get("geometry")
+            if not g:
+                continue
+            pr = f.get("properties") or {}
+            aid = str(pr.get("ASSETID") or pr.get("OBJECTID") or pr.get("AutoID") or "")
+            if aid and aid in seen_asset_ids:
+                continue
+            length_ft, mid = _geom_length_ft_and_mid(g)
+            if not mid or length_ft < 1.0:
+                continue
+            shp = shape(g)
+            if not city_prep.intersects(shp):
+                outside_dropped += 1
+                continue
+            if aid:
+                seen_asset_ids.add(aid)
 
-        desig = str(pr.get("Street_Designation") or pr.get("Street_Designation_WO_Mod") or "Arterial").strip()
-        base_desig = str(pr.get("Street_Designation_WO_Mod") or desig).strip()
-        sname = _build_street_name(pr)
-        region = classify_la_region(mid[0], mid[1])
-        # Assign deterministic 0.025° (~1.5 mi) geographic grid cell ID for resumable batch processing
-        cell_id = f"LA_{int(math.floor((mid[0] + 119.0) / 0.025)):02d}_{int(math.floor((mid[1] - 33.6) / 0.025)):02d}"
-        miles = length_ft / 5280.0
+            desig = str(pr.get("Street_Designation") or pr.get("Street_Designation_WO_Mod") or func_class).strip()
+            base_desig = str(pr.get("Street_Designation_WO_Mod") or desig).strip()
+            sname = _build_street_name(pr)
+            region = classify_la_region(mid[0], mid[1])
+            cell_id = f"LA_{int(math.floor((mid[0] + 119.0) / 0.025)):02d}_{int(math.floor((mid[1] - 33.6) / 0.025)):02d}"
+            miles = length_ft / 5280.0
 
-        by_designation[desig] += 1
-        miles_by_designation[desig] += miles
-        by_region[region] += 1
-        miles_by_region[region] += miles
+            by_designation[desig] += 1
+            miles_by_designation[desig] += miles
+            by_func_class[func_class] += 1
+            miles_by_func_class[func_class] += miles
+            by_region[region] += 1
+            miles_by_region[region] += miles
 
-        segments.append({
-            "type": "Feature",
-            "id": f"la-art-{aid or len(segments)+1}",
-            "geometry": g,
-            "properties": {
-                "asset_id": aid,
-                "street_name": sname,
-                "designation": desig,
-                "base_designation": base_desig,
-                "modified": bool(pr.get("MODIFIED")),
-                "length_ft": round_half(length_ft),
-                "length_mi": round(miles, 4),
-                "region": region,
-                "grid_cell": cell_id,
-                "mid_lon": round(mid[0], 6),
-                "mid_lat": round(mid[1], 6),
-                "source": "LA BOE NavigateLA [342] Mobility Plan 2035",
-                "jurisdiction": "City of Los Angeles",
-                "state_route": False,
-                "authority_status": "authoritative",
-            },
-        })
+            segments.append({
+                "type": "Feature",
+                "id": f"{id_prefix}-{aid or len(segments)+1}",
+                "geometry": g,
+                "properties": {
+                    "asset_id": aid,
+                    "street_name": sname,
+                    "functional_class": func_class,
+                    "designation": desig,
+                    "base_designation": base_desig,
+                    "modified": bool(pr.get("MODIFIED")),
+                    "length_ft": round_half(length_ft),
+                    "length_mi": round(miles, 4),
+                    "region": region,
+                    "grid_cell": cell_id,
+                    "mid_lon": round(mid[0], 6),
+                    "mid_lat": round(mid[1], 6),
+                    "source": source_lbl,
+                    "jurisdiction": "City of Los Angeles",
+                    "state_route": False,
+                    "authority_status": "authoritative",
+                },
+            })
+
+    # Ingest 100% of Arterials [342] first, then 100% of Collectors [341] (deduplicated by ASSETID)
+    _ingest_centerlines(art_raw, func_class="Arterial", id_prefix="la-art", source_lbl="LA BOE NavigateLA [342] Mobility Plan 2035")
+    _ingest_centerlines(col_raw, func_class="Collector", id_prefix="la-col", source_lbl="LA BOE NavigateLA [341] Mobility Plan 2035 (Collectors)")
 
     # Reconcile state-maintained surface highways (exclude grade-separated freeways, keep surface state routes inside City limits)
     # Surface state routes in LA City: SR-1 (PCH/Lincoln/Sepulveda), SR-2 (Santa Monica Blvd), SR-27 (Topanga Cyn),
@@ -331,6 +349,8 @@ def build_authoritative_la_arterial_network(
             desig = "State Surface Arterial"
             by_designation[desig] += 1
             miles_by_designation[desig] += miles
+            by_func_class["State Surface Arterial"] += 1
+            miles_by_func_class["State Surface Arterial"] += miles
             by_region[region] += 1
             miles_by_region[region] += miles
             state_surface_added += 1
@@ -342,6 +362,7 @@ def build_authoritative_la_arterial_network(
                 "properties": {
                     "asset_id": f"SR-{pr.get('OBJECTID', state_surface_added)}-{idx_l}",
                     "street_name": name_raw.title() or "State Route",
+                    "functional_class": "State Surface Arterial",
                     "designation": desig,
                     "base_designation": desig,
                     "modified": False,
@@ -359,17 +380,26 @@ def build_authoritative_la_arterial_network(
             })
 
     total_miles = round(sum(miles_by_region.values()), 2)
+    arterial_miles = round(miles_by_func_class["Arterial"] + miles_by_func_class["State Surface Arterial"], 2)
+    collector_miles = round(miles_by_func_class["Collector"], 2)
     cells = sorted({s["properties"]["grid_cell"] for s in segments})
     summary = {
         "jurisdiction": "City of Los Angeles (Incorporated Boundary — NavigateLA [414])",
+        "scope": "All Incorporated City of LA Arterials + State Surface Arterials + Collectors",
         "city_bbox_wgs84": city_bbox,
         "city_polygon_parts": len(city_poly.geoms) if hasattr(city_poly, "geoms") else 1,
-        "total_arterial_segments": len(segments),
-        "total_arterial_miles": total_miles,
+        "total_network_segments": len(segments),
+        "total_network_miles": total_miles,
+        "total_arterial_segments": by_func_class["Arterial"] + by_func_class["State Surface Arterial"],
+        "total_arterial_miles": arterial_miles,
+        "total_collector_segments": by_func_class["Collector"],
+        "total_collector_miles": collector_miles,
         "state_surface_arterial_segments_added": state_surface_added,
         "state_surface_arterial_miles_added": round(state_surface_miles, 2),
         "segments_outside_city_dropped": outside_dropped,
         "processing_grid_cells": len(cells),
+        "segments_by_functional_class": dict(sorted(by_func_class.items())),
+        "miles_by_functional_class": {k: round(v, 2) for k, v in sorted(miles_by_func_class.items())},
         "segments_by_designation": dict(sorted(by_designation.items())),
         "miles_by_designation": {k: round(v, 2) for k, v in sorted(miles_by_designation.items())},
         "segments_by_region": dict(sorted(by_region.items())),

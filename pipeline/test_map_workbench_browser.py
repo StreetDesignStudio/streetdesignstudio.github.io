@@ -208,12 +208,30 @@ window.maplibregl = {
                 self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "true")
                 self.assertIn("Main Map DB", page.locator("#map-task-status").inner_text())
 
-                # 4.6 Verify Centralized Imagery Registry & uncluttered collapsed Advanced Imagery drawer
+                # 4.6 Verify Centralized Imagery Registry, left #panel mount (zero map shift), Rules v2.0.0 & 3-Pillar QA
                 page.wait_for_selector("#sds-imagery-panel", timeout=5000)
+                self.assertTrue(
+                    page.evaluate("Boolean(document.querySelector('#panel #sds-imagery-panel'))"),
+                    "#sds-imagery-panel must mount inside left #panel sidebar so expanding drawers never shifts the map",
+                )
                 self.assertFalse(
                     page.evaluate("document.getElementById('sds-advanced-imagery-drawer')?.open ?? true"),
                     "Advanced Imagery & QA drawer must stay collapsed by default",
                 )
+                map_top_before = page.evaluate("document.querySelector('#map, .maplibregl-map')?.getBoundingClientRect().top ?? -1")
+                page.locator("#sds-advanced-imagery-drawer summary").click()
+                page.wait_for_timeout(150)
+                map_top_after = page.evaluate("document.querySelector('#map, .maplibregl-map')?.getBoundingClientRect().top ?? -1")
+                self.assertLess(abs(map_top_after - map_top_before), 1.0, f"Opening drawer shifted map canvas! {map_top_before} -> {map_top_after}")
+                rules_badge = page.locator("#sds-rep-rules-badge").inner_text()
+                self.assertIn("Rules v2.0.0", rules_badge)
+                self.assertIn("Polyline-Only (No LINE)", rules_badge)
+                page.wait_for_function("() => (document.getElementById('sds-citywide-stats')?.innerText || '').includes('2519.58')", timeout=5000)
+                stats_txt = page.locator("#sds-citywide-stats").inner_text()
+                self.assertIn("1023.12 mi", stats_txt)
+                self.assertIn("Collect PASS", stats_txt)
+                self.assertIn("Represent PASS", stats_txt)
+                page.locator("#sds-advanced-imagery-drawer summary").click()  # re-collapse cleanly
                 active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")
                 self.assertGreaterEqual(active_img_cnt, 15, "Centralized imagery registry must expose >=15 active public sources")
                 self.assertTrue(page.locator("#sds-la-arterials-toggle").count() == 1)

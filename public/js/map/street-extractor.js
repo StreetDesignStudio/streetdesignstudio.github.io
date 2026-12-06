@@ -356,6 +356,13 @@ export function renderIntersectionDetailHTML(props) {
       <td>${l.prior_vs_image_agreement != null ? `${Math.round(Number(l.prior_vs_image_agreement) * 100)}%` : '—'}</td>
     </tr>`).join('');
 
+  const rampFams = Array.isArray(props.ramp_families) ? props.ramp_families : [];
+  const missCodes = Array.isArray(props.missing_asset_codes) ? props.missing_asset_codes : [];
+  const xClass = props.crossing_summary && typeof props.crossing_summary === 'object' ? props.crossing_summary : null;
+  const xLine = xClass
+    ? `Crossings: Marked ${esc(xClass.observed_marked_crosswalk ?? 0)} · Inferred ${esc(xClass.inferred_pedestrian_connection ?? 0)} · Unmarked ${esc(xClass.unmarked_crossing ?? 0)} · Unresolved ${esc(xClass.unresolved_crossing ?? 0)}`
+    : '';
+
   const citywideBlock = !legs.length ? `
       <div class="um-db-scores" style="flex-wrap:wrap;gap:6px;">
         <span>Lanes <strong>${esc(props.fused_lanes ?? '—')}L</strong> <small>(${esc(props.lanes_provenance || 'inferred')})</small></span>
@@ -371,8 +378,11 @@ export function renderIntersectionDetailHTML(props) {
         <span>ADA Ramps <strong>${esc(props.ada_ramps_count ?? 0)}</strong></span>
       </div>
       <p class="um-db-sub" style="margin-top:6px;">
-        Provenance: <strong>${esc(props.control_provenance || 'authoritative')}</strong> (${esc(props.control_evidence || 'LADOT / LA BOE')})<br>
+        Class: <strong>${esc(props.functional_class || 'Arterial')}</strong> · Provenance: <strong>${esc(props.control_provenance || 'authoritative')}</strong> (${esc(props.control_evidence || 'LADOT / LA BOE')})<br>
         Status: <strong>${esc(reviewStatus)}</strong> · Bike: ${props.bike_lane || (props.bike_lane_sides && props.bike_lane_sides.length) ? 'Yes' : 'No'} · Bus: ${props.bus_lane ? 'Yes' : 'No'} · Left-Turn Pocket: ${props.left_turn_pocket ? 'Yes' : 'No'}
+        ${rampFams.length ? `<br>Ramp Families (no ADA compliance claim): <strong>${esc(rampFams.join(', '))}</strong>` : ''}
+        ${xLine ? `<br>${xLine}` : ''}
+        ${missCodes.length ? `<br><span style="color:#b45309;">Investigate: <strong>${esc(missCodes.join(', '))}</strong></span>` : ''}
       </p>` : '';
 
   return `

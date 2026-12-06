@@ -116,13 +116,18 @@ def main() -> int:
                     return { count: cmds.length, byCmd };
                 }"""
             )
-            assert cmd_info["count"] >= 55, f"Expected >=55 CAD commands, got {cmd_info['count']}"
+            assert cmd_info["count"] >= 54, f"Expected >=54 CAD commands, got {cmd_info['count']}"
+            assert "LINE" not in cmd_info["byCmd"], "LINE command must be removed (Polyline-only CAD rule)"
+            assert page.locator('#wsBar [data-wstool="line"]').count() == 0, "LINE toolbar button must be removed"
+            page.evaluate("() => window.__blocklab.setWsTool('line')")
+            assert page.evaluate("() => window.__blocklab.getState().wsTool") == "polygon", "setWsTool('line') must route to PLINE (polygon)"
+            page.evaluate("() => window.__blocklab.setWsTool('select')")
             assert "LF" in cmd_info["byCmd"]["LAYFRZ"], "LAYFRZ must have alias LF"
             assert "LT" in cmd_info["byCmd"]["LAYTHW"], "LAYTHW must have alias LT"
             assert "PL" in cmd_info["byCmd"]["PLINE"], "PLINE must have alias PL"
             assert "CO" in cmd_info["byCmd"]["COPY"] and "CP" in cmd_info["byCmd"]["COPY"], "COPY must have CO/CP"
             assert "C" in cmd_info["byCmd"]["CIRCLE"], "CIRCLE must have alias C"
-            print(f"PASS [1/7] AutoCAD default colors & {cmd_info['count']} commands/aliases verified")
+            print(f"PASS [1/7] AutoCAD default colors, Polyline-only (LINE removed), & {cmd_info['count']} commands/aliases verified")
 
             # ------------------------------------------------------------------
             # 2. Draw Polyline via PL command + Exact CAD Terminology
@@ -345,21 +350,26 @@ def main() -> int:
                     // select poly via click or command
                 }"""
             )
-            # Test JOIN (J) on 2 connected Lines -> 1 Polyline
+            # Test JOIN (J) on 2 connected Polylines -> 1 Polyline (LINE command is removed)
             page.evaluate(
                 """() => {
-                    window.__blocklab.runWsCommandString('L');
+                    window.__blocklab.runWsCommandString('PL');
                     window.__blocklab.commitWsPoint(-40, 20);
+                    window.__blocklab.commitWsPoint(-30, 20);
+                    window.__blocklab.finishWsDraft(false);
+                    window.__blocklab.runWsCommandString('PL');
                     window.__blocklab.commitWsPoint(-30, 20);
                     window.__blocklab.commitWsPoint(-30, 30);
                     window.__blocklab.finishWsDraft(false);
-                    const lines = window.__blocklab.getState().wsItemsList.filter(it => it.kind === 'line');
                     window.__blocklab.runWsCommandString('ALL');
                     window.__blocklab.runWsCommandString('J');
                 }"""
             )
-            joined_exists = page.evaluate("() => window.__blocklab.getState().wsItemsList.some(it => it.kind === 'polygon' && it.pts.some(p => p[0] === -40 && p[1] === 20))")
-            assert joined_exists, "JOIN (J) must join connected Lines into a Polyline"
+            joined_exists = page.evaluate(
+                "() => window.__blocklab.getState().wsItemsList.some(it => it.kind === 'polygon' && it.pts.some(p => p[0] === -40 && p[1] === 20) && it.pts.some(p => p[0] === -30 && p[1] === 30))"
+            )
+            assert joined_exists, "JOIN (J) must join connected Polylines into a single Polyline"
+            assert page.evaluate("() => window.__blocklab.getState().wsItemsList.every(it => it.kind !== 'line')"), "No raw LINE items may be created"
 
             # Test GRID toggle via command & F7
             grid_before = page.evaluate("() => window.__blocklab.getState().wsShowGrid")
@@ -367,7 +377,7 @@ def main() -> int:
             assert page.evaluate("() => window.__blocklab.getState().wsShowGrid") != grid_before
             page.keyboard.press("F7")
             assert page.evaluate("() => window.__blocklab.getState().wsShowGrid") == grid_before
-            print("PASS [5/7] Layer commands (LF/LT/ISO/UNISO) & CAD commands (C/L/J/GRID/F7) verified")
+            print("PASS [5/7] Layer commands (LF/LT/ISO/UNISO) & Polyline-only CAD commands (C/PL/J/GRID/F7) verified")
 
             # ------------------------------------------------------------------
             # 6. Hover Tooltip Anti-Interference

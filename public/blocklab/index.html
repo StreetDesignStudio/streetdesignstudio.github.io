@@ -794,7 +794,6 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
         <button class="ws-tool ws-ico" data-wstool="block" data-tip="INSERT — Insert Block Reference (I / B)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg></button>
         <div class="ws-sep"></div>
         <button class="ws-tool ws-ico" data-wstool="polygon" data-tip="PLINE — Draw 2D Polyline (PL / POLY)"><svg viewBox="0 0 24 24"><polyline points="4 18 9 7 15 15 20 6"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/><circle cx="20" cy="6" r="1.5" fill="currentColor"/></svg></button>
-        <button class="ws-tool ws-ico" data-wstool="line" data-tip="LINE — Draw Line Segments (L)"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="1.8" fill="currentColor"/><circle cx="20" cy="4" r="1.8" fill="currentColor"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="rect" data-tip="RECTANG — Draw Rectangular Polyline (REC)"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="circle" data-tip="CIRCLE — Center, Radius (C / CI)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></button>
         <button class="ws-tool ws-ico" data-wstool="arc3" data-tip="ARC — 3-Point Arc (A)"><svg viewBox="0 0 24 24"><path d="M4 18A10 10 0 0 1 20 8"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/><circle cx="11" cy="9" r="1.4" fill="currentColor"/><circle cx="20" cy="8" r="1.4" fill="currentColor"/></svg></button>
@@ -2251,9 +2250,8 @@ const DEFAULT_WS_LAYERS = [
 ];
 
 const CAD_COMMANDS = [
-  // Draw
+  // Draw (Polyline-only policy: LINE command removed — use PLINE for all linear & arc segments)
   { cmd: 'PLINE', aliases: ['PL', 'POLY', 'POLYLINE'], cat: 'Draw', tool: 'polygon', desc: 'Draw 2D Polyline (supports Arc/Line/Close/Undo + Grip editing)' },
-  { cmd: 'LINE', aliases: ['L'], cat: 'Draw', tool: 'line', desc: 'Create straight Line segments (type distance + Enter)' },
   { cmd: 'RECTANG', aliases: ['REC', 'RECT', 'RECTANGLE'], cat: 'Draw', tool: 'rect', desc: 'Create a closed rectangular Polyline from 2 opposite corners' },
   { cmd: 'POLYGON', aliases: ['POL', 'PGON'], cat: 'Draw', tool: 'ngon', desc: 'Create an equilateral closed Polyline (default 6 sides; type N)' },
   { cmd: 'CIRCLE', aliases: ['C', 'CI', 'CIR', 'CIRC'], cat: 'Draw', tool: 'circle', desc: 'Create a Circle by center point and radius (or type radius)' },
@@ -5086,7 +5084,7 @@ async function placeSignInWorkspace(series, code, wx = null, wy = null) {
 }
 
 const WS_TOOL_CAD_NAME = {
-  select: 'SELECT', line: 'LINE', polygon: 'PLINE', rect: 'RECTANG', ngon: 'POLYGON',
+  select: 'SELECT', polygon: 'PLINE', rect: 'RECTANG', ngon: 'POLYGON',
   circle: 'CIRCLE', arc3: 'ARC', spline: 'SPLINE', xline: 'XLINE', rcurve: 'RCURVE',
   hatch: 'HATCH', block: 'INSERT', move: 'MOVE', copy: 'COPY', rotate: 'ROTATE',
   mirror: 'MIRROR', offset: 'OFFSET', trim: 'TRIM', extend: 'EXTEND', fillet: 'FILLET',
@@ -5097,7 +5095,7 @@ const WS_TOOL_CAD_NAME = {
 };
 
 function setWsTool(tool) {
-  if (tool === 'pline' || tool === 'polyline') tool = 'polygon';
+  if (tool === 'line' || tool === 'pline' || tool === 'polyline') tool = 'polygon';
   if (ws.activeGrip) cancelWsGripEdit();
   if (tool !== 'select') ws.lastTool = tool;
   ws.tool = tool;
@@ -5108,7 +5106,6 @@ function setWsTool(tool) {
   const cadName = WS_TOOL_CAD_NAME[tool] || tool.toUpperCase();
   const prompts = {
     select: 'Command:',
-    line: 'LINE Specify first point:',
     polygon: 'PLINE Specify start point:',
     rect: 'RECTANG Specify first corner point:',
     ngon: `POLYGON (${ws.polygonSides} sides — type N or) Specify center of polygon:`,
@@ -5683,7 +5680,6 @@ function openCtxMenu(clientX, clientY, wx, wy, sx = null, sy = null) {
     } else {
       if (!selectedSignSeries?.sourceOnly) items.push({label:'INSERT ' + (selectedSignSeries ? memberLabel(selectedSignSeries, selectedSignCode) : curSpec().name), key:'I', fn:() => placeCurrentBlockInWorkspace(wx, wy, false)});
       items.push({ label: 'POLYLINE (PLINE)', key: 'PL', fn: () => setWsTool('polygon') });
-      items.push({ label: 'LINE', key: 'L', fn: () => setWsTool('line') });
       items.push({ label: 'RECTANG', key: 'REC', fn: () => setWsTool('rect') });
       items.push({ label: 'CIRCLE', key: 'C', fn: () => setWsTool('circle') });
       items.push({ label: 'FILLET', key: 'F', fn: () => setWsTool('fillet') });
@@ -7045,7 +7041,7 @@ function buildWorkspaceDwgPayload() {
       const aci = (targetLayer !== '0' && targetAci && (!e.aci || e.aci === 7)) ? targetAci : Number(e.aci || 7);
       const rgb = hexToRgbTuple(e.hex);
       if (t === 'LINE' && e.start && e.end) {
-        const g = { id, type: 'line', layer: targetLayer, aci, start: pt3(tx(e.start[0], e.start[1])), end: pt3(tx(e.end[0], e.end[1])) };
+        const g = { id, type: 'lwpolyline', layer: targetLayer, aci, closed: false, vertices: [pt2(tx(e.start[0], e.start[1])), pt2(tx(e.end[0], e.end[1]))] };
         if (rgb) g.rgb = rgb;
         entities.push(g);
       } else if (t === 'LWPOLYLINE' && (e.points || []).length >= 2) {
@@ -7088,7 +7084,7 @@ function buildWorkspaceDwgPayload() {
         const rad = (it.rot || 0) * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
         pushCadEntities(it.entities, (x, y) => [it.x + x * c - y * s, it.y + x * s + y * c], it.rot || 0, lName, lAci);
       } else if (it.kind === 'line') {
-        entities.push({ id: `w_${seq++}`, type: 'line', layer: lName, aci: lAci, start: pt3(it.p1), end: pt3(it.p2) });
+        entities.push({ id: `w_${seq++}`, type: 'lwpolyline', layer: lName, aci: lAci, closed: false, vertices: [pt2(it.p1), pt2(it.p2)] });
       } else if (it.kind === 'arc') {
         entities.push({ id: `w_${seq++}`, type: 'arc', layer: lName, aci: lAci, center: pt3([it.cx, it.cy]), radius: r6(Math.max(1e-4, it.r)), startAngleRadians: r6(it.start_deg * Math.PI / 180), endAngleRadians: r6(it.end_deg * Math.PI / 180) });
       } else if (it.kind === 'circle') {

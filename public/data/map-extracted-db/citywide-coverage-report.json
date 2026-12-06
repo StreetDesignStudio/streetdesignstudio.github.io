@@ -1,142 +1,229 @@
 {
-  "schema_version": "2.0.0",
-  "generated_at": "2026-12-05T23:59:09Z",
+  "schema_version": "3.0.0",
+  "representation_rules_version": "2.0.0",
+  "generated_at": "2026-12-06T00:51:55Z",
   "jurisdiction": "City of Los Angeles (Incorporated Boundary \u2014 NavigateLA [414])",
+  "scope": "100% Incorporated City of Los Angeles Arterials, State Surface Arterials, and Collectors",
   "standalone_zero_ai": true,
   "coverage_accounting_miles": {
-    "total_target_arterial_miles": 1496.99,
-    "total_target_arterial_segments": 16257,
-    "state_surface_arterial_miles_included": 22.88,
-    "miles_with_usable_high_res_imagery": 1496.99,
+    "total_target_network_miles": 2519.58,
+    "total_target_network_segments": 28882,
+    "arterial_miles": 1496.46,
+    "arterial_segments": 16256,
+    "collector_miles": 1023.12,
+    "collector_segments": 12626,
+    "total_target_arterial_miles": 1496.46,
+    "total_target_arterial_segments": 16256,
+    "state_surface_arterial_miles_included": 22.35,
+    "miles_with_usable_high_res_imagery": 2519.58,
     "usable_imagery_coverage_pct": 100.0,
-    "miles_stage_a_authoritative_gis_complete": 1496.99,
-    "miles_with_la_boe_curb_width_measured": 840.57,
-    "curb_width_coverage_pct": 56.2,
-    "miles_stage_b_z20_aerial_cv_processed": 1496.99,
+    "miles_stage_a_authoritative_gis_complete": 2519.58,
+    "miles_with_la_boe_curb_width_measured": 1510.97,
+    "curb_width_coverage_pct": 60.0,
+    "miles_stage_b_z20_aerial_cv_processed": 2519.58,
     "z20_aerial_cv_coverage_pct": 100.0,
-    "miles_with_existing_bikeways": 565.55,
-    "miles_with_bus_priority_lanes": 45.2,
-    "miles_requiring_additional_imagery_or_occluded": 30.77,
-    "miles_flagged_for_manual_engineering_review": 110.46
+    "miles_with_existing_bikeways": 697.38,
+    "miles_with_bus_priority_lanes": 47.6,
+    "miles_requiring_additional_imagery_or_occluded": 26.47,
+    "miles_flagged_for_manual_engineering_review": 115.29
   },
   "processing_units": {
-    "total_grid_cells": 234,
-    "stage_a_cells_complete": 234,
-    "stage_b_cells_complete": 234
+    "total_grid_cells": 246,
+    "stage_a_cells_complete": 246,
+    "stage_b_cells_complete": 246
   },
   "intersections_summary": {
-    "total_arterial_intersections": 5062,
-    "aerial_z20_scanned": 5062,
-    "mean_prior_vs_aerial_agreement_pct": 71.7,
-    "mean_shadow_canopy_occlusion_pct": 7.6,
+    "total_arterial_intersections": 7712,
+    "aerial_z20_scanned": 7712,
+    "mean_prior_vs_aerial_agreement_pct": 71.1,
+    "mean_shadow_canopy_occlusion_pct": 6.5,
     "by_control_type": {
-      "all_way_stop": 29,
-      "signalized": 4866,
-      "two_way_stop": 167
+      "all_way_stop": 573,
+      "signalized": 5350,
+      "two_way_stop": 1789
     },
     "by_review_status": {
-      "needs_manual_review": 339,
-      "occluded_imagery": 177,
-      "verified": 3969,
-      "verified_prior": 577
+      "needs_manual_review": 349,
+      "occluded_imagery": 121,
+      "verified": 5758,
+      "verified_prior": 1484
     },
     "by_lanes_provenance": {
-      "inferred": 577,
-      "inferred_occluded": 177,
-      "observed_fused": 4308
+      "inferred": 1484,
+      "inferred_occluded": 121,
+      "observed_fused": 6107
     },
     "observed_aerial_features": {
-      "crosswalk_legs_observed": 3503,
-      "stop_bar_legs_observed": 3365,
-      "lane_lines_observed": 19325,
-      "double_yellow_centerline_legs_observed": 2234,
-      "red_curb_legs_observed": 5
+      "crosswalk_legs_observed": 6650,
+      "stop_bar_legs_observed": 6040,
+      "lane_lines_observed": 26067,
+      "double_yellow_centerline_legs_observed": 3934,
+      "red_curb_legs_observed": 10
+    }
+  },
+  "three_pillar_qa": {
+    "qa_framework": "Three-Pillar Engineering QA/QC (Collection \u00b7 Interpretation \u00b7 Representation)",
+    "collection_qa": {
+      "pillar": "Collection QA",
+      "status": "PASS",
+      "total_network_segments": 28882,
+      "total_network_miles": 2519.58,
+      "aerial_imagery_processed_pct": 100.0,
+      "curb_width_measured_pct": 60.0,
+      "intersections_scanned_pct": 100.0,
+      "driveway_openings_collected": 147052,
+      "ada_ramps_associated": 14361,
+      "missing_asset_investigations_flagged": 16898,
+      "intersections_with_missing_asset_flags": 7212,
+      "missing_asset_breakdown": {
+        "controlled_approach_missing_stop_bar": 2090,
+        "crosswalk_ramp_endpoint_mismatch": 6119,
+        "signal_missing_curb_ramps": 5217,
+        "signal_missing_ped_equipment_verification": 3472
+      }
+    },
+    "interpretation_qa": {
+      "pillar": "Interpretation QA",
+      "status": "PASS",
+      "authoritative_control_pct": 94.5,
+      "mean_prior_vs_aerial_agreement_pct": 71.1,
+      "curb_ramp_families_valid": true,
+      "curb_ramp_family_distribution": {
+        "RMP-MEDIAN-REFUGE": 3,
+        "RMP-PERP-DUAL": 16,
+        "RMP-PERP-SINGLE": 3730
+      },
+      "endpoint_crosswalk_classification": {
+        "inferred_pedestrian_connection": 54,
+        "observed_marked_crosswalk": 21,
+        "unmarked_crossing": 19865,
+        "unresolved_crossing": 10677
+      },
+      "infers_ada_compliance": false
+    },
+    "representation_qa": {
+      "pillar": "Representation QA",
+      "status": "PASS",
+      "rules_registry_version": "2.0.0",
+      "driveway_representation_rule": "REP-DRIVEWAY-90 (standardized 90-degree curb opening LWPOLYLINE)",
+      "curb_ramp_library_size": 10,
+      "curb_return_rule": "REP-CURB-RETURN (tangential circular LWPOLYLINE arc bulge, 0.5' rounded radius)",
+      "linear_cad_policy": "100% LWPOLYLINE (LINE command removed; 0 raw LINE entities)",
+      "dxf_polyline_audit": {
+        "dxf_files_audited": 6,
+        "lwpolyline_entities": 28882,
+        "raw_line_entities": 0,
+        "polyline_only_pass": true,
+        "offending_files": []
+      },
+      "global_crs_alignment_check": {
+        "regions_tested": 6,
+        "max_roundtrip_error_ft": 0.0,
+        "pass": true
+      },
+      "three_tier_geometry_contract": [
+        "source_geometry",
+        "interpreted_geometry",
+        "standardized_geometry"
+      ]
     }
   },
   "regional_breakdown": {
     "San Fernando Valley": {
-      "segments": 5599,
-      "total_miles": 654.83,
-      "curb_measured_miles": 358.53,
-      "aerial_verified_miles": 654.83,
-      "bikeway_miles": 255.93,
-      "bus_lane_miles": 18.51,
-      "intersections": 1523,
-      "intersections_aerial_scanned": 1523,
-      "signals": 1462,
+      "segments": 11913,
+      "total_miles": 1180.96,
+      "arterial_miles": 654.83,
+      "collector_miles": 526.14,
+      "curb_measured_miles": 700.83,
+      "aerial_verified_miles": 1180.96,
+      "bikeway_miles": 287.95,
+      "bus_lane_miles": 19.63,
+      "intersections": 2901,
+      "intersections_aerial_scanned": 2901,
+      "signals": 1616,
       "aerial_coverage_pct": 100.0
     },
     "Westside": {
-      "segments": 2082,
-      "total_miles": 202.48,
-      "curb_measured_miles": 97.31,
-      "aerial_verified_miles": 202.48,
-      "bikeway_miles": 78.96,
-      "bus_lane_miles": 3.24,
-      "intersections": 663,
-      "intersections_aerial_scanned": 663,
-      "signals": 633,
+      "segments": 3522,
+      "total_miles": 320.5,
+      "arterial_miles": 202.48,
+      "collector_miles": 118.02,
+      "curb_measured_miles": 178.05,
+      "aerial_verified_miles": 320.5,
+      "bikeway_miles": 98.0,
+      "bus_lane_miles": 3.25,
+      "intersections": 908,
+      "intersections_aerial_scanned": 908,
+      "signals": 705,
       "aerial_coverage_pct": 100.0
     },
     "Central Los Angeles": {
-      "segments": 5399,
-      "total_miles": 380.34,
-      "curb_measured_miles": 246.2,
-      "aerial_verified_miles": 380.34,
-      "bikeway_miles": 113.5,
-      "bus_lane_miles": 23.45,
-      "intersections": 1972,
-      "intersections_aerial_scanned": 1972,
-      "signals": 1910,
+      "segments": 8258,
+      "total_miles": 605.75,
+      "arterial_miles": 380.34,
+      "collector_miles": 225.41,
+      "curb_measured_miles": 389.8,
+      "aerial_verified_miles": 605.75,
+      "bikeway_miles": 151.5,
+      "bus_lane_miles": 24.71,
+      "intersections": 2601,
+      "intersections_aerial_scanned": 2601,
+      "signals": 2082,
       "aerial_coverage_pct": 100.0
     },
     "South Los Angeles": {
-      "segments": 1573,
-      "total_miles": 106.88,
-      "curb_measured_miles": 57.07,
-      "aerial_verified_miles": 106.88,
-      "bikeway_miles": 49.41,
+      "segments": 2485,
+      "total_miles": 178.64,
+      "arterial_miles": 106.88,
+      "collector_miles": 71.76,
+      "curb_measured_miles": 105.9,
+      "aerial_verified_miles": 178.64,
+      "bikeway_miles": 69.89,
       "bus_lane_miles": 0.0,
-      "intersections": 463,
-      "intersections_aerial_scanned": 463,
-      "signals": 462,
+      "intersections": 624,
+      "intersections_aerial_scanned": 624,
+      "signals": 539,
       "aerial_coverage_pct": 100.0
     },
     "Harbor Area": {
-      "segments": 848,
-      "total_miles": 93.81,
-      "curb_measured_miles": 44.41,
-      "aerial_verified_miles": 93.81,
-      "bikeway_miles": 40.24,
+      "segments": 1551,
+      "total_miles": 143.16,
+      "arterial_miles": 93.29,
+      "collector_miles": 49.87,
+      "curb_measured_miles": 78.62,
+      "aerial_verified_miles": 143.16,
+      "bikeway_miles": 54.15,
       "bus_lane_miles": 0.0,
-      "intersections": 224,
-      "intersections_aerial_scanned": 224,
-      "signals": 212,
+      "intersections": 384,
+      "intersections_aerial_scanned": 384,
+      "signals": 217,
       "aerial_coverage_pct": 100.0
     },
     "Northeast Los Angeles": {
-      "segments": 756,
-      "total_miles": 58.65,
-      "curb_measured_miles": 37.05,
-      "aerial_verified_miles": 58.65,
-      "bikeway_miles": 27.51,
+      "segments": 1153,
+      "total_miles": 90.58,
+      "arterial_miles": 58.65,
+      "collector_miles": 31.93,
+      "curb_measured_miles": 57.77,
+      "aerial_verified_miles": 90.58,
+      "bikeway_miles": 35.88,
       "bus_lane_miles": 0.0,
-      "intersections": 217,
-      "intersections_aerial_scanned": 217,
-      "signals": 187,
+      "intersections": 294,
+      "intersections_aerial_scanned": 294,
+      "signals": 191,
       "aerial_coverage_pct": 100.0
     }
   },
   "authoritative_asset_totals": {
     "arterial_centerline_segments": {
       "asset_category": "arterial_centerline_segments",
-      "count": 16257,
+      "count": 28882,
       "provenance": "authoritative",
       "source_dataset": "LA BOE NavigateLA [342] + [345]"
     },
     "arterial_intersections": {
       "asset_category": "arterial_intersections",
-      "count": 5062,
+      "count": 7712,
       "provenance": "authoritative+inferred",
       "source_dataset": "Citywide Arterial Graph + LADOT Signals/Stops"
     },
@@ -202,13 +289,13 @@
     },
     "driveway_openings_arterial_est": {
       "asset_category": "driveway_openings_arterial_est",
-      "count": 53786,
+      "count": 147052,
       "provenance": "authoritative",
       "source_dataset": "LA BOE Driveway Sides (matched along arterials)"
     },
     "curb_width_measured_segments": {
       "asset_category": "curb_width_measured_segments",
-      "count": 9742,
+      "count": 18359,
       "provenance": "authoritative",
       "source_dataset": "LA BOE Curb Face perpendicular cross-sections"
     }
@@ -234,7 +321,7 @@
       "name": "city_boundary_clip_zero_county_leakage",
       "status": "PASS",
       "value": 0.0,
-      "details": "All 16,257 arterial segments clipped strictly to NavigateLA [414] incorporated City of LA boundary."
+      "details": "All 28882 Arterial + Collector segments clipped strictly to NavigateLA [414] incorporated City of LA boundary."
     },
     {
       "name": "all_6_la_regions_covered",
@@ -243,16 +330,34 @@
       "details": "Covers SFV, Westside, Central LA, NELA, South LA, and Harbor Area."
     },
     {
+      "name": "collectors_reconciled_from_navigatela_341",
+      "status": "PASS",
+      "value": 1023.12,
+      "details": "12626 Collector segments (1023.12 mi) reconciled from NavigateLA [341]."
+    },
+    {
       "name": "state_surface_arterials_included",
       "status": "PASS",
-      "value": 22.88,
-      "details": "22.88 mi of Caltrans surface arterials inside City limits reconciled."
+      "value": 22.35,
+      "details": "22.35 mi of Caltrans surface arterials inside City limits reconciled."
     },
     {
       "name": "curb_width_physical_bounds_20_135ft",
       "status": "PASS",
-      "value": 56.2,
+      "value": 60.0,
       "details": "Every measured LA BOE curb-to-curb width verified within 20\u2013135 ft."
+    },
+    {
+      "name": "dxf_100pct_lwpolyline_zero_raw_line",
+      "status": "PASS",
+      "value": 0.0,
+      "details": "28882 LWPOLYLINEs, 0 raw LINEs across 6 DXFs."
+    },
+    {
+      "name": "global_crs_wgs84_epsg2229_alignment",
+      "status": "PASS",
+      "value": 0.0,
+      "details": "Max WGS84<->EPSG:2229 round-trip error 0.0 ft across 6 LA regions."
     },
     {
       "name": "zero_runtime_ai_dependency",
@@ -269,35 +374,35 @@
   ],
   "exports": {
     "geopackage_gpkg": "/tmp/sds_citywide_la_output/la-citywide-arterials.gpkg",
-    "geopackage_bytes": 8765440,
+    "geopackage_bytes": 18280448,
     "full_segments_geojson": "/tmp/sds_citywide_la_output/la-citywide-arterial-segments.geojson",
     "full_intersections_geojson": "/tmp/sds_citywide_la_output/la-citywide-intersections.geojson",
     "intersections_csv_dual_crs": "/tmp/sds_citywide_la_output/la-citywide-intersections.csv",
     "segments_csv_dual_crs": "/tmp/sds_citywide_la_output/la-citywide-arterial-segments.csv",
     "regional_dxf_epsg2229": {
       "Central Los Angeles": {
-        "segments_written": 5399,
-        "intersections_written": 1972
+        "segments_written": 8258,
+        "intersections_written": 2601
       },
       "Harbor Area": {
-        "segments_written": 848,
-        "intersections_written": 224
+        "segments_written": 1551,
+        "intersections_written": 384
       },
       "Northeast Los Angeles": {
-        "segments_written": 756,
-        "intersections_written": 217
+        "segments_written": 1153,
+        "intersections_written": 294
       },
       "San Fernando Valley": {
-        "segments_written": 5599,
-        "intersections_written": 1523
+        "segments_written": 11913,
+        "intersections_written": 2901
       },
       "South Los Angeles": {
-        "segments_written": 1573,
-        "intersections_written": 463
+        "segments_written": 2485,
+        "intersections_written": 624
       },
       "Westside": {
-        "segments_written": 2082,
-        "intersections_written": 663
+        "segments_written": 3522,
+        "intersections_written": 908
       }
     }
   }

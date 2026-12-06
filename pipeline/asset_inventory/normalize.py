@@ -31,6 +31,12 @@ from .geo import (
     segment_intersection_2d,
     wgs84_to_epsg2229,
 )
+from .representation_rules import (
+    CURB_RAMP_FAMILIES,
+    REPRESENTATION_LIBRARY,
+    RULE_SCHEMA_VERSION,
+    classify_curb_ramp_family,
+)
 from .schema import ASSET_TAXONOMY, CURB_COLOR_STYLE, resolve_catalog_block, resolve_mutcd_sign
 
 
@@ -2983,5 +2989,56 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
                         continue
             cleaned_assets.append(asset)
         all_assets = cleaned_assets
+
+    # 10. Stamp centralized Representation Rules v2.0 + Three-Tier Geometry Contract + 10-family ADA curb ramp typology
+    rep_lib_by_type = {
+        str(entry.get("asset_type") or entry.get("id") or ""): entry
+        for entry in REPRESENTATION_LIBRARY
+        if isinstance(entry, dict)
+    }
+    for asset in all_assets:
+        atype = asset.get("asset_type") or ""
+        attrs = asset.setdefault("attributes", {})
+        norm = asset.setdefault("normalized", {})
+        lib_key = atype
+        if atype == "curb" and (str(attrs.get("subtype") or "").lower() == "driveway" or attrs.get("is_driveway")):
+            lib_key = "driveway"
+        elif atype == "curb" and norm.get("curb_return_arc"):
+            lib_key = "curb_return"
+        lib_entry = rep_lib_by_type.get(lib_key) or rep_lib_by_type.get(atype) or {}
+        rule_id = lib_entry.get("rule_id") or "REP-CAD-POLYLINE-ONLY"
+
+        if atype == "curb_ramp":
+            fam = classify_curb_ramp_family(
+                attrs,
+                ramps_on_same_corner=int(attrs.get("corner_ramp_count") or 1),
+                is_median_location=bool(attrs.get("is_median")),
+                is_midblock=bool(attrs.get("is_midblock")),
+            )
+            attrs["ramp_family"] = fam["family_id"]
+            attrs["ramp_family_label"] = fam["name"]
+            attrs["ramp_standard_ref"] = fam["standard_ref"]
+            attrs["infers_ada_compliance"] = False
+            norm["ramp_family"] = fam["family_id"]
+            norm["infers_ada_compliance"] = False
+        elif lib_key == "driveway":
+            attrs["driveway_representation"] = "90_degree_opening_lwpolyline"
+            norm["rule_id"] = "REP-DRIVEWAY-90"
+
+        raw_geom = None
+        raw_obs = asset.get("raw_observations") or []
+        if raw_obs and isinstance(raw_obs[0], dict):
+            raw_geom = raw_obs[0].get("geometry")
+        norm["representation_rules_version"] = RULE_SCHEMA_VERSION
+        norm["rule_id"] = rule_id
+        norm["cad_entity_enforced"] = lib_entry.get("cad_entity") or "LWPOLYLINE"
+        norm["polyline_only_enforced"] = True
+        norm["geometry_tiers"] = {
+            "source_geometry": raw_geom or asset.get("geometry"),
+            "interpreted_geometry": asset.get("geometry"),
+            "standardized_geometry": asset.get("geometry"),
+            "default_output_tier": "standardized_geometry",
+            "rule_id": rule_id,
+        }
 
     return all_assets
