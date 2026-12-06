@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-05T23:14:03Z",
+  "generated_at": "2026-12-05T23:59:09Z",
   "jurisdiction": "City of Los Angeles (Incorporated Boundary \u2014 NavigateLA [414])",
   "standalone_zero_ai": true,
   "coverage_accounting_miles": {
@@ -12,8 +12,8 @@
     "miles_stage_a_authoritative_gis_complete": 1496.99,
     "miles_with_la_boe_curb_width_measured": 840.57,
     "curb_width_coverage_pct": 56.2,
-    "miles_stage_b_z20_aerial_cv_processed": 1489.73,
-    "z20_aerial_cv_coverage_pct": 99.5,
+    "miles_stage_b_z20_aerial_cv_processed": 1496.99,
+    "z20_aerial_cv_coverage_pct": 100.0,
     "miles_with_existing_bikeways": 565.55,
     "miles_with_bus_priority_lanes": 45.2,
     "miles_requiring_additional_imagery_or_occluded": 30.77,
@@ -58,25 +58,25 @@
       "segments": 5599,
       "total_miles": 654.83,
       "curb_measured_miles": 358.53,
-      "aerial_verified_miles": 650.95,
+      "aerial_verified_miles": 654.83,
       "bikeway_miles": 255.93,
       "bus_lane_miles": 18.51,
       "intersections": 1523,
       "intersections_aerial_scanned": 1523,
       "signals": 1462,
-      "aerial_coverage_pct": 99.4
+      "aerial_coverage_pct": 100.0
     },
     "Westside": {
       "segments": 2082,
       "total_miles": 202.48,
       "curb_measured_miles": 97.31,
-      "aerial_verified_miles": 200.88,
+      "aerial_verified_miles": 202.48,
       "bikeway_miles": 78.96,
       "bus_lane_miles": 3.24,
       "intersections": 663,
       "intersections_aerial_scanned": 663,
       "signals": 633,
-      "aerial_coverage_pct": 99.2
+      "aerial_coverage_pct": 100.0
     },
     "Central Los Angeles": {
       "segments": 5399,
@@ -106,13 +106,13 @@
       "segments": 848,
       "total_miles": 93.81,
       "curb_measured_miles": 44.41,
-      "aerial_verified_miles": 92.04,
+      "aerial_verified_miles": 93.81,
       "bikeway_miles": 40.24,
       "bus_lane_miles": 0.0,
       "intersections": 224,
       "intersections_aerial_scanned": 224,
       "signals": 212,
-      "aerial_coverage_pct": 98.1
+      "aerial_coverage_pct": 100.0
     },
     "Northeast Los Angeles": {
       "segments": 756,

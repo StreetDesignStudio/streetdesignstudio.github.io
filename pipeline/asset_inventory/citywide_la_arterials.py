@@ -1296,6 +1296,44 @@ def run_stage_b_resumable_aerial(
         )
 
     remaining = conn.execute("SELECT COUNT(*) FROM processing_checkpoints WHERE stage_b_done = 0").fetchone()[0]
+    edge_segs_scanned = 0
+    if remaining == 0:
+        edge_rows = conn.execute(
+            """SELECT segment_id, mid_lon, mid_lat, bearing_deg, curb_width_ft, prior_lanes
+               FROM arterial_segments
+               WHERE aerial_verified = 0"""
+        ).fetchall()
+        if edge_rows:
+            print(f"    Scanning {len(edge_rows)} edge-cell mid-block arterial segments directly on sub-foot aerial ortho ...", flush=True)
+            synth_rows = [
+                (
+                    r[0], r[1], r[2], "uncontrolled", r[4], r[5],
+                    json.dumps([round(float(r[3] or 0.0), 1), round((float(r[3] or 0.0) + 180.0) % 360.0, 1)]),
+                )
+                for r in edge_rows
+            ]
+            edge_tiles, edge_meta = _prefetch_cell_tiles(synth_rows, zoom=19, workers=workers)
+            updates = []
+            for sr in synth_rows:
+                res = _scan_single_intersection_z20(sr, cell_tiles=edge_tiles, tile_meta=edge_meta.get(sr[0]), zoom=19)
+                updates.append((
+                    res["fused_lanes"],
+                    res["lanes_provenance"],
+                    1 if res["aerial_source"] != "unavailable" else 0,
+                    "z20_aerial_verified" if res["aerial_source"] != "unavailable" else "needs_imagery_fallback",
+                    sr[0],
+                ))
+            edge_tiles.clear()
+            conn.executemany(
+                """UPDATE arterial_segments
+                   SET fused_lanes = ?, lanes_provenance = ?, aerial_verified = ?, qa_status = ?
+                   WHERE segment_id = ?""",
+                updates,
+            )
+            conn.commit()
+            edge_segs_scanned = sum(1 for u in updates if u[2] == 1)
+            print(f"    Edge-cell arterial segments aerial-verified: {edge_segs_scanned}/{len(edge_rows)}", flush=True)
+
     total_scanned = conn.execute("SELECT COUNT(*) FROM arterial_intersections WHERE aerial_scanned = 1").fetchone()[0]
     total_intx = conn.execute("SELECT COUNT(*) FROM arterial_intersections").fetchone()[0]
     conn.close()
@@ -1309,6 +1347,7 @@ def run_stage_b_resumable_aerial(
         "intersections_scanned_this_run": intx_scanned_this_run,
         "intersections_scanned_total": total_scanned,
         "intersections_total": total_intx,
+        "edge_segments_scanned_this_run": edge_segs_scanned,
     }
     print(json.dumps(summary, indent=2), flush=True)
     return summary
