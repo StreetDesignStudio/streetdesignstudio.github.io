@@ -1,13 +1,15 @@
 import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js?v=20261207-sum';
-import {createMunicipal} from './municipal.js?v=20261202-cad';
-import {createReferenceLayers} from './reference-layers.js?v=20261207-sum';
+import {createDataLayers} from './layers.js?v=20261207-cad';
+import {createMunicipal} from './municipal.js?v=20261207-cad';
+import {createReferenceLayers} from './reference-layers.js?v=20261207-cad';
 import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
 import {createProjector} from './cad-geometry.js';
 import {setupMapTaskPresets} from './task-presets.js';
 import {preloadCadSymbols} from './cad-symbols.js';
+import {preloadBlockSymbols} from './presentation.js';
+import {CITY_FILL} from './municipal-layers.js?v=20261207-cad';
 import {createStreetExtractor} from './street-extractor.js';
 import {createImageryAndCitywidePanel} from './imagery-panel.js';
 
@@ -133,7 +135,13 @@ async function start(){
       const archive=prepareArchive(protocol,window.pmtiles,url,{onRetry:({reason})=>{app.rangeRequests.retries++;if(reason==='TimeoutError')app.rangeRequests.timeouts++;}});
       rangeSources.add(archive.source);return archive;
     };
-    map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#eef2f5'}}]},
+    map=new maplibre.Map({container:$('#atlas-map'),style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#f3f5f7'}}]},
+      /* ROMANS drafting glyphs are served by this site. Other ranges fall back to the hosted sans font. */
+      transformRequest:(url,type)=>{
+        if(type!=='Glyphs')return undefined;
+        const match=url.match(/\/fonts\/(Romans[A-Za-z0-9]*)\/(\d+-\d+)\.pbf/);if(!match)return undefined;
+        return {url:match[2]==='0-255'?urls.siteURL(`map-fonts/${match[1]}/0-255.pbf`):url.replace('/'+match[1]+'/','/Noto%20Sans%20Regular/')};
+      },
       center:[-118.25,34.05],zoom:9.3,minZoom:5,maxZoom:21,hash:true,attributionControl:false,cooperativeGestures:false,scrollZoom:true});
     app.map=map;ctx.map=map;ctx.maplibre=maplibre;
     map.addControl(new maplibre.NavigationControl({showCompass:false}),'bottom-right');
@@ -141,7 +149,7 @@ async function start(){
     map.addControl(new maplibre.ScaleControl({unit:'imperial'}),'bottom-left');
     map.addControl(new maplibre.AttributionControl({compact:true,customAttribution:['<a href="https://gis.data.ca.gov/">California CDT/CDTFA</a>','<a href="https://www.naturalearthdata.com/">Natural Earth</a>','© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>']}),'bottom-right');
     await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Map canvas did not initialize')),20000);map.once('load',()=>{clearTimeout(timeout);resolve();});});
-    await preloadCadSymbols(map, urls.siteURL);
+    await Promise.all([preloadCadSymbols(map, urls.siteURL),preloadBlockSymbols(map, urls.siteURL)]);
     map.addSource('sss-anchor',{type:'geojson',data:empty()});map.addLayer({id:'sss-basemap-anchor',type:'circle',source:'sss-anchor'});map.addLayer({id:'sss-overlay-anchor',type:'circle',source:'sss-anchor'});
     map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#00574A','circle-stroke-width':3}});
     // Basemap sources are created only on explicit selection; local geometry is the default.
@@ -247,7 +255,7 @@ async function start(){
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',kind===basemap?'visible':'none');
     }
     if(map.getLayer('atlas-land-fill'))map.setLayoutProperty('atlas-land-fill','visibility',basemap==='local'?'visible':'none');
-    if(map.getLayer('atlas-city-fill'))map.setPaintProperty('atlas-city-fill','fill-opacity',basemap==='local'?0.62:0.05);
+    if(map.getLayer('atlas-city-fill'))map.setPaintProperty('atlas-city-fill','fill-opacity',basemap==='local'?CITY_FILL:0.05);
   }
   function updateSketch(){
     sketch=points.length?{type:'FeatureCollection',features:[{type:'Feature',id:'sketch-1',geometry:points.length===1?{type:'Point',coordinates:points[0]}:{type:'LineString',coordinates:points.slice()},properties:{kind:'user_sketch',source:'User-drawn map sketch',crs:'EPSG:4326',accuracy:'Unmeasured sketch'}}]}:empty();

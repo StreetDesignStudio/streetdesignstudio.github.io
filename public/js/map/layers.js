@@ -171,7 +171,7 @@ export async function createDataLayers(ctx) {
     for (const r of refs) {
       if (!r.count) { parts.push(`<h3>${esc(String(r.title).toUpperCase())}</h3><p class="note-x">None in view${r.belowMinZoom ? ` at this zoom (visible from zoom ${r.minzoom})` : ''}.</p>`); continue; }
       const named = r.kinds.filter(([k]) => k), shown = named.slice(0, 12);
-      parts.push(`<h3>${esc(String(r.title).toUpperCase())} · ${nf(r.count)}</h3>${shown.length ? `<table class="facts">${shown.map(([k, n]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${nf(n)}</td></tr>`).join('')}</table>` : ''}${named.length > 12 ? `<p class="note-x">${nf(named.length - 12)} more kinds in the CSV.</p>` : ''}${r.sourceDate ? `<p class="note-x">${esc(r.sourceDate)}</p>` : ''}`);
+      parts.push(`<h3>${esc(String(r.title).toUpperCase())} · ${nf(r.count)}</h3>${shown.length ? `<table class="facts">${shown.map(([k, n]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${nf(n)}</td></tr>`).join('')}</table>` : ''}${named.length > 12 ? `<p class="note-x">${nf(named.length - 12)} more kinds in the CSV.</p>` : ''}`);
       for (const [k, n] of (r.kinds.length ? r.kinds : [['', r.count]])) rows.push({layer: 'basemap:' + r.id, kind: k, features_in_view: n});
     }
     if (!REG.layers.some(l => isOn(l.id)) && !refs.length) parts.push('<p class="note-x">Turn on a base map or data layer (or tap a view) to add it to the summary.</p>');

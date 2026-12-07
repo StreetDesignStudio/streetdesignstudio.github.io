@@ -1,3 +1,5 @@
+/* City tint fades out at street scale so the base map reads like a plotted sheet. */
+export const CITY_FILL=['interpolate',['linear'],['zoom'],12,0.62,15.5,0];
 /* Native MapLibre rendering for the retained municipal atlas datasets. */
 import {cityName} from './data-utils.js';
 
@@ -16,10 +18,10 @@ export function createMunicipalLayers({map,maplibre,places,counties,outline,over
   source('atlas-counties',outline||collection([]));
   source('atlas-cities',collection([...shapes.values()]));
   source('atlas-selected-city',collection([]));
-  map.addLayer({id:'atlas-land-fill',type:'fill',source:'atlas-land',paint:{'fill-color':'#f4f1e8','fill-opacity':1}},before);
+  map.addLayer({id:'atlas-land-fill',type:'fill',source:'atlas-land',paint:{'fill-color':['interpolate',['linear'],['zoom'],13,'#f4f1e8',15.5,'#ffffff'],'fill-opacity':1}},before);
   map.addLayer({id:'atlas-county-fill',type:'fill',source:'atlas-counties',paint:{'fill-color':'#edece3','fill-opacity':0.08}},before);
   map.addLayer({id:'atlas-county-line',type:'line',source:'atlas-counties',paint:{'line-color':'#76847e','line-width':1.2,'line-dasharray':[5,3]}},before);
-  map.addLayer({id:'atlas-city-fill',type:'fill',source:'atlas-cities',paint:{'fill-color':'#ccdfd3','fill-opacity':0.62}},before);
+  map.addLayer({id:'atlas-city-fill',type:'fill',source:'atlas-cities',paint:{'fill-color':'#ccdfd3','fill-opacity':CITY_FILL}},before);
   map.addLayer({id:'atlas-city-line',type:'line',source:'atlas-cities',paint:{'line-color':'#729587','line-width':['interpolate',['linear'],['zoom'],6,0.7,12,1.4]}},before);
   map.addLayer({id:'atlas-selected-city-fill',type:'fill',source:'atlas-selected-city',paint:{'fill-color':'#75b89e','fill-opacity':0.35}},before);
   map.addLayer({id:'atlas-selected-city-line',type:'line',source:'atlas-selected-city',paint:{'line-color':'#075e50','line-width':3}},before);
@@ -65,7 +67,7 @@ export function createMunicipalLayers({map,maplibre,places,counties,outline,over
   update();
   return {
     select(id){selected=id||'';updateSelection();update();},
-    basemap(value){minimal=value==='local';map.setLayoutProperty('atlas-land-fill','visibility',minimal?'visible':'none');map.setPaintProperty('atlas-city-fill','fill-opacity',minimal?0.62:0.05);update();},
+    basemap(value){minimal=value==='local';map.setLayoutProperty('atlas-land-fill','visibility',minimal?'visible':'none');map.setPaintProperty('atlas-city-fill','fill-opacity',minimal?CITY_FILL:0.05);update();},
     setVisible(value){visible=!!value;for(const id of layerIds)map.setLayoutProperty(id,'visibility',visible?'visible':'none');update();},
     hitTest(event){
       if(inspecting()){onInspect(event.lngLat);return true;}

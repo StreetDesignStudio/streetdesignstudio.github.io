@@ -1,47 +1,124 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "cb392cd7b602606802651c8a790079b70a325672",
-  "purpose": "Map Summarize view counts base map geometry layers (pavement markings, curb, ramps, driveways and other reference layers) in addition to street data layers, and exports them in the summary CSV.",
+  "baseline_commit": "f67ffec56bb5b630620926c703f3318177aba709",
+  "purpose": "Map presentation: CAD-style base map (ROMANS map font, LADOT street name styles, AutoCAD block symbols at true size, calmer colors), simplified traffic-first layer panel with traffic layers on by default, and source notes moved to small print under the map.",
   "changes": {
-    "data/reference/map-summary-cache-patch-20261207.json": {
+    "data/reference/map-cad-look-patch-20261207.json": {
       "before": null,
-      "after": "3caae7ec1497b84d1e81e1ff4dbf25ca03d2f98c5df7dc8e51e8982c36ec93f9"
+      "after": "a56ef5bef2e04842e0fa071657993cce552eaa9a579e68e05db69ad19abd3f69"
     },
     "data/reference/targeted-release.json": {
-      "before": "db33e8bba1e41f5465a6ba69acea471d4989e8459f6bbf6b00f0f0a715210e04",
+      "before": "9ee74e81af703a370c5bec096b9bc7334abfde65e45f3bd8a702d0009fa1a7ab",
       "after": "$manifest"
     },
+    "pipeline/map_fonts.py": {
+      "before": null,
+      "after": "5ff06f767fc862e7e7cc4e87550d004e191a2f06547ca989a09ed1558c8f700e"
+    },
+    "pipeline/test_map_task_presets.mjs": {
+      "before": "c99d8d5d883084621861b5daab1c5997b457acf65f9703899abee05666d84887",
+      "after": "cf53dcabf097d8cff82ee22d97919dcefffd163275c2abf42a9d0a8f6ee6c04c"
+    },
+    "pipeline/test_unified_map_browser.py": {
+      "before": "e60d4285d200ef0ffdc7a31b84843db725546db03bacf0e90114e460422255a4",
+      "after": "036a7894abb3e495b3fd0104aa551b62a223f2513a0a1c57b6d20a0668ffec8c"
+    },
+    "public/js/map/cad-sources.js": {
+      "before": "9a76ffcb6b48caf8b28ce811256e1a80e8fcd50f7d3986490a2584ed4440cb8e",
+      "after": "efd1578ad64bcee8b0285fb15bc7d09e0f613935d0f52e356897229d20b69989"
+    },
+    "public/js/map/data-utils.js": {
+      "before": "ccc957de1b725dc0307d621813b41ab250f680e1eefdb3ef2e89dc465c8dde24",
+      "after": "bc50816edc2aedd95f0965821274af3aa7268fbbfbd5ac33a0ba0d16119afbc5"
+    },
+    "public/js/map/imagery-panel.js": {
+      "before": "47012fdb0492a5711f87284160a97f2c00758906f7a113e1117372b88f2e7529",
+      "after": "a4e25f87359baf0cf4e759971c76a67a0f55e009dce2559ef06d62d36ce92cac"
+    },
+    "public/js/map/inventory.js": {
+      "before": "5445a8afe4ee7f9069ea197d0e2f8a7fd0c89835fdc504595d9d534b3603699a",
+      "after": "888d92e0ce583ba47cf6b99468043e1801ed39ddc59889eed0badef5bea2ea39"
+    },
     "public/js/map/layers.js": {
-      "before": "bd68e28da2b7f7fdb9885618fe4737a1232522294a856661b3091f54c4a9f7a4",
-      "after": "d65c29966470de5440e6f4873283bc65c1a3dd59f713dd1197bdd278fb4c1a9f"
+      "before": "d65c29966470de5440e6f4873283bc65c1a3dd59f713dd1197bdd278fb4c1a9f",
+      "after": "b04e9661fa2f8aa193c923ab760b10fd749c3d816eb3fec6093e17553ba8ca28"
     },
     "public/js/map/main.js": {
-      "before": "d31121d8e172ba3a143f5013130365a5189aeecf02bdde432fa3e2ff99066c93",
-      "after": "f625535ff54df283739ac81a5ae048a95d4943136b562d7f8b3e4b8f0a61bcd5"
+      "before": "f625535ff54df283739ac81a5ae048a95d4943136b562d7f8b3e4b8f0a61bcd5",
+      "after": "05143d443b5ed1cc6bc1b2cec6290960ec6881956859ed2e60a45bccf0ebceee"
+    },
+    "public/js/map/municipal-layers.js": {
+      "before": "bc79f32a51a260b3dc8a231e29bd5c5ef8d8c55ac3c289c1002204c7e641ef04",
+      "after": "3bddd61145483993b4e688a830e7f8d5e9ad3f5eecd563afec7c417bc3c471a7"
+    },
+    "public/js/map/municipal.js": {
+      "before": "b093fc26d57807572f6f891016c905363dac5f161340add043adcc1e693c5e55",
+      "after": "05587952e2c05bbd8b341b39b67f5fa963d24e83ebd0be7e457431d6bc0527f5"
+    },
+    "public/js/map/presentation.js": {
+      "before": null,
+      "after": "7f0a4790a57dc952c164834a5cf606ba1ad15c4d7dd7425b7fb45e60634ffdfc"
     },
     "public/js/map/reference-layers.js": {
-      "before": "ad2ccee937335e4f50f914972873a74edd2f2992dc86f549edb42500b3b24dca",
-      "after": "fb8fb6eca6aa11198c87abfc9784576fa5ecfbcfd2692d6f87fced5c708f8483"
+      "before": "fb8fb6eca6aa11198c87abfc9784576fa5ecfbcfd2692d6f87fced5c708f8483",
+      "after": "b08c006951d5d2a0157abdbef3df6e477a0f07bd0df60e7874980598635d096b"
+    },
+    "public/js/map/task-presets.js": {
+      "before": "f23180fb4ca5bddaec4b209f7f876433e5c512534d7da5117d9df458efa920f1",
+      "after": "0c0fdcbdec0a7445bf7937fc9e040f79676eec0b00cbca7ee466d1045cec5eb0"
+    },
+    "public/js/map/unified.css": {
+      "before": "a8e454520d83013d6cad46942e66f13f5197cc55efd2e588aab43719b8e3caf6",
+      "after": "dcffcef8aefef94c46704926d28369062559b4e20fdcacac1e7df26eb1213c81"
+    },
+    "public/map-fonts/Romans/0-255.pbf": {
+      "before": null,
+      "after": "8d35530fb437fcf86a1a91f81e8bf38951e36b767c17fb944c437ccab3e6aac4"
+    },
+    "public/map-fonts/RomansOblique/0-255.pbf": {
+      "before": null,
+      "after": "57c8ec3c51e4663ecaf299b5d7f660dc1b4b10ab2a440fc648048e5808960bb9"
+    },
+    "public/map-fonts/RomansOblique15/0-255.pbf": {
+      "before": null,
+      "after": "740909eaefc6f9adb38cfe97b3409971c932b1541df53a726f07e618541bed18"
+    },
+    "public/map-fonts/SOURCES.txt": {
+      "before": null,
+      "after": "74fba6bb6ca27b944e593d87c0eba8b0cf84dd8a562b27f6e85a7c209cbcb854"
     },
     "src/map/unified.html": {
-      "before": "90b0e6c95ccff8db117041edf12014c6edd27914c62586d35d1f3954880932d9",
-      "after": "4b078ffaa1dd3a68ae4de7767329acb570bafa0356cfde7eb2be11533104d2e0"
+      "before": "4b078ffaa1dd3a68ae4de7767329acb570bafa0356cfde7eb2be11533104d2e0",
+      "after": "b87ec5a978595434240e98a5e361953d509186d676f45b128f8f988adf311822"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/js/map/cad-sources.js",
+        "public/js/map/data-utils.js",
+        "public/js/map/imagery-panel.js",
+        "public/js/map/inventory.js",
         "public/js/map/layers.js",
         "public/js/map/main.js",
-        "public/js/map/reference-layers.js"
+        "public/js/map/municipal-layers.js",
+        "public/js/map/municipal.js",
+        "public/js/map/presentation.js",
+        "public/js/map/reference-layers.js",
+        "public/js/map/task-presets.js",
+        "public/js/map/unified.css",
+        "public/map-fonts/Romans/0-255.pbf",
+        "public/map-fonts/RomansOblique/0-255.pbf",
+        "public/map-fonts/RomansOblique15/0-255.pbf",
+        "public/map-fonts/SOURCES.txt"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-summary-cache-patch-20261207.json"
+      "source": "data/reference/map-cad-look-patch-20261207.json"
     }
   ],
-  "checksum": "1f2e9ee59f8030fbdc9862dc1aa7e4c88aba378a6607ca63350b03cf45c792f1"
+  "checksum": "d079ef896fd21202a235971373d2b8fe9553be5b6b049c6375fe07c9d3c4b87b"
 }
