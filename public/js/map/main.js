@@ -1,7 +1,7 @@
 import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js?v=20261202-cad';
+import {createDataLayers} from './layers.js?v=20261207-sum';
 import {createMunicipal} from './municipal.js?v=20261202-cad';
-import {createReferenceLayers} from './reference-layers.js?v=20261202-cad';
+import {createReferenceLayers} from './reference-layers.js?v=20261207-sum';
 import {setupLayerFilter} from './layer-filter.js';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
@@ -110,6 +110,7 @@ async function start(){
   const writeQuery=(values,options)=>restoring?new URL(location.href):setQuery(values,options);
   const ctx={root,...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
     dataVersion:'20261130',
+    referenceSummary:()=>references?.summarize?.()||[],
     fitPadding:()=>innerWidth<760?{top:25,right:25,bottom:25,left:25}:{top:30,right:40,bottom:30,left:40},
     setBasemap:value=>setBasemap(value),
     claimTransit(owner,visible=true){
