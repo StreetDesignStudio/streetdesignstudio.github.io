@@ -322,6 +322,10 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
                 lbl, r_sym = "UP", 1.2
             elif at == "signpost":
                 lbl, r_sym = "SP", 1.0
+            elif at in ("street_tree", "park_tree"):
+                lbl, r_sym = "TREE", 4.0
+            elif at == "bus_stop":
+                lbl, r_sym = str(attrs.get("label") or "BUS"), 1.6
             elif at == "lane_dimension":
                 lbl = str(attrs.get("label") or "")
                 if lbl:

@@ -777,7 +777,93 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertIn("1HR PKG 8AM-6PM M-SAT", dxf_txt)
         self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
 
+    def test_gap_resolution_layers_and_mutcd_arrow_contours(self) -> None:
+        from pipeline.asset_inventory.gap_resolution_layers import (
+            SpatialDedupeGrid,
+            classify_bikeway,
+            map_mly_sign_to_mutcd,
+            mutcd_arrow_wgs84_polygon,
+            parse_bikeway_feature,
+            parse_bus_lane_feature,
+            parse_metro_bus_stop,
+            parse_tree_tooltip,
+        )
+        from pipeline.asset_inventory.export import export_dxf
+
+        # SpatialDedupeGrid collapses duplicates inside radius_ft and keeps distinct sites
+        g = SpatialDedupeGrid(15.0)
+        self.assertTrue(g.add(-118.376000, 34.051000))
+        self.assertFalse(g.add(-118.376010, 34.051005))  # ~3.5 ft away -> deduplicated
+        self.assertTrue(g.add(-118.376100, 34.051000))   # ~30 ft away -> distinct
+
+        # StreetsLA tree tooltip parser filters "Not Specified" and preserves real species
+        sp1, bot1 = parse_tree_tooltip("Tree ID: 1\\nSpecies: Not Specified\\nBotanical Name: Not Specified")
+        self.assertEqual((sp1, bot1), ("", ""))
+        sp2, bot2 = parse_tree_tooltip("Tree ID: 2\\nSpecies: Jacaranda\\nBotanical Name: Jacaranda mimosifolia")
+        self.assertEqual((sp2, bot2), ("Jacaranda", "Jacaranda mimosifolia"))
+
+        # LA Metro bus stop normalizer
+        bs = parse_metro_bus_stop({
+            "attributes": {"STOPNUM": 1149, "STOPNAME": "1ST / MISSION", "LINE_DIR_1": " 30-E", "LINE_DIR_2": "720-W"},
+            "geometry": {"x": -118.22761, "y": 34.047592},
+        })
+        self.assertIsNotNone(bs)
+        self.assertEqual(bs["properties"]["agency"], "LA Metro")
+        self.assertIn("30-E", bs["properties"]["label"])
+
+        # Bikeway & Bus Priority Lane normalizers
+        self.assertEqual(classify_bikeway("Protected Bike Lane"), "protected_bike_lane")
+        self.assertEqual(classify_bikeway("Sharrowed Route"), "sharrow_route")
+        bw = parse_bikeway_feature({
+            "attributes": {"Bikeway_Type": "Protected Bike Lane", "Street": "MAIN ST"},
+            "geometry": {"paths": [[[-118.245, 34.051], [-118.246, 34.052]]]},
+        })
+        self.assertEqual(bw["properties"]["kind"], "bikeway")
+        self.assertEqual(bw["properties"]["bike_class"], "protected_bike_lane")
+        bl = parse_bus_lane_feature({
+            "attributes": {"Proj_Name": "Alvarado St", "Operation_Time": "7AM-10AM M-F"},
+            "geometry": {"paths": [[[-118.275, 34.060], [-118.275, 34.065]]]},
+        })
+        self.assertEqual(bl["properties"]["kind"], "bus_lane")
+        self.assertEqual(bl["properties"]["label"], "BUS ONLY")
+
+        # Mapillary sign -> CA MUTCD mapping
+        code, lbl = map_mly_sign_to_mutcd("regulatory--no-left-turn--g1")
+        self.assertEqual(code, "R3-2")
+        code2, lbl2 = map_mly_sign_to_mutcd("object--traffic-sign--front")
+        self.assertEqual(code2, "SIGN")
+
+        # Verified CA MUTCD Fig 3B-21(CA) / Caltrans A24A arrow polygon contour (closed ring, non-zero area)
+        ring, akind, src = mutcd_arrow_wgs84_polygon(-118.376, 34.051, "marking--discrete--arrow--left", 90.0)
+        self.assertIsNotNone(ring)
+        self.assertEqual(akind, "left")
+        self.assertEqual(ring[0], ring[-1])
+        self.assertGreaterEqual(len(ring), 8)
+        self.assertIn("MUTCD", src["standard"])
+
+        # DXF exports street_tree on E-TREE and bus_stop on E-TRANSIT
+        dxf_txt = export_dxf([
+            {
+                "id": "tree-1",
+                "asset_type": "street_tree",
+                "geometry": {"type": "Point", "coordinates": [-118.376, 34.051]},
+                "normalized": {"cad_layer": "E-TREE", "aci": 3},
+                "attributes": {},
+            },
+            {
+                "id": "bus-1",
+                "asset_type": "bus_stop",
+                "geometry": {"type": "Point", "coordinates": [-118.375, 34.051]},
+                "normalized": {"cad_layer": "E-TRANSIT", "aci": 30},
+                "attributes": {"label": "BUS 720-W"},
+            },
+        ])
+        self.assertIn("E-TREE", dxf_txt)
+        self.assertIn("TREE", dxf_txt)
+        self.assertIn("BUS 720-W", dxf_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

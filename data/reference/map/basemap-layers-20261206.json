@@ -587,7 +587,7 @@
     },
     {
       "id": "pavement_markings",
-      "name": "Pavement markings, crosswalks & CAD dimensions (lanes + PC/PT C-C)",
+      "name": "Pavement markings, crosswalks, bikeways, bus lanes, MUTCD arrows & CAD dims",
       "category": "Engineering references",
       "geom": "line",
       "color": "#D97706",
@@ -596,15 +596,15 @@
         "pavement_markings"
       ],
       "source": {
-        "name": "LADOT Crosswalks [161/296] + Google Maps Z20 Satellite CV + LA BOE Curbs PC/PT",
+        "name": "LADOT [157/158/161/296] + Google Z20 Sat CV + Mapillary 3D MUTCD Fig 3B-21(CA) + LA BOE Curbs",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 citywide harvest & reconstruction",
+      "sourceDate": "2026-12-06 v2 gap-resolved harvest",
       "extractedAt": "2026-12-06",
       "coverage": "100% incorporated City of Los Angeles",
-      "count": 453358,
+      "count": 491718,
       "countUnit": "marking assemblies",
-      "description": "28,646 verified crosswalks (26,829 continental + 1,817 standard 2-line from LADOT [161/296] & Google Maps Z20 Satellite CV), 34,075 continuous 5-ft limit lines, 27,312 DYCLs, 17,351 multi-lane dividers, 34,312 marked-lane dimension assemblies (113,464 lane-width labels), and 99,099 exact LA BOE curb-to-curb dimensions at Points of Curvature before & after every intersection.",
+      "description": "28,646 verified crosswalks (26,829 continental + 1,817 std 2-line), 34,075 5-ft limit lines, 27,312 DYCLs, 17,351 lane dividers, 7,417 LADOT existing bikeways, 31 bus priority lanes, 15,558 CA MUTCD Fig 3B-21(CA) arrow polygon contours, 15,354 pavement legends, 34,312 marked-lane dims (113,464 labels), and 99,099 PC/PT curb-to-curb dimensions.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Crosswalks are authoritative LADOT [161]; DYCL, lane dividers and limit lines are reconstructed from curb width and intersection control priors."
@@ -615,8 +615,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -641,8 +641,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -671,8 +671,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -697,8 +697,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -724,8 +724,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -751,8 +751,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -778,8 +778,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -803,8 +803,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -830,8 +830,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "87832c2982049612c5f2eb5802356468929fd4698a3c9fafee1ceb6023011651",
-          "bytes": 19358861,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
           "bounds": [
             -118.6682,
             33.7058,
@@ -849,6 +849,118 @@
           "labelOnly": true,
           "labelField": "label",
           "color": "#6B21A8"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "bikeway"
+          ],
+          "colorBy": "bike_class",
+          "colors": {
+            "protected_bike_lane": "#047857",
+            "buffered_bike_lane": "#059669",
+            "bike_lane": "#10B981",
+            "bike_path": "#0D9488",
+            "sharrow_route": "#34D399"
+          },
+          "color": "#059669",
+          "width": 2.4,
+          "zoomWidth": true,
+          "opacity": 0.9
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "bus_lane"
+          ],
+          "color": "#DC2626",
+          "width": 3.4,
+          "zoomWidth": true,
+          "opacity": 0.88
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "polygon",
+          "minzoom": 16,
+          "maxzoom": 16,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "mutcd_arrow"
+          ],
+          "color": "#0F172A",
+          "fillOpacity": 0.92
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "point",
+          "labelOnly": true,
+          "labelField": "label",
+          "minzoom": 17,
+          "maxzoom": 16,
+          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
+          "bytes": 24196878,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "pavement_legend"
+          ],
+          "color": "#0F172A",
+          "textSize": 9.5
         }
       ]
     },
@@ -863,15 +975,15 @@
         "physical_assets"
       ],
       "source": {
-        "name": "City of LA NavigateLA [40/41/46/107/164/167/170/175/177/178/204/237/287] + Mapillary 3D + GSV CV",
+        "name": "LA NavigateLA + LA Metro Bus Stops + LADOT Signals + Mapillary v4 3D + GSV CV",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 citywide harvest",
+      "sourceDate": "2026-12-06 v2 gap-resolved harvest",
       "extractedAt": "2026-12-06",
       "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
-      "count": 703565,
+      "count": 1530943,
       "countUnit": "observed physical assets",
-      "description": "703,565 observed LA street & utility assets: 225,271 streetlights (SL), 158,625 sewer manholes (MH), 130,356 storm drain catch basins (CB), 95,141 MUTCD/LADOT/Mapillary signs, 60,767 parkway-snapped & driveway-cleared fire hydrants (FH), 11,978 utility poles (UP), 8,937 parking meters (PM), 5,332 bus benches (BENCH), 2,514 transit stops (BUS/RAIL), 2,427 signal heads (SIG-HD), 476 cabinets (CAB), 427 ped signals (PED), and 414 EV chargers (EV).",
+      "description": "1,530,943 observed LA street & utility assets: 436,444 traffic & parking signs (LADOT + Mapillary 3D), 225,271 streetlights (SL), 158,625 sewer manholes (MH), 130,356 storm drain catch basins (CB), 391,692 utility/power poles (UP), 60,767 parkway-snapped fire hydrants (FH), 76,882 traffic signal heads/nodes (SIG), 18,042 ped signal heads (PED), 9,876 LA Metro & DASH bus stops (BUS), 8,937 smart parking meters (PM), 5,332 bus benches, 7,298 signal cabinets (CAB), 414 EV chargers, and 107 Metro Rail stations.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty.",
@@ -883,8 +995,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "03a5d4eec020fc2bd53cfd1e983108f9078856c5d3d842395984b90c43f1c545",
-          "bytes": 10192651,
+          "sha256": "f868f9eba90fa351702e9a97a1f39c2e6250521e33ea8e03a2ab520e911583aa",
+          "bytes": 20874859,
           "bounds": [
             -118.6682,
             33.7058,
@@ -915,8 +1027,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "03a5d4eec020fc2bd53cfd1e983108f9078856c5d3d842395984b90c43f1c545",
-          "bytes": 10192651,
+          "sha256": "f868f9eba90fa351702e9a97a1f39c2e6250521e33ea8e03a2ab520e911583aa",
+          "bytes": 20874859,
           "bounds": [
             -118.6682,
             33.7058,
@@ -942,6 +1054,53 @@
             "bus_stop": "#C2410C",
             "transit_station": "#991B1B",
             "ev_charger": "#15803D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "street_trees",
+      "name": "Street & park trees (StreetsLA + Rec & Parks)",
+      "category": "Engineering references",
+      "geom": "point",
+      "color": "#16A34A",
+      "status": "ready",
+      "sourceLayers": [
+        "street_trees"
+      ],
+      "source": {
+        "name": "StreetsLA Trees [59] (LA GeoHub) + LA Rec & Parks Trees [227]",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Trees_Data_Bureau_of_Street_Services/FeatureServer/0"
+      },
+      "sourceDate": "2026-12-06 citywide tree harvest",
+      "extractedAt": "2026-12-06",
+      "coverage": "City of Los Angeles (641,643 deduplicated public trees)",
+      "count": 641643,
+      "countUnit": "public trees",
+      "description": "641,643 official City of Los Angeles public trees: 633,021 StreetsLA street trees (Bureau of Street Services [59]) and 8,622 Department of Recreation & Parks trees ([227]), deduplicated at 5 ft with vacant sites excluded and species/TreeID metadata retained.",
+      "license": "Publisher terms apply; City of LA StreetsLA & Rec & Parks attribution retained",
+      "warnings": [
+        "StreetsLA historical tree inventory may include trees removed or replanted since last inspection."
+      ],
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/street_trees_la.pmtiles",
+          "sourceLayer": "street_trees",
+          "geom": "point",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "f632cb714ed9b0aed270a49841bfef60ae5211185ab8b706074a88ee73c95963",
+          "bytes": 20958275,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "colorBy": "asset_type",
+          "colors": {
+            "street_tree": "#16A34A",
+            "park_tree": "#15803D"
           }
         }
       ]
