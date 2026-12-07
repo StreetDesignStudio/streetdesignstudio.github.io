@@ -63,12 +63,19 @@ export async function createImageryAndCitywidePanel(ctx, opts = {}) {
 
   // Mount cleanly inside the collapsible left Layers sidebar (#panel) so expanding drawers never shifts the map canvas
   const basemapSelect = root.querySelector('#atlas-basemap');
-  const mountHost = root.querySelector('#panel') || basemapSelect?.closest('.um-control, .um-group, section, div');
+  /* Imagery notes, coverage figures and QA tools sit in small print under the map, not in the layer panel. */
+  let mountHost = root.querySelector('#map-imagery-notes');
+  if (!mountHost) {
+    mountHost = document.createElement('details');
+    mountHost.id = 'map-imagery-notes'; mountHost.className = 'um-layer-sources';
+    mountHost.innerHTML = '<summary>Imagery, coverage and QA tools</summary>';
+    (root.querySelector('.um-footer') || root.lastElementChild).before(mountHost);
+  }
 
   const wrap = document.createElement('div');
   wrap.className = 'sds-imagery-panel';
   wrap.id = 'sds-imagery-panel';
-  wrap.style.cssText = 'border-top:1px solid #e2e8f0;margin-top:8px;padding-top:8px;';
+  wrap.style.cssText = 'margin-top:6px;max-width:26rem;';
   wrap.innerHTML = `
     <div class="sds-img-meta-line" id="sds-img-meta" style="font-size:11px;color:#475569;line-height:1.35;">
       Imagery registry ready · Auto-detects SoCal public ortho

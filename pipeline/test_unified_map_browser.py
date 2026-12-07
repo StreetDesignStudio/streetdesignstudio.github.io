@@ -335,7 +335,12 @@ def run(browser, base):
     assert not any(any(host in url for host in ("maps.googleapis.com", "tile.googleapis.com", "places.googleapis.com", "maps.gstatic.com")) for url in resources)
     reference_manifest = json.loads((DIST / "data/basemap-layers.json").read_text())
     published = {row["id"] for row in reference_manifest["layers"] if row.get("tiles") and row.get("status") != "download-only"}
-    expected_defaults = set(reference_manifest.get("defaultLayers", [])) & published
+    # Defaults are the traffic base map set (public/js/map/presentation.js PANEL), limited to published rows.
+    panel_ids = set(browser.execute_script(
+        "return [...document.querySelectorAll('[data-ref-layer]')].map(input=>input.dataset.refLayer)"))
+    assert published, "No published reference layers"
+    expected_defaults = {"pavement_markings", "signs", "signals", "curbs", "back_sidewalk",
+                         "curb_ramps_standardized", "driveways", "county_street_centerlines", "red_curb"} & panel_ids
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
     layer_filter = browser.find_element(By.ID, "map-layer-filter")
     layer_filter.send_keys("curb")
@@ -549,7 +554,7 @@ def run(browser, base):
               for(const section of document.querySelectorAll('.unified-map details.sec'))section.open=false;
               window.SSSMap.map.jumpTo({center:[-118.3379079,34.0668511],zoom:18});
             """)
-            open_layer_section(browser, "Base map geometry")
+            open_layer_section(browser, "Base map")
             for layer_id in ("curbs", "back_sidewalk", "driveways"):
                 assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="'+layer_id+'"]').is_selected()
             if width == 390:

@@ -242,3 +242,21 @@ html:has(.unified-map) .sl-menu-button{display:none}
 .um-db-table small { color: #50636A; font-size: 10.5px; }
 .um-db-foot { margin: 2px 0 0; font-size: 11px; color: #50636A; }
 
+
+/* Layer panel: names only, grouped by use, with a drafting swatch. Source notes live under the map. */
+.um-layer-group{margin:.15rem 0 .55rem}
+.unified-map .um-layer-group-title{margin:.5rem 0 .2rem;font-size:.68rem;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--um-muted)}
+.um-layer-more>summary{margin:.5rem 0 .2rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--um-muted);cursor:pointer}
+.um-reference-row{padding:.16rem 0;border-bottom:0}
+.um-reference-row label{display:flex;align-items:center;gap:.4rem;font-size:.82rem;line-height:1.25;cursor:pointer}
+.um-reference-row label input{margin:0 .1rem 0 0;flex:none}
+.um-reference-row [data-ref-status]{display:none}
+.um-swatch{flex:none;width:22px;height:12px}
+.um-swatch-block{width:18px;height:18px;margin:0 2px;object-fit:contain}
+.um-swatch-box{display:inline-block;width:14px;height:9px;margin:0 4px;border:1.5px solid #52606D}
+.um-swatch-text{display:inline-block;width:22px;text-align:center;font-size:.7rem;font-style:italic;color:#7B8794}
+.um-layer-sources{margin:.6rem 0 0;font-size:.68rem;line-height:1.35;color:var(--um-muted)}
+.um-layer-sources>summary{cursor:pointer;font-size:.7rem}
+.um-layer-sources table{width:100%;border-collapse:collapse;margin-top:.35rem}
+.um-layer-sources th,.um-layer-sources td{text-align:left;vertical-align:top;padding:.2rem .5rem .2rem 0;border-top:1px solid var(--um-line);font-size:.68rem;font-weight:400}
+.um-layer-sources th{font-weight:600}

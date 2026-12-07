@@ -1,15 +1,15 @@
 /* Presets are explicit starting points. They never replace a restored view on load. */
 export const TASK_PRESETS={
-  concept:{label:'Concept basemap',references:['county_street_centerlines','curbs','back_sidewalk','driveways','curb_ramps_standardized','pavement_markings','citywide_physical_assets'],
-    detail:'Normalized curbs, stitched sidewalks, 90° driveways, curb-attached ramps, pavement markings & roadside assets.'},
+  concept:{label:'Traffic base map',references:['pavement_markings','signs','signals','curbs','back_sidewalk','curb_ramps_standardized','driveways','county_street_centerlines','red_curb'],
+    detail:'Pavement markings, signs, signals, curb line, back of sidewalk, ramps, driveways and street names.'},
   signals:{label:'Traffic signals',references:['county_street_centerlines'],streetIds:['county_signals','ladot_signals'],
-    detail:'Unified signalized intersections and controller inventory across LA County and LADOT.'},
+    detail:'Signalized intersections across LA County and LADOT.'},
   speeds:{label:'Speed limits & observed',references:['county_street_centerlines'],groups:['speeds'],
     detail:'Posted speed limits and observed 85th-percentile speed records.'},
-  traffic:{label:'Traffic observations',references:['county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
+  traffic:{label:'Traffic counts',references:['county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
     detail:'ADT volumes, turning movement counts, speed surveys, and walk/bike counts.'},
   curb:{label:'Curbs & sidewalks',references:['curbs','back_sidewalk','driveways','curb_ramps_standardized','ramp_inventory','osm_kerbs','pasadena_curb_markings'],
-    detail:'Curb faces, stitched sidewalks, 90° driveways and curb-attached access ramps. Coverage and source dates vary by place.'}
+    detail:'Curb line, back of sidewalk, driveways and ramps. Coverage and source dates vary by place.'}
 };
 
 export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,referenceReady=()=>false}={}){
