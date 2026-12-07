@@ -300,7 +300,7 @@ def run_tippecanoe(
         "--drop-rate=0",
     ]
     if no_simplification:
-        cmd.extend(["--no-line-simplification", "--full-detail=14"])
+        cmd.extend(["--no-line-simplification", "--full-detail=14", "--buffer=24"])
     else:
         cmd.extend(["--simplification=1.5", "--detect-shared-borders"])
     if extra_args:

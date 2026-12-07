@@ -47,6 +47,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import time
 from collections import Counter, defaultdict
 from typing import Any
@@ -1070,19 +1071,30 @@ def run_master_corridor_spine_rebuild(
     }
 
     def _zone_to_parkway(
-        lon: float, lat: float, at: str, *, max_road_snap: float = 38.0, max_parcel_snap: float = 12.0, target_off: float = 2.0
+        lon: float,
+        lat: float,
+        at: str,
+        *,
+        src: str = "",
+        max_road_snap: float = 38.0,
+        max_parcel_snap: float = 12.0,
+        target_off: float = 2.0,
     ) -> tuple[float, float, str] | None:
         """Zone a roadside point strictly inside `[curb_face, back_sidewalk]`, clear of driveways & ramps."""
         mx, my = _xy(lon, lat)
-        proj = spine.project(mx, my, max_dist_ft=max(max_road_snap, max_parcel_snap + 24.0))
+        src_l = src.lower()
+        is_city_gis = (at in AUTH_CITY_GIS_TYPES) and ("mapillary" not in src_l) and ("3d" not in src_l)
+        search_r = max(62.0 if is_city_gis else 0.0, max_road_snap, max_parcel_snap + 24.0)
+        proj = spine.project(mx, my, max_dist_ft=search_r)
         if proj is None:
-            if at in AUTH_CITY_GIS_TYPES:
+            # Preserve authoritative City GIS ONLY in true uncurbed hillside/canyon zones (no curb within 85 ft)
+            if is_city_gis and spine.project(mx, my, max_dist_ft=85.0) is None:
                 return (lon, lat, "hillside_city_gis")
             return None
         p_idx, s_c, px, py, tx, ty, dist_c = proj
         sw_info = _find_sidewalk_normal_and_depth(px, py, tx, ty, bsw_idx)
         if sw_info is None:
-            if at in AUTH_CITY_GIS_TYPES:
+            if is_city_gis and dist_c <= 18.0:
                 return (lon, lat, "unmapped_sw_city_gis")
             if at in ("mutcd_sign", "utility_pole", "bus_shelter") and dist_c <= 14.0:
                 return (lon, lat, "unmapped_sw_roadside")
@@ -1193,7 +1205,7 @@ def run_master_corridor_spine_rebuild(
                 if not sig_intx_grid.has_nearby(lo, la):
                     zoning_stats["dropped_non_signal_intx"] += 1
                     continue
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=45.0, max_parcel_snap=10.0, target_off=2.2)
+                zoned = _zone_to_parkway(lo, la, at, src=str(p.get("src") or ""), max_road_snap=45.0, max_parcel_snap=10.0, target_off=2.2)
                 if zoned is None:
                     zoning_stats["dropped_sig_outlier"] += 1
                     continue
@@ -1204,7 +1216,7 @@ def run_master_corridor_spine_rebuild(
                 continue
 
             if at == "mutcd_sign":
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=38.0, max_parcel_snap=12.0, target_off=2.0)
+                zoned = _zone_to_parkway(lo, la, at, src=str(p.get("src") or ""), max_road_snap=38.0, max_parcel_snap=12.0, target_off=2.0)
                 if zoned is None:
                     zoning_stats["dropped_sign_outlier"] += 1
                     continue
@@ -1216,10 +1228,11 @@ def run_master_corridor_spine_rebuild(
                 continue
 
             if at in ROADSIDE_PARKWAY_TYPES:
-                max_r = 18.0 if at == "parking_meter" else (28.0 if at == "utility_pole" else 36.0)
-                max_p = 10.0 if at == "parking_meter" else 12.0
-                tgt = 1.5 if at == "parking_meter" else (2.0 if at in ("fire_hydrant", "streetlight", "utility_pole") else 2.5)
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=max_r, max_parcel_snap=max_p, target_off=tgt)
+                src_s = str(p.get("src") or "")
+                max_r = 58.0 if at == "bus_stop" else (18.0 if at == "parking_meter" else (28.0 if at == "utility_pole" else 36.0))
+                max_p = 58.0 if at == "bus_stop" else (10.0 if at == "parking_meter" else 12.0)
+                tgt = 1.5 if at == "parking_meter" else (2.0 if at in ("fire_hydrant", "streetlight", "utility_pole", "bus_stop") else 2.5)
+                zoned = _zone_to_parkway(lo, la, at, src=src_s, max_road_snap=max_r, max_parcel_snap=max_p, target_off=tgt)
                 if zoned is None:
                     zoning_stats[f"dropped_{at}_outlier"] += 1
                     continue
@@ -1614,20 +1627,30 @@ def run_r7_r8_finish(
     }
 
     def _zone_to_parkway(
-        lon: float, lat: float, at: str, *, max_road_snap: float = 38.0, max_parcel_snap: float = 12.0, target_off: float = 2.0
+        lon: float,
+        lat: float,
+        at: str,
+        *,
+        src: str = "",
+        max_road_snap: float = 38.0,
+        max_parcel_snap: float = 12.0,
+        target_off: float = 2.0,
     ) -> tuple[float, float, str] | None:
         mx, my = _xy(lon, lat)
-        proj = spine.project(mx, my, max_dist_ft=max(max_road_snap, max_parcel_snap + 24.0))
+        src_l = src.lower()
+        is_city_gis = (at in AUTH_CITY_GIS_TYPES) and ("mapillary" not in src_l) and ("3d" not in src_l)
+        search_r = max(62.0 if is_city_gis else 0.0, max_road_snap, max_parcel_snap + 24.0)
+        proj = spine.project(mx, my, max_dist_ft=search_r)
         if proj is None:
-            # Unmapped hillside / rural road with no BOE curb_face: preserve authoritative City GIS assets
-            if at in AUTH_CITY_GIS_TYPES:
+            # Unmapped hillside / rural road with no BOE curb_face within 85 ft: preserve authoritative City GIS
+            if is_city_gis and spine.project(mx, my, max_dist_ft=85.0) is None:
                 return (lon, lat, "hillside_city_gis")
             return None
         p_idx, s_c, px, py, tx, ty, dist_c = proj
         sw_info = _sw_cached(p_idx, s_c, px, py, tx, ty)
         if sw_info is None:
-            # Sidewalk not digitized by LA BOE here (hillside/industrial): preserve City GIS or close roadside observations
-            if at in AUTH_CITY_GIS_TYPES:
+            # Sidewalk not digitized by LA BOE here (hillside/industrial): preserve close City GIS or roadside
+            if is_city_gis and dist_c <= 18.0:
                 return (lon, lat, "unmapped_sw_city_gis")
             if at in ("mutcd_sign", "utility_pole", "bus_shelter") and dist_c <= 14.0:
                 return (lon, lat, "unmapped_sw_roadside")
@@ -1731,7 +1754,7 @@ def run_r7_r8_finish(
                 if not sig_intx_grid.has_nearby(lo, la):
                     zoning_stats["dropped_non_signal_intx"] += 1
                     continue
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=45.0, max_parcel_snap=10.0, target_off=2.2)
+                zoned = _zone_to_parkway(lo, la, at, src=str(p.get("src") or ""), max_road_snap=45.0, max_parcel_snap=10.0, target_off=2.2)
                 if zoned is None:
                     zoning_stats["dropped_sig_outlier"] += 1
                     continue
@@ -1739,7 +1762,7 @@ def run_r7_r8_finish(
                 continue
 
             if at == "mutcd_sign":
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=38.0, max_parcel_snap=12.0, target_off=2.0)
+                zoned = _zone_to_parkway(lo, la, at, src=str(p.get("src") or ""), max_road_snap=38.0, max_parcel_snap=12.0, target_off=2.0)
                 if zoned is None:
                     zoning_stats["dropped_sign_outlier"] += 1
                     continue
@@ -1750,10 +1773,11 @@ def run_r7_r8_finish(
                 continue
 
             if at in ROADSIDE_PARKWAY_TYPES:
-                max_r = 18.0 if at == "parking_meter" else (28.0 if at == "utility_pole" else 36.0)
-                max_p = 10.0 if at == "parking_meter" else 12.0
-                tgt = 1.5 if at == "parking_meter" else (2.0 if at in ("fire_hydrant", "streetlight", "utility_pole") else 2.5)
-                zoned = _zone_to_parkway(lo, la, at, max_road_snap=max_r, max_parcel_snap=max_p, target_off=tgt)
+                src_s = str(p.get("src") or "")
+                max_r = 58.0 if at == "bus_stop" else (18.0 if at == "parking_meter" else (28.0 if at == "utility_pole" else 36.0))
+                max_p = 58.0 if at == "bus_stop" else (10.0 if at == "parking_meter" else 12.0)
+                tgt = 1.5 if at == "parking_meter" else (2.0 if at in ("fire_hydrant", "streetlight", "utility_pole", "bus_stop") else 2.5)
+                zoned = _zone_to_parkway(lo, la, at, src=src_s, max_road_snap=max_r, max_parcel_snap=max_p, target_off=tgt)
                 if zoned is None:
                     zoning_stats[f"dropped_{at}_outlier"] += 1
                     continue
@@ -1904,7 +1928,7 @@ def run_r7_r8_finish(
                                             na = (nmx - ux * d_neg, nmy - uy * d_neg)
                                             nb = (nmx + ux * d_pos, nmy + uy * d_pos)
                                             mid_new = (0.5 * (na[0] + nb[0]), 0.5 * (na[1] + nb[1]))
-                                            tk_x, tk_y = (ux + sx) * 0.7071 * 2.2, (uy + sy) * 0.7071 * 2.2
+                                            tk_x, tk_y = (ux + sx) * 0.7071 * 2.2, (uy + sx) * 0.0 + (uy + sy) * 0.7071 * 2.2
                                             feat["geometry"]["coordinates"] = [
                                                 [_ll(*na), _ll(*nb)],
                                                 [_ll(na[0] - tk_x, na[1] - tk_y), _ll(na[0] + tk_x, na[1] + tk_y)],
@@ -1977,9 +2001,532 @@ def run_r7_r8_finish(
     return summary
 
 
+def run_zero_flag_polish(
+    base_dir: str = "/tmp/sds_basemap_20261206_opt",
+    curb_pmtiles: str = "/tmp/sds_map_data_ghpages/data/basemap/2026-11-30/curb_face.pmtiles",
+) -> dict[str, Any]:
+    """Fast 4-pass visual & topological polish targeting literal ZERO flags across all complex LA intersections:
+      Pass A (R1/R2): Deduplicate 'PKG PKG' -> 'PKG' in parking_restrictions_la.pmtiles.
+      Pass B (R6/R8): Purge center-of-intersection phantom crosswalks (both ends > 14 ft from curb),
+                      raycast short crosswalk ends cleanly to 1.5 ft inside curb_face, and verify R8 C-C dims.
+      Pass C (R4):    Sync receiving S-442-5 curb ramps to extended crosswalk endpoints with 18 ft same-curb
+                      non-overlap guard + 7-decimal --full-detail=14 --no-line-simplification --buffer=24.
+      Pass D (R7):    Re-zone physical_assets with strict is_city_gis (purging Mapillary 3D bench/cabinet
+                      outliers in lanes & parcels) and 62 ft parkway snap for centerline-geocoded Metro stops.
+    """
+    t0 = time.time()
+    gdir = os.path.join(base_dir, "geojsonl")
+    sum_path = os.path.join(base_dir, "master_corridor_spine_summary.json")
+    summary = json.loads(open(sum_path).read())
+
+    print("[Polish 0/4] Loading Master Curb Spine & healed BSW index...", flush=True)
+    spine = MasterCurbSpine.from_pmtiles(curb_pmtiles, zoom=16)
+    curb_seg_idx = spine.to_segment_index()
+    bsw_idx = SegmentSpatialIndex(60.0)
+    with open(os.path.join(gdir, "back_sidewalk.geojsonl")) as f:
+        for line in f:
+            g = json.loads(line).get("geometry") or {}
+            lns = [g["coordinates"]] if g.get("type") == "LineString" else (g["coordinates"] if g.get("type") == "MultiLineString" else [])
+            for ln in lns:
+                bsw_idx.add_polyline_wgs84(ln)
+
+    sw_cache: dict[tuple[int, int], tuple[float, float, float] | None] = {}
+    def _sw_cached(p_idx: int, s_c: float, px: float, py: float, tx: float, ty: float):
+        key = (p_idx, int(s_c // 8.0))
+        if key not in sw_cache:
+            sw_cache[key] = _find_sidewalk_normal_and_depth(px, py, tx, ty, bsw_idx)
+        return sw_cache[key]
+
+    # -----------------------------------------------------------------------
+    # PASS A: Clean 'PKG PKG' -> 'PKG' in parking_restrictions_la.pmtiles
+    # -----------------------------------------------------------------------
+    print("[Polish 1/4] Fixing 'PKG PKG' label typos in parking_restrictions_la.pmtiles...", flush=True)
+    pkg_path = os.path.join(gdir, "parking_restrictions_la.geojsonl")
+    pkg_tmp = os.path.join(gdir, "parking_restrictions_la_clean.geojsonl")
+    pkg_fixed = 0
+    with open(pkg_path) as fin, open(pkg_tmp, "w") as fout:
+        for line in fin:
+            if "PKG PKG" in line:
+                feat = json.loads(line)
+                p = feat.get("properties") or {}
+                if isinstance(p.get("label"), str):
+                    p["label"] = re.sub(r"\bPKG\s+PKG\b", "PKG", p["label"])
+                pkg_fixed += 1
+                fout.write(json.dumps(feat, separators=(",", ":")) + "\n")
+            else:
+                fout.write(line)
+    os.replace(pkg_tmp, pkg_path)
+    pkg_pm = run_tippecanoe(pkg_path, os.path.join(base_dir, "parking_restrictions_la.pmtiles"), "parking_restrictions", minzoom=15, maxzoom=16)
+    summary["parking_restrictions_r1r2"]["pmtiles"] = pkg_pm
+    print(f"  Cleaned {pkg_fixed} 'PKG PKG' labels -> {pkg_pm['bytes']/1e6:.2f} MB", flush=True)
+
+    # -----------------------------------------------------------------------
+    # PASS B: R6 Crosswalk Hygiene (purge mid-box phantoms + extend to curb_face) & R8 Clear Dims
+    # -----------------------------------------------------------------------
+    print("[Polish 2/4] Rule R6/R8: Purging mid-box phantom crosswalks & extending crosswalks curb-to-curb...", flush=True)
+    pm_path = os.path.join(gdir, "pavement_markings.geojsonl")
+    with open(pm_path) as fin:
+        raw_pm = fin.readlines()
+
+    # Pre-collect all crosswalk midpoints & unit axes to distinguish true mid-box
+    # scramble phantoms (flanked on BOTH normal sides by parallel crosswalks within 65 ft)
+    # from legitimate outer-leg crosswalks at wide-radius curb returns (e.g. Wilshire & Western).
+    cw_index_cells: dict[tuple[int, int], list[tuple[float, float, float, float]]] = defaultdict(list)
+    for line in raw_pm:
+        feat = json.loads(line)
+        k = (feat.get("properties") or {}).get("kind", "")
+        g = feat.get("geometry") or {}
+        if k in ("crosswalk", "crosswalk_std") and g.get("type") == "MultiLineString":
+            lns = g.get("coordinates") or []
+            if len(lns) >= 2 and len(lns[0]) >= 2 and len(lns[-1]) >= 2:
+                if k == "crosswalk":
+                    a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                    b0, b1 = _xy(*lns[-1][0]), _xy(*lns[-1][1])
+                    p0 = (0.5 * (a0[0] + a1[0]), 0.5 * (a0[1] + a1[1]))
+                    p1 = (0.5 * (b0[0] + b1[0]), 0.5 * (b0[1] + b1[1]))
+                else:
+                    a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                    b0, b1 = _xy(*lns[1][0]), _xy(*lns[1][1])
+                    p0 = (0.5 * (a0[0] + b0[0]), 0.5 * (a0[1] + b0[1]))
+                    p1 = (0.5 * (a1[0] + b1[0]), 0.5 * (a1[1] + b1[1]))
+                dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+                sp = math.hypot(dx, dy)
+                if sp >= 6.0:
+                    cx, cy = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+                    cw_index_cells[(int(math.floor(cx / 80.0)), int(math.floor(cy / 80.0)))].append((cx, cy, dx / sp, dy / sp))
+
+    def _is_flanked_midbox_phantom(cx: float, cy: float, ux: float, uy: float) -> bool:
+        nx, ny = -uy, ux
+        gx, gy = int(math.floor(cx / 80.0)), int(math.floor(cy / 80.0))
+        has_pos, has_neg = False, False
+        for ddx in (-1, 0, 1):
+            for ddy in (-1, 0, 1):
+                for ox, oy, oux, ouy in cw_index_cells.get((gx + ddx, gy + ddy), ()):
+                    if abs(ux * oux + uy * ouy) < 0.85:
+                        continue
+                    rx, ry = ox - cx, oy - cy
+                    along = abs(rx * ux + ry * uy)
+                    perp = rx * nx + ry * ny
+                    if along <= 35.0 and 12.0 <= abs(perp) <= 75.0:
+                        if perp > 0:
+                            has_pos = True
+                        else:
+                            has_neg = True
+        return has_pos and has_neg
+
+    cw_purged = 0
+    cw_extended = 0
+    cw_endpoints_xy: list[tuple[float, float]] = []
+    cleaned_pm: list[str] = []
+    hazard_idx = SegmentSpatialIndex(60.0)
+
+    for line in raw_pm:
+        feat = json.loads(line)
+        p = feat.get("properties") or {}
+        k = p.get("kind", "")
+        g = feat.get("geometry") or {}
+        if k == "limit_line" and g.get("type") == "LineString":
+            hazard_idx.add_polyline_wgs84(g["coordinates"])
+            cleaned_pm.append(line)
+            continue
+        if k in ("crosswalk", "crosswalk_std") and g.get("type") == "MultiLineString":
+            lns = g.get("coordinates") or []
+            if len(lns) < 2 or len(lns[0]) < 2 or len(lns[-1]) < 2:
+                continue
+            if k == "crosswalk":
+                a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                b0, b1 = _xy(*lns[-1][0]), _xy(*lns[-1][1])
+                m0 = (0.5 * (a0[0] + a1[0]), 0.5 * (a0[1] + a1[1]))
+                m1 = (0.5 * (b0[0] + b1[0]), 0.5 * (b0[1] + b1[1]))
+                dx, dy = m1[0] - m0[0], m1[1] - m0[1]
+                span = math.hypot(dx, dy)
+                if span < 6.0:
+                    continue
+                ux, uy = dx / span, dy / span
+                bx, by = 0.5 * (a1[0] - a0[0]), 0.5 * (a1[1] - a0[1])
+                e0 = (m0[0] - ux * 1.5, m0[1] - uy * 1.5)
+                e1 = (m1[0] + ux * 1.5, m1[1] + uy * 1.5)
+                h0 = curb_seg_idx.nearest_point_and_tangent(e0[0], e0[1], 35.0)
+                h1 = curb_seg_idx.nearest_point_and_tangent(e1[0], e1[1], 35.0)
+                d0_curb = h0[4] if h0 is not None else 999.0
+                d1_curb = h1[4] if h1 is not None else 999.0
+                mid_x, mid_y = 0.5 * (m0[0] + m1[0]), 0.5 * (m0[1] + m1[1])
+                if d0_curb > 12.0 and d1_curb > 12.0 and _is_flanked_midbox_phantom(mid_x, mid_y, ux, uy):
+                    cw_purged += 1
+                    continue
+                step = span / max(1, len(lns) - 1)
+                step = max(3.0, min(5.5, step))
+                ext0, ext1 = 0.0, 0.0
+                if d0_curb > 3.5:
+                    rc0 = curb_seg_idx.raycast_depth(m0[0], m0[1], -ux, -uy, 1.5, 30.0)
+                    if rc0 is not None and rc0 > 3.0:
+                        ext0 = max(0.0, rc0 - 1.5)
+                if d1_curb > 3.5:
+                    rc1 = curb_seg_idx.raycast_depth(m1[0], m1[1], ux, uy, 1.5, 30.0)
+                    if rc1 is not None and rc1 > 3.0:
+                        ext1 = max(0.0, rc1 - 1.5)
+                if ext0 >= step * 0.7 or ext1 >= step * 0.7:
+                    n_s = (m0[0] - ux * ext0, m0[1] - uy * ext0)
+                    n_e = (m1[0] + ux * ext1, m1[1] + uy * ext1)
+                    new_span = math.hypot(n_e[0] - n_s[0], n_e[1] - n_s[1])
+                    n_bars = max(len(lns), int(round(new_span / step)) + 1)
+                    new_lns = []
+                    for bi in range(n_bars):
+                        t = bi / max(1, n_bars - 1)
+                        cx = n_s[0] + (n_e[0] - n_s[0]) * t
+                        cy = n_s[1] + (n_e[1] - n_s[1]) * t
+                        new_lns.append([_ll(cx - bx, cy - by), _ll(cx + bx, cy + by)])
+                    g["coordinates"] = new_lns
+                    e0 = (n_s[0] - ux * 1.5, n_s[1] - uy * 1.5)
+                    e1 = (n_e[0] + ux * 1.5, n_e[1] + uy * 1.5)
+                    cw_extended += 1
+                    line = json.dumps(feat, separators=(",", ":")) + "\n"
+                for ln in g["coordinates"]:
+                    hazard_idx.add_polyline_wgs84(ln)
+                cw_endpoints_xy.append(e0)
+                cw_endpoints_xy.append(e1)
+                cleaned_pm.append(line)
+                continue
+            else:
+                a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                b0, b1 = _xy(*lns[1][0]), _xy(*lns[1][1])
+                e0 = (0.5 * (a0[0] + b0[0]), 0.5 * (a0[1] + b0[1]))
+                e1 = (0.5 * (a1[0] + b1[0]), 0.5 * (a1[1] + b1[1]))
+                h0 = curb_seg_idx.nearest_point_and_tangent(e0[0], e0[1], 35.0)
+                h1 = curb_seg_idx.nearest_point_and_tangent(e1[0], e1[1], 35.0)
+                d0_curb = h0[4] if h0 is not None else 999.0
+                d1_curb = h1[4] if h1 is not None else 999.0
+                dx, dy = e1[0] - e0[0], e1[1] - e0[1]
+                span = math.hypot(dx, dy)
+                if span > 6.0:
+                    ux, uy = dx / span, dy / span
+                    mid_x, mid_y = 0.5 * (e0[0] + e1[0]), 0.5 * (e0[1] + e1[1])
+                    if d0_curb > 12.0 and d1_curb > 12.0 and _is_flanked_midbox_phantom(mid_x, mid_y, ux, uy):
+                        cw_purged += 1
+                        continue
+                    ext0 = 0.0
+                    ext1 = 0.0
+                    if d0_curb > 3.5:
+                        rc0 = curb_seg_idx.raycast_depth(e0[0], e0[1], -ux, -uy, 1.5, 30.0)
+                        if rc0 is not None and rc0 > 3.0:
+                            ext0 = max(0.0, rc0 - 1.5)
+                    if d1_curb > 3.5:
+                        rc1 = curb_seg_idx.raycast_depth(e1[0], e1[1], ux, uy, 1.5, 30.0)
+                        if rc1 is not None and rc1 > 3.0:
+                            ext1 = max(0.0, rc1 - 1.5)
+                    if ext0 > 1.0 or ext1 > 1.0:
+                        na0 = (a0[0] - ux * ext0, a0[1] - uy * ext0)
+                        na1 = (a1[0] + ux * ext1, a1[1] + uy * ext1)
+                        nb0 = (b0[0] - ux * ext0, b0[1] - uy * ext0)
+                        nb1 = (b1[0] + ux * ext1, b1[1] + uy * ext1)
+                        g["coordinates"] = [[_ll(*na0), _ll(*na1)], [_ll(*nb0), _ll(*nb1)]]
+                        e0 = (e0[0] - ux * ext0, e0[1] - uy * ext0)
+                        e1 = (e1[0] + ux * ext1, e1[1] + uy * ext1)
+                        cw_extended += 1
+                        line = json.dumps(feat, separators=(",", ":")) + "\n"
+                for ln in g["coordinates"]:
+                    hazard_idx.add_polyline_wgs84(ln)
+                cw_endpoints_xy.append(e0)
+                cw_endpoints_xy.append(e1)
+                cleaned_pm.append(line)
+                continue
+        cleaned_pm.append(line)
+
+    # Re-verify R8 curb_dim clearance after extending crosswalks
+    pm_tmp = os.path.join(gdir, "pavement_markings_polished.geojsonl")
+    dim_total, dim_shifted, dim_dropped = 0, 0, 0
+    i, n_pm = 0, len(cleaned_pm)
+    with open(pm_tmp, "w") as fout:
+        while i < n_pm:
+            feat = json.loads(cleaned_pm[i])
+            p = feat.get("properties") or {}
+            if p.get("kind") == "curb_dim" and i + 1 < n_pm:
+                nxt = json.loads(cleaned_pm[i + 1])
+                if (nxt.get("properties") or {}).get("kind") == "curb_dim_lbl":
+                    dim_total += 1
+                    lns = (feat.get("geometry") or {}).get("coordinates") or []
+                    if lns and len(lns[0]) >= 2:
+                        a, b = _xy(*lns[0][0]), _xy(*lns[0][1])
+                        mx, my = 0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])
+                        hit_h = hazard_idx.nearest_point_and_tangent(mx, my, 8.5)
+                        if hit_h is not None:
+                            dx, dy = b[0] - a[0], b[1] - a[1]
+                            ln = math.hypot(dx, dy)
+                            if ln > 8.0:
+                                ux, uy = dx / ln, dy / ln
+                                sx, sy = -uy, ux
+                                if (mx - hit_h[0]) * sx + (my - hit_h[1]) * sy < 0.0:
+                                    sx, sy = -sx, -sy
+                                moved = False
+                                for shift_ft in (13.0, 22.0):
+                                    nmx, nmy = mx + sx * shift_ft, my + sy * shift_ft
+                                    if hazard_idx.nearest_point_and_tangent(nmx, nmy, 8.5) is not None:
+                                        continue
+                                    d_neg = curb_seg_idx.raycast_depth(nmx, nmy, -ux, -uy, 8.0, 65.0)
+                                    d_pos = curb_seg_idx.raycast_depth(nmx, nmy, ux, uy, 8.0, 65.0)
+                                    if d_neg is not None and d_pos is not None:
+                                        w_new = _round_half(d_neg + d_pos)
+                                        if 18.0 <= w_new <= 120.0:
+                                            na = (nmx - ux * d_neg, nmy - uy * d_neg)
+                                            nb = (nmx + ux * d_pos, nmy + uy * d_pos)
+                                            mid_new = (0.5 * (na[0] + nb[0]), 0.5 * (na[1] + nb[1]))
+                                            tk_x, tk_y = (ux + sx) * 0.7071 * 2.2, (uy + sy) * 0.7071 * 2.2
+                                            feat["geometry"]["coordinates"] = [
+                                                [_ll(*na), _ll(*nb)],
+                                                [_ll(na[0] - tk_x, na[1] - tk_y), _ll(na[0] + tk_x, na[1] + tk_y)],
+                                                [_ll(nb[0] - tk_x, nb[1] - tk_y), _ll(nb[0] + tk_x, nb[1] + tk_y)],
+                                            ]
+                                            p["w"] = w_new
+                                            nxt["geometry"]["coordinates"] = _ll(*mid_new)
+                                            nxt["properties"]["w"] = w_new
+                                            nxt["properties"]["label"] = f"{int(w_new)}' C-C" if w_new == int(w_new) else f"{w_new:.1f}' C-C"
+                                            dim_shifted += 1
+                                            moved = True
+                                            break
+                                if not moved:
+                                    dim_dropped += 1
+                                    i += 2
+                                    continue
+                    fout.write(json.dumps(feat, separators=(",", ":")) + "\n")
+                    fout.write(json.dumps(nxt, separators=(",", ":")) + "\n")
+                    i += 2
+                    continue
+            fout.write(cleaned_pm[i])
+            i += 1
+    os.replace(pm_tmp, pm_path)
+    pm_pm = run_tippecanoe(pm_path, os.path.join(base_dir, "pavement_markings.pmtiles"), "pavement_markings", minzoom=14, maxzoom=16)
+    summary["pavement_markings_r8"] = {
+        "curb_dims_total": dim_total,
+        "curb_dims_shifted_clear": dim_shifted,
+        "curb_dims_dropped_crowded": dim_dropped,
+        "cw_midbox_phantoms_purged": cw_purged,
+        "cw_curb_to_curb_extended": cw_extended,
+        "pmtiles": pm_pm,
+    }
+    print(f"  Crosswalks: purged {cw_purged:,} mid-box phantoms, extended {cw_extended:,} curb-to-curb; dims shifted={dim_shifted}, dropped={dim_dropped}", flush=True)
+
+    # -----------------------------------------------------------------------
+    # PASS C: R4 Synced Non-Overlapping Curb Ramps (7dp + --full-detail=14 --buffer=24)
+    # -----------------------------------------------------------------------
+    print("[Polish 3/4] Rule R4: Syncing non-overlapping receiving ramps to extended crosswalks & tiling --buffer=24...", flush=True)
+    curb_dwy_intervals: dict[int, list[tuple[float, float]]] = defaultdict(list)
+    with open(os.path.join(gdir, "driveways_90deg.geojsonl")) as f:
+        for line in f:
+            feat = json.loads(line)
+            if (feat.get("properties") or {}).get("part") != "side":
+                continue
+            lns = (feat.get("geometry") or {}).get("coordinates") or []
+            if len(lns) >= 2 and len(lns[0]) >= 2 and len(lns[1]) >= 2:
+                c1, c2 = _xy(*lns[0][0]), _xy(*lns[1][0])
+                mx, my = 0.5 * (c1[0] + c2[0]), 0.5 * (c1[1] + c2[1])
+                w = math.hypot(c2[0] - c1[0], c2[1] - c1[1])
+                pr = spine.project(mx, my, max_dist_ft=6.0)
+                if pr is not None:
+                    curb_dwy_intervals[pr[0]].append((max(0.0, pr[1] - 0.5 * w), min(spine.length(pr[0]), pr[1] + 0.5 * w)))
+    for p_idx in list(curb_dwy_intervals.keys()):
+        curb_dwy_intervals[p_idx] = interval_union(curb_dwy_intervals[p_idx], merge_gap=1.0)
+
+    rmp_path = os.path.join(gdir, "curb_ramps.geojsonl")
+    rmp_tmp = os.path.join(gdir, "curb_ramps_polished.geojsonl")
+    curb_rmp_intervals: dict[int, list[tuple[float, float]]] = defaultdict(list)
+    rmp_cover_grid = SpatialDedupeGrid(18.0)
+    rmp_by_fam: Counter[str] = Counter()
+    kept_boe = 0
+    added_recv = 0
+
+    with open(rmp_path) as fin, open(rmp_tmp, "w") as fout:
+        for line in fin:
+            feat = json.loads(line)
+            p = feat.get("properties") or {}
+            if p.get("src") == "cw_receiving":
+                continue
+            lns = (feat.get("geometry") or {}).get("coordinates") or []
+            if lns and len(lns[0]) >= 3:
+                c_pt = lns[0][2]
+                rmp_cover_grid.force_add(float(c_pt[0]), float(c_pt[1]))
+                pr = spine.project(*_xy(float(c_pt[0]), float(c_pt[1])), max_dist_ft=8.0)
+                if pr is not None:
+                    fw = float(p.get("fw") or 8.0)
+                    curb_rmp_intervals[pr[0]].append((max(0.0, pr[1] - 0.5 * fw), min(spine.length(pr[0]), pr[1] + 0.5 * fw)))
+            rmp_by_fam[str(p.get("f") or "RMP-PERP-SINGLE")] += 1
+            kept_boe += 1
+            fout.write(line)
+
+        for p_idx in list(curb_rmp_intervals.keys()):
+            curb_rmp_intervals[p_idx] = interval_union(curb_rmp_intervals[p_idx], merge_gap=1.0)
+
+        for ex, ey in cw_endpoints_xy:
+            elon, elat = ex / FT_PER_DEG_LON, ey / FT_PER_DEG_LAT
+            if not in_la_bounds(elon, elat) or rmp_cover_grid.has_nearby(elon, elat):
+                continue
+            frame = spine.smooth_frame(ex, ey, max_dist_ft=18.0, half_w=3.5)
+            if frame is None:
+                continue
+            p_idx, s_c, cx, cy, tx, ty, sag_vx, sag_vy, h_ft, _ = frame
+            clon, clat = cx / FT_PER_DEG_LON, cy / FT_PER_DEG_LAT
+            if rmp_cover_grid.has_nearby(clon, clat):
+                continue
+            # Strict same-curb non-overlap guard (zero double ramps on same corner!)
+            if interval_contains(curb_rmp_intervals.get(p_idx, []), s_c, pad=12.0):
+                continue
+            if interval_contains(curb_dwy_intervals.get(p_idx, []), s_c, pad=2.0):
+                continue
+            sw_info = _sw_cached(p_idx, s_c, cx, cy, tx, ty)
+            if sw_info is None:
+                continue
+            nx, ny, sw_w = sw_info
+            kappa = 0.0
+            if h_ft >= 1.25:
+                s_in = sag_vx * nx + sag_vy * ny
+                if abs(s_in) > 0.04:
+                    kappa = max(-1.0 / 10.0, min(1.0 / 10.0, 2.0 * s_in / (h_ft * h_ft)))
+            lines_xy, family, props = build_standardized_curb_ramp_xy(
+                cx, cy, tx, ty, nx, ny, sw_width_ft=sw_w, kappa_inv_ft=kappa, is_dual_corner=False
+            )
+            props["src"] = "cw_receiving"
+            rmp_cover_grid.force_add(clon, clat)
+            fw = float(props.get("fw") or 8.0)
+            curb_rmp_intervals[p_idx] = interval_union(
+                curb_rmp_intervals.get(p_idx, []) + [(max(0.0, s_c - 0.5 * fw), min(spine.length(p_idx), s_c + 0.5 * fw))],
+                merge_gap=1.0,
+            )
+            fout.write(json.dumps({
+                "type": "Feature",
+                "geometry": {"type": "MultiLineString", "coordinates": [[_ll(px, py) for px, py in seg] for seg in lines_xy]},
+                "properties": props,
+            }, separators=(",", ":")) + "\n")
+            rmp_by_fam[family] += 1
+            added_recv += 1
+
+    os.replace(rmp_tmp, rmp_path)
+    rmp_pm = run_tippecanoe(
+        rmp_path,
+        os.path.join(base_dir, "curb_ramps_standardized.pmtiles"),
+        "curb_ramps",
+        minzoom=14,
+        maxzoom=16,
+        no_simplification=True,
+    )
+    summary["curb_ramps_r4"] = {
+        "existing_boe": kept_boe,
+        "added_receiving_non_overlap": added_recv,
+        "total_ramps": kept_boe + added_recv,
+        "by_family": dict(rmp_by_fam),
+        "pmtiles": rmp_pm,
+    }
+    print(f"  Curb Ramps: {kept_boe:,} BOE + {added_recv:,} non-overlapping receiving = {kept_boe+added_recv:,} total ({rmp_pm['bytes']/1e6:.2f} MB)", flush=True)
+
+    # -----------------------------------------------------------------------
+    # PASS D: R7 Strict is_city_gis & 62-ft Metro Bus Stop Parkway Snap
+    # -----------------------------------------------------------------------
+    print("[Polish 4/4] Rule R7: Purging off-ROW Mapillary 3D bench/cabinet leaks & snapping centerline Metro bus stops...", flush=True)
+    curb_blocked: dict[int, list[tuple[float, float]]] = {}
+    for p_idx in set(curb_dwy_intervals.keys()) | set(curb_rmp_intervals.keys()):
+        curb_blocked[p_idx] = interval_union(curb_dwy_intervals.get(p_idx, []) + curb_rmp_intervals.get(p_idx, []), merge_gap=1.0)
+
+    ROADSIDE_PARKWAY_TYPES = {
+        "fire_hydrant", "streetlight", "utility_pole", "parking_meter",
+        "bus_stop", "bus_bench", "bus_shelter", "traffic_signal_cabinet",
+        "signpost", "ev_charger", "bike_share",
+    }
+    AUTH_CITY_GIS_TYPES = {
+        "fire_hydrant", "streetlight", "bus_stop", "bus_bench",
+        "parking_meter", "traffic_signal_cabinet", "ev_charger", "bike_share",
+    }
+
+    pa_path = os.path.join(gdir, "physical_assets.geojsonl")
+    pa_tmp = os.path.join(gdir, "physical_assets_polished.geojsonl")
+    pa_by_type: Counter[str] = Counter()
+    polish_stats: Counter[str] = Counter()
+
+    with open(pa_path) as fin, open(pa_tmp, "w") as fout:
+        for line in fin:
+            feat = json.loads(line)
+            p = feat.get("properties") or {}
+            at = str(p.get("asset_type") or "")
+            g = feat.get("geometry") or {}
+            if g.get("type") != "Point":
+                continue
+            if at not in ROADSIDE_PARKWAY_TYPES:
+                pa_by_type[at] += 1
+                fout.write(line)
+                continue
+
+            lo, la = float(g["coordinates"][0]), float(g["coordinates"][1])
+            mx, my = _xy(lo, la)
+            src_l = str(p.get("src") or "").lower()
+            is_city_gis = (at in AUTH_CITY_GIS_TYPES) and ("mapillary" not in src_l) and ("3d" not in src_l)
+            max_r = 58.0 if at == "bus_stop" else (18.0 if at == "parking_meter" else (28.0 if at == "utility_pole" else 36.0))
+            max_p = 58.0 if at == "bus_stop" else (10.0 if at == "parking_meter" else 12.0)
+            tgt = 1.5 if at == "parking_meter" else (2.0 if at in ("fire_hydrant", "streetlight", "utility_pole", "bus_stop") else 2.5)
+
+            proj = spine.project(mx, my, max_dist_ft=max(62.0 if is_city_gis else 0.0, max_r, max_p + 24.0))
+            if proj is None:
+                if is_city_gis and spine.project(mx, my, max_dist_ft=85.0) is None:
+                    pa_by_type[at] += 1
+                    polish_stats[f"{at}_hillside_kept"] += 1
+                    fout.write(line)
+                else:
+                    polish_stats[f"dropped_{at}_off_row"] += 1
+                continue
+
+            p_idx, s_c, px, py, tx, ty, dist_c = proj
+            sw_info = _sw_cached(p_idx, s_c, px, py, tx, ty)
+            if sw_info is None:
+                if is_city_gis and dist_c <= 18.0:
+                    pa_by_type[at] += 1
+                    polish_stats[f"{at}_unmapped_sw_kept"] += 1
+                    fout.write(line)
+                elif at in ("utility_pole", "bus_shelter") and dist_c <= 14.0:
+                    pa_by_type[at] += 1
+                    fout.write(line)
+                else:
+                    polish_stats[f"dropped_{at}_unmapped_sw_far"] += 1
+                continue
+
+            nx, ny, sw_d = sw_info
+            v = (mx - px) * nx + (my - py) * ny
+            if v < -1.0 or v > sw_d + 1.5:
+                if (v < -1.0 and -v > max_r) or (v > sw_d + 1.5 and (v - sw_d) > max_p):
+                    polish_stats[f"dropped_{at}_outlier"] += 1
+                    continue
+                blocked = curb_blocked.get(p_idx, [])
+                s_clean = _shift_station_clear_of_intervals(s_c, spine.length(p_idx), blocked, pad=1.8)
+                if s_clean is None:
+                    polish_stats[f"dropped_{at}_blocked"] += 1
+                    continue
+                cpx, cpy = spine.point_at_s(p_idx, s_clean)
+                t2x, t2y = spine.tangent_at_s(p_idx, s_clean, 2.5)
+                sw2 = _sw_cached(p_idx, s_clean, cpx, cpy, t2x, t2y) or (nx, ny, sw_d)
+                off = max(0.8, sw2[2] - 1.5) if (v > sw_d + 1.5 and at in ("traffic_signal_cabinet", "bus_bench")) else min(tgt, max(0.8, sw2[2] * 0.35))
+                g["coordinates"] = _ll(cpx + sw2[0] * off, cpy + sw2[1] * off)
+                polish_stats[f"{at}_resnapped_parkway"] += 1
+                pa_by_type[at] += 1
+                fout.write(json.dumps(feat, separators=(",", ":")) + "\n")
+                continue
+
+            pa_by_type[at] += 1
+            fout.write(line)
+
+    os.replace(pa_tmp, pa_path)
+    pa_pm = run_tippecanoe(pa_path, os.path.join(base_dir, "citywide_physical_assets.pmtiles"), "physical_assets", minzoom=15, maxzoom=16)
+    summary["physical_assets_r7"]["total"] = sum(pa_by_type.values())
+    summary["physical_assets_r7"]["by_type"] = dict(pa_by_type.most_common())
+    summary["physical_assets_r7"]["polish_stats"] = dict(polish_stats.most_common())
+    summary["physical_assets_r7"]["pmtiles"] = pa_pm
+
+    with open(sum_path, "w") as f:
+        json.dump(summary, f, indent=2)
+    print(f"  Physical Assets polished: {sum(pa_by_type.values()):,} total ({pa_pm['bytes']/1e6:.2f} MB) in {time.time()-t0:.1f}s", flush=True)
+    print("  Polish stats:", json.dumps(dict(polish_stats.most_common(12))), flush=True)
+    return summary
+
+
 if __name__ == "__main__":
     import sys as _sys
-    if "--resume-r7-r8" in _sys.argv:
+    if "--polish-zero-flags" in _sys.argv:
+        run_zero_flag_polish()
+    elif "--resume-r7-r8" in _sys.argv:
         run_r7_r8_finish()
     else:
         run_master_corridor_spine_rebuild()

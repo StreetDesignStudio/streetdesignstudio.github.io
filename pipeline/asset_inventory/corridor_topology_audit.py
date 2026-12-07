@@ -17,12 +17,16 @@ from .master_corridor_spine import MasterCurbSpine, _find_sidewalk_normal_and_de
 from .pmtiles_reader import LocalPMTiles, lonlat_to_tile
 
 AUDIT_SITES = [
-    ("Wilshire & Western (4-Way Commercial)", -118.3090, 34.0618, 95.0),
-    ("Venice & Western (Arterial Crossings)", -118.3090, 34.0472, 95.0),
-    ("Pico & La Cienega (Commercial Arterial)", -118.3765, 34.0537, 95.0),
-    ("Sunset & Vermont (Hospital / TANS)", -118.2917, 34.0981, 95.0),
-    ("Hollywood & Vine (Commercial Core)", -118.3267, 34.1016, 95.0),
-    ("Reseda & Nordhoff (SFV Arterial)", -118.5361, 34.2355, 95.0),
+    ("01. W Wilshire Blvd & S Western Ave", -118.309096, 34.061699, 75.0),
+    ("02. W Sunset Blvd & N Vermont Ave", -118.291769, 34.098159, 75.0),
+    ("03. W Pico Blvd & S La Cienega Blvd", -118.376141, 34.053326, 75.0),
+    ("04. W Hollywood Blvd & N Vine St", -118.326691, 34.101624, 75.0),
+    ("05. W Venice Blvd & S Western Ave", -118.309032, 34.043574, 75.0),
+    ("06. W Olympic Blvd & S Figueroa St", -118.263928, 34.045015, 75.0),
+    ("07. W 6th St & S Alvarado St", -118.274871, 34.059539, 75.0),
+    ("08. N Reseda Blvd & W Nordhoff St", -118.536097, 34.235497, 75.0),
+    ("09. E Cesar E Chavez Ave & N Soto St", -118.207794, 34.046801, 75.0),
+    ("10. W Santa Monica Blvd & S Westwood Blvd", -118.437027, 34.049850, 75.0),
 ]
 
 
@@ -47,7 +51,7 @@ def audit_pmtiles_r1_to_r8(
     pm_dir: str = "/tmp/sds_basemap_20261206_opt",
     curb_pmtiles: str = "/tmp/sds_map_data_ghpages/data/basemap/2026-11-30/curb_face.pmtiles",
 ) -> dict[str, Any]:
-    """Run hard-fail R1–R8 checks directly on compiled Z16 PMTiles across 6 LA intersections."""
+    """Run hard-fail R1–R8 checks directly on compiled Z16 PMTiles across 10 complex LA intersections."""
     totals = {
         "r1_red_curb_verts_checked": 0,
         "r1_red_curb_off_curb_gt_1_5ft": 0,
@@ -59,6 +63,8 @@ def audit_pmtiles_r1_to_r8(
         "r3_driveways_on_curved_return": 0,
         "r4_ramps_checked": 0,
         "r4_ramps_asymmetric_gt_0_6ft": 0,
+        "r6_crosswalks_checked": 0,
+        "r6_midbox_phantom_crosswalks": 0,
         "r7_roadside_checked": 0,
         "r7_roadside_in_travel_lane": 0,
         "r7_roadside_deep_in_parcel": 0,
@@ -218,19 +224,66 @@ def audit_pmtiles_r1_to_r8(
                 elif v > sw_d + 3.0:
                     totals["r7_roadside_deep_in_parcel"] += 1
 
-        # R8: curb_dim collision against limit_line / crosswalk
+        # R6 & R8: Zero flanked mid-box phantom crosswalks + zero curb_dim collision against limit_line / crosswalk
         haz_idx = SegmentSpatialIndex(60.0)
         dims = []
+        seen_cw = set()
+        site_cws: list[tuple[float, float, float, float, float, float, float, float]] = []
         for f in _collect_pmtiles_window(os.path.join(pm_dir, "pavement_markings.pmtiles"), 16, pad_box):
             k = (f.get("properties") or {}).get("kind", "")
             g = f["geometry"]
             if k == "limit_line" and g["type"] == "LineString":
                 haz_idx.add_polyline_wgs84(g["coordinates"])
             elif k in ("crosswalk", "crosswalk_std") and g["type"] == "MultiLineString":
-                for ln in g["coordinates"]:
+                lns = g["coordinates"]
+                for ln in lns:
                     haz_idx.add_polyline_wgs84(ln)
+                if len(lns) >= 2 and len(lns[0]) >= 2 and len(lns[-1]) >= 2:
+                    mlo = 0.5 * (lns[0][0][0] + lns[-1][-1][0])
+                    mla = 0.5 * (lns[0][0][1] + lns[-1][-1][1])
+                    ck = (round(mlo, 4), round(mla, 4))
+                    if ck not in seen_cw:
+                        seen_cw.add(ck)
+                        if k == "crosswalk":
+                            a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                            b0, b1 = _xy(*lns[-1][0]), _xy(*lns[-1][1])
+                            e0 = (0.5 * (a0[0] + a1[0]), 0.5 * (a0[1] + a1[1]))
+                            e1 = (0.5 * (b0[0] + b1[0]), 0.5 * (b0[1] + b1[1]))
+                        else:
+                            a0, a1 = _xy(*lns[0][0]), _xy(*lns[0][1])
+                            b0, b1 = _xy(*lns[1][0]), _xy(*lns[1][1])
+                            e0 = (0.5 * (a0[0] + b0[0]), 0.5 * (a0[1] + b0[1]))
+                            e1 = (0.5 * (a1[0] + b1[0]), 0.5 * (a1[1] + b1[1]))
+                        dx, dy = e1[0] - e0[0], e1[1] - e0[1]
+                        sp = math.hypot(dx, dy)
+                        if sp >= 6.0:
+                            cx, cy = 0.5 * (e0[0] + e1[0]), 0.5 * (e0[1] + e1[1])
+                            h0 = curb_idx.nearest_point_and_tangent(e0[0], e0[1], 35.0)
+                            h1 = curb_idx.nearest_point_and_tangent(e1[0], e1[1], 35.0)
+                            d0 = h0[4] if h0 is not None else 999.0
+                            d1 = h1[4] if h1 is not None else 999.0
+                            site_cws.append((cx, cy, dx / sp, dy / sp, d0, d1, mlo, mla))
             elif k == "curb_dim" and g["type"] == "MultiLineString" and g["coordinates"]:
                 dims.append(g["coordinates"][0])
+
+        for cx, cy, ux, uy, d0, d1, mlo, mla in site_cws:
+            if not _in_box(mlo, mla, box):
+                continue
+            totals["r6_crosswalks_checked"] += 1
+            if d0 > 12.0 and d1 > 12.0:
+                nx, ny = -uy, ux
+                has_pos, has_neg = False, False
+                for ox, oy, oux, ouy, _, _, _, _ in site_cws:
+                    if abs(ux * oux + uy * ouy) < 0.85:
+                        continue
+                    rx, ry = ox - cx, oy - cy
+                    if abs(rx * ux + ry * uy) <= 35.0 and 12.0 <= abs(rx * nx + ry * ny) <= 75.0:
+                        if rx * nx + ry * ny > 0:
+                            has_pos = True
+                        else:
+                            has_neg = True
+                if has_pos and has_neg:
+                    totals["r6_midbox_phantom_crosswalks"] += 1
 
         seen_dim = set()
         for ln in dims:
@@ -254,6 +307,7 @@ def audit_pmtiles_r1_to_r8(
         "R2_zero_pm_in_red_curb": totals["r2_pm_inside_red_curb"] == 0,
         "R3_zero_curved_return_driveways": totals["r3_driveways_on_curved_return"] == 0,
         "R4_zero_asymmetric_curb_ramps": totals["r4_ramps_asymmetric_gt_0_6ft"] == 0,
+        "R6_zero_midbox_phantom_crosswalks": totals["r6_midbox_phantom_crosswalks"] == 0,
         "R7_zero_roadside_in_lanes": totals["r7_roadside_in_travel_lane"] == 0,
         "R7_zero_roadside_in_parcels": totals["r7_roadside_deep_in_parcel"] == 0,
         "R7_zero_cb_in_lanes": totals["r7_cb_in_travel_lane"] == 0,

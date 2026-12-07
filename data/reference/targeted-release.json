@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "f31573f164d7e03a8de32b40de80a4a19299513a",
-  "purpose": "Master Corridor Spine Topology Enforcement R1-R8 (v5: 205.15 MB = 20.5% of 1 GB across 10 PMTiles): curb-exact red curb (149,709 segs, 0% meter/dwy conflict) & metered/dashed-amber TANS bays; 507,119 straight-curb [Curb, BSW]-contained driveways (0% curved-return overhang); 97,186 100%-symmetric S-442-5 curb ramps (+17,001 receiving); gap-free BSW; curb-to-curb crosswalks; 1,039,231 hard ROW-zoned physical assets (0% lane/parcel scatter, corner-clustered signals, CB on curb / SD-MH in road); collision-free C-C dims.",
+  "purpose": "Master Corridor Spine Topology Enforcement R1-R8 (v5 zero-flag polish: 207.25 MB = 20.7% of 1 GB across 10 PMTiles): curb-exact red curb (149,709 segs, 0% meter/dwy conflict) & metered/dashed-amber TANS bays; 507,119 straight-curb [Curb, BSW]-contained driveways; 92,908 100%-symmetric S-442-5 curb ramps (+12,723 non-overlapping receiving, --buffer=24); gap-free BSW; curb-to-curb crosswalks (0 mid-box phantoms); 1,030,954 hard ROW-zoned physical assets (0% lane/parcel scatter); collision-free C-C dims. 10/10 Z16 audit gates PASS across 10 complex LA intersections (0 flags).",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "8be86d543743b3deeb48d901f10e166bc6132cbf8c9b7e6d7d18026c5c9758e0",
-      "after": "34f2fbca246a52c91b662b488122c3a14aba602377d0654969d68223dfa5e5f3"
+      "after": "73409b061e7ac1e6bb9d438e0fd738b846624d457cf1187f9f62371dfabc44ec"
     },
     "data/reference/targeted-release.json": {
       "before": "08a1d04c2eb5086bb54a51606db450b8aa93df92c969f95c84227294d11a8269",
@@ -22,7 +22,7 @@
     },
     "pipeline/asset_inventory/corridor_topology_audit.py": {
       "before": null,
-      "after": "7871d7e57c26351876ff8ff119d0d0972f6f7d3046c502eff67f3aab15b4a525"
+      "after": "47add65bee614566d187440f820e41a7a5c44d48478c27aef2335be9657b8b0e"
     },
     "pipeline/asset_inventory/corridor_topology_closure.py": {
       "before": null,
@@ -38,15 +38,19 @@
     },
     "pipeline/asset_inventory/gap_resolution_layers.py": {
       "before": "dc4c56ce1b20261fc101800d5e301bcf088b1d24d048c16fd97e9ce422156bca",
-      "after": "b5ee48b8b923fc71c7f88b6b98a4650b22d9fcb84428ec7e5cf5287965f6260b"
+      "after": "be33d86329d1012789979050540936f05468470dd77bdfd94277284c9155b478"
     },
     "pipeline/asset_inventory/master_corridor_spine.py": {
       "before": null,
-      "after": "36d91ab875812e37bd54fc066fdfcd4c1aa58b4d85d30680a5e0161f916a85c9"
+      "after": "9394dc5797fb9094e39786b8ffb5a12b3241474aecf9b39c59d5d4dc6eb46650"
     },
     "pipeline/asset_inventory/normalize.py": {
       "before": "c286c5374b0e23e9dee6519bc8cd5310f54c846e56135a9a99f781ededcc7f87",
       "after": "c2fd481d5de4599866d33fea76833dd08c4ad1693fbdc53b7bf525a3c95ec82b"
+    },
+    "pipeline/asset_inventory/parking_and_red_curb.py": {
+      "before": "77913ddfc146102de554ab17bc2ac854057289988f2e61ff70a6b0eb65492dc3",
+      "after": "0cfa3d0244f95eb42355e2448093fffc774cc52e0a21f057bbb7f9b7100edc7c"
     },
     "pipeline/asset_inventory/standardized_curb_ramps.py": {
       "before": null,
@@ -76,5 +80,5 @@
       ]
     }
   ],
-  "checksum": "a4d006251974e1c71a32eb69cc023478d1c61e6eab28b0e6cf9bc9de627eb7d3"
+  "checksum": "901053d3bcc8b15f0e712333e5334edf26f362dd5911a8276296b0f053f0988a"
 }
