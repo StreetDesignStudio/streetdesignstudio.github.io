@@ -284,6 +284,7 @@ def run_tippecanoe(
     minzoom: int = 15,
     maxzoom: int = 16,
     extra_args: list[str] | None = None,
+    no_simplification: bool = False,
 ) -> dict[str, Any]:
     """Build a compact Z16-overzoom PMTiles archive with verified SHA-256 and gitBlobSha."""
     cmd = [
@@ -297,9 +298,11 @@ def run_tippecanoe(
         "--no-tile-size-limit",
         "--no-feature-limit",
         "--drop-rate=0",
-        "--simplification=1.5",
-        "--detect-shared-borders",
     ]
+    if no_simplification:
+        cmd.extend(["--no-line-simplification", "--full-detail=14", "--buffer=24"])
+    else:
+        cmd.extend(["--simplification=1.5", "--detect-shared-borders"])
     if extra_args:
         cmd.extend(extra_args)
     cmd.append(geojsonl_path)

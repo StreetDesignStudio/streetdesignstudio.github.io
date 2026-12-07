@@ -128,7 +128,7 @@ def format_meter_policy_label(
         parts.append(f"SWEEP {sc_clean}")
 
     kind = "tans" if is_tans else "meter"
-    label = " | ".join(p for p in parts if p)
+    label = re.sub(r"\bPKG\s+PKG\b", "PKG", " | ".join(p for p in parts if p))
     return kind, label
 
 

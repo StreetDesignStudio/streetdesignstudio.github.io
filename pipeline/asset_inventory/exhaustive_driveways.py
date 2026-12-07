@@ -39,7 +39,7 @@ def _xy(lon: float, lat: float) -> tuple[float, float]:
 
 
 def _ll(x: float, y: float) -> list[float]:
-    return [round(x / FT_PER_DEG_LON, 6), round(y / FT_PER_DEG_LAT, 6)]
+    return [round(x / FT_PER_DEG_LON, 7), round(y / FT_PER_DEG_LAT, 7)]
 
 
 def make_90deg_driveway_pair(

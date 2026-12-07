@@ -1047,6 +1047,41 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         bars = build_curb_to_curb_crosswalk_geom(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, d_neg, d_pos, 5.0, "crosswalk")
         self.assertGreaterEqual(len(bars), 12)  # ~58 ft span / 4.2 ft pitch
 
+    def test_master_corridor_spine_1d_curb_algebra_and_curvature_ban(self) -> None:
+        import math
+        from pipeline.asset_inventory.master_corridor_spine import (
+            MasterCurbSpine,
+            _shift_station_clear_of_intervals,
+            interval_subtract,
+            interval_union,
+            menger_radius_ft,
+        )
+
+        # 1. Exact 1D curb interval union & subtraction (Rule R2: Red Curb minus Driveways & Metered Bays)
+        red_raw = [(0.0, 200.0)]
+        driveways = [(40.0, 60.0), (140.0, 158.0)]
+        meters = [(70.0, 130.0)]
+        excl = interval_union(driveways + meters)
+        red_final = interval_subtract(red_raw, excl, min_len=5.0)
+        self.assertEqual(red_final, [(0.0, 40.0), (60.0, 70.0), (130.0, 140.0), (158.0, 200.0)])
+
+        # 2. Menger radius distinguishes R=20 ft curved corner return from straight curb (Rule R3)
+        arc = [(20.0 * math.cos(math.radians(a)), 20.0 * math.sin(math.radians(a))) for a in range(0, 91, 5)]
+        self.assertAlmostEqual(menger_radius_ft(arc[0], arc[9], arc[18]), 20.0, delta=0.05)
+        self.assertGreater(menger_radius_ft((0.0, 0.0), (10.0, 0.0), (20.0, 0.0)), 1e6)
+
+        # 3. MasterCurbSpine sub-slicing preserves exact curb vertices with 0.000 ft drift (Rule R1)
+        spine = MasterCurbSpine(60.0)
+        p_idx = spine.add_polyline_xy([(0.0, 0.0), (50.0, 0.0), (100.0, 0.0)])
+        self.assertIsNotNone(p_idx)
+        sub = spine.extract_subpolyline_xy(p_idx, 10.0, 80.0)
+        self.assertEqual(sub, [(10.0, 0.0), (50.0, 0.0), (80.0, 0.0)])
+
+        # 4. Station shifting clears driveway intervals cleanly (Rule R7)
+        s_clr = _shift_station_clear_of_intervals(50.0, 200.0, [(40.0, 60.0)], pad=2.0)
+        self.assertIsNotNone(s_clr)
+        self.assertTrue(s_clr <= 38.0 or s_clr >= 62.0)
+
 
 if __name__ == "__main__":
     unittest.main()

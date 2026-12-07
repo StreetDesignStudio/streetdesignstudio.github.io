@@ -456,6 +456,7 @@ def rebuild_standardized_citywide_curb_ramps(
         "curb_ramps",
         minzoom=14,
         maxzoom=16,
+        no_simplification=True,
     )
     summary = {
         "elapsed_s": round(time.time() - t0, 1),
