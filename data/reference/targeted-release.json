@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
-  "purpose": "Publish full 19-category parity LA citywide basemap (v3: 5.51M+ features, 208.15 MB across 10 PMTiles): 641k trees, 12.1k bus benches, 9.9k Metro+DASH stops, 439k signs (+9.4k MUTCD upgrades), 392k poles, 102k signal hardware, 932 RR crossings, 431 crossing guards, 147 bike share, +318 CLM collector/wide-local striping (2,440 CLM DY), 744 mi bikeways, 41.5 mi bus lanes, 173 Slow Streets, and 15.6k tangent-aligned CA MUTCD arrows.",
+  "purpose": "Publish full 19-category parity LA citywide basemap (v4: 5.57M+ features, 210.91 MB across 10 PMTiles): 545,951 exhaustive 90-deg driveways (+62.4k BOE Alley [323] & Mapillary 3D commercial arterials), 641k trees, 12.1k bus benches, 9.9k Metro+DASH stops, 439k signs (+9.4k MUTCD), 392k poles, 102k signal hardware, 932 RR crossings, 431 crossing guards, 147 bike share, 2,440 CLM DY striping, 744 mi bikeways, 41.5 mi bus lanes, 173 Slow Streets, and 15.6k tangent-aligned CA MUTCD arrows.",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
-      "after": "16844a80c72510696a98c90050297c119bf213784b7d435ac1732d873f2816e0"
+      "after": "8be86d543743b3deeb48d901f10e166bc6132cbf8c9b7e6d7d18026c5c9758e0"
     },
     "data/reference/targeted-release.json": {
       "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
@@ -15,6 +15,10 @@
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40",
       "after": "0a0f2e378f1e31c97e308b545bba266211d0dd6f26a99225b458ba623994a325"
+    },
+    "pipeline/asset_inventory/exhaustive_driveways.py": {
+      "before": null,
+      "after": "dd990e5db5b56824b3039704ab9a7c27e1d7010998ae9267031a11000bb9dcfe"
     },
     "pipeline/asset_inventory/export.py": {
       "before": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946",
@@ -46,7 +50,7 @@
     },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
-      "after": "db5b5272e52f5a5ef86e191103df5efc5900aedcaa79bbf343fff2d7b4fb2422"
+      "after": "b12b90a558e53f0eb97ca0646c88c8295eca68ac90481aaa293d3ec190ff6abc"
     },
     "public/js/map/data-utils.js": {
       "before": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b",
@@ -68,5 +72,5 @@
       ]
     }
   ],
-  "checksum": "206d15afaba863a8bccea5d852f3b2cfcd9b4512e2293fb09141f471eb76b9da"
+  "checksum": "01233779ffe4e7c0b7d9606f68e23f6576b011800bd35ddbb1ac24c12dcf9480"
 }

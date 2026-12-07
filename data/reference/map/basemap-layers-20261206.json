@@ -468,8 +468,8 @@
           "sourceLayer": "driveways_90deg",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "f3cef1327bbcf6cd48ce088bad4693fc275031b3a7625a6538fc8b5321353ccb",
-          "bytes": 23863459,
+          "sha256": "228e69ceb71e08dfb7456334ad5b5e8e57ebc40b0227621acdbedee8238c8310",
+          "bytes": 26625858,
           "bounds": [
             -118.6682,
             33.7058,
@@ -493,8 +493,8 @@
           "sourceLayer": "driveways_90deg",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "f3cef1327bbcf6cd48ce088bad4693fc275031b3a7625a6538fc8b5321353ccb",
-          "bytes": 23863459,
+          "sha256": "228e69ceb71e08dfb7456334ad5b5e8e57ebc40b0227621acdbedee8238c8310",
+          "bytes": 26625858,
           "bounds": [
             -118.6682,
             33.7058,
@@ -516,25 +516,24 @@
       ],
       "status": "ready",
       "sourceLayers": [
-        "driveway_x",
-        "driveway_sides"
+        "driveways_90deg"
       ],
       "color": "#B34C19",
       "source": {
-        "name": "City of LA BOE Driveways [325] (379,525 polygons) + LA BOE Driveway Sides (104,076 supplement)",
+        "name": "City of LA BOE Driveways [325] (379,525) + LA BOE Driveway Sides (104,076) + LA BOE Alley Sidewalks [323] (4,215) + Mapillary v4 3D Driveways (58,135)",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2026-12-06 normalized 90\u00b0 curb-to-back-of-sidewalk",
-      "extractedAt": "2026-12-06",
+      "sourceDate": "2026-12-07 exhaustive 90\u00b0 curb-to-back-of-sidewalk (BOE + Alley [323] + Mapillary 3D)",
+      "extractedAt": "2026-12-07",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
         "dxf": "https://drive.google.com/file/d/13o9faEyPVomDyQbsdkmPs6QE1PR20sCs/view?usp=drivesdk",
         "shp": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
       },
-      "count": 483601,
+      "count": 545951,
       "countUnit": "90-degree driveway openings",
-      "description": "Exhaustive citywide 90-degree driveway apron openings (483,601 openings across LA: 379,525 authoritative LA BOE [325] driveway polygons + 104,076 non-overlapping LA BOE driveway-sides openings, minus corner ADA curb-ramp overlaps). Google Street View audit: 98.62% outdoor coverage (10k sample) and 99.4% unobstructed concrete apron confirmation (351/353 across 500 visual frames).",
+      "description": "Exhaustive citywide 90-degree driveway apron openings (545,951 openings across LA: 379,525 LA BOE [325] driveway polygons + 104,076 LA BOE driveway-sides + 4,215 LA BOE Alley Sidewalk [323] aprons + 58,135 curb-snapped, back-of-sidewalk-raycasted Mapillary v4 3D commercial/arterial driveways, minus corner ADA curb-ramp overlaps). Each feature stores its exact provenance in `src`.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",

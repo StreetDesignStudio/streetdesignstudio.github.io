@@ -904,6 +904,54 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         ss = parse_slow_street({"attributes": {"Name": "S Westgate Ave"}, "geometry": {"paths": [[[-118.46, 34.04], [-118.45, 34.05]]]}})
         self.assertEqual(ss["properties"]["kind"], "slow_street")
 
+    def test_exhaustive_driveways_alley_and_mapillary_3d_snap(self) -> None:
+        from pipeline.asset_inventory.exhaustive_driveways import (
+            SegmentSpatialIndex,
+            _xy,
+            cluster_3d_driveways,
+            make_90deg_driveway_pair,
+        )
+
+        # Build a synthetic E-W curb at lat=34.050000 and BSW 10 ft north (~34.0500275)
+        curb_idx = SegmentSpatialIndex(60.0)
+        curb_idx.add_polyline_wgs84([[-118.3770, 34.050000], [-118.3750, 34.050000]])
+        bsw_idx = SegmentSpatialIndex(60.0)
+        bsw_idx.add_polyline_wgs84([[-118.3770, 34.0500275], [-118.3750, 34.0500275]])
+
+        # Cluster two nearby 3D sightings (~6 ft apart) and one distinct driveway (~50 ft away)
+        clusters = cluster_3d_driveways(
+            [
+                (-118.37600, 34.050012),
+                (-118.37598, 34.050014),
+                (-118.37580, 34.050012),
+            ],
+            cluster_radius_ft=16.0,
+        )
+        self.assertEqual(len(clusters), 2)
+        self.assertEqual(clusters[0][2], 2)
+
+        # Snap cluster 0 to curb and raycast north to BSW (~10.0 ft)
+        mx, my = _xy(clusters[0][0], clusters[0][1])
+        hit = curb_idx.nearest_point_and_tangent(mx, my, 38.0)
+        self.assertIsNotNone(hit)
+        px, py, tx, ty, dist_ft = hit
+        self.assertLess(dist_ft, 8.0)
+        nx, ny = -ty, tx
+        d_pos = bsw_idx.raycast_depth(px, py, nx, ny, 3.5, 22.0)
+        d_neg = bsw_idx.raycast_depth(px, py, -nx, -ny, 3.5, 22.0)
+        self.assertIsNotNone(d_pos)
+        self.assertAlmostEqual(d_pos, 10.0, delta=0.5)
+        self.assertIsNone(d_neg)
+
+        # Emit exact LADOT part="side" + part="x" 90-degree driveway pair
+        sf, xf = make_90deg_driveway_pair(px, py, tx, ty, nx, ny, 16.0, d_pos, "mly_3d_driveway")
+        self.assertEqual(sf["properties"]["part"], "side")
+        self.assertEqual(xf["properties"]["part"], "x")
+        self.assertEqual(sf["properties"]["src"], "mly_3d_driveway")
+        self.assertEqual(sf["geometry"]["type"], "MultiLineString")
+        self.assertEqual(len(sf["geometry"]["coordinates"]), 2)
+        self.assertEqual(len(xf["geometry"]["coordinates"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
