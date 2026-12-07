@@ -1003,6 +1003,50 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertIsNotNone(sframe)
         self.assertLess(sframe[7], 0.05)
 
+    def test_corridor_topology_closure_bsw_crosswalks_and_curb_snapping(self) -> None:
+        from pipeline.asset_inventory.corridor_topology_closure import (
+            build_curb_to_curb_crosswalk_geom,
+            heal_back_sidewalk_segments,
+            raycast_crosswalk_to_curbs,
+        )
+        from pipeline.asset_inventory.exhaustive_driveways import SegmentSpatialIndex
+
+        # 1. Synthetic BSW with an L-corner gap (like top-right corner of T-intersection) + 24 ft driveway gap
+        curb_idx = SegmentSpatialIndex(60.0)
+        # Roadway curbs at y=0 (south) and x=0 (west) curving cleanly away from BSW at x=10, y=10
+        curb_idx.segs = [(-80.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 80.0)]
+        for si, (ax, ay, bx, by) in enumerate(curb_idx.segs):
+            for gx in range(-2, 3):
+                for gy in range(-2, 3):
+                    curb_idx.grid[(gx, gy)].append(si)
+
+        # Open L-corner gap between (10, 18) going south to (10, 10) and (18, 10) going west to (10, 10)
+        # PLUS collinear 24-ft driveway gap between (40, 10) and (64, 10)
+        bsw_segs = [
+            (10.0, 60.0, 10.0, 18.0),
+            (18.0, 10.0, 40.0, 10.0),
+            (64.0, 10.0, 100.0, 10.0),
+        ]
+        bridges, stats = heal_back_sidewalk_segments(bsw_segs, curb_idx)
+        self.assertEqual(stats["closed_l_corners"], 1)
+        self.assertEqual(stats["closed_collinear_driveway_gaps"], 1)
+        self.assertEqual(len(bridges), 3)  # 2 legs for L-corner + 1 bridge for driveway gap
+
+        # 2. Crosswalk raycast spans full curb-to-curb width (e.g., curbs at -28 ft and +34 ft)
+        cw_curb = SegmentSpatialIndex(60.0)
+        cw_curb.segs = [(-28.0, -40.0, -28.0, 40.0), (34.0, -40.0, 34.0, 40.0)]
+        for si in range(2):
+            for gx in range(-2, 3):
+                for gy in range(-2, 3):
+                    cw_curb.grid[(gx, gy)].append(si)
+        d_neg, d_pos, snapped = raycast_crosswalk_to_curbs(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 22.0, cw_curb)
+        self.assertTrue(snapped)
+        self.assertAlmostEqual(d_neg, 28.0, delta=0.1)
+        self.assertAlmostEqual(d_pos, 34.0, delta=0.1)
+
+        bars = build_curb_to_curb_crosswalk_geom(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, d_neg, d_pos, 5.0, "crosswalk")
+        self.assertGreaterEqual(len(bars), 12)  # ~58 ft span / 4.2 ft pitch
+
 
 if __name__ == "__main__":
     unittest.main()

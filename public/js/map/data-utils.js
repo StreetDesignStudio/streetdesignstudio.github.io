@@ -78,7 +78,8 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
         'text-font': ['Noto Sans Bold'],
         'text-size': tile.textSize ?? 10,
         'text-offset': tile.textOffset ?? [0, -1.2],
-        'text-allow-overlap': false,
+        'text-padding': 1,
+        'text-allow-overlap': Boolean(tile.allowOverlap),
         'text-optional': true,
       };
       layer.paint = {'text-color': color, 'text-halo-color': '#ffffff', 'text-halo-width': 1.8};

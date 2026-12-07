@@ -277,8 +277,8 @@
           "sourceLayer": "back_sidewalk",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "6dad42ebd821e613e4689c1ae043021d343b0913e28101b6fd15dc434d1216a3",
-          "bytes": 21103295,
+          "sha256": "8f7f6902987e4ba39aa25acb4a26ac8dc32ef92d7d4be1a4920b9aa6e3073652",
+          "bytes": 22528637,
           "bounds": [
             -118.6682,
             33.7058,
@@ -298,17 +298,17 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2026-12-06 normalized from LA BOE curbs & sidewalks",
-      "extractedAt": "2026-12-06",
+      "sourceDate": "2026-12-07 globally gap-healed continuous back-of-sidewalk",
+      "extractedAt": "2026-12-07",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
         "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
         "dxf": "https://drive.google.com/file/d/1tuF1Cq4XGtLRAXV_l1Kx_PVQ1eQ4JIEX/view?usp=drivesdk",
         "shp": "https://drive.google.com/file/d/1tnc8aPf2hFYQKJYlfSbvoPg2CX5yAs0V/view?usp=drivesdk"
       },
-      "count": 918219,
+      "count": 970272,
       "countUnit": "features",
-      "description": "Stitched, deduplicated, micro-stub-free, corner-closed back-of-sidewalk linework (never crosses curbs).",
+      "description": "Continuous back-of-sidewalk / R/W linework (970,272 polylines; +52,053 global topology closures healing 7,846 L-corners, 11,495 chamfered corners, 4,098 driveway/ramp gaps, and 4,814 T-junctions without crossing curb faces).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
@@ -554,12 +554,12 @@
         "name": "LA BOE Access Ramps [322] + ramp_inventory (standardized S-442-5 symmetric templates)",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-07 simplified standardized symmetric geometry (0.0% irregular wings)",
+      "sourceDate": "2026-12-07 standardized S-442-5 + crosswalk receiving ramps (0% irregular wings)",
       "extractedAt": "2026-12-07",
       "coverage": "100% incorporated City of Los Angeles",
-      "count": 80185,
+      "count": 90507,
       "countUnit": "standardized curb ramps",
-      "description": "Simplified, 100% left-right symmetric LA BOE S-442-5 / Caltrans A88A standardized ADA curb ramp plan geometry across 80,185 LA locations (50,821 Case A Diagonal Corner, 20,313 Case C Perpendicular, 6,265 Case F Narrow-Sidewalk Parallel, 2,786 Case B Dual). Zero irregular wings, zero secant gutter chords, directly curb-attached (0.000 ft gap) with >= 2.0 ft back-of-sidewalk clearance.",
+      "description": "Simplified, 100% left-right symmetric LA BOE S-442-5 / Caltrans A88A standardized ADA curb ramps across 90,507 LA locations (80,185 LA BOE [322] + 10,322 verified crosswalk receiving curb ramps tagged `src=cw_receiving`; 52,295 Case A Diag, 28,508 Case C Perp, 6,918 Case F Parallel, 2,786 Case B Dual). Zero irregular wings, zero secant gutter chords, directly curb-attached (0.000 ft gap).",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Standardized representation preserves >= 2.0 ft back-of-sidewalk clearance; verify actual field compliance before construction."
@@ -570,8 +570,8 @@
           "sourceLayer": "curb_ramps",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "0979d8d17d707eba6fd4e6d9f2525b396abb0bf03ae5c763f95aa4843d8b901f",
-          "bytes": 7505638,
+          "sha256": "d0c08f244da7c76351dc8e7b4e8a19e3b31fc37a8128a5437d3c8d310b6f2274",
+          "bytes": 8390818,
           "bounds": [
             -118.6682,
             33.7058,
@@ -598,12 +598,12 @@
         "name": "LADOT [157/158/161/296] + Google Z20 Sat CV + Mapillary 3D MUTCD Fig 3B-21(CA) + LA BOE Curbs",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 v3 full-parity harvest",
-      "extractedAt": "2026-12-06",
+      "sourceDate": "2026-12-07 curb-to-curb raycasted crosswalks & limit lines (v4.2)",
+      "extractedAt": "2026-12-07",
       "coverage": "100% incorporated City of Los Angeles",
       "count": 496089,
       "countUnit": "marking assemblies",
-      "description": "28,646 verified crosswalks (26,829 continental + 1,817 std 2-line), 34,075 5-ft limit lines, 31,510 DYCLs (~2,440 CLM incl. arterial/collector/wide-local closure), 17,351 lane dividers, 7,417 LADOT existing bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 LADOT Slow Streets, 15,558 CA MUTCD Fig 3B-21(CA) arrow contours (tangent-aligned), 15,354 legends, 34,312 marked-lane dims (113,464 labels), and 99,099 PC/PT curb-to-curb dims.",
+      "description": "28,646 curb-to-curb verified crosswalks (27,055 raycasted to actual LA BOE curb faces at 1.5-ft LADOT S-481.0 gutter clearance; zero short crosswalks), 34,075 curb-anchored 5-ft limit lines (15,890 extended to curb), 31,510 DYCLs (~2,440 CLM), 17,351 lane dividers, 7,417 LADOT bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 Slow Streets, 15,558 CA MUTCD arrows, 15,354 legends, 34,312 marked-lane dims, and 99,099 PC/PT curb-to-curb dims.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Crosswalks are authoritative LADOT [161]; DYCL, lane dividers and limit lines are reconstructed from curb width and intersection control priors."
@@ -614,8 +614,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -640,8 +640,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -670,8 +670,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -696,8 +696,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -723,8 +723,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -750,8 +750,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -777,8 +777,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -802,8 +802,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -829,8 +829,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -854,8 +854,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -888,8 +888,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -915,8 +915,8 @@
           "geom": "polygon",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -942,8 +942,8 @@
           "labelField": "label",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -966,8 +966,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
-          "bytes": 24892070,
+          "sha256": "60d35a6d6e3967b6968f86417b2b695a0895cc6506f1eab3dd82fad08034a6e3",
+          "bytes": 25127135,
           "bounds": [
             -118.6682,
             33.7058,
@@ -1007,12 +1007,12 @@
         "name": "LA NavigateLA [40/41/46/107/160/164/167/170/175-178/204/237/287] + LA Metro + InSite + Mapillary v4 3D + GSV CV",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 v3 full-parity harvest",
-      "extractedAt": "2026-12-06",
+      "sourceDate": "2026-12-07 parkway-snapped signs + opposite-curb Mapillary 3D signs",
+      "extractedAt": "2026-12-07",
       "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
-      "count": 1542024,
+      "count": 1619180,
       "countUnit": "observed physical assets",
-      "description": "1,542,024 observed LA street, transit & safety assets: 439,215 traffic/parking signs (+9,436 upgraded to CA MUTCD codes), 391,692 utility poles, 225,271 streetlights, 158,625 sewer manholes, 130,356 catch basins, 76,882 signal heads, 60,767 fire hydrants, 18,042 ped signals, 12,132 bus benches, 9,876 Metro+DASH bus stops, 8,937 meters, 7,298 cabinets, 932 railroad crossings, 431 school crossing guards, 414 EV chargers, 147 Metro Bike Share stations, and 107 Metro Rail stations.",
+      "description": "1,619,180 observed LA street, transit & safety assets: 516,371 traffic/parking signs (+77,156 opposite-curb Mapillary 3D signs; 94,026 centerline-geocoded signs snapped +2.0 ft into parkways), 391,692 utility poles, 225,271 streetlights, 158,625 sewer manholes, 130,356 catch basins, 76,882 signal heads, 60,767 fire hydrants, 18,042 ped signals, 12,132 bus benches, 9,876 Metro+DASH bus stops, 8,937 meters, 7,298 cabinets, 932 RR crossings, 431 crossing guards, 414 EV chargers, 147 bike share, 107 Metro Rail stations.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty.",
@@ -1024,8 +1024,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "190989e6f9e1c6a04dd9fd45d08c3fda94a64e34f6441c903ab99ecca8ede784",
-          "bytes": 21698630,
+          "sha256": "aacd46759474a3bf72568a538a84da37f67a43e1bef26c4e094e5d016c902481",
+          "bytes": 23168664,
           "bounds": [
             -118.6682,
             33.7058,
@@ -1059,10 +1059,10 @@
         {
           "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/citywide_physical_assets.pmtiles",
           "sourceLayer": "physical_assets",
-          "minzoom": 17.5,
+          "minzoom": 16.8,
           "maxzoom": 16,
-          "sha256": "190989e6f9e1c6a04dd9fd45d08c3fda94a64e34f6441c903ab99ecca8ede784",
-          "bytes": 21698630,
+          "sha256": "aacd46759474a3bf72568a538a84da37f67a43e1bef26c4e094e5d016c902481",
+          "bytes": 23168664,
           "bounds": [
             -118.6682,
             33.7058,
