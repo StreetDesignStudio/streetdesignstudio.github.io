@@ -600,40 +600,26 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
                 best_dir = (-nx, -ny)
         nx, ny = best_dir
 
-        # Scale ramp run depth to leave >= 2.0 ft represented clearance behind rear ramp edge
-        run_d = max(2.4, min(5.5, round_half(sw_w - 2.2)))
-        throat_half = 2.0  # 4.0 ft ADA clear throat
-        flare_half = min(4.2, throat_half + run_d * 0.45)
-
-        # Snap front lip vertices directly onto curb line (0.000 ft gap!)
-        def _snap_curb(p: tuple[float, float]) -> tuple[float, float]:
-            h = _nearest_seg(p, curb_segs, curb_grid, r_ft=8.0)
-            return h[0] if (h is not None and h[3] <= 4.5) else p
-
-        fl = _snap_curb((proj[0] - tx * flare_half, proj[1] - ty * flare_half))
-        tl = _snap_curb((proj[0] - tx * throat_half, proj[1] - ty * throat_half))
-        tr = _snap_curb((proj[0] + tx * throat_half, proj[1] + ty * throat_half))
-        fr = _snap_curb((proj[0] + tx * flare_half, proj[1] + ty * flare_half))
-        bl = (tl[0] + nx * run_d, tl[1] + ny * run_d)
-        br = (tr[0] + nx * run_d, tr[1] + ny * run_d)
-
-        # Emit LA BOE S-442-4 flared ramp outline + interior throat/wing crease lines
-        ramp_lines = [
-            [fl, bl, br, fr, fl],
-            [tl, bl],
-            [tr, br],
-        ]
-        for seg_xy in ramp_lines:
-            out_ramps.append(json.dumps({
-                "type": "Feature",
-                "geometry": {"type": "LineString", "coordinates": _to_ll_ring(seg_xy)},
-                "properties": {
-                    "family": "RMP-PERP-SINGLE",
-                    "curb_gap_ft": 0.0,
-                    "back_of_sw_clear_ft": round(max(2.0, sw_w - run_d), 1),
-                    "source": rsrc,
-                },
-            }, separators=(",", ":")))
+        # Standardized symmetric S-442-5 / Caltrans A88A ramp template (zero irregular wings)
+        from .standardized_curb_ramps import build_standardized_curb_ramp_xy
+        is_dual = any(7.0 <= dist_ft(proj, prev) <= 32.0 for prev in placed_rmp_xy[:-1])
+        ramp_lines, fam_id, meta = build_standardized_curb_ramp_xy(
+            proj[0], proj[1], tx, ty, nx, ny,
+            sw_width_ft=sw_w,
+            kappa_inv_ft=0.0,
+            is_dual_corner=is_dual,
+        )
+        out_ramps.append(json.dumps({
+            "type": "Feature",
+            "geometry": {"type": "MultiLineString", "coordinates": [_to_ll_ring(seg_xy) for seg_xy in ramp_lines]},
+            "properties": {
+                **meta,
+                "family": fam_id,
+                "curb_gap_ft": 0.0,
+                "back_of_sw_clear_ft": meta["clr"],
+                "source": rsrc,
+            },
+        }, separators=(",", ":")))
 
     return {"back_sidewalk": out_sw, "driveways": out_dwy, "curb_ramps": out_ramps}
 

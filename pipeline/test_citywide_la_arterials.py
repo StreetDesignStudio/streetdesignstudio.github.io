@@ -952,6 +952,101 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertEqual(len(sf["geometry"]["coordinates"]), 2)
         self.assertEqual(len(xf["geometry"]["coordinates"]), 2)
 
+    def test_standardized_curb_ramps_symmetric_templates_zero_irregular_wings(self) -> None:
+        import math
+        from pipeline.asset_inventory.standardized_curb_ramps import (
+            PolylineCurbIndex,
+            build_standardized_curb_ramp_xy,
+        )
+
+        def _d(a: tuple[float, float], b: tuple[float, float]) -> float:
+            return math.hypot(b[0] - a[0], b[1] - a[1])
+
+        # 1. Straight curb perpendicular ramp (10 ft sidewalk) -> RMP-PERP-SINGLE, 100% symmetric
+        lns_p, fam_p, meta_p = build_standardized_curb_ramp_xy(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, sw_width_ft=10.0, kappa_inv_ft=0.0)
+        self.assertEqual(fam_p, "RMP-PERP-SINGLE")
+        self.assertEqual(meta_p["w"], 4.0)
+        self.assertEqual(meta_p["fw"], 8.0)
+        self.assertEqual(meta_p["d"], 4.0)
+        fl, tl, c0, tr, fr = lns_p[0]
+        bl, br = lns_p[1][1], lns_p[1][2]
+        self.assertAlmostEqual(_d(fl, tl), _d(tr, fr), places=6)
+        self.assertAlmostEqual(_d(fl, bl), _d(fr, br), places=6)
+        self.assertAlmostEqual(_d(tl, tr), _d(bl, br), places=6)
+
+        # 2. Curved corner return (R=20 ft, kappa=0.05) -> RMP-DIAG-CORNER, symmetric arc lip, zero secant overhang
+        lns_d, fam_d, meta_d = build_standardized_curb_ramp_xy(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, sw_width_ft=10.0, kappa_inv_ft=0.05)
+        self.assertEqual(fam_d, "RMP-DIAG-CORNER")
+        fl, tl, c0, tr, fr = lns_d[0]
+        bl, br = lns_d[1][1], lns_d[1][2]
+        self.assertGreater(fl[1], 0.0)  # Arc bends strictly into sidewalk (never into street gutter!)
+        self.assertAlmostEqual(fl[1], fr[1], places=6)
+        self.assertAlmostEqual(_d(fl, bl), _d(fr, br), places=6)
+        self.assertAlmostEqual(bl[1], br[1], places=6)  # Rear edge dead-straight parallel to tangent
+
+        # 3. Narrow sidewalk (4.8 ft) -> RMP-PARALLEL (clean 3-bay 10 ft x 4.5 ft rectangle)
+        lns_f, fam_f, meta_f = build_standardized_curb_ramp_xy(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, sw_width_ft=4.8, kappa_inv_ft=0.0)
+        self.assertEqual(fam_f, "RMP-PARALLEL")
+        self.assertEqual(meta_f["fw"], 10.0)
+        self.assertLess(meta_f["d"], 4.8)
+        fl, tl, c0, tr, fr = lns_f[0]
+        bl, br = lns_f[1][1], lns_f[1][2]
+        self.assertAlmostEqual(_d(fl, tl), _d(tr, fr), places=6)
+        self.assertAlmostEqual(_d(fl, bl), _d(fr, br), places=6)
+
+        # 4. Smooth circular curb frame recovery via PolylineCurbIndex
+        pidx = PolylineCurbIndex(60.0)
+        arc = [(20.0 * math.cos(math.radians(a)), 20.0 * math.sin(math.radians(a))) for a in range(0, 91, 3)]
+        pidx.add_polyline_xy(arc)
+        mid_pt = (20.0 * math.cos(math.radians(45)), 20.0 * math.sin(math.radians(45)))
+        sframe = pidx.smooth_curb_frame(mid_pt[0], mid_pt[1], max_dist_ft=10.0, half_window_ft=3.5)
+        self.assertIsNotNone(sframe)
+        self.assertLess(sframe[7], 0.05)
+
+    def test_corridor_topology_closure_bsw_crosswalks_and_curb_snapping(self) -> None:
+        from pipeline.asset_inventory.corridor_topology_closure import (
+            build_curb_to_curb_crosswalk_geom,
+            heal_back_sidewalk_segments,
+            raycast_crosswalk_to_curbs,
+        )
+        from pipeline.asset_inventory.exhaustive_driveways import SegmentSpatialIndex
+
+        # 1. Synthetic BSW with an L-corner gap (like top-right corner of T-intersection) + 24 ft driveway gap
+        curb_idx = SegmentSpatialIndex(60.0)
+        # Roadway curbs at y=0 (south) and x=0 (west) curving cleanly away from BSW at x=10, y=10
+        curb_idx.segs = [(-80.0, 0.0, 0.0, 0.0), (0.0, 0.0, 0.0, 80.0)]
+        for si, (ax, ay, bx, by) in enumerate(curb_idx.segs):
+            for gx in range(-2, 3):
+                for gy in range(-2, 3):
+                    curb_idx.grid[(gx, gy)].append(si)
+
+        # Open L-corner gap between (10, 18) going south to (10, 10) and (18, 10) going west to (10, 10)
+        # PLUS collinear 24-ft driveway gap between (40, 10) and (64, 10)
+        bsw_segs = [
+            (10.0, 60.0, 10.0, 18.0),
+            (18.0, 10.0, 40.0, 10.0),
+            (64.0, 10.0, 100.0, 10.0),
+        ]
+        bridges, stats = heal_back_sidewalk_segments(bsw_segs, curb_idx)
+        self.assertEqual(stats["closed_l_corners"], 1)
+        self.assertEqual(stats["closed_collinear_driveway_gaps"], 1)
+        self.assertEqual(len(bridges), 3)  # 2 legs for L-corner + 1 bridge for driveway gap
+
+        # 2. Crosswalk raycast spans full curb-to-curb width (e.g., curbs at -28 ft and +34 ft)
+        cw_curb = SegmentSpatialIndex(60.0)
+        cw_curb.segs = [(-28.0, -40.0, -28.0, 40.0), (34.0, -40.0, 34.0, 40.0)]
+        for si in range(2):
+            for gx in range(-2, 3):
+                for gy in range(-2, 3):
+                    cw_curb.grid[(gx, gy)].append(si)
+        d_neg, d_pos, snapped = raycast_crosswalk_to_curbs(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 22.0, cw_curb)
+        self.assertTrue(snapped)
+        self.assertAlmostEqual(d_neg, 28.0, delta=0.1)
+        self.assertAlmostEqual(d_pos, 34.0, delta=0.1)
+
+        bars = build_curb_to_curb_crosswalk_geom(0.0, 0.0, 1.0, 0.0, 0.0, 1.0, d_neg, d_pos, 5.0, "crosswalk")
+        self.assertGreaterEqual(len(bars), 12)  # ~58 ft span / 4.2 ft pitch
+
 
 if __name__ == "__main__":
     unittest.main()
