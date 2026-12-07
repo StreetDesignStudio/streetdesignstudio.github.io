@@ -64,6 +64,28 @@ export async function createReferenceLayers(ctx) {
       tiles:tileSets(s).map(t=>({...t,url:safeURL(t.url,ctx.siteBase)})),source:s.source,
       sourceDate:s.sourceDate,geometryRole:'Generalized engineering reference map tiles'
     })),
+    /* Rendered feature counts per visible reference layer, grouped by kind, for the view summary. */
+    summarize(){
+      const out=[],zoom=map.getZoom();
+      for(const spec of specs.values()){
+        if(!spec.row?.querySelector('input').checked)continue;
+        const ids=(owned.get(spec.id)||[]).filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')==='visible');
+        if(!ids.length)continue;
+        const minzoom=Math.min(...tileSets(spec).map(tile=>tile.minzoom??13));
+        const seen=new Set(),kinds=new Map();
+        for(const f of map.queryRenderedFeatures({layers:ids})){
+          const p=f.properties||{},g=f.geometry,c=g?.type==='Point'?g.coordinates:(g?.coordinates?.flat?.(3)||[]).slice(0,2);
+          const key=(f.sourceLayer||'')+'|'+(p.id??f.id??JSON.stringify(p))+'|'+c.map(v=>Number(v).toFixed(6)).join(',');
+          if(seen.has(key))continue;seen.add(key);
+          const kind=String(p.kind??p.asset_type??p.part??p.geom_role??p.lu??'');
+          kinds.set(kind,(kinds.get(kind)||0)+1);
+        }
+        out.push({id:spec.id,title:spec.name||spec.title||spec.id,count:seen.size,minzoom,belowMinZoom:zoom<minzoom,
+          sourceDate:spec.sourceDate||'',publishedCount:Number.isFinite(spec.count)?spec.count:null,
+          kinds:[...kinds.entries()].sort((a,b)=>b[1]-a[1])});
+      }
+      return out;
+    },
     hitTest(event){
       const ids=[...owned.values()].flat().filter(id=>map.getLayoutProperty(id,'visibility')==='visible');if(!ids.length)return false;
       const feature=map.queryRenderedFeatures([[event.point.x-5,event.point.y-5],[event.point.x+5,event.point.y+5]],{layers:ids})[0];if(!feature)return false;
