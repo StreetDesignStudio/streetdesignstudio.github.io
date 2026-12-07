@@ -142,7 +142,11 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
       - Rebuild ALL driveways as clean 90-deg curb-to-back-of-sidewalk + LADOT Driveway X
       - Snap ALL curb ramps directly onto curb_face (0.000 ft gap) with >= 2.0 ft back-of-SW clearance
     Returns GeoJSONL lines per output layer for zero-RAM streaming into tippecanoe."""
-    cell_id, core_bbox, cell_ramps = args
+    if len(args) == 4:
+        cell_id, core_bbox, cell_ramps, cell_boe_driveways = args
+    else:
+        cell_id, core_bbox, cell_ramps = args
+        cell_boe_driveways = []
     w, s, e, n = core_bbox
     pad = 0.00045  # ~150 ft seam overlap; output clipped strictly to core_bbox by midpoint!
     pb = (w - pad, s - pad, e + pad, n + pad)
@@ -358,8 +362,107 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
         }, separators=(",", ":")))
 
 
-    # 3. Rebuild ALL driveways as clean 90-degree curb-to-back-of-sidewalk openings + LADOT Driveway X
-    # Pair raw driveway_sides lines into openings by proximity (<= 38 ft apart on same curb frontage)
+    # 3. Exhaustive 90-degree Driveways: Primary = ALL 379,768 Authoritative LA BOE [325] Driveway Polygons,
+    #    Supplemented by improved driveway_sides.pmtiles openings (6.5..60 ft, curved-curb safe), minus corner ramps!
+    ramp_xy_pts = [wgs84_to_epsg2229(lo, la) for lo, la, _ in cell_ramps]
+    out_dwy: list[str] = []
+    seen_dwy_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+
+    def _dwy_near_existing(pt: tuple[float, float], min_sep: float = 6.5) -> bool:
+        gx, gy = int(math.floor(pt[0] / 30.0)), int(math.floor(pt[1] / 30.0))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for prev in seen_dwy_grid.get((gx + dx, gy + dy), ()):
+                    if dist_ft(pt, prev) < min_sep:
+                        return True
+        return False
+
+    def _dwy_hits_ramp(pt: tuple[float, float], r_ft: float = 4.5) -> bool:
+        for rxy in ramp_xy_pts:
+            if dist_ft(pt, rxy) < r_ft:
+                return True
+        return False
+
+    def _emit_dwy_opening(
+        proj_c: tuple[float, float],
+        tx: float,
+        ty: float,
+        nx: float,
+        ny: float,
+        width_ft: float,
+        depth_ft: float,
+        src_tag: str,
+    ) -> None:
+        half_w = width_ft * 0.5
+        c1 = (proj_c[0] - tx * half_w, proj_c[1] - ty * half_w)
+        c2 = (proj_c[0] + tx * half_w, proj_c[1] + ty * half_w)
+        s1 = (c1[0] + nx * depth_ft, c1[1] + ny * depth_ft)
+        s2 = (c2[0] + nx * depth_ft, c2[1] + ny * depth_ft)
+        gx, gy = int(math.floor(proj_c[0] / 30.0)), int(math.floor(proj_c[1] / 30.0))
+        seen_dwy_grid[(gx, gy)].append(proj_c)
+        # Compact 2-MultiLineString packing (sides + LADOT Driveway X)
+        out_dwy.append(json.dumps({
+            "type": "Feature",
+            "geometry": {"type": "MultiLineString", "coordinates": [_to_ll_ring([c1, s1]), _to_ll_ring([c2, s2])]},
+            "properties": {"part": "side", "w": width_ft, "d": depth_ft, "src": src_tag},
+        }, separators=(",", ":")))
+        out_dwy.append(json.dumps({
+            "type": "Feature",
+            "geometry": {"type": "MultiLineString", "coordinates": [_to_ll_ring([c1, s2]), _to_ll_ring([c2, s1])]},
+            "properties": {"part": "x", "w": width_ft, "d": depth_ft, "src": src_tag},
+        }, separators=(",", ":")))
+
+    # 3A. Primary: Authoritative LA BOE [325] Driveway Polygons (exhaustive citywide inventory)
+    for ring in cell_boe_driveways:
+        if len(ring) < 3:
+            continue
+        pts_xy = [wgs84_to_epsg2229(float(c[0]), float(c[1])) for c in ring]
+        mx = sum(p[0] for p in pts_xy) / len(pts_xy)
+        my = sum(p[1] for p in pts_xy) / len(pts_xy)
+        mlo, mla = epsg2229_to_wgs84(mx, my)
+        if not _in_core(mlo, mla):
+            continue
+        chit = _nearest_seg((mx, my), curb_segs, curb_grid, r_ft=48.0)
+        if chit is not None:
+            proj, (tx, ty), (nx, ny), _ = chit
+            us = [(p[0] - proj[0]) * tx + (p[1] - proj[1]) * ty for p in pts_xy]
+            vs = [(p[0] - proj[0]) * nx + (p[1] - proj[1]) * ny for p in pts_xy]
+            u_min, u_max = min(us), max(us)
+            v_min, v_max = min(vs), max(vs)
+            u_mid = 0.5 * (u_min + u_max)
+            proj_c = (proj[0] + tx * u_mid, proj[1] + ty * u_mid)
+            width_ft = max(7.5, min(70.0, round_half(u_max - u_min)))
+            poly_depth = max(4.5, min(24.0, round_half(v_max - v_min)))
+            if (0.5 * (v_min + v_max)) < 0.0:
+                nx, ny = -nx, -ny
+            nearby_sw = [kept_sw_segs[idx] for idx in _query_grid(sw_grid, proj_c, 35.0, 80.0)]
+            best_sw_d = 1e9
+            for sa, sb in nearby_sw:
+                hit = ray_to_segment_intersection(proj_c, (nx, ny), sa, sb, max_dist_ft=26.0)
+                if hit is not None and 3.0 <= hit[2] < best_sw_d:
+                    best_sw_d = hit[2]
+            depth_ft = max(4.5, min(24.0, round_half(best_sw_d))) if best_sw_d <= 26.0 else poly_depth
+        else:
+            best_el = 0.0
+            tx, ty = 1.0, 0.0
+            for i in range(len(pts_xy) - 1):
+                el = dist_ft(pts_xy[i], pts_xy[i + 1])
+                if el > best_el:
+                    best_el = el
+                    tx = (pts_xy[i + 1][0] - pts_xy[i][0]) / max(0.1, el)
+                    ty = (pts_xy[i + 1][1] - pts_xy[i][1]) / max(0.1, el)
+            nx, ny = -ty, tx
+            us = [(p[0] - mx) * tx + (p[1] - my) * ty for p in pts_xy]
+            vs = [(p[0] - mx) * nx + (p[1] - my) * ny for p in pts_xy]
+            width_ft = max(7.5, min(70.0, round_half(max(us) - min(us))))
+            depth_ft = max(4.5, min(24.0, round_half(max(vs) - min(vs))))
+            proj_c = (mx + nx * min(vs), my + ny * min(vs))
+
+        if _dwy_near_existing(proj_c, min_sep=6.0) or _dwy_hits_ramp(proj_c, r_ft=4.5):
+            continue
+        _emit_dwy_opening(proj_c, tx, ty, nx, ny, width_ft, depth_ft, "la_boe_325")
+
+    # 3B. Supplement: Non-overlapping openings from driveway_sides.pmtiles (widened 6.5..60 ft, curved-curb safe)
     dwy_mids: list[tuple[tuple[float, float], float, float]] = []
     seen_ds: set[tuple[int, int]] = set()
     for f in dwy_raw:
@@ -379,16 +482,16 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
 
     ds_grid: dict[tuple[int, int], list[int]] = defaultdict(list)
     for idx, (xy, _, _) in enumerate(dwy_mids):
-        ds_grid[(int(math.floor(xy[0] / 40.0)), int(math.floor(xy[1] / 40.0)))].append(idx)
+        ds_grid[(int(math.floor(xy[0] / 60.0)), int(math.floor(xy[1] / 60.0)))].append(idx)
 
     used_ds: set[int] = set()
     openings: list[tuple[tuple[float, float], float]] = []
     for i, (xy1, h1, _) in enumerate(dwy_mids):
         if i in used_ds:
             continue
-        gx, gy = int(math.floor(xy1[0] / 40.0)), int(math.floor(xy1[1] / 40.0))
+        gx, gy = int(math.floor(xy1[0] / 60.0)), int(math.floor(xy1[1] / 60.0))
         best_j = None
-        best_d = 38.5
+        best_d = 60.5
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for j in ds_grid.get((gx + dx, gy + dy), ()):
@@ -396,74 +499,52 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
                         continue
                     xy2, h2, _ = dwy_mids[j]
                     d = dist_ft(xy1, xy2)
-                    if 8.0 <= d < best_d and angle_diff_deg(h1, h2, undirected=True) <= 28.0:
+                    if 6.5 <= d < best_d and angle_diff_deg(h1, h2, undirected=True) <= 32.0:
                         best_d = d
                         best_j = j
         if best_j is not None:
             used_ds.add(i)
             used_ds.add(best_j)
             xy2 = dwy_mids[best_j][0]
-            openings.append(((0.5 * (xy1[0] + xy2[0]), 0.5 * (xy1[1] + xy2[1])), max(10.0, min(36.0, round_half(best_d)))))
+            openings.append(((0.5 * (xy1[0] + xy2[0]), 0.5 * (xy1[1] + xy2[1])), max(7.5, min(60.0, round_half(best_d)))))
 
-    out_dwy: list[str] = []
-    seen_dwy_proj: list[tuple[float, float]] = []
     for d_xy, width_ft in openings:
         dlon, dlat = epsg2229_to_wgs84(*d_xy)
         if not _in_core(dlon, dlat):
             continue
-        chit = _nearest_seg(d_xy, curb_segs, curb_grid, r_ft=32.0)
-        if chit is None or chit[3] > 26.0:
+        chit = _nearest_seg(d_xy, curb_segs, curb_grid, r_ft=36.0)
+        if chit is None or chit[3] > 28.0:
             continue
         proj, (tx, ty), (nx, ny), _ = chit
-        # Deduplicate overlapping openings within 9 ft
-        if any(dist_ft(proj, prev) < 9.0 for prev in seen_dwy_proj):
+        if _dwy_near_existing(proj, min_sep=7.5) or _dwy_hits_ramp(proj, r_ft=4.5):
             continue
         half_w = width_ft * 0.5
         c1 = (proj[0] - tx * half_w, proj[1] - ty * half_w)
         c2 = (proj[0] + tx * half_w, proj[1] + ty * half_w)
-        # Reject curved intersection curb returns (LAMC 62.105.1)
-        h1 = _nearest_seg(c1, curb_segs, curb_grid, r_ft=10.0)
-        h2 = _nearest_seg(c2, curb_segs, curb_grid, r_ft=10.0)
-        if h1 is None or h2 is None or h1[3] > 2.5 or h2[3] > 2.5:
+        h1 = _nearest_seg(c1, curb_segs, curb_grid, r_ft=12.0)
+        h2 = _nearest_seg(c2, curb_segs, curb_grid, r_ft=12.0)
+        if h1 is None or h2 is None or h1[3] > 6.0 or h2[3] > 6.0:
             continue
 
-        # Cast perpendicular ALL THE WAY to the stitched back_sidewalk line!
         nearby_sw = [kept_sw_segs[idx] for idx in _query_grid(sw_grid, proj, 35.0, 80.0)]
         best_dir = (nx, ny)
         best_sw_d = 1e9
         for sign in (1.0, -1.0):
             dn = (nx * sign, ny * sign)
             for sa, sb in nearby_sw:
-                hit = ray_to_segment_intersection(proj, dn, sa, sb, max_dist_ft=24.0)
+                hit = ray_to_segment_intersection(proj, dn, sa, sb, max_dist_ft=26.0)
                 if hit is not None and 3.0 <= hit[2] < best_sw_d:
                     best_sw_d = hit[2]
                     best_dir = dn
-        if best_sw_d > 30.0:
+        if best_sw_d > 26.0:
             vx, vy = d_xy[0] - proj[0], d_xy[1] - proj[1]
             if vx * nx + vy * ny < 0:
                 best_dir = (-nx, -ny)
             depth_ft = 10.0
         else:
-            depth_ft = max(5.5, min(22.0, round_half(best_sw_d)))
+            depth_ft = max(4.5, min(24.0, round_half(best_sw_d)))
         nx, ny = best_dir
-
-        # Exact perpendicular rectangular 90-degree opening reaching back-of-sidewalk!
-        s1 = (c1[0] + nx * depth_ft, c1[1] + ny * depth_ft)
-        s2 = (c2[0] + nx * depth_ft, c2[1] + ny * depth_ft)
-        seen_dwy_proj.append(proj)
-
-        for seg_xy, part_name in (([c1, s1], "side"), ([c2, s2], "side"), ([c1, s2], "x"), ([c2, s1], "x")):
-            out_dwy.append(json.dumps({
-                "type": "Feature",
-                "geometry": {"type": "LineString", "coordinates": _to_ll_ring(seg_xy)},
-                "properties": {
-                    "part": part_name,
-                    "width_ft": width_ft,
-                    "depth_ft": depth_ft,
-                    "angle_deg": 90.0,
-                    "rule": "REP-DRIVEWAY-90",
-                },
-            }, separators=(",", ":")))
+        _emit_dwy_opening(proj, tx, ty, nx, ny, width_ft, depth_ft, "la_boe_sides")
 
     # 4. Standardize ALL ADA curb ramps directly touching curb_face (0.000 ft gap) with >= 2.0 ft back-of-SW clearance!
     ramps_to_draw: list[tuple[float, float, str]] = list(cell_ramps)
@@ -555,6 +636,109 @@ def _clean_cell_geometry(args: tuple[str, tuple[float, float, float, float], lis
             }, separators=(",", ":")))
 
     return {"back_sidewalk": out_sw, "driveways": out_dwy, "curb_ramps": out_ramps}
+
+
+def _build_pc_curb_dims_cell(
+    args: tuple[str, tuple[float, float, float, float], list[tuple[float, float, float, float]]]
+) -> list[str]:
+    """Measure exact physical curb-to-curb width right at the Point of Curvature (PC/PT)
+    before and after every intersection on every outward leg in one LA grid cell."""
+    _cid, core_bbox, leg_items = args
+    if not leg_items or not (CACHE_PMTILES / "curb_face.pmtiles").is_file():
+        return []
+    w, s, e, n = core_bbox
+    pad = 0.0005
+    pb = (w - pad, s - pad, e + pad, n + pad)
+    pm_curb = LocalPMTiles(CACHE_PMTILES / "curb_face.pmtiles")
+    try:
+        curb_raw = _read_bbox(pm_curb, pb, 15)
+    finally:
+        pm_curb.close()
+
+    curb_segs: list[tuple[tuple[float, float], tuple[float, float], float]] = []
+    for f in curb_raw:
+        g = f.get("geometry") or {}
+        parts = [g["coordinates"]] if g.get("type") == "LineString" else (g["coordinates"] if g.get("type") == "MultiLineString" else [])
+        for part in parts:
+            if len(part) < 2:
+                continue
+            pts = [wgs84_to_epsg2229(float(c[0]), float(c[1])) for c in part]
+            for i in range(len(pts) - 1):
+                if dist_ft(pts[i], pts[i + 1]) >= 1.2:
+                    curb_segs.append((pts[i], pts[i + 1], bearing_deg(pts[i], pts[i + 1])))
+    if not curb_segs:
+        return []
+    curb_grid = _build_seg_grid([(a, b) for a, b, _ in curb_segs], cell_ft=80.0)
+
+    def _ray_curb(ox: float, oy: float, dx_u: float, dy_u: float, leg_hdg: float) -> tuple[float, float] | None:
+        best_d = 62.0
+        best_ang = 90.0
+        for si in _query_grid(curb_grid, (ox + dx_u * 25.0, oy + dy_u * 25.0), 42.0, 80.0):
+            a, b, chdg = curb_segs[si]
+            hit = ray_to_segment_intersection((ox, oy), (dx_u, dy_u), a, b, max_dist_ft=60.0)
+            if hit is not None and 7.5 <= hit[2] < best_d:
+                best_d = hit[2]
+                best_ang = angle_diff_deg(chdg, leg_hdg, undirected=True)
+        return (best_d, best_ang) if best_d < 61.0 else None
+
+    def _fmt(v: float) -> str:
+        r = round_half(v)
+        return f"{int(r)}'" if abs(r - round(r)) < 0.05 else f"{r:.1f}'"
+
+    out: list[str] = []
+    seen_pts: list[tuple[float, float]] = []
+    for ix, iy, hdg, cross_half_w in leg_items:
+        rad = math.radians(hdg)
+        fx, fy = math.sin(rad), math.cos(rad)
+        lx, ly = -fy, fx
+        # Walk outward from cross-street edge to locate the exact Point of Curvature (PC/PT)
+        # where BOTH left and right LA BOE curb faces become tangent (<= 11 deg) to the leg!
+        s_start = max(18.0, min(52.0, cross_half_w + 4.0))
+        pc_hit = None
+        for s_try in range(int(round(s_start)), int(round(s_start)) + 44, 4):
+            px, py = ix + fx * s_try, iy + fy * s_try
+            hl = _ray_curb(px, py, lx, ly, hdg)
+            hr = _ray_curb(px, py, -lx, -ly, hdg)
+            if hl is None or hr is None:
+                continue
+            dl, al = hl
+            dr, ar = hr
+            cc_w = dl + dr
+            if al <= 11.0 and ar <= 11.0 and 18.0 <= cc_w <= 108.0:
+                px2, py2 = ix + fx * (s_try + 4.0), iy + fy * (s_try + 4.0)
+                hl2 = _ray_curb(px2, py2, lx, ly, hdg)
+                hr2 = _ray_curb(px2, py2, -lx, -ly, hdg)
+                if hl2 is not None and hr2 is not None and abs((hl2[0] + hr2[0]) - cc_w) <= 3.0:
+                    pc_hit = (px, py, dl, dr, cc_w)
+                    break
+        if pc_hit is None:
+            continue
+        px, py, dl, dr, cc_w = pc_hit
+        if any(dist_ft((px, py), prev) < 28.0 for prev in seen_pts):
+            continue
+        seen_pts.append((px, py))
+
+        p_l = (px + lx * dl, py + ly * dl)
+        p_r = (px - lx * dr, py - ly * dr)
+        mid = (0.5 * (p_l[0] + p_r[0]), 0.5 * (p_l[1] + p_r[1]))
+        tick = 1.6
+        dim_segs = [
+            _to_ll_ring([p_l, p_r]),
+            _to_ll_ring([(p_l[0] - fx * tick - lx * tick, p_l[1] - fy * tick - ly * tick), (p_l[0] + fx * tick + lx * tick, p_l[1] + fy * tick + ly * tick)]),
+            _to_ll_ring([(p_r[0] - fx * tick - lx * tick, p_r[1] - fy * tick - ly * tick), (p_r[0] + fx * tick + lx * tick, p_r[1] + fy * tick + ly * tick)]),
+        ]
+        out.append(json.dumps({
+            "type": "Feature",
+            "geometry": {"type": "MultiLineString", "coordinates": dim_segs},
+            "properties": {"kind": "curb_dim", "w": round_half(cc_w)},
+        }, separators=(",", ":")))
+        mlo, mla = epsg2229_to_wgs84(*mid)
+        out.append(json.dumps({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [round(mlo, 6), round(mla, 6)]},
+            "properties": {"kind": "curb_dim_lbl", "label": f"{_fmt(cc_w)} C-C", "w": round_half(cc_w)},
+        }, separators=(",", ":")))
+    return out
 
 
 def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[str, int]:
@@ -667,16 +851,52 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
     cw_placed_grid: dict[tuple[int, int], list[tuple[float, float, float]]] = defaultdict(list)
 
     with out_path.open("w", encoding="utf-8") as fh:
-        # A. 23,009 Authoritative LADOT [161] Marked Crosswalks (high-visibility continental bars!)
+        # A. Authoritative LADOT [161] + [296] Decorative + Google Maps Z20 Satellite CV Crosswalks
         seen_cw: set[tuple[int, int]] = set()
-        for cr in cw_rows:
-            ex, ny = float(cr["easting_ft"]), float(cr["northing_ft"])
-            key = (int(round(ex / 18.0)), int(round(ny / 18.0)))
-            if key in seen_cw:
-                continue
-            seen_cw.add(key)
 
-            # Project onto the EXACT nearest street centerline polyline (never midpoint!)
+        def _emit_crosswalk(cx: float, cy: float, st_brg: float, sw: float, style: str, prov: str) -> None:
+            key = (int(round(cx / 16.0)), int(round(cy / 16.0)))
+            if key in seen_cw:
+                return
+            seen_cw.add(key)
+            half_span = max(11.0, min(38.0, sw * 0.5 - 2.5))
+            cw_brg = (st_brg + 90.0) % 180.0
+            r_cw = math.radians(cw_brg)
+            r_bar = math.radians(st_brg)
+            ux, uy = math.sin(r_cw), math.cos(r_cw)
+            bx, by = math.sin(r_bar), math.cos(r_bar)
+            bar_half = 5.0
+            if style == "standard_2line":
+                line1 = _to_ll_ring([(cx - bx * bar_half - ux * half_span, cy - by * bar_half - uy * half_span),
+                                     (cx - bx * bar_half + ux * half_span, cy - by * bar_half + uy * half_span)])
+                line2 = _to_ll_ring([(cx + bx * bar_half - ux * half_span, cy + by * bar_half - uy * half_span),
+                                     (cx + bx * bar_half + ux * half_span, cy + by * bar_half + uy * half_span)])
+                fh.write(json.dumps({
+                    "type": "Feature",
+                    "geometry": {"type": "MultiLineString", "coordinates": [line1, line2]},
+                    "properties": {"kind": "crosswalk_std", "provenance": prov},
+                }, separators=(",", ":")) + "\n")
+                counts["crosswalk_std"] += 1
+            else:
+                n_bars = max(4, int((2.0 * half_span) // 4.5))
+                step = (2.0 * half_span) / max(1, n_bars)
+                bars_coords = []
+                for k in range(n_bars):
+                    off = -half_span + (k + 0.5) * step
+                    cx_b = cx + ux * off
+                    cy_b = cy + uy * off
+                    p0 = (cx_b - bx * bar_half, cy_b - by * bar_half)
+                    p1 = (cx_b + bx * bar_half, cy_b + by * bar_half)
+                    bars_coords.append(_to_ll_ring([p0, p1]))
+                fh.write(json.dumps({
+                    "type": "Feature",
+                    "geometry": {"type": "MultiLineString", "coordinates": bars_coords},
+                    "properties": {"kind": "crosswalk", "provenance": prov},
+                }, separators=(",", ":")) + "\n")
+                counts["crosswalk"] += 1
+            cw_placed_grid[(int(math.floor(cx / 100.0)), int(math.floor(cy / 100.0)))].append((cx, cy, st_brg))
+
+        def _project_and_emit_cw(ex: float, ny: float, prov: str) -> None:
             gx, gy = int(math.floor(ex / 120.0)), int(math.floor(ny / 120.0))
             best = None
             best_d = 48.0
@@ -692,41 +912,36 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
                         if d < best_d:
                             best_d = d
                             best = (proj, sbrg, sw)
-            if best is None:
-                continue
-            (cx, cy), st_brg, sw = best
-            # Span strictly PERPENDICULAR to the exact street, staying >= 2.5 ft clear of both curbs
-            half_span = max(12.0, min(38.0, sw * 0.5 - 2.5))
-            cw_brg = (st_brg + 90.0) % 180.0
-            r_cw = math.radians(cw_brg)
-            r_bar = math.radians(st_brg)
-            ux, uy = math.sin(r_cw), math.cos(r_cw)   # Across street (crosswalk span)
-            bx, by = math.sin(r_bar), math.cos(r_bar)  # Along street (continental bar direction)
-            bar_half = 5.0  # 10-ft continental crosswalk bars
-            n_bars = max(4, int((2.0 * half_span) // 4.5))
-            step = (2.0 * half_span) / max(1, n_bars)
-            bars_coords = []
-            for k in range(n_bars):
-                off = -half_span + (k + 0.5) * step
-                cx_b = cx + ux * off
-                cy_b = cy + uy * off
-                p0 = (cx_b - bx * bar_half, cy_b - by * bar_half)
-                p1 = (cx_b + bx * bar_half, cy_b + by * bar_half)
-                bars_coords.append(_to_ll_ring([p0, p1]))
-            fh.write(json.dumps({
-                "type": "Feature",
-                "geometry": {"type": "MultiLineString", "coordinates": bars_coords},
-                "properties": {"kind": "crosswalk", "provenance": "authoritative_ladot_161"},
-            }, separators=(",", ":")) + "\n")
-            cw_placed_grid[(int(math.floor(cx / 100.0)), int(math.floor(cy / 100.0)))].append((cx, cy, st_brg))
-            counts["crosswalk"] += 1
+            if best is not None:
+                _emit_crosswalk(best[0][0], best[0][1], best[1], best[2], "continental", prov)
+
+        for cr in cw_rows:
+            _project_and_emit_cw(float(cr["easting_ft"]), float(cr["northing_ft"]), "authoritative_ladot_161")
+
+        dec_p = Path("/tmp/la_navigatela_missing_assets/nla_296_decorative_crosswalk.json")
+        if dec_p.is_file():
+            for lo, la in json.loads(dec_p.read_text(encoding="utf-8")).get("pts", []):
+                ex, ny = wgs84_to_epsg2229(float(lo), float(la))
+                _project_and_emit_cw(ex, ny, "authoritative_ladot_296_decorative")
+
+        gsat_cw = Path("/tmp/google_sat_z20_crosswalks_ckpt.jsonl")
+        if gsat_cw.is_file():
+            for line in gsat_cw.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                for cw in rec.get("found") or []:
+                    ex, ny = wgs84_to_epsg2229(float(cw["lo"]), float(cw["la"]))
+                    _emit_crosswalk(ex, ny, float(cw["hdg"]), float(cw["w"]), str(cw.get("style", "continental")), "google_maps_z20_satellite_cv")
 
         # B. Continuous Approach Limit Lines on ALL real outward legs (5.0 ft clear gap behind crosswalk!)
-        # Also record exact per-intersection, per-leg trim distance for DYCL & lane dividers!
+        # Also record exact per-intersection, per-leg trim distance for DYCL & collect legs for PC/PT curb-to-curb dims!
         leg_trim_grid: dict[tuple[int, int], list[tuple[float, float, float, float]]] = defaultdict(list)
+        pc_legs_by_cell: dict[str, list[tuple[float, float, float, float]]] = defaultdict(list)
 
         for ir in intx_rows:
-            ix, iy = wgs84_to_epsg2229(float(ir["lon"]), float(ir["lat"]))
+            ilo, ila = float(ir["lon"]), float(ir["lat"])
+            ix, iy = wgs84_to_epsg2229(ilo, ila)
             legs = _true_outward_legs(ix, iy)
             if not legs:
                 continue
@@ -737,6 +952,7 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
                 for dy in (-1, 0, 1):
                     nearby_cws.extend(cw_placed_grid.get((cgx + dx, cgy + dy), ()))
 
+            cid_ix = f"LA_{int(math.floor((ilo + 119.0) / 0.025)):02d}_{int(math.floor((ila - 33.6) / 0.025)):02d}"
             for hdg, leg_w, _fc in legs:
                 rad = math.radians(hdg)
                 fx, fy = math.sin(rad), math.cos(rad)  # Outward along this leg
@@ -744,7 +960,8 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
 
                 # Cross-street half-width = half the max width of perpendicular legs at this intersection
                 cross_widths = [w2 for h2, w2, _ in legs if angle_diff_deg(hdg, h2, undirected=True) >= 40.0]
-                cross_half_w = (max(cross_widths) * 0.5) if cross_widths else (float(ir["curb_width_ft"] or 48.0) * 0.5)
+                cross_half_w = (max(cross_widths) * 0.5) if cross_widths else (float(ir["curb_width_ft"] or 42.0) * 0.5)
+                pc_legs_by_cell[cid_ix].append((ix, iy, hdg, cross_half_w))
 
                 # Check if a real LADOT [161] crosswalk sits on this outward leg
                 best_cw_s = None
@@ -830,6 +1047,24 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
                     res.append((p_list[idx_p][0] - ty * off_ft, p_list[idx_p][1] + tx * off_ft))
             return res
 
+        def _sample_poly_at(p_list: list[tuple[float, float]], target_s: float) -> tuple[tuple[float, float], tuple[float, float]] | None:
+            acc = 0.0
+            for i in range(len(p_list) - 1):
+                a, b = p_list[i], p_list[i + 1]
+                d = dist_ft(a, b)
+                if d < 0.2:
+                    continue
+                if acc + d >= target_s:
+                    t = max(0.0, min(1.0, (target_s - acc) / d))
+                    pt = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                    return pt, ((b[0] - a[0]) / d, (b[1] - a[1]) / d)
+                acc += d
+            return None
+
+        def _fmt_ft(v: float) -> str:
+            r = round_half(v)
+            return f"{int(r)}'" if abs(r - round(r)) < 0.05 else f"{r:.1f}'"
+
         for pts, meta in art_coll_polys:
             tot_l = sum(dist_ft(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
             t_start = _endpoint_trim(pts[0], bearing_deg(pts[0], pts[1]))
@@ -849,17 +1084,84 @@ def _build_pavement_markings_geojsonl(gpkg_path: Path, out_path: Path) -> dict[s
             }, separators=(",", ":")) + "\n")
             counts["double_yellow"] += 1
 
+            hw = max(12.0, round_half(float(meta["curb_w"]) * 0.5))
             has_multi_lane = (meta["lanes"] >= 4) or (meta["curb_w"] >= 54.0 and meta["fc"] != "Collector")
-            if has_multi_lane:
-                lane_off = 11.0
-                ll1 = _to_ll_ring(_offset_poly(trimmed, lane_off))
-                ll2 = _to_ll_ring(_offset_poly(trimmed, -lane_off))
+            has_six_lane = (meta["lanes"] >= 6 and hw >= 33.0)
+            div_offs: list[float] = []
+            if has_multi_lane and hw >= 19.5:
+                ll_rings = [_to_ll_ring(_offset_poly(trimmed, 11.0)), _to_ll_ring(_offset_poly(trimmed, -11.0))]
+                div_offs.extend([-11.0, 11.0])
+                if has_six_lane:
+                    ll_rings.extend([_to_ll_ring(_offset_poly(trimmed, 22.0)), _to_ll_ring(_offset_poly(trimmed, -22.0))])
+                    div_offs.extend([-22.0, 22.0])
                 fh.write(json.dumps({
                     "type": "Feature",
-                    "geometry": {"type": "MultiLineString", "coordinates": [ll1, ll2]},
+                    "geometry": {"type": "MultiLineString", "coordinates": ll_rings},
                     "properties": {"kind": "lane_line", "provenance": "reconstructed_from_curb_width_and_lane_model"},
                 }, separators=(",", ":")) + "\n")
                 counts["lane_line"] += 1
+
+            # Emit CAD-style perpendicular lane-width dimensioning across ALL marked lanes on this block!
+            trim_l = sum(dist_ft(trimmed[i], trimmed[i + 1]) for i in range(len(trimmed) - 1))
+            if trim_l >= 35.0:
+                stations = [0.5 * trim_l] if trim_l < 500.0 else [0.25 * trim_l, 0.75 * trim_l]
+                edges = sorted({-hw, 0.0, hw} | set(div_offs))
+                for s_st in stations:
+                    samp = _sample_poly_at(trimmed, s_st)
+                    if samp is None:
+                        continue
+                    (mx, my), (tx, ty) = samp
+                    # Unit normal perpendicular to street centerline
+                    nx, ny = -ty, tx
+                    tick = 1.5
+                    # Main continuous dimension line + 45-degree CAD architectural ticks at every lane edge
+                    dim_segs = [_to_ll_ring([
+                        (mx + nx * edges[0], my + ny * edges[0]),
+                        (mx + nx * edges[-1], my + ny * edges[-1]),
+                    ])]
+                    for eo in edges:
+                        ex_pt, ey_pt = mx + nx * eo, my + ny * eo
+                        dim_segs.append(_to_ll_ring([
+                            (ex_pt - tx * tick - nx * tick, ey_pt - ty * tick - ny * tick),
+                            (ex_pt + tx * tick + nx * tick, ey_pt + ty * tick + ny * tick),
+                        ]))
+                    fh.write(json.dumps({
+                        "type": "Feature",
+                        "geometry": {"type": "MultiLineString", "coordinates": dim_segs},
+                        "properties": {"kind": "lane_dim", "curb_w": round_half(2.0 * hw)},
+                    }, separators=(",", ":")) + "\n")
+                    counts["lane_dim"] += 1
+
+                    # Centered numeric foot-width label for EVERY individual marked lane
+                    for ei in range(len(edges) - 1):
+                        w_lane = round_half(edges[ei + 1] - edges[ei])
+                        if w_lane < 4.0:
+                            continue
+                        n_mid = 0.5 * (edges[ei] + edges[ei + 1])
+                        llo, lla = epsg2229_to_wgs84(mx + nx * n_mid, my + ny * n_mid)
+                        fh.write(json.dumps({
+                            "type": "Feature",
+                            "geometry": {"type": "Point", "coordinates": [round(llo, 6), round(lla, 6)]},
+                            "properties": {"kind": "lane_dim_lbl", "label": _fmt_ft(w_lane), "w": w_lane},
+                        }, separators=(",", ":")) + "\n")
+                        counts["lane_dim_lbl"] += 1
+
+        # D. Exact LA BOE Physical Curb-to-Curb Dimensions BEFORE & AFTER EVERY Intersection at Points of Curvature (PC/PT)
+        if pc_legs_by_cell and (CACHE_PMTILES / "curb_face.pmtiles").is_file():
+            pc_tasks = []
+            for cid, litems in sorted(pc_legs_by_cell.items()):
+                _, gx_s, gy_s = cid.split("_")
+                gx, gy = int(gx_s), int(gy_s)
+                w_c, s_c = -119.0 + gx * 0.025, 33.6 + gy * 0.025
+                pc_tasks.append((cid, (w_c, s_c, w_c + 0.025, s_c + 0.025), litems))
+            with ProcessPoolExecutor(max_workers=4) as pool:
+                for cell_lines in pool.map(_build_pc_curb_dims_cell, pc_tasks):
+                    for line in cell_lines:
+                        fh.write(line + "\n")
+                        if '"curb_dim_lbl"' in line:
+                            counts["curb_dim_lbl"] += 1
+                        else:
+                            counts["curb_dim"] += 1
 
     return dict(counts)
 
@@ -951,15 +1253,18 @@ def _build_physical_assets_geojsonl(
     *,
     workers: int = 8,
     mly_hydrants_ckpt: Path | None = None,
+    gsv_meta_ckpt: Path | None = None,
+    gsv_cv_ckpt: Path | None = None,
+    driveways_geojsonl: Path | None = None,
 ) -> dict[str, int]:
     """Export all observed citywide physical roadside assets (streetlights, MUTCD signs, hydrants,
     utility poles, Mapillary 3D signal heads, cabinets, ped signals & signposts) to GeoJSONL.
-    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk
-    and records honest Mapillary v4 3D street-level corroboration status per hydrant."""
+    Enforces that EVERY fire hydrant (FH) sits strictly between curb face and back of sidewalk,
+    clears every driveway opening by >= 2.5 ft, and records honest Mapillary v4 3D + Google Street View CV provenance."""
     conn = sqlite3.connect(str(gpkg_path))
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
-        """SELECT asset_type, code_or_subtype, lon, lat
+        """SELECT asset_uid, asset_type, code_or_subtype, lon, lat
            FROM citywide_physical_assets
            WHERE asset_type NOT IN ('curb_ramp', 'crosswalk')"""
     ).fetchall()
@@ -992,6 +1297,67 @@ def _build_physical_assets_geojsonl(
                     snapped_coords[idx] = (slo, sla)
     print(f"  Fire hydrants snapped strictly between curb & back-of-SW: {total_snapped:,}/{sum(len(v) for v in fh_by_cell.values()):,}", flush=True)
 
+    # Evict any fire hydrant landing inside a 90-deg driveway opening (shift >= 2.5 ft past nearer apron edge along curb)
+    dwy_path = driveways_geojsonl if driveways_geojsonl is not None else (out_path.parent / "driveways_90deg.geojsonl")
+    dwy_evicted = 0
+    if dwy_path.is_file():
+        dwy_boxes: list[tuple[float, float, float, float, float, float, float, float]] = []
+        dwy_grid: dict[tuple[int, int], list[int]] = defaultdict(list)
+        with dwy_path.open("r", encoding="utf-8") as dfh:
+            for line in dfh:
+                if '"side"' not in line:
+                    continue
+                f = json.loads(line)
+                coords = (f.get("geometry") or {}).get("coordinates") or []
+                if len(coords) != 2 or len(coords[0]) < 2 or len(coords[1]) < 2:
+                    continue
+                c0 = wgs84_to_epsg2229(float(coords[0][0][0]), float(coords[0][0][1]))
+                s0 = wgs84_to_epsg2229(float(coords[0][1][0]), float(coords[0][1][1]))
+                c1 = wgs84_to_epsg2229(float(coords[1][0][0]), float(coords[1][0][1]))
+                s1 = wgs84_to_epsg2229(float(coords[1][1][0]), float(coords[1][1][1]))
+                wf = dist_ft(c0, c1)
+                df = dist_ft(c0, s0)
+                if wf < 1.0 or df < 1.0:
+                    continue
+                cx = (c0[0] + s0[0] + c1[0] + s1[0]) * 0.25
+                cy = (c0[1] + s0[1] + c1[1] + s1[1]) * 0.25
+                ux, uy = (c1[0] - c0[0]) / wf, (c1[1] - c0[1]) / wf
+                vx, vy = (s0[0] - c0[0]) / df, (s0[1] - c0[1]) / df
+                di = len(dwy_boxes)
+                dwy_boxes.append((cx, cy, wf * 0.5, df * 0.5, ux, uy, vx, vy))
+                dwy_grid[(int(math.floor(cx / 80.0)), int(math.floor(cy / 80.0)))].append(di)
+
+        for idx, r in enumerate(rows):
+            if str(r["asset_type"]) != "fire_hydrant":
+                continue
+            lo, la = snapped_coords.get(idx, (float(r["lon"]), float(r["lat"])))
+            fx, fy = wgs84_to_epsg2229(lo, la)
+            gx, gy = int(math.floor(fx / 80.0)), int(math.floor(fy / 80.0))
+            for dx in (-1, 0, 1):
+                moved = False
+                for dy in (-1, 0, 1):
+                    for di in dwy_grid.get((gx + dx, gy + dy), ()):
+                        cx, cy, hw, hd, ux, uy, vx, vy = dwy_boxes[di]
+                        rx, ry = fx - cx, fy - cy
+                        lu = rx * ux + ry * uy
+                        lv = rx * vx + ry * vy
+                        if abs(lu) <= hw + 1.0 and abs(lv) <= hd + 1.5:
+                            sgn = 1.0 if lu >= 0.0 else -1.0
+                            target_u = sgn * (hw + 2.5)
+                            # Keep exact perpendicular parkway position (lv), shift strictly along curb tangent u
+                            nfx = cx + ux * target_u + vx * lv
+                            nfy = cy + uy * target_u + vy * lv
+                            nlo, nla = epsg2229_to_wgs84(nfx, nfy)
+                            snapped_coords[idx] = (round(nlo, 6), round(nla, 6))
+                            dwy_evicted += 1
+                            moved = True
+                            break
+                    if moved:
+                        break
+                if moved:
+                    break
+        print(f"  Fire hydrants cleared out of driveway openings (>=2.5 ft outside apron): {dwy_evicted:,}", flush=True)
+
     # Optional citywide Mapillary v4 3D fire-hydrant spatial index for honest street-level corroboration
     mly_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
     ckpt_path = mly_hydrants_ckpt or Path("/tmp/sds_citywide_mly_hydrants_ckpt.jsonl")
@@ -1006,6 +1372,46 @@ def _build_physical_assets_geojsonl(
             mly_grid[(int(math.floor(mx / 80.0)), int(math.floor(my / 80.0)))].append((mx, my))
         print(f"  Loaded {len(seen_mly):,} unique Mapillary v4 3D fire hydrants for corroboration", flush=True)
 
+    # Optional citywide Google Street View metadata + YOLOv10 CV checkpoints
+    gsv_meta: dict[str, dict[str, Any]] = {}
+    gm_path = gsv_meta_ckpt or Path("/tmp/gsv_fh_metadata_ckpt.jsonl")
+    if gm_path.is_file():
+        for line in gm_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                gsv_meta[str(o["uid"])] = o
+        print(f"  Loaded {len(gsv_meta):,} Google Street View metadata records", flush=True)
+
+    gsv_cv: dict[str, dict[str, Any]] = {}
+    gsv_tlight_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+    gsv_stop_grid: dict[tuple[int, int], list[tuple[float, float]]] = defaultdict(list)
+    gc_path = gsv_cv_ckpt or Path("/tmp/gsv_visual_qa_ckpt.jsonl")
+    if gc_path.is_file():
+        for line in gc_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                gsv_cv[str(o["uid"])] = o
+                if int(o.get("gsv_tlights") or 0) > 0 or int(o.get("gsv_stops") or 0) > 0:
+                    vx, vy = wgs84_to_epsg2229(float(o["slo"]), float(o["sla"]))
+                    gk = (int(math.floor(vx / 80.0)), int(math.floor(vy / 80.0)))
+                    if int(o.get("gsv_tlights") or 0) > 0:
+                        gsv_tlight_grid[gk].append((vx, vy))
+                    if int(o.get("gsv_stops") or 0) > 0:
+                        gsv_stop_grid[gk].append((vx, vy))
+        print(f"  Loaded {len(gsv_cv):,} Google Street View YOLOv10 CV visual records", flush=True)
+
+    def _near_grid(grid: dict[tuple[int, int], list[tuple[float, float]]], lo_v: float, la_v: float, r_ft: float) -> bool:
+        if not grid:
+            return False
+        sx, sy = wgs84_to_epsg2229(lo_v, la_v)
+        gx, gy = int(math.floor(sx / 80.0)), int(math.floor(sy / 80.0))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for mx, my in grid.get((gx + dx, gy + dy), ()):
+                    if dist_ft((sx, sy), (mx, my)) <= r_ft:
+                        return True
+        return False
+
     lbl_map = {
         "streetlight": "SL",
         "fire_hydrant": "FH",
@@ -1016,9 +1422,10 @@ def _build_physical_assets_geojsonl(
         "signpost": "SP",
     }
     counts = Counter()
-    fh_mly_corroborated = 0
+    v_counts = Counter()
     with out_path.open("w", encoding="utf-8") as fh:
         for idx, r in enumerate(rows):
+            uid = str(r["asset_uid"] or "")
             at = str(r["asset_type"])
             code = str(r["code_or_subtype"] or "").strip()
             lbl = code if (at == "mutcd_sign" and code) else lbl_map.get(at, at.upper())
@@ -1027,34 +1434,62 @@ def _build_physical_assets_geojsonl(
                 "asset_type": at,
                 "label": lbl,
             }
-            if at == "fire_hydrant" and mly_grid:
-                sx, sy = wgs84_to_epsg2229(lo, la)
-                gx, gy = int(math.floor(sx / 80.0)), int(math.floor(sy / 80.0))
-                corrob = False
-                for dx in (-1, 0, 1):
-                    for dy in (-1, 0, 1):
-                        for mx, my in mly_grid.get((gx + dx, gy + dy), ()):
-                            if dist_ft((sx, sy), (mx, my)) <= 35.0:
-                                corrob = True
-                                break
-                        if corrob:
-                            break
-                    if corrob:
-                        break
-                if corrob:
-                    props["v"] = "mly_3d"
-                    fh_mly_corroborated += 1
+            if at == "fire_hydrant":
+                mly_ok = _near_grid(mly_grid, lo, la, 35.0)
+                cv_rec = gsv_cv.get(uid)
+                meta_rec = gsv_meta.get(uid)
+                if cv_rec and cv_rec.get("verdict") == "gsv_cv_confirmed":
+                    vtag = "gsv_mly_cv" if mly_ok else "gsv_cv"
+                elif mly_ok:
+                    vtag = "mly_3d"
+                elif cv_rec and cv_rec.get("verdict") == "gsv_occluded_by_vehicle":
+                    vtag = "gsv_veh_occ"
+                elif cv_rec and cv_rec.get("verdict") == "gsv_not_detected":
+                    vtag = "gsv_unconfirmed"
+                elif meta_rec and meta_rec.get("status") == "OK":
+                    vtag = "gsv_meta_only"
                 else:
-                    props["v"] = "ladwp_parkway"
+                    vtag = "ladwp_parkway"
+                props["v"] = vtag
+                v_counts[f"fh:{vtag}"] += 1
+            elif at == "traffic_signal_head" and _near_grid(gsv_tlight_grid, lo, la, 75.0):
+                props["v"] = "gsv_cv"
+                v_counts["sig_head:gsv_cv"] += 1
+            elif at == "mutcd_sign" and code.upper().startswith("R1-1") and _near_grid(gsv_stop_grid, lo, la, 75.0):
+                props["v"] = "gsv_cv"
+                v_counts["stop_sign:gsv_cv"] += 1
             fh.write(json.dumps({
                 "type": "Feature",
                 "geometry": {"type": "Point", "coordinates": [lo, la]},
                 "properties": props,
             }, separators=(",", ":")) + "\n")
             counts[at] += 1
-    if mly_grid:
-        counts["fire_hydrant_mly_3d_corroborated"] = fh_mly_corroborated
-        print(f"  Fire hydrants corroborated by Mapillary 3D street-level (<=35 ft): {fh_mly_corroborated:,}/{counts['fire_hydrant']:,}", flush=True)
+
+        # Append harvested authoritative NavigateLA infrastructure layers (catch basins, sewer manholes,
+        # parking meters, bus benches, DASH/Commuter bus stops, rail stations, BSL EV chargers)
+        extra_dir = Path("/tmp/la_navigatela_missing_assets")
+        if extra_dir.is_dir() and gpkg_path.resolve() == DEFAULT_GPKG.resolve():
+            for jf in sorted(extra_dir.glob("nla_*.json")):
+                payload = json.loads(jf.read_text(encoding="utf-8"))
+                at_x = str(payload.get("asset_type") or "")
+                if at_x == "decorative_crosswalk" or not at_x:
+                    continue
+                lbl_x = str(payload.get("label") or at_x.upper())
+                src_id = payload.get("layer_id")
+                for pt in payload.get("pts") or []:
+                    if len(pt) < 2:
+                        continue
+                    fh.write(json.dumps({
+                        "type": "Feature",
+                        "geometry": {"type": "Point", "coordinates": [round(float(pt[0]), 6), round(float(pt[1]), 6)]},
+                        "properties": {"asset_type": at_x, "label": lbl_x, "v": f"nla_{src_id}"},
+                    }, separators=(",", ":")) + "\n")
+                    counts[at_x] += 1
+
+    for vk, vv in sorted(v_counts.items()):
+        counts[f"verified_{vk}"] = vv
+    if v_counts:
+        print(f"  Street-level verification breakdown: {dict(sorted(v_counts.items()))}", flush=True)
     return dict(counts)
 
 
@@ -1096,6 +1531,7 @@ def main() -> None:
     ap.add_argument("--gpkg", type=Path, default=DEFAULT_GPKG)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--boe-driveways", type=Path, default=Path("/tmp/la_boe_325_driveways.jsonl"))
     args = ap.parse_args()
 
     t0 = time.time()
@@ -1103,7 +1539,7 @@ def main() -> None:
     tmp_dir = args.out_dir / "geojsonl"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Load all 261 LA grid cells & 80,277 authoritative LA BOE ramps from GPKG
+    # 1. Load all LA grid cells, 80,277 authoritative LA BOE ramps & 379,768 LA BOE [325] driveway polygons
     conn = sqlite3.connect(str(args.gpkg))
     cells_raw = conn.execute("SELECT DISTINCT grid_cell FROM arterial_segments ORDER BY grid_cell").fetchall()
     ramps_raw = conn.execute(
@@ -1111,20 +1547,37 @@ def main() -> None:
     ).fetchall()
     conn.close()
 
+    all_cids: set[str] = {cid for (cid,) in cells_raw}
     ramps_by_cell: dict[str, list[tuple[float, float, str]]] = defaultdict(list)
     for lo, la, src in ramps_raw:
         cid = f"LA_{int(math.floor((float(lo) + 119.0) / 0.025)):02d}_{int(math.floor((float(la) - 33.6) / 0.025)):02d}"
         ramps_by_cell[cid].append((float(lo), float(la), str(src or "LA BOE Access Ramps [322]")))
 
+    boe_dwy_by_cell: dict[str, list[list[list[float]]]] = defaultdict(list)
+    if args.boe_driveways.is_file():
+        with args.boe_driveways.open("r", encoding="utf-8") as bfh:
+            for line in bfh:
+                if not line.strip():
+                    continue
+                ring = json.loads(line).get("r")
+                if not ring or len(ring) < 3:
+                    continue
+                mlo = sum(float(c[0]) for c in ring) / len(ring)
+                mla = sum(float(c[1]) for c in ring) / len(ring)
+                cid = f"LA_{int(math.floor((mlo + 119.0) / 0.025)):02d}_{int(math.floor((mla - 33.6) / 0.025)):02d}"
+                boe_dwy_by_cell[cid].append(ring)
+                all_cids.add(cid)
+        print(f"  Loaded {sum(len(v) for v in boe_dwy_by_cell.values()):,} authoritative LA BOE [325] driveway polygons across {len(boe_dwy_by_cell)} cells", flush=True)
+
     tasks = []
-    for (cid,) in cells_raw:
+    for cid in sorted(all_cids):
         _, gx_s, gy_s = cid.split("_")
         gx, gy = int(gx_s), int(gy_s)
         w = -119.0 + gx * 0.025
         s = 33.6 + gy * 0.025
-        tasks.append((cid, (w, s, w + 0.025, s + 0.025), ramps_by_cell.get(cid, [])))
+        tasks.append((cid, (w, s, w + 0.025, s + 0.025), ramps_by_cell.get(cid, []), boe_dwy_by_cell.get(cid, [])))
 
-    print(f"[1/4] Normalizing back_sidewalk, 90-deg driveways & 0.000-ft curb ramps across {len(tasks)} LA cells ({args.workers} workers)...", flush=True)
+    print(f"[1/4] Normalizing back_sidewalk, exhaustive 90-deg driveways & 0.000-ft curb ramps across {len(tasks)} LA cells ({args.workers} workers)...", flush=True)
     sw_jl = tmp_dir / "back_sidewalk.geojsonl"
     dwy_jl = tmp_dir / "driveways_90deg.geojsonl"
     rmp_jl = tmp_dir / "curb_ramps.geojsonl"
@@ -1143,9 +1596,9 @@ def main() -> None:
                     f_rmp.write(line + "\n")
                     cnt_rmp += 1
                 if idx_c % 50 == 0 or idx_c == len(tasks):
-                    print(f"  Cells {idx_c}/{len(tasks)} ({time.time() - t0:.1f}s) -> sw={cnt_sw:,}, dwy_lines={cnt_dwy:,}, ramp_lines={cnt_rmp:,}", flush=True)
+                    print(f"  Cells {idx_c}/{len(tasks)} ({time.time() - t0:.1f}s) -> sw={cnt_sw:,}, dwy_feats={cnt_dwy:,} ({cnt_dwy//2:,} openings), ramp_lines={cnt_rmp:,}", flush=True)
 
-    print(f"[2/4] Building citywide pavement markings (crosswalks, 5-ft limit lines, DYCL, lane lines)...", flush=True)
+    print(f"[2/4] Building citywide pavement markings (crosswalks, 5-ft limit lines, DYCL, lane lines & marked-lane dimensions)...", flush=True)
     pm_jl = tmp_dir / "pavement_markings.geojsonl"
     pm_counts = _build_pavement_markings_geojsonl(args.gpkg, pm_jl)
     print(f"  Pavement markings built ({time.time() - t0:.1f}s): {pm_counts}", flush=True)
@@ -1176,8 +1629,8 @@ def main() -> None:
         "cells_processed": len(tasks),
         "feature_counts": {
             "back_sidewalk_polylines": cnt_sw,
-            "driveways_90deg_lines": cnt_dwy,
-            "driveways_90deg_openings": cnt_dwy // 4,
+            "driveways_90deg_features": cnt_dwy,
+            "driveways_90deg_openings": cnt_dwy // 2,
             "curb_ramps_lines": cnt_rmp,
             "curb_ramps_standardized": cnt_rmp // 3,
             "pavement_markings": pm_counts,

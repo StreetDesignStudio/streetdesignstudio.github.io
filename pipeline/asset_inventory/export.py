@@ -322,6 +322,41 @@ def export_dxf(assets: list[dict[str, Any]], *, local_origin: bool = False) -> s
                 lbl, r_sym = "UP", 1.2
             elif at == "signpost":
                 lbl, r_sym = "SP", 1.0
+            elif at in ("street_tree", "park_tree"):
+                lbl, r_sym = "TREE", 4.0
+            elif at == "bus_stop":
+                lbl, r_sym = str(attrs.get("label") or "BUS"), 1.6
+            elif at == "bus_shelter":
+                lbl, r_sym = "SHELTER", 2.2
+            elif at == "bollard":
+                lbl, r_sym = "BLD", 0.8
+            elif at == "railroad_crossing":
+                lbl, r_sym = str(attrs.get("label") or "RR"), 2.4
+            elif at == "crossing_guard":
+                lbl, r_sym = "XING GUARD", 1.8
+            elif at == "bike_share":
+                lbl, r_sym = "BIKE SHARE", 1.8
+            elif at == "lane_dimension":
+                lbl = str(attrs.get("label") or "")
+                if lbl:
+                    lines.extend([
+                        "0", "TEXT", "8", layer, "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "2.4000", "1", lbl,
+                    ])
+                continue
+            elif at == "parcel_label":
+                lbl = str(attrs.get("label") or attrs.get("lu") or "").strip().upper()
+                if lbl:
+                    lines.extend([
+                        "0", "TEXT", "8", layer or "E-PARC-TEXT", "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "3.0000", "1", lbl,
+                    ])
+                continue
+            elif at == "parking_restriction_label":
+                lbl = str(attrs.get("label") or "").strip().upper()
+                if lbl:
+                    lines.extend([
+                        "0", "TEXT", "8", layer or "E-CURB-PKG-TEXT", "62", str(aci), "10", f"{px:.4f}", "20", f"{py:.4f}", "40", "2.4000", "1", lbl,
+                    ])
+                continue
             elif at == "pavement_marking" and attrs.get("symbol_type"):
                 # Standing MUTCD rule: emit authentic verified Caltrans A24A / CA MUTCD Figure 3B-21(CA)
                 # closed LWPOLYLINE contour (zero invented arrowheads, zero raw LINE entities).

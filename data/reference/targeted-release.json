@@ -1,62 +1,76 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "70318988256279bffa406fcf642ff683e0137f92",
-  "purpose": "Publish the 2026-12-05 street-layer snapshot (28 layers, adds 6 SoCal traffic count and 85th percentile speed layers) as the /map/ fallback catalog, with export mirrors pinned to map-data commit a554845a.",
+  "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
+  "purpose": "Publish full 19-category parity LA citywide basemap (v4: 5.57M+ features, 210.91 MB across 10 PMTiles): 545,951 exhaustive 90-deg driveways (+62.4k BOE Alley [323] & Mapillary 3D commercial arterials), 641k trees, 12.1k bus benches, 9.9k Metro+DASH stops, 439k signs (+9.4k MUTCD), 392k poles, 102k signal hardware, 932 RR crossings, 431 crossing guards, 147 bike share, 2,440 CLM DY striping, 744 mi bikeways, 41.5 mi bus lanes, 173 Slow Streets, and 15.6k tangent-aligned CA MUTCD arrows.",
   "changes": {
-    "data/reference/map/street-layer-snapshot-20261205.json": {
-      "before": null,
-      "after": "920720be9ed8cebe1493073277f42d5cc8d9ea6f52c70f17b5042981066150a3"
-    },
-    "pipeline/test_map_cad_sources.mjs": {
-      "before": "0a24dc43a50e91edc1e49cd8e10d1a25e9461763376f52ab66ea6fec0c1a277b",
-      "after": "38b69f50e2391849f61daec3bb30d4f879eab1d929a2d42f1fc4aa77f73c9f15"
-    },
-    "pipeline/test_map_snapshot_contract.py": {
-      "before": "8fa5417af2411f13a17f2ccc77385202c172f9f9c60c54525e53848922c2e53f",
-      "after": "245ad7550c82e3e3ca61b481ca5fcbc29c99d5e029d49131b6a5d2d6afbde6ad"
-    },
-    "pipeline/test_map_task_presets.mjs": {
-      "before": "efeb810d9714d48c9e0bfd8a98393bd53184dfebf0f29ee11f060e17f08d1f58",
-      "after": "c99d8d5d883084621861b5daab1c5997b457acf65f9703899abee05666d84887"
-    },
-    "pipeline/test_map_workbench_browser.py": {
-      "before": "c9975a1544c40b7e7f237fda08a047d96479b8a493dbd7c643d843a32401c327",
-      "after": "5b6ff574ad0664220808f6c8758d21a7326a853e5d5bc9e47efca430ea65b432"
-    },
-    "pipeline/test_unified_map_policies.mjs": {
-      "before": "17a8679e81a3c8cc3b9e7bfee0aed96a07d44876b614a5a01d9d2d738b9531ee",
-      "after": "d5f4cb6b5a8ff2b5435a4b450542011820794b3b5b9b719674759bf79d77ae76"
-    },
-    "pipeline/unified_map.py": {
-      "before": "13ddce45dbd0f8e784d7a4fe6fd98ac48198a8d50ca462eb3464519d14208463",
-      "after": "e747b679b3cc5a91095e0f3cce5769280fe1e6a285d3d80e4dc38e12ab22ec42"
-    },
-    "public/js/map/cad-source-snapshots.js": {
-      "before": "7fabbd0ebf4b9dc1ad299fc95d349107411830eac24626fe2b8993a035cf0d20",
-      "after": "759eb1dab8539a7c2e4849d0f89e1dd5de8f5929c12009c84cc66a89124008a1"
+    "data/reference/map/basemap-layers-20261206.json": {
+      "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
+      "after": "8be86d543743b3deeb48d901f10e166bc6132cbf8c9b7e6d7d18026c5c9758e0"
     },
     "data/reference/targeted-release.json": {
-      "before": "88e63c8218c42dca8d679fa2378c7f411cfa12fdb345876779edd17a979bbe23",
+      "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
       "after": "$manifest"
+    },
+    "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
+      "before": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40",
+      "after": "0a0f2e378f1e31c97e308b545bba266211d0dd6f26a99225b458ba623994a325"
+    },
+    "pipeline/asset_inventory/exhaustive_driveways.py": {
+      "before": null,
+      "after": "dd990e5db5b56824b3039704ab9a7c27e1d7010998ae9267031a11000bb9dcfe"
+    },
+    "pipeline/asset_inventory/export.py": {
+      "before": "720342b2a40dfba20f948c3040742caf89cc2303f30db5cd5969c57531f22946",
+      "after": "9a452b71bd61a441f19c0dd501dab744b23a8efbd46c0dcc1e267310fc17ea29"
+    },
+    "pipeline/asset_inventory/gap_resolution_layers.py": {
+      "before": null,
+      "after": "dc4c56ce1b20261fc101800d5e301bcf088b1d24d048c16fd97e9ce422156bca"
+    },
+    "pipeline/asset_inventory/la_municipal_collectors.py": {
+      "before": "758c4b3dcf36cf5e688c6b4b72146733e2b53284d6dd6cbcd45bc712b95e64a1",
+      "after": "c6fdab9d99e36afe329bbe1bc43eb36b3c22e25e8146716fe27e6ca92d2715c9"
+    },
+    "pipeline/asset_inventory/lane_model.py": {
+      "before": "0a8b866707c07420db789d1fdc6fea50b94a37c167b4b0376f8ae71b60d6a4fa",
+      "after": "94c2beeb842fc54052fca452f484b5ac1b6734d7c44f7762159aee67a5b3dbed"
+    },
+    "pipeline/asset_inventory/parcel_topology.py": {
+      "before": null,
+      "after": "a2037a0fc2a8acf60f80d6a34b2e0bb146f6dc63beb5bb460b1ab608e93c5fc5"
+    },
+    "pipeline/asset_inventory/parking_and_red_curb.py": {
+      "before": null,
+      "after": "77913ddfc146102de554ab17bc2ac854057289988f2e61ff70a6b0eb65492dc3"
+    },
+    "pipeline/asset_inventory/wave3_parity_closure.py": {
+      "before": null,
+      "after": "27edd3328e60d53be55e5f9001c15b7d9d411bde70613a6a0f09b5d43e8bd50d"
+    },
+    "pipeline/test_citywide_la_arterials.py": {
+      "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
+      "after": "b12b90a558e53f0eb97ca0646c88c8295eca68ac90481aaa293d3ec190ff6abc"
+    },
+    "public/js/map/data-utils.js": {
+      "before": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b",
+      "after": "15ebe21c691a69330a485c23882aa7018d5a01f0d559bfcc5d6579a8b0234188"
     }
   },
   "operations": [
     {
-      "type": "copy_public",
-      "paths": [
-        "public/js/map/cad-source-snapshots.js"
-      ]
-    },
-    {
       "type": "copy_files",
       "files": [
         {
-          "source": "data/reference/map/street-layer-snapshot-20261205.json",
-          "path": "data/street-layer-snapshot.json"
+          "source": "data/reference/map/basemap-layers-20261206.json",
+          "path": "data/basemap-layers.json"
+        },
+        {
+          "source": "public/js/map/data-utils.js",
+          "path": "js/map/data-utils.js"
         }
       ]
     }
   ],
-  "checksum": "76f17c0fb5d43413e3427e1f70e533350c4be1ba090dd2e8738307c33fbd7467"
+  "checksum": "01233779ffe4e7c0b7d9606f68e23f6576b011800bd35ddbb1ac24c12dcf9480"
 }

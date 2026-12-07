@@ -469,7 +469,492 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
             self.assertGreaterEqual(off, 1.2, f"FH {a['id']} too close to / inside roadway: off={off}")
             self.assertLessEqual(off, 8.8, f"FH {a['id']} behind back-of-sidewalk: off={off}")
 
+    def test_physical_assets_streetview_and_mapillary_provenance(self) -> None:
+        import json, sqlite3
+        from pipeline.asset_inventory.build_citywide_basemap_pmtiles import _build_physical_assets_geojsonl
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gpkg = root / "test.gpkg"
+            conn = sqlite3.connect(str(gpkg))
+            conn.execute(
+                """CREATE TABLE citywide_physical_assets (
+                    asset_uid TEXT, asset_type TEXT, code_or_subtype TEXT, lon REAL, lat REAL
+                )"""
+            )
+            conn.executemany(
+                "INSERT INTO citywide_physical_assets VALUES (?, ?, ?, ?, ?)",
+                [
+                    ("fh:both", "fire_hydrant", "", -118.3760, 34.0530),
+                    ("fh:gsv_only", "fire_hydrant", "", -118.3740, 34.0530),
+                    ("fh:veh_occ", "fire_hydrant", "", -118.3720, 34.0530),
+                    ("fh:meta_only", "fire_hydrant", "", -118.3700, 34.0530),
+                    ("fh:none", "fire_hydrant", "", -118.3680, 34.0530),
+                    ("sig:near", "traffic_signal_head", "", -118.37601, 34.05301),
+                    ("sign:stop", "mutcd_sign", "R1-1", -118.37401, 34.05301),
+                ],
+            )
+            conn.commit()
+            conn.close()
+
+            mly = root / "mly.jsonl"
+            mly.write_text(json.dumps({"cx": 0, "cy": 0, "pts": [["m1", -118.3760, 34.0530]]}) + "\n")
+            gmeta = root / "gmeta.jsonl"
+            gmeta.write_text(
+                "\n".join([
+                    json.dumps({"uid": "fh:both", "status": "OK"}),
+                    json.dumps({"uid": "fh:gsv_only", "status": "OK"}),
+                    json.dumps({"uid": "fh:veh_occ", "status": "OK"}),
+                    json.dumps({"uid": "fh:meta_only", "status": "OK"}),
+                    json.dumps({"uid": "fh:none", "status": "ZERO_RESULTS"}),
+                ]) + "\n"
+            )
+            gcv = root / "gcv.jsonl"
+            gcv.write_text(
+                "\n".join([
+                    json.dumps({"uid": "fh:both", "slo": -118.3760, "sla": 34.0530, "verdict": "gsv_cv_confirmed", "gsv_tlights": 2, "gsv_stops": 0}),
+                    json.dumps({"uid": "fh:gsv_only", "slo": -118.3740, "sla": 34.0530, "verdict": "gsv_cv_confirmed", "gsv_tlights": 0, "gsv_stops": 1}),
+                    json.dumps({"uid": "fh:veh_occ", "slo": -118.3720, "sla": 34.0530, "verdict": "gsv_occluded_by_vehicle", "gsv_tlights": 0, "gsv_stops": 0}),
+                ]) + "\n"
+            )
+
+            out_jl = root / "out.geojsonl"
+            counts = _build_physical_assets_geojsonl(
+                gpkg, out_jl, workers=1, mly_hydrants_ckpt=mly, gsv_meta_ckpt=gmeta, gsv_cv_ckpt=gcv
+            )
+            self.assertEqual(counts["verified_fh:gsv_mly_cv"], 1)
+            self.assertEqual(counts["verified_fh:gsv_cv"], 1)
+            self.assertEqual(counts["verified_fh:gsv_veh_occ"], 1)
+            self.assertEqual(counts["verified_fh:gsv_meta_only"], 1)
+            self.assertEqual(counts["verified_fh:ladwp_parkway"], 1)
+            self.assertEqual(counts["verified_sig_head:gsv_cv"], 1)
+            self.assertEqual(counts["verified_stop_sign:gsv_cv"], 1)
+
+    def test_fire_hydrant_evicted_from_driveway_opening(self) -> None:
+        import json, sqlite3
+        from pipeline.asset_inventory.build_citywide_basemap_pmtiles import _build_physical_assets_geojsonl
+        from pipeline.asset_inventory.geo import epsg2229_to_wgs84, wgs84_to_epsg2229
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            x0, y0 = wgs84_to_epsg2229(-118.376, 34.053)
+            # Driveway 20 ft wide (x0-10..x0+10), 10 ft deep (y0..y0+10)
+            c0 = epsg2229_to_wgs84(x0 - 10.0, y0)
+            s0 = epsg2229_to_wgs84(x0 - 10.0, y0 + 10.0)
+            c1 = epsg2229_to_wgs84(x0 + 10.0, y0)
+            s1 = epsg2229_to_wgs84(x0 + 10.0, y0 + 10.0)
+            dwy = root / "driveways_90deg.geojsonl"
+            dwy.write_text(json.dumps({
+                "type": "Feature",
+                "geometry": {"type": "MultiLineString", "coordinates": [[list(c0), list(s0)], [list(c1), list(s1)]]},
+                "properties": {"part": "side", "w": 20.0, "d": 10.0},
+            }) + "\n")
+
+            # Hydrant placed at x0+2, y0+2 (inside driveway apron!)
+            hlo, hla = epsg2229_to_wgs84(x0 + 2.0, y0 + 2.0)
+            gpkg = root / "test.gpkg"
+            conn = sqlite3.connect(str(gpkg))
+            conn.execute("CREATE TABLE citywide_physical_assets (asset_uid TEXT, asset_type TEXT, code_or_subtype TEXT, lon REAL, lat REAL)")
+            conn.execute("INSERT INTO citywide_physical_assets VALUES (?, ?, ?, ?, ?)", ("fh:dwy", "fire_hydrant", "", hlo, hla))
+            conn.commit()
+            conn.close()
+
+            out_jl = root / "out.geojsonl"
+            _build_physical_assets_geojsonl(
+                gpkg, out_jl, workers=1, driveways_geojsonl=dwy,
+                mly_hydrants_ckpt=root / "none1", gsv_meta_ckpt=root / "none2", gsv_cv_ckpt=root / "none3",
+            )
+            feat = json.loads(out_jl.read_text().strip())
+            nx, ny = wgs84_to_epsg2229(*feat["geometry"]["coordinates"])
+            self.assertGreaterEqual(abs(nx - x0), 12.0, f"FH still inside/too close to 20ft driveway: dx={nx-x0}")
+
+    def test_marked_lane_dimensions_emits_ticks_and_dxf_text(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+        from pipeline.asset_inventory.geo import wgs84_to_epsg2229
+        from pipeline.asset_inventory.lane_model import build_approach_lane_model, build_marked_lane_dimensions
+
+        x0, y0 = wgs84_to_epsg2229(-118.376, 34.053)
+        # Straight E-W 64-ft arterial (curbs at y0-32 and y0+32)
+        curbs = [
+            ((x0, y0 + 32.0), (x0 + 250.0, y0 + 32.0)),
+            ((x0, y0 - 32.0), (x0 + 250.0, y0 - 32.0)),
+        ]
+        model = build_approach_lane_model((x0, y0), 90.0, curbs, total_lanes_prior=4)
+        dims = build_marked_lane_dimensions(model, 80.0)
+        self.assertGreaterEqual(len(dims["line_coords"]), 4)
+        self.assertEqual(len(dims["labels"]), len(model["lanes"]))
+        for lb in dims["labels"]:
+            self.assertTrue(lb["label"].endswith("'"), f"Bad lane dim label: {lb}")
+
+        # Verify DXF exports C-ANNO-DIMS LWPOLYLINE ticks + clean circle-free TEXT
+        assets = [
+            {
+                "id": "dim-line",
+                "asset_type": "lane_dimension",
+                "geometry": {"type": "MultiLineString", "coordinates": dims["line_coords"]},
+                "normalized": {"cad_layer": "C-ANNO-DIMS", "aci": 2},
+                "attributes": {},
+            },
+            {
+                "id": "dim-lbl-0",
+                "asset_type": "lane_dimension",
+                "geometry": {"type": "Point", "coordinates": dims["labels"][0]["coordinates"]},
+                "normalized": {"cad_layer": "C-ANNO-DIMS", "aci": 2},
+                "attributes": {"label": dims["labels"][0]["label"]},
+            },
+        ]
+        dxf_txt = export_dxf(assets)
+        self.assertIn("C-ANNO-DIMS", dxf_txt)
+        self.assertIn(dims["labels"][0]["label"], dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
+    def test_ladot_land_use_all_caps_classification(self) -> None:
+        from pipeline.asset_inventory.parcel_topology import LADOT_LAND_USE_LABELS, classify_ladot_land_use
+
+        cases = [
+            ([{"UseCode": "0100", "UseType": "Residential", "UseDescription": "Single"}], None, "RESIDENTIAL"),
+            ([{"UseCode": "0500", "UseType": "Residential", "UseDescription": "Five or more apartments"}], None, "APARTMENTS"),
+            ([{"UseCode": "010C", "UseType": "Residential", "UseDescription": "Single"}] * 4, None, "APARTMENTS"),
+            ([{"UseCode": "1100", "UseType": "Commercial", "UseDescription": "Stores"}], None, "COMMERCIAL"),
+            ([{"UseCode": "1700", "UseType": "Commercial", "UseDescription": "Office Buildings"}], None, "OFFICE"),
+            ([{"UseCode": "3100", "UseType": "Industrial", "UseDescription": "Warehousing, Distribution, Storage"}], None, "INDUSTRIAL"),
+            ([{"UseCode": "2700", "UseType": "Commercial", "UseDescription": "Parking Lots (Commercial Use Properties)"}], None, "PARKING"),
+            ([{"UseCode": "7200", "UseType": "Institutional", "UseDescription": "Schools (Private)"}], None, "SCHOOL"),
+            ([{"UseCode": "7100", "UseType": "Institutional", "UseDescription": "Churches"}], None, "CHURCH"),
+            ([{"UseCode": "7400", "UseType": "Institutional", "UseDescription": "Hospitals"}], None, "HOSPITAL"),
+            ([{"UseCode": "7500", "UseType": "Institutional", "UseDescription": "Homes For Aged & Others"}], None, "RESIDENTIAL"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], {"park"}, "PARK"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], {"school"}, "SCHOOL"),
+            ([{"UseCode": "8800", "UseType": "Government", "UseDescription": "Government Parcel"}], None, "PUBLIC"),
+            ([{"UseCode": "010V", "UseType": "Residential", "UseDescription": "Single"}], None, "VACANT"),
+        ]
+        for recs, tags, expected in cases:
+            lu, _, _ = classify_ladot_land_use(recs, tags)
+            self.assertEqual(lu, expected)
+            self.assertEqual(lu, lu.upper())
+            self.assertIn(lu, LADOT_LAND_USE_LABELS)
+
+    def test_strict_parcel_topology_snaps_to_bsw_clips_overshoot_and_separates_labels(self) -> None:
+        from shapely.geometry import LineString, Polygon
+        from pipeline.asset_inventory.parcel_topology import reconstruct_cell_parcels
+
+        # Street curb at y=0, back of sidewalk at y=10, rear alley at y=110..125
+        curb = [LineString([(-20.0, 0.0), (140.0, 0.0)])]
+        bsw = [LineString([(-20.0, 10.0), (140.0, 10.0)])]
+        alley = [Polygon([(-20.0, 110.0), (140.0, 110.0), (140.0, 125.0), (-20.0, 125.0)])]
+
+        # Parcel 1: stops 4 ft short of BSW (y=14..108) -> must extend flush to y=10 and rear alley y=110
+        p1 = Polygon([(0.0, 14.0), (50.0, 14.0), (50.0, 108.0), (0.0, 108.0)])
+        # Parcel 2: overshoots 3 ft PAST BSW into sidewalk (y=7..113) -> must clip flush at y=10 and y=110
+        p2 = Polygon([(50.0, 7.0), (100.0, 7.0), (100.0, 113.0), (50.0, 113.0)])
+        # Street ROW remnant straddling curb -> must be dropped
+        row_remnant = Polygon([(-10.0, -25.0), (110.0, -25.0), (110.0, 5.0), (-10.0, 5.0)])
+
+        owned = [
+            {"poly": p1, "pin": "P1", "lu": "COMMERCIAL", "ain": "1001", "use_desc": "Stores"},
+            {"poly": p2, "pin": "P2", "lu": "RESIDENTIAL", "ain": "1002", "use_desc": "Single"},
+            {"poly": row_remnant, "pin": "ROW", "lu": "", "ain": "", "use_desc": ""},
+        ]
+        rects, labels, stats = reconstruct_cell_parcels(owned, [], bsw, curb, alley)
+
+        self.assertEqual(len(rects), 2, f"Expected 2 clean parcels (ROW dropped), got {len(rects)}")
+        self.assertEqual(len(labels), 2, "Expected 2 separated label points")
+        self.assertEqual(stats["cross_bsw_after"], 0)
+        self.assertEqual(stats["cross_curb_after"], 0)
+        self.assertEqual(stats["overlaps_after"], 0)
+        self.assertEqual(stats["touching_bsw"], 2)
+
+        # Verify both parcels touch y=10.0 (BSW) and y=110.0 (alley) flush with 0 overlap
+        r1, r2 = rects[0]["poly"], rects[1]["poly"]
+        self.assertAlmostEqual(r1.bounds[1], 10.0, delta=0.1)
+        self.assertAlmostEqual(r2.bounds[1], 10.0, delta=0.1)
+        self.assertAlmostEqual(r1.bounds[3], 110.0, delta=0.1)
+        self.assertAlmostEqual(r2.bounds[3], 110.0, delta=0.1)
+        self.assertLess(r1.intersection(r2).area, 0.05)
+
+        # Verify labels are strictly separated Point geometries inside their parcels and ALL CAPS
+        for r, lb in zip(rects, labels):
+            self.assertTrue(r["poly"].contains(lb["pt"]))
+            self.assertEqual(lb["label"], r["lu"])
+            self.assertEqual(lb["label"], lb["label"].upper())
+
+    def test_parcel_dxf_separates_rectangles_and_labels(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+
+        assets = [
+            {
+                "id": "parcel-1",
+                "asset_type": "parcel",
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[-118.376, 34.053], [-118.3758, 34.053], [-118.3758, 34.0532], [-118.376, 34.0532], [-118.376, 34.053]]],
+                },
+                "normalized": {"cad_layer": "E-PARC", "aci": 8},
+                "attributes": {"lu": "COMMERCIAL"},
+            },
+            {
+                "id": "parcel-lbl-1",
+                "asset_type": "parcel_label",
+                "geometry": {"type": "Point", "coordinates": [-118.3759, 34.0531]},
+                "normalized": {"cad_layer": "E-PARC-TEXT", "aci": 7},
+                "attributes": {"label": "COMMERCIAL"},
+            },
+        ]
+        dxf_txt = export_dxf(assets)
+        self.assertIn("E-PARC", dxf_txt)
+        self.assertIn("E-PARC-TEXT", dxf_txt)
+        self.assertIn("COMMERCIAL", dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
+    def test_parking_restriction_time_labels_and_red_curb_centerline(self) -> None:
+        from pipeline.asset_inventory.export import export_dxf
+        from pipeline.asset_inventory.parking_and_red_curb import (
+            curb_polygon_to_centerline,
+            format_meter_policy_label,
+            format_reg_timed_sign_label,
+            format_sweeping_and_ppd_label,
+        )
+
+        # Peak-hour Tow-Away No Stopping + Metered Time Limit + Street Cleaning
+        k1, l1 = format_meter_policy_label("2HR", "TANS 7A-9A, 4P-7P Mon-Fri | PKG 9A-4P Mon-Fri, 8A-8P Sat", "8A-10A Tue")
+        self.assertEqual(k1, "tans")
+        self.assertIn("TANS 7AM-9AM 4PM-7PM M-F", l1)
+        self.assertIn("2HR 9AM-4PM M-F", l1)
+        self.assertIn("SWEEP 8AM-10AM TUE", l1)
+        self.assertEqual(l1, l1.upper())
+
+        # Standard metered policy with hours
+        k2, l2 = format_meter_policy_label("1HR", "8A-6P Mon-Sat", None)
+        self.assertEqual(k2, "meter")
+        self.assertEqual(l2, "1HR PKG 8AM-6PM M-SAT")
+
+        # StreetsLA biweekly sweeping + PPD
+        k3, l3 = format_sweeping_and_ppd_label([("8 am - 10 am", "Wed"), ("8 am - 10 am", "Thu")], "38")
+        self.assertEqual(k3, "ppd")
+        self.assertEqual(l3, "PPD 38 · NO PKG 8AM-10AM WED/THU")
+
+        # Sweeping without PPD
+        k4, l4 = format_sweeping_and_ppd_label([("1 am - 4 am", "Monday to Friday")], None)
+        self.assertEqual(k4, "sweep")
+        self.assertEqual(l4, "NO PKG 1AM-4AM M-F (SWEEP)")
+
+        # Timed LADOT regulatory sign
+        l5 = format_reg_timed_sign_label("No Left Turn, Symbol, 7-9 AM, 4-6 PM Except Saturday/Sunday, Transit Buses Exempted")
+        self.assertEqual(l5, "NO LT 7AM-9AM 4PM-6PM M-F")
+
+        # Narrow 0.5-ft x 30-ft BOE curb polygon -> ~30 ft curb centerline
+        ring = [
+            [-118.376000, 34.051000],
+            [-118.375900, 34.051000],
+            [-118.375900, 34.051002],
+            [-118.376000, 34.051002],
+            [-118.376000, 34.051000],
+        ]
+        cl, len_ft = curb_polygon_to_centerline(ring)
+        self.assertIsNotNone(cl)
+        self.assertGreater(len_ft, 25.0)
+        self.assertLess(len_ft, 35.0)
+
+        # CAD DXF exports red curb on E-CURB-RED and timed label on E-CURB-PKG-TEXT without circles
+        dxf_txt = export_dxf([
+            {
+                "id": "rc-1",
+                "asset_type": "red_curb",
+                "geometry": {"type": "LineString", "coordinates": [[-118.376, 34.051], [-118.3759, 34.051]]},
+                "normalized": {"cad_layer": "E-CURB-RED", "aci": 1},
+                "attributes": {},
+            },
+            {
+                "id": "pkg-lbl-1",
+                "asset_type": "parking_restriction_label",
+                "geometry": {"type": "Point", "coordinates": [-118.37595, 34.05101]},
+                "normalized": {"cad_layer": "E-CURB-PKG-TEXT", "aci": 5},
+                "attributes": {"label": l2},
+            },
+        ])
+        self.assertIn("E-CURB-RED", dxf_txt)
+        self.assertIn("E-CURB-PKG-TEXT", dxf_txt)
+        self.assertIn("1HR PKG 8AM-6PM M-SAT", dxf_txt)
+        self.assertNotIn("\n0\nCIRCLE\n", dxf_txt)
+
+    def test_gap_resolution_layers_and_mutcd_arrow_contours(self) -> None:
+        from pipeline.asset_inventory.gap_resolution_layers import (
+            SpatialDedupeGrid,
+            classify_bikeway,
+            map_mly_sign_to_mutcd,
+            mutcd_arrow_wgs84_polygon,
+            parse_bikeway_feature,
+            parse_bus_lane_feature,
+            parse_metro_bus_stop,
+            parse_tree_tooltip,
+        )
+        from pipeline.asset_inventory.export import export_dxf
+
+        # SpatialDedupeGrid collapses duplicates inside radius_ft and keeps distinct sites
+        g = SpatialDedupeGrid(15.0)
+        self.assertTrue(g.add(-118.376000, 34.051000))
+        self.assertFalse(g.add(-118.376010, 34.051005))  # ~3.5 ft away -> deduplicated
+        self.assertTrue(g.add(-118.376100, 34.051000))   # ~30 ft away -> distinct
+
+        # StreetsLA tree tooltip parser filters "Not Specified" and preserves real species
+        sp1, bot1 = parse_tree_tooltip("Tree ID: 1\\nSpecies: Not Specified\\nBotanical Name: Not Specified")
+        self.assertEqual((sp1, bot1), ("", ""))
+        sp2, bot2 = parse_tree_tooltip("Tree ID: 2\\nSpecies: Jacaranda\\nBotanical Name: Jacaranda mimosifolia")
+        self.assertEqual((sp2, bot2), ("Jacaranda", "Jacaranda mimosifolia"))
+
+        # LA Metro bus stop normalizer
+        bs = parse_metro_bus_stop({
+            "attributes": {"STOPNUM": 1149, "STOPNAME": "1ST / MISSION", "LINE_DIR_1": " 30-E", "LINE_DIR_2": "720-W"},
+            "geometry": {"x": -118.22761, "y": 34.047592},
+        })
+        self.assertIsNotNone(bs)
+        self.assertEqual(bs["properties"]["agency"], "LA Metro")
+        self.assertIn("30-E", bs["properties"]["label"])
+
+        # Bikeway & Bus Priority Lane normalizers
+        self.assertEqual(classify_bikeway("Protected Bike Lane"), "protected_bike_lane")
+        self.assertEqual(classify_bikeway("Sharrowed Route"), "sharrow_route")
+        bw = parse_bikeway_feature({
+            "attributes": {"Bikeway_Type": "Protected Bike Lane", "Street": "MAIN ST"},
+            "geometry": {"paths": [[[-118.245, 34.051], [-118.246, 34.052]]]},
+        })
+        self.assertEqual(bw["properties"]["kind"], "bikeway")
+        self.assertEqual(bw["properties"]["bike_class"], "protected_bike_lane")
+        bl = parse_bus_lane_feature({
+            "attributes": {"Proj_Name": "Alvarado St", "Operation_Time": "7AM-10AM M-F"},
+            "geometry": {"paths": [[[-118.275, 34.060], [-118.275, 34.065]]]},
+        })
+        self.assertEqual(bl["properties"]["kind"], "bus_lane")
+        self.assertEqual(bl["properties"]["label"], "BUS ONLY")
+
+        # Mapillary sign -> CA MUTCD mapping
+        code, lbl = map_mly_sign_to_mutcd("regulatory--no-left-turn--g1")
+        self.assertEqual(code, "R3-2")
+        code2, lbl2 = map_mly_sign_to_mutcd("object--traffic-sign--front")
+        self.assertEqual(code2, "SIGN")
+
+        # Verified CA MUTCD Fig 3B-21(CA) / Caltrans A24A arrow polygon contour (closed ring, non-zero area)
+        ring, akind, src = mutcd_arrow_wgs84_polygon(-118.376, 34.051, "marking--discrete--arrow--left", 90.0)
+        self.assertIsNotNone(ring)
+        self.assertEqual(akind, "left")
+        self.assertEqual(ring[0], ring[-1])
+        self.assertGreaterEqual(len(ring), 8)
+        self.assertIn("MUTCD", src["standard"])
+
+        # DXF exports street_tree on E-TREE and bus_stop on E-TRANSIT
+        dxf_txt = export_dxf([
+            {
+                "id": "tree-1",
+                "asset_type": "street_tree",
+                "geometry": {"type": "Point", "coordinates": [-118.376, 34.051]},
+                "normalized": {"cad_layer": "E-TREE", "aci": 3},
+                "attributes": {},
+            },
+            {
+                "id": "bus-1",
+                "asset_type": "bus_stop",
+                "geometry": {"type": "Point", "coordinates": [-118.375, 34.051]},
+                "normalized": {"cad_layer": "E-TRANSIT", "aci": 30},
+                "attributes": {"label": "BUS 720-W"},
+            },
+        ])
+        self.assertIn("E-TREE", dxf_txt)
+        self.assertIn("TREE", dxf_txt)
+        self.assertIn("BUS 720-W", dxf_txt)
+
+    def test_wave3_parity_closure_striping_tangent_snap_and_mobility_assets(self) -> None:
+        from pipeline.asset_inventory.wave3_parity_closure import (
+            map_wave3_sign,
+            offset_double_yellow_wgs84,
+            parse_bike_share,
+            parse_crossing_guard,
+            parse_insite_bench,
+            parse_railroad_crossing,
+            parse_slow_street,
+            snap_heading_to_road_tangent,
+        )
+
+        # True 2-line parallel double yellow centerline (+/- 0.5 ft offset)
+        pair = offset_double_yellow_wgs84([[-118.376, 34.051], [-118.375, 34.051]], half_gap_ft=0.5)
+        self.assertIsNotNone(pair)
+        self.assertEqual(len(pair), 2)
+        self.assertNotEqual(pair[0][0][1], pair[1][0][1])
+
+        # Tangent heading snapping preserves travel hemisphere while aligning exactly to roadway bearing
+        self.assertAlmostEqual(snap_heading_to_road_tangent(82.0, 90.0), 90.0)
+        self.assertAlmostEqual(snap_heading_to_road_tangent(258.0, 90.0), 270.0)
+        self.assertAlmostEqual(snap_heading_to_road_tangent(355.0, 2.0), 2.0)
+
+        # Wave 3 extra MUTCD sign codes
+        self.assertEqual(map_wave3_sign("regulatory--parking-restrictions--g2")[0], "R7-1")
+        self.assertEqual(map_wave3_sign("regulatory--end-of-school-zone--g1")[0], "S4-5")
+        self.assertEqual(map_wave3_sign("warning--railroad-crossing--g1")[0], "W10-1")
+
+        # Municipal mobility & safety parsers
+        b_ok = parse_insite_bench({"attributes": {"STATUS": "Active: In service", "REF": "LA-1"}, "geometry": {"x": -118.4, "y": 34.1}})
+        b_rem = parse_insite_bench({"attributes": {"STATUS": "Removed"}, "geometry": {"x": -118.4, "y": 34.1}})
+        self.assertIsNotNone(b_ok)
+        self.assertIsNone(b_rem)
+        rr = parse_railroad_crossing({"attributes": {"System": "BNSF", "ROUTE_STRE": "FRENCH AV", "CROSS_STRE": "MARMION WY"}, "geometry": {"x": -118.2, "y": 34.1}})
+        self.assertEqual(rr["properties"]["asset_type"], "railroad_crossing")
+        cg = parse_crossing_guard({"attributes": {"SCHOOL": "92nd St ES"}, "geometry": {"x": -118.25, "y": 33.95}})
+        self.assertEqual(cg["properties"]["asset_type"], "crossing_guard")
+        bs = parse_bike_share({"attributes": {"Station": "7th & Flower"}, "geometry": {"x": -118.258, "y": 34.048}})
+        self.assertEqual(bs["properties"]["asset_type"], "bike_share")
+        ss = parse_slow_street({"attributes": {"Name": "S Westgate Ave"}, "geometry": {"paths": [[[-118.46, 34.04], [-118.45, 34.05]]]}})
+        self.assertEqual(ss["properties"]["kind"], "slow_street")
+
+    def test_exhaustive_driveways_alley_and_mapillary_3d_snap(self) -> None:
+        from pipeline.asset_inventory.exhaustive_driveways import (
+            SegmentSpatialIndex,
+            _xy,
+            cluster_3d_driveways,
+            make_90deg_driveway_pair,
+        )
+
+        # Build a synthetic E-W curb at lat=34.050000 and BSW 10 ft north (~34.0500275)
+        curb_idx = SegmentSpatialIndex(60.0)
+        curb_idx.add_polyline_wgs84([[-118.3770, 34.050000], [-118.3750, 34.050000]])
+        bsw_idx = SegmentSpatialIndex(60.0)
+        bsw_idx.add_polyline_wgs84([[-118.3770, 34.0500275], [-118.3750, 34.0500275]])
+
+        # Cluster two nearby 3D sightings (~6 ft apart) and one distinct driveway (~50 ft away)
+        clusters = cluster_3d_driveways(
+            [
+                (-118.37600, 34.050012),
+                (-118.37598, 34.050014),
+                (-118.37580, 34.050012),
+            ],
+            cluster_radius_ft=16.0,
+        )
+        self.assertEqual(len(clusters), 2)
+        self.assertEqual(clusters[0][2], 2)
+
+        # Snap cluster 0 to curb and raycast north to BSW (~10.0 ft)
+        mx, my = _xy(clusters[0][0], clusters[0][1])
+        hit = curb_idx.nearest_point_and_tangent(mx, my, 38.0)
+        self.assertIsNotNone(hit)
+        px, py, tx, ty, dist_ft = hit
+        self.assertLess(dist_ft, 8.0)
+        nx, ny = -ty, tx
+        d_pos = bsw_idx.raycast_depth(px, py, nx, ny, 3.5, 22.0)
+        d_neg = bsw_idx.raycast_depth(px, py, -nx, -ny, 3.5, 22.0)
+        self.assertIsNotNone(d_pos)
+        self.assertAlmostEqual(d_pos, 10.0, delta=0.5)
+        self.assertIsNone(d_neg)
+
+        # Emit exact LADOT part="side" + part="x" 90-degree driveway pair
+        sf, xf = make_90deg_driveway_pair(px, py, tx, ty, nx, ny, 16.0, d_pos, "mly_3d_driveway")
+        self.assertEqual(sf["properties"]["part"], "side")
+        self.assertEqual(xf["properties"]["part"], "x")
+        self.assertEqual(sf["properties"]["src"], "mly_3d_driveway")
+        self.assertEqual(sf["geometry"]["type"], "MultiLineString")
+        self.assertEqual(len(sf["geometry"]["coordinates"]), 2)
+        self.assertEqual(len(xf["geometry"]["coordinates"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
+
+
 

@@ -289,3 +289,56 @@ def build_continuous_limit_line(
             "coordinates": [[round(c0[0], 6), round(c0[1], 6)], [round(c1[0], 6), round(c1[1], 6)]],
         },
     }
+
+
+def format_dim_ft(val_ft: float) -> str:
+    """Format a roadway lane dimension in CAD engineering feet (e.g., 11' or 11.5')."""
+    r = round_half(val_ft)
+    return f"{int(r)}'" if abs(r - round(r)) < 0.05 else f"{r:.1f}'"
+
+
+def build_marked_lane_dimensions(
+    approach_model: dict[str, Any],
+    s_dim_ft: float,
+    *,
+    tick_half_ft: float = 1.5,
+) -> dict[str, Any]:
+    """Build CAD dimension linework (continuous perpendicular line + 45-deg architectural ticks at every
+    marked lane boundary) and centered foot-width labels for EVERY individual lane in an approach_model."""
+    ox, oy = approach_model["origin_xy"]
+    fx, fy = approach_model["fx"], approach_model["fy"]
+    lx, ly = approach_model["lx"], approach_model["ly"]
+    lanes = list(approach_model.get("lanes") or [])
+    if not lanes:
+        return {"line_coords": [], "labels": []}
+
+    edges_n: list[float] = sorted({round(float(ln["n_lo"]), 2) for ln in lanes} | {round(float(ln["n_hi"]), 2) for ln in lanes})
+    n_min, n_max = edges_n[0], edges_n[-1]
+
+    def _pt(s_v: float, n_v: float) -> list[float]:
+        lo, la = epsg2229_to_wgs84(ox + s_v * fx + n_v * lx, oy + s_v * fy + n_v * ly)
+        return [round(lo, 6), round(la, 6)]
+
+    # Continuous perpendicular dimension line + 45-degree CAD tick mark at every lane edge
+    segs: list[list[list[float]]] = [[_pt(s_dim_ft, n_min), _pt(s_dim_ft, n_max)]]
+    for en in edges_n:
+        segs.append([_pt(s_dim_ft - tick_half_ft, en - tick_half_ft), _pt(s_dim_ft + tick_half_ft, en + tick_half_ft)])
+
+    labels: list[dict[str, Any]] = []
+    for ln in lanes:
+        w = round_half(float(ln["n_hi"]) - float(ln["n_lo"]))
+        if w < 3.0:
+            continue
+        nc = 0.5 * (float(ln["n_lo"]) + float(ln["n_hi"]))
+        labels.append({
+            "label": format_dim_ft(w),
+            "width_ft": w,
+            "role": str(ln.get("role") or "lane"),
+            "coordinates": _pt(s_dim_ft + 2.0, nc),
+        })
+
+    return {
+        "line_coords": segs,
+        "labels": labels,
+        "total_width_ft": round_half(n_max - n_min),
+    }
