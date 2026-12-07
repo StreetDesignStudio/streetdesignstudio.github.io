@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "59656e6aa0f51faf55e243bdc12052140999741f",
-  "purpose": "Publish full 19-category parity LA citywide basemap (v4: 5.57M+ features, 210.91 MB across 10 PMTiles): 545,951 exhaustive 90-deg driveways (+62.4k BOE Alley [323] & Mapillary 3D commercial arterials), 641k trees, 12.1k bus benches, 9.9k Metro+DASH stops, 439k signs (+9.4k MUTCD), 392k poles, 102k signal hardware, 932 RR crossings, 431 crossing guards, 147 bike share, 2,440 CLM DY striping, 744 mi bikeways, 41.5 mi bus lanes, 173 Slow Streets, and 15.6k tangent-aligned CA MUTCD arrows.",
+  "purpose": "Publish full 19-category parity LA citywide basemap (v4.1: 5.57M+ features, 212.85 MB across 10 PMTiles): 80,185 simplified 100%-symmetric S-442-5 curb ramps (0% irregular wings), 545,951 exhaustive 90-deg driveways, 641k trees, 12.1k bus benches, 9.9k Metro+DASH stops, 439k signs, 392k poles, 102k signal hardware, 932 RR crossings, 431 crossing guards, 147 bike share, 2,440 CLM DY striping, 744 mi bikeways, 41.5 mi bus lanes, 173 Slow Streets, and 15.6k tangent-aligned CA MUTCD arrows.",
   "changes": {
     "data/reference/map/basemap-layers-20261206.json": {
       "before": "cae6ebcc28d8d971c2f2130166ca14409d5254f01e4735dc7e55e59851f68f3b",
-      "after": "8be86d543743b3deeb48d901f10e166bc6132cbf8c9b7e6d7d18026c5c9758e0"
+      "after": "fcb46d034706de89680d5ae2a88faed0a88dcfbd80ac670e87a5bd666eef1b97"
     },
     "data/reference/targeted-release.json": {
       "before": "3303a86a8f980bc84e5a7606248ce71f90fa0bbadd373ad6be2a6615533d4396",
@@ -14,7 +14,7 @@
     },
     "pipeline/asset_inventory/build_citywide_basemap_pmtiles.py": {
       "before": "6dc71ff4c2b0492a9e36610c1eb1f8408b69eed0293227b6296bc54ed7badf40",
-      "after": "0a0f2e378f1e31c97e308b545bba266211d0dd6f26a99225b458ba623994a325"
+      "after": "460d3371f7c328b7d260e1abdef0acd20ed2edada84f260b8aed626612aecc18"
     },
     "pipeline/asset_inventory/exhaustive_driveways.py": {
       "before": null,
@@ -36,6 +36,10 @@
       "before": "0a8b866707c07420db789d1fdc6fea50b94a37c167b4b0376f8ae71b60d6a4fa",
       "after": "94c2beeb842fc54052fca452f484b5ac1b6734d7c44f7762159aee67a5b3dbed"
     },
+    "pipeline/asset_inventory/normalize.py": {
+      "before": "c286c5374b0e23e9dee6519bc8cd5310f54c846e56135a9a99f781ededcc7f87",
+      "after": "c2fd481d5de4599866d33fea76833dd08c4ad1693fbdc53b7bf525a3c95ec82b"
+    },
     "pipeline/asset_inventory/parcel_topology.py": {
       "before": null,
       "after": "a2037a0fc2a8acf60f80d6a34b2e0bb146f6dc63beb5bb460b1ab608e93c5fc5"
@@ -44,13 +48,17 @@
       "before": null,
       "after": "77913ddfc146102de554ab17bc2ac854057289988f2e61ff70a6b0eb65492dc3"
     },
+    "pipeline/asset_inventory/standardized_curb_ramps.py": {
+      "before": null,
+      "after": "f72cebb79d16032fd99852f32c4baeccf3f8e8ca884d8365f3d8b3831fc8c182"
+    },
     "pipeline/asset_inventory/wave3_parity_closure.py": {
       "before": null,
       "after": "27edd3328e60d53be55e5f9001c15b7d9d411bde70613a6a0f09b5d43e8bd50d"
     },
     "pipeline/test_citywide_la_arterials.py": {
       "before": "9dcbc33b338fd98b892df8286be0f28afe61cf7c85fe2ad0405cf825d018855f",
-      "after": "b12b90a558e53f0eb97ca0646c88c8295eca68ac90481aaa293d3ec190ff6abc"
+      "after": "19d1d1cbe7f27b4017671e81ecf0429eeb0ed52d57f5cb1f9bea2d276c1e58db"
     },
     "public/js/map/data-utils.js": {
       "before": "bb72e52571e331270a4aa17a1a0fd9d3fca015addb114f0df237abc553f3568b",
@@ -72,5 +80,5 @@
       ]
     }
   ],
-  "checksum": "01233779ffe4e7c0b7d9606f68e23f6576b011800bd35ddbb1ac24c12dcf9480"
+  "checksum": "21aaa06bb1cd458c75ce419a8ffd3bfa5f24f49c0bc2e1b73e4eae13b849baa4"
 }

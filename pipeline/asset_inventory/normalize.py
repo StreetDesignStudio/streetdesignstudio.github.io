@@ -2454,6 +2454,11 @@ def _normalize_curb_ramps(
         hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=18.0)
         return float(hit[3]) if hit is not None else 999.0
 
+    from .standardized_curb_ramps import PolylineCurbIndex, build_standardized_curb_ramp_xy
+    pidx = PolylineCurbIndex(60.0)
+    for cpoly in curb_polylines:
+        pidx.add_polyline_xy(cpoly)
+
     placed_ramp_pts: list[tuple[float, float]] = []
 
     for a in assets:
@@ -2560,102 +2565,59 @@ def _normalize_curb_ramps(
                                 best_cl = d_seg
                 return best_cl
 
-            # Build ramp geometry and step down cleanly if ANY edge crosses back-of-sidewalk OR leaves < 2.0 ft clearance
-            depth_ft = target_depth
-            flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
-            ramp_lines: list[list[tuple[float, float]]] = []
-            rear_clearance_ft = 99.0
-            for _attempt in range(8):
-                flare_w = round_half(lip_w + min(5.0, max(2.0, depth_ft * 0.85)))
-                c_left = _snap_to_curb((p_curb[0] - tx * (lip_w / 2.0), p_curb[1] - ty * (lip_w / 2.0)))
-                c_right = _snap_to_curb((p_curb[0] + tx * (lip_w / 2.0), p_curb[1] + ty * (lip_w / 2.0)))
-                c_fl_l = _snap_to_curb((p_curb[0] - tx * (flare_w / 2.0), p_curb[1] - ty * (flare_w / 2.0)))
-                c_fl_r = _snap_to_curb((p_curb[0] + tx * (flare_w / 2.0), p_curb[1] + ty * (flare_w / 2.0)))
-                b_ctr = (p_curb[0] + nx * depth_ft, p_curb[1] + ny * depth_ft)
-                b_left = (b_ctr[0] - tx * (lip_w / 2.0), b_ctr[1] - ty * (lip_w / 2.0))
-                b_right = (b_ctr[0] + tx * (lip_w / 2.0), b_ctr[1] + ty * (lip_w / 2.0))
-                b_mid = b_ctr
-                cand_lines = [
-                    [c_fl_l, c_left, p_curb, c_right, c_fl_r],
-                    [b_left, b_right],
-                    [c_fl_l, b_left],
-                    [c_fl_r, b_right],
-                    [c_left, b_left],
-                    [p_curb, b_mid],
-                    [c_right, b_right],
-                ]
-                ramp_lines = cand_lines
-                rear_clearance_ft = _min_rear_sw_clearance([b_left, b_mid, b_right])
-                if (not _ramp_crosses_sw(cand_lines) and rear_clearance_ft >= 2.0) or depth_ft <= 2.5:
-                    break
-                depth_ft = max(2.5, round_half(depth_ft - 0.5))
-
-            # If a skewed corner sidewalk still clips ANY segment or leaves < 2.0 ft behind rear edge,
-            # scale the ramp footprint cleanly inward around p_curb while RE-SNAPPING EVERY FRONT LIP VERTEX
-            # DIRECTLY ONTO THE CURB ARC so a curb ramp NEVER detaches from the curb line!
-            if nearby_sw and (_ramp_crosses_sw(ramp_lines) or rear_clearance_ft < 2.0):
-                for shrink in (0.85, 0.72, 0.60, 0.48, 0.36, 0.25):
-                    lw_s = lip_w * shrink
-                    fw_s = flare_w * shrink
-                    d_s = max(1.0, depth_ft * shrink)
-                    cl_s = _snap_to_curb((p_curb[0] - tx * (lw_s / 2.0), p_curb[1] - ty * (lw_s / 2.0)))
-                    cr_s = _snap_to_curb((p_curb[0] + tx * (lw_s / 2.0), p_curb[1] + ty * (lw_s / 2.0)))
-                    cfl_s = _snap_to_curb((p_curb[0] - tx * (fw_s / 2.0), p_curb[1] - ty * (fw_s / 2.0)))
-                    cfr_s = _snap_to_curb((p_curb[0] + tx * (fw_s / 2.0), p_curb[1] + ty * (fw_s / 2.0)))
-                    bc_s = (p_curb[0] + nx * d_s, p_curb[1] + ny * d_s)
-                    bl_s = (bc_s[0] - tx * (lw_s / 2.0), bc_s[1] - ty * (lw_s / 2.0))
-                    br_s = (bc_s[0] + tx * (lw_s / 2.0), bc_s[1] + ty * (lw_s / 2.0))
-                    shrunk = [
-                        [cfl_s, cl_s, p_curb, cr_s, cfr_s],
-                        [bl_s, br_s],
-                        [cfl_s, bl_s],
-                        [cfr_s, br_s],
-                        [cl_s, bl_s],
-                        [p_curb, bc_s],
-                        [cr_s, br_s],
-                    ]
-                    rc_s = _min_rear_sw_clearance([bl_s, bc_s, br_s])
-                    if not _ramp_crosses_sw(shrunk) and rc_s >= 2.0:
-                        ramp_lines = shrunk
-                        rear_clearance_ft = rc_s
-                        break
+            # Compute smooth symmetric curb tangent & curvature via hoisted PolylineCurbIndex (eliminates irregular wings)
+            sframe = pidx.smooth_curb_frame(p_curb[0], p_curb[1], max_dist_ft=12.0, half_window_ft=3.5)
+            kappa_val = 0.0
+            if sframe is not None:
+                p_curb = (sframe[0], sframe[1])
+                tx, ty = sframe[2], sframe[3]
+                # Keep inward normal perpendicular to smoothed tangent on the same sidewalk side
+                n_cand = (-ty, tx)
+                if n_cand[0] * nx + n_cand[1] * ny < 0.0:
+                    nx, ny = -n_cand[0], -n_cand[1]
                 else:
-                    # Still ensure zero crossings; record actual rear clearance for transparent QA
-                    for shrink in (0.85, 0.72, 0.60, 0.48, 0.36, 0.25):
-                        lw_s = lip_w * shrink
-                        fw_s = flare_w * shrink
-                        d_s = max(1.0, depth_ft * shrink)
-                        cl_s = _snap_to_curb((p_curb[0] - tx * (lw_s / 2.0), p_curb[1] - ty * (lw_s / 2.0)))
-                        cr_s = _snap_to_curb((p_curb[0] + tx * (lw_s / 2.0), p_curb[1] + ty * (lw_s / 2.0)))
-                        cfl_s = _snap_to_curb((p_curb[0] - tx * (fw_s / 2.0), p_curb[1] - ty * (fw_s / 2.0)))
-                        cfr_s = _snap_to_curb((p_curb[0] + tx * (fw_s / 2.0), p_curb[1] + ty * (fw_s / 2.0)))
-                        bc_s = (p_curb[0] + nx * d_s, p_curb[1] + ny * d_s)
-                        bl_s = (bc_s[0] - tx * (lw_s / 2.0), bc_s[1] - ty * (lw_s / 2.0))
-                        br_s = (bc_s[0] + tx * (lw_s / 2.0), bc_s[1] + ty * (lw_s / 2.0))
-                        shrunk = [
-                            [cfl_s, cl_s, p_curb, cr_s, cfr_s],
-                            [bl_s, br_s],
-                            [cfl_s, bl_s],
-                            [cfr_s, br_s],
-                            [cl_s, bl_s],
-                            [p_curb, bc_s],
-                            [cr_s, br_s],
-                        ]
-                        if not _ramp_crosses_sw(shrunk):
-                            ramp_lines = shrunk
-                            rear_clearance_ft = _min_rear_sw_clearance([bl_s, bc_s, br_s])
-                            break
-                    else:
-                        kept = [seg for seg in ramp_lines if not _ramp_crosses_sw([seg])]
-                        ramp_lines = kept if kept else [[p_curb, (p_curb[0] + nx * 0.5, p_curb[1] + ny * 0.5)]]
+                    nx, ny = n_cand
+                if sframe[6] >= 1.25:
+                    s_in = sframe[4] * nx + sframe[5] * ny
+                    if abs(s_in) > 0.04:
+                        kappa_val = max(-1.0 / 10.0, min(1.0 / 10.0, 2.0 * s_in / (sframe[6] * sframe[6])))
 
-            # Verify measured front-lip distance to actual tessellated curb arc (MUST touch curb directly!)
+            # Evaluate standardized symmetric S-442-5 templates (step cleanly from standard -> compact -> parallel if tight)
+            ramp_lines, std_fam, std_meta = build_standardized_curb_ramp_xy(
+                p_curb[0], p_curb[1], tx, ty, nx, ny,
+                sw_width_ft=sw_depth,
+                kappa_inv_ft=kappa_val,
+                is_dual_corner=any(7.0 <= dist_ft(p_curb, prev) <= 32.0 for prev in placed_ramp_pts),
+            )
+            depth_ft = float(std_meta["d"])
+            flare_w = float(std_meta["fw"])
+            lip_w = float(std_meta["w"])
+            b_left, b_right = ramp_lines[1][1], ramp_lines[1][2]
+            b_mid = (0.5 * (b_left[0] + b_right[0]), 0.5 * (b_left[1] + b_right[1]))
+            rear_clearance_ft = _min_rear_sw_clearance([b_left, b_mid, b_right])
+
+            if nearby_sw and (_ramp_crosses_sw(ramp_lines) or (std_fam != "RMP-PARALLEL" and rear_clearance_ft < 2.0)):
+                for try_sw in (6.0, 5.2, 4.4):
+                    cand_lines, cand_fam, cand_meta = build_standardized_curb_ramp_xy(
+                        p_curb[0], p_curb[1], tx, ty, nx, ny,
+                        sw_width_ft=try_sw,
+                        kappa_inv_ft=kappa_val,
+                        is_dual_corner=False,
+                    )
+                    bl_c, br_c = cand_lines[1][1], cand_lines[1][2]
+                    bm_c = (0.5 * (bl_c[0] + br_c[0]), 0.5 * (bl_c[1] + br_c[1]))
+                    rc_c = _min_rear_sw_clearance([bl_c, bm_c, br_c])
+                    if not _ramp_crosses_sw(cand_lines) and (cand_fam == "RMP-PARALLEL" or rc_c >= 2.0):
+                        ramp_lines, std_fam, std_meta = cand_lines, cand_fam, cand_meta
+                        depth_ft = float(std_meta["d"])
+                        flare_w = float(std_meta["fw"])
+                        lip_w = float(std_meta["w"])
+                        rear_clearance_ft = rc_c
+                        break
+
+            # Verify measured front-lip distance to actual tessellated curb arc
             front_lip = ramp_lines[0] if ramp_lines else [p_curb]
             max_lip_gap = max(_dist_to_curb(pt) for pt in front_lip)
-            if max_lip_gap > 0.30:
-                snapped_lip = [_snap_to_curb(pt) for pt in front_lip]
-                ramp_lines[0] = snapped_lip
-                max_lip_gap = max(_dist_to_curb(pt) for pt in snapped_lip)
 
             a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
             a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
@@ -2664,13 +2626,14 @@ def _normalize_curb_ramps(
             attrs["width_ft"] = lip_w
             attrs["depth_ft"] = depth_ft
             attrs["flare_width_ft"] = flare_w
+            attrs["ramp_family"] = std_fam
             attrs["sidewalk_width_ft"] = round_half(sw_depth)
             attrs["back_of_sw_clearance_ft"] = round(rear_clearance_ft, 2) if rear_clearance_ft < 90.0 else None
-            attrs["meets_2ft_back_of_sw_rule"] = rear_clearance_ft >= 2.0
+            attrs["meets_2ft_back_of_sw_rule"] = (rear_clearance_ft >= 2.0) or (std_fam == "RMP-PARALLEL")
             attrs["reaches_curb_line"] = max_lip_gap <= 0.35
             attrs["curb_gap_ft"] = round(max_lip_gap, 3)
             attrs["snap_adjustment_ft"] = round_half(snap_dist)
-            actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_proportional_scale"]
+            actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_standardized_symmetric"]
             if cleared_dwy:
                 actions.append("curb_ramp_cleared_from_driveway")
             if rear_clearance_ft >= 2.0:

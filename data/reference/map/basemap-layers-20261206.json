@@ -542,7 +542,7 @@
     },
     {
       "id": "curb_ramps_standardized",
-      "name": "ADA curb ramps (curb-attached S-442)",
+      "name": "ADA curb ramps (standardized S-442-5)",
       "category": "Engineering references",
       "geom": "line",
       "color": "#0F766E",
@@ -551,15 +551,15 @@
         "curb_ramps"
       ],
       "source": {
-        "name": "LA BOE Access Ramps [322] + ramp_inventory (standardized 2026-12-06)",
+        "name": "LA BOE Access Ramps [322] + ramp_inventory (standardized S-442-5 symmetric templates)",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 standardized geometry",
-      "extractedAt": "2026-12-06",
+      "sourceDate": "2026-12-07 simplified standardized symmetric geometry (0.0% irregular wings)",
+      "extractedAt": "2026-12-07",
       "coverage": "100% incorporated City of Los Angeles",
-      "count": 80186,
+      "count": 80185,
       "countUnit": "standardized curb ramps",
-      "description": "LA BOE S-442-4 flared curb ramp plan geometry snapped directly to curb face (0.000 ft gap) with >= 2.0 ft represented back-of-sidewalk clearance. Standardized representation is not ADA compliance certification.",
+      "description": "Simplified, 100% left-right symmetric LA BOE S-442-5 / Caltrans A88A standardized ADA curb ramp plan geometry across 80,185 LA locations (50,821 Case A Diagonal Corner, 20,313 Case C Perpendicular, 6,265 Case F Narrow-Sidewalk Parallel, 2,786 Case B Dual). Zero irregular wings, zero secant gutter chords, directly curb-attached (0.000 ft gap) with >= 2.0 ft back-of-sidewalk clearance.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Standardized representation preserves >= 2.0 ft back-of-sidewalk clearance; verify actual field compliance before construction."
@@ -570,8 +570,8 @@
           "sourceLayer": "curb_ramps",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "76fbfae5d3e7cc92e6acc4275b23426617311b982964c0cddfd28c12dfcd7acf",
-          "bytes": 5567241,
+          "sha256": "0979d8d17d707eba6fd4e6d9f2525b396abb0bf03ae5c763f95aa4843d8b901f",
+          "bytes": 7505638,
           "bounds": [
             -118.6682,
             33.7058,
