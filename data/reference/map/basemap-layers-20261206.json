@@ -599,12 +599,12 @@
         "name": "LADOT [157/158/161/296] + Google Z20 Sat CV + Mapillary 3D MUTCD Fig 3B-21(CA) + LA BOE Curbs",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 v2 gap-resolved harvest",
+      "sourceDate": "2026-12-06 v3 full-parity harvest",
       "extractedAt": "2026-12-06",
       "coverage": "100% incorporated City of Los Angeles",
-      "count": 491718,
+      "count": 496089,
       "countUnit": "marking assemblies",
-      "description": "28,646 verified crosswalks (26,829 continental + 1,817 std 2-line), 34,075 5-ft limit lines, 27,312 DYCLs, 17,351 lane dividers, 7,417 LADOT existing bikeways, 31 bus priority lanes, 15,558 CA MUTCD Fig 3B-21(CA) arrow polygon contours, 15,354 pavement legends, 34,312 marked-lane dims (113,464 labels), and 99,099 PC/PT curb-to-curb dimensions.",
+      "description": "28,646 verified crosswalks (26,829 continental + 1,817 std 2-line), 34,075 5-ft limit lines, 31,510 DYCLs (~2,440 CLM incl. arterial/collector/wide-local closure), 17,351 lane dividers, 7,417 LADOT existing bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 LADOT Slow Streets, 15,558 CA MUTCD Fig 3B-21(CA) arrow contours (tangent-aligned), 15,354 legends, 34,312 marked-lane dims (113,464 labels), and 99,099 PC/PT curb-to-curb dims.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Crosswalks are authoritative LADOT [161]; DYCL, lane dividers and limit lines are reconstructed from curb width and intersection control priors."
@@ -615,8 +615,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -641,8 +641,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -671,8 +671,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -697,8 +697,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -724,8 +724,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -751,8 +751,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -778,8 +778,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -803,8 +803,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -830,8 +830,8 @@
           "geom": "point",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -855,8 +855,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -889,8 +889,8 @@
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -916,8 +916,8 @@
           "geom": "polygon",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -943,8 +943,8 @@
           "labelField": "label",
           "minzoom": 17,
           "maxzoom": 16,
-          "sha256": "3d9d30997391ef17f6e6f4be36f82eb7b0cc8bd36ca6583f5f9f26914bfcb692",
-          "bytes": 24196878,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
           "bounds": [
             -118.6682,
             33.7058,
@@ -961,6 +961,36 @@
           ],
           "color": "#0F172A",
           "textSize": 9.5
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "1e2ddd481fd8b4e38d6efe218f2f22d8ea954d6650429f173ec9384f334b57cf",
+          "bytes": 24892070,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "slow_street"
+          ],
+          "color": "#0EA5E9",
+          "width": 2.4,
+          "zoomWidth": true,
+          "dasharray": [
+            4,
+            3
+          ],
+          "opacity": 0.9
         }
       ]
     },
@@ -975,15 +1005,15 @@
         "physical_assets"
       ],
       "source": {
-        "name": "LA NavigateLA + LA Metro Bus Stops + LADOT Signals + Mapillary v4 3D + GSV CV",
+        "name": "LA NavigateLA [40/41/46/107/160/164/167/170/175-178/204/237/287] + LA Metro + InSite + Mapillary v4 3D + GSV CV",
         "url": "https://navigatela.lacity.org/"
       },
-      "sourceDate": "2026-12-06 v2 gap-resolved harvest",
+      "sourceDate": "2026-12-06 v3 full-parity harvest",
       "extractedAt": "2026-12-06",
       "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
-      "count": 1530943,
+      "count": 1542024,
       "countUnit": "observed physical assets",
-      "description": "1,530,943 observed LA street & utility assets: 436,444 traffic & parking signs (LADOT + Mapillary 3D), 225,271 streetlights (SL), 158,625 sewer manholes (MH), 130,356 storm drain catch basins (CB), 391,692 utility/power poles (UP), 60,767 parkway-snapped fire hydrants (FH), 76,882 traffic signal heads/nodes (SIG), 18,042 ped signal heads (PED), 9,876 LA Metro & DASH bus stops (BUS), 8,937 smart parking meters (PM), 5,332 bus benches, 7,298 signal cabinets (CAB), 414 EV chargers, and 107 Metro Rail stations.",
+      "description": "1,542,024 observed LA street, transit & safety assets: 439,215 traffic/parking signs (+9,436 upgraded to CA MUTCD codes), 391,692 utility poles, 225,271 streetlights, 158,625 sewer manholes, 130,356 catch basins, 76,882 signal heads, 60,767 fire hydrants, 18,042 ped signals, 12,132 bus benches, 9,876 Metro+DASH bus stops, 8,937 meters, 7,298 cabinets, 932 railroad crossings, 431 school crossing guards, 414 EV chargers, 147 Metro Bike Share stations, and 107 Metro Rail stations.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty.",
@@ -995,8 +1025,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "f868f9eba90fa351702e9a97a1f39c2e6250521e33ea8e03a2ab520e911583aa",
-          "bytes": 20874859,
+          "sha256": "190989e6f9e1c6a04dd9fd45d08c3fda94a64e34f6441c903ab99ecca8ede784",
+          "bytes": 21698630,
           "bounds": [
             -118.6682,
             33.7058,
@@ -1019,7 +1049,12 @@
             "bus_bench": "#B45309",
             "bus_stop": "#EA580C",
             "transit_station": "#DC2626",
-            "ev_charger": "#16A34A"
+            "ev_charger": "#16A34A",
+            "railroad_crossing": "#B91C1C",
+            "crossing_guard": "#D97706",
+            "bike_share": "#0D9488",
+            "bus_shelter": "#C2410C",
+            "bollard": "#64748B"
           }
         },
         {
@@ -1027,8 +1062,8 @@
           "sourceLayer": "physical_assets",
           "minzoom": 17.5,
           "maxzoom": 16,
-          "sha256": "f868f9eba90fa351702e9a97a1f39c2e6250521e33ea8e03a2ab520e911583aa",
-          "bytes": 20874859,
+          "sha256": "190989e6f9e1c6a04dd9fd45d08c3fda94a64e34f6441c903ab99ecca8ede784",
+          "bytes": 21698630,
           "bounds": [
             -118.6682,
             33.7058,
@@ -1053,7 +1088,12 @@
             "bus_bench": "#92400E",
             "bus_stop": "#C2410C",
             "transit_station": "#991B1B",
-            "ev_charger": "#15803D"
+            "ev_charger": "#15803D",
+            "railroad_crossing": "#B91C1C",
+            "crossing_guard": "#D97706",
+            "bike_share": "#0D9488",
+            "bus_shelter": "#C2410C",
+            "bollard": "#64748B"
           }
         }
       ]

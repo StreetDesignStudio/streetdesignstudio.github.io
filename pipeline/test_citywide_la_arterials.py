@@ -862,8 +862,51 @@ class TestCriticalCourseCorrectionGates(unittest.TestCase):
         self.assertIn("TREE", dxf_txt)
         self.assertIn("BUS 720-W", dxf_txt)
 
+    def test_wave3_parity_closure_striping_tangent_snap_and_mobility_assets(self) -> None:
+        from pipeline.asset_inventory.wave3_parity_closure import (
+            map_wave3_sign,
+            offset_double_yellow_wgs84,
+            parse_bike_share,
+            parse_crossing_guard,
+            parse_insite_bench,
+            parse_railroad_crossing,
+            parse_slow_street,
+            snap_heading_to_road_tangent,
+        )
+
+        # True 2-line parallel double yellow centerline (+/- 0.5 ft offset)
+        pair = offset_double_yellow_wgs84([[-118.376, 34.051], [-118.375, 34.051]], half_gap_ft=0.5)
+        self.assertIsNotNone(pair)
+        self.assertEqual(len(pair), 2)
+        self.assertNotEqual(pair[0][0][1], pair[1][0][1])
+
+        # Tangent heading snapping preserves travel hemisphere while aligning exactly to roadway bearing
+        self.assertAlmostEqual(snap_heading_to_road_tangent(82.0, 90.0), 90.0)
+        self.assertAlmostEqual(snap_heading_to_road_tangent(258.0, 90.0), 270.0)
+        self.assertAlmostEqual(snap_heading_to_road_tangent(355.0, 2.0), 2.0)
+
+        # Wave 3 extra MUTCD sign codes
+        self.assertEqual(map_wave3_sign("regulatory--parking-restrictions--g2")[0], "R7-1")
+        self.assertEqual(map_wave3_sign("regulatory--end-of-school-zone--g1")[0], "S4-5")
+        self.assertEqual(map_wave3_sign("warning--railroad-crossing--g1")[0], "W10-1")
+
+        # Municipal mobility & safety parsers
+        b_ok = parse_insite_bench({"attributes": {"STATUS": "Active: In service", "REF": "LA-1"}, "geometry": {"x": -118.4, "y": 34.1}})
+        b_rem = parse_insite_bench({"attributes": {"STATUS": "Removed"}, "geometry": {"x": -118.4, "y": 34.1}})
+        self.assertIsNotNone(b_ok)
+        self.assertIsNone(b_rem)
+        rr = parse_railroad_crossing({"attributes": {"System": "BNSF", "ROUTE_STRE": "FRENCH AV", "CROSS_STRE": "MARMION WY"}, "geometry": {"x": -118.2, "y": 34.1}})
+        self.assertEqual(rr["properties"]["asset_type"], "railroad_crossing")
+        cg = parse_crossing_guard({"attributes": {"SCHOOL": "92nd St ES"}, "geometry": {"x": -118.25, "y": 33.95}})
+        self.assertEqual(cg["properties"]["asset_type"], "crossing_guard")
+        bs = parse_bike_share({"attributes": {"Station": "7th & Flower"}, "geometry": {"x": -118.258, "y": 34.048}})
+        self.assertEqual(bs["properties"]["asset_type"], "bike_share")
+        ss = parse_slow_street({"attributes": {"Name": "S Westgate Ave"}, "geometry": {"paths": [[[-118.46, 34.04], [-118.45, 34.05]]]}})
+        self.assertEqual(ss["properties"]["kind"], "slow_street")
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
