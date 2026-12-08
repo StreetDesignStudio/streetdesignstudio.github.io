@@ -335,12 +335,13 @@ def run(browser, base):
     assert not any(any(host in url for host in ("maps.googleapis.com", "tile.googleapis.com", "places.googleapis.com", "maps.gstatic.com")) for url in resources)
     reference_manifest = json.loads((DIST / "data/basemap-layers.json").read_text())
     published = {row["id"] for row in reference_manifest["layers"] if row.get("tiles") and row.get("status") != "download-only"}
-    # Defaults are the traffic base map set (public/js/map/presentation.js ROWS), limited to published rows.
+    # Defaults are the base map content only (public/js/map/presentation.js ROWS), limited to published rows.
+    # Signs, signals and street centerlines are layers to turn on.
     panel_ids = set(browser.execute_script(
         "return [...document.querySelectorAll('[data-ref-layer]')].map(input=>input.dataset.refLayer)"))
     assert published, "No published reference layers"
-    expected_defaults = {"pavement_markings", "signs", "signals", "curbs", "osm_kerbs", "back_sidewalk",
-                         "curb_ramps_standardized", "driveways", "county_street_centerlines", "street_names",
+    expected_defaults = {"pavement_markings", "curbs", "osm_kerbs", "back_sidewalk",
+                         "curb_ramps_standardized", "driveways", "street_names",
                          "red_curb", "pasadena_curb_markings"} & panel_ids
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
     layer_filter = browser.find_element(By.ID, "map-layer-filter")

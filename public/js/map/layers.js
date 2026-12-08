@@ -1,11 +1,11 @@
 /* Data layers (volumes, turning counts, speeds, walk and bike, intersection control, transit, parking), built from
    data/layers.json and data/layers/index.json. A layer added to the registry shows up here with no code change.
    Sources load only when a layer is first turned on. */
-import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js';
+import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js?v=20261208b';
 import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
 import {matchCadSymbol} from './cad-symbols.js';
-import {SYMBOLS,DATA_SYMBOLS} from './presentation.js';
-import {dataCard,dataSourceLine,kindName} from './selection-card.js';
+import {SYMBOLS,DATA_SYMBOLS,DATA_FACING} from './presentation.js?v=20261208b';
+import {dataCard,dataSourceLine,kindName} from './selection-card.js?v=20261208b';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};
@@ -106,8 +106,10 @@ export async function createDataLayers(ctx) {
     const loadedSym = sym && map.hasImage(sym.key) ? sym : null;
     /* Point inventories draw as the same AutoCAD blocks as the base map, true to ground size close in. */
     let block = SYMBOLS[DATA_SYMBOLS[id]]; if (block && !map.hasImage(block.key)) block = null;
-    if (id === 'socal_intersection_control' && map.hasImage('blk-signal') && map.hasImage('blk-sign-post'))
-      block = {...SYMBOLS.traffic_signal_head, image: ['match', ['get', 'control'], ['Signal', 'Pedestrian signal', 'Flashing or emergency signal'], 'blk-signal', 'blk-sign-post']};
+    if (block && DATA_FACING[id] && map.hasImage(SYMBOLS.post.key)) block = {...block, facing: DATA_FACING[id], plain: SYMBOLS.post};
+    /* Stop and yield control points carry no facing: a plain post, not a sign turned an arbitrary way. */
+    if (id === 'socal_intersection_control' && map.hasImage('blk-signal') && map.hasImage('blk-post'))
+      block = {...SYMBOLS.traffic_signal_head, image: ['match', ['get', 'control'], ['Signal', 'Pedestrian signal', 'Flashing or emergency signal'], 'blk-signal', 'blk-post']};
     const ids=[];
     for(const layer of streetStyleLayers(l,g,loadedSym,l.geom==='polygon'||l.geom==='line'?null:block)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}
     IDS[id] = ids; filter(id);

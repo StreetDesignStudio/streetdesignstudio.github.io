@@ -1,7 +1,9 @@
 /* The layer panel: one row per asset. A row can draw from the base map manifest, from the street data
  * registry, or from both, so a source never shows up as a layer of its own. Rows turn on and off alone or
- * by group, can be re-ordered (the map draws in panel order), and open to switch their parts one by one. */
-import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js';
+ * by group and open to switch their parts one by one. Every row that is on sits in the "On the map" list
+ * at the top of the panel, in drawing order (top row drawn on top), and can be re-ordered there. Rows that
+ * are off stay in their groups below. */
+import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261208b';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v2',CLASS=['fill','line','circle','symbol'];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
@@ -37,7 +39,16 @@ export function createLayerPanel(ctx,{references,layers}){
     shown.sort((a,b)=>{const i=saved.groups.indexOf(a.name),j=saved.groups.indexOf(b.name);return (i<0?99:i)-(j<0?99:j);});
     for(const g of shown){const order=saved.rows?.[g.name]||[];g.rows.sort((a,b)=>{const i=order.indexOf(a.id),j=order.indexOf(b.id);return (i<0?99:i)-(j<0?99:j);});}
   }
-  const saveOrder=()=>write(ORDER_KEY,{groups:shown.map(g=>g.name),rows:Object.fromEntries(shown.map(g=>[g.name,g.rows.map(r=>r.id)]))});
+  /* Rows that are on, top first. A row that comes on goes to the top. */
+  let onOrder=Array.isArray(saved?.on)?saved.on.slice():[];
+  const saveOrder=()=>write(ORDER_KEY,{groups:shown.map(g=>g.name),rows:Object.fromEntries(shown.map(g=>[g.name,g.rows.map(r=>r.id)])),on:onOrder});
+  const allRows=()=>shown.flatMap(g=>g.rows);
+  function onRows(){
+    const live=allRows().filter(memberOn),ids=new Set(live.map(r=>r.id));
+    const fresh=live.filter(r=>!onOrder.includes(r.id)).map(r=>r.id);
+    onOrder=[...fresh,...onOrder.filter(id=>ids.has(id))];
+    return onOrder.map(id=>live.find(r=>r.id===id));
+  }
 
   /* Parts of a row. A part is a kind inside a base map layer, a category inside a data layer, or a whole member. */
   const partsOff=new Set(read(PARTS_KEY,null)??shown.flatMap(g=>g.rows).flatMap(r=>(r.off||[]).map(id=>'ref:'+id)));
@@ -76,34 +87,47 @@ export function createLayerPanel(ctx,{references,layers}){
     if(part.kind==='ref')references.setVisible(part.id,on);
     else if(part.kind==='data')layers.setVisible(part.id,on);
     else applyParts(row);
-    order();sync();
+    refresh();
   }
 
   /* The map draws in panel order: the top row is drawn on top, within fills, lines, then symbols and text. */
   function order(){
     if(!map.getLayer('sss-overlay-anchor'))return;
-    const rows=shown.flatMap(g=>g.rows).reverse();
+    const top=onRows(),rows=[...top,...allRows().filter(r=>!top.includes(r))].reverse();
     for(const type of CLASS)for(const row of rows){
       for(const id of row.data)for(const l of layers.layerIds(id))if((CLASS.includes(l.type)?l.type:'line')===type&&map.getLayer(l.id))map.moveLayer(l.id,'sss-overlay-anchor');
       for(const id of row.ref)for(const l of references.layerEntries(id))if((CLASS.includes(l.type)?l.type:'line')===type&&map.getLayer(l.id))map.moveLayer(l.id,'sss-overlay-anchor');
     }
   }
 
+  const rowHTML=(row,ri,count)=>`<div class="um-row-main"><span class="um-grip" aria-hidden="true" title="Drag to re-order">⋮⋮</span><label><input type="checkbox" data-row-toggle>${swatchHTML(row.swatch,ctx.siteURL)}<span class="um-row-name">${esc(row.name)}</span></label>${row.parts.length?`<button type="button" class="um-row-more" aria-expanded="${row.open?'true':'false'}" title="Show what is in this layer">${row.parts.length}</button>`:''}<span class="um-move"><button type="button" data-row-move="-1" title="Move up" ${ri?'':'disabled'}>▲</button><button type="button" data-row-move="1" title="Move down" ${ri<count-1?'':'disabled'}>▼</button></span></div>${row.parts.length?`<div class="um-parts" ${row.open?'':'hidden'}>${row.parts.map((part,i)=>`<label><input type="checkbox" data-part="${i}">${part.color?`<i class="um-part-dot" style="--c:${esc(part.color)}"></i>`:''}<span>${esc(part.label)}</span></label>`).join('')}</div>`:''}`;
+  function rowEl(row,ri,count){
+    row.parts=partsOf(row);
+    const el=document.createElement('div');el.className='um-row';el.dataset.row=row.id;el.draggable=true;el.innerHTML=rowHTML(row,ri,count);row.el=el;return el;
+  }
+  let renderedOn='';
   function render(){
+    const focus=document.activeElement?.closest?.('#layer-rows [data-row]')?.dataset.row;
     host.replaceChildren();
+    const top=onRows();renderedOn=top.map(r=>r.id).join('|');
+    const onBox=document.createElement('section');onBox.className='um-group um-on';onBox.dataset.on='';
+    onBox.innerHTML=`<h3 class="um-on-title"><span class="um-group-name">On the map</span><span class="um-on-count">${top.length}</span></h3>${top.length?'':'<p class="um-on-empty">No layers are on. Turn one on below.</p>'}`;
+    for(const [ri,row] of top.entries())onBox.append(rowEl(row,ri,top.length));
+    host.append(onBox);
     for(const [gi,g] of shown.entries()){
+      const off=g.rows.filter(r=>!top.includes(r));
       const box=document.createElement('details');box.className='um-group';box.open=!g.closed;box.dataset.group=g.name;
-      box.innerHTML=`<summary><input type="checkbox" data-group-toggle aria-label="All ${esc(g.name)} layers"><span class="um-group-name">${esc(g.name)}</span><span class="um-move"><button type="button" data-group-move="-1" title="Move group up" ${gi?'':'disabled'}>▲</button><button type="button" data-group-move="1" title="Move group down" ${gi<shown.length-1?'':'disabled'}>▼</button></span></summary>`;
-      for(const [ri,row] of g.rows.entries()){
-        row.parts=partsOf(row);
-        const el=document.createElement('div');el.className='um-row';el.dataset.row=row.id;el.draggable=true;
-        el.innerHTML=`<div class="um-row-main"><span class="um-grip" aria-hidden="true" title="Drag to re-order">⋮⋮</span><label><input type="checkbox" data-row-toggle>${swatchHTML(row.swatch,ctx.siteURL)}<span class="um-row-name">${esc(row.name)}</span></label>${row.parts.length?`<button type="button" class="um-row-more" aria-expanded="${row.open?'true':'false'}" title="Show what is in this layer">${row.parts.length}</button>`:''}<span class="um-move"><button type="button" data-row-move="-1" title="Move up" ${ri?'':'disabled'}>▲</button><button type="button" data-row-move="1" title="Move down" ${ri<g.rows.length-1?'':'disabled'}>▼</button></span></div>${row.parts.length?`<div class="um-parts" ${row.open?'':'hidden'}>${row.parts.map((part,i)=>`<label><input type="checkbox" data-part="${i}">${part.color?`<i class="um-part-dot" style="--c:${esc(part.color)}"></i>`:''}<span>${esc(part.label)}</span></label>`).join('')}</div>`:''}`;
-        box.append(el);row.el=el;
-      }
+      box.ontoggle=()=>{g.closed=!box.open;};
+      box.innerHTML=`<summary><input type="checkbox" data-group-toggle aria-label="All ${esc(g.name)} layers"><span class="um-group-name">${esc(g.name)}</span>${off.length<g.rows.length?`<span class="um-group-note">${g.rows.length-off.length} of ${g.rows.length} on</span>`:''}<span class="um-move"><button type="button" data-group-move="-1" title="Move group up" ${gi?'':'disabled'}>▲</button><button type="button" data-group-move="1" title="Move group down" ${gi<shown.length-1?'':'disabled'}>▼</button></span></summary>`;
+      for(const [ri,row] of off.entries())box.append(rowEl(row,ri,off.length));
       host.append(box);g.el=box;
     }
     sync();
+    if(focus)host.querySelector(`[data-row="${CSS.escape(focus)}"] [data-row-toggle]`)?.focus();
+    const find=root.querySelector('#map-layer-filter');if(find?.value)find.dispatchEvent(new Event('input'));
   }
+  /* Rows move between the top list and their groups when they come on or go off. */
+  const refresh=()=>{order();if(onRows().map(r=>r.id).join('|')!==renderedOn){saveOrder();render();}else sync();};
   function sync(){
     for(const g of shown){
       let on=0;
@@ -121,30 +145,37 @@ export function createLayerPanel(ctx,{references,layers}){
     }
   }
   let queued=false;
-  const changed=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;order();sync();});};
+  const changed=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh();});};
 
   function move(list,index,delta){const to=index+delta;if(to<0||to>=list.length)return false;const [item]=list.splice(index,1);list.splice(to,0,item);return true;}
-  const rowOf=el=>{const id=el.closest('[data-row]')?.dataset.row;for(const g of shown){const i=g.rows.findIndex(r=>r.id===id);if(i>=0)return {g,i,row:g.rows[i]};}return null;};
+  /* A row in the top list moves within that list. A row in a group moves within its group. */
+  const rowOf=el=>{const id=el.closest('[data-row]')?.dataset.row,top=Boolean(el.closest('[data-on]'));
+    for(const g of shown){const i=g.rows.findIndex(r=>r.id===id);if(i>=0)return top?{g:'on',i:onOrder.indexOf(id),row:g.rows[i],top}:{g,i,row:g.rows[i],top};}return null;};
+  const moveRow=(hit,to)=>{
+    if(hit.top){if(to<0||to>=onOrder.length||to===hit.i)return false;const [id]=onOrder.splice(hit.i,1);onOrder.splice(to,0,id);return true;}
+    if(to<0||to>=hit.g.rows.length||to===hit.i)return false;const [item]=hit.g.rows.splice(hit.i,1);hit.g.rows.splice(to,0,item);return true;};
+  /* Inside a group only the rows that are off are listed, so a step skips over rows that are on. */
+  const stepTo=(hit,delta)=>{if(hit.top)return hit.i+delta;let to=hit.i+delta;while(to>=0&&to<hit.g.rows.length&&memberOn(hit.g.rows[to]))to+=delta;return to;};
   const onClick=event=>{
     const t=event.target;
     if(t.matches('[data-group-move]')){event.preventDefault();const i=shown.findIndex(g=>g.name===t.closest('[data-group]').dataset.group);if(move(shown,i,+t.dataset.groupMove)){saveOrder();render();order();}return;}
-    if(t.matches('[data-row-move]')){const hit=rowOf(t);if(hit&&move(hit.g.rows,hit.i,+t.dataset.rowMove)){saveOrder();render();order();}return;}
+    if(t.matches('[data-row-move]')){const hit=rowOf(t);if(hit&&moveRow(hit,stepTo(hit,+t.dataset.rowMove))){saveOrder();render();order();}return;}
     if(t.matches('.um-row-more')){const hit=rowOf(t);if(!hit)return;hit.row.open=!hit.row.open;t.setAttribute('aria-expanded',String(hit.row.open));hit.row.el.querySelector('.um-parts').hidden=!hit.row.open;}
   };
   const onChange=event=>{
     const t=event.target;
     if(t.matches('[data-row-toggle]')){const hit=rowOf(t);if(hit){applyRow(hit.row,t.checked);
       /* A row colored by category opens to show its key when it is turned on. */
-      if(t.checked&&hit.row.parts.some(p=>p.kind==='cat')&&!hit.row.open){hit.row.open=true;hit.row.el.querySelector('.um-parts').hidden=false;hit.row.el.querySelector('.um-row-more')?.setAttribute('aria-expanded','true');}}
-      order();sync();}
+      if(t.checked&&hit.row.parts.some(p=>p.kind==='cat')&&!hit.row.open)hit.row.open=true;}
+      refresh();}
     else if(t.matches('[data-part]')){const hit=rowOf(t);if(hit)setPart(hit.row,hit.row.parts[+t.dataset.part],t.checked);}
-    else if(t.matches('[data-group-toggle]')){const g=shown.find(x=>x.name===t.closest('[data-group]').dataset.group);if(g)for(const row of g.rows)applyRow(row,t.checked);order();sync();}
+    else if(t.matches('[data-group-toggle]')){const g=shown.find(x=>x.name===t.closest('[data-group]').dataset.group);if(g)for(const row of g.rows)applyRow(row,t.checked);refresh();}
   };
   /* Drag a row to re-order it inside its group. */
   let dragged=null;
   const onDragStart=event=>{dragged=rowOf(event.target);if(dragged){event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',dragged.row.id);dragged.row.el.classList.add('dragging');}};
   const onDragOver=event=>{const over=dragged&&rowOf(event.target);if(over&&over.g===dragged.g){event.preventDefault();event.dataTransfer.dropEffect='move';}};
-  const onDrop=event=>{const over=dragged&&rowOf(event.target);if(!over||over.g!==dragged.g||over.i===dragged.i)return;event.preventDefault();const [item]=over.g.rows.splice(dragged.i,1);over.g.rows.splice(over.i,0,item);dragged=null;saveOrder();render();order();};
+  const onDrop=event=>{const over=dragged&&rowOf(event.target);if(!over||over.g!==dragged.g||over.i===dragged.i)return;event.preventDefault();const hit=dragged;dragged=null;if(moveRow(hit,over.i)){saveOrder();render();order();}};
   const onDragEnd=()=>{dragged?.row.el?.classList.remove('dragging');dragged=null;};
   host.addEventListener('click',onClick);host.addEventListener('change',onChange);
   host.addEventListener('dragstart',onDragStart);host.addEventListener('dragover',onDragOver);host.addEventListener('drop',onDrop);host.addEventListener('dragend',onDragEnd);
@@ -154,7 +185,7 @@ export function createLayerPanel(ctx,{references,layers}){
   const params=new URL(location.href).searchParams;
   if(!params.has('r')&&!params.has('l'))for(const row of shown.flatMap(g=>g.rows))if(row.on)for(const id of row.data)if(!partsOff.has('data:'+id))layers.setVisible(id,true);
   for(const row of shown.flatMap(g=>g.rows))applyParts(row);
-  order();sync();
+  render();order();
   const rowNames=new Map(shown.flatMap(g=>g.rows).flatMap(r=>r.data.map(id=>[id,r.name])));
   return {changed,order,sync,rows:()=>shown.flatMap(g=>g.rows),rowName:id=>rowNames.get(id),
     resetOrder(){try{localStorage.removeItem(ORDER_KEY);localStorage.removeItem(PARTS_KEY);}catch{}},

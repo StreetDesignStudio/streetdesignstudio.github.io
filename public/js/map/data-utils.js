@@ -1,5 +1,5 @@
 /* Shared, provider-independent data policies. These functions do not read browser state. */
-import {FONT,textSize,iconSize,groundSize,trueZoom,SYMBOLS,INK} from './presentation.js';
+import {FONT,textSize,iconSize,groundSize,trueZoom,SYMBOLS,INK} from './presentation.js?v=20261208b';
 export const cityName=place=>place.name.startsWith('San Buenaventura')?'Ventura (San Buenaventura)':place.name;
 
 /* Keep display scope separate from the unchanged producer registry and index. */
@@ -106,6 +106,7 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
       layer.type = 'symbol';
       layer.layout = {visibility: 'none', 'icon-image': tile.symbol.key, 'icon-size': iconSize(tile.symbol),
         'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map'};
+      if (tile.rotate) layer.layout['icon-rotate'] = tile.rotate;
     } else if (cadSym && !colorBy) {
       layer.type = 'symbol';
       layer.layout = {visibility: 'none', 'icon-image': cadSym.key, 'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.55, 16, 0.92, 19, 1.2], 'icon-allow-overlap': true, 'icon-ignore-placement': false};
@@ -156,7 +157,12 @@ export function streetStyleLayers(spec, group, cadSym = null, block = null) {
     const blockZoom=block?15.5:cadSym?13.2:24;
     add({id:`dl-${id}-pt`,type:'circle',maxzoom:blockZoom,filter:['==',['geometry-type'],'Point'],paint:{'circle-color':color,'circle-radius':zoomSize(10,.7,17,1.4),'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-opacity':.92}});
     if(block){
-      add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,blockZoom-.2),filter:['==',['geometry-type'],'Point'],layout:{'icon-image':block.image||block.key,'icon-size':iconSize(block),'icon-rotate':['to-number',['get','rot'],0],'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-rotation-alignment':'map'}});
+      const isPoint=['==',['geometry-type'],'Point'],blockLayout=(b,rotate)=>({'icon-image':b.image||b.key,'icon-size':iconSize(b),'icon-rotate':rotate,'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-rotation-alignment':'map'});
+      if(block.facing){
+        /* A record that says which way it faces is turned that way. One that does not draws as a plain post. */
+        add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,blockZoom-.2),filter:['all',isPoint,block.facing.has],layout:blockLayout(block,block.facing.rotate)});
+        add({id:`dl-${id}-cad-plain`,type:'symbol',minzoom:Math.max(minzoom,blockZoom-.2),filter:['all',isPoint,['!',block.facing.has]],layout:blockLayout(block.plain||block,0)});
+      }else add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,blockZoom-.2),filter:isPoint,layout:blockLayout(block,['to-number',['get','rot'],0])});
     }else if(cadSym){
       add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,12.8),filter:['==',['geometry-type'],'Point'],layout:{'icon-image':cadSym.key,'icon-size':['interpolate',['linear'],['zoom'],13,0.58,16,0.92,19,1.25],'icon-allow-overlap':true}});
     }
