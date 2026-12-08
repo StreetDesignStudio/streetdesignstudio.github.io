@@ -167,10 +167,10 @@ async function init() {
     'icon-allow-overlap': true, 'icon-anchor': 'center',
     'symbol-sort-key': ['get', 'rank']}, paint: {'icon-opacity': ['get', 'op']}});
   map.addLayer({id: 'signs-n', type: 'symbol', source: 'signs', minzoom: ICON_Z, filter: ['all', ['>', ['get', 'more'], 0], ['==', ['get', 'asm'], 0]], layout: {'text-field': ['concat', '+', ['to-string', ['get', 'more']]],
-    'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-offset': [1.5, -1.3], 'text-allow-overlap': true},
+    'text-font': ['Romans'], 'text-size': 11, 'text-offset': [1.5, -1.3], 'text-allow-overlap': true},
     paint: {'text-color': '#fff', 'text-halo-color': '#00242E', 'text-halo-width': 5}});
   map.addLayer({id: 'signs-q', type: 'symbol', source: 'signs', minzoom: ICON_Z, filter: ['==', ['get', 'guess'], 1], layout: {'text-field': '?',
-    'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-offset': [-1.5, -1.3], 'text-allow-overlap': true},
+    'text-font': ['Romans'], 'text-size': 11, 'text-offset': [-1.5, -1.3], 'text-allow-overlap': true},
     paint: {'text-color': '#fff', 'text-halo-color': '#C98A00', 'text-halo-width': 5}});
 
   // legends and search list

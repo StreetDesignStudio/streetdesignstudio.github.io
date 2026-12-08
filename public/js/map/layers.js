@@ -166,9 +166,17 @@ export async function createDataLayers(ctx) {
       parts.push(`<h3>${esc(l.title.toUpperCase())} · ${nf(recs.length)}</h3><table class="facts">${recs.slice(0, 8).map(p => `<tr><td>${esc(title(p))}${p.date ? `<br><small>${esc(p.date)}</small>` : ''}</td><td>${fields.map(([t, k, f]) => fmt(p[k], f)).filter(Boolean).map(esc).join('<br>')}</td></tr>`).join('')}</table>${recs.length > 8 ? `<p class="note-x">${nf(recs.length - 8)} more in the CSV.</p>` : ''}`);
       for (const p of recs) rows.push(Object.assign({layer: l.id}, p));
     }
-    if (!REG.layers.some(l => isOn(l.id))) parts.push('<p class="note-x">Turn on data layers (or tap a view) to add them to the summary.</p>');
+    /* Base map geometry (reference layers) is summarized too: counts of rendered features by kind. */
+    const refs = ctx.referenceSummary?.() || [];
+    for (const r of refs) {
+      if (!r.count) { parts.push(`<h3>${esc(String(r.title).toUpperCase())}</h3><p class="note-x">None in view${r.belowMinZoom ? ` at this zoom (visible from zoom ${r.minzoom})` : ''}.</p>`); continue; }
+      const named = r.kinds.filter(([k]) => k), shown = named.slice(0, 12);
+      parts.push(`<h3>${esc(String(r.title).toUpperCase())} · ${nf(r.count)}</h3>${shown.length ? `<table class="facts">${shown.map(([k, n]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${nf(n)}</td></tr>`).join('')}</table>` : ''}${named.length > 12 ? `<p class="note-x">${nf(named.length - 12)} more kinds in the CSV.</p>` : ''}`);
+      for (const [k, n] of (r.kinds.length ? r.kinds : [['', r.count]])) rows.push({layer: 'basemap:' + r.id, kind: k, features_in_view: n});
+    }
+    if (!REG.layers.some(l => isOn(l.id)) && !refs.length) parts.push('<p class="note-x">Turn on a base map or data layer (or tap a view) to add it to the summary.</p>');
     ctx.clearSelection();
-    $('#card-body').innerHTML = `<div class="sc-code">This view</div><div class="sc-name">Rendered records in this view. Tiles may be generalized or clustered; use layer downloads for complete source data.</div>${parts.join('')}
+    $('#card-body').innerHTML = `<div class="sc-code">This view</div><div class="sc-name">Rendered records and base map features in this view. Features that cross a tile edge can count more than once. Tiles may be generalized or clustered; use layer downloads for complete source data.</div>${parts.join('')}
       <div class="links"><a href="#" id="csv">Download CSV</a><a href="#" id="share">Copy link to this view</a></div>`;
     ctx.showRecord(); if(innerWidth<760)ctx.foldLayers(true);
     $('#csv').onclick = e => { e.preventDefault(); const cols = [...new Set(rows.flatMap(r => Object.keys(r)))];

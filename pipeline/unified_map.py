@@ -50,7 +50,7 @@ def prepare(root, lookup):
         ('engineering-downloads-20261130.json', 'engineering-downloads.json'),
         ('engineering-layers-20261130.json', 'engineering-layers.json'),
         ('street-layer-snapshot-20261205.json', 'street-layer-snapshot.json'),
-        ('basemap-layers-20261206.json', 'basemap-layers.json'),
+        ('basemap-layers-20261208.json', 'basemap-layers.json'),
     ]:
         shutil.copyfile(REFERENCE / source, PUBLIC / name)
     snapshot = read(PUBLIC / 'street-layer-snapshot.json')

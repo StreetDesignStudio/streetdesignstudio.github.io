@@ -1,0 +1,4 @@
+ROMANS map glyphs built by pipeline/map_fonts.py from the Hershey Roman Simplex stroke font
+(the source of AutoCAD romans.shx). The Hershey fonts were developed by Dr. A. V. Hershey at the
+U.S. National Bureau of Standards and are distributed through the Usenet Font Consortium release,
+which permits free use and redistribution with this acknowledgement.

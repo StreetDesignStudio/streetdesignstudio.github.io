@@ -100,17 +100,28 @@
             34.233983
           ],
           "filter": [
-            "in",
+            "all",
             [
-              "get",
-              "feature_class"
+              "in",
+              [
+                "get",
+                "feature_class"
+              ],
+              [
+                "literal",
+                [
+                  "median",
+                  "island"
+                ]
+              ]
             ],
             [
-              "literal",
+              "!=",
               [
-                "median",
-                "island"
-              ]
+                "get",
+                "verification"
+              ],
+              "flagged"
             ]
           ],
           "color": "#B45309",

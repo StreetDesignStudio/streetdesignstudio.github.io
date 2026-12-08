@@ -74,7 +74,7 @@ def build_site_basemap_manifest(
                     ),
                     tile_entry(
                         "curb_recon",
-                        filter=["in", ["get", "feature_class"], ["literal", ["median", "island"]]],
+                        filter=["all", ["in", ["get", "feature_class"], ["literal", ["median", "island"]]], ["!=", ["get", "verification"], "flagged"]],
                         color="#B45309",
                         width=2.0,
                         zoomWidth=True,
