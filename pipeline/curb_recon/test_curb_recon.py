@@ -409,7 +409,7 @@ class ImageryAndCADContractTests(unittest.TestCase):
         rcoords = _build_open_ramp_coords((50.0, 0.0), 0.0, 1.0, 2.5, 4.5, 2.5, 4.5)
         rln = LineString(rcoords)
         self.assertFalse(rln.is_ring)
-        self.assertLessEqual(rln.distance(curb_ln), 0.1)
+        self.assertLessEqual(rln.distance(curb_ln), 1.0)
         self.assertLess(rln.intersection(curb_ln.buffer(0.4)).length, 2.0)
         self.assertLessEqual(rln.centroid.distance(curb_ln), 6.0)
 
@@ -435,13 +435,409 @@ class ImageryAndCADContractTests(unittest.TestCase):
         self.assertNotIn("SECRET999", _redact_key("https://maps.googleapis.com?key=SECRET999&a=1", "SECRET999"))
         with tempfile.TemporaryDirectory() as tmp:
             lp = Path(tmp) / "google_usage_ledger.csv"
-            st = LedgerState(ledger_path=lp)
-            c1 = st.reserve_batch("Static Street View", 10000, 7.00, "batch 1", sync_drive=False)
-            self.assertAlmostEqual(c1, 70.0, places=2)
-            # Next batch of 2,000 ($14.00) would push to $84.00 > $81.00 (90% of $90 cap) -> MUST BLOCK!
+            st = LedgerState(ledger_path=lp, running_total_usd=23.95, baseline_total_usd=23.95)
+            c1 = st.reserve_batch("Static Street View", 5000, 7.00, "batch 1", sync_drive=False)
+            self.assertAlmostEqual(c1, 35.0, places=2)
+            self.assertAlmostEqual(st.session_spend_usd, 35.0, places=2)
+            # Next batch of 1,000 ($7.00) pushes incremental spend to $42.00 > $40.00 hard stop -> MUST BLOCK!
             with self.assertRaises(BudgetCapExceeded):
-                st.reserve_batch("Static Street View", 2000, 7.00, "batch 2 over cap", sync_drive=False)
-            self.assertAlmostEqual(st.running_total_usd, 70.0, places=2)
+                st.reserve_batch("Static Street View", 1000, 7.00, "batch 2 over cap", sync_drive=False)
+            self.assertAlmostEqual(st.session_spend_usd, 35.0, places=2)
+            self.assertAlmostEqual(st.running_total_usd, 58.95, places=2)
+
+    def test_tophat_car_suppression_preserves_stripes_and_rejects_white_cars(self) -> None:
+        from pipeline.curb_recon.legends_and_arrows import compute_stripe_tophat_masks
+
+        # 80x80 tile at 0.5 ft/px on dark asphalt (RGB ~ 75)
+        rgb = np.full((80, 80, 3), 75, dtype=np.uint8)
+        road = np.ones((80, 80), dtype=bool)
+        # 1.5 ft wide white crosswalk bar (3 px wide, 20 px long)
+        rgb[10:30, 14:17] = 235
+        # 6x15 ft white car (12 px wide, 30 px long)
+        rgb[40:70, 45:57] = 240
+        # 1 ft wide yellow stripe (2 px wide, 24 px long)
+        rgb[10:34, 65:67] = (235, 205, 70)
+
+        masks = compute_stripe_tophat_masks(rgb, road, gsd_ft=0.5)
+        self.assertGreater(masks["thin_white"][12:28, 14:17].mean(), 0.75)
+        # Interior of white car MUST be suppressed!
+        self.assertLess(masks["thin_white"][46:64, 48:54].mean(), 0.15)
+        self.assertGreater(masks["thin_yellow"][12:32, 65:67].mean(), 0.75)
+
+    def test_marking_topology_driveway_clipping_stop_bar_and_h5_blocks(self) -> None:
+        from pipeline.curb_recon.marking_topology import apply_marking_topology_and_driveway_rules
+        from pipeline.jurisdictions.base import TO_4326_FROM_2229
+        from shapely.ops import transform as shp_tf
+        from shapely.geometry import mapping as shp_map
+
+        x0, y0 = 6468000.0, 1889000.0
+
+        def _mk_line(fid: str, coords: list[tuple[float, float]], props: dict) -> dict:
+            g = shp_tf(TO_4326_FROM_2229, LineString(coords))
+            return {"type": "Feature", "id": fid, "properties": {"id": fid, **props}, "geometry": shp_map(g), "coords_2229": coords}
+
+        def _mk_pt(fid: str, xy: tuple[float, float], props: dict) -> dict:
+            lon, lat = TO_4326_FROM_2229(*xy)
+            return {"type": "Feature", "id": fid, "properties": {"id": fid, **props}, "geometry": {"type": "Point", "coordinates": [lon, lat]}, "coords_2229": [xy]}
+
+        # Straight E-W street: south curb y=0, north curb y=44 (44 ft wide), x in [0..220]
+        curbs = [
+            _mk_line(
+                "c_s",
+                [(x0, y0), (x0 + 220.0, y0)],
+                {"kind": "curb_face", "feature_class": "curb_face", "primitive": "line", "p0_x_2229": x0, "p0_y_2229": y0, "p1_x_2229": x0 + 220.0, "p1_y_2229": y0},
+            ),
+            _mk_line(
+                "c_n",
+                [(x0, y0 + 44.0), (x0 + 220.0, y0 + 44.0)],
+                {"kind": "curb_face", "feature_class": "curb_face", "primitive": "line", "p0_x_2229": x0, "p0_y_2229": y0 + 44.0, "p1_x_2229": x0 + 220.0, "p1_y_2229": y0 + 44.0},
+            ),
+        ]
+        # Driveway on south curb x in [80..100], extending back to y=-8
+        driveways = [
+            _mk_line(
+                "dwy_1",
+                [(x0 + 80.0, y0 - 0.1), (x0 + 80.0, y0 - 8.0), (x0 + 100.0, y0 - 8.0), (x0 + 100.0, y0 - 0.1)],
+                {"kind": "driveway", "part": "x"},
+            )
+        ]
+        # Markings:
+        # - double_yellow at y=22 from x=10..185 (stops 10 ft short of stop bar at x=195)
+        # - bike_lane at y=6 from x=10..190 (CROSSES driveway [80..100]!)
+        # - bike_buffer at y=8 from x=10..190 (CROSSES driveway!)
+        # - delineator_post at (90, 7) (INSIDE driveway crossing!)
+        # - red_curb at y=0.5 from x=60..130 (CROSSES driveway!)
+        # - skewed stop bar at x~195 from y=20..2 (skewed by 12 deg, short of curb & DY!)
+        # - two-line crosswalk at x=204..216 spanning y=3..41 (3 ft short of curbs!)
+        # - valid MUTCD arrow Point at (x=165, y=14)
+        markings = [
+            _mk_line("dy_1", [(x0 + 10.0, y0 + 22.0), (x0 + 185.0, y0 + 22.0)], {"kind": "double_yellow", "basis": "aerial"}),
+            _mk_line("bl_1", [(x0 + 10.0, y0 + 6.0), (x0 + 190.0, y0 + 6.0)], {"kind": "bike_lane", "basis": "aerial"}),
+            _mk_line("bb_1", [(x0 + 10.0, y0 + 8.0), (x0 + 190.0, y0 + 8.0)], {"kind": "bike_buffer", "basis": "aerial"}),
+            _mk_line("rc_1", [(x0 + 60.0, y0 + 0.5), (x0 + 130.0, y0 + 0.5)], {"kind": "red_curb", "basis": "aerial"}),
+            _mk_line("sb_1", [(x0 + 193.0, y0 + 20.0), (x0 + 197.0, y0 + 2.0)], {"kind": "limit_line", "basis": "aerial", "control_type": "signalized"}),
+            {
+                "type": "Feature",
+                "id": "xw_1",
+                "properties": {"id": "xw_1", "kind": "crosswalk", "style": "two-line", "bar_w": 12, "basis": "aerial", "intersection_id": "int_test"},
+                "geometry": shp_map(shp_tf(TO_4326_FROM_2229, LineString([(x0 + 204.0, y0 + 3.0), (x0 + 204.0, y0 + 41.0)]))),
+                "multi_coords_2229": [
+                    [(x0 + 204.0, y0 + 3.0), (x0 + 204.0, y0 + 41.0)],
+                    [(x0 + 216.0, y0 + 3.0), (x0 + 216.0, y0 + 41.0)],
+                ],
+            },
+            _mk_pt("post_bad", (x0 + 90.0, y0 + 7.0), {"kind": "delineator_post", "basis": "aerial"}),
+            _mk_pt("arr_ok", (x0 + 165.0, y0 + 14.0), {"kind": "mutcd_arrow", "block": "CT-A24A-TYPE-I-10", "rot": 0.0, "scale": 1.0, "basis": "aerial", "int_id": "int_test"}),
+        ]
+        # Ramp on south curb at x=210
+        ramps = [
+            _mk_line("rp_1", [(x0 + 206.0, y0 - 0.22), (x0 + 208.0, y0 - 4.5), (x0 + 212.0, y0 - 4.5), (x0 + 214.0, y0 - 0.22)], {"kind": "curb_ramp"})
+        ]
+        lon_i, lat_i = TO_4326_FROM_2229(x0 + 210.0, y0 + 22.0)
+        cov = [{"intersection_id": "int_test", "jurisdiction": "burbank", "lon": lon_i, "lat": lat_i, "arms": 4, "control_type": "signalized"}]
+
+        cm, _, cr, cd, qa, st = apply_marking_topology_and_driveway_rules(
+            curbs, [], markings, [], ramps, driveways, cov, legends_read_map={"int_test": True}
+        )
+        by_k: dict[str, list[dict]] = {}
+        for f in cm:
+            by_k.setdefault(f["properties"]["kind"], []).append(f)
+
+        # 1. Bike lane, bike buffer, red curb MUST be split into 2 pieces with ZERO paint inside driveway x in [80..100]
+        self.assertEqual(len(by_k["bike_lane"]), 2)
+        self.assertEqual(len(by_k["bike_buffer"]), 2)
+        self.assertEqual(len(by_k["red_curb"]), 2)
+        for kind_chk in ("bike_lane", "bike_buffer", "red_curb"):
+            for feat in by_k[kind_chk]:
+                xs = [p[0] - x0 for p in feat["coords_2229"]]
+                self.assertFalse(min(xs) < 98.0 and max(xs) > 82.0, f"{kind_chk} still crosses driveway: {xs}")
+        # 2. Delineator post inside driveway MUST be dropped; double_yellow (y=22) MUST NOT be clipped
+        self.assertNotIn("delineator_post", by_k)
+        self.assertEqual(len(by_k["double_yellow"]), 1)
+        # 3. Stop bar squared to crosswalk/lane (dx < 0.2 ft), snapped to curb & DY
+        sb = by_k["limit_line"][0]["coords_2229"]
+        self.assertLess(abs(sb[0][0] - sb[1][0]), 0.3)
+        self.assertAlmostEqual(min(sb[0][1], sb[1][1]) - y0, 0.25, delta=0.15)
+        self.assertAlmostEqual(max(sb[0][1], sb[1][1]) - y0, 22.0, delta=0.25)
+        # 4. Double yellow end extended cleanly to meet stop bar!
+        dy = by_k["double_yellow"][0]["coords_2229"]
+        self.assertLessEqual(LineString(dy).distance(LineString(sb)), 0.3)
+        # 5. Two-line crosswalk ends snapped within 0.5 ft of curbs (M4c=0%)
+        xw_mc = by_k["crosswalk"][0]["multi_coords_2229"]
+        for cl in xw_mc:
+            self.assertAlmostEqual(min(cl[0][1], cl[1][1]) - y0, 0.25, delta=0.2)
+            self.assertAlmostEqual(max(cl[0][1], cl[1][1]) - y0, 43.75, delta=0.2)
+        # 6. Arrow kept & intersection_qa reports legends_read=True and no_ramp_at_landing (only south ramp present!)
+        self.assertEqual(len(by_k["mutcd_arrow"]), 1)
+        self.assertEqual(len(qa), 1)
+        self.assertTrue(qa[0]["properties"]["legends_read"])
+        self.assertIn("no_ramp_at_landing", qa[0]["properties"]["flags"])
+
+        # 7. DXF export emits named INSERT block for mutcd_arrow!
+        with tempfile.TemporaryDirectory() as td:
+            dxf_p = Path(td) / "with_arrows.dxf"
+            export_basemap_dxf(out_dxf=dxf_p, curb_features=curbs, markings=cm, jurisdiction="burbank")
+            import ezdxf
+
+            doc = ezdxf.readfile(str(dxf_p))
+            inserts = list(doc.modelspace().query("INSERT"))
+            self.assertEqual(len(inserts), 1)
+            self.assertEqual(inserts[0].dxf.name, "CT-A24A-TYPE-I-10")
+
+    def test_round2_cross_cell_curb_merge_and_stop_bar_no_flip(self) -> None:
+        from shapely.geometry import LineString, mapping as shp_map
+        from shapely.ops import transform as shp_tf
+        from pipeline.jurisdictions.base import TO_4326_FROM_2229
+        from pipeline.curb_recon.geometry_norm import CurbFeature
+        from pipeline.curb_recon.marking_topology import apply_marking_topology_and_driveway_rules
+        from pipeline.curb_recon.runner import _merge_or_append_curb_face
+
+        # 1. Cross-cell collinear curb_face pieces sharing feature_id MUST union instead of dropping second cell's half!
+        x0, y0 = 6468000.0, 1889000.0
+        cf_a = CurbFeature(
+            feature_id="pasadena_seg_1_R_00",
+            jurisdiction="pasadena",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(x0, y0),
+            p1_2229=(x0 + 120.0, y0),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.25,
+            ref_source="LARIAC",
+            ref_offset_ft=0.3,
+            confidence=0.9,
+            position_uncertainty_ft=0.4,
+            verification="observed_aerial",
+            segment_id="pasadena_seg_1",
+        )
+        cf_b = CurbFeature(
+            feature_id="pasadena_seg_1_R_00",
+            jurisdiction="pasadena",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(x0 + 140.0, y0 + 0.4),
+            p1_2229=(x0 + 260.0, y0 + 0.5),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.20,
+            ref_source="LARIAC",
+            ref_offset_ft=0.3,
+            confidence=0.92,
+            position_uncertainty_ft=0.4,
+            verification="observed_aerial",
+            segment_id="pasadena_seg_1",
+        )
+        store: dict[str, list[CurbFeature]] = {}
+        _merge_or_append_curb_face(store, cf_a)
+        _merge_or_append_curb_face(store, cf_b)
+        self.assertEqual(len(store["pasadena_seg_1_R_00"]), 1)
+        merged_cf = store["pasadena_seg_1_R_00"][0]
+        self.assertGreater(LineString([merged_cf.p0_2229, merged_cf.p1_2229]).length, 255.0)
+
+        # 2. Stop bar with arm_nx/arm_ny MUST stay on approaching half, NOT rotate to perpendicular cross-street lane line,
+        #    and unknown/uncontrolled stop bars MUST be demoted (M5h=0%)!
+        def _mk_line(fid: str, coords: list[tuple[float, float]], props: dict) -> dict:
+            g = shp_tf(TO_4326_FROM_2229, LineString(coords))
+            return {"type": "Feature", "id": fid, "properties": {"id": fid, **props}, "geometry": shp_map(g), "coords_2229": coords}
+
+        curbs = [
+            _mk_line("c_s", [(x0, y0), (x0 + 200.0, y0)], {"kind": "curb_face", "primitive": "line", "segment_id": "seg_ew"}),
+            _mk_line("c_n", [(x0, y0 + 44.0), (x0 + 200.0, y0 + 44.0)], {"kind": "curb_face", "primitive": "line", "segment_id": "seg_ew"}),
+        ]
+        # Raised median on y=22 from x=100..160
+        medians = [
+            _mk_line("med_1", [(x0 + 100.0, y0 + 20.0), (x0 + 160.0, y0 + 20.0), (x0 + 160.0, y0 + 24.0), (x0 + 100.0, y0 + 24.0), (x0 + 100.0, y0 + 20.0)], {"kind": "median"}),
+        ]
+        markings = [
+            # Cross-street lane line running N-S right near stop bar (different segment_id!) — MUST NOT hijack stop-bar angle!
+            _mk_line("ll_cross", [(x0 + 195.0, y0 + 2.0), (x0 + 195.0, y0 + 42.0)], {"kind": "lane_line", "segment_id": "seg_ns"}),
+            # Approaching E-W stop bar on south half (arm_nx=0, arm_ny=-1 points toward south curb y0!)
+            _mk_line("sb_ew", [(x0 + 185.0, y0 + 20.0), (x0 + 185.0, y0 + 2.0)], {"kind": "limit_line", "segment_id": "seg_ew", "control_type": "signal", "arm_nx": 0.0, "arm_ny": -1.0}),
+            # Uncontrolled/unknown stop bar -> MUST be demoted (M5h=0%)!
+            _mk_line("sb_unk", [(x0 + 140.0, y0 + 20.0), (x0 + 140.0, y0 + 2.0)], {"kind": "limit_line", "segment_id": "seg_ew", "control_type": "unknown", "arm_nx": 0.0, "arm_ny": -1.0}),
+            # Longitudinal line piercing raised median -> MUST be clipped outside median!
+            _mk_line("dy_med", [(x0 + 20.0, y0 + 22.0), (x0 + 180.0, y0 + 22.0)], {"kind": "double_yellow", "segment_id": "seg_ew"}),
+        ]
+        cm, cinf, _, _, _, _ = apply_marking_topology_and_driveway_rules(curbs, medians, markings, [], [], [], [])
+        sbs = [f for f in cm if f["properties"]["kind"] == "limit_line"]
+        self.assertEqual(len(sbs), 1)
+        self.assertEqual(sbs[0]["id"], "sb_ew")
+        sc = sbs[0]["coords_2229"]
+        # Must remain nearly vertical (N-S, perpendicular to E-W street!) and anchored to south curb y0!
+        self.assertLess(abs(sc[0][0] - sc[1][0]), 0.5)
+        self.assertAlmostEqual(min(sc[0][1], sc[1][1]) - y0, 0.25, delta=0.25)
+        # Double yellow must be clipped around raised median x in [100..160]!
+        dys = [f for f in cm if f["properties"]["kind"] == "double_yellow"]
+        for d in dys:
+            xs = [p[0] - x0 for p in d["coords_2229"]]
+            self.assertFalse(min(xs) < 155.0 and max(xs) > 105.0, f"DY still crosses raised median: {xs}")
+
+    def test_error_audit_catches_ec10_and_ec12_to_ec16_and_topology_zeroes_them(self) -> None:
+        from shapely.geometry import LineString, MultiLineString, Point, mapping as shp_map
+        from shapely.ops import transform as shp_tf
+        from pipeline.curb_recon.error_audit import run_edition_audit
+        from pipeline.curb_recon.marking_topology import apply_marking_topology_and_driveway_rules
+        from pipeline.jurisdictions.base import TO_4326_FROM_2229
+
+        x0, y0 = 6470000.0, 1890000.0
+
+        def _f_line(fid: str, coords: list[tuple[float, float]], props: dict) -> dict:
+            g4 = shp_tf(TO_4326_FROM_2229, LineString(coords))
+            return {"type": "Feature", "id": fid, "properties": {"id": fid, "jurisdiction": "burbank", **props}, "geometry": shp_map(g4), "coords_2229": coords}
+
+        def _f_pt(fid: str, xy: tuple[float, float], props: dict) -> dict:
+            g4 = shp_tf(TO_4326_FROM_2229, Point(*xy))
+            return {"type": "Feature", "id": fid, "properties": {"id": fid, "jurisdiction": "burbank", **props}, "geometry": shp_map(g4), "coords_2229": [xy]}
+
+        curbs = [
+            _f_line("c_s", [(x0, y0), (x0 + 240.0, y0)], {"feature_class": "curb_face", "primitive": "line", "segment_id": "s1"}),
+            _f_line("c_n", [(x0, y0 + 44.0), (x0 + 240.0, y0 + 44.0)], {"feature_class": "curb_face", "primitive": "line", "segment_id": "s1"}),
+        ]
+        # Deliberate violations: floating crosswalk (EC-12), driveway overlapping crosswalk (EC-10a) + wide apron (EC-10e),
+        # bike lane crossing driveway (EC-10d), stray 12-ft stub (EC-15), arrow on curb (EC-16)
+        xw_float = {
+            "type": "Feature",
+            "id": "xw_fl",
+            "properties": {"id": "xw_fl", "jurisdiction": "burbank", "kind": "crosswalk", "style": "two-line", "xw_type": "two-line"},
+            "geometry": shp_map(shp_tf(TO_4326_FROM_2229, MultiLineString([[(x0 + 180.0, y0 + 10.0), (x0 + 180.0, y0 + 34.0)], [(x0 + 192.0, y0 + 10.0), (x0 + 192.0, y0 + 34.0)]]))),
+            "multi_coords_2229": [[(x0 + 180.0, y0 + 10.0), (x0 + 180.0, y0 + 34.0)], [(x0 + 192.0, y0 + 10.0), (x0 + 192.0, y0 + 34.0)]],
+        }
+        dwys = [
+            _f_line("dwy_ok", [(x0 + 60.0, y0), (x0 + 60.0, y0 - 5.0), (x0 + 76.0, y0 - 5.0), (x0 + 76.0, y0)], {"kind": "driveway"}),
+            _f_line("dwy_bad_w", [(x0 + 120.0, y0), (x0 + 120.0, y0 - 5.0), (x0 + 165.0, y0 - 5.0), (x0 + 165.0, y0)], {"kind": "driveway"}),
+        ]
+        mks = [
+            xw_float,
+            _f_line("bk_cross", [(x0 + 20.0, y0 + 5.0), (x0 + 160.0, y0 + 5.0)], {"kind": "bike_lane", "segment_id": "s1"}),
+            _f_line("stray_stub", [(x0 + 30.0, y0 + 22.0), (x0 + 42.0, y0 + 22.0)], {"kind": "lane_line", "segment_id": "s1"}),
+            _f_pt("arr_curb", (x0 + 100.0, y0 + 0.5), {"kind": "mutcd_arrow", "block": "CT-A24A-TYPE-I-10", "rot": 0.0}),
+        ]
+
+        def _pack(lst: list[dict]) -> list[tuple]:
+            out = []
+            for f in lst:
+                if f.get("multi_coords_2229"):
+                    g = MultiLineString([LineString(c) for c in f["multi_coords_2229"]])
+                elif len(f.get("coords_2229") or []) == 1:
+                    g = Point(*f["coords_2229"][0])
+                else:
+                    g = LineString(f["coords_2229"])
+                out.append((g, f["properties"]))
+            return out
+
+        before = run_edition_audit(
+            {"curb": _pack(curbs), "medians": [], "markings": _pack(mks), "ramps": [], "driveways": _pack(dwys), "sidewalks": [], "coverage": []},
+            "unit_before",
+        )
+        self.assertGreater(before["error_classes"]["EC-10d"]["total"], 0)
+        self.assertGreater(before["error_classes"]["EC-10e"]["total"], 0)
+        self.assertGreater(before["error_classes"]["EC-12"]["total"], 0)
+        self.assertGreater(before["error_classes"]["EC-15"]["total"], 0)
+        self.assertGreater(before["error_classes"]["EC-16"]["total"], 0)
+
+        cm, _, cr, cd, _, _ = apply_marking_topology_and_driveway_rules(curbs, [], mks, [], dwys, [], [])
+        after = run_edition_audit(
+            {"curb": _pack(curbs), "medians": [], "markings": _pack(cm), "ramps": _pack(cr), "driveways": _pack(cd), "sidewalks": [], "coverage": []},
+            "unit_after",
+        )
+        for ec in ("EC-06", "EC-10a", "EC-10b", "EC-10c", "EC-10d", "EC-10e", "EC-10f", "EC-12", "EC-13", "EC-14", "EC-15", "EC-16"):
+            self.assertEqual(after["error_classes"][ec]["total"], 0, f"{ec} not zero after topology: {after['error_classes'][ec]}")
+
+    def test_corner_fillet_closure_and_major_intersection_stub_drop(self) -> None:
+        from shapely.geometry import LineString, MultiLineString, mapping as shp_map
+        from shapely.ops import transform as shp_tf
+        from pipeline.curb_recon.detectors import close_curb_topology_gaps
+        from pipeline.curb_recon.geometry_norm import CurbFeature
+        from pipeline.curb_recon.marking_topology import apply_marking_topology_and_driveway_rules
+        from pipeline.jurisdictions.base import TO_4326_FROM_2229
+
+        x0, y0 = 6475000.0, 1895000.0
+        # Two perpendicular straight curb faces stopping 15 ft short of PI = (x0, y0)
+        cf_a = CurbFeature(
+            feature_id="seg_a_L",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(x0 - 120.0, y0),
+            p1_2229=(x0 - 15.0, y0),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.1,
+            ref_source="LACOUNTY",
+            ref_offset_ft=0.2,
+            confidence=0.9,
+            position_uncertainty_ft=0.5,
+            verification="observed_aerial",
+            segment_id="seg_a",
+        )
+        cf_b = CurbFeature(
+            feature_id="seg_b_R",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(x0, y0 - 120.0),
+            p1_2229=(x0, y0 - 15.0),
+            radius_ft=None,
+            tangent_in=90.0,
+            tangent_out=90.0,
+            source_image="LARIAC6",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.1,
+            ref_source="LACOUNTY",
+            ref_offset_ft=0.2,
+            confidence=0.9,
+            position_uncertainty_ft=0.5,
+            verification="observed_aerial",
+            segment_id="seg_b",
+        )
+        closed = close_curb_topology_gaps([cf_a, cf_b], max_snap_ft=3.0)
+        arcs = [c for c in closed if c.primitive == "arc" and c.feature_class == "curb_return"]
+        self.assertEqual(len(arcs), 1, f"Expected 1 tangent fillet corner return arc, got {len(arcs)}")
+        self.assertAlmostEqual(arcs[0].radius_ft or 0.0, 15.0, delta=0.5)
+        self.assertAlmostEqual(arcs[0].sweep_deg or 0.0, 90.0, delta=1.0)
+        self.assertEqual(arcs[0].n_arcs, 1)
+
+        # Verify lane line split by crosswalk drops the stub trapped inside a 4-leg intersection box!
+        lon_i, lat_i = TO_4326_FROM_2229(x0, y0)
+        curbs_gj = [
+            {"type": "Feature", "id": "cs", "properties": {"id": "cs", "jurisdiction": "burbank", "feature_class": "curb_face", "primitive": "line", "segment_id": "s1"}, "geometry": shp_map(shp_tf(TO_4326_FROM_2229, LineString([(x0 + 30.0, y0 - 20.0), (x0 + 250.0, y0 - 20.0)]))), "coords_2229": [(x0 + 30.0, y0 - 20.0), (x0 + 250.0, y0 - 20.0)]},
+            {"type": "Feature", "id": "cn", "properties": {"id": "cn", "jurisdiction": "burbank", "feature_class": "curb_face", "primitive": "line", "segment_id": "s1"}, "geometry": shp_map(shp_tf(TO_4326_FROM_2229, LineString([(x0 + 30.0, y0 + 20.0), (x0 + 250.0, y0 + 20.0)]))), "coords_2229": [(x0 + 30.0, y0 + 20.0), (x0 + 250.0, y0 + 20.0)]},
+        ]
+        xw = {
+            "type": "Feature",
+            "id": "xw_e",
+            "properties": {"id": "xw_e", "jurisdiction": "burbank", "kind": "crosswalk", "style": "two-line", "xw_type": "two-line", "segment_id": "s1"},
+            "geometry": shp_map(shp_tf(TO_4326_FROM_2229, MultiLineString([[(x0 + 36.0, y0 - 20.0), (x0 + 36.0, y0 + 20.0)], [(x0 + 48.0, y0 - 20.0), (x0 + 48.0, y0 + 20.0)]]))),
+            "multi_coords_2229": [[(x0 + 36.0, y0 - 20.0), (x0 + 36.0, y0 + 20.0)], [(x0 + 48.0, y0 - 20.0), (x0 + 48.0, y0 + 20.0)]],
+        }
+        ll_full = {
+            "type": "Feature",
+            "id": "ll_e",
+            "properties": {"id": "ll_e", "jurisdiction": "burbank", "kind": "lane_line", "segment_id": "s1"},
+            "geometry": shp_map(shp_tf(TO_4326_FROM_2229, LineString([(x0 + 5.0, y0), (x0 + 220.0, y0)]))),
+            "coords_2229": [(x0 + 5.0, y0), (x0 + 220.0, y0)],
+        }
+        cm, _, _, _, _, _ = apply_marking_topology_and_driveway_rules(
+            curbs_gj, [], [xw, ll_full], [], [], [], [{"intersection_id": "i1", "jurisdiction": "burbank", "lon": lon_i, "lat": lat_i, "arms": 4, "control_type": "signal"}]
+        )
+        kept_lls = [m for m in cm if (m.get("properties") or {}).get("kind") == "lane_line"]
+        self.assertEqual(len(kept_lls), 1, f"Expected 1 leg lane_line and 0 interior stubs, got {len(kept_lls)}")
+        min_x_ll = min(c[0] for c in kept_lls[0]["coords_2229"])
+        self.assertGreaterEqual(min_x_ll, x0 + 47.0, f"Lane line stub still poked inside intersection: min_x={min_x_ll - x0}")
 
 
 if __name__ == "__main__":

@@ -79,6 +79,7 @@ class IntersectionNode:
     merged_node_count: int = 1
     control_type: str = "unknown"  # signal, all_way_stop, minor_stop, uncontrolled, unknown
     control_source: str = ""
+    controlled_arm_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
