@@ -130,7 +130,7 @@ function describeReference(spec, p) {
     case 'red_curb': return {title: {red_curb_hydrant: 'Red curb at a fire hydrant', red_curb_bus: 'Red curb at a bus zone'}[kind] || 'Red curb', sub: has(p.addr) ? String(p.addr).split(',')[0] : '',
       rows: [['Length', feet(p.len_ft)], ['Rule', kind === 'red_curb_hydrant' ? 'No parking within 15 ft of a hydrant (CVC 22514)' : 'No stopping any time'],
         ['Basis', p.basis === 'estimated' ? 'Estimated from a rule, not seen as paint' : p.basis === 'agency_record' ? 'LADOT record' : sentence(p.basis)],
-        ['Position', p.geom_basis === 'curb_line' ? 'Drawn on the curb line' : '']]};
+        ['Position', p.geom_basis === 'curb_line' ? (p.offset_ft ? `${p.offset_ft} ft into the sidewalk from the curb line` : 'On the curb line') : '']]};
     case 'pasadena_curb_markings': return {title: `${sentence(p.curb_color || p.color || p.kind || 'Painted')} curb`, sub: 'Pasadena', rows: [['Length', feet(p.len_ft ?? p.CURB_LENGTH ?? p.length)], ['Note', 'City pilot inventory. The posted sign governs.']]};
     case 'parking_restrictions': return {title: /sweep/.test(kind) ? 'Street sweeping restriction' : /ppd/.test(kind) ? 'Permit parking district' : /tans/.test(kind) ? 'Tow away, no stopping' : 'Metered parking',
       sub: sentence(p.label), rows: [['Block', streetCase(p.blockface || p.street)], ['Spaces', p.spaces], ['Rate', p.rate], ['Time limit', p.limit], ['Hours', p.policy], ['Permit district', p.ppd], ['Length', feet(p.len_ft)]]};

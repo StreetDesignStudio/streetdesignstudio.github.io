@@ -57,7 +57,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r1/red_curbs_la_curbline.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r2/red_curbs_la_curbline.pmtiles",
           "sourceLayer": "red_curb",
           "geom": "line",
           "minzoom": 15,
@@ -66,8 +66,8 @@
           "width": 3.0,
           "zoomWidth": true,
           "opacity": 0.95,
-          "sha256": "4d0d4a1b549dc82eddc9d3ac190f66abcd2c1251b2fc3dcc1df2e12c9af7d934",
-          "bytes": 18491184,
+          "sha256": "778cd7aed27fb22f6673a0b00a5d49184e47aa64973adc3f5e94571e8bed8273",
+          "bytes": 18853941,
           "bounds": [
             -118.6688,
             33.7015,
@@ -85,12 +85,12 @@
         "name": "LA GeoHub LADOT Red Curbs (BOE Curbs) + CVC §22514 Fire Hydrants + LADOT Bus Stops",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Red_Curbs_GC/FeatureServer/0"
       },
-      "sourceDate": "LADOT red curb records cut from the 2026-11-30 curb line (edition 2026-12-08-redcurb-r1)",
+      "sourceDate": "LADOT red curb records on the 2026-11-30 curb line, 0.75 ft into the sidewalk (edition 2026-12-08-redcurb-r2)",
       "extractedAt": "2026-12-08",
       "coverage": "City of Los Angeles: 1,942.6 mi LADOT red curb records, 266.5 mi hydrant zones and 108.2 mi bus zones, all on the curb line",
       "count": 286699,
       "countUnit": "red curb segments",
-      "description": "Red curb drawn on the curb line. Each LADOT red curb record is cut from the curb line the map draws, so the red sits on the curb. Hydrant (CVC 22514, 15 ft each side) and bus zone lengths come from a rule, not paint, and draw dashed.",
+      "description": "Red curb drawn 0.75 ft off the curb line into the sidewalk. Each LADOT red curb record is cut from the curb line the map draws. Hydrant (CVC 22514, 15 ft each side) and bus zone lengths come from a rule, not paint, and draw dashed.",
       "license": "Publisher terms apply; LA BOE / LADOT attribution retained",
       "warnings": [
         "Hydrant and bus zone red curb is estimated from a rule (basis = estimated). The posted sign and the paint govern.",
@@ -1639,12 +1639,12 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r1/pasadena_curb_markings_curbline.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r2/pasadena_curb_markings_curbline.pmtiles",
           "sourceLayer": "pasadena_curb_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "aefd72cc90f64e14f22e5e6b2f3991f32e9a25f259222e3dd8b6a5054ad7f558",
-          "bytes": 35695,
+          "sha256": "895098f77840349659016fbf238f8e7c8578376b9dbe2c4d57f084ab7cb2f8ec",
+          "bytes": 39150,
           "bounds": [
             -118.1635,
             34.1254,

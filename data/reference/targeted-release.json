@@ -1,56 +1,52 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2fca67454c2e3011863c65b726dbc3baa9cdf23d",
-  "purpose": "Map: red curb moves to edition 2026-12-08-redcurb-r1, cut from the drawn curb line so it sits on the curb. LADOT records draw solid, hydrant and bus zone estimates draw dashed, Pasadena curb markings draw in their own colours. Module token 20261208e. Adds the generator.",
+  "baseline_commit": "14eef56c852013c95db377f50bdf1bc437dc2766",
+  "purpose": "Map: red curb moves to edition 2026-12-08-redcurb-r2, 0.75 ft off the curb line into the sidewalk. Record card states the offset. Module token 20261208f. Adds the offset generator.",
   "changes": {
-    "data/reference/map-redcurb-patch-20261208e.json": {
+    "data/reference/map-redcurb-patch-20261208f.json": {
       "before": null,
-      "after": "63335d743759db5cbfc10ed72989fdcf87187551c0faf3b82bb378b5f9dbb3c5"
+      "after": "841dd83ec6202e3299b3e97274702d37d30abbdef4cc0f75d4390c36081417fa"
     },
     "data/reference/map/basemap-layers-20261206.json": {
-      "before": "a1d4004bf247f4ce34a9248fe3648089e4c6b9be6fd57ae4432c3a74323585b7",
-      "after": "7df9625f5fad9ac4d0260ed90528518b32b7d2c4dd67b53b10297a85e4ad806a"
+      "before": "7df9625f5fad9ac4d0260ed90528518b32b7d2c4dd67b53b10297a85e4ad806a",
+      "after": "811f9f6da4aae9b7356e021cf8914ec18c63d545a83a4cfe30f9314c45c29fbb"
     },
     "data/reference/targeted-release.json": {
-      "before": "1d83d7cd30da5b7ad4a6ad71ffd07b690c9e889d31cea2da685860cb7c1187c5",
+      "before": "11a3c3993ef96859c4e9a5accd0df42ca2ca54abc087ce4e5150a375f4d5753b",
       "after": "$manifest"
     },
-    "pipeline/asset_inventory/red_curb_curb_line.py": {
+    "pipeline/asset_inventory/red_curb_sidewalk_offset.py": {
       "before": null,
-      "after": "47bb2a79e269fda556281530e02c29bac136f98df48893761e59a437ef927ab5"
+      "after": "84da271be5fe19b4035eb464f89b40ba9bf894dc4babb107dd2acfa7566eb80b"
     },
     "public/js/map/data-utils.js": {
-      "before": "897f8989db80579d32144f76530c95d91f684871a0f94d15d2054caea2e5e749",
-      "after": "b2154a369f895f3cfea42f9bb128441be1b076c09ca200a10aba4db289fad1f1"
+      "before": "b2154a369f895f3cfea42f9bb128441be1b076c09ca200a10aba4db289fad1f1",
+      "after": "141edf78abeef8c09b1d2bf711feaf4cbce84d4bb0cf1b8c22d26cf36290a0ae"
     },
     "public/js/map/layers.js": {
-      "before": "7e9b1a31fd19f794762fcfb864dbb6bded5beb2d4fb9a204ea1acfb16a179406",
-      "after": "90cd4c97a4e0de3e6349b73a305b625f78a172fd8c65172a3b26d0a8925d82f5"
+      "before": "90cd4c97a4e0de3e6349b73a305b625f78a172fd8c65172a3b26d0a8925d82f5",
+      "after": "68096fe31dc12ed34768fdbbec86886a106e5eb3dbd1c9da3ef72e8ecac97392"
     },
     "public/js/map/main.js": {
-      "before": "226eaf09eb7f6bb83926fe18af0f3540b530afd503283aefc232e11a9ea71249",
-      "after": "a40d8831e0c27754ca9adcfd5ed34ad07d79c777772c94ed869bcb25135d43f7"
+      "before": "a40d8831e0c27754ca9adcfd5ed34ad07d79c777772c94ed869bcb25135d43f7",
+      "after": "56c2260998140c883c0aec54a6a3e7d9654de713e58c7317e9527b2cd30b112d"
     },
     "public/js/map/panel.js": {
-      "before": "40191131137f388e82d14749eb93223d2dde01fa3cde0cc4562375246c8975a7",
-      "after": "23e33a557e14218e25070d67f143051ee03d0b5d7ea4c2ce5908dfb983be3e4f"
-    },
-    "public/js/map/presentation.js": {
-      "before": "f0b9ba5961bffa9798a44ae7f358e22927e8a988bbf52ee4a04b1b5e148caffb",
-      "after": "4c8f1eb355cf3fafedc8d1c2a7946cc456dbfa13e47039652a68532251ac71fb"
+      "before": "23e33a557e14218e25070d67f143051ee03d0b5d7ea4c2ce5908dfb983be3e4f",
+      "after": "98c4a4bc5b329707be4a27b76eb7d3eeece48da58814d2a2aca29ed0468c3f63"
     },
     "public/js/map/reference-layers.js": {
-      "before": "1c4a0faa5f21e23d94def5e6acb41b585d37103700483f6d51f497b10df4e001",
-      "after": "03760ca52d99f699c3b8b171317db13300bf7ef78c0e48788900668ae8abf7f1"
+      "before": "03760ca52d99f699c3b8b171317db13300bf7ef78c0e48788900668ae8abf7f1",
+      "after": "f824244d943fb537725dd6fd122f01bf3a69d5e8db357b3c20260b65c0c4c10e"
     },
     "public/js/map/selection-card.js": {
-      "before": "74bdacf88854013cf826f8c640629624ea7ab2b0f29667a5dcdf413a26f11c13",
-      "after": "11bc6b6522ed9695caa8e446e613842415c001ffd1fa50d53282f1f7d9b24eb6"
+      "before": "11bc6b6522ed9695caa8e446e613842415c001ffd1fa50d53282f1f7d9b24eb6",
+      "after": "593ac88ab149b4d51265c77abdedeece55cef9b97d439d6c1ef7f0d160e40b6c"
     },
     "src/map/unified.html": {
-      "before": "52c024eca4e06abb5de92a1988ac696de43bbe855f4e767f748588e499e7203b",
-      "after": "01b118e33ef6b2dbcc3a22184a8632962bf26074717f036771ca6e55503bf0ba"
+      "before": "01b118e33ef6b2dbcc3a22184a8632962bf26074717f036771ca6e55503bf0ba",
+      "after": "c7d4973b9e880e39c07675d403c37f827a0e36195777fa5c00d2bb520526ab2c"
     }
   },
   "operations": [
@@ -61,7 +57,6 @@
         "public/js/map/layers.js",
         "public/js/map/main.js",
         "public/js/map/panel.js",
-        "public/js/map/presentation.js",
         "public/js/map/reference-layers.js",
         "public/js/map/selection-card.js"
       ]
@@ -77,8 +72,8 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-redcurb-patch-20261208e.json"
+      "source": "data/reference/map-redcurb-patch-20261208f.json"
     }
   ],
-  "checksum": "87dde7183a02b10ab221f647cb8852f43578bb6365ec85017c2be634d91fc5b2"
+  "checksum": "232742a0b4be5f56ea67099668f98e2278dfcb30212e148ffe151822780c1669"
 }
