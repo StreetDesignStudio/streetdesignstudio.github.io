@@ -1,111 +1,43 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "3176953731c73ac1def04dcac7bc7d693a8866cc",
-  "purpose": "Map layer index: the Burbank and Pasadena base map moves from edition 2026-12-08-burpas-r1 to 2026-12-08-burpas-r2 (more pavement markings read from the 2020 county aerial, school crosswalks drawn yellow), with one module version 20261208d for all shared map files.",
+  "baseline_commit": "ad707df2249d34308af6c85a352d52944a2a2916",
+  "purpose": "Map layer index: the Burbank and Pasadena base map moves from edition 2026-12-08-burpas-r2 to 2026-12-08-burpas-r3 (round 3 pavement marking pass: more stop bars, arrows and legends, fewer stray lane lines), with the generator code that built it.",
   "changes": {
-    "data/reference/map-burpas-patch-20261208d.json": {
-      "before": null,
-      "after": "4cabf2f3e8a7c8146d64714a25af8d238d7b7e0f90135eba1b19bd2730b60117"
-    },
     "data/reference/map/basemap-layers-20261206.json": {
-      "before": "5e6e1760789bedfb6140d07eb7fff22a4e75fae73641a1778e5dd18fadfdba58",
-      "after": "1f61a8287ebe57b28040844f72620ff6df09d973d06d838c34fb16556a679b4b"
+      "before": "1f61a8287ebe57b28040844f72620ff6df09d973d06d838c34fb16556a679b4b",
+      "after": "a1d4004bf247f4ce34a9248fe3648089e4c6b9be6fd57ae4432c3a74323585b7"
     },
     "data/reference/targeted-release.json": {
-      "before": "8a43f040e56cb2dede03a0e697350ab6288c7f241c05d6e5e4ed8f88d50efa26",
+      "before": "18cad164bc190eaa7eab4d77b63e05add01886a9b20cb96effb4d7a04c9efcde",
       "after": "$manifest"
     },
-    "public/js/map/data-utils.js": {
-      "before": "5a9221dc0668a2ba871d88ca4fcb119f8fed1e83532a5b6b624f1ae2e4381c78",
-      "after": "897f8989db80579d32144f76530c95d91f684871a0f94d15d2054caea2e5e749"
-    },
-    "public/js/map/layers.js": {
-      "before": "17204f100afc10d104d67e01723b98e46c3cde1f04438a6895f9a63413497791",
-      "after": "7e9b1a31fd19f794762fcfb864dbb6bded5beb2d4fb9a204ea1acfb16a179406"
-    },
-    "public/js/map/main.js": {
-      "before": "8cfe3542cdd1aa6f5854034a87e9ebd04f5a6bb99337140799cfdaebc1d5b987",
-      "after": "226eaf09eb7f6bb83926fe18af0f3540b530afd503283aefc232e11a9ea71249"
-    },
-    "public/js/map/panel.js": {
-      "before": "03390be0f0a5526338df47c6b402ab0346bc268672e75bfe112a8cb6ea565c99",
-      "after": "40191131137f388e82d14749eb93223d2dde01fa3cde0cc4562375246c8975a7"
-    },
-    "public/js/map/presentation.js": {
-      "before": "b4e98c1ef1e57b55e3a84947d816f7dd98941aa15a1e94c72717adf61c01c9bb",
-      "after": "f0b9ba5961bffa9798a44ae7f358e22927e8a988bbf52ee4a04b1b5e148caffb"
-    },
-    "public/js/map/reference-layers.js": {
-      "before": "6b187a6cd0bd4afec003129e6807c3cd48326840fea040e36f5564ac48b4cb8f",
-      "after": "1c4a0faa5f21e23d94def5e6acb41b585d37103700483f6d51f497b10df4e001"
-    },
-    "public/js/map/selection-card.js": {
-      "before": "49e6bceeb097fdbb410ee736149718d34b4e2265925306c8ae90c4c46fde18db",
-      "after": "74bdacf88854013cf826f8c640629624ea7ab2b0f29667a5dcdf413a26f11c13"
-    },
-    "src/map/unified.html": {
-      "before": "7a8859e648b2a656640b8569badbbc48cac4c838fd4db9116471e8df0f12cfb5",
-      "after": "52c024eca4e06abb5de92a1988ac696de43bbe855f4e767f748588e499e7203b"
-    },
-    "pipeline/curb_recon/cad_export.py": {
-      "before": "c4de780879dc0adef10ea41ee8e9080c4010d0d41f282f8ecb9cbe3a181db242",
-      "after": "f280901c9b85e638c665bb74fc48c66d021a11233ed84c2022afb019050c8e8a"
-    },
-    "pipeline/curb_recon/detectors.py": {
-      "before": "4c1460abe9b6a8ea776377a6716d1b821720f01aee746e2543fdcf02ccc80cdd",
-      "after": "f72be2b497902d5602bd9167a5a2761bed5b342e8b53ad0621e8c09f87a29245"
-    },
     "pipeline/curb_recon/error_audit.py": {
-      "before": null,
-      "after": "86ab88b0379644cef5128b715233436308f42a001922198837131c477ee49bd1"
+      "before": "86ab88b0379644cef5128b715233436308f42a001922198837131c477ee49bd1",
+      "after": "f95adc64c93cd4eb4a3dda7a281d61af4a2faa22b670423d275616c8e19926fe"
     },
     "pipeline/curb_recon/legends_and_arrows.py": {
-      "before": null,
-      "after": "631613ec0e6d8a0e427b84ada2f90bec4dc3e65fa7cad16bfe4e7d3e05496125"
+      "before": "631613ec0e6d8a0e427b84ada2f90bec4dc3e65fa7cad16bfe4e7d3e05496125",
+      "after": "cf6926b79dcb323ebd6cbc4a93531b72f4e64717bb9aaec7a6cd7dc485efbf88"
     },
     "pipeline/curb_recon/marking_topology.py": {
-      "before": null,
-      "after": "1e7d4d236b32f2108a09cd595460a94ab95ff03f536cddc5cb27081be1f1a765"
+      "before": "1e7d4d236b32f2108a09cd595460a94ab95ff03f536cddc5cb27081be1f1a765",
+      "after": "447f89719e6e617b89be8a01f2d82b6eb9b0b4ccf548aa073f1790214cc10b32"
     },
     "pipeline/curb_recon/markings_and_assets.py": {
-      "before": "b1bf197298ba0d81ff8565c656cd7938b4600ce8c5230e278e3285d8cb4b19cf",
-      "after": "4510674d56588f5dd864e6f08ecd7f1071251f5831974a96fe8f09846418513c"
-    },
-    "pipeline/curb_recon/publish.py": {
-      "before": "7bce71dfcd7ddb5d0cbb4d1568896fa527beb2947fbeb8c8d0bb31be839272f5",
-      "after": "c0345c9f45427df688ed64f2331e6fb63530e6ff34b6bb78fc965878dd41075d"
+      "before": "4510674d56588f5dd864e6f08ecd7f1071251f5831974a96fe8f09846418513c",
+      "after": "f92893ad35077bf6a3f2c31440404ea3decb5714e4524e542fce645a26fe94bf"
     },
     "pipeline/curb_recon/runner.py": {
-      "before": "475616d9411d52f79f4682aaa2f3fd980be70ef5adb6b31eaf1978dc55ce93e8",
-      "after": "f4fc0226f708c17e77861e39e1f7f8a4045efa9633560c949c4def7fb9a45f1c"
-    },
-    "pipeline/curb_recon/streetview_verify.py": {
-      "before": "7737d401e5c65ea094cbe6689d843c598b25534bce53912f5b98aa931e2c42c3",
-      "after": "6f9f3dd91f7a8441528599944dea6e02199efd6973e27fc20d0da48e3bd7b171"
+      "before": "f4fc0226f708c17e77861e39e1f7f8a4045efa9633560c949c4def7fb9a45f1c",
+      "after": "2b3874a1b02835c4863aea954ff9c8ae02a86d818150f8a15fa2d2f58e594a6b"
     },
     "pipeline/curb_recon/test_curb_recon.py": {
-      "before": "a38988ead095f2fe81d9b1de5d517cdaec88856a856ba2de76745c73eb723326",
-      "after": "19fc656210606c00e220f728f5ec0b3dbefffd2d1b1db63b1be5cb0805ce4cb3"
-    },
-    "pipeline/jurisdictions/base.py": {
-      "before": "1bc4ad6600cfd271fb6d7a27edaa8aa71a71dd41620fbc43d2fc52023823b422",
-      "after": "e19616b1a9b07473bcf6be07e4afe3fe35b19f12e364bfb7eefac927b5da8973"
+      "before": "19fc656210606c00e220f728f5ec0b3dbefffd2d1b1db63b1be5cb0805ce4cb3",
+      "after": "0becc80e0cb4f076ac4984f5e7719221020e4aae93663ff553c049011ec93576"
     }
   },
   "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/js/map/data-utils.js",
-        "public/js/map/layers.js",
-        "public/js/map/main.js",
-        "public/js/map/panel.js",
-        "public/js/map/presentation.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/selection-card.js"
-      ]
-    },
     {
       "type": "copy_files",
       "files": [
@@ -114,11 +46,7 @@
           "path": "data/basemap-layers.json"
         }
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/map-burpas-patch-20261208d.json"
     }
   ],
-  "checksum": "8a83274e70736345da058e6e535273b2fe5cc4b77dd3e3377b07c6dde783e653"
+  "checksum": "14ca1814eb46a772c40a437f48d3f7a397ac2c53793e7d5abf1cb0ff1594d018"
 }

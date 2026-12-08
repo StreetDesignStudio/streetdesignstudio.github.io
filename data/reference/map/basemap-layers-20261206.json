@@ -1937,26 +1937,26 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r2",
+      "edition": "2026-12-08-burpas-r3",
       "sourceLayers": [
         "curb_recon",
         "medians_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r3",
       "count": 28598,
       "countUnit": "curb segments",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/curb_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/curb_recon.pmtiles",
           "sourceLayer": "curb_recon",
           "minzoom": 12,
           "maxzoom": 16,
-          "sha256": "934b87c162ef825aa412acbdeded7c4d8044292f8cd93d5a8d541a7705da42fc",
-          "bytes": 29820870,
+          "sha256": "e110e881dbf161d96b9677d3f8c1de25e2c55d2b5310b090b7057f8d5a41ec49",
+          "bytes": 29820869,
           "bounds": [
             -118.370465,
             34.11724,
@@ -1965,11 +1965,11 @@
           ]
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/medians_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/medians_recon.pmtiles",
           "sourceLayer": "medians_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "54ff3db3c2c219ed0e55c074d07786d3b0e30d33423d503c45ec523b4b3cff7f",
+          "sha256": "fddc3ba2c5c0a5ff2a6d8f9ca836ba76fe1b879da2a100ce70681a0405972016",
           "bytes": 517371,
           "bounds": [
             -118.356043,
@@ -1989,24 +1989,24 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r2",
+      "edition": "2026-12-08-burpas-r3",
       "sourceLayers": [
         "back_sidewalk_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r3",
       "count": 9852,
       "countUnit": "segments",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/back_sidewalk_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/back_sidewalk_recon.pmtiles",
           "sourceLayer": "back_sidewalk_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "9aff13274da3abc767b81ea83685dd6b6c7587776f6929401cf4874739574a18",
+          "sha256": "ba0f7426294094c88e286d39e841373c3d162fc8cd1a4b00b874bf8234179981",
           "bytes": 2013901,
           "bounds": [
             -118.370505,
@@ -2026,25 +2026,25 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r2",
+      "edition": "2026-12-08-burpas-r3",
       "sourceLayers": [
         "driveways_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
-      "count": 7592,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r3",
+      "count": 7598,
       "countUnit": "driveways",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/driveways_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/driveways_recon.pmtiles",
           "sourceLayer": "driveways_recon",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "b2b643898e8092247b61bd824b4bf9da5069f0f7afcf2432a405d94378345013",
-          "bytes": 1164044,
+          "sha256": "efa4c557696d28f9e4fdbd2415e561e9f3e94be8f0306879aad4ee6d81b48770",
+          "bytes": 1163358,
           "bounds": [
             -118.37048,
             34.117417,
@@ -2063,25 +2063,25 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r2",
+      "edition": "2026-12-08-burpas-r3",
       "sourceLayers": [
         "ramps_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
-      "count": 5658,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r3",
+      "count": 5701,
       "countUnit": "curb ramps",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/ramps_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/ramps_recon.pmtiles",
           "sourceLayer": "ramps_recon",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "3abc7ae57be09064d6d57fb6042fa3f8db64b74d765056cac2888013cbe22c53",
-          "bytes": 1772184,
+          "sha256": "75f19a37275b38738b0b83733535f458bae316dfd8539b656dc598b06d981ca5",
+          "bytes": 1745235,
           "bounds": [
             -118.370195,
             34.117897,
@@ -2100,29 +2100,29 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r2",
+      "edition": "2026-12-08-burpas-r3",
       "sourceLayers": [
         "markings_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
-      "count": 13812,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r3",
+      "count": 8761,
       "countUnit": "markings",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/markings_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3/markings_recon.pmtiles",
           "sourceLayer": "markings_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "4eba458a70a4803428e3fb5ec7d2e24ab351417406a821c493a90e7ce45251f0",
-          "bytes": 4529684,
+          "sha256": "1fac57b3eadb6601654e707cbe991a1ac7d3e79ad48c855c43f08da25c446ef9",
+          "bytes": 3200071,
           "bounds": [
-            -118.370433,
-            34.117309,
-            -118.066127,
+            -118.37043,
+            34.117269,
+            -118.067854,
             34.221746
           ]
         }
