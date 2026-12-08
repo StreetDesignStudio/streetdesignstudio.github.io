@@ -33,7 +33,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -109,7 +109,7 @@
       ],
       "color": "#DC2626",
       "source": {
-        "name": "LA GeoHub LADOT Red Curbs (BOE Curbs) + CVC \u00a722514 Fire Hydrants + LADOT Bus Stops",
+        "name": "LA GeoHub LADOT Red Curbs (BOE Curbs) + CVC §22514 Fire Hydrants + LADOT Bus Stops",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Red_Curbs_GC/FeatureServer/0"
       },
       "sourceDate": "2026-12-06 red curb on the LA BOE curb face; bus zones from the 2026-12-07 rebuild",
@@ -120,7 +120,7 @@
       "description": "Red curb as first published on 2026-12-06 (259,254 segments on the LA BOE curb face: LADOT cited red curb, CVC 22514 hydrant zones, bus zones). The 2026-12-07 rebuild on the curb spine dropped the layer to 149,709 segments, so the earlier file is drawn for all kinds and the rebuild only for bus zones, where it has more coverage.",
       "license": "Publisher terms apply; LA BOE / LADOT attribution retained",
       "warnings": [
-        "Combines LADOT red-curb enforcement BOE curb segments with statutory CVC \u00a722514 hydrant and bus-zone red curbs; inspect the `src` field to distinguish observed vs statutory zones.",
+        "Combines LADOT red-curb enforcement BOE curb segments with statutory CVC §22514 hydrant and bus-zone red curbs; inspect the `src` field to distinguish observed vs statutory zones.",
         "Bus zone red curb can appear in both files; counts in a view summary can include both."
       ],
       "width": 3.0
@@ -509,7 +509,7 @@
     },
     {
       "id": "driveways",
-      "name": "Driveways (90\u00b0 full-depth + LADOT X)",
+      "name": "Driveways (90° full-depth + LADOT X)",
       "category": "Engineering references",
       "geom": "line",
       "tiles": [
@@ -573,7 +573,7 @@
         "name": "City of LA BOE Driveways [325] (379,525) + LA BOE Driveway Sides (104,076) + LA BOE Alley Sidewalks [323] (4,215) + Mapillary v4 3D Driveways (58,135)",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2026-12-07 R3 straight-curb [Curb, BSW]-contained 90\u00b0 driveways",
+      "sourceDate": "2026-12-07 R3 straight-curb [Curb, BSW]-contained 90° driveways",
       "extractedAt": "2026-12-07",
       "coverage": "Primarily City of Los Angeles mapped coverage",
       "downloads": {
@@ -1065,7 +1065,7 @@
       "description": "Rule R7 hard ROW-zoned LA street, transit & safety assets (1,030,954 verified assets): 259,393 parkway-zoned traffic/parking signs, 150,543 parkway utility poles, 212,883 parkway streetlights, 158,625 sewer manholes (MH), 70,337 curb-flush catch basins (CB), 57,060 mid-road storm manholes (SD-MH), 59,767 parkway fire hydrants, 17,452 clustered corner signal pole assemblies (from 44,505 3D head sightings), 7,805 corner ped signals, 10,922 benches, 9,319 Metro+DASH stops, 8,665 meters, and 5,516 cabinets. Zero roadside assets in live travel lanes or private parcels.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
-        "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty.",
+        "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10–25 ft monocular SfM triangulation uncertainty.",
         "All 60,767 LADWP fire hydrants are enforced strictly between curb face and back of sidewalk, cleared outside driveway aprons, and tagged honestly in v: gsv_mly_cv (166), gsv_cv (3,342), mly_3d (11,494), gsv_veh_occ (677), gsv_unconfirmed (4,986), gsv_meta_only (38,764), ladwp_parkway (1,338). Raw Street View imagery was processed in memory and discarded."
       ],
       "tiles": [
@@ -1226,7 +1226,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -1270,7 +1270,7 @@
         "name": "LA BOE mapped areas",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
       },
-      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "sourceDate": "2014 imagery · digitized 2017",
       "extractedAt": "2026-11-30",
       "coverage": "City of Los Angeles mapped coverage",
       "downloads": {
@@ -1825,7 +1825,7 @@
         "name": "NOAA LARIAC LiDAR",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -1870,7 +1870,7 @@
         "name": "NOAA LARIAC DEM",
         "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
       },
-      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "sourceDate": "2015–2016 collection; see individual tile metadata",
       "extractedAt": "2026-11-30",
       "coverage": "Los Angeles County published tile index",
       "downloads": {
@@ -1937,45 +1937,45 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r1",
+      "edition": "2026-12-08-burpas-r2",
       "sourceLayers": [
         "curb_recon",
         "medians_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r1",
-      "count": 26497,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "count": 28598,
       "countUnit": "curb segments",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/curb_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/curb_recon.pmtiles",
           "sourceLayer": "curb_recon",
           "minzoom": 12,
           "maxzoom": 16,
-          "sha256": "c629e3f4f0362c5ef382de130daf2314f7a77f2c0f26b78d08ff451cbe1a1a83",
-          "bytes": 27376662,
+          "sha256": "934b87c162ef825aa412acbdeded7c4d8044292f8cd93d5a8d541a7705da42fc",
+          "bytes": 29820870,
           "bounds": [
-            -118.370463,
-            34.117254,
+            -118.370465,
+            34.11724,
             -118.066061,
-            34.233888
+            34.236576
           ]
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/medians_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/medians_recon.pmtiles",
           "sourceLayer": "medians_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "8420742046af295f79f67ad4d2d36cff6944df39187559900eddf41e7c48757a",
-          "bytes": 919064,
+          "sha256": "54ff3db3c2c219ed0e55c074d07786d3b0e30d33423d503c45ec523b4b3cff7f",
+          "bytes": 517371,
           "bounds": [
-            -118.362496,
-            34.119088,
-            -118.073295,
-            34.201274
+            -118.356043,
+            34.13119,
+            -118.081354,
+            34.198153
           ]
         }
       ],
@@ -1989,30 +1989,30 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r1",
+      "edition": "2026-12-08-burpas-r2",
       "sourceLayers": [
         "back_sidewalk_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r1",
-      "count": 11386,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "count": 9852,
       "countUnit": "segments",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/back_sidewalk_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/back_sidewalk_recon.pmtiles",
           "sourceLayer": "back_sidewalk_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "09acf476264cff616078e6c891bc166a2ee4503b81a0c517299ec5b813324a9a",
-          "bytes": 2207509,
+          "sha256": "9aff13274da3abc767b81ea83685dd6b6c7587776f6929401cf4874739574a18",
+          "bytes": 2013901,
           "bounds": [
-            -118.370514,
-            34.117325,
+            -118.370505,
+            34.117368,
             -118.066044,
-            34.219779
+            34.221788
           ]
         }
       ],
@@ -2026,30 +2026,30 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r1",
+      "edition": "2026-12-08-burpas-r2",
       "sourceLayers": [
         "driveways_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r1",
-      "count": 18203,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "count": 7592,
       "countUnit": "driveways",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/driveways_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/driveways_recon.pmtiles",
           "sourceLayer": "driveways_recon",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "d8eecbf7975ad1a1af637cadf5eea859d37c63935b1cc5a24f8f42ad4a55562f",
-          "bytes": 2252721,
+          "sha256": "b2b643898e8092247b61bd824b4bf9da5069f0f7afcf2432a405d94378345013",
+          "bytes": 1164044,
           "bounds": [
-            -118.370476,
-            34.117437,
-            -118.066055,
-            34.219758
+            -118.37048,
+            34.117417,
+            -118.066364,
+            34.221707
           ]
         }
       ],
@@ -2063,30 +2063,30 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r1",
+      "edition": "2026-12-08-burpas-r2",
       "sourceLayers": [
         "ramps_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r1",
-      "count": 3231,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "count": 5658,
       "countUnit": "curb ramps",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/ramps_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/ramps_recon.pmtiles",
           "sourceLayer": "ramps_recon",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "d00308a7c1c486091b5923152cc350a4513ef2e9a2afd9b582362af929936d6d",
-          "bytes": 1209927,
+          "sha256": "3abc7ae57be09064d6d57fb6042fa3f8db64b74d765056cac2888013cbe22c53",
+          "bytes": 1772184,
           "bounds": [
-            -118.370193,
-            34.117977,
-            -118.06618,
-            34.214462
+            -118.370195,
+            34.117897,
+            -118.066197,
+            34.216272
           ]
         }
       ],
@@ -2100,30 +2100,30 @@
       "status": "ready",
       "source": {
         "name": "Los Angeles County LARIAC6 aerial imagery (winter 2020), read by image recognition, with street-level confirmation",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/manifest.json"
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/manifest.json"
       },
       "extractedAt": "2026-12-08",
       "coverage": "City of Burbank and City of Pasadena",
-      "edition": "2026-12-08-burpas-r1",
+      "edition": "2026-12-08-burpas-r2",
       "sourceLayers": [
         "markings_recon"
       ],
-      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r1",
-      "count": 2613,
+      "sourceDate": "2020-02 aerial imagery, edition 2026-12-08-burpas-r2",
+      "count": 13812,
       "countUnit": "markings",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r1/markings_recon.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r2/markings_recon.pmtiles",
           "sourceLayer": "markings_recon",
           "minzoom": 13,
           "maxzoom": 16,
-          "sha256": "bdef4029f90600bef41c73115c070fbeaeef6a41019cb3c85c5fa67fcf95d347",
-          "bytes": 1248695,
+          "sha256": "4eba458a70a4803428e3fb5ec7d2e24ab351417406a821c493a90e7ce45251f0",
+          "bytes": 4529684,
           "bounds": [
-            -118.363043,
-            34.117959,
-            -118.06787,
-            34.221527
+            -118.370433,
+            34.117309,
+            -118.066127,
+            34.221746
           ]
         }
       ],
