@@ -104,30 +104,105 @@ function flattenGeometry(geometry) {
   }
 }
 
+const BASEMAP_LAYER_MAP = Object.freeze({
+  curb_face: { layer: 'E-CURB', aci: 8, plot: true },
+  curb_return: { layer: 'E-CURB', aci: 8, plot: true },
+  median: { layer: 'E-CURB', aci: 8, plot: true },
+  island: { layer: 'E-CURB', aci: 8, plot: true },
+  curb_ramp: { layer: 'E-CURB', aci: 8, plot: true },
+  driveway_opening: { layer: 'E-DRWY', aci: 8, plot: true },
+  double_yellow: { layer: 'E-STRP-CNTR', aci: 8, plot: true },
+  dashed_yellow: { layer: 'E-STRP-CNTR', aci: 8, plot: true },
+  centerline: { layer: 'E-STRP-CNTR', aci: 8, plot: true },
+  lane_line: { layer: 'E-STRP-LANE', aci: 8, plot: true },
+  edge_line: { layer: 'E-STRP-EDGE', aci: 8, plot: true },
+  bike_lane: { layer: 'E-STRP-BIKE', aci: 8, plot: true },
+  bus_lane: { layer: 'E-STRP-BUS', aci: 8, plot: true },
+  crosswalk: { layer: 'E-PMARK-XWLK', aci: 8, plot: true },
+  stop_bar: { layer: 'E-PMARK-STOP', aci: 8, plot: true },
+  limit_line: { layer: 'E-PMARK-STOP', aci: 8, plot: true },
+  parking: { layer: 'E-PMARK-PARK', aci: 8, plot: true },
+  curb_paint: { layer: 'E-PMARK-CURB', aci: 8, plot: true },
+  legend: { layer: 'E-PMARK', aci: 8, plot: true },
+  back_sidewalk: { layer: 'E-SITE', aci: 8, plot: true },
+  review: { layer: 'NOPLOT-REVIEW', aci: 6, plot: false },
+  guide: { layer: 'NOPLOT', aci: 8, plot: false },
+});
+
+function canonicalBasemapLayer(feature, layerId) {
+  const isRecon = typeof layerId === 'string' && /_recon\b/i.test(layerId);
+  if (!isRecon) return null;
+  const p = feature?.properties || {};
+  if (p.verification === 'flagged' || p.verification_state === 'conflicting') {
+    return BASEMAP_LAYER_MAP.review;
+  }
+  const key = String(p.marking_type || p.feature_class || '').toLowerCase();
+  if (Object.hasOwn(BASEMAP_LAYER_MAP, key)) return BASEMAP_LAYER_MAP[key];
+  if (/curb_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.curb_face;
+  if (/driveways_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.driveway_opening;
+  if (/curb_ramps_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.curb_ramp;
+  if (/sidewalks_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.back_sidewalk;
+  if (/markings_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.legend;
+  if (/coverage_recon/i.test(layerId)) return BASEMAP_LAYER_MAP.guide;
+  return null;
+}
+
+function nativeReconEntity(feature, unitCode) {
+  const p = feature?.properties || {};
+  if (unitCode !== 21) return null;
+  if (p.primitive === 'arc') {
+    const cx = Number(p.center_x_2229), cy = Number(p.center_y_2229), r = Number(p.radius_ft);
+    const sa = Number(p.start_angle_deg), ea = Number(p.end_angle_deg);
+    if ([cx, cy, r, sa, ea].every(Number.isFinite) && r > 0.5 && r < 5000) {
+      const a0 = sa * Math.PI / 180, a1 = ea * Math.PI / 180;
+      const pts = [[cx + r * Math.cos(a0), cy + r * Math.sin(a0)], [cx + r * Math.cos(a1), cy + r * Math.sin(a1)]];
+      return { type: 'ARC', center: [cx, cy], radius: r, startAngle: sa, endAngle: ea, points: pts, closed: false };
+    }
+  }
+  if (p.primitive === 'line') {
+    const x0 = Number(p.p0_x_2229), y0 = Number(p.p0_y_2229), x1 = Number(p.p1_x_2229), y1 = Number(p.p1_y_2229);
+    if ([x0, y0, x1, y1].every(Number.isFinite) && (x0 !== x1 || y0 !== y1)) {
+      return { type: 'LINE', points: [[x0, y0], [x1, y1]], closed: false };
+    }
+  }
+  return null;
+}
+
 /**
  * Write projected GeoJSON as a full, georeferenced R2000 DXF.
- * Layer names are the deterministic CAD-safe names supplied by cad-geometry.js.
- * Projection and clipping are deliberately outside this module.
+ * Layer names are the deterministic CAD-safe names supplied by cad-geometry.js,
+ * or canonical data/reference/basemap/layer-map.json layers for aerial-reconstructed layers.
+ * Curb returns export as ONE native ARC entity; straight curb runs export as 2-vertex LINE entities.
  */
 export function createMapDxf({layers,units,crs,bounds,title='Street Design Studio map export'}={}) {
   const unitCode=UNIT_CODES[units || crs?.units];
   if (!unitCode) throw Error('Select an explicit projected CAD coordinate system and units.');
   if (!Array.isArray(layers) || !layers.length) throw Error('Select at least one map layer to export.');
-  const names=new Set(['0','DEFPOINTS']), entities=[], layerRecords=[];
+  const names=new Set(['0','DEFPOINTS']), entities=[], layerRecords=[], layerByName=new Map();
   const extents=[Infinity,Infinity,-Infinity,-Infinity];
   let totalVertices=0;
+  const ensureLayer=(id,name,aciColor,plot=true)=>{
+    const key=name.toUpperCase();
+    if (layerByName.has(key)) return layerByName.get(key);
+    names.add(key);
+    const row={id,name,aciColor,plot,features:0,entities:0,vertices:0};
+    layerRecords.push(row);
+    layerByName.set(key,row);
+    return row;
+  };
   for (const layer of layers) {
     const name=String(layer.name || '').trim();
     if (!name || name.length>255 || BAD_LAYER.test(name) || names.has(name.toUpperCase())) {
       throw Error('The map contains an invalid or duplicate CAD layer name: '+name+'.');
     }
-    names.add(name.toUpperCase());
-    const row={id:String(layer.id || name),name,aciColor:closestAci(layer.color),features:0,entities:0,vertices:0};
-    layerRecords.push(row);
+    const defaultRow=ensureLayer(String(layer.id || name),name,closestAci(layer.color),true);
     for (const feature of layer.features || []) {
-      const parts=flattenGeometry(feature.type==='Feature'?feature.geometry:feature);
+      const mapped=canonicalBasemapLayer(feature, layer.id);
+      const targetRow=mapped ? ensureLayer(String(layer.id || mapped.layer), mapped.layer, mapped.aci, mapped.plot) : defaultRow;
+      const native=nativeReconEntity(feature, unitCode);
+      const parts=native ? [native] : flattenGeometry(feature.type==='Feature'?feature.geometry:feature);
       if (!parts.length) continue;
-      row.features++;
+      targetRow.features++;
       for (const part of parts) {
         if (entities.length+1>MAX_ENTITIES || totalVertices+part.points.length>MAX_VERTICES) {
           throw Error('The selected data exceeds the CAD export limit. Select a smaller area or fewer layers.');
@@ -136,8 +211,8 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
           extents[0]=Math.min(extents[0],x);extents[1]=Math.min(extents[1],y);
           extents[2]=Math.max(extents[2],x);extents[3]=Math.max(extents[3],y);
         }
-        entities.push({...part,layer:row,feature});
-        row.entities++;row.vertices+=part.points.length;totalVertices+=part.points.length;
+        entities.push({...part,layer:targetRow,feature});
+        targetRow.entities++;targetRow.vertices+=part.points.length;totalVertices+=part.points.length;
       }
     }
   }
@@ -152,12 +227,12 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
   const provenance=(feature,layer)=>{
     const p=feature.properties || {};
     const id=feature.id ?? p.id ?? p.feature_id ?? p.osm_id ?? p.OBJECTID ?? p.objectid;
-    const source=p.source ?? p.source_id ?? p.dataset ?? p.source_dataset;
+    const source=p.source_image ?? p.source ?? p.source_id ?? p.dataset ?? p.source_dataset;
     const values=['layer='+layer.id,'crs='+(typeof crs==='string'?crs:crs?.code || '')];
     if (id!==undefined && id!==null) values.push('feature='+String(id));
     if (source!==undefined && source!==null && typeof source!=='object') values.push('source='+String(source));
-    // XDATA strings are bounded to 255 encoded bytes. Raw arbitrary properties
-    // are not copied into the drawing or interpreted as DXF tags.
+    if (p.jurisdiction) values.push('jurisdiction='+String(p.jurisdiction));
+    if (p.grade) values.push('grade='+String(p.grade));
     return pairs(1001,APPID)+values.map(value=>pairs(1000,boundedCadString(value))).join('');
   };
   for (const entity of entities) {
@@ -165,12 +240,21 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
     if (entity.type==='POINT') {
       const [x,y]=entity.points[0];
       model.push(common+pairs(100,'AcDbPoint',10,number(x),20,number(y),30,0)+provenance(entity.feature,entity.layer));
+    } else if (entity.type==='LINE') {
+      const [[x0,y0],[x1,y1]]=entity.points;
+      model.push(common+pairs(100,'AcDbLine',10,number(x0),20,number(y0),30,0,11,number(x1),21,number(y1),31,0)+provenance(entity.feature,entity.layer));
+    } else if (entity.type==='ARC') {
+      const [cx,cy]=entity.center;
+      model.push(common+pairs(100,'AcDbCircle',10,number(cx),20,number(cy),30,0,40,number(entity.radius),100,'AcDbArc',50,number(entity.startAngle),51,number(entity.endAngle))+provenance(entity.feature,entity.layer));
     } else {
       model.push(common+pairs(100,'AcDbPolyline',90,entity.points.length,70,entity.closed?1:0,38,0)+
         entity.points.map(([x,y])=>pairs(10,number(x),20,number(y))).join('')+provenance(entity.feature,entity.layer));
     }
   }
-  const layerTags=layerRecords.map(layer=>symbol('LAYER',handle(),LAYER_TABLE_HANDLE,'AcDbLayerTableRecord',layer.name,70,0,62,layer.aciColor,6,'Continuous',370,-3,390,PLOTSTYLE_HANDLE)).join('');
+  const layerTags=layerRecords.map(layer=>{
+    const extra=layer.plot===false?[290,0]:[];
+    return symbol('LAYER',handle(),LAYER_TABLE_HANDLE,'AcDbLayerTableRecord',layer.name,70,0,62,layer.aciColor,6,'Continuous',...extra,370,-3,390,PLOTSTYLE_HANDLE);
+  }).join('');
   const [minX,minY,maxX,maxY]=extents;
   const width=Math.max(maxX-minX,1), height=Math.max(maxY-minY,1);
   const values={MINX:number(minX),MINY:number(minY),MAXX:number(maxX),MAXY:number(maxY),ZERO:0,
@@ -185,6 +269,7 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
   return {dxf,summary:{
     units:UNIT_NAMES[unitCode],unitCode,crs:crs || null,bounds:extents,
     selection:bounds || null,entities:entities.length,vertices:totalVertices,
-    layers:layerRecords,bytes:dxf.length,colorMode:'AutoCAD indexed colors (nearest map color)'
+    layers:layerRecords,bytes:dxf.length,colorMode:'AutoCAD indexed colors (nearest map color)',
+    textStyle:'ROMANS',textHeight:3.25
   }};
 }

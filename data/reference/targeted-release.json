@@ -1,67 +1,114 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ef7f287280e05e1edfdd181359a8c5da59675c44",
-  "purpose": "Map to CAD plan sheets: the export panel lays out north-up plan sheets over the selected area at a fixed scale (1 in = 5, 10, 20, 30, 40, 50, 100, 250 or 500 ft) on a standard landscape sheet, shows the sheet outlines on the map, and downloads basemap.dwg plus sheets.dwg with the base map attached as an external reference, or one sheets.dwg that holds the linework. Rows that only place text (street names) no longer stop a DWG export.",
+  "baseline_commit": "845bce4d5241709d80fa38e5606c1d51b595aad5",
+  "purpose": "Burbank and Pasadena aerial curb reconstruction engine (pipeline/curb_recon, pipeline/jurisdictions), Handoff E/H geometry/marking/topology validation & budget-capped Street View confirmation, plus true ARC / ROMANS 3.25 browser CAD writer support.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "029e19fd5b1f15c60d4fc74dc73e4dfd59f7e7717cb2e803fd26587c8e0e93ca",
+      "before": "0914358c0eba00b2c12112d80fc9d1914283df40d78a1ff69ccb75d41d347d30",
       "after": "$manifest"
     },
-    "pipeline/browser_cad/build_sheet_template.py": {
+    "pipeline/browser_cad/build_map_template.py": {
+      "before": "730c32c92aa4fb80b0e0d5ccfb021607cca731afd88099b109cdc20fab6354d3",
+      "after": "630e609d23d399a43275e33616ea614b76e19c64c846d72fb219d629e28ca19e"
+    },
+    "pipeline/curb_recon/__init__.py": {
       "before": null,
-      "after": "6a60f9075ffc0597edc2fd61b4a6da5171d1673d133959f0c45be55b2d770342"
+      "after": "aae0c4e02f16953de09fbd4c0efa8f763997e35401e1b9c78d78664628a1bc48"
     },
-    "pipeline/test_map_sheets.mjs": {
+    "pipeline/curb_recon/benchmark.py": {
       "before": null,
-      "after": "d588561aa022c2310d5d71b7f8b937599f942c50cf5a9a2eb8c5e148a9cd54a9"
+      "after": "8fc8adf0139918f41576fb2985d135b7f07546fec5bedceee572ca9f1fafb9b1"
     },
-    "pipeline/test_unified_map_policies.mjs": {
-      "before": "d5f4cb6b5a8ff2b5435a4b450542011820794b3b5b9b719674759bf79d77ae76",
-      "after": "6bd2a6a9f7542e826263f66b5f30cfe72cb1badeb15c5515bdf6f4c89ace4b56"
-    },
-    "public/js/map/cad-export-worker.js": {
-      "before": "dfaebceb98dd89a48fc946c44ce91ce364295327dc1b8b20c8d947ffea8fae62",
-      "after": "8b3f72d6adc71d1036ea74506e30dc28cdfe6204f76be9fa709cb63b0faa7892"
-    },
-    "public/js/map/cad-export.css": {
-      "before": "22737ae7aff09f7f216323d5cdb822dad3db45b17a0ce635dd70c45386c0e28d",
-      "after": "e452a35d5b1b1113508b0a5b18758bdbe9c6f16dca49e74a903f7a11b7810cd1"
-    },
-    "public/js/map/cad-export.js": {
-      "before": "bc7aa2736fb5f6f40601b796e234cb23280bafda51956efc8df388cd6c775195",
-      "after": "5cf3c0735e82c07e32f63a42537633a711c85920ead84763d84cc60394b8d7ee"
-    },
-    "public/js/map/sheet-dxf.js": {
+    "pipeline/curb_recon/cad_export.py": {
       "before": null,
-      "after": "be005b769b935640d485526f814d882e46b67c9176f552982ec3d4862b9eff3f"
+      "after": "c4de780879dc0adef10ea41ee8e9080c4010d0d41f282f8ecb9cbe3a181db242"
     },
-    "public/js/map/sheet-layout.js": {
+    "pipeline/curb_recon/cli.py": {
       "before": null,
-      "after": "a3c319450f9d4bcd9cb61d65a3b19b5e20c6551b517500b8ddcbd2921f30496e"
+      "after": "03d273a59de16b264bea59d9049610ed9d3a03a589c487d945fad415b5b6d31c"
     },
-    "public/js/map/sheet-template.js": {
+    "pipeline/curb_recon/detectors.py": {
       "before": null,
-      "after": "fc5c765b8c08f6f309e4a95b9692d848db3e8f7ca8f46f33af0c8ca7226e8427"
+      "after": "4c1460abe9b6a8ea776377a6716d1b821720f01aee746e2543fdcf02ccc80cdd"
     },
-    "public/js/map/zip-store.js": {
+    "pipeline/curb_recon/geometry_norm.py": {
       "before": null,
-      "after": "073c281c3c6cb51e21be7d4d820bd77604370f59ab2836c85d3d2d78736cadc3"
+      "after": "b5c1b8b5ed469f9c2a3cffa31af15efde18fab532414139e25bde816395a2042"
+    },
+    "pipeline/curb_recon/imagery.py": {
+      "before": null,
+      "after": "ac7d246931824a06d0a6b1bed2853d3de3c6de4efc96fd034f4a01a2382adbbe"
+    },
+    "pipeline/curb_recon/markings_and_assets.py": {
+      "before": null,
+      "after": "b1bf197298ba0d81ff8565c656cd7938b4600ce8c5230e278e3285d8cb4b19cf"
+    },
+    "pipeline/curb_recon/publish.py": {
+      "before": null,
+      "after": "7bce71dfcd7ddb5d0cbb4d1568896fa527beb2947fbeb8c8d0bb31be839272f5"
+    },
+    "pipeline/curb_recon/qc.py": {
+      "before": null,
+      "after": "fd39859d8052a0e4f0b4565d99dd2d01277e360e55e578f19bf30b1434baaff8"
+    },
+    "pipeline/curb_recon/reference_seed.py": {
+      "before": null,
+      "after": "ac96b154bc26cda48d72b17d5cc5916dbdb71df398b0db0c567a8a80aed5603f"
+    },
+    "pipeline/curb_recon/runner.py": {
+      "before": null,
+      "after": "475616d9411d52f79f4682aaa2f3fd980be70ef5adb6b31eaf1978dc55ce93e8"
+    },
+    "pipeline/curb_recon/streetview_verify.py": {
+      "before": null,
+      "after": "7737d401e5c65ea094cbe6689d843c598b25534bce53912f5b98aa931e2c42c3"
+    },
+    "pipeline/curb_recon/test_curb_recon.py": {
+      "before": null,
+      "after": "a38988ead095f2fe81d9b1de5d517cdaec88856a856ba2de76745c73eb723326"
+    },
+    "pipeline/curb_recon/wire_site_manifest.py": {
+      "before": null,
+      "after": "ea749a0f3767530739646cce1b2ea9f3a883fdbc418749de05b6dbfeabd31397"
+    },
+    "pipeline/jurisdictions/__init__.py": {
+      "before": null,
+      "after": "1c795c44ab38536e6d52d09c370b899a53b6291f3d90044ca972a9a3e03e36c7"
+    },
+    "pipeline/jurisdictions/base.py": {
+      "before": null,
+      "after": "1bc4ad6600cfd271fb6d7a27edaa8aa71a71dd41620fbc43d2fc52023823b422"
+    },
+    "pipeline/jurisdictions/burbank.py": {
+      "before": null,
+      "after": "bd32cbfc97340100ffeb1397adddb824c6633ad77320d2a6cb07d615f1625e28"
+    },
+    "pipeline/jurisdictions/pasadena.py": {
+      "before": null,
+      "after": "97440344b844ed03c8d8c98d0921f713c7881cfdabe10a16714b987c47d4f3c8"
+    },
+    "pipeline/test_map_cad_writer.mjs": {
+      "before": "0b2a45e5ea05a5a713e0ac219c8bd22b7c0ba3a1ccccd32a97af8e7213de056e",
+      "after": "caf3ec8ced3d6924678145653ad8449a2a1b58ea35f16233e03c79b095f54ee7"
+    },
+    "public/js/map/cad-template.js": {
+      "before": "26dc6da3740df9534a5ba8fa2e68c3cc9ac1067dc4ea48300639cb4c592dee0e",
+      "after": "ff914e6a9c717a6d9c5c3ab277ddca278063bf5baa08cb566fa50a9a0d662c02"
+    },
+    "public/js/map/cad-writer.js": {
+      "before": "d0f455541544c459b876fe9357b60bebfe6a356266436c1367ab3822797ae3c1",
+      "after": "dfb379296f3e55232b683ca33aa7bfbd54f95189d6afc2b48e767da26d5d3786"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/map/cad-export-worker.js",
-        "public/js/map/cad-export.css",
-        "public/js/map/cad-export.js",
-        "public/js/map/sheet-dxf.js",
-        "public/js/map/sheet-layout.js",
-        "public/js/map/sheet-template.js",
-        "public/js/map/zip-store.js"
+        "public/js/map/cad-template.js",
+        "public/js/map/cad-writer.js"
       ]
     }
   ],
-  "checksum": "b66ed053461e02f3467e79fa3a6f78512fda0cc17670ce1308e16935a3e03a44"
+  "checksum": "5c6a96ed73e7e8a9156912553611334e5e83dea3c580d41f783f4d1d78e1a198"
 }

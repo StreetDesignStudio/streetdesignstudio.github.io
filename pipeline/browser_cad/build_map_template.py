@@ -14,7 +14,13 @@ def main():
     doc.units = 21
     doc.header['$PDMODE'] = 3
     doc.header['$PDSIZE'] = 0
+    doc.header['$TEXTSIZE'] = 3.25
+    doc.header['$DIMTXT'] = 3.25
+    if 'ROMANS' not in doc.styles:
+        doc.styles.add('ROMANS', font='romans.shx')
+    doc.header['$TEXTSTYLE'] = 'ROMANS'
     doc.appids.new('SDS_MAP')
+    doc.appids.new('SDS_CURB_RECON')
     doc.set_modelspace_vport(100, center=(0, 0))
     stream = StringIO()
     doc.write(stream)
