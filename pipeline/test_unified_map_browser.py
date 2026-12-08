@@ -335,17 +335,19 @@ def run(browser, base):
     assert not any(any(host in url for host in ("maps.googleapis.com", "tile.googleapis.com", "places.googleapis.com", "maps.gstatic.com")) for url in resources)
     reference_manifest = json.loads((DIST / "data/basemap-layers.json").read_text())
     published = {row["id"] for row in reference_manifest["layers"] if row.get("tiles") and row.get("status") != "download-only"}
-    # Defaults are the traffic base map set (public/js/map/presentation.js PANEL), limited to published rows.
+    # Defaults are the traffic base map set (public/js/map/presentation.js ROWS), limited to published rows.
     panel_ids = set(browser.execute_script(
         "return [...document.querySelectorAll('[data-ref-layer]')].map(input=>input.dataset.refLayer)"))
     assert published, "No published reference layers"
-    expected_defaults = {"pavement_markings", "signs", "signals", "curbs", "back_sidewalk",
-                         "curb_ramps_standardized", "driveways", "county_street_centerlines", "red_curb"} & panel_ids
+    expected_defaults = {"pavement_markings", "signs", "signals", "curbs", "osm_kerbs", "back_sidewalk",
+                         "curb_ramps_standardized", "driveways", "county_street_centerlines", "street_names",
+                         "red_curb", "pasadena_curb_markings"} & panel_ids
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
     layer_filter = browser.find_element(By.ID, "map-layer-filter")
     layer_filter.send_keys("curb")
-    visible_labels = [row.text.lower() for row in browser.find_elements(
-        By.CSS_SELECTOR, '.um-reference-row:not([hidden]) label')]
+    # One row per asset (public/js/map/panel.js). A row matches on its name or on a part inside it.
+    visible_labels = [row.get_attribute("textContent").lower() for row in browser.find_elements(
+        By.CSS_SELECTOR, '#layer-rows .um-group:not([hidden]) .um-row:not([hidden])')]
     assert visible_labels and all("curb" in label for label in visible_labels), visible_labels
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
     layer_filter.clear()
@@ -353,7 +355,7 @@ def run(browser, base):
     assert "No matching layers" in browser.find_element(By.ID, "map-layer-filter-status").text
     browser.find_element(By.ID, "map-layer-filter-clear").click()
     assert layer_filter.get_attribute("value") == ""
-    assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="curbs"]').is_displayed()
+    assert browser.find_element(By.CSS_SELECTOR, '[data-row="curbs"] [data-row-toggle]').is_displayed()
     browser.get(base + "map/?r=none")
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
     assert browser.execute_script("return window.SSSMap.controllers.references.getState()") == []

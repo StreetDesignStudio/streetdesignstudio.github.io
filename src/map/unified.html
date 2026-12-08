@@ -12,7 +12,7 @@
       <button id="atlas-clear-search" type="button" aria-label="Clear location search">Clear</button>
     </form>
     <label class="um-inspect"><input id="atlas-inspect" type="checkbox">Inspect a street</label>
-    <label class="um-base-picker">Basemap<select id="atlas-basemap"><option value="local">Minimal</option><option value="street">Street · OSM</option><option value="aerial">Aerial · USGS</option></select></label>
+    <label class="um-base-picker" hidden>Basemap<select id="atlas-basemap"><option value="local">Minimal</option><option value="street">Street · OSM</option><option value="aerial">Aerial · USGS</option></select></label>
     <a href="%%BASE%%/map/data/">Sources &amp; downloads</a>
     <button id="map-reset" type="button" title="Reset place, layers, year and camera; keep your sketch">Reset map</button>
   </div>
@@ -40,16 +40,10 @@
           <div class="chips um-layer-actions"><button id="map-layer-filter-clear" type="button">Clear search</button><button id="map-clear-layers" type="button">Clear layers</button></div>
           <p id="map-layer-filter-status" class="key1" role="status" hidden></p>
         </div>
+        <div id="layer-rows" class="um-rows"><p class="foot">Loading layers…</p></div>
         <div id="legend" hidden></div>
-        <details class="sec" data-layer-family="reference" open><summary>Base map</summary>
-          <div id="reference-groups"><p class="foot">Checking reference layers…</p></div>
-        </details>
-        <details class="sec" data-layer-family="street"><summary>Counts, speeds and signals</summary>
-          <div class="views" id="views" aria-label="Street data views"></div>
-          <div id="data-groups"><p class="foot">Loading the source catalog…</p></div>
-          <label class="since">Observation/inventory year <select id="since" aria-label="Earliest street data year"></select> onward</label>
-          <button id="since-reset" type="button">Reset year</button>
-        </details>
+        <div class="um-since"><label class="since">Counts and inventories from <select id="since" aria-label="Earliest street data year"></select> onward</label><button id="since-reset" type="button">Reset year</button></div>
+        <div class="um-legacy-controls" hidden><div id="reference-groups"></div><div class="views" id="views"></div><div id="data-groups"></div></div>
         <details class="sec"><summary>Place &amp; context</summary>
           <div class="um-context-checks"><label><input id="atlas-boundaries" type="checkbox" checked>Municipal boundaries</label><label><input id="atlas-highways" type="checkbox">State highways</label><label><input id="atlas-stops" type="checkbox">Published transit stops</label></div>
           <p id="transit-owner" class="key1">Transit controls show one source at a time. Selecting one turns off the other stop overlay.</p>
@@ -57,7 +51,7 @@
         <details class="sec"><summary>Sketch &amp; export</summary><div class="chips"><button id="sketch-draw" type="button" aria-pressed="false">Draw line</button><button id="sketch-undo" type="button">Undo vertex</button><button id="sketch-clear" type="button">Clear sketch</button><button id="sketch-export" type="button">GeoJSON</button></div><p id="sketch-status" class="key1">Loading sketch tools…</p><a href="%%BASE%%/map/concept/">Open concept export</a></details>
       </div>
     </aside>
-    <div class="um-map-actions"><button id="map-place" type="button">Place &amp; standards</button><button id="map-cad-open" type="button" aria-controls="map-cad-panel" disabled>CAD / Workspace</button><button id="report-btn" type="button" hidden>Summarize view</button></div>
+    <div class="um-map-actions"><div class="um-basemap-switch" role="group" aria-label="Map background"><button type="button" data-basemap="local" aria-pressed="true">Plan</button><button type="button" data-basemap="street" aria-pressed="false">Streets</button><button type="button" data-basemap="aerial" aria-pressed="false">Aerial</button></div><button id="map-place" type="button">Place &amp; standards</button><button id="map-cad-open" type="button" aria-controls="map-cad-panel" disabled>CAD / Workspace</button><button id="report-btn" type="button" hidden>Summarize view</button></div>
     <aside id="map-cad-panel" class="um-cad-panel" aria-label="Export map to CAD" hidden>
       <div class="um-cad-header"><h2>Send to CAD / Export DWG</h2><button id="cad-close" type="button" aria-label="Close CAD export">×</button></div>
       <p class="um-cad-intro">Select up to <strong>1 sq mi</strong>. Open directly in the <strong>CAD Workspace</strong> (organized by layer in feet) or download a georeferenced <strong>.DWG</strong>.</p>
@@ -87,6 +81,6 @@
   <noscript><p>The map needs JavaScript. <a href="%%BASE%%/regions/">Browse municipal and agency standards</a> or <a href="%%BASE%%/map/data/">open source downloads</a>.</p></noscript>
 </div>
 <link rel="stylesheet" href="%%BASE%%/vendor/map/maplibre-gl.css">
-<link rel="stylesheet" href="%%BASE%%/js/map/unified.css?v=20261207cad">
+<link rel="stylesheet" href="%%BASE%%/js/map/unified.css?v=20261208rows">
 <link rel="stylesheet" href="%%BASE%%/js/map/cad-export.css">
-<script type="module" src="%%BASE%%/js/map/main.js?v=20261207cad"></script>
+<script type="module" src="%%BASE%%/js/map/main.js?v=20261208rows"></script>

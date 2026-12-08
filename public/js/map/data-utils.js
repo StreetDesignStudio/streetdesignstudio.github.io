@@ -1,5 +1,5 @@
 /* Shared, provider-independent data policies. These functions do not read browser state. */
-import {FONT,textSize,iconSize} from './presentation.js';
+import {FONT,textSize,iconSize,groundSize,trueZoom,SYMBOLS,INK} from './presentation.js';
 export const cityName=place=>place.name.startsWith('San Buenaventura')?'Ventura (San Buenaventura)':place.name;
 
 /* Keep display scope separate from the unchanged producer registry and index. */
@@ -71,29 +71,35 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
   const layer = {id, source, 'source-layer': sourceLayer, minzoom: tile.minzoom ?? 13, layout: {visibility: 'none'}};
   if (tile.filter) layer.filter = tile.filter;
   if (tile.lineLabel) {
-    /* Street names along the line: ROMANS with the LADOT 20 degree oblique, true to ground height. */
+    /* Street names along the line: ROMANS with the LADOT 20 degree oblique, true to ground height.
+       With offsetFeet, the name sits beside the roadway once the text is at its true size. */
+    const feet = tile.textFeet || 7.5, em = feet / 0.708;
     layer.type = 'symbol';
+    if (tile.maxLabelZoom) layer.maxzoom = tile.maxLabelZoom;
     layer.layout = {
-      visibility: 'none', 'symbol-placement': 'line', 'symbol-spacing': 420,
+      visibility: 'none', 'symbol-placement': tile.placement || 'line', 'symbol-spacing': 420,
       'text-field': ['to-string', ['coalesce', ['get', tile.labelField || 'name'], '']],
-      'text-font': tile.font || FONT.oblique, 'text-size': textSize(tile.textFeet || 7.5, tile.minPx || 10, tile.maxTrueZoom || 19.6),
+      'text-font': tile.font || FONT.oblique, 'text-size': textSize(feet, tile.minPx || 10, tile.maxTrueZoom || 19.6),
       'text-letter-spacing': .04, 'text-max-angle': 28, 'text-keep-upright': true, 'text-padding': 6,
       'text-rotation-alignment': 'map', 'text-pitch-alignment': 'viewport',
     };
+    if (tile.offsetFeet) layer.layout['text-offset'] = [0, +(tile.offsetFeet / em).toFixed(2)];
     layer.paint = {'text-color': color, 'text-halo-color': '#ffffff', 'text-halo-width': 1.6};
   } else if (geom === 'point') {
     if (tile.labelOnly) {
       layer.type = 'symbol';
       layer.layout = {
         visibility: 'none',
-        'text-field': ['to-string', ['coalesce', ['get', tile.labelField || 'label'], '']],
+        'text-field': tile.labelExpr || ['to-string', ['coalesce', ['get', tile.labelField || 'label'], '']],
         'text-font': tile.font || FONT.regular,
         'text-size': tile.textFeet ? textSize(tile.textFeet, tile.minPx || 8) : (tile.textSize ?? 10),
-        'text-offset': tile.textOffset ?? [0, -1.2],
         'text-padding': 1,
         'text-allow-overlap': Boolean(tile.allowOverlap),
         'text-optional': true,
       };
+      /* A label looks for a clear spot around its symbol instead of sitting on it or on another label. */
+      if (tile.variableAnchor) Object.assign(layer.layout, {'text-variable-anchor': ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'left', 'right', 'top', 'bottom'], 'text-radial-offset': tile.radialOffset ?? .9, 'text-justify': 'auto'});
+      else layer.layout['text-offset'] = tile.textOffset ?? [0, -1.2];
       layer.paint = {'text-color': color, 'text-halo-color': '#ffffff', 'text-halo-width': 1.4};
     } else if (tile.symbol?.key) {
       /* AutoCAD block symbol, true to ground size once it is large enough to read. */
@@ -121,31 +127,37 @@ export function referenceStyleLayer(spec, tile, source, sourceLayer, id, cadSym 
     Object.assign(layer.layout, {'line-cap': tile.cap || 'round', 'line-join': 'round'});
     const w = tile.width || spec.width || (/side/i.test(sourceLayer) ? 2.2 : 1.5);
     layer.paint = {
+      /* groundFeet: a painted width that is true to the ground once it is wide enough to see. */
       'line-color': color,
-      'line-width': tile.zoomWidth ? ['interpolate', ['linear'], ['zoom'], 14, w * 0.55, 16, w, 18, w * 1.65, 20, w * 2.4] : w,
+      'line-width': tile.groundFeet ? groundSize(tile.groundFeet, tile.minPx || 1) : tile.zoomWidth ? ['interpolate', ['linear'], ['zoom'], 14, w * 0.55, 16, w, 18, w * 1.65, 20, w * 2.4] : w,
       'line-opacity': tile.opacity ?? 0.92,
     };
+    if (tile.gapFeet) layer.paint['line-gap-width'] = groundSize(tile.gapFeet, tile.gapMinPx || .6);
     if (Array.isArray(tile.dasharray)) layer.paint['line-dasharray'] = tile.dasharray;
   }
   return layer;
 }
 
-export function streetStyleLayers(spec, group, cadSym = null) {
+export function streetStyleLayers(spec, group, cadSym = null, block = null) {
   const id=spec.id,style=spec.style||{},minzoom=style.minzoom??9;
   const color=style.colorBy?['match',['get',style.colorBy],...Object.entries(style.colors).flat(),group.color]:
     style.colorField?['coalesce',['get',style.colorField],group.color]:group.color;
   const stops=style.stops||[[0,4]],size=!style.metric||stops.length<2?stops[0][1]:['interpolate',['linear'],['to-number',['get',style.metric],0],...stops.flat()];
   const zoomSize=(z1,a,z2,b)=>['interpolate',['linear'],['zoom'],z1,typeof size==='number'?size*a:['*',size,a],z2,typeof size==='number'?size*b:['*',size,b]];
   const layers=[],add=layer=>layers.push({source:'dl-'+id,'source-layer':id,minzoom,...layer,layout:{visibility:'none',...layer.layout}});
+  /* Layers that mix lines and areas (sweeping routes, parking zones) draw each geometry its own way. */
   if(spec.geom==='polygon'){
-    add({id:`dl-${id}-fill`,type:'fill',paint:{'fill-color':color,'fill-opacity':.12}});
-    add({id:`dl-${id}-edge`,type:'line',paint:{'line-color':color,'line-width':1.2,'line-opacity':.8}});
+    add({id:`dl-${id}-fill`,type:'fill',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':color,'fill-opacity':.08}});
+    add({id:`dl-${id}-edge`,type:'line',paint:{'line-color':color,'line-width':1,'line-opacity':.8}});
   }
   if(spec.geom==='line')add({id:`dl-${id}-line`,type:'line',filter:['==',['geometry-type'],'LineString'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':zoomSize(10,.6,16,1.6),'line-opacity':.88}});
   if(spec.geom!=='polygon'){
-    // Regional dot at low zoom, seamlessly switching to real Survey / Signal CAD block symbol at z>=13
-    add({id:`dl-${id}-pt`,type:'circle',maxzoom:cadSym?13.2:24,filter:['==',['geometry-type'],'Point'],paint:{'circle-color':color,'circle-radius':zoomSize(10,.7,17,1.4),'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-opacity':.92}});
-    if(cadSym){
+    /* A dot far out; the AutoCAD block, true to ground size, close in. */
+    const blockZoom=block?15.5:cadSym?13.2:24;
+    add({id:`dl-${id}-pt`,type:'circle',maxzoom:blockZoom,filter:['==',['geometry-type'],'Point'],paint:{'circle-color':color,'circle-radius':zoomSize(10,.7,17,1.4),'circle-stroke-color':'#fff','circle-stroke-width':1.2,'circle-opacity':.92}});
+    if(block){
+      add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,blockZoom-.2),filter:['==',['geometry-type'],'Point'],layout:{'icon-image':block.image||block.key,'icon-size':iconSize(block),'icon-rotate':['to-number',['get','rot'],0],'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-rotation-alignment':'map'}});
+    }else if(cadSym){
       add({id:`dl-${id}-cad`,type:'symbol',minzoom:Math.max(minzoom,12.8),filter:['==',['geometry-type'],'Point'],layout:{'icon-image':cadSym.key,'icon-size':['interpolate',['linear'],['zoom'],13,0.58,16,0.92,19,1.25],'icon-allow-overlap':true}});
     }
   }
