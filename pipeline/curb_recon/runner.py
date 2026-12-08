@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import gzip
 import json
 import math
 from pathlib import Path
 import time
 from typing import Any
 
+import numpy as np
 import requests
 from shapely.geometry import LineString, Point, Polygon, box, mapping
 from shapely.ops import transform as shapely_transform
@@ -25,6 +27,7 @@ from pipeline.jurisdictions.base import (
     GridCell,
     IntersectionNode,
     RoadSegment,
+    TO_2229,
     TO_4326_FROM_2229,
 )
 from .cad_export import convert_dxf_to_dwg, export_basemap_dxf, verify_dxf_contract
@@ -39,6 +42,312 @@ from .markings_and_assets import extract_cell_markings_and_assets
 from .publish import build_coverage_report, publish_countywide_release
 from .qc import run_all_qc_checks
 from .reference_seed import ReferenceGeometryIndex
+
+
+def _resolve_control_pmtiles(control_pmtiles: Path | None, release_dir: Path | None = None) -> Path | None:
+    """Locate canonical socal_intersection_control.pmtiles for authoritative intersection control enrichment."""
+    candidates: list[Path] = []
+    if control_pmtiles is not None:
+        candidates.append(control_pmtiles)
+    if release_dir is not None:
+        candidates.append(release_dir.parent.parent / "layers" / "socal_intersection_control.pmtiles")
+        candidates.append(release_dir.parent.parent.parent / "data" / "layers" / "socal_intersection_control.pmtiles")
+    candidates.extend(
+        [
+            Path("/home/antigravity/StreetDesignStudio/wt-mapdata-bur-pas-aerial/data/layers/socal_intersection_control.pmtiles"),
+            Path("/home/antigravity/StreetDesignStudio/streetdesign-map-data/data/layers/socal_intersection_control.pmtiles"),
+        ]
+    )
+    for p in candidates:
+        if p and p.exists() and p.stat().st_size > 1000:
+            return p
+    return None
+
+
+def enrich_intersections_from_control_pmtiles(
+    intersections: list[IntersectionNode],
+    segments: list[RoadSegment],
+    control_pmtiles: Path | None,
+) -> dict[str, int]:
+    """Enrich IntersectionNodes with authoritative signal / all-way-stop / per-leg stop & yield control."""
+    stats = {"signals": 0, "all_way_stops": 0, "minor_stops": 0, "yields": 0, "unknown": 0, "records_loaded": 0}
+    if not intersections or control_pmtiles is None or not control_pmtiles.exists():
+        stats["unknown"] = len(intersections)
+        return stats
+
+    try:
+        from pmtiles.reader import MmapSource, Reader
+        import mapbox_vector_tile as mvt
+    except Exception:
+        stats["unknown"] = len(intersections)
+        return stats
+
+    lons = [nd.lon for nd in intersections]
+    lats = [nd.lat for nd in intersections]
+    min_lon, max_lon = min(lons) - 0.005, max(lons) + 0.005
+    min_lat, max_lat = min(lats) - 0.005, max(lats) + 0.005
+
+    def _lonlat_to_tile(lon: float, lat: float, z: int) -> tuple[int, int]:
+        n = 1 << z
+        tx = int((lon + 180.0) / 360.0 * n)
+        lr = math.radians(lat)
+        ty = int((1.0 - math.asinh(math.tan(lr)) / math.pi) / 2.0 * n)
+        return tx, ty
+
+    def _tile_px_to_lonlat(tx: int, ty: int, z: int, px: float, py: float, extent: int = 4096) -> tuple[float, float]:
+        n = 1 << z
+        lon = (tx + px / extent) / n * 360.0 - 180.0
+        lat_rad = math.atan(math.sinh(math.pi * (1.0 - 2.0 * (ty + (extent - py) / extent) / n)))
+        return lon, math.degrees(lat_rad)
+
+    z = 14
+    tx0, ty1 = _lonlat_to_tile(min_lon, min_lat, z)
+    tx1, ty0 = _lonlat_to_tile(max_lon, max_lat, z)
+
+    ctrl_pts: list[Point] = []
+    ctrl_meta: list[tuple[str, str]] = []  # (control_lower, source_name)
+    with control_pmtiles.open("rb") as fh:
+        rdr = Reader(MmapSource(fh))
+        for tx in range(tx0, tx1 + 1):
+            for ty in range(ty0, ty1 + 1):
+                raw = rdr.get(z, tx, ty)
+                if not raw:
+                    continue
+                try:
+                    dec = mvt.decode(gzip.decompress(raw))
+                except Exception:
+                    continue
+                for lyr in dec.values():
+                    ext = int(lyr.get("extent") or 4096)
+                    for ft in lyr.get("features") or []:
+                        geom = ft.get("geometry") or {}
+                        if geom.get("type") != "Point":
+                            continue
+                        fx, fy = geom["coordinates"]
+                        flon, flat = _tile_px_to_lonlat(tx, ty, z, float(fx), float(fy), ext)
+                        if not (min_lon <= flon <= max_lon and min_lat <= flat <= max_lat):
+                            continue
+                        pr = ft.get("properties") or {}
+                        ctl = str(pr.get("control") or "").strip().lower()
+                        if not ctl:
+                            continue
+                        x2, y2 = TO_2229(flon, flat)
+                        ctrl_pts.append(Point(x2, y2))
+                        ctrl_meta.append((ctl, str(pr.get("source_name") or "socal_intersection_control")))
+
+    stats["records_loaded"] = len(ctrl_pts)
+    if not ctrl_pts:
+        for nd in intersections:
+            if nd.control_type in ("signal", "signalized"):
+                nd.controlled_arm_ids = list(nd.arm_segment_ids)
+                stats["signals"] += 1
+            elif nd.control_type == "all_way_stop":
+                nd.controlled_arm_ids = list(nd.arm_segment_ids)
+                stats["all_way_stops"] += 1
+            else:
+                stats["unknown"] += 1
+        return stats
+
+    ctrl_tree = STRtree(ctrl_pts)
+    seg_lookup = {s.segment_id: s for s in segments}
+    cls_rank = {"highway": 4, "arterial": 3, "collector": 2, "local": 1, "alley": 0}
+
+    for nd in intersections:
+        p_nd = Point(nd.x_2229, nd.y_2229)
+        hit_idxs = [int(i) for i in ctrl_tree.query(p_nd.buffer(78.0)) if ctrl_pts[int(i)].distance(p_nd) <= 78.0]
+
+        has_signal = nd.control_type in ("signal", "signalized")
+        sig_src = nd.control_source
+        has_awsc = nd.control_type == "all_way_stop"
+        awsc_src = nd.control_source
+        stop_hits: list[tuple[Point, str, str]] = []
+
+        for hi in hit_idxs:
+            ctl, src_nm = ctrl_meta[hi]
+            pt_c = ctrl_pts[hi]
+            d_nd = float(pt_c.distance(p_nd))
+            if "signal" in ctl:
+                if d_nd <= 72.0:
+                    has_signal = True
+                    sig_src = sig_src or src_nm
+            elif "all-way stop" in ctl or "all_way_stop" in ctl:
+                if d_nd <= 55.0:
+                    has_awsc = True
+                    awsc_src = awsc_src or src_nm
+            elif ctl in ("stop", "two-way stop", "yield"):
+                stop_hits.append((pt_c, ctl, src_nm))
+
+        if has_signal:
+            nd.control_type = "signal"
+            nd.control_source = sig_src or "socal_intersection_control"
+            nd.controlled_arm_ids = list(nd.arm_segment_ids)
+            stats["signals"] += 1
+            continue
+
+        if has_awsc:
+            nd.control_type = "all_way_stop"
+            nd.control_source = awsc_src or "socal_intersection_control"
+            nd.controlled_arm_ids = list(nd.arm_segment_ids)
+            stats["all_way_stops"] += 1
+            continue
+
+        if stop_hits:
+            arm_segs = [(sid, seg_lookup[sid]) for sid in nd.arm_segment_ids if sid in seg_lookup]
+            matched_arms: set[str] = set()
+            saw_node_two_way = False
+            all_yield = True
+            for pt_c, ctl, _ in stop_hits:
+                if ctl != "yield":
+                    all_yield = False
+                d_nd = float(pt_c.distance(p_nd))
+                if d_nd < 12.0 and ctl == "two-way stop":
+                    saw_node_two_way = True
+                    continue
+                if arm_segs:
+                    best_sid = None
+                    best_d = 38.0
+                    for sid, seg in arm_segs:
+                        ds = float(seg.geom_2229.distance(pt_c))
+                        if ds < best_d:
+                            best_d = ds
+                            best_sid = sid
+                    if best_sid is not None:
+                        matched_arms.add(best_sid)
+
+            if saw_node_two_way and not matched_arms and arm_segs:
+                ranks = [cls_rank.get(seg.road_class, 1) for _, seg in arm_segs]
+                max_r = max(ranks)
+                min_r = min(ranks)
+                if max_r > min_r:
+                    for sid, seg in arm_segs:
+                        if cls_rank.get(seg.road_class, 1) < max_r:
+                            matched_arms.add(sid)
+
+            if len(matched_arms) >= max(3, len(nd.arm_segment_ids)) and not all_yield:
+                nd.control_type = "all_way_stop"
+                nd.control_source = stop_hits[0][2]
+                nd.controlled_arm_ids = list(nd.arm_segment_ids)
+                stats["all_way_stops"] += 1
+            elif matched_arms:
+                nd.control_type = "yield" if all_yield else "minor_stop"
+                nd.control_source = stop_hits[0][2]
+                nd.controlled_arm_ids = sorted(matched_arms)
+                if all_yield:
+                    stats["yields"] += 1
+                else:
+                    stats["minor_stops"] += 1
+            else:
+                stats["unknown"] += 1
+            continue
+
+        stats["unknown"] += 1
+
+    return stats
+
+
+def _merge_or_append_curb_face(
+    curbs_by_fid: dict[str, list[CurbFeature]],
+    new_cf: CurbFeature,
+) -> None:
+    """Merge collinear cross-cell curb_face pieces sharing the same feature_id instead of dropping the second cell's half!"""
+    fid = new_cf.feature_id
+    existing = curbs_by_fid.get(fid)
+    if not existing:
+        curbs_by_fid[fid] = [new_cf]
+        return
+    if new_cf.primitive != "line" or new_cf.feature_class != "curb_face":
+        # Returns / medians / islands stay deduplicated per feature_id
+        return
+
+    n_p0 = np.array(new_cf.p0_2229, dtype=np.float64)
+    n_p1 = np.array(new_cf.p1_2229, dtype=np.float64)
+    n_v = n_p1 - n_p0
+    n_L = float(np.linalg.norm(n_v))
+    if n_L < 2.0:
+        return
+    n_u = n_v / n_L
+
+    for idx, ex in enumerate(existing):
+        if ex.primitive != "line":
+            continue
+        e_p0 = np.array(ex.p0_2229, dtype=np.float64)
+        e_p1 = np.array(ex.p1_2229, dtype=np.float64)
+        e_v = e_p1 - e_p0
+        e_L = float(np.linalg.norm(e_v))
+        if e_L < 2.0:
+            continue
+        e_u = e_v / e_L
+        ref_p0, ref_u = (e_p0, e_u) if e_L >= n_L else (n_p0, n_u)
+        ts_e = [float(np.dot(e_p0 - ref_p0, ref_u)), float(np.dot(e_p1 - ref_p0, ref_u))]
+        ts_n = [float(np.dot(n_p0 - ref_p0, ref_u)), float(np.dot(n_p1 - ref_p0, ref_u))]
+        e_lo, e_hi = min(ts_e), max(ts_e)
+        n_lo, n_hi = min(ts_n), max(ts_n)
+        overlap_len = min(e_hi, n_hi) - max(e_lo, n_lo)
+        gap = max(0.0, max(e_lo, n_lo) - min(e_hi, n_hi))
+
+        dot_ang = abs(float(np.dot(e_u, n_u)))
+        e_n = np.array([-e_u[1], e_u[0]], dtype=np.float64)
+        lat0 = abs(float(np.dot(n_p0 - e_p0, e_n)))
+        lat1 = abs(float(np.dot(n_p1 - e_p0, e_n)))
+        if dot_ang >= 0.990 and max(lat0, lat1) <= 2.5 and gap <= 45.0:
+            # Collinear cross-cell continuation -> merge into ONE continuous straight curb!
+            u_lo = min(e_lo, n_lo)
+            u_hi = max(e_hi, n_hi)
+            m_p0 = tuple((ref_p0 + u_lo * ref_u).tolist())
+            m_p1 = tuple((ref_p0 + u_hi * ref_u).tolist())
+            ang = math.degrees(math.atan2(m_p1[1] - m_p0[1], m_p1[0] - m_p0[0])) % 360.0
+            base = ex if e_L >= n_L else new_cf
+            base.p0_2229 = (round(float(m_p0[0]), 3), round(float(m_p0[1]), 3))
+            base.p1_2229 = (round(float(m_p1[0]), 3), round(float(m_p1[1]), 3))
+            base.tangent_in = round(ang, 3)
+            base.tangent_out = round(ang, 3)
+            base.rms_ft = round(float(min(ex.rms_ft, new_cf.rms_ft)), 3)
+            base.confidence = round(float(max(ex.confidence, new_cf.confidence)), 3)
+            base.display_coords_2229 = None
+            existing[idx] = base
+            return
+        if overlap_len >= 12.0:
+            # Same segment side overlapping in cell buffer with shadow tilt -> NEVER emit a V-shaped duplicate!
+            # Keep whichever piece has lower RMS / higher confidence (prefer longer on tie)
+            score_ex = (ex.confidence - 0.15 * ex.rms_ft) + 0.001 * e_L
+            score_nw = (new_cf.confidence - 0.15 * new_cf.rms_ft) + 0.001 * n_L
+            if score_nw > score_ex:
+                existing[idx] = new_cf
+            return
+
+    # Truly disjoint cross-cell span along the same segment -> preserve with unique suffix!
+    new_cf.feature_id = f"{fid}_c{len(existing)}"
+    existing.append(new_cf)
+
+
+def _append_cross_cell_line_feature(
+    store_by_fid: dict[str, list[tuple[LineString, dict[str, Any]]]],
+    feat: dict[str, Any],
+) -> dict[str, Any] | None:
+    """For segment-spanning longitudinal lines crossing cells, keep non-overlapping halves instead of dropping!"""
+    fid = str(feat.get("id") or "")
+    cs = feat.get("coords_2229") or []
+    if len(cs) < 2:
+        if fid in store_by_fid:
+            return None
+        store_by_fid[fid] = []
+        return feat
+    ln = LineString(cs)
+    prev = store_by_fid.get(fid)
+    if not prev:
+        store_by_fid[fid] = [(ln, feat)]
+        return feat
+    # Check overlap with existing pieces sharing the same base feature id
+    for ex_ln, _ in prev:
+        if ex_ln.distance(ln) <= 3.0:
+            ov = ln.intersection(ex_ln.buffer(3.0)).length
+            if ov >= 0.50 * min(ln.length, ex_ln.length):
+                return None
+    # Distinct cross-cell half -> keep with suffixed unique id!
+    new_id = f"{fid}_c{len(prev)}"
+    feat_copy = {**feat, "id": new_id, "properties": {**(feat.get("properties") or {}), "id": new_id}}
+    prev.append((ln, feat_copy))
+    return feat_copy
 
 
 def _curb_feature_to_dict(cf: CurbFeature) -> dict[str, Any]:
@@ -167,18 +476,23 @@ def _apply_global_integrity_filters(
         idx = int(curb_tree.nearest(geom))
         return float(curb_geoms[idx].distance(geom))
 
-    # 1. Back of sidewalk: NEVER crosses or touches within 1.0 ft of ANY final curb (V-R9 = 0%)
+    # 1. Back of sidewalk: NEVER crosses or touches within 1.0 ft of ANY final curb (V-R9 = 0%),
+    #    and never leaves orphaned short (< 22 ft) or detached (> 15 ft from curb) median/parkway stubs (EC-15)!
     clean_sw: list[dict[str, Any]] = []
     for sw in sidewalks:
         coords = sw.get("coords_2229") or []
         if len(coords) < 2:
             continue
         ln = LineString(coords)
+        if ln.length < 22.0:
+            stats["dropped_bsw_crossing_curb"] += 1
+            continue
         if curb_tree is not None:
             if len(curb_tree.query(ln, predicate="crosses")) > 0:
                 stats["dropped_bsw_crossing_curb"] += 1
                 continue
-            if _d_curb(ln) < 1.0:
+            d_sw_c = _d_curb(ln)
+            if d_sw_c < 1.0 or d_sw_c > 15.0:
                 stats["dropped_bsw_crossing_curb"] += 1
                 continue
         clean_sw.append(sw)
@@ -244,7 +558,7 @@ def _apply_global_integrity_filters(
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for kp in ramp_grid.get((gx + dx, gy + dy), ()):
-                    if kp.distance(c) <= 6.0:
+                    if kp.distance(c) <= 4.0:
                         dup = True
                         break
                 if dup:
@@ -293,7 +607,8 @@ def _apply_global_integrity_filters(
             pr = (pts - c0) @ vt[0]
             da = _d_curb(Point(*pts[int(pr.argmin())]))
             db = _d_curb(Point(*pts[int(pr.argmax())]))
-            if da > 5.5 or db > 5.5:
+            # Keep pre-topology guard broad (20 ft) so marking_topology.py snaps flared corner two-line & continental ends!
+            if da > 20.0 or db > 20.0:
                 stats["demoted_xw_far_from_curb"] += 1
                 mk_dem = {**mk, "properties": {**props, "verification": "not_visible"}}
                 inf_out.append(mk_dem)
@@ -320,6 +635,47 @@ def _apply_global_integrity_filters(
     return clean_mk, inf_out, clean_ramps, clean_dwy, clean_sw, stats
 
 
+def _reconstruct_segment_widths_from_curbs(
+    curb_objs: list[CurbFeature],
+    segments: list[RoadSegment],
+) -> dict[str, tuple[float, float]]:
+    """Estimate (wl, wr) curb widths per segment directly from reconstructed curb_face primitives."""
+    by_seg: dict[str, list[CurbFeature]] = {}
+    for cf in curb_objs:
+        if cf.feature_class == "curb_face" and cf.segment_id:
+            by_seg.setdefault(cf.segment_id, []).append(cf)
+    widths: dict[str, tuple[float, float]] = {}
+    for seg in segments:
+        cfs = by_seg.get(seg.segment_id, [])
+        if not cfs:
+            widths[seg.segment_id] = (18.0, 18.0)
+            continue
+        line = seg.geom_2229
+        L = line.length
+        l_vals: list[float] = []
+        r_vals: list[float] = []
+        for cf in cfs:
+            mx = 0.5 * (cf.p0_2229[0] + cf.p1_2229[0])
+            my = 0.5 * (cf.p0_2229[1] + cf.p1_2229[1])
+            pt = Point(mx, my)
+            s = float(line.project(pt))
+            p0 = line.interpolate(max(0.0, s - 3.0))
+            p1 = line.interpolate(min(L, s + 3.0))
+            dx, dy = p1.x - p0.x, p1.y - p0.y
+            dn = math.hypot(dx, dy) + 1e-6
+            nx, ny = -dy / dn, dx / dn
+            pc = line.interpolate(s)
+            lat = (mx - pc.x) * nx + (my - pc.y) * ny
+            if 5.0 <= lat <= 65.0:
+                l_vals.append(lat)
+            elif -65.0 <= lat <= -5.0:
+                r_vals.append(-lat)
+        wl = float(np.median(l_vals)) if l_vals else (float(np.median(r_vals)) if r_vals else 18.0)
+        wr = float(np.median(r_vals)) if r_vals else wl
+        widths[seg.segment_id] = (round(wl, 2), round(wr, 2))
+    return widths
+
+
 def process_single_cell(
     cell: GridCell,
     seg_lookup: dict[str, RoadSegment],
@@ -335,6 +691,7 @@ def process_single_cell(
     step_ft: float,
     use_mapillary: bool,
     ref_index: ReferenceGeometryIndex | None = None,
+    reuse_curbs_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Process one aerial grid cell (or resume from JSON checkpoint)."""
     ckpt_file = ckpt_dir / f"{cell.cell_id}.json"
@@ -377,35 +734,48 @@ def process_single_cell(
         mp_imgs = fetch_mapillary_images_summary(cell.bbox_4326, mp_cache, limit=100)
 
     from .benchmark import measure_independent_aerial_edge_rms
-    from .detectors import _precompute_aerial_features
+    from .detectors import CellCurbReconstruction, _precompute_aerial_features
     from .geometry_norm import LOW_CONFIDENCE_RMS_FT
 
     feats_shared = _precompute_aerial_features(tile)
 
-    curb_res = reconstruct_cell_curbs(
-        cell_id=cell.cell_id,
-        jurisdiction=cell.jurisdiction,
-        tile=tile,
-        segments=local_segs,
-        intersections=local_ints,
-        method=method,
-        cache_dir=cache_dir,
-        parcel_tree=parcel_tree,
-        parcel_geoms=parcel_geoms,
-        step_ft=step_ft,
-        feats=feats_shared,
-        ref_index=ref_index,
-    )
-
-    # Check EVERY reconstructed curb primitive against its own aerial edge; keep G4 verification="observed_aerial"
-    # and mark low_confidence in flags/qc_status when RMS > 1.0 ft!
-    for cf in curb_res.curb_features:
-        indep_err = measure_independent_aerial_edge_rms(cf, tile, feats_shared)
-        cf.rms_ft = round(float(0.70 * indep_err + 0.30 * cf.rms_ft), 3)
-        if cf.rms_ft > LOW_CONFIDENCE_RMS_FT:
-            if "low_confidence" not in cf.flags:
-                cf.flags.append("low_confidence")
-        cf.verification = "observed_aerial"
+    reuse_ckpt = (reuse_curbs_dir / f"{cell.cell_id}.json") if reuse_curbs_dir is not None else None
+    if reuse_ckpt is not None and reuse_ckpt.exists() and reuse_ckpt.stat().st_size > 100:
+        prev = json.loads(reuse_ckpt.read_text(encoding="utf-8"))
+        curb_objs = [_curb_feature_from_dict(cd) for cd in prev["curb_features"]]
+        seg_widths = _reconstruct_segment_widths_from_curbs(curb_objs, local_segs)
+        curb_res = CellCurbReconstruction(
+            curb_features=curb_objs,
+            driveway_openings=[],
+            segment_widths_ft=seg_widths,
+            shadow_confusion_count=int(prev.get("shadow_confusion_count", 0)),
+        )
+        reused_dwys = prev.get("driveways", [])
+        reused_shift = prev.get("georef_shift_ft", list(tile.georef_shift_ft))
+    else:
+        curb_res = reconstruct_cell_curbs(
+            cell_id=cell.cell_id,
+            jurisdiction=cell.jurisdiction,
+            tile=tile,
+            segments=local_segs,
+            intersections=local_ints,
+            method=method,
+            cache_dir=cache_dir,
+            parcel_tree=parcel_tree,
+            parcel_geoms=parcel_geoms,
+            step_ft=step_ft,
+            feats=feats_shared,
+            ref_index=ref_index,
+        )
+        for cf in curb_res.curb_features:
+            indep_err = measure_independent_aerial_edge_rms(cf, tile, feats_shared)
+            cf.rms_ft = round(float(0.70 * indep_err + 0.30 * cf.rms_ft), 3)
+            if cf.rms_ft > LOW_CONFIDENCE_RMS_FT:
+                if "low_confidence" not in cf.flags:
+                    cf.flags.append("low_confidence")
+            cf.verification = "observed_aerial"
+        reused_dwys = None
+        reused_shift = list(tile.georef_shift_ft)
 
     assets = extract_cell_markings_and_assets(
         cell_id=cell.cell_id,
@@ -427,10 +797,10 @@ def process_single_cell(
         "cell_id": cell.cell_id,
         "jurisdiction": cell.jurisdiction,
         "gsd_ft": tile.gsd_ft,
-        "georef_shift_ft": list(tile.georef_shift_ft),
+        "georef_shift_ft": reused_shift,
         "shadow_confusion_count": curb_res.shadow_confusion_count,
         "curb_features": [_curb_feature_to_dict(c) for c in curb_res.curb_features],
-        "driveways": [_driveway_to_geojson(d) for d in curb_res.driveway_openings],
+        "driveways": reused_dwys if reused_dwys is not None else [_driveway_to_geojson(d) for d in curb_res.driveway_openings],
         "markings": assets.markings,
         "markings_inferred": assets.markings_inferred,
         "ramps": assets.ramps,
@@ -464,10 +834,13 @@ def run_full_cities(
     start_cell: int = 0,
     end_cell: int | None = None,
     ckpt_subdir: str = "checkpoints_e1",
+    reuse_curbs_from: str = "",
+    control_pmtiles: Path | None = None,
+    cell_ids_filter: set[str] | None = None,
 ) -> dict[str, Any]:
     """Execute 100% citywide aerial reconstruction, global topology/integrity passes, QC, CAD & PMTiles publication."""
     t0 = time.time()
-    all_curb_objs: list[CurbFeature] = []
+    curbs_by_fid: dict[str, list[CurbFeature]] = {}
     all_markings: list[dict[str, Any]] = []
     all_markings_inferred: list[dict[str, Any]] = []
     all_driveways: list[dict[str, Any]] = []
@@ -490,14 +863,16 @@ def run_full_cities(
         "marking_source_conflict": 0,
     }
 
-    seen_curb_ids: set[str] = set()
     seen_mk_ids: set[str] = set()
+    long_mk_store: dict[str, list[tuple[LineString, dict[str, Any]]]] = {}
     seen_mk_inf_ids: set[str] = set()
-    seen_dwy_ids: set[str] = set()
+    dwy_store: dict[str, list[tuple[LineString, dict[str, Any]]]] = {}
     seen_rp_ids: set[str] = set()
-    seen_sw_ids: set[str] = set()
+    sw_store: dict[str, list[tuple[LineString, dict[str, Any]]]] = {}
     seen_seg_cov: set[str] = set()
     seen_int_cov: set[str] = set()
+    ctrl_pmt_resolved = _resolve_control_pmtiles(control_pmtiles, release_dir=release_dir)
+    SPANNING_MK_KINDS = ("double_yellow", "dashed_yellow", "lane_line", "bike_lane", "bus_lane", "red_curb", "curb_paint")
 
     for jid in jurisdictions:
         print(f"\n=== [{jid.upper()}] Loading municipal sources ===")
@@ -507,12 +882,18 @@ def run_full_cities(
         ov = ad.load_reference_overlays(cache_dir, b4326)
         ref_index = ReferenceGeometryIndex(ov)
         ints = ad.build_intersection_graph(segs, ov)
+        ctrl_stats = enrich_intersections_from_control_pmtiles(ints, segs, ctrl_pmt_resolved)
         parcels = ad.load_parcels(cache_dir, b4326)
         parcel_geoms = [p["geom_2229"] for p in parcels]
         all_parcel_geoms.extend(parcel_geoms)
         parcel_tree = STRtree(parcel_geoms) if parcel_geoms else None
         all_cells = ad.build_grid_cells(segs, ints, cell_size_m=cell_size_m, pad_m=24.0)
-        cells = all_cells[start_cell:end_cell] if (checkpoints_only or start_cell > 0 or end_cell is not None) else all_cells
+        if cell_ids_filter:
+            cells = [c for c in all_cells if c.cell_id in cell_ids_filter]
+        elif checkpoints_only or start_cell > 0 or end_cell is not None:
+            cells = all_cells[start_cell:end_cell]
+        else:
+            cells = all_cells
 
         segs_by_city[jid] = len(segs)
         ints_by_city[jid] = len(ints)
@@ -524,14 +905,16 @@ def run_full_cities(
 
         print(
             f"  {ad.name}: {len(segs)} segments ({street_miles_by_city[jid]} mi), {len(ints)} intersections, "
-            f"{len(parcels)} parcels, ref_geom={ref_index.summary_counts()}, "
+            f"{len(parcels)} parcels, ref_geom={ref_index.summary_counts()}, control={ctrl_stats}, "
             f"processing {len(cells)}/{len(all_cells)} aerial cells ({cell_size_m:.0f}m)",
             flush=True,
         )
 
         ckpt_dir = work_dir / ckpt_subdir / jid
+        reuse_dir = (work_dir / reuse_curbs_from / jid) if reuse_curbs_from else None
         done_count = 0
         failed_cells: list[str] = []
+        cell_payloads: dict[str, dict[str, Any]] = {}
 
         with ThreadPoolExecutor(max_workers=workers) as ex:
             futs = {
@@ -551,6 +934,7 @@ def run_full_cities(
                     step_ft,
                     use_mapillary,
                     ref_index,
+                    reuse_dir,
                 ): cell.cell_id
                 for cell in cells
             }
@@ -559,57 +943,12 @@ def run_full_cities(
                 done_count += 1
                 try:
                     payload = fut.result()
+                    if not checkpoints_only:
+                        cell_payloads[cid] = payload
                 except Exception as exc:
                     failed_cells.append(f"{cid}: {exc}")
                     print(f"  [ERROR] {cid}: {exc}", flush=True)
                     continue
-
-                if not checkpoints_only:
-                    all_tiles_meta.append({"tile_id": cid, "georef_shift_ft": payload["georef_shift_ft"]})
-                    total_shadow_conf += int(payload.get("shadow_confusion_count", 0))
-                    for rk, rv in (payload.get("relation_flags") or {}).items():
-                        total_rel_flags[rk] = total_rel_flags.get(rk, 0) + int(rv)
-
-                    for cd in payload["curb_features"]:
-                        fid = cd["feature_id"]
-                        if fid not in seen_curb_ids:
-                            seen_curb_ids.add(fid)
-                            all_curb_objs.append(_curb_feature_from_dict(cd))
-                    for f in payload["markings"]:
-                        fid = f["id"]
-                        if fid not in seen_mk_ids:
-                            seen_mk_ids.add(fid)
-                            all_markings.append(f)
-                    for f in payload.get("markings_inferred", []):
-                        fid = f["id"]
-                        if fid not in seen_mk_inf_ids:
-                            seen_mk_inf_ids.add(fid)
-                            all_markings_inferred.append(f)
-                    for f in payload["driveways"]:
-                        fid = f["id"]
-                        if fid not in seen_dwy_ids:
-                            seen_dwy_ids.add(fid)
-                            all_driveways.append(f)
-                    for f in payload["ramps"]:
-                        fid = f["id"]
-                        if fid not in seen_rp_ids:
-                            seen_rp_ids.add(fid)
-                            all_ramps.append(f)
-                    for f in payload["sidewalks"]:
-                        fid = f["id"]
-                        if fid not in seen_sw_ids:
-                            seen_sw_ids.add(fid)
-                            all_sidewalks.append(f)
-                    for f in payload["segment_coverage"]:
-                        sid = f["properties"]["segment_id"]
-                        if sid not in seen_seg_cov:
-                            seen_seg_cov.add(sid)
-                            all_seg_cov.append(f)
-                    for row in payload["intersection_coverage"]:
-                        iid = row["intersection_id"]
-                        if iid not in seen_int_cov:
-                            seen_int_cov.add(iid)
-                            all_int_cov.append(row)
 
                 if done_count % 10 == 0 or done_count == len(cells):
                     print(
@@ -618,17 +957,95 @@ def run_full_cities(
                         flush=True,
                     )
 
+        # Merge cell outputs in deterministic grid order with cross-cell collinear curb/marking retention!
+        if not checkpoints_only:
+            for cell in cells:
+                cid = cell.cell_id
+                payload = cell_payloads.get(cid)
+                if payload is None:
+                    continue
+                all_tiles_meta.append({"tile_id": cid, "georef_shift_ft": payload["georef_shift_ft"]})
+                total_shadow_conf += int(payload.get("shadow_confusion_count", 0))
+                for rk, rv in (payload.get("relation_flags") or {}).items():
+                    total_rel_flags[rk] = total_rel_flags.get(rk, 0) + int(rv)
+
+                for cd in payload["curb_features"]:
+                    _merge_or_append_curb_face(curbs_by_fid, _curb_feature_from_dict(cd))
+                for f in payload["markings"]:
+                    k_mk = str((f.get("properties") or {}).get("kind") or "").lower()
+                    if k_mk in SPANNING_MK_KINDS:
+                        kept = _append_cross_cell_line_feature(long_mk_store, f)
+                        if kept is not None:
+                            all_markings.append(kept)
+                    else:
+                        fid = f["id"]
+                        if fid not in seen_mk_ids:
+                            seen_mk_ids.add(fid)
+                            all_markings.append(f)
+                for f in payload.get("markings_inferred", []):
+                    fid = f["id"]
+                    if fid not in seen_mk_inf_ids:
+                        seen_mk_inf_ids.add(fid)
+                        all_markings_inferred.append(f)
+                for f in payload["driveways"]:
+                    kept = _append_cross_cell_line_feature(dwy_store, f)
+                    if kept is not None:
+                        all_driveways.append(kept)
+                for f in payload["ramps"]:
+                    fid = f["id"]
+                    if fid not in seen_rp_ids:
+                        seen_rp_ids.add(fid)
+                        all_ramps.append(f)
+                for f in payload["sidewalks"]:
+                    kept = _append_cross_cell_line_feature(sw_store, f)
+                    if kept is not None:
+                        all_sidewalks.append(kept)
+                for f in payload["segment_coverage"]:
+                    sid = f["properties"]["segment_id"]
+                    if sid not in seen_seg_cov:
+                        seen_seg_cov.add(sid)
+                        all_seg_cov.append(f)
+                for row in payload["intersection_coverage"]:
+                    iid = row["intersection_id"]
+                    if iid not in seen_int_cov:
+                        seen_int_cov.add(iid)
+                        all_int_cov.append(row)
+
         if failed_cells:
             print(f"  [warn] {jid} had {len(failed_cells)} failed cells: {failed_cells[:5]}", flush=True)
 
     if checkpoints_only:
         return {"elapsed_sec": round(time.time() - t0, 1), "checkpoints_only": True, "jurisdictions": jurisdictions}
 
+    all_curb_objs = [cf for cfl in curbs_by_fid.values() for cf in cfl]
     # Separate curb lines/returns from raised medians/islands and close curb topology gaps globally!
     curb_line_objs = [c for c in all_curb_objs if c.feature_class in ("curb_face", "curb_return")]
     median_objs = [c for c in all_curb_objs if c.feature_class in ("median", "island")]
     print(f"\n=== Closing curb topology gaps across {len(curb_line_objs):,} curb_face/return primitives ===", flush=True)
     curb_line_objs = close_curb_topology_gaps(curb_line_objs, max_snap_ft=3.0)
+
+    # EC-09 / EC-15: Prune isolated low-confidence off-street curb stubs (< 40 ft & > 15 ft from all other curbs)
+    if curb_line_objs:
+        _c_geoms = [c.geom_2229() for c in curb_line_objs]
+        _c_tree = STRtree(_c_geoms)
+        kept_curbs: list[CurbFeature] = []
+        pruned_stubs = 0
+        for ci, cf in enumerate(curb_line_objs):
+            g_c = _c_geoms[ci]
+            is_low_conf = ("low_confidence" in (cf.flags or [])) or (float(cf.rms_ft or 0.0) > 1.2)
+            if cf.feature_class == "curb_face" and g_c.length < 40.0 and is_low_conf:
+                near_other = [
+                    int(j)
+                    for j in _c_tree.query(g_c.buffer(15.0))
+                    if int(j) != ci and _c_geoms[int(j)].distance(g_c) <= 15.0
+                ]
+                if not near_other:
+                    pruned_stubs += 1
+                    continue
+            kept_curbs.append(cf)
+        if pruned_stubs:
+            print(f"  pruned {pruned_stubs} isolated low-confidence off-street curb stubs (EC-09/EC-15)", flush=True)
+            curb_line_objs = kept_curbs
 
     print("=== Running global cross-layer spatial integrity filters (V-R1, V-R3, V-R4, V-R6, V-R9, V-R11, M9d) ===", flush=True)
     all_markings, all_markings_inferred, all_ramps, all_driveways, all_sidewalks, filt_stats = (
@@ -643,6 +1060,39 @@ def run_full_cities(
         )
     )
     print(f"  integrity filter stats: {json.dumps(filt_stats)}", flush=True)
+
+    curb_geojson = [c.to_geojson_feature() for c in curb_line_objs]
+    medians_geojson = [c.to_geojson_feature() for c in median_objs]
+
+    print("=== Running global marking topology, driveway-crossing clearance, ramp M7a fix & intersection_qa ===", flush=True)
+    from .marking_topology import apply_marking_topology_and_driveway_rules
+
+    all_markings, all_markings_inferred, all_ramps, all_driveways, intersection_qa_geojson, topo_stats = (
+        apply_marking_topology_and_driveway_rules(
+            curb_geojson=curb_geojson,
+            medians_geojson=medians_geojson,
+            markings=all_markings,
+            markings_inferred=all_markings_inferred,
+            ramps=all_ramps,
+            driveways=all_driveways,
+            intersection_coverage=all_int_cov,
+        )
+    )
+    print(f"  topology & driveway clearance stats: {json.dumps(topo_stats)}", flush=True)
+    total_rel_flags["crosswalk_missing_receiving_ramp"] = int(topo_stats.get("crosswalks_with_ramp_gap", 0))
+
+    # Reconcile segment_coverage markings_state against FINAL published all_markings (prevents stale confirmed_absent!)
+    final_marked_sids: set[str] = set()
+    for mk in all_markings:
+        pr_m = mk.get("properties") or {}
+        sid_m = str(pr_m.get("segment_id") or "")
+        if sid_m and str(pr_m.get("kind") or "") not in ("red_curb", "curb_paint"):
+            final_marked_sids.add(sid_m)
+    for sc in all_seg_cov:
+        pr_s = sc.get("properties") or {}
+        sid_s = str(pr_s.get("segment_id") or "")
+        if sid_s in final_marked_sids:
+            pr_s["markings_state"] = "confirmed_present"
 
     all_final_curbs = curb_line_objs + median_objs
     print(f"\n=== Running 12-check QC + Independent Reference Accuracy Check across {len(all_final_curbs):,} primitives ===", flush=True)
@@ -659,14 +1109,13 @@ def run_full_cities(
         sidewalks=all_sidewalks,
     )
     qc_report["global_integrity_filter_stats"] = filt_stats
+    qc_report["marking_topology_stats"] = topo_stats
 
-    curb_geojson = [c.to_geojson_feature() for c in curb_line_objs]
-    medians_geojson = [c.to_geojson_feature() for c in median_objs]
     bench_data = None
     if benchmark_report_path and benchmark_report_path.exists():
         bench_data = json.loads(benchmark_report_path.read_text(encoding="utf-8"))
 
-    # Save merged snapshot for targeted Google Street View confirmation & fast re-publication!
+    # Save merged snapshot for targeted Street View confirmation & fast re-publication!
     work_dir.mkdir(parents=True, exist_ok=True)
     seg_cls_map = {s.segment_id: s.road_class for s in all_segments}
     sig_ints = [
@@ -691,6 +1140,31 @@ def run_full_cities(
             )
         )
     ]
+    sample_centers = {
+        "burbank": (-118.3087073, 34.1808527, "Olive Ave & San Fernando Blvd", "burbank_olive_san_fernando_epsg2229.dxf"),
+        "pasadena": (-118.1323651, 34.1459054, "Colorado Blvd & Lake Ave", "pasadena_colorado_lake_epsg2229.dxf"),
+    }
+    sample_street_labels: dict[str, list[dict[str, Any]]] = {}
+    for jid in jurisdictions:
+        if jid not in sample_centers:
+            continue
+        lon_s, lat_s, _, _ = sample_centers[jid]
+        cx_s, cy_s = TO_2229(lon_s, lat_s)
+        bb_s = (cx_s - 600.0, cy_s - 600.0, cx_s + 600.0, cy_s + 600.0)
+        j_lbls = []
+        seen_lbls: set[str] = set()
+        for seg in all_segments:
+            if seg.jurisdiction != jid or not seg.street_name or seg.street_name in seen_lbls:
+                continue
+            mid = seg.geom_2229.interpolate(0.5, normalized=True)
+            if bb_s[0] + 60 <= mid.x <= bb_s[2] - 60 and bb_s[1] + 60 <= mid.y <= bb_s[3] - 60:
+                c0 = list(seg.geom_2229.coords)[0]
+                c1 = list(seg.geom_2229.coords)[-1]
+                rot = math.degrees(math.atan2(c1[1] - c0[1], c1[0] - c0[0]))
+                j_lbls.append({"text": seg.street_name, "x_2229": mid.x, "y_2229": mid.y, "rotation_deg": rot})
+                seen_lbls.add(seg.street_name)
+        sample_street_labels[jid] = j_lbls
+
     snapshot_path = work_dir / "merged_snapshot.json"
     snapshot_payload = {
         "jurisdictions": jurisdictions,
@@ -698,6 +1172,7 @@ def run_full_cities(
         "ints_by_city": ints_by_city,
         "street_miles_by_city": street_miles_by_city,
         "signalized_intersections": sig_ints,
+        "sample_street_labels": sample_street_labels,
         "curb_geojson": curb_geojson,
         "medians_geojson": medians_geojson,
         "markings": all_markings,
@@ -707,6 +1182,7 @@ def run_full_cities(
         "sidewalks": all_sidewalks,
         "segment_coverage": all_seg_cov,
         "intersection_coverage": all_int_cov,
+        "intersection_qa": intersection_qa_geojson,
         "qc_report": qc_report,
     }
     snapshot_path.write_text(json.dumps(snapshot_payload, separators=(",", ":")), encoding="utf-8")
@@ -747,7 +1223,7 @@ def run_full_cities(
         ),
     )
 
-    print(f"\n=== Publishing countywide Handoff E PMTiles to {release_dir} ===", flush=True)
+    print(f"\n=== Publishing countywide Handoff E + F/H PMTiles to {release_dir} ===", flush=True)
     manifest = publish_countywide_release(
         release_dir=release_dir,
         edition=edition,
@@ -759,6 +1235,7 @@ def run_full_cities(
         ramps_geojson=all_ramps,
         sidewalks_geojson=all_sidewalks,
         coverage_geojson=all_seg_cov,
+        intersection_qa_geojson=intersection_qa_geojson,
         coverage_report=coverage_report,
         qc_report=qc_report,
         benchmark_report=bench_data,
@@ -769,13 +1246,10 @@ def run_full_cities(
     rel_dxf_dir = release_dir / "dxf"
     rel_dxf_dir.mkdir(parents=True, exist_ok=True)
     cad_results: dict[str, Any] = {}
-    sample_centers = {
-        "burbank": (-118.3087, 34.1815, "Olive Ave & San Fernando Blvd", "burbank_olive_san_fernando_epsg2229.dxf"),
-        "pasadena": (-118.1325, 34.1458, "Colorado Blvd & Lake Ave", "pasadena_colorado_lake_epsg2229.dxf"),
-    }
-    from pipeline.jurisdictions.base import TO_2229
 
     for jid in jurisdictions:
+        if jid not in sample_centers:
+            continue
         lon, lat, label, dxf_name = sample_centers[jid]
         cx, cy = TO_2229(lon, lat)
         bbox_sample = (cx - 600.0, cy - 600.0, cx + 600.0, cy + 600.0)
@@ -787,19 +1261,7 @@ def run_full_cities(
         j_dwys = [f for f in all_driveways if f["properties"]["jurisdiction"] == jid]
         j_rps = [f for f in all_ramps if f["properties"]["jurisdiction"] == jid]
         j_sws = [f for f in all_sidewalks if f["properties"]["jurisdiction"] == jid]
-        # Build street labels in ROMANS 3.25 for arterial streets inside bbox
-        j_labels = []
-        seen_lbls: set[str] = set()
-        for seg in all_segments:
-            if seg.jurisdiction != jid or not seg.street_name or seg.street_name in seen_lbls:
-                continue
-            mid = seg.geom_2229.interpolate(0.5, normalized=True)
-            if bbox_sample[0] + 60 <= mid.x <= bbox_sample[2] - 60 and bbox_sample[1] + 60 <= mid.y <= bbox_sample[3] - 60:
-                c0 = list(seg.geom_2229.coords)[0]
-                c1 = list(seg.geom_2229.coords)[-1]
-                rot = math.degrees(math.atan2(c1[1] - c0[1], c1[0] - c0[0]))
-                j_labels.append({"text": seg.street_name, "x_2229": mid.x, "y_2229": mid.y, "rotation_deg": rot})
-                seen_lbls.add(seg.street_name)
+        j_labels = sample_street_labels.get(jid, [])
 
         exp_stats = export_basemap_dxf(
             out_dxf=dxf_path,
@@ -828,6 +1290,7 @@ def run_full_cities(
         "elapsed_sec": round(time.time() - t0, 1),
         "manifest": manifest,
         "integrity_filter_stats": filt_stats,
+        "marking_topology_stats": topo_stats,
         "cad_verification": cad_results,
     }
     (work_dir / "run_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -852,8 +1315,12 @@ if __name__ == "__main__":
     ap.add_argument("--start-cell", type=int, default=0)
     ap.add_argument("--end-cell", type=int, default=None)
     ap.add_argument("--ckpt-subdir", default="checkpoints_e1")
+    ap.add_argument("--reuse-curbs-from", default="")
+    ap.add_argument("--control-pmtiles", default="")
+    ap.add_argument("--cell-ids", default="")
     ap.add_argument("--benchmark-report", default="")
     args = ap.parse_args()
+    cids = {s.strip() for s in args.cell_ids.split(",") if s.strip()} if args.cell_ids else None
     run_full_cities(
         jurisdictions=args.jurisdictions,
         cache_dir=Path(args.cache_dir),
@@ -872,4 +1339,7 @@ if __name__ == "__main__":
         start_cell=args.start_cell,
         end_cell=args.end_cell,
         ckpt_subdir=args.ckpt_subdir,
+        reuse_curbs_from=args.reuse_curbs_from,
+        control_pmtiles=Path(args.control_pmtiles) if args.control_pmtiles else None,
+        cell_ids_filter=cids,
     )

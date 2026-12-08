@@ -299,15 +299,56 @@ def export_basemap_dxf(
         _attach_xdata(ent, props)
         stats["driveway_entities"] += 1
 
-    # 3. Pavement markings (strictly on layer-map.json layers)
+    # 3. Pavement markings (strictly on layer-map.json layers; Point block references -> named INSERT blocks!)
     for mk in markings or []:
         props = mk.get("properties", mk)
         if props.get("verification_state") in ("confirmed_absent", "insufficient_imagery"):
             continue
+        mtype = str(props.get("kind") or props.get("marking_type") or "legend").lower()
+        lyr = review_layer if props.get("verification") in ("conflict", "conflicting") else _layer_for_marking(mtype, layer_types)
+        if mtype in ("mutcd_arrow", "pavement_legend"):
+            bx = props.get("x_2229")
+            by = props.get("y_2229")
+            if bx is None or by is None:
+                c2 = mk.get("coords_2229") or props.get("coords_2229")
+                if c2 and len(c2) >= 1 and len(c2[0]) >= 2:
+                    bx, by = c2[0][0], c2[0][1]
+                elif (mk.get("geometry") or {}).get("type") == "Point":
+                    from pipeline.jurisdictions.base import TO_2229
+
+                    gc = mk["geometry"]["coordinates"]
+                    bx, by = TO_2229(float(gc[0]), float(gc[1]))
+            if bx is None or by is None:
+                continue
+            bx, by = float(bx), float(by)
+            if not in_bbox(bx, by):
+                continue
+            blk_name = str(props.get("block") or ("CT-A24A-TYPE-I-10" if mtype == "mutcd_arrow" else "CT-A24D-STOP"))
+            rot_deg = float(props.get("rot") or 0.0)
+            if blk_name not in doc.blocks:
+                blk = doc.blocks.new(name=blk_name)
+                if mtype == "mutcd_arrow":
+                    # Compact reference stem + arrowhead oriented along +X in local block coordinates
+                    blk.add_line((0.0, 0.0, 0.0), (-8.0, 0.0, 0.0), dxfattribs={"layer": "0"})
+                    blk.add_line((0.0, 0.0, 0.0), (-2.2, 1.1, 0.0), dxfattribs={"layer": "0"})
+                    blk.add_line((0.0, 0.0, 0.0), (-2.2, -1.1, 0.0), dxfattribs={"layer": "0"})
+                else:
+                    lbl_txt = str(props.get("label") or blk_name)
+                    blk.add_text(
+                        lbl_txt,
+                        dxfattribs={"layer": "0", "style": "ROMANS", "height": ROMANS_TEXT_HEIGHT, "insert": (0.0, 0.0, 0.0)},
+                    )
+            ent = msp.add_blockref(
+                blk_name,
+                insert=(bx, by, 0.0),
+                dxfattribs={"layer": lyr, "rotation": round(rot_deg, 2), "xscale": 1.0, "yscale": 1.0},
+            )
+            _attach_xdata(ent, props)
+            stats["marking_entities"] += 1
+            continue
+
         multi = mk.get("multi_coords_2229") or props.get("multi_coords_2229")
         coord_lists = multi if multi else ([mk.get("coords_2229") or props.get("coords_2229") or []])
-        mtype = props.get("kind") or props.get("marking_type", "legend")
-        lyr = review_layer if props.get("verification") in ("conflict", "conflicting") else _layer_for_marking(mtype, layer_types)
         for coords in coord_lists:
             if len(coords) < 2:
                 continue

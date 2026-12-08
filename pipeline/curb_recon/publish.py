@@ -443,23 +443,26 @@ def publish_countywide_release(
     qc_report: dict[str, Any],
     medians_geojson: list[dict[str, Any]] | None = None,
     markings_inferred_geojson: list[dict[str, Any]] | None = None,
+    intersection_qa_geojson: list[dict[str, Any]] | None = None,
     benchmark_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Build all Handoff E countywide PMTiles + manifests into release_dir."""
+    """Build all Handoff E + F/H countywide PMTiles + manifests into release_dir."""
     release_dir.mkdir(parents=True, exist_ok=True)
     archives: dict[str, Any] = {}
     medians_geojson = medians_geojson or []
     markings_inferred_geojson = markings_inferred_geojson or []
+    intersection_qa_geojson = intersection_qa_geojson or []
 
     specs = [
         ("curb_recon", curb_geojson, "curb_recon.pmtiles", 12, 16, True, 13, "Aerial curb faces & true-arc corner returns (countywide, LARIAC6 2020)"),
-        ("markings_recon", markings_geojson, "markings_recon.pmtiles", 13, 16, True, 13, "Aerial-observed pavement markings, crosswalks, limit lines, bike/bus lanes & red curbs (countywide)"),
+        ("markings_recon", markings_geojson, "markings_recon.pmtiles", 13, 16, True, 13, "Aerial-observed pavement markings, crosswalks, limit lines, bike/bus lanes, H5 arrows/legends & red curbs (countywide)"),
         ("markings_recon_inferred", markings_inferred_geojson, "markings_recon_inferred.pmtiles", 13, 16, True, 12, "Unverified agency/conflict/not_visible pavement markings & curb color records (separate from existing)"),
         ("ramps_recon", ramps_geojson, "ramps_recon.pmtiles", 14, 16, True, 13, "Observed ADA curb ramps with per-ramp measured dimensions (countywide)"),
         ("driveways_recon", driveways_geojson, "driveways_recon.pmtiles", 14, 16, True, 13, "Observed driveway openings & aprons on curb (countywide)"),
         ("back_sidewalk_recon", sidewalks_geojson, "back_sidewalk_recon.pmtiles", 13, 16, True, 13, "Observed back-of-sidewalk lines, never crossing curb (countywide)"),
         ("medians_recon", medians_geojson, "medians_recon.pmtiles", 13, 16, True, 13, "Observed raised medians & channelizing islands (countywide)"),
         ("coverage_recon", coverage_geojson, "coverage_recon.pmtiles", 12, 16, False, 12, "Per-segment aerial verification state & roadway visibility coverage mask (countywide)"),
+        ("intersection_qa", intersection_qa_geojson, "intersection_qa.pmtiles", 12, 16, False, 12, "Per-intersection QA records (legends_read, no_ramp_at_landing, flags, clean)"),
     ]
 
     for key, feats, fname, zmin, zmax, no_simp, fdet, desc in specs:

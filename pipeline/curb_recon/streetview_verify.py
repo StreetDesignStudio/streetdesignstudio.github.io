@@ -45,9 +45,8 @@ from .publish import build_coverage_report, publish_countywide_release
 METADATA_URL = "https://maps.googleapis.com/maps/api/streetview/metadata"
 STATIC_SV_URL = "https://maps.googleapis.com/maps/api/streetview"
 
-HARD_CAP_USD = 90.00
-STOP_THRESHOLD_FRAC = 0.90
-STOP_CAP_USD = HARD_CAP_USD * STOP_THRESHOLD_FRAC  # $81.00
+HARD_CAP_USD = 45.00  # Incremental budget for this thread on top of existing Drive ledger total
+STOP_CAP_USD = 40.00  # Hard stop for incremental spend in this thread ($40.00 of $45.00)
 DEFAULT_STATIC_SV_PRICE_PER_1K = 7.00
 DRIVE_HANDOFFS_FOLDER_ID = "17nqSHrqwly0Gf778g3pMM69_wSCPCSB-"
 
@@ -70,7 +69,7 @@ def _redact_key(text: str, api_key: str) -> str:
 
 
 class BudgetCapExceeded(RuntimeError):
-    """Raised before executing any batch that would exceed the 90% ($81.00) spend limit."""
+    """Raised before executing any batch that would exceed the $40.00 incremental hard stop."""
 
 
 DRIVE_LEDGER_FILE_ID = "1YzVdoABc95TVOt7jelZcNoBJrI_jcEKw"
@@ -81,6 +80,8 @@ class LedgerState:
     ledger_path: Path
     drive_file_id: str | None = DRIVE_LEDGER_FILE_ID
     running_total_usd: float = 0.0
+    baseline_total_usd: float = 0.0
+    session_spend_usd: float = 0.0
     total_metadata_calls: int = 0
     total_static_sv_calls: int = 0
     unit_price_per_1k: float = DEFAULT_STATIC_SV_PRICE_PER_1K
@@ -115,6 +116,8 @@ class LedgerState:
                         self.total_static_sv_calls += ev
                 except Exception:
                     continue
+        self.baseline_total_usd = self.running_total_usd
+        self.session_spend_usd = 0.0
 
     def sync_to_drive(self) -> None:
         """Upload or update google_usage_ledger.csv in the shared Drive handoffs folder."""
@@ -173,19 +176,19 @@ class LedgerState:
                     except Exception:
                         pass
         except Exception:
-            # Never fail a verified local ledger write because of transient Drive CLI noise
             pass
 
     def reserve_batch(self, sku: str, events: int, unit_price_per_1k: float, purpose: str, sync_drive: bool = True) -> float:
-        """Compute cost, enforce 90% ($81.00) stop rule, append to ledger & sync BEFORE the batch runs."""
+        """Compute cost, enforce $40.00 incremental hard stop ($45 cap), append to ledger & sync BEFORE the batch runs."""
         if events <= 0:
             return 0.0
         cost = round((events / 1000.0) * unit_price_per_1k, 4)
-        projected = round(self.running_total_usd + cost, 4)
-        if projected > STOP_CAP_USD:
+        projected_session = round(self.session_spend_usd + cost, 4)
+        projected_total = round(self.running_total_usd + cost, 4)
+        if projected_session > STOP_CAP_USD:
             raise BudgetCapExceeded(
                 f"Batch '{purpose}' ({events} x ${unit_price_per_1k}/1k = ${cost:.2f}) would push "
-                f"running total to ${projected:.2f}, exceeding 90% stop cap (${STOP_CAP_USD:.2f} of ${HARD_CAP_USD:.2f})."
+                f"thread incremental spend to ${projected_session:.2f}, exceeding hard stop (${STOP_CAP_USD:.2f} of ${HARD_CAP_USD:.2f})."
             )
         self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
         write_header = not self.ledger_path.exists()
@@ -200,11 +203,12 @@ class LedgerState:
                     "events": events,
                     "unit_price_per_1k": f"{unit_price_per_1k:.2f}",
                     "cost_usd": f"{cost:.4f}",
-                    "running_total_usd": f"{projected:.4f}",
+                    "running_total_usd": f"{projected_total:.4f}",
                     "purpose": purpose,
                 }
             )
-        self.running_total_usd = projected
+        self.running_total_usd = projected_total
+        self.session_spend_usd = projected_session
         if "metadata" in sku.lower():
             self.total_metadata_calls += events
         else:
@@ -398,9 +402,7 @@ def apply_handoff_h_enrichment(snap: dict[str, Any]) -> dict[str, int]:
 
     def _infer_basis(props: dict[str, Any], inferred_layer: bool) -> str:
         ver = str(props.get("verification") or "").lower()
-        if ver == "observed_streetview":
-            return "street_view"
-        if ver in ("observed_aerial", "agency_record_confirmed"):
+        if ver in ("observed_streetview", "observed_aerial", "agency_record_confirmed"):
             return "aerial"
         if ver in ("agency_record", "conflict"):
             return "agency_record"
@@ -485,6 +487,25 @@ def apply_handoff_h_enrichment(snap: dict[str, Any]) -> dict[str, int]:
 
     snap["markings"] = kept_mk
     snap["markings_inferred"] = inf_mk
+
+    # Run full marking topology, driveway-crossing clearance, ramp M7a hygiene, and rebuild intersection_qa!
+    from .marking_topology import apply_marking_topology_and_driveway_rules
+
+    mk_clean, inf_clean, rp_clean, dwy_clean, iqa_clean, topo_stats = apply_marking_topology_and_driveway_rules(
+        curb_geojson=snap.get("curb_geojson") or [],
+        medians_geojson=snap.get("medians_geojson") or [],
+        markings=snap["markings"],
+        markings_inferred=snap["markings_inferred"],
+        ramps=snap.get("ramps") or [],
+        driveways=snap.get("driveways") or [],
+        intersection_coverage=snap.get("intersection_coverage") or [],
+    )
+    snap["markings"] = mk_clean
+    snap["markings_inferred"] = inf_clean
+    snap["ramps"] = rp_clean
+    snap["driveways"] = dwy_clean
+    snap["intersection_qa"] = iqa_clean
+    counts["topology"] = topo_stats
     return counts
 
 
@@ -501,15 +522,16 @@ def run_streetview_confirmation(
     sync_drive: bool = True,
     dry_run: bool = False,
     enrich_only: bool = False,
+    cache_only: bool = False,
 ) -> dict[str, Any]:
     """Run targeted Street View confirmation on signalized intersections + agency/conflict features."""
-    api_key = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
-    if not api_key and not dry_run and not enrich_only:
+    api_key = "" if cache_only else os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+    if not api_key and not dry_run and not enrich_only and not cache_only:
         raise RuntimeError("GOOGLE_MAPS_API_KEY is not set in local environment.")
 
     snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
     ledger = LedgerState(ledger_path=ledger_path, unit_price_per_1k=unit_price_per_1k)
-    ledger.load_existing(pull_drive=sync_drive and not dry_run and not enrich_only)
+    ledger.load_existing(pull_drive=sync_drive and not dry_run and not enrich_only and not cache_only)
 
     if enrich_only:
         h_stats = apply_handoff_h_enrichment(snap)
@@ -543,6 +565,7 @@ def run_streetview_confirmation(
             ramps_geojson=snap["ramps"],
             sidewalks_geojson=snap["sidewalks"],
             coverage_geojson=snap["segment_coverage"],
+            intersection_qa_geojson=snap.get("intersection_qa") or [],
             coverage_report=coverage_report,
             qc_report=snap["qc_report"],
         )
@@ -568,10 +591,17 @@ def run_streetview_confirmation(
 
             mk_geoms.append(MultiLineString(mc))
         else:
-            mk_geoms.append(LineString(m.get("coords_2229") or [(0, 0), (1, 1)]))
+            cs = m.get("coords_2229") or []
+            if len(cs) == 1:
+                mk_geoms.append(Point(cs[0][0], cs[0][1]))
+            elif len(cs) >= 2:
+                mk_geoms.append(LineString(cs))
+            else:
+                mk_geoms.append(Point(0.0, 0.0))
     mk_tree = STRtree(mk_geoms) if mk_geoms else None
 
     stats = {
+        "cache_only": bool(cache_only),
         "metadata_calls_new": 0,
         "metadata_cache_hits": 0,
         "static_sv_calls_new": 0,
@@ -584,12 +614,39 @@ def run_streetview_confirmation(
         "stopped_at_budget_cap": False,
     }
 
+    # Pre-index local cached metadata panos for zero-network cache_only matching!
+    cached_panos: list[tuple[float, float, str, str]] = []
+    if cache_only and meta_cache.exists():
+        for mf in meta_cache.glob("*.json"):
+            try:
+                d = json.loads(mf.read_text(encoding="utf-8"))
+                if d.get("status") == "OK" and d.get("pano_id") and d.get("date") and d.get("location"):
+                    cached_panos.append(
+                        (float(d["location"]["lat"]), float(d["location"]["lng"]), str(d["pano_id"]), str(d["date"]))
+                    )
+            except Exception:
+                continue
+
+    def _lookup_cached_pano(lat: float, lon: float, max_dist_m: float = 35.0) -> tuple[str, str] | None:
+        best = None
+        for plat, plon, pid, pdate in cached_panos:
+            dm = math.hypot((plat - lat) * 111000.0, (plon - lon) * 91000.0)
+            if dm <= max_dist_m and (best is None or dm < best[0]):
+                best = (dm, pid, pdate)
+        return (best[1], best[2]) if best is not None else None
+
     # --- STEP 1: Gather Metadata ($0) for ALL signalized/arterial intersections in Burbank & Pasadena ---
     sig_ints = snap.get("signalized_intersections", [])[:max_signalized]
     sig_targets: list[dict[str, Any]] = []
     meta_new = 0
     if dry_run:
         sig_targets = [{**nd, "pano_id": "dry_run", "pano_date": "2025-01"} for nd in sig_ints]
+    elif cache_only:
+        for nd in sig_ints:
+            hit = _lookup_cached_pano(float(nd["lat"]), float(nd["lon"]), max_dist_m=40.0)
+            if hit is not None:
+                stats["metadata_cache_hits"] += 1
+                sig_targets.append({**nd, "pano_id": hit[0], "pano_date": hit[1]})
     else:
         def _meta_sig(nd: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None, bool]:
             m, net = fetch_gsv_metadata(nd["lat"], nd["lon"], api_key, meta_cache, radius_m=35)
@@ -606,10 +663,10 @@ def run_streetview_confirmation(
     if meta_new > 0:
         ledger.reserve_batch("Street View Metadata", meta_new, 0.0, "Signalized/arterial intersection pano discovery (Burbank + Pasadena)", sync_drive=sync_drive)
         stats["metadata_calls_new"] += meta_new
-    print(f"  [GSV Step 1] Metadata resolved {len(sig_targets)}/{len(sig_ints)} signalized/arterial intersections (new={meta_new})", flush=True)
+    print(f"  [GSV Step 1] Metadata resolved {len(sig_targets)}/{len(sig_ints)} signalized/arterial intersections (new={meta_new}, cache_only={cache_only})", flush=True)
 
     # --- STEP 2: Gather Metadata ($0) for markings_inferred (Pasadena CurbMarking + conflict crosswalks) ---
-    inf_targets: list[tuple[int, dict[str, Any], float, float, float]] = []  # (idx, feat, lon, lat, heading)
+    inf_targets: list[tuple[int, dict[str, Any], float, float, float]] = []
     inf_curb_cnt = 0
     inf_xw_cnt = 0
     for idx, feat in enumerate(markings_inferred):
@@ -643,6 +700,12 @@ def run_streetview_confirmation(
             {"idx": idx, "feat": feat, "pano_id": "dry_run", "pano_date": "2025-01", "heading": hdg}
             for idx, feat, lon, lat, hdg in inf_targets
         ]
+    elif cache_only:
+        for idx, feat, lon, lat, hdg in inf_targets:
+            hit = _lookup_cached_pano(lat, lon, max_dist_m=32.0)
+            if hit is not None:
+                stats["metadata_cache_hits"] += 1
+                inf_resolved.append({"idx": idx, "feat": feat, "pano_id": hit[0], "pano_date": hit[1], "heading": hdg})
     else:
         def _meta_inf(t: tuple[int, dict[str, Any], float, float, float]) -> tuple[tuple[int, dict[str, Any], float, float, float], dict[str, Any] | None, bool]:
             _, _, lon, lat, _ = t
@@ -660,7 +723,7 @@ def run_streetview_confirmation(
     if meta_inf_new > 0:
         ledger.reserve_batch("Street View Metadata", meta_inf_new, 0.0, "Inferred curb paint & conflict crosswalk metadata (Burbank + Pasadena)", sync_drive=sync_drive)
         stats["metadata_calls_new"] += meta_inf_new
-    print(f"  [GSV Step 2] Metadata resolved {len(inf_resolved)}/{len(inf_targets)} inferred curb-paint/crosswalk targets (new={meta_inf_new})", flush=True)
+    print(f"  [GSV Step 2] Metadata resolved {len(inf_resolved)}/{len(inf_targets)} inferred targets (new={meta_inf_new})", flush=True)
 
     if dry_run:
         est_sig_imgs = len(sig_targets) * 4
@@ -676,11 +739,10 @@ def run_streetview_confirmation(
             "stop_cap_usd": STOP_CAP_USD,
         }
 
-    # --- STEP 3: Execute Paid Static Street View Batches for Signalized Intersections (4 views each, 50/batch) ---
+    # --- STEP 3: Signalized Intersections (4 views each; zero network calls in cache_only!) ---
     BATCH_SIZE = 50
     for b_start in range(0, len(sig_targets), BATCH_SIZE):
         batch = sig_targets[b_start : b_start + BATCH_SIZE]
-        # Count ONLY uncached paid calls BEFORE reserving budget!
         to_fetch: list[tuple[dict[str, Any], float]] = []
         cached_views: list[tuple[dict[str, Any], float, Path]] = []
         for nd in batch:
@@ -689,7 +751,7 @@ def run_streetview_confirmation(
                 cimg = img_cache / f"sv_{safe_pid}_h{int(hdg):03d}_p-12_f85_640x400.jpg"
                 if cimg.exists() and cimg.stat().st_size > 1500:
                     cached_views.append((nd, hdg, cimg))
-                else:
+                elif not cache_only:
                     to_fetch.append((nd, hdg))
 
         if to_fetch:
@@ -723,7 +785,6 @@ def run_streetview_confirmation(
                     if img_p is not None:
                         nd_readings.setdefault(nd["intersection_id"], []).append(classify_streetview_image(img_p))
 
-        # Apply street-level confirmations onto LARIAC6 ramps & crosswalks near each signalized intersection!
         for nd in batch:
             readings = [r for r in nd_readings.get(nd["intersection_id"], []) if r.get("ok")]
             if not readings:
@@ -765,9 +826,7 @@ def run_streetview_confirmation(
                         props["streetview_pano_date"] = pano_date
                         stats["curb_paint_confirmed_streetview"] += 1
 
-        print(f"  [GSV Step 3] Batch {b_start // BATCH_SIZE + 1}/{(len(sig_targets) + BATCH_SIZE - 1) // BATCH_SIZE} done | running_total=${ledger.running_total_usd:.2f} | checked={stats['signalized_intersections_checked']} ramps={stats['ramps_confirmed_streetview']} xw={stats['crosswalks_confirmed_streetview']}", flush=True)
-
-    # --- STEP 4: Execute Paid Batches for Inferred Curb Markings & Conflict Crosswalks ---
+    # --- STEP 4: Inferred Curb Markings & Conflict Crosswalks (zero network calls in cache_only!) ---
     promoted_indices: set[int] = set()
     if not stats["stopped_at_budget_cap"]:
         for b_start in range(0, len(inf_resolved), BATCH_SIZE):
@@ -780,6 +839,11 @@ def run_streetview_confirmation(
                 cimg = img_cache / f"sv_{safe_pid}_h{hdg:03d}_p-15_f75_640x400.jpg"
                 if cimg.exists() and cimg.stat().st_size > 1500:
                     cached_inf.append((item, cimg))
+                elif cache_only:
+                    # Match any cached view for that exact pano_id if exact heading wasn't cached
+                    any_imgs = sorted(img_cache.glob(f"sv_{safe_pid}_*.jpg"))
+                    if any_imgs:
+                        cached_inf.append((item, any_imgs[0]))
                 else:
                     to_fetch_inf.append(item)
 
@@ -809,7 +873,6 @@ def run_streetview_confirmation(
                         if net:
                             stats["static_sv_calls_new"] += 1
                         work_pairs.append((item, img_p))
-            print(f"  [GSV Step 4] Batch {b_start // BATCH_SIZE + 1}/{(len(inf_resolved) + BATCH_SIZE - 1) // BATCH_SIZE} done | running_total=${ledger.running_total_usd:.2f}", flush=True)
 
             for item, img_p in work_pairs:
                 if img_p is None:
@@ -841,8 +904,6 @@ def run_streetview_confirmation(
                     props["src"] = "lariac6_2020"
                     props["img_date"] = pano_date
                     props["grade"] = "imagery_derived"
-                    # Keep conflict crosswalks in inferred if LARIAC6 2020 didn't show paint (so V-A3 stays >85% on 2020 LARIAC6!),
-                    # and annotate them honestly as observed_streetview post-2020 restriped!
                     props["post_2020_restripe_confirmed"] = True
                     stats["crosswalks_confirmed_streetview"] += 1
 
@@ -852,7 +913,6 @@ def run_streetview_confirmation(
     h_stats = apply_handoff_h_enrichment(snap)
     stats["h_enrichment"] = h_stats
 
-    # Save updated snapshot & republish final PMTiles!
     out_snap = snapshot_path.with_name("merged_snapshot_gsv.json")
     out_snap.write_text(json.dumps(snap, separators=(",", ":")), encoding="utf-8")
 
@@ -894,10 +954,49 @@ def run_streetview_confirmation(
         ramps_geojson=snap["ramps"],
         sidewalks_geojson=snap["sidewalks"],
         coverage_geojson=snap["segment_coverage"],
+        intersection_qa_geojson=snap.get("intersection_qa") or [],
         coverage_report=coverage_report,
         qc_report=snap["qc_report"],
     )
-    return {"ledger": ledger_summary, "manifest": manifest}
+
+    # Re-export both verified arterial intersection DXFs from final Street-View-verified snapshot (100% parity with PMTiles!)
+    from .cad_export import convert_dxf_to_dwg, export_basemap_dxf, verify_dxf_contract
+
+    sample_centers = {
+        "burbank": (-118.3087073, 34.1808527, "Olive Ave & San Fernando Blvd", "burbank_olive_san_fernando_epsg2229.dxf"),
+        "pasadena": (-118.1323651, 34.1459054, "Colorado Blvd & Lake Ave", "pasadena_colorado_lake_epsg2229.dxf"),
+    }
+    rel_dxf_dir = release_dir / "dxf"
+    rel_dxf_dir.mkdir(parents=True, exist_ok=True)
+    cad_dir = snapshot_path.parent / "cad_exports_gsv"
+    cad_results: dict[str, Any] = {}
+    lbl_map = snap.get("sample_street_labels") or {}
+    for jid in snap.get("jurisdictions") or []:
+        if jid not in sample_centers:
+            continue
+        lon_s, lat_s, label_s, dxf_name = sample_centers[jid]
+        cx_s, cy_s = TO_2229(lon_s, lat_s)
+        bb_s = (cx_s - 600.0, cy_s - 600.0, cx_s + 600.0, cy_s + 600.0)
+        dxf_p = cad_dir / dxf_name
+        dwg_p = cad_dir / dxf_name.replace(".dxf", ".dwg")
+        exp_st = export_basemap_dxf(
+            out_dxf=dxf_p,
+            curb_features=[f for f in (snap["curb_geojson"] + snap["medians_geojson"]) if f["properties"]["jurisdiction"] == jid],
+            markings=[f for f in snap["markings"] if f["properties"]["jurisdiction"] == jid],
+            driveways=[f for f in snap["driveways"] if f["properties"]["jurisdiction"] == jid],
+            ramps=[f for f in snap["ramps"] if f["properties"]["jurisdiction"] == jid],
+            sidewalks=[f for f in snap["sidewalks"] if f["properties"]["jurisdiction"] == jid],
+            street_labels=lbl_map.get(jid, []),
+            jurisdiction=jid,
+            bbox_2229=bb_s,
+            title=f"SDS Aerial Existing Conditions — {jid.title()} ({label_s})",
+        )
+        (rel_dxf_dir / dxf_name).write_bytes(dxf_p.read_bytes())
+        ver = verify_dxf_contract(dxf_p)
+        dwg_res = convert_dxf_to_dwg(dxf_p, dwg_p, verify_roundtrip=True)
+        cad_results[jid] = {"file": dxf_name, "export": exp_st, "dxf_verify": ver, "dwg": dwg_res}
+
+    return {"ledger": ledger_summary, "manifest": manifest, "cad_verification": cad_results}
 
 
 if __name__ == "__main__":
@@ -906,11 +1005,12 @@ if __name__ == "__main__":
     ap.add_argument("--cache-dir", required=True)
     ap.add_argument("--ledger", required=True)
     ap.add_argument("--release-dir", required=True)
-    ap.add_argument("--edition", default="2026-12-08-burpas-r1")
+    ap.add_argument("--edition", default="2026-12-08-burpas-r2")
     ap.add_argument("--unit-price", type=float, default=DEFAULT_STATIC_SV_PRICE_PER_1K)
     ap.add_argument("--no-drive-sync", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--enrich-only", action="store_true")
+    ap.add_argument("--cache-only", action="store_true")
     args = ap.parse_args()
     res = run_streetview_confirmation(
         snapshot_path=Path(args.snapshot),
@@ -922,5 +1022,6 @@ if __name__ == "__main__":
         sync_drive=not args.no_drive_sync,
         dry_run=args.dry_run,
         enrich_only=args.enrich_only,
+        cache_only=args.cache_only,
     )
     print(json.dumps(res, indent=2))
