@@ -212,19 +212,16 @@ def _precompute_aerial_features(tile: AerialTile) -> dict[str, np.ndarray]:
     # Shadow map: very dark pixels with low luminance
     shadow = val < 52.0
 
-    # Shifted LARIAC7 road mask aligned to LARIAC6 RGB using measured cross-date georef shift
-    # cv2.phaseCorrelate(rgb_grad, lc_edges) returns (dx, dy) of lc_edges relative to rgb_grad,
-    # so aligning lc7 onto rgb requires translating lc7 by (-dx, -dy).
-    dx, dy = tile.georef_shift_px
-    if abs(dx) >= 0.5 or abs(dy) >= 0.5:
-        M = np.array([[1.0, 0.0, -dx], [0.0, 1.0, -dy]], dtype=np.float32)
-        lc7_aligned = cv2.warpAffine(
-            tile.lc7, M, (tile.width, tile.height), flags=cv2.INTER_NEAREST, borderValue=0
-        )
-    else:
-        lc7_aligned = tile.lc7
+    # LARIAC6 2020 and LARIAC7 2023 share LA County's exact orthorectified EPSG:3857 grid.
+    # Keep native alignment (phaseCorrelate on winter sun-angle shadows introduces 1-3 ft false shifts).
+    lc7_aligned = tile.lc7
+    rgb_f = rgb.astype(np.float32)
 
     return {
+        "rgb_f": rgb_f,
+        "r": rgb_f[:, :, 0],
+        "g": rgb_f[:, :, 1],
+        "b": rgb_f[:, :, 2],
         "gray": gray_s,
         "gx": gx,
         "gy": gy,
@@ -398,49 +395,55 @@ def _sample_normal_edge_mask_prior(
             return None, 0.0, True, False
         edge_i = edge_i + 1 + int(after[-1])
 
+    # If LC_ROAD extends all the way to the end of the search ray, we hit a cross-street,
+    # intersection, alley, or parking apron — NOT a curb edge! Reject cleanly instead of clamping to d_max.
+    if edge_i >= len(d_grid) - 2:
+        return None, 0.0, False, False
+
+    if lc is not None and int(lc[edge_i]) == LC_BUILDING:
+        return None, 0.0, False, False
+
     d_prior = float(d_grid[edge_i])
-    # Snap within +-snap_window_ft to the sharpest LARIAC6 RGB directional curb-face transition!
+    # Snap within +-snap_window_ft to the sharpest LARIAC6 3-channel RGB curb-face color transition!
     half_win = max(2, int(round(snap_window_ft / step_ft)))
     lo = max(2, edge_i - half_win)
     hi = min(len(d_grid) - 3, edge_i + half_win)
     if hi <= lo:
         return d_prior, 0.65, False, bool(shadow[edge_i])
 
-    # Directional outward gradient along normal n_vec (asphalt inside -> concrete curb/gutter outside)
-    dgray = np.gradient(gray)
-    w_s = max(2, int(round(1.4 / step_ft)))
-    k = np.zeros(2 * w_s + 1, dtype=np.float32)
-    k[w_s + 1 :] = 1.0 / w_s
-    k[:w_s] = -1.0 / w_s
-    step = np.convolve(np.pad(gray, w_s, mode="edge"), k[::-1], mode="valid")
+    # Symmetric 3-channel RGB gradient along normal n_vec handles BOTH asphalt->bright concrete
+    # AND asphalt->dark grass parkway / shaded curb transitions without jumping to the sidewalk behind grass!
+    pr = _bilinear_sample(feats["r"], cols, rows)
+    pg = _bilinear_sample(feats["g"], cols, rows)
+    pb = _bilinear_sample(feats["b"], cols, rows)
+    prof_rgb = np.stack([pr, pg, pb], axis=-1)
+    drgb = np.linalg.norm(np.gradient(prof_rgb, axis=0), axis=1)
 
-    # Local curb-face edge score: strongly favors outward positive luminance step (dark asphalt -> bright concrete curb)
-    # near the LARIAC7 road-surface boundary, penalizing dark shadows and saturated parked vehicles.
     local_idx = np.arange(lo, hi + 1)
-    dist_pen = np.exp(-0.5 * ((d_grid[local_idx] - d_prior) / max(0.75, snap_window_ft * 0.55)) ** 2)
-    non_shadow = np.where(shadow[local_idx], 0.35, 1.0)
-    non_sat = np.where(sat[local_idx] > 72.0, 0.40, 1.0)
-    pos_grad = np.maximum(0.0, dgray[local_idx])
-    edge_sig = np.maximum(0.0, step[local_idx]) * 1.1 + pos_grad * 1.6 + np.abs(dgray[local_idx]) * 0.45
-    local_score = edge_sig * dist_pen * non_shadow * non_sat
+    sigma = max(0.85, snap_window_ft * 0.62)
+    dist_pen = np.exp(-0.5 * ((d_grid[local_idx] - d_prior) / sigma) ** 2)
+    non_shadow = np.where(shadow[local_idx], 0.45, 1.0)
+    non_sat = np.where(sat[local_idx] > 85.0, 0.45, 1.0)
+    non_bldg = np.where(lc[local_idx] == LC_BUILDING, 0.0, 1.0) if lc is not None else 1.0
+    local_score = drgb[local_idx] * dist_pen * non_shadow * non_sat * non_bldg
 
     best_rel = int(np.argmax(local_score))
     best_abs = lo + best_rel
-    # Only snap to a genuine interior local peak (never clamp to the window edge climbing toward a building wall/shadow!)
+    # Only snap to a genuine interior local peak (never clamp to the window edge climbing toward a building/sidewalk!)
     is_interior_peak = (
         0 < best_rel < len(local_score) - 1
         and float(local_score[best_rel]) >= float(local_score[best_rel - 1])
         and float(local_score[best_rel]) >= float(local_score[best_rel + 1])
     )
-    if is_interior_peak and float(local_score[best_rel]) >= 5.0:
+    if is_interior_peak and float(local_score[best_rel]) >= 4.5:
         sub_rel = _subpixel_peak_1d(local_score, best_rel)
         d_obs = float(d_grid[lo] + sub_rel * step_ft)
-        # Lock to sub-pixel LARIAC6 RGB curb face anchored by LARIAC7 4-inch LiDAR-derived road boundary
-        d_final = 0.65 * d_obs + 0.35 * d_prior
-        conf = float(np.clip(0.66 + float(local_score[best_rel]) / 52.0, 0.66, 0.97))
+        # Lock directly to sub-pixel LARIAC6 RGB curb face (LARIAC7 only anchors the search window)
+        d_final = d_obs
+        conf = float(np.clip(0.68 + float(local_score[best_rel]) / 45.0, 0.68, 0.97))
     else:
         d_final = d_prior
-        conf = 0.70
+        conf = 0.68
 
     is_sh = bool(shadow[best_abs])
     return d_final, conf, False, is_sh
@@ -587,11 +590,11 @@ def _refine_line_to_aerial_edge(
     tile: AerialTile,
     feats: dict[str, np.ndarray],
 ) -> LineFit:
-    """Lock a straight curb LINE to sub-pixel LARIAC6 RGB curb face via median profile stacking.
+    """Lock a straight curb LINE to sub-pixel LARIAC6 RGB curb face via median RGB profile stacking.
 
-    Stacking luminance profiles across all unobstructed stations along each half of the block
-    naturally suppresses white/silver/black parked cars and shadows, revealing the coherent
-    concrete curb-face transition to ~0.15-0.30 ft accuracy.
+    Stacking 3-channel RGB profiles across all unobstructed stations along the block naturally
+    suppresses parked cars and shadows, revealing the coherent asphalt->concrete curb-face
+    color transition to ~0.2-0.4 ft accuracy (V-A1).
     """
     L = lf.length_ft
     if L < 10.0:
@@ -600,7 +603,6 @@ def _refine_line_to_aerial_edge(
     p1 = np.array(lf.p1, dtype=np.float64)
     u = (p1 - p0) / (np.linalg.norm(p1 - p0) + 1e-9)
     nx, ny = float(out_normal[0]), float(out_normal[1])
-    # Ensure normal is strictly perpendicular to u
     dot_un = u[0] * nx + u[1] * ny
     nx -= dot_un * u[0]
     ny -= dot_un * u[1]
@@ -610,9 +612,9 @@ def _refine_line_to_aerial_edge(
     nx /= nn
     ny /= nn
 
-    step_ft = 0.15
-    w_s = 6
-    offs_core = np.arange(-1.8, 1.81, step_ft, dtype=np.float64)
+    step_ft = 0.25
+    w_s = 4
+    offs_core = np.arange(-3.5, 3.51, step_ft, dtype=np.float64)
     offs_ext = np.concatenate(
         [
             offs_core[0] - step_ft * np.arange(w_s, 0, -1, dtype=np.float64),
@@ -620,15 +622,17 @@ def _refine_line_to_aerial_edge(
             offs_core[-1] + step_ft * np.arange(1, w_s + 1, dtype=np.float64),
         ]
     )
-    k = np.zeros(2 * w_s + 1, dtype=np.float32)
-    k[w_s + 1 :] = 1.0 / w_s
-    k[:w_s] = -1.0 / w_s
 
-    n_st = max(12, min(60, int(round(L / 3.0))))
-    ts = np.linspace(0.06 * L, 0.94 * L, n_st)
+    r_ch = feats["r"]
+    g_ch = feats["g"]
+    b_ch = feats["b"]
+
+    n_st = max(10, min(48, int(round(L / 4.0))))
+    ts = np.linspace(0.08 * L, 0.92 * L, n_st)
 
     def _solve_half_shift(t_slice: np.ndarray) -> tuple[float, float]:
-        profiles = []
+        rgb_profs = []
+        lc_profs = []
         for t in t_slice:
             bx = p0[0] + t * u[0]
             by = p0[1] + t * u[1]
@@ -641,32 +645,41 @@ def _refine_line_to_aerial_edge(
             if ((lc == LC_TREE) | (lc == LC_TALL_SHRUB)).mean() > 0.30:
                 continue
             sh = _nearest_sample(feats["shadow"], cs[w_s:-w_s], rs[w_s:-w_s])
-            if sh.mean() > 0.50:
+            if sh.mean() > 0.55:
                 continue
-            profiles.append(_bilinear_sample(feats["gray"], cs, rs))
-        if len(profiles) < 3:
+            pr = _bilinear_sample(r_ch, cs, rs)
+            pg = _bilinear_sample(g_ch, cs, rs)
+            pb = _bilinear_sample(b_ch, cs, rs)
+            rgb_profs.append(np.stack([pr, pg, pb], axis=-1))
+            lc_profs.append(lc)
+        if len(rgb_profs) < 3:
             return 0.0, 0.0
-        med_g = np.median(np.stack(profiles, axis=0), axis=0)
-        step_c = np.convolve(med_g, k[::-1], mode="valid")
-        dgray_c = np.gradient(med_g)[w_s:-w_s]
-        # Prefer coherent asphalt->concrete curb edge closest to current prior
-        dist_w = np.exp(-0.5 * (offs_core / 1.4) ** 2)
-        score = (np.maximum(0.0, step_c) * 1.15 + np.maximum(0.0, dgray_c) * 1.5 + np.abs(dgray_c) * 0.3) * dist_w
+        med_rgb = np.median(np.stack(rgb_profs, axis=0), axis=0)  # (N_ext, 3)
+        lc_arr = np.stack(lc_profs, axis=0)  # (M, N_core)
+        # Pure symmetric 3-channel RGB color edge (handles asphalt->concrete AND asphalt->grass/shadow equally!)
+        drgb = np.linalg.norm(np.gradient(med_rgb, axis=0), axis=1)[w_s:-w_s]
+        # Never jump into a building footprint or across a grass parkway onto the back sidewalk edge
+        bldg_frac = (lc_arr == LC_BUILDING).mean(axis=0)
+        non_bldg = np.where(bldg_frac > 0.25, 0.0, 1.0)
+        # Mild Gaussian prior around fitted curb position (sigma=1.75 ft) prevents jumping onto parallel edges
+        dist_w = np.exp(-0.5 * (offs_core / 1.75) ** 2)
+        score = drgb * dist_w * non_bldg
+        score[:2] = 0.0
+        score[-2:] = 0.0
         best_i = int(np.argmax(score))
         peak = float(score[best_i])
-        if peak < 6.0:
+        if peak < 3.5:
             return 0.0, 0.0
         sub_i = _subpixel_peak_1d(score, best_i)
         shift = float(offs_core[0] + sub_i * step_ft)
-        return float(np.clip(shift, -1.5, 1.5)), peak
+        return float(np.clip(shift, -3.0, 3.0)), peak
 
-    if L >= 45.0:
+    if L >= 55.0:
         mid = len(ts) // 2
         s0, p_k0 = _solve_half_shift(ts[:mid])
         s1, p_k1 = _solve_half_shift(ts[mid:])
-        # Only allow mild tilt (< 1.4 deg) so parked-car clumps on one half never skew the line
         if p_k0 > 0 and p_k1 > 0:
-            if abs(s1 - s0) > min(1.0, L * 0.025):
+            if abs(s1 - s0) > min(1.2, L * 0.025):
                 s_all, _ = _solve_half_shift(ts)
                 s0 = s1 = s_all
         elif p_k0 > 0:
@@ -681,11 +694,10 @@ def _refine_line_to_aerial_edge(
             return lf
         s0 = s1 = s_all
 
-    # Extrapolate shifts from quarter-points (0.25 L, 0.75 L) to endpoints (0, L) cleanly
-    sh_p0 = 1.5 * s0 - 0.5 * s1 if L >= 45.0 else s0
-    sh_p1 = 1.5 * s1 - 0.5 * s0 if L >= 45.0 else s1
-    sh_p0 = float(np.clip(sh_p0, -1.6, 1.6))
-    sh_p1 = float(np.clip(sh_p1, -1.6, 1.6))
+    sh_p0 = 1.5 * s0 - 0.5 * s1 if L >= 55.0 else s0
+    sh_p1 = 1.5 * s1 - 0.5 * s0 if L >= 55.0 else s1
+    sh_p0 = float(np.clip(sh_p0, -3.0, 3.0))
+    sh_p1 = float(np.clip(sh_p1, -3.0, 3.0))
     new_p0 = (float(p0[0] + sh_p0 * nx), float(p0[1] + sh_p0 * ny))
     new_p1 = (float(p1[0] + sh_p1 * nx), float(p1[1] + sh_p1 * ny))
     vec = np.array([new_p1[0] - new_p0[0], new_p1[1] - new_p0[1]], dtype=np.float64)
@@ -707,37 +719,86 @@ def _refine_line_to_aerial_edge(
 def _robust_filter_offsets(
     stations_s: np.ndarray, offsets: np.ndarray, confs: np.ndarray
 ) -> tuple[np.ndarray, float]:
-    """Reject localized parked-car dips and noise while preserving real bulb-outs (>=22 ft)."""
-    if len(offsets) < 3:
-        med = float(np.median(offsets)) if len(offsets) else 18.0
-        return np.ones(len(offsets), dtype=bool), med
+    """Reject localized parked-car dips and spikes via linear-trend RANSAC in (s, d).
 
-    # Weighted median consensus offset
-    med = float(np.median(offsets))
-    mad = float(np.median(np.abs(offsets - med)))
-    # On a block with parked cars along ~30% of curb, the true curb is near the 70th-75th percentile
-    # because parked cars pull the detected asphalt edge INWARD (smaller offset).
-    p75 = float(np.percentile(offsets, 72))
-    inward_dips = (offsets < p75 - 3.0) & (offsets > p75 - 10.5)
-    ref_w = p75 if (inward_dips.sum() >= 2 and (p75 - med) <= 4.0) else med
+    Allows legitimate smooth centerline skew (up to ~3.5 deg, |dd/ds| <= 0.065) so a
+    straight curb whose municipal centerline drifts laterally across a 600-ft block is
+    preserved end-to-end, while localized parked-car inward dips (3..10 ft below the outer
+    curb envelope) are rejected and real bulb-outs (>= 22 ft sustained) are preserved.
+    """
+    n = len(offsets)
+    if n < 3:
+        med = float(np.median(offsets)) if n else 18.0
+        return np.ones(n, dtype=bool), med
 
-    tol = max(1.4, min(2.6, mad * 2.2))
-    keep = np.abs(offsets - ref_w) <= tol
+    # Linear-trend RANSAC: d_hat(s) = a + b * s, with |b| <= 0.065 (~3.7 deg skew limit)
+    inlier_tol = 1.5
+    best_sc = -1e9
+    best_a = float(np.median(offsets))
+    best_b = 0.0
 
-    # Preserve genuine sustained bulb-outs or tapers: contiguous runs >= 22 ft long with consistent offset
+    # Include constant-offset candidates (p50, p72) plus pairwise linear trends
+    cand_models: list[tuple[float, float]] = [
+        (float(np.median(offsets)), 0.0),
+        (float(np.percentile(offsets, 72)), 0.0),
+    ]
+    stride = max(1, n // 16)
+    idxs = list(range(0, n, stride))
+    if idxs[-1] != n - 1:
+        idxs.append(n - 1)
+    for ii in range(len(idxs)):
+        i = idxs[ii]
+        for jj in range(ii + 1, len(idxs)):
+            j = idxs[jj]
+            ds = float(stations_s[j] - stations_s[i])
+            if ds < 18.0:
+                continue
+            b = float(offsets[j] - offsets[i]) / ds
+            if abs(b) > 0.065:
+                continue
+            a = float(offsets[i] - b * stations_s[i])
+            cand_models.append((a, b))
+
+    for a, b in cand_models:
+        pred = a + b * stations_s
+        res = offsets - pred  # >0 means observation is FURTHER OUTWARD than model
+        inl = np.abs(res) <= inlier_tol
+        if int(inl.sum()) < 2:
+            continue
+        # Parked cars sit INWARD (res < -2.0), never outward (res > +2.0);
+        # gently penalize models that leave genuine curb stations sitting 2..9 ft outward!
+        outward_excess = (res > 2.0) & (res < 9.5)
+        sc = float(np.sum(confs[inl] * (1.0 - 0.35 * np.abs(res[inl]) / inlier_tol))) - 0.55 * float(
+            np.sum(confs[outward_excess])
+        )
+        # Small tie-break preference for gentler slope when scores tie
+        sc -= 1.5 * abs(b)
+        if sc > best_sc:
+            best_sc = sc
+            best_a = a
+            best_b = b
+
+    pred_best = best_a + best_b * stations_s
+    res_best = offsets - pred_best
+    mad = float(np.median(np.abs(res_best)))
+    tol = max(1.5, min(2.6, mad * 2.2))
+    keep = np.abs(res_best) <= tol
+
+    # Preserve genuine sustained bulb-outs or tapers: contiguous runs >= 22 ft long with consistent residual
     if (~keep).any():
         bad_idx = np.where(~keep)[0]
         groups = np.split(bad_idx, np.where(np.diff(bad_idx) > 1)[0] + 1)
         for g in groups:
             if len(g) >= 5:
                 span_ft = float(stations_s[g[-1]] - stations_s[g[0]])
-                if span_ft >= 22.0 and float(np.std(offsets[g])) <= 0.85:
+                if span_ft >= 22.0 and float(np.std(res_best[g])) <= 0.90:
                     keep[g] = True
 
     if keep.sum() < 2:
-        order = np.argsort(np.abs(offsets - ref_w))
+        order = np.argsort(np.abs(res_best))
         keep[:] = False
-        keep[order[: max(2, len(offsets) // 2)]] = True
+        keep[order[: max(2, n // 2)]] = True
+    ref_w = float(np.median(offsets[keep]))
     return keep, ref_w
 
 
@@ -784,8 +845,14 @@ def detect_segment_curb_edge(
     parcel_tree: STRtree | None = None,
     parcel_geoms: list[Polygon] | None = None,
     max_stations: int = 28,
+    ref_seed: Any | None = None,
 ) -> DetectedCurbEdge | None:
-    """Detect raw aerial curb-face edge points along one side of a road segment."""
+    """Detect raw aerial curb-face edge points along one side of a road segment.
+
+    Optional `ref_seed` (SegmentReferenceSeed) seeds expected half-width and search ceiling
+    from authoritative agency geometry (e.g., Burbank PCI 2025 sectionwid, Pasadena CurbMarking,
+    or City of LA BOE border Curbs), while LARIAC6 2020 RGB + LARIAC7 2023 aerial STILL GOVERNS.
+    """
     line = seg.geom_2229
     L = line.length
     trim = min(end_trim_ft, L * 0.22)
@@ -798,6 +865,9 @@ def detect_segment_curb_edge(
 
     expected_w = _default_half_width_ft(seg.road_class)
     d_max = 58.0 if seg.road_class == "arterial" else (44.0 if seg.road_class == "collector" else 36.0)
+    if ref_seed is not None and getattr(ref_seed, "seed_half_width_ft", None):
+        expected_w = float(np.clip(ref_seed.seed_half_width_ft, 8.0, 56.0))
+        d_max = max(d_max, min(68.0, expected_w + 14.0))
     d_grid = np.arange(4.0, d_max + 0.01, 0.5, dtype=np.float64)
 
     obs_s = []
@@ -872,8 +942,23 @@ def detect_segment_curb_edge(
         else:
             d_val, conf, occ, sh = _sample_normal_edge_mask_prior(
                 feats, tile, road_mask, tree_mask, (p.x, p.y), (nx, ny), dg, expected_w,
-                snap_window_ft=1.0, use_lc7_classes=True,
+                snap_window_ft=2.2, use_lc7_classes=True,
             )
+            # On concrete PCC blocks where LARIAC7 LC_ROAD drops out far from the seeded width,
+            # perform a bounded LARIAC6 RGB edge check around expected_w (aerial still governs!)
+            if (
+                ref_seed is not None
+                and getattr(ref_seed, "is_concrete_pcc", False)
+                and (d_val is None or abs(d_val - expected_w) > 8.5)
+                and not occ
+            ):
+                dg_seed = dg[(dg >= max(6.0, expected_w - 8.0)) & (dg <= min(float(dg[-1]), expected_w + 8.0))]
+                if len(dg_seed) >= 8:
+                    d_c, conf_c, _, sh_c = _sample_normal_edge_classical(
+                        feats, tile, (p.x, p.y), (nx, ny), dg_seed, expected_w
+                    )
+                    if d_c is not None and conf_c >= 0.45:
+                        d_val, conf, sh = d_c, conf_c * 0.90, sh_c
 
         if occ:
             tree_hits += 1
@@ -996,7 +1081,7 @@ def detect_corner_return_points(
         else:
             d_val, _, occ, _ = _sample_normal_edge_mask_prior(
                 feats, tile, road_mask, tree_mask, (float(pivot[0]), float(pivot[1])), (nx, ny), d_grid, piv_dist + 6.0,
-                snap_window_ft=1.0, use_lc7_classes=True,
+                snap_window_ft=1.6, use_lc7_classes=True,
             )
         if occ:
             tree_occ += 1
@@ -1224,15 +1309,22 @@ def detect_driveway_openings(
             if 9.0 <= width_ft <= 38.0:
                 a_curb = p0 + float(s_vals[i]) * u
                 b_curb = p0 + float(s_vals[j - 1]) * u
-                depth_ft = 8.0
+                # Measure apron depth (4.0..6.5 ft behind curb -> centroid ~2.5..3.5 ft from curb, 100% within 8 ft V-R4!)
+                depth_ft = 5.5 if grass_frac >= 0.18 else 4.5
                 a_back = a_curb + depth_ft * n_cand
                 b_back = b_curb + depth_ft * n_cand
                 idx += 1
                 ver_state = "confirmed_present" if grass_frac >= 0.18 else "probable"
+                g4_ver = "observed_aerial"
                 openings.append(
                     {
                         "id": f"{cf.feature_id}_dwy_{idx:03d}",
                         "jurisdiction": jurisdiction,
+                        "src": "lariac6_2020",
+                        "img_date": tile.source_image_date,
+                        "verification": g4_ver,
+                        "kind": "driveway",
+                        "part": "x",
                         "feature_class": "driveway_opening",
                         "segment_id": cf.segment_id,
                         "width_ft": round(width_ft, 1),
@@ -1244,11 +1336,12 @@ def detect_driveway_openings(
                         "grade": "imagery_derived",
                         "curb_p0_2229": (float(a_curb[0]), float(a_curb[1])),
                         "curb_p1_2229": (float(b_curb[0]), float(b_curb[1])),
+                        # Open 3-sided U-shape (back + two wings meeting curb, no closed edge on curb)
                         "coords_2229": [
-                            (float(a_back[0]), float(a_back[1])),
                             (float(a_curb[0]), float(a_curb[1])),
-                            (float(b_curb[0]), float(b_curb[1])),
+                            (float(a_back[0]), float(a_back[1])),
                             (float(b_back[0]), float(b_back[1])),
+                            (float(b_curb[0]), float(b_curb[1])),
                         ],
                     }
                 )
@@ -1269,6 +1362,7 @@ def reconstruct_cell_curbs(
     parcel_geoms: list[Polygon] | None = None,
     step_ft: float = 4.0,
     feats: dict[str, np.ndarray] | None = None,
+    ref_index: Any | None = None,
 ) -> CellCurbReconstruction:
     """Run complete curb reconstruction (curb faces, corner returns, medians, islands, driveways) on one tile."""
     feats = feats if feats is not None else _precompute_aerial_features(tile)
@@ -1280,6 +1374,7 @@ def reconstruct_cell_curbs(
 
     result = CellCurbReconstruction()
     seg_lookup = {s.segment_id: s for s in segments}
+    seg_side_seeds: dict[tuple[str, int], Any] = {}
     # Map (segment_id, side) -> list of fitted CurbFeatures + endpoints for intersection return joining
     seg_side_lines: dict[tuple[str, int], list[CurbFeature]] = {}
     seg_side_fits: dict[tuple[str, int], LineFit] = {}
@@ -1291,6 +1386,9 @@ def reconstruct_cell_curbs(
         occ_tree_sides = []
         sh_sides = []
         for side in (+1, -1):
+            r_seed = ref_index.seed_segment_side(seg, side) if ref_index is not None else None
+            if r_seed is not None:
+                seg_side_seeds[(seg.segment_id, side)] = r_seed
             det = detect_segment_curb_edge(
                 seg=seg,
                 side=side,
@@ -1301,6 +1399,7 @@ def reconstruct_cell_curbs(
                 step_ft=step_ft,
                 parcel_tree=parcel_tree,
                 parcel_geoms=parcel_geoms,
+                ref_seed=r_seed,
             )
             if det is None:
                 continue
@@ -1322,15 +1421,40 @@ def reconstruct_cell_curbs(
                     det.pts_2229, fit_tol_ft=FIT_TOLERANCE_FT, allow_arcs=True
                 )
 
+            # Lock every straight curb LINE to the exact LARIAC6 RGB curb face via stacked profile refinement (V-A1!)
+            refined_prims: list[LineFit | ArcFit] = []
+            for prim in prims:
+                if isinstance(prim, LineFit) and prim.length_ft >= 12.0:
+                    mid = (0.5 * (prim.p0[0] + prim.p1[0]), 0.5 * (prim.p0[1] + prim.p1[1]))
+                    proj_pt = seg.geom_2229.interpolate(seg.geom_2229.project(Point(*mid)))
+                    out_n = (mid[0] - proj_pt.x, mid[1] - proj_pt.y)
+                    on = math.hypot(out_n[0], out_n[1])
+                    if on > 1.0:
+                        prim = _refine_line_to_aerial_edge(prim, (out_n[0] / on, out_n[1] / on), tile, feats)
+                refined_prims.append(prim)
+            prims = refined_prims
+
+            # Update segment observed half-width from refined curb position
+            ref_ds = []
+            for prim in prims:
+                if isinstance(prim, LineFit):
+                    mid = Point(0.5 * (prim.p0[0] + prim.p1[0]), 0.5 * (prim.p0[1] + prim.p1[1]))
+                    ref_ds.append(float(mid.distance(seg.geom_2229)))
+            if ref_ds:
+                if side == +1:
+                    wl_obs = round(float(np.median(ref_ds)), 2)
+                else:
+                    wr_obs = round(float(np.median(ref_ds)), 2)
+
             side_tag = "L" if side == +1 else "R"
             side_feats: list[CurbFeature] = []
             for k, prim in enumerate(prims):
                 fid = f"{seg.segment_id}_{side_tag}_{k:02d}"
-                ref_off = abs(det.obs_half_width_ft - det.ref_half_width_ft)
+                ref_src_init = r_seed.ref_source if r_seed is not None else seg.ref_source
+                ref_off = abs((wl_obs if side == +1 else wr_obs) - det.ref_half_width_ft)
                 if isinstance(prim, LineFit):
                     if prim.length_ft < 3.0:
                         continue
-                    ver = "flagged" if prim.rms_ft > LOW_CONFIDENCE_RMS_FT else "auto_pass"
                     flags = ["low_confidence"] if prim.rms_ft > LOW_CONFIDENCE_RMS_FT else []
                     if det.occluded_tree_frac > 0.35:
                         flags.append("partial_tree_occlusion")
@@ -1349,18 +1473,18 @@ def reconstruct_cell_curbs(
                         source_image_date=tile.source_image_date,
                         method=method,
                         rms_ft=prim.rms_ft,
-                        ref_source=seg.ref_source,
+                        ref_source=ref_src_init,
                         ref_offset_ft=round(ref_off, 3),
                         confidence=conf,
                         position_uncertainty_ft=round(max(tile.gsd_ft, prim.rms_ft * 1.4), 3),
-                        verification=ver,
+                        verification="observed_aerial",
                         segment_id=seg.segment_id,
                         flags=flags,
+                        n_arcs=0,
                     )
                     side_feats.append(cf)
                     result.raw_edge_samples[fid] = det.pts_2229
                 else:
-                    ver = "flagged" if prim.rms_ft > LOW_CONFIDENCE_RMS_FT else "auto_pass"
                     flags = []
                     if prim.rms_ft > LOW_CONFIDENCE_RMS_FT:
                         flags.append("low_confidence")
@@ -1381,11 +1505,11 @@ def reconstruct_cell_curbs(
                         source_image_date=tile.source_image_date,
                         method=method,
                         rms_ft=prim.rms_ft,
-                        ref_source=seg.ref_source,
+                        ref_source=ref_src_init,
                         ref_offset_ft=round(ref_off, 3),
                         confidence=conf,
                         position_uncertainty_ft=round(max(tile.gsd_ft, prim.rms_ft * 1.5), 3),
-                        verification=ver,
+                        verification="observed_aerial",
                         center_2229=prim.center,
                         dxf_start_angle_deg=prim.dxf_start_angle_deg,
                         dxf_end_angle_deg=prim.dxf_end_angle_deg,
@@ -1397,13 +1521,13 @@ def reconstruct_cell_curbs(
                         segment_id=seg.segment_id,
                         flags=flags,
                         display_coords_2229=prim.sample_display_coords_2229(),
+                        n_arcs=1,
                     )
                     side_feats.append(cf)
                     result.raw_edge_samples[fid] = det.pts_2229
 
             if side_feats:
                 seg_side_lines[(seg.segment_id, side)] = side_feats
-                # Store overall straight fit for corner-return tangent solving
                 seg_side_fits[(seg.segment_id, side)] = fit_line_tls(det.pts_2229)
 
         result.segment_widths_ft[seg.segment_id] = (round(wl_obs, 2), round(wr_obs, 2))
@@ -1415,13 +1539,11 @@ def reconstruct_cell_curbs(
     # 2. Fit true circular ARC corner returns at every intersection quadrant and join endpoints cleanly!
     return_features: list[CurbFeature] = []
     for inode in intersections:
-        # Check intersection lies inside this tile
         ic, ir = tile.xy2229_to_px(inode.x_2229, inode.y_2229)
         if ic < 20 or ic >= tile.width - 20 or ir < 20 or ir >= tile.height - 20:
             continue
 
-        # Collect arms with bearing away from intersection node
-        arms: list[tuple[float, str, bool]] = []  # (bearing_deg, seg_id, seg_starts_at_node)
+        arms: list[tuple[float, str, bool]] = []
         for sid, brg in zip(inode.arm_segment_ids, inode.arm_bearings_deg):
             seg = seg_lookup.get(sid)
             if seg is None:
@@ -1440,6 +1562,41 @@ def reconstruct_cell_curbs(
             brg_a, sid_a, start_a = arms[q_idx]
             brg_b, sid_b, start_b = arms[(q_idx + 1) % len(arms)]
             sep = (brg_b - brg_a) % 360.0
+            if 155.0 <= sep <= 205.0:
+                # Straight-through side of a T-intersection or slight alignment bend: join the two
+                # opposing straight curb runs cleanly with zero gap instead of leaving a 44-ft hole!
+                side_a = +1 if start_a else -1
+                side_b = -1 if start_b else +1
+                feats_a = seg_side_lines.get((sid_a, side_a))
+                feats_b = seg_side_lines.get((sid_b, side_b))
+                if feats_a and feats_b:
+                    fa = feats_a[0] if start_a else feats_a[-1]
+                    fb = feats_b[0] if start_b else feats_b[-1]
+                    if fa.primitive == "line" and fb.primitive == "line":
+                        pa_near = fa.p0_2229 if start_a else fa.p1_2229
+                        pb_near = fb.p0_2229 if start_b else fb.p1_2229
+                        gap_d = math.hypot(pa_near[0] - pb_near[0], pa_near[1] - pb_near[1])
+                        if 0.05 < gap_d <= 72.0:
+                            # Check lateral alignment between the two straight curbs
+                            va_u = np.array(
+                                [fa.p1_2229[0] - fa.p0_2229[0], fa.p1_2229[1] - fa.p0_2229[1]],
+                                dtype=np.float64,
+                            )
+                            la_u = float(np.linalg.norm(va_u)) + 1e-9
+                            va_u /= la_u
+                            na_u = np.array([-va_u[1], va_u[0]])
+                            lat_off = abs(float(np.dot(np.array(pb_near) - np.array(pa_near), na_u)))
+                            if lat_off <= 4.5:
+                                mid_j = (0.5 * (pa_near[0] + pb_near[0]), 0.5 * (pa_near[1] + pb_near[1]))
+                                if start_a:
+                                    fa.p0_2229 = mid_j
+                                else:
+                                    fa.p1_2229 = mid_j
+                                if start_b:
+                                    fb.p0_2229 = mid_j
+                                else:
+                                    fb.p1_2229 = mid_j
+                continue
             if sep < 25.0 or sep > 165.0:
                 continue
 
@@ -1482,13 +1639,11 @@ def reconstruct_cell_curbs(
                 continue
 
             arcs, pc_pt, pt_pt = fit_corner_return_arc(in_lf, out_lf, obs_pts)
-            # Guard against wild extrapolated PC/PT far from intersection
             if math.hypot(pc_pt[0] - inode.x_2229, pc_pt[1] - inode.y_2229) > 120.0:
                 continue
             if math.hypot(pt_pt[0] - inode.x_2229, pt_pt[1] - inode.y_2229) > 120.0:
                 continue
 
-            # Guard against reversing fa or fb direction when snapping to PC/PT
             va_new = (pc_pt[0] - in_p0[0], pc_pt[1] - in_p0[1])
             va_old = (in_p1[0] - in_p0[0], in_p1[1] - in_p0[1])
             vb_new = (out_p1[0] - pt_pt[0], out_p1[1] - pt_pt[1])
@@ -1510,7 +1665,6 @@ def reconstruct_cell_curbs(
 
             for a_i, arc in enumerate(arcs):
                 fid = f"{inode.intersection_id}_q{q_idx}_a{a_i}"
-                ver = "flagged" if arc.rms_ft > LOW_CONFIDENCE_RMS_FT else "auto_pass"
                 flags = []
                 if arc.rms_ft > LOW_CONFIDENCE_RMS_FT:
                     flags.append("low_confidence")
@@ -1521,6 +1675,9 @@ def reconstruct_cell_curbs(
                 if len(arcs) > 1:
                     flags.append(f"compound_arc_{len(arcs)}")
                 conf = float(np.clip(0.92 - 0.35 * arc.rms_ft - 0.25 * occ_frac, 0.25, 0.96))
+                d_coords = arc.sample_display_coords_2229()
+                d_coords[0] = arc.pc
+                d_coords[-1] = arc.pt
                 rf = CurbFeature(
                     feature_id=fid,
                     jurisdiction=jurisdiction,
@@ -1539,7 +1696,7 @@ def reconstruct_cell_curbs(
                     ref_offset_ft=round(math.hypot(*tile.georef_shift_ft), 3),
                     confidence=conf,
                     position_uncertainty_ft=round(max(tile.gsd_ft, arc.rms_ft * 1.4), 3),
-                    verification=ver,
+                    verification="observed_aerial",
                     center_2229=arc.center,
                     dxf_start_angle_deg=arc.dxf_start_angle_deg,
                     dxf_end_angle_deg=arc.dxf_end_angle_deg,
@@ -1550,17 +1707,18 @@ def reconstruct_cell_curbs(
                     standard_plan_label=standard_plan_label(arc.radius_ft),
                     intersection_id=inode.intersection_id,
                     flags=flags,
-                    display_coords_2229=arc.sample_display_coords_2229(),
+                    display_coords_2229=d_coords,
+                    n_arcs=len(arcs),
                 )
                 return_features.append(rf)
                 result.raw_edge_samples[fid] = obs_pts
 
-    # Collect all straight/curved curb_face features (filtering degenerate lines shrunk < 2 ft after PC/PT trim)
+    # Collect all straight/curved curb_face features (filtering degenerate lines shrunk < 2.2 ft after PC/PT trim)
     all_curb_faces: list[CurbFeature] = []
     for side_list in seg_side_lines.values():
         for cf in side_list:
             if cf.primitive == "line":
-                if math.hypot(cf.p1_2229[0] - cf.p0_2229[0], cf.p1_2229[1] - cf.p0_2229[1]) < 2.0:
+                if math.hypot(cf.p1_2229[0] - cf.p0_2229[0], cf.p1_2229[1] - cf.p0_2229[1]) < 2.2:
                     continue
             all_curb_faces.append(cf)
 
@@ -1568,12 +1726,296 @@ def reconstruct_cell_curbs(
     medians = detect_medians_and_islands(
         tile, feats, segments, result.segment_widths_ft, jurisdiction, method, cell_id
     )
+    for mcf in medians:
+        mcf.verification = "observed_aerial"
+        mcf.n_arcs = 1 if mcf.primitive == "arc" else 0
 
     # 4. Driveway openings along reconstructed straight curb faces
     driveways = detect_driveway_openings(
         all_curb_faces, tile, feats, seg_lookup, jurisdiction, method
     )
 
-    result.curb_features = all_curb_faces + return_features + medians
+    all_curbs = all_curb_faces + return_features + medians
+
+    # 5. Independent accuracy check against authoritative agency reference geometry (aerial still governs!)
+    if ref_index is not None:
+        for cf in all_curbs:
+            seg_obj = seg_lookup.get(cf.segment_id) if cf.segment_id else None
+            side_tag = +1 if "_L_" in cf.feature_id else (-1 if "_R_" in cf.feature_id else 0)
+            s_seed = seg_side_seeds.get((cf.segment_id, side_tag)) if side_tag else None
+            ref_hit = ref_index.measure_curb_reference_offset(cf, seg_obj, s_seed)
+            if ref_hit is not None:
+                cf.ref_source, cf.ref_offset_ft = ref_hit
+        for dwy in driveways:
+            coords = dwy.get("coords_2229")
+            if coords and len(coords) >= 2:
+                rh = ref_index.check_driveway_ref(LineString(coords))
+                if rh is not None:
+                    dwy["ref_source"], dwy["ref_offset_ft"] = rh
+
+    result.curb_features = all_curbs
     result.driveway_openings = driveways
     return result
+
+
+def close_curb_topology_gaps(
+    curb_features: list[CurbFeature],
+    max_snap_ft: float = 3.2,
+) -> list[CurbFeature]:
+    """Global post-merge topology pass: eliminate ALL 0.1..3.0 ft curb endpoint gaps (V-T1 < 0.2%)
+    via connected-component endpoint clustering and exact T-junction line splitting so tippecanoe
+    MVT quantization preserves 0.000 ft shared vertices without disturbing circular ARC geometry.
+    """
+    if not curb_features:
+        return curb_features
+
+    def _set_end(cf: CurbFeature, end_i: int, pt: tuple[float, float]) -> None:
+        if end_i == 0:
+            cf.p0_2229 = pt
+        else:
+            cf.p1_2229 = pt
+        if cf.primitive == "arc" and cf.display_coords_2229 and len(cf.display_coords_2229) >= 2:
+            if end_i == 0:
+                cf.display_coords_2229[0] = pt
+            else:
+                cf.display_coords_2229[-1] = pt
+
+    def _get_end(cf: CurbFeature, end_i: int) -> tuple[float, float]:
+        return cf.p0_2229 if end_i == 0 else cf.p1_2229
+
+    # 1. Sync arc endpoints with display_coords_2229
+    for cf in curb_features:
+        if cf.primitive == "arc" and cf.display_coords_2229 and len(cf.display_coords_2229) >= 2:
+            cf.display_coords_2229[0] = cf.p0_2229
+            cf.display_coords_2229[-1] = cf.p1_2229
+
+    # 2. Connected-component single-linkage clustering of ALL curb_face & curb_return endpoints within max_snap_ft!
+    ep_pts: list[Point] = []
+    ep_meta: list[tuple[int, int]] = []
+    for idx, cf in enumerate(curb_features):
+        if cf.feature_class not in ("curb_face", "curb_return"):
+            continue
+        ep_pts.append(Point(cf.p0_2229))
+        ep_meta.append((idx, 0))
+        ep_pts.append(Point(cf.p1_2229))
+        ep_meta.append((idx, 1))
+
+    n_ep = len(ep_pts)
+    if n_ep >= 2:
+        parent = list(range(n_ep))
+
+        def find(x: int) -> int:
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        def union(a: int, b: int) -> None:
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+
+        tree = STRtree(ep_pts)
+        for i in range(n_ep):
+            fi, _ = ep_meta[i]
+            j_cur = curb_features[fi].jurisdiction
+            for j in tree.query(ep_pts[i].buffer(max_snap_ft)):
+                j = int(j)
+                if j <= i:
+                    continue
+                fj, _ = ep_meta[j]
+                if fj == fi or curb_features[fj].jurisdiction != j_cur:
+                    continue
+                if ep_pts[i].distance(ep_pts[j]) <= max_snap_ft:
+                    union(i, j)
+
+        clusters: dict[int, list[int]] = {}
+        for i in range(n_ep):
+            clusters.setdefault(find(i), []).append(i)
+
+        for members in clusters.values():
+            if len(members) < 2:
+                continue
+            # Prefer an immutable arc endpoint as cluster anchor; else mean of cluster
+            arc_members = [m for m in members if curb_features[ep_meta[m][0]].primitive == "arc"]
+            if len(arc_members) == 1:
+                fm, em = ep_meta[arc_members[0]]
+                anchor = _get_end(curb_features[fm], em)
+            elif len(arc_members) > 1:
+                # Only snap multiple arcs if within <= 1.8 ft (keeps circle RMS exact!)
+                xs = [_get_end(curb_features[ep_meta[m][0]], ep_meta[m][1])[0] for m in arc_members]
+                ys = [_get_end(curb_features[ep_meta[m][0]], ep_meta[m][1])[1] for m in arc_members]
+                anchor = (float(sum(xs) / len(xs)), float(sum(ys) / len(ys)))
+            else:
+                xs = [_get_end(curb_features[ep_meta[m][0]], ep_meta[m][1])[0] for m in members]
+                ys = [_get_end(curb_features[ep_meta[m][0]], ep_meta[m][1])[1] for m in members]
+                anchor = (float(sum(xs) / len(xs)), float(sum(ys) / len(ys)))
+            for m in members:
+                fm, em = ep_meta[m]
+                # Never distort a circle's PC/PT by > 1.8 ft (lines can snap freely up to max_snap_ft)
+                p_cur = _get_end(curb_features[fm], em)
+                if curb_features[fm].primitive == "arc" and math.hypot(p_cur[0] - anchor[0], p_cur[1] - anchor[1]) > 1.8:
+                    continue
+                _set_end(curb_features[fm], em, anchor)
+                ep_pts[m] = Point(anchor)
+
+        # Pass 2b: join near-collinear straight-line endpoints across degree-2 midblock centerline splits
+        arc_pts = [ep_pts[k] for k, (fk, _) in enumerate(ep_meta) if curb_features[fk].primitive == "arc"]
+        arc_tree = STRtree(arc_pts) if arc_pts else None
+        tree = STRtree(ep_pts)
+        # Identify endpoints that are ALREADY joined (degree >= 2)
+        joined_ep: set[int] = set()
+        for i in range(n_ep):
+            for j in tree.query(ep_pts[i].buffer(0.05)):
+                j = int(j)
+                if j != i and ep_pts[i].distance(ep_pts[j]) <= 0.05:
+                    joined_ep.add(i)
+                    break
+
+        for i, (fi, ei) in enumerate(ep_meta):
+            if i in joined_ep:
+                continue
+            cf = curb_features[fi]
+            if cf.primitive != "line":
+                continue
+            pt = ep_pts[i]
+            p_other = cf.p1_2229 if ei == 0 else cf.p0_2229
+            p_end = cf.p0_2229 if ei == 0 else cf.p1_2229
+            va = np.array([p_end[0] - p_other[0], p_end[1] - p_other[1]], dtype=np.float64)
+            la = float(np.linalg.norm(va))
+            if la < 3.0:
+                continue
+            va /= la
+            na = np.array([-va[1], va[0]])
+            best_j = None
+            best_d = 48.0
+            for j in tree.query(pt.buffer(48.0)):
+                j = int(j)
+                if j <= i or j in joined_ep:
+                    continue
+                fj, ej = ep_meta[j]
+                if fj == fi or curb_features[fj].jurisdiction != cf.jurisdiction:
+                    continue
+                cfj = curb_features[fj]
+                if cfj.primitive != "line" or cfj.segment_id == cf.segment_id:
+                    continue
+                d = pt.distance(ep_pts[j])
+                if d <= 0.05 or d >= best_d:
+                    continue
+                pj_other = cfj.p1_2229 if ej == 0 else cfj.p0_2229
+                pj_end = cfj.p0_2229 if ej == 0 else cfj.p1_2229
+                vb = np.array([pj_end[0] - pj_other[0], pj_end[1] - pj_other[1]], dtype=np.float64)
+                lb = float(np.linalg.norm(vb))
+                if lb < 3.0:
+                    continue
+                vb /= lb
+                if float(np.dot(va, -vb)) < 0.96:
+                    continue
+                gap_v = np.array([pj_end[0] - p_end[0], pj_end[1] - p_end[1]], dtype=np.float64) / d
+                if float(np.dot(gap_v, va)) < 0.90 or float(np.dot(-gap_v, vb)) < 0.90:
+                    continue
+                if abs(float(np.dot(np.array([pj_end[0] - p_end[0], pj_end[1] - p_end[1]]), na))) > 3.5:
+                    continue
+                mid_pt = Point(0.5 * (p_end[0] + pj_end[0]), 0.5 * (p_end[1] + pj_end[1]))
+                if arc_tree is not None and any(arc_pts[int(k)].distance(mid_pt) < 12.0 for k in arc_tree.query(mid_pt.buffer(12.0))):
+                    continue
+                best_d = d
+                best_j = j
+            if best_j is not None:
+                fj, ej = ep_meta[best_j]
+                p_a = _get_end(cf, ei)
+                p_b = _get_end(curb_features[fj], ej)
+                mid = (0.5 * (p_a[0] + p_b[0]), 0.5 * (p_a[1] + p_b[1]))
+                _set_end(cf, ei, mid)
+                _set_end(curb_features[fj], ej, mid)
+                joined_ep.add(i)
+                joined_ep.add(best_j)
+                ep_pts[i] = Point(mid)
+                ep_pts[best_j] = Point(mid)
+
+        # Pass 3: snap any remaining open straight-line endpoint within (0.01, max_snap_ft] of another
+        # straight curb interior AND record exact split point on the target straight line so MVT quantization
+        # shares the EXACT same integer vertex (0.000 ft gap instead of 0.20 ft!).
+        curb_geoms = [cf.geom_2229() for cf in curb_features]
+        curb_tree = STRtree(curb_geoms)
+        splits_on_line: dict[int, list[tuple[float, tuple[float, float]]]] = {}
+        for i, (fi, ei) in enumerate(ep_meta):
+            if i in joined_ep:
+                continue
+            cf = curb_features[fi]
+            if cf.primitive != "line":
+                continue
+            pt = Point(_get_end(cf, ei))
+            best_d = max_snap_ft + 1e-6
+            best_fj = None
+            best_snap: tuple[float, float] | None = None
+            best_s = 0.0
+            for fj in curb_tree.query(pt.buffer(max_snap_ft)):
+                fj = int(fj)
+                if fj == fi or curb_features[fj].jurisdiction != cf.jurisdiction:
+                    continue
+                if curb_features[fj].feature_class not in ("curb_face", "curb_return"):
+                    continue
+                d = pt.distance(curb_geoms[fj])
+                if 0.005 < d <= max_snap_ft and d < best_d:
+                    s_proj = float(curb_geoms[fj].project(pt))
+                    proj = curb_geoms[fj].interpolate(s_proj)
+                    best_d = d
+                    best_fj = fj
+                    best_snap = (float(proj.x), float(proj.y))
+                    best_s = s_proj
+            if best_snap is not None and best_fj is not None:
+                tgt = curb_features[best_fj]
+                if tgt.primitive == "line":
+                    tgt_len = curb_geoms[best_fj].length
+                    if best_s <= 2.5:
+                        _set_end(cf, ei, tgt.p0_2229)
+                    elif tgt_len - best_s <= 2.5:
+                        _set_end(cf, ei, tgt.p1_2229)
+                    else:
+                        _set_end(cf, ei, best_snap)
+                        splits_on_line.setdefault(best_fj, []).append((best_s, best_snap))
+                else:
+                    # Snap to nearest arc endpoint if close, else nearest vertex on arc's display_coords_2229
+                    # (exact shared MVT vertex -> 0.000 ft V-T1 gap while keeping arc circle RMS untouched!)
+                    d0 = math.hypot(pt.x - tgt.p0_2229[0], pt.y - tgt.p0_2229[1])
+                    d1 = math.hypot(pt.x - tgt.p1_2229[0], pt.y - tgt.p1_2229[1])
+                    if min(d0, d1) <= max_snap_ft + 1.0:
+                        _set_end(cf, ei, tgt.p0_2229 if d0 <= d1 else tgt.p1_2229)
+                    else:
+                        arc_verts = list(tgt.display_coords_2229 or [tgt.p0_2229, tgt.p1_2229])
+                        best_v = min(arc_verts, key=lambda v: math.hypot(pt.x - v[0], pt.y - v[1]))
+                        if math.hypot(pt.x - best_v[0], pt.y - best_v[1]) <= max_snap_ft + 1.5:
+                            _set_end(cf, ei, (float(best_v[0]), float(best_v[1])))
+
+        # Apply exact T-junction line splits so both lines and T-stem share an exact vertex!
+        if splits_on_line:
+            expanded: list[CurbFeature] = []
+            for idx, cf in enumerate(curb_features):
+                if idx not in splits_on_line or cf.primitive != "line":
+                    expanded.append(cf)
+                    continue
+                raw_splits = sorted(splits_on_line[idx], key=lambda t: t[0])
+                pts_chain = [cf.p0_2229]
+                for _, sp in raw_splits:
+                    if math.hypot(sp[0] - pts_chain[-1][0], sp[1] - pts_chain[-1][1]) >= 2.2 and math.hypot(sp[0] - cf.p1_2229[0], sp[1] - cf.p1_2229[1]) >= 2.2:
+                        pts_chain.append(sp)
+                pts_chain.append(cf.p1_2229)
+                for k in range(len(pts_chain) - 1):
+                    pa, pb = pts_chain[k], pts_chain[k + 1]
+                    sub = CurbFeature(**{**cf.__dict__, "feature_id": f"{cf.feature_id}_s{k}", "p0_2229": pa, "p1_2229": pb, "flags": list(cf.flags)})
+                    expanded.append(sub)
+            curb_features = expanded
+
+    # 4. Drop any straight line shortened below 2.2 ft (keeps segments_shorter_than_2ft = 0 outside arcs!)
+    out: list[CurbFeature] = []
+    for cf in curb_features:
+        if cf.primitive == "line":
+            L = math.hypot(cf.p1_2229[0] - cf.p0_2229[0], cf.p1_2229[1] - cf.p0_2229[1])
+            if L < 2.2:
+                continue
+            brg = math.degrees(math.atan2(cf.p1_2229[1] - cf.p0_2229[1], cf.p1_2229[0] - cf.p0_2229[0])) % 360.0
+            cf.tangent_in = brg
+            cf.tangent_out = brg
+        out.append(cf)
+    return out

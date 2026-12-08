@@ -97,6 +97,49 @@ def compute_residual_statistics(curb_features: list[CurbFeature]) -> dict[str, A
     return out
 
 
+def compute_reference_accuracy_summary(
+    curb_features: list[CurbFeature],
+    markings: list[dict[str, Any]] | None = None,
+    driveways: list[dict[str, Any]] | None = None,
+    ramps: list[dict[str, Any]] | None = None,
+    sidewalks: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Aggregate independent ref_offset_ft statistics grouped by ref_source across all asset classes."""
+    buckets: dict[str, list[float]] = {}
+
+    def _add(src: str | None, off: Any) -> None:
+        if not src or off is None:
+            return
+        try:
+            v = float(off)
+        except (TypeError, ValueError):
+            return
+        if math.isfinite(v):
+            buckets.setdefault(str(src), []).append(v)
+
+    for cf in curb_features:
+        _add(cf.ref_source, cf.ref_offset_ft)
+    for col in (markings or [], driveways or [], ramps or [], sidewalks or []):
+        for feat in col:
+            props = feat.get("properties", feat)
+            _add(props.get("ref_source"), props.get("ref_offset_ft"))
+
+    summary: dict[str, Any] = {}
+    for src, vals in sorted(buckets.items()):
+        a = np.array(vals, dtype=np.float64)
+        summary[src] = {
+            "count": int(len(a)),
+            "median_offset_ft": round(float(np.median(a)), 3),
+            "mean_offset_ft": round(float(np.mean(a)), 3),
+            "p75_offset_ft": round(float(np.percentile(a, 75)), 3),
+            "p90_offset_ft": round(float(np.percentile(a, 90)), 3),
+            "pct_le_1_0ft": round(100.0 * float((a <= 1.0).mean()), 1),
+            "pct_le_2_0ft": round(100.0 * float((a <= 2.0).mean()), 1),
+            "pct_le_5_0ft": round(100.0 * float((a <= 5.0).mean()), 1),
+        }
+    return summary
+
+
 def run_all_qc_checks(
     curb_features: list[CurbFeature],
     intersections: list[IntersectionNode],
@@ -105,6 +148,9 @@ def run_all_qc_checks(
     tiles_meta: list[dict[str, Any]],
     shadow_confusion_count: int = 0,
     relation_flags: dict[str, int] | None = None,
+    markings: list[dict[str, Any]] | None = None,
+    ramps: list[dict[str, Any]] | None = None,
+    sidewalks: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run all 12 mandatory checks from rules/curb-geometry.md; every issue enters flag_count."""
     counts: dict[str, int] = {k: 0 for k in QC_CHECK_NAMES}
@@ -321,6 +367,13 @@ def run_all_qc_checks(
 
     total_flags = int(sum(counts.values()))
     residuals = compute_residual_statistics(curb_features)
+    ref_accuracy = compute_reference_accuracy_summary(
+        curb_features=curb_features,
+        markings=markings,
+        driveways=driveway_openings,
+        ramps=ramps,
+        sidewalks=sidewalks,
+    )
     return {
         "schema": "sds.curb-recon.qc.v1",
         "total_curb_features": len(curb_features),
@@ -329,6 +382,7 @@ def run_all_qc_checks(
         "checks": counts,
         "sample_details": details,
         "residuals": residuals,
+        "reference_accuracy_check": ref_accuracy,
         "georef_shift_summary_ft": {
             "tiles_measured": len(shifts_ft),
             "median_shift_ft": round(float(np.median(shifts_ft)), 3) if shifts_ft else 0.0,

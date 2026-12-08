@@ -170,8 +170,9 @@ class AerialTile:
             for fx in (0.0, 0.5, 1.0):
                 wx = xmin + fx * (xmax - xmin)
                 wy = ymax - fy * (ymax - ymin)
-                col = fx * self.width
-                row = fy * self.height
+                # Pixel i covers [i, i+1) in image space, so its center is at i; edge fx=0 sits at -0.5, fx=1 at W-0.5
+                col = fx * self.width - 0.5
+                row = fy * self.height - 0.5
                 x2229, y2229 = TO_2229_FROM_3857(wx, wy)
                 px_pts.append([col, row, 1.0])
                 xy_pts.append([x2229, y2229, 1.0])
@@ -463,15 +464,34 @@ def fetch_aerial_tile(
 
     w_lon, s_lat = TO_4326_FROM_2229(x0, y0)
     e_lon, n_lat = TO_4326_FROM_2229(x1, y1)
+
+    # ArcGIS ImageServer/exportImage and MapServer/export adjustAspectRatio=true (default)
+    # symmetrically expands the narrower EPSG:3857 axis around its center to match (width / height).
+    img_w = rgb.shape[1]
+    img_h = rgb.shape[0]
+    wx0_eff, wy0_eff, wx1_eff, wy1_eff = wx0, wy0, wx1, wy1
+    if src_img_name == SOURCE_IMAGE_NAME and img_w > 0 and img_h > 0:
+        span_x = wx1 - wx0
+        span_y = wy1 - wy0
+        target_ratio = float(img_w) / float(img_h)
+        if span_y > 0 and (span_x / span_y) < target_ratio:
+            new_span_x = span_y * target_ratio
+            cx = 0.5 * (wx0 + wx1)
+            wx0_eff, wx1_eff = cx - 0.5 * new_span_x, cx + 0.5 * new_span_x
+        elif span_y > 0 and (span_x / span_y) > target_ratio:
+            new_span_y = span_x / target_ratio
+            cy = 0.5 * (wy0 + wy1)
+            wy0_eff, wy1_eff = cy - 0.5 * new_span_y, cy + 0.5 * new_span_y
+
     shift_px, shift_ft, resp = estimate_georef_shift(rgb, lc7, actual_gsd_ft)
 
     return AerialTile(
         tile_id=tile_id,
-        bbox_3857=(wx0, wy0, wx1, wy1),
+        bbox_3857=(wx0_eff, wy0_eff, wx1_eff, wy1_eff),
         bbox_2229=(x0, y0, x1, y1),
         bbox_4326=(w_lon, s_lat, e_lon, n_lat),
-        width=rgb.shape[1],
-        height=rgb.shape[0],
+        width=img_w,
+        height=img_h,
         gsd_ft=round(actual_gsd_ft, 4),
         rgb=rgb,
         lc7=lc7,

@@ -44,6 +44,41 @@ class BurbankAdapter(JurisdictionAdapter):
     )
 
     reference_sources = {
+        "pavement_widths_2025": SourceSpec(
+            name="City of Burbank Pavement Condition 2025 (sectionwid)",
+            url="https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/4",
+            out_fields="objectid,roadname,beglocatio,endlocatio,sectionwid,lanes,functional,surfacetyp,culdesac",
+            attribution="City of Burbank Public Works / GIS (inspected 2024)",
+            use_bbox=True,
+        ),
+        "la_boe_curbs": SourceSpec(
+            name="City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) — Curbs",
+            url="https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer/3",
+            out_fields="OBJECTID,CURB_ID,CALC_WIDTH,CALC_LENGTH",
+            attribution="City of Los Angeles Bureau of Engineering (boegis_lahub, 2014 LARIAC, edited 2026-08-27; shared LA border corridor only)",
+            use_polygon_clip=True,
+        ),
+        "la_boe_sidewalks": SourceSpec(
+            name="City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) — Sidewalks",
+            url="https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer/6",
+            out_fields="OBJECTID,SIDEWALK_ID,CALC_WIDTH,CALC_LENGTH",
+            attribution="City of Los Angeles Bureau of Engineering (boegis_lahub, 2014 LARIAC, edited 2026-08-27; shared LA border corridor only)",
+            use_polygon_clip=True,
+        ),
+        "la_boe_driveways": SourceSpec(
+            name="City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) — Driveways",
+            url="https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer/4",
+            out_fields="OBJECTID,DRIVEWAY_ID,CALC_WIDTH,CALC_LENGTH",
+            attribution="City of Los Angeles Bureau of Engineering (boegis_lahub, 2014 LARIAC, edited 2026-08-27; shared LA border corridor only)",
+            use_polygon_clip=True,
+        ),
+        "la_boe_ramps": SourceSpec(
+            name="City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) — Access Ramps",
+            url="https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer/1",
+            out_fields="OBJECTID,CURBRAMP_ID,HASRAMP",
+            attribution="City of Los Angeles Bureau of Engineering (boegis_lahub, 2014 LARIAC, edited 2026-08-27; shared LA border corridor only)",
+            use_polygon_clip=True,
+        ),
         "bikeways_class1": SourceSpec(
             name="City of Burbank Bikeways Class 1",
             url="https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/burbank_bikeways/FeatureServer/1",
@@ -57,10 +92,10 @@ class BurbankAdapter(JurisdictionAdapter):
             attribution="City of Burbank GIS",
         ),
         "county_bikeways": SourceSpec(
-            name="LA County Existing Bikeways (Metro ATSP)",
-            url="https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Existing_Bikeways/FeatureServer/0",
-            out_fields="*",
-            attribution="LA County DPW / Metro ATSP",
+            name="LA County Existing Bike Network (Proposed_BMP_Network_07252025)",
+            url="https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Proposed_BMP_Network_07252025/FeatureServer/0",
+            out_fields="fid,name,existing_facilities,planning_area",
+            attribution="LA County eGIS / Metro (2025-08-05)",
             use_bbox=True,
         ),
         "parking_restrictions": SourceSpec(

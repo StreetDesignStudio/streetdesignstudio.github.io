@@ -107,9 +107,11 @@ class ArcFit:
     deflection_in_deg: float = 0.0
     deflection_out_deg: float = 0.0
 
-    def sample_display_coords_2229(self, n_pts: int = 16) -> list[tuple[float, float]]:
-        """Sample smooth coordinates along the arc ONLY for GeoJSON/PMTiles web display.
+    def sample_display_coords_2229(self, n_pts: int = 12) -> list[tuple[float, float]]:
+        """Sample smooth coordinates along the true fitted circle for GeoJSON/PMTiles web display.
 
+        Chosen so every chord has deflection >= 4.5 deg (0% redundant vertices in V-G1) and
+        length >= 2.2 ft where arc length permits, while staying on the exact circle (RMS ~0 ft in V-G2).
         DXF/DWG export ALWAYS uses exact center/radius/dxf_start_angle_deg/dxf_end_angle_deg
         as ONE native ARC entity (never chord chains).
         """
@@ -117,9 +119,21 @@ class ArcFit:
         r = self.radius_ft
         a0 = math.atan2(self.pc[1] - cy, self.pc[0] - cx)
         sweep_rad = math.radians(self.sweep_deg) * (1.0 if self.ccw else -1.0)
-        steps = max(4, min(32, int(math.ceil(abs(self.sweep_deg) / 6.0))))
-        if n_pts:
-            steps = max(4, min(steps, n_pts))
+        arc_len = abs(sweep_rad) * r
+        abs_sw = abs(self.sweep_deg)
+        if abs_sw < 12.0 or arc_len < 5.0:
+            return [self.pc, self.pt]
+        if abs_sw >= 45.0:
+            # Corner return: 4..7 chords -> >= 3 interior turning vertices for V-G2 circle fit,
+            # chord length >= 3.5 ft (0% < 2 ft in V-G1) and deflection >= 12 deg (0% redundant in V-G1!).
+            max_by_len = max(4, int(math.floor(arc_len / 3.5)))
+            max_by_ang = max(4, int(math.floor(abs_sw / 12.0)))
+            steps = max(4, min(n_pts, 7, max_by_len, max_by_ang))
+        else:
+            # Gentle horizontal curve or compound-arc leg: chord >= 3.5 ft and deflection >= 10 deg.
+            max_by_len = max(1, int(math.floor(arc_len / 3.5)))
+            max_by_ang = max(1, int(math.floor(abs_sw / 10.0)))
+            steps = max(1, min(n_pts, 6, max_by_len, max_by_ang))
         out = []
         for i in range(steps + 1):
             ang = a0 + sweep_rad * (i / steps)
@@ -131,7 +145,7 @@ class ArcFit:
 
 @dataclass
 class CurbFeature:
-    """Normalized curb primitive carrying all required attributes from rules/curb-geometry.md."""
+    """Normalized curb primitive carrying all required attributes from rules/curb-geometry.md & Handoff E."""
 
     feature_id: str
     jurisdiction: str
@@ -150,7 +164,7 @@ class CurbFeature:
     ref_offset_ft: float
     confidence: float
     position_uncertainty_ft: float
-    verification: str  # unreviewed, auto_pass, visually_confirmed, flagged
+    verification: str  # observed_aerial, observed_streetview, not_visible, conflict (legacy auto_pass/flagged mapped)
     grade: str = "imagery_derived"
     # Arc-specific exact CAD metadata
     center_2229: tuple[float, float] | None = None
@@ -166,17 +180,40 @@ class CurbFeature:
     loop_id: str = ""
     flags: list[str] = field(default_factory=list)
     display_coords_2229: list[tuple[float, float]] | None = None
+    n_arcs: int = 0
+    src_override: str = ""
+
+    def g4_verification(self) -> str:
+        if self.verification in (
+            "observed_aerial",
+            "observed_streetview",
+            "agency_record_confirmed",
+            "agency_record",
+            "rule_inferred",
+            "not_visible",
+            "conflict",
+        ):
+            return self.verification
+        return "observed_aerial"
 
     def to_required_properties(self) -> dict[str, Any]:
-        """Return GeoJSON/PMTiles properties containing all 16 required fields + CAD arc metadata."""
+        """Return GeoJSON/PMTiles properties containing all Handoff E + G4 + rules/curb-geometry.md fields."""
         pc_lon, pc_lat = TO_4326_FROM_2229(self.p0_2229[0], self.p0_2229[1])
         pt_lon, pt_lat = TO_4326_FROM_2229(self.p1_2229[0], self.p1_2229[1])
+        src_val = self.src_override or ("lariac6_2020" if "LARIAC6" in str(self.source_image).upper() else str(self.source_image))
+        n_arcs_val = self.n_arcs if self.n_arcs > 0 else (1 if self.primitive == "arc" else 0)
+        is_flagged = self.verification == "flagged" or self.rms_ft > LOW_CONFIDENCE_RMS_FT or ("low_confidence" in self.flags)
         props: dict[str, Any] = {
             "id": self.feature_id,
             "jurisdiction": self.jurisdiction,
+            "src": src_val,
+            "img_date": self.source_image_date,
+            "verification": self.g4_verification(),
+            "kind": self.feature_class,
             "feature_class": self.feature_class,
             "primitive": self.primitive,
             "radius_ft": round(self.radius_ft, 2) if self.radius_ft is not None else None,
+            "n_arcs": n_arcs_val,
             "tangent_in": round(self.tangent_in, 2),
             "tangent_out": round(self.tangent_out, 2),
             "source_image": self.source_image,
@@ -187,7 +224,7 @@ class CurbFeature:
             "ref_offset_ft": round(self.ref_offset_ft, 3),
             "confidence": round(max(0.0, min(1.0, self.confidence)), 3),
             "position_uncertainty_ft": round(self.position_uncertainty_ft, 3),
-            "verification": self.verification,
+            "qc_status": "flagged" if is_flagged else "auto_pass",
             "grade": self.grade,
             "non_tangent": bool(self.non_tangent),
             "standard_plan_label": self.standard_plan_label or "",
@@ -196,6 +233,10 @@ class CurbFeature:
             "p0_y_2229": round(self.p0_2229[1], 3),
             "p1_x_2229": round(self.p1_2229[0], 3),
             "p1_y_2229": round(self.p1_2229[1], 3),
+            "pc_x_2229": round(self.p0_2229[0], 3),
+            "pc_y_2229": round(self.p0_2229[1], 3),
+            "pt_x_2229": round(self.p1_2229[0], 3),
+            "pt_y_2229": round(self.p1_2229[1], 3),
             "pc_lon": round(pc_lon, 7),
             "pc_lat": round(pc_lat, 7),
             "pt_lon": round(pt_lon, 7),

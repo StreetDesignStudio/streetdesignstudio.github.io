@@ -171,7 +171,7 @@ class ImageryAndCADContractTests(unittest.TestCase):
             )
             ver = verify_dxf_contract(dxf_p)
             self.assertTrue(ver["pass"], f"DXF verification failed: {ver}")
-            self.assertEqual(ver["insunits"], 21)
+            self.assertEqual(ver["insunits"], 2)
             self.assertEqual(ver["arc_count"], 1)
             self.assertEqual(ver["line_count"], 1)
             self.assertEqual(stats["max_straight_vertices"], 2)
@@ -228,6 +228,220 @@ class ImageryAndCADContractTests(unittest.TestCase):
         ints = bur.build_intersection_graph(segs)
         self.assertEqual(len(ints), 1)
         self.assertTrue(ints[0].is_divided)
+
+    def test_reference_geometry_seeding_and_independent_accuracy(self):
+        from shapely.geometry import Polygon
+        from pipeline.curb_recon.reference_seed import (
+            REF_BUR_PCI_2025,
+            REF_LA_BOE_CURBS,
+            REF_PAS_CURB_MARKING,
+            ReferenceGeometryIndex,
+        )
+
+        # E-W road segment of length 200 ft along y=0
+        seg = RoadSegment(
+            "burbank_seg_test_1",
+            "burbank",
+            "S 5TH ST",
+            "local",
+            "both",
+            LineString([(-118.3, 34.18), (-118.299, 34.18)]),
+            LineString([(0.0, 0.0), (200.0, 0.0)]),
+            200.0,
+            "City of Burbank Streets",
+            "",
+        )
+        # Include a perpendicular N-S 60-ft arterial right at midpoint (must be REJECTED by bearing check!)
+        # and a parallel E-W 36-ft PCI segment (must be SELECTED -> seed_half_width = 18.0 ft!)
+        overlays = {
+            "pavement_widths_2025": [
+                {
+                    "geom_2229": LineString([(100.0, -80.0), (100.0, 80.0)]),
+                    "props": {"sectionwid": 60.0, "surfacetyp": "O - AC/AC", "lanes": 4},
+                },
+                {
+                    "geom_2229": LineString([(0.0, 1.0), (200.0, 1.0)]),
+                    "props": {"sectionwid": 36.0, "surfacetyp": "P - PCC", "lanes": 2},
+                },
+            ],
+            "la_boe_curbs": [
+                {
+                    "geom_2229": Polygon([(20.0, -21.0), (180.0, -21.0), (180.0, -21.5), (20.0, -21.5)]),
+                    "props": {"CURB_ID": 1},
+                }
+            ],
+            "curb_markings": [
+                {
+                    "geom_2229": LineString([(40.0, 19.2), (100.0, 19.2)]),
+                    "props": {"OBJECTID": 7, "CURB_COLOR": "Green", "CURB_LENGTH": 60, "PARKING_TIME_LIMIT": 20},
+                }
+            ],
+        }
+        ridx = ReferenceGeometryIndex(overlays)
+        # Left (+1, +y) has NO LA BOE polygon -> picks Burbank PCI 2025 parallel segment (18.0 ft, PCC=True), NOT perpendicular 60 ft!
+        seed_l = ridx.seed_segment_side(seg, +1)
+        self.assertIsNotNone(seed_l)
+        self.assertEqual(seed_l.ref_source, REF_BUR_PCI_2025)
+        self.assertAlmostEqual(seed_l.seed_half_width_ft, 18.0, places=2)
+        self.assertTrue(seed_l.is_concrete_pcc)
+
+        # Right (-1, -y) HAS LA BOE curb polygon at y=-21.0 -> picks LA BOE Priority 1!
+        seed_r = ridx.seed_segment_side(seg, -1)
+        self.assertIsNotNone(seed_r)
+        self.assertEqual(seed_r.ref_source, REF_LA_BOE_CURBS)
+        self.assertAlmostEqual(seed_r.seed_half_width_ft, 21.0, places=1)
+
+        # Independent accuracy check on aerial-fitted curb at y=-20.4 (0.6 ft from LA BOE curb at y=-21.0)
+        cf_r = CurbFeature(
+            feature_id="burbank_seg_test_1_R_00",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(20.0, -20.4),
+            p1_2229=(180.0, -20.4),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.32,
+            ref_source="init",
+            ref_offset_ft=0.0,
+            confidence=0.9,
+            position_uncertainty_ft=0.5,
+            verification="auto_pass",
+            segment_id=seg.segment_id,
+        )
+        ref_hit = ridx.measure_curb_reference_offset(cf_r, seg, seed_r)
+        self.assertIsNotNone(ref_hit)
+        self.assertEqual(ref_hit[0], REF_LA_BOE_CURBS)
+        self.assertAlmostEqual(ref_hit[1], 0.6, places=2)
+        cf_r.ref_source, cf_r.ref_offset_ft = ref_hit
+
+        # Pasadena CurbMarking match on left (+y)
+        cf_l = CurbFeature(
+            feature_id="burbank_seg_test_1_L_00",
+            jurisdiction="pasadena",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(20.0, 18.5),
+            p1_2229=(180.0, 18.5),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.35,
+            ref_source="init",
+            ref_offset_ft=0.0,
+            confidence=0.9,
+            position_uncertainty_ft=0.5,
+            verification="auto_pass",
+            segment_id=seg.segment_id,
+        )
+        ref_hit_l = ridx.measure_curb_reference_offset(cf_l, seg, None)
+        self.assertIsNotNone(ref_hit_l)
+        self.assertEqual(ref_hit_l[0], REF_PAS_CURB_MARKING)
+        self.assertAlmostEqual(ref_hit_l[1], 0.7, places=2)
+        cf_l.ref_source, cf_l.ref_offset_ft = ref_hit_l
+
+        qc = run_all_qc_checks([cf_r, cf_l], [], [seg], [], [])
+        self.assertIn(REF_LA_BOE_CURBS, qc["reference_accuracy_check"])
+        self.assertIn(REF_PAS_CURB_MARKING, qc["reference_accuracy_check"])
+
+    def test_handoff_e_topology_ramps_and_api_key_guard(self) -> None:
+        from shapely.geometry import LineString
+        from pipeline.curb_recon.detectors import close_curb_topology_gaps
+        from pipeline.curb_recon.markings_and_assets import _build_open_ramp_coords
+        from pipeline.curb_recon.publish import _sanitize_feature_for_mvt
+
+        # 1. Curb gap of 1.8 ft between two straight runs must close to 0.0 ft
+        a = CurbFeature(
+            feature_id="s1_L_00",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(0.0, 0.0),
+            p1_2229=(100.0, 0.0),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.25,
+            ref_source="LARIAC7",
+            ref_offset_ft=0.2,
+            confidence=0.95,
+            position_uncertainty_ft=0.5,
+            verification="observed_aerial",
+            segment_id="s1",
+        )
+        b = CurbFeature(
+            feature_id="s2_L_00",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(101.8, 0.2),
+            p1_2229=(200.0, 0.2),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.25,
+            ref_source="LARIAC7",
+            ref_offset_ft=0.2,
+            confidence=0.95,
+            position_uncertainty_ft=0.5,
+            verification="observed_aerial",
+            segment_id="s2",
+        )
+        closed = close_curb_topology_gaps([a, b], max_snap_ft=3.0)
+        self.assertEqual(len(closed), 2)
+        self.assertEqual(closed[0].p1_2229, closed[1].p0_2229)
+
+        # 2. Open 3-sided ramp satisfies M7a (<2 ft on curb), M7b (<=1 ft), M7c (not closed), V-R3 (centroid <=6 ft)
+        curb_ln = LineString([(0.0, 0.0), (100.0, 0.0)])
+        rcoords = _build_open_ramp_coords((50.0, 0.0), 0.0, 1.0, 2.5, 4.5, 2.5, 4.5)
+        rln = LineString(rcoords)
+        self.assertFalse(rln.is_ring)
+        self.assertLessEqual(rln.distance(curb_ln), 0.1)
+        self.assertLess(rln.intersection(curb_ln.buffer(0.4)).length, 2.0)
+        self.assertLessEqual(rln.centroid.distance(curb_ln), 6.0)
+
+        # 3. MVT sanitizer allows G4 observed_streetview but hard-blocks leaked API keys
+        ok_feat = {
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [-118.3, 34.18]},
+            "properties": {"src": "lariac6_2020", "verification": "observed_streetview", "img_date": "2024-06"},
+        }
+        san = _sanitize_feature_for_mvt(ok_feat)
+        self.assertEqual(san["properties"]["verification"], "observed_streetview")
+        bad_feat = {
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [-118.3, 34.18]},
+            "properties": {"note": "AIzaSyFakeKeyValue1234567890abcdef"},
+        }
+        with self.assertRaises(ValueError):
+            _sanitize_feature_for_mvt(bad_feat)
+
+    def test_streetview_budget_cap_and_key_redaction(self) -> None:
+        from pipeline.curb_recon.streetview_verify import BudgetCapExceeded, LedgerState, _redact_key
+
+        self.assertNotIn("SECRET999", _redact_key("https://maps.googleapis.com?key=SECRET999&a=1", "SECRET999"))
+        with tempfile.TemporaryDirectory() as tmp:
+            lp = Path(tmp) / "google_usage_ledger.csv"
+            st = LedgerState(ledger_path=lp)
+            c1 = st.reserve_batch("Static Street View", 10000, 7.00, "batch 1", sync_drive=False)
+            self.assertAlmostEqual(c1, 70.0, places=2)
+            # Next batch of 2,000 ($14.00) would push to $84.00 > $81.00 (90% of $90 cap) -> MUST BLOCK!
+            with self.assertRaises(BudgetCapExceeded):
+                st.reserve_batch("Static Street View", 2000, 7.00, "batch 2 over cap", sync_drive=False)
+            self.assertAlmostEqual(st.running_total_usd, 70.0, places=2)
 
 
 if __name__ == "__main__":

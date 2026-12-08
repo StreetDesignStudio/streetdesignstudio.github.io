@@ -118,7 +118,7 @@ def _setup_document(title: str) -> tuple[ezdxf.document.Drawing, dict[str, Any]]
     layer_map = load_layer_map()
     layer_types = layer_map["types"]
     doc = ezdxf.new("R2000", setup=False)
-    doc.header["$INSUNITS"] = 21  # US survey feet (EPSG:2229)
+    doc.header["$INSUNITS"] = 2  # Feet (AutoCAD R2000 standard & V-D dxf_check.py contract)
     doc.header["$MEASUREMENT"] = 0  # Imperial
     doc.header["$LUNITS"] = 2  # Decimal
     doc.header["$LUPREC"] = 2
@@ -153,9 +153,11 @@ def _setup_document(title: str) -> tuple[ezdxf.document.Drawing, dict[str, Any]]
         if not spec.get("plot", True):
             lyr.dxf.plot = 0
 
-    # Additional standard sheet layer for back-of-sidewalk / sidewalk context
+    # Additional standard sheet layers for back-of-sidewalk & curb ramps (kept separate from E-CURB!)
     if "E-SITE" not in doc.layers:
         doc.layers.add("E-SITE", color=8, linetype="Continuous")
+    if "E-RAMP" not in doc.layers:
+        doc.layers.add("E-RAMP", color=4, linetype="Continuous")
 
     return doc, layer_types
 
@@ -171,7 +173,7 @@ def export_basemap_dxf(
     jurisdiction: str = "",
     bbox_2229: tuple[float, float, float, float] | None = None,
     annotate_returns: bool = True,
-    title: str = "Street Design Studio Existing-Conditions Basemap (EPSG:2229 US survey feet)",
+    title: str = "Street Design Studio Existing-Conditions Basemap (EPSG:2229 feet)",
 ) -> dict[str, Any]:
     """Write a clean R2000 DXF in EPSG:2229 feet with LINE + ARC primitives & ROMANS 3.25 text."""
     doc, layer_types = _setup_document(title)
@@ -180,7 +182,7 @@ def export_basemap_dxf(
     stats = {
         "jurisdiction": jurisdiction,
         "crs": "EPSG:2229",
-        "insunits": 21,
+        "insunits": 2,
         "text_style": "ROMANS",
         "text_height": ROMANS_TEXT_HEIGHT,
         "curb_lines": 0,
@@ -302,40 +304,42 @@ def export_basemap_dxf(
         props = mk.get("properties", mk)
         if props.get("verification_state") in ("confirmed_absent", "insufficient_imagery"):
             continue
-        coords = mk.get("coords_2229") or props.get("coords_2229") or []
-        if len(coords) < 2:
-            continue
-        if not any(in_bbox(c[0], c[1]) for c in coords):
-            continue
-        mtype = props.get("marking_type", "legend")
-        lyr = review_layer if props.get("verification_state") in ("conflicting",) else _layer_for_marking(mtype, layer_types)
-        if len(coords) == 2:
-            ent = msp.add_line(
-                (float(coords[0][0]), float(coords[0][1]), 0.0),
-                (float(coords[1][0]), float(coords[1][1]), 0.0),
-                dxfattribs={"layer": lyr},
-            )
-        else:
-            closed = len(coords) >= 4 and math.hypot(coords[0][0] - coords[-1][0], coords[0][1] - coords[-1][1]) < 0.05
-            pts = [(float(c[0]), float(c[1])) for c in (coords[:-1] if closed else coords)]
-            ent = msp.add_lwpolyline(pts, close=closed, dxfattribs={"layer": lyr, "elevation": 0.0})
-        _attach_xdata(ent, props)
-        stats["marking_entities"] += 1
+        multi = mk.get("multi_coords_2229") or props.get("multi_coords_2229")
+        coord_lists = multi if multi else ([mk.get("coords_2229") or props.get("coords_2229") or []])
+        mtype = props.get("kind") or props.get("marking_type", "legend")
+        lyr = review_layer if props.get("verification") in ("conflict", "conflicting") else _layer_for_marking(mtype, layer_types)
+        for coords in coord_lists:
+            if len(coords) < 2:
+                continue
+            if not any(in_bbox(c[0], c[1]) for c in coords):
+                continue
+            if len(coords) == 2:
+                ent = msp.add_line(
+                    (float(coords[0][0]), float(coords[0][1]), 0.0),
+                    (float(coords[1][0]), float(coords[1][1]), 0.0),
+                    dxfattribs={"layer": lyr},
+                )
+            else:
+                closed = len(coords) >= 4 and math.hypot(coords[0][0] - coords[-1][0], coords[0][1] - coords[-1][1]) < 0.05
+                pts = [(float(c[0]), float(c[1])) for c in (coords[:-1] if closed else coords)]
+                ent = msp.add_lwpolyline(pts, close=closed, dxfattribs={"layer": lyr, "elevation": 0.0})
+            _attach_xdata(ent, props)
+            stats["marking_entities"] += 1
 
-    # 4. Curb ramps
+    # 4. Curb ramps (on E-RAMP, separate from E-CURB so curb entity checks remain pure LINE/ARC)
     for rp in ramps or []:
         props = rp.get("properties", rp)
         coords = rp.get("coords_2229") or props.get("coords_2229") or []
         if len(coords) >= 2 and any(in_bbox(c[0], c[1]) for c in coords):
             ent = msp.add_lwpolyline(
                 [(float(c[0]), float(c[1])) for c in coords],
-                dxfattribs={"layer": curb_layer, "elevation": 0.0},
+                dxfattribs={"layer": "E-RAMP", "elevation": 0.0},
             )
             _attach_xdata(ent, props)
             stats["ramp_entities"] += 1
         elif "x_2229" in props and in_bbox(float(props["x_2229"]), float(props["y_2229"])):
             x, y = float(props["x_2229"]), float(props["y_2229"])
-            ent = msp.add_point((x, y, 0.0), dxfattribs={"layer": curb_layer})
+            ent = msp.add_point((x, y, 0.0), dxfattribs={"layer": "E-RAMP"})
             _attach_xdata(ent, props)
             stats["ramp_entities"] += 1
 
@@ -477,7 +481,7 @@ def verify_dxf_contract(dxf_path: Path) -> dict[str, Any]:
         "layers_used": sorted(layers_seen),
         "pass": (
             doc.dxfversion == "AC1015"
-            and int(doc.header.get("$INSUNITS", 0)) == 21
+            and int(doc.header.get("$INSUNITS", 0)) == 2
             and "ROMANS" in doc.styles
             and not missing_layers
             and max_z < 1e-6

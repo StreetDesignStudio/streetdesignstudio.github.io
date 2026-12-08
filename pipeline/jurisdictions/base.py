@@ -46,6 +46,7 @@ class SourceSpec:
     license: str = "Public agency open data"
     inventory_branch: str = "streetdesign-map-data:data/bur-pas-sources"
     use_bbox: bool = False
+    use_polygon_clip: bool = False
 
 
 @dataclass
@@ -99,21 +100,31 @@ def _http_session() -> requests.Session:
     return s
 
 
+def _poly_to_esri_json(poly_4326: Any) -> str:
+    simp = poly_4326.simplify(0.0003)
+    geoms = [simp] if simp.geom_type == "Polygon" else list(simp.geoms)
+    rings = [[[round(float(x), 5), round(float(y), 5)] for x, y in g.exterior.coords] for g in geoms if not g.is_empty]
+    return json.dumps({"rings": rings, "spatialReference": {"wkid": 4326}}, separators=(",", ":"))
+
+
 def fetch_arcgis_geojson(
     spec: SourceSpec,
     cache_dir: Path,
     bbox_4326: tuple[float, float, float, float] | None = None,
+    clip_polygon_4326: Any | None = None,
     page_size: int = 1000,
     max_records: int = 120000,
 ) -> dict[str, Any]:
     """Fetch paginated GeoJSON from an ArcGIS FeatureServer/MapServer layer with local caching."""
     cache_dir.mkdir(parents=True, exist_ok=True)
+    esri_poly = _poly_to_esri_json(clip_polygon_4326) if (spec.use_polygon_clip and clip_polygon_4326 is not None) else None
     key_raw = json.dumps(
         {
             "url": spec.url,
             "where": spec.where,
             "out_fields": spec.out_fields,
-            "bbox": [round(v, 5) for v in bbox_4326] if (spec.use_bbox and bbox_4326) else None,
+            "bbox": [round(v, 5) for v in bbox_4326] if (spec.use_bbox and not esri_poly and bbox_4326) else None,
+            "poly_hash": hashlib.sha256(esri_poly.encode()).hexdigest()[:16] if esri_poly else None,
         },
         sort_keys=True,
     )
@@ -136,7 +147,14 @@ def fetch_arcgis_geojson(
             "resultOffset": offset,
             "resultRecordCount": page_size,
         }
-        if spec.use_bbox and bbox_4326 is not None:
+        use_post = False
+        if esri_poly is not None:
+            params["geometry"] = esri_poly
+            params["geometryType"] = "esriGeometryPolygon"
+            params["inSR"] = "4326"
+            params["spatialRel"] = "esriSpatialRelIntersects"
+            use_post = True
+        elif spec.use_bbox and bbox_4326 is not None:
             params["geometry"] = f"{bbox_4326[0]},{bbox_4326[1]},{bbox_4326[2]},{bbox_4326[3]}"
             params["geometryType"] = "esriGeometryEnvelope"
             params["inSR"] = "4326"
@@ -146,7 +164,10 @@ def fetch_arcgis_geojson(
         last_err: Exception | None = None
         for attempt in range(4):
             try:
-                resp = sess.get(f"{spec.url}/query", params=params, timeout=45)
+                if use_post:
+                    resp = sess.post(f"{spec.url}/query", data=params, timeout=45)
+                else:
+                    resp = sess.get(f"{spec.url}/query", params=params, timeout=45)
                 resp.raise_for_status()
                 payload = resp.json()
                 if "error" in payload:
@@ -375,9 +396,15 @@ class JurisdictionAdapter:
         self, cache_dir: Path, boundary_4326: Any
     ) -> dict[str, list[dict[str, Any]]]:
         overlays: dict[str, list[dict[str, Any]]] = {}
+        clip_poly = boundary_4326.buffer(0.0004)
         for key, spec in self.reference_sources.items():
             try:
-                fc = fetch_arcgis_geojson(spec, cache_dir, bbox_4326=boundary_4326.bounds)
+                fc = fetch_arcgis_geojson(
+                    spec,
+                    cache_dir,
+                    bbox_4326=boundary_4326.bounds,
+                    clip_polygon_4326=clip_poly if spec.use_polygon_clip else None,
+                )
                 items = []
                 for feat in fc["features"]:
                     gj = feat.get("geometry")
@@ -477,8 +504,13 @@ class JurisdictionAdapter:
         pts = [Point(n["x"], n["y"]) for n in cand_nodes]
         tree = STRtree(pts) if pts else None
 
-        # Pre-index signal and all-way-stop reference locations
-        sig_pts = [o["geom_2229"] for o in (overlays or {}).get("signals", []) if isinstance(o["geom_2229"], Point)]
+        # Pre-index signal (2019 + 2024) and all-way-stop reference locations
+        sig_pts = [
+            o["geom_2229"]
+            for k in ("signals", "signals_2024")
+            for o in (overlays or {}).get(k, [])
+            if isinstance(o["geom_2229"], Point)
+        ]
         awsc_pts = [o["geom_2229"] for o in (overlays or {}).get("all_way_stops", []) if isinstance(o["geom_2229"], Point)]
         sig_tree = STRtree(sig_pts) if sig_pts else None
         awsc_tree = STRtree(awsc_pts) if awsc_pts else None
