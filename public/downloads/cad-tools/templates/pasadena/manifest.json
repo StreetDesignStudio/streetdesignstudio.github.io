@@ -1,0 +1,469 @@
+{
+  "agency": "City of Pasadena — Department of Transportation (DOT)",
+  "slug": "pasadena",
+  "code": "PASADENA",
+  "files": {
+    "dwt": {
+      "name": "PASADENA-STRIPING-TEMPLATE.dwt",
+      "bytes": 430280,
+      "sha256": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15"
+    },
+    "dwg": {
+      "name": "PASADENA-STRIPING-TEMPLATE.dwg",
+      "bytes": 430280,
+      "sha256": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15"
+    },
+    "dxf": {
+      "name": "PASADENA-STRIPING-TEMPLATE.dxf",
+      "bytes": 1202530,
+      "sha256": "1438a6670f8eac94f02a6b029bd4fa39436bbf3960b1b5426db7dad0845b04cf"
+    },
+    "source_sheet_md": {
+      "name": "SOURCE-SHEET.md",
+      "bytes": 9543,
+      "sha256": "761814c45d630e497620ad0d419d995c985546e9a98aaf8cab7d84a7017c01f5"
+    },
+    "source_sheet_pdf": {
+      "name": "SOURCE-SHEET.pdf",
+      "bytes": 50440,
+      "sha256": "06c2e514fdae5b1525bb1a722081b73dc4bd3277c728374afc3622eae13df423"
+    }
+  },
+  "units": {
+    "insunits": 2,
+    "label": "US Survey Feet (1 drawing unit = 1 ft)",
+    "crs": "EPSG:2229 (NAD83 / California Zone 5 ftUS)"
+  },
+  "text_style_default": {
+    "name": "ROMANS",
+    "font": "romans.shx",
+    "height": 3.25,
+    "plotted_at_40_scale_in": 0.08125
+  },
+  "sheet_setup": {
+    "size": "Arch-D (36\" x 24\")",
+    "primary_scale": "1\" = 40'",
+    "detail_scale": "1\" = 20'",
+    "layout": "SHEET 1"
+  },
+  "layer_count": 47,
+  "linetypes": [
+    "Continuous",
+    "LANELN",
+    "2WLTL",
+    "BIKELN",
+    "CATTRK",
+    "ELETRK",
+    "R-SOLID",
+    "R-LANELN",
+    "R-2WLTL",
+    "R-BIKELN",
+    "R-CATTRK",
+    "R-ELETRK",
+    "SIGCOND",
+    "R-SIGCOND",
+    "R-SIGEQ",
+    "SUBSTR",
+    "R-PEDPHASE",
+    "MMDASH",
+    "CL",
+    "EOP",
+    "BERM",
+    "PHANTOM",
+    "LIMITS",
+    "MDASH"
+  ],
+  "dimstyles": [
+    "PASADENA-40",
+    "PASADENA-20",
+    "ARCH-D-PS",
+    "Standard"
+  ],
+  "imported_catalog_blocks": [
+    {
+      "block_name": "CT-A24A-TYPE-I-10FT",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-I-10FT.dwg",
+      "source_sha256": "1bb960ba3135e46c71f76fa5a66f37f5e31d18a0aafe265346d0f4a588edd4c8"
+    },
+    {
+      "block_name": "CT-A24A-TYPE-I-18FT",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-I-18FT.dwg",
+      "source_sha256": "14f46e183894e05dee9f0bbcb37dad8e7bac63822467c632593a2e4f76f434c3"
+    },
+    {
+      "block_name": "CT-A24A-TYPE-IV-L",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-IV-L.dwg",
+      "source_sha256": "f55587f34d92aaef643bd78e5d8d9c1c68792d21cc502b67a138cba4ea829be3"
+    },
+    {
+      "block_name": "CT-A24A-TYPE-IV-R",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-IV-R.dwg",
+      "source_sha256": "55f80a2de5c06894403c15c505bd567bd4bf89967a1c88db850e5ebc2570f4eb"
+    },
+    {
+      "block_name": "CT-A24A-TYPE-VII-L",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-VII-L.dwg",
+      "source_sha256": "e6bfcc5056b29b593022eead3b8ee37d30a0386585be58b60bfc99def5432b9a"
+    },
+    {
+      "block_name": "CT-A24A-TYPE-VII-R",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-TYPE-VII-R.dwg",
+      "source_sha256": "c05bf5baf54f3b2925c36c89bc1c71110c2d91f570f6d86ccff11d55ecdafeff"
+    },
+    {
+      "block_name": "CT-A24A-BIKE-LANE-ARROW",
+      "kind": "marking",
+      "entity_count": 2,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24A-BIKE-LANE-ARROW.dwg",
+      "source_sha256": "641b9174eff35328eb1b7639fb4c90ec68dc1c83726ade5f92525f17d42fe255"
+    },
+    {
+      "block_name": "CT-A24C-BIKE-SYMBOL",
+      "kind": "marking",
+      "entity_count": 8,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24C-BIKE-SYMBOL.dwg",
+      "source_sha256": "a747a19f682d45dced188524ebfad6832769ec36529e6d209a69c983327a0fd8"
+    },
+    {
+      "block_name": "CT-A24C-SHARROW",
+      "kind": "marking",
+      "entity_count": 10,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24C-SHARROW.dwg",
+      "source_sha256": "87782c7028e484b4f342f24ebd48d160745768df9d2777b7bb86acda58c1a3c2"
+    },
+    {
+      "block_name": "CT-A24C-ISA",
+      "kind": "marking",
+      "entity_count": 11,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24C-ISA.dwg",
+      "source_sha256": "be9e0f50500e216e658454b98f5db0be1b23a9fe77c1d42e96c98e67498e1eba"
+    },
+    {
+      "block_name": "CT-A24D-STOP",
+      "kind": "marking",
+      "entity_count": 7,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-STOP.dwg",
+      "source_sha256": "23ee997bd76c36657d092397e136634668594f60302dd996db826d8fa1c532ba"
+    },
+    {
+      "block_name": "CT-A24D-YIELD",
+      "kind": "marking",
+      "entity_count": 7,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-YIELD.dwg",
+      "source_sha256": "4763279504b6bd06b047ba2d9b68b499b897ab70a1745f52131153813dab44e3"
+    },
+    {
+      "block_name": "CT-A24D-SLOW",
+      "kind": "marking",
+      "entity_count": 6,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-SLOW.dwg",
+      "source_sha256": "63ab7519de6d73368f01033413f017a0dbefed642e74c251eba1bd0dd6abc1d2"
+    },
+    {
+      "block_name": "CT-A24D-SCHOOL",
+      "kind": "marking",
+      "entity_count": 9,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-SCHOOL.dwg",
+      "source_sha256": "bb79477cb18cf096df3c37842b6dc45e3648f86db001befadb5ed12d0bca8135"
+    },
+    {
+      "block_name": "CT-A24D-XING",
+      "kind": "marking",
+      "entity_count": 5,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-XING.dwg",
+      "source_sha256": "2634c84a7756c346e1f19de5c6e885b91c627437fdb620ad0eab7cb10ef638f1"
+    },
+    {
+      "block_name": "CT-A24D-PED",
+      "kind": "marking",
+      "entity_count": 6,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-PED.dwg",
+      "source_sha256": "baadf65b79a9ae313853bfba21be556f6e45e03fab2d5918d26f57342e1271f5"
+    },
+    {
+      "block_name": "CT-A24D-AHEAD",
+      "kind": "marking",
+      "entity_count": 9,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24D-AHEAD.dwg",
+      "source_sha256": "77360e8958896b3ed7de516a79cf960e851869707d0347765aa1f75e0d9febd9"
+    },
+    {
+      "block_name": "CT-A24E-BUS",
+      "kind": "marking",
+      "entity_count": 6,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24E-BUS.dwg",
+      "source_sha256": "3ae0d20abc1cdd2bc04e3508761ce2594ca77564a27c1e799335c9a19b04f6da"
+    },
+    {
+      "block_name": "CT-A24E-ONLY",
+      "kind": "marking",
+      "entity_count": 6,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24E-ONLY.dwg",
+      "source_sha256": "0fcabc047fc3eb9843991eff61dcda078fa90d5b7029bdcfdb0ef1de02ae0ce5"
+    },
+    {
+      "block_name": "CT-A24E-LANE",
+      "kind": "marking",
+      "entity_count": 6,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24E-LANE.dwg",
+      "source_sha256": "48af517c89c54f11cdfea7db37895b481d0589f4e745013fd7aa5a601ea6e926"
+    },
+    {
+      "block_name": "CT-A24E-BIKE",
+      "kind": "marking",
+      "entity_count": 7,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24E-BIKE.dwg",
+      "source_sha256": "fcedc94d069bcc4df333c504a358129f887cee3223407588fb7fcf45d80cc9e6"
+    },
+    {
+      "block_name": "CT-A24F-CONTINENTAL",
+      "kind": "marking",
+      "entity_count": 12,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/CT-A24F-CONTINENTAL.dwg",
+      "source_sha256": "369181aee40ae31422692f23406ad1f9cbdb86e399f177b435b95a24ee9d96b4"
+    },
+    {
+      "block_name": "PM-BUS-ONLY",
+      "kind": "marking",
+      "entity_count": 12,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/PM-BUS-ONLY.dwg",
+      "source_sha256": "ece62c4a0a8afd17c4120645bd714d0ec9a94ad75611ee573b548a7ed352636a"
+    },
+    {
+      "block_name": "PM-KEEP-CLEAR",
+      "kind": "marking",
+      "entity_count": 14,
+      "source_units": "feet",
+      "source": "public/downloads/markings/cad/PM-KEEP-CLEAR.dwg",
+      "source_sha256": "1b56083daa38d6832813e5726513d6d7adea3f9d62e552769e25167e562e3fc4"
+    },
+    {
+      "block_name": "SIGN-R1-1",
+      "kind": "sign",
+      "entity_count": 4,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R1-1.dwg",
+      "source_sha256": "d14c2f936e1a56d0fdec13b25f03c63cf647dbed587948b996228780353ddecc"
+    },
+    {
+      "block_name": "SIGN-R1-2",
+      "kind": "sign",
+      "entity_count": 7,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R1-2.dwg",
+      "source_sha256": "8d7350b361a1f734b281958ea32ffbc53f1815cb3da4a974612381311ed5cc83"
+    },
+    {
+      "block_name": "SIGN-R1-5",
+      "kind": "sign",
+      "entity_count": 17,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R1-5.dwg",
+      "source_sha256": "d1714f13e2822c3d8b87cd812c500b0a72fd4b78a9a4fa29bf22b28a4e85e36d"
+    },
+    {
+      "block_name": "SIGN-R2-1-25",
+      "kind": "sign",
+      "entity_count": 14,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R2-1(25).dwg",
+      "source_sha256": "96de1b5d3132f37deec391fdbc3f95694db0391465102483a16e12edb7c9fb39"
+    },
+    {
+      "block_name": "SIGN-R2-1-30",
+      "kind": "sign",
+      "entity_count": 28,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R2-1(30).dwg",
+      "source_sha256": "53b14fd6808f827b66092937ff7bcf99ca6ab3a03bd091810141dd2b824678c2"
+    },
+    {
+      "block_name": "SIGN-R3-7RT",
+      "kind": "sign",
+      "entity_count": 35,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R3-7(RT).dwg",
+      "source_sha256": "063bd83aeef93503255845d58f6e95556d836595c2781acc52902228f2c43f4b"
+    },
+    {
+      "block_name": "SIGN-R3-17",
+      "kind": "sign",
+      "entity_count": 14,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R3-17.dwg",
+      "source_sha256": "91a702003fcfb357f0e1bd41e01c51c2b5c06e6fe748ef01471c1df1c504475f"
+    },
+    {
+      "block_name": "SIGN-R10-11",
+      "kind": "sign",
+      "entity_count": 12,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R10-11.dwg",
+      "source_sha256": "be8eccce0d52c0cad34fd4b7fdafb31ce109b078b59bb1c3ee5a1ec4f88407d2"
+    },
+    {
+      "block_name": "SIGN-R10-15",
+      "kind": "sign",
+      "entity_count": 27,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R10-15.dwg",
+      "source_sha256": "d389847617b1de4a132cd79a58a2197e196c670d84850a7b2a3b113bdfbd8ccf"
+    },
+    {
+      "block_name": "SIGN-R81-CA",
+      "kind": "sign",
+      "entity_count": 34,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/regulatory.zip::individual/Regulatory/R81(CA).dwg",
+      "source_sha256": "cc15e019fd335887af5ec0e57a25456e89db97bdda9f7ae296ed8159b729baa6"
+    },
+    {
+      "block_name": "SIGN-W11-2",
+      "kind": "sign",
+      "entity_count": 4,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/warning.zip::individual/Warning/W11-2.dwg",
+      "source_sha256": "02fc14f9a64d4ad0666751c01c34db3dfe53827c29e429b05ff9b402764b0c62"
+    },
+    {
+      "block_name": "SIGN-W16-7P-L",
+      "kind": "sign",
+      "entity_count": 19,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/warning.zip::individual/Warning/W16-7P(L).dwg",
+      "source_sha256": "7bac6fd519dffe79cef51c908806a3aa67c2ac0797e87b62a5d86bb1ddf1c158"
+    },
+    {
+      "block_name": "SIGN-S1-1",
+      "kind": "sign",
+      "entity_count": 5,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/school.zip::individual/School/S1-1.dwg",
+      "source_sha256": "a445688052884a1c5839ca5f143747231848d0c22b76c49ae420d63146c65134"
+    },
+    {
+      "block_name": "SIGN-OM1-3",
+      "kind": "sign",
+      "entity_count": 1,
+      "source_units": "inches",
+      "source": "data/reference/cad-block-downloads/object-markers.zip::individual/Object markers/OM1-3.dwg",
+      "source_sha256": "6c2a66ab90cd9290e7cf453f1e08cd10348da110f3a3f6e42b2c23104b0898a6"
+    }
+  ],
+  "template_blocks": [
+    "TITLEBLOCK-PASADENA",
+    "NORTH-ARROW",
+    "SCALE-BAR-40"
+  ],
+  "verification": {
+    "dwg_libredwg": {
+      "status": "PASS",
+      "reader": "libredwg",
+      "file": "PASADENA-STRIPING-TEMPLATE.dwg",
+      "dxf_version": "AC1015",
+      "insunits": 2,
+      "textsize": 3.25,
+      "romans_font": "romans.shx",
+      "romans_height": 3.25,
+      "layer_count": 49,
+      "dimstyle_count": 4,
+      "linetype_count": 26,
+      "block_count": 41,
+      "missing_layers": [],
+      "missing_blocks": [],
+      "empty_blocks": [],
+      "missing_dimstyles": []
+    },
+    "dwg_libdxfrw": {
+      "status": "PASS",
+      "reader": "libdxfrw",
+      "file": "PASADENA-STRIPING-TEMPLATE.dwg",
+      "dxf_version": "AC1015",
+      "insunits": 2,
+      "textsize": 3.25,
+      "romans_font": "romans.shx",
+      "romans_height": 3.25,
+      "layer_count": 49,
+      "dimstyle_count": 4,
+      "linetype_count": 26,
+      "block_count": 41,
+      "missing_layers": [],
+      "missing_blocks": [],
+      "empty_blocks": [],
+      "missing_dimstyles": []
+    },
+    "dwt_libredwg": {
+      "status": "PASS",
+      "reader": "libredwg",
+      "file": "PASADENA-STRIPING-TEMPLATE.dwt",
+      "dxf_version": "AC1015",
+      "insunits": 2,
+      "textsize": 3.25,
+      "romans_font": "romans.shx",
+      "romans_height": 3.25,
+      "layer_count": 49,
+      "dimstyle_count": 4,
+      "linetype_count": 26,
+      "block_count": 41,
+      "missing_layers": [],
+      "missing_blocks": [],
+      "empty_blocks": [],
+      "missing_dimstyles": []
+    },
+    "dwt_libdxfrw": {
+      "status": "PASS",
+      "reader": "libdxfrw",
+      "file": "PASADENA-STRIPING-TEMPLATE.dwt",
+      "dxf_version": "AC1015",
+      "insunits": 2,
+      "textsize": 3.25,
+      "romans_font": "romans.shx",
+      "romans_height": 3.25,
+      "layer_count": 49,
+      "dimstyle_count": 4,
+      "linetype_count": 26,
+      "block_count": 41,
+      "missing_layers": [],
+      "missing_blocks": [],
+      "empty_blocks": [],
+      "missing_dimstyles": []
+    }
+  },
+  "built_at": "2026-12-07T22:59:07Z",
+  "base_url": "https://streetdesignstudio.github.io/downloads/cad-tools/templates/pasadena/"
+}

@@ -1,124 +1,180 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "f67ffec56bb5b630620926c703f3318177aba709",
-  "purpose": "Map presentation: CAD-style base map (ROMANS map font, LADOT street name styles, AutoCAD block symbols at true size, calmer colors), simplified traffic-first layer panel with traffic layers on by default, and source notes moved to small print under the map.",
+  "baseline_commit": "a9f65b11f38f79884ac219d8f19a5c96c7183424",
+  "purpose": "Publish downloadable agency CAD templates (.dwt, .dwg, .dxf) + 1-page Archivo Source Sheets and SHA-256 manifests for LADOT, City of Burbank, and City of Pasadena under public/downloads/cad-tools/templates/<agency>/ (ROMANS 3.25 text style, EPSG:2229 US survey feet, 38 verbatim SDS catalog marking & sign blocks, verified in two independent real DWG readers: LibreDWG dwg2dxf and LibreCAD libdxfrw dwg2dxf).",
   "changes": {
-    "data/reference/map-cad-look-patch-20261207.json": {
-      "before": null,
-      "after": "a56ef5bef2e04842e0fa071657993cce552eaa9a579e68e05db69ad19abd3f69"
-    },
     "data/reference/targeted-release.json": {
-      "before": "9ee74e81af703a370c5bec096b9bc7334abfde65e45f3bd8a702d0009fa1a7ab",
+      "before": "f5be67173620a19a3911f54b5b86498dc545993fa39c51300b42be3485802165",
       "after": "$manifest"
     },
-    "pipeline/map_fonts.py": {
+    "pipeline/build_agency_cad_templates.py": {
       "before": null,
-      "after": "5ff06f767fc862e7e7cc4e87550d004e191a2f06547ca989a09ed1558c8f700e"
+      "after": "f6469154a6e6acdb7e1c6963692c02a7fe08dc8c3b3c57f0006a069add316811"
     },
-    "pipeline/test_map_task_presets.mjs": {
-      "before": "c99d8d5d883084621861b5daab1c5997b457acf65f9703899abee05666d84887",
-      "after": "cf53dcabf097d8cff82ee22d97919dcefffd163275c2abf42a9d0a8f6ee6c04c"
-    },
-    "pipeline/test_unified_map_browser.py": {
-      "before": "e60d4285d200ef0ffdc7a31b84843db725546db03bacf0e90114e460422255a4",
-      "after": "036a7894abb3e495b3fd0104aa551b62a223f2513a0a1c57b6d20a0668ffec8c"
-    },
-    "public/js/map/cad-sources.js": {
-      "before": "9a76ffcb6b48caf8b28ce811256e1a80e8fcd50f7d3986490a2584ed4440cb8e",
-      "after": "efd1578ad64bcee8b0285fb15bc7d09e0f613935d0f52e356897229d20b69989"
-    },
-    "public/js/map/data-utils.js": {
-      "before": "ccc957de1b725dc0307d621813b41ab250f680e1eefdb3ef2e89dc465c8dde24",
-      "after": "bc50816edc2aedd95f0965821274af3aa7268fbbfbd5ac33a0ba0d16119afbc5"
-    },
-    "public/js/map/imagery-panel.js": {
-      "before": "47012fdb0492a5711f87284160a97f2c00758906f7a113e1117372b88f2e7529",
-      "after": "a4e25f87359baf0cf4e759971c76a67a0f55e009dce2559ef06d62d36ce92cac"
-    },
-    "public/js/map/inventory.js": {
-      "before": "5445a8afe4ee7f9069ea197d0e2f8a7fd0c89835fdc504595d9d534b3603699a",
-      "after": "888d92e0ce583ba47cf6b99468043e1801ed39ddc59889eed0badef5bea2ea39"
-    },
-    "public/js/map/layers.js": {
-      "before": "d65c29966470de5440e6f4873283bc65c1a3dd59f713dd1197bdd278fb4c1a9f",
-      "after": "b04e9661fa2f8aa193c923ab760b10fd749c3d816eb3fec6093e17553ba8ca28"
-    },
-    "public/js/map/main.js": {
-      "before": "f625535ff54df283739ac81a5ae048a95d4943136b562d7f8b3e4b8f0a61bcd5",
-      "after": "05143d443b5ed1cc6bc1b2cec6290960ec6881956859ed2e60a45bccf0ebceee"
-    },
-    "public/js/map/municipal-layers.js": {
-      "before": "bc79f32a51a260b3dc8a231e29bd5c5ef8d8c55ac3c289c1002204c7e641ef04",
-      "after": "3bddd61145483993b4e688a830e7f8d5e9ad3f5eecd563afec7c417bc3c471a7"
-    },
-    "public/js/map/municipal.js": {
-      "before": "b093fc26d57807572f6f891016c905363dac5f161340add043adcc1e693c5e55",
-      "after": "05587952e2c05bbd8b341b39b67f5fa963d24e83ebd0be7e457431d6bc0527f5"
-    },
-    "public/js/map/presentation.js": {
+    "pipeline/test_agency_cad_templates.py": {
       "before": null,
-      "after": "7f0a4790a57dc952c164834a5cf606ba1ad15c4d7dd7425b7fb45e60634ffdfc"
+      "after": "c57b220bb81edbe320f6dc8fa5497d1e3168a33f10156db4206bea8b793a33cc"
     },
-    "public/js/map/reference-layers.js": {
-      "before": "fb8fb6eca6aa11198c87abfc9784576fa5ecfbcfd2692d6f87fced5c708f8483",
-      "after": "b08c006951d5d2a0157abdbef3df6e477a0f07bd0df60e7874980598635d096b"
-    },
-    "public/js/map/task-presets.js": {
-      "before": "f23180fb4ca5bddaec4b209f7f876433e5c512534d7da5117d9df458efa920f1",
-      "after": "0c0fdcbdec0a7445bf7937fc9e040f79676eec0b00cbca7ee466d1045cec5eb0"
-    },
-    "public/js/map/unified.css": {
-      "before": "a8e454520d83013d6cad46942e66f13f5197cc55efd2e588aab43719b8e3caf6",
-      "after": "dcffcef8aefef94c46704926d28369062559b4e20fdcacac1e7df26eb1213c81"
-    },
-    "public/map-fonts/Romans/0-255.pbf": {
+    "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwg": {
       "before": null,
-      "after": "8d35530fb437fcf86a1a91f81e8bf38951e36b767c17fb944c437ccab3e6aac4"
+      "after": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff"
     },
-    "public/map-fonts/RomansOblique/0-255.pbf": {
+    "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwt": {
       "before": null,
-      "after": "57c8ec3c51e4663ecaf299b5d7f660dc1b4b10ab2a440fc648048e5808960bb9"
+      "after": "533c9fd61b17e81e791201f1ff8eee0f5f3d90aa0c3fbe3133cc470f58f9a4ff"
     },
-    "public/map-fonts/RomansOblique15/0-255.pbf": {
+    "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dxf": {
       "before": null,
-      "after": "740909eaefc6f9adb38cfe97b3409971c932b1541df53a726f07e618541bed18"
+      "after": "3eb5144aa732f9848a245a6841c5f1066101657585f5ae475a6b6eeb02d495bb"
     },
-    "public/map-fonts/SOURCES.txt": {
+    "public/downloads/cad-tools/templates/burbank/SOURCE-SHEET.md": {
       "before": null,
-      "after": "74fba6bb6ca27b944e593d87c0eba8b0cf84dd8a562b27f6e85a7c209cbcb854"
+      "after": "40e2f883bd8f3ef77467258ab82147c47323de8fdd80ced5f3b3e268d2846bd0"
     },
-    "src/map/unified.html": {
-      "before": "4b078ffaa1dd3a68ae4de7767329acb570bafa0356cfde7eb2be11533104d2e0",
-      "after": "b87ec5a978595434240e98a5e361953d509186d676f45b128f8f988adf311822"
+    "public/downloads/cad-tools/templates/burbank/SOURCE-SHEET.pdf": {
+      "before": null,
+      "after": "f2aaeffaae583ec6d4e39cb48e2a2377c135da0efcf92964d763444427d5db09"
+    },
+    "public/downloads/cad-tools/templates/burbank/manifest.json": {
+      "before": null,
+      "after": "7ad15d28d8c439675a0e531fca9438d1c54b49651e27d5508c3fa080c1fa02d8"
+    },
+    "public/downloads/cad-tools/templates/index.json": {
+      "before": null,
+      "after": "2e2e9e6c5297667173a50bbc632adc256e1187f6946bab9b9de5bb61786b612c"
+    },
+    "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwg": {
+      "before": null,
+      "after": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde"
+    },
+    "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwt": {
+      "before": null,
+      "after": "ed2cef0e644c0cd804f088e8676be9c5c1741f55f204bcc7a579b036ebbedcde"
+    },
+    "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dxf": {
+      "before": null,
+      "after": "ff4f20aeb357c64b3daf4bb32454d898ac09461d7c0216adc80398a457b16239"
+    },
+    "public/downloads/cad-tools/templates/ladot/SOURCE-SHEET.md": {
+      "before": null,
+      "after": "0492bdb722615cd807aaae21ff0d3cc303a235e75318d9f2db750351219fec22"
+    },
+    "public/downloads/cad-tools/templates/ladot/SOURCE-SHEET.pdf": {
+      "before": null,
+      "after": "0bd7a8306b27eb3217c63286bda45387a892bf5b28277917843831016668614f"
+    },
+    "public/downloads/cad-tools/templates/ladot/manifest.json": {
+      "before": null,
+      "after": "4b8cc7d5015811069a104ba2c0fc2c0f30594ea5e78cd3801a83f3b6447bd5ee"
+    },
+    "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwg": {
+      "before": null,
+      "after": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15"
+    },
+    "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwt": {
+      "before": null,
+      "after": "c212848728daa147622c4a43c7ec98b10bc01c6c863fc8aa74b50c1107023e15"
+    },
+    "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dxf": {
+      "before": null,
+      "after": "1438a6670f8eac94f02a6b029bd4fa39436bbf3960b1b5426db7dad0845b04cf"
+    },
+    "public/downloads/cad-tools/templates/pasadena/SOURCE-SHEET.md": {
+      "before": null,
+      "after": "761814c45d630e497620ad0d419d995c985546e9a98aaf8cab7d84a7017c01f5"
+    },
+    "public/downloads/cad-tools/templates/pasadena/SOURCE-SHEET.pdf": {
+      "before": null,
+      "after": "06c2e514fdae5b1525bb1a722081b73dc4bd3277c728374afc3622eae13df423"
+    },
+    "public/downloads/cad-tools/templates/pasadena/manifest.json": {
+      "before": null,
+      "after": "7b158d1e416388252ee5eca084b843cbade818f79c277b28def5fd624372d8f4"
     }
   },
   "operations": [
     {
-      "type": "copy_public",
-      "paths": [
-        "public/js/map/cad-sources.js",
-        "public/js/map/data-utils.js",
-        "public/js/map/imagery-panel.js",
-        "public/js/map/inventory.js",
-        "public/js/map/layers.js",
-        "public/js/map/main.js",
-        "public/js/map/municipal-layers.js",
-        "public/js/map/municipal.js",
-        "public/js/map/presentation.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/task-presets.js",
-        "public/js/map/unified.css",
-        "public/map-fonts/Romans/0-255.pbf",
-        "public/map-fonts/RomansOblique/0-255.pbf",
-        "public/map-fonts/RomansOblique15/0-255.pbf",
-        "public/map-fonts/SOURCES.txt"
+      "type": "copy_files",
+      "files": [
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwg",
+          "path": "downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwg"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwt",
+          "path": "downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dwt"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dxf",
+          "path": "downloads/cad-tools/templates/burbank/BURBANK-STRIPING-TEMPLATE.dxf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/SOURCE-SHEET.md",
+          "path": "downloads/cad-tools/templates/burbank/SOURCE-SHEET.md"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/SOURCE-SHEET.pdf",
+          "path": "downloads/cad-tools/templates/burbank/SOURCE-SHEET.pdf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/burbank/manifest.json",
+          "path": "downloads/cad-tools/templates/burbank/manifest.json"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/index.json",
+          "path": "downloads/cad-tools/templates/index.json"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwg",
+          "path": "downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwg"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwt",
+          "path": "downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dwt"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dxf",
+          "path": "downloads/cad-tools/templates/ladot/LADOT-STRIPING-TEMPLATE.dxf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/SOURCE-SHEET.md",
+          "path": "downloads/cad-tools/templates/ladot/SOURCE-SHEET.md"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/SOURCE-SHEET.pdf",
+          "path": "downloads/cad-tools/templates/ladot/SOURCE-SHEET.pdf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/ladot/manifest.json",
+          "path": "downloads/cad-tools/templates/ladot/manifest.json"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwg",
+          "path": "downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwg"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwt",
+          "path": "downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dwt"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dxf",
+          "path": "downloads/cad-tools/templates/pasadena/PASADENA-STRIPING-TEMPLATE.dxf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/SOURCE-SHEET.md",
+          "path": "downloads/cad-tools/templates/pasadena/SOURCE-SHEET.md"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/SOURCE-SHEET.pdf",
+          "path": "downloads/cad-tools/templates/pasadena/SOURCE-SHEET.pdf"
+        },
+        {
+          "source": "public/downloads/cad-tools/templates/pasadena/manifest.json",
+          "path": "downloads/cad-tools/templates/pasadena/manifest.json"
+        }
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/map-cad-look-patch-20261207.json"
     }
   ],
-  "checksum": "d079ef896fd21202a235971373d2b8fe9553be5b6b049c6375fe07c9d3c4b87b"
+  "checksum": "cfc8f15b78295dfb96c8f5203aaf3539a00295877e68d65e4e29127d800474fb"
 }
