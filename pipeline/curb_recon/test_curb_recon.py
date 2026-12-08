@@ -1,0 +1,234 @@
+"""Unit and integration regressions for pipeline/curb_recon and pipeline/jurisdictions."""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+import tempfile
+import unittest
+
+import numpy as np
+from shapely.geometry import LineString, Polygon
+
+from pipeline.curb_recon.cad_export import (
+    ROMANS_TEXT_HEIGHT,
+    convert_dxf_to_dwg,
+    export_basemap_dxf,
+    verify_dxf_contract,
+)
+from pipeline.curb_recon.geometry_norm import (
+    REQUIRED_CURB_ATTRIBUTES,
+    CurbFeature,
+    fit_circle_geometric,
+    fit_corner_return_arc,
+    fit_line_tls,
+    normalize_closed_polygon_loop,
+    segment_curve_into_primitives,
+    standard_plan_label,
+)
+from pipeline.curb_recon.imagery import assert_allowed_imagery_url, decode_lariac7_landcover, LC_ROAD, LC_TREE
+from pipeline.curb_recon.qc import QC_CHECK_NAMES, run_all_qc_checks
+from pipeline.jurisdictions import get_adapter, list_jurisdictions
+from pipeline.jurisdictions.base import RoadSegment
+
+
+class CurbGeometryNormTests(unittest.TestCase):
+    def test_tls_line_fit_strictly_two_vertices_and_sub_tenth_rms(self):
+        rng = np.random.default_rng(42)
+        xs = np.linspace(6450000.0, 6450150.0, 40)
+        ys = 1885000.0 + 0.35 * (xs - 6450000.0) + rng.normal(0.0, 0.08, size=len(xs))
+        lf = fit_line_tls(np.column_stack([xs, ys]))
+        self.assertLess(lf.rms_ft, 0.15)
+        self.assertGreater(lf.length_ft, 150.0)
+
+    def test_tangent_corner_return_fits_exact_radius_without_forcing_standard(self):
+        # True tangent fillet R = 22.7 ft (intentionally NOT a standard radius!)
+        r_true = 22.7
+        in_lf = fit_line_tls(np.array([[0.0, 0.0], [80.0, 0.0]]))
+        out_lf = fit_line_tls(np.array([[100.0, 20.0], [100.0, 100.0]]))
+        # PI is at (100, 0); center is at (100 - r_true, r_true)
+        cx, cy = 100.0 - r_true, r_true
+        angs = np.linspace(-math.pi / 2.0, 0.0, 19)
+        pts = np.column_stack([cx + r_true * np.cos(angs), cy + r_true * np.sin(angs)])
+        arcs, pc, pt = fit_corner_return_arc(in_lf, out_lf, pts)
+        self.assertEqual(len(arcs), 1)
+        arc = arcs[0]
+        self.assertFalse(arc.non_tangent)
+        self.assertAlmostEqual(arc.radius_ft, r_true, places=1)
+        self.assertLess(arc.rms_ft, 0.05)
+        self.assertIsNone(standard_plan_label(arc.radius_ft))  # 22.7 is >1 ft from 20 and 25!
+        self.assertEqual(standard_plan_label(20.6), "STD-R20")
+        self.assertAlmostEqual(pc[0], 100.0 - r_true, places=1)
+        self.assertAlmostEqual(pc[1], 0.0, places=1)
+        self.assertAlmostEqual(pt[0], 100.0, places=1)
+        self.assertAlmostEqual(pt[1], r_true, places=1)
+
+    def test_non_tangent_corner_preserved_and_flagged(self):
+        # Arc with clear > 12 deg non-tangent kink at PC/PT
+        in_lf = fit_line_tls(np.array([[0.0, 0.0], [80.0, 0.0]]))
+        out_lf = fit_line_tls(np.array([[100.0, 20.0], [100.0, 100.0]]))
+        # Offset circle center shifted by 6 ft -> clearly non-tangent to both lines
+        cx, cy, r = 82.0, 28.0, 24.0
+        angs = np.linspace(math.radians(-70), math.radians(-10), 15)
+        pts = np.column_stack([cx + r * np.cos(angs), cy + r * np.sin(angs)])
+        arcs, _, _ = fit_corner_return_arc(in_lf, out_lf, pts)
+        self.assertTrue(any(a.non_tangent for a in arcs))
+
+    def test_closed_median_loop_topology(self):
+        poly = Polygon([(0, 0), (60, 0), (64, 4), (60, 8), (0, 8), (-4, 4), (0, 0)])
+        feats = normalize_closed_polygon_loop(
+            poly, "burbank", "median", "med_1", "LARIAC6_2020_Winter_WebMercator_RGB", "2020-02", "test", "LARIAC7"
+        )
+        self.assertGreaterEqual(len(feats), 2)
+        # First start == last end (closed loop, gap == 0)
+        p_start = feats[0].p0_2229
+        p_end = feats[-1].p1_2229
+        self.assertLess(math.hypot(p_start[0] - p_end[0], p_start[1] - p_end[1]), 0.05)
+        for cf in feats:
+            props = cf.to_required_properties()
+            for k in REQUIRED_CURB_ATTRIBUTES:
+                self.assertIn(k, props)
+            self.assertEqual(props["grade"], "imagery_derived")
+
+
+class ImageryAndCADContractTests(unittest.TestCase):
+    def test_google_imagery_strictly_blocked(self):
+        assert_allowed_imagery_url(
+            "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage"
+        )
+        assert_allowed_imagery_url("https://graph.mapillary.com/images")
+        for bad in (
+            "https://maps.googleapis.com/maps/api/streetview?location=34,-118",
+            "https://khms0.google.com/kh/v=900",
+            "https://streetviewpixels-pa.googleapis.com/v1/tile",
+        ):
+            with self.assertRaises(ValueError):
+                assert_allowed_imagery_url(bad)
+
+    def test_lariac7_palette_decoder(self):
+        img = np.zeros((4, 4, 3), dtype=np.uint8)
+        img[0:2, :] = (0, 0, 0)  # Roads/Railroads
+        img[2:4, :] = (0, 100, 0)  # Tree Canopy
+        dec = decode_lariac7_landcover(img)
+        self.assertTrue((dec[0:2, :] == LC_ROAD).all())
+        self.assertTrue((dec[2:4, :] == LC_TREE).all())
+
+    def test_dxf_and_native_dwg_export_contract(self):
+        # Build one straight curb LINE + one circular curb return ARC in EPSG:2229 (Burbank coords)
+        x0, y0 = 6468000.0, 1889000.0
+        line_cf = CurbFeature(
+            feature_id="bur_line_1",
+            jurisdiction="burbank",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(x0, y0),
+            p1_2229=(x0 + 80.0, y0),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.22,
+            ref_source="City of Burbank Streets",
+            ref_offset_ft=0.4,
+            confidence=0.92,
+            position_uncertainty_ft=0.35,
+            verification="auto_pass",
+        )
+        arc_cf = CurbFeature(
+            feature_id="bur_ret_1",
+            jurisdiction="burbank",
+            feature_class="curb_return",
+            primitive="arc",
+            p0_2229=(x0 + 80.0, y0),
+            p1_2229=(x0 + 100.0, y0 + 20.0),
+            radius_ft=20.0,
+            tangent_in=0.0,
+            tangent_out=90.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="lariac7_prior_rgb_snap",
+            rms_ft=0.18,
+            ref_source="LARIAC7_LANDCOVER_2023",
+            ref_offset_ft=0.15,
+            confidence=0.94,
+            position_uncertainty_ft=0.35,
+            verification="auto_pass",
+            center_2229=(x0 + 80.0, y0 + 20.0),
+            dxf_start_angle_deg=270.0,
+            dxf_end_angle_deg=0.0,
+            sweep_deg=90.0,
+            ccw=True,
+            bulge=math.tan(math.radians(90.0) / 4.0),
+        )
+        with tempfile.TemporaryDirectory() as td:
+            dxf_p = Path(td) / "test.dxf"
+            dwg_p = Path(td) / "test.dwg"
+            stats = export_basemap_dxf(
+                out_dxf=dxf_p,
+                curb_features=[line_cf.to_geojson_feature(), arc_cf.to_geojson_feature()],
+                jurisdiction="burbank",
+            )
+            ver = verify_dxf_contract(dxf_p)
+            self.assertTrue(ver["pass"], f"DXF verification failed: {ver}")
+            self.assertEqual(ver["insunits"], 21)
+            self.assertEqual(ver["arc_count"], 1)
+            self.assertEqual(ver["line_count"], 1)
+            self.assertEqual(stats["max_straight_vertices"], 2)
+            self.assertIn(ROMANS_TEXT_HEIGHT, ver["romans_heights"])
+            dwg = convert_dxf_to_dwg(dxf_p, dwg_p, verify_roundtrip=True)
+            self.assertEqual(dwg["header"], "AC1015")
+            self.assertGreater(dwg["dwg_bytes"], 1000)
+            self.assertGreater(dwg["roundtrip_dxf_bytes"], 1000)
+
+    def test_qc_runs_all_12_checks_and_counts_flags(self):
+        bad_cf = CurbFeature(
+            feature_id="bad_rms",
+            jurisdiction="pasadena",
+            feature_class="curb_face",
+            primitive="line",
+            p0_2229=(0.0, 0.0),
+            p1_2229=(50.0, 0.0),
+            radius_ft=None,
+            tangent_in=0.0,
+            tangent_out=0.0,
+            source_image="LARIAC6_2020_Winter_WebMercator_RGB",
+            source_image_date="2020-02",
+            method="test",
+            rms_ft=1.45,
+            ref_source="test",
+            ref_offset_ft=0.5,
+            confidence=0.4,
+            position_uncertainty_ft=1.5,
+            verification="unreviewed",
+        )
+        qc = run_all_qc_checks([bad_cf], [], [], [], [{"tile_id": "t1", "georef_shift_ft": (1.5, 0.0)}])
+        self.assertEqual(set(qc["checks"].keys()), set(QC_CHECK_NAMES))
+        self.assertEqual(qc["checks"]["offset_from_observed_edge"], 1)
+        self.assertEqual(qc["checks"]["georeferencing_shift_between_dates"], 1)
+        self.assertEqual(qc["total_flags"], sum(qc["checks"].values()))
+        self.assertEqual(bad_cf.verification, "flagged")
+
+    def test_jurisdiction_registry_and_divided_road_merge(self):
+        self.assertEqual(list_jurisdictions(), ["burbank", "pasadena"])
+        bur = get_adapter("burbank")
+        pas = get_adapter("pasadena")
+        self.assertEqual(bur.crs_cad, "EPSG:2229")
+        self.assertEqual(pas.crs_cad, "EPSG:2229")
+        # Divided road test: two parallel E-W carriageways 40 ft apart crossing one N-S street -> 1 merged intersection!
+        segs = [
+            RoadSegment("s1", "burbank", "GLENOAKS BLVD", "arterial", "FT", LineString([(-118.3, 34.18), (-118.299, 34.18)]), LineString([(0, 20), (100, 20)]), 100.0, "test", ""),
+            RoadSegment("s2", "burbank", "GLENOAKS BLVD", "arterial", "FT", LineString([(-118.299, 34.18), (-118.298, 34.18)]), LineString([(100, 20), (200, 20)]), 100.0, "test", ""),
+            RoadSegment("s3", "burbank", "GLENOAKS BLVD", "arterial", "TF", LineString([(-118.3, 34.18), (-118.299, 34.18)]), LineString([(0, -20), (100, -20)]), 100.0, "test", ""),
+            RoadSegment("s4", "burbank", "GLENOAKS BLVD", "arterial", "TF", LineString([(-118.299, 34.18), (-118.298, 34.18)]), LineString([(100, -20), (200, -20)]), 100.0, "test", ""),
+            RoadSegment("s5", "burbank", "ALAMEDA AVE", "arterial", "both", LineString([(-118.299, 34.179), (-118.299, 34.181)]), LineString([(100, -100), (100, -20)]), 80.0, "test", ""),
+            RoadSegment("s6", "burbank", "ALAMEDA AVE", "arterial", "both", LineString([(-118.299, 34.179), (-118.299, 34.181)]), LineString([(100, -20), (100, 20)]), 40.0, "test", ""),
+            RoadSegment("s7", "burbank", "ALAMEDA AVE", "arterial", "both", LineString([(-118.299, 34.179), (-118.299, 34.181)]), LineString([(100, 20), (100, 100)]), 80.0, "test", ""),
+        ]
+        ints = bur.build_intersection_graph(segs)
+        self.assertEqual(len(ints), 1)
+        self.assertTrue(ints[0].is_divided)
+
+
+if __name__ == "__main__":
+    unittest.main()

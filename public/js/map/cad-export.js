@@ -161,6 +161,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     $('cad-empty-layers').hidden=names.length>0;
     $('cad-area').textContent=areaLabel(bounds);
     $('cad-download').disabled=!bounds||!isValid(bounds)||!names.length||selecting;
+    if($('cad-download-dxf'))$('cad-download-dxf').disabled=!bounds||!isValid(bounds)||!names.length||selecting;
   }
   function stopSelecting(){selecting=false;corner=null;$('cad-draw').setAttribute('aria-pressed','false');$('cad-draw').textContent='Draw area';map.getCanvas().style.cursor='';outline(bounds);refresh();}
   function setBounds(value){
@@ -183,7 +184,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     const link=document.createElement('a');link.href=objectURL;link.download=name;document.body.append(link);link.click();link.remove();
     const ownedURL=objectURL;setTimeout(()=>{URL.revokeObjectURL(ownedURL);if(objectURL===ownedURL)objectURL=null;},60000);
   }
-  async function exportDrawing(){
+  async function exportDrawing(format='dwg'){
     if(busy)return;
     try{validateBounds(bounds);}catch(error){note(error.message,true);return;}
     const current=++job,selection=bounds.slice(),crs=$('cad-crs').value;
@@ -207,13 +208,14 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
         if(data.type==='complete'){
           report=data.report;const stamp=report.exportedAt.replace(/[-:]/g,'').slice(0,15);
           const place=`${((selection[1]+selection[3])/2).toFixed(4)}_${((selection[0]+selection[2])/2).toFixed(4)}`;
-          download(data.bytes,`SDS-MAP_${place}_${crs.replace(':','-')}_${stamp}.dwg`,'application/acad');
+          const isDxf=data.format==='dxf';
+          download(data.bytes,`SDS-MAP_${place}_${crs.replace(':','-')}_${stamp}.${isDxf?'dxf':'dwg'}`,isDxf?'application/dxf':'application/acad');
           worker?.terminate();worker=null;clearTimeout(timer);timer=null;busy=false;$('cad-controls').disabled=false;$('cad-cancel').hidden=true;panel.setAttribute('aria-busy','false');
-          note(`DWG ready: ${number(report.stats.entities)} entities on ${number(report.layers.length)} layers · ${(report.dwgBytes/1048576).toFixed(2)} MiB.`);
+          note(`${isDxf?'DXF':'DWG'} ready: ${number(report.stats.entities)} entities on ${number(report.layers.length)} layers · ${(report.dwgBytes/1048576).toFixed(2)} MiB.`);
           $('cad-report').hidden=false;refresh();
         }
       };
-      worker.postMessage({layers,bounds:selection,crs,contextBytes:context.transferBytes||0,contextDecodedBytes:context.decodedBytes||0});
+      worker.postMessage({layers,bounds:selection,crs,format,contextBytes:context.transferBytes||0,contextDecodedBytes:context.decodedBytes||0});
     }catch(error){if(current===job){cancel('');note(error.message,true);}}
   }
   function sendToCadWorkspace(){
@@ -235,6 +237,27 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     window.location.href=ctx.siteURL('blocklab/#workspace&import=map');
   }
 
+  // Runtime-injected DXF button and Burbank/Pasadena quick presets for aerial basemap export
+  const dlBtn=$('cad-download');
+  if(dlBtn && !$('cad-download-dxf')){
+    const dxfBtn=document.createElement('button');
+    dxfBtn.id='cad-download-dxf';dxfBtn.type='button';dxfBtn.className='um-cad-download';dxfBtn.disabled=true;
+    dxfBtn.style.cssText='margin-top:6px;background:#1E293B';dxfBtn.textContent='Download .DXF (LINE + ARC)';
+    dxfBtn.onclick=()=>exportDrawing('dxf');
+    dlBtn.insertAdjacentElement('afterend',dxfBtn);
+    const cityBar=document.createElement('div');
+    cityBar.className='chips';cityBar.style.marginTop='6px';
+    for(const [label,box] of [
+      ['Burbank',[-118.3125,34.1785,-118.3045,34.1845]],
+      ['Pasadena',[-118.1365,34.1428,-118.1285,34.1488]],
+    ]){
+      const b=document.createElement('button');b.type='button';b.textContent='Select '+label;
+      b.onclick=()=>{map.fitBounds([[box[0],box[1]],[box[2],box[3]]],{padding:24,duration:0});setBounds(box);};
+      cityBar.append(b);
+    }
+    $('cad-clear')?.parentElement?.insertAdjacentElement('afterend',cityBar);
+  }
+
   $('map-cad-open').onclick=open;$('cad-close').onclick=close;
   if($('cad-send-ws'))$('cad-send-ws').onclick=sendToCadWorkspace;
   $('cad-draw').onclick=()=>{
@@ -245,7 +268,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
   $('cad-use-view').onclick=()=>{const b=map.getBounds();setBounds([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);};
   $('cad-clear').onclick=()=>setBounds(null);
   $('cad-change-layers').onclick=()=>{stopSelecting();ctx.foldLayers(false);if(innerWidth<760)panel.hidden=true;$('map-layer-filter').focus();};
-  $('cad-download').onclick=exportDrawing;$('cad-cancel').onclick=()=>cancel();
+  $('cad-download').onclick=()=>exportDrawing('dwg');$('cad-cancel').onclick=()=>cancel();
   $('cad-report').onclick=()=>{if(report)download(JSON.stringify(report,null,2)+'\n','SDS-MAP-export-details.json','application/json');};
   const makeBounds=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
   const onMove=event=>{if(selecting&&corner){const preview=makeBounds(corner,[event.lngLat.lng,event.lngLat.lat]);outline(preview);$('cad-area').textContent=areaLabel(preview);}};

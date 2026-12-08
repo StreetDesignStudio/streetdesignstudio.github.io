@@ -1,0 +1,2650 @@
+{
+  "version": 2,
+  "kind": "engineering_reference",
+  "snapshot": "2026-11-30",
+  "layers": [
+    {
+      "id": "curb_recon",
+      "name": "Aerial curbs, corner returns & medians (LINE + ARC)",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "curb_recon"
+      ],
+      "color": "#00574A",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/curb_recon.pmtiles",
+          "sourceLayer": "curb_recon",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "78d8771f9dc102d2658b737e79ad8b81f70abc2a701e8bb4144ec004a78e606e",
+          "bytes": 20385024,
+          "bounds": [
+            -118.370463,
+            34.117268,
+            -118.066051,
+            34.233983
+          ],
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "get",
+                "feature_class"
+              ],
+              "curb_face"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "verification"
+              ],
+              "flagged"
+            ]
+          ],
+          "color": "#00574A",
+          "width": 2.0,
+          "zoomWidth": true
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/curb_recon.pmtiles",
+          "sourceLayer": "curb_recon",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "78d8771f9dc102d2658b737e79ad8b81f70abc2a701e8bb4144ec004a78e606e",
+          "bytes": 20385024,
+          "bounds": [
+            -118.370463,
+            34.117268,
+            -118.066051,
+            34.233983
+          ],
+          "filter": [
+            "all",
+            [
+              "==",
+              [
+                "get",
+                "feature_class"
+              ],
+              "curb_return"
+            ],
+            [
+              "!=",
+              [
+                "get",
+                "verification"
+              ],
+              "flagged"
+            ]
+          ],
+          "color": "#9333EA",
+          "width": 2.4,
+          "zoomWidth": true
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/curb_recon.pmtiles",
+          "sourceLayer": "curb_recon",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "78d8771f9dc102d2658b737e79ad8b81f70abc2a701e8bb4144ec004a78e606e",
+          "bytes": 20385024,
+          "bounds": [
+            -118.370463,
+            34.117268,
+            -118.066051,
+            34.233983
+          ],
+          "filter": [
+            "in",
+            [
+              "get",
+              "feature_class"
+            ],
+            [
+              "literal",
+              [
+                "median",
+                "island"
+              ]
+            ]
+          ],
+          "color": "#B45309",
+          "width": 2.0,
+          "zoomWidth": true
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/curb_recon.pmtiles",
+          "sourceLayer": "curb_recon",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "78d8771f9dc102d2658b737e79ad8b81f70abc2a701e8bb4144ec004a78e606e",
+          "bytes": 20385024,
+          "bounds": [
+            -118.370463,
+            34.117268,
+            -118.066051,
+            34.233983
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "verification"
+            ],
+            "flagged"
+          ],
+          "color": "#DC2626",
+          "width": 2.0,
+          "dasharray": [
+            3,
+            2
+          ],
+          "zoomWidth": true
+        }
+      ],
+      "source": {
+        "name": "LA County LARIAC6 2020 Winter RGB + LARIAC7 2023 4-in Land Cover (derived vectors)",
+        "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer"
+      },
+      "sourceDate": "LARIAC6 2020-02 \u00b7 LARIAC7 2023-02 prior \u00b7 Median RMS 0.679 ft",
+      "extractedAt": "2026-12-08",
+      "coverage": "Countywide aerial schema (Burbank, Pasadena; expandable via jurisdiction attribute)",
+      "count": 29484,
+      "countUnit": "LINE/ARC curb primitives",
+      "description": "Jurisdiction-neutral aerial curb reconstruction (Burbank, Pasadena). Straight runs are 2-vertex LINEs; corner returns are true circular ARCs with PC/PT and fitted radii (no chord chains, no forced symmetry). Grade: imagery_derived (not survey grade). Median RMS: 0.679 ft; features >1.0 ft RMS flagged red dashed."
+    },
+    {
+      "id": "markings_recon",
+      "name": "Aerial pavement markings, crosswalks, bike & bus lanes",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "markings_recon"
+      ],
+      "color": "#D97706",
+      "colorBy": "marking_type",
+      "colors": {
+        "crosswalk": "#FACC15",
+        "stop_bar": "#1E293B",
+        "double_yellow": "#EAB308",
+        "dashed_yellow": "#F59E0B",
+        "lane_line": "#64748B",
+        "edge_line": "#94A3B8",
+        "bike_lane": "#16A34A",
+        "bus_lane": "#DC2626",
+        "curb_paint": "#EF4444"
+      },
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/markings_recon.pmtiles",
+          "sourceLayer": "markings_recon",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "6ba64d0820d0189d7f45078b5ba1b24562c81de3ebc99d1d6aa60edf3c27d967",
+          "bytes": 2823343,
+          "bounds": [
+            -118.370502,
+            34.117264,
+            -118.066054,
+            34.236519
+          ],
+          "width": 2.2,
+          "zoomWidth": true
+        }
+      ],
+      "source": {
+        "name": "LARIAC6 2020 RGB + Mapillary v4 (CC BY-SA) + Municipal GIS references",
+        "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer"
+      },
+      "sourceDate": "LARIAC6 2020-02 + Mapillary v4",
+      "extractedAt": "2026-12-08",
+      "coverage": "Countywide aerial schema (Burbank, Pasadena)",
+      "count": 13900,
+      "countUnit": "verified markings",
+      "description": "Observed pavement markings (Burbank, Pasadena) read directly from LARIAC6 2020 RGB inside reconstructed curbs, with explicit verification states (confirmed_present, probable, conflicting). Bike lanes (CA MUTCD green) and bus lanes (CA MUTCD red) are drawn at observed lane offsets, never on centerlines."
+    },
+    {
+      "id": "driveways_recon",
+      "name": "Aerial driveway openings & aprons",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "driveways_recon"
+      ],
+      "color": "#C2410C",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/driveways_recon.pmtiles",
+          "sourceLayer": "driveways_recon",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "51b863cee5cf70f21928eb8e3d0dc0182644db182cf66457b2d5f2d31997d48e",
+          "bytes": 1738154,
+          "bounds": [
+            -118.370444,
+            34.117555,
+            -118.066032,
+            34.22144
+          ],
+          "width": 1.8,
+          "zoomWidth": true
+        }
+      ],
+      "source": {
+        "name": "LARIAC6 2020 RGB + LARIAC7 2023 Land Cover",
+        "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer"
+      },
+      "sourceDate": "LARIAC6 2020-02 \u00b7 LARIAC7 2023-02",
+      "extractedAt": "2026-12-08",
+      "coverage": "Countywide aerial schema (Burbank, Pasadena)",
+      "count": 20975,
+      "countUnit": "driveway openings",
+      "description": "Driveway openings and aprons (Burbank, Pasadena) anchored to continuous tangent aerial curb faces."
+    },
+    {
+      "id": "curb_ramps_recon",
+      "name": "Aerial ADA curb ramps (receiving validated)",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "curb_ramps_recon"
+      ],
+      "color": "#0F766E",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/curb_ramps_recon.pmtiles",
+          "sourceLayer": "curb_ramps_recon",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "6fc128c7030f35b67a0fe8379947b1de51a6b8998b493f84306343cf01330e24",
+          "bytes": 1601270,
+          "bounds": [
+            -118.370188,
+            34.11779,
+            -118.066167,
+            34.221389
+          ],
+          "width": 2.0,
+          "zoomWidth": true
+        }
+      ],
+      "source": {
+        "name": "LARIAC6 2020 RGB detectable warning domes + Mapillary v4 curb cuts",
+        "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer"
+      },
+      "sourceDate": "LARIAC6 2020-02 + Mapillary v4",
+      "extractedAt": "2026-12-08",
+      "coverage": "Countywide aerial schema (Burbank, Pasadena)",
+      "count": 8890,
+      "countUnit": "corner ramp audits",
+      "description": "ADA curb ramp presence and crosswalk-receiving validation (Burbank, Pasadena). Ramps never imply a marked crosswalk."
+    },
+    {
+      "id": "sidewalks_recon",
+      "name": "Aerial back of sidewalk & sidewalk widths",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "sidewalks_recon"
+      ],
+      "color": "#64748B",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/sidewalks_recon.pmtiles",
+          "sourceLayer": "sidewalks_recon",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "0df0193bff7594208710ee79591be97a49b0d770d57897ba87eebc09e961ef90",
+          "bytes": 2048970,
+          "bounds": [
+            -118.370476,
+            34.117289,
+            -118.066037,
+            34.235189
+          ],
+          "width": 1.4,
+          "zoomWidth": true
+        }
+      ],
+      "source": {
+        "name": "LARIAC6 2020 RGB + LARIAC7 2023 Land Cover + Municipal Parcels",
+        "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/LANDCOVER_2023/MapServer"
+      },
+      "sourceDate": "LARIAC6 2020-02 \u00b7 LARIAC7 2023-02",
+      "extractedAt": "2026-12-08",
+      "coverage": "Countywide aerial schema (Burbank, Pasadena)",
+      "count": 15864,
+      "countUnit": "back-of-sidewalk segments",
+      "description": "Back-of-sidewalk edges and measured sidewalk widths (Burbank, Pasadena) validated against parcel ROW boundaries."
+    },
+    {
+      "id": "coverage_recon",
+      "name": "Aerial verification coverage & occlusion mask",
+      "category": "Engineering references",
+      "geom": "line",
+      "status": "ready",
+      "sourceLayers": [
+        "coverage_recon"
+      ],
+      "color": "#16A34A",
+      "colorBy": "markings_state",
+      "colors": {
+        "confirmed_present": "#16A34A",
+        "confirmed_absent": "#94A3B8",
+        "probable": "#F59E0B",
+        "obstructed": "#DC2626",
+        "conflicting": "#7C3AED",
+        "insufficient_imagery": "#CBD5E1"
+      },
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/coverage_recon.pmtiles",
+          "sourceLayer": "coverage_recon",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "78d4ba6baa7e2040008b0fd6f7a15d73cef905988e5df9316afd00f9941e0b1b",
+          "bytes": 2786303,
+          "bounds": [
+            -118.370508,
+            34.117217,
+            -118.066103,
+            34.236583
+          ],
+          "width": 1.6,
+          "opacity": 0.75
+        }
+      ],
+      "source": {
+        "name": "SDS Aerial Coverage Accounting (LARIAC6 2020 + LARIAC7 2023 + Mapillary)",
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/coverage_report.json"
+      },
+      "sourceDate": "Edition 2026-12-08",
+      "extractedAt": "2026-12-08",
+      "coverage": "100% reviewed street segments (Burbank, Pasadena)",
+      "count": 6861,
+      "countUnit": "road segments with verification states",
+      "description": "Segment-by-segment verification state and visibility/tree-canopy occlusion mask (Burbank, Pasadena), including segments with confirmed_absent markings and obstructed corridors."
+    },
+    {
+      "id": "curbs",
+      "name": "Curb faces",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/curb_face.pmtiles",
+          "sourceLayer": "curb_face",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "c5f066d0cfe77734f1d857ac2798bdac5801a1791a5d91df271ba4d57d716c52",
+          "bytes": 38874781,
+          "bounds": [
+            -118.668164,
+            33.70583,
+            -118.155466,
+            34.329869
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "curb_face"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1jUEMVauUXmQdFpCQxtgGmnlc77yUooWh/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1njocExj348JPv8sVnyCkC-OnDc0MGG4C/view?usp=drivesdk"
+      },
+      "count": 42904,
+      "countUnit": "features",
+      "description": "Inferred street-facing boundaries; globally joined, with CAD-matched arc-densified linework generalized for web display.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ],
+      "width": 1.8
+    },
+    {
+      "id": "red_curb",
+      "name": "Red curb (No Stopping / Hydrant / Bus Zones)",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/red_curbs_la.pmtiles",
+          "sourceLayer": "red_curb",
+          "geom": "line",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "color": "#DC2626",
+          "width": 3.0,
+          "zoomWidth": true,
+          "opacity": 0.95,
+          "sha256": "fdc487232744c674b77ea8e22174e5bb3603dace3b98f993ab0785c57cc712b6",
+          "bytes": 6630552,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "red_curb"
+      ],
+      "color": "#DC2626",
+      "source": {
+        "name": "LA GeoHub LADOT Red Curbs (BOE Curbs) + CVC \u00a722514 Fire Hydrants + LADOT Bus Stops",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Red_Curbs_GC/FeatureServer/0"
+      },
+      "sourceDate": "2026-12-07 R1/R2 Master Curb Spine 24/7 red curb (0% meter/driveway overlap)",
+      "extractedAt": "2026-12-07",
+      "coverage": "City of Los Angeles (149,709 curb-exact segments, 1876.89 mi)",
+      "count": 149709,
+      "countUnit": "red curb segments",
+      "description": "Rule R1/R2 24/7 solid red curb sub-sliced directly from exact `curb_face` polyline vertices (0.000 ft offset; 149,709 segments, 1876.89 linear curb-miles: 87,864 LADOT cited + 54,230 CVC \u00a722514 15-ft hydrant zones + 7,615 Metro/DASH bus zones). Strictly subtracts all driveway cuts and active metered parking bays (0.0% meter/red-curb contradiction).",
+      "license": "Publisher terms apply; LA BOE / LADOT attribution retained",
+      "warnings": [
+        "Combines LADOT red-curb enforcement BOE curb segments with statutory CVC \u00a722514 hydrant and bus-zone red curbs; inspect the `src` field to distinguish observed vs statutory zones."
+      ],
+      "width": 3.0
+    },
+    {
+      "id": "parking_restrictions",
+      "name": "Parking restrictions (with hours & sweeping)",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parking_restrictions_la.pmtiles",
+          "sourceLayer": "parking_restrictions",
+          "geom": "line",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "width": 2.8,
+          "zoomWidth": true,
+          "opacity": 0.92,
+          "sha256": "f2a90cf523b060bdc222552c01ddfdecbe17f35cf94be522d25eb611e21a45c3",
+          "bytes": 2331793,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "meter"
+          ],
+          "color": "#2563EB"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parking_restrictions_la.pmtiles",
+          "sourceLayer": "parking_restrictions",
+          "geom": "line",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "width": 3.0,
+          "zoomWidth": true,
+          "opacity": 0.95,
+          "sha256": "f2a90cf523b060bdc222552c01ddfdecbe17f35cf94be522d25eb611e21a45c3",
+          "bytes": 2331793,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "tans"
+          ],
+          "color": "#D97706",
+          "cap": "butt",
+          "dasharray": [
+            4,
+            2.5
+          ]
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parking_restrictions_la.pmtiles",
+          "sourceLayer": "parking_restrictions",
+          "geom": "point",
+          "labelOnly": true,
+          "labelField": "label",
+          "textOffset": [
+            0,
+            0
+          ],
+          "textSize": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            16,
+            8,
+            17.5,
+            9.5,
+            19,
+            11
+          ],
+          "filter": [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "lbl_tans",
+                "lbl_meter",
+                "lbl_ppd",
+                "lbl_reg"
+              ]
+            ]
+          ],
+          "minzoom": 16,
+          "maxzoom": 16,
+          "colorBy": "kind",
+          "colors": {
+            "lbl_tans": "#B45309",
+            "lbl_meter": "#1D4ED8",
+            "lbl_ppd": "#6D28D9",
+            "lbl_reg": "#0F766E"
+          },
+          "sha256": "f2a90cf523b060bdc222552c01ddfdecbe17f35cf94be522d25eb611e21a45c3",
+          "bytes": 2331793,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parking_restrictions_la.pmtiles",
+          "sourceLayer": "parking_restrictions",
+          "geom": "point",
+          "labelOnly": true,
+          "labelField": "label",
+          "textOffset": [
+            0,
+            0
+          ],
+          "textSize": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            16.5,
+            7.5,
+            18,
+            9,
+            19.5,
+            10.5
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lbl_sweep"
+          ],
+          "minzoom": 16.5,
+          "maxzoom": 16,
+          "color": "#B45309",
+          "sha256": "f2a90cf523b060bdc222552c01ddfdecbe17f35cf94be522d25eb611e21a45c3",
+          "bytes": 2331793,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "parking_restrictions"
+      ],
+      "color": "#1D4ED8",
+      "source": {
+        "name": "LADOT Metered Parking Inventory & Policies + StreetsLA Posted Street Sweeping (2026-10-19) + LADOT PPDs + LADOT [18] Regulatory Signs",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/parking_meter_inventory_view/FeatureServer/0"
+      },
+      "sourceDate": "2026-12-07 R1/R2 curb-exact metered/TANS bays + ALL CAPS timed labels",
+      "extractedAt": "2026-12-07",
+      "coverage": "City of Los Angeles (40,082 timed ALL CAPS parking restriction labels + 5,926 curb restriction bars)",
+      "count": 43850,
+      "countUnit": "timed labels",
+      "description": "Rule R1/R2 curb-exact metered parking bays (solid blue, 8,139) and peak-hour Tow-Away No Stopping (dashed amber, 1,557) sub-sliced directly from `curb_face` and carved cleanly around driveways & curb ramps, paired with 43,850 ALL CAPS timed restriction labels (meters, TANS, StreetsLA sweeping, PPD, timed signs).",
+      "license": "Publisher terms apply; LADOT / StreetsLA attribution retained",
+      "warnings": [
+        "Field-verify posted parking signs prior to PS&E design; sweeping schedules reflect StreetsLA biweekly/weekly posted route polygons."
+      ],
+      "width": 2.6
+    },
+    {
+      "id": "back_sidewalk",
+      "name": "Back of sidewalk (normalized)",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/back_sidewalk_normalized.pmtiles",
+          "sourceLayer": "back_sidewalk",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "8f7f6902987e4ba39aa25acb4a26ac8dc32ef92d7d4be1a4920b9aa6e3073652",
+          "bytes": 22528637,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "width": 1.25,
+          "zoomWidth": true
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "back_sidewalk"
+      ],
+      "color": "#697D83",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2026-12-07 globally gap-healed continuous back-of-sidewalk",
+      "extractedAt": "2026-12-07",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1tuF1Cq4XGtLRAXV_l1Kx_PVQ1eQ4JIEX/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1tnc8aPf2hFYQKJYlfSbvoPg2CX5yAs0V/view?usp=drivesdk"
+      },
+      "count": 970272,
+      "countUnit": "features",
+      "description": "Continuous back-of-sidewalk / R/W linework (970,272 polylines; +52,053 global topology closures healing 7,846 L-corners, 11,495 chamfered corners, 4,098 driveway/ramp gaps, and 4,814 T-junctions without crossing curb faces).",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ],
+      "width": 1.15
+    },
+    {
+      "id": "parcels",
+      "name": "Parcels (strict topology property lines)",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parcels_la.pmtiles",
+          "sourceLayer": "parcels",
+          "geom": "polygon",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "color": "#64748B",
+          "fillOpacity": 0.03,
+          "sha256": "82d9a9e3239297edf040d1f36f1f372e81504d8cc218f3813185e6737346f52a",
+          "bytes": 69222373,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parcels_la.pmtiles",
+          "sourceLayer": "parcels",
+          "geom": "line",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "color": "#64748B",
+          "width": 0.9,
+          "zoomWidth": true,
+          "opacity": 0.8,
+          "sha256": "82d9a9e3239297edf040d1f36f1f372e81504d8cc218f3813185e6737346f52a",
+          "bytes": 69222373,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "parcels"
+      ],
+      "color": "#64748B",
+      "source": {
+        "name": "LA BOE NavigateLA [399] Cadastral Parcels + LA County Assessor Land Use (topology reconstructed)",
+        "url": "https://maps.lacity.org/arcgis/rest/services/Mapping/NavigateLA/MapServer/399"
+      },
+      "sourceDate": "2026-12-06 strict planar topology (flush to back-of-sidewalk & alleys)",
+      "extractedAt": "2026-12-06",
+      "coverage": "City of Los Angeles (824,467 parcels; 96.6% street-facing flush to back-of-sidewalk; 0.0007% overlap)",
+      "count": 824467,
+      "countUnit": "parcels",
+      "description": "Strict-topology parcel boundaries ONLY (separated from land-use labels). Reconstructed from LA BOE [399] to touch back-of-sidewalk and alley edges flush, eliminate sidewalk/curb intrusions, remove street ROW remnants, and preserve shared party lines.",
+      "license": "Publisher terms apply; LA BOE / LA County Assessor attribution retained",
+      "warnings": [
+        "Engineering planning basemap reconstructed to align with back-of-sidewalk and alley topology; not a legal boundary survey."
+      ],
+      "width": 0.9
+    },
+    {
+      "id": "parcel_labels",
+      "name": "Parcel land use labels (LADOT ALL CAPS)",
+      "category": "Engineering references",
+      "geom": "point",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/parcel_labels_la.pmtiles",
+          "sourceLayer": "parcel_labels",
+          "geom": "point",
+          "labelOnly": true,
+          "labelField": "label",
+          "textOffset": [
+            0,
+            0
+          ],
+          "textSize": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            16,
+            7.5,
+            17.5,
+            9,
+            19,
+            10.5
+          ],
+          "minzoom": 16,
+          "maxzoom": 16,
+          "colorBy": "lu",
+          "colors": {
+            "RESIDENTIAL": "#475569",
+            "APARTMENTS": "#7C3AED",
+            "COMMERCIAL": "#B45309",
+            "OFFICE": "#0369A1",
+            "INDUSTRIAL": "#6D28D9",
+            "PARKING": "#334155",
+            "SCHOOL": "#166534",
+            "CHURCH": "#9D174D",
+            "HOSPITAL": "#B91C1C",
+            "PARK": "#15803D",
+            "PUBLIC": "#1E40AF",
+            "VACANT": "#78716C"
+          },
+          "sha256": "152d004ca456308794b917e678696fb7f5003c733a2c6983efcbc0596001cdd3",
+          "bytes": 7900463,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "parcel_labels"
+      ],
+      "color": "#334155",
+      "source": {
+        "name": "LA County Assessor Land Use + LA BOE Civic Overlays (LADOT plan ALL CAPS taxonomy)",
+        "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0"
+      },
+      "sourceDate": "2026-12-06 LADOT 12-class ALL CAPS land-use labels",
+      "extractedAt": "2026-12-06",
+      "coverage": "City of Los Angeles (668,257 labeled parcels across 12 ALL CAPS categories)",
+      "count": 668257,
+      "countUnit": "labels",
+      "description": "Separated ALL CAPS LADOT plan land-use labels ONLY (RESIDENTIAL, APARTMENTS, COMMERCIAL, OFFICE, INDUSTRIAL, PARKING, SCHOOL, CHURCH, HOSPITAL, PARK, PUBLIC, VACANT), centered inside each parcel polygon.",
+      "license": "Publisher terms apply; LA County Assessor / LA BOE attribution retained",
+      "warnings": [
+        "Simplified engineering plan land-use categories derived from LA County Assessor tax roll and LA BOE civic overlays."
+      ]
+    },
+    {
+      "id": "driveways",
+      "name": "Driveways (90\u00b0 full-depth + LADOT X)",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/driveways_90deg.pmtiles",
+          "sourceLayer": "driveways_90deg",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "f23a823121916364070f4a08df57e54028cf93bc98871ec61445b81281d06185",
+          "bytes": 23390616,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "part"
+            ],
+            "side"
+          ],
+          "color": "#B34C19",
+          "width": 2.0,
+          "zoomWidth": true
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/driveways_90deg.pmtiles",
+          "sourceLayer": "driveways_90deg",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "f23a823121916364070f4a08df57e54028cf93bc98871ec61445b81281d06185",
+          "bytes": 23390616,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "part"
+            ],
+            "x"
+          ],
+          "color": "#B34C19",
+          "width": 1.15,
+          "zoomWidth": true
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "driveways_90deg"
+      ],
+      "color": "#B34C19",
+      "source": {
+        "name": "City of LA BOE Driveways [325] (379,525) + LA BOE Driveway Sides (104,076) + LA BOE Alley Sidewalks [323] (4,215) + Mapillary v4 3D Driveways (58,135)",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2026-12-07 R3 straight-curb [Curb, BSW]-contained 90\u00b0 driveways",
+      "extractedAt": "2026-12-07",
+      "coverage": "Primarily City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/13o9faEyPVomDyQbsdkmPs6QE1PR20sCs/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1gs1cPbPnbZ378c6kp-_Zy8HbBxyfiHam/view?usp=drivesdk"
+      },
+      "count": 507119,
+      "countUnit": "90-degree driveway openings",
+      "description": "Rule R3 straight-curb, [Curb, BSW]-contained 90-degree driveways (507,119 openings: 361,755 LA BOE [325] + 89,087 BOE sides + 3,663 BOE Alley [323] + 52,614 Mapillary 3D). Hard ban enforced on curved curb returns (R <= 50 ft), crosswalk landings (16 ft), and curb ramps (14 ft); both front corners flush on curb_face and both rear corners flush inside back_sidewalk.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
+        "35,375 symbols use oriented-box approximations. Complex footprints remain in the review download."
+      ]
+    },
+    {
+      "id": "curb_ramps_standardized",
+      "name": "ADA curb ramps (standardized S-442-5)",
+      "category": "Engineering references",
+      "geom": "line",
+      "color": "#0F766E",
+      "status": "ready",
+      "sourceLayers": [
+        "curb_ramps"
+      ],
+      "source": {
+        "name": "LA BOE Access Ramps [322] + ramp_inventory (standardized S-442-5 symmetric templates)",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "2026-12-07 R4 standardized S-442-5 + non-overlapping crosswalk receiving ramps",
+      "extractedAt": "2026-12-07",
+      "coverage": "100% incorporated City of Los Angeles",
+      "count": 92908,
+      "countUnit": "standardized curb ramps",
+      "description": "Rule R4 simplified, 100% left-right symmetric LA BOE S-442-5 / Caltrans A88A standardized ADA curb ramps across 92,908 LA locations (80,185 LA BOE [322] + 12,723 verified non-overlapping crosswalk receiving ramps tagged `src=cw_receiving`; 53,110 Case A Diag, 29,990 Case C Perp, 7,022 Case F Parallel, 2,786 Case B Dual). Zero irregular wings.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Standardized representation preserves >= 2.0 ft back-of-sidewalk clearance; verify actual field compliance before construction."
+      ],
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/curb_ramps_standardized.pmtiles",
+          "sourceLayer": "curb_ramps",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "5723181c211a242310f6e1cd0cec888aac26d388bbeeaa4b605cf011e1a0a6f5",
+          "bytes": 12535423,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "color": "#0F766E",
+          "width": 1.6,
+          "zoomWidth": true
+        }
+      ]
+    },
+    {
+      "id": "pavement_markings",
+      "name": "Pavement markings, crosswalks, bikeways, bus lanes, MUTCD arrows & CAD dims",
+      "category": "Engineering references",
+      "geom": "line",
+      "color": "#D97706",
+      "status": "ready",
+      "sourceLayers": [
+        "pavement_markings"
+      ],
+      "source": {
+        "name": "LADOT [157/158/161/296] + Google Z20 Sat CV + Mapillary 3D MUTCD Fig 3B-21(CA) + LA BOE Curbs",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "2026-12-07 R6/R8 curb-to-curb crosswalks & collision-free C-C dims",
+      "extractedAt": "2026-12-07",
+      "coverage": "100% incorporated City of Los Angeles",
+      "count": 496089,
+      "countUnit": "marking assemblies",
+      "description": "28,646 curb-to-curb verified crosswalks (27,055 raycasted to actual LA BOE curb faces at 1.5-ft LADOT S-481.0 gutter clearance; zero short crosswalks), 34,075 curb-anchored 5-ft limit lines (15,890 extended to curb), 31,510 DYCLs (~2,440 CLM), 17,351 lane dividers, 7,417 LADOT bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 Slow Streets, 15,558 CA MUTCD arrows, 15,354 legends, 34,312 marked-lane dims, and 99,099 PC/PT curb-to-curb dims.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Crosswalks are authoritative LADOT [161]; DYCL, lane dividers and limit lines are reconstructed from curb width and intersection control priors."
+      ],
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "double_yellow"
+          ],
+          "color": "#D97706",
+          "width": 1.35,
+          "zoomWidth": true,
+          "cap": "butt"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lane_line"
+          ],
+          "color": "#475569",
+          "width": 1.0,
+          "zoomWidth": true,
+          "dasharray": [
+            3,
+            4
+          ],
+          "cap": "butt"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "limit_line"
+          ],
+          "color": "#0F172A",
+          "width": 2.2,
+          "zoomWidth": true,
+          "cap": "butt"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "crosswalk"
+          ],
+          "color": "#1E293B",
+          "width": 2.4,
+          "zoomWidth": true,
+          "cap": "butt",
+          "opacity": 0.85
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "crosswalk_std"
+          ],
+          "color": "#1E293B",
+          "width": 2.0,
+          "zoomWidth": true,
+          "cap": "butt",
+          "opacity": 0.9
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 17,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lane_dim"
+          ],
+          "color": "#0284C7",
+          "width": 1.1,
+          "cap": "butt",
+          "opacity": 0.92
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "point",
+          "minzoom": 17.5,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "lane_dim_lbl"
+          ],
+          "labelOnly": true,
+          "labelField": "label",
+          "color": "#0369A1"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 17,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "curb_dim"
+          ],
+          "color": "#9333EA",
+          "width": 1.15,
+          "cap": "butt",
+          "opacity": 0.92
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "point",
+          "minzoom": 17.5,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "curb_dim_lbl"
+          ],
+          "labelOnly": true,
+          "labelField": "label",
+          "color": "#6B21A8"
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "bikeway"
+          ],
+          "colorBy": "bike_class",
+          "colors": {
+            "protected_bike_lane": "#047857",
+            "buffered_bike_lane": "#059669",
+            "bike_lane": "#10B981",
+            "bike_path": "#0D9488",
+            "sharrow_route": "#34D399"
+          },
+          "color": "#059669",
+          "width": 2.4,
+          "zoomWidth": true,
+          "opacity": 0.9
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "bus_lane"
+          ],
+          "color": "#DC2626",
+          "width": 3.4,
+          "zoomWidth": true,
+          "opacity": 0.88
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "polygon",
+          "minzoom": 16,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "mutcd_arrow"
+          ],
+          "color": "#0F172A",
+          "fillOpacity": 0.92
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "geom": "point",
+          "labelOnly": true,
+          "labelField": "label",
+          "minzoom": 17,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "pavement_legend"
+          ],
+          "color": "#0F172A",
+          "textSize": 9.5
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "sourceLayer": "pavement_markings",
+          "minzoom": 14,
+          "maxzoom": 16,
+          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+          "bytes": 25044853,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "filter": [
+            "==",
+            [
+              "get",
+              "kind"
+            ],
+            "slow_street"
+          ],
+          "color": "#0EA5E9",
+          "width": 2.4,
+          "zoomWidth": true,
+          "dasharray": [
+            4,
+            3
+          ],
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "id": "citywide_physical_assets",
+      "name": "Roadside & utility assets (lights, signs, hydrants, CB, MH, meters, bus, signals)",
+      "category": "Engineering references",
+      "geom": "point",
+      "color": "#0F766E",
+      "status": "ready",
+      "sourceLayers": [
+        "physical_assets"
+      ],
+      "source": {
+        "name": "LA NavigateLA [40/41/46/107/160/164/167/170/175-178/204/237/287] + LA Metro + InSite + Mapillary v4 3D + GSV CV",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "2026-12-07 R7 hard ROW-zoned physical assets (zero lane/parcel scatter)",
+      "extractedAt": "2026-12-07",
+      "coverage": "100% incorporated City of Los Angeles (all 87/87 cells)",
+      "count": 1030954,
+      "countUnit": "observed physical assets",
+      "description": "Rule R7 hard ROW-zoned LA street, transit & safety assets (1,030,954 verified assets): 259,393 parkway-zoned traffic/parking signs, 150,543 parkway utility poles, 212,883 parkway streetlights, 158,625 sewer manholes (MH), 70,337 curb-flush catch basins (CB), 57,060 mid-road storm manholes (SD-MH), 59,767 parkway fire hydrants, 17,452 clustered corner signal pole assemblies (from 44,505 3D head sightings), 7,805 corner ped signals, 10,922 benches, 9,319 Metro+DASH stops, 8,665 meters, and 5,516 cabinets. Zero roadside assets in live travel lanes or private parcels.",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "All plotted records are directly observed from LA GIS or Mapillary v4 3D CV; Mapillary 3D points carry ~10\u201325 ft monocular SfM triangulation uncertainty.",
+        "All 60,767 LADWP fire hydrants are enforced strictly between curb face and back of sidewalk, cleared outside driveway aprons, and tagged honestly in v: gsv_mly_cv (166), gsv_cv (3,342), mly_3d (11,494), gsv_veh_occ (677), gsv_unconfirmed (4,986), gsv_meta_only (38,764), ladwp_parkway (1,338). Raw Street View imagery was processed in memory and discarded."
+      ],
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/citywide_physical_assets.pmtiles",
+          "sourceLayer": "physical_assets",
+          "minzoom": 16,
+          "maxzoom": 16,
+          "sha256": "e1f24d8d9bbf778d869b1a72ae8b00403e72afde00119c2d78a8d9ed5d92fe9e",
+          "bytes": 16707130,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "colorBy": "asset_type",
+          "colors": {
+            "streetlight": "#475569",
+            "mutcd_sign": "#0F766E",
+            "fire_hydrant": "#DC2626",
+            "utility_pole": "#78716C",
+            "traffic_signal_head": "#2563EB",
+            "traffic_signal_cabinet": "#1D4ED8",
+            "pedestrian_signal_equipment": "#0284C7",
+            "signpost": "#0D9488",
+            "catch_basin": "#0284C7",
+            "sewer_manhole": "#7C3AED",
+            "parking_meter": "#059669",
+            "bus_bench": "#B45309",
+            "bus_stop": "#EA580C",
+            "transit_station": "#DC2626",
+            "ev_charger": "#16A34A",
+            "railroad_crossing": "#B91C1C",
+            "crossing_guard": "#D97706",
+            "bike_share": "#0D9488",
+            "bus_shelter": "#C2410C",
+            "bollard": "#64748B",
+            "storm_manhole": "#0369A1"
+          }
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/citywide_physical_assets.pmtiles",
+          "sourceLayer": "physical_assets",
+          "minzoom": 16.8,
+          "maxzoom": 16,
+          "sha256": "e1f24d8d9bbf778d869b1a72ae8b00403e72afde00119c2d78a8d9ed5d92fe9e",
+          "bytes": 16707130,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "labelOnly": true,
+          "labelField": "label",
+          "colorBy": "asset_type",
+          "colors": {
+            "streetlight": "#334155",
+            "mutcd_sign": "#065F46",
+            "fire_hydrant": "#991B1B",
+            "utility_pole": "#57534E",
+            "traffic_signal_head": "#1D4ED8",
+            "traffic_signal_cabinet": "#1E3A8A",
+            "pedestrian_signal_equipment": "#0369A1",
+            "signpost": "#0F766E",
+            "catch_basin": "#0369A1",
+            "sewer_manhole": "#6D28D9",
+            "parking_meter": "#047857",
+            "bus_bench": "#92400E",
+            "bus_stop": "#C2410C",
+            "transit_station": "#991B1B",
+            "ev_charger": "#15803D",
+            "railroad_crossing": "#B91C1C",
+            "crossing_guard": "#D97706",
+            "bike_share": "#0D9488",
+            "bus_shelter": "#C2410C",
+            "bollard": "#64748B",
+            "storm_manhole": "#075985"
+          }
+        }
+      ]
+    },
+    {
+      "id": "street_trees",
+      "name": "Street & park trees (StreetsLA + Rec & Parks)",
+      "category": "Engineering references",
+      "geom": "point",
+      "color": "#16A34A",
+      "status": "ready",
+      "sourceLayers": [
+        "street_trees"
+      ],
+      "source": {
+        "name": "StreetsLA Trees [59] (LA GeoHub) + LA Rec & Parks Trees [227]",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Trees_Data_Bureau_of_Street_Services/FeatureServer/0"
+      },
+      "sourceDate": "2026-12-06 citywide tree harvest",
+      "extractedAt": "2026-12-06",
+      "coverage": "City of Los Angeles (641,643 deduplicated public trees)",
+      "count": 641643,
+      "countUnit": "public trees",
+      "description": "641,643 official City of Los Angeles public trees: 633,021 StreetsLA street trees (Bureau of Street Services [59]) and 8,622 Department of Recreation & Parks trees ([227]), deduplicated at 5 ft with vacant sites excluded and species/TreeID metadata retained.",
+      "license": "Publisher terms apply; City of LA StreetsLA & Rec & Parks attribution retained",
+      "warnings": [
+        "StreetsLA historical tree inventory may include trees removed or replanted since last inspection."
+      ],
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/street_trees_la.pmtiles",
+          "sourceLayer": "street_trees",
+          "geom": "point",
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "f632cb714ed9b0aed270a49841bfef60ae5211185ab8b706074a88ee73c95963",
+          "bytes": 20958275,
+          "bounds": [
+            -118.6682,
+            33.7058,
+            -118.1554,
+            34.3373
+          ],
+          "colorBy": "asset_type",
+          "colors": {
+            "street_tree": "#16A34A",
+            "park_tree": "#15803D"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ramp_inventory",
+      "name": "Access ramp inventory",
+      "category": "Engineering references",
+      "geom": "point",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/ramp_inventory.pmtiles",
+          "sourceLayer": "ramp_inventory",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "cab53adcd1f5c55679630b830476d49d507a9e10a5965d04ed047f4035b36116",
+          "bytes": 4809622,
+          "bounds": [
+            -118.667556,
+            33.706565,
+            -118.155503,
+            34.329338
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "ramp_inventory"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1AqL5fcSUSQOQM2dGDCZNkql43MnX3dcL/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1t8KaJYaJgKcp1Jfac1_HAg3rqHPDgq5c/view?usp=drivesdk"
+      },
+      "count": 91759,
+      "countUnit": "features",
+      "description": "Corner inventory centroids; HASRAMP yes/no, no measured ramp outline",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "alley_sidewalk_areas",
+      "name": "Alley sidewalk areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+          "sourceLayer": "alley_sidewalk_areas",
+          "minzoom": 14,
+          "maxzoom": 17,
+          "sha256": "bb25ba676814c99f46bfbed26470a2f0c1f8c3934ae689123d5eed6e3bab3d65",
+          "bytes": 2993599,
+          "bounds": [
+            -118.656732,
+            33.70689,
+            -118.161173,
+            34.325369
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "alley_sidewalk_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer"
+      },
+      "sourceDate": "2014 imagery \u00b7 digitized 2017",
+      "extractedAt": "2026-11-30",
+      "coverage": "City of Los Angeles mapped coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1kEDO5XlmIES_HtS6IAXBuq8Rv1Yc2DED/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1AkkRJT5yPEwxc-RnBPAe4oSwL9zeJ2_O/view?usp=drivesdk"
+      },
+      "count": 14539,
+      "countUnit": "features",
+      "description": "Mapped alley-sidewalk surface areas",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "county_street_centerlines",
+      "name": "County street centerlines",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+          "sourceLayer": "county_street_centerlines",
+          "minzoom": 8,
+          "maxzoom": 15,
+          "sha256": "263ac8b8eb33e353460eb39fc3f8b3fc555c57247f3156c64e983aa760654dc2",
+          "bytes": 62000885,
+          "bounds": [
+            -118.902743,
+            34.08288,
+            -117.625304,
+            34.823276
+          ],
+          "width": 0.75
+        },
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+          "sourceLayer": "county_street_centerlines",
+          "minzoom": 8,
+          "maxzoom": 15,
+          "sha256": "f7df04fcf5ef7def60a33e597628c1076c3421ac57302844aeafd6b332b5d5c5",
+          "bytes": 57380882,
+          "bounds": [
+            -118.9452,
+            32.806279,
+            -117.706812,
+            34.095535
+          ],
+          "width": 0.75
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "county_street_centerlines"
+      ],
+      "color": "#647D83",
+      "source": {
+        "name": "LA County CAMS",
+        "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0"
+      },
+      "sourceDate": "Agency edit 2026-11-23",
+      "extractedAt": "2026-11-30",
+      "coverage": "88 cities and unincorporated Los Angeles County",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1K6VYdZGDpLj4FnvL0ldFDwNsBfHm4akP/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1NDQB22PSQnPPrRtguFY6_fSkKH44n32R/view?usp=drivesdk"
+      },
+      "count": 384782,
+      "countUnit": "features",
+      "description": "Addressing/cartographic centerlines; not measured road edges or routing network",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Addressing/cartographic inventory, not a routing or pavement-edge dataset."
+      ]
+    },
+    {
+      "id": "pavement_areas",
+      "name": "Mapped pavement areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pavement_areas.pmtiles",
+          "sourceLayer": "pavement_areas",
+          "minzoom": 11,
+          "maxzoom": 16,
+          "sha256": "56647272f47828addd990f33b814ac1a05dfc5ddbb828d1ad9ed7da36ab9f5a3",
+          "bytes": 2662796,
+          "bounds": [
+            -118.542848,
+            33.912239,
+            -118.304588,
+            34.0871039
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "pavement_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1z3g0PwbjcRa7_QGHEkLrzYjKylPavJ_I/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1dqJbBwiMvE8CtF6MKcguc-YJILPb1LHe/view?usp=drivesdk"
+      },
+      "count": 154,
+      "countUnit": "features",
+      "description": "154 EOP areas; 141 Culver and 13 broader West LA",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "block_areas",
+      "name": "Mapped blocks",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/block_areas.pmtiles",
+          "sourceLayer": "block_areas",
+          "minzoom": 11,
+          "maxzoom": 15,
+          "sha256": "f15da3fc7a1c351c61e6f6621126a0735fc07927f3d95538f9a22eb0aed1bd70",
+          "bytes": 233816,
+          "bounds": [
+            -118.448386,
+            33.976859,
+            -118.36975,
+            34.035006
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "block_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/13h28OETRbMHFK8B6Aicqr5XvBIm2cUiu/view?usp=drivesdk"
+      },
+      "count": 756,
+      "countUnit": "features",
+      "description": "Block reference areas; not pavement surfaces; two repaired polygons",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_freeway_areas",
+      "name": "Culver City freeway areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+          "sourceLayer": "culver_freeway_areas",
+          "minzoom": 11,
+          "maxzoom": 15,
+          "sha256": "ade4cdd960cbd2adcfecbb3afa168badb07fabaf26f2a34e90a35642b6b83a91",
+          "bytes": 41206,
+          "bounds": [
+            -118.496361,
+            33.937291,
+            -118.285445,
+            34.09479
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_freeway_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1sJQoJMelDniuqTpRjNpkUAkWWa-EqMPi/view?usp=drivesdk"
+      },
+      "count": 2,
+      "countUnit": "features",
+      "description": "Two freeway areas; one geometry repaired in final master",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_water_areas",
+      "name": "Culver City water areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_water_areas.pmtiles",
+          "sourceLayer": "culver_water_areas",
+          "minzoom": 9,
+          "maxzoom": 14,
+          "sha256": "1fd93ffa37db13f60db7974325a1c65422333bbdfa3631914ebcae3ee2cfd5c1",
+          "bytes": 9903,
+          "bounds": [
+            -118.45779,
+            33.963137,
+            -118.372124,
+            34.036378
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_water_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1uGjaCIH_Y4ExdxPegAEb42CkSKcftB1d/view?usp=drivesdk"
+      },
+      "count": 3,
+      "countUnit": "features",
+      "description": "Waterbody reference polygons",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "culver_state_park_areas",
+      "name": "Culver City state park areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+          "sourceLayer": "culver_state_park_areas",
+          "minzoom": 9,
+          "maxzoom": 14,
+          "sha256": "79ece6893388550f051a4360bc9e3f324b9e2cef32b853a5aa857106d796b540",
+          "bytes": 2611,
+          "bounds": [
+            -118.385151,
+            34.014479,
+            -118.377972,
+            34.020567
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "culver_state_park_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer"
+      },
+      "sourceDate": "Capture date not established",
+      "extractedAt": "2026-11-30",
+      "coverage": "Culver City and available West Los Angeles coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1Q4ueMwBQoHVfCht6Uo4TY9W481B0o17N/view?usp=drivesdk"
+      },
+      "count": 1,
+      "countUnit": "features",
+      "description": "State-park reference polygon",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": []
+    },
+    {
+      "id": "osm_kerbs",
+      "name": "OSM mapped kerbs",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_kerbs.pmtiles",
+          "sourceLayer": "osm_kerbs",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "aa8714443d1918e4af5cdb7972b801cc0a4ae63849078caaa8756f39a08bc8fc",
+          "bytes": 808340,
+          "bounds": [
+            -118.819993,
+            33.750461,
+            -117.7507,
+            34.747741
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "osm_kerbs"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Sparse, voluntarily mapped features in the County study area",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1EsLNRmxLg7ilP8N30iSL7iDoLZUnE7WW/view?usp=drivesdk",
+        "dxf": "https://drive.google.com/file/d/1-k-oe5mhpBC-ThpJgIqwKf_yS69SHzqd/view?usp=drivesdk"
+      },
+      "count": 1965,
+      "countUnit": "features",
+      "description": "Volunteer-tagged kerb ways, retained separately under ODbL",
+      "license": {
+        "name": "Open Database License (ODbL)",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "warnings": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "osm_transport_areas",
+      "name": "OSM transportation areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+          "sourceLayer": "osm_transport_areas",
+          "minzoom": 12,
+          "maxzoom": 16,
+          "sha256": "b9c71d3ef0efa4add72a57ab13907c676b5ff0415e1000cf9eaa46c5571da852",
+          "bytes": 736530,
+          "bounds": [
+            -118.809295,
+            33.706415,
+            -117.705817,
+            34.725785
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "osm_transport_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Sparse, voluntarily mapped features in the County study area",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1XB1fS68EkuTVLNb6iw96gYm7k6oO2ayL/view?usp=drivesdk"
+      },
+      "count": 1672,
+      "countUnit": "features",
+      "description": "Mixed pedestrian/cycle, island and vehicle areas; inspect surface tags",
+      "license": {
+        "name": "Open Database License (ODbL)",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "warnings": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "pasadena_curb_markings",
+      "name": "Pasadena curb markings",
+      "category": "Engineering references",
+      "geom": "line",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+          "sourceLayer": "pasadena_curb_markings",
+          "minzoom": 13,
+          "maxzoom": 17,
+          "sha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
+          "bytes": 82552,
+          "bounds": [
+            -118.159013,
+            34.125582,
+            -118.075056,
+            34.180596
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "pasadena_curb_markings"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Pasadena curb marking pilot",
+        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/CurbMarking/FeatureServer/0"
+      },
+      "sourceDate": "Retrieved 2026-11-30; capture date unreported",
+      "extractedAt": "2026-11-30",
+      "coverage": "Partial Pasadena pilot coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "dxf": "https://drive.google.com/file/d/1QLc1NS4WLgsSiQAfOLSJKTh9QLi_P10s/view?usp=drivesdk",
+        "shp": "https://drive.google.com/file/d/1rgbcLUETVTgvgC8w6UWSF8iB8xG34hil/view?usp=drivesdk"
+      },
+      "count": 280,
+      "countUnit": "features",
+      "description": "Specific-plan pilot curb colors; partial inventory",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "280 records do not constitute a complete city curb inventory."
+      ]
+    },
+    {
+      "id": "sidewalk_inventory_areas",
+      "name": "Sidewalk inventory areas",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+          "sourceLayer": "sidewalk_inventory_areas",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "78449875b28dcc579a39a79b2410cd6927cafbc678ef7976e7612c3779e8ec76",
+          "bytes": 328394,
+          "bounds": [
+            -118.672881,
+            33.698074,
+            -118.148737,
+            34.343064
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "sidewalk_inventory_areas"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Published City of Los Angeles inventory coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1duR-KTNmMRWEwSQBy50pZG3ZeydBpt7U/view?usp=drivesdk"
+      },
+      "count": 12,
+      "countUnit": "features",
+      "description": "Administrative inventory areas",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "sidewalk_compliance_parcels",
+      "name": "Sidewalk compliance parcels",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+          "sourceLayer": "sidewalk_compliance_parcels",
+          "minzoom": 13,
+          "maxzoom": 16,
+          "sha256": "942a3bb5d566ccec3da0ffb1e4697df80a65cd022dc4d83e54cd0c44ae21a08b",
+          "bytes": 1401324,
+          "bounds": [
+            -118.66817,
+            33.707455,
+            -118.166086,
+            34.326296
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "sidewalk_compliance_parcels"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/"
+      },
+      "sourceDate": "Retrieved 2026-11-30; observation dates vary",
+      "extractedAt": "2026-11-30",
+      "coverage": "Published City of Los Angeles inventory coverage",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1O26p9n6onR37IMfIGjK1rKB3rsZcOirA/view?usp=drivesdk"
+      },
+      "count": 7025,
+      "countUnit": "features",
+      "description": "7,025 source rows, 7,017 unique OIDs; use FID to retain row identity",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "noaa_lidar_tile_index",
+      "name": "LiDAR tile footprints",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+          "sourceLayer": "noaa_lidar_tile_index",
+          "minzoom": 9,
+          "maxzoom": 13,
+          "sha256": "0a639337e7f1a128c839c799f3cbd85676e6b9ba2100303ae41a645ac5df0aaf",
+          "bytes": 2952073,
+          "bounds": [
+            -118.950866,
+            33.291693,
+            -117.632924,
+            34.830185
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "noaa_lidar_tile_index"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "NOAA LARIAC LiDAR",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html"
+      },
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "extractedAt": "2026-11-30",
+      "coverage": "Los Angeles County published tile index",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1Jayrjn4m7LSP16aM0RhxGrsYqi1uXBqI/view?usp=drivesdk"
+      },
+      "count": 13810,
+      "countUnit": "features",
+      "description": "13,810 tile footprints and URLs; no point-cloud payload",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "noaa_dem_tile_index",
+      "name": "DEM tile footprints",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+          "sourceLayer": "noaa_dem_tile_index",
+          "minzoom": 9,
+          "maxzoom": 13,
+          "sha256": "65540fffab45cf4e526c00a3e9a04310ccbb7a1eeffec90433e29068cbe54f41",
+          "bytes": 2093825,
+          "bounds": [
+            -118.9507,
+            33.291785,
+            -117.633022,
+            34.830113
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "noaa_dem_tile_index"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "NOAA LARIAC DEM",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html"
+      },
+      "sourceDate": "2015\u20132016 collection; see individual tile metadata",
+      "extractedAt": "2026-11-30",
+      "coverage": "Los Angeles County published tile index",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk",
+        "shp": "https://drive.google.com/file/d/1X5oHC5hP9sP2hxQeoBaVc63W2okEFIcw/view?usp=drivesdk"
+      },
+      "count": 13810,
+      "countUnit": "features",
+      "description": "13,810 tile footprints and URLs; no DEM payload",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "coverage_main_grid",
+      "name": "Basemap source coverage grid",
+      "category": "Engineering references",
+      "geom": "polygon",
+      "tiles": [
+        {
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+          "sourceLayer": "coverage_main_grid",
+          "minzoom": 8,
+          "maxzoom": 12,
+          "sha256": "b92bd236d7a2b565a3216692cb7a42a57f0275753f491a42e68ff80c9339b5a7",
+          "bytes": 850175,
+          "bounds": [
+            -118.946764,
+            32.7974419,
+            -117.640727,
+            34.831542
+          ]
+        }
+      ],
+      "status": "ready",
+      "sourceLayers": [
+        "coverage_main_grid"
+      ],
+      "color": "#00574A",
+      "source": {
+        "name": "LA basemap source QA",
+        "url": "https://drive.google.com/file/d/1lR54lVYjm0OwU0iTlo3ueAoS3gfThVdr/view"
+      },
+      "sourceDate": "Assessment 2026-11-30",
+      "extractedAt": "2026-11-30",
+      "coverage": "5,000-foot grid across County land",
+      "downloads": {
+        "gpkg": "https://drive.google.com/drive/folders/1iafG5jopo79JrSlbSX56Xw3m_O9tCiCk"
+      },
+      "count": 4845,
+      "countUnit": "features",
+      "description": "4,845 county-land grid cells, width 5,000 feet",
+      "license": "Publisher terms apply; original source attribution retained",
+      "warnings": [
+        "Counts indicate source presence, not percent of physical assets mapped."
+      ]
+    }
+  ],
+  "defaultLayers": [
+    "county_street_centerlines",
+    "curbs",
+    "back_sidewalk",
+    "driveways",
+    "curb_ramps_standardized",
+    "pavement_markings",
+    "citywide_physical_assets",
+    "parcels",
+    "parcel_labels",
+    "red_curb",
+    "parking_restrictions",
+    "curb_recon",
+    "markings_recon",
+    "driveways_recon",
+    "curb_ramps_recon",
+    "sidewalks_recon"
+  ],
+  "publication": {
+    "manifest": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/manifest.json",
+    "bytes": 297361420,
+    "archives": 21,
+    "sourceLayers": 20,
+    "themes": 19,
+    "sourceVerification": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/publication-verified-20261130.json",
+    "sourceHostingCommit": "f16579f5997cafe0bdfba5582df908f3eb7552dc",
+    "sourceHostingWorkflowRun": 46462322323,
+    "sourceLiveRangesVerified": true,
+    "verification": "https://streetdesignstudio.github.io/streetdesign-map-data/data/verification/20261130-46512416417-1.json",
+    "hostingRepository": "StreetDesignStudio/streetdesign-map-data",
+    "liveRangesVerified": true,
+    "hostingCommit": "5b7af4eee8599c331f15cee252167110666bc515",
+    "hostingWorkflowRun": 46512416417,
+    "verifiedAt": "2026-11-30T21:04:12.414994+00:00"
+  },
+  "normalizedBasemapRelease": {
+    "edition": "2026-12-06",
+    "baseUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06",
+    "archives": {
+      "back_sidewalk": {
+        "file": "back_sidewalk_normalized.pmtiles",
+        "layer": "back_sidewalk",
+        "bytes": 33585093,
+        "sha256": "fb8b453246755c51583d089957f2e42b3dc0518c5638a72d93fa611b62a348f2",
+        "gitBlobSha": "efef2c5d7cfa0004167a258782a58682563301eb",
+        "minzoom": 14,
+        "maxzoom": 17
+      },
+      "driveways_90deg": {
+        "file": "driveways_90deg.pmtiles",
+        "layer": "driveways_90deg",
+        "bytes": 24220613,
+        "sha256": "3c991004820e60d7e14fdfe52422b217d280657441650033c3a426f99f32b220",
+        "gitBlobSha": "94b35be39854e57b3df928e60636712a55ca30c2",
+        "minzoom": 15,
+        "maxzoom": 17
+      },
+      "curb_ramps": {
+        "file": "curb_ramps_standardized.pmtiles",
+        "layer": "curb_ramps",
+        "bytes": 13741279,
+        "sha256": "099f23b52687aed75beb17a476b32274c9e73a058857765d0d8f44402f5a6e88",
+        "gitBlobSha": "d9cd922fbc1c3153d9f3af668cf410cfff1f9126",
+        "minzoom": 14,
+        "maxzoom": 17
+      },
+      "pavement_markings": {
+        "file": "pavement_markings.pmtiles",
+        "layer": "pavement_markings",
+        "bytes": 14577848,
+        "sha256": "ec41478f5d4bdae90a6eddb6bec0a8da5b5c198121aaec1bd0233b070fac1447",
+        "gitBlobSha": "b17d0f9039739d19d9fde621580d070342c65543",
+        "minzoom": 14,
+        "maxzoom": 17
+      },
+      "physical_assets": {
+        "file": "citywide_physical_assets.pmtiles",
+        "layer": "physical_assets",
+        "bytes": 16141319,
+        "sha256": "386cccac26985352df96cd850b546b9ae750c51e96706e722f9b5f5db4534a27",
+        "gitBlobSha": "1f752191e8a6c54ddf1d9c5fda3d1db21dd633d7",
+        "minzoom": 15,
+        "maxzoom": 17
+      },
+      "parcels": {
+        "file": "parcels_la.pmtiles",
+        "layer": "parcels",
+        "bytes": 69222373,
+        "sha256": "82d9a9e3239297edf040d1f36f1f372e81504d8cc218f3813185e6737346f52a",
+        "gitBlobSha": "281d6856de61af06f42e7e367c392bf8455d99f9",
+        "minzoom": 15,
+        "maxzoom": 16
+      },
+      "parcel_labels": {
+        "file": "parcel_labels_la.pmtiles",
+        "layer": "parcel_labels",
+        "bytes": 7900463,
+        "sha256": "152d004ca456308794b917e678696fb7f5003c733a2c6983efcbc0596001cdd3",
+        "gitBlobSha": "6deb9b4aff061762d8eb68419f352675b6f3fb10",
+        "minzoom": 16,
+        "maxzoom": 16
+      },
+      "red_curb": {
+        "file": "red_curbs_la.pmtiles",
+        "layer": "red_curb",
+        "bytes": 11011713,
+        "sha256": "bd656d621b5a21a86c26f8020ffe5625c5da28dfbb23d8cdc138a25b54c228dd",
+        "gitBlobSha": "fe51d4168e76c205ac7076c65ac557b587036933",
+        "minzoom": 15,
+        "maxzoom": 16
+      },
+      "parking_restrictions": {
+        "file": "parking_restrictions_la.pmtiles",
+        "layer": "parking_restrictions",
+        "bytes": 1930062,
+        "sha256": "af739e30495c712ff9fe69763e255de713891b8216d20d7e199b103ca6055c87",
+        "gitBlobSha": "b8ea17cf1d1a69330b474dc056d546b0daaadc07",
+        "minzoom": 15,
+        "maxzoom": 16
+      }
+    },
+    "featureCounts": {
+      "back_sidewalk_polylines": 918219,
+      "driveways_90deg_lines": 914660,
+      "driveways_90deg_openings": 228665,
+      "curb_ramps_lines": 240558,
+      "curb_ramps_standardized": 80186,
+      "pavement_markings": {
+        "crosswalk": 22361,
+        "limit_line": 34075,
+        "double_yellow": 27410,
+        "lane_line": 21065
+      },
+      "physical_assets": {
+        "streetlight": 225271,
+        "fire_hydrant": 60767,
+        "mutcd_sign": 95141,
+        "utility_pole": 11978,
+        "traffic_signal_head": 2427,
+        "traffic_signal_cabinet": 476,
+        "pavement_marking": 643,
+        "pedestrian_signal_equipment": 427,
+        "signpost": 257
+      },
+      "parcels": 824467,
+      "parcel_labels": 668257,
+      "parcel_land_use": {
+        "RESIDENTIAL": 539866,
+        "APARTMENTS": 40449,
+        "VACANT": 27424,
+        "COMMERCIAL": 22898,
+        "INDUSTRIAL": 12370,
+        "SCHOOL": 7533,
+        "PARK": 6739,
+        "PARKING": 6117,
+        "PUBLIC": 5501,
+        "OFFICE": 5226,
+        "CHURCH": 2022,
+        "HOSPITAL": 198
+      },
+      "red_curb": {
+        "red_curb_cited": 211387,
+        "red_curb_bus": 1300,
+        "red_curb_hydrant": 46567
+      },
+      "parking_restrictions": {
+        "line_tans": 897,
+        "lbl_tans": 897,
+        "line_meter": 5029,
+        "lbl_meter": 5031,
+        "lbl_sweep": 29739,
+        "lbl_ppd": 3939,
+        "lbl_reg": 476
+      }
+    }
+  },
+  "aerialReconRelease": {
+    "edition": "2026-12-08",
+    "baseUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08",
+    "jurisdictions": [
+      "burbank",
+      "pasadena"
+    ],
+    "archives": {
+      "curb_recon": {
+        "file": "curb_recon.pmtiles",
+        "layer": "curb_recon",
+        "features": 29484,
+        "bytes": 20385024,
+        "sha256": "78d8771f9dc102d2658b737e79ad8b81f70abc2a701e8bb4144ec004a78e606e",
+        "gitBlobSha": "988f84b3daa7cc5d466375773edd790924c0e618",
+        "minzoom": 12,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370463,
+          34.117268,
+          -118.066051,
+          34.233983
+        ]
+      },
+      "markings_recon": {
+        "file": "markings_recon.pmtiles",
+        "layer": "markings_recon",
+        "features": 13900,
+        "bytes": 2823343,
+        "sha256": "6ba64d0820d0189d7f45078b5ba1b24562c81de3ebc99d1d6aa60edf3c27d967",
+        "gitBlobSha": "28ec30dd7281aaf7e90ecfb17e14ae2b20a31a44",
+        "minzoom": 13,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370502,
+          34.117264,
+          -118.066054,
+          34.236519
+        ]
+      },
+      "driveways_recon": {
+        "file": "driveways_recon.pmtiles",
+        "layer": "driveways_recon",
+        "features": 20975,
+        "bytes": 1738154,
+        "sha256": "51b863cee5cf70f21928eb8e3d0dc0182644db182cf66457b2d5f2d31997d48e",
+        "gitBlobSha": "9278f26883252810c5639cd380f516b5e98aad71",
+        "minzoom": 14,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370444,
+          34.117555,
+          -118.066032,
+          34.22144
+        ]
+      },
+      "curb_ramps_recon": {
+        "file": "curb_ramps_recon.pmtiles",
+        "layer": "curb_ramps_recon",
+        "features": 8890,
+        "bytes": 1601270,
+        "sha256": "6fc128c7030f35b67a0fe8379947b1de51a6b8998b493f84306343cf01330e24",
+        "gitBlobSha": "9e0bac4331f307e77b82b1644ede8f8bb606a85d",
+        "minzoom": 14,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370188,
+          34.11779,
+          -118.066167,
+          34.221389
+        ]
+      },
+      "sidewalks_recon": {
+        "file": "sidewalks_recon.pmtiles",
+        "layer": "sidewalks_recon",
+        "features": 15864,
+        "bytes": 2048970,
+        "sha256": "0df0193bff7594208710ee79591be97a49b0d770d57897ba87eebc09e961ef90",
+        "gitBlobSha": "df9eae3a73a3dfe1fc1400a0c6024a95061798d4",
+        "minzoom": 13,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370476,
+          34.117289,
+          -118.066037,
+          34.235189
+        ]
+      },
+      "coverage_recon": {
+        "file": "coverage_recon.pmtiles",
+        "layer": "coverage_recon",
+        "features": 6861,
+        "bytes": 2786303,
+        "sha256": "78d4ba6baa7e2040008b0fd6f7a15d73cef905988e5df9316afd00f9941e0b1b",
+        "gitBlobSha": "95966bb515f2ae3e5d45882d9f26103cf0de20e3",
+        "minzoom": 12,
+        "maxzoom": 16,
+        "bounds": [
+          -118.370508,
+          34.117217,
+          -118.066103,
+          34.236583
+        ]
+      }
+    },
+    "coverageReportUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/coverage_report.json",
+    "qcReportUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/qc_report.json",
+    "benchmarkReportUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/benchmark_report.json",
+    "googleImageryUsed": false,
+    "residuals": {
+      "count": 29484,
+      "median_rms_ft": 0.679,
+      "mean_rms_ft": 1.097,
+      "p75_rms_ft": 1.219,
+      "p90_rms_ft": 2.075,
+      "p95_rms_ft": 2.742,
+      "max_rms_ft": 201.686,
+      "pct_le_0_5ft": 32.1,
+      "pct_gt_1_0ft": 31.9,
+      "count_gt_1_0ft": 9397,
+      "by_feature_class": {
+        "curb_face": {
+          "count": 17922,
+          "median_rms_ft": 0.839,
+          "mean_rms_ft": 1.25,
+          "p75_rms_ft": 1.502,
+          "p90_rms_ft": 2.345,
+          "p95_rms_ft": 2.959,
+          "max_rms_ft": 201.686,
+          "pct_le_0_5ft": 23.9,
+          "pct_gt_1_0ft": 41.6,
+          "count_gt_1_0ft": 7449
+        },
+        "curb_return": {
+          "count": 8890,
+          "median_rms_ft": 0.494,
+          "mean_rms_ft": 0.862,
+          "p75_rms_ft": 0.679,
+          "p90_rms_ft": 1.296,
+          "p95_rms_ft": 2.015,
+          "max_rms_ft": 32.097,
+          "pct_le_0_5ft": 51.6,
+          "pct_gt_1_0ft": 14.0,
+          "count_gt_1_0ft": 1247
+        },
+        "island": {
+          "count": 1172,
+          "median_rms_ft": 0.759,
+          "mean_rms_ft": 0.859,
+          "p75_rms_ft": 1.02,
+          "p90_rms_ft": 1.514,
+          "p95_rms_ft": 1.94,
+          "max_rms_ft": 3.268,
+          "pct_le_0_5ft": 23.7,
+          "pct_gt_1_0ft": 26.2,
+          "count_gt_1_0ft": 307
+        },
+        "median": {
+          "count": 1500,
+          "median_rms_ft": 0.729,
+          "mean_rms_ft": 0.859,
+          "p75_rms_ft": 1.028,
+          "p90_rms_ft": 1.526,
+          "p95_rms_ft": 1.972,
+          "max_rms_ft": 3.252,
+          "pct_le_0_5ft": 21.3,
+          "pct_gt_1_0ft": 26.3,
+          "count_gt_1_0ft": 394
+        }
+      },
+      "by_jurisdiction": {
+        "burbank": {
+          "count": 11896,
+          "median_rms_ft": 0.664,
+          "mean_rms_ft": 1.028,
+          "p75_rms_ft": 1.206,
+          "p90_rms_ft": 2.046,
+          "p95_rms_ft": 2.617,
+          "max_rms_ft": 49.105,
+          "pct_le_0_5ft": 32.8,
+          "pct_gt_1_0ft": 31.3,
+          "count_gt_1_0ft": 3719
+        },
+        "pasadena": {
+          "count": 17588,
+          "median_rms_ft": 0.692,
+          "mean_rms_ft": 1.144,
+          "p75_rms_ft": 1.226,
+          "p90_rms_ft": 2.097,
+          "p95_rms_ft": 2.856,
+          "max_rms_ft": 201.686,
+          "pct_le_0_5ft": 31.6,
+          "pct_gt_1_0ft": 32.3,
+          "count_gt_1_0ft": 5678
+        }
+      }
+    }
+  }
+}

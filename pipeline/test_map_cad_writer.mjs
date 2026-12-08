@@ -113,5 +113,23 @@ for(const [units,code,crs] of [['us-survey-feet',21,'EPSG:2229'],['feet',2,'loca
   }
   results.push({units,unitCode:code,entities:summary.entities,vertices:summary.vertices,layers:summary.layers.length,dwgBytes:encoded.length});
 }
+// Verify aerial curb_recon native LINE + ARC + E-CURB + ROMANS 3.25 round-trip
+{
+  const reconLayers=[{
+    id:'reference-curb_recon',name:'Aerial curb reconstruction',color:'#00574A',
+    features:[
+      {type:'Feature',id:'curb-line-1',properties:{jurisdiction:'burbank',feature_class:'curb_face',primitive:'line',p0_x_2229:6468000,p0_y_2229:1889000,p1_x_2229:6468080,p1_y_2229:1889000,source_image:'LARIAC6_2020_Winter_WebMercator_RGB',grade:'imagery_derived'},geometry:{type:'LineString',coordinates:[[6468000,1889000],[6468080,1889000]]}},
+      {type:'Feature',id:'curb-arc-1',properties:{jurisdiction:'pasadena',feature_class:'curb_return',primitive:'arc',center_x_2229:6468080,center_y_2229:1889020,radius_ft:20,start_angle_deg:270,end_angle_deg:0,source_image:'LARIAC6_2020_Winter_WebMercator_RGB',grade:'imagery_derived'},geometry:{type:'LineString',coordinates:[[6468080,1889000],[6468100,1889020]]}}
+    ]
+  }];
+  const {dxf,summary}=createMapDxf({layers:reconLayers,units:'us-survey-feet',crs:{code:'EPSG:2229',units:'us-survey-feet'}});
+  assert.equal(summary.textStyle,'ROMANS');
+  assert.equal(summary.textHeight,3.25);
+  const encoded=await convertDrawing(new TextEncoder().encode(dxf),true);
+  assert.equal(new TextDecoder().decode(encoded.slice(0,6)),'AC1015');
+  const back=new TextDecoder().decode(await convertDrawing(encoded,false)).replace(/\r\n/g,'\n');
+  assert.ok(back.includes('\nLINE\n') && back.includes('\nARC\n') && back.includes('\nE-CURB\n'),'LINE, ARC, and E-CURB survive DWG round-trip');
+  assert.ok(back.includes('\nROMANS\n'),'ROMANS text style survives DWG round-trip');
+}
 if(evidenceDir) await writeFile(resolve(evidenceDir,'writer-results.json'),JSON.stringify(results,null,2)+'\n');
-console.log(JSON.stringify({status:'PASS',invalidAndOversizeInputs:'rejected',nativeRoundTrips:results},null,2));
+console.log(JSON.stringify({status:'PASS',invalidAndOversizeInputs:'rejected',nativeRoundTrips:results,curbReconArcLineRoundTrip:'PASS'},null,2));
