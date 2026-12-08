@@ -25,3 +25,8 @@
 .unified-map .um-cad-foot{font-size:12px;line-height:1.45;margin:.6rem 0 0;color:#52666c}
 @media(max-width:759px){.unified-map .um-cad-panel{top:auto;bottom:.6rem;left:.5rem;right:.5rem;width:auto;max-width:none;max-height:60%;padding:.75rem;font-size:14px}.unified-map .um-cad-panel select{font-size:16px}.unified-map .um-cad-intro{margin-bottom:.55rem}.unified-map .um-cad-panel button{min-height:2.5rem}}
 @media print{.unified-map .um-cad-panel{display:none!important}}
+.unified-map .um-cad-panel fieldset.um-cad-sheets{border-top:1px solid #dbe4e1;margin-top:.9rem;padding-top:.2rem}
+.unified-map .um-cad-sheets legend{font-weight:700;padding:0 .4rem 0 0;font-size:.95rem}
+.unified-map .um-cad-sheet-row{display:grid;grid-template-columns:1.25fr 1fr;gap:.6rem}
+.unified-map .um-cad-panel label.um-cad-check{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.35}
+.unified-map .um-cad-check input{margin-top:.2rem;flex:none}

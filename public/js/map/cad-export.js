@@ -1,4 +1,5 @@
 import {CAD_LIMITS,CAD_CRS,METRES_PER_US_SURVEY_FOOT,validateBounds,measureBounds,clipGeometry,createProjector} from './cad-geometry.js';
+import {SCALES,SHEET_SIZES,DEFAULT_SHEET,layoutSheets,projectedBounds,unproject} from './sheet-layout.js';
 
 const empty=()=>({type:'FeatureCollection',features:[]});
 const number=value=>Number(value).toLocaleString();
@@ -64,7 +65,7 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
   for(const feat of renderedFeatures){
     if(items.length>=maxItems)break;
     const lid=String(feat?.layer?.id||feat?.layerId||'');
-    if(!lid||lid.startsWith('background')||lid.startsWith('sss-base-')||lid.startsWith('sds-cad-selection')||lid.startsWith('atlas-land'))continue;
+    if(!lid||lid.startsWith('background')||lid.startsWith('sss-base-')||lid.startsWith('sds-cad-selection')||lid.startsWith('sds-cad-sheets')||lid.startsWith('atlas-land'))continue;
     const g=feat?.geometry;if(!g)continue;
     let clipped;
     try{clipped=clipGeometry(g,b);}catch{continue;}
@@ -142,6 +143,36 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
   map.addLayer({id:source+'-fill',source,type:'fill',paint:{'fill-color':['case',['get','valid'],'#00574A','#B0322C'],'fill-opacity':.10}});
   map.addLayer({id:source+'-line',source,type:'line',paint:{'line-color':['case',['get','valid'],'#00574A','#B0322C'],'line-width':2.5,'line-dasharray':[3,2]}});
   const note=(text,error=false)=>{$('cad-status').textContent=text;$('cad-status').classList.toggle('um-cad-error',error);};
+  /* Plan sheets: sheet size, plan scale, base map attached as a reference or drawn in the sheet file. */
+  const sheetSource='sds-cad-sheets';
+  map.addSource(sheetSource,{type:'geojson',data:empty()});
+  map.addLayer({id:sheetSource+'-line',source:sheetSource,type:'line',paint:{'line-color':'#C2410C','line-width':1.5}});
+  const sheetBox=document.createElement('fieldset');sheetBox.id='cad-sheets';sheetBox.className='um-cad-sheets';
+  sheetBox.innerHTML=`<legend>Plan sheets</legend>
+    <div class="um-cad-sheet-row"><label for="cad-sheet-size">Sheet<select id="cad-sheet-size">${SHEET_SIZES.map(s=>`<option value="${s.id}"${s.id===DEFAULT_SHEET.size?' selected':''}>${s.label}</option>`).join('')}</select></label>
+    <label for="cad-sheet-scale">Scale<select id="cad-sheet-scale">${SCALES.map(s=>`<option value="${s}"${s===DEFAULT_SHEET.scale?' selected':''}>1 in = ${s} ft</option>`).join('')}</select></label></div>
+    <label class="um-cad-check" for="cad-sheet-xref"><input id="cad-sheet-xref" type="checkbox" checked> Attach the base map as an external reference (basemap.dwg + sheets.dwg)</label>
+    <p id="cad-sheet-count" class="um-cad-area">Select an area to lay out sheets.</p>
+    <button id="cad-sheets-download" class="um-cad-download" type="button" disabled>Download base map + sheets</button>`;
+  $('cad-download').after(sheetBox);
+  let sheetLayout=null;
+  function refreshSheets(){
+    sheetLayout=null;let message='Select an area to lay out sheets.',error=false,data=empty();
+    if(bounds&&isValid(bounds)){
+      try{
+        const crs=$('cad-crs').value,size=$('cad-sheet-size').value,scale=Number($('cad-sheet-scale').value);
+        sheetLayout=layoutSheets(projectedBounds(bounds,crs),size,scale,CAD_CRS[crs].units);
+        const seed=[(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2],n=sheetLayout.sheets.length;
+        data={type:'FeatureCollection',features:sheetLayout.sheets.map(s=>{const [x0,y0,x1,y1]=s.bounds;
+          return {type:'Feature',properties:{name:s.name},geometry:{type:'LineString',coordinates:[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]].map(p=>unproject(p,crs,seed))}};})};
+        message=`${n} ${n===1?'sheet':'sheets'} (${sheetLayout.cols} across, ${sheetLayout.rows} down) · ${sheetLayout.size.label} · 1 in = ${scale} ft`;
+      }catch(problem){message=problem.message;error=true;}
+    }
+    map.getSource(sheetSource)?.setData(panel.hidden?empty():data);
+    $('cad-sheet-count').textContent=message;$('cad-sheet-count').classList.toggle('um-cad-error',error);
+    $('cad-sheets-download').textContent=$('cad-sheet-xref').checked?'Download base map + sheets (.zip)':'Download sheets with base map (.dwg)';
+    $('cad-sheets-download').disabled=!sheetLayout||!layerNames().length||selecting;
+  }
   function isValid(value){try{return validateBounds(value);}catch{return null;}}
   function outline(value){
     const geometry=value?{type:'Feature',properties:{valid:!!isValid(value)},geometry:{type:'Polygon',coordinates:[[[value[0],value[1]],[value[2],value[1]],[value[2],value[3]],[value[0],value[3]],[value[0],value[1]]]]}}:empty();
@@ -153,7 +184,9 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     catch{return 'Select two different corners of the export area.';}
   }
   function sketchLayer(){const features=getSketch()?.features||[];return features.length?[{id:'user-sketch',name:'Map sketch',color:'#FF6622',features,source:{name:'User-drawn map sketch'},geometryRole:'Unmeasured map sketch'}]:[];}
-  function layerNames(){return [...getLayers().map(l=>l.name),...getContextNames(),...sketchLayer().map(l=>l.name)];}
+  /* Rows that only place text (street names) have no linework to export; leave them out instead of stopping the export. */
+  const exportLayers=()=>getLayers().filter(l=>Array.isArray(l.features)||(Array.isArray(l.tiles)&&l.tiles.length>0));
+  function layerNames(){return [...exportLayers().map(l=>l.name),...getContextNames(),...sketchLayer().map(l=>l.name)];}
   function refresh(){
     if(busy)return;
     const names=layerNames();$('cad-layer-count').textContent=`${names.length} enabled ${names.length===1?'layer':'layers'}`;
@@ -161,6 +194,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     $('cad-empty-layers').hidden=names.length>0;
     $('cad-area').textContent=areaLabel(bounds);
     $('cad-download').disabled=!bounds||!isValid(bounds)||!names.length||selecting;
+    refreshSheets();
   }
   function stopSelecting(){selecting=false;corner=null;$('cad-draw').setAttribute('aria-pressed','false');$('cad-draw').textContent='Draw area';map.getCanvas().style.cursor='';outline(bounds);refresh();}
   function setBounds(value){
@@ -175,7 +209,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     panel.setAttribute('aria-busy','false');$('cad-controls').disabled=false;$('cad-cancel').hidden=true;refresh();
     if(message)note(message);
   }
-  function hide(){if(busy)cancel();stopSelecting();panel.hidden=true;}
+  function hide(){if(busy)cancel();stopSelecting();panel.hidden=true;map.getSource(sheetSource)?.setData(empty());}
   function close(){hide();$('map-cad-open').focus();}
   function download(bytes,name,type){
     if(objectURL)URL.revokeObjectURL(objectURL);
@@ -183,11 +217,11 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
     const link=document.createElement('a');link.href=objectURL;link.download=name;document.body.append(link);link.click();link.remove();
     const ownedURL=objectURL;setTimeout(()=>{URL.revokeObjectURL(ownedURL);if(objectURL===ownedURL)objectURL=null;},60000);
   }
-  async function exportDrawing(){
+  async function exportDrawing(sheets=null){
     if(busy)return;
     try{validateBounds(bounds);}catch(error){note(error.message,true);return;}
     const current=++job,selection=bounds.slice(),crs=$('cad-crs').value;
-    const selected=clone(getLayers()),sketch=clone(sketchLayer());
+    const selected=clone(exportLayers()),sketch=clone(sketchLayer());
     busy=true;report=null;$('cad-report').hidden=true;$('cad-controls').disabled=true;$('cad-cancel').hidden=false;panel.setAttribute('aria-busy','true');
     note('Reading the selected map layers…');
     timer=setTimeout(()=>{if(current===job)cancel('The export took longer than 2 minutes. Choose fewer layers or a smaller area.');},120000);
@@ -207,13 +241,17 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
         if(data.type==='complete'){
           report=data.report;const stamp=report.exportedAt.replace(/[-:]/g,'').slice(0,15);
           const place=`${((selection[1]+selection[3])/2).toFixed(4)}_${((selection[0]+selection[2])/2).toFixed(4)}`;
-          download(data.bytes,`SDS-MAP_${place}_${crs.replace(':','-')}_${stamp}.dwg`,'application/acad');
+          const stem=`SDS-MAP_${place}_${crs.replace(':','-')}_${stamp}`;
+          if(data.kind==='sheets')download(data.bytes,`${stem}_${data.file}`,data.mime);
+          else download(data.bytes,`${stem}.dwg`,'application/acad');
           worker?.terminate();worker=null;clearTimeout(timer);timer=null;busy=false;$('cad-controls').disabled=false;$('cad-cancel').hidden=true;panel.setAttribute('aria-busy','false');
-          note(`DWG ready: ${number(report.stats.entities)} entities on ${number(report.layers.length)} layers · ${(report.dwgBytes/1048576).toFixed(2)} MiB.`);
+          note(data.kind==='sheets'
+            ?`${report.sheets.count} ${report.sheets.count===1?'sheet':'sheets'} ready at ${report.sheets.scale} on ${report.sheets.size}: ${number(report.stats.entities)} entities on ${number(report.layers.length)} layers · ${(report.dwgBytes/1048576).toFixed(2)} MiB.`
+            :`DWG ready: ${number(report.stats.entities)} entities on ${number(report.layers.length)} layers · ${(report.dwgBytes/1048576).toFixed(2)} MiB.`);
           $('cad-report').hidden=false;refresh();
         }
       };
-      worker.postMessage({layers,bounds:selection,crs,contextBytes:context.transferBytes||0,contextDecodedBytes:context.decodedBytes||0});
+      worker.postMessage({layers,bounds:selection,crs,contextBytes:context.transferBytes||0,contextDecodedBytes:context.decodedBytes||0,...(sheets?{sheets}:{})});
     }catch(error){if(current===job){cancel('');note(error.message,true);}}
   }
   function sendToCadWorkspace(){
@@ -245,7 +283,9 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
   $('cad-use-view').onclick=()=>{const b=map.getBounds();setBounds([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);};
   $('cad-clear').onclick=()=>setBounds(null);
   $('cad-change-layers').onclick=()=>{stopSelecting();ctx.foldLayers(false);if(innerWidth<760)panel.hidden=true;$('map-layer-filter').focus();};
-  $('cad-download').onclick=exportDrawing;$('cad-cancel').onclick=()=>cancel();
+  $('cad-download').onclick=()=>exportDrawing();
+  $('cad-sheets-download').onclick=()=>exportDrawing({size:$('cad-sheet-size').value,scale:Number($('cad-sheet-scale').value),xref:$('cad-sheet-xref').checked});
+  $('cad-cancel').onclick=()=>cancel();
   $('cad-report').onclick=()=>{if(report)download(JSON.stringify(report,null,2)+'\n','SDS-MAP-export-details.json','application/json');};
   const makeBounds=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])];
   const onMove=event=>{if(selecting&&corner){const preview=makeBounds(corner,[event.lngLat.lng,event.lngLat.lat]);outline(preview);$('cad-area').textContent=areaLabel(preview);}};
