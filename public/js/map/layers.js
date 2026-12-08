@@ -4,6 +4,8 @@
 import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js';
 import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
 import {matchCadSymbol} from './cad-symbols.js';
+import {SYMBOLS,DATA_SYMBOLS} from './presentation.js';
+import {dataCard,dataSourceLine,kindName} from './selection-card.js';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};
@@ -11,7 +13,7 @@ export async function createDataLayers(ctx) {
   const empty={type:'FeatureCollection',features:[]};
   const $ = s => root.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const V = '?v=' + (ctx.dataVersion || 1);
-  let REG = null, IDX = {}, SINCE_Y = 2021, catalogSource = 'live', exportEdition=null; const SPEC = {}, IDS = {}, BASEF = {};
+  let REG = null, IDX = {}, SINCE_Y = 2021, catalogSource = 'live', exportEdition=null; const SPEC = {}, IDS = {}, BASEF = {}, HIDDEN = {};
   const tpl = (t, p) => String(t || '').replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '').replace(/\s+/g, ' ').replace(/^\s*(and|at|to)\s+|\s+(and|at|to)\s*$/g, '').trim();
   const fmt = (v, f) => v === undefined || v === null || v === '' ? null : f === 'num' ? Number(v).toLocaleString() : f === 'mph' ? `${v} mph` : f === 'money' ? `$${Number(v).toFixed(2)}`
     : f === 'date' && +v > 1e11 ? new Date(+v).toISOString().slice(0, 10) : String(v);
@@ -92,6 +94,7 @@ export async function createDataLayers(ctx) {
     legend();
     b.setAttribute('aria-pressed', String(v));
     if(!restoring){const on=REG.layers.filter(l=>isOn(l.id)).map(l=>l.id);ctx.setQuery({l:on.length?on.join(','):null});}
+    ctx.onLayersChanged?.();
   }
   function ensure(id) {
     if (IDS[id] || !SPEC[id] || !ready(SPEC[id])) return;
@@ -101,22 +104,30 @@ export async function createDataLayers(ctx) {
     map.addSource('dl-' + id, {type: 'vector', url: 'pmtiles://' + ctx.dataURL(s.tiles)});
     const sym = (l.geom !== 'polygon' && l.geom !== 'line') ? matchCadSymbol(l, g) : null;
     const loadedSym = sym && map.hasImage(sym.key) ? sym : null;
+    /* Point inventories draw as the same AutoCAD blocks as the base map, true to ground size close in. */
+    let block = SYMBOLS[DATA_SYMBOLS[id]]; if (block && !map.hasImage(block.key)) block = null;
+    if (id === 'socal_intersection_control' && map.hasImage('blk-signal') && map.hasImage('blk-sign-post'))
+      block = {...SYMBOLS.traffic_signal_head, image: ['match', ['get', 'control'], ['Signal', 'Pedestrian signal', 'Flashing or emergency signal'], 'blk-signal', 'blk-sign-post']};
     const ids=[];
-    for(const layer of streetStyleLayers(l,g,loadedSym)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}
+    for(const layer of streetStyleLayers(l,g,loadedSym,l.geom==='polygon'||l.geom==='line'?null:block)){BASEF[layer.id]=layer.filter||null;map.addLayer(layer,before);ids.push(layer.id);}
     IDS[id] = ids; filter(id);
   }
   function filter(id) {
-    const y = ['>=', ['to-number', ['get', 'year'], 0], SINCE_Y];
-    (IDS[id] || []).forEach(x => map.setFilter(x, BASEF[x] ? ['all', BASEF[x], y] : y));
+    const y = ['>=', ['to-number', ['get', 'year'], 0], SINCE_Y], h = HIDDEN[id];
+    const parts = h && h.values.length ? [y, ['!', ['in', ['to-string', ['get', h.field]], ['literal', h.values]]]] : [y];
+    (IDS[id] || []).forEach(x => map.setFilter(x, ['all', ...(BASEF[x] ? [BASEF[x]] : []), ...parts]));
   }
-  const METRIC = {adt: 'daily volume', aadt: 'AADT', p85: '85th percentile speed', total: 'count total', w: 'rail (thick) or bus (thin)'};
+  /* Categories of a layer (signal, stop, yield ...) that can be switched off on their own. */
+  const categories = id => { const st = SPEC[id]?.style; return st?.colorBy && st.colors ? {field: st.colorBy, values: Object.keys(st.colors), colors: st.colors} : null; };
+  function setHiddenValues(id, values) { const c = categories(id); if (!c) return; HIDDEN[id] = {field: c.field, values: [...values]}; filter(id); }
+  const METRIC = {adt: 'daily volume', aadt: 'AADT', volume: 'daily volume', p85: '85th percentile speed', p85_mph: '85th percentile speed', total: 'count total', w: 'rail (thick) or bus (thin)'};
+  /* Under the layer list: what symbol size means and what needs a closer zoom. Category colors are listed inside each row. */
   function legend() {
     const el = $('#legend'); if (!el || !REG) return;
-    const on = REG.layers.filter(l => isOn(l.id));
-    const parts = on.filter(l => l.style?.colorBy).map(l => `<div class="lg"><b>${esc(l.title)}</b>${Object.entries(l.style.colors).map(([k, c]) => `<span><i style="--c:${c}"></i>${esc(k)}</span>`).join('')}</div>`);
-    const sized = on.filter(l => l.style?.metric).map(l => `${esc(l.title)}: size shows ${esc(METRIC[l.style.metric] || l.style.metric)}`);
-    const minz = on.filter(l => (l.style?.minzoom || 9) > map.getZoom()).map(l => esc(l.title));
-    el.innerHTML = parts.join('') + (sized.length ? `<p class="sz">${sized.join('<br>')}</p>` : '') + (minz.length ? `<p class="hint-z">Zoom in to see: ${minz.join(', ')}</p>` : '');
+    const on = REG.layers.filter(l => isOn(l.id)), name = l => ctx.rowName?.(l.id) || l.title;
+    const sized = on.filter(l => l.style?.metric && METRIC[l.style.metric]).map(l => `${esc(name(l))}: symbol size shows ${esc(METRIC[l.style.metric])}`);
+    const minz = [...new Set(on.filter(l => (l.style?.minzoom || 9) > map.getZoom()).map(l => esc(name(l))))];
+    el.innerHTML = (sized.length ? `<p class="sz">${sized.join('<br>')}</p>` : '') + (minz.length ? `<p class="hint-z">Zoom in to see: ${minz.join(', ')}</p>` : '');
     el.hidden = !el.innerHTML;
   }
 
@@ -129,20 +140,18 @@ export async function createDataLayers(ctx) {
   function openData(f, ll) {
     const l = SPEC[f.sourceLayer||f.layer?.['source-layer']];if(!l)return;
     const p = f.properties, s = IDX[l.id] || {}, cd = l.card || {}, g = REG.groups.find(x => x.id === l.group);
-    let rows = (cd.fields || []).map(([t, k, fm]) => [t, fmt(p[k], fm)]).filter(r => r[1] !== null);
-    if (cd.raw) rows = rows.concat(Object.entries(p).filter(([k]) => !['id', 'layer', 'src', 'year', 'date'].includes(k)).map(([k, v]) => [k.replace(/_/g, ' ').toLowerCase(), String(v)]));
-    const files = Object.entries(s.files || {}).map(([kind,value])=>[kind,safeHTTPURL(value,ctx.dataURL(''))]).filter(([,url])=>url), lat = ll.lat, lon = ll.lng;
+    const rows = (cd.fields || []).map(([t, k, fm]) => [t, fmt(p[k], fm)]).filter(r => r[1] !== null);
+    const lat = ll.lat, lon = ll.lng;
     const pdfURL=cd.pdf&&safeHTTPURL(p[cd.pdf],ctx.dataURL(''));
     const pdf = pdfURL ? `<a href="${esc(pdfURL)}" target="_blank" rel="noopener">Count report (PDF)</a>` : '';
-    $('#card-body').innerHTML = `<div class="dc-head"><span class="badge" style="--c:${g.color}">${esc(g.title.toUpperCase())}</span>
-      <div class="sc-code">${esc(tpl(cd.title, p) || l.title)}</div><div class="sc-name">${esc(tpl(cd.sub, p))}</div></div>
-      <table class="facts">${rows.map(([t, v]) => `<tr><td>${esc(t)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+    const sourceURL = safeHTTPURL(p.source_url) || safeHTTPURL(l.source.url) || ctx.catalogURL(l.id);
+    /* Key identifiers only. Record ids, licences and date notes stay in the layer download. */
+    $('#card-body').innerHTML = `<div class="dc-head">${dataCard(l, p, {fields: rows, title: tpl(cd.title, p) || l.title, sub: tpl(cd.sub, p)})}</div>
       ${cd.tmc ? tmcTable(p) : ''}
-      ${cd.live === 'ladot_occupancy' ? '<p class="note-x" id="live">Checking the meter sensor…</p>' : ''}
-      ${cd.note ? `<p class="note-x">${esc(tpl(cd.note, p))}</p>` : ''}
-      ${s.error?`<p class="note-x stale">Retained earlier layer; latest refresh failed. Source date ${esc(s.as_of||'unreported')}; last build ${esc(s.built||s.updated||'unreported')}. Check Sources and downloads for the combined file's verified coverage.</p>`:''}<p class="note-x">Source: <a href="${esc(safeHTTPURL(l.source.url)||ctx.catalogURL(l.id))}" target="_blank" rel="noopener">${esc(l.source.agency)}, ${esc(l.source.name)}</a>${s.as_of ? ` · ${s.as_of_note ? 'downloaded' : 'updated'} ${esc(s.as_of)}` : ''}</p>
-      <div class="links">${pdf}<a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lon.toFixed(6)}" target="_blank" rel="noopener">Street View</a><a href="${ctx.catalogURL(l.id)}">Layer details</a></div>
-      ${files.length ? `<p class="dl">Download layer: ${files.map(([k, u]) => `<a href="${esc(u)}">${esc(k)}</a>`).join(' · ')}</p>` : ''}`;
+      ${cd.live === 'ladot_occupancy' && p.space ? '<p class="note-x" id="live">Checking the meter sensor…</p>' : ''}
+      ${s.error?`<p class="note-x stale">Earlier copy shown; the latest refresh of this layer failed.</p>`:''}
+      ${dataSourceLine(l, p, s, sourceURL)}
+      <div class="links">${pdf}<a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lon.toFixed(6)}" target="_blank" rel="noopener">Street View</a><a href="${ctx.catalogURL(l.id)}">Layer details and download</a></div>`;
     ctx.showRecord(); if(innerWidth<760)ctx.foldLayers(true);
     ctx.selectPoint(lon,lat);
     ctx.setSelection(featureSelection(f,{kind:'street inventory',layer_id:l.id,source:l.source,source_date:s.as_of,geometry_role:'display tile'}));
@@ -171,7 +180,7 @@ export async function createDataLayers(ctx) {
     for (const r of refs) {
       if (!r.count) { parts.push(`<h3>${esc(String(r.title).toUpperCase())}</h3><p class="note-x">None in view${r.belowMinZoom ? ` at this zoom (visible from zoom ${r.minzoom})` : ''}.</p>`); continue; }
       const named = r.kinds.filter(([k]) => k), shown = named.slice(0, 12);
-      parts.push(`<h3>${esc(String(r.title).toUpperCase())} · ${nf(r.count)}</h3>${shown.length ? `<table class="facts">${shown.map(([k, n]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td>${nf(n)}</td></tr>`).join('')}</table>` : ''}${named.length > 12 ? `<p class="note-x">${nf(named.length - 12)} more kinds in the CSV.</p>` : ''}`);
+      parts.push(`<h3>${esc(String(r.title).toUpperCase())} · ${nf(r.count)}</h3>${shown.length ? `<table class="facts">${shown.map(([k, n]) => `<tr><td>${esc(kindName(k))}</td><td>${nf(n)}</td></tr>`).join('')}</table>` : ''}${named.length > 12 ? `<p class="note-x">${nf(named.length - 12)} more kinds in the CSV.</p>` : ''}`);
       for (const [k, n] of (r.kinds.length ? r.kinds : [['', r.count]])) rows.push({layer: 'basemap:' + r.id, kind: k, features_in_view: n});
     }
     if (!REG.layers.some(l => isOn(l.id)) && !refs.length) parts.push('<p class="note-x">Turn on a base map or data layer (or tap a view) to add it to the summary.</p>');
@@ -189,7 +198,8 @@ export async function createDataLayers(ctx) {
 
   let hitTest=()=>false,restoreDateFilter=()=>{};
   await init();
-  return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,catalogSource,
+  return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,catalogSource,isOn:id=>Boolean(isOn(id)),isReady:id=>Boolean(SPEC[id]&&ready(SPEC[id])),
+    categories,setHiddenValues,layerIds:id=>(IDS[id]||[]).map(x=>({id:x,type:map.getLayer(x)?.type||'line'})),groupColor:id=>REG?.groups.find(g=>g.id===SPEC[id]?.group)?.color,folded:()=>REG?.folded||[],
     getState:()=>REG?REG.layers.filter(l=>isOn(l.id)).map(l=>l.id):[],
     getExportLayers:()=>REG?REG.layers.filter(l=>isOn(l.id)&&ready(l)).map(l=>({
       id:'street-'+l.id,name:l.title,color:REG.groups.find(g=>g.id===l.group)?.color||'#00574A',
@@ -197,7 +207,7 @@ export async function createDataLayers(ctx) {
       source:l.source,sourceDate:IDX[l.id].as_of||Object.keys(IDX[l.id].years||{}).join(', '),
       geometryRole:'Published street-data map tiles'
     })):[],
-    setState(ids){restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}},
+    setState(ids){restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}ctx.onLayersChanged?.();},
     report,destroy(){clearTimeout(hoverTimer);for(const args of ownedEvents)map.off(...args);}
   };
 }

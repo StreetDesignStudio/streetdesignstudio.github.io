@@ -1,0 +1,162 @@
+/* The layer panel: one row per asset. A row can draw from the base map manifest, from the street data
+ * registry, or from both, so a source never shows up as a layer of its own. Rows turn on and off alone or
+ * by group, can be re-ordered (the map draws in panel order), and open to switch their parts one by one. */
+import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v2',CLASS=['fill','line','circle','symbol'];
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+
+/* Row for a street data layer that no row names: by registry group, else by what it holds. */
+function rowFor(spec){
+  if(DATA_GROUP_ROW[spec.group])return DATA_GROUP_ROW[spec.group];
+  const text=(spec.id+' '+spec.title).toLowerCase();
+  if(spec.group==='transit')return spec.geom==='line'?'transit_routes':'transit_stops';
+  if(spec.group==='parking')return /meter/.test(text)?'parking_meters':/sweep/.test(text)?'sweeping':'parking_restrictions';
+  if(/tree/.test(text))return 'street_trees';if(/sign/.test(text))return 'signs';if(/light/.test(text))return 'street_lights';if(/parcel/.test(text))return 'parcels';
+  return null;
+}
+
+export function createLayerPanel(ctx,{references,layers}){
+  const {map,root}=ctx,host=root.querySelector('#layer-rows');if(!host)return null;
+  const named=new Set(ROWS.flatMap(g=>g.rows).flatMap(r=>r.data||[]));
+  const groups=ROWS.map(g=>({name:g.group,rows:g.rows.map(r=>({...r,ref:(r.ref||[]).filter(id=>references?.isReady(id)),data:(r.data||[]).filter(id=>layers?.isReady(id))}))}));
+  const byId=new Map(groups.flatMap(g=>g.rows).map(r=>[r.id,r])),extra=[];
+  for(const spec of Object.values(layers?.specs||{})){
+    if(named.has(spec.id)||DATA_DRAWN_BY_BASE.includes(spec.id)||!layers.isReady(spec.id))continue;
+    const row=byId.get(rowFor(spec));
+    if(row)row.data.push(spec.id);else extra.push({id:'data-'+spec.id,name:spec.title,data:[spec.id],ref:[],swatch:{dot:layers.groupColor(spec.id)||'#52606D'}});
+  }
+  if(extra.length)groups.push({name:'More data',rows:extra});
+  for(const g of groups)g.rows=g.rows.filter(r=>r.ref.length+r.data.length);
+  const shown=groups.filter(g=>g.rows.length);
+
+  /* Saved order, then anything new in its default place. */
+  const saved=read(ORDER_KEY,null);
+  if(saved?.groups){
+    shown.sort((a,b)=>{const i=saved.groups.indexOf(a.name),j=saved.groups.indexOf(b.name);return (i<0?99:i)-(j<0?99:j);});
+    for(const g of shown){const order=saved.rows?.[g.name]||[];g.rows.sort((a,b)=>{const i=order.indexOf(a.id),j=order.indexOf(b.id);return (i<0?99:i)-(j<0?99:j);});}
+  }
+  const saveOrder=()=>write(ORDER_KEY,{groups:shown.map(g=>g.name),rows:Object.fromEntries(shown.map(g=>[g.name,g.rows.map(r=>r.id)]))});
+
+  /* Parts of a row. A part is a kind inside a base map layer, a category inside a data layer, or a whole member. */
+  const partsOff=new Set(read(PARTS_KEY,null)??shown.flatMap(g=>g.rows).flatMap(r=>(r.off||[]).map(id=>'ref:'+id)));
+  const saveParts=()=>write(PARTS_KEY,[...partsOff]);
+  function partsOf(row){
+    const out=[],members=row.ref.length+row.data.length;
+    for(const id of row.ref){
+      const subs=references.subs(id);
+      if(subs.length>1)for(const sub of subs)out.push({key:`sub:${id}:${sub}`,label:sub,kind:'sub',id,sub});
+      else out.push({key:'ref:'+id,label:(members>1&&subs[0])||references.specs.get(id).name,kind:'ref',id});
+    }
+    for(const id of row.data){
+      const cats=members===1?layers.categories(id):null;
+      if(cats)for(const value of cats.values)out.push({key:`cat:${id}:${value}`,label:value,kind:'cat',id,value,color:cats.colors[value]});
+      else out.push({key:'data:'+id,label:DATA_MEMBER_NAMES[id]||layers.specs[id].title,kind:'data',id});
+    }
+    return out.length>1?out:[];
+  }
+  const memberOn=row=>row.ref.some(id=>references.isOn(id))||row.data.some(id=>layers.isOn(id));
+  function applyRow(row,on){
+    for(const id of row.ref)references.setVisible(id,on&&!partsOff.has('ref:'+id));
+    for(const id of row.data)layers.setVisible(id,on&&!partsOff.has('data:'+id));
+    applyParts(row);
+  }
+  function applyParts(row){
+    for(const part of row.parts||[]){
+      if(part.kind==='sub')references.setSub(part.id,part.sub,!partsOff.has(part.key));
+    }
+    for(const id of row.data){
+      const cats=(row.parts||[]).filter(p=>p.kind==='cat'&&p.id===id);
+      if(cats.length)layers.setHiddenValues(id,cats.filter(p=>partsOff.has(p.key)).map(p=>p.value));
+    }
+  }
+  function setPart(row,part,on){
+    if(on)partsOff.delete(part.key);else partsOff.add(part.key);saveParts();
+    if(part.kind==='ref')references.setVisible(part.id,on);
+    else if(part.kind==='data')layers.setVisible(part.id,on);
+    else applyParts(row);
+    order();sync();
+  }
+
+  /* The map draws in panel order: the top row is drawn on top, within fills, lines, then symbols and text. */
+  function order(){
+    if(!map.getLayer('sss-overlay-anchor'))return;
+    const rows=shown.flatMap(g=>g.rows).reverse();
+    for(const type of CLASS)for(const row of rows){
+      for(const id of row.data)for(const l of layers.layerIds(id))if((CLASS.includes(l.type)?l.type:'line')===type&&map.getLayer(l.id))map.moveLayer(l.id,'sss-overlay-anchor');
+      for(const id of row.ref)for(const l of references.layerEntries(id))if((CLASS.includes(l.type)?l.type:'line')===type&&map.getLayer(l.id))map.moveLayer(l.id,'sss-overlay-anchor');
+    }
+  }
+
+  function render(){
+    host.replaceChildren();
+    for(const [gi,g] of shown.entries()){
+      const box=document.createElement('details');box.className='um-group';box.open=!g.closed;box.dataset.group=g.name;
+      box.innerHTML=`<summary><input type="checkbox" data-group-toggle aria-label="All ${esc(g.name)} layers"><span class="um-group-name">${esc(g.name)}</span><span class="um-move"><button type="button" data-group-move="-1" title="Move group up" ${gi?'':'disabled'}>▲</button><button type="button" data-group-move="1" title="Move group down" ${gi<shown.length-1?'':'disabled'}>▼</button></span></summary>`;
+      for(const [ri,row] of g.rows.entries()){
+        row.parts=partsOf(row);
+        const el=document.createElement('div');el.className='um-row';el.dataset.row=row.id;el.draggable=true;
+        el.innerHTML=`<div class="um-row-main"><span class="um-grip" aria-hidden="true" title="Drag to re-order">⋮⋮</span><label><input type="checkbox" data-row-toggle>${swatchHTML(row.swatch,ctx.siteURL)}<span class="um-row-name">${esc(row.name)}</span></label>${row.parts.length?`<button type="button" class="um-row-more" aria-expanded="${row.open?'true':'false'}" title="Show what is in this layer">${row.parts.length}</button>`:''}<span class="um-move"><button type="button" data-row-move="-1" title="Move up" ${ri?'':'disabled'}>▲</button><button type="button" data-row-move="1" title="Move down" ${ri<g.rows.length-1?'':'disabled'}>▼</button></span></div>${row.parts.length?`<div class="um-parts" ${row.open?'':'hidden'}>${row.parts.map((part,i)=>`<label><input type="checkbox" data-part="${i}">${part.color?`<i class="um-part-dot" style="--c:${esc(part.color)}"></i>`:''}<span>${esc(part.label)}</span></label>`).join('')}</div>`:''}`;
+        box.append(el);row.el=el;
+      }
+      host.append(box);g.el=box;
+    }
+    sync();
+  }
+  function sync(){
+    for(const g of shown){
+      let on=0;
+      for(const row of g.rows){
+        const checked=memberOn(row);on+=checked;
+        const input=row.el?.querySelector('[data-row-toggle]');if(!input)continue;input.checked=checked;
+        row.el.classList.toggle('on',checked);
+        for(const [i,part] of (row.parts||[]).entries()){
+          const box=row.el.querySelector(`[data-part="${i}"]`);if(!box)continue;
+          box.checked=part.kind==='ref'?references.isOn(part.id):part.kind==='data'?layers.isOn(part.id):!partsOff.has(part.key);
+          box.disabled=!checked&&(part.kind==='sub'||part.kind==='cat');
+        }
+      }
+      const all=g.el?.querySelector('[data-group-toggle]');if(all){all.checked=on===g.rows.length;all.indeterminate=on>0&&on<g.rows.length;}
+    }
+  }
+  let queued=false;
+  const changed=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;order();sync();});};
+
+  function move(list,index,delta){const to=index+delta;if(to<0||to>=list.length)return false;const [item]=list.splice(index,1);list.splice(to,0,item);return true;}
+  const rowOf=el=>{const id=el.closest('[data-row]')?.dataset.row;for(const g of shown){const i=g.rows.findIndex(r=>r.id===id);if(i>=0)return {g,i,row:g.rows[i]};}return null;};
+  const onClick=event=>{
+    const t=event.target;
+    if(t.matches('[data-group-move]')){event.preventDefault();const i=shown.findIndex(g=>g.name===t.closest('[data-group]').dataset.group);if(move(shown,i,+t.dataset.groupMove)){saveOrder();render();order();}return;}
+    if(t.matches('[data-row-move]')){const hit=rowOf(t);if(hit&&move(hit.g.rows,hit.i,+t.dataset.rowMove)){saveOrder();render();order();}return;}
+    if(t.matches('.um-row-more')){const hit=rowOf(t);if(!hit)return;hit.row.open=!hit.row.open;t.setAttribute('aria-expanded',String(hit.row.open));hit.row.el.querySelector('.um-parts').hidden=!hit.row.open;}
+  };
+  const onChange=event=>{
+    const t=event.target;
+    if(t.matches('[data-row-toggle]')){const hit=rowOf(t);if(hit){applyRow(hit.row,t.checked);
+      /* A row colored by category opens to show its key when it is turned on. */
+      if(t.checked&&hit.row.parts.some(p=>p.kind==='cat')&&!hit.row.open){hit.row.open=true;hit.row.el.querySelector('.um-parts').hidden=false;hit.row.el.querySelector('.um-row-more')?.setAttribute('aria-expanded','true');}}
+      order();sync();}
+    else if(t.matches('[data-part]')){const hit=rowOf(t);if(hit)setPart(hit.row,hit.row.parts[+t.dataset.part],t.checked);}
+    else if(t.matches('[data-group-toggle]')){const g=shown.find(x=>x.name===t.closest('[data-group]').dataset.group);if(g)for(const row of g.rows)applyRow(row,t.checked);order();sync();}
+  };
+  /* Drag a row to re-order it inside its group. */
+  let dragged=null;
+  const onDragStart=event=>{dragged=rowOf(event.target);if(dragged){event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',dragged.row.id);dragged.row.el.classList.add('dragging');}};
+  const onDragOver=event=>{const over=dragged&&rowOf(event.target);if(over&&over.g===dragged.g){event.preventDefault();event.dataTransfer.dropEffect='move';}};
+  const onDrop=event=>{const over=dragged&&rowOf(event.target);if(!over||over.g!==dragged.g||over.i===dragged.i)return;event.preventDefault();const [item]=over.g.rows.splice(dragged.i,1);over.g.rows.splice(over.i,0,item);dragged=null;saveOrder();render();order();};
+  const onDragEnd=()=>{dragged?.row.el?.classList.remove('dragging');dragged=null;};
+  host.addEventListener('click',onClick);host.addEventListener('change',onChange);
+  host.addEventListener('dragstart',onDragStart);host.addEventListener('dragover',onDragOver);host.addEventListener('drop',onDrop);host.addEventListener('dragend',onDragEnd);
+
+  render();
+  /* First visit with no saved selection: default rows come on whole, regional members included. */
+  const params=new URL(location.href).searchParams;
+  if(!params.has('r')&&!params.has('l'))for(const row of shown.flatMap(g=>g.rows))if(row.on)for(const id of row.data)if(!partsOff.has('data:'+id))layers.setVisible(id,true);
+  for(const row of shown.flatMap(g=>g.rows))applyParts(row);
+  order();sync();
+  const rowNames=new Map(shown.flatMap(g=>g.rows).flatMap(r=>r.data.map(id=>[id,r.name])));
+  return {changed,order,sync,rows:()=>shown.flatMap(g=>g.rows),rowName:id=>rowNames.get(id),
+    resetOrder(){try{localStorage.removeItem(ORDER_KEY);localStorage.removeItem(PARTS_KEY);}catch{}},
+    destroy(){host.removeEventListener('click',onClick);host.removeEventListener('change',onChange);host.removeEventListener('dragstart',onDragStart);host.removeEventListener('dragover',onDragOver);host.removeEventListener('drop',onDrop);host.removeEventListener('dragend',onDragEnd);}};
+}
