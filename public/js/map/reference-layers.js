@@ -1,8 +1,8 @@
 /* Engineering geometry is a separate reference family, never an observation-year filter. */
-import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261208b';
+import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261208c';
 import {referenceState} from './state.js';
-import {panelEntries,notShown,ALIASES,DEFAULT_ON} from './presentation.js?v=20261208b';
-import {referenceCard} from './selection-card.js?v=20261208b';
+import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261208c';
+import {referenceCard} from './selection-card.js?v=20261208c';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=value=>typeof value==='string'?value:value?.name||value?.title||'';
 const DRAW_CLASS={fill:0,line:1,circle:2,symbol:3};
@@ -81,7 +81,9 @@ export async function createReferenceLayers(ctx) {
     const on=Boolean(specs.get(id)?.row?.querySelector('input').checked);
     for(const entry of owned.get(id)||[])map.setLayoutProperty(entry.id,'visibility',partVisible(id,entry,on)?'visible':'none');
   }
-  const expand=ids=>[...new Set(ids.flatMap(id=>specs.has(id)?[id]:ALIASES[id]||[]))];
+  const added=new Set(Object.values(ADDED).flat());
+  const expand=ids=>{const out=[...new Set(ids.flatMap(id=>specs.has(id)?[id]:ALIASES[id]||[]))];
+    return out.some(id=>added.has(id))?out:[...out,...out.flatMap(id=>(ADDED[id]||[]).filter(extra=>specs.has(extra)))];};
   function setState(ids){const wanted=expand(ids);restoring=true;try{for(const id of specs.keys())set(id,wanted.includes(id));}finally{restoring=false;}ctx.onLayersChanged?.();}
   function restore(){setState(referenceState(new URL(location.href).searchParams,DEFAULT_ON));}
   const onError=event=>{for(const id of sourceOwners.get(event.sourceId)||[])specs.get(id).row.querySelector('[data-ref-status]').textContent='Web tiles unavailable. Source downloads are still available.';};

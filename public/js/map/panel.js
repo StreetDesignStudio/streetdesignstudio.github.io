@@ -3,7 +3,7 @@
  * by group and open to switch their parts one by one. Every row that is on sits in the "On the map" list
  * at the top of the panel, in drawing order (top row drawn on top), and can be re-ordered there. Rows that
  * are off stay in their groups below. */
-import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261208b';
+import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261208c';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v2',CLASS=['fill','line','circle','symbol'];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
@@ -54,10 +54,14 @@ export function createLayerPanel(ctx,{references,layers}){
   const partsOff=new Set(read(PARTS_KEY,null)??shown.flatMap(g=>g.rows).flatMap(r=>(r.off||[]).map(id=>'ref:'+id)));
   const saveParts=()=>write(PARTS_KEY,[...partsOff]);
   function partsOf(row){
-    const out=[],members=row.ref.length+row.data.length;
+    const out=[],members=row.ref.length+row.data.length,bySub=new Map();
     for(const id of row.ref){
       const subs=references.subs(id);
-      if(subs.length>1)for(const sub of subs)out.push({key:`sub:${id}:${sub}`,label:sub,kind:'sub',id,sub});
+      /* The same kind in two members of a row (stop bars in two cities) is one part. */
+      if(subs.length>1)for(const sub of subs){
+        const part=bySub.get(sub);
+        if(part)part.ids.push(id);else{const made={key:`sub:${id}:${sub}`,label:sub,kind:'sub',id,ids:[id],sub};bySub.set(sub,made);out.push(made);}
+      }
       else out.push({key:'ref:'+id,label:(members>1&&subs[0])||references.specs.get(id).name,kind:'ref',id});
     }
     for(const id of row.data){
@@ -75,7 +79,7 @@ export function createLayerPanel(ctx,{references,layers}){
   }
   function applyParts(row){
     for(const part of row.parts||[]){
-      if(part.kind==='sub')references.setSub(part.id,part.sub,!partsOff.has(part.key));
+      if(part.kind==='sub')for(const id of part.ids||[part.id])references.setSub(id,part.sub,!partsOff.has(part.key));
     }
     for(const id of row.data){
       const cats=(row.parts||[]).filter(p=>p.kind==='cat'&&p.id===id);
