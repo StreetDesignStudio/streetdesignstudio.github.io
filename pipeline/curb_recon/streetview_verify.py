@@ -19,6 +19,7 @@ Strictly implements ORCH_RULES v2 (2026-12-07):
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -494,9 +495,9 @@ def run_streetview_confirmation(
     release_dir: Path,
     edition: str = "2026-12-08-burpas-r1",
     unit_price_per_1k: float = DEFAULT_STATIC_SV_PRICE_PER_1K,
-    max_signalized: int = 600,
+    max_signalized: int = 800,
     max_curb_paint: int = 350,
-    max_inferred_xw: int = 400,
+    max_inferred_xw: int = 600,
     sync_drive: bool = True,
     dry_run: bool = False,
     enrich_only: bool = False,
@@ -550,7 +551,6 @@ def run_streetview_confirmation(
     gsv_cache = cache_dir / "gsv"
     meta_cache = gsv_cache / "metadata"
     img_cache = gsv_cache / "images"
-    sess = requests.Session()
 
     # Build quick spatial indices on LARIAC6 features (geometry is NEVER modified!)
     ramps = snap["ramps"]
@@ -584,24 +584,29 @@ def run_streetview_confirmation(
         "stopped_at_budget_cap": False,
     }
 
-    # --- STEP 1: Gather Metadata ($0) for ALL signalized intersections in Burbank & Pasadena ---
+    # --- STEP 1: Gather Metadata ($0) for ALL signalized/arterial intersections in Burbank & Pasadena ---
     sig_ints = snap.get("signalized_intersections", [])[:max_signalized]
     sig_targets: list[dict[str, Any]] = []
     meta_new = 0
-    for nd in sig_ints:
-        if dry_run:
-            sig_targets.append({**nd, "pano_id": "dry_run", "pano_date": "2025-01"})
-            continue
-        meta, net = fetch_gsv_metadata(nd["lat"], nd["lon"], api_key, meta_cache, radius_m=35, session=sess)
-        if net:
-            meta_new += 1
-        else:
-            stats["metadata_cache_hits"] += 1
-        if meta and meta.get("status") == "OK" and meta.get("pano_id") and meta.get("date"):
-            sig_targets.append({**nd, "pano_id": meta["pano_id"], "pano_date": meta["date"]})
+    if dry_run:
+        sig_targets = [{**nd, "pano_id": "dry_run", "pano_date": "2025-01"} for nd in sig_ints]
+    else:
+        def _meta_sig(nd: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None, bool]:
+            m, net = fetch_gsv_metadata(nd["lat"], nd["lon"], api_key, meta_cache, radius_m=35)
+            return nd, m, net
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for nd, meta, net in pool.map(_meta_sig, sig_ints):
+                if net:
+                    meta_new += 1
+                else:
+                    stats["metadata_cache_hits"] += 1
+                if meta and meta.get("status") == "OK" and meta.get("pano_id") and meta.get("date"):
+                    sig_targets.append({**nd, "pano_id": meta["pano_id"], "pano_date": meta["date"]})
     if meta_new > 0:
-        ledger.reserve_batch("Street View Metadata", meta_new, 0.0, "Signalized intersection pano discovery", sync_drive=sync_drive)
+        ledger.reserve_batch("Street View Metadata", meta_new, 0.0, "Signalized/arterial intersection pano discovery (Burbank + Pasadena)", sync_drive=sync_drive)
         stats["metadata_calls_new"] += meta_new
+    print(f"  [GSV Step 1] Metadata resolved {len(sig_targets)}/{len(sig_ints)} signalized/arterial intersections (new={meta_new})", flush=True)
 
     # --- STEP 2: Gather Metadata ($0) for markings_inferred (Pasadena CurbMarking + conflict crosswalks) ---
     inf_targets: list[tuple[int, dict[str, Any], float, float, float]] = []  # (idx, feat, lon, lat, heading)
@@ -633,20 +638,29 @@ def run_streetview_confirmation(
 
     inf_resolved: list[dict[str, Any]] = []
     meta_inf_new = 0
-    for idx, feat, lon, lat, hdg in inf_targets:
-        if dry_run:
-            inf_resolved.append({"idx": idx, "feat": feat, "pano_id": "dry_run", "pano_date": "2025-01", "heading": hdg})
-            continue
-        meta, net = fetch_gsv_metadata(lat, lon, api_key, meta_cache, radius_m=28, session=sess)
-        if net:
-            meta_inf_new += 1
-        else:
-            stats["metadata_cache_hits"] += 1
-        if meta and meta.get("status") == "OK" and meta.get("pano_id") and meta.get("date"):
-            inf_resolved.append({"idx": idx, "feat": feat, "pano_id": meta["pano_id"], "pano_date": meta["date"], "heading": hdg})
+    if dry_run:
+        inf_resolved = [
+            {"idx": idx, "feat": feat, "pano_id": "dry_run", "pano_date": "2025-01", "heading": hdg}
+            for idx, feat, lon, lat, hdg in inf_targets
+        ]
+    else:
+        def _meta_inf(t: tuple[int, dict[str, Any], float, float, float]) -> tuple[tuple[int, dict[str, Any], float, float, float], dict[str, Any] | None, bool]:
+            _, _, lon, lat, _ = t
+            m, net = fetch_gsv_metadata(lat, lon, api_key, meta_cache, radius_m=28)
+            return t, m, net
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for (idx, feat, lon, lat, hdg), meta, net in pool.map(_meta_inf, inf_targets):
+                if net:
+                    meta_inf_new += 1
+                else:
+                    stats["metadata_cache_hits"] += 1
+                if meta and meta.get("status") == "OK" and meta.get("pano_id") and meta.get("date"):
+                    inf_resolved.append({"idx": idx, "feat": feat, "pano_id": meta["pano_id"], "pano_date": meta["date"], "heading": hdg})
     if meta_inf_new > 0:
-        ledger.reserve_batch("Street View Metadata", meta_inf_new, 0.0, "Inferred curb paint & conflict crosswalk metadata", sync_drive=sync_drive)
+        ledger.reserve_batch("Street View Metadata", meta_inf_new, 0.0, "Inferred curb paint & conflict crosswalk metadata (Burbank + Pasadena)", sync_drive=sync_drive)
         stats["metadata_calls_new"] += meta_inf_new
+    print(f"  [GSV Step 2] Metadata resolved {len(inf_resolved)}/{len(inf_targets)} inferred curb-paint/crosswalk targets (new={meta_inf_new})", flush=True)
 
     if dry_run:
         est_sig_imgs = len(sig_targets) * 4
@@ -684,7 +698,7 @@ def run_streetview_confirmation(
                     "Static Street View",
                     len(to_fetch),
                     unit_price_per_1k,
-                    f"Signalized intersections batch {b_start // BATCH_SIZE + 1} ({len(batch)} sites)",
+                    f"Burbank+Pasadena signalized intersections batch {b_start // BATCH_SIZE + 1} ({len(batch)} sites)",
                     sync_drive=sync_drive,
                 )
             except BudgetCapExceeded:
@@ -695,12 +709,19 @@ def run_streetview_confirmation(
         for nd, hdg, cimg in cached_views:
             stats["static_sv_cache_hits"] += 1
             nd_readings.setdefault(nd["intersection_id"], []).append(classify_streetview_image(cimg))
-        for nd, hdg in to_fetch:
-            img_p, net = fetch_gsv_static_image(nd["pano_id"], hdg, -12.0, 85.0, api_key, img_cache, session=sess)
-            if net:
-                stats["static_sv_calls_new"] += 1
-            if img_p is not None:
-                nd_readings.setdefault(nd["intersection_id"], []).append(classify_streetview_image(img_p))
+
+        def _fetch_sig(pair: tuple[dict[str, Any], float]) -> tuple[dict[str, Any], Path | None, bool]:
+            nd_i, hdg_i = pair
+            img_p, net = fetch_gsv_static_image(nd_i["pano_id"], hdg_i, -12.0, 85.0, api_key, img_cache)
+            return nd_i, img_p, net
+
+        if to_fetch:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for nd, img_p, net in pool.map(_fetch_sig, to_fetch):
+                    if net:
+                        stats["static_sv_calls_new"] += 1
+                    if img_p is not None:
+                        nd_readings.setdefault(nd["intersection_id"], []).append(classify_streetview_image(img_p))
 
         # Apply street-level confirmations onto LARIAC6 ramps & crosswalks near each signalized intersection!
         for nd in batch:
@@ -713,6 +734,7 @@ def run_streetview_confirmation(
             any_dome = any(r.get("has_yellow_dome_or_paint") for r in readings)
             any_xw = any(r.get("has_crosswalk_stripes") for r in readings)
             any_cont = any(r.get("has_continental_bars") for r in readings)
+            any_red = any(r.get("curb_color_observed") == "red" for r in readings)
 
             if ramp_tree is not None:
                 for ri in ramp_tree.query(p_nd.buffer(75.0)):
@@ -726,17 +748,24 @@ def run_streetview_confirmation(
                             props["detectable_warning_confirmed"] = True
                         stats["ramps_confirmed_streetview"] += 1
 
-            if mk_tree is not None and any_xw:
+            if mk_tree is not None and (any_xw or any_red):
                 for mi in mk_tree.query(p_nd.buffer(75.0)):
                     mk = markings[int(mi)]
                     props = mk["properties"]
-                    if props.get("kind") == "crosswalk" and props.get("verification") != "observed_streetview":
+                    if any_xw and props.get("kind") == "crosswalk" and props.get("verification") != "observed_streetview":
                         props["verification"] = "observed_streetview"
                         props["img_date"] = pano_date
                         props["streetview_pano_date"] = pano_date
                         if any_cont:
                             props["streetview_pattern"] = "continental"
                         stats["crosswalks_confirmed_streetview"] += 1
+                    elif any_red and props.get("kind") == "red_curb" and props.get("verification") != "observed_streetview":
+                        props["verification"] = "observed_streetview"
+                        props["img_date"] = pano_date
+                        props["streetview_pano_date"] = pano_date
+                        stats["curb_paint_confirmed_streetview"] += 1
+
+        print(f"  [GSV Step 3] Batch {b_start // BATCH_SIZE + 1}/{(len(sig_targets) + BATCH_SIZE - 1) // BATCH_SIZE} done | running_total=${ledger.running_total_usd:.2f} | checked={stats['signalized_intersections_checked']} ramps={stats['ramps_confirmed_streetview']} xw={stats['crosswalks_confirmed_streetview']}", flush=True)
 
     # --- STEP 4: Execute Paid Batches for Inferred Curb Markings & Conflict Crosswalks ---
     promoted_indices: set[int] = set()
@@ -760,7 +789,7 @@ def run_streetview_confirmation(
                         "Static Street View",
                         len(to_fetch_inf),
                         unit_price_per_1k,
-                        f"Curb paint & conflict markings confirmation batch {b_start // BATCH_SIZE + 1} ({len(to_fetch_inf)} images)",
+                        f"Burbank+Pasadena curb paint & conflict markings batch {b_start // BATCH_SIZE + 1} ({len(to_fetch_inf)} images)",
                         sync_drive=sync_drive,
                     )
                 except BudgetCapExceeded:
@@ -769,11 +798,18 @@ def run_streetview_confirmation(
 
             work_pairs: list[tuple[dict[str, Any], Path | None]] = list(cached_inf)
             stats["static_sv_cache_hits"] += len(cached_inf)
-            for item in to_fetch_inf:
-                img_p, net = fetch_gsv_static_image(item["pano_id"], item["heading"], -15.0, 75.0, api_key, img_cache, session=sess)
-                if net:
-                    stats["static_sv_calls_new"] += 1
-                work_pairs.append((item, img_p))
+
+            def _fetch_inf(it: dict[str, Any]) -> tuple[dict[str, Any], Path | None, bool]:
+                img_p, net = fetch_gsv_static_image(it["pano_id"], it["heading"], -15.0, 75.0, api_key, img_cache)
+                return it, img_p, net
+
+            if to_fetch_inf:
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    for item, img_p, net in pool.map(_fetch_inf, to_fetch_inf):
+                        if net:
+                            stats["static_sv_calls_new"] += 1
+                        work_pairs.append((item, img_p))
+            print(f"  [GSV Step 4] Batch {b_start // BATCH_SIZE + 1}/{(len(inf_resolved) + BATCH_SIZE - 1) // BATCH_SIZE} done | running_total=${ledger.running_total_usd:.2f}", flush=True)
 
             for item, img_p in work_pairs:
                 if img_p is None:
