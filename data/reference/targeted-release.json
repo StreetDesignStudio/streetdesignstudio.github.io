@@ -62,7 +62,7 @@
     },
     "pipeline/curb_recon/streetview_verify.py": {
       "before": null,
-      "after": "e560ea531a8956d3f0ad8acc5ecce9f57f9cd5b208ec8bd57870709740c889ad"
+      "after": "7737d401e5c65ea094cbe6689d843c598b25534bce53912f5b98aa931e2c42c3"
     },
     "pipeline/curb_recon/test_curb_recon.py": {
       "before": null,
@@ -110,5 +110,5 @@
       ]
     }
   ],
-  "checksum": "d9eabe06fbd6a54fbf481392c80c4bb3fbec1738ffd617173de5b29ca2f4c111"
+  "checksum": "5c6a96ed73e7e8a9156912553611334e5e83dea3c580d41f783f4d1d78e1a198"
 }
