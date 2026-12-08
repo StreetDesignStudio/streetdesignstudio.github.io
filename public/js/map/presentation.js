@@ -29,8 +29,9 @@ export const textSize = (feet, minPx = 9, maxZoom = 22) => groundSize(feet / 0.7
 /* AutoCAD block symbols (block-previews/signals/cad). Sizes are ground feet for the long side. */
 const B = 'block-previews/signals/cad/';
 export const SYMBOLS = Object.freeze({
-  mutcd_sign: {key: 'blk-sign-post', svg: B + 'SN-SIGN-POST-DYN.svg', ft: 3.5, min: 10, ink: INK.line},
-  signpost: {key: 'blk-sign-post', svg: B + 'SN-SIGN-POST-DYN.svg', ft: 3.5, min: 10, ink: INK.line},
+  post: {key: 'blk-post', inline: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ffffff" stroke="INK" stroke-width="11"/></svg>', ft: 2.2, min: 7, ink: INK.line},
+  mutcd_sign: {key: 'blk-sign-post', svg: B + 'SN-SIGN-POST-DYN.svg', ft: 3.5, min: 14, stroke: 640, ink: INK.line},
+  signpost: {key: 'blk-sign-post', svg: B + 'SN-SIGN-POST-DYN.svg', ft: 3.5, min: 14, stroke: 640, ink: INK.line},
   traffic_signal_head: {key: 'blk-signal', svg: B + 'SV-TRAFFIC-SIGNAL-BASE.svg', ft: 5, min: 13, ink: INK.line},
   traffic_signal_cabinet: {key: 'blk-controller', svg: B + 'SG-CONTROLLER-DYN.svg', ft: 4, min: 11, ink: INK.line},
   pedestrian_signal_equipment: {key: 'blk-ped-head', svg: B + 'SG-PED-HEAD-DYN.svg', ft: 4, min: 11, ink: INK.line},
@@ -42,25 +43,25 @@ export const SYMBOLS = Object.freeze({
   sewer_manhole: {key: 'blk-mh-sewer', svg: B + 'SV-MANHOLE-SEWER.svg', ft: 3.5, min: 10, ink: INK.mid},
   parking_meter: {key: 'blk-meter', svg: B + 'SV-PARKING-METER-DYN.svg', ft: 2.5, min: 9, ink: INK.mid},
   bus_bench: {key: 'blk-bench', svg: B + 'SV-BUS-BENCH-DYN.svg', ft: 6, min: 10, ink: INK.mid},
-  bus_stop: {key: 'blk-sign-post', svg: B + 'SN-SIGN-POST-DYN.svg', ft: 3.5, min: 10, ink: INK.line},
+  bus_stop: {key: 'blk-post', ft: 2.2, min: 9, ink: INK.line},
   bus_shelter: {key: 'blk-shelter', inline: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 50"><rect x="5" y="5" width="110" height="40" fill="none" stroke="INK" stroke-width="7"/><path d="M5 45 L5 5 L115 5" stroke="INK" stroke-width="12" fill="none"/></svg>', ft: 12, min: 12, ink: INK.mid},
   transit_station: {key: 'blk-shelter', ft: 12, min: 12, ink: INK.mid},
   bike_share: {key: 'blk-bike-rack', svg: B + 'SV-BIKE-RACK-DYN.svg', ft: 4, min: 9, ink: INK.mid},
   bollard: {key: 'blk-pole', svg: B + 'SV-POLE-DYN.svg', ft: 1.5, min: 7, ink: INK.mid},
   ev_charger: {key: 'blk-outlet', svg: B + 'SV-ELECTRIC-OUTLET.svg', ft: 2.5, min: 9, ink: INK.mid},
   railroad_crossing: {key: 'blk-rxr', svg: B + 'SV-RAILROAD-SIGN.svg', ft: 4, min: 11, ink: INK.line},
-  crossing_guard: {key: 'blk-sign-post', ft: 3.5, min: 10, ink: INK.line},
+  crossing_guard: {key: 'blk-post', ft: 2.2, min: 9, ink: INK.line},
   street_tree: {key: 'blk-tree', svg: B + 'SV-TREE-E.svg', ft: 12, min: 9, ink: INK.green},
   park_tree: {key: 'blk-tree', svg: B + 'SV-TREE-E.svg', ft: 12, min: 9, ink: INK.green},
 });
 const ICON_PX = 32;   // natural size of a rasterized block, CSS px
 export const iconSize = symbol => groundSize(symbol.ft, symbol.min, ICON_PX);
 
-function recolor(svg, ink) {
+function recolor(svg, ink, stroke = 380) {
   return svg.replace(/<\?xml[^>]*\?>/, '').replace(/<rect fill="#ffffff"[^>]*\/>/i, '')
     /* Existing symbols are outlines (LADOT CAD Standards). Solid areas in a block act as masks. */
     .replace(/stroke:\s*#[0-9a-f]{6}/gi, `stroke: ${ink}`).replace(/fill:\s*#[0-9a-f]{6}/gi, 'fill: #ffffff')
-    .replace(/stroke-width:\s*120/g, 'stroke-width: 380').replace(/INK/g, ink);
+    .replace(/stroke-width:\s*120/g, `stroke-width: ${stroke}`).replace(/INK/g, ink);
 }
 function rasterize(svgText) {
   return new Promise((resolve, reject) => {
@@ -87,7 +88,7 @@ export async function preloadBlockSymbols(map, siteURL) {
   await Promise.allSettled([...byKey.values()].map(async symbol => {
     if (map.hasImage(symbol.key)) { loaded.add(symbol.key); return; }
     const text = symbol.inline || await fetch(siteURL(symbol.svg)).then(r => { if (!r.ok) throw Error(r.status); return r.text(); });
-    const data = await rasterize(sized(recolor(text, symbol.ink)));
+    const data = await rasterize(sized(recolor(text, symbol.ink, symbol.stroke)));
     const canvas = document.createElement('canvas'); canvas.width = data.width; canvas.height = data.height; canvas.getContext('2d').putImageData(data, 0, 0); SWATCH_URLS.set(symbol.key, canvas.toDataURL());
     if (!map.hasImage(symbol.key)) map.addImage(symbol.key, data, {pixelRatio: 2});
     loaded.add(symbol.key);
@@ -157,13 +158,28 @@ function assets(types, {labels = false, subs = {}} = {}) {
     return tiles;
   };
 }
-/* Signs: one block and one code label per post, by class. */
+/* The sign and post block is drawn with its face line on the west side of the post, so it faces west at
+ * zero rotation. Turning it clockwise by the bearing the sign faces plus 90 degrees points the face that way. */
+const COMPASS = {N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315};
+export const faceRotation = bearing => ['%', ['+', bearing, 90], 360];
+/* Base map sign posts: `facing` is the compass bearing the sign faces. `rot` (direction of travel the sign
+ * serves, counter-clockwise from east) is accepted as well: the sign faces back along it. */
+const SIGN_HAS_FACE = ['any', ['has', 'facing'], ['has', 'rot']];
+const SIGN_FACE = ['case', ['has', 'facing'], ['to-number', ['get', 'facing'], 0], ['-', 270, ['to-number', ['get', 'rot'], 0]]];
+/* Street data layers that record which way a sign faces. */
+export const DATA_FACING = Object.freeze({
+  socal_signs: {has: ['in', ['get', 'sgn_dir'], ['literal', Object.keys(COMPASS)]],
+    rotate: ['match', ['get', 'sgn_dir'], ...Object.entries(COMPASS).flatMap(([k, v]) => [k, (v + 90) % 360]), 0]},
+});
+/* Signs: one block and one code label per post, by class. A post with no recorded facing draws as a plain
+ * post, never as a sign facing an arbitrary way. */
 function signs(base) {
   const first = (base.tiles || [])[0]; if (!first) return [];
   const shared = {url: first.url, sourceLayer: first.sourceLayer, maxzoom: first.maxzoom, sha256: first.sha256, bytes: first.bytes, bounds: first.bounds, geom: 'point'};
   const isSign = ['in', ['get', 'asset_type'], ['literal', ['mutcd_sign', 'signpost']]];
   return [...SIGN_CLASSES, {sub: 'Guide and other signs', test: otherSign}].flatMap(({sub, test}) => [
-    {...shared, sub, minzoom: 16, filter: ['all', isSign, coded, test], symbol: SYMBOLS.mutcd_sign, color: INK.line},
+    {...shared, sub, minzoom: 16, filter: ['all', isSign, coded, test, SIGN_HAS_FACE], symbol: SYMBOLS.mutcd_sign, rotate: faceRotation(SIGN_FACE), color: INK.line},
+    {...shared, sub, minzoom: 16, filter: ['all', isSign, coded, test, ['!', SIGN_HAS_FACE]], symbol: SYMBOLS.post, color: INK.line},
     {...shared, sub, minzoom: 17.6, filter: ['all', isSign, coded, test], labelOnly: true, labelExpr: SIGN_CODE, textFeet: 2.5, minPx: 8.5, color: INK.text, variableAnchor: true},
   ]);
 }
@@ -220,8 +236,10 @@ const REFERENCE = [
   {id: 'parking_meters', from: 'citywide_physical_assets', name: 'Parking meters', tiles: assets(['parking_meter'], {subs: {parking_meter: 'City of Los Angeles'}})},
   {id: 'bus_lanes', from: 'pavement_markings', name: 'Bus lanes', tiles: pickKinds(BUS_ROUTES)},
   {id: 'bikeways', from: 'pavement_markings', name: 'Bikeways', tiles: pickKinds(BIKE_ROUTES)},
-  {id: 'transit_furniture', from: 'citywide_physical_assets', name: 'Bus stops and furniture', tiles: assets(['bus_stop', 'bus_bench', 'bus_shelter', 'transit_station', 'bike_share'],
-    {subs: {bus_stop: 'Bus stop signs', bus_bench: 'Benches', bus_shelter: 'Shelters', transit_station: 'Stations', bike_share: 'Bike share docks'}})},
+  /* Bus stop posts are left to the regional transit stops layer: 85 percent of the City of Los Angeles posts
+   * sit within 25 ft of a stop in that layer, so drawing both showed each stop twice. */
+  {id: 'transit_furniture', from: 'citywide_physical_assets', name: 'Bus stop furniture', tiles: assets(['bus_bench', 'bus_shelter', 'transit_station', 'bike_share'],
+    {subs: {bus_bench: 'Benches', bus_shelter: 'Shelters', transit_station: 'Stations', bike_share: 'Bike share docks'}})},
   {id: 'street_trees', from: 'street_trees', name: 'Street trees', tiles: base => (base.tiles || []).map(t => ({...t, colorBy: null, colors: null, symbol: SYMBOLS.street_tree, color: INK.green, sub: 'City of Los Angeles'}))},
   {id: 'utility_poles', from: 'citywide_physical_assets', name: 'Utility poles', tiles: assets(['utility_pole'])},
   {id: 'hydrants', from: 'citywide_physical_assets', name: 'Fire hydrants', tiles: assets(['fire_hydrant'])},
@@ -253,11 +271,11 @@ export const ROWS = [
     {id: 'driveways', name: 'Driveways', ref: ['driveways'], on: true, swatch: {color: INK.soft, width: 1}},
     {id: 'red_curb', name: 'Red curb and curb markings', ref: ['red_curb', 'pasadena_curb_markings'], on: true, swatch: {color: INK.red, width: 2}},
     {id: 'street_names', name: 'Street names', ref: ['street_names'], on: true, swatch: {text: 'Aa'}},
-    {id: 'centerlines', name: 'Street centerlines', ref: ['county_street_centerlines'], on: true, swatch: {color: INK.faint, width: 1, dash: '6 2 1 2'}},
+    {id: 'centerlines', name: 'Street centerlines', ref: ['county_street_centerlines'], swatch: {color: INK.faint, width: 1, dash: '6 2 1 2'}},
   ]},
   {group: 'Signs and signals', rows: [
-    {id: 'signs', name: 'Signs', ref: ['signs'], data: ['socal_signs'], on: true, swatch: {symbol: 'mutcd_sign'}},
-    {id: 'signals', name: 'Traffic signals', ref: ['signals'], on: true, swatch: {symbol: 'traffic_signal_head'}},
+    {id: 'signs', name: 'Signs', ref: ['signs'], data: ['socal_signs'], swatch: {symbol: 'mutcd_sign'}},
+    {id: 'signals', name: 'Traffic signals', ref: ['signals'], swatch: {symbol: 'traffic_signal_head'}},
     {id: 'control', name: 'Intersection control', data: ['socal_intersection_control'], swatch: {symbol: 'traffic_signal_head'}},
     {id: 'street_lights', name: 'Street lights', ref: ['street_lights'], data: ['socal_street_lights'], swatch: {symbol: 'streetlight'}},
   ]},

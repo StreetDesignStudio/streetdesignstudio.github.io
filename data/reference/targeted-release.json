@@ -1,108 +1,71 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "941be9afe30b8860ad936dbf9378f6ffeeba8ac5",
-  "purpose": "Map layer pass: one panel row per asset (base map and street data sources folded together, no-use layers left off), group toggles, row re-ordering, per-type toggles inside a row, plain record cards, Plan / Streets / Aerial switch, street names and centerlines for all seven counties, crosswalk bars 24 in and stop bars 12 in true to ground, bus lane and bikeway route lines out of pavement markings, sign posts drawn only with a sign code, red curb repointed to the fuller 2026-12-06 file.",
+  "baseline_commit": "2dac0839ec8caf6b46966cbc4b67f50773a234f0",
+  "purpose": "Map defaults and panel: the default map shows base map content only (street centerlines, signs and signals are layers to turn on), every layer that is on moves to an \"On the map\" list at the top of the panel in drawing order, sign symbols face the direction in the record and draw as a plain post where none is recorded, City of Los Angeles bus stop posts that duplicate the regional transit stops layer are no longer drawn, and all shared map modules load under one version so a deploy cannot mix old and new files.",
   "changes": {
-    "data/reference/map-rows-patch-20261208.json": {
+    "data/reference/map-default-patch-20261208b.json": {
       "before": null,
-      "after": "0ae232de756f2dd4ca5475a2d32e684380fdc82c549c8cbf76fe25f508b05fd0"
-    },
-    "data/reference/map/basemap-layers-20261206.json": {
-      "before": "73409b061e7ac1e6bb9d438e0fd738b846624d457cf1187f9f62371dfabc44ec",
-      "after": "00b0d7ab14a445483ecb9e90e193cfee725990a78b9a59ad0a63bd9d6a620972"
-    },
-    "pipeline/test_map_task_presets.mjs": {
-      "before": "cf53dcabf097d8cff82ee22d97919dcefffd163275c2abf42a9d0a8f6ee6c04c",
-      "after": "b2cc4267550feb5d427504692bdd7ebd30b49536759b278eb6adb39116df6f1c"
-    },
-    "pipeline/test_unified_map_browser.py": {
-      "before": "036a7894abb3e495b3fd0104aa551b62a223f2513a0a1c57b6d20a0668ffec8c",
-      "after": "c547930cd7dd8df0c294cb34d5fc3e063719d4ce2684a96c87201887091fd4a8"
-    },
-    "public/js/map/cad-sources.js": {
-      "before": "efd1578ad64bcee8b0285fb15bc7d09e0f613935d0f52e356897229d20b69989",
-      "after": "e8b9e8b1633a899e40ee00cb1b1bdf97b6d501b89eea2ad6597bdab4f50bf20b"
-    },
-    "public/js/map/data-utils.js": {
-      "before": "bc50816edc2aedd95f0965821274af3aa7268fbbfbd5ac33a0ba0d16119afbc5",
-      "after": "44887c7902111237e2965d57228a60eb2c09380542239b092b6f7b7b819513bb"
-    },
-    "public/js/map/layer-filter.js": {
-      "before": "a8d7c4f468d4fdc004eb0b3dd1c7eb709ec03ed761774cacd603a7235378e6f7",
-      "after": "c4410bad2bf7375ce93ea5f8462b4bff76c3b4ac1b3055c0ce9acc1bde7fe82a"
-    },
-    "public/js/map/layers.js": {
-      "before": "b04e9661fa2f8aa193c923ab760b10fd749c3d816eb3fec6093e17553ba8ca28",
-      "after": "1225778da2ee6af28909c138996112327682ceb5f332c9862e29a869804d94af"
-    },
-    "public/js/map/main.js": {
-      "before": "05143d443b5ed1cc6bc1b2cec6290960ec6881956859ed2e60a45bccf0ebceee",
-      "after": "2af15f96edd495a78aedb6ce9ae2e31ecddea4f9bbe218ff4bb5f235d6ac599b"
-    },
-    "public/js/map/panel.js": {
-      "before": null,
-      "after": "60409ca979a5a7392644e5cdc8601d7bf839a72d9dba24c7fd5ef251b8d098c1"
-    },
-    "public/js/map/presentation.js": {
-      "before": "7f0a4790a57dc952c164834a5cf606ba1ad15c4d7dd7425b7fb45e60634ffdfc",
-      "after": "97240eca828140ed1c2b09e3b51098c1c91cc55ed91cab79f85597050f51d33c"
-    },
-    "public/js/map/reference-layers.js": {
-      "before": "b08c006951d5d2a0157abdbef3df6e477a0f07bd0df60e7874980598635d096b",
-      "after": "9fc08b66a1bea39e80efd9d0fd14b6b12fbbd0825c634ee309616ec6da22f3ad"
-    },
-    "public/js/map/selection-card.js": {
-      "before": null,
-      "after": "8a95fea51fe3fe0456bd75b0ec150b7ee0da6ae4f3de18b44be2c5416366f701"
-    },
-    "public/js/map/task-presets.js": {
-      "before": "0c0fdcbdec0a7445bf7937fc9e040f79676eec0b00cbca7ee466d1045cec5eb0",
-      "after": "4ef8a3a7f0c7875786fa31073798c076394824f2ed07fe8e6d6eb8f4298a9ce8"
-    },
-    "public/js/map/unified.css": {
-      "before": "dcffcef8aefef94c46704926d28369062559b4e20fdcacac1e7df26eb1213c81",
-      "after": "ab3a3f13f74bcfc37bb23eb25152d582dc680024d4176be2e9c75cf32a026bf4"
-    },
-    "src/map/unified.html": {
-      "before": "b87ec5a978595434240e98a5e361953d509186d676f45b128f8f988adf311822",
-      "after": "bd565d84b416c9b97479fc1b0a1ce7a78033ce9a00c455c24b3b437d7ab19c77"
+      "after": "9eaa6d9f84bf6affe4cd6b5e6f55a63413519a019b71e4f2a83f727cf79db130"
     },
     "data/reference/targeted-release.json": {
-      "before": "8746de540c087f84ec92ce6e245015d6efe75a237cba9c46a00fbe7c4dbae423",
+      "before": "453b7cd24f9ba484f65f5018a60ba8edae8474a85fce54827dd0c483771b339c",
       "after": "$manifest"
+    },
+    "pipeline/test_unified_map_browser.py": {
+      "before": "c547930cd7dd8df0c294cb34d5fc3e063719d4ce2684a96c87201887091fd4a8",
+      "after": "a3caa9e4572ced58aa51154bee95b0aee7e58dcac793a487655813aa6418cba1"
+    },
+    "public/js/map/data-utils.js": {
+      "before": "44887c7902111237e2965d57228a60eb2c09380542239b092b6f7b7b819513bb",
+      "after": "c137645099139444ee81ac9270b19c9f4deb30f0ea7bf5eddf6a0d58b493364b"
+    },
+    "public/js/map/layers.js": {
+      "before": "1225778da2ee6af28909c138996112327682ceb5f332c9862e29a869804d94af",
+      "after": "c0f288b56ebe40310f452b9fc5ecb5ffeaaf582c3c784f9e78750fba33882e2e"
+    },
+    "public/js/map/main.js": {
+      "before": "2af15f96edd495a78aedb6ce9ae2e31ecddea4f9bbe218ff4bb5f235d6ac599b",
+      "after": "726c45d6673148453fcab6634031e2c079e57df574c74e1b62918e93319f7c6d"
+    },
+    "public/js/map/panel.js": {
+      "before": "60409ca979a5a7392644e5cdc8601d7bf839a72d9dba24c7fd5ef251b8d098c1",
+      "after": "c924b9ab4432eed40d3e105ca0b80a48af71fbcb8d3cf07ef2698ac3d2e21ad3"
+    },
+    "public/js/map/presentation.js": {
+      "before": "97240eca828140ed1c2b09e3b51098c1c91cc55ed91cab79f85597050f51d33c",
+      "after": "29dae29e68f7dc59ab73593b20dc1ff2c1efcbc1d703fa27482a37498e869d26"
+    },
+    "public/js/map/reference-layers.js": {
+      "before": "9fc08b66a1bea39e80efd9d0fd14b6b12fbbd0825c634ee309616ec6da22f3ad",
+      "after": "4917c00f8ed3c5d4bde59a5e574153543d298b2a527865b956854256aab85230"
+    },
+    "public/js/map/unified.css": {
+      "before": "ab3a3f13f74bcfc37bb23eb25152d582dc680024d4176be2e9c75cf32a026bf4",
+      "after": "c55efea945c9e7211def7b4fbf4dae0a4b891a71bf926a99d5ae2989e7ae2fa1"
+    },
+    "src/map/unified.html": {
+      "before": "bd565d84b416c9b97479fc1b0a1ce7a78033ce9a00c455c24b3b437d7ab19c77",
+      "after": "ec59eab447e2f207e312b895a11372c8cf0f45e9c78e94634f455d8848c38fc3"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/map/cad-sources.js",
         "public/js/map/data-utils.js",
-        "public/js/map/layer-filter.js",
         "public/js/map/layers.js",
         "public/js/map/main.js",
         "public/js/map/panel.js",
         "public/js/map/presentation.js",
         "public/js/map/reference-layers.js",
-        "public/js/map/selection-card.js",
-        "public/js/map/task-presets.js",
         "public/js/map/unified.css"
       ]
     },
     {
-      "type": "copy_files",
-      "files": [
-        {
-          "source": "data/reference/map/basemap-layers-20261206.json",
-          "path": "data/basemap-layers.json"
-        }
-      ]
-    },
-    {
       "type": "text_replacements",
-      "source": "data/reference/map-rows-patch-20261208.json"
+      "source": "data/reference/map-default-patch-20261208b.json"
     }
   ],
-  "checksum": "975dab7f12dfee931f8385f877a7b2dcb7c6462e018b42f75080bcc21c419f23"
+  "checksum": "6bed21750ceaba1bbbb1fbfe65b639584953c89f65005aa8d30c71a3114c9c78"
 }
