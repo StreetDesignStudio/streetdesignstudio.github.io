@@ -227,10 +227,15 @@ function streetNames(base) {
 /* Centerlines: the county file inside Los Angeles County, the regional file everywhere else, so no street is drawn twice. */
 const centerlines = base => { const style = {color: INK.faint, width: .6, dasharray: [14, 4, 2, 4], cap: 'butt', opacity: .9};
   return [...(base.tiles || []).map(t => ({...t, ...style, sub: 'Los Angeles County'})), {...REGION_CENTERLINES, ...style, geom: 'line', minzoom: 12, sub: 'Other counties', filter: OUTSIDE_LA}]; };
-/* Red curb: the 2026-12-06 file has the fuller coverage. The 2026-12-07 rebuild is kept only for bus zones, where it is better. */
+/* Red curb (edition 2026-12-08-redcurb-r1): every segment is cut from the curb line drawn on this map, so it sits on
+ * the curb. LADOT red curb records draw solid. Hydrant and bus zone lengths come from a rule, not from paint or a
+ * record of paint, so they draw dashed. */
+const RC_RECORD = kindIs('red_curb_cited'), RC_ESTIMATED = kindIs('red_curb_hydrant', 'red_curb_bus');
 function redCurb(base) {
-  const tiles = base.tiles || [], style = {color: INK.red, width: 1.8, zoomWidth: true, opacity: .95};
-  return tiles.map(t => ({...t, ...style, sub: Array.isArray(t.filter) ? 'Bus zones' : 'Red curb'}));
+  const first = (base.tiles || [])[0]; if (!first) return [];
+  const style = {color: INK.red, width: 1.8, zoomWidth: true};
+  return [{...first, ...style, opacity: .95, filter: RC_RECORD, sub: 'Red curb, LADOT records'},
+    {...first, ...style, opacity: .85, dasharray: [4, 2.5], filter: RC_ESTIMATED, sub: 'Hydrant and bus zones, estimated'}];
 }
 const plain = (style, sub) => base => (Array.isArray(base.tiles) ? base.tiles : base.tiles ? [base.tiles] : []).map(t => ({...t, ...style, sub}));
 
@@ -250,7 +255,7 @@ const REFERENCE = [
   {id: 'burpas_driveways', from: 'burpas_driveways', name: 'Driveways, Burbank and Pasadena', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'Burbank and Pasadena'})},
   {id: 'red_curb', from: 'red_curb', name: 'Red curb', tiles: redCurb},
   {id: 'burpas_curb_paint', from: 'burpas_markings', name: 'Curb paint, Burbank and Pasadena', tiles: filtered(AERIAL_CURB_PAINT)},
-  {id: 'pasadena_curb_markings', from: 'pasadena_curb_markings', name: 'Curb markings, Pasadena', tiles: plain({color: INK.red, width: 1.6, zoomWidth: true}, 'Pasadena curb markings')},
+  {id: 'pasadena_curb_markings', from: 'pasadena_curb_markings', name: 'Curb markings, Pasadena', tiles: plain({color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.6, zoomWidth: true}, 'Pasadena curb markings')},
   {id: 'street_names', from: 'county_street_centerlines', name: 'Street names', tiles: streetNames},
   {id: 'county_street_centerlines', from: 'county_street_centerlines', name: 'Street centerlines', tiles: centerlines},
   {id: 'signs', from: 'citywide_physical_assets', name: 'Signs', tiles: signs},

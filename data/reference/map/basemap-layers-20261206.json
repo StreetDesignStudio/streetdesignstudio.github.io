@@ -57,7 +57,7 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08/red_curbs_la_20261206-boe-curb.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r1/red_curbs_la_curbline.pmtiles",
           "sourceLayer": "red_curb",
           "geom": "line",
           "minzoom": 15,
@@ -66,40 +66,13 @@
           "width": 3.0,
           "zoomWidth": true,
           "opacity": 0.95,
-          "sha256": "bd656d621b5a21a86c26f8020ffe5625c5da28dfbb23d8cdc138a25b54c228dd",
-          "bytes": 11011713,
+          "sha256": "4d0d4a1b549dc82eddc9d3ac190f66abcd2c1251b2fc3dcc1df2e12c9af7d934",
+          "bytes": 18491184,
           "bounds": [
-            -118.6682,
-            33.7058,
-            -118.1554,
-            34.3373
-          ]
-        },
-        {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/red_curbs_la.pmtiles",
-          "sourceLayer": "red_curb",
-          "geom": "line",
-          "minzoom": 15,
-          "maxzoom": 16,
-          "color": "#DC2626",
-          "width": 3.0,
-          "zoomWidth": true,
-          "opacity": 0.95,
-          "sha256": "fdc487232744c674b77ea8e22174e5bb3603dace3b98f993ab0785c57cc712b6",
-          "bytes": 6630552,
-          "bounds": [
-            -118.6682,
-            33.7058,
-            -118.1554,
-            34.3373
-          ],
-          "filter": [
-            "==",
-            [
-              "get",
-              "kind"
-            ],
-            "red_curb_bus"
+            -118.6688,
+            33.7015,
+            -118.1525,
+            34.3344
           ]
         }
       ],
@@ -112,16 +85,16 @@
         "name": "LA GeoHub LADOT Red Curbs (BOE Curbs) + CVC §22514 Fire Hydrants + LADOT Bus Stops",
         "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Red_Curbs_GC/FeatureServer/0"
       },
-      "sourceDate": "2026-12-06 red curb on the LA BOE curb face; bus zones from the 2026-12-07 rebuild",
-      "extractedAt": "2026-12-07",
-      "coverage": "City of Los Angeles (259,254 segments from the 2026-12-06 file, plus bus zone segments from the 2026-12-07 rebuild)",
-      "count": 259254,
+      "sourceDate": "LADOT red curb records cut from the 2026-11-30 curb line (edition 2026-12-08-redcurb-r1)",
+      "extractedAt": "2026-12-08",
+      "coverage": "City of Los Angeles: 1,942.6 mi LADOT red curb records, 266.5 mi hydrant zones and 108.2 mi bus zones, all on the curb line",
+      "count": 286699,
       "countUnit": "red curb segments",
-      "description": "Red curb as first published on 2026-12-06 (259,254 segments on the LA BOE curb face: LADOT cited red curb, CVC 22514 hydrant zones, bus zones). The 2026-12-07 rebuild on the curb spine dropped the layer to 149,709 segments, so the earlier file is drawn for all kinds and the rebuild only for bus zones, where it has more coverage.",
+      "description": "Red curb drawn on the curb line. Each LADOT red curb record is cut from the curb line the map draws, so the red sits on the curb. Hydrant (CVC 22514, 15 ft each side) and bus zone lengths come from a rule, not paint, and draw dashed.",
       "license": "Publisher terms apply; LA BOE / LADOT attribution retained",
       "warnings": [
-        "Combines LADOT red-curb enforcement BOE curb segments with statutory CVC §22514 hydrant and bus-zone red curbs; inspect the `src` field to distinguish observed vs statutory zones.",
-        "Bus zone red curb can appear in both files; counts in a view summary can include both."
+        "Hydrant and bus zone red curb is estimated from a rule (basis = estimated). The posted sign and the paint govern.",
+        "32 mi of records with no curb line within 15 ft are held in a review file and not drawn."
       ],
       "width": 3.0
     },
@@ -1666,17 +1639,17 @@
       "geom": "line",
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r1/pasadena_curb_markings_curbline.pmtiles",
           "sourceLayer": "pasadena_curb_markings",
-          "minzoom": 13,
-          "maxzoom": 17,
-          "sha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
-          "bytes": 82552,
+          "minzoom": 15,
+          "maxzoom": 16,
+          "sha256": "aefd72cc90f64e14f22e5e6b2f3991f32e9a25f259222e3dd8b6a5054ad7f558",
+          "bytes": 35695,
           "bounds": [
-            -118.159013,
-            34.125582,
-            -118.075056,
-            34.180596
+            -118.1635,
+            34.1254,
+            -118.0756,
+            34.1845
           ]
         }
       ],
@@ -1699,7 +1672,7 @@
       },
       "count": 280,
       "countUnit": "features",
-      "description": "Specific-plan pilot curb colors; partial inventory",
+      "description": "Specific-plan pilot curb colours (green, yellow, white, blue), drawn on the Pasadena curb line in their own colours",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "280 records do not constitute a complete city curb inventory."
