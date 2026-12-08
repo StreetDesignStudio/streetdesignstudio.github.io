@@ -1,11 +1,11 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "cb392cd7b602606802651c8a790079b70a325672",
+  "baseline_commit": "a9f65b11f38f79884ac219d8f19a5c96c7183424",
   "purpose": "Publish downloadable agency CAD templates (.dwt, .dwg, .dxf) + 1-page Archivo Source Sheets and SHA-256 manifests for LADOT, City of Burbank, and City of Pasadena under public/downloads/cad-tools/templates/<agency>/ (ROMANS 3.25 text style, EPSG:2229 US survey feet, 38 verbatim SDS catalog marking & sign blocks, verified in two independent real DWG readers: LibreDWG dwg2dxf and LibreCAD libdxfrw dwg2dxf).",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "db33e8bba1e41f5465a6ba69acea471d4989e8459f6bbf6b00f0f0a715210e04",
+      "before": "f5be67173620a19a3911f54b5b86498dc545993fa39c51300b42be3485802165",
       "after": "$manifest"
     },
     "pipeline/build_agency_cad_templates.py": {
@@ -176,5 +176,5 @@
       ]
     }
   ],
-  "checksum": "4bc7a9f180a577baf094a68cd334a33dc281e5136c62d77156bb1bf9443e3d59"
+  "checksum": "cfc8f15b78295dfb96c8f5203aaf3539a00295877e68d65e4e29127d800474fb"
 }

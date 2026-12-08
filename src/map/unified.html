@@ -17,15 +17,15 @@
     <button id="map-reset" type="button" title="Reset place, layers, year and camera; keep your sketch">Reset map</button>
   </div>
   <section class="um-task-presets" aria-labelledby="map-task-label">
-    <span id="map-task-label" class="um-task-label">Unified feature filter</span>
+    <span id="map-task-label" class="um-task-label">Quick views</span>
     <div class="um-task-options" role="group" aria-label="Unified map feature filters">
-      <button type="button" data-map-task="concept" aria-pressed="false">Concept basemap</button>
+      <button type="button" data-map-task="concept" aria-pressed="false">Traffic base map</button>
       <button type="button" data-map-task="signals" aria-pressed="false">Traffic signals</button>
       <button type="button" data-map-task="speeds" aria-pressed="false">Speed limits &amp; observed</button>
-      <button type="button" data-map-task="traffic" aria-pressed="false">Traffic observations</button>
+      <button type="button" data-map-task="traffic" aria-pressed="false">Traffic counts</button>
       <button type="button" data-map-task="curb" aria-pressed="false">Curbs &amp; sidewalks</button>
     </div>
-    <p id="map-task-status" class="um-task-status" role="status">Choose a feature group to filter unified street data cleanly. Open Layers for individual agency sources (Advanced).</p>
+    <p id="map-task-status" class="um-task-status" role="status">Pick a quick view, or open Layers to choose.</p>
   </section>
   <div id="atlas-results" class="um-search-results" aria-live="polite"></div>
   <p id="map-status" class="um-status" role="status" hidden></p>
@@ -35,17 +35,16 @@
       <button id="fold" type="button" class="um-panel-toggle" aria-expanded="true" aria-controls="map-layer-body">Close layers</button>
       <div id="map-layer-body" class="um-layer-body">
         <div class="um-layer-search">
-          <label class="um-sr-only" for="map-layer-filter">Filter geometry and street data layers</label>
+          <label class="um-sr-only" for="map-layer-filter">Find a layer</label>
           <input id="map-layer-filter" type="search" placeholder="Find a layer…" autocomplete="off" aria-describedby="map-layer-filter-status">
           <div class="chips um-layer-actions"><button id="map-layer-filter-clear" type="button">Clear search</button><button id="map-clear-layers" type="button">Clear layers</button></div>
           <p id="map-layer-filter-status" class="key1" role="status" hidden></p>
         </div>
         <div id="legend" hidden></div>
-        <details class="sec" data-layer-family="reference" open><summary>Base map geometry</summary>
-          <p class="key1">Source geometry with its own vintage and coverage. The street-data year filter does not apply.</p>
+        <details class="sec" data-layer-family="reference" open><summary>Base map</summary>
           <div id="reference-groups"><p class="foot">Checking reference layers…</p></div>
         </details>
-        <details class="sec" data-layer-family="street"><summary>Street data (Advanced sources)</summary>
+        <details class="sec" data-layer-family="street"><summary>Counts, speeds and signals</summary>
           <div class="views" id="views" aria-label="Street data views"></div>
           <div id="data-groups"><p class="foot">Loading the source catalog…</p></div>
           <label class="since">Observation/inventory year <select id="since" aria-label="Earliest street data year"></select> onward</label>
@@ -56,7 +55,6 @@
           <p id="transit-owner" class="key1">Transit controls show one source at a time. Selecting one turns off the other stop overlay.</p>
         </details>
         <details class="sec"><summary>Sketch &amp; export</summary><div class="chips"><button id="sketch-draw" type="button" aria-pressed="false">Draw line</button><button id="sketch-undo" type="button">Undo vertex</button><button id="sketch-clear" type="button">Clear sketch</button><button id="sketch-export" type="button">GeoJSON</button></div><p id="sketch-status" class="key1">Loading sketch tools…</p><a href="%%BASE%%/map/concept/">Open concept export</a></details>
-        <p class="foot">Source snapshots have different dates and coverage. <a href="%%BASE%%/map/data/">View source details and full downloads.</a></p>
       </div>
     </aside>
     <div class="um-map-actions"><button id="map-place" type="button">Place &amp; standards</button><button id="map-cad-open" type="button" aria-controls="map-cad-panel" disabled>CAD / Workspace</button><button id="report-btn" type="button" hidden>Summarize view</button></div>
@@ -89,6 +87,6 @@
   <noscript><p>The map needs JavaScript. <a href="%%BASE%%/regions/">Browse municipal and agency standards</a> or <a href="%%BASE%%/map/data/">open source downloads</a>.</p></noscript>
 </div>
 <link rel="stylesheet" href="%%BASE%%/vendor/map/maplibre-gl.css">
-<link rel="stylesheet" href="%%BASE%%/js/map/unified.css?v=e997bc47eb0d">
+<link rel="stylesheet" href="%%BASE%%/js/map/unified.css?v=20261207cad">
 <link rel="stylesheet" href="%%BASE%%/js/map/cad-export.css">
-<script type="module" src="%%BASE%%/js/map/main.js?v=424eaee64710"></script>
+<script type="module" src="%%BASE%%/js/map/main.js?v=20261207cad"></script>

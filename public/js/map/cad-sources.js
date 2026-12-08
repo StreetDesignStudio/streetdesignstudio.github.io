@@ -9,6 +9,25 @@ const assert=(condition,message)=>{if(!condition)throw Error(message);};
 const intersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
 const intersection=(a,b)=>[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])];
 export const matchesYear=(properties,since)=>{const value=Number(properties?.year||0);return since===undefined||(Number.isFinite(value)?value:0)>=since;};
+/* The subset of map style filters the layer manifest uses, so an export holds what the map shows. */
+function filterValue(node,props){
+  if(Array.isArray(node)){
+    if(node[0]==='get')return props?.[node[1]]??null;
+    if(node[0]==='literal')return node[1];
+    if(node[0]==='to-string')return String(filterValue(node[1],props)??'');
+  }
+  return node;
+}
+export function matchesFilter(props,filter){
+  if(!Array.isArray(filter))return true;
+  const [op,...args]=filter;
+  if(op==='all')return args.every(part=>matchesFilter(props,part));
+  if(op==='any')return args.some(part=>matchesFilter(props,part));
+  if(op==='!')return !matchesFilter(props,args[0]);
+  if(op==='=='||op==='!='){const same=filterValue(args[0],props)===filterValue(args[1],props);return op==='=='?same:!same;}
+  if(op==='in'){const list=filterValue(args[1],props);return Array.isArray(list)&&list.includes(filterValue(args[0],props));}
+  return true;
+}
 const latitude=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
 export const tileBounds=(z,x,y)=>{const n=2**z;return [x/n*360-180,latitude((y+1)/n),(x+1)/n*360-180,latitude(y/n)];};
 
@@ -161,6 +180,7 @@ export async function collectCADLayers(specs,bounds,{signal,onProgress=()=>{},fe
               for(let i=0;i<layer.length;i++){
                 const raw=layer.feature(i);
                 if(!matchesYear(raw.properties,spec.since))continue;
+                if(tileSpec.filter&&!matchesFilter(raw.properties,tileSpec.filter))continue;
                 const feature=tileFeature(raw,tile,bounds);if(!feature)continue;
                 budget.features++;assert(budget.features<=CAD_LIMITS.maxInputFeatures,'The selected layers contain too many map features. Choose fewer layers or a smaller area.');
                 found.push(feature);
