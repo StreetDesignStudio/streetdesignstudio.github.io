@@ -1,15 +1,15 @@
 /* Presets are explicit starting points. They never replace a restored view on load. */
 export const TASK_PRESETS={
-  concept:{label:'Traffic base map',references:['pavement_markings','markings_recon','signs','signals','curbs','curb_recon','back_sidewalk','sidewalks_recon','curb_ramps_standardized','curb_ramps_recon','driveways','driveways_recon','county_street_centerlines','red_curb'],
-    detail:'Pavement markings, signs, signals, curb line (LA + Burbank/Pasadena LINE+ARC), back of sidewalk, ramps, driveways and street names.'},
-  signals:{label:'Traffic signals',references:['county_street_centerlines'],streetIds:['county_signals','ladot_signals'],
-    detail:'Signalized intersections across LA County and LADOT.'},
-  speeds:{label:'Speed limits & observed',references:['county_street_centerlines'],groups:['speeds'],
-    detail:'Posted speed limits and observed 85th-percentile speed records.'},
-  traffic:{label:'Traffic counts',references:['county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
-    detail:'ADT volumes, turning movement counts, speed surveys, and walk/bike counts.'},
-  curb:{label:'Curbs & sidewalks',references:['curbs','curb_recon','back_sidewalk','sidewalks_recon','driveways','driveways_recon','curb_ramps_standardized','curb_ramps_recon','ramp_inventory','osm_kerbs','pasadena_curb_markings'],
-    detail:'Curb line, true-arc corner returns, back of sidewalk, driveways and ramps. Coverage and source dates vary by place.'}
+  concept:{label:'Traffic base map',references:['pavement_markings','signs','signals','curbs','osm_kerbs','back_sidewalk','curb_ramps_standardized','driveways','red_curb','pasadena_curb_markings','street_names','county_street_centerlines'],
+    detail:'Pavement markings, signs, signals, curb line, back of sidewalk, ramps, driveways, red curb and street names.'},
+  signals:{label:'Traffic signals',references:['signals','street_names','county_street_centerlines'],streetIds:['socal_intersection_control'],
+    detail:'Signals and intersection control across the seven counties.'},
+  speeds:{label:'Speed limits & observed',references:['street_names','county_street_centerlines'],groups:['speeds'],
+    detail:'Observed 85th percentile speed records.'},
+  traffic:{label:'Traffic counts',references:['street_names','county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
+    detail:'Daily volumes, turning movement counts, speed surveys, and walk and bike counts.'},
+  curb:{label:'Curbs & sidewalks',references:['curbs','osm_kerbs','back_sidewalk','driveways','curb_ramps_standardized','red_curb','pasadena_curb_markings','street_names'],
+    detail:'Curb line, back of sidewalk, driveways, ramps and red curb. Coverage and source dates vary by place.'}
 };
 
 export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,referenceReady=()=>false}={}){
@@ -58,7 +58,7 @@ export function setupMapTaskPresets({root,layers,references,setQuery}){
     };
   }
   const changed=event=>{
-    if(event.target?.closest('[data-dl],[data-view],[data-ref-layer],#map-clear-layers,#map-reset'))queueMicrotask(sync);
+    if(event.target?.closest('[data-row-toggle],[data-part],[data-group-toggle],[data-dl],[data-view],[data-ref-layer],#map-clear-layers,#map-reset'))queueMicrotask(sync);
   };
   const restored=()=>queueMicrotask(sync);
   root.addEventListener('click',changed);root.addEventListener('change',changed);window.addEventListener('popstate',restored);

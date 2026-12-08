@@ -37,7 +37,7 @@ test('loading task presets leaves shared and manually selected layers unchanged'
 
 test('an explicit concept choice changes only the requested layer sets and preserves camera/context/year',()=>{
   const f=fixture();f.choose('concept');
-  assert.deepEqual(f.state,{street:[],reference:['curbs','back_sidewalk','driveways','county_street_centerlines']});
+  assert.deepEqual(f.state,{street:[],reference:['curbs','osm_kerbs','back_sidewalk','driveways','pasadena_curb_markings','county_street_centerlines']});
   for(const [key,value] of Object.entries({city:'0656000',since:'2024',b:'aerial',stops:'atlas',retained:'keep'}))assert.equal(location.searchParams.get(key),value);
   assert.equal(location.hash,'#17/34.14/-118.15');assert.deepEqual(f.history,[{state:{saved:true},type:'push'}]);
   assert.equal(f.buttons[0].attributes['aria-pressed'],'true');f.dispose();

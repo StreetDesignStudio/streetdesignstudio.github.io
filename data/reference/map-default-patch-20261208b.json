@@ -1,0 +1,18 @@
+[
+ {
+  "paths": [
+   "map/index.html"
+  ],
+  "before": "/js/map/unified.css?v=20261208rows",
+  "after": "/js/map/unified.css?v=20261208b",
+  "expectedCount": 1
+ },
+ {
+  "paths": [
+   "map/index.html"
+  ],
+  "before": "/js/map/main.js?v=20261208rows",
+  "after": "/js/map/main.js?v=20261208b",
+  "expectedCount": 1
+ }
+]

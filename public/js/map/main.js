@@ -1,14 +1,15 @@
 import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js?v=20261207-cad';
+import {createDataLayers} from './layers.js?v=20261208b';
 import {createMunicipal} from './municipal.js?v=20261207-cad';
-import {createReferenceLayers} from './reference-layers.js?v=20261207-cad';
-import {setupLayerFilter} from './layer-filter.js';
+import {createReferenceLayers} from './reference-layers.js?v=20261208b';
+import {setupLayerFilter} from './layer-filter.js?v=20261208b';
+import {createLayerPanel} from './panel.js?v=20261208b';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
 import {createProjector} from './cad-geometry.js';
-import {setupMapTaskPresets} from './task-presets.js';
+import {setupMapTaskPresets} from './task-presets.js?v=20261208b';
 import {preloadCadSymbols} from './cad-symbols.js';
-import {preloadBlockSymbols} from './presentation.js';
+import {preloadBlockSymbols} from './presentation.js?v=20261208b';
 import {CITY_FILL} from './municipal-layers.js?v=20261207-cad';
 import {createStreetExtractor} from './street-extractor.js';
 import {createImageryAndCitywidePanel} from './imagery-panel.js';
@@ -21,7 +22,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 async function start(){
   if(!root)return;
   const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
-  let map,municipal,layers,references,cad,extractor,imageryPanel,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
+  let map,municipal,layers,references,panel,cad,extractor,imageryPanel,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
   const disposers=[];
   const rangeSources=new Set();
   const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
@@ -113,6 +114,7 @@ async function start(){
   const ctx={root,...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
     dataVersion:'20261130',
     referenceSummary:()=>references?.summarize?.()||[],
+    onLayersChanged:()=>panel?.changed(),rowName:id=>panel?.rowName(id),
     fitPadding:()=>innerWidth<760?{top:25,right:25,bottom:25,left:25}:{top:30,right:40,bottom:30,left:40},
     setBasemap:value=>setBasemap(value),
     claimTransit(owner,visible=true){
@@ -182,6 +184,8 @@ async function start(){
     });app.controllers.cad=cad;
     extractor=await createStreetExtractor(ctx,{cad});app.controllers.extractor=extractor;
     imageryPanel=await createImageryAndCitywidePanel(ctx,{setBasemap});app.controllers.imagery=imageryPanel;
+    panel=createLayerPanel(ctx,{references,layers});app.controllers.panel=panel;if(panel)disposers.push(()=>panel.destroy());
+    for(const button of root.querySelectorAll('[data-basemap]'))button.onclick=()=>setBasemap(button.dataset.basemap);
     disposers.push(setupLayerFilter(root));
     disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
     // Live Spatial Coordinate & Active-Layer HUD (WGS84 + CA State Plane Zone 5 US ft)
@@ -241,6 +245,12 @@ async function start(){
   }finally{root.inert=false;root.setAttribute('aria-busy','false');}
   function setBasemap(value){
     basemap=['local','street','aerial'].includes(value)?value:'local';$('#atlas-basemap').value=basemap;
+    for(const button of root.querySelectorAll('[data-basemap]'))button.setAttribute('aria-pressed',String(button.dataset.basemap===basemap));
+    /* Aerial is screened back so the linework stays readable on top of it. */
+    if(map){
+      if(!map.getLayer('sss-aerial-screen')&&map.getLayer('sss-basemap-anchor'))map.addLayer({id:'sss-aerial-screen',type:'background',layout:{visibility:'none'},paint:{'background-color':'#ffffff','background-opacity':.34}},'sss-basemap-anchor');
+      if(map.getLayer('sss-aerial-screen'))map.setLayoutProperty('sss-aerial-screen','visibility',basemap==='aerial'?'visible':'none');
+    }
     writeQuery({b:basemap==='local'?null:basemap});
     if(!map)return;
     if(basemap==='aerial'&&imageryPanel?.getRegistry?.()){

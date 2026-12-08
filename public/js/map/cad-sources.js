@@ -15,6 +15,8 @@ function filterValue(node,props){
     if(node[0]==='get')return props?.[node[1]]??null;
     if(node[0]==='literal')return node[1];
     if(node[0]==='to-string')return String(filterValue(node[1],props)??'');
+    if(node[0]==='coalesce'){for(const part of node.slice(1)){const value=filterValue(part,props);if(value!==null&&value!==undefined)return value;}return null;}
+    if(node[0]==='slice')return String(filterValue(node[1],props)??'').slice(node[2],node[3]);
   }
   return node;
 }
