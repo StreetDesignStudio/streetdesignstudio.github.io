@@ -1,71 +1,67 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2dac0839ec8caf6b46966cbc4b67f50773a234f0",
-  "purpose": "Map defaults and panel: the default map shows base map content only (street centerlines, signs and signals are layers to turn on), every layer that is on moves to an \"On the map\" list at the top of the panel in drawing order, sign symbols face the direction in the record and draw as a plain post where none is recorded, City of Los Angeles bus stop posts that duplicate the regional transit stops layer are no longer drawn, and all shared map modules load under one version so a deploy cannot mix old and new files.",
+  "baseline_commit": "ef7f287280e05e1edfdd181359a8c5da59675c44",
+  "purpose": "Map to CAD plan sheets: the export panel lays out north-up plan sheets over the selected area at a fixed scale (1 in = 5, 10, 20, 30, 40, 50, 100, 250 or 500 ft) on a standard landscape sheet, shows the sheet outlines on the map, and downloads basemap.dwg plus sheets.dwg with the base map attached as an external reference, or one sheets.dwg that holds the linework. Rows that only place text (street names) no longer stop a DWG export.",
   "changes": {
-    "data/reference/map-default-patch-20261208b.json": {
-      "before": null,
-      "after": "9eaa6d9f84bf6affe4cd6b5e6f55a63413519a019b71e4f2a83f727cf79db130"
-    },
     "data/reference/targeted-release.json": {
-      "before": "453b7cd24f9ba484f65f5018a60ba8edae8474a85fce54827dd0c483771b339c",
+      "before": "029e19fd5b1f15c60d4fc74dc73e4dfd59f7e7717cb2e803fd26587c8e0e93ca",
       "after": "$manifest"
     },
-    "pipeline/test_unified_map_browser.py": {
-      "before": "c547930cd7dd8df0c294cb34d5fc3e063719d4ce2684a96c87201887091fd4a8",
-      "after": "a3caa9e4572ced58aa51154bee95b0aee7e58dcac793a487655813aa6418cba1"
+    "pipeline/browser_cad/build_sheet_template.py": {
+      "before": null,
+      "after": "6a60f9075ffc0597edc2fd61b4a6da5171d1673d133959f0c45be55b2d770342"
     },
-    "public/js/map/data-utils.js": {
-      "before": "44887c7902111237e2965d57228a60eb2c09380542239b092b6f7b7b819513bb",
-      "after": "c137645099139444ee81ac9270b19c9f4deb30f0ea7bf5eddf6a0d58b493364b"
+    "pipeline/test_map_sheets.mjs": {
+      "before": null,
+      "after": "d588561aa022c2310d5d71b7f8b937599f942c50cf5a9a2eb8c5e148a9cd54a9"
     },
-    "public/js/map/layers.js": {
-      "before": "1225778da2ee6af28909c138996112327682ceb5f332c9862e29a869804d94af",
-      "after": "c0f288b56ebe40310f452b9fc5ecb5ffeaaf582c3c784f9e78750fba33882e2e"
+    "pipeline/test_unified_map_policies.mjs": {
+      "before": "d5f4cb6b5a8ff2b5435a4b450542011820794b3b5b9b719674759bf79d77ae76",
+      "after": "6bd2a6a9f7542e826263f66b5f30cfe72cb1badeb15c5515bdf6f4c89ace4b56"
     },
-    "public/js/map/main.js": {
-      "before": "2af15f96edd495a78aedb6ce9ae2e31ecddea4f9bbe218ff4bb5f235d6ac599b",
-      "after": "726c45d6673148453fcab6634031e2c079e57df574c74e1b62918e93319f7c6d"
+    "public/js/map/cad-export-worker.js": {
+      "before": "dfaebceb98dd89a48fc946c44ce91ce364295327dc1b8b20c8d947ffea8fae62",
+      "after": "8b3f72d6adc71d1036ea74506e30dc28cdfe6204f76be9fa709cb63b0faa7892"
     },
-    "public/js/map/panel.js": {
-      "before": "60409ca979a5a7392644e5cdc8601d7bf839a72d9dba24c7fd5ef251b8d098c1",
-      "after": "c924b9ab4432eed40d3e105ca0b80a48af71fbcb8d3cf07ef2698ac3d2e21ad3"
+    "public/js/map/cad-export.css": {
+      "before": "22737ae7aff09f7f216323d5cdb822dad3db45b17a0ce635dd70c45386c0e28d",
+      "after": "e452a35d5b1b1113508b0a5b18758bdbe9c6f16dca49e74a903f7a11b7810cd1"
     },
-    "public/js/map/presentation.js": {
-      "before": "97240eca828140ed1c2b09e3b51098c1c91cc55ed91cab79f85597050f51d33c",
-      "after": "29dae29e68f7dc59ab73593b20dc1ff2c1efcbc1d703fa27482a37498e869d26"
+    "public/js/map/cad-export.js": {
+      "before": "bc7aa2736fb5f6f40601b796e234cb23280bafda51956efc8df388cd6c775195",
+      "after": "5cf3c0735e82c07e32f63a42537633a711c85920ead84763d84cc60394b8d7ee"
     },
-    "public/js/map/reference-layers.js": {
-      "before": "9fc08b66a1bea39e80efd9d0fd14b6b12fbbd0825c634ee309616ec6da22f3ad",
-      "after": "4917c00f8ed3c5d4bde59a5e574153543d298b2a527865b956854256aab85230"
+    "public/js/map/sheet-dxf.js": {
+      "before": null,
+      "after": "be005b769b935640d485526f814d882e46b67c9176f552982ec3d4862b9eff3f"
     },
-    "public/js/map/unified.css": {
-      "before": "ab3a3f13f74bcfc37bb23eb25152d582dc680024d4176be2e9c75cf32a026bf4",
-      "after": "c55efea945c9e7211def7b4fbf4dae0a4b891a71bf926a99d5ae2989e7ae2fa1"
+    "public/js/map/sheet-layout.js": {
+      "before": null,
+      "after": "a3c319450f9d4bcd9cb61d65a3b19b5e20c6551b517500b8ddcbd2921f30496e"
     },
-    "src/map/unified.html": {
-      "before": "bd565d84b416c9b97479fc1b0a1ce7a78033ce9a00c455c24b3b437d7ab19c77",
-      "after": "ec59eab447e2f207e312b895a11372c8cf0f45e9c78e94634f455d8848c38fc3"
+    "public/js/map/sheet-template.js": {
+      "before": null,
+      "after": "fc5c765b8c08f6f309e4a95b9692d848db3e8f7ca8f46f33af0c8ca7226e8427"
+    },
+    "public/js/map/zip-store.js": {
+      "before": null,
+      "after": "073c281c3c6cb51e21be7d4d820bd77604370f59ab2836c85d3d2d78736cadc3"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/map/data-utils.js",
-        "public/js/map/layers.js",
-        "public/js/map/main.js",
-        "public/js/map/panel.js",
-        "public/js/map/presentation.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/unified.css"
+        "public/js/map/cad-export-worker.js",
+        "public/js/map/cad-export.css",
+        "public/js/map/cad-export.js",
+        "public/js/map/sheet-dxf.js",
+        "public/js/map/sheet-layout.js",
+        "public/js/map/sheet-template.js",
+        "public/js/map/zip-store.js"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/map-default-patch-20261208b.json"
     }
   ],
-  "checksum": "6bed21750ceaba1bbbb1fbfe65b639584953c89f65005aa8d30c71a3114c9c78"
+  "checksum": "b66ed053461e02f3467e79fa3a6f78512fda0cc17670ce1308e16935a3e03a44"
 }

@@ -223,7 +223,7 @@ test('switching away from DWG cancels selection and acquisition without stealing
   const nodes=new Map(),focus=[];
   const element=id=>{
     if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,value:'EPSG:2229',classList:{toggle(){}},
-      setAttribute(){},replaceChildren(){},focus(){focus.push(id);}});
+      setAttribute(){},replaceChildren(){},after(){},focus(){focus.push(id);}});
     return nodes.get(id);
   };
   const root={querySelector:selector=>element(selector.slice(1)),addEventListener(){},removeEventListener(){}};
