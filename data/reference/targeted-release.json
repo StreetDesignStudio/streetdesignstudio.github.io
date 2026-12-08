@@ -47,6 +47,50 @@
     "src/map/unified.html": {
       "before": "7a8859e648b2a656640b8569badbbc48cac4c838fd4db9116471e8df0f12cfb5",
       "after": "52c024eca4e06abb5de92a1988ac696de43bbe855f4e767f748588e499e7203b"
+    },
+    "pipeline/curb_recon/cad_export.py": {
+      "before": "c4de780879dc0adef10ea41ee8e9080c4010d0d41f282f8ecb9cbe3a181db242",
+      "after": "f280901c9b85e638c665bb74fc48c66d021a11233ed84c2022afb019050c8e8a"
+    },
+    "pipeline/curb_recon/detectors.py": {
+      "before": "4c1460abe9b6a8ea776377a6716d1b821720f01aee746e2543fdcf02ccc80cdd",
+      "after": "f72be2b497902d5602bd9167a5a2761bed5b342e8b53ad0621e8c09f87a29245"
+    },
+    "pipeline/curb_recon/error_audit.py": {
+      "before": null,
+      "after": "86ab88b0379644cef5128b715233436308f42a001922198837131c477ee49bd1"
+    },
+    "pipeline/curb_recon/legends_and_arrows.py": {
+      "before": null,
+      "after": "631613ec0e6d8a0e427b84ada2f90bec4dc3e65fa7cad16bfe4e7d3e05496125"
+    },
+    "pipeline/curb_recon/marking_topology.py": {
+      "before": null,
+      "after": "1e7d4d236b32f2108a09cd595460a94ab95ff03f536cddc5cb27081be1f1a765"
+    },
+    "pipeline/curb_recon/markings_and_assets.py": {
+      "before": "b1bf197298ba0d81ff8565c656cd7938b4600ce8c5230e278e3285d8cb4b19cf",
+      "after": "4510674d56588f5dd864e6f08ecd7f1071251f5831974a96fe8f09846418513c"
+    },
+    "pipeline/curb_recon/publish.py": {
+      "before": "7bce71dfcd7ddb5d0cbb4d1568896fa527beb2947fbeb8c8d0bb31be839272f5",
+      "after": "c0345c9f45427df688ed64f2331e6fb63530e6ff34b6bb78fc965878dd41075d"
+    },
+    "pipeline/curb_recon/runner.py": {
+      "before": "475616d9411d52f79f4682aaa2f3fd980be70ef5adb6b31eaf1978dc55ce93e8",
+      "after": "f4fc0226f708c17e77861e39e1f7f8a4045efa9633560c949c4def7fb9a45f1c"
+    },
+    "pipeline/curb_recon/streetview_verify.py": {
+      "before": "7737d401e5c65ea094cbe6689d843c598b25534bce53912f5b98aa931e2c42c3",
+      "after": "6f9f3dd91f7a8441528599944dea6e02199efd6973e27fc20d0da48e3bd7b171"
+    },
+    "pipeline/curb_recon/test_curb_recon.py": {
+      "before": "a38988ead095f2fe81d9b1de5d517cdaec88856a856ba2de76745c73eb723326",
+      "after": "19fc656210606c00e220f728f5ec0b3dbefffd2d1b1db63b1be5cb0805ce4cb3"
+    },
+    "pipeline/jurisdictions/base.py": {
+      "before": "1bc4ad6600cfd271fb6d7a27edaa8aa71a71dd41620fbc43d2fc52023823b422",
+      "after": "e19616b1a9b07473bcf6be07e4afe3fe35b19f12e364bfb7eefac927b5da8973"
     }
   },
   "operations": [
@@ -76,5 +120,5 @@
       "source": "data/reference/map-burpas-patch-20261208d.json"
     }
   ],
-  "checksum": "45dc7df4bcfe3558529fc758ff007b211891c7741c08b3d0c6519fc98b480afd"
+  "checksum": "8a83274e70736345da058e6e535273b2fe5cc4b77dd3e3377b07c6dde783e653"
 }
