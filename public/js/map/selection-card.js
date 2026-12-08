@@ -34,13 +34,16 @@ const compass = v => !has(v) ? '' : COMPASS[String(v).toUpperCase()] || (Number.
 const PUBLISHERS = {pavement_markings: 'LADOT records and imagery review', citywide_physical_assets: 'City of Los Angeles NavigateLA, LA Metro and imagery review', curbs: 'LA Bureau of Engineering',
   back_sidewalk: 'LA Bureau of Engineering', driveways: 'LA Bureau of Engineering', curb_ramps_standardized: 'LA Bureau of Engineering ramp inventory', ramp_inventory: 'LA Bureau of Engineering ramp inventory',
   red_curb: 'LADOT red curb records', parking_restrictions: 'LADOT parking records', street_trees: 'StreetsLA and Recreation and Parks', parcels: 'LA County Assessor parcels', parcel_labels: 'LA County Assessor parcels',
-  county_street_centerlines: 'LA County street centerlines', osm_kerbs: 'OpenStreetMap contributors', pasadena_curb_markings: 'City of Pasadena'};
+  county_street_centerlines: 'LA County street centerlines', burpas_markings: 'Los Angeles County aerial imagery', burpas_curbs: 'Los Angeles County aerial imagery',
+  burpas_back_sidewalk: 'Los Angeles County aerial imagery', burpas_curb_ramps: 'Los Angeles County aerial imagery', burpas_driveways: 'Los Angeles County aerial imagery', osm_kerbs: 'OpenStreetMap contributors', pasadena_curb_markings: 'City of Pasadena'};
 const shortDate = v => (String(v || '').match(/\d{4}-\d{2}-\d{2}|\b(?:19|20)\d{2}\b/) || [''])[0];
 /* Plain names for the kinds counted in a view summary. */
 const KINDS = {double_yellow: 'Double yellow centre lines', lane_line: 'Lane lines', limit_line: 'Stop bars', crosswalk: 'Crosswalks, ladder', crosswalk_std: 'Crosswalks, two lines', mutcd_arrow: 'Pavement arrows',
   pavement_legend: 'Pavement legends', slow_street: 'Slow streets', bus_lane: 'Bus lane streets', bikeway: 'Bikeways', lane_dim: 'Lane width dimensions', lane_dim_lbl: 'Lane width labels', curb_dim: 'Curb to curb dimensions',
   curb_dim_lbl: 'Curb to curb labels', red_curb_cited: 'Red curb', red_curb_hydrant: 'Red curb at hydrants', red_curb_bus: 'Red curb at bus zones', side: 'Driveway sides', x: 'Driveway aprons', meter: 'Metered curb',
-  tans: 'Tow away, no stopping', lbl_meter: 'Meter text', lbl_tans: 'Tow away text', lbl_sweep: 'Street sweeping text', lbl_ppd: 'Permit district text', lbl_reg: 'Regulation text', mutcd_sign: 'Signs', signpost: 'Signs'};
+  tans: 'Tow away, no stopping', lbl_meter: 'Meter text', lbl_tans: 'Tow away text', lbl_sweep: 'Street sweeping text', lbl_ppd: 'Permit district text', lbl_reg: 'Regulation text', mutcd_sign: 'Signs', signpost: 'Signs',
+  dashed_yellow: 'Broken yellow centre lines', bike_lane: 'Bike lane lines', red_curb: 'Red curb', curb_paint: 'Painted curb', curb_face: 'Curb line', curb_return: 'Curb returns', median: 'Median curbs',
+  island: 'Island curbs', back_sidewalk: 'Back of sidewalk', curb_ramp: 'Curb ramps', driveway: 'Driveways'};
 export const kindName = kind => KINDS[kind] || RAMPS[kind] || (ASSETS[kind] ? ASSETS[kind] + 's' : sentence(kind));
 
 /* Common sign codes in words (CA MUTCD). Anything else is shown by its code. */
@@ -61,6 +64,8 @@ export function signName(code) {
 /* How a published feature was established, from its provenance field. */
 export function basisOf(p) {
   const v = String(p.provenance || p.basis || p.src || p.v || '').toLowerCase();
+  if (/streetview/.test(String(p.verification || ''))) return 'Read from street-level imagery by image recognition. Not field checked.';
+  if (p.verification === 'agency_record_confirmed') return 'From an agency record, confirmed in the imagery. Not field checked.';
   if (!v) return '';
   if (/^reconstructed|estimated|rule|model/.test(v)) return 'Estimated from street width and marking rules. Not read from the pavement.';
   if (/satellite|aerial|lariac|google_maps/.test(v)) return 'Read from aerial imagery by image recognition. Not field checked.';
@@ -77,6 +82,11 @@ const ASSETS = {mutcd_sign: 'Sign', signpost: 'Sign', traffic_signal_head: 'Traf
   ev_charger: 'EV charger', railroad_crossing: 'Railroad crossing', crossing_guard: 'Crossing guard post', street_tree: 'Street tree', park_tree: 'Park tree'};
 const blockName = s => String(s || '').replace(/^CT-A24A-TYPE-/, 'Caltrans A24A Type ').replace(/-([LR])$/, ' ($1)');
 
+/* Burbank and Pasadena base map: the city, the imagery date and how sure the reading is, in words. */
+const cityOf = p => has(p.jurisdiction) ? `City of ${streetCase(p.jurisdiction)}` : '';
+const FLAGS = {partial_tree_occlusion: 'partly under trees', low_confidence: 'weak edge in the image', non_tangent: 'return does not meet the curb line smoothly', compound_arc_2: 'two-radius return'};
+const flagsOf = p => String(p.flags || '').split(',').map(f => FLAGS[f.trim()]).filter(Boolean).join(', ') || 'check against the aerial';
+const seenRows = p => [['Certainty', p.verification_state === 'probable' ? 'Probable, not confirmed' : ''], ['Image date', p.streetview_pano_date || p.img_date]];
 /* Title, sub-title and rows for a base map feature. Rows are [label, value]; empty values are dropped. */
 function describeReference(spec, p) {
   const kind = String(p.kind || ''), type = String(p.asset_type || '');
@@ -99,6 +109,20 @@ function describeReference(spec, p) {
       return {title: ASSETS[type] || sentence(type) || spec.name, sub: has(p.name) ? streetCase(p.name) : '', rows: []};
     }
     case 'curbs': case 'osm_kerbs': return {title: 'Curb line', rows: []};
+    case 'burpas_curbs': return {title: {curb_return: 'Curb return', median: 'Median curb', island: 'Island curb'}[kind] || 'Curb line', sub: cityOf(p),
+      rows: [['Radius', kind === 'curb_return' ? feet(p.radius_ft) : ''], ['Position check', p.qc_status === 'flagged' ? 'Flagged for review: ' + flagsOf(p) : ''], ...seenRows(p)]};
+    case 'burpas_back_sidewalk': return {title: 'Back of sidewalk', sub: cityOf(p), rows: [['Sidewalk width', feet(p.sidewalk_width_ft)], ...seenRows(p)]};
+    case 'burpas_curb_ramps': return {title: {diagonal_corner: 'Diagonal corner curb ramp', directional_landing: 'Directional curb ramp'}[p.ramp_type] || 'Curb ramp', sub: cityOf(p),
+      rows: [['Ramp width', feet(p.w)], ['Ramp length', feet(p.d)], ['Detectable warning', p.detectable_warning_confirmed ? 'Seen at street level' : ''], ...seenRows(p)]};
+    case 'burpas_driveways': return {title: 'Driveway', sub: cityOf(p), rows: [['Width at curb', feet(p.width_ft)], ['Depth', feet(p.depth_ft)], ...seenRows(p)]};
+    case 'burpas_markings': {
+      if (kind === 'red_curb' || kind === 'curb_paint') return {title: `${sentence(p.curb_color || 'Painted')} curb`, sub: cityOf(p), rows: [['Length', feet(p.curb_length_ft)], ['Note', 'Curb colour as seen. The posted sign governs.'], ...seenRows(p)]};
+      const twoLine = p.style === 'two-line';
+      return {title: {double_yellow: 'Double yellow centre line', dashed_yellow: 'Broken yellow centre line', lane_line: p.pattern === 'solid_white' ? 'Solid white line' : 'Lane line', limit_line: 'Stop bar',
+        crosswalk: twoLine ? 'Crosswalk, two lines' : 'Crosswalk, continental', bike_lane: 'Bike lane line', bus_lane: 'Bus lane line'}[kind] || 'Pavement marking', sub: cityOf(p),
+        rows: [['Painted width', {double_yellow: 'Two 4 in lines', dashed_yellow: '4 in', lane_line: '4 in', limit_line: '12 in', crosswalk: twoLine ? '12 in lines' : '24 in bars', bike_lane: '6 in', bus_lane: '6 in'}[kind]],
+          ['Ramp at each end', kind === 'crosswalk' && has(p.receiving_ramp_left) ? (p.receiving_ramp_left && p.receiving_ramp_right ? 'Yes' : 'Not at both ends') : ''], ...seenRows(p)]};
+    }
     case 'back_sidewalk': return {title: 'Back of sidewalk', rows: []};
     case 'curb_ramps_standardized': return {title: RAMPS[p.f] || 'Curb ramp', rows: [['Ramp width', feet(p.w)], ['Ramp length', feet(p.d)]]};
     case 'ramp_inventory': return {title: 'Curb ramp (city inventory point)', rows: []};
