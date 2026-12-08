@@ -117,9 +117,9 @@ function describeReference(spec, p) {
     case 'burpas_driveways': return {title: 'Driveway', sub: cityOf(p), rows: [['Width at curb', feet(p.width_ft)], ['Depth', feet(p.depth_ft)], ...seenRows(p)]};
     case 'burpas_markings': {
       if (kind === 'red_curb' || kind === 'curb_paint') return {title: `${sentence(p.curb_color || 'Painted')} curb`, sub: cityOf(p), rows: [['Length', feet(p.curb_length_ft)], ['Note', 'Curb colour as seen. The posted sign governs.'], ...seenRows(p)]};
-      const twoLine = p.style === 'two-line';
+      const school = p.style === 'yellow_school', twoLine = p.style === 'two-line' || school;
       return {title: {double_yellow: 'Double yellow centre line', dashed_yellow: 'Broken yellow centre line', lane_line: p.pattern === 'solid_white' ? 'Solid white line' : 'Lane line', limit_line: 'Stop bar',
-        crosswalk: twoLine ? 'Crosswalk, two lines' : 'Crosswalk, continental', bike_lane: 'Bike lane line', bus_lane: 'Bus lane line'}[kind] || 'Pavement marking', sub: cityOf(p),
+        crosswalk: school ? 'School crosswalk, yellow' : twoLine ? 'Crosswalk, two lines' : p.style === 'ladder' ? 'Crosswalk, ladder' : 'Crosswalk, continental', bike_lane: 'Bike lane line', bus_lane: 'Bus lane line'}[kind] || 'Pavement marking', sub: cityOf(p),
         rows: [['Painted width', {double_yellow: 'Two 4 in lines', dashed_yellow: '4 in', lane_line: '4 in', limit_line: '12 in', crosswalk: twoLine ? '12 in lines' : '24 in bars', bike_lane: '6 in', bus_lane: '6 in'}[kind]],
           ['Ramp at each end', kind === 'crosswalk' && has(p.receiving_ramp_left) ? (p.receiving_ramp_left && p.receiving_ramp_right ? 'Yes' : 'Not at both ends') : ''], ...seenRows(p)]};
     }

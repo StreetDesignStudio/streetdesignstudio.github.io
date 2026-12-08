@@ -132,14 +132,15 @@ const restyle = (...styles) => base => (base.tiles || []).map((t, i) => ({...t, 
 /* Burbank and Pasadena base map (edition 2026-12-08-burpas-r1): every painted line was read from the 2020 county aerial
  * and sits in one archive. Each entry is [filter, style]; the widths follow the same ground sizes as MARKINGS. */
 const kindIs = (...kinds) => kinds.length === 1 ? ['==', ['get', 'kind'], kinds[0]] : ['in', ['get', 'kind'], ['literal', kinds]];
-const SOLID = ['==', ['get', 'pattern'], 'solid_white'], TWO_LINE = ['==', ['get', 'style'], 'two-line'];
+const SOLID = ['==', ['get', 'pattern'], 'solid_white'], TWO_LINE = ['==', ['get', 'style'], 'two-line'], SCHOOL = ['==', ['get', 'style'], 'yellow_school'];
 const AERIAL_MARKINGS = [
   [kindIs('double_yellow'), MARKINGS.double_yellow],
   [kindIs('dashed_yellow'), {sub: 'Centre lines', color: INK.yellow, groundFeet: .33, minPx: .7, dasharray: [7, 10], cap: 'butt'}],
   [['all', kindIs('lane_line'), ['!', SOLID]], MARKINGS.lane_line],
   [['all', kindIs('lane_line'), SOLID], {...MARKINGS.lane_line, dasharray: null}],
   [kindIs('limit_line'), MARKINGS.limit_line],
-  [['all', kindIs('crosswalk'), ['!', TWO_LINE]], MARKINGS.crosswalk],
+  [['all', kindIs('crosswalk'), ['!', TWO_LINE], ['!', SCHOOL]], MARKINGS.crosswalk],
+  [['all', kindIs('crosswalk'), SCHOOL], {...MARKINGS.crosswalk_std, color: INK.yellow}],
   [['all', kindIs('crosswalk'), TWO_LINE], MARKINGS.crosswalk_std],
   [kindIs('bike_lane'), {sub: 'Bike lane lines', color: INK.green, groundFeet: .5, minPx: .8, cap: 'butt'}],
   [kindIs('bus_lane'), {sub: 'Bus lane lines', color: INK.red, groundFeet: .5, minPx: .8, cap: 'butt'}],
