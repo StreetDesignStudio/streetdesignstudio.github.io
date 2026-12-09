@@ -93,7 +93,8 @@ function describeReference(spec, p) {
   const kind = String(p.kind || ''), type = String(p.asset_type || '');
   switch (spec.baseId) {
     case 'pavement_markings': {
-      if (kind === 'mutcd_arrow') return {title: ARROWS[String(p.arrow_kind || '').toLowerCase()] || 'Pavement arrow', rows: [['Standard block', blockName(p.symbol)]]};
+      if (kind === 'mutcd_arrow') return {title: ARROWS[String(p.arrow_kind || '').toLowerCase().replace(/-/g, '_')] || 'Pavement arrow', rows: [['Standard block', blockName(p.symbol)],
+        ...(p.basis === 'aerial_paint_match' ? [['Source', 'Found in the paint on the 2020 county aerial'], ['Confidence', p.confidence === 'H' ? 'High' : 'Medium']] : [])]};
       if (kind === 'pavement_legend') return {title: `${String(p.label || 'Pavement').toUpperCase()} legend`, rows: []};
       if (kind === 'bus_lane') return {title: 'Bus lane street', sub: streetCase(p.street), rows: [['Hours', p.hours], ['Shown as', 'Route along the street centerline. Lane paint is not drawn yet.']]};
       if (kind === 'bikeway') return {title: {bike_path: 'Bike path', bike_lane: 'Bike lane', bike_route: 'Bike route', protected: 'Protected bike lane'}[p.bike_class] || 'Bikeway', sub: streetCase(p.street),

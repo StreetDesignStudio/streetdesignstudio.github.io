@@ -1,5 +1,5 @@
 /* Shared, provider-independent data policies. These functions do not read browser state. */
-import {FONT,textSize,iconSize,groundSize,trueZoom,SYMBOLS,INK} from './presentation.js?v=20261208h';
+import {FONT,textSize,iconSize,groundSize,trueZoom,SYMBOLS,INK} from './presentation.js?v=20261209a';
 export const cityName=place=>place.name.startsWith('San Buenaventura')?'Ventura (San Buenaventura)':place.name;
 
 /* Keep display scope separate from the unchanged producer registry and index. */

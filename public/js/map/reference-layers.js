@@ -1,8 +1,8 @@
 /* Engineering geometry is a separate reference family, never an observation-year filter. */
-import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261208h';
+import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261209a';
 import {referenceState} from './state.js';
-import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261208h';
-import {referenceCard} from './selection-card.js?v=20261208h';
+import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261209a';
+import {referenceCard} from './selection-card.js?v=20261209a';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=value=>typeof value==='string'?value:value?.name||value?.title||'';
 const DRAW_CLASS={fill:0,line:1,circle:2,symbol:3};
