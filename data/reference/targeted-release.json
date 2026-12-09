@@ -1,44 +1,64 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9e6aa6861c176943a9f4c5f18da2b42a7dc15f48",
-  "purpose": "Map: LA centre lines and lane lines move to edition 2026-12-09-lane-lines-r3 (all arterials and collectors end to end plus 250 ft of every intersection leg, local streets included). Module token 20261209d.",
+  "baseline_commit": "afd682ae790ac575c6f5f5988310f81e4a886611",
+  "purpose": "Map: lane lines, limit lines, crosswalks and lane arrows move to edition 2026-12-09-lane-lines-r4 (drafted lines on the curb datum, floating limit lines and duplicate crosswalks removed). Module token 20261209e.",
   "changes": {
-    "data/reference/map-lanelines-patch-20261209d.json": {
+    "data/reference/map-lanelines-patch-20261209e.json": {
       "before": null,
-      "after": "9105e0186e9f48e396c1a1e43f19279a3af3cebfad1257dd50ac47e72c217e3d"
+      "after": "d69f082c01827df604ae3e0d018ddd148cc7e35477dea5e49619b8c88585d4d0"
     },
     "data/reference/map/basemap-layers-20261206.json": {
-      "before": "5cc0ae94e892d4074422dc90b390b06014f902fe25207fb109dc4a7476d059db",
-      "after": "3a48af6c38f8d7a6ba28fc2387470151fc26f82468c5f33840b50b2835710c7f"
+      "before": "3a48af6c38f8d7a6ba28fc2387470151fc26f82468c5f33840b50b2835710c7f",
+      "after": "d3465eae41c1ab4a3981c95538a0662fa3c93b97fe8c74d0629ac744c9d30544"
     },
     "data/reference/targeted-release.json": {
-      "before": "00ab18e535537f8f56a0f96d6cf1c466eab0d1cdb94a0116985690590d014ded",
+      "before": "bfaa28efea6f356231d5ff0591d9c9b37b0f5d98e39946e52956f2f218baad95",
       "after": "$manifest"
     },
     "public/js/map/data-utils.js": {
-      "before": "181ef0f0ee974792e1e5cd89108f7574fd380519a62dd3f57fef71144325576a",
-      "after": "667e06f33f3b23d2d3eae2aadec6faa5e40d80488525b7162e034e583bf8f25e"
+      "before": "667e06f33f3b23d2d3eae2aadec6faa5e40d80488525b7162e034e583bf8f25e",
+      "after": "b5090941908c02bd6b7a7908025092582aefd0c49240639f63bf7ac3b1d5edbe"
     },
     "public/js/map/layers.js": {
-      "before": "fb6a00ee0f4daad39872eadbc4a63e06431937730904d4919a56f444718fd6f3",
-      "after": "c363e01b02b586a4c236eb2fa4c5f59e2746a1d955994f4d4b3c12e89cf0eae8"
+      "before": "c363e01b02b586a4c236eb2fa4c5f59e2746a1d955994f4d4b3c12e89cf0eae8",
+      "after": "e87ec4be62355f024730d29b70f0c166f50d64dff51247abb065e977bd04f62c"
     },
     "public/js/map/main.js": {
-      "before": "a9e7cee51efc5d89777fdc984ce6bb33eaf51f2b3fb59f24750daa30bc814ad1",
-      "after": "c83401d5184e3428b63b0848043e8c3dab1d2ca562322e0e9538421dbf717b1d"
+      "before": "c83401d5184e3428b63b0848043e8c3dab1d2ca562322e0e9538421dbf717b1d",
+      "after": "410dfc1c6952b6c2a2ea880e2c398de8b69e9130365c878bd88a42885cd0b45a"
     },
     "public/js/map/panel.js": {
-      "before": "8e40ef40b0af69ba629bcf142ba838a9b583638421020f248e5fe25390ec71fa",
-      "after": "0d1e5bad38b0a24b5fb4bdc8533c6aaa64149d6e4841c946ecb67495e1cc2776"
+      "before": "0d1e5bad38b0a24b5fb4bdc8533c6aaa64149d6e4841c946ecb67495e1cc2776",
+      "after": "e0c0cf63b98d2ecb3f005df28ce96fb1e563a12831e50d45cb9b9d4fe856cc80"
     },
     "public/js/map/reference-layers.js": {
-      "before": "c57e702a10d025e3666815611f5c06c090dc358cc3b28874f69f5cc60e16277e",
-      "after": "86c0d7de2a96e2673e506a5465566771871e0b779e49fe1451d4c5ddf29a1225"
+      "before": "86c0d7de2a96e2673e506a5465566771871e0b779e49fe1451d4c5ddf29a1225",
+      "after": "86df1a7bb9370769ba3a8380bd60e48cde8b755511e2c2c3339df115708b645f"
     },
     "src/map/unified.html": {
-      "before": "c5d40371c146bbc556aeafa3a507300c4246bf41f0d5866375df763701c50e62",
-      "after": "1a40334e4cff464974ffed0eee1632a073d4c796c27b06df399c4063ef8675b5"
+      "before": "1a40334e4cff464974ffed0eee1632a073d4c796c27b06df399c4063ef8675b5",
+      "after": "0822400c88253c193f1ba12f53cb0a8bc5a0ade477f51dd875c1c7eee95daa83"
+    },
+    "pipeline/lane_lines/arrows_r4.py": {
+      "before": null,
+      "after": "6abe9f0a2c28c1a8e2e7375902ce1b410e01636270b140ed45271d3519725bc4"
+    },
+    "pipeline/lane_lines/lanes_draft.py": {
+      "before": null,
+      "after": "c91729f516b5e8cfba9e6b3ca1fc7f8849995cc2eab32dbdcec0cc8e04a65a4c"
+    },
+    "pipeline/lane_lines/lanes_draft2.py": {
+      "before": null,
+      "after": "35048ba279a9d74afae0bc1b51bf9a413febfde5474ce04e5b0fcc373495b941"
+    },
+    "pipeline/lane_lines/lanes_publish_r4.py": {
+      "before": null,
+      "after": "5e9f3958ba7d6ee9075ddb127f58919e23a3e049a25765b70a92836466531321"
+    },
+    "pipeline/lane_lines/stop_xw_clean.py": {
+      "before": null,
+      "after": "8b525ffd6548fe047258211c2ad4b985863d5f3b2bdac155405d8b25bad94b32"
     }
   },
   "operations": [
@@ -63,8 +83,8 @@
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-lanelines-patch-20261209d.json"
+      "source": "data/reference/map-lanelines-patch-20261209e.json"
     }
   ],
-  "checksum": "99a513f6886a71ee5a831e2fa086ded2e9764cc63857e260467ac03d162e4e41"
+  "checksum": "d0efe9037380a6097d8fc5cd6af9ff9d4b6d4894b5837a81831507e6be473380"
 }

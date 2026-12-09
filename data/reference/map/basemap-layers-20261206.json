@@ -626,25 +626,25 @@
       "coverage": "100% incorporated City of Los Angeles",
       "count": 496089,
       "countUnit": "marking assemblies",
-      "description": "28,646 curb-to-curb verified crosswalks (27,055 raycasted to actual LA BOE curb faces at 1.5-ft LADOT S-481.0 gutter clearance; zero short crosswalks), 34,075 curb-anchored 5-ft limit lines (15,890 extended to curb), 105,455 centre and lane lines read from the 2020 aerial paint on every arterial and collector end to end and 250 ft of every intersection leg (edition 2026-12-09-lane-lines-r3), 7,417 LADOT bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 Slow Streets, 1,920 CA MUTCD lane arrows confirmed on the 2020 aerial paint (edition 2026-12-09-lane-arrows-r1), 15,354 legends, 34,312 marked-lane dims, and 99,099 PC/PT curb-to-curb dims.",
+      "description": "29,112 curb-to-curb crosswalks, duplicates removed (27,055 raycasted to actual LA BOE curb faces at 1.5-ft LADOT S-481.0 gutter clearance; zero short crosswalks), 26,020 curb-anchored 5-ft limit lines (floating ones removed), 80,648 centre and lane lines read from the 2020 aerial paint and drafted parallel to the street on every arterial and collector and 250 ft of every intersection leg (edition 2026-12-09-lane-lines-r4), 7,417 LADOT bikeways (743.9 mi), 31 bus priority lanes (41.5 mi), 173 Slow Streets, 1,920 CA MUTCD lane arrows confirmed on the 2020 aerial paint (edition 2026-12-09-lane-arrows-r1), 15,354 legends, 34,312 marked-lane dims, and 99,099 PC/PT curb-to-curb dims.",
       "license": "Publisher terms apply; original source attribution retained",
       "warnings": [
         "Crosswalks are authoritative LADOT [161]; limit lines are reconstructed from curb width and intersection control priors.",
         "Lane arrows: only arrows found in the LARIAC6 2020 aerial paint are drawn, true size from CA MUTCD Figure 3B-21(CA). Through arrows are not yet confirmed and are not drawn.",
-        "Centre lines and lane lines: only paint read from the LARIAC6 2020 aerial is drawn, on every arterial and collector end to end and 250 ft of every intersection leg, local streets included. Local streets have little lane paint, so most draw none."
+        "Centre lines and lane lines: paint read from the LARIAC6 2020 aerial, drafted parallel to the street at 0.5 ft offsets and moved onto the drawn curb datum. Where queued cars or shadow hid the paint, lines may be missing. Local streets have little lane paint, so most draw none."
       ],
       "tiles": [
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_lines_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "182dbbb18634a72ed323a35213cd35fcff96a688a7cc15bac6128befca732689",
-          "bytes": 12183156,
+          "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+          "bytes": 7300826,
           "bounds": [
             -118.668823,
             33.706063,
-            -118.152466,
+            -118.157959,
             34.325292
           ],
           "filter": [
@@ -661,16 +661,16 @@
           "cap": "butt"
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_lines_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "182dbbb18634a72ed323a35213cd35fcff96a688a7cc15bac6128befca732689",
-          "bytes": 12183156,
+          "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+          "bytes": 7300826,
           "bounds": [
             -118.668823,
             33.706063,
-            -118.152466,
+            -118.157959,
             34.325292
           ],
           "filter": [
@@ -691,16 +691,16 @@
           ]
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_lines_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "182dbbb18634a72ed323a35213cd35fcff96a688a7cc15bac6128befca732689",
-          "bytes": 12183156,
+          "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+          "bytes": 7300826,
           "bounds": [
             -118.668823,
             33.706063,
-            -118.152466,
+            -118.157959,
             34.325292
           ],
           "filter": [
@@ -717,16 +717,16 @@
           "cap": "butt"
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_lines_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "182dbbb18634a72ed323a35213cd35fcff96a688a7cc15bac6128befca732689",
-          "bytes": 12183156,
+          "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+          "bytes": 7300826,
           "bounds": [
             -118.668823,
             33.706063,
-            -118.152466,
+            -118.157959,
             34.325292
           ],
           "filter": [
@@ -758,16 +758,16 @@
           "cap": "butt"
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_lines_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "182dbbb18634a72ed323a35213cd35fcff96a688a7cc15bac6128befca732689",
-          "bytes": 12183156,
+          "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+          "bytes": 7300826,
           "bounds": [
             -118.668823,
             33.706063,
-            -118.152466,
+            -118.157959,
             34.325292
           ],
           "filter": [
@@ -795,17 +795,17 @@
           "cap": "butt"
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/stop_crosswalk_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
-          "bytes": 25044853,
+          "sha256": "ef09c40651e17a1d425e95ca3b02b9fe88714e5e0903a23262a761e191346596",
+          "bytes": 3853702,
           "bounds": [
-            -118.6682,
-            33.7058,
-            -118.1554,
-            34.3373
+            -118.668823,
+            33.706063,
+            -118.152466,
+            34.3389
           ],
           "filter": [
             "==",
@@ -821,17 +821,17 @@
           "cap": "butt"
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/stop_crosswalk_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 14,
           "maxzoom": 16,
-          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
-          "bytes": 25044853,
+          "sha256": "ef09c40651e17a1d425e95ca3b02b9fe88714e5e0903a23262a761e191346596",
+          "bytes": 3853702,
           "bounds": [
-            -118.6682,
-            33.7058,
-            -118.1554,
-            34.3373
+            -118.668823,
+            33.706063,
+            -118.152466,
+            34.3389
           ],
           "filter": [
             "==",
@@ -848,17 +848,17 @@
           "opacity": 0.85
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-06/pavement_markings.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/stop_crosswalk_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "minzoom": 15,
           "maxzoom": 16,
-          "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
-          "bytes": 25044853,
+          "sha256": "ef09c40651e17a1d425e95ca3b02b9fe88714e5e0903a23262a761e191346596",
+          "bytes": 3853702,
           "bounds": [
-            -118.6682,
-            33.7058,
-            -118.1554,
-            34.3373
+            -118.668823,
+            33.706063,
+            -118.152466,
+            34.3389
           ],
           "filter": [
             "==",
@@ -1039,18 +1039,18 @@
           "opacity": 0.88
         },
         {
-          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-arrows-r1/lane_arrows_la.pmtiles",
+          "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-09-lane-lines-r4/lane_arrows_la.pmtiles",
           "sourceLayer": "pavement_markings",
           "geom": "polygon",
           "minzoom": 16,
           "maxzoom": 16,
-          "sha256": "f8eacf2b11b6c3ef08e4a847813329a1e06ac453f1f3e5de44fdb5776f51f3dd",
-          "bytes": 1002610,
+          "sha256": "bf0cdc96cb9f60d63ff7f16827beab38ea1e90cb4af2f279ad290d4100b89826",
+          "bytes": 443253,
           "bounds": [
-            -118.6084,
-            33.7061,
-            -118.1689,
-            34.3208
+            -118.608398,
+            33.706063,
+            -118.168945,
+            34.320755
           ],
           "filter": [
             "==",
