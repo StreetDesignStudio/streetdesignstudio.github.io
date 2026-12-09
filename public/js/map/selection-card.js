@@ -86,7 +86,8 @@ const blockName = s => String(s || '').replace(/^CT-A24A-TYPE-/, 'Caltrans A24A 
 const cityOf = p => has(p.jurisdiction) ? `City of ${streetCase(p.jurisdiction)}` : '';
 const FLAGS = {partial_tree_occlusion: 'partly under trees', low_confidence: 'weak edge in the image', non_tangent: 'return does not meet the curb line smoothly', compound_arc_2: 'two-radius return'};
 const flagsOf = p => String(p.flags || '').split(',').map(f => FLAGS[f.trim()]).filter(Boolean).join(', ') || 'check against the aerial';
-const seenRows = p => [['Certainty', p.verification_state === 'probable' ? 'Probable, not confirmed' : ''], ['Image date', p.streetview_pano_date || p.img_date]];
+const seenRows = p => [['Certainty', p.verification_state === 'probable' ? 'Probable, not confirmed' : ''], ['Image date', p.streetview_pano_date || p.img_date],
+  ['Source', p.basis === 'cad_basemap' ? 'Drawn CAD base map (approved source)' : p.basis === 'aerial' && p.method === 'gap_profile' ? 'Aerial edge read to close a gap in the curb line' : '']];
 /* Title, sub-title and rows for a base map feature. Rows are [label, value]; empty values are dropped. */
 function describeReference(spec, p) {
   const kind = String(p.kind || ''), type = String(p.asset_type || '');
@@ -115,8 +116,15 @@ function describeReference(spec, p) {
     case 'burpas_curb_ramps': return {title: {diagonal_corner: 'Diagonal corner curb ramp', directional_landing: 'Directional curb ramp'}[p.ramp_type] || 'Curb ramp', sub: cityOf(p),
       rows: [['Ramp width', feet(p.w)], ['Ramp length', feet(p.d)], ['Detectable warning', p.detectable_warning_confirmed ? 'Seen at street level' : ''], ...seenRows(p)]};
     case 'burpas_driveways': return {title: 'Driveway', sub: cityOf(p), rows: [['Width at curb', feet(p.width_ft)], ['Depth', feet(p.depth_ft)], ...seenRows(p)]};
+    case 'burpas_assets': {
+      if (kind === 'mast_arm') return {title: 'Signal mast arm', sub: cityOf(p), rows: [['Length', 'Drawn at block size, not measured'], ...seenRows(p)]};
+      return {title: type === 'traffic_signal_head' && p.jurisdiction === 'pasadena' ? 'Signalized intersection' : (ASSETS[type] || sentence(type) || spec.name), sub: has(p.name) ? p.name : cityOf(p),
+        rows: [['Record date', p.record_date], ['Note', p.note], ...seenRows(p)]};
+    }
     case 'burpas_markings': {
-      if (kind === 'red_curb' || kind === 'curb_paint') return {title: `${sentence(p.curb_color || 'Painted')} curb`, sub: cityOf(p), rows: [['Length', feet(p.curb_length_ft)], ['Note', 'Curb colour as seen. The posted sign governs.'], ...seenRows(p)]};
+      if (kind === 'pavement_symbol') return {title: p.label || 'Pavement legend', sub: cityOf(p), rows: [['Standard block', blockName(p.block)], ...seenRows(p)]};
+      if (kind === 'solid_yellow') return {title: 'Solid yellow line', sub: cityOf(p), rows: [['Painted width', '4 in'], ...seenRows(p)]};
+      if (kind === 'red_curb' || kind === 'curb_paint') return {title: `${sentence(p.curb_color || 'Painted')} curb`, sub: cityOf(p), rows: [['Length', feet(p.curb_length_ft)], ['Position', p.position], ['Note', 'Curb colour as seen. The posted sign governs.'], ...seenRows(p)]};
       const school = p.style === 'yellow_school', twoLine = p.style === 'two-line' || school;
       return {title: {double_yellow: 'Double yellow centre line', dashed_yellow: 'Broken yellow centre line', lane_line: p.pattern === 'solid_white' ? 'Solid white line' : 'Lane line', limit_line: 'Stop bar',
         crosswalk: school ? 'School crosswalk, yellow' : twoLine ? 'Crosswalk, two lines' : p.style === 'ladder' ? 'Crosswalk, ladder' : 'Crosswalk, continental', bike_lane: 'Bike lane line', bus_lane: 'Bus lane line'}[kind] || 'Pavement marking', sub: cityOf(p),

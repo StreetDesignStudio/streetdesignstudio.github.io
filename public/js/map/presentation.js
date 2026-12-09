@@ -132,18 +132,22 @@ const restyle = (...styles) => base => (base.tiles || []).map((t, i) => ({...t, 
 /* Burbank and Pasadena base map (edition 2026-12-08-burpas-r1): every painted line was read from the 2020 county aerial
  * and sits in one archive. Each entry is [filter, style]; the widths follow the same ground sizes as MARKINGS. */
 const kindIs = (...kinds) => kinds.length === 1 ? ['==', ['get', 'kind'], kinds[0]] : ['in', ['get', 'kind'], ['literal', kinds]];
-const SOLID = ['==', ['get', 'pattern'], 'solid_white'], TWO_LINE = ['==', ['get', 'style'], 'two-line'], SCHOOL = ['==', ['get', 'style'], 'yellow_school'];
+const SOLID = ['==', ['get', 'pattern'], 'solid_white'], TWO_LINE = ['==', ['get', 'style'], 'two-line'], SCHOOL = ['==', ['get', 'style'], 'yellow_school'], YELLOW_BARS = ['==', ['get', 'style'], 'yellow_bars'];
 const AERIAL_MARKINGS = [
   [kindIs('double_yellow'), MARKINGS.double_yellow],
   [kindIs('dashed_yellow'), {sub: 'Centre lines', color: INK.yellow, groundFeet: .33, minPx: .7, dasharray: [7, 10], cap: 'butt'}],
   [['all', kindIs('lane_line'), ['!', SOLID]], MARKINGS.lane_line],
   [['all', kindIs('lane_line'), SOLID], {...MARKINGS.lane_line, dasharray: null}],
   [kindIs('limit_line'), MARKINGS.limit_line],
-  [['all', kindIs('crosswalk'), ['!', TWO_LINE], ['!', SCHOOL]], MARKINGS.crosswalk],
+  [kindIs('solid_yellow'), {sub: 'Centre lines', color: INK.yellow, groundFeet: .33, minPx: .7, cap: 'butt'}],
+  [['all', kindIs('crosswalk'), ['!', TWO_LINE], ['!', SCHOOL], ['!', YELLOW_BARS]], MARKINGS.crosswalk],
+  [['all', kindIs('crosswalk'), YELLOW_BARS], {...MARKINGS.crosswalk, color: INK.yellow}],
   [['all', kindIs('crosswalk'), SCHOOL], {...MARKINGS.crosswalk_std, color: INK.yellow}],
   [['all', kindIs('crosswalk'), TWO_LINE], MARKINGS.crosswalk_std],
   [kindIs('bike_lane'), {sub: 'Bike lane lines', color: INK.green, groundFeet: .5, minPx: .8, cap: 'butt'}],
   [kindIs('bus_lane'), {sub: 'Bus lane lines', color: INK.red, groundFeet: .5, minPx: .8, cap: 'butt'}],
+  /* Arrows, legends and bike symbols from the drawn CAD base map, outlined true size from the standard blocks. */
+  [kindIs('pavement_symbol'), {sub: 'Arrows and legends', color: INK.line, width: .8, minPx: .6, minzoom: 17}],
 ];
 const CURB_PAINT = {red: INK.red, yellow: INK.yellow, green: INK.green, blue: INK.blue, white: INK.faint};
 const AERIAL_CURB_PAINT = [[kindIs('red_curb', 'curb_paint'), {sub: 'Burbank and Pasadena', color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.8, zoomWidth: true, opacity: .95, minzoom: 15}]];
@@ -171,7 +175,11 @@ function assets(types, {labels = false, subs = {}} = {}) {
   return base => {
     const first = (base.tiles || [])[0]; if (!first) return [];
     const shared = {url: first.url, sourceLayer: first.sourceLayer, maxzoom: first.maxzoom, sha256: first.sha256, bytes: first.bytes, bounds: first.bounds, geom: 'point'};
-    const tiles = types.map(type => ({...shared, sub: subs[type], minzoom: 16, filter: ['==', ['get', 'asset_type'], type], symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid}));
+    /* Further archives of the same layer (Burbank and Pasadena) draw the same way; signal mast arms draw as lines. */
+    const more = (base.tiles || []).slice(1).flatMap(t => t.sourceLayer === 'signal_arms'
+      ? (types.includes('traffic_signal_head') ? [{...t, geom: 'line', sub: subs.traffic_signal_head, minzoom: 16, color: INK.line, groundFeet: .8, minPx: .8, cap: 'butt'}] : [])
+      : types.map(type => ({...t, geom: 'point', sub: subs[type], minzoom: 16, filter: ['==', ['get', 'asset_type'], type], symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid})));
+    const tiles = [...types.map(type => ({...shared, sub: subs[type], minzoom: 16, filter: ['==', ['get', 'asset_type'], type], symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid})), ...more];
     if (labels) tiles.push({...shared, minzoom: 19, labelOnly: true, labelField: 'label', textFeet: 2.5, textOffset: [0, -1.1], color: INK.text,
       filter: ['all', ['in', ['get', 'asset_type'], ['literal', types]], coded]});
     return tiles;
@@ -255,6 +263,10 @@ const REFERENCE = [
   {id: 'burpas_driveways', from: 'burpas_driveways', name: 'Driveways, Burbank and Pasadena', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'Burbank and Pasadena'})},
   {id: 'red_curb', from: 'red_curb', name: 'Red curb', tiles: redCurb},
   {id: 'burpas_curb_paint', from: 'burpas_markings', name: 'Curb paint, Burbank and Pasadena', tiles: filtered(AERIAL_CURB_PAINT)},
+  {id: 'burpas_signals', from: 'burpas_assets', name: 'Traffic signals, Burbank and Pasadena', tiles: assets(['traffic_signal_head'], {subs: {traffic_signal_head: 'Burbank and Pasadena'}})},
+  {id: 'burpas_lights', from: 'burpas_assets', name: 'Street lights, Burbank', tiles: assets(['streetlight'], {subs: {streetlight: 'Burbank'}})},
+  {id: 'burpas_poles', from: 'burpas_assets', name: 'Utility poles, Burbank', tiles: assets(['utility_pole'], {subs: {utility_pole: 'Burbank'}})},
+  {id: 'burpas_hydrants', from: 'burpas_assets', name: 'Fire hydrants, Burbank', tiles: assets(['fire_hydrant'], {subs: {fire_hydrant: 'Burbank'}})},
   {id: 'pasadena_curb_markings', from: 'pasadena_curb_markings', name: 'Curb markings, Pasadena', tiles: plain({color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.6, zoomWidth: true}, 'Pasadena curb markings')},
   {id: 'street_names', from: 'county_street_centerlines', name: 'Street names', tiles: streetNames},
   {id: 'county_street_centerlines', from: 'county_street_centerlines', name: 'Street centerlines', tiles: centerlines},
@@ -305,9 +317,9 @@ export const ROWS = [
   ]},
   {group: 'Signs and signals', rows: [
     {id: 'signs', name: 'Signs', ref: ['signs'], data: ['socal_signs'], swatch: {symbol: 'mutcd_sign'}},
-    {id: 'signals', name: 'Traffic signals', ref: ['signals'], swatch: {symbol: 'traffic_signal_head'}},
+    {id: 'signals', name: 'Traffic signals', ref: ['signals', 'burpas_signals'], swatch: {symbol: 'traffic_signal_head'}},
     {id: 'control', name: 'Intersection control', data: ['socal_intersection_control'], swatch: {symbol: 'traffic_signal_head'}},
-    {id: 'street_lights', name: 'Street lights', ref: ['street_lights'], data: ['socal_street_lights'], swatch: {symbol: 'streetlight'}},
+    {id: 'street_lights', name: 'Street lights', ref: ['street_lights', 'burpas_lights'], data: ['socal_street_lights'], swatch: {symbol: 'streetlight'}},
   ]},
   {group: 'Traffic data', rows: [
     {id: 'volumes', name: 'Traffic volumes', data: ['socal_counts_combined'], swatch: {color: '#00574A', width: 2}},
@@ -328,8 +340,8 @@ export const ROWS = [
   ]},
   {group: 'Roadside', rows: [
     {id: 'street_trees', name: 'Street trees', ref: ['street_trees'], data: ['socal_street_trees'], swatch: {symbol: 'street_tree'}},
-    {id: 'utility_poles', name: 'Utility poles', ref: ['utility_poles'], swatch: {symbol: 'utility_pole'}},
-    {id: 'hydrants', name: 'Fire hydrants', ref: ['hydrants'], swatch: {symbol: 'fire_hydrant'}},
+    {id: 'utility_poles', name: 'Utility poles', ref: ['utility_poles', 'burpas_poles'], swatch: {symbol: 'utility_pole'}},
+    {id: 'hydrants', name: 'Fire hydrants', ref: ['hydrants', 'burpas_hydrants'], swatch: {symbol: 'fire_hydrant'}},
     {id: 'drainage', name: 'Catch basins and manholes', ref: ['drainage'], swatch: {symbol: 'storm_manhole'}},
     {id: 'other_roadside', name: 'Other roadside items', ref: ['other_roadside'], swatch: {symbol: 'bollard'}},
   ]},
@@ -365,6 +377,7 @@ export const ALIASES = Object.freeze({
 export const ADDED = Object.freeze({
   pavement_markings: ['burpas_markings'], curbs: ['burpas_curbs'], back_sidewalk: ['burpas_back_sidewalk'], curb_ramps_standardized: ['burpas_curb_ramps'],
   driveways: ['burpas_driveways'], red_curb: ['burpas_curb_paint'],
+  signals: ['burpas_signals'], street_lights: ['burpas_lights'], utility_poles: ['burpas_poles'], hydrants: ['burpas_hydrants'],
 });
 const REF_ON = new Set(ROWS.flatMap(g => g.rows).filter(r => r.on).flatMap(r => (r.ref || []).filter(id => !(r.off || []).includes(id))));
 export const DEFAULT_ON = REFERENCE.filter(i => REF_ON.has(i.id)).map(i => i.id);
