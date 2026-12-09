@@ -1,4 +1,4 @@
-"""Burbank and Pasadena base map, edition 2026-12-08-burpas-r4.
+"""Burbank and Pasadena base map, edition 2026-12-08-burpas-r5 (r4 plus CAD arc sweep fix).
 
 The drawn CAD base map (X-3714, downtown Burbank) replaces the aerial reads inside its corridors; outside them
 the burpas-r3 reads stay. Also: r3 arrows and legends drawn true size from the CAD blocks, red curb 0.75 ft into the
@@ -20,7 +20,7 @@ from pmtiles.tile import zxy_to_tileid, TileType, Compression
 import mapbox_vector_tile as mvt
 
 DX, DY = 3.3, 1.7
-EDITION = '2026-12-08-burpas-r4'
+EDITION = '2026-12-08-burpas-r5'
 CAD_SRC = 'Street Design Studio CAD base map X-3714 (downtown Burbank)'
 TO_LL = Transformer.from_crs(2229, 4326, always_xy=True)
 TO_SP = Transformer.from_crs(4326, 2229, always_xy=True)
@@ -92,7 +92,8 @@ def seg_pieces(e):
             from ezdxf.math import bulge_to_arc, ConstructionArc
             cen, sa, ea, rr = bulge_to_arc((x0, y0), (x1, y1), b)
             k = max(4, int(abs(th) * rr / 1.0))  # vertex every ~1 ft of arc
-            angs = np.linspace(sa, ea, k + 1) if b > 0 else np.linspace(ea, sa, k + 1)[::-1]
+            if ea < sa: ea += 2 * math.pi  # ezdxf gives a counterclockwise arc from sa to ea
+            angs = np.linspace(sa, ea, k + 1)
             arc = [(cen[0] + rr * math.cos(a) + DX, cen[1] + rr * math.sin(a) + DY) for a in angs]
             if math.dist(arc[0], (x0 + DX, y0 + DY)) > 0.01: arc = arc[::-1]
             arc[0] = (x0 + DX, y0 + DY); arc[-1] = (x1 + DX, y1 + DY)
