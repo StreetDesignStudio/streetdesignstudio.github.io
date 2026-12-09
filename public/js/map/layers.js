@@ -1,11 +1,11 @@
 /* Data layers (volumes, turning counts, speeds, walk and bike, intersection control, transit, parking), built from
    data/layers.json and data/layers/index.json. A layer added to the registry shows up here with no code change.
    Sources load only when a layer is first turned on. */
-import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js?v=20261209a';
+import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js?v=20261209b';
 import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
 import {matchCadSymbol} from './cad-symbols.js';
-import {SYMBOLS,DATA_SYMBOLS,DATA_FACING} from './presentation.js?v=20261209a';
-import {dataCard,dataSourceLine,kindName} from './selection-card.js?v=20261209a';
+import {SYMBOLS,DATA_SYMBOLS,DATA_FACING} from './presentation.js?v=20261209b';
+import {dataCard,dataSourceLine,kindName} from './selection-card.js?v=20261209b';
 export async function createDataLayers(ctx) {
   const {map, root}=ctx;
   const ownedEvents=[]; const listen=(...args)=>{map.on(...args);ownedEvents.push(args);};

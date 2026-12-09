@@ -3,7 +3,7 @@
  * by group and open to switch their parts one by one. Every row that is on sits in the "On the map" list
  * at the top of the panel, in drawing order (top row drawn on top), and can be re-ordered there. Rows that
  * are off stay in their groups below. */
-import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261209a';
+import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261209b';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v2',CLASS=['fill','line','circle','symbol'];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
