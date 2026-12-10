@@ -1,44 +1,48 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9e6aa6861c176943a9f4c5f18da2b42a7dc15f48",
-  "purpose": "Map: LA centre lines and lane lines move to edition 2026-12-09-lane-lines-r3 (all arterials and collectors end to end plus 250 ft of every intersection leg, local streets included). Module token 20261209d.",
+  "baseline_commit": "afd682ae790ac575c6f5f5988310f81e4a886611",
+  "purpose": "Map: pavement marking layers, lane and curb dimensions, markings-file bus lanes and bikeway lines, and the street extractor taken off the live map; data and code kept. Module token 20261210a.",
   "changes": {
-    "data/reference/map-lanelines-patch-20261209d.json": {
+    "data/reference/map-hide-markings-patch-20261210a.json": {
       "before": null,
-      "after": "9105e0186e9f48e396c1a1e43f19279a3af3cebfad1257dd50ac47e72c217e3d"
-    },
-    "data/reference/map/basemap-layers-20261206.json": {
-      "before": "5cc0ae94e892d4074422dc90b390b06014f902fe25207fb109dc4a7476d059db",
-      "after": "3a48af6c38f8d7a6ba28fc2387470151fc26f82468c5f33840b50b2835710c7f"
-    },
-    "data/reference/targeted-release.json": {
-      "before": "00ab18e535537f8f56a0f96d6cf1c466eab0d1cdb94a0116985690590d014ded",
-      "after": "$manifest"
+      "after": "8a49fe3b5d0d66b5d619866d3d0ae3f9af98373b344b8003e7700cbf6c31f98e"
     },
     "public/js/map/data-utils.js": {
-      "before": "181ef0f0ee974792e1e5cd89108f7574fd380519a62dd3f57fef71144325576a",
-      "after": "667e06f33f3b23d2d3eae2aadec6faa5e40d80488525b7162e034e583bf8f25e"
+      "before": "667e06f33f3b23d2d3eae2aadec6faa5e40d80488525b7162e034e583bf8f25e",
+      "after": "fdc2e87306ea60279685dc22ea8040e317f0fe8ae5c571b21f521d51b382d8ca"
     },
     "public/js/map/layers.js": {
-      "before": "fb6a00ee0f4daad39872eadbc4a63e06431937730904d4919a56f444718fd6f3",
-      "after": "c363e01b02b586a4c236eb2fa4c5f59e2746a1d955994f4d4b3c12e89cf0eae8"
+      "before": "c363e01b02b586a4c236eb2fa4c5f59e2746a1d955994f4d4b3c12e89cf0eae8",
+      "after": "26e131516aa53d811a7738d108b98d3fd512da001aa373012e8093a1ba36bb78"
     },
     "public/js/map/main.js": {
-      "before": "a9e7cee51efc5d89777fdc984ce6bb33eaf51f2b3fb59f24750daa30bc814ad1",
-      "after": "c83401d5184e3428b63b0848043e8c3dab1d2ca562322e0e9538421dbf717b1d"
+      "before": "c83401d5184e3428b63b0848043e8c3dab1d2ca562322e0e9538421dbf717b1d",
+      "after": "448fddfd9d318a2b806e63a704704f886c3755eb085beee682db302bcafb4633"
     },
     "public/js/map/panel.js": {
-      "before": "8e40ef40b0af69ba629bcf142ba838a9b583638421020f248e5fe25390ec71fa",
-      "after": "0d1e5bad38b0a24b5fb4bdc8533c6aaa64149d6e4841c946ecb67495e1cc2776"
+      "before": "0d1e5bad38b0a24b5fb4bdc8533c6aaa64149d6e4841c946ecb67495e1cc2776",
+      "after": "6c0d27c565e37872a93a9dd461f888f54d6120bd6ff7618674a05be9d67b079e"
+    },
+    "public/js/map/presentation.js": {
+      "before": "02ee8ca6fe55f0a80a9ca603530a35ce9320f5f272346f7cf43abcf0c9baa0e3",
+      "after": "31261fc0d3a95e9cc90c9e86982d9aa9ec92a1b55e83a06dbf69c4506675c193"
     },
     "public/js/map/reference-layers.js": {
-      "before": "c57e702a10d025e3666815611f5c06c090dc358cc3b28874f69f5cc60e16277e",
-      "after": "86c0d7de2a96e2673e506a5465566771871e0b779e49fe1451d4c5ddf29a1225"
+      "before": "86c0d7de2a96e2673e506a5465566771871e0b779e49fe1451d4c5ddf29a1225",
+      "after": "f177f05d21ca1ca614e574e13f1d5871ebaf40d7fd26bf8031bdbad4b87b2699"
+    },
+    "public/js/map/task-presets.js": {
+      "before": "4ef8a3a7f0c7875786fa31073798c076394824f2ed07fe8e6d6eb8f4298a9ce8",
+      "after": "642378707b39f8759d08ab9776bda4136326983088162d52423274acdeb5fdbe"
     },
     "src/map/unified.html": {
-      "before": "c5d40371c146bbc556aeafa3a507300c4246bf41f0d5866375df763701c50e62",
-      "after": "1a40334e4cff464974ffed0eee1632a073d4c796c27b06df399c4063ef8675b5"
+      "before": "1a40334e4cff464974ffed0eee1632a073d4c796c27b06df399c4063ef8675b5",
+      "after": "512500dbc0d4cacfd0b4dd84de1f6176bce5f12d6105368d864fb25d5bd1ebbf"
+    },
+    "data/reference/targeted-release.json": {
+      "before": "bfaa28efea6f356231d5ff0591d9c9b37b0f5d98e39946e52956f2f218baad95",
+      "after": "$manifest"
     }
   },
   "operations": [
@@ -49,22 +53,15 @@
         "public/js/map/layers.js",
         "public/js/map/main.js",
         "public/js/map/panel.js",
-        "public/js/map/reference-layers.js"
-      ]
-    },
-    {
-      "type": "copy_files",
-      "files": [
-        {
-          "source": "data/reference/map/basemap-layers-20261206.json",
-          "path": "data/basemap-layers.json"
-        }
+        "public/js/map/presentation.js",
+        "public/js/map/reference-layers.js",
+        "public/js/map/task-presets.js"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-lanelines-patch-20261209d.json"
+      "source": "data/reference/map-hide-markings-patch-20261210a.json"
     }
   ],
-  "checksum": "99a513f6886a71ee5a831e2fa086ded2e9764cc63857e260467ac03d162e4e41"
+  "checksum": "3e80928eacc271c7c4fc14e278e5c4609a07e2270bb7efa8d4213c5fe19d8abe"
 }
