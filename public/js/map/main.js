@@ -1,17 +1,16 @@
 import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js?v=20261209d';
+import {createDataLayers} from './layers.js?v=20261210a';
 import {createMunicipal} from './municipal.js?v=20261207-cad';
-import {createReferenceLayers} from './reference-layers.js?v=20261209d';
-import {setupLayerFilter} from './layer-filter.js?v=20261209d';
-import {createLayerPanel} from './panel.js?v=20261209d';
+import {createReferenceLayers} from './reference-layers.js?v=20261210a';
+import {setupLayerFilter} from './layer-filter.js?v=20261210a';
+import {createLayerPanel} from './panel.js?v=20261210a';
 import {prepareArchive} from './range-source.js';
 import {createCADExport} from './cad-export.js';
 import {createProjector} from './cad-geometry.js';
-import {setupMapTaskPresets} from './task-presets.js?v=20261209d';
+import {setupMapTaskPresets} from './task-presets.js?v=20261210a';
 import {preloadCadSymbols} from './cad-symbols.js';
-import {preloadBlockSymbols} from './presentation.js?v=20261209d';
+import {preloadBlockSymbols} from './presentation.js?v=20261210a';
 import {CITY_FILL} from './municipal-layers.js?v=20261207-cad';
-import {createStreetExtractor} from './street-extractor.js';
 import {createImageryAndCitywidePanel} from './imagery-panel.js';
 
 const root=document.querySelector('[data-unified-map]');
@@ -182,7 +181,7 @@ async function start(){
       getContextLayers:(bounds,options)=>municipal?.getExportLayers(bounds,options)||{layers:[],transferBytes:0},
       getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
     });app.controllers.cad=cad;
-    extractor=await createStreetExtractor(ctx,{cad});app.controllers.extractor=extractor;
+    /* Street extractor (lane and crosswalk paint reader) is off the live map since 2026-12-10; the module is kept. */
     imageryPanel=await createImageryAndCitywidePanel(ctx,{setBasemap});app.controllers.imagery=imageryPanel;
     panel=createLayerPanel(ctx,{references,layers});app.controllers.panel=panel;if(panel)disposers.push(()=>panel.destroy());
     for(const button of root.querySelectorAll('[data-basemap]'))button.onclick=()=>setBasemap(button.dataset.basemap);
