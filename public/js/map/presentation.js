@@ -302,11 +302,15 @@ export const NOT_SHOWN = Object.freeze({
   block_areas: 'Culver City only; parcel lines carry the same edges',
 });
 
+/* Pavement marking layers (pavement_markings, burpas_markings), and the lane and curb dimensions, bus lane streets and
+ * bikeway lines published inside the markings file, are
+ * taken off the live map (2026-12-10). Their definitions above and their data stay; they come back by adding rows
+ * and emptying OFF_LIVE. */
+const OFF_LIVE = new Set(['pavement_markings', 'burpas_markings', 'dimensions', 'bus_lanes', 'bikeways']);
 /* The panel: one row per asset. `ref` are reference layers above, `data` are street data layers (data/layers.json).
  * A row turns all of its members on and off together. Its members can be switched one by one inside the row. */
 export const ROWS = [
   {group: 'Striping and curb', rows: [
-    {id: 'pavement_markings', name: 'Pavement markings', ref: ['pavement_markings', 'burpas_markings'], on: true, swatch: {color: INK.line, width: 2}},
     {id: 'curbs', name: 'Curb line', ref: ['curbs', 'burpas_curbs', 'osm_kerbs'], on: true, swatch: {color: INK.line, width: 2}},
     {id: 'back_sidewalk', name: 'Back of sidewalk', ref: ['back_sidewalk', 'burpas_back_sidewalk'], on: true, swatch: {color: INK.soft, width: 1}},
     {id: 'curb_ramps', name: 'Curb ramps', ref: ['curb_ramps_standardized', 'burpas_curb_ramps', 'ramp_inventory'], off: ['ramp_inventory'], on: true, swatch: {color: INK.mid, width: 1}},
@@ -333,8 +337,7 @@ export const ROWS = [
     {id: 'sweeping', name: 'Street sweeping', data: ['socal_street_sweeping'], swatch: {color: '#568CBB', width: 1, dash: '3 2'}},
   ]},
   {group: 'Transit and bikes', rows: [
-    {id: 'bus_lanes', name: 'Bus lanes', ref: ['bus_lanes'], swatch: {color: INK.red, width: 1, dash: '5 2'}},
-    {id: 'bikeways', name: 'Bikeways', ref: ['bikeways'], data: ['socal_bikeways'], swatch: {color: INK.green, width: 1, dash: '5 2'}},
+    {id: 'bikeways', name: 'Bikeways', data: ['socal_bikeways'], swatch: {color: INK.green, width: 1, dash: '5 2'}},
     {id: 'transit_routes', name: 'Transit routes', data: ['socal_transit_routes'], swatch: {color: '#7A4FA0', width: 2}},
     {id: 'transit_stops', name: 'Transit stops and shelters', ref: ['transit_furniture'], data: ['socal_transit_stops', 'socal_bus_shelters'], swatch: {symbol: 'bus_bench'}},
   ]},
@@ -349,9 +352,6 @@ export const ROWS = [
     {id: 'parcels', name: 'Parcel lines', ref: ['parcels'], data: ['socal_parcels'], swatch: {color: INK.faint, width: 1, dash: '5 2 2 2'}},
     {id: 'parcel_labels', name: 'Land use labels', ref: ['parcel_labels'], swatch: {text: 'Aa'}},
     {id: 'sidewalk_areas', name: 'Sidewalk areas', ref: ['alley_sidewalk_areas', 'sidewalk_inventory_areas'], swatch: {color: INK.soft, width: 1}},
-  ]},
-  {group: 'Dimensions', rows: [
-    {id: 'dimensions', name: 'Lane and curb dimensions', ref: ['dimensions'], swatch: {color: INK.blue, width: 1}},
   ]},
 ];
 /* Short names for a street data layer when it is listed inside a row next to other members. */
@@ -388,7 +388,7 @@ export function panelEntries(manifestLayers) {
   const base = new Map(manifestLayers.filter(l => l && l.id).map(l => [l.id, l])), out = [];
   const shared = new Map(); for (const item of REFERENCE) shared.set(item.from, (shared.get(item.from) || 0) + 1);
   for (const item of REFERENCE) {
-    const source = base.get(item.from); if (!source) continue;
+    const source = base.get(item.from); if (!source || OFF_LIVE.has(item.id)) continue;
     out.push({...source, id: item.id, baseId: item.from, name: item.name, publishedName: source.name || source.title || source.id,
       tiles: item.tiles(source), count: shared.get(item.from) > 1 ? undefined : source.count});
   }

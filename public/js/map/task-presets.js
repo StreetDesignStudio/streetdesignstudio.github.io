@@ -1,7 +1,7 @@
 /* Presets are explicit starting points. They never replace a restored view on load. */
 export const TASK_PRESETS={
-  concept:{label:'Traffic base map',references:['pavement_markings','signs','signals','curbs','osm_kerbs','back_sidewalk','curb_ramps_standardized','driveways','red_curb','pasadena_curb_markings','street_names','county_street_centerlines'],
-    detail:'Pavement markings, signs, signals, curb line, back of sidewalk, ramps, driveways, red curb and street names.'},
+  concept:{label:'Traffic base map',references:['signs','signals','curbs','osm_kerbs','back_sidewalk','curb_ramps_standardized','driveways','red_curb','pasadena_curb_markings','street_names','county_street_centerlines'],
+    detail:'Signs, signals, curb line, back of sidewalk, ramps, driveways, red curb and street names.'},
   signals:{label:'Traffic signals',references:['signals','street_names','county_street_centerlines'],streetIds:['socal_intersection_control'],
     detail:'Signals and intersection control across the seven counties.'},
   speeds:{label:'Speed limits & observed',references:['street_names','county_street_centerlines'],groups:['speeds'],
