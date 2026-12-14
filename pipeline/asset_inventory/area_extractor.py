@@ -399,7 +399,7 @@ def extract_map_selection(
 
     # 4. Optional Mapillary 3D Street-Level CV
     mly_res: dict[str, Any] = {"available": False, "photo_count": 0, "total_cv_features": 0, "feature_counts": {}}
-    mly_cv_feats: list[dict[str, Any]] = []
+    review_features: list[dict[str, Any]] = []
     if use_mapillary:
         mly_res = fetch_mapillary_corridor_features(tiles_z14, cl_grid, max_dist_ft=65.0, bbox=padded)
         if mly_res.get("available"):
@@ -412,7 +412,7 @@ def extract_map_selection(
                     pr = dict(nf.get("properties") or {})
                     pr["asset_type"] = atype
                     nf["properties"] = pr
-                    mly_cv_feats.append(nf)
+                    review_features.append(nf)
 
     # 5. Spatial grids for weighted control & lane priors
     def _feat_xy(f: dict[str, Any]) -> tuple[float, float] | None:
@@ -432,31 +432,9 @@ def extract_map_selection(
     transit_grid = _build_point_grid([(_feat_xy(f), f) for f in transit_dedup if _feat_xy(f)], cell_ft=300.0)
     ramps_grid = _build_point_grid([(_feat_xy(f), f) for f in ramp_pts_in if _feat_xy(f)], cell_ft=200.0)
 
-    mly_sig_grid = _build_point_grid(
-        [
-            (_feat_xy(f), {**(f.get("properties") or {}), "_xy": _feat_xy(f)})
-            for f in mly_cv_feats
-            if (f.get("properties") or {}).get("asset_type") in ("traffic_signal_head", "pedestrian_signal_equipment", "traffic_signal_cabinet")
-            and _feat_xy(f)
-        ],
-        cell_ft=200.0,
-    )
-    mly_sign_grid = _build_point_grid(
-        [
-            (_feat_xy(f), {**(f.get("properties") or {}), "_xy": _feat_xy(f)})
-            for f in mly_cv_feats
-            if (f.get("properties") or {}).get("asset_type") == "mutcd_sign" and _feat_xy(f)
-        ],
-        cell_ft=200.0,
-    )
-    mly_arrow_grid = _build_point_grid(
-        [
-            (_feat_xy(f), {**(f.get("properties") or {}), "_xy": _feat_xy(f)})
-            for f in mly_cv_feats
-            if (f.get("properties") or {}).get("asset_type") == "pavement_marking" and _feat_xy(f)
-        ],
-        cell_ft=200.0,
-    )
+    # This endpoint returns machine observations, with no independent decisions.
+    # Keep them out of control and lane priors as well as the CAD geometry.
+    pending = {"type": "FeatureCollection", "review_state": "pending", "features": review_features}
 
     curb_segs_xy = _lines_to_segments_xy(curb_lines)
     curb_grid_aerial = _build_segment_grid(curb_segs_xy, cell_ft=300.0)
@@ -498,8 +476,6 @@ def extract_map_selection(
         dom_hdg = _dominant_bearing_at(c_xy, all_cl_meta)
         stops_near = [obj for _xy, obj in _query_point_grid(c_xy, stops_grid, radius_ft=95.0, cell_ft=200.0)]
         osm_near = [obj for _xy, obj in _query_point_grid(c_xy, osm_grid, radius_ft=95.0, cell_ft=200.0)]
-        msig_near = [obj for _xy, obj in _query_point_grid(c_xy, mly_sig_grid, radius_ft=75.0, cell_ft=200.0)]
-        msign_near = [obj for _xy, obj in _query_point_grid(c_xy, mly_sign_grid, radius_ft=95.0, cell_ft=200.0)]
 
         ctrl_res = classify_intersection_control(
             c_xy,
@@ -508,8 +484,6 @@ def extract_map_selection(
             agency_signal_source=str(inter.get("_agency_signal_source") or ""),
             ladot_stop_yield_nearby=stops_near,
             osm_controls_nearby=osm_near,
-            mapillary_signals_nearby=msig_near,
-            mapillary_signs_nearby=msign_near,
             corridor_bearing_deg=dom_hdg,
         )
 
@@ -540,8 +514,6 @@ def extract_map_selection(
             spd_val = max((int((f.get("properties") or {}).get("posted") or (f.get("properties") or {}).get("speed_limit") or 0) for f in spd_near), default=0) or None
 
             tr_near = _query_point_grid(probe, transit_grid, radius_ft=90.0, cell_ft=300.0)
-            arr_near = [str(obj.get("pattern") or obj.get("marking_type") or obj.get("label") or "") for _xy, obj in _query_point_grid(probe, mly_arrow_grid, radius_ft=95.0, cell_ft=200.0)]
-            sg_near = [str(obj.get("mutcd_code") or "") for _xy, obj in _query_point_grid(probe, mly_sign_grid, radius_ft=105.0, cell_ft=200.0)]
 
             leg_priors.append(
                 build_leg_lane_prior(
@@ -559,8 +531,6 @@ def extract_map_selection(
                     tmc_left_vol=tmc_lt,
                     posted_speed_mph=spd_val,
                     has_transit_route=bool(tr_near),
-                    mapillary_arrows=arr_near,
-                    mapillary_sign_codes=sg_near,
                 )
             )
 
@@ -711,13 +681,6 @@ def extract_map_selection(
 
     # 7. Assemble canonical multi-source bundle & run full LADOT normalization + 28-invariant Inspector audit
     cv_bundles: list[dict[str, Any]] = []
-    if mly_cv_feats:
-        cv_bundles.append({
-            "source_system": "street_cv",
-            "model_name": "Mapillary-OpenSfM-3D-CV",
-            "capture_date": None,
-            "geojson": {"type": "FeatureCollection", "features": mly_cv_feats},
-        })
     aerial_cv_all = all_cw_in + aerial_mk_feats + all_rc_in
     if aerial_cv_all:
         cv_bundles.append({
@@ -777,7 +740,9 @@ def extract_map_selection(
         "intersection_control_summary": dict(sorted(ctrl_summary.items())),
         "intersections": intersections,
         "imagery_cv_summary": {
-            **_street_review(mly_res, len(mly_cv_feats)),
+            **_street_review(mly_res, len(review_features)),
+            "mapillary_review_pending": len(review_features),
+            "mapillary_candidates_approved": 0,
             "aerial_z20_tiles_processed": aerial_tiles_total,
             "aerial_z20_legs_scanned": aerial_legs_total,
             "aerial_driveways_detected": len(aerial_extra.get("driveways", [])),
@@ -800,10 +765,13 @@ def extract_map_selection(
         (od / "existing-conditions.geojson").write_text(json.dumps(result["geojson"], separators=(",", ":")), encoding="utf-8")
         (od / "existing-conditions.dxf").write_text(result["dxf"], encoding="utf-8")
         (od / "blocklab-transfer.json").write_text(json.dumps(result["blocklab"], separators=(",", ":")), encoding="utf-8")
+        if not feed_db:
+            # Private review export only. A repeat run must clear a stale candidate file.
+            (od / "mapillary-review.geojson").write_text(json.dumps(pending, separators=(",", ":")), encoding="utf-8")
         (od / "qa-report.json").write_text(json.dumps(qa_report, indent=2) + "\n", encoding="utf-8")
 
     db_manifest = None
-    if feed_db and insp_audit["passed"] and (not use_mapillary or mly_res.get("available")):
+    if feed_db and insp_audit["passed"] and not review_features and (not use_mapillary or mly_res.get("available")):
         db_manifest = upsert_extraction_into_db(
             region_slug=region_slug,
             region_name=region_name,
@@ -812,7 +780,7 @@ def extract_map_selection(
             cad_asset_count=len(result["assets"]),
             inspector_passed=bool(insp_audit["passed"]),
             inspector_invariants=int(insp_audit["invariants_total"]),
-            source_mode="python_z20_mapillary_gis_fusion" if mly_cv_feats else "python_z20_gis_fusion",
+            source_mode="python_z20_gis_fusion",
             db_root=db_root or DEFAULT_DB_ROOT,
         )
 
@@ -822,6 +790,7 @@ def extract_map_selection(
         "dxf": result["dxf"],
         "blocklab": result["blocklab"],
         "db_manifest": db_manifest,
+        "mapillary_review": pending,
     }
 
 
@@ -859,6 +828,8 @@ def main() -> None:
     coverage = qa["imagery_cv_summary"]
     if not args.no_mapillary and coverage["mapillary_status"] not in ("ok", "empty"):
         raise SystemExit("Mapillary check incomplete. Main Map DB unchanged. See qa-report.json.")
+    if coverage["mapillary_review_pending"]:
+        print("Mapillary observations await independent review. Main Map DB unchanged.")
     if res["db_manifest"]:
         t = res["db_manifest"]["totals"]
         print(f"  Fed into Main Map DB -> {t['regions']} regions, {t['intersections']} total verified intersections, {t['cad_assets']:,} CAD assets")

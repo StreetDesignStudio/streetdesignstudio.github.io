@@ -336,9 +336,12 @@ def fetch_mapillary_corridor_features(
                             }
         return best
 
-    def evidence(pr: dict[str, Any]) -> dict[str, Any]:
+    def evidence(pr: dict[str, Any], geometry: dict[str, Any]) -> dict[str, Any]:
         # A nearby camera does not establish when a specific asset was observed.
         return {"feature_id": str(pr.get("id") or ""),
+                "source_coordinates": list(geometry["coordinates"]),
+                "object_value": pr.get("value"),
+                "aligned_direction": pr.get("aligned_direction"),
                 "first_seen_at": pr.get("first_seen_at"), "last_seen_at": pr.get("last_seen_at")}
 
     # Raw sightings bucketed by asset type (before physical-spacing deduplication)
@@ -368,7 +371,7 @@ def fetch_mapillary_corridor_features(
         final_code = "SIGN-OBS" if is_unresolved else code
         attrs: dict[str, Any] = {
             "mutcd_code": final_code,
-            "mapillary_evidence": [evidence(pr)],
+            "mapillary_evidence": [evidence(pr, g)],
             "mapillary_class": val,
             "detection_source": "Mapillary Street-Level 3D CV",
             "unresolved": is_unresolved,
@@ -401,7 +404,7 @@ def fetch_mapillary_corridor_features(
         seen_ids.add(fid)
         raw_total_sightings += 1
         attrs = dict(extra)
-        attrs["mapillary_evidence"] = [evidence(pr)]
+        attrs["mapillary_evidence"] = [evidence(pr, g)]
         attrs["mapillary_class"] = val
         attrs["detection_source"] = "Mapillary Street-Level 3D CV"
         if atype == "crosswalk":
@@ -503,6 +506,7 @@ def fetch_mapillary_corridor_features(
             "source_name": "Mapillary Street-Level Imagery 3D CV",
             "capture_date": None,
             "source_system": "street_cv",
+            "review_required": True,
             "model_name": "Mapillary-OpenSfM-3D-CV",
             "geojson": {"type": "FeatureCollection", "features": feats},
         })

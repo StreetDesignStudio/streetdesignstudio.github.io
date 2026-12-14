@@ -145,6 +145,47 @@ class Integration(unittest.TestCase):
             self.assertEqual(result["mapillary_photos"], count)
             self.assertEqual(result["collection_completeness_honest_status"], label)
 
+    def test_successful_detections_are_review_only(self):
+        from pipeline.asset_inventory import area_extractor as area
+        def fetch(req, **kw):
+            return response({"data": [PHOTO] if "/images?" in req.full_url else [SIGN]})
+        with patch("urllib.request.OpenerDirector.open", side_effect=fetch):
+            sample = cv.fetch_mapillary_corridor_features([], corridor(), bbox=BBOX, token=TOKEN)
+        with patch.object(area, "RemotePMTiles", return_value=Mock(max_zoom=14)), \
+                patch.object(area, "_fetch_tiles_parallel", return_value=[]), \
+                patch.object(area, "fetch_mapillary_corridor_features", return_value=sample), \
+                patch("pipeline.asset_inventory.la_municipal_collectors.fetch_la_municipal_assets_in_bbox", return_value={}), \
+                patch("pipeline.asset_inventory.la_municipal_collectors.detect_aerial_driveways_and_arrows", return_value={}), \
+                patch.object(area, "upsert_extraction_into_db") as update, TemporaryDirectory() as tmp:
+            result = area.extract_map_selection(BBOX)
+            update.assert_not_called()
+            self.assertTrue(result["qa_report"]["inspector_audit"]["passed"])
+            self.assertEqual(result["qa_report"]["imagery_cv_summary"]["mapillary_review_pending"], 1)
+            private = area.extract_map_selection(BBOX, feed_db=False, out_dir=Path(tmp))
+            exported = json.loads((Path(tmp) / "mapillary-review.geojson").read_bytes())
+            self.assertEqual(private["mapillary_review"], exported)
+            self.assertEqual(exported["review_state"], "pending")
+            feature, = exported["features"]
+            original, = feature["properties"]["mapillary_evidence"]
+            self.assertEqual(original["source_coordinates"], POINT["coordinates"])
+            self.assertEqual(result["geojson"]["features"], [])
+            self.assertNotIn(feature["id"], str(result["blocklab"]) + result["dxf"])
+            update.assert_not_called()
+
+    def test_corridor_seeding_skips_unreviewed_or_failed_inputs(self):
+        from pipeline.asset_inventory import map_database as database
+        with TemporaryDirectory() as tmp, patch.object(database, "upsert_extraction_into_db") as upsert:
+            root = Path(tmp)
+            folder = root / "sunset-blvd"
+            folder.mkdir()
+            for report in ({"mapillary_status": "failed"}, {"mapillary_review_pending": 1},
+                           {"mapillary_3d_cv_features": 1}):
+                (folder / "qa-report.json").write_text(json.dumps({
+                    "inspector_audit": {"passed": True}, "imagery_cv_summary": report
+                }))
+                database.seed_db_from_poc(root, root / "database")
+                upsert.assert_not_called()
+
     def test_failed_request_does_not_write_to_main_database(self):
         from pipeline.asset_inventory import area_extractor as area
         failure = {"available": False, "status": "failed", "reason": "images HTTP 403", "photo_count": 0}

@@ -100,7 +100,7 @@ def _tessellate_dxf_bulge(
     return out
 
 
-def _sample_curb_xy(asset: dict[str, Any]) -> list[tuple[float, float]]:
+def _sample_curb_xy(asset: dict[str, Any], arc_lookup: dict | None = None) -> list[tuple[float, float]]:
     """Return dense XY polyline along a curb, expanding EVERY circular-arc bulge (2-vertex OR multi-vertex)."""
     g = asset.get("geometry") or {}
     if g.get("type") != "LineString" or len(g.get("coordinates", [])) < 2:
@@ -114,6 +114,15 @@ def _sample_curb_xy(asset: dict[str, Any]) -> list[tuple[float, float]]:
     for i in range(len(pts) - 1):
         b = float(bulges[i]) if i < len(bulges) and bulges[i] is not None else 0.0
         seg_pts = _tessellate_dxf_bulge(pts[i], pts[i + 1], b, steps=16)
+        if arc_lookup is not None and len(seg_pts) > 2:
+            # Keep the native DXF circle behind the sampled edges. The display
+            # radius and center in the catalog are rounded and cannot define it.
+            (ax, ay), (bx, by) = pts[i:i + 2]
+            k = (1 - b * b) / (4 * b)
+            center = ((ax + bx) / 2 - (by - ay) * k, (ay + by) / 2 + (bx - ax) * k)
+            circle = (center, dist_ft(center, pts[i]))
+            for edge in zip(seg_pts, seg_pts[1:]):
+                arc_lookup[edge] = circle
         if out:
             out.extend(seg_pts[1:])
         else:
@@ -2419,6 +2428,67 @@ def _recreate_driveways(
     return driveway_zones
 
 
+def _fit_ramp_contacts(lines, normal, index, arc_lookup):
+    """Fit the five template contacts to one unambiguous tessellated curb.
+
+    The smooth frame estimates curvature. Solve only along its normal, so the
+    standard widths, rear edge and perpendicular throat lines stay fixed.
+    """
+    lip = lines[0]
+    x, y = lip[2]
+    gx, gy = math.floor(x / index.cell_ft), math.floor(y / index.cell_ft)
+    nearby = {idx for i in range(gx - 1, gx + 2) for j in range(gy - 1, gy + 2)
+              for idx in index.grid.get((i, j), ())}
+    segments = [index.segs[i] for i in sorted(nearby)]
+    offsets = []
+    parent = None
+    circle = None
+    for x, y in lip:
+        hits = []
+        for poly, _, ax, ay, bx, by, _ in segments:
+            if not (min(ax, bx) - .35 <= x <= max(ax, bx) + .35 and
+                    min(ay, by) - .35 <= y <= max(ay, by) + .35):
+                continue
+            hit = line_intersection_2d((x, y), (x + normal[0], y + normal[1]), (ax, ay), (bx, by))
+            if hit and abs(hit[2]) <= .35 and -1e-8 <= hit[3] <= 1 + 1e-8:
+                arc = arc_lookup.get(((ax, ay), (bx, by)))
+                if arc is None:
+                    return None  # Retain the original template on lines or mixed faces.
+                (cx, cy), radius = arc
+                # Solve |P + d*n - C|² = R². Use only the nearby intersection.
+                vx, vy = x - cx, y - cy
+                dot = vx * normal[0] + vy * normal[1]
+                disc = dot * dot - (vx * vx + vy * vy - radius * radius)
+                if disc <= 0:
+                    return None
+                d = -dot + math.copysign(math.sqrt(disc), dot)
+                if abs(d) > .35:
+                    return None
+                # Reject solutions on an extension of the finite subarc.
+                qx, qy = x + normal[0] * d, y + normal[1] * d
+                along = (qx - ax) * (bx - ax) + (qy - ay) * (by - ay)
+                if not -1e-7 <= along <= (bx - ax)**2 + (by - ay)**2 + 1e-7:
+                    return None
+                if circle is not None and circle != arc:
+                    return None
+                circle = arc
+                hits.append((poly, d))
+        # Adjacent segments can share one vertex. Reject competing curb faces.
+        if not hits:
+            return None
+        if parent is None:
+            parent = hits[0][0]
+        if any(poly != parent or abs(d - hits[0][1]) > 1e-6 for poly, d in hits):
+            return None
+        offsets.append(hits[0][1])
+    if any(abs(a - b) > .01 for a, b in zip(offsets, reversed(offsets))):
+        return None
+    adjusted = {pt: (pt[0] + normal[0] * d, pt[1] + normal[1] * d)
+                for pt, d in zip(lip, offsets)}
+    # Shared endpoints in perimeter and crease lines must move together.
+    return [[adjusted.get(pt, pt) for pt in line] for line in lines], circle
+
+
 def _normalize_curb_ramps(
     assets: list[dict[str, Any]],
     curb_polylines: list[list[tuple[float, float]]],
@@ -2427,6 +2497,7 @@ def _normalize_curb_ramps(
     curb_segs: list[tuple[tuple[float, float], tuple[float, float]]] | None = None,
     curb_grid: dict[tuple[int, int], list[int]] | None = None,
     sw_grid: dict[tuple[int, int], list[int]] | None = None,
+    arc_lookup: dict | None = None,
     driveway_zones: list[dict[str, Any]] | None = None,
 ) -> None:
     """Snap every curb ramp to reach the curb face line cleanly (0.0 ft gap), clear any overlap
@@ -2443,12 +2514,6 @@ def _normalize_curb_ramps(
         curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     if sw_grid is None:
         sw_grid = _build_segment_spatial_grid(sidewalk_segments, cell_ft=60.0)
-
-    def _snap_to_curb(pt: tuple[float, float]) -> tuple[float, float]:
-        hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=14.0)
-        if hit is not None and hit[3] <= 7.5:
-            return hit[0]
-        return pt
 
     def _dist_to_curb(pt: tuple[float, float]) -> float:
         hit = _nearest_curb_projection(pt, curb_polylines, curb_segs=curb_segs, curb_grid=curb_grid, search_radius_ft=18.0)
@@ -2615,11 +2680,23 @@ def _normalize_curb_ramps(
                         rear_clearance_ft = rc_c
                         break
 
-            # Verify measured front-lip distance to actual tessellated curb arc
-            front_lip = ramp_lines[0] if ramp_lines else [p_curb]
-            max_lip_gap = max(_dist_to_curb(pt) for pt in front_lip)
-
-            a["geometry"] = {"type": "MultiLineString", "coordinates": [_to_ll(seg) for seg in ramp_lines]}
+            # Test the final contact vertices against the finite CAD arc when
+            # the whole opening belongs to one unambiguous curved curb face.
+            fitted = _fit_ramp_contacts(ramp_lines, (nx, ny), pidx, arc_lookup) if arc_lookup else None
+            if fitted and _ramp_crosses_sw(fitted[0]):
+                fitted = None
+            if fitted:
+                original_gap = max(_dist_to_curb(pt) for pt in ramp_lines[0])
+                ramp_lines, (arc_center, arc_radius) = fitted
+                p_curb = ramp_lines[0][2]
+                coords = [[[round(v, 10) for v in epsg2229_to_wgs84(*pt)] for pt in seg] for seg in ramp_lines]
+                contacts = _to_xy(coords[0])
+                max_lip_gap = max(abs(dist_ft(pt, arc_center) - arc_radius) for pt in contacts)
+                attrs["sampled_curb_gap_ft"] = round(max(_dist_to_curb(pt) for pt in contacts), 5)
+            else:
+                coords = [_to_ll(seg) for seg in ramp_lines]
+                max_lip_gap = max(_dist_to_curb(pt) for pt in _to_xy(coords[0]))
+            a["geometry"] = {"type": "MultiLineString", "coordinates": coords}
             a["centroid_xy_ft"] = (p_curb[0] + nx * (depth_ft * 0.45), p_curb[1] + ny * (depth_ft * 0.45))
             a["_curb_lip_xy"] = p_curb
             placed_ramp_pts.append(p_curb)
@@ -2634,6 +2711,9 @@ def _normalize_curb_ramps(
             attrs["curb_gap_ft"] = round(max_lip_gap, 3)
             attrs["snap_adjustment_ft"] = round_half(snap_dist)
             actions = ["curb_ramp_snapped_to_curb_line", "ladot_curb_ramp_symbol", "curb_ramp_s442_standardized_symmetric"]
+            if fitted is not None:
+                attrs["template_lip_gap_ft"] = round(original_gap, 4)
+                actions.append("curb_ramp_contacts_fitted_to_cad_arc")
             if cleared_dwy:
                 actions.append("curb_ramp_cleared_from_driveway")
             if rear_clearance_ft >= 2.0:
@@ -3071,7 +3151,8 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
         and str(a["attributes"].get("subtype") or "").lower() != "driveway"
         and not a["attributes"].get("is_driveway")
     ]
-    curb_polylines = [p for p in (_sample_curb_xy(a) for a in curb_assets) if len(p) >= 2]
+    arc_lookup: dict = {}
+    curb_polylines = [p for p in (_sample_curb_xy(a, arc_lookup) for a in curb_assets) if len(p) >= 2]
     curb_segs = _flatten_curb_segments(curb_polylines)
     curb_grid = _build_segment_spatial_grid(curb_segs, cell_ft=60.0)
     raw_curb_segs = [s for a in curb_assets for s in _polyline_segments_xy(a)]
@@ -3097,7 +3178,7 @@ def normalize_assets(reconciled_assets: list[dict[str, Any]]) -> list[dict[str, 
     )
     all_assets = [a for a in all_assets if not a.pop("_drop_invalid", False)]
     _normalize_curb_ramps(
-        all_assets, curb_polylines, sidewalk_segments,
+        all_assets, curb_polylines, sidewalk_segments, arc_lookup=arc_lookup,
         curb_segs=curb_segs, curb_grid=curb_grid, sw_grid=sw_grid, driveway_zones=driveway_zones
     )
 

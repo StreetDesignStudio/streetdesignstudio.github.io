@@ -251,6 +251,10 @@ def seed_db_from_poc(poc_root: Path | None = None, db_root: Path | None = None) 
         lats = [float(i["lat"]) for i in its if "lat" in i]
         bbox = [min(lons), min(lats), max(lons), max(lats)] if lons else [-118.55, 34.03, -118.18, 34.11]
         insp = qa.get("inspector_audit") or {}
+        review = qa.get("imagery_cv_summary") or {}
+        if (not insp.get("passed") or review.get("mapillary_status") == "failed"
+                or review.get("mapillary_review_pending") or review.get("mapillary_3d_cv_features")):
+            continue
         manifest = upsert_extraction_into_db(
             region_slug=slug,
             region_name=str(qa.get("corridor") or slug),
@@ -259,7 +263,7 @@ def seed_db_from_poc(poc_root: Path | None = None, db_root: Path | None = None) 
             cad_asset_count=int((qa.get("full_corridor_overhaul_qa") or {}).get("normalized_asset_count") or 0),
             inspector_passed=bool(insp.get("passed", False)),
             inspector_invariants=int(insp.get("invariants_total", 28)),
-            source_mode="python_z20_mapillary_gis_fusion",
+            source_mode="python_z20_gis_fusion",
             poc_url=f"/poc/?corridor={slug}",
             db_root=root,
         )

@@ -967,6 +967,9 @@ def generate_la_corridors_poc(
         mly_cv_feats: list[dict[str, Any]] = []
         if mly_res.get("available"):
             for src in mly_res.get("sources", []):
+                # Direct provider output is pending, including legacy untagged data.
+                if src.get("review_required", True):
+                    continue
                 atype = src["asset_type"]
                 for f in src["geojson"]["features"]:
                     nf = dict(f)
@@ -992,7 +995,7 @@ def generate_la_corridors_poc(
                     mly_cv_feats.append(nf)
             print(
                 f"  {cfg['name']} Mapillary Street-Level CV: {mly_res['photo_count']:,} real photos indexed, "
-                f"{mly_res['total_cv_features']:,} 3D CV assets -> {mly_res['feature_counts']}"
+                f"{mly_res['total_cv_features']:,} 3D CV candidates -> {mly_res['feature_counts']}"
             )
         else:
             print(f"  {cfg['name']} Mapillary Street-Level CV skipped: {mly_res.get('reason')}")
@@ -1486,6 +1489,8 @@ def generate_la_corridors_poc(
                 "mapillary_streetview_photos_indexed": mly_res["photo_count"] if mly_res["available"] else None,
                 "mapillary_3d_cv_features": mly_res.get("total_cv_features") if mly_res["available"] else None,
                 "mapillary_by_type": mly_res.get("feature_counts", {}),
+                "mapillary_review_pending": sum(len(src["geojson"]["features"]) for src in mly_res.get("sources", [])
+                                                if src.get("review_required", True)),
                 "aerial_z20_intersections_scanned": len(aerial_targets),
                 "aerial_z20_intersections_total": len(intersections),
                 "aerial_z20_coverage_pct": round(100.0 * len(aerial_targets) / max(1, len(intersections)), 1) if intersections else 0.0,
