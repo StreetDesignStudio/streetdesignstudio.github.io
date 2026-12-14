@@ -150,53 +150,102 @@ const AERIAL_MARKINGS = [
   [kindIs('pavement_symbol'), {sub: 'Arrows and legends', color: INK.line, width: .8, minPx: .6, minzoom: 17}],
 ];
 const CURB_PAINT = {red: INK.red, yellow: INK.yellow, green: INK.green, blue: INK.blue, white: INK.faint};
-const AERIAL_CURB_PAINT = [[kindIs('red_curb', 'curb_paint'), {sub: 'Burbank and Pasadena', color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.8, zoomWidth: true, opacity: .95, minzoom: 15}]];
+const AERIAL_CURB_PAINT = [[['all', kindIs('red_curb', 'curb_paint'), ['in', ['get', 'verification'],
+  ['literal', ['observed_aerial', 'observed_streetview', 'agency_record_confirmed', 'cad_drawn']]]],
+  {sub: 'Burbank and Pasadena', color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.8, zoomWidth: true, opacity: .95, minzoom: 15}]];
 const filtered = list => base => { const first = (base.tiles || [])[0]; return first ? list.map(([filter, style]) => ({...first, filter, ...style})) : []; };
 
-/* Sign classes by MUTCD code, so a class can be switched off inside the Signs row. A post without a code is not drawn. */
-const label = ['to-string', ['coalesce', ['get', 'label'], '']];
+/* Shared by the map and CAD. Preserve the full observations in the source downloads.
+ * An inventory date or a nearby camera does not verify an individual asset. */
+const field = key => ['upcase', ['to-string', ['coalesce', ['get', key], '']]];
+const oneOf = (key, ...values) => ['in', field(key), ['literal', values]];
+const UNCODED = ['', 'SIGN', 'GUIDE', 'D-SIGN', 'SIGN-OBS', 'SP', 'UNKNOWN', 'N/A', 'NONE', 'NULL'];
+const REVIEW = ['CONFLICT', 'CONFLICTING', 'UNCONFIRMED', 'UNVERIFIED', 'NOT_VISIBLE', 'OBSTRUCTED', 'OCCLUDED',
+  'GSV_META_ONLY', 'GSV_UNCONFIRMED', 'GSV_VEH_OCC', 'PROBABLE', 'RULE_INFERRED'];
+const eligible = ['!', ['any', ...['v', 'verification', 'verification_state'].map(key => oneOf(key, ...REVIEW)),
+  oneOf('src', 'MLY_3D_SIGN_BACK')]];
+/* Some archives carry distinct inventory and equipment statuses. Require both for
+ * County signs, even when one of them reports an active sign. A bus stop in the
+ * shelter inventory needs evidence of a shelter, not just a project priority. */
+const INVENTORY = {
+  county_signals: oneOf('STATUS', 'ACTIVE'),
+  socal_signs: ['all', oneOf('status', 'ACTIVE'), oneOf('sgn_status', 'OPERATING'), ['!', oneOf('sgn_code', ...UNCODED)]],
+  socal_street_lights: oneOf('status', 'ACTIVE'),
+  socal_intersection_control: ['all',
+    oneOf('status', '', 'OPERATING', 'EXISTING', 'N/B FLASHER', 'E & W/B FLASHERS', 'W/B FLASHER', 'S/B FLASHER'),
+    oneOf('gisstatus', '', 'ACTIVE'), oneOf('operationalstatus', '', 'OPERATIONAL')],
+  socal_street_trees: oneOf('status_text', '', 'ACTIVE'),
+  socal_parking_meters: oneOf('status', '', 'ACTIVE', 'A'),
+  socal_transit_stops: oneOf('status_code', '', 'ACTIVE'),
+  socal_bus_shelters: ['any',
+    oneOf('add_shelter_status', 'EXISTING NON-AD SHELTER', 'EXISTING AD SHELTERS IN NEED OF UPGRADES',
+      'EXISTING AD SHELTERS', 'EXISTING AD SHELTERS WITH PLANNED UPGRADES'),
+    oneOf('existing_amenities', 'AD SHELTER', 'MARV. SHLTR', 'STOP ON METRO PROPERTY (METRO SHELTER)')],
+};
+export function inventoryFilter(id) {
+  return Object.hasOwn(INVENTORY, id) ? ['all', eligible, INVENTORY[id]] : null;
+}
+
+/* Sign classes by reported code. A post by itself says nothing about its face. */
+const label = field('label');
 const starts = (...prefixes) => ['any', ...prefixes.map(p => ['==', ['slice', label, 0, p.length], p])];
-const UNCODED = ['SIGN', 'GUIDE', 'D-SIGN', 'SIGN-OBS', ''];
 const coded = ['!', ['in', label, ['literal', UNCODED]]];
 /* The code only: a long description in brackets after the code is left to the record card. */
-const SIGN_CODE = ['case', ['all', ['>', ['length', label], 14], ['>', ['index-of', ' (', label], 0]], ['slice', label, 0, ['index-of', ' (', label]], label];
+const rawLabel = ['to-string', ['coalesce', ['get', 'label'], '']];
+const SIGN_CODE = ['case', ['all', ['>', ['length', rawLabel], 14], ['>', ['index-of', ' (', rawLabel], 0]], ['slice', rawLabel, 0, ['index-of', ' (', rawLabel]], rawLabel];
+const codeIs = code => ['any', ['==', label, code], starts(code + ' ', code + '(')];
 export const SIGN_CLASSES = [
-  {sub: 'Stop signs', test: starts('R1-1', 'R1-3')},
-  {sub: 'Yield signs', test: starts('R1-2')},
-  {sub: 'Speed limit signs', test: starts('R2-')},
-  {sub: 'Turn and lane control signs', test: starts('R3-', 'R4-', 'R5-', 'R6-', 'R9-', 'R10-')},
-  {sub: 'Parking signs', test: starts('R7-', 'R8-', 'R26', 'R28', 'R30', 'R32', 'R37', 'R38')},
+  {sub: 'Stop signs', test: codeIs('R1-1')},
+  {sub: 'Yield signs', test: codeIs('R1-2')},
+  {sub: 'Speed limit signs', test: codeIs('R2-1')},
+  {sub: 'Movement and control signs', test: starts('R1-3', 'R1-5', 'R3-', 'R4-', 'R5-', 'R6-', 'R9-', 'R10-')},
+  {sub: 'Parking signs', test: starts('R7-', 'R8-', 'R26', 'R28', 'R30', 'R31', 'R32', 'R37', 'R38')},
   {sub: 'Warning signs', test: starts('W')},
   {sub: 'School signs', test: starts('S')},
 ];
-const otherSign = ['all', coded, ['!', ['any', ...SIGN_CLASSES.map(c => c.test)]]];
+const otherSign = ['!', ['any', ...SIGN_CLASSES.map(c => c.test)]];
 
-function assets(types, {labels = false, subs = {}} = {}) {
-  return base => {
-    const first = (base.tiles || [])[0]; if (!first) return [];
-    const shared = {url: first.url, sourceLayer: first.sourceLayer, maxzoom: first.maxzoom, sha256: first.sha256, bytes: first.bytes, bounds: first.bounds, geom: 'point'};
-    /* Further archives of the same layer (Burbank and Pasadena) draw the same way; signal mast arms draw as lines. */
-    const more = (base.tiles || []).slice(1).flatMap(t => t.sourceLayer === 'signal_arms'
-      ? (types.includes('traffic_signal_head') ? [{...t, geom: 'line', sub: subs.traffic_signal_head, minzoom: 16, color: INK.line, groundFeet: .8, minPx: .8, cap: 'butt'}] : [])
-      : types.map(type => ({...t, geom: 'point', sub: subs[type], minzoom: 16, filter: ['==', ['get', 'asset_type'], type], symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid})));
-    const tiles = [...types.map(type => ({...shared, sub: subs[type], minzoom: 16, filter: ['==', ['get', 'asset_type'], type], symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid})), ...more];
-    if (labels) tiles.push({...shared, minzoom: 19, labelOnly: true, labelField: 'label', textFeet: 2.5, textOffset: [0, -1.1], color: INK.text,
-      filter: ['all', ['in', ['get', 'asset_type'], ['literal', types]], coded]});
-    return tiles;
-  };
+function assets(types, {subs = {}} = {}) {
+  return base => (base.tiles || []).flatMap(t => {
+    // The other entry for the LA archive is an annotation pass over the same points.
+    if (t.labelOnly) return [];
+    if (t.sourceLayer === 'signal_arms') return types.includes('traffic_signal_head')
+      ? [{...t, geom: 'line', sub: 'Burbank mast arms', minzoom: 16, color: INK.line, groundFeet: .8, minPx: .8, cap: 'butt'}] : [];
+    return types.flatMap(type => {
+      const filter = ['==', ['get', 'asset_type'], type];
+      const tile = {...t, geom: 'point', sub: subs[type], minzoom: 16, filter, symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid};
+      if (type !== 'traffic_signal_head' || base.id !== 'burpas_assets') return [tile];
+      // Pasadena's intersection coordinates do not locate poles or individual heads.
+      const site = oneOf('asset', 'SIGNALIZED INTERSECTION');
+      return [{...tile, sub: 'Pasadena signalized intersections', filter: ['all', filter, site], symbol: null, color: INK.blue},
+        {...tile, sub: 'Burbank signal equipment', filter: ['all', filter, ['!', site]]}];
+    });
+  });
 }
 /* The sign and post block is drawn with its face line on the west side of the post, so it faces west at
  * zero rotation. Turning it clockwise by the bearing the sign faces plus 90 degrees points the face that way. */
-const COMPASS = {N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315};
+const COMPASS = {N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315,
+  NORTH: 0, NORTHEAST: 45, EAST: 90, SOUTHEAST: 135, SOUTH: 180, SOUTHWEST: 225, WEST: 270, NORTHWEST: 315,
+  'NORTH EAST': 45, 'SOUTH EAST': 135, 'SOUTH WEST': 225, 'NORTH WEST': 315};
 export const faceRotation = bearing => ['%', ['+', bearing, 90], 360];
 /* Base map sign posts: `facing` is the compass bearing the sign faces. `rot` (direction of travel the sign
  * serves, counter-clockwise from east) is accepted as well: the sign faces back along it. */
-const SIGN_HAS_FACE = ['any', ['has', 'facing'], ['has', 'rot']];
-const SIGN_FACE = ['case', ['has', 'facing'], ['to-number', ['get', 'facing'], 0], ['-', 270, ['to-number', ['get', 'rot'], 0]]];
+const numeric = key => ['number', ['get', key], -1];
+const validBearing = key => ['all', ['>=', numeric(key), 0], ['<', numeric(key), 360]];
+const SIGN_HAS_FACE = ['any', validBearing('facing'), validBearing('rot')];
+const SIGN_FACE = ['case', validBearing('facing'), numeric('facing'), ['-', 270, numeric('rot')]];
+const direction = field('sgn_dir');
+const compassBearing = ['match', direction, ...Object.entries(COMPASS).flat(), -1];
+export function signBearing(p, agency = false) {
+  const valid = v => Number.isFinite(v) && v >= 0 && v < 360;
+  if (valid(p.facing)) return p.facing;
+  if (agency) return COMPASS[String(p.sgn_dir || '').toUpperCase()] ?? null;
+  return valid(p.rot) ? (630 - p.rot) % 360 : null;
+}
 /* Street data layers that record which way a sign faces. */
 export const DATA_FACING = Object.freeze({
-  socal_signs: {has: ['in', ['get', 'sgn_dir'], ['literal', Object.keys(COMPASS)]],
-    rotate: ['match', ['get', 'sgn_dir'], ...Object.entries(COMPASS).flatMap(([k, v]) => [k, (v + 90) % 360]), 0]},
+  socal_signs: {has: ['any', validBearing('facing'), oneOf('sgn_dir', ...Object.keys(COMPASS))],
+    rotate: faceRotation(['case', validBearing('facing'), numeric('facing'), compassBearing])},
 });
 /* Signs: one block and one code label per post, by class. A post with no recorded facing draws as a plain
  * post, never as a sign facing an arbitrary way. */
@@ -235,15 +284,12 @@ function streetNames(base) {
 /* Centerlines: the county file inside Los Angeles County, the regional file everywhere else, so no street is drawn twice. */
 const centerlines = base => { const style = {color: INK.faint, width: .6, dasharray: [14, 4, 2, 4], cap: 'butt', opacity: .9};
   return [...(base.tiles || []).map(t => ({...t, ...style, sub: 'Los Angeles County'})), {...REGION_CENTERLINES, ...style, geom: 'line', minzoom: 12, sub: 'Other counties', filter: OUTSIDE_LA}]; };
-/* Red curb (edition 2026-12-08-redcurb-r1): every segment is cut from the curb line drawn on this map, so it sits on
- * the curb. LADOT red curb records draw solid. Hydrant and bus zone lengths come from a rule, not from paint or a
- * record of paint, so they draw dashed. */
-const RC_RECORD = kindIs('red_curb_cited'), RC_ESTIMATED = kindIs('red_curb_hydrant', 'red_curb_bus');
+/* Rule-derived hydrant and bus zones stay in the source download. Only the LADOT
+ * records have evidence for a red curb. Their displayed position is modeled. */
 function redCurb(base) {
   const first = (base.tiles || [])[0]; if (!first) return [];
-  const style = {color: INK.red, width: 1.8, zoomWidth: true};
-  return [{...first, ...style, opacity: .95, filter: RC_RECORD, sub: 'Red curb, LADOT records'},
-    {...first, ...style, opacity: .85, dasharray: [4, 2.5], filter: RC_ESTIMATED, sub: 'Hydrant and bus zones, estimated'}];
+  return [{...first, color: INK.red, width: 1.8, zoomWidth: true, opacity: .95, sub: 'Red curb, LADOT records',
+    filter: ['all', kindIs('red_curb_cited'), oneOf('basis', 'AGENCY_RECORD')]}];
 }
 const plain = (style, sub) => base => (Array.isArray(base.tiles) ? base.tiles : base.tiles ? [base.tiles] : []).map(t => ({...t, ...style, sub}));
 
@@ -322,7 +368,7 @@ export const ROWS = [
   {group: 'Signs and signals', rows: [
     {id: 'signs', name: 'Signs', ref: ['signs'], data: ['socal_signs'], swatch: {symbol: 'mutcd_sign'}},
     {id: 'signals', name: 'Traffic signals', ref: ['signals', 'burpas_signals'], swatch: {symbol: 'traffic_signal_head'}},
-    {id: 'control', name: 'Intersection control', data: ['socal_intersection_control'], swatch: {symbol: 'traffic_signal_head'}},
+    {id: 'control', name: 'Intersection control', data: ['socal_intersection_control'], swatch: {dot: INK.blue}},
     {id: 'street_lights', name: 'Street lights', ref: ['street_lights', 'burpas_lights'], data: ['socal_street_lights'], swatch: {symbol: 'streetlight'}},
   ]},
   {group: 'Traffic data', rows: [
@@ -389,8 +435,10 @@ export function panelEntries(manifestLayers) {
   const shared = new Map(); for (const item of REFERENCE) shared.set(item.from, (shared.get(item.from) || 0) + 1);
   for (const item of REFERENCE) {
     const source = base.get(item.from); if (!source || OFF_LIVE.has(item.id)) continue;
+    const screened = /^burpas_/.test(item.from) || ['citywide_physical_assets', 'red_curb', 'driveways', 'curb_ramps_standardized'].includes(item.from);
+    const tiles = item.tiles(source).map(t => screened ? {...t, filter: t.filter ? ['all', t.filter, eligible] : eligible} : t);
     out.push({...source, id: item.id, baseId: item.from, name: item.name, publishedName: source.name || source.title || source.id,
-      tiles: item.tiles(source), count: shared.get(item.from) > 1 ? undefined : source.count});
+      tiles, count: shared.get(item.from) > 1 || screened ? undefined : source.count});
   }
   return out;
 }

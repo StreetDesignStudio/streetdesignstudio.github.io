@@ -1,4 +1,4 @@
-import {collectCADLayers, SOURCE_LIMITS} from './cad-sources.js';
+import {collectCADLayers, SOURCE_LIMITS} from './cad-sources.js?v=20261214a';
 import {prepareDrawing,CAD_LIMITS} from './cad-geometry.js';
 import {createMapDxf} from './cad-writer.js';
 import {convertDrawing} from '../../cad-codec/engine.js';

@@ -8,14 +8,14 @@ export function setQuery(values,{push=false}={}) {
 export function hasCameraHash(hash=location.hash){return /^#(?:[0-9]+(?:\.[0-9]+)?)\/-?[0-9]+(?:\.[0-9]+)?\/-?[0-9]+(?:\.[0-9]+)?(?:\/|$)/.test(hash);}
 export function resetMapURL(href) {
   const url=new URL(href);
-  for(const key of ['city','county','issuer','topic','lat','lon','z','l','r','since','b','stops','highways','boundaries','inspect'])url.searchParams.delete(key);
+  for(const key of ['q','reach','review','city','county','issuer','topic','lat','lon','z','l','r','since','b','stops','highways','boundaries','inspect'])url.searchParams.delete(key);
   if(hasCameraHash(url.hash))url.hash='';
   return url;
 }
 export function contextState(params) {
   return {
     basemap:['local','street','aerial'].includes(params.get('b'))?params.get('b'):'local',
-    stops:params.get('stops')==='atlas'&&!(params.get('l')||'').split(',').includes('transit_stops'),
+    stops:params.get('stops')==='atlas'&&!(params.get('l')||'').split(',').some(k=>k==='transit_stops'||k==='socal_transit_stops'),
     highways:params.get('highways')==='1', boundaries:params.get('boundaries')!=='0', inspect:params.get('inspect')==='1'
   };
 }
