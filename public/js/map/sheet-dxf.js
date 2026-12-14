@@ -5,6 +5,7 @@
 // pipeline/browser_cad/build_sheet_template.py). Native DWG encoding is done by
 // cad-codec/engine.js.
 
+import {mapRecordTags} from './cad-writer.js?v=20261214c';
 import {TEMPLATE,MODEL_HANDLE,PAPER_HANDLE,LAYOUT1_HANDLE,LAYOUT_DICT_HANDLE,LAYER_TABLE_HANDLE,
   BLOCK_TABLE_HANDLE,PLOTSTYLE_HANDLE,FIRST_HANDLE} from './sheet-template.js';
 
@@ -154,7 +155,13 @@ export function createSheetDxf({title='Street Design Studio map drawing',units='
     blockSection += blockBegin(owner, name, 20, cadString(xref.path)) + blockEnd(owner);
     entities += entity({type:'insert',layer:xref.layer,name,at:[0,0]}, MODEL_HANDLE);
   }
-  for (const e of model) entities += entity(e, MODEL_HANDLE, {track:true});
+  for (const e of model) {
+    entities += entity(e, MODEL_HANDLE, {track:true});
+    if (e.mapRecord) {
+      const {feature,layerId,crs}=e.mapRecord;
+      entities += mapRecordTags(feature,layerId,crs);
+    }
+  }
 
   /* Paper space. The first layout is the active *Paper_Space block of the template, and its
    * entities live in the ENTITIES section. Later layouts are *Paper_Space0, *Paper_Space1 ... */

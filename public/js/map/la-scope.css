@@ -29,3 +29,12 @@
 @media(max-width:759px){#la-panel{width:auto;top:auto;max-height:52%}#map-la-scope [data-reach]{padding-inline:.55rem}}
 @media(max-width:575px){#map-la-scope{gap:.28rem}#map-la-scope>div{width:100%}#map-la-scope button{flex:1 0 auto;font-size:.8rem;min-height:2rem}#map-la-scope [data-reach]{padding-inline:.25rem}}
 @media print{#map-la-scope,#la-panel{display:none}}
+#la-panel .la-results button{display:block;width:100%;text-align:left;margin:.34rem 0;padding:.55rem .6rem}
+#la-panel .la-results small,#la-panel .la-metrics small{display:block;font-weight:400;font-size:.77rem;margin-top:.2rem}
+#la-panel .la-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.65rem 0}
+#la-panel .la-metrics div{padding:.55rem .65rem;border-radius:.3rem;background:#e7f1ed;color:#12483c}
+#la-panel .la-metrics strong{font-size:1.18rem;line-height:1.1;font-variant-numeric:tabular-nums}
+#la-panel .la-warning{border-left:3px solid #bf5b13;background:#fff3dc;color:#75320d;padding:.4rem .65rem}
+#la-panel .la-network details{border-top:1px solid #dfe8e5;padding:.55rem 0;font-size:.84rem}
+#la-panel .la-network summary{cursor:pointer;font-weight:600}
+#la-panel .la-ties fieldset{min-width:0;border:1px solid var(--um-line);border-radius:.3rem;margin:.45rem 0}

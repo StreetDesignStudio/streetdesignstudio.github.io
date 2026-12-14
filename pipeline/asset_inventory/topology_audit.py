@@ -274,6 +274,7 @@ def audit_geojson(
     data: dict[str, Any],
     label: str = "dataset",
     intersection_controls: list[dict[str, Any]] | None = None,
+    rejected: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     from .normalize import classify_point_zone
 
@@ -400,6 +401,8 @@ def audit_geojson(
                 touches_curb = False
         if not touches_curb:
             ramps_not_reaching_curb += 1
+            if rejected is not None:
+                rejected[r["properties"]["id"]] = "curb_ramps_not_reaching_curb"
         if lip_pt is not None and dwy_boxes:
             for db in dwy_boxes:
                 dx, dy = lip_pt[0] - db["proj"][0], lip_pt[1] - db["proj"][1]
@@ -596,15 +599,21 @@ def audit_geojson(
             if atype == "traffic_signal_cabinet":
                 if min_sig > 86.0 or any(dist_ft(pt, kp) <= 64.0 for kp in cab_pts):
                     sig_orphaned += 1
+                    if rejected is not None:
+                        rejected[p["id"]] = "signal_equipment_orphaned_midblock"
                 else:
                     cab_pts.append(pt)
             elif atype == "pedestrian_signal_equipment":
                 min_cw = min((dist_ft(pt, cp) for cp in cw_centers), default=999.0)
                 if min_sig > 86.0 and min_cw > 26.0:
                     sig_orphaned += 1
+                    if rejected is not None:
+                        rejected[p["id"]] = "signal_equipment_orphaned_midblock"
             elif atype == "traffic_signal_head":
                 if min_sig > 96.0:
                     sig_orphaned += 1
+                    if rejected is not None:
+                        rejected[p["id"]] = "signal_equipment_orphaned_midblock"
 
     # 10. Pavement symbol off-road & stacked label collision check (#22)
     sym_off_road_or_stacked = 0

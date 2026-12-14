@@ -1,17 +1,17 @@
-import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js?v=20261214a';
-import {createDataLayers} from './layers.js?v=20261214a';
-import {createMunicipal} from './municipal.js?v=20261214a';
-import {createReferenceLayers} from './reference-layers.js?v=20261214a';
+import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js?v=20261214c';
+import {createDataLayers} from './layers.js?v=20261214c';
+import {createMunicipal} from './municipal.js?v=20261214c';
+import {createReferenceLayers} from './reference-layers.js?v=20261214c';
 import {setupLayerFilter} from './layer-filter.js?v=20261210a';
-import {createLayerPanel} from './panel.js?v=20261214a';
+import {createLayerPanel} from './panel.js?v=20261214c';
 import {prepareArchive} from './range-source.js';
-import {createCADExport} from './cad-export.js?v=20261214a';
-import {createProjector} from './cad-geometry.js';
-import {setupMapTaskPresets} from './task-presets.js?v=20261214a';
+import {createCADExport} from './cad-export.js?v=20261214c';
+import {createProjector} from './cad-geometry.js?v=20261214c';
+import {setupMapTaskPresets} from './task-presets.js?v=20261214c';
 import {preloadCadSymbols} from './cad-symbols.js';
-import {preloadBlockSymbols} from './presentation.js?v=20261214a';
-import {CITY_FILL} from './municipal-layers.js?v=20261214a';
-import {setupLAScope} from './la-scope.js?v=20261214a';
+import {preloadBlockSymbols} from './presentation.js?v=20261214c';
+import {CITY_FILL} from './municipal-layers.js?v=20261214c';
+import {setupLAScope} from './la-scope.js?v=20261214c';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -90,12 +90,24 @@ async function start(){
   $('#map-reset').onclick=()=>{
     history.pushState(history.state,'',resetMapURL(location.href));restoring=true;
     try{
-      cad?.reset();stopDrawing();clearSelection();layers?.setState([]);references?.restore();municipal?.reset();
+      cad?.reset();stopDrawing();clearSelection();layers?.setState([]);references?.restore();panel?.completeSelection();municipal?.reset();
       const field=$('#map-layer-filter');field.value='';field.dispatchEvent(new Event('input'));
       $('#card').hidden=true;message(points.length?'Map reset. Your sketch is still available under Sketch & export.':'');
     }finally{restoring=false;}
   };
-  const writeQuery=(values,options)=>restoring?new URL(location.href):setQuery(values,options);
+  function writeQuery(values,options){
+    if(restoring)return new URL(location.href);
+    if(panel&&('l' in values||'r' in values))values={...values,...panel.query()};
+    return setQuery(values,options);
+  }
+  function applyPreset(selected){
+    const previous=restoring;restoring=true;
+    try{
+      layers?.setState(selected.street);
+      references?.setState(selected.reference);
+      panel?.completeSelection();
+    }finally{restoring=previous;}
+  }
   const ctx={root,getLocation:()=>locationPoint?.slice(),...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
     dataVersion:'20261130',
     onLayersChanged:()=>panel?.changed(),rowName:id=>panel?.rowName(id),
@@ -160,18 +172,18 @@ async function start(){
       createReferenceLayers(ctx).then(value=>{references=value;app.controllers.references=value;})
     ]);
     for(const result of results)if(result.status==='rejected'){console.error('Map component unavailable',result.reason);message('Some map data is unavailable. Municipal references and source downloads remain available.');}
+    panel=createLayerPanel(ctx,{references,layers});app.controllers.panel=panel;if(panel)disposers.push(()=>panel.destroy());
     cad=createCADExport(ctx,{
-      getLayers:()=>[...(references?.getExportLayers()||[]),...(layers?.getExportLayers()||[])],
+      getLayers:()=>panel?.exportLayers()||[],
       getContextLayers:(bounds,options)=>municipal?.getExportLayers(bounds,options)||{layers:[],transferBytes:0},
       getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
     });app.controllers.cad=cad;
     const onCADOpen=()=>{if(innerWidth<760)foldLayers(true);};
     $('#map-cad-open').addEventListener('click',onCADOpen);
     disposers.push(()=>$('#map-cad-open').removeEventListener('click',onCADOpen));
-    panel=createLayerPanel(ctx,{references,layers});app.controllers.panel=panel;if(panel)disposers.push(()=>panel.destroy());
     for(const button of root.querySelectorAll('[data-basemap]'))button.onclick=()=>chooseBasemap(button.dataset.basemap);
     disposers.push(setupLayerFilter(root));
-    disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
+    disposers.push(setupMapTaskPresets({root,layers,references,applyPreset,setQuery:writeQuery}));
     // Live Spatial Coordinate & Active-Layer HUD (WGS84 + CA State Plane Zone 5 US ft)
     const wsBox=$('.um-workspace');
     if(wsBox){
@@ -195,9 +207,10 @@ async function start(){
       };
       const fmtView=()=>{
         zEl.textContent='Z'+map.getZoom().toFixed(1);
-        const activeCount=(layers?.getState?.().length||0)+(references?.getState?.().length||0);
+        const activeCount=panel?.activeCount()||0;
         lEl.textContent=`${activeCount} ${activeCount===1?'layer':'layers'}`;
       };
+      ctx.onAssetCount=fmtView;
       const onHudMove=ev=>fmtCoords([ev.lngLat.lng,ev.lngLat.lat]);
       const onHudEnd=()=>{const c=map.getCenter();fmtCoords([c.lng,c.lat]);fmtView();};
       const onHudClick=()=>queueMicrotask(fmtView);
@@ -213,7 +226,7 @@ async function start(){
       onHudEnd();
       disposers.push(()=>{map.off('mousemove',onHudMove);map.off('moveend',onHudEnd);root.removeEventListener('click',onHudClick);root.removeEventListener('change',onHudClick);hud.remove();});
     }
-    const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();restorePanels();}finally{restoring=false;}};
+    const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();panel?.completeSelection(params);municipal?.restore();restorePanels();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;
     try{

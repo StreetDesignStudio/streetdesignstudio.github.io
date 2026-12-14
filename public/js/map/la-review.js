@@ -1,12 +1,32 @@
 /* Inspection drafts are private and append-only. Navigation, an image link and a
  * reviewer note each carry zero authority to move or publish an asset. */
+import {intersectionQueue} from './intersections.js?v=20261214c';
 const storageKey='sds.review.drafts.1';
 const reasons={offset_review:'Over 15 ft from mapped curb',no_local_curb_tile:'No curb tile',no_curb_in_radius:'No mapped curb within 100 ft'};
 const choices=['Unclear or blocked','Visible at source','Position differs','Possible omission','Possible duplicate','Conflicting evidence','Absent from view'];
 const toXY=xy=>xy.map(x=>Number(x.toFixed(7)));
 const coord=([x,y])=>y.toFixed(6)+', '+x.toFixed(6);
 const today=()=>new Date().toISOString().slice(0,10);
-export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}){
+// Only road-surface markings. Curb color, curb geometry, ramps and driveways
+// remain separate checks, even when inspected at the same location.
+const pavementKinds={
+  crosswalk:'Crosswalks',limit_line:'Limit lines',yield_line:'Yield lines',lane_line:'Lane lines',
+  centerline:'Centerlines',arrow:'Arrows',legend:'Legends',bike_paint:'Bike paint',
+  bus_paint:'Bus paint',hatching:'Hatching',other_paint:'Other paint'
+};
+export function pavementStatus(markings){
+  const totals={tasks:0,reviewed:0,with_records:0,without_records:0};
+  const rows=[];
+  for(const [id,label] of Object.entries(pavementKinds)){
+    const group=markings.by_kind?.[id];
+    if(!group||!Object.keys(totals).every(k=>Number.isSafeInteger(group[k])&&group[k]>=0)||
+      group.tasks!==group.with_records+group.without_records||group.tasks!==group.held+group.reviewed)return null;
+    for(const key of Object.keys(totals))totals[key]+=group[key];
+    rows.push([label,group.with_records,group.without_records,group.reviewed]);
+  }
+  return {...totals,rows};
+}
+export function createReview({el,title,fmt,button,link,table,get,root,map,ctx,release}){
   let body,stats,active=false,request=0,drafts=[],volatile=false;
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
@@ -25,7 +45,7 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
     map.getSource('sds-check-pin')?.setData({type:'FeatureCollection',features:[]});
   }
   function pause(){active=false;clear();}
-  function pin(xy,line){
+  function pin(xy,line,fit=false){
     if(!map.getSource('sds-check-pin')){
       map.addSource('sds-check-pin',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       map.addLayer({id:'sds-check-leg',type:'line',source:'sds-check-pin',filter:['==',['geometry-type'],'LineString'],
@@ -37,6 +57,15 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
     if(line)features.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:line}});
     map.getSource('sds-check-pin').setData({type:'FeatureCollection',features});
     const small=innerWidth<760;
+    if(fit&&line?.length>1){
+      const width=root.querySelector('#atlas-map').clientWidth,height=root.querySelector('#atlas-map').clientHeight;
+      const xs=line.map(p=>p[0]),ys=line.map(p=>p[1]);
+      const padding=small?{top:66,bottom:Math.round(height*.55),left:25,right:25}:
+        {top:64,bottom:68,left:42,right:Math.min(410,Math.round(width*.54))};
+      map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],
+        {padding,maxZoom:19,duration:0,retainPadding:false});
+      return;
+    }
     map.easeTo({center:xy,zoom:19,duration:0,offset:small?[0,-Math.round(root.querySelector('#atlas-map').clientHeight*.23)]:[-180,0]});
   }
   function download(){
@@ -49,7 +78,7 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
   const hint=()=>el('p',volatile?'Storage unavailable. Export your drafts before closing the page.':'Saved only in this browser. Export drafts for independent review. A draft never changes a map or CAD feature.');
   function inspect(target,back,extra){
     clear();const [x,y]=target.xy;
-    body.append(line(button('‹ Back',back),button('Locate',()=>pin(target.xy,target.line)),exportButton()),el('h3',target.label),el('p',coord(target.xy)+' · '+target.id));
+    body.append(line(button('‹ Back',back),button('Locate',()=>pin(target.xy,target.line,target.fit)),exportButton()),el('h3',target.label),el('p',coord(target.xy)+' · '+target.id));
     if(target.detail)body.append(el('p',target.detail));
     const form=el('form');form.className='la-form';
     if(extra)extra(form);
@@ -80,8 +109,10 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
       }
       const {type,id,xy,leg,category,layer,record}=target;
       if(!category&&!form.elements.namedItem('category')?.value.trim()){status.textContent='Enter an asset type.';return;}
+      let more;
+      try{more=target.fields?.();}catch(error){status.textContent=error.message;return;}
       const draft={id:crypto.randomUUID(),created:new Date().toISOString(),edition:release.sourceCommit,release:release.files,
-        target:{type,id,xy,leg,category:form.elements.namedItem('category')?.value.trim()||category,layer,record},finding:decision.value,note:note.value.trim(),evidence};
+        target:{type,id,xy,leg,category:form.elements.namedItem('category')?.value.trim()||category,layer,record,...more},finding:decision.value,note:note.value.trim(),evidence};
       try{
         if(!volatile){const stored=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(stored))throw Error('Invalid drafts');drafts=stored;}
       }catch{volatile=true;}
@@ -92,7 +123,7 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
       form.addEventListener('input',()=>{submit.disabled=false;status.textContent='';},{once:true});
       if(!status.parentNode.querySelector('.la-actions'))status.after(line(button('Export drafts',download),button('Return to queue',back)));
     };
-    body.append(form);body.scrollTop=0;pin(target.xy,target.line);
+    body.append(form);body.scrollTop=0;pin(target.xy,target.line,target.fit);
   }
   function manual(){
     const s=window.SSSMap?.getSelection(),pt=s?.geometry?.type==='Point';
@@ -112,22 +143,27 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
     try{const data=await get(file);if(active&&request===ticket){body.replaceChildren();render(data);}}
     catch{if(active&&request===ticket)body.replaceChildren(el('p','Queue unavailable. No review was recorded.'),button('Retry',()=>load(file,render)),button('Back',home));}
   }
-  function corridors({sites,kinds}){
+  function worklist(start){
+    load('intersections.json',doc=>intersectionQueue(doc,{el,title,fmt,button,link,table,body,clear,home,optionList,field,
+      line,inspect,pin,drafts:()=>drafts,ctx,showSite:(key,leg,back)=>load('corridors.json',data=>corridors(data,key,leg,back))},start));
+  }
+  function corridors({sites,kinds},siteId,selected,returnTo){
     const input=el('input');input.type='search';input.placeholder='Find a cross street or node ID';input.setAttribute('aria-label',input.placeholder);
     const result=el('div');
     const filter=optionList('Junction class',[['junction','Source junctions'],['candidate','Possible crossings · held']],paint);
     function showSite(s){
       const target={type:'corridor',id:s.id,xy:s.xy,label:s.name,detail:s.note};
-      inspect(target,paint,form=>{
+      inspect(target,returnTo||paint,form=>{
         const summary=el('p');
         const leg=optionList('Approach',s.legs.map(([id,street,bearing,len])=>[id,street+' · '+Math.round(bearing)+'° · '+Math.round(len)+' ft']),refresh);
         const category=optionList('Check',kinds.map(k=>[k,title(k)]),refresh);
         function refresh(){
           const current=s.legs.find(l=>l[0]===leg.value);
-          target.line=current[6];pin(target.xy,target.line);target.leg=leg.value;target.category=s.kind==='candidate'?'topology':category.value;
+          target.line=current[6];pin(target.xy,target.line,target.fit);target.leg=leg.value;target.category=s.kind==='candidate'?'topology':category.value;
           summary.textContent=s.kind==='candidate'?'Confirm road levels and connectivity first.':current[5].includes(kinds.indexOf(category.value))?
             'Nearby source record. Check placement, extent and duplicates.':'No nearby record. Check for a possible omission.';
         }
+        if(selected)leg.value=selected;
         refresh();form.append(field('Approach · bearing away from node',leg));
         if(s.kind==='junction')form.append(field('Check',category));
         form.append(summary);
@@ -140,7 +176,8 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
       for(const s of records)result.append(button(s.name+' · '+s.legs.length+' legs · '+s.id.slice(-4),()=>showSite(s)));
       body.append(button('‹ All queues',home),el('h3','Sunset & Westwood · LA City'),filter,input,result);body.scrollTop=0;
     }
-    input.oninput=()=>{paint();input.focus({preventScroll:true});};paint();
+    input.oninput=()=>{paint();input.focus({preventScroll:true});};
+    if(siteId)showSite(sites.find(s=>s.id===siteId));else paint();
   }
   function flags({rows,sources}){
     const center=map.getCenter(),dist=r=>((r[1]-center.lng)*.83)**2+(r[2]-center.lat)**2;
@@ -166,16 +203,32 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
     }
     paint();
   }
+  function pavement(markings){
+    const summary=pavementStatus(markings),box=el('section');
+    box.dataset.pavementStatus='';
+    box.append(el('h3','Pavement markings · Sunset and Westwood'));
+    if(!summary){box.append(el('p','Pavement review totals unavailable.'));return box;}
+    const details=el('details');
+    details.append(el('summary','Checks by marking type'),table(['Type','Nearby','No record','Reviewed'],summary.rows),
+      el('p','Each approach has one check per marking type. Curb paint, ramps, driveways and curb geometry are counted separately.'));
+    box.append(el('p',fmt(summary.reviewed)+' of '+fmt(summary.tasks)+' checks reviewed as of '+release.asOf+
+      '. Pavement markings are withheld from the map and CAD.'),
+      el('p',fmt(summary.with_records)+' checks have nearby records. '+fmt(summary.without_records)+
+      ' have none. Both need a location check against imagery or field evidence.'),details);
+    return box;
+  }
   function home(){
     clear();
     const {curb,markings:m}=stats;
-    body.append(el('h3','Selected feature or map center'),button('Record an observation',manual),hint(),exportButton(),
+    body.append(el('h3','Westwood and Sunset'),button('Review intersections',()=>worklist('intersections')),
+      el('p','Follow each approach to the next junction and record where its turn pockets, tapers and markings end.'),
+      el('h3','Selected feature or map center'),button('Record an observation',manual),hint(),exportButton(),
       el('h3','LA City · curb proximity'),el('p',fmt(curb.queue.rows)+' flags across '+fmt(curb.screened)+' records. The curb reference uses 2014 imagery. Distance alone cannot establish an error.'),
       button('Inspect curb flags',()=>load('curbs.json',flags)),
       el('h3','LA City · road approaches'),el('p',fmt(m.legs)+' approaches on Sunset and Westwood. '+fmt(m.held)+' pending checks include '+fmt(m.without_records)+' with no nearby drawing.'),
-      button('Inspect approaches',()=>load('corridors.json',corridors)),el('p','Approach checks include paint, curb ramps and driveways. Markings remain withheld.'),
+      button('Inspect approaches',()=>load('corridors.json',corridors)),pavement(m),
       link('Review procedure','https://github.com/StreetDesignStudio/streetdesign-map-data/blob/main/pipeline/assets/LA_REVIEW.md'));
     body.scrollTop=0;
   }
-  return {show(container,checks){body=container;stats=checks;active=true;home();},pause};
+  return {show(container,checks,start){body=container;stats=checks;active=true;if(start)worklist(start);else home();},pause};
 }

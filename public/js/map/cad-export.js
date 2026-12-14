@@ -1,5 +1,5 @@
-import {CAD_LIMITS,CAD_CRS,METRES_PER_US_SURVEY_FOOT,validateBounds,measureBounds,clipGeometry,createProjector} from './cad-geometry.js';
-import {SCALES,SHEET_SIZES,DEFAULT_SHEET,layoutSheets,projectedBounds,unproject} from './sheet-layout.js';
+import {CAD_LIMITS,CAD_CRS,METRES_PER_US_SURVEY_FOOT,validateBounds,measureBounds,clipGeometry,createProjector} from './cad-geometry.js?v=20261214c';
+import {SCALES,SHEET_SIZES,DEFAULT_SHEET,layoutSheets,projectedBounds,unproject} from './sheet-layout.js?v=20261214c';
 
 const empty=()=>({type:'FeatureCollection',features:[]});
 const number=value=>Number(value).toLocaleString();
@@ -13,7 +13,22 @@ function transferable(feature){
   return /^(?:dl-|ref-|reference-|atlas-(?:highways|stops)$)/.test(id);
 }
 
-function classifyRenderedLayer(lid){
+function classifyRenderedLayer(lid,properties){
+  // Do this before the general road and curb rules. These layers are
+  // otherwise indistinguishable from each other in the CAD workspace.
+  if(/red_curb|curb_paint|curb_markings/i.test(lid))return {name:'E-CURB-PAINT',color:'#DC2626',aci:1,linetype:'CONTINUOUS'};
+  if(/hydrant/i.test(lid))return {name:'E-HYDRANT',color:'#DC2626',aci:1,linetype:'CONTINUOUS'};
+  if(/street_lights|burpas_lights/i.test(lid))return {name:'E-LIGHT',color:'#FACC15',aci:2,linetype:'CONTINUOUS'};
+  if(/utility_poles|burpas_poles/i.test(lid))return {name:'E-POLE',color:'#64748B',aci:8,linetype:'CONTINUOUS'};
+  if(/street_trees/i.test(lid))return {name:'E-TREE',color:'#15803D',aci:3,linetype:'CONTINUOUS'};
+  if(/parcels/i.test(lid))return {name:'E-PARCEL',color:'#94A3B8',aci:8,linetype:'CONTINUOUS'};
+  if(/drainage/i.test(lid))return {name:'E-DRAIN',color:'#38BDF8',aci:4,linetype:'CONTINUOUS'};
+  if(/parking_meters|(?:^|_)meters(?:-|$)/i.test(lid))return {name:'E-METER',color:'#14B8A6',aci:130,linetype:'CONTINUOUS'};
+  if(/sweeping/i.test(lid))return {name:'E-SWEEP',color:'#14B8A6',aci:130,linetype:'CONTINUOUS'};
+  if(/preferential|meter_districts/i.test(lid))return {name:'E-PARKING',color:'#14B8A6',aci:130,linetype:'CONTINUOUS'};
+  if(/ramp_adt/i.test(lid))return {name:'E-COUNT',color:'#A78BFA',aci:6,linetype:'CONTINUOUS'};
+  if(/other_roadside/i.test(lid))return {name:'E-ROADSIDE',color:'#64748B',aci:8,linetype:'CONTINUOUS'};
+  if(properties?.asset==='Signalized intersection')return {name:'E-CONTROL',color:'#FACC15',aci:2,linetype:'CONTINUOUS'};
   if(/back_sidewalk|sidewalk/i.test(lid))return {name:'E-SIDEWALK',color:'#CBD5E1',aci:9,linetype:'CONTINUOUS'};
   if(/driveway/i.test(lid))return {name:'E-DRIVEWAY',color:'#D97706',aci:40,linetype:'CONTINUOUS'};
   if(/ramp/i.test(lid))return {name:'E-RAMP',color:'#EC4899',aci:210,linetype:'CONTINUOUS'};
@@ -80,7 +95,10 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
     let clipped;
     try{clipped=clipGeometry(g,b);}catch{continue;}
     if(!clipped){skippedOutsideBounds++;continue;}
-    const spec=classifyRenderedLayer(lid);
+    const spec=classifyRenderedLayer(lid,feat.properties);
+    const props=feat.properties||{};
+    const record={layer:lid,source:feat.source,sourceLayer:feat.sourceLayer,
+      id:props.source_id??props.id??feat.id,jurisdiction:props.jurisdiction??props.city};
     const parts={points:[],paths:[]};
     collectClippedParts(clipped,parts);
     if(!parts.points.length&&!parts.paths.length){skippedOutsideBounds++;continue;}
@@ -91,9 +109,9 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
       const closed=pts.length>=3&&pts[0][0]===pts[pts.length-1][0]&&pts[0][1]===pts[pts.length-1][1];
       const cleanPts=closed?pts.slice(0,-1):pts;
       if(cleanPts.length<2)continue;
-      const key=`${spec.name}:L:${closed?1:0}:${cleanPts.map(p=>p[0]+','+p[1]).join(';')}`;
+      const key=`${spec.name}:${JSON.stringify([record.source,record.sourceLayer,record.id,record.jurisdiction])}:L:${closed?1:0}:${cleanPts.map(p=>p[0]+','+p[1]).join(';')}`;
       if(seen.has(key))continue;seen.add(key);
-      items.push({kind:'polygon',layer:spec.name,color:spec.color,aci:spec.aci,linetype:spec.linetype,closed,pts:cleanPts});
+      items.push({kind:'polygon',record,layer:spec.name,color:spec.color,aci:spec.aci,linetype:spec.linetype,closed,pts:cleanPts});
       countLayer(spec.name);
     }
     // A shared post can carry several records. Collapse repeated style/tile hits
@@ -108,7 +126,7 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
       const xy=proj(pt);
       const key=`${spec.name}:P:${xy[0]},${xy[1]}:${identity}`;
       if(seen.has(key))continue;seen.add(key);
-      items.push({kind:'point',layer:spec.name,color:spec.color,aci:spec.aci,pt:xy,label,size:3});
+      items.push({kind:'point',record,layer:spec.name,color:spec.color,aci:spec.aci,pt:xy,label,size:3});
       countLayer(spec.name);
     }
   }
@@ -190,7 +208,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
   }
   function sketchLayer(){const features=getSketch()?.features||[];return features.length?[{id:'user-sketch',name:'Map sketch',color:'#FF6622',features,source:{name:'User-drawn map sketch'},geometryRole:'Unmeasured map sketch'}]:[];}
   /* Rows that only place text (street names) have no linework to export; leave them out instead of stopping the export. */
-  const exportLayers=()=>getLayers().filter(l=>Array.isArray(l.features)||(Array.isArray(l.tiles)&&l.tiles.length>0));
+  const exportLayers=()=>getLayers().filter(l=>l.members?.length||Array.isArray(l.features)||(Array.isArray(l.tiles)&&l.tiles.length>0));
   function layerNames(){return [...exportLayers().map(l=>l.name),...getContextNames(),...sketchLayer().map(l=>l.name)];}
   function refresh(){
     if(busy)return;
@@ -237,7 +255,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
       acquisition=null;
       const layers=[...selected,...clone(context.layers||[]),...sketch];
       if(!layers.length)throw Error('Turn on at least one vector layer to export.');
-      worker=new Worker(new URL('./cad-export-worker.js?v=20261214a',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./cad-export-worker.js?v=20261214c',import.meta.url),{type:'module'});
       worker.onerror=event=>{if(current===job){cancel('');note(event.message||'The export worker could not start. Reload this page and retry.',true);}};
       worker.onmessage=({data})=>{
         if(current!==job)return;

@@ -1,11 +1,12 @@
+import {streetMembers} from './asset-layers.js?v=20261214c';
 /* Data layers (volumes, turning counts, speeds, walk and bike, intersection control, transit, parking), built from
    data/layers.json and data/layers/index.json. A layer added to the registry shows up here with no code change.
    Sources load only when a layer is first turned on. */
-import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js?v=20261214a';
+import {safeHTTPURL,featureSelection,streetStyleLayers,activeStreetLayers} from './data-utils.js?v=20261214c';
 import {recognizeStreetCatalog,snapshotStreetTile} from './cad-source-snapshots.js';
 import {matchCadSymbol} from './cad-symbols.js';
-import {SYMBOLS,DATA_SYMBOLS,DATA_FACING,inventoryFilter} from './presentation.js?v=20261214a';
-import {dataCard,dataSourceLine} from './selection-card.js?v=20261214a';
+import {SYMBOLS,DATA_SYMBOLS,DATA_FACING,inventoryFilter,agencySignFilter} from './presentation.js?v=20261214c';
+import {dataCard,dataSourceLine} from './selection-card.js?v=20261214c';
 // These feeds identify control sites, without an equipment-level survey.
 const CONTROL_SITES = new Set(['socal_intersection_control', 'ladot_signals', 'county_signals']);
 const geometryRole = id => CONTROL_SITES.has(id)
@@ -85,7 +86,7 @@ export async function createDataLayers(ctx) {
       map.getCanvas().style.cursor = hit ? 'pointer' : ''; }, 40); });
     listen('zoomend', legend);
     const q = new URLSearchParams(location.search).get('l');                 // ?l=layer,layer opens with those layers on
-    restoring=true; if (q) q.split(',').forEach(id => SPEC[id] && ready(SPEC[id]) && set(id, true)); restoring=false;
+    restoring=true; if (q) streetMembers(q.split(','),SPEC).forEach(id => SPEC[id] && ready(SPEC[id]) && set(id, true)); restoring=false;
   }
   const clickable = () => Object.values(IDS).flat().filter(id => !id.endsWith('-lbl') && !id.endsWith('-edge') && map.getLayoutProperty(id, 'visibility') === 'visible');
 
@@ -123,8 +124,14 @@ export async function createDataLayers(ctx) {
   }
   // Both renderers apply the inventory exclusions and the user's category choices.
   // The CAD reader applies the year separately through the layer's since property.
+  let hiddenSigns=[];
+  function setHiddenSigns(classes) { hiddenSigns=classes;filter('socal_signs'); }
   function recordFilter(id) {
     const inventory = inventoryFilter(id), hidden = HIDDEN[id];
+    if(id==='socal_signs'&&hiddenSigns.length){
+      const test=agencySignFilter(hiddenSigns);
+      return test?['all',inventory,test]:inventory;
+    }
     if (!hidden?.values.length) return inventory;
     const visible = ['!', ['in', ['to-string', ['get', hidden.field]], ['literal', hidden.values]]];
     return inventory ? ['all', inventory, visible] : visible;
@@ -143,7 +150,7 @@ export async function createDataLayers(ctx) {
     const on = REG.layers.filter(l => isOn(l.id)), name = l => ctx.rowName?.(l.id) || l.title;
     const sized = on.filter(l => l.style?.metric && METRIC[l.style.metric]).map(l => `${esc(name(l))}: symbol size shows ${esc(METRIC[l.style.metric])}`);
     const minz = [...new Set(on.filter(l => (l.style?.minzoom || 9) > map.getZoom()).map(l => esc(name(l))))];
-    el.innerHTML = (sized.length ? `<p class="sz">${sized.join('<br>')}</p>` : '') + (minz.length ? `<p class="hint-z">Zoom in to see: ${minz.join(', ')}</p>` : '');
+    el.innerHTML = (sized.length ? `<p class="sz">${[...new Set(sized)].join('<br>')}</p>` : '') + (minz.length ? `<p class="hint-z">Zoom in to see: ${minz.join(', ')}</p>` : '');
     el.hidden = !el.innerHTML;
   }
 
@@ -183,7 +190,7 @@ export async function createDataLayers(ctx) {
   let hitTest=()=>false,restoreDateFilter=()=>{};
   await init();
   return {hitTest:e=>hitTest(e),setVisible:set,ensure,specs:SPEC,index:IDX,catalogSource,isOn:id=>Boolean(isOn(id)),isReady:id=>Boolean(SPEC[id]&&ready(SPEC[id])),
-    categories,setHiddenValues,layerIds:id=>(IDS[id]||[]).map(x=>({id:x,type:map.getLayer(x)?.type||'line'})),groupColor:id=>REG?.groups.find(g=>g.id===SPEC[id]?.group)?.color,folded:()=>REG?.folded||[],
+    categories,setHiddenValues,setHiddenSigns,layerIds:id=>(IDS[id]||[]).map(x=>({id:x,type:map.getLayer(x)?.type||'line'})),groupColor:id=>REG?.groups.find(g=>g.id===SPEC[id]?.group)?.color,folded:()=>REG?.folded||[],
     getState:()=>REG?REG.layers.filter(l=>isOn(l.id)).map(l=>l.id):[],
     getExportLayers:()=>REG?REG.layers.filter(l=>isOn(l.id)&&ready(l)).map(l=>({
       id:'street-'+l.id,name:l.title,color:REG.groups.find(g=>g.id===l.group)?.color||'#00574A',
@@ -191,7 +198,7 @@ export async function createDataLayers(ctx) {
       source:l.source,sourceDate:IDX[l.id].as_of||Object.keys(IDX[l.id].years||{}).join(', '),
       geometryRole:geometryRole(l.id)
     })):[],
-    setState(ids){restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}ctx.onLayersChanged?.();},
+    setState(ids){ids=streetMembers(ids,SPEC);restoring=true;try{restoreDateFilter();if(REG)for(const l of REG.layers)if(ready(l))set(l.id,ids.includes(l.id));}finally{restoring=false;}ctx.onLayersChanged?.();},
     destroy(){clearTimeout(hoverTimer);for(const args of ownedEvents)map.off(...args);}
   };
 }

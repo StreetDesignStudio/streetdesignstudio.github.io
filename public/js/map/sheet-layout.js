@@ -3,9 +3,9 @@
 // a fixed plan scale on a standard sheet, and builds the sheet drawing (border, title strip,
 // scale bar, north arrow, match lines) for sheet-dxf.js.
 
-import {SCALES, SHEET_SIZES, sheetFrame, sheetGround} from './sheet-dxf.js';
-import {createProjector, CAD_CRS} from './cad-geometry.js';
-import {closestAci} from './cad-writer.js';
+import {SCALES, SHEET_SIZES, sheetFrame, sheetGround} from './sheet-dxf.js?v=20261214c';
+import {createProjector, CAD_CRS} from './cad-geometry.js?v=20261214c';
+import {closestAci} from './cad-writer.js?v=20261214c';
 
 export {SCALES, SHEET_SIZES};
 export const SHEET_LIMITS = Object.freeze({maxSheets: 40});
@@ -120,7 +120,14 @@ export function buildSheetSet(layout, {title, crsLabel, date, xrefPath = 'basema
       if (taken.has(layer.name.toUpperCase())) throw Error('A map layer uses a reserved sheet layer name: ' + layer.name + '.');
       taken.add(layer.name.toUpperCase());
       layers.push({name: layer.name, color: closestAci(layer.color)});
-      for (const feature of layer.features) geometryEntities(feature.geometry, layer.name, model);
+      for (const feature of layer.features) {
+        const first=model.length;
+        geometryEntities(feature.geometry, layer.name, model);
+        if (feature.sdsSourceLayer) {
+          const record={feature,layerId:layer.id,crs:drawing.crs};
+          for (let i=first;i<model.length;i++) model[i].mapRecord=record;
+        }
+      }
     }
   } else {
     layers.push({name: L.xref, color: 7});

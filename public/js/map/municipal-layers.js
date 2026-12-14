@@ -1,7 +1,7 @@
 /* City tint fades out at street scale so the base map reads like a plotted sheet. */
 export const CITY_FILL=['interpolate',['linear'],['zoom'],12,0.62,15.5,0];
 /* Native MapLibre rendering for the retained municipal atlas datasets. */
-import {cityName} from './data-utils.js?v=20261214a';
+import {cityName} from './data-utils.js?v=20261214c';
 
 const major = new Set(['Los Angeles','Long Beach','Pasadena','Santa Ana','Irvine','Anaheim','Riverside','Ontario','San Bernardino','Palm Springs','Victorville','San Diego','Oceanside','Escondido','El Centro','Chula Vista','Oxnard','San Buenaventura (Ventura)','Lancaster','Temecula','Blythe']);
 const collection=features=>({type:'FeatureCollection',features});

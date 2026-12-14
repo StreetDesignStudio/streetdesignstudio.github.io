@@ -30,6 +30,37 @@ PAID_PROVIDER_BLOCKS = [
 SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
 REFERENCE_SOURCE_LAYERS = ("curb_face", "back_sidewalk", "driveways_90deg")
 DEFERRED_SIGN_LAYERS = ("ladot_stop_yield", "osm_control")
+LIVE_STREET_LAYERS = {
+    "socal_counts_combined", "lacity_tmc", "socal_speeds_combined", "ladot_walkbike",
+    "socal_intersection_control", "socal_bus_shelters", "socal_transit_stops", "socal_transit_routes",
+    "socal_parking_meters", "socal_street_sweeping", "socal_parking_regulations", "socal_centerlines",
+    "socal_street_trees", "socal_signs", "socal_street_lights", "socal_parcels", "socal_bikeways",
+}
+DEFAULT_ASSETS = {"curbs", "back_sidewalk", "curb_ramps", "driveways", "red_curb", "street_names"}
+
+
+def snapshot_sources(group=None):
+    snapshot = json.loads((DIST / "data/street-layer-snapshot.json").read_text())
+    return {row["id"] for row in snapshot["registry"]["layers"]
+            if row["id"] not in DEFERRED_SIGN_LAYERS and (group is None or row["group"] == group)}
+
+
+def assert_asset_selection(browser, street):
+    """Each saved selection must restore one checked row per asset and all its original sources."""
+    state = browser.execute_script("""
+      const {layers,panel}=window.SSSMap.controllers;
+      const rows=sel=>[...document.querySelectorAll('#layer-rows '+sel)].map(e=>e.closest('[data-row]').dataset.row);
+      return {sources:layers.getState(),count:panel.activeCount(),rows:rows('[data-on] [data-row]'),
+        checked:rows('[data-row-toggle]:checked'),all:rows('[data-row]'),
+        exports:panel.exportLayers().map(row=>[row.id,(row.members||[row]).map(m=>m.id)
+          .filter(id=>id.startsWith('street-')).sort()]).filter(([,sources])=>sources.length)};
+    """)
+    expected = sorted(DEFAULT_ASSETS | set(street))
+    assert len(state["all"]) == len(set(state["all"])), state
+    assert state["count"] == len(expected) and sorted(state["rows"]) == sorted(state["checked"]) == expected, state
+    assert sorted(state["sources"]) == sorted(source for ids in street.values() for source in ids), state
+    assert sorted(state["exports"]) == sorted(
+        ["asset-" + row, sorted("street-" + source for source in ids)] for row, ids in street.items()), state
 
 
 def assert_deferred_sign_layers(browser):
@@ -43,12 +74,10 @@ def assert_deferred_sign_layers(browser):
     """, list(DEFERRED_SIGN_LAYERS))
     # Check the full active registry. The archived fallback predates consolidated controls.
     if browser.execute_script("return window.SSSMap.controllers.layers.catalogSource") == "snapshot":
-        snapshot = json.loads((DIST / "data/street-layer-snapshot.json").read_text())
-        expected = {r["id"] for r in snapshot["registry"]["layers"]} - set(DEFERRED_SIGN_LAYERS)
+        expected = snapshot_sources()
         assert set(state["specs"]) == expected and {"ladot_signals", "county_signals"} <= expected, state
     else:
-        assert {"socal_intersection_control", "socal_signs", "socal_street_lights",
-                "socal_transit_stops", "socal_counts_combined", "socal_speeds_combined"} <= set(state["specs"]), state
+        assert set(state["specs"]) == LIVE_STREET_LAYERS, state
     assert not set(DEFERRED_SIGN_LAYERS).intersection(state["specs"] + state["active"]), state
     assert not state["controls"] and not state["sources"] and not state["requests"], state
 
@@ -239,7 +268,10 @@ def capture_support_pages(browser, base):
             if name == "sources-downloads":
                 wait.until(lambda d: d.execute_script("return document.querySelectorAll('table.catalog-records').length>=2"))
                 catalog_ids = browser.execute_script("return [...document.querySelectorAll('#street-data-catalog tbody tr')].map(row=>row.id)")
-                assert len(catalog_ids) == 20 and not set(DEFERRED_SIGN_LAYERS).intersection(catalog_ids), catalog_ids
+                status = browser.find_element(By.ID, "street-catalog-status").text
+                expected = LIVE_STREET_LAYERS if "active map layers" in status else snapshot_sources()
+                assert sorted(catalog_ids) == sorted(expected), (status, catalog_ids)
+                assert not set(DEFERRED_SIGN_LAYERS).intersection(catalog_ids), catalog_ids
                 browser.execute_script("""
                   for(const table of document.querySelectorAll('table.catalog-records'))
                     for(let parent=table.parentElement;parent;parent=parent.parentElement)
@@ -354,12 +386,13 @@ def run(browser, base):
                          "curb_ramps_standardized", "driveways", "street_names",
                          "red_curb", "pasadena_curb_markings"} & panel_ids
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
+    assert_asset_selection(browser, {})
     layer_filter = browser.find_element(By.ID, "map-layer-filter")
     layer_filter.send_keys("curb")
-    # One row per asset (public/js/map/panel.js). A row matches on its name or on a part inside it.
-    visible_labels = [row.get_attribute("textContent").lower() for row in browser.find_elements(
+    # The term matches three asset names, the Striping and curb group, and the Metered curb part.
+    visible_rows = [row.get_attribute("data-row") for row in browser.find_elements(
         By.CSS_SELECTOR, '#layer-rows .um-group:not([hidden]) .um-row:not([hidden])')]
-    assert visible_labels and all("curb" in label for label in visible_labels), visible_labels
+    assert sorted(visible_rows) == ["centerlines", "curb_ramps", "curbs", "parking_restrictions", "red_curb"], visible_rows
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
     layer_filter.clear()
     layer_filter.send_keys("no-such-layer-123")
@@ -424,19 +457,20 @@ def run(browser, base):
     assert set(query(browser, "l").split(",")) == {"lacity_adt", "transit_routes", *DEFERRED_SIGN_LAYERS}
     assert_deferred_sign_layers(browser)
     assert browser.execute_script("return Math.abs(window.SSSMap.map.getCenter().lng+118.14765)<.001")
-    layer_state = browser.execute_script("""
-      const ctl=window.SSSMap.controllers.layers;
-      ctl.setVisible('county_signals',true);
-      return {url:location.href,active:ctl.getState(),catalog:ctl.catalogSource,
-        requested:['lacity_adt','transit_routes','county_signals'].map(id=>({
-          id,disabled:document.querySelector('[data-dl="'+id+'"]')?.disabled,
-          count:ctl.index[id]?.count,tiles:ctl.index[id]?.tiles}))};
-    """)
-    expected_layers = {"lacity_adt", "transit_routes", "county_signals"}
-    changed_query = parse_qs(urlsplit(layer_state["url"]).query)
-    assert set(layer_state["active"]) == expected_layers, layer_state
-    assert set(changed_query.get("l", [""])[0].split(",")) == expected_layers, layer_state
-    assert changed_query.get("code") == ["R1-1"] and changed_query.get("retained") == ["test"], layer_state
+    # Old city-specific IDs select the complete asset. A user change writes one regional ID per row.
+    saved = {"volumes": snapshot_sources("volumes"), "transit_routes": {"transit_routes"}}
+    assert {"lacity_adt", "glendale_adt"} <= saved["volumes"]
+    control = {"control": {"ladot_signals", "county_signals"}}
+    assert_asset_selection(browser, saved)
+    browser.find_element(By.CSS_SELECTOR, '[data-row="control"] [data-row-toggle]').click()
+    assert_asset_selection(browser, {**saved, **control})
+    assert sorted(query(browser, "l").split(",")) == [
+        "socal_counts_combined", "socal_intersection_control", "socal_transit_routes"]
+    assert sorted(query(browser, "r").split(",")) == [
+        "back_sidewalk", "curb_ramps_standardized", "curbs", "driveways", "red_curb", "street_names"]
+    assert query(browser, "code") == "R1-1" and query(browser, "retained") == "test"
+    assert query(browser, "city") == PASADENA and query(browser, "topic") == "crosswalks"
+    assert urlsplit(browser.current_url).fragment == "15/34.14764/-118.14765"
     # Keep the fallback catalog through the reload below to exercise the legacy stop IDs.
 
     # Old shared links, direct control calls and history restoration cannot load deferred signs.
@@ -448,12 +482,15 @@ def run(browser, base):
       history.replaceState(history.state,'',url);dispatchEvent(new PopStateEvent('popstate'));
     """, list(DEFERRED_SIGN_LAYERS))
     assert_deferred_sign_layers(browser)
-    assert browser.execute_script("return window.SSSMap.controllers.layers.getState()") == ["county_signals"]
+    assert_asset_selection(browser, control)
     browser.execute_script("history.replaceState(history.state,'',window.__sssBeforeDeferredHistory);dispatchEvent(new PopStateEvent('popstate'));delete window.__sssBeforeDeferredHistory")
+    assert_asset_selection(browser, {**saved, **control})
     # Archived metadata remains available even though its display controls are deferred.
     assert browser.execute_script("return arguments[0].every(id=>window.SSSMap.controllers.layers.index[id]?.count>0)", list(DEFERRED_SIGN_LAYERS))
     assert not browser.execute_script("return window.SSSMap.map.getLayer('signals')")
-    browser.execute_script("window.SSSMap.controllers.layers.setVisible('transit_stops',true)")
+    browser.find_element(By.CSS_SELECTOR, '[data-row="transit_stops"] [data-row-toggle]').click()
+    assert_asset_selection(browser, {**saved, **control, "transit_stops": {"transit_stops"}})
+    assert browser.execute_script("return window.SSSMap.displayOwners.transit_stops") == "registry:transit_stops"
     assert not browser.find_element(By.ID, "atlas-stops").is_selected()
     open_layer_section(browser, "Place")
     browser.find_element(By.ID, "atlas-stops").click()
@@ -464,14 +501,23 @@ def run(browser, base):
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready"))
     assert browser.find_element(By.ID, "atlas-stops").is_selected()
     assert not browser.execute_script("return window.SSSMap.controllers.layers.getState().includes('transit_stops')")
-    browser.execute_script("window.SSSMap.controllers.layers.setVisible('transit_stops',true)")
+    # Furniture stays selected while the atlas owns stop locations. Switch only the stops part back on.
+    assert browser.find_element(By.CSS_SELECTOR, '[data-row="transit_stops"] [data-row-toggle]').is_selected()
+    more = browser.find_element(By.CSS_SELECTOR, '[data-row="transit_stops"] .um-row-more')
+    if more.get_attribute("aria-expanded") == "false":
+        more.click()
+    stops = browser.find_element(By.XPATH, '//*[@data-row="transit_stops"]//label[span[.="Transit stops"]]/input[@data-part]')
+    assert not stops.is_selected()
+    stops.click()
+    assert_asset_selection(browser, {**saved, **control, "transit_stops": {"transit_stops"}})
+    assert browser.execute_script("return window.SSSMap.displayOwners.transit_stops") == "registry:transit_stops"
+    assert not browser.find_element(By.ID, "atlas-stops").is_selected()
     assert query(browser, "stops") is None
     assert browser.execute_script("return window.SSSMap.map.getLayoutProperty('atlas-stops','visibility')") == "none"
 
     # Non-point inspection keeps the source feature through the shared context tab.
     browser.execute_script("""
       const map=window.SSSMap.map,original=map.queryRenderedFeatures;
-      window.SSSMap.controllers.layers.setVisible('glendale_adt',true);
       map.queryRenderedFeatures=()=>[{id:'qa-line',sourceLayer:'glendale_adt',geometry:{type:'LineString',coordinates:[[-118.148,34.147],[-118.147,34.148]]},properties:{id:'qa-line',year:2024}}];
       try { window.SSSMap.controllers.layers.hitTest({point:{x:300,y:200},lngLat:{lng:-118.14765,lat:34.14764}}); }
       finally { map.queryRenderedFeatures=original; }
@@ -574,6 +620,7 @@ def run(browser, base):
             """)
             open_layer_section(browser, "Base map")
             for layer_id in ("curbs", "back_sidewalk", "driveways"):
+                assert browser.find_element(By.CSS_SELECTOR, '[data-row="'+layer_id+'"] [data-row-toggle]').is_selected()
                 assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="'+layer_id+'"]').is_selected()
             if width == 390:
                 browser.find_element(By.ID, "fold").click()
