@@ -5,6 +5,9 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {createMapDxf,closestAci} from '../public/js/map/cad-writer.js';
+import {prepareDrawing,createProjector} from '../public/js/map/cad-geometry.js';
+import {layoutSheets,buildSheetSet} from '../public/js/map/sheet-layout.js';
+import {createSheetDxf} from '../public/js/map/sheet-dxf.js';
 import {convertDrawing} from '../public/cad-codec/engine.js';
 
 const upstreamFetch=globalThis.fetch;
@@ -43,7 +46,7 @@ function parseDxf(text) {
     if(code===0 && value==='ENDSEC') {section='';record=null;continue;}
     if(code===0) {
       record=[];
-      if(section==='ENTITIES' && ['LWPOLYLINE','POINT'].includes(value)) entities.push(record);
+      if(section==='ENTITIES' && ['LWPOLYLINE','POINT','LINE','ARC'].includes(value)) entities.push(record);
       if(section==='TABLES' && value==='LAYER') layers.push(record);
     }
     record?.push(tags[i]);
@@ -57,6 +60,7 @@ function parseDxf(text) {
       closed:(Number(first(record,70)||0)&1)===1,
       xs:record.filter(([code])=>code===10).map(([,value])=>Number(value)),
       ys:record.filter(([code])=>code===20).map(([,value])=>Number(value)),
+      bulge:Number(first(record,42)||0),
       z:Number(first(record,30)||first(record,38)||0),
       xdata:record.filter(([code])=>code===1000).map(([,value])=>value)
     }))
@@ -113,23 +117,105 @@ for(const [units,code,crs] of [['us-survey-feet',21,'EPSG:2229'],['feet',2,'loca
   }
   results.push({units,unitCode:code,entities:summary.entities,vertices:summary.vertices,layers:summary.layers.length,dwgBytes:encoded.length});
 }
-// Verify aerial curb_recon native LINE + ARC + E-CURB + ROMANS 3.25 round-trip
-{
-  const reconLayers=[{
-    id:'reference-curb_recon',name:'Aerial curb reconstruction',color:'#00574A',
-    features:[
-      {type:'Feature',id:'curb-line-1',properties:{jurisdiction:'burbank',feature_class:'curb_face',primitive:'line',p0_x_2229:6468000,p0_y_2229:1889000,p1_x_2229:6468080,p1_y_2229:1889000,source_image:'LARIAC6_2020_Winter_WebMercator_RGB',grade:'imagery_derived'},geometry:{type:'LineString',coordinates:[[6468000,1889000],[6468080,1889000]]}},
-      {type:'Feature',id:'curb-arc-1',properties:{jurisdiction:'pasadena',feature_class:'curb_return',primitive:'arc',center_x_2229:6468080,center_y_2229:1889020,radius_ft:20,start_angle_deg:270,end_angle_deg:0,source_image:'LARIAC6_2020_Winter_WebMercator_RGB',grade:'imagery_derived'},geometry:{type:'LineString',coordinates:[[6468080,1889000],[6468100,1889020]]}}
-    ]
-  }];
-  const {dxf,summary}=createMapDxf({layers:reconLayers,units:'us-survey-feet',crs:{code:'EPSG:2229',units:'us-survey-feet'}});
-  assert.equal(summary.textStyle,'ROMANS');
-  assert.equal(summary.textHeight,3.25);
-  const encoded=await convertDrawing(new TextEncoder().encode(dxf),true);
-  assert.equal(new TextDecoder().decode(encoded.slice(0,6)),'AC1015');
-  const back=new TextDecoder().decode(await convertDrawing(encoded,false)).replace(/\r\n/g,'\n');
-  assert.ok(back.includes('\nLINE\n') && back.includes('\nARC\n') && back.includes('\nE-CURB\n'),'LINE, ARC, and E-CURB survive DWG round-trip');
-  assert.ok(back.includes('\nROMANS\n'),'ROMANS text style survives DWG round-trip');
+// The same map primitive must survive conversion in both delivery modes.
+// R2000 ARC angles are CCW from start to end, while PC -> PT may be clockwise.
+async function roundTrip(dxf) {
+  const bytes=await convertDrawing(new TextEncoder().encode(dxf),true);
+  assert.equal(new TextDecoder().decode(bytes.slice(0,6)),'AC1015');
+  return new TextDecoder().decode(await convertDrawing(bytes,false)).replace(/\r\n/g,'\n');
+}
+function near(a,b,epsilon=1e-6) {
+  assert.ok(Math.abs(a-b)<epsilon, 'Expected '+a+' near '+b);
+}
+const cx=6468080,cy=1889020,r=20;
+const onCircle=angle=>[cx+r*Math.cos(angle*Math.PI/180),cy+r*Math.sin(angle*Math.PI/180)];
+const arc=(id,angles,extra={})=>({
+  ...feature('LineString',angles.map(onCircle),id),properties:{
+    jurisdiction:'pasadena',feature_class:'curb_return',primitive:'arc',center_x_2229:cx,center_y_2229:cy,
+    radius_ft:r,start_angle_deg:270,end_angle_deg:0,source_image:'LARIAC6_2020_Winter_WebMercator_RGB',
+    grade:'imagery_derived',...extra}
+});
+const straight={...feature('LineString',[[6468000,1889000],[6468080,1889000]],'curb-line-1'),
+  properties:{jurisdiction:'burbank',feature_class:'curb_face',primitive:'line',
+    p0_x_2229:6468000,p0_y_2229:1889000,p1_x_2229:6468080,p1_y_2229:1889000}};
+const reconLayers=[{id:'reference-curb_recon',name:'Aerial curb reconstruction',color:'#00574A',
+  features:[straight,arc('ccw',[270,0]),arc('cw',[0,315,270],{ccw:false,bulge:-0.414214}),
+    arc('major',[45,135,225,315],{start_angle_deg:45,end_angle_deg:315,sweep_deg:270}),
+    arc('clipped',[290,305,325]),arc('other-side',[270,135,0]),
+    arc('full-turn',[90,180,270,360,90],{start_angle_deg:90,end_angle_deg:450}),
+    arc('declared-backwards',[270,315,0],{ccw:false}),
+    arc('contradiction',[270,300,0],{bulge:0.89})]}];
+reconLayers[0].features[4].sdsClipped=true;
+const drawing={layers:reconLayers,units:'us-survey-feet',crs:{code:'EPSG:2229',units:'us-survey-feet'}};
+const {dxf,summary}=createMapDxf(drawing);
+assert.equal(summary.textStyle,'ROMANS');
+assert.equal(summary.textHeight,3.25);
+assert.deepEqual(createMapDxf({...drawing,layers:[{...reconLayers[0],features:[reconLayers[0].features[3]]}]}).summary.bounds,
+  [cx-r,cy-r,cx+r/Math.SQRT2,cy+r]);
+const layout=layoutSheets(summary.bounds,'ansi-b',40);
+const embedded=createSheetDxf(buildSheetSet(layout,{drawing}));
+for(const [name,source] of [['base',dxf],['embedded',embedded.dxf]]) {
+  const back=await roundTrip(source);
+  assert.ok(back.includes(name==='base' ? '\nROMANS\n' : '\nromans.shx\n'),
+    'Base ROMANS style and sheet ROMANS font survive DWG round-trip');
+  for(const doc of [source,back]) {
+    const all=parseDxf(doc);
+    assert.equal(all.units,21);
+    const e=all.entities.filter(x=>x.layer==='E-CURB');
+    assert.equal(e.length,9,name);
+    assert.ok(e.every(row=>row.type==='LWPOLYLINE' && row.z===0 &&
+      row.xdata.includes('crs=EPSG:2229') && row.xdata.includes('layer=reference-curb_recon')),name);
+    assert.deepEqual(e.map(x=>x.xs.length),[2,2,2,2,3,3,4,3,3]);
+    assert.deepEqual(e[0].xs,[6468000,6468080]);
+    assert.deepEqual(e[1].xs,[cx,cx+r]);assert.deepEqual(e[1].ys,[cy-r,cy]);
+    assert.deepEqual(e[2].xs,[cx+r,cx]);assert.deepEqual(e[2].ys,[cy,cy-r]);
+    near(e[1].bulge,Math.tan(Math.PI/8));near(e[2].bulge,-Math.tan(Math.PI/8));
+    near(e[3].bulge,Math.tan(3*Math.PI/8));
+    assert.ok(e.slice(4).every(x=>x.bulge===0));
+    assert.ok(e[6].closed);
+  }
+}
+// The same two endpoints can represent very different mapped paths. A
+// 20 ft radius quarter circle departs from its chord by almost six feet.
+const asMapTrace=angles=>({...arc('trace',angles),sdsSourceLayer:'reference-burpas_curbs'});
+const traces=[asMapTrace([270,0]),asMapTrace([270,290,310,330,350,0])];
+const mapped={...drawing,layers:[{...reconLayers[0],features:traces}]};
+const mappedShapes=parseDxf(createMapDxf(mapped).dxf).entities;
+assert.equal(mappedShapes[0].bulge,0);
+near(mappedShapes[1].bulge,Math.tan(Math.PI/8));
+assert.ok(mappedShapes.every(e=>e.xdata.includes('input=reference-burpas_curbs')));
+const mappedSheet=buildSheetSet(layout,{drawing:mapped});
+assert.ok(!mappedSheet.model[0].bulges);
+near(mappedSheet.model[1].bulges[0],Math.tan(Math.PI/8));
+// A clipped path can retain its original endpoints, but the analytic arc
+// would extend out of the requested crop. The clip flag always wins.
+const clipped={...arc('clipped-same-ends',[270,315,0]),sdsClipped:true};
+const stale={...straight,properties:{...straight.properties,p0_x_2229:6455000}};
+const staleRows=parseDxf(createMapDxf({...drawing,layers:[{...reconLayers[0],features:[clipped,stale]}]}).dxf).entities;
+assert.equal(staleRows[0].bulge,0);assert.equal(staleRows[0].xs.length,3);
+assert.equal(staleRows[1].xs[0],6468000);
+assert.throws(()=>createMapDxf({...drawing,units:'feet'}),/units disagree/);
+assert.throws(()=>createMapDxf({...drawing,crs:'EPSG:32611'}),/units disagree/);
+
+// Zone 6 uses the same survey-foot units as Zone 5. Attributes remain
+// expressed in 2229 after projection and must not resurrect Zone 5 positions.
+const geo=[[-118.316,34.064],[-118.3158,34.064]],bounds=[-118.317,34.063,-118.315,34.065];
+const [[x0,y0],[x1,y1]]=geo.map(createProjector('EPSG:2229'));
+const originals=[{...feature('LineString',geo,'native-line'),properties:{primitive:'line',
+  p0_x_2229:x0,p0_y_2229:y0,p1_x_2229:x1,p1_y_2229:y1}},
+  {...feature('LineString',[geo[0],[-118.3159,34.06401],geo[1]],'native-arc'),
+    properties:{primitive:'arc',center_x_2229:x0,center_y_2229:y0,radius_ft:20,start_angle_deg:270,end_angle_deg:0}}];
+for(const crs of ['EPSG:2230','EPSG:32611']) {
+  const projected=prepareDrawing([{id:'curbs',name:'Curbs',features:originals}],bounds,{crs});
+  const reopened=parseDxf(await roundTrip(createMapDxf(projected).dxf));
+  assert.equal(reopened.units,crs==='EPSG:2230'?21:6);
+  assert.equal(reopened.entities.length,2);
+  for(const [i,e] of reopened.entities.entries()){
+    const coords=originals[i].geometry.coordinates.map(createProjector(crs));
+    assert.equal(e.type,'LWPOLYLINE');assert.equal(e.bulge,0);assert.equal(e.xs.length,coords.length);
+    assert.ok(e.xdata.includes('crs='+crs));
+    coords.forEach(([x,y],j)=>{near(e.xs[j],x);near(e.ys[j],y)});
+  }
 }
 if(evidenceDir) await writeFile(resolve(evidenceDir,'writer-results.json'),JSON.stringify(results,null,2)+'\n');
 console.log(JSON.stringify({status:'PASS',invalidAndOversizeInputs:'rejected',nativeRoundTrips:results,curbReconArcLineRoundTrip:'PASS'},null,2));

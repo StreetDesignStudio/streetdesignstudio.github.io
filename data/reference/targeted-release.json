@@ -1,210 +1,96 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "bc4122adac1ff0571d951c5a09e747ac9cce103f",
-  "purpose": "Unify asset controls and review intersections on Westwood and Sunset. Withhold unverified pavement.",
+  "baseline_commit": "b0d4f3af2deda1e79f03e96025f662926a64f4be",
+  "purpose": "Separate local intersection inspection from the public map. Preserve projected CAD coordinates and curves on maps and sheets.",
   "changes": {
-    "data/reference/map-intersections-patch-20261214c.json": {
+    "data/reference/map-public-patch-20261214d.json": {
       "before": null,
-      "after": "1137c9ce07abecec2fc6813b9c75b0c15084858d22771d4411198fbccef11a49"
+      "after": "81761be4a92a79c3e858cc883b73f5fb7e55131a8674e6e4ab9abe534007d1b3"
     },
     "data/reference/targeted-release.json": {
-      "before": "ade7fbe588041324132dad1e8fff1a8fbde37e36fb48584ba0a6c974383f577c",
+      "before": "86abb0083ef291a28ca41518bdf937674826d9e9cf827fed32f4a91607a77dd5",
       "after": "$manifest"
     },
-    "docs/quality/la-asset-layers-20261214.md": {
-      "before": null,
-      "after": "2656ac6872c9891db51dc8b4ec83e3f44684c7d8cf717c7245bd8055131781c4"
-    },
     "docs/quality/la-intersections-20261214.md": {
-      "before": null,
-      "after": "00896137ee8445ac74e63bd0ab7684af77278a561fa66ff9d23d052a684568a9"
+      "before": "00896137ee8445ac74e63bd0ab7684af77278a561fa66ff9d23d052a684568a9",
+      "after": "f0ee1ec9b08b5c1ddb65bff3f0bb86784b4be1a5e28dd9a40b0dc8e102fcb58b"
     },
-    "pipeline/asset_inventory/pilot_release.py": {
+    "pipeline/serve_la_review.py": {
       "before": null,
-      "after": "2709750948f359e154005c5e5e69fc6893c3e1db92fa4be4fa219f12c675c9c5"
-    },
-    "pipeline/asset_inventory/topology_audit.py": {
-      "before": "04d6a994b57aa6ec490316f0f2582179f65b1eae582547ee8cf6de416d01ebb8",
-      "after": "4279d860edf1090b48c2c76a26e0c63aa73b3004d5316eddd10e7509315fcaf4"
-    },
-    "pipeline/check_map_asset_border.py": {
-      "before": null,
-      "after": "52dd58aff6f4ee3488371674352645bc21894e7bb025425e1d9bfbc4a71cfb12"
+      "after": "46a9aa406130fb4462c5b18d758b4425b9d39c03e12ec3963b463db9bd84bab0"
     },
     "pipeline/test_la_review_browser.py": {
-      "before": "969c5ec639748b3365340ba39799e7b04f2e5f0a069b6c26ca625c51c7a47fa8",
-      "after": "ba390608b28eca76e7683183d07500f2829c6eb6679479564f1f2e569a666d10"
+      "before": "ba390608b28eca76e7683183d07500f2829c6eb6679479564f1f2e569a666d10",
+      "after": "857b8e79f03a721bef8829f5a5a8f313d6b3a7ff149c91cc4fd708f1391a11af"
     },
-    "pipeline/test_map_asset_layers.mjs": {
-      "before": null,
-      "after": "e6eceb107584c2a2f1510983b17263242907d2a6e5b7769faf5a02fc75171b81"
-    },
-    "pipeline/test_map_intersections.mjs": {
-      "before": null,
-      "after": "e5c43d957688e1acd8f431c1412847f732a03046484480e31270a0c274736dc9"
+    "pipeline/test_map_cad_writer.mjs": {
+      "before": "caf3ec8ced3d6924678145653ad8449a2a1b58ea35f16233e03c79b095f54ee7",
+      "after": "92cf18a0fc277576a0a14acd070c91e5805025fbc4cfdfc7261d2eba04ce611d"
     },
     "pipeline/test_map_la_scope.mjs": {
-      "before": "97e18a7c3e6058ff5fedd850e8d8c4fee9d2d9f4076c614042ecdf102c4d0e1f",
-      "after": "687d7f5d337406e7ef83452de6fac294e9c352df4baf18c25668b013c82e7933"
+      "before": "687d7f5d337406e7ef83452de6fac294e9c352df4baf18c25668b013c82e7933",
+      "after": "ce0bc3cf4c3149adb510887375b2c466caa3264e224f72c7805dc5b0cf57c0c1"
     },
     "pipeline/test_map_pilot_hold.mjs": {
-      "before": null,
-      "after": "9e24fedcb0c91fdcb17b1360b2b51e6b4c1c0f8484a04772848bd67e1b6af91d"
-    },
-    "pipeline/test_poc_browser.py": {
-      "before": "086965ac5c15cc2debd535733f65552ddf2307eeb24e6c20d393859be0ea8011",
-      "after": "d348273541d79b6b76940559356751098fe1b06ffa8f223953542e7f4fde174e"
-    },
-    "pipeline/test_unified_map_browser.py": {
-      "before": "2637de5117467d5302266766fcecbefc478a8652cb6dc31aab17b0b4f3da452f",
-      "after": "3cf8313613640bd422607f483577600e4905ef727c78b4aebd661416137a617e"
-    },
-    "public/data/intersection-review/20261214/intersections.json": {
-      "before": null,
-      "after": "d301ae278ed55539c627ea1f1591f8bd281bfed61e9529f4462d406141efb51b"
-    },
-    "public/js/map/asset-layers.js": {
-      "before": null,
-      "after": "761fcfafe04de6688a1ca3ec44e8732c0cd22d3addbd30a737bc7edb31351fd3"
+      "before": "9e24fedcb0c91fdcb17b1360b2b51e6b4c1c0f8484a04772848bd67e1b6af91d",
+      "after": "233e561f3f502f782f6972330aa6b6ba52980383b8f98a7f071fd08000cfd209"
     },
     "public/js/map/cad-export-worker.js": {
-      "before": "0e779e3a6a679569a98c03f25e0187e99663e9a9706e168407209dc005034923",
-      "after": "b25234433397d5f048dc99c8dbe7f35dc256d73daa5dc606b82d17c9d337630f"
+      "before": "b25234433397d5f048dc99c8dbe7f35dc256d73daa5dc606b82d17c9d337630f",
+      "after": "39b7fc3bf0490552c60f0e49596d3849c2a86cfadd7f9f099397e57744d10739"
     },
     "public/js/map/cad-export.js": {
-      "before": "a956c84c979bbcacbe95b1b34298e27ddd1b675636ee4d8ed3835b6b243fff5b",
-      "after": "649ebe5ea31845113d50d017476b7bb4908b2b2c286c66fe688260b9edaa48e7"
-    },
-    "public/js/map/cad-geometry.js": {
-      "before": "d1417bcd66063e1cc988ccce293f78ef60ed7dec5a110bcdda90746cb8ded681",
-      "after": "161007e4c9935aacd572e789e3907b3cef055eacee0e9f0e3598503242b11455"
-    },
-    "public/js/map/cad-sources.js": {
-      "before": "e9bf8d592cb363fb1ec76aa8fc9710d86768f288d54651ee4686b7ff1ec99b34",
-      "after": "8020f57652d785f8f9f698a5c6f5503f875c4f55d723f13aad929d8b62f18755"
+      "before": "649ebe5ea31845113d50d017476b7bb4908b2b2c286c66fe688260b9edaa48e7",
+      "after": "34cad1f24751628583af2db03dce31dcc8d1134cf6fa37382f57469f9834d523"
     },
     "public/js/map/cad-writer.js": {
-      "before": "dfb379296f3e55232b683ca33aa7bfbd54f95189d6afc2b48e767da26d5d3786",
-      "after": "b7179806c60c7874f3fcb1131be2b6d7eb332702cea7f03ad4eb089a15b4ccba"
-    },
-    "public/js/map/data-utils.js": {
-      "before": "13ab0fed6671f45b4257844367542f77f747950b0a51112efe2d0abff832b345",
-      "after": "280785e7eb6b5c965620a9827cca6533236995e6aafdd2c61250af0d21e3e04b"
-    },
-    "public/js/map/intersections.js": {
-      "before": null,
-      "after": "75aa5c5dcbea9e8fd328b1f8bcf7d90e23563da68abee4f7203307c510688a35"
-    },
-    "public/js/map/la-review.js": {
-      "before": "12b54fb23b5392c4276aa1253b6b55a423379cb274e5b6c606b548b37ce7c90c",
-      "after": "29e4ee3e70923203211256606f18d4451234206d17d39493c44dd192e119095d"
-    },
-    "public/js/map/la-scope.css": {
-      "before": "2ede8286d7c8d202031612773845074c1526430c4d004580159a0b44e0696cfb",
-      "after": "00e7007a6cd62e80181e04be3da8ae72c6347548c3522620e47ad53c17a0882c"
+      "before": "b7179806c60c7874f3fcb1131be2b6d7eb332702cea7f03ad4eb089a15b4ccba",
+      "after": "d9bbf5809953b12e1784a3dc693b9068e6245bbf0d9dd01cd5bb339e6ba5cb0a"
     },
     "public/js/map/la-scope.js": {
-      "before": "64e0624c165dbeb208dbf4aed0c6d2141db3c74ef1628218e26bd473728d7cf7",
-      "after": "b784e7a50fe6d17ab54494d43ff0b128118cb0ae4c8472a53e8a1498016f221b"
-    },
-    "public/js/map/layers.js": {
-      "before": "c9de118db34218a0f397c674c626f343185225035c6614fbf83ba5c28107816c",
-      "after": "65e286414281ed54fa2d7d916d59ba5e37e3267fd56537c185e40449f39f7b6f"
+      "before": "b784e7a50fe6d17ab54494d43ff0b128118cb0ae4c8472a53e8a1498016f221b",
+      "after": "b0c8c02cb4ec6779779b119b4adef0ea924a0d023d58a9fa198145a09a844a88"
     },
     "public/js/map/main.js": {
-      "before": "225929e0ba5dd93c356e4d76047de7a138b5bbdd9fd1e62ac1d34ca304df4615",
-      "after": "a9bb6afa9406c6bcc93ef4aa2d12efc9cb71790de31915501f894bed491391b5"
-    },
-    "public/js/map/municipal-layers.js": {
-      "before": "3c83ce1a8df62ab1d08ced69a14432e3397c1c054692206b4a962ff8a619f351",
-      "after": "c2a8352badd8d9fb92a2b7ea1eacf109223c933c81bdebfad15c9397a34aa023"
-    },
-    "public/js/map/municipal.js": {
-      "before": "a60b72e175052b634ed7bac6df79c7a2754558d78eb32af612c384f63b838769",
-      "after": "8eb1a191a32999543fb88b5347ef36de68f5a86d682a82ba620b30ebf72f1d20"
-    },
-    "public/js/map/panel.js": {
-      "before": "ba3955dee9e7e68bf56da04116a69e67d84fc9d4379ac9fe598d0c49533436a9",
-      "after": "57f3a26aae26d6b04c62fb8a4f3558f470794ee2d0b4987983adcbf6304d8652"
-    },
-    "public/js/map/pilot-hold.js": {
-      "before": null,
-      "after": "2aa9e09b9ea977670e23bc9e82aeafb2a9941284916ed55ff1905caff9a0eb7c"
-    },
-    "public/js/map/pilot-screen.js": {
-      "before": null,
-      "after": "b9357231003b1fc95ee0d6cf1bbea8c0cec3a2a70e4b303c5bb20ac4ce214a79"
-    },
-    "public/js/map/presentation.js": {
-      "before": "aa005e29dfe4e26678b82dceb743ebf7e8bfb8ad50e503365a80c0b857de2151",
-      "after": "1015050c1bb1657e1769ea096bb2b58e39856f211fe38202a7207834877056ba"
-    },
-    "public/js/map/reference-layers.js": {
-      "before": "1aa67fdd1c6c41f093d520b8cbd4a547dfe649477ad190c9dc665d0a870936c8",
-      "after": "8b62520a5fc625175bf81a01896a319e416558e9cb9ad0ffd49928fa52d83c83"
-    },
-    "public/js/map/selection-card.js": {
-      "before": "2a73cd3bee4bcd013e6da4f4753ffa16e11123d33ca7360826aeaad6370491a8",
-      "after": "d1738518e55495b205db9856419e7bd7a716d02b0c3738ee17c4354f93f29a18"
+      "before": "a9bb6afa9406c6bcc93ef4aa2d12efc9cb71790de31915501f894bed491391b5",
+      "after": "53fbf069b12f86a68d04d0c63ab9de450ecb4dc50fc8d44c72b285bd1ffef7fa"
     },
     "public/js/map/sheet-dxf.js": {
-      "before": "be005b769b935640d485526f814d882e46b67c9176f552982ec3d4862b9eff3f",
-      "after": "f9705147fc9528398f3797a649e46c56d4d44be603f1377b155b56f93a7a124f"
+      "before": "f9705147fc9528398f3797a649e46c56d4d44be603f1377b155b56f93a7a124f",
+      "after": "12ee2c2aea5f23186230a607811fe127244f02b17342a214d4165108518dc477"
     },
     "public/js/map/sheet-layout.js": {
-      "before": "a3c319450f9d4bcd9cb61d65a3b19b5e20c6551b517500b8ddcbd2921f30496e",
-      "after": "638b13fefb6f22194ae4cd4a43136e996f0256a0113c15e4a5684ac668794122"
-    },
-    "public/js/map/task-presets.js": {
-      "before": "2d621dda604b3d90ff79bc3ecfaad137728ac71f11dbb3225b8010558695086a",
-      "after": "0b507443bbbe695a29635651c9a69212c41891686205435a0866d547f4d01aad"
+      "before": "638b13fefb6f22194ae4cd4a43136e996f0256a0113c15e4a5684ac668794122",
+      "after": "58c5c768c9e2b4871fea7d5ab74d2e13effb51cd0901dc4b2d65a3fa8153286b"
     },
     "public/poc/index.html": {
-      "before": "7ee365743af43428d3e712f1247fc27e7a129031f31ba85bfe8807c38ed5a969",
-      "after": "fe7a73110920a45a6e20b3ca95c6125793c5fe42eb98fbe60e14ccb562415b64"
+      "before": "fe7a73110920a45a6e20b3ca95c6125793c5fe42eb98fbe60e14ccb562415b64",
+      "after": "5fa1e59951a93fe8e9628c536d520a14355dec2f1e381d29fffdf7ea5fab290b"
     },
     "src/map/unified.html": {
-      "before": "b75c548a74e18223877c10f7703962f6e2f72703b4138179474fa64cf5156d2c",
-      "after": "6bd343df29046dd0b1f922b5e5d95e5888f8d1efac0583b1c07e9924067bfab6"
+      "before": "6bd343df29046dd0b1f922b5e5d95e5888f8d1efac0583b1c07e9924067bfab6",
+      "after": "73266f07badd4197d56f9ccf07bb0bc0d01f4c7f3d4ba44c117637daa364ec83"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/data/intersection-review/20261214/intersections.json",
-        "public/js/map/asset-layers.js",
         "public/js/map/cad-export-worker.js",
         "public/js/map/cad-export.js",
-        "public/js/map/cad-geometry.js",
-        "public/js/map/cad-sources.js",
         "public/js/map/cad-writer.js",
-        "public/js/map/data-utils.js",
-        "public/js/map/intersections.js",
-        "public/js/map/la-review.js",
-        "public/js/map/la-scope.css",
         "public/js/map/la-scope.js",
-        "public/js/map/layers.js",
         "public/js/map/main.js",
-        "public/js/map/municipal-layers.js",
-        "public/js/map/municipal.js",
-        "public/js/map/panel.js",
-        "public/js/map/pilot-hold.js",
-        "public/js/map/pilot-screen.js",
-        "public/js/map/presentation.js",
-        "public/js/map/reference-layers.js",
-        "public/js/map/selection-card.js",
         "public/js/map/sheet-dxf.js",
         "public/js/map/sheet-layout.js",
-        "public/js/map/task-presets.js",
         "public/poc/index.html"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-intersections-patch-20261214c.json"
+      "source": "data/reference/map-public-patch-20261214d.json"
     }
   ],
-  "checksum": "b763c8f8481f52d7ba1c30dc0994bd588bfb22b6a3e7696e6bc763217e6e03e2"
+  "checksum": "b5644685b2f7e2c17513bad8ea6373301d42b65786eb5bf2f906d69bc8470b8b"
 }

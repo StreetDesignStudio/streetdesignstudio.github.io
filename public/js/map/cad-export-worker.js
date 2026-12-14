@@ -1,9 +1,9 @@
 import {collectCADLayers, SOURCE_LIMITS} from './cad-sources.js?v=20261214c';
 import {prepareDrawing,CAD_LIMITS} from './cad-geometry.js?v=20261214c';
-import {createMapDxf} from './cad-writer.js?v=20261214c';
+import {createMapDxf} from './cad-writer.js?v=20261214d';
 import {convertDrawing} from '../../cad-codec/engine.js';
-import {createSheetDxf} from './sheet-dxf.js?v=20261214c';
-import {layoutSheets,projectedBounds,buildSheetSet,crsLabel,sheetReadme} from './sheet-layout.js?v=20261214c';
+import {createSheetDxf} from './sheet-dxf.js?v=20261214d';
+import {layoutSheets,projectedBounds,buildSheetSet,crsLabel,sheetReadme} from './sheet-layout.js?v=20261214d';
 import {zipStore} from './zip-store.js';
 
 self.onmessage=async({data})=>{

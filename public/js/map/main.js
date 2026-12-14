@@ -5,13 +5,13 @@ import {createReferenceLayers} from './reference-layers.js?v=20261214c';
 import {setupLayerFilter} from './layer-filter.js?v=20261210a';
 import {createLayerPanel} from './panel.js?v=20261214c';
 import {prepareArchive} from './range-source.js';
-import {createCADExport} from './cad-export.js?v=20261214c';
+import {createCADExport} from './cad-export.js?v=20261214d';
 import {createProjector} from './cad-geometry.js?v=20261214c';
 import {setupMapTaskPresets} from './task-presets.js?v=20261214c';
 import {preloadCadSymbols} from './cad-symbols.js';
 import {preloadBlockSymbols} from './presentation.js?v=20261214c';
 import {CITY_FILL} from './municipal-layers.js?v=20261214c';
-import {setupLAScope} from './la-scope.js?v=20261214c';
+import {setupLAScope} from './la-scope.js?v=20261214d';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});

@@ -3,9 +3,9 @@
 // a fixed plan scale on a standard sheet, and builds the sheet drawing (border, title strip,
 // scale bar, north arrow, match lines) for sheet-dxf.js.
 
-import {SCALES, SHEET_SIZES, sheetFrame, sheetGround} from './sheet-dxf.js?v=20261214c';
+import {SCALES, SHEET_SIZES, sheetFrame, sheetGround} from './sheet-dxf.js?v=20261214d';
 import {createProjector, CAD_CRS} from './cad-geometry.js?v=20261214c';
-import {closestAci} from './cad-writer.js?v=20261214c';
+import {prepareMapEntities} from './cad-writer.js?v=20261214d';
 
 export {SCALES, SHEET_SIZES};
 export const SHEET_LIMITS = Object.freeze({maxSheets: 40});
@@ -115,19 +115,17 @@ export function buildSheetSet(layout, {title, crsLabel, date, xrefPath = 'basema
   const layers = [{name: L.border, color: 7}, {name: L.text, color: 7}, {name: L.match, color: 7}, {name: L.viewport, color: 8, plot: false}];
   const model = [], xrefs = [];
   if (drawing) {
+    if (layout.units!==drawing.units) throw Error('Sheet and drawing units disagree.');
+    const {layerRecords,entities}=prepareMapEntities(drawing);
     const taken = new Set(layers.map(l => l.name.toUpperCase()));
-    for (const layer of drawing.layers) {
-      if (taken.has(layer.name.toUpperCase())) throw Error('A map layer uses a reserved sheet layer name: ' + layer.name + '.');
-      taken.add(layer.name.toUpperCase());
-      layers.push({name: layer.name, color: closestAci(layer.color)});
-      for (const feature of layer.features) {
-        const first=model.length;
-        geometryEntities(feature.geometry, layer.name, model);
-        if (feature.sdsSourceLayer) {
-          const record={feature,layerId:layer.id,crs:drawing.crs};
-          for (let i=first;i<model.length;i++) model[i].mapRecord=record;
-        }
-      }
+    for (const {name,aciColor,plot} of layerRecords) {
+      if (taken.has(name.toUpperCase())) throw Error('A map layer uses a reserved sheet layer name: ' + name + '.');
+      layers.push({name,color:aciColor,plot});
+    }
+    for (const {type,layer,points,closed,bulges,extrema,feature} of entities) {
+      const mapRecord={feature,layerId:layer.id,crs:drawing.crs};
+      model.push(type==='POINT' ? {type:'point',at:points[0],layer:layer.name,mapRecord} :
+        {type:'pl',points,closed,bulges,extrema,layer:layer.name,mapRecord});
     }
   } else {
     layers.push({name: L.xref, color: 7});
@@ -139,26 +137,6 @@ export function buildSheetSet(layout, {title, crsLabel, date, xrefPath = 'basema
     viewports: [{layer: L.viewport, cx: f.viewport.cx, cy: f.viewport.cy, w: f.viewport.w, h: f.viewport.h,
       target: sheet.target, viewHeight: f.viewport.h * layout.scale * perFoot, twist: 0}]}));
   return {title: title || 'Street Design Studio plan sheets', units: layout.units, layers, xrefs, model, sheets};
-}
-
-function geometryEntities(geometry, layer, out) {
-  if (!geometry) return;
-  const line = (coordinates, closed = false) => {
-    const points = coordinates.map(p => [p[0], p[1]]).filter((p, i, list) => !i || p[0] !== list[i - 1][0] || p[1] !== list[i - 1][1]);
-    if (points.length > 2 && points[0][0] === points.at(-1)[0] && points[0][1] === points.at(-1)[1]) { closed = true; points.pop(); }
-    if (points.length >= (closed ? 3 : 2)) out.push({type: 'pl', layer, points, closed});
-  };
-  const c = geometry.coordinates;
-  switch (geometry.type) {
-    case 'Point': out.push({type: 'point', layer, at: [c[0], c[1]]}); break;
-    case 'MultiPoint': c.forEach(p => out.push({type: 'point', layer, at: [p[0], p[1]]})); break;
-    case 'LineString': line(c); break;
-    case 'MultiLineString': c.forEach(part => line(part)); break;
-    case 'Polygon': c.forEach(ring => line(ring, true)); break;
-    case 'MultiPolygon': c.forEach(rings => rings.forEach(ring => line(ring, true))); break;
-    case 'GeometryCollection': geometry.geometries.forEach(g => geometryEntities(g, layer, out)); break;
-    default: throw Error('Unsupported map geometry: ' + String(geometry.type));
-  }
 }
 
 /* Short label for the title strip, for example "EPSG:2229 (US survey feet)". */

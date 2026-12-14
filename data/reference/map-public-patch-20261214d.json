@@ -1,0 +1,8 @@
+[
+  {
+    "path": "map/index.html",
+    "before": "/js/map/main.js?v=20261214c",
+    "after": "/js/map/main.js?v=20261214d",
+    "expectedCount": 1
+  }
+]

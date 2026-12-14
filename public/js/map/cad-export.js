@@ -1,5 +1,5 @@
 import {CAD_LIMITS,CAD_CRS,METRES_PER_US_SURVEY_FOOT,validateBounds,measureBounds,clipGeometry,createProjector} from './cad-geometry.js?v=20261214c';
-import {SCALES,SHEET_SIZES,DEFAULT_SHEET,layoutSheets,projectedBounds,unproject} from './sheet-layout.js?v=20261214c';
+import {SCALES,SHEET_SIZES,DEFAULT_SHEET,layoutSheets,projectedBounds,unproject} from './sheet-layout.js?v=20261214d';
 
 const empty=()=>({type:'FeatureCollection',features:[]});
 const number=value=>Number(value).toLocaleString();
@@ -255,7 +255,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
       acquisition=null;
       const layers=[...selected,...clone(context.layers||[]),...sketch];
       if(!layers.length)throw Error('Turn on at least one vector layer to export.');
-      worker=new Worker(new URL('./cad-export-worker.js?v=20261214c',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./cad-export-worker.js?v=20261214d',import.meta.url),{type:'module'});
       worker.onerror=event=>{if(current===job){cancel('');note(event.message||'The export worker could not start. Reload this page and retry.',true);}};
       worker.onmessage=({data})=>{
         if(current!==job)return;

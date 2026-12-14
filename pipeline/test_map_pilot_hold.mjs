@@ -34,11 +34,12 @@ for(const [slug,features,points,removed] of [
     await assert.rejects(pilotDrawing(slug,bytes),/Changed pilot archive/);
   });
 }
-test('legacy inventory has one heading, a review route and no unfiltered export links',async()=>{
+test('legacy inventory links to the city map without inspection tools or unfiltered export links',async()=>{
   const html=(await read('index.html')).toString();
   assert.equal(html.match(/data-section-identity=/g)?.length,1);
   assert.equal(html.match(/<main>[\s\S]*?<\/main>/)[0].match(/<h1>/g)?.length,1);
-  assert.match(html,/href="\/map\/\?review=intersections"/);
+  assert.match(html,/href="\/map\/\?reach=city"/);
+  assert.doesNotMatch(html,/\?review=|Review intersections/);
   assert.doesNotMatch(html,/\s(?:src|href)="(?:\$\{|[^"]+existing-conditions\.)/);
   await assert.rejects(pilotData('westwood-blvd','existing-conditions.geojson',new Uint8Array([1])),/Changed pilot/);
 });

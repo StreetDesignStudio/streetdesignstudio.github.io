@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {reachFor,searchReach} from '../public/js/map/la-scope.js';
+import {reachFor,searchReach,isInspectionWorkspace} from '../public/js/map/la-scope.js';
 import {resetMapURL} from '../public/js/map/state.js';
 const dir=new URL('../public/data/la-review/20261214/',import.meta.url);
 const read=file=>readFile(new URL(file,dir));
@@ -54,11 +54,21 @@ test('checks include missing observations, keep candidates on hold and retain ea
   assert.equal(m.release_authorized,false);
   const {rows}=await json('curbs.json');assert.equal(new Set(rows.map(r=>r[0])).size,checks.curb.queue.rows);
 });
-test('all directly served modules with changed public contracts use the same revision',async()=>{
+test('inspection tools require a separate loopback workspace and cannot be enabled with query state',()=>{
+  const local='http://127.0.0.1:8050';
+  for(const host of [local,'https://streetdesignstudio.github.io','https://streetdesign.studio',
+      'https://127.0.0.1.example.org','https://127.0.0.1@example.org']){
+    for(const path of ['/map/','/map/?review=WES-642818330-184235772','/map/?review=intersections#17/34/-118'])
+      assert.equal(isInspectionWorkspace(new URL(host+path)),false);
+    assert.equal(isInspectionWorkspace(new URL(host+'/sds-inspection/?review=intersections')),host===local);
+  }
+});
+test('module imports use the matching revision of each published contract',async()=>{
+  const revised=new Set(['la-scope','cad-export','cad-export-worker','cad-writer','sheet-layout','sheet-dxf']);
   for(const name of ['main','layers','municipal','municipal-layers','panel','reference-layers','cad-export','cad-export-worker',
     'cad-sources','data-utils','task-presets','selection-card','la-scope','la-review','intersections','asset-layers','sheet-layout','sheet-dxf']){
     const code=await readFile(new URL('../public/js/map/'+name+'.js',import.meta.url),'utf8');
     for(const m of code.matchAll(/'(\.\/(?:asset-layers|presentation|intersections|la-review|la-scope|municipal|municipal-layers|cad-export|cad-sources|cad-geometry|cad-writer|cad-export-worker|selection-card|reference-layers|state|panel|layers|data-utils|task-presets|sheet-layout|sheet-dxf)\.js[^']*)'/g))
-      assert.ok(m[1].endsWith('v=20261214c'),name+' '+m[1]);
+      assert.ok(m[1].endsWith('v='+(revised.has(m[1].slice(2).split('.')[0])?'20261214d':'20261214c')),name+' '+m[1]);
   }
 });
