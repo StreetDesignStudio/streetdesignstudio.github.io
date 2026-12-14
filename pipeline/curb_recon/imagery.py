@@ -28,6 +28,7 @@ import numpy as np
 from PIL import Image
 import requests
 
+from pipeline.mapillary_api import ROOT as MAPILLARY_API_ROOT, MapillaryError, capture_day, graph_rows
 from pipeline.jurisdictions.base import (
     TO_2229_FROM_3857,
     TO_3857_FROM_2229,
@@ -47,7 +48,6 @@ ESRI_WORLD_IMAGERY_TILE = (
     "https://server.arcgisonline.com/ArcGIS/rest/services/"
     "World_Imagery/MapServer/tile/{z}/{y}/{x}"
 )
-MAPILLARY_API_ROOT = "https://graph.mapillary.com"
 
 SOURCE_IMAGE_NAME = "LARIAC6_2020_Winter_WebMercator_RGB"
 SOURCE_IMAGE_DATE = "2020-02"
@@ -512,18 +512,18 @@ def fetch_mapillary_map_features(
     limit: int = 1000,
     session: requests.Session | None = None,
 ) -> list[dict[str, Any]]:
-    """Query Mapillary v4 map_features (crosswalks, signs, curb cuts, signals) with Bearer auth."""
+    """Query Mapillary v4 map_features (crosswalks, signs, curb cuts, signals) with OAuth."""
     token = os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip()
     if not token:
-        return []
+        raise MapillaryError("MAPILLARY_ACCESS_TOKEN not configured")
     cache_dir.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha256(
         json.dumps(
-            {"b": [round(v, 5) for v in bbox_4326], "ov": sorted(object_values or []), "l": limit},
+            {"b": [round(v, 6) for v in bbox_4326], "ov": sorted(object_values or []), "l": limit},
             sort_keys=True,
         ).encode()
     ).hexdigest()[:16]
-    cache_file = cache_dir / f"mapillary_mf_{key}.json"
+    cache_file = cache_dir / f"mapillary_mf_v2_{key}.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
@@ -537,18 +537,7 @@ def fetch_mapillary_map_features(
     if object_values:
         params["object_values"] = ",".join(object_values)
 
-    sess = session or get_shared_session()
-    headers = {"Authorization": f"Bearer {token}"}
-    rows: list[dict[str, Any]] = []
-    for attempt in range(3):
-        try:
-            r = sess.get(url, params=params, headers=headers, timeout=25)
-            if r.status_code == 200:
-                rows = (r.json() or {}).get("data") or []
-                break
-            time.sleep(0.8 * (attempt + 1))
-        except Exception:
-            time.sleep(0.8 * (attempt + 1))
+    rows = graph_rows("map_features", params, token, session=session or get_shared_session())
     cache_file.write_text(json.dumps(rows), encoding="utf-8")
     return rows
 
@@ -562,47 +551,32 @@ def fetch_mapillary_images_summary(
     """Check Mapillary street-level image coverage (count & latest capture date) in bbox."""
     token = os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip()
     if not token:
-        return {"count": 0, "latest_date": None, "points": []}
+        raise MapillaryError("MAPILLARY_ACCESS_TOKEN not configured")
     cache_dir.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha256(
-        json.dumps({"b": [round(v, 5) for v in bbox_4326], "l": limit}, sort_keys=True).encode()
+        json.dumps({"b": [round(v, 6) for v in bbox_4326], "l": limit}, sort_keys=True).encode()
     ).hexdigest()[:16]
-    cache_file = cache_dir / f"mapillary_img_{key}.json"
+    cache_file = cache_dir / f"mapillary_img_v2_{key}.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 
     url = f"{MAPILLARY_API_ROOT}/images"
     assert_allowed_imagery_url(url)
     params = {
-        "fields": "id,captured_at,computed_geometry",
+        "fields": "id,captured_at,geometry",
         "bbox": f"{bbox_4326[0]:.6f},{bbox_4326[1]:.6f},{bbox_4326[2]:.6f},{bbox_4326[3]:.6f}",
         "limit": limit,
     }
-    sess = session or get_shared_session()
-    headers = {"Authorization": f"Bearer {token}"}
-    pts: list[list[float]] = []
-    latest_ms = 0
-    for attempt in range(3):
-        try:
-            r = sess.get(url, params=params, headers=headers, timeout=25)
-            if r.status_code == 200:
-                data = (r.json() or {}).get("data") or []
-                for item in data:
-                    ms = int(item.get("captured_at") or 0)
-                    if ms > latest_ms:
-                        latest_ms = ms
-                    geom = item.get("computed_geometry") or {}
-                    c = geom.get("coordinates")
-                    if c and len(c) >= 2:
-                        pts.append([round(float(c[0]), 6), round(float(c[1]), 6)])
-                break
-            time.sleep(0.8 * (attempt + 1))
-        except Exception:
-            time.sleep(0.8 * (attempt + 1))
-
-    latest_date = None
-    if latest_ms > 0:
-        latest_date = time.strftime("%Y-%m-%d", time.gmtime(latest_ms / 1000.0))
-    summary = {"count": len(pts), "latest_date": latest_date, "points": pts}
+    data = graph_rows("images", params, token, session=session or get_shared_session())
+    pts = []
+    dates = []
+    for item in data:
+        geom = item["geometry"]
+        pts.append([round(v, 6) for v in geom["coordinates"]])
+        day = capture_day(item.get("captured_at"))
+        if day:
+            dates.append(day)
+    summary = {"count": len(pts), "latest_date": max(dates, default=None), "points": pts,
+               "status": "ok" if pts else "empty", "dated_count": len(dates)}
     cache_file.write_text(json.dumps(summary), encoding="utf-8")
     return summary

@@ -53,6 +53,34 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 MAX_AREA_SQ_MI = 2.0
 
 
+def _street_review(result: dict[str, Any], features: int) -> dict[str, Any]:
+    """Do not treat an API success, even one with photos, as completed field review."""
+    checked = result.get("available", False)
+    photos = result.get("photo_count", 0) if checked else None
+    if not checked:
+        status = "STREET_LEVEL_UNCHECKED"
+        limitation = result.get("reason") or "Mapillary check disabled"
+    elif not photos:
+        status = "PARTIAL_NO_STREET_LEVEL_IMAGERY"
+        limitation = "No photos matched the corridor. Check other sources or visit the site."
+    else:
+        status = "PENDING_STREET_LEVEL_REVIEW"
+        limitation = "Check capture dates, viewing angles and missing approaches before accepting assets."
+    return {
+        "mapillary_status": result.get("status", "disabled"),
+        "mapillary_photos": photos,
+        "mapillary_3d_cv_features": features if checked else None,
+        "mapillary_provider_images": result.get("provider_images"),
+        "mapillary_provider_features": result.get("provider_features"),
+        "mapillary_dated_photos": result.get("dated_photos"),
+        "mapillary_first_photo_date": result.get("first_photo_date"),
+        "mapillary_last_photo_date": result.get("last_photo_date"),
+        "street_level_imagery_available": bool(photos) if checked else None,
+        "collection_completeness_honest_status": status,
+        "known_source_limitations": [limitation],
+    }
+
+
 def slugify_area_name(name: str, bbox: tuple[float, float, float, float]) -> str:
     base = re.sub(r"[^a-z0-9]+", "-", str(name or "").strip().lower()).strip("-")
     if not base:
@@ -685,8 +713,9 @@ def extract_map_selection(
     cv_bundles: list[dict[str, Any]] = []
     if mly_cv_feats:
         cv_bundles.append({
-            "source_name": "Mapillary Street-Level 3D CV (2026-12)",
-            "capture_date": "2026-12",
+            "source_system": "street_cv",
+            "model_name": "Mapillary-OpenSfM-3D-CV",
+            "capture_date": None,
             "geojson": {"type": "FeatureCollection", "features": mly_cv_feats},
         })
     aerial_cv_all = all_cw_in + aerial_mk_feats + all_rc_in
@@ -739,7 +768,6 @@ def extract_map_selection(
     insp_audit = audit_geojson(result["geojson"], label=region_slug, intersection_controls=intersections)
 
     ctrl_summary = Counter(i.get("control_type", "uncontrolled") for i in intersections)
-    street_level_avail = bool(mly_res.get("photo_count", 0) > 0)
     qa_report = {
         "region_slug": region_slug,
         "region_name": region_name,
@@ -749,22 +777,12 @@ def extract_map_selection(
         "intersection_control_summary": dict(sorted(ctrl_summary.items())),
         "intersections": intersections,
         "imagery_cv_summary": {
-            "mapillary_photos": int(mly_res.get("photo_count", 0)),
-            "mapillary_3d_cv_features": len(mly_cv_feats),
+            **_street_review(mly_res, len(mly_cv_feats)),
             "aerial_z20_tiles_processed": aerial_tiles_total,
             "aerial_z20_legs_scanned": aerial_legs_total,
             "aerial_driveways_detected": len(aerial_extra.get("driveways", [])),
             "aerial_turn_arrows_detected": len(aerial_extra.get("arrows", [])),
             "aerial_dws_ramps_corroborated": len(aerial_extra.get("corner_ramps", [])),
-            "street_level_imagery_available": street_level_avail,
-            "collection_completeness_honest_status": (
-                "COMPLETE_MULTISOURCE" if street_level_avail else "PARTIAL_NO_STREET_LEVEL_IMAGERY"
-            ),
-            "known_source_limitations": (
-                [] if street_level_avail else [
-                    "Street-level imagery unavailable in runtime (no Mapillary token / KartaView 0 photos): parking/time-limit sign panels, overhead signal head counts, and APS push-button verification require street-level imagery or field review."
-                ]
-            ),
         },
         "normalized_asset_count": len(result["assets"]),
         "inspector_audit": {
@@ -785,7 +803,7 @@ def extract_map_selection(
         (od / "qa-report.json").write_text(json.dumps(qa_report, indent=2) + "\n", encoding="utf-8")
 
     db_manifest = None
-    if feed_db:
+    if feed_db and insp_audit["passed"] and (not use_mapillary or mly_res.get("available")):
         db_manifest = upsert_extraction_into_db(
             region_slug=region_slug,
             region_name=region_name,
@@ -794,7 +812,7 @@ def extract_map_selection(
             cad_asset_count=len(result["assets"]),
             inspector_passed=bool(insp_audit["passed"]),
             inspector_invariants=int(insp_audit["invariants_total"]),
-            source_mode="python_z20_mapillary_gis_fusion" if mly_res.get("available") else "python_z20_gis_fusion",
+            source_mode="python_z20_mapillary_gis_fusion" if mly_cv_feats else "python_z20_gis_fusion",
             db_root=db_root or DEFAULT_DB_ROOT,
         )
 
@@ -838,6 +856,9 @@ def main() -> None:
         f"{qa['normalized_asset_count']} CAD assets | "
         f"Inspector {insp['invariants_total']}/{insp['invariants_total']} ({insp['violations_total']} violations)"
     )
+    coverage = qa["imagery_cv_summary"]
+    if not args.no_mapillary and coverage["mapillary_status"] not in ("ok", "empty"):
+        raise SystemExit("Mapillary check incomplete. Main Map DB unchanged. See qa-report.json.")
     if res["db_manifest"]:
         t = res["db_manifest"]["totals"]
         print(f"  Fed into Main Map DB -> {t['regions']} regions, {t['intersections']} total verified intersections, {t['cad_assets']:,} CAD assets")

@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import time
 from typing import Any
@@ -696,7 +697,13 @@ def process_single_cell(
     """Process one aerial grid cell (or resume from JSON checkpoint)."""
     ckpt_file = ckpt_dir / f"{cell.cell_id}.json"
     if ckpt_file.exists() and ckpt_file.stat().st_size > 100:
-        return json.loads(ckpt_file.read_text(encoding="utf-8"))
+        saved = json.loads(ckpt_file.read_text(encoding="utf-8"))
+        # Historical zeroes may have been cached during an outage.
+        enabled = use_mapillary and os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip()
+        if (enabled and saved.get("mapillary_status") in ("ok", "empty")) or (
+            not enabled and saved.get("mapillary_status") == ("unconfigured" if use_mapillary else "disabled")
+        ):
+            return saved
 
     local_segs = [seg_lookup[sid] for sid in cell.segment_ids if sid in seg_lookup]
     local_ints = [int_lookup[iid] for iid in cell.intersection_ids if iid in int_lookup]
@@ -716,8 +723,9 @@ def process_single_cell(
     )
 
     mp_feats: list[dict[str, Any]] = []
-    mp_imgs: dict[str, Any] = {"count": 0, "latest_date": None, "points": []}
-    if use_mapillary:
+    mp_imgs: dict[str, Any] = {"count": 0, "latest_date": None, "points": [],
+                               "status": "unconfigured" if use_mapillary else "disabled"}
+    if use_mapillary and os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip():
         mp_cache = cache_dir / "mapillary" / cell.jurisdiction
         mp_feats = fetch_mapillary_map_features(
             cell.bbox_4326,
@@ -796,6 +804,7 @@ def process_single_cell(
     payload = {
         "cell_id": cell.cell_id,
         "jurisdiction": cell.jurisdiction,
+        "mapillary_status": mp_imgs["status"],
         "gsd_ft": tile.gsd_ft,
         "georef_shift_ft": reused_shift,
         "shadow_confusion_count": curb_res.shadow_confusion_count,

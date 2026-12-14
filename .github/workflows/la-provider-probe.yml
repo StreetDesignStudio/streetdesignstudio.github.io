@@ -4,72 +4,31 @@ on:
     branches: [qa/provider-readiness-la]
     paths: ['.github/workflows/la-provider-probe.yml']
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
   smoke:
     if: github.ref == 'refs/heads/qa/provider-readiness-la'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Read two LA samples without storing photos, individual IDs or secrets
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/asset_inventory/
+            /pipeline/curb_recon/
+            /pipeline/jurisdictions/
+            /pipeline/mapillary_api.py
+            /pipeline/mutcd_arrows.py
+            /pipeline/probe_mapillary_la.py
+            /pipeline/test_mapillary_access.py
+      - name: Install test dependencies
+        run: python3 -m pip install --only-binary=':all:' pillow numpy opencv-python-headless pyproj shapely requests
+      - name: Exercise failures, dates, pagination, cache and database isolation offline
+        run: python3 -B -m unittest -v pipeline.test_mapillary_access
+      - name: Read two LA samples with the SDS connector and public street centerlines
         env:
           MAPILLARY_ACCESS_TOKEN: ${{ secrets.MAPILLARY_ACCESS_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import datetime, json, math, os, sys, urllib.error, urllib.parse, urllib.request
-          from collections import Counter
-
-          class Direct(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-
-          opener = urllib.request.build_opener(Direct)
-          token = os.environ.pop("MAPILLARY_ACCESS_TOKEN", "").strip()
-          if not token:
-              sys.exit("CHECK: missing Mapillary client token")
-          bad = 0
-          for label, x, y in (("Westwood-Wilshire", -118.443964, 34.058754),
-                              ("Sunset-Hollywood", -118.287100, 34.098164)):
-              bounds = [x - 0.00065, y - 0.00055, x + 0.00065, y + 0.00055]
-              for name, fields in (("images", "id,captured_at,geometry,compass_angle"),
-                                   ("map_features", "id,geometry,object_type,object_value,aligned_direction,first_seen_at,last_seen_at")):
-                  q = urllib.parse.urlencode(dict(bbox=",".join("%.6f" % v for v in bounds), fields=fields, limit=250))
-                  req = urllib.request.Request("https://graph.mapillary.com/" + name + "?" + q,
-                                              headers={"Authorization":"OAuth " + token, "User-Agent":"SDS-readonly-qa/1"})
-                  try:
-                      with opener.open(req, timeout=18) as r:
-                          body = json.loads(r.read(4_000_000))
-                      if not isinstance(body,dict) or 'error' in body or not isinstance(body.get('data'),list):
-                          raise ValueError
-                      rows=body["data"]
-                      valid = set()
-                      dates = []
-                      kinds = Counter()
-                      for item in rows:
-                          geom=item.get("geometry") or {}
-                          coords = geom.get("coordinates") or []
-                          if geom.get("type")!="Point" or not item.get("id") or len(coords)<2:
-                              continue
-                          a,b = coords[:2]
-                          if not(bounds[0]-1e-6<=a<=bounds[2]+1e-6 and bounds[1]-1e-6<=b<=bounds[3]+1e-6):
-                              continue
-                          valid.add(item["id"])
-                          if name=="images" and item.get("captured_at"):
-                              dates.append(datetime.datetime.fromtimestamp(int(item["captured_at"])/1000,datetime.timezone.utc).date())
-                          elif name=="map_features":
-                              kinds["sign" if item.get("object_type") in ("traffic_sign","trafficsign") else "other"]+=1
-                      print("CHECK",label,name,"HTTP=200","rows",len(rows),"uniqueInBounds",len(valid),"dated",len(dates),"first",min(dates,default=None),"last",max(dates,default=None),"signs",kinds["sign"],"nextPage",bool((body.get("paging") or {}).get("next")))
-                      if (rows and not valid) or (name=="images" and not dates):
-                          bad+=1
-                  except urllib.error.HTTPError as e:
-                      try:
-                          code=json.loads(e.read(2048))['error']['code']
-                      except Exception:
-                          code=None
-                      print("CHECK",label,name,"HTTP",e.code,"providerCode",code if isinstance(code,int) else None)
-                      bad+=1
-                  except Exception as e:
-                      print("CHECK",label,name,"failure",type(e).__name__)
-                      bad+=1
-          sys.exit(1 if bad else 0)
-          PY
+        run: python3 -B -m pipeline.probe_mapillary_la

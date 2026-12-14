@@ -19,8 +19,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from .geo import dist_ft, wgs84_to_epsg2229
-from .pmtiles_reader import decode_mvt_tile, lonlat_to_tile
+from ..mapillary_api import MapillaryError, capture_day, graph_rows
+from .geo import wgs84_to_epsg2229
+from .pmtiles_reader import decode_mvt_tile
 
 MAPILLARY_VTP_BASE = "https://tiles.mapillary.com/maps/vtp"
 
@@ -153,7 +154,7 @@ def _fetch_vtp_tile(
             raw = resp.read()
         return decode_mvt_tile(raw, z, x, y, only_layers=only_layers)
     except Exception:
-        return {}
+        raise MapillaryError(f"{tile_set} tile unavailable") from None
 
 
 def _tile_bounds_wgs84(z: int, x: int, y: int) -> tuple[float, float, float, float]:
@@ -169,40 +170,17 @@ def _fetch_graph_api_bbox(
     bbox: tuple[float, float, float, float],
     token: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    """Query Mapillary v4 Graph API (/map_features & /images) using Authorization: Bearer header
-    (works seamlessly with proxy-swapped HTTP secrets and standard Mapillary client tokens)."""
-    import json as _json
-
-    w, s, e, n = bbox
-    hdrs = {"Authorization": f"Bearer {token}", "User-Agent": "StreetDesignStudio-MapillaryCV/4.0"}
-    signs_out: list[dict[str, Any]] = []
-    pts_out: list[dict[str, Any]] = []
-    imgs_out: list[dict[str, Any]] = []
-
-    def _get_json(url: str) -> dict[str, Any]:
-        try:
-            req = urllib.request.Request(url, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                return _json.loads(resp.read().decode("utf-8"))
-        except Exception:
-            return {}
-
-    mf_url = (
-        f"https://graph.mapillary.com/map_features"
-        f"?fields=id,object_value,object_type,geometry,aligned_direction,first_seen_at,last_seen_at"
-        f"&bbox={w:.6f},{s:.6f},{e:.6f},{n:.6f}&limit=1000"
-    )
-    im_url = (
-        f"https://graph.mapillary.com/images"
-        f"?fields=id,captured_at,compass_angle,geometry,thumb_1024_url"
-        f"&bbox={w:.6f},{s:.6f},{e:.6f},{n:.6f}&limit=250"
-    )
+    """Fetch both endpoints. A single failed endpoint invalidates the sample."""
+    bounds = ",".join(f"{v:.6f}" for v in bbox)
+    mf = {"bbox": bounds, "limit": 1000,
+          "fields": "id,geometry,object_type,object_value,aligned_direction,first_seen_at,last_seen_at"}
+    im = {"bbox": bounds, "limit": 250, "fields": "id,captured_at,geometry,compass_angle"}
     with ThreadPoolExecutor(max_workers=2) as pool:
-        f_mf = pool.submit(_get_json, mf_url)
-        f_im = pool.submit(_get_json, im_url)
-        mf_data = f_mf.result().get("data") or []
-        im_data = f_im.result().get("data") or []
+        features = pool.submit(graph_rows, "map_features", mf, token)
+        images = pool.submit(graph_rows, "images", im, token)
+        mf_data, im_data = features.result(), images.result()
 
+    signs_out, pts_out, imgs_out = [], [], []
     for row in mf_data:
         geom = row.get("geometry")
         if not geom or geom.get("type") != "Point":
@@ -220,7 +198,7 @@ def _fetch_graph_api_bbox(
                 "last_seen_at": row.get("last_seen_at"),
             },
         }
-        if otype == "trafficsign" or any(val.startswith(p) for p in ("regulatory--", "warning--", "complementary--", "information--")):
+        if otype in ("traffic_sign", "trafficsign") or any(val.startswith(p) for p in ("regulatory--", "warning--", "complementary--", "information--")):
             signs_out.append(feat)
         else:
             pts_out.append(feat)
@@ -236,7 +214,6 @@ def _fetch_graph_api_bbox(
                 "id": str(row.get("id") or ""),
                 "captured_at": row.get("captured_at") or 0,
                 "compass_angle": row.get("compass_angle") or 0.0,
-                "thumb_1024_url": row.get("thumb_1024_url") or "",
             },
         })
     return signs_out, pts_out, imgs_out
@@ -251,11 +228,15 @@ def fetch_mapillary_corridor_features(
     bbox: tuple[float, float, float, float] | None = None,
 ) -> dict[str, Any]:
     """Pull real Mapillary 3D street-level CV detections and street-level photo index across
-    a corridor via Mapillary v4 Graph API (Bearer auth) or VTP vector tiles, filtered tightly to the
+    a corridor via Mapillary v4 Graph API (OAuth) or VTP vector tiles, filtered tightly to the
     corridor right-of-way and deduplicated by physical separation."""
     tok = token or os.environ.get("MAPILLARY_ACCESS_TOKEN", "").strip()
     if not tok:
-        return {"available": False, "reason": "MAPILLARY_ACCESS_TOKEN not set", "sources": [], "photo_count": 0}
+        return {"available": False, "status": "unconfigured", "reason": "MAPILLARY_ACCESS_TOKEN not set",
+                "sources": [], "photo_count": 0}
+    if bbox is None and not tiles_z14:
+        return {"available": False, "status": "no_extent", "reason": "No area requested",
+                "sources": [], "photo_count": 0}
 
     def nearest_corridor_seg(xy: tuple[float, float]) -> tuple[float, float]:
         """Return (min_dist_ft, road_bearing_deg_0_180) to the nearest corridor centerline segment."""
@@ -275,38 +256,38 @@ def fetch_mapillary_corridor_features(
                             best_hdg = (math.degrees(math.atan2(vx, vy))) % 180.0
         return best_d, best_hdg
 
-    # Prefer Graph API directly when bbox is provided (works with proxy-swapped Bearer tokens & avoids VTP 403);
-    # otherwise try VTP tiles and automatically fall back to Graph API if VTP returns empty.
-    all_signs: list[dict[str, Any]] = []
-    all_pts: list[dict[str, Any]] = []
-    all_imgs: list[dict[str, Any]] = []
+    # A successful empty bbox is valid. Never expand it to neighboring tiles.
+    all_signs, all_pts, all_imgs = [], [], []
+    try:
+        if bbox is not None:
+            all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(bbox, tok)
+        else:
+            def fetch_bundle(xy: tuple[int, int]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+                s_tile = _fetch_vtp_tile("mly_map_feature_traffic_sign", 14, xy[0], xy[1], tok, only_layers={"traffic_sign"})
+                p_tile = _fetch_vtp_tile("mly_map_feature_point", 14, xy[0], xy[1], tok, only_layers={"point"})
+                i_tile = _fetch_vtp_tile("mly1_public", 14, xy[0], xy[1], tok, only_layers={"image"})
+                return (s_tile.get("traffic_sign", []), p_tile.get("point", []), i_tile.get("image", []))
 
-    if bbox is not None:
-        all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(bbox, tok)
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for s_list, p_list, i_list in pool.map(fetch_bundle, tiles_z14):
+                    all_signs.extend(s_list)
+                    all_pts.extend(p_list)
+                    all_imgs.extend(i_list)
 
-    if not all_signs and not all_pts and not all_imgs and tiles_z14:
-        def fetch_bundle(xy: tuple[int, int]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-            s_tile = _fetch_vtp_tile("mly_map_feature_traffic_sign", 14, xy[0], xy[1], tok, only_layers={"traffic_sign"})
-            p_tile = _fetch_vtp_tile("mly_map_feature_point", 14, xy[0], xy[1], tok, only_layers={"point"})
-            i_tile = _fetch_vtp_tile("mly1_public", 14, xy[0], xy[1], tok, only_layers={"image"})
-            return (s_tile.get("traffic_sign", []), p_tile.get("point", []), i_tile.get("image", []))
+            if not all_signs and not all_pts and not all_imgs:
+                bxs = [_tile_bounds_wgs84(14, tx, ty) for tx, ty in tiles_z14]
+                union_bb = (
+                    min(b[0] for b in bxs),
+                    min(b[1] for b in bxs),
+                    max(b[2] for b in bxs),
+                    max(b[3] for b in bxs),
+                )
+                all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(union_bb, tok)
+    except MapillaryError as exc:
+        return {"available": False, "status": "failed", "reason": str(exc),
+                "sources": [], "photo_count": 0}
 
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            for s_list, p_list, i_list in pool.map(fetch_bundle, tiles_z14):
-                all_signs.extend(s_list)
-                all_pts.extend(p_list)
-                all_imgs.extend(i_list)
-
-        if not all_signs and not all_pts and not all_imgs:
-            bxs = [_tile_bounds_wgs84(14, tx, ty) for tx, ty in tiles_z14]
-            union_bb = (
-                min(b[0] for b in bxs),
-                min(b[1] for b in bxs),
-                max(b[2] for b in bxs),
-                max(b[3] for b in bxs),
-            )
-            all_signs, all_pts, all_imgs = _fetch_graph_api_bbox(union_bb, tok)
-
+    photo_dates: list[str] = []
     # Index recent corridor street-level photos in a 100-ft spatial grid for 1-click photo provenance links
     photo_grid: dict[tuple[int, int], list[tuple[float, float, str, int, float]]] = {}
     corridor_photos = 0
@@ -325,10 +306,13 @@ def fetch_mapillary_corridor_features(
             continue
         seen_img_ids.add(iid)
         corridor_photos += 1
+        day = capture_day(pr.get("captured_at"))
+        if day:
+            photo_dates.append(day)
         cell = (int(math.floor(xy[0] / 100.0)), int(math.floor(xy[1] / 100.0)))
         photo_grid.setdefault(cell, []).append((
             xy[0], xy[1], iid,
-            int(pr.get("captured_at") or 0),
+            int(pr["captured_at"]) if day else 0,
             float(pr.get("compass_angle") or 0.0),
         ))
 
@@ -344,8 +328,18 @@ def fetch_mapillary_corridor_features(
                         score = d - (ts / 1e12) * 15.0
                         if score < best_score:
                             best_score = score
-                            best = {"mapillary_photo_id": iid, "streetview_url": f"https://www.mapillary.com/app/?pKey={iid}"}
+                            best = {
+                                "mapillary_photo_id": iid,
+                                "nearest_photo_date": capture_day(ts),
+                                "nearest_photo_distance_ft": round(d, 1),
+                                "streetview_url": f"https://www.mapillary.com/app/?pKey={iid}",
+                            }
         return best
+
+    def evidence(pr: dict[str, Any]) -> dict[str, Any]:
+        # A nearby camera does not establish when a specific asset was observed.
+        return {"feature_id": str(pr.get("id") or ""),
+                "first_seen_at": pr.get("first_seen_at"), "last_seen_at": pr.get("last_seen_at")}
 
     # Raw sightings bucketed by asset type (before physical-spacing deduplication)
     raw_by_type: dict[str, list[tuple[tuple[float, float], str, dict[str, Any]]]] = {}
@@ -374,6 +368,7 @@ def fetch_mapillary_corridor_features(
         final_code = "SIGN-OBS" if is_unresolved else code
         attrs: dict[str, Any] = {
             "mutcd_code": final_code,
+            "mapillary_evidence": [evidence(pr)],
             "mapillary_class": val,
             "detection_source": "Mapillary Street-Level 3D CV",
             "unresolved": is_unresolved,
@@ -406,6 +401,7 @@ def fetch_mapillary_corridor_features(
         seen_ids.add(fid)
         raw_total_sightings += 1
         attrs = dict(extra)
+        attrs["mapillary_evidence"] = [evidence(pr)]
         attrs["mapillary_class"] = val
         attrs["detection_source"] = "Mapillary Street-Level 3D CV"
         if atype == "crosswalk":
@@ -458,6 +454,7 @@ def fetch_mapillary_corridor_features(
                 cl[0] += xy[0]
                 cl[1] += xy[1]
                 cl[2] += 1
+                cl[4]["attrs"]["mapillary_evidence"].extend(payload["attrs"]["mapillary_evidence"])
             else:
                 ci = len(clusters)
                 clusters.append([xy[0], xy[1], 1, subkey, payload])
@@ -469,6 +466,8 @@ def fetch_mapillary_corridor_features(
             attrs = dict(payload["attrs"])
             road_hdg = attrs.pop("_road_hdg", None)
             attrs["cv_sightings"] = cnt
+            attrs["review_required"] = True
+            attrs["asset_type"] = atype
             photo = nearest_photo_link((cx, cy))
             if photo:
                 attrs.update(photo)
@@ -502,13 +501,21 @@ def fetch_mapillary_corridor_features(
         sources.append({
             "asset_type": atype,
             "source_name": "Mapillary Street-Level Imagery 3D CV",
-            "capture_date": "2026-12",
+            "capture_date": None,
+            "source_system": "street_cv",
+            "model_name": "Mapillary-OpenSfM-3D-CV",
             "geojson": {"type": "FeatureCollection", "features": feats},
         })
 
     return {
         "available": True,
+        "status": "ok" if all_imgs or all_pts or all_signs else "empty",
+        "provider_images": len(all_imgs),
+        "provider_features": len(all_signs) + len(all_pts),
         "photo_count": corridor_photos,
+        "dated_photos": len(photo_dates),
+        "first_photo_date": min(photo_dates, default=None),
+        "last_photo_date": max(photo_dates, default=None),
         "raw_cv_sightings": raw_total_sightings,
         "feature_counts": {k: len(v) for k, v in sorted(by_type.items())},
         "total_cv_features": sum(len(v) for v in by_type.values()),

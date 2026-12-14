@@ -1350,9 +1350,9 @@ def generate_la_corridors_poc(
         cv_bundles: list[dict[str, Any]] = []
         if mly_cv_feats:
             cv_bundles.append({
-                "source_system": "street_level_cv",
+                "source_system": "street_cv",
                 "model_name": "Mapillary-OpenSfM-3D-CV",
-                "capture_date": "2026-12",
+                "capture_date": None,
                 "geojson": {"type": "FeatureCollection", "features": mly_cv_feats},
             })
         if aerial_cv_feats:
@@ -1480,8 +1480,11 @@ def generate_la_corridors_poc(
                 },
             },
             "imagery_cv_summary": {
-                "mapillary_streetview_photos_indexed": int(mly_res.get("photo_count", 0)),
-                "mapillary_3d_cv_features": int(mly_res.get("total_cv_features", 0)),
+                "mapillary_status": mly_res.get("status"),
+                "mapillary_reason": mly_res.get("reason"),
+                "mapillary_last_photo_date": mly_res.get("last_photo_date"),
+                "mapillary_streetview_photos_indexed": mly_res["photo_count"] if mly_res["available"] else None,
+                "mapillary_3d_cv_features": mly_res.get("total_cv_features") if mly_res["available"] else None,
                 "mapillary_by_type": mly_res.get("feature_counts", {}),
                 "aerial_z20_intersections_scanned": len(aerial_targets),
                 "aerial_z20_intersections_total": len(intersections),
