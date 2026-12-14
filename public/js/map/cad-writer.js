@@ -147,30 +147,72 @@ function canonicalBasemapLayer(feature, layerId) {
   return null;
 }
 
-function nativeReconEntity(feature, unitCode) {
-  const p = feature?.properties || {};
-  if (unitCode !== 21) return null;
-  if (feature.sdsClipped) {
-    const g=feature.geometry;
-    return p.primitive==='line'&&g.type==='LineString'&&g.coordinates.length===2
-      ? {type:'LINE',points:g.coordinates.map(position),closed:false} : null;
-  }
-  if (p.primitive === 'arc') {
-    const cx = Number(p.center_x_2229), cy = Number(p.center_y_2229), r = Number(p.radius_ft);
-    const sa = Number(p.start_angle_deg), ea = Number(p.end_angle_deg);
-    if ([cx, cy, r, sa, ea].every(Number.isFinite) && r > 0.5 && r < 5000) {
-      const a0 = sa * Math.PI / 180, a1 = ea * Math.PI / 180;
-      const pts = [[cx + r * Math.cos(a0), cy + r * Math.sin(a0)], [cx + r * Math.cos(a1), cy + r * Math.sin(a1)]];
-      return { type: 'ARC', center: [cx, cy], radius: r, startAngle: sa, endAngle: ea, points: pts, closed: false };
+// Only restore a primitive in its native coordinate system. Both state
+// plane zones use US survey feet, so a unit check alone is insufficient.
+// Half a foot is a conservative disagreement screen for archive metadata
+// versus tile vertices, not a statement about field accuracy.
+const RECON_LIMIT_FT = 0.5;
+const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+const wrap = angle => ((angle%360)+360)%360;
+const crsCode = crs => typeof crs==='string' ? crs : crs?.code;
+
+export function formatBulge(value) {
+  if (!Number.isFinite(value) || Math.abs(value)>1e10) throw Error('Invalid CAD polyline bulge.');
+  return value.toFixed(12);
+}
+
+function nativeReconEntity(feature, unitCode, crs, bounds) {
+  const props=feature?.properties, g=feature?.geometry;
+  if(unitCode!==21 || crsCode(crs)!=='EPSG:2229' || feature.sdsClipped ||
+      !props?.primitive || g?.type!=='LineString' || g.coordinates.length<2) return null;
+  const path=g.coordinates.map(position);
+  const matches=points=>distance(path[0],points[0])<=RECON_LIMIT_FT &&
+    distance(path.at(-1),points[1])<=RECON_LIMIT_FT;
+  if(props.primitive==='line' && path.length===2) {
+    const endpoints=[[props.p0_x_2229,props.p0_y_2229],[props.p1_x_2229,props.p1_y_2229]];
+    if(endpoints.flat().every(Number.isFinite) && matches(endpoints) && distance(...endpoints)>1e-6) {
+      return {type:'LWPOLYLINE',points:endpoints,closed:false};
     }
+    return null;
   }
-  if (p.primitive === 'line') {
-    const x0 = Number(p.p0_x_2229), y0 = Number(p.p0_y_2229), x1 = Number(p.p1_x_2229), y1 = Number(p.p1_y_2229);
-    if ([x0, y0, x1, y1].every(Number.isFinite) && (x0 !== x1 || y0 !== y1)) {
-      return { type: 'LINE', points: [[x0, y0], [x1, y1]], closed: false };
+  if(props.primitive!=='arc') return null;
+  const {center_x_2229:cx,center_y_2229:cy,radius_ft:r,start_angle_deg:sa,end_angle_deg:ea}=props;
+  if(![cx,cy,r,sa,ea].every(Number.isFinite) || r<=0.5 || r>=5000) return null;
+  // geometry_norm stores DXF ARC angles in CCW order even for a clockwise
+  // traversal. Swap endpoints and negate the first vertex bulge together.
+  const sweep=wrap(ea-sa);
+  if(!sweep || (props.sweep_deg!=null && (!Number.isFinite(props.sweep_deg) ||
+      Math.abs(props.sweep_deg-sweep)>0.0002))) return null;
+  const at=angle=>[cx+r*Math.cos(angle*Math.PI/180),cy+r*Math.sin(angle*Math.PI/180)];
+  const points=[at(sa),at(ea)];
+  const reverse=props.ccw===false || props.ccw===0 || (props.ccw==null &&
+    (props.bulge<0 || (props.bulge==null && !matches(points))));
+  if(reverse)points.reverse();
+  const bulge=(reverse?-1:1)*Math.tan(sweep*Math.PI/720);
+  if(!matches(points) || distance(...points)<=1e-6 ||
+      (props.bulge!=null && (!Number.isFinite(props.bulge) ||
+       Math.abs(props.bulge-bulge)>1e-6*(1+bulge**2)))) return null;
+  // A fragment can carry attributes for a longer curve, or have a different
+  // interior on the same chord. Reject radial, side and traversal conflicts.
+  const mapTrace=!!(bounds?.geographic || feature.sdsSourceLayer);
+  let previous=0;
+  for(let i=1;i<path.length;i++) {
+    const [x,y]=path[i], [u,v]=path[i-1];
+    const angle=Math.atan2(y-cy,x-cx)*180/Math.PI;
+    const travel=i===path.length-1 ? sweep : wrap(reverse ? ea-angle : angle-sa);
+    if(Math.abs(Math.hypot(x-cx,y-cy)-r)>RECON_LIMIT_FT || travel<previous || travel>sweep) return null;
+    // On a web trace, projected samples alone can hide a large sagitta.
+    // The largest radial deficit along a chord is at the nearest point to
+    // the centre. Direct analytic CAD inputs may specify just PC and PT.
+    if(mapTrace) {
+      const dx=x-u,dy=y-v,den=dx*dx+dy*dy;
+      const t=den ? Math.max(0,Math.min(1,((cx-u)*dx+(cy-v)*dy)/den)) : 0;
+      if(travel-previous>180 || r-Math.hypot(u+t*dx-cx,v+t*dy-cy)>RECON_LIMIT_FT) return null;
     }
+    previous=travel;
   }
-  return null;
+  const extrema=[0,90,180,270].filter(angle=>wrap(angle-sa)<=sweep).map(at);
+  return {type:'LWPOLYLINE',points,closed:false,bulges:[bulge],extrema};
 }
 
 // Attach the same source and review metadata to the base DWG and embedded sheets.
@@ -194,14 +236,18 @@ export function mapRecordTags(feature,layerId,crs){
 }
 
 /**
- * Write projected GeoJSON as a full, georeferenced R2000 DXF.
+ * Share projected geometry, mapped layers and arc bounds with the embedded sheet writer.
  * Layer names are the deterministic CAD-safe names supplied by cad-geometry.js,
  * or canonical data/reference/basemap/layer-map.json layers for aerial-reconstructed layers.
- * Curb returns export as ONE native ARC entity; straight curb runs export as 2-vertex LINE entities.
+ * Each supported curb primitive is one lightweight polyline, with a signed bulge for a curve.
  */
-export function createMapDxf({layers,units,crs,bounds,title='Street Design Studio map export'}={}) {
+export function prepareMapEntities({layers,units,crs,bounds}={}) {
   const unitCode=UNIT_CODES[units || crs?.units];
   if (!unitCode) throw Error('Select an explicit projected CAD coordinate system and units.');
+  const expected=({'EPSG:2229':21,'EPSG:2230':21,'EPSG:32611':6})[crsCode(crs)];
+  if ((expected && expected!==unitCode) || (crs?.units && UNIT_CODES[crs.units]!==unitCode)) {
+    throw Error('CAD coordinate system and drawing units disagree.');
+  }
   if (!Array.isArray(layers) || !layers.length) throw Error('Select at least one map layer to export.');
   const names=new Set(['0','DEFPOINTS']), entities=[], layerRecords=[], layerByName=new Map();
   const extents=[Infinity,Infinity,-Infinity,-Infinity];
@@ -224,7 +270,7 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
     for (const feature of layer.features || []) {
       const mapped=canonicalBasemapLayer(feature, layer.id);
       const targetRow=mapped ? ensureLayer(String(layer.id || mapped.layer), mapped.layer, mapped.aci, mapped.plot) : defaultRow;
-      const native=nativeReconEntity(feature, unitCode);
+      const native=nativeReconEntity(feature, unitCode, crs, bounds);
       const parts=native ? [native] : flattenGeometry(feature.type==='Feature'?feature.geometry:feature);
       if (!parts.length) continue;
       targetRow.features++;
@@ -232,7 +278,7 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
         if (entities.length+1>MAX_ENTITIES || totalVertices+part.points.length>MAX_VERTICES) {
           throw Error('The selected data exceeds the CAD export limit. Select a smaller area or fewer layers.');
         }
-        for (const [x,y] of part.points) {
+        for (const [x,y] of part.extrema ? part.points.concat(part.extrema) : part.points) {
           extents[0]=Math.min(extents[0],x);extents[1]=Math.min(extents[1],y);
           extents[2]=Math.max(extents[2],x);extents[3]=Math.max(extents[3],y);
         }
@@ -243,6 +289,11 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
   }
   if (!entities.length) throw Error('No vector geometry was found inside the selected area.');
 
+  return {unitCode,layerRecords,entities,extents,totalVertices};
+}
+
+export function createMapDxf({layers,units,crs,bounds,title='Street Design Studio map export'}={}) {
+  const {unitCode,layerRecords,entities,extents,totalVertices}=prepareMapEntities({layers,units,crs,bounds});
   let next=0x100;
   const handle=()=> (next++).toString(16).toUpperCase();
   const pairs=(...values)=>values.join('\n')+'\n';
@@ -255,15 +306,10 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
     if (entity.type==='POINT') {
       const [x,y]=entity.points[0];
       model.push(common+pairs(100,'AcDbPoint',10,number(x),20,number(y),30,0)+provenance(entity.feature,entity.layer));
-    } else if (entity.type==='LINE') {
-      const [[x0,y0],[x1,y1]]=entity.points;
-      model.push(common+pairs(100,'AcDbLine',10,number(x0),20,number(y0),30,0,11,number(x1),21,number(y1),31,0)+provenance(entity.feature,entity.layer));
-    } else if (entity.type==='ARC') {
-      const [cx,cy]=entity.center;
-      model.push(common+pairs(100,'AcDbCircle',10,number(cx),20,number(cy),30,0,40,number(entity.radius),100,'AcDbArc',50,number(entity.startAngle),51,number(entity.endAngle))+provenance(entity.feature,entity.layer));
     } else {
       model.push(common+pairs(100,'AcDbPolyline',90,entity.points.length,70,entity.closed?1:0,38,0)+
-        entity.points.map(([x,y])=>pairs(10,number(x),20,number(y))).join('')+provenance(entity.feature,entity.layer));
+        entity.points.map(([x,y],i)=>pairs(10,number(x),20,number(y),
+          ...(entity.bulges?.[i] ? [42,formatBulge(entity.bulges[i])] : []))).join('')+provenance(entity.feature,entity.layer));
     }
   }
   const layerTags=layerRecords.map(layer=>{

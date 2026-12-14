@@ -5,7 +5,7 @@
 // pipeline/browser_cad/build_sheet_template.py). Native DWG encoding is done by
 // cad-codec/engine.js.
 
-import {mapRecordTags} from './cad-writer.js?v=20261214c';
+import {mapRecordTags,formatBulge} from './cad-writer.js?v=20261214d';
 import {TEMPLATE,MODEL_HANDLE,PAPER_HANDLE,LAYOUT1_HANDLE,LAYOUT_DICT_HANDLE,LAYER_TABLE_HANDLE,
   BLOCK_TABLE_HANDLE,PLOTSTYLE_HANDLE,FIRST_HANDLE} from './sheet-template.js';
 
@@ -105,9 +105,10 @@ export function createSheetDxf({title='Street Design Studio map drawing',units='
       vertexCount += points.length;
       if (vertexCount > MAX_VERTICES) throw Error('The drawing exceeds the CAD export limit. Use fewer sheets or fewer layers.');
       let body = pairs(100,'AcDbPolyline',90,points.length,70,closed ? 1 : 0,...(e.width ? [43,num(e.width)] : []));
+      if (track) e.extrema?.forEach(grow);
       points.forEach((p,i) => {
         if (track) grow(p);
-        body += pairs(10,num(p[0]),20,num(p[1]),...(e.bulges && e.bulges[i] ? [42,num(e.bulges[i])] : []));
+        body += pairs(10,num(p[0]),20,num(p[1]),...(e.bulges && e.bulges[i] ? [42,formatBulge(e.bulges[i])] : []));
       });
       return head + body;
     }
