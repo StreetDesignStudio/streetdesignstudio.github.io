@@ -6,7 +6,26 @@ const choices=['Unclear or blocked','Visible at source','Position differs','Poss
 const toXY=xy=>xy.map(x=>Number(x.toFixed(7)));
 const coord=([x,y])=>y.toFixed(6)+', '+x.toFixed(6);
 const today=()=>new Date().toISOString().slice(0,10);
-export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}){
+// Only road-surface markings. Curb color, curb geometry, ramps and driveways
+// remain separate checks, even when inspected at the same location.
+const pavementKinds={
+  crosswalk:'Crosswalks',limit_line:'Limit lines',yield_line:'Yield lines',lane_line:'Lane lines',
+  centerline:'Centerlines',arrow:'Arrows',legend:'Legends',bike_paint:'Bike paint',
+  bus_paint:'Bus paint',hatching:'Hatching',other_paint:'Other paint'
+};
+export function pavementStatus(markings){
+  const totals={tasks:0,reviewed:0,with_records:0,without_records:0};
+  const rows=[];
+  for(const [id,label] of Object.entries(pavementKinds)){
+    const group=markings.by_kind?.[id];
+    if(!group||!Object.keys(totals).every(k=>Number.isSafeInteger(group[k])&&group[k]>=0)||
+      group.tasks!==group.with_records+group.without_records||group.tasks!==group.held+group.reviewed)return null;
+    for(const key of Object.keys(totals))totals[key]+=group[key];
+    rows.push([label,group.with_records,group.without_records,group.reviewed]);
+  }
+  return {...totals,rows};
+}
+export function createReview({el,title,fmt,button,link,table,get,root,map,ctx,release}){
   let body,stats,active=false,request=0,drafts=[],volatile=false;
   try{
     const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
@@ -166,6 +185,20 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
     }
     paint();
   }
+  function pavement(markings){
+    const summary=pavementStatus(markings),box=el('section');
+    box.dataset.pavementStatus='';
+    box.append(el('h3','Pavement markings · Sunset and Westwood'));
+    if(!summary){box.append(el('p','Pavement review totals unavailable.'));return box;}
+    const details=el('details');
+    details.append(el('summary','Checks by marking type'),table(['Type','Nearby','No record','Reviewed'],summary.rows),
+      el('p','Each approach has one check per marking type. Curb paint, ramps, driveways and curb geometry are counted separately.'));
+    box.append(el('p',fmt(summary.reviewed)+' of '+fmt(summary.tasks)+' checks reviewed as of '+release.asOf+
+      '. Pavement markings are withheld from the map and CAD.'),
+      el('p',fmt(summary.with_records)+' checks have nearby records. '+fmt(summary.without_records)+
+      ' have none. Both need a location check against imagery or field evidence.'),details);
+    return box;
+  }
   function home(){
     clear();
     const {curb,markings:m}=stats;
@@ -173,7 +206,7 @@ export function createReview({el,title,fmt,button,link,get,root,map,ctx,release}
       el('h3','LA City · curb proximity'),el('p',fmt(curb.queue.rows)+' flags across '+fmt(curb.screened)+' records. The curb reference uses 2014 imagery. Distance alone cannot establish an error.'),
       button('Inspect curb flags',()=>load('curbs.json',flags)),
       el('h3','LA City · road approaches'),el('p',fmt(m.legs)+' approaches on Sunset and Westwood. '+fmt(m.held)+' pending checks include '+fmt(m.without_records)+' with no nearby drawing.'),
-      button('Inspect approaches',()=>load('corridors.json',corridors)),el('p','Approach checks include paint, curb ramps and driveways. Markings remain withheld.'),
+      button('Inspect approaches',()=>load('corridors.json',corridors)),pavement(m),
       link('Review procedure','https://github.com/StreetDesignStudio/streetdesign-map-data/blob/main/pipeline/assets/LA_REVIEW.md'));
     body.scrollTop=0;
   }

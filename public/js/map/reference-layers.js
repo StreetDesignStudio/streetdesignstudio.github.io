@@ -1,8 +1,9 @@
+import {referenceMembers,referenceSummary} from './asset-layers.js?v=20261214b';
 /* Engineering geometry is a separate reference family, never an observation-year filter. */
-import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261214a';
-import {referenceState} from './state.js?v=20261214a';
-import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261214a';
-import {referenceCard} from './selection-card.js?v=20261214a';
+import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261214b';
+import {referenceState} from './state.js?v=20261214b';
+import {panelEntries,notShown,DEFAULT_ON} from './presentation.js?v=20261214b';
+import {referenceCard} from './selection-card.js?v=20261214b';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=value=>typeof value==='string'?value:value?.name||value?.title||'';
 const DRAW_CLASS={fill:0,line:1,circle:2,symbol:3};
@@ -77,14 +78,14 @@ export async function createReferenceLayers(ctx) {
   /* Parts of a layer (stop bars, crosswalks, stop signs ...) that can be switched off on their own. */
   const subsOf=id=>[...new Set(tileSets(specs.get(id)||{}).map(t=>t.sub||'').filter(Boolean))];
   function setSub(id,sub,visible){
+    // Old calls from a saved inspection still target the corresponding feature class.
+    if(id==='burpas_signals')sub=({'Pasadena signalized intersections':'Signalized intersections',
+      'Burbank signal equipment':'Signal poles and heads','Burbank mast arms':'Mast arms'})[sub]||sub;
     const hidden=hiddenSubs.get(id)||new Set();if(visible)hidden.delete(sub);else hidden.add(sub);hiddenSubs.set(id,hidden);
     const on=Boolean(specs.get(id)?.row?.querySelector('input').checked);
     for(const entry of owned.get(id)||[])map.setLayoutProperty(entry.id,'visibility',partVisible(id,entry,on)?'visible':'none');
   }
-  const added=new Set(Object.values(ADDED).flat());
-  const expand=ids=>{const out=[...new Set(ids.flatMap(id=>specs.has(id)?[id]:ALIASES[id]||[]))];
-    return out.some(id=>added.has(id))?out:[...out,...out.flatMap(id=>(ADDED[id]||[]).filter(extra=>specs.has(extra)))];};
-  function setState(ids){const wanted=expand(ids);restoring=true;try{for(const id of specs.keys())set(id,wanted.includes(id));}finally{restoring=false;}ctx.onLayersChanged?.();}
+  function setState(ids){const wanted=referenceMembers(ids);restoring=true;try{for(const id of specs.keys())set(id,wanted.includes(id));}finally{restoring=false;}ctx.onLayersChanged?.();}
   function restore(){setState(referenceState(new URL(location.href).searchParams,DEFAULT_ON));}
   const onError=event=>{for(const id of sourceOwners.get(event.sourceId)||[])specs.get(id).row.querySelector('[data-ref-status]').textContent='Web tiles unavailable. Source downloads are still available.';};
   map.on('error',onError);
@@ -95,7 +96,7 @@ export async function createReferenceLayers(ctx) {
     getExportLayers:()=>[...specs.values()].filter(s=>s.row?.querySelector('input').checked).map(s=>({
       id:'reference-'+s.id,name:s.name||s.title||s.id,color:s.color||'#00574A',
       tiles:tileSets(s).filter(t=>!t.lineLabel&&!t.labelOnly&&!hiddenSubs.get(s.id)?.has(t.sub||'')).map(t=>({...t,url:safeURL(t.url,ctx.siteBase)})),source:s.source,
-      sourceDate:s.sourceDate,geometryRole:'Generalized engineering reference map tiles'
+      sourceDate:s.sourceDate,publishedName:s.publishedName,geometryRole:'Generalized engineering reference map tiles'
     })),
     /* Rendered feature counts per visible reference layer, grouped by kind, for the view summary. */
     summarize(){
@@ -117,7 +118,7 @@ export async function createReferenceLayers(ctx) {
           sourceDate:spec.sourceDate||'',publishedCount:Number.isFinite(spec.count)?spec.count:null,
           kinds:[...kinds.entries()].sort((a,b)=>b[1]-a[1])});
       }
-      return out;
+      return referenceSummary(out);
     },
     hitTest(event){
       const ids=[...owned.values()].flat().filter(e=>!e.label&&map.getLayoutProperty(e.id,'visibility')==='visible').map(e=>e.id);if(!ids.length)return false;

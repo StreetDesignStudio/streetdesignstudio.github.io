@@ -152,7 +152,7 @@ const AERIAL_MARKINGS = [
 const CURB_PAINT = {red: INK.red, yellow: INK.yellow, green: INK.green, blue: INK.blue, white: INK.faint};
 const AERIAL_CURB_PAINT = [[['all', kindIs('red_curb', 'curb_paint'), ['in', ['get', 'verification'],
   ['literal', ['observed_aerial', 'observed_streetview', 'agency_record_confirmed', 'cad_drawn']]]],
-  {sub: 'Burbank and Pasadena', color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.8, zoomWidth: true, opacity: .95, minzoom: 15}]];
+  {color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.8, zoomWidth: true, opacity: .95, minzoom: 15}]];
 const filtered = list => base => { const first = (base.tiles || [])[0]; return first ? list.map(([filter, style]) => ({...first, filter, ...style})) : []; };
 
 /* Shared by the map and CAD. Preserve the full observations in the source downloads.
@@ -204,21 +204,31 @@ export const SIGN_CLASSES = [
   {sub: 'School signs', test: starts('S')},
 ];
 const otherSign = ['!', ['any', ...SIGN_CLASSES.map(c => c.test)]];
+const signParts = [...SIGN_CLASSES, {sub: 'Guide and other signs', test: otherSign}];
+// Use the same class boundaries for agency codes as for the map's face labels.
+function agencyCode(expr) {
+  if (!Array.isArray(expr)) return expr;
+  return expr[0] === 'get' && expr[1] === 'label' ? ['get', 'sgn_code'] : expr.map(agencyCode);
+}
+export function agencySignFilter(hidden) {
+  const tests = signParts.filter(c => hidden.includes(c.sub)).map(c => agencyCode(c.test));
+  return tests.length ? ['!', ['any', ...tests]] : null;
+}
 
 function assets(types, {subs = {}} = {}) {
   return base => (base.tiles || []).flatMap(t => {
     // The other entry for the LA archive is an annotation pass over the same points.
     if (t.labelOnly) return [];
     if (t.sourceLayer === 'signal_arms') return types.includes('traffic_signal_head')
-      ? [{...t, geom: 'line', sub: 'Burbank mast arms', minzoom: 16, color: INK.line, groundFeet: .8, minPx: .8, cap: 'butt'}] : [];
+      ? [{...t, geom: 'line', sub: 'Mast arms', minzoom: 16, color: INK.line, groundFeet: .8, minPx: .8, cap: 'butt'}] : [];
     return types.flatMap(type => {
       const filter = ['==', ['get', 'asset_type'], type];
       const tile = {...t, geom: 'point', sub: subs[type], minzoom: 16, filter, symbol: SYMBOLS[type], color: SYMBOLS[type]?.ink || INK.mid};
       if (type !== 'traffic_signal_head' || base.id !== 'burpas_assets') return [tile];
       // Pasadena's intersection coordinates do not locate poles or individual heads.
       const site = oneOf('asset', 'SIGNALIZED INTERSECTION');
-      return [{...tile, sub: 'Pasadena signalized intersections', filter: ['all', filter, site], symbol: null, color: INK.blue},
-        {...tile, sub: 'Burbank signal equipment', filter: ['all', filter, ['!', site]]}];
+      return [{...tile, sub: 'Signalized intersections', filter: ['all', filter, site], symbol: null, color: INK.blue},
+        {...tile, sub: 'Signal poles and heads', filter: ['all', filter, ['!', site]]}];
     });
   });
 }
@@ -253,7 +263,7 @@ function signs(base) {
   const first = (base.tiles || [])[0]; if (!first) return [];
   const shared = {url: first.url, sourceLayer: first.sourceLayer, maxzoom: first.maxzoom, sha256: first.sha256, bytes: first.bytes, bounds: first.bounds, geom: 'point'};
   const isSign = ['in', ['get', 'asset_type'], ['literal', ['mutcd_sign', 'signpost']]];
-  return [...SIGN_CLASSES, {sub: 'Guide and other signs', test: otherSign}].flatMap(({sub, test}) => [
+  return signParts.flatMap(({sub, test}) => [
     {...shared, sub, minzoom: 16, filter: ['all', isSign, coded, test, SIGN_HAS_FACE], symbol: SYMBOLS.mutcd_sign, rotate: faceRotation(SIGN_FACE), color: INK.line},
     {...shared, sub, minzoom: 16, filter: ['all', isSign, coded, test, ['!', SIGN_HAS_FACE]], symbol: SYMBOLS.post, color: INK.line},
     {...shared, sub, minzoom: 17.6, filter: ['all', isSign, coded, test], labelOnly: true, labelExpr: SIGN_CODE, textFeet: 2.5, minPx: 8.5, color: INK.text, variableAnchor: true},
@@ -274,21 +284,21 @@ function streetNames(base) {
     {...tile, ...style, ...size, offsetFeet: 0, minzoom, maxLabelZoom: z, filter},
     {...tile, ...style, ...size, minzoom: z, placement: 'line-center', filter}]; };
   const county = (base.tiles || []).flatMap(t => [
-    ...pair({...t, sub: 'Los Angeles County', labelField: 'FullName'}, major, 13, ['!=', ['get', 'Type'], 'Minor']),
-    ...pair({...t, sub: 'Los Angeles County', labelField: 'FullName'}, minor, 14.5, ['==', ['get', 'Type'], 'Minor'])]);
-  const region = {...REGION_CENTERLINES, labelField: 'name', sub: 'Other counties'};
+    ...pair({...t, labelField: 'FullName'}, major, 13, ['!=', ['get', 'Type'], 'Minor']),
+    ...pair({...t, labelField: 'FullName'}, minor, 14.5, ['==', ['get', 'Type'], 'Minor'])]);
+  const region = {...REGION_CENTERLINES, labelField: 'name'};
   return [...county,
     ...pair(region, major, 12.5, ['all', OUTSIDE_LA, ['in', ROAD_CLASS, ['literal', MAJOR]]]),
     ...pair(region, minor, 14.5, ['all', OUTSIDE_LA, ['!', ['in', ROAD_CLASS, ['literal', [...MAJOR, ...NO_NAME]]]]])];
 }
 /* Centerlines: the county file inside Los Angeles County, the regional file everywhere else, so no street is drawn twice. */
 const centerlines = base => { const style = {color: INK.faint, width: .6, dasharray: [14, 4, 2, 4], cap: 'butt', opacity: .9};
-  return [...(base.tiles || []).map(t => ({...t, ...style, sub: 'Los Angeles County'})), {...REGION_CENTERLINES, ...style, geom: 'line', minzoom: 12, sub: 'Other counties', filter: OUTSIDE_LA}]; };
+  return [...(base.tiles || []).map(t => ({...t, ...style})), {...REGION_CENTERLINES, ...style, geom: 'line', minzoom: 12, filter: OUTSIDE_LA}]; };
 /* Rule-derived hydrant and bus zones stay in the source download. Only the LADOT
  * records have evidence for a red curb. Their displayed position is modeled. */
 function redCurb(base) {
   const first = (base.tiles || [])[0]; if (!first) return [];
-  return [{...first, color: INK.red, width: 1.8, zoomWidth: true, opacity: .95, sub: 'Red curb, LADOT records',
+  return [{...first, color: INK.red, width: 1.8, zoomWidth: true, opacity: .95,
     filter: ['all', kindIs('red_curb_cited'), oneOf('basis', 'AGENCY_RECORD')]}];
 }
 const plain = (style, sub) => base => (Array.isArray(base.tiles) ? base.tiles : base.tiles ? [base.tiles] : []).map(t => ({...t, ...style, sub}));
@@ -296,44 +306,44 @@ const plain = (style, sub) => base => (Array.isArray(base.tiles) ? base.tiles : 
 /* Reference layers: one entry per thing that can be drawn from the base map manifest. `from` is the manifest id. */
 const REFERENCE = [
   {id: 'pavement_markings', from: 'pavement_markings', name: 'Pavement markings', tiles: pickKinds(MARKINGS)},
-  {id: 'burpas_markings', from: 'burpas_markings', name: 'Pavement markings, Burbank and Pasadena', tiles: filtered(AERIAL_MARKINGS)},
-  {id: 'curbs', from: 'curbs', name: 'Curb line', tiles: restyle({color: INK.line, width: 1.3, zoomWidth: true, sub: 'City of Los Angeles'})},
-  {id: 'burpas_curbs', from: 'burpas_curbs', name: 'Curb line, Burbank and Pasadena', tiles: restyle({color: INK.line, width: 1.3, zoomWidth: true, sub: 'Burbank and Pasadena'})},
-  {id: 'osm_kerbs', from: 'osm_kerbs', name: 'Curb line, OpenStreetMap', tiles: plain({color: INK.line, width: 1.1, zoomWidth: true}, 'Mapped by OpenStreetMap, outside agency coverage')},
-  {id: 'back_sidewalk', from: 'back_sidewalk', name: 'Back of sidewalk', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'City of Los Angeles'})},
-  {id: 'burpas_back_sidewalk', from: 'burpas_back_sidewalk', name: 'Back of sidewalk, Burbank and Pasadena', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'Burbank and Pasadena'})},
-  {id: 'curb_ramps_standardized', from: 'curb_ramps_standardized', name: 'Curb ramps', tiles: restyle({color: INK.mid, width: .8, zoomWidth: true, sub: 'City of Los Angeles'})},
-  {id: 'burpas_curb_ramps', from: 'burpas_curb_ramps', name: 'Curb ramps, Burbank and Pasadena', tiles: restyle({color: INK.mid, width: .8, zoomWidth: true, sub: 'Burbank and Pasadena'})},
-  {id: 'ramp_inventory', from: 'ramp_inventory', name: 'Ramp inventory points', tiles: plain({color: INK.mid}, 'City inventory points (2017)')},
-  {id: 'driveways', from: 'driveways', name: 'Driveways', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'City of Los Angeles'}, {color: INK.soft, width: .6, zoomWidth: true, sub: 'City of Los Angeles'})},
-  {id: 'burpas_driveways', from: 'burpas_driveways', name: 'Driveways, Burbank and Pasadena', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true, sub: 'Burbank and Pasadena'})},
+  {id: 'burpas_markings', from: 'burpas_markings', name: 'Pavement markings', tiles: filtered(AERIAL_MARKINGS)},
+  {id: 'curbs', from: 'curbs', name: 'Curb line', tiles: restyle({color: INK.line, width: 1.3, zoomWidth: true})},
+  {id: 'burpas_curbs', from: 'burpas_curbs', name: 'Curb line', tiles: restyle({color: INK.line, width: 1.3, zoomWidth: true})},
+  {id: 'osm_kerbs', from: 'osm_kerbs', name: 'Curb line', tiles: plain({color: INK.line, width: 1.1, zoomWidth: true})},
+  {id: 'back_sidewalk', from: 'back_sidewalk', name: 'Back of sidewalk', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true})},
+  {id: 'burpas_back_sidewalk', from: 'burpas_back_sidewalk', name: 'Back of sidewalk', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true})},
+  {id: 'curb_ramps_standardized', from: 'curb_ramps_standardized', name: 'Curb ramps', tiles: restyle({color: INK.mid, width: .8, zoomWidth: true, sub: 'Ramp outlines'})},
+  {id: 'burpas_curb_ramps', from: 'burpas_curb_ramps', name: 'Curb ramps', tiles: restyle({color: INK.mid, width: .8, zoomWidth: true, sub: 'Ramp outlines'})},
+  {id: 'ramp_inventory', from: 'ramp_inventory', name: 'Ramp inventory points', tiles: plain({color: INK.mid}, 'Inventory points')},
+  {id: 'driveways', from: 'driveways', name: 'Driveways', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true}, {color: INK.soft, width: .6, zoomWidth: true})},
+  {id: 'burpas_driveways', from: 'burpas_driveways', name: 'Driveways', tiles: restyle({color: INK.soft, width: .8, zoomWidth: true})},
   {id: 'red_curb', from: 'red_curb', name: 'Red curb', tiles: redCurb},
-  {id: 'burpas_curb_paint', from: 'burpas_markings', name: 'Curb paint, Burbank and Pasadena', tiles: filtered(AERIAL_CURB_PAINT)},
-  {id: 'burpas_signals', from: 'burpas_assets', name: 'Traffic signals, Burbank and Pasadena', tiles: assets(['traffic_signal_head'], {subs: {traffic_signal_head: 'Burbank and Pasadena'}})},
-  {id: 'burpas_lights', from: 'burpas_assets', name: 'Street lights, Burbank', tiles: assets(['streetlight'], {subs: {streetlight: 'Burbank'}})},
-  {id: 'burpas_poles', from: 'burpas_assets', name: 'Utility poles, Burbank', tiles: assets(['utility_pole'], {subs: {utility_pole: 'Burbank'}})},
-  {id: 'burpas_hydrants', from: 'burpas_assets', name: 'Fire hydrants, Burbank', tiles: assets(['fire_hydrant'], {subs: {fire_hydrant: 'Burbank'}})},
-  {id: 'pasadena_curb_markings', from: 'pasadena_curb_markings', name: 'Curb markings, Pasadena', tiles: plain({color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.6, zoomWidth: true}, 'Pasadena curb markings')},
+  {id: 'burpas_curb_paint', from: 'burpas_markings', name: 'Curb paint', tiles: filtered(AERIAL_CURB_PAINT)},
+  {id: 'burpas_signals', from: 'burpas_assets', name: 'Traffic signals', tiles: assets(['traffic_signal_head'])},
+  {id: 'burpas_lights', from: 'burpas_assets', name: 'Street lights', tiles: assets(['streetlight'])},
+  {id: 'burpas_poles', from: 'burpas_assets', name: 'Utility poles', tiles: assets(['utility_pole'])},
+  {id: 'burpas_hydrants', from: 'burpas_assets', name: 'Fire hydrants', tiles: assets(['fire_hydrant'])},
+  {id: 'pasadena_curb_markings', from: 'pasadena_curb_markings', name: 'Curb markings', tiles: plain({color: INK.red, colorBy: 'curb_color', colors: CURB_PAINT, width: 1.6, zoomWidth: true})},
   {id: 'street_names', from: 'county_street_centerlines', name: 'Street names', tiles: streetNames},
   {id: 'county_street_centerlines', from: 'county_street_centerlines', name: 'Street centerlines', tiles: centerlines},
   {id: 'signs', from: 'citywide_physical_assets', name: 'Signs', tiles: signs},
   {id: 'signals', from: 'citywide_physical_assets', name: 'Traffic signals', tiles: assets(['traffic_signal_head', 'traffic_signal_cabinet', 'pedestrian_signal_equipment'],
     {subs: {traffic_signal_head: 'Signal poles and heads', traffic_signal_cabinet: 'Controller cabinets', pedestrian_signal_equipment: 'Pedestrian heads'}})},
-  {id: 'street_lights', from: 'citywide_physical_assets', name: 'Street lights', tiles: assets(['streetlight'], {subs: {streetlight: 'City of Los Angeles'}})},
+  {id: 'street_lights', from: 'citywide_physical_assets', name: 'Street lights', tiles: assets(['streetlight'])},
   {id: 'parking_restrictions', from: 'parking_restrictions', name: 'Parking restrictions', tiles: restyle({color: INK.blue, width: 1.6, sub: 'Metered curb'}, {color: INK.yellow, width: 1.6, sub: 'Tow away, no stopping'}, {colorBy: null, colors: null, color: INK.text, textFeet: 3, textSize: null, sub: 'Regulation text'}, {color: INK.text, textFeet: 2.5, textSize: null, sub: 'Street sweeping text'})},
-  {id: 'parking_meters', from: 'citywide_physical_assets', name: 'Parking meters', tiles: assets(['parking_meter'], {subs: {parking_meter: 'City of Los Angeles'}})},
+  {id: 'parking_meters', from: 'citywide_physical_assets', name: 'Parking meters', tiles: assets(['parking_meter'])},
   {id: 'bus_lanes', from: 'pavement_markings', name: 'Bus lanes', tiles: pickKinds(BUS_ROUTES)},
   {id: 'bikeways', from: 'pavement_markings', name: 'Bikeways', tiles: pickKinds(BIKE_ROUTES)},
   /* Bus stop posts are left to the regional transit stops layer: 85 percent of the City of Los Angeles posts
    * sit within 25 ft of a stop in that layer, so drawing both showed each stop twice. */
   {id: 'transit_furniture', from: 'citywide_physical_assets', name: 'Bus stop furniture', tiles: assets(['bus_bench', 'bus_shelter', 'transit_station', 'bike_share'],
     {subs: {bus_bench: 'Benches', bus_shelter: 'Shelters', transit_station: 'Stations', bike_share: 'Bike share docks'}})},
-  {id: 'street_trees', from: 'street_trees', name: 'Street trees', tiles: base => (base.tiles || []).map(t => ({...t, colorBy: null, colors: null, symbol: SYMBOLS.street_tree, color: INK.green, sub: 'City of Los Angeles'}))},
+  {id: 'street_trees', from: 'street_trees', name: 'Street trees', tiles: base => (base.tiles || []).map(t => ({...t, colorBy: null, colors: null, symbol: SYMBOLS.street_tree, color: INK.green}))},
   {id: 'utility_poles', from: 'citywide_physical_assets', name: 'Utility poles', tiles: assets(['utility_pole'])},
   {id: 'hydrants', from: 'citywide_physical_assets', name: 'Fire hydrants', tiles: assets(['fire_hydrant'])},
   {id: 'drainage', from: 'citywide_physical_assets', name: 'Catch basins and manholes', tiles: assets(['catch_basin', 'storm_manhole', 'sewer_manhole'], {subs: {catch_basin: 'Catch basins', storm_manhole: 'Storm drain manholes', sewer_manhole: 'Sewer manholes'}})},
   {id: 'other_roadside', from: 'citywide_physical_assets', name: 'Other roadside items', tiles: assets(['bollard', 'ev_charger', 'railroad_crossing', 'crossing_guard'], {subs: {bollard: 'Bollards', ev_charger: 'EV chargers', railroad_crossing: 'Railroad crossings', crossing_guard: 'Crossing guard posts'}})},
-  {id: 'parcels', from: 'parcels', name: 'Parcel lines', tiles: restyle({color: INK.faint, fillOpacity: 0, sub: 'City of Los Angeles'}, {color: INK.faint, width: .6, zoomWidth: true, dasharray: [10, 3, 3, 3], opacity: .9, sub: 'City of Los Angeles'})},
+  {id: 'parcels', from: 'parcels', name: 'Parcel lines', tiles: restyle({color: INK.faint, fillOpacity: 0}, {color: INK.faint, width: .6, zoomWidth: true, dasharray: [10, 3, 3, 3], opacity: .9})},
   {id: 'parcel_labels', from: 'parcel_labels', name: 'Land use labels', tiles: restyle({colorBy: null, colors: null, color: INK.soft, textFeet: 3.6, textSize: null})},
   {id: 'alley_sidewalk_areas', from: 'alley_sidewalk_areas', name: 'Alley sidewalk areas', tiles: plain({color: INK.soft}, 'Alley sidewalks')},
   {id: 'sidewalk_inventory_areas', from: 'sidewalk_inventory_areas', name: 'Sidewalk inventory areas', tiles: plain({color: INK.soft}, 'Sidewalk inventory')},
@@ -353,20 +363,19 @@ export const NOT_SHOWN = Object.freeze({
  * taken off the live map (2026-12-10). Their definitions above and their data stay; they come back by adding rows
  * and emptying OFF_LIVE. */
 const OFF_LIVE = new Set(['pavement_markings', 'burpas_markings', 'dimensions', 'bus_lanes', 'bikeways']);
-/* The panel: one row per asset. `ref` are reference layers above, `data` are street data layers (data/layers.json).
- * A row turns all of its members on and off together. Its members can be switched one by one inside the row. */
+/* Each asset owns all of its available reference and registry inputs. */
 export const ROWS = [
   {group: 'Striping and curb', rows: [
     {id: 'curbs', name: 'Curb line', ref: ['curbs', 'burpas_curbs', 'osm_kerbs'], on: true, swatch: {color: INK.line, width: 2}},
     {id: 'back_sidewalk', name: 'Back of sidewalk', ref: ['back_sidewalk', 'burpas_back_sidewalk'], on: true, swatch: {color: INK.soft, width: 1}},
     {id: 'curb_ramps', name: 'Curb ramps', ref: ['curb_ramps_standardized', 'burpas_curb_ramps', 'ramp_inventory'], off: ['ramp_inventory'], on: true, swatch: {color: INK.mid, width: 1}},
     {id: 'driveways', name: 'Driveways', ref: ['driveways', 'burpas_driveways'], on: true, swatch: {color: INK.soft, width: 1}},
-    {id: 'red_curb', name: 'Red curb and curb markings', ref: ['red_curb', 'burpas_curb_paint', 'pasadena_curb_markings'], on: true, swatch: {color: INK.red, width: 2}},
+    {id: 'red_curb', name: 'Curb paint', ref: ['red_curb', 'burpas_curb_paint', 'pasadena_curb_markings'], on: true, swatch: {color: INK.red, width: 2}},
     {id: 'street_names', name: 'Street names', ref: ['street_names'], on: true, swatch: {text: 'Aa'}},
     {id: 'centerlines', name: 'Street centerlines', ref: ['county_street_centerlines'], swatch: {color: INK.faint, width: 1, dash: '6 2 1 2'}},
   ]},
   {group: 'Signs and signals', rows: [
-    {id: 'signs', name: 'Signs', ref: ['signs'], data: ['socal_signs'], swatch: {symbol: 'mutcd_sign'}},
+    {id: 'signs', name: 'Signs', signClasses: signParts.map(c => c.sub), ref: ['signs'], data: ['socal_signs'], swatch: {symbol: 'mutcd_sign'}},
     {id: 'signals', name: 'Traffic signals', ref: ['signals', 'burpas_signals'], swatch: {symbol: 'traffic_signal_head'}},
     {id: 'control', name: 'Intersection control', data: ['socal_intersection_control'], swatch: {dot: INK.blue}},
     {id: 'street_lights', name: 'Street lights', ref: ['street_lights', 'burpas_lights'], data: ['socal_street_lights'], swatch: {symbol: 'streetlight'}},
@@ -400,12 +409,6 @@ export const ROWS = [
     {id: 'sidewalk_areas', name: 'Sidewalk areas', ref: ['alley_sidewalk_areas', 'sidewalk_inventory_areas'], swatch: {color: INK.soft, width: 1}},
   ]},
 ];
-/* Short names for a street data layer when it is listed inside a row next to other members. */
-export const DATA_MEMBER_NAMES = Object.freeze({
-  socal_signs: 'Agency sign inventories', socal_street_lights: 'Agency inventories',
-  socal_parking_regulations: 'Agency permit and restriction zones', socal_parking_meters: 'Agency meter inventories', socal_bikeways: 'Agency bikeway inventories',
-  socal_transit_stops: 'Transit stops', socal_bus_shelters: 'Agency shelter inventories', socal_street_trees: 'Agency inventories', socal_parcels: 'Burbank and Pasadena',
-});
 /* Street data layers that a base map row already draws. They stay in the registry and in Sources and downloads. */
 export const DATA_DRAWN_BY_BASE = Object.freeze(['socal_centerlines']);
 /* Where a street data layer that no row names goes, by its registry group. */
@@ -417,14 +420,11 @@ export const DATA_SYMBOLS = Object.freeze({
 });
 /* Old layer ids in saved links and presets, and what they open now. */
 export const ALIASES = Object.freeze({
+  burpas_assets: ['signals','street_lights','utility_poles','hydrants'],
+  centerlines: ['county_street_centerlines'], curb_ramps: ['curb_ramps_standardized'],
   citywide_physical_assets: ['signs', 'signals', 'street_lights', 'utility_poles', 'hydrants', 'drainage', 'transit_furniture', 'parking_meters', 'other_roadside'],
 });
-/* Members added to a row after links to the map were saved. A link that names none of them opens them with their older row mates. */
-export const ADDED = Object.freeze({
-  pavement_markings: ['burpas_markings'], curbs: ['burpas_curbs'], back_sidewalk: ['burpas_back_sidewalk'], curb_ramps_standardized: ['burpas_curb_ramps'],
-  driveways: ['burpas_driveways'], red_curb: ['burpas_curb_paint'],
-  signals: ['burpas_signals'], street_lights: ['burpas_lights'], utility_poles: ['burpas_poles'], hydrants: ['burpas_hydrants'],
-});
+const referenceRows = new Map(ROWS.flatMap(g=>g.rows).flatMap(r=>(r.ref||[]).map(id=>[id,r])));
 const REF_ON = new Set(ROWS.flatMap(g => g.rows).filter(r => r.on).flatMap(r => (r.ref || []).filter(id => !(r.off || []).includes(id))));
 export const DEFAULT_ON = REFERENCE.filter(i => REF_ON.has(i.id)).map(i => i.id);
 
@@ -435,9 +435,10 @@ export function panelEntries(manifestLayers) {
   const shared = new Map(); for (const item of REFERENCE) shared.set(item.from, (shared.get(item.from) || 0) + 1);
   for (const item of REFERENCE) {
     const source = base.get(item.from); if (!source || OFF_LIVE.has(item.id)) continue;
+    const row = referenceRows.get(item.id);
     const screened = /^burpas_/.test(item.from) || ['citywide_physical_assets', 'red_curb', 'driveways', 'curb_ramps_standardized'].includes(item.from);
     const tiles = item.tiles(source).map(t => screened ? {...t, filter: t.filter ? ['all', t.filter, eligible] : eligible} : t);
-    out.push({...source, id: item.id, baseId: item.from, name: item.name, publishedName: source.name || source.title || source.id,
+    out.push({...source, id: item.id, baseId: item.from, name: row?.name || item.name, publishedName: source.name || source.title || source.id,
       tiles, count: shared.get(item.from) > 1 || screened ? undefined : source.count});
   }
   return out;

@@ -150,6 +150,11 @@ function canonicalBasemapLayer(feature, layerId) {
 function nativeReconEntity(feature, unitCode) {
   const p = feature?.properties || {};
   if (unitCode !== 21) return null;
+  if (feature.sdsClipped) {
+    const g=feature.geometry;
+    return p.primitive==='line'&&g.type==='LineString'&&g.coordinates.length===2
+      ? {type:'LINE',points:g.coordinates.map(position),closed:false} : null;
+  }
   if (p.primitive === 'arc') {
     const cx = Number(p.center_x_2229), cy = Number(p.center_y_2229), r = Number(p.radius_ft);
     const sa = Number(p.start_angle_deg), ea = Number(p.end_angle_deg);
@@ -166,6 +171,26 @@ function nativeReconEntity(feature, unitCode) {
     }
   }
   return null;
+}
+
+// Attach the same source and review metadata to the base DWG and embedded sheets.
+export function mapRecordTags(feature,layerId,crs){
+  const pairs=(...values)=>values.join('\n')+'\n';
+  const p=feature.properties || {};
+  const id=feature.id ?? p.id ?? p.feature_id ?? p.osm_id ?? p.OBJECTID ?? p.objectid;
+  const source=p.source_image ?? p.source ?? p.source_id ?? p.dataset ?? p.source_dataset;
+  const values=['layer='+layerId,'crs='+(typeof crs==='string'?crs:crs?.code || '')];
+  if (id!==undefined && id!==null) values.push('feature='+String(id));
+  if (source!==undefined && source!==null && typeof source!=='object') values.push('source='+String(source));
+  if (feature.sdsSourceLayer) values.push('input='+String(feature.sdsSourceLayer));
+  if (p.source_id!=null && p.source_id!==id) values.push('source_id='+String(p.source_id));
+  if (p.id!=null && p.id!==id) values.push('record_id='+String(p.id));
+  if (p.jurisdiction||p.city) values.push('jurisdiction='+String(p.jurisdiction||p.city));
+  if (p.asset) values.push('asset='+String(p.asset));
+  if (p.grade) values.push('grade='+String(p.grade));
+  for(const key of ['qc_status','verification','verification_state','confid','facing','sgn_dir'])
+    if(p[key]!=null)values.push(key+'='+String(p[key]));
+  return pairs(1001,APPID)+values.map(value=>pairs(1000,boundedCadString(value))).join('');
 }
 
 /**
@@ -224,17 +249,7 @@ export function createMapDxf({layers,units,crs,bounds,title='Street Design Studi
   const symbol=(type,h,owner,sub,name,...values)=>pairs(0,type,5,h,330,owner,100,'AcDbSymbolTableRecord',100,sub,2,cadString(name),...values);
   const modelHandle=MODEL_HANDLE;
   const model=[];
-  const provenance=(feature,layer)=>{
-    const p=feature.properties || {};
-    const id=feature.id ?? p.id ?? p.feature_id ?? p.osm_id ?? p.OBJECTID ?? p.objectid;
-    const source=p.source_image ?? p.source ?? p.source_id ?? p.dataset ?? p.source_dataset;
-    const values=['layer='+layer.id,'crs='+(typeof crs==='string'?crs:crs?.code || '')];
-    if (id!==undefined && id!==null) values.push('feature='+String(id));
-    if (source!==undefined && source!==null && typeof source!=='object') values.push('source='+String(source));
-    if (p.jurisdiction) values.push('jurisdiction='+String(p.jurisdiction));
-    if (p.grade) values.push('grade='+String(p.grade));
-    return pairs(1001,APPID)+values.map(value=>pairs(1000,boundedCadString(value))).join('');
-  };
+  const provenance=(feature,layer)=>mapRecordTags(feature,layer.id,crs);
   for (const entity of entities) {
     const common=pairs(0,entity.type,5,handle(),330,modelHandle,100,'AcDbEntity',8,cadString(entity.layer.name),62,256);
     if (entity.type==='POINT') {

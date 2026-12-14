@@ -299,13 +299,18 @@ export function prepareDrawing(inputLayers, bounds, options = {}) {
       assert(feature?.type === 'Feature', `The ${layer.sourceName} layer contains an invalid feature.`);
       if (feature.geometry === null) continue; // GeoJSON explicitly permits null geometry.
       const parts = geometryParts(feature.geometry, bounds, state), unique = { points: [], paths: [] };
+      // Archive-local IDs can collide across jurisdictions. Even within a
+      // single source several signs may occupy the very same post.
+      const props=feature.properties||{};
+      const record=feature.sdsSourceLayer ? JSON.stringify([feature.sdsSourceLayer,feature.id,
+        Object.keys(props).sort().map(k=>[k,props[k]])]) : '';
       for (const p of parts.points) {
-        const key = `P:${pointKey(p)}`;
+        const key = `P:${record}:${pointKey(p)}`;
         if (seen.has(key)) { stats.duplicatesRemoved++; continue; }
         seen.add(key); unique.points.push(p);
       }
       for (const path of parts.paths) {
-        const key = pathKey(path);
+        const key = record + '|' + pathKey(path);
         if (seen.has(key)) { stats.duplicatesRemoved++; continue; }
         seen.add(key); unique.paths.push(path);
       }
@@ -317,6 +322,11 @@ export function prepareDrawing(inputLayers, bounds, options = {}) {
       const geometry = combineParts({ points: unique.points.map(projected), paths: unique.paths.map(path => path.map(projected)) });
       const output = { type: 'Feature', geometry, properties: feature.properties || {} };
       if (feature.id !== undefined) output.id = feature.id;
+      if (feature.sdsSourceLayer) output.sdsSourceLayer=feature.sdsSourceLayer;
+      // A clipped tile path can still carry the original full native primitive.
+      // At the selection edge the clipped geometry must win over those attributes.
+      if (props.primitive && unique.paths.some(path=>path.some(([x,y])=>
+        x<=bounds[0]+1e-10||x>=bounds[2]-1e-10||y<=bounds[1]+1e-10||y>=bounds[3]-1e-10))) output.sdsClipped=true;
       features.push(output);
     }
     // Include empty enabled layers in the drawing's layer table; preserve exact map-to-CAD mapping.

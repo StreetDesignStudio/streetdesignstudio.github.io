@@ -1,6 +1,6 @@
 /* LA scope governs the camera, inventory and default search. The basemap still gives
  * context across a border. A CAD window and a source record retain their own geometry. */
-import {createReview} from './la-review.js?v=20261214a';
+import {createReview} from './la-review.js?v=20261214b';
 
 export const labels={city:'LA City',neighbors:'City + neighbors',county:'LA County'};
 const descriptions={city:'City of Los Angeles',neighbors:'Los Angeles + 28 cities sharing a land boundary',county:'88 cities + unincorporated LA County'};

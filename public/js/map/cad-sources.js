@@ -1,9 +1,9 @@
 /** Read an entire bounded selection, independent of the viewport's loaded tiles. */
 import {PMTiles, SharedPromiseCache, TileType, VectorTile, Pbf} from '../../vendor/map-cad/readers.js';
-import {CAD_LIMITS, validateBounds, clipGeometry} from './cad-geometry.js';
+import {CAD_LIMITS, validateBounds, clipGeometry} from './cad-geometry.js?v=20261214b';
 import {resolveExportArchive} from './cad-source-snapshots.js';
 
-export const SOURCE_LIMITS = Object.freeze({maxLayers:24, maxTiles:1024, maxRangeBytes:8*1024*1024,
+export const SOURCE_LIMITS = Object.freeze({maxLayers:24, maxInputs:96, maxTiles:1024, maxRangeBytes:8*1024*1024,
   maxDecodedBytes:96*1024*1024, requestTimeoutMs:15000, jobTimeoutMs:120000});
 const assert=(condition,message)=>{if(!condition)throw Error(message);};
 const intersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
@@ -188,8 +188,12 @@ export async function collectCADLayers(specs,bounds,{signal,onProgress=()=>{},fe
   assert(Number.isFinite(contextBytes)&&contextBytes>=0&&contextBytes<=CAD_LIMITS.maxSourceBytes,'Context data exceeded the source-data limit.');
   assert(Number.isFinite(contextDecodedBytes)&&contextDecodedBytes>=0&&contextDecodedBytes<=SOURCE_LIMITS.maxDecodedBytes,'Context data exceeded the decoded-data limit.');
   const budget={reserved:contextBytes,bytes:contextBytes,requests:0,tiles:0,tilesRead:0,decodedBytes:contextDecodedBytes,features:0},archives=new Map(),output=[],receipt=[];
-  for(const spec of specs){
-    signal?.throwIfAborted();onProgress(`Reading ${spec.name}…`);
+  // Enforce the user-facing layer limit once. Each underlying feed still
+  // consumes the same shared request, tile, decoded-byte and feature budgets.
+  const inputCount=specs.reduce((sum,layer)=>sum+(layer.members?.length??1),0);
+  assert(inputCount<=SOURCE_LIMITS.maxInputs,'The selection exceeds the map source limit. Choose fewer layers.');
+  async function readMember(spec){
+    signal?.throwIfAborted();
     const features=[],sourceTiles=[];
     if(Array.isArray(spec.features)){
       for(const feature of spec.features){
@@ -243,9 +247,27 @@ export async function collectCADLayers(specs,bounds,{signal,onProgress=()=>{},fe
         for(const result of results)for(const feature of result)features.push(feature);
       }
     }
-    output.push({id:spec.id,name:spec.name,color:spec.color,features});
-    receipt.push({id:spec.id,mapLayer:spec.name,source:spec.source||null,sourceDate:spec.sourceDate||null,
-      earliestYear:spec.since??null,tiles:sourceTiles,geometryRole:spec.geometryRole||'Published map geometry'});
+    return {features,sourceTiles};
+  }
+  for(const layer of specs){
+    const members=layer.members??[layer],features=[];
+    assert(Array.isArray(members)&&members.length,'No readable source for '+layer.name+'.');
+    onProgress(`Reading ${layer.name}…`);
+    for(const spec of members){
+      const {features:rows,sourceTiles}=await readMember(spec);
+      for(const feature of rows){
+        if(layer.members){
+          // Never replace a source's own fields. The drawing writer uses
+          // this additional ID to link an entity to its source receipt.
+          feature.sdsSourceLayer=spec.id;
+        }
+        features.push(feature);
+      }
+      receipt.push({id:spec.id,layerId:layer.id,mapLayer:layer.name,publishedName:spec.publishedName||spec.name,
+        source:spec.source||null,sourceDate:spec.sourceDate||null,features:rows.length,
+        earliestYear:spec.since??null,tiles:sourceTiles,geometryRole:spec.geometryRole||'Published map geometry'});
+    }
+    output.push({id:layer.id,name:layer.name,color:layer.color,features});
   }
   return {layers:output,sources:receipt,transfer:{bytes:budget.bytes,requests:budget.requests,tiles:budget.tilesRead,decodedBytes:budget.decodedBytes}};
 }

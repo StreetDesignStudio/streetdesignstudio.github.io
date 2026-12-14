@@ -1,6 +1,6 @@
 """Exercise the LA map with its actual release and local vendor bundle or a deployed URL."""
 from pathlib import Path
-import os,json,tempfile
+import os,json,re,tempfile
 from playwright.sync_api import sync_playwright, expect
 
 def check(base,artifacts):
@@ -11,11 +11,21 @@ def check(base,artifacts):
             page=chromium.new_page(viewport={'width':width,'height':900},accept_downloads=True)
             errors=[]
             page.on('pageerror',lambda err:errors.append(str(err)))
-            if '127.0.0.1' in base:page.route('https://**',lambda route:route.abort())
+            if '127.0.0.1' in base:page.route(re.compile(r'^https://'),lambda route:route.abort())
             def visit(query):
                 page.goto(base+query,wait_until='domcontentloaded',timeout=60000)
                 page.wait_for_function("window.SSSMap?.ready",timeout=45000)
                 page.wait_for_selector('#la-review',timeout=7000)
+            visit('?r=burpas_curbs&boundaries=0')
+            expect(page.locator('#hud-layers')).to_have_text('1 layer')
+            expect(page.locator('#layer-rows [data-on] [data-row=curbs]')).to_have_count(1)
+            expect(page.locator('#layer-rows [data-row=curbs] [data-part]')).to_have_count(0)
+            assert page.evaluate("""()=>{
+              const layers=SSSMap.controllers.panel.exportLayers();
+              return layers.length===1 && layers[0].name==='Curb line' &&
+                ['reference-curbs','reference-burpas_curbs','reference-osm_kerbs']
+                  .every(id=>layers[0].members.some(s=>s.id===id));
+            }""")
             visit('')
             panel=page.locator('#la-panel')
             def action(name):panel.get_by_role('button',name=name,exact=True).click(timeout=5000)
@@ -33,7 +43,13 @@ def check(base,artifacts):
             assert not any('Simi Valley' in v for v in areas.all_text_contents())
             page.go_back();reached('neighbors')
             page.click('#map-reset');reached('city')
-            page.click('#la-review');action('Inspect approaches')
+            page.click('#la-review')
+            pavement=panel.locator('[data-pavement-status]')
+            expect(pavement).to_contain_text('0 of 10,714')
+            pavement.locator('summary').click()
+            expect(pavement.locator('tbody tr')).to_have_count(11)
+            assert pavement.locator('table').evaluate('table=>table.scrollWidth<=document.querySelector("#la-panel").clientWidth')
+            action('Inspect approaches')
             panel.get_by_placeholder('Find a cross street or node ID').fill('Westwood Blvd')
             panel.get_by_role('button',name='Westwood Blvd ×').first.click()
             panel.get_by_label('Check',exact=True).select_option('crosswalk')
@@ -64,7 +80,7 @@ def check(base,artifacts):
             assert abs(page.evaluate('SSSMap.map.getZoom()')-17)<.1
             visit('?city=0666000');expect(page.locator('[data-reach][aria-pressed=true]')).to_have_count(0)
             assert not errors,errors
-            print('PASS',width,'scope, deep links, review, export, persistence, isolation',flush=True)
+            print('PASS',width,'asset layers, scope, deep links, pavement status, review, export, persistence, isolation',flush=True)
             page.close()
         chromium.close()
 

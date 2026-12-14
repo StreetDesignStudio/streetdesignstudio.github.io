@@ -3,35 +3,17 @@
  * by group and open to switch their parts one by one. Every row that is on sits in the "On the map" list
  * at the top of the panel, in drawing order (top row drawn on top), and can be re-ordered there. Rows that
  * are off stay in their groups below. */
-import {ROWS,DATA_MEMBER_NAMES,DATA_GROUP_ROW,DATA_DRAWN_BY_BASE,swatchHTML} from './presentation.js?v=20261214a';
+import {assetGroups,assetParts,assetExports,selectionQuery,requestedAssets} from './asset-layers.js?v=20261214b';
+import {swatchHTML} from './presentation.js?v=20261214b';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v2',CLASS=['fill','line','circle','symbol'];
+const ORDER_KEY='sds-map-row-order-v2',PARTS_KEY='sds-map-parts-off-v3',CLASS=['fill','line','circle','symbol'];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
 
-/* Row for a street data layer that no row names: by registry group, else by what it holds. */
-function rowFor(spec){
-  if(DATA_GROUP_ROW[spec.group])return DATA_GROUP_ROW[spec.group];
-  const text=(spec.id+' '+spec.title).toLowerCase();
-  if(spec.group==='transit')return spec.geom==='line'?'transit_routes':'transit_stops';
-  if(spec.group==='parking')return /meter/.test(text)?'parking_meters':/sweep/.test(text)?'sweeping':'parking_restrictions';
-  if(/tree/.test(text))return 'street_trees';if(/sign/.test(text))return 'signs';if(/light/.test(text))return 'street_lights';if(/parcel/.test(text))return 'parcels';
-  return null;
-}
-
 export function createLayerPanel(ctx,{references,layers}){
   const {map,root}=ctx,host=root.querySelector('#layer-rows');if(!host)return null;
-  const named=new Set(ROWS.flatMap(g=>g.rows).flatMap(r=>r.data||[]));
-  const groups=ROWS.map(g=>({name:g.group,rows:g.rows.map(r=>({...r,ref:(r.ref||[]).filter(id=>references?.isReady(id)),data:(r.data||[]).filter(id=>layers?.isReady(id))}))}));
-  const byId=new Map(groups.flatMap(g=>g.rows).map(r=>[r.id,r])),extra=[];
-  for(const spec of Object.values(layers?.specs||{})){
-    if(named.has(spec.id)||DATA_DRAWN_BY_BASE.includes(spec.id)||!layers.isReady(spec.id))continue;
-    const row=byId.get(rowFor(spec));
-    if(row)row.data.push(spec.id);else extra.push({id:'data-'+spec.id,name:spec.title,data:[spec.id],ref:[],swatch:{dot:layers.groupColor(spec.id)||'#52606D'}});
-  }
-  if(extra.length)groups.push({name:'More data',rows:extra});
-  for(const g of groups)g.rows=g.rows.filter(r=>r.ref.length+r.data.length);
-  const shown=groups.filter(g=>g.rows.length);
+  const shown=assetGroups(references,layers);
+  for(const row of shown.flatMap(g=>g.rows))row.parts=assetParts(row,references,layers);
 
   /* Saved order, then anything new in its default place. */
   const saved=read(ORDER_KEY,null);
@@ -50,47 +32,103 @@ export function createLayerPanel(ctx,{references,layers}){
     return onOrder.map(id=>live.find(r=>r.id===id));
   }
 
-  /* Parts of a row. A part is a kind inside a base map layer, a category inside a data layer, or a whole member. */
-  const partsOff=new Set(read(PARTS_KEY,null)??shown.flatMap(g=>g.rows).flatMap(r=>(r.off||[]).map(id=>'ref:'+id)));
-  const saveParts=()=>write(PARTS_KEY,[...partsOff]);
-  function partsOf(row){
-    const out=[],members=row.ref.length+row.data.length,bySub=new Map();
-    for(const id of row.ref){
-      const subs=references.subs(id);
-      /* The same kind in two members of a row (stop bars in two cities) is one part. */
-      if(subs.length>1)for(const sub of subs){
-        const part=bySub.get(sub);
-        if(part)part.ids.push(id);else{const made={key:`sub:${id}:${sub}`,label:sub,kind:'sub',id,ids:[id],sub};bySub.set(sub,made);out.push(made);}
-      }
-      else out.push({key:'ref:'+id,label:(members>1&&subs[0])||references.specs.get(id).name,kind:'ref',id});
+  // Never reapply old city or feed opt-outs to a unified layer. Retain
+  // compatible class preferences and the default-off ramp point overlay.
+  const savedParts=read(PARTS_KEY,null),old=read('sds-map-parts-off-v2',[]);
+  const partsOff=new Set(Array.isArray(savedParts)?savedParts:[]);
+  if(!Array.isArray(savedParts)){
+    for(const row of allRows())for(const part of row.parts){
+      if(part.targets.some(t=>row.off?.includes(t.id)||
+        (Array.isArray(old)&&((t.kind==='sub'&&old.includes('sub:'+t.id+':'+t.sub))||
+        (t.kind==='cat'&&old.includes('cat:'+t.id+':'+t.value))))))partsOff.add(part.key);
     }
-    for(const id of row.data){
-      const cats=members===1?layers.categories(id):null;
-      if(cats)for(const value of cats.values)out.push({key:`cat:${id}:${value}`,label:value,kind:'cat',id,value,color:cats.colors[value]});
-      else out.push({key:'data:'+id,label:DATA_MEMBER_NAMES[id]||layers.specs[id].title,kind:'data',id});
-    }
-    return out.length>1?out:[];
   }
   const memberOn=row=>row.ref.some(id=>references.isOn(id))||row.data.some(id=>layers.isOn(id));
-  function applyRow(row,on){
-    for(const id of row.ref)references.setVisible(id,on&&!partsOff.has('ref:'+id));
-    for(const id of row.data)layers.setVisible(id,on&&!partsOff.has('data:'+id));
-    applyParts(row);
-  }
+  const disabled=(row,kind,id)=>row.parts.some(p=>partsOff.has(p.key)&&p.targets.some(t=>t.kind===kind&&t.id===id));
   function applyParts(row){
-    for(const part of row.parts||[]){
-      if(part.kind==='sub')for(const id of part.ids||[part.id])references.setSub(id,part.sub,!partsOff.has(part.key));
+    const hiddenSigns=[],categories=new Map();
+    for(const part of row.parts){
+      const hidden=partsOff.has(part.key);
+      for(const t of part.targets){
+        if(t.kind==='sub')references.setSub(t.id,t.sub,!hidden);
+        if(t.kind==='sign'&&hidden)hiddenSigns.push(part.label);
+        if(t.kind==='cat'){
+          if(!categories.has(t.id))categories.set(t.id,[]);
+          if(hidden)categories.get(t.id).push(t.value);
+        }
+      }
+    }
+    if(row.id==='signs')layers?.setHiddenSigns(hiddenSigns);
+    for(const [id,values] of categories)layers.setHiddenValues(id,values);
+  }
+  function applyRow(row,on){
+    if(on&&row.parts.length&&row.parts.every(p=>partsOff.has(p.key))){
+      for(const p of row.parts)partsOff.delete(p.key);
+      write(PARTS_KEY,[...partsOff]);
+    }
+    for(const id of row.ref){
+      const next=on&&!disabled(row,'ref',id);
+      if(next!==references.isOn(id))references.setVisible(id,next);
     }
     for(const id of row.data){
-      const cats=(row.parts||[]).filter(p=>p.kind==='cat'&&p.id===id);
-      if(cats.length)layers.setHiddenValues(id,cats.filter(p=>partsOff.has(p.key)).map(p=>p.value));
+      const next=on&&!disabled(row,'data',id);
+      if(next!==layers.isOn(id))layers.setVisible(id,next);
     }
+    applyParts(row);
   }
   function setPart(row,part,on){
-    if(on)partsOff.delete(part.key);else partsOff.add(part.key);saveParts();
-    if(part.kind==='ref')references.setVisible(part.id,on);
-    else if(part.kind==='data')layers.setVisible(part.id,on);
-    else applyParts(row);
+    if(on)partsOff.delete(part.key);else partsOff.add(part.key);
+    write(PARTS_KEY,[...partsOff]);
+    if(row.parts.every(p=>partsOff.has(p.key)))applyRow(row,false);
+    else{
+      for(const target of part.targets){
+        if(target.kind==='data')layers.setVisible(target.id,on);
+        if(target.kind==='ref')references.setVisible(target.id,on);
+        if(on&&target.kind==='sub'&&!references.isOn(target.id))references.setVisible(target.id,true);
+      }
+      applyParts(row);
+    }
+    refresh();
+  }
+  // Restore old one-source links, mixed links and presets as complete rows.
+  // Keep an explicitly selected location-only ramp overlay opt-in.
+  function completeSelection(params){
+    const requested=params?requestedAssets(params):new Set();
+    if(layers?.isOn('socal_centerlines')&&references?.isReady('county_street_centerlines')){
+      layers.setVisible('socal_centerlines',false);
+      references.setVisible('county_street_centerlines',true);
+    }
+    for(const row of allRows()){
+      if(!memberOn(row)){
+        if(requested.has(row.id)&&row.id!=='transit_stops')applyRow(row,true);
+        continue;
+      }
+      if(row.id==='transit_stops'){
+        // A furniture choice cannot take ownership from the alternate atlas stop overlay.
+        const shelter=row.data.find(id=>id==='socal_bus_shelters');
+        if(row.ref.length&&!references.isOn('transit_furniture')){
+          // An old stops-only or shelters-only link did not ask for benches,
+          // stations or bike share. A shelter includes both shelter feeds.
+          for(const part of row.parts){
+            if(part.targets.some(t=>t.kind==='data'&&layers.isOn(t.id)))partsOff.delete(part.key);
+            else partsOff.add(part.key);
+          }
+          if(shelter&&layers.isOn(shelter))references.setVisible('transit_furniture',true);
+        }
+        if(shelter&&references?.isOn('transit_furniture')){
+          const on=!disabled(row,'data',shelter);
+          if(on!==layers.isOn(shelter))layers.setVisible(shelter,on);
+        }
+        applyParts(row);continue;
+      }
+      if(row.id==='curb_ramps'&&row.parts.length){
+        for(const part of row.parts){
+          if(part.targets.some(t=>references.isOn(t.id)))partsOff.delete(part.key);
+          else partsOff.add(part.key);
+        }
+      }
+      applyRow(row,true);
+    }
     refresh();
   }
 
@@ -106,7 +144,6 @@ export function createLayerPanel(ctx,{references,layers}){
 
   const rowHTML=(row,ri,count)=>`<div class="um-row-main"><span class="um-grip" aria-hidden="true" title="Drag to re-order">⋮⋮</span><label><input type="checkbox" data-row-toggle>${swatchHTML(row.swatch,ctx.siteURL)}<span class="um-row-name">${esc(row.name)}</span></label>${row.parts.length?`<button type="button" class="um-row-more" aria-expanded="${row.open?'true':'false'}" title="Show what is in this layer">${row.parts.length}</button>`:''}<span class="um-move"><button type="button" data-row-move="-1" title="Move up" ${ri?'':'disabled'}>▲</button><button type="button" data-row-move="1" title="Move down" ${ri<count-1?'':'disabled'}>▼</button></span></div>${row.parts.length?`<div class="um-parts" ${row.open?'':'hidden'}>${row.parts.map((part,i)=>`<label><input type="checkbox" data-part="${i}">${part.color?`<i class="um-part-dot" style="--c:${esc(part.color)}"></i>`:''}<span>${esc(part.label)}</span></label>`).join('')}</div>`:''}`;
   function rowEl(row,ri,count){
-    row.parts=partsOf(row);
     const el=document.createElement('div');el.className='um-row';el.dataset.row=row.id;el.draggable=true;el.innerHTML=rowHTML(row,ri,count);row.el=el;return el;
   }
   let renderedOn='';
@@ -133,6 +170,7 @@ export function createLayerPanel(ctx,{references,layers}){
   /* Rows move between the top list and their groups when they come on or go off. */
   const refresh=()=>{order();if(onRows().map(r=>r.id).join('|')!==renderedOn){saveOrder();render();}else sync();};
   function sync(){
+    ctx.onAssetCount?.();
     for(const g of shown){
       let on=0;
       for(const row of g.rows){
@@ -141,8 +179,8 @@ export function createLayerPanel(ctx,{references,layers}){
         row.el.classList.toggle('on',checked);
         for(const [i,part] of (row.parts||[]).entries()){
           const box=row.el.querySelector(`[data-part="${i}"]`);if(!box)continue;
-          box.checked=part.kind==='ref'?references.isOn(part.id):part.kind==='data'?layers.isOn(part.id):!partsOff.has(part.key);
-          box.disabled=!checked&&(part.kind==='sub'||part.kind==='cat');
+          box.checked=!partsOff.has(part.key)&&part.targets.some(t=>t.kind==='ref'||t.kind==='sub'?references.isOn(t.id):layers.isOn(t.id));
+          box.disabled=!checked;
         }
       }
       const all=g.el?.querySelector('[data-group-toggle]');if(all){all.checked=on===g.rows.length;all.indeterminate=on>0&&on<g.rows.length;}
@@ -170,7 +208,7 @@ export function createLayerPanel(ctx,{references,layers}){
     const t=event.target;
     if(t.matches('[data-row-toggle]')){const hit=rowOf(t);if(hit){applyRow(hit.row,t.checked);
       /* A row colored by category opens to show its key when it is turned on. */
-      if(t.checked&&hit.row.parts.some(p=>p.kind==='cat')&&!hit.row.open)hit.row.open=true;}
+      if(t.checked&&hit.row.parts.some(p=>p.targets.some(t=>t.kind==='cat'))&&!hit.row.open)hit.row.open=true;}
       refresh();}
     else if(t.matches('[data-part]')){const hit=rowOf(t);if(hit)setPart(hit.row,hit.row.parts[+t.dataset.part],t.checked);}
     else if(t.matches('[data-group-toggle]')){const g=shown.find(x=>x.name===t.closest('[data-group]').dataset.group);if(g)for(const row of g.rows)applyRow(row,t.checked);refresh();}
@@ -185,13 +223,12 @@ export function createLayerPanel(ctx,{references,layers}){
   host.addEventListener('dragstart',onDragStart);host.addEventListener('dragover',onDragOver);host.addEventListener('drop',onDrop);host.addEventListener('dragend',onDragEnd);
 
   render();
-  /* First visit with no saved selection: default rows come on whole, regional members included. */
-  const params=new URL(location.href).searchParams;
-  if(!params.has('r')&&!params.has('l'))for(const row of shown.flatMap(g=>g.rows))if(row.on)for(const id of row.data)if(!partsOff.has('data:'+id))layers.setVisible(id,true);
-  for(const row of shown.flatMap(g=>g.rows))applyParts(row);
-  render();order();
+  completeSelection(new URL(location.href).searchParams);
   const rowNames=new Map(shown.flatMap(g=>g.rows).flatMap(r=>r.data.map(id=>[id,r.name])));
-  return {changed,order,sync,rows:()=>shown.flatMap(g=>g.rows),rowName:id=>rowNames.get(id),
+  return {changed,order,sync,completeSelection,rows:allRows,activeCount:()=>allRows().filter(memberOn).length,
+    query:()=>selectionQuery(references?.getState()||[],layers?.getState()||[]),
+    exportLayers:()=>assetExports(allRows(),[...(references?.getExportLayers()||[]),...(layers?.getExportLayers()||[])]),
+    rowName:id=>rowNames.get(id),
     resetOrder(){try{localStorage.removeItem(ORDER_KEY);localStorage.removeItem(PARTS_KEY);}catch{}},
     destroy(){host.removeEventListener('click',onClick);host.removeEventListener('change',onChange);host.removeEventListener('dragstart',onDragStart);host.removeEventListener('dragover',onDragOver);host.removeEventListener('drop',onDrop);host.removeEventListener('dragend',onDragEnd);}};
 }
