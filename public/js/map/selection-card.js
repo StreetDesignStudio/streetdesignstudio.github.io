@@ -1,6 +1,6 @@
 /* A selected feature describes a source observation. Keep its identifier, evidence
  * and date separate from the map edition and any modeled display geometry. */
-import {signBearing} from './presentation.js?v=20261214a';
+import {signBearing} from './presentation.js?v=20261214c';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const has = v => v !== undefined && v !== null && String(v).trim() !== '' && !/^(null|none|unknown|n\/a|nan)$/i.test(String(v).trim());
 const SMALL = new Set(['and', 'or', 'of', 'the', 'at', 'to', 'in', 'on', 'for', 'by', 'de', 'del', 'la', 'las', 'los', 'el']);

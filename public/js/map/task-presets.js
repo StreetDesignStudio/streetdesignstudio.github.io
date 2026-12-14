@@ -1,3 +1,4 @@
+import {streetMembers} from './asset-layers.js?v=20261214c';
 /* Presets are explicit starting points. They never replace a restored view on load. */
 export const TASK_PRESETS={
   concept:{label:'Traffic base map',references:['signs','signals','curbs','osm_kerbs','back_sidewalk','curb_ramps_standardized','driveways','red_curb','pasadena_curb_markings','street_names','county_street_centerlines'],
@@ -15,16 +16,16 @@ export const TASK_PRESETS={
 export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,referenceReady=()=>false}={}){
   const preset=TASK_PRESETS[id];if(!preset)return null;
   const requestedStreet=preset.streetIds
-    ? preset.streetIds.filter(layerId=>Boolean(streetSpecs[layerId]))
+    ? streetMembers(preset.streetIds,streetSpecs)
     : Object.values(streetSpecs).filter(spec=>preset.groups?.includes(spec.group)).map(spec=>spec.id);
   const street=requestedStreet.filter(streetReady),reference=preset.references.filter(referenceReady);
   // A signal inventory is useful on its own. Background streets alone never qualify.
   const ready=street.length>0||reference.some(layerId=>!['street_names','county_street_centerlines'].includes(layerId));
   return {...preset,street,reference,ready,
-    unavailable:(preset.streetIds||requestedStreet).length-street.length+preset.references.length-reference.length};
+    unavailable:Math.max(preset.streetIds?.length||0,requestedStreet.length)-street.length+preset.references.length-reference.length};
 }
 
-export function setupMapTaskPresets({root,layers,references,setQuery}){
+export function setupMapTaskPresets({root,layers,references,applyPreset,setQuery}){
   const buttons=[...root.querySelectorAll('[data-map-task]')],status=root.querySelector('#map-task-status');
   if(!buttons.length||!status)return()=>{};
   let active=null;
@@ -47,7 +48,8 @@ export function setupMapTaskPresets({root,layers,references,setQuery}){
     button.onclick=()=>{
       const selected=resolve(button.dataset.mapTask);if(!selected||button.disabled)return;
       try{
-        layers?.setState(selected.street);references?.setState(selected.reference);
+        if(applyPreset)applyPreset(selected);
+        else{layers?.setState(selected.street);references?.setState(selected.reference);}
         const street=layers?.getState()||[],reference=references?.getState()||[];
         setQuery({l:street.length?street.join(','):null,r:reference.length?reference.join(','):'none'},{push:true});
         active={street,reference};mark(button.dataset.mapTask);

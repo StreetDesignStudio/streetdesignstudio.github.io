@@ -1,7 +1,7 @@
 import {groupCrossingPoints,makePlaceSearch} from '../atlas/location-query.js';
-import {createMunicipalLayers} from './municipal-layers.js?v=20261214a';
-import {contextState} from './state.js?v=20261214a';
-import {safeHTTPURL,cityName} from './data-utils.js?v=20261214a';
+import {createMunicipalLayers} from './municipal-layers.js?v=20261214c';
+import {contextState} from './state.js?v=20261214c';
+import {safeHTTPURL,cityName} from './data-utils.js?v=20261214c';
 
 const CAD_CONTEXT_BYTES=64*1024*1024,CAD_CONTEXT_DECODED=96*1024*1024;
 const cadCanceled=signal=>signal?.reason||new DOMException('Map export canceled','AbortError');
@@ -146,7 +146,7 @@ async function start(){
   const pending=new Map();let requestNumber=0,worker;
   function request(method,params){
     if(!worker){
-      worker=new Worker(base+'/js/atlas/worker.js?v=20261214a');
+      worker=new Worker(base+'/js/atlas/worker.js?v=20261214c');
       worker.onmessage=({data})=>{const p=pending.get(data.id);if(p){pending.delete(data.id);data.error?p.reject(Error(data.error)):p.resolve(data.value);}};
       worker.onerror=()=>{for(const p of pending.values())p.reject(Error('Database worker unavailable'));pending.clear();worker.terminate();worker=null;};
     }

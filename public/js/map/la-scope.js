@@ -1,6 +1,6 @@
 /* LA scope governs the camera, inventory and default search. The basemap still gives
  * context across a border. A CAD window and a source record retain their own geometry. */
-import {createReview} from './la-review.js?v=20261214a';
+import {createReview} from './la-review.js?v=20261214c';
 
 export const labels={city:'LA City',neighbors:'City + neighbors',county:'LA County'};
 const descriptions={city:'City of Los Angeles',neighbors:'Los Angeles + 28 cities sharing a land boundary',county:'88 cities + unincorporated LA County'};
@@ -40,7 +40,8 @@ export async function setupLAScope({root,map,municipal,ctx}){
   const $=s=>root.querySelector(s), bar=$('#map-la-scope');
   if(!bar||window.SSSAgency?.active||new URL(location.href).searchParams.has('agency'))return;
   const controller=new AbortController(),signal=controller.signal;
-  const path=name=>ctx.siteURL('data/la-review/'+edition+'/'+name);
+  const network='intersections.json';
+  const path=name=>ctx.siteURL('data/'+(name===network?'intersection-review':'la-review')+'/'+edition+'/'+name);
   const cached=new Map();
   async function bytes(file){
     const r=await fetch(path(file),{signal:AbortSignal.any([signal,AbortSignal.timeout(16000)])});
@@ -54,8 +55,12 @@ export async function setupLAScope({root,map,municipal,ctx}){
   const release=decode(manifest);
   async function verified(file){
     const arr=await bytes(file);
-    if(await checksum(arr)!==release.files[file])throw Error('Mixed map editions');
-    return decode(arr);
+    const expected=file===network?'d301ae278ed55539c627ea1f1591f8bd281bfed61e9529f4462d406141efb51b':release.files[file];
+    if(await checksum(arr)!==expected)throw Error('Mixed map editions');
+    const doc=decode(arr);
+    if(file===network&&(doc.schema!==1||doc.corridors!==release.files['corridors.json']||
+       doc.source!==release.sourceCommit||doc.releaseAuthorized!==false))throw Error('Wrong intersection edition');
+    return doc;
   }
   function get(file){
     if(!cached.has(file))cached.set(file,verified(file).catch(error=>{cached.delete(file);throw error;}));
@@ -84,8 +89,9 @@ export async function setupLAScope({root,map,municipal,ctx}){
   bar.replaceChildren(group,desc,actions);
   const shared={el,title,fmt,button,link,table,get,root,map,ctx,release,signal};
   const review=createReview(shared);
-  function close(focus=false){
+  function close(focus=false,keepLink=false){
     if(!mode)return;
+    if(mode==='review'&&!keepLink)ctx.setQuery({review:null});
     turn++;review.pause();panel.hidden=true;
     menu[mode].setAttribute('aria-expanded','false');if(focus)menu[mode].focus();mode='';
   }
@@ -120,18 +126,18 @@ export async function setupLAScope({root,map,municipal,ctx}){
     for(const [label,file] of [['Counts','inventory.json'],['Checks','checks.json'],['Sources','source-lock.json']])refs.append(link(label,path(file)));
     body.append(el('p','Land boundaries from LA County Public Works and Census TIGER 2025. Outlines are simplified for display. Simi Valley is in the neighbor view only.'),refs);
   }
-  async function open(key){
-    close();mode=key;const current=++turn;
+  async function open(key,target){
+    close(false,!!target);mode=key;const current=++turn;
     ctx.foldLayers(true);window.SSSMap?.controllers.cad?.hide();$('#card').hidden=true;
     panel.hidden=false;heading.textContent=key==='review'?'Review locations':'Inventory · '+(labels[name]||'LA City');
     menu[key].setAttribute('aria-expanded','true');body.replaceChildren(el('p','Checking the data edition…'));x.focus({preventScroll:true});
     try{
       const checks=await get('checks.json');if(turn!==current)return;
       body.replaceChildren();
-      if(key==='inventory')inventory(checks);else review.show(body,checks);
+      if(key==='inventory')inventory(checks);else review.show(body,checks,target);
       body.scrollTop=0;
     }catch(e){
-      if(turn===current&&!signal.aborted)body.replaceChildren(el('p','This data edition could not be checked.'),button('Retry',()=>open(key)));
+      if(turn===current&&!signal.aborted)body.replaceChildren(el('p','This data edition could not be checked.'),button('Retry',()=>open(key,target)));
     }
   }
   function outline(){
@@ -159,7 +165,10 @@ export async function setupLAScope({root,map,municipal,ctx}){
   function restore(first=false){
     const p=new URL(location.href).searchParams;
     const saved=['county','city','issuer','lat','lon','q'].some(k=>p.has(k))||(first?ctx.initialCameraHash:ctx.hasCameraHash());
+    const target=p.get('review');
+    close(false,true);
     activate(reachFor(p,inv),!saved);
+    if(target==='intersections'||/^(WES|SUN)-[0-9]+-[0-9]+$/.test(target))open('review',target);
   }
   restore(true);
   get('focus.geojson').then(data=>{

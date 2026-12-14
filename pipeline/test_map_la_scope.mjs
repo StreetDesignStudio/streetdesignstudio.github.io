@@ -55,9 +55,10 @@ test('checks include missing observations, keep candidates on hold and retain ea
   const {rows}=await json('curbs.json');assert.equal(new Set(rows.map(r=>r[0])).size,checks.curb.queue.rows);
 });
 test('all directly served modules with changed public contracts use the same revision',async()=>{
-  for(const name of ['main','layers','municipal','panel','reference-layers','cad-export','cad-export-worker','data-utils']){
+  for(const name of ['main','layers','municipal','municipal-layers','panel','reference-layers','cad-export','cad-export-worker',
+    'cad-sources','data-utils','task-presets','selection-card','la-scope','la-review','intersections','asset-layers','sheet-layout','sheet-dxf']){
     const code=await readFile(new URL('../public/js/map/'+name+'.js',import.meta.url),'utf8');
-    for(const m of code.matchAll(/'(\.\/(?:presentation|la-scope|municipal|municipal-layers|cad-export|cad-sources|cad-export-worker|selection-card|reference-layers|state|panel|layers|data-utils|task-presets)\.js[^']*)'/g))
-      assert.ok(m[1].endsWith('v=20261214a'),name+' '+m[1]);
+    for(const m of code.matchAll(/'(\.\/(?:asset-layers|presentation|intersections|la-review|la-scope|municipal|municipal-layers|cad-export|cad-sources|cad-geometry|cad-writer|cad-export-worker|selection-card|reference-layers|state|panel|layers|data-utils|task-presets|sheet-layout|sheet-dxf)\.js[^']*)'/g))
+      assert.ok(m[1].endsWith('v=20261214c'),name+' '+m[1]);
   }
 });

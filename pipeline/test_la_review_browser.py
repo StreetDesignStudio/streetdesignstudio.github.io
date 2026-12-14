@@ -1,6 +1,6 @@
 """Exercise the LA map with its actual release and local vendor bundle or a deployed URL."""
 from pathlib import Path
-import os,json,tempfile
+import os,json,re,tempfile
 from playwright.sync_api import sync_playwright, expect
 
 def check(base,artifacts):
@@ -11,11 +11,21 @@ def check(base,artifacts):
             page=chromium.new_page(viewport={'width':width,'height':900},accept_downloads=True)
             errors=[]
             page.on('pageerror',lambda err:errors.append(str(err)))
-            if '127.0.0.1' in base:page.route('https://**',lambda route:route.abort())
+            if '127.0.0.1' in base:page.route(re.compile(r'^https://'),lambda route:route.abort())
             def visit(query):
                 page.goto(base+query,wait_until='domcontentloaded',timeout=60000)
                 page.wait_for_function("window.SSSMap?.ready",timeout=45000)
                 page.wait_for_selector('#la-review',timeout=7000)
+            visit('?r=burpas_curbs&boundaries=0')
+            expect(page.locator('#hud-layers')).to_have_text('1 layer')
+            expect(page.locator('#layer-rows [data-on] [data-row=curbs]')).to_have_count(1)
+            expect(page.locator('#layer-rows [data-row=curbs] [data-part]')).to_have_count(0)
+            assert page.evaluate("""()=>{
+              const layers=SSSMap.controllers.panel.exportLayers();
+              return layers.length===1 && layers[0].name==='Curb line' &&
+                ['reference-curbs','reference-burpas_curbs','reference-osm_kerbs']
+                  .every(id=>layers[0].members.some(s=>s.id===id));
+            }""")
             visit('')
             panel=page.locator('#la-panel')
             def action(name):panel.get_by_role('button',name=name,exact=True).click(timeout=5000)
@@ -33,7 +43,13 @@ def check(base,artifacts):
             assert not any('Simi Valley' in v for v in areas.all_text_contents())
             page.go_back();reached('neighbors')
             page.click('#map-reset');reached('city')
-            page.click('#la-review');action('Inspect approaches')
+            page.click('#la-review')
+            pavement=panel.locator('[data-pavement-status]')
+            expect(pavement).to_contain_text('0 of 10,714')
+            pavement.locator('summary').click()
+            expect(pavement.locator('tbody tr')).to_have_count(11)
+            assert pavement.locator('table').evaluate('table=>table.scrollWidth<=document.querySelector("#la-panel").clientWidth')
+            action('Inspect approaches')
             panel.get_by_placeholder('Find a cross street or node ID').fill('Westwood Blvd')
             panel.get_by_role('button',name='Westwood Blvd ×').first.click()
             panel.get_by_label('Check',exact=True).select_option('crosswalk')
@@ -63,8 +79,63 @@ def check(base,artifacts):
             visit('?reach=county#17/34.0600/-118.3000');reached('county')
             assert abs(page.evaluate('SSSMap.map.getZoom()')-17)<.1
             visit('?city=0666000');expect(page.locator('[data-reach][aria-pressed=true]')).to_have_count(0)
+            visit('?review=WES-642818330-184235772&boundaries=0')
+            arm=panel.locator('[aria-label="Select approach"]')
+            expect(arm).to_be_visible()
+            arm.select_option('WES-642818330-184235772-02')
+            expect(panel).to_contain_text('540 ft')
+            expect(panel).to_contain_text('340 ft')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.screenshot(path=artifacts/f'intersections-{width}.png')
+            action('Open approach checklist')
+            assert panel.locator('[aria-label="Approach"]').input_value()=='WES-642818330-184235772-02'
+            action('‹ Back')
+            action('Open far end at Holman Ave')
+            assert arm.input_value()=='WES-642849640-184191782-03'
+            action('Open far end at Ohio Ave')
+            action('Inspect transition')
+            panel.locator('textarea').fill('Synthetic extent for UI test only')
+            panel.get_by_label('Lane count at that point').fill('4')
+            action('Save draft')
+            expect(panel).to_contain_text('Enter the measured end')
+            end=panel.get_by_label('Observed transition end')
+            end.fill('541')
+            assert end.evaluate('n=>!n.checkValidity()')
+            end.fill('350')
+            end.press('Tab')
+            action('Add marking at transition')
+            panel.get_by_label('Offset from guide').fill('-8.25')
+            panel.get_by_label('Outward heading').fill('144.6')
+            action('Save draft')
+            expect(panel.get_by_text('Draft saved. Independent review pending.')).to_be_visible()
+            with page.expect_download() as d:action('Export drafts')
+            payload=json.loads(d.value.path().read_bytes())
+            t=payload['drafts'][-1]['target']
+            assert len(payload['drafts'])==3 and t['type']=='transition' and t['station_ft']==350 and t['lanes']==4
+            assert t['leg']=='WES-642818330-184235772-02' and t['lines']==[dict(pattern='solid_white',offset_ft=-8.25,heading_deg=144.6)]
+            assert 'Synthetic' not in page.url and 'station_ft' not in page.url
+            (artifacts/f'transition-{width}.json').write_text(json.dumps(payload))
+            action('Return to queue')
+            expect(panel).to_contain_text('1 local draft')
+            visit('?review=WES-642719547-184406086')
+            expect(panel).to_contain_text('Possible split junction')
+            action('Check possible crossing at Wilshire Blvd')
+            expect(panel).to_contain_text('Resolve connectivity')
+            action('Inspect transition')
+            expect(panel.get_by_label('Observed transition end')).to_have_count(0)
+            action('‹ Back')
+            action('‹ Intersections')
+            action('Unlinked paths and forks')
+            action('Sunset Blvd · 257 ft without a junction')
+            assert page.evaluate('SSSMap.map.getSource("sds-check-pin")._data.features[1].geometry.type')=='LineString'
+            page.keyboard.press('Escape')
+            expect(panel).to_be_hidden()
+            assert 'review=' not in page.url
+            visit('?review=SUN-647474843-185823007')
+            expect(panel).to_contain_text('Hollywood Blvd / Sunset Dr')
+            page.screenshot(path=artifacts/f'hollywood-{width}.png')
             assert not errors,errors
-            print('PASS',width,'scope, deep links, review, export, persistence, isolation',flush=True)
+            print('PASS',width,'asset layers, scope, deep links, pavement status, review, export, persistence, isolation',flush=True)
             page.close()
         chromium.close()
 
