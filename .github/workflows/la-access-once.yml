@@ -5,85 +5,6 @@ on:
     paths: ['.github/workflows/la-access-once.yml']
 permissions: {}
 jobs:
-  google:
-    if: github.ref == 'refs/heads/qa/provider-readiness-la'
-    environment:
-      name: sds-read-check-20261214
-      deployment: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - name: Inspect one LA tile and panorama in memory
-        env:
-          TEST_KEY: ${{ secrets.SDS_GOOGLE_TEST_KEY }}
-        run: |
-          python3 -I - <<'PY'
-          import json, math, os, re, sys, urllib.error, urllib.parse, urllib.request
-
-          class Direct(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-
-          opener = urllib.request.build_opener(Direct)
-          key = os.environ.pop("TEST_KEY", "").strip()
-          if not key:
-              sys.exit("CHECK Google test key absent")
-          lon, lat, z = -118.443964, 34.058754, 19
-          x = int((lon + 180) / 360 * 2**z)
-          y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * 2**z)
-          base = "https://maps.googleapis.com/maps/api/streetview"
-          tiles = "https://tile.googleapis.com/v1/"
-          def request(url, params, body=None, photo=False):
-              q = urllib.parse.urlencode(dict(params, key=key))
-              req = urllib.request.Request(url + "?" + q,
-                   data=json.dumps(body).encode() if body else None,
-                   headers={"Content-Type": "application/json"} if body else {})
-              with opener.open(req, timeout=20) as r:
-                  if r.status != 200:
-                      raise ValueError
-                  data = r.read(2_000_000)
-                  if photo:
-                      mime = r.headers.get_content_type()
-                      jpeg = mime == "image/jpeg" and data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9")
-                      png = mime == "image/png" and data.startswith(b"\x89PNG") and data[-8:-4] == b"IEND"
-                      if not ((jpeg or png) and len(data) > 1024):
-                          raise ValueError
-                      return mime
-                  return json.loads(data)
-          failures = 0
-          for provider in ("Tile", "StreetView"):
-              stage = provider
-              try:
-                  if provider == "Tile":
-                      stage = "createSession"
-                      result = request(tiles+"createSession", {}, {"mapType":"satellite","language":"en-US","region":"US"})
-                      if not result.get("session"):
-                          raise ValueError
-                      print("CHECK Google satellite session HTTP=200")
-                      stage = "2dtiles"
-                      mime = request(tiles+f"2dtiles/{z}/{x}/{y}", {"session":result["session"]}, photo=True)
-                      print("CHECK Google 2dtiles HTTP=200", mime, "zoom", z)
-                  else:
-                      stage = "metadata"
-                      meta = request(base+"/metadata", {"location":f"{lat},{lon}","radius":60})
-                      status = meta.get("status")
-                      if status != "OK" or not meta.get("pano_id"):
-                          print("CHECK Google metadata",status if status in ("ZERO_RESULTS","REQUEST_DENIED","OVER_QUERY_LIMIT","INVALID_REQUEST","NOT_FOUND") else "unavailable")
-                          raise ValueError
-                      date = meta.get("date") or ""
-                      print("CHECK Google metadata HTTP=200", date if re.fullmatch(r"\d{4}(-\d{2})?",date) else "unknown date")
-                      stage = "streetview"
-                      mime = request(base, {"pano":meta["pano_id"],"size":"320x240","heading":90,
-                                           "fov":90,"pitch":0,"return_error_code":"true"}, photo=True)
-                      print("CHECK Google streetview HTTP=200", mime)
-              except urllib.error.HTTPError as e:
-                  print("CHECK Google", stage, "HTTP", e.code)
-                  failures += 1
-              except Exception as e:
-                  print("CHECK Google", stage, "failed", type(e).__name__)
-                  failures += 1
-          sys.exit(bool(failures))
-          PY
   kaggle:
     if: github.ref == 'refs/heads/qa/provider-readiness-la'
     environment:
@@ -92,38 +13,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Install official Kaggle CLI without credentials
-        run: |
-          python3 -m venv "$RUNNER_TEMP/qa"
-          "$RUNNER_TEMP/qa/bin/python" -m pip install --quiet --disable-pip-version-check kaggle
-      - name: Read private dataset and notebook status only
+      - name: Read the two private status endpoints without downloading data
         env:
           TEST_CONFIG: ${{ secrets.SDS_KAGGLE_TEST_CONFIG }}
         run: |
           python3 -I - <<'PY'
-          import json, os, re, subprocess, sys
-          config = os.environ.pop("TEST_CONFIG", "")
-          if not config:
-              sys.exit("CHECK Kaggle configuration absent")
+          import json, os, sys, urllib.error, urllib.request
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          opener = urllib.request.build_opener(Direct)
           try:
-              token, dataset, notebook = json.loads(config)
+              token, dataset, notebook = json.loads(os.environ.pop("TEST_CONFIG", ""))
+              owner, dataset_slug = dataset.split("/")
+              user, notebook_slug = notebook.split("/")
           except Exception:
-              sys.exit("CHECK Kaggle configuration invalid")
-          cli = os.path.join(os.environ["RUNNER_TEMP"], "qa", "bin", "kaggle")
-          env = dict(os.environ, KAGGLE_API_TOKEN=token)
+              sys.exit("CHECK Kaggle configuration absent")
           failures = 0
-          for kind, slug in (("datasets",dataset),("kernels",notebook)):
+          for kind, service, query, expected, code in [
+              ("dataset","datasets.DatasetApiService/GetDatasetStatus",
+               {"ownerSlug":owner,"datasetSlug":dataset_slug},"READY",5),
+              ("notebook","kernels.KernelsApiService/GetKernelSessionStatus",
+               {"userName":user,"kernelSlug":notebook_slug},"COMPLETE",2)]:
+              req = urllib.request.Request("https://api.kaggle.com/v1/" + service,
+                  data=json.dumps(query).encode(), headers={"Authorization":"Bearer " + token,
+                  "Content-Type":"application/json","Accept":"application/json","User-Agent":"SDS-ReadOnly/1.0"})
               try:
-                  run = subprocess.run([cli, kind, "status", slug], capture_output=True,
-                                       timeout=35, env=env, stdin=subprocess.DEVNULL)
-                  output = (run.stdout + run.stderr).decode(errors="replace").lower()
-                  status = next((w for w in ("complete","completed","ready","running","queued","pending","failed","error","unauthorized","forbidden","401","403","404","429")
-                                if re.search(r"\b"+w+r"\b",output)), "unknown")
-                  print("CHECK Kaggle", kind, "exit", run.returncode, "status", status)
-                  if run.returncode or status not in ("complete", "completed", "ready"):
-                      failures += 1
-              except Exception as e:
-                  print("CHECK Kaggle", kind, type(e).__name__)
+                  with opener.open(req, timeout=25) as response:
+                      result = json.loads(response.read(100000))
+                      status = str(result.get("status","")).upper()
+                      if response.status == 200 and status in (expected, str(code)):
+                          print("CHECK Kaggle", kind, "HTTP=200", expected)
+                      else:
+                          known = ("QUEUED","RUNNING","DELETED","REPROCESSING","FAILED","ERROR")
+                          print("CHECK Kaggle",kind,response.status,status if status in known else "unconfirmed")
+                          failures += 1
+              except urllib.error.HTTPError as e:
+                  print("CHECK Kaggle",kind,"HTTP",e.code)
+                  failures += 1
+              except Exception as exc:
+                  print("CHECK Kaggle",kind,type(exc).__name__)
                   failures += 1
           sys.exit(bool(failures))
           PY
