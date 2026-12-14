@@ -1,0 +1,11 @@
+# Python 3.12. These checks run independently of the site build.
+kaggle==2.2.5
+kagglesdk==0.1.39
+six==1.17.0
+numpy==2.3.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pyproj==3.8.0
+PySide6-Essentials==6.12.1
+requests==2.34.2
+shapely==2.2.0
