@@ -32,3 +32,22 @@ The site baseline was `bc4122adac1ff0571d951c5a09e747ac9cce103f`. The [asset gro
 * PASS on the LA/Burbank fixture with pinned reference tiles. Both downloaded map DWGs, an embedded sheet base and a relative XREF sheet package reopened through the bundled codec and ezdxf. Each base had 51 in-bounds curb entities on one layer. Native AutoCAD was not run.
 
 The PR and Pages run track branch and deployment status. To roll back, restore the previous map entry and modules together using a new manifest based on the last deployed commit. Retain immutable inputs and private drafts for reconciliation. Keep all pavement geometry withheld until an independently reviewed release exists.
+
+## Historical LA pilot
+
+The separate [inventory prototype](https://streetdesignstudio.github.io/poc/) had a second route to unverified markings through both displays, full downloads, view downloads and the BlockLab transfer. Its saved audit was tied to an older check. The current test evaluates contact against curved curbs. Comparing the ramp front with the straight chord can make a gap disappear. Do not reassign these features without independent evidence.
+
+| Archived area | Paint and crossings held | Ramp drawings held | Additional equipment held | Draft features retained |
+| --- | ---: | ---: | ---: | ---: |
+| Westwood | 510 | 71 | 0 | 658 |
+| Sunset | 3,648 | 282 | 17 | 8,212 |
+| Cesar Chavez | 715 | 93 | 0 | 1,884 |
+| 1st and Spring | 22 | 4 | 0 | 51 |
+
+The original input audit failed on 450 of 769 ramp drawings. Screening without crosswalk evidence also exposed 17 orphaned pedestrian equipment records. The source archives, original reports and their direct URLs remain unchanged. These holds govern the tools and files generated through the UI. Raw ramp points lack stable matching identifiers across the four archives, so the raw comparison also hides them. The filtered counts are draft records and do not imply independent field review.
+
+Regenerate from the site root with `python -B -m pipeline.asset_inventory.pilot_release`. Every failure must have a specific quarantined ID, and the displayed set must pass the full unchanged set of 28 checks. The builder verifies DXF order, location and layer before issuing exclusion ranges. Checksums bind the ranges to all four source files per area. An unknown edition blocks use. The full DXF preserves all retained coordinate, curve, style and text groups. The legacy files omitted required subclass tags. The browser now wraps the filtered groups in the SDS R2000 template in US survey feet and supplies the missing dashed linetype for two sidewalk references. No new alignment was inferred.
+
+The original view limits remain 650 features for BlockLab and 1,200 for DXF. A larger selection stops with a visible notice. The legacy view selector uses overlapping feature bounds and keeps whole objects. Use the main map for window clipping.
+
+PASS in Chromium and ezdxf on four full drawings and four desktop view drawings, plus Westwood at phone size. The four full files retained 16,317, 1,290, 3,796 and 93 DXF entities for Sunset, Westwood, Cesar Chavez and 1st and Spring respectively, with zero audit errors or fixes. The 1st and Spring transfer contains 66 eligible objects with four curved returns. The full map contract suite includes five additional pilot checks. The supplemental producer is merged at [8ca1974](https://github.com/StreetDesignStudio/streetdesign-map-data/commit/8ca1974da16e1f6afaa8a3f4900ac97de472ab63).

@@ -60,7 +60,7 @@ export function createReview({el,title,fmt,button,link,table,get,root,map,ctx,re
     if(fit&&line?.length>1){
       const width=root.querySelector('#atlas-map').clientWidth,height=root.querySelector('#atlas-map').clientHeight;
       const xs=line.map(p=>p[0]),ys=line.map(p=>p[1]);
-      const padding=small?{top:24,bottom:Math.round(height*.55),left:25,right:25}:
+      const padding=small?{top:66,bottom:Math.round(height*.55),left:25,right:25}:
         {top:64,bottom:68,left:42,right:Math.min(410,Math.round(width*.54))};
       map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],
         {padding,maxZoom:19,duration:0,retainPadding:false});

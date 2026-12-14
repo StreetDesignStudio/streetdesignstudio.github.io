@@ -18,7 +18,15 @@
     },
     "docs/quality/la-intersections-20261214.md": {
       "before": null,
-      "after": "eb4c573e9b52017f52fa0bf90d1ff06cac30d5913264d634453bccfe7b58fb3d"
+      "after": "00896137ee8445ac74e63bd0ab7684af77278a561fa66ff9d23d052a684568a9"
+    },
+    "pipeline/asset_inventory/pilot_release.py": {
+      "before": null,
+      "after": "2709750948f359e154005c5e5e69fc6893c3e1db92fa4be4fa219f12c675c9c5"
+    },
+    "pipeline/asset_inventory/topology_audit.py": {
+      "before": "04d6a994b57aa6ec490316f0f2582179f65b1eae582547ee8cf6de416d01ebb8",
+      "after": "4279d860edf1090b48c2c76a26e0c63aa73b3004d5316eddd10e7509315fcaf4"
     },
     "pipeline/check_map_asset_border.py": {
       "before": null,
@@ -39,6 +47,14 @@
     "pipeline/test_map_la_scope.mjs": {
       "before": "97e18a7c3e6058ff5fedd850e8d8c4fee9d2d9f4076c614042ecdf102c4d0e1f",
       "after": "687d7f5d337406e7ef83452de6fac294e9c352df4baf18c25668b013c82e7933"
+    },
+    "pipeline/test_map_pilot_hold.mjs": {
+      "before": null,
+      "after": "9e24fedcb0c91fdcb17b1360b2b51e6b4c1c0f8484a04772848bd67e1b6af91d"
+    },
+    "pipeline/test_poc_browser.py": {
+      "before": "086965ac5c15cc2debd535733f65552ddf2307eeb24e6c20d393859be0ea8011",
+      "after": "d348273541d79b6b76940559356751098fe1b06ffa8f223953542e7f4fde174e"
     },
     "pipeline/test_unified_map_browser.py": {
       "before": "2637de5117467d5302266766fcecbefc478a8652cb6dc31aab17b0b4f3da452f",
@@ -82,7 +98,7 @@
     },
     "public/js/map/la-review.js": {
       "before": "12b54fb23b5392c4276aa1253b6b55a423379cb274e5b6c606b548b37ce7c90c",
-      "after": "bba5cabdddfbab63d0fccbd1a06d2975d7a128ffb7c547cc352b287faa2803b5"
+      "after": "29e4ee3e70923203211256606f18d4451234206d17d39493c44dd192e119095d"
     },
     "public/js/map/la-scope.css": {
       "before": "2ede8286d7c8d202031612773845074c1526430c4d004580159a0b44e0696cfb",
@@ -112,6 +128,14 @@
       "before": "ba3955dee9e7e68bf56da04116a69e67d84fc9d4379ac9fe598d0c49533436a9",
       "after": "57f3a26aae26d6b04c62fb8a4f3558f470794ee2d0b4987983adcbf6304d8652"
     },
+    "public/js/map/pilot-hold.js": {
+      "before": null,
+      "after": "2aa9e09b9ea977670e23bc9e82aeafb2a9941284916ed55ff1905caff9a0eb7c"
+    },
+    "public/js/map/pilot-screen.js": {
+      "before": null,
+      "after": "b9357231003b1fc95ee0d6cf1bbea8c0cec3a2a70e4b303c5bb20ac4ce214a79"
+    },
     "public/js/map/presentation.js": {
       "before": "aa005e29dfe4e26678b82dceb743ebf7e8bfb8ad50e503365a80c0b857de2151",
       "after": "1015050c1bb1657e1769ea096bb2b58e39856f211fe38202a7207834877056ba"
@@ -135,6 +159,10 @@
     "public/js/map/task-presets.js": {
       "before": "2d621dda604b3d90ff79bc3ecfaad137728ac71f11dbb3225b8010558695086a",
       "after": "0b507443bbbe695a29635651c9a69212c41891686205435a0866d547f4d01aad"
+    },
+    "public/poc/index.html": {
+      "before": "7ee365743af43428d3e712f1247fc27e7a129031f31ba85bfe8807c38ed5a969",
+      "after": "fe7a73110920a45a6e20b3ca95c6125793c5fe42eb98fbe60e14ccb562415b64"
     },
     "src/map/unified.html": {
       "before": "b75c548a74e18223877c10f7703962f6e2f72703b4138179474fa64cf5156d2c",
@@ -162,12 +190,15 @@
         "public/js/map/municipal-layers.js",
         "public/js/map/municipal.js",
         "public/js/map/panel.js",
+        "public/js/map/pilot-hold.js",
+        "public/js/map/pilot-screen.js",
         "public/js/map/presentation.js",
         "public/js/map/reference-layers.js",
         "public/js/map/selection-card.js",
         "public/js/map/sheet-dxf.js",
         "public/js/map/sheet-layout.js",
-        "public/js/map/task-presets.js"
+        "public/js/map/task-presets.js",
+        "public/poc/index.html"
       ]
     },
     {
@@ -175,5 +206,5 @@
       "source": "data/reference/map-intersections-patch-20261214c.json"
     }
   ],
-  "checksum": "ad5d804ff777a1f41aad612cf8985ca6121cdbe8fff674c8b45d7012712db40f"
+  "checksum": "b763c8f8481f52d7ba1c30dc0994bd588bfb22b6a3e7696e6bc763217e6e03e2"
 }

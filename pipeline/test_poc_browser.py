@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 POC_DIR = ROOT / "public/poc"
-CHROME_PATH = "/usr/bin/google-chrome"
+CHROME_PATH = os.environ.get("CHROME_PATH") or "/usr/bin/google-chrome"
 
 
 class PocWorkbenchBrowserTests(unittest.TestCase):
@@ -61,7 +61,12 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
             self.assertGreaterEqual(c.get("asset_types_covered", 0), 13, f"{c['corridor']} covered too few priority asset types")
             # Hard 28-invariant LADOT / LA BOE Inspector topology audit gate (zero tolerance)
             from pipeline.asset_inventory.topology_audit import audit_geojson
-            corridor_fc = json.loads((cdir / "existing-conditions.geojson").read_text(encoding="utf-8"))
+            from pipeline.asset_inventory.pilot_release import release, SCREEN
+            gate, corridor_fc = release(cdir)
+            published = json.loads(SCREEN.read_text().split('export const screens=')[1].strip().removesuffix(';'))
+            self.assertEqual(gate, published[c['slug']])
+            self.assertEqual(len(gate['issues']), {'westwood-blvd':71,'sunset-blvd':299,'cesar-chavez-ave':93}[c['slug']])
+            self.assertFalse(set(gate["issues"]).intersection(f["properties"]["id"] for f in corridor_fc["features"]))
             corridor_qa = json.loads((cdir / "qa-report.json").read_text(encoding="utf-8"))
             audit_rep = audit_geojson(
                 corridor_fc,
@@ -96,7 +101,9 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
         acts = qa["normalization_actions"]
         self.assertGreaterEqual(acts.get("back_of_sidewalk_corner_closed", 0), 2)
         from pipeline.asset_inventory.topology_audit import audit_geojson
-        dtla_fc = json.loads((dtla_dir / "existing-conditions.geojson").read_text(encoding="utf-8"))
+        gate, dtla_fc = release(dtla_dir)
+        self.assertEqual(gate, published['la-existing-conditions'])
+        self.assertEqual(len(gate["issues"]), 4)
         dtla_rep = audit_geojson(dtla_fc, label="la-existing-conditions")
         self.assertEqual(dtla_rep["invariants_total"], 28)
         self.assertTrue(dtla_rep["passed"], f"la-existing-conditions violations: {dtla_rep['violations']}")
@@ -144,7 +151,15 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     self.assertLessEqual(bar_h, 54, f"Header wrapped onto multiple rows (height={bar_h}px)")
                     sunset_body = page.locator("#inspectorBody").inner_text()
                     self.assertIn("Sunset Blvd", sunset_body)
-                    self.assertIn("100% Full Corridor", sunset_body)
+                    self.assertIn("Full corridor draft", sunset_body)
+                    self.assertIn("withheld", page.locator("#paintHold").inner_text())
+                    self.assertEqual(page.locator('[data-type="crosswalk"],[data-type="pavement_marking"]').count(), 0)
+                    with page.expect_download() as result:
+                        page.locator("#btnDownloadGeo").click()
+                    batch = json.loads(result.value.path().read_bytes())
+                    self.assertEqual(batch["feature_count"], 8212)
+                    self.assertTrue(all(f["properties"]["asset_type"] not in {"pavement_marking", "crosswalk"}
+                                        for f in batch["features"]))
                     self.assertIn("inspector audit", sunset_body.lower())
                     self.assertIn("28/28", sunset_body)
                     self.assertIn("control & lane config", sunset_body.lower())
@@ -171,6 +186,12 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     if shot_dir:
                         page.screenshot(path=str(shot_dir / "poc_sunset_full_overview.png"))
 
+                    page.locator("#btnDownloadViewDxf").click()
+                    self.assertIn("exceeds 1200", page.locator("#exportNotice").inner_text())
+                    page.locator("#btnOpenBlockLab").click()
+                    self.assertIn("exceeds 650", page.locator("#exportNotice").inner_text())
+                    self.assertIsNone(page.evaluate("localStorage.getItem('sds_map_to_cad_transfer_v1')"))
+
                     # 2. Switch to Westwood Blvd & verify real CV + Aerial overlay
                     page.select_option("#corridorSelect", "westwood-blvd")
                     page.wait_for_timeout(700)
@@ -190,7 +211,7 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     # 4. Switch to 1st & Spring detailed 16-asset & LADOT striping view
                     page.select_option("#corridorSelect", "la-existing-conditions")
                     page.wait_for_timeout(450)
-                    self.assertEqual(page.locator("#assetCoverageBadge").inner_text().strip(), "16/16 Types")
+                    self.assertEqual(page.locator("#assetCoverageBadge").inner_text().strip(), "16 archive types")
                     if shot_dir:
                         page.screenshot(path=str(shot_dir / "poc_1st_spring_ladot.png"))
 
@@ -234,20 +255,24 @@ class PocWorkbenchBrowserTests(unittest.TestCase):
                     page.wait_for_timeout(200)
                     on_poc[0] = False
                     page.locator("#btnOpenBlockLab").click()
-                    page.wait_for_url("**/blocklab/#workspace&import=map", timeout=10000)
-                    page.wait_for_timeout(600)
+                    page.wait_for_url("**/blocklab/#workspace&import=map", wait_until="domcontentloaded", timeout=30000)
+                    page.wait_for_function("typeof ws !== 'undefined' && ws.mapAttribution?.crs === 'EPSG:2229' && ws.items.length > 0", timeout=30000)
 
                     bl_state = page.evaluate("""() => ({
                       count: ws.items.length,
+                      pavement: ws.items.filter(it => it.layer === 'E-STRP' ||
+                         ['crosswalk', 'pavement_marking'].includes(it.assetMeta?.assetType)).length,
                       arcBulges: ws.items.filter(it => it.kind === 'polygon' && Array.isArray(it.bulges) && it.bulges.some(b => Math.abs(b) > 0.2)).length,
                       layers: ws.layers.map(l => l.name),
                       crs: ws.mapAttribution?.crs,
                       coordText: document.getElementById('sbCoords')?.textContent || '',
                     })""")
-                    self.assertGreaterEqual(bl_state["count"], 95)
+                    # This source has 66 screened items including four curved returns.
+                    self.assertEqual(bl_state["count"], 66)
+                    self.assertEqual(bl_state["pavement"], 0)
                     self.assertEqual(bl_state["arcBulges"], 4)
                     self.assertEqual(bl_state["crs"], "EPSG:2229")
-                    for lyr in ("E-CURB", "E-PL", "E-STRP", "E-SIGN", "E-SIGEQ", "E-SIGCIVIL"):
+                    for lyr in ("E-CURB", "E-PL", "E-PL-ABSENT", "E-PL-OCCLUDED", "E-SIGN", "E-SIGEQ", "E-SIGCIVIL"):
                         self.assertIn(lyr, bl_state["layers"])
                     if shot_dir:
                         page.screenshot(path=str(shot_dir / "poc_blocklab_ladot_handoff.png"))
