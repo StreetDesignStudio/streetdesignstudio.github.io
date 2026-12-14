@@ -97,3 +97,42 @@ test('UTM Zone 11N (EPSG:32611) converts metres to US survey feet accurately', (
   const actualFt = Math.hypot(dw.pts[1][0] - dw.pts[0][0], dw.pts[1][1] - dw.pts[0][1]);
   assert.ok(Math.abs(actualFt - expectedFt) < 0.05, `UTM ft mismatch: ${actualFt} vs ${expectedFt}`);
 });
+
+test('workspace transfer excludes map overlays, hidden records and labels, and clips saved sketches once',()=>{
+  const point={type:'Point',coordinates:[-118.145,34.146]};
+  const line={type:'LineString',coordinates:[[-118.161,34.146],[-118.143,34.146]]};
+  const renderedFeatures=['sds-reach','sds-check-pin','sss-selection','sss-sketch-line','sds-cad-selection',
+    'sds-cad-sheets','atlas-selected-city-line','atlas-city-fill','atlas-city-line','atlas-county-line'].map(id=>({layer:{id},geometry:line}));
+  renderedFeatures.push(
+    {layer:{id:'dl-socal_intersection_control-pt'},geometry:point},
+    {layer:{id:'dl-socal_signs-cad',layout:{visibility:'none'}},geometry:point},
+    {layer:{id:'reference-street_names-0-0',layout:{'text-field':'Main'}},geometry:line}
+  );
+  const sketchFeatures=[{geometry:line},{geometry:{type:'Point',coordinates:[-118.2,34.146]}}];
+  const payload=buildWorkspaceTransferPayload({renderedFeatures,sketchFeatures,bounds:pasadenaBounds});
+  assert.deepEqual({...payload.layerCounts},{'E-CONTROL':1,'E-SKETCH':1,'E-MAP-FRAME':1});
+  const drawn=payload.items.find(it=>it.layer==='E-SKETCH');
+  const projected=createProjector('EPSG:2229')([-118.148,34.146]);
+  assert.ok(Math.abs(drawn.pts[0][0]+payload.originProjected[0]-projected[0])<.02);
+  assert.match(payload.accuracyNote,/Signal sites identify intersections/);
+});
+
+test('counts, stops and shelters stay on the intended CAD layers',()=>{
+  const point={type:'Point',coordinates:[-118.145,34.146]};
+  const renderedFeatures=['atlas-stops','dl-socal_counts_combined-pt','dl-socal_bus_shelters-pt']
+    .map(id=>({layer:{id},source:id,geometry:point}));
+  const payload=buildWorkspaceTransferPayload({renderedFeatures,bounds:pasadenaBounds});
+  assert.deepEqual({...payload.layerCounts},{'E-COUNT':1,'E-TRANSIT':2,'E-MAP-FRAME':1});
+});
+
+test('distinct signs at one post survive while repeated style hits collapse',()=>{
+  const sign={layer:{id:'reference-signs-0-0'},source:'reference-signs-0',sourceLayer:'physical_assets',
+    geometry:{type:'Point',coordinates:[-118.145,34.146]},properties:{source_id:'101',label:'R1-1'}};
+  const renderedFeatures=[sign,
+    {...sign,layer:{id:'reference-signs-0-1'},properties:{label:'R1-1',source_id:'101'}},
+    {...sign,properties:{source_id:'102',label:'R2-1'}},
+    {...sign,properties:{source_id:'103',label:'R2-1'}}];
+  const payload=buildWorkspaceTransferPayload({renderedFeatures,bounds:pasadenaBounds});
+  const signs=payload.items.filter(item=>item.layer==='E-SIGN');
+  assert.deepEqual(signs.map(s=>s.label),['R1-1','R2-1','R2-1']);
+});

@@ -1,7 +1,7 @@
 /* City tint fades out at street scale so the base map reads like a plotted sheet. */
 export const CITY_FILL=['interpolate',['linear'],['zoom'],12,0.62,15.5,0];
 /* Native MapLibre rendering for the retained municipal atlas datasets. */
-import {cityName} from './data-utils.js';
+import {cityName} from './data-utils.js?v=20261214a';
 
 const major = new Set(['Los Angeles','Long Beach','Pasadena','Santa Ana','Irvine','Anaheim','Riverside','Ontario','San Bernardino','Palm Springs','Victorville','San Diego','Oceanside','Escondido','El Centro','Chula Vista','Oxnard','San Buenaventura (Ventura)','Lancaster','Temecula','Blythe']);
 const collection=features=>({type:'FeatureCollection',features});
@@ -23,7 +23,7 @@ export function createMunicipalLayers({map,maplibre,places,counties,outline,over
   map.addLayer({id:'atlas-county-line',type:'line',source:'atlas-counties',paint:{'line-color':'#76847e','line-width':1.2,'line-dasharray':[5,3]}},before);
   map.addLayer({id:'atlas-city-fill',type:'fill',source:'atlas-cities',paint:{'fill-color':'#ccdfd3','fill-opacity':CITY_FILL}},before);
   map.addLayer({id:'atlas-city-line',type:'line',source:'atlas-cities',paint:{'line-color':'#729587','line-width':['interpolate',['linear'],['zoom'],6,0.7,12,1.4]}},before);
-  map.addLayer({id:'atlas-selected-city-fill',type:'fill',source:'atlas-selected-city',paint:{'fill-color':'#75b89e','fill-opacity':0.35}},before);
+  map.addLayer({id:'atlas-selected-city-fill',type:'fill',source:'atlas-selected-city',paint:{'fill-color':'#75b89e','fill-opacity':['interpolate',['linear'],['zoom'],12,0.35,15.5,0]}},before);
   map.addLayer({id:'atlas-selected-city-line',type:'line',source:'atlas-selected-city',paint:{'line-color':'#075e50','line-width':3}},before);
   const layerIds=['atlas-county-fill','atlas-county-line','atlas-city-fill','atlas-city-line','atlas-selected-city-fill','atlas-selected-city-line'];
   function updateSelection(){
@@ -67,7 +67,7 @@ export function createMunicipalLayers({map,maplibre,places,counties,outline,over
   update();
   return {
     select(id){selected=id||'';updateSelection();update();},
-    basemap(value){minimal=value==='local';map.setLayoutProperty('atlas-land-fill','visibility',minimal?'visible':'none');map.setPaintProperty('atlas-city-fill','fill-opacity',minimal?CITY_FILL:0.05);update();},
+    basemap(value){minimal=value==='local';map.setLayoutProperty('atlas-land-fill','visibility',minimal?'visible':'none');map.setPaintProperty('atlas-city-fill','fill-opacity',minimal?CITY_FILL:0);update();},
     setVisible(value){visible=!!value;for(const id of layerIds)map.setLayoutProperty(id,'visibility',visible?'visible':'none');update();},
     hitTest(event){
       if(inspecting()){onInspect(event.lngLat);return true;}

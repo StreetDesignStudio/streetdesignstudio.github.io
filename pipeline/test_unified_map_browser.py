@@ -28,7 +28,7 @@ PAID_PROVIDER_BLOCKS = [
     "*maps.google.com/maps/api/*",
 ]
 SCREENSHOTS = Path(__file__).resolve().parents[1] / "artifacts" / "unified-map"
-REFERENCE_SOURCE_LAYERS = ("curb_face", "back_sidewalk", "driveway_x", "driveway_sides")
+REFERENCE_SOURCE_LAYERS = ("curb_face", "back_sidewalk", "driveways_90deg")
 DEFERRED_SIGN_LAYERS = ("ladot_stop_yield", "osm_control")
 
 
@@ -41,8 +41,14 @@ def assert_deferred_sign_layers(browser):
         requests:performance.getEntriesByType('resource').map(entry=>entry.name)
           .filter(url=>ids.some(id=>url.includes('/data/layers/'+id+'.pmtiles')))};
     """, list(DEFERRED_SIGN_LAYERS))
-    assert len(state["specs"]) == 20, state
-    assert {"ladot_signals", "county_signals"}.issubset(state["specs"]), state
+    # Check the full active registry. The archived fallback predates consolidated controls.
+    if browser.execute_script("return window.SSSMap.controllers.layers.catalogSource") == "snapshot":
+        snapshot = json.loads((DIST / "data/street-layer-snapshot.json").read_text())
+        expected = {r["id"] for r in snapshot["registry"]["layers"]} - set(DEFERRED_SIGN_LAYERS)
+        assert set(state["specs"]) == expected and {"ladot_signals", "county_signals"} <= expected, state
+    else:
+        assert {"socal_intersection_control", "socal_signs", "socal_street_lights",
+                "socal_transit_stops", "socal_counts_combined", "socal_speeds_combined"} <= set(state["specs"]), state
     assert not set(DEFERRED_SIGN_LAYERS).intersection(state["specs"] + state["active"]), state
     assert not state["controls"] and not state["sources"] and not state["requests"], state
 
@@ -160,7 +166,7 @@ def diagnose_reference_http(manifest):
         report = {"sourceLayer": tile["sourceLayer"], "requested": parsed.netloc + parsed.path}
         try:
             if (parsed.scheme != "https" or parsed.netloc != "streetdesignstudio.github.io"
-                    or not parsed.path.startswith("/streetdesign-map-data/data/basemap/2026-11-30/")
+                    or not parsed.path.startswith(("/streetdesign-map-data/data/basemap/2026-11-30/", "/streetdesign-map-data/data/basemap/2026-12-06/"))
                     or not parsed.path.endswith(".pmtiles")):
                 raise ValueError("Unexpected reference archive host or path")
             request = urllib.request.Request(url, headers={"Range": "bytes=0-126", "User-Agent": "SSS-map-review"})
@@ -287,9 +293,9 @@ def city_result(browser, city, route):
 
 
 def open_standards_picker(browser):
-    tab = browser.find_element(By.CSS_SELECTOR, '[role="tab"][data-flow="standards"]')
-    tab.click()
-    assert tab.get_attribute("aria-selected") == "true"
+    if not browser.find_element(By.ID, "atlas-county").is_displayed():
+        browser.find_element(By.ID, "map-place").click()
+    assert browser.find_element(By.ID, "atlas-report").is_displayed()
     for name in ("county", "city", "topic"):
         assert browser.find_element(By.ID, "atlas-" + name).is_displayed(), name
 
@@ -318,7 +324,9 @@ def run(browser, base):
     wait.until(lambda d: d.execute_script("return window.SSSMap?.ready === true"))
     assert_deferred_sign_layers(browser)
     assert browser.execute_script("const root=document.querySelector('[data-unified-map]');return !root.inert && root.getAttribute('aria-busy')==='false'")
-    assert choices(browser, "city") == {p["id"] for p in cities}
+    assert browser.execute_script("return SSSMap.controllers.laScope.getReach()") == "city"
+    assert Select(browser.find_element(By.ID, "atlas-city")).first_selected_option.get_attribute("value") == "0644000"
+    assert choices(browser, "city") == {p["id"] for p in cities if p["county"] == "037"}
     assert choices(browser, "county") == set(CITY_COUNTS)
     assert len(browser.find_elements(By.CSS_SELECTOR, "#atlas-map canvas.maplibregl-canvas")) == 1
     assert not browser.find_elements(By.CSS_SELECTOR, ".unified-map iframe, .leaflet-container")
@@ -340,7 +348,9 @@ def run(browser, base):
     panel_ids = set(browser.execute_script(
         "return [...document.querySelectorAll('[data-ref-layer]')].map(input=>input.dataset.refLayer)"))
     assert published, "No published reference layers"
-    expected_defaults = {"pavement_markings", "curbs", "osm_kerbs", "back_sidewalk",
+    assert panel_ids.isdisjoint({"pavement_markings", "burpas_markings"})
+    expected_defaults = {"burpas_curbs", "burpas_back_sidewalk", "burpas_curb_ramps",
+                         "burpas_driveways", "burpas_curb_paint", "curbs", "osm_kerbs", "back_sidewalk",
                          "curb_ramps_standardized", "driveways", "street_names",
                          "red_curb", "pasadena_curb_markings"} & panel_ids
     assert set(browser.execute_script("return window.SSSMap.controllers.references.getState()")) == expected_defaults
@@ -366,8 +376,9 @@ def run(browser, base):
     wait.until(lambda d: query(d, "r") == "none")
     assert browser.execute_script("return window.SSSMap.controllers.references.getState()") == []
 
-    # County filters are in the Agency Standards workflow.
-    assert browser.find_element(By.CSS_SELECTOR, '[role="tab"][data-flow="data"]').get_attribute("aria-selected") == "true"
+    # County filters are in the Standards panel.
+    assert not browser.find_elements(By.CSS_SELECTOR, '[role="tab"][data-flow]')
+    assert browser.find_element(By.ID, "map-place").is_displayed()
     assert not browser.find_element(By.ID, "atlas-county").is_displayed()
     open_standards_picker(browser)
     for county, count in CITY_COUNTS.items():
@@ -426,7 +437,7 @@ def run(browser, base):
     assert set(layer_state["active"]) == expected_layers, layer_state
     assert set(changed_query.get("l", [""])[0].split(",")) == expected_layers, layer_state
     assert changed_query.get("code") == ["R1-1"] and changed_query.get("retained") == ["test"], layer_state
-    browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
+    # Keep the fallback catalog through the reload below to exercise the legacy stop IDs.
 
     # Old shared links, direct control calls and history restoration cannot load deferred signs.
     browser.execute_script("""
@@ -476,13 +487,16 @@ def run(browser, base):
 
     # Engineering source dates are independent of the street-data year filter.
     refs = browser.execute_script("return [...window.SSSMap.controllers.references.specs.values()].map(s=>({id:s.id,date:s.sourceDate,ready:s.status!=='download-only'&&!!s.tiles}))")
-    assert len(refs) == 19 and all(row["date"] for row in refs)
+    assert {"curbs", "street_names", "driveways", "signals", "signs", "curb_ramps_standardized"} <= panel_ids
+    assert {row["id"] for row in refs if row["ready"]} == panel_ids
+    assert all(row["date"] for row in refs)
     open_layer_section(browser, "Street data")
     Select(browser.find_element(By.ID, "since")).select_by_value("2024")
     assert query(browser, "since") == "2024"
     assert browser.execute_script("return window.SSSMap.controllers.references.specs.get('curbs').sourceDate") == next(row["date"] for row in refs if row["id"] == "curbs")
     for row in refs:
-        assert browser.find_element(By.CSS_SELECTOR, '[data-ref-layer="'+row["id"]+'"]').is_enabled() == row["ready"]
+        enabled = browser.find_elements(By.CSS_SELECTOR, '[data-ref-layer="'+row["id"]+'"]:enabled')
+        assert len(enabled) == int(row["ready"])
     browser.find_element(By.ID, "since-reset").click()
     assert query(browser, "since") is None
     assert Select(browser.find_element(By.ID, "since")).first_selected_option == Select(browser.find_element(By.ID, "since")).options[0]
@@ -500,6 +514,7 @@ def run(browser, base):
     assert not browser.find_element(By.ID, "atlas-highways").is_selected()
     assert not browser.find_elements(By.CSS_SELECTOR, "#views .on")
 
+    browser.execute_cdp_cmd("Network.setBlockedURLs", {"urls": PAID_PROVIDER_BLOCKS})
     # Existing local worker search and point identification remain on the common map.
     browser.get(base + "map/?city=" + PASADENA)
     city_result(browser, PASADENA, "regions/pasadena/")

@@ -1,8 +1,8 @@
 /* Engineering geometry is a separate reference family, never an observation-year filter. */
-import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261210a';
-import {referenceState} from './state.js';
-import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261210a';
-import {referenceCard} from './selection-card.js?v=20261210a';
+import {safeHTTPURL as safeURL,featureSelection,referenceTileSets,referenceSource,referenceStyleLayer} from './data-utils.js?v=20261214a';
+import {referenceState} from './state.js?v=20261214a';
+import {panelEntries,notShown,ALIASES,ADDED,DEFAULT_ON} from './presentation.js?v=20261214a';
+import {referenceCard} from './selection-card.js?v=20261214a';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=value=>typeof value==='string'?value:value?.name||value?.title||'';
 const DRAW_CLASS={fill:0,line:1,circle:2,symbol:3};
@@ -94,7 +94,7 @@ export async function createReferenceLayers(ctx) {
     getState:()=>[...specs.values()].filter(s=>s.row?.querySelector('input').checked).map(s=>s.id),
     getExportLayers:()=>[...specs.values()].filter(s=>s.row?.querySelector('input').checked).map(s=>({
       id:'reference-'+s.id,name:s.name||s.title||s.id,color:s.color||'#00574A',
-      tiles:tileSets(s).filter(t=>!t.lineLabel&&!hiddenSubs.get(s.id)?.has(t.sub||'')).map(t=>({...t,url:safeURL(t.url,ctx.siteBase)})),source:s.source,
+      tiles:tileSets(s).filter(t=>!t.lineLabel&&!t.labelOnly&&!hiddenSubs.get(s.id)?.has(t.sub||'')).map(t=>({...t,url:safeURL(t.url,ctx.siteBase)})),source:s.source,
       sourceDate:s.sourceDate,geometryRole:'Generalized engineering reference map tiles'
     })),
     /* Rendered feature counts per visible reference layer, grouped by kind, for the view summary. */
@@ -110,7 +110,7 @@ export async function createReferenceLayers(ctx) {
           const p=f.properties||{},g=f.geometry,c=g?.type==='Point'?g.coordinates:(g?.coordinates?.flat?.(3)||[]).slice(0,2);
           const key=(f.sourceLayer||'')+'|'+(p.id??f.id??JSON.stringify(p))+'|'+c.map(v=>Number(v).toFixed(6)).join(',');
           if(seen.has(key))continue;seen.add(key);
-          const kind=String(p.kind??p.asset_type??p.part??p.geom_role??p.lu??'');
+          const kind=p.asset==='Signalized intersection'?'signalized_intersection':String(p.asset_type??p.kind??p.part??p.geom_role??p.lu??'');
           kinds.set(kind,(kinds.get(kind)||0)+1);
         }
         out.push({id:spec.id,title:spec.name||spec.title||spec.id,count:seen.size,minzoom,belowMinZoom:zoom<minzoom,

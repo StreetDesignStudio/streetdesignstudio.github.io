@@ -5,18 +5,27 @@ const empty=()=>({type:'FeatureCollection',features:[]});
 const number=value=>Number(value).toLocaleString();
 const clone=value=>JSON.parse(JSON.stringify(value));
 
+// Transfer visible data only. Jurisdiction polygons include artificial tile seams
+// inside a city. The reach outline, pins, selection and previews are also map UI.
+function transferable(feature){
+  const id=feature?.layer?.id||feature?.layerId||'', layout=feature?.layer?.layout;
+  if(layout?.visibility==='none'||(layout?.['text-field']&&!layout['icon-image']))return false;
+  return /^(?:dl-|ref-|reference-|atlas-(?:highways|stops)$)/.test(id);
+}
+
 function classifyRenderedLayer(lid){
   if(/back_sidewalk|sidewalk/i.test(lid))return {name:'E-SIDEWALK',color:'#CBD5E1',aci:9,linetype:'CONTINUOUS'};
   if(/driveway/i.test(lid))return {name:'E-DRIVEWAY',color:'#D97706',aci:40,linetype:'CONTINUOUS'};
   if(/ramp/i.test(lid))return {name:'E-RAMP',color:'#EC4899',aci:210,linetype:'CONTINUOUS'};
   if(/curb|kerb/i.test(lid))return {name:'E-CURB',color:'#94A3B8',aci:8,linetype:'CONTINUOUS'};
-  if(/centerline|road|street|highway/i.test(lid))return {name:'E-ROAD-CL',color:'#F59E0B',aci:30,linetype:'DASHED'};
+  if(/intersection_control/i.test(lid))return {name:'E-CONTROL',color:'#FACC15',aci:2,linetype:'CONTINUOUS'};
+  if(/centerline|road|highway/i.test(lid))return {name:'E-ROAD-CL',color:'#F59E0B',aci:30,linetype:'DASHED'};
   if(/signal/i.test(lid))return {name:'E-SIGNAL',color:'#FACC15',aci:2,linetype:'CONTINUOUS'};
   if(/speed/i.test(lid))return {name:'E-SPEED',color:'#38BDF8',aci:4,linetype:'CONTINUOUS'};
   if(/bike|active/i.test(lid))return {name:'E-BIKE',color:'#3C9002',aci:74,linetype:'CONTINUOUS'};
-  if(/volume|count|tmc|adt|aadt/i.test(lid))return {name:'E-COUNT',color:'#A78BFA',aci:6,linetype:'CONTINUOUS'};
+  if(/volume|counts?(?:[-_]|$)|tmc|adt|aadt/i.test(lid))return {name:'E-COUNT',color:'#A78BFA',aci:6,linetype:'CONTINUOUS'};
   if(/sign|stop_yield/i.test(lid))return {name:'E-SIGN',color:'#F87171',aci:1,linetype:'CONTINUOUS'};
-  if(/transit/i.test(lid))return {name:'E-TRANSIT',color:'#A855F7',aci:200,linetype:'CONTINUOUS'};
+  if(/transit|bus_shelters|^atlas-stops$/i.test(lid))return {name:'E-TRANSIT',color:'#A855F7',aci:200,linetype:'CONTINUOUS'};
   if(/meter|parking|sweeping/i.test(lid))return {name:'E-PARKING',color:'#14B8A6',aci:130,linetype:'CONTINUOUS'};
   if(/sketch/i.test(lid))return {name:'E-SKETCH',color:'#FF6622',aci:30,linetype:'CONTINUOUS'};
   return {name:'E-MAP-REF',color:'#94A3B8',aci:8,linetype:'CONTINUOUS'};
@@ -62,10 +71,11 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
   const countLayer=name=>{layerCounts[name]=(layerCounts[name]||0)+1;};
   let skippedOutsideBounds=0;
 
-  for(const feat of renderedFeatures){
+  // Use the saved sketch once and apply the same clipping as the visible layers.
+  const sketches=sketchFeatures.map(f=>({layerId:'sketch',geometry:f?.geometry,properties:{name:'SKETCH-PT'}}));
+  for(const feat of [...renderedFeatures.filter(transferable),...sketches]){
     if(items.length>=maxItems)break;
-    const lid=String(feat?.layer?.id||feat?.layerId||'');
-    if(!lid||lid.startsWith('background')||lid.startsWith('sss-base-')||lid.startsWith('sds-cad-selection')||lid.startsWith('sds-cad-sheets')||lid.startsWith('atlas-land'))continue;
+    const lid=String(feat.layer?.id||feat.layerId);
     const g=feat?.geometry;if(!g)continue;
     let clipped;
     try{clipped=clipGeometry(g,b);}catch{continue;}
@@ -86,25 +96,20 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
       items.push({kind:'polygon',layer:spec.name,color:spec.color,aci:spec.aci,linetype:spec.linetype,closed,pts:cleanPts});
       countLayer(spec.name);
     }
+    // A shared post can carry several records. Collapse repeated style/tile hits
+    // only when the source, record and coordinates agree.
+    if(!parts.points.length)continue;
+    const properties=feat.properties||{};
+    const identity=JSON.stringify([feat.source,feat.sourceLayer,feat.id,
+      Object.keys(properties).sort().map(k=>[k,properties[k]])]);
+    const label=String(properties.name||properties.sgn_code||properties.code||properties.label||properties.control||spec.name);
     for(const pt of parts.points){
       if(items.length>=maxItems)break;
       const xy=proj(pt);
-      const key=`${spec.name}:P:${xy[0]},${xy[1]}`;
+      const key=`${spec.name}:P:${xy[0]},${xy[1]}:${identity}`;
       if(seen.has(key))continue;seen.add(key);
-      items.push({kind:'point',layer:spec.name,color:spec.color,aci:spec.aci,pt:xy,label:String(feat.properties?.name||feat.properties?.code||spec.name),size:3});
+      items.push({kind:'point',layer:spec.name,color:spec.color,aci:spec.aci,pt:xy,label,size:3});
       countLayer(spec.name);
-    }
-  }
-
-  for(const sf of sketchFeatures){
-    if(!sf?.geometry)continue;
-    registerLayer('E-SKETCH','#FF6622',30,'CONTINUOUS');
-    if(sf.geometry.type==='LineString'&&sf.geometry.coordinates.length>=2){
-      items.push({kind:'polygon',layer:'E-SKETCH',color:'#FF6622',aci:30,linetype:'CONTINUOUS',closed:false,pts:sf.geometry.coordinates.map(proj)});
-      countLayer('E-SKETCH');
-    }else if(sf.geometry.type==='Point'){
-      items.push({kind:'point',layer:'E-SKETCH',color:'#FF6622',aci:30,pt:proj(sf.geometry.coordinates),label:'SKETCH-PT',size:3});
-      countLayer('E-SKETCH');
     }
   }
 
@@ -128,8 +133,8 @@ export function buildWorkspaceTransferPayload({renderedFeatures=[],sketchFeature
     layerCounts,
     source:'Street Design Studio Unified Map (Published PMTiles / Municipal GIS / OSM)',
     accuracyNote:usedFallback
-      ?'Approximate GIS/OSM geometry in local feet. Preliminary reference (not survey-grade) — verify in the field before construction.'
-      :`Projected in ${crsSpec.code} (${crsSpec.name}) into local workspace feet relative to bounds center (${(Math.round(originXY[0]*2)/2).toFixed(1)}, ${(Math.round(originXY[1]*2)/2).toFixed(1)}) and clipped to the selected area. Preliminary reference (not survey-grade) — verify in the field before construction.`,
+      ?'Approximate GIS/OSM geometry in local feet. Preliminary reference (not survey-grade). Signal sites identify intersections. Verify equipment positions in the field.'
+      :`Projected in ${crsSpec.code} (${crsSpec.name}) into local workspace feet relative to bounds center (${(Math.round(originXY[0]*2)/2).toFixed(1)}, ${(Math.round(originXY[1]*2)/2).toFixed(1)}) and clipped to the selected area. Preliminary reference (not survey-grade). Signal sites identify intersections. Verify equipment positions in the field.`,
     layers:[...layerMeta.values()],
     items
   };
@@ -232,7 +237,7 @@ export function createCADExport(ctx,{getLayers,getContextLayers,getContextNames,
       acquisition=null;
       const layers=[...selected,...clone(context.layers||[]),...sketch];
       if(!layers.length)throw Error('Turn on at least one vector layer to export.');
-      worker=new Worker(new URL('./cad-export-worker.js',import.meta.url),{type:'module'});
+      worker=new Worker(new URL('./cad-export-worker.js?v=20261214a',import.meta.url),{type:'module'});
       worker.onerror=event=>{if(current===job){cancel('');note(event.message||'The export worker could not start. Reload this page and retry.',true);}};
       worker.onmessage=({data})=>{
         if(current!==job)return;

@@ -9,26 +9,66 @@ const assert=(condition,message)=>{if(!condition)throw Error(message);};
 const intersects=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
 const intersection=(a,b)=>[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])];
 export const matchesYear=(properties,since)=>{const value=Number(properties?.year||0);return since===undefined||(Number.isFinite(value)?value:0)>=since;};
-/* The subset of map style filters the layer manifest uses, so an export holds what the map shows. */
-function filterValue(node,props){
-  if(Array.isArray(node)){
-    if(node[0]==='get')return props?.[node[1]]??null;
-    if(node[0]==='literal')return node[1];
-    if(node[0]==='to-string')return String(filterValue(node[1],props)??'');
-    if(node[0]==='coalesce'){for(const part of node.slice(1)){const value=filterValue(part,props);if(value!==null&&value!==undefined)return value;}return null;}
-    if(node[0]==='slice')return String(filterValue(node[1],props)??'').slice(node[2],node[3]);
+/* Compile the MapLibre subset used by the map before reading any tiles. An unknown
+ * expression, even inside a negation or an unused branch, must stop the export. */
+function expression(node) {
+  if (!Array.isArray(node)) return () => node;
+  const [op, ...args] = node;
+  if (op === 'literal') return () => args[0];
+  if (op === 'get' || op === 'has') {
+    assert(args.length === 1 && typeof args[0] === 'string', 'Unsupported map property lookup. Export stopped.');
+    const key = args[0], has = p => Object.hasOwn(p, key);
+    return op === 'has' ? has : p => has(p) ? p[key] ?? null : null;
   }
-  return node;
+  const parts = args.map(expression), [a, b, c] = parts;
+  switch (op) {
+    case 'all': return p => parts.every(part => part(p));
+    case 'any': return p => parts.some(part => part(p));
+    case '!': return p => !a(p);
+    case '==': return p => a(p) === b(p);
+    case '!=': return p => a(p) !== b(p);
+    case '>=': return p => a(p) >= b(p);
+    case '<': return p => a(p) < b(p);
+    case 'in': return p => { const list = b(p); return Array.isArray(list) && list.includes(a(p)); };
+    case 'to-string': return p => String(a(p) ?? '');
+    case 'upcase': return p => a(p).toUpperCase();
+    case 'slice': return p => a(p).slice(b(p), c?.(p));
+    case 'coalesce': return p => {
+      for (const part of parts) { const v = part(p); if (v != null) return v; }
+      return null;
+    };
+    case 'number': case 'to-number': return p => {
+      for (const part of parts) {
+        const value = op === 'number' ? part(p) : Number(part(p));
+        if (Number.isFinite(value)) return value;
+      }
+      throw Error('Invalid number in a map filter. Export stopped.');
+    };
+    default: throw Error('Unsupported map filter. Export stopped to avoid exporting hidden records.');
+  }
 }
-export function matchesFilter(props,filter){
-  if(!Array.isArray(filter))return true;
-  const [op,...args]=filter;
-  if(op==='all')return args.every(part=>matchesFilter(props,part));
-  if(op==='any')return args.some(part=>matchesFilter(props,part));
-  if(op==='!')return !matchesFilter(props,args[0]);
-  if(op==='=='||op==='!='){const same=filterValue(args[0],props)===filterValue(args[1],props);return op==='=='?same:!same;}
-  if(op==='in'){const list=filterValue(args[1],props);return Array.isArray(list)&&list.includes(filterValue(args[0],props));}
-  return true;
+export function compileFilter(filter) {
+  if (filter == null) return () => true;
+  const evaluate = expression(filter);
+  return properties => {
+    const result = evaluate(properties || {});
+    assert(typeof result === 'boolean', 'Invalid map filter. Export stopped.');
+    return result;
+  };
+}
+export const matchesFilter = (properties, filter) => compileFilter(filter)(properties);
+
+/* One archive can have many styles (plain post, directed sign, code label).
+ * Read each source layer once per output layer and take the union of its visible
+ * styles. Distinct records at the same point, including stacked signs, survive. */
+function groupedTiles(specs) {
+  const groups = new Map();
+  for (const tile of specs) {
+    const key = JSON.stringify([tile.url, tile.sha256, tile.bytes, tile.bounds, tile.sourceLayer]);
+    if (!groups.has(key)) groups.set(key, {tile, filters: []});
+    groups.get(key).filters.push(compileFilter(tile.filter));
+  }
+  return groups.values();
 }
 const latitude=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
 export const tileBounds=(z,x,y)=>{const n=2**z;return [x/n*360-180,latitude((y+1)/n),(x+1)/n*360-180,latitude(y/n)];};
@@ -49,6 +89,15 @@ export function tileFeature(feature,{z,x,y},bounds){
   const core=intersection(tileBounds(z,x,y),bounds);
   if(core[0]>=core[2]||core[1]>=core[3])return null;
   const geo=feature.toGeoJSON(x,y,z);
+  if(feature.type===1){
+    // Test integer tile coordinates before projection. The tile to the east or
+    // south owns a shared edge, independent of floating-point latitude rounding.
+    const extent=feature.extent, n=2**z;
+    const points=feature.loadGeometry().flat().filter(p=>p.x>=0&&p.x<extent&&p.y>=0&&p.y<extent)
+      .map(p=>[(x+p.x/extent)/n*360-180,latitude((y+p.y/extent)/n)]);
+    if(!points.length)return null;
+    geo.geometry={type:'MultiPoint',coordinates:points};
+  }
   if(feature.type===3){
     const paths=[],extent=feature.extent,n=2**z;
     const toLonLat=p=>[(x+p.x/extent)/n*360-180,latitude((y+p.y/extent)/n)];
@@ -150,7 +199,7 @@ export async function collectCADLayers(specs,bounds,{signal,onProgress=()=>{},fe
       }
     }else{
       assert(Array.isArray(spec.tiles)&&spec.tiles.length,`${spec.name} has no readable map geometry.`);
-      for(const tileSpec of spec.tiles){
+      for(const {tile:tileSpec,filters} of groupedTiles(spec.tiles)){
         signal?.throwIfAborted();
         if(tileSpec.bounds&&!intersects(bounds,tileSpec.bounds))continue;
         const location=resolveExportArchive(tileSpec);
@@ -182,7 +231,7 @@ export async function collectCADLayers(specs,bounds,{signal,onProgress=()=>{},fe
               for(let i=0;i<layer.length;i++){
                 const raw=layer.feature(i);
                 if(!matchesYear(raw.properties,spec.since))continue;
-                if(tileSpec.filter&&!matchesFilter(raw.properties,tileSpec.filter))continue;
+                if(!filters.some(matches=>matches(raw.properties)))continue;
                 const feature=tileFeature(raw,tile,bounds);if(!feature)continue;
                 budget.features++;assert(budget.features<=CAD_LIMITS.maxInputFeatures,'The selected layers contain too many map features. Choose fewer layers or a smaller area.');
                 found.push(feature);

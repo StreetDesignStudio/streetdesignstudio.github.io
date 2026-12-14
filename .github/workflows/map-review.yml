@@ -1,0 +1,30 @@
+name: Street map and CAD contracts
+on:
+  pull_request:
+    paths:
+      - 'public/js/map/**'
+      - 'public/js/atlas/**'
+      - 'public/data/la-review/**'
+      - 'src/map/**'
+      - 'pipeline/test_map*.mjs'
+      - '.github/workflows/map-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the map test dependencies in isolation
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/map-tests" pmtiles@3.2.1 @maplibre/maplibre-gl-style-spec@20.3.1
+          ln -s "$RUNNER_TEMP/map-tests/node_modules" node_modules
+      - name: Validate the LA release, display policy and CAD exports
+        run: node --test pipeline/test_map*.mjs pipeline/test_unified_map_policies.mjs

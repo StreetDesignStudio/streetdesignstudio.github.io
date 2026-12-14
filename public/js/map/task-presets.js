@@ -3,8 +3,8 @@ export const TASK_PRESETS={
   concept:{label:'Traffic base map',references:['signs','signals','curbs','osm_kerbs','back_sidewalk','curb_ramps_standardized','driveways','red_curb','pasadena_curb_markings','street_names','county_street_centerlines'],
     detail:'Signs, signals, curb line, back of sidewalk, ramps, driveways, red curb and street names.'},
   signals:{label:'Traffic signals',references:['signals','street_names','county_street_centerlines'],streetIds:['socal_intersection_control'],
-    detail:'Signals and intersection control across the seven counties.'},
-  speeds:{label:'Speed limits & observed',references:['street_names','county_street_centerlines'],groups:['speeds'],
+    detail:'Signal locations and intersection controls where available.'},
+  speeds:{label:'Speed surveys',references:['street_names','county_street_centerlines'],groups:['speeds'],
     detail:'Observed 85th percentile speed records.'},
   traffic:{label:'Traffic counts',references:['street_names','county_street_centerlines'],groups:['volumes','tmc','speeds','active'],
     detail:'Daily volumes, turning movement counts, speed surveys, and walk and bike counts.'},
@@ -18,10 +18,10 @@ export function resolveTaskPreset(id,{streetSpecs={},streetReady=()=>false,refer
     ? preset.streetIds.filter(layerId=>Boolean(streetSpecs[layerId]))
     : Object.values(streetSpecs).filter(spec=>preset.groups?.includes(spec.group)).map(spec=>spec.id);
   const street=requestedStreet.filter(streetReady),reference=preset.references.filter(referenceReady);
-  const needsStreet=Boolean(preset.groups||preset.streetIds);
-  const ready=needsStreet?Boolean(street.length):Boolean(reference.length);
+  // A signal inventory is useful on its own. Background streets alone never qualify.
+  const ready=street.length>0||reference.some(layerId=>!['street_names','county_street_centerlines'].includes(layerId));
   return {...preset,street,reference,ready,
-    unavailable:requestedStreet.length-street.length+preset.references.length-reference.length};
+    unavailable:(preset.streetIds||requestedStreet).length-street.length+preset.references.length-reference.length};
 }
 
 export function setupMapTaskPresets({root,layers,references,setQuery}){

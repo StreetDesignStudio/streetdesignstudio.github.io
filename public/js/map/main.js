@@ -1,17 +1,17 @@
-import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js';
-import {createDataLayers} from './layers.js?v=20261210a';
-import {createMunicipal} from './municipal.js?v=20261207-cad';
-import {createReferenceLayers} from './reference-layers.js?v=20261210a';
+import {createURLs,setQuery,hasCameraHash,resetMapURL} from './state.js?v=20261214a';
+import {createDataLayers} from './layers.js?v=20261214a';
+import {createMunicipal} from './municipal.js?v=20261214a';
+import {createReferenceLayers} from './reference-layers.js?v=20261214a';
 import {setupLayerFilter} from './layer-filter.js?v=20261210a';
-import {createLayerPanel} from './panel.js?v=20261210a';
+import {createLayerPanel} from './panel.js?v=20261214a';
 import {prepareArchive} from './range-source.js';
-import {createCADExport} from './cad-export.js';
+import {createCADExport} from './cad-export.js?v=20261214a';
 import {createProjector} from './cad-geometry.js';
-import {setupMapTaskPresets} from './task-presets.js?v=20261210a';
+import {setupMapTaskPresets} from './task-presets.js?v=20261214a';
 import {preloadCadSymbols} from './cad-symbols.js';
-import {preloadBlockSymbols} from './presentation.js?v=20261210a';
-import {CITY_FILL} from './municipal-layers.js?v=20261207-cad';
-import {createImageryAndCitywidePanel} from './imagery-panel.js';
+import {preloadBlockSymbols} from './presentation.js?v=20261214a';
+import {CITY_FILL} from './municipal-layers.js?v=20261214a';
+import {setupLAScope} from './la-scope.js?v=20261214a';
 
 const root=document.querySelector('[data-unified-map]');
 const empty=()=>({type:'FeatureCollection',features:[]});
@@ -21,59 +21,42 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 async function start(){
   if(!root)return;
   const urls=createURLs(root),$=selector=>root.querySelector(selector),status=$('#map-status');
-  let map,municipal,layers,references,panel,cad,extractor,imageryPanel,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
+  let map,municipal,layers,references,panel,cad,selection=null,locationPoint=null,basemap='local',drawing=false,points=[],sketch=empty(),restoring=true,destroyed=false;
   const disposers=[];
   const rangeSources=new Set();
   const app=window.SSSMap={ready:false,map:null,controllers:{},displayOwners:{county_signals:'registry:county_signals',transit_stops:null},getSelection:()=>selection&&clone(selection),getSketch:()=>clone(sketch)};
   app.rangeRequests={retries:0,timeouts:0};
   function message(text){status.textContent=text;status.hidden=!text;}
   function foldLayers(folded){$('#panel').classList.toggle('folded',folded);$('#fold').textContent=folded?'Layers':'Close layers';$('#fold').setAttribute('aria-expanded',String(!folded));}
-  $('#fold').onclick=()=>foldLayers(!$('#panel').classList.contains('folded'));
-  foldLayers(innerWidth<760);
+  $('#fold').onclick=()=>{
+    const opening=$('#panel').classList.contains('folded');
+    if(opening&&innerWidth<760){cad?.hide();$('#card').hidden=true;}
+    foldLayers(!opening);
+  };
+  const narrow=matchMedia('(max-width: 959px)');
+  const fitControls=()=>{if(narrow.matches)foldLayers(true);};
+  foldLayers(narrow.matches);
+  narrow.addEventListener('change',fitControls);
+  disposers.push(()=>narrow.removeEventListener('change',fitControls));
 
-  // SDS Geographic Workbench 4-Flow Switcher (Data & Layers | Agency Standards | Extract & .DWG | Open in CAD Workspace)
-  root.classList.add('esri-arcgis-theme');
-  root.dataset.mapFlow='data';
-  const flowBar=document.createElement('nav');
-  flowBar.className='esri-flow-bar';
-  flowBar.setAttribute('aria-label','Map workflow mode');
-  flowBar.innerHTML=`
-    <div class="esri-brand"><span class="esri-dot"></span><strong>Street Map</strong><small>Southern California Infrastructure · <a href="${urls.siteURL('poc/')}" style="color:inherit;font-weight:700;text-decoration:underline">LA Corridors POC ↗</a></small></div>
-    <div class="esri-flow-tabs" role="tablist">
-      <button type="button" role="tab" class="esri-flow-btn active" data-flow="data" aria-selected="true">1 · Data &amp; Layers</button>
-      <button type="button" role="tab" class="esri-flow-btn" data-flow="standards" aria-selected="false">2 · Agency Standards</button>
-      <button type="button" role="tab" class="esri-flow-btn" data-flow="export" aria-selected="false">3 · Extract &amp; .DWG</button>
-      <button type="button" role="tab" class="esri-flow-btn esri-flow-cad" data-flow="cad-viewer" aria-selected="false">4 · Open in CAD Workspace →</button>
-    </div>`;
-  root.prepend(flowBar);
+  // Keep shared ?flow= links working with the direct map controls.
   function setMapFlow(flow){
-    root.dataset.mapFlow=flow;
-    flowBar.querySelectorAll('.esri-flow-btn').forEach(b=>{
-      const on=b.dataset.flow===flow;
-      b.classList.toggle('active',on);
-      b.setAttribute('aria-selected',String(on));
-    });
     if(flow==='data'){
-      cad?.hide();
-      $('#card').hidden=true;
-      foldLayers(false);
+      cad?.hide();$('#card').hidden=true;foldLayers(false);
     }else if(flow==='standards'){
-      cad?.hide();
-      foldLayers(true);
-      showContext();
+      foldLayers(true);showContext();
     }else if(flow==='export'||flow==='cad-viewer'){
-      $('#card').hidden=true;
-      foldLayers(true);
-      const openBtn=$('#map-cad-open');
-      if(openBtn&&!openBtn.disabled&&$('#map-cad-panel')?.hidden)openBtn.click();
-      const hdr=$('#map-cad-panel .um-cad-header h2');
-      if(hdr)hdr.textContent=flow==='cad-viewer'?'Open Area in CAD Workspace':'Export Georeferenced .DWG';
-      $('#cad-send-ws')?.classList.toggle('esri-primary-cta',flow==='cad-viewer');
-      $('#cad-download')?.classList.toggle('esri-primary-cta',flow==='export');
+      foldLayers(true);cad?.open();
     }
   }
-  flowBar.querySelectorAll('.esri-flow-btn').forEach(b=>b.onclick=()=>setMapFlow(b.dataset.flow));
   app.setFlow=setMapFlow;
+  function restorePanels(){
+    const params=new URL(location.href).searchParams;
+    const place=window.SSSAgency?.active||['agency','issuer','county','city','topic','lat','lon'].some(key=>params.has(key));
+    // A geographic reach alone is a map view. Leave the canvas clear.
+    if(municipal&&!place)$('#card').hidden=true;
+    setMapFlow(params.get('flow'));
+  }
 
   function showPanel(kind){
     cad?.hide();
@@ -88,7 +71,10 @@ async function start(){
     if(button.dataset.cardTab==='context'&&locationPoint)municipal?.choose(locationPoint[0],locationPoint[1],'',false,false,true);
   });
   $('#close').onclick=()=>{$('#card').hidden=true;$('#map-place').focus();};
-  $('#map-place').onclick=()=>setMapFlow('standards');
+  $('#map-place').onclick=()=>{
+    setMapFlow('standards');
+    $('.um-place-controls select:enabled')?.focus();
+  };
   function stopDrawing(){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}
   const onEscape=event=>{if(event.key==='Escape'){if(cad?.escape())return;if(drawing){drawing=false;$('#sketch-draw').setAttribute('aria-pressed','false');$('#sketch-draw').textContent='Draw line';if(map)map.getCanvas().style.cursor='';}else{$('#card').hidden=true;foldLayers(true);}}};
   root.addEventListener('keydown',onEscape);disposers.push(()=>root.removeEventListener('keydown',onEscape));
@@ -106,13 +92,12 @@ async function start(){
     try{
       cad?.reset();stopDrawing();clearSelection();layers?.setState([]);references?.restore();municipal?.reset();
       const field=$('#map-layer-filter');field.value='';field.dispatchEvent(new Event('input'));
-      $('#card').hidden=true;message('Map reset. Your saved sketch is available under Sketch & export.');
+      $('#card').hidden=true;message(points.length?'Map reset. Your sketch is still available under Sketch & export.':'');
     }finally{restoring=false;}
   };
   const writeQuery=(values,options)=>restoring?new URL(location.href):setQuery(values,options);
-  const ctx={root,...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
+  const ctx={root,getLocation:()=>locationPoint?.slice(),...urls,setQuery:writeQuery,hasCameraHash,initialCameraHash:hasCameraHash(),showRecord,showContext,foldLayers,setSelection,noteLocation,selectPoint,clearSelection,
     dataVersion:'20261130',
-    referenceSummary:()=>references?.summarize?.()||[],
     onLayersChanged:()=>panel?.changed(),rowName:id=>panel?.rowName(id),
     fitPadding:()=>innerWidth<760?{top:25,right:25,bottom:25,left:25}:{top:30,right:40,bottom:30,left:40},
     setBasemap:value=>setBasemap(value),
@@ -120,7 +105,7 @@ async function start(){
       if(!visible){if(app.displayOwners.transit_stops===owner){app.displayOwners.transit_stops=null;$('#transit-owner').textContent='Both transit stop overlays are off.';}if(owner==='atlas:stops')writeQuery({stops:null});return;}
       if(owner==='registry:transit_stops'){
         const toggle=$('#atlas-stops');if(toggle.checked){toggle.checked=false;toggle.dispatchEvent(new Event('change'));}
-      }else if(owner==='atlas:stops'){layers?.setVisible('transit_stops',false);}
+      }else if(owner==='atlas:stops'){layers?.setVisible('transit_stops',false);layers?.setVisible('socal_transit_stops',false);}
       app.displayOwners.transit_stops=owner;
       writeQuery({stops:owner==='atlas:stops'?'atlas':null});
       $('#transit-owner').textContent='Visible stop source: '+(owner==='atlas:stops'?'municipal atlas':'street inventory')+'. The other stop overlay is off.';
@@ -155,14 +140,13 @@ async function start(){
     map.addSource('sss-selection',{type:'geojson',data:empty()});map.addLayer({id:'sss-selection',type:'circle',source:'sss-selection',paint:{'circle-radius':23,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#00574A','circle-stroke-width':3}});
     // Basemap sources are created only on explicit selection; local geometry is the default.
     const onError=event=>{
-      if(event.sourceId?.startsWith('sss-base-')&&basemap!=='local'){setBasemap('local');message('The imagery provider is unavailable. Minimal map restored.');}
+      if(basemap!=='local'&&event.sourceId==='sss-base-'+basemap){chooseBasemap('local');message('The selected background is unavailable. Plan restored.');}
       else if(event.sourceId?.startsWith('dl-'))message('A selected street layer could not load. Source downloads remain available.');
     };
     map.on('error',onError);disposers.push(()=>map.off('error',onError));
     const observer=new ResizeObserver(()=>map.resize());observer.observe($('#atlas-map'));disposers.push(()=>observer.disconnect());
     const onClick=event=>{
       if(cad?.hitTest(event))return;
-      if(extractor?.hitTest(event))return;
       if(drawing){points.push([event.lngLat.lng,event.lngLat.lat]);updateSketch();return;}
       if($('#atlas-inspect').checked){municipal?.choose(event.lngLat.lng,event.lngLat.lat,'',false);return;}
       if(layers?.hitTest(event)||references?.hitTest(event))return;
@@ -181,10 +165,11 @@ async function start(){
       getContextLayers:(bounds,options)=>municipal?.getExportLayers(bounds,options)||{layers:[],transferBytes:0},
       getContextNames:()=>municipal?.getExportLayerNames()||[],getSketch:()=>sketch,stopDrawing
     });app.controllers.cad=cad;
-    /* Street extractor (lane and crosswalk paint reader) is off the live map since 2026-12-10; the module is kept. */
-    imageryPanel=await createImageryAndCitywidePanel(ctx,{setBasemap});app.controllers.imagery=imageryPanel;
+    const onCADOpen=()=>{if(innerWidth<760)foldLayers(true);};
+    $('#map-cad-open').addEventListener('click',onCADOpen);
+    disposers.push(()=>$('#map-cad-open').removeEventListener('click',onCADOpen));
     panel=createLayerPanel(ctx,{references,layers});app.controllers.panel=panel;if(panel)disposers.push(()=>panel.destroy());
-    for(const button of root.querySelectorAll('[data-basemap]'))button.onclick=()=>setBasemap(button.dataset.basemap);
+    for(const button of root.querySelectorAll('[data-basemap]'))button.onclick=()=>chooseBasemap(button.dataset.basemap);
     disposers.push(setupLayerFilter(root));
     disposers.push(setupMapTaskPresets({root,layers,references,setQuery:writeQuery}));
     // Live Spatial Coordinate & Active-Layer HUD (WGS84 + CA State Plane Zone 5 US ft)
@@ -228,11 +213,18 @@ async function start(){
       onHudEnd();
       disposers.push(()=>{map.off('mousemove',onHudMove);map.off('moveend',onHudEnd);root.removeEventListener('click',onHudClick);root.removeEventListener('change',onHudClick);hud.remove();});
     }
-    const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();}finally{restoring=false;}};
+    const onPop=()=>{restoring=true;try{const params=new URL(location.href).searchParams;layers?.setState((params.get('l')||'').split(',').filter(Boolean));references?.restore();municipal?.restore();restorePanels();}finally{restoring=false;}};
     window.addEventListener('popstate',onPop);disposers.push(()=>window.removeEventListener('popstate',onPop));
     municipal?.restoreControls();restoring=false;
-    const initFlow=new URL(location.href).searchParams.get('flow');
-    if(initFlow&&['data','standards','export','cad-viewer'].includes(initFlow))setMapFlow(initFlow);
+    try{
+      const laScope=await setupLAScope({root,map,municipal,layers,references,ctx});
+      app.controllers.laScope=laScope;
+      disposers.push(()=>laScope?.destroy?.());
+    }catch(error){
+      console.error('LA scope unavailable',error);
+      message('LA area controls are unavailable. Use Search or Standards to choose a place.');
+    }
+    restorePanels();
     app.ready=true;root.dataset.ready='true';if(status.textContent===loadingText)message('');
   }catch(error){
     console.error(error);message('The interactive map could not load. City standards and source downloads are available below.');
@@ -242,6 +234,13 @@ async function start(){
     municipal=await createMunicipal(ctx);app.controllers.municipal=municipal;app.ready=true;root.dataset.ready='fallback';
     restoring=false;
   }finally{root.inert=false;root.setAttribute('aria-busy','false');}
+  function chooseBasemap(value){
+    // Keep the municipal cartography in sync with the visible switch.
+    if(!municipal){setBasemap(value);return;}
+    const picker=$('#atlas-basemap');
+    picker.value=value;
+    picker.dispatchEvent(new Event('change'));
+  }
   function setBasemap(value){
     basemap=['local','street','aerial'].includes(value)?value:'local';$('#atlas-basemap').value=basemap;
     for(const button of root.querySelectorAll('[data-basemap]'))button.setAttribute('aria-pressed',String(button.dataset.basemap===basemap));
@@ -252,11 +251,6 @@ async function start(){
     }
     writeQuery({b:basemap==='local'?null:basemap});
     if(!map)return;
-    if(basemap==='aerial'&&imageryPanel?.getRegistry?.()){
-      if(map.getLayer('sss-base-street'))map.setLayoutProperty('sss-base-street','visibility','none');
-      imageryPanel.applyPrimaryImagery();
-      return;
-    }
     const sources={street:{tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'},aerial:{tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],maxzoom:20,attribution:'Esri World Imagery'}};
     for(const kind of ['street','aerial']){
       const id='sss-base-'+kind;
@@ -264,7 +258,7 @@ async function start(){
       if(map.getLayer(id))map.setLayoutProperty(id,'visibility',kind===basemap?'visible':'none');
     }
     if(map.getLayer('atlas-land-fill'))map.setLayoutProperty('atlas-land-fill','visibility',basemap==='local'?'visible':'none');
-    if(map.getLayer('atlas-city-fill'))map.setPaintProperty('atlas-city-fill','fill-opacity',basemap==='local'?CITY_FILL:0.05);
+    if(map.getLayer('atlas-city-fill'))map.setPaintProperty('atlas-city-fill','fill-opacity',basemap==='local'?CITY_FILL:0);
   }
   function updateSketch(){
     sketch=points.length?{type:'FeatureCollection',features:[{type:'Feature',id:'sketch-1',geometry:points.length===1?{type:'Point',coordinates:points[0]}:{type:'LineString',coordinates:points.slice()},properties:{kind:'user_sketch',source:'User-drawn map sketch',crs:'EPSG:4326',accuracy:'Unmeasured sketch'}}]}:empty();
@@ -284,7 +278,7 @@ async function start(){
     $('#sketch-clear').onclick=()=>{stopDrawing();points=[];updateSketch();};
     $('#sketch-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sketch,null,2)],{type:'application/geo+json'}));const a=document.createElement('a');a.href=url;a.download='sss-map-sketch.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   }
-  app.destroy=()=>{if(destroyed)return;destroyed=true;imageryPanel?.destroy();extractor?.destroy();cad?.destroy();for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
+  app.destroy=()=>{if(destroyed)return;destroyed=true;cad?.destroy();for(const dispose of disposers)dispose();municipal?.destroy();layers?.destroy();references?.destroy();for(const source of rangeSources)source.destroy();map?.remove();};
   window.addEventListener('pagehide',event=>{if(!event.persisted)app.destroy();},{once:true});
 }
 start().catch(error=>{console.error(error);if(root){const status=root.querySelector('#map-status');status.hidden=false;status.textContent='The map could not initialize. Open Sources and downloads or browse the municipal standards directory.';}});

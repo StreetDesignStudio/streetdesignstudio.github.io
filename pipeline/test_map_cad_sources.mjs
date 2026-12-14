@@ -5,7 +5,7 @@ import {zxyToTileId} from 'pmtiles';
 import {Pbf} from '../public/vendor/map-cad/readers.js';
 import {CAD_LIMITS} from '../public/js/map/cad-geometry.js';
 import {MAP_SNAPSHOT_COMMIT,STREET_CATALOG_SHA256,recognizeStreetCatalog,snapshotStreetTile,resolveExportArchive} from '../public/js/map/cad-source-snapshots.js';
-import {SOURCE_LIMITS, boundedSource, collectCADLayers, matchesYear, tileBounds, tileFeature, tilesForBounds} from '../public/js/map/cad-sources.js';
+import {SOURCE_LIMITS, boundedSource, collectCADLayers, matchesFilter, matchesYear, tileBounds, tileFeature, tilesForBounds} from '../public/js/map/cad-sources.js';
 
 const tile = {z:16,x:11240,y:26169}, bounds = tileBounds(tile.z,tile.x,tile.y);
 const sourceURL = 'https://example.test/street-data.pmtiles';
@@ -78,6 +78,20 @@ test('tile enumeration owns exact interiors and stops before an excessive high-z
   assert.throws(()=>tilesForBounds([-118.26,34.04,-118.25,34.05],22),/too many detailed tiles/);
   assert.throws(()=>tilesForBounds(bounds,23),/unsupported tile resolution/);
   assert.equal(SOURCE_LIMITS.maxTiles,1024);
+});
+
+test('unsupported filter branches stop collection before any range request',async()=>{
+  const filter=['any',['==',['get','year'],2026],['!', ['unknown-policy',['get','label']]]];
+  assert.throws(()=>matchesFilter({year:2026},filter),/Unsupported map filter/);
+  assert.throws(()=>matchesFilter({},['==',['unknown-field','year'],0]),/Unsupported map filter/);
+  let requests=0;
+  const spec={id:'signs',name:'Signs',tiles:[{url:sourceURL,sourceLayer:'signs',filter}]};
+  await assert.rejects(collectCADLayers([spec],bounds,{fetcher:async()=>{requests++;}}),/Unsupported map filter/);
+  assert.equal(requests,0);
+  assert.equal(matchesFilter({},['has','facing']),false);
+  assert.equal(matchesFilter({facing:0},['has','facing']),true);
+  assert.equal(matchesFilter({facing:'0'},['>=',['number',['get','facing'],-1],0]),false);
+  assert.equal(matchesFilter({facing:0},['>=',['number',['get','facing'],-1],0]),true);
 });
 
 test('buffered line fragments are cropped to tile cores and complementary fragments both survive',()=>{
@@ -277,6 +291,32 @@ test('collection reads highest native zoom from a real PMTiles/MVT fixture and r
   const lowOffset=data.offsets.find(e=>e.z===14),highOffset=data.offsets.find(e=>e.z===16);
   assert.ok(requests.some(r=>r.start===highOffset.start&&r.end===highOffset.end));
   assert.ok(!requests.some(r=>r.start===lowOffset.start&&r.end===lowOffset.end));
+});
+
+test('overlapping symbol and text styles read a tile once and retain distinct stacked records',async()=>{
+  const high=vectorTile([{id:11,x:2048,y:2048,year:2026},{id:12,x:2048,y:2048,year:2026},
+    {id:13,x:3050,y:1111,year:2024},{id:14,x:100,y:200,year:2019}]);
+  const data=archive([{...tile,data:high}]);
+  const spec={url:sourceURL,sourceLayer:'curbs'};
+  const styles=[{...spec,filter:['==',['get','year'],2026]},{...spec,filter:['==',['get','year'],2024]},
+    {...spec,labelOnly:true,filter:['in',['get','year'],['literal',[2024,2026]]]}];
+  const result=await collectCADLayers([{id:'stacked',name:'Stacked points',tiles:styles}],bounds,{fetcher:archiveFetcher(data,[])});
+  assert.deepEqual(result.layers[0].features.map(f=>f.id),[11,12,13]);
+  assert.equal(result.sources[0].tiles.length,1);
+  assert.equal(result.transfer.tiles,1);
+  assert.equal(result.transfer.decodedBytes,high.byteLength);
+});
+
+test('shared tile edges contribute exactly one point from the eastern or southern owner',async()=>{
+  const east={...tile,x:tile.x+1},south={...tile,y:tile.y+1};
+  const points=rows=>vectorTile(rows.map(([id,x,y])=>({id,x,y,year:2026})));
+  const data=archive([{...tile,data:points([[1,4096,200],[2,200,4096],[3,1111,1111],[4,4150,250]])},
+    {...east,data:points([[1,0,200],[4,54,250]])},{...south,data:points([[2,200,0]])}]);
+  const combined=[bounds[0],tileBounds(south.z,south.x,south.y)[1],tileBounds(east.z,east.x,east.y)[2],bounds[3]];
+  const result=await collectCADLayers([{id:'sites',name:'Sites',tiles:[{url:sourceURL,sourceLayer:'curbs'}]}],combined,
+    {fetcher:archiveFetcher(data,[])});
+  assert.deepEqual(result.layers[0].features.map(f=>f.id).sort(),[1,2,3,4]);
+  assert.ok(result.layers[0].features.every(f=>f.geometry.type==='Point'));
 });
 
 test('collection rejects raster archives and catalog/source-layer mismatches without a partial result',async()=>{

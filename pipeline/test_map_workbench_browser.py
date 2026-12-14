@@ -1,6 +1,7 @@
 """Real-Chromium Playwright QA for Street Map Workbench, LineLab, and CTB Studio."""
 from __future__ import annotations
 
+import base64
 import functools
 import http.server
 import json
@@ -13,7 +14,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-CHROME_PATH = "/usr/bin/google-chrome"
+CHROME_PATH = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
 SHOT_DIR = Path(os.environ.get("SDS_CYCLE2_QA_SHOT_DIR", "")) if os.environ.get("SDS_CYCLE2_QA_SHOT_DIR") else None
 
 
@@ -47,13 +48,13 @@ class Cycle2WorkbenchBrowserTests(unittest.TestCase):
     def setUpClass(cls):
         map_html = build_map_html()
         counties = json.loads((ROOT / "data/reference/regional/counties.geojson").read_text(encoding="utf-8"))
-        basemap = (ROOT / "data/reference/map/basemap-layers-20261130.json").read_bytes()
+        basemap = (ROOT / "data/reference/map/basemap-layers-20261206.json").read_bytes()
         street_snap = json.loads((ROOT / "data/reference/map/street-layer-snapshot-20261205.json").read_text(encoding="utf-8"))
         places = [
-            {"id": "06037", "kind": "county", "county": "06037", "name": "Los Angeles", "center": [-118.25, 34.05], "bbox": [-118.95, 33.70, -117.64, 34.82]},
-            {"id": "0644000", "kind": "city", "county": "06037", "name": "Los Angeles", "center": [-118.25, 34.05], "bbox": [-118.67, 33.70, -118.15, 34.34]},
-            {"id": "0656000", "kind": "city", "county": "06037", "name": "Pasadena", "center": [-118.144, 34.147], "bbox": [-118.20, 34.11, -118.06, 34.25]},
-            {"id": "0670000", "kind": "city", "county": "06037", "name": "Santa Monica", "center": [-118.491, 34.019], "bbox": [-118.52, 33.99, -118.44, 34.05]},
+            {"id": "06037", "kind": "county", "county": "037", "name": "Los Angeles", "center": [-118.25, 34.05], "bbox": [-118.95, 33.70, -117.64, 34.82]},
+            {"id": "0644000", "kind": "city", "county": "037", "name": "Los Angeles", "center": [-118.25, 34.05], "bbox": [-118.67, 33.70, -118.15, 34.34]},
+            {"id": "0656000", "kind": "city", "county": "037", "name": "Pasadena", "center": [-118.144, 34.147], "bbox": [-118.20, 34.11, -118.06, 34.25]},
+            {"id": "0670000", "kind": "city", "county": "037", "name": "Santa Monica", "center": [-118.491, 34.019], "bbox": [-118.52, 33.99, -118.44, 34.05]},
         ]
         empty_fc = json.dumps({"type": "FeatureCollection", "features": []}).encode("utf-8")
         maplibre_shim = b"""
@@ -84,6 +85,8 @@ window.maplibregl = {
     once(t, fn) { const w = ev => { this.off(t, w); fn(ev); }; this.on(t, w); }
     off(t, fn) { this._events.set(t, (this._events.get(t) || []).filter(f => f !== fn)); }
     addControl() {}
+    moveLayer() {}
+    fire(t, ev) { this._emit(t, ev); }
     addSource(id, src) { this._sources.set(id, { ...src, setData() {} }); }
     getSource(id) { return this._sources.get(id); }
     addLayer(layer) { this._layers.set(layer.id, { ...layer, layout: layer.layout || {} }); }
@@ -118,6 +121,7 @@ window.maplibregl = {
             "/api/v2/topics.json": ("application/json", json.dumps({"bikeways": "Bikeways", "crosswalks": "Crosswalks", "signals": "Signals"}).encode("utf-8")),
             "/api/v2/counties.geojson": ("application/json", json.dumps(counties).encode("utf-8")),
             "/api/v2/municipalities.geojson": ("application/json", empty_fc),
+            "/api/v2/boundaries/037.geojson": ("application/json", empty_fc),
             "/data/basemap-layers.json": ("application/json", basemap),
             "/data/street-layer-snapshot.json": ("application/json", json.dumps(street_snap).encode("utf-8")),
             "/data/layers.json": ("application/json", json.dumps(street_snap["registry"]).encode("utf-8")),
@@ -167,8 +171,11 @@ window.maplibregl = {
             try:
                 page = browser.new_page(viewport={"width": 1440, "height": 900})
                 page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
-                # Block external tile/font fetches so offline Chromium stays instant and deterministic
+                # Keep external requests offline, including raster backgrounds under real MapLibre.
                 page.route("https://**", lambda route: route.abort())
+                pixel = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+                for host in ("server.arcgisonline.com", "tile.openstreetmap.org"):
+                    page.route("https://" + host + "/**", lambda route: route.fulfill(content_type="image/png", body=pixel))
 
                 page.goto(f"http://127.0.0.1:{self.port}/map/?q=Pasadena", wait_until="domcontentloaded")
                 page.wait_for_selector("[data-unified-map][data-ready='true']", timeout=15000)
@@ -177,14 +184,25 @@ window.maplibregl = {
                 # 1. Verify ?q=Pasadena auto-populated location search
                 self.assertEqual(page.locator("#atlas-query").input_value(), "Pasadena")
 
-                # 2. Verify SDS Emerald flow bar, Agency Standards jurisdiction picker, and enabled Traffic signals preset
-                active_bg = page.evaluate("getComputedStyle(document.querySelector('.esri-flow-btn.active')).backgroundColor")
-                self.assertEqual(active_bg, "rgb(0, 87, 74)", f"Expected SDS emerald active tab, got {active_bg}")
-                self.assertFalse(page.locator("#atlas-county").is_visible(), "County filter must stay inside Agency Standards flow")
-                self.assertFalse(page.locator("[data-map-task='signals']").is_disabled(), "Traffic signals preset must be enabled")
-                page.click(".esri-flow-btn[data-flow='standards']")
-                self.assertTrue(page.locator("#atlas-county").is_visible(), "County filter must appear in Agency Standards flow")
-                page.click(".esri-flow-btn[data-flow='data']")
+                # Direct actions replace the four numbered tabs and the old extraction drawers.
+                retired = (
+                    ".esri-flow-bar, [data-flow], a[href$='/poc/'], #report-btn, #map-db-toggle, "
+                    "#sds-imagery-panel, #sds-advanced-imagery-drawer, #sds-la-arterials-toggle, "
+                    "#sds-arterial-filter, #cad-extract-db"
+                )
+                self.assertEqual(page.locator(retired).count(), 0)
+                self.assertEqual(page.locator("#map-la-scope").count(), 1)
+                self.assertFalse(page.locator("#card").is_visible())
+                self.assertFalse(page.locator("[data-map-task='signals']").is_disabled())
+                page.click("#atlas-clear-search")
+                self.assertEqual(page.locator("#atlas-query").input_value(), "")
+                page.click("#map-place")
+                for name in ("county", "city", "topic"):
+                    self.assertTrue(page.locator("#atlas-" + name).is_visible())
+                page.keyboard.press("Escape")
+                self.assertFalse(page.locator("#card").is_visible())
+                page.click("#fold")
+                self.assertTrue(page.locator("#map-layer-filter").is_visible())
 
                 # 3. Verify Live Spatial Coordinate HUD shows WGS84 + CA State Plane Zone 5 ft
                 hud_text = page.locator("#map-spatial-hud").inner_text()
@@ -200,71 +218,75 @@ window.maplibregl = {
                     SHOT_DIR.mkdir(parents=True, exist_ok=True)
                     page.screenshot(path=str(SHOT_DIR / "map_desktop_1440.png"))
 
-                # 4.5 Verify Main Map DB stays OFF & lazy by default (zero 25 MB eager fetch), then loads on toggle click
-                page.wait_for_selector("#map-db-toggle", timeout=5000)
-                self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "false")
-                self.assertEqual(page.evaluate("() => window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0"), 0)
-                page.click("#map-db-toggle")
-                self.assertEqual(page.locator("#map-db-toggle").get_attribute("aria-pressed"), "true")
-                page.wait_for_function("() => (window.SSSMap?.controllers?.extractor?.getDBFeatures?.().length || 0) >= 350", timeout=10000)
-                self.assertIn("Main Map DB", page.locator("#map-task-status").inner_text())
+                # The map starts on Plan. Only the active background's error may restore it.
+                self.assertFalse(page.evaluate("!!SSSMap.map.getSource('sss-base-aerial')"))
+                for kind in ("aerial", "street"):
+                    button = page.locator(f"[data-basemap='{kind}']")
+                    button.click()
+                    self.assertEqual(button.get_attribute("aria-pressed"), "true")
+                    self.assertEqual(page.evaluate("new URL(location.href).searchParams.get('b')"), kind)
+                    self.assertEqual(page.evaluate(
+                        "kind => SSSMap.map.getLayoutProperty('sss-base-' + kind, 'visibility')", kind), "visible")
+                page.evaluate("SSSMap.map.fire('error', {sourceId:'sss-base-aerial'})")
+                self.assertEqual(page.locator("[data-basemap=street]").get_attribute("aria-pressed"), "true")
+                page.evaluate("SSSMap.map.fire('error', {sourceId:'sss-base-street'})")
+                self.assertEqual(page.locator("[data-basemap=local]").get_attribute("aria-pressed"), "true")
+                self.assertIsNone(page.evaluate("new URL(location.href).searchParams.get('b')"))
+                self.assertIn("Plan restored", page.locator("#map-status").inner_text())
 
-                # 4.6 Verify Centralized Imagery Registry, left #panel mount (zero map shift), Rules v2.0.0 & 3-Pillar QA
-                page.wait_for_selector("#sds-imagery-panel", timeout=5000)
-                self.assertTrue(
-                    page.evaluate("Boolean(document.querySelector('#panel #sds-imagery-panel'))"),
-                    "#sds-imagery-panel must mount inside left #panel sidebar so expanding drawers never shifts the map",
-                )
-                self.assertFalse(
-                    page.evaluate("document.getElementById('sds-advanced-imagery-drawer')?.open ?? true"),
-                    "Advanced Imagery & QA drawer must stay collapsed by default",
-                )
-                map_top_before = page.evaluate("document.querySelector('#map, .maplibregl-map')?.getBoundingClientRect().top ?? -1")
-                page.locator("#sds-advanced-imagery-drawer summary").click()
-                page.wait_for_timeout(150)
-                map_top_after = page.evaluate("document.querySelector('#map, .maplibregl-map')?.getBoundingClientRect().top ?? -1")
-                self.assertLess(abs(map_top_after - map_top_before), 1.0, f"Opening drawer shifted map canvas! {map_top_before} -> {map_top_after}")
-                rules_badge = page.locator("#sds-rep-rules-badge").inner_text()
-                self.assertIn("Rules v2.0.0", rules_badge)
-                self.assertIn("Polyline-Only (No LINE)", rules_badge)
-                page.wait_for_function("() => (document.getElementById('sds-citywide-stats')?.innerText || '').includes('Local:')", timeout=10000)
-                stats_txt = page.locator("#sds-citywide-stats").inner_text()
-                self.assertIn("Complete Roadway Network", stats_txt)
-                self.assertIn("Collectors:", stats_txt)
-                self.assertIn("Local:", stats_txt)
-                self.assertTrue(
-                    ("PARTIAL_AERIAL_AND_GIS_ONLY" in stats_txt) or ("Collect INCOMPLETE" in stats_txt),
-                    f"Expected honest partial/incomplete Collection QA status, got: {stats_txt}",
-                )
-                self.assertNotIn("Collect PASS", stats_txt)
-                self.assertIn("Represent PASS", stats_txt)
-                self.assertGreaterEqual(page.locator("#sds-arterial-filter option[value='locals']").count(), 1)
-                page.locator("#sds-advanced-imagery-drawer summary").click()  # re-collapse cleanly
-                active_img_cnt = page.evaluate("window.SSSMap?.controllers?.imagery?.getRegistry?.()?.summary?.active_sources || 0")
-                self.assertGreaterEqual(active_img_cnt, 15, "Centralized imagery registry must expose >=15 active public sources")
-                self.assertTrue(page.locator("#sds-la-arterials-toggle").count() == 1)
+                page.click("[data-map-task='signals']")
+                self.assertIn("signals", page.evaluate("SSSMap.controllers.references.getState()"))
+                page.fill("#map-layer-filter", "curb")
+                self.assertGreater(page.locator(".um-group:visible .um-row:visible").count(), 0)
+                page.click("#map-layer-filter-clear")
+                page.click("#map-reset")
+                self.assertFalse(page.locator("#card").is_visible())
 
-                # 5. Switch to Extract & .DWG flow and verify integrated Extractor button + CAD panel open cleanly
-                page.click(".esri-flow-btn[data-flow='export']")
-                page.wait_for_selector("#map-cad-panel:not([hidden])", timeout=3000)
-                self.assertTrue(page.locator("#cad-extract-db").is_visible(), "Extract Control, Lanes & Feed DB button must be visible in Flow 3")
-                self.assertFalse(page.locator(".um-place-controls").is_visible())
-                # Select a small bounding box over Wilshire & Vermont (already in Main Map DB) and run live extractor
-                page.evaluate("window.SSSMap.controllers.cad.setBounds([-118.2945, 34.0600, -118.2885, 34.0640])")
-                page.click("#cad-extract-db")
-                page.wait_for_selector("#cad-extract-summary:not([hidden])", timeout=8000)
-                self.assertIn("Map DB", page.locator("#cad-extract-summary").inner_text())
-                if SHOT_DIR:
-                    page.screenshot(path=str(SHOT_DIR / "map_extract_flow3.png"))
+                # The CAD controls still work without the retired street extractor.
+                page.click("#map-cad-open")
+                self.assertTrue(page.locator("#map-cad-panel").is_visible())
+                page.evaluate("SSSMap.controllers.cad.setBounds([-118.2945, 34.0600, -118.2885, 34.0640])")
+                self.assertTrue(page.locator("#cad-download").is_enabled())
+                self.assertTrue(page.locator("#cad-send-ws").is_enabled())
+                page.click("#cad-close")
+                page.evaluate("SSSMap.controllers.references.setState(['pavement_markings','burpas_markings','dimensions'])")
+                self.assertEqual(page.evaluate("SSSMap.controllers.references.getState()"), [])
+                self.assertEqual(page.locator(retired).count(), 0)
+                self.assertFalse(page.evaluate("Boolean(SSSMap.controllers.imagery || SSSMap.controllers.extractor)"))
+                self.assertFalse(page.evaluate("""performance.getEntriesByType('resource').some(
+                    entry => /imagery-panel|street-extractor|arterial-network|main-map-db/.test(entry.name))"""))
 
-                # 6. Mobile 390x844 check
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.click(".esri-flow-btn[data-flow='data']")
-                page.wait_for_timeout(200)
-                mob_overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-                self.assertLessEqual(mob_overflow, 1, f"Map mobile overflow: {mob_overflow}")
-                if SHOT_DIR:
-                    page.screenshot(path=str(SHOT_DIR / "map_mobile_390.png"))
+                # Old shared links still land in the corresponding tool.
+                for flow, selector in (("data", "#map-layer-body"), ("standards", "#atlas-topic"),
+                                       ("export", "#cad-download"), ("cad-viewer", "#cad-send-ws")):
+                    page.goto(f"http://127.0.0.1:{self.port}/map/?flow={flow}", wait_until="domcontentloaded")
+                    page.wait_for_selector("[data-ready='true']")
+                    self.assertTrue(page.locator(selector).is_visible(), flow)
+                page.goto(f"http://127.0.0.1:{self.port}/map/?city=0656000", wait_until="domcontentloaded")
+                page.wait_for_selector("[data-ready='true']")
+                self.assertTrue(page.locator("#atlas-report").is_visible())
+                self.assertEqual(page.locator("#atlas-city").input_value(), "0656000")
+
+                for width, reach in ((768, "city"), (390, "neighbors"), (320, "county")):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    page.goto(f"http://127.0.0.1:{self.port}/map/?reach={reach}", wait_until="domcontentloaded")
+                    page.wait_for_selector("[data-ready='true']")
+                    self.assertFalse(page.locator("#card").is_visible(), reach)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1, width)
+                    if SHOT_DIR:
+                        page.screenshot(path=str(SHOT_DIR / f"map_mobile_{width}.png"))
+                    page.click("[data-basemap=aerial]")
+                    page.click("#map-place")
+                    self.assertTrue(page.locator("#atlas-city").is_visible())
+                    page.click("#map-cad-open")
+                    self.assertFalse(page.locator("#card").is_visible())
+                    self.assertTrue(page.locator("#cad-use-view").is_visible())
+                    page.click("#cad-close")
+                    page.click("#fold")
+                    self.assertTrue(page.locator("#map-layer-filter").is_visible())
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1, width)
+                page.evaluate("SSSMap.destroy()")
+                self.assertEqual(page.locator("#map-spatial-hud").count(), 0)
 
                 self.assertEqual(errors, [], f"Map pageerrors: {errors}")
             finally:

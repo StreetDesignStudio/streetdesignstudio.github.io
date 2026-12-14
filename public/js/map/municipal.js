@@ -1,7 +1,7 @@
 import {groupCrossingPoints,makePlaceSearch} from '../atlas/location-query.js';
-import {createMunicipalLayers} from './municipal-layers.js?v=20261207-cad';
-import {contextState} from './state.js';
-import {safeHTTPURL,cityName} from './data-utils.js';
+import {createMunicipalLayers} from './municipal-layers.js?v=20261214a';
+import {contextState} from './state.js?v=20261214a';
+import {safeHTTPURL,cityName} from './data-utils.js?v=20261214a';
 
 const CAD_CONTEXT_BYTES=64*1024*1024,CAD_CONTEXT_DECODED=96*1024*1024;
 const cadCanceled=signal=>signal?.reason||new DOMException('Map export canceled','AbortError');
@@ -104,7 +104,7 @@ async function start(){
   const inScope=p=>(!scopedIssuer?.place||p.id===scopedIssuer.place)&&(!scopedIssuer?.county||p.county===scopedIssuer.county);
   const orderedCounties=counties.slice().sort((a,b)=>a.name.localeCompare(b.name));
   for(const [key,title] of Object.entries(topics))topicSelect.add(new Option(title,key));
-  for(const c of orderedCounties.filter(c=>!scopedIssuer?.county||c.county===scopedIssuer.county))countySelect.add(new Option(c.name+' County',c.county));
+  for(const c of orderedCounties.filter(c=>!scopedIssuer?.county||c.county===scopedIssuer.county))countySelect.add(new Option(c.name,c.county));
   countySelect.disabled=!!scopedIssuer?.county;
   function setCityOptions(code,id=''){
     countySelect.value=code||'';
@@ -146,7 +146,7 @@ async function start(){
   const pending=new Map();let requestNumber=0,worker;
   function request(method,params){
     if(!worker){
-      worker=new Worker(base+'/js/atlas/worker.js');
+      worker=new Worker(base+'/js/atlas/worker.js?v=20261214a');
       worker.onmessage=({data})=>{const p=pending.get(data.id);if(p){pending.delete(data.id);data.error?p.reject(Error(data.error)):p.resolve(data.value);}};
       worker.onerror=()=>{for(const p of pending.values())p.reject(Error('Database worker unavailable'));pending.clear();worker.terminate();worker=null;};
     }
@@ -255,9 +255,12 @@ async function start(){
   }
   function areaURL(params){
     const next=new URL(location.href);
+    // A new explicit city or county takes precedence over the previous reach.
+    next.searchParams.delete('reach');
     for(const field of ['city','county','lat','lon','z','issuer'])next.searchParams.delete(field);
     for(const [field,value] of Object.entries(params))if(value)next.searchParams.set(field,value);
     if(next.href!==location.href)history.pushState(null,'',next);
+    root.dispatchEvent(new CustomEvent('sds-location-change'));
   }
   function shareButton(label){
     const b=button(label,async()=>{try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied';}catch{b.textContent='Copy the address from your browser';}});return b;
@@ -435,6 +438,18 @@ async function start(){
   const searchInput=$('query'), searchForm=root.querySelector('.atlas-search'), resultPanel=$('results');
   const countyName=code=>counties.find(p=>p.county===code)?.name+' County';
   const areaName=area=>area.kind==='county'?countyName(area.county):cityName(area);
+  let reachSearch=null;
+  function setReach(reach,{clear=false}={}){
+    reachSearch=scopedIssuer?null:reach;
+    if(!clear&&reach&&new URL(location.href).searchParams.has('q')&&searchInput.value)queueMicrotask(()=>findLocation());
+    if(clear){
+      clearPoint(); clearSearch();cartography?.select('');
+      setCityOptions(scopedIssuer?.county);
+      if(reach?.name==='city')showMunicipality(lookup.get('0644000'),{push:false,move:false});
+      else overview(reach?.name==='county'?counties.find(c=>c.county==='037'):null,scopedIssuer,false);
+      root.querySelector('#card').hidden=true;
+    }
+  }
   const allowedCounty=code=>!scopedIssuer?.county||scopedIssuer.county===code;
   const listId='atlas-location-suggestions',suggestions=node('datalist');
   suggestions.id=listId;searchInput.setAttribute('list',listId);searchForm.append(suggestions);
@@ -537,16 +552,18 @@ async function start(){
     }
     const asResult=p=>({area:p,label:areaName(p),county:p.kind==='city'?p.county:'',type:p.kind==='city'?'Municipal standards':'County standards'});
     if(area){displayResults([asResult(area)]);return;}
-    const city=localCity||lookup.get(scopedIssuer?.place||(!localCounty&&citySelect.value));
+    const city=localCity||lookup.get(scopedIssuer?.place||(!localCounty&&citySelect.value))||(!localCounty&&!scope&&!countySelect.value&&!new URL(location.href).searchParams.has('reach')&&lookup.get('0644000'));
     const code=city?.county||localCounty?.county||scopedIssuer?.county||countySelect.value;
-    const codes=code?[code]:orderedCounties.map(c=>c.county).filter(allowedCounty);
-    const scopeLabel=city?cityName(city)+' · '+countyName(city.county):code?countyName(code):'All seven counties';
+    const active=!scopedIssuer&&!localCity&&!localCounty&&(current||!code)?reachSearch:null;
+    const codes=active?Object.keys(active.byCounty):code?[code]:orderedCounties.map(c=>c.county).filter(allowedCounty);
+    const forCounty=county=>active?active.byCounty[county]:city?.id;
+    const scopeLabel=active?active.label:city?cityName(city)+' · '+countyName(city.county):code?countyName(code):'All seven counties';
     const mode=override||parsed.mode;
     const retry=()=>findLocation(override);
     if(!term||norm(term).length<2&&!/^\d$/.test(term) || pair?.some(v=>!norm(v))){
       searchError('Enter at least two letters, a stop ID, or the names of both streets.');return;
     }
-    const matchedCities=!pair&&!localCity&&!mode?locations.suggestions(term,p=>inScope(p)&&(!code||p.county===code)).map(asResult):[];
+    const matchedCities=!pair&&!localCity&&!mode?locations.suggestions(term,p=>inScope(p)&&(active?active.ids.includes(p.id):!code||p.county===code)).map(asResult):[];
     const params={query:term,place:city?.id,pair,agencyNames:scopedIssuer?.kind==='Transit agency'?[scopedIssuer.name,...(aliases[scope]||[])].filter(Boolean):undefined};
     const regional=codes.length>1;
     const looksLikeStop=/\b(station|stop|transit|terminal|metrolink|park\s+and\s+ride)\b/i.test(term)||/^\d+$/.test(term);
@@ -554,12 +571,12 @@ async function start(){
       regional&&!looksLikeStop?['streets']:['streets','stops'];
     resultPanel.setAttribute('aria-busy','true');resultPanel.textContent='Searching · '+scopeLabel+'…';
     try{
-      const {items,failed}=await runJobs(codes.flatMap(county=>modes.map(mode=>({...params,county,mode}))),ticket);
+      const {items,failed}=await runJobs(codes.flatMap(county=>modes.map(mode=>({...params,county,mode,place:forCounty(county)}))),ticket);
       if(ticket!==findTicket)return;
       if(pair&&regional){
         const candidates=items.sort((a,b)=>countyName(a.county).localeCompare(countyName(b.county)));
-        if(candidates.length===1&&!failed.length){await getCrossings({...params,county:candidates[0].county,mode:'crossings'});return;}
-        displayResults(candidates.map(({county})=>({label:'Check intersections in '+countyName(county),candidate:{...params,county,mode:'crossings'}})),{
+        if(candidates.length===1&&!failed.length){await getCrossings({...params,county:candidates[0].county,place:forCounty(candidates[0].county),mode:'crossings'});return;}
+        displayResults(candidates.map(({county})=>({label:'Check intersections in '+countyName(county),candidate:{...params,county,place:forCounty(county),mode:'crossings'}})),{
           caption:candidates.length?'Choose a county to check the shared intersections for '+term+'.':scopeLabel,
           empty:'No indexed area contains both street names. Check spelling or try a different cross street.',failed,retry});
         return;
@@ -596,7 +613,10 @@ async function start(){
     if(city?.kind==='city'&&inScope(city)){showMunicipality(city,{push:false,move:!hasCamera});return;}
     clearPoint();$('inspect').checked=false;
     const county=counties.find(c=>c.county===(issuer?.county||args.get('county')));
-    setCityOptions(county?.county);overview(county,issuer,!hasCamera);
+    if(!county&&!issuer&&!args.has('city')&&!args.has('issuer')&&!scope&&(!args.has('reach')||args.get('reach')==='city')&&!args.has('q')){
+      showMunicipality(lookup.get('0644000'),{push:false,move:false});
+      if(map&&!hasCamera)map.jumpTo({center:[-118.34,34.015],zoom:9.5});
+    }else{setCityOptions(county?.county);overview(county,issuer,!hasCamera);}
     if(args.has('city')&&!city)$('context').prepend(node('p','Municipality not found. Choose a city from the list.','atlas-empty'));
     const q=args.get('q')?.trim();
     if(q && searchInput){
@@ -645,7 +665,7 @@ async function start(){
   restore();
   $('boundaries').onchange=()=>{cartography?.setVisible($('boundaries').checked);ctx.setQuery({boundaries:$('boundaries').checked?null:'0'});};
   $('inspect').onchange=()=>ctx.setQuery({inspect:$('inspect').checked?'1':null});
-  return {restore,restoreControls,reset,clearSelection,clearSearch,choose,search:findLocation,showMunicipality,
+  return {restore,restoreControls,reset,clearSelection,clearSearch,setReach,choose,search:findLocation,showMunicipality,
     getCityIds:()=>cartography?.getCityIds()||[],
     getExportLayerNames:()=>[
       ...($('boundaries').checked?['Municipal boundaries']:[]),

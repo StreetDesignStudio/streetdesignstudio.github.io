@@ -114,6 +114,10 @@ function streetIndex(index){
     .catch(e=>{streetIndexes.delete(index);throw e;}));
   return streetIndexes.get(index);
 }
+// Use the same bound place IDs for tile lookup and SQL. A multi-city
+// search must constrain the query before pagination, including later pages.
+const placeIds=place=>Array.isArray(place)?place:[place];
+const partHasPlace=(part,place)=>placeIds(place).some(id=>part.places.includes(id));
 function matchedStreets(index,term,place,prefix=false){
   const query=words(term);
   if(!query)return [];
@@ -128,7 +132,7 @@ function matchedStreets(index,term,place,prefix=false){
     }
   }
   return index.entries.filter(({key,tiles})=>keys.some(wanted=>(' '+key+' ').includes(wanted)) &&
-    (!place||tiles.some(i=>index.parts[i].places.includes(place))));
+    (!place||tiles.some(i=>partHasPlace(index.parts[i],place))));
 }
 function byTile(matches){
   const by=new Map();
@@ -141,7 +145,7 @@ function byTile(matches){
 const marks=items=>items.map(()=>'?').join(',');
 function crossingTiles(index,pair,place){
   const [left,right]=pair.map(v=>byTile(matchedStreets(index,v,place)));
-  return [...left].filter(([i])=>right.has(i)&&(!place||index.parts[i].places.includes(place)))
+  return [...left].filter(([i])=>right.has(i)&&(!place||partHasPlace(index.parts[i],place)))
     .map(([i,a])=>({file:index.parts[i].file,groups:[a,right.get(i)]}));
 }
 async function crossingPage(tiles,params){
@@ -159,8 +163,8 @@ async function crossingPage(tiles,params){
         FROM approach a JOIN crossing c ON c.node=a.node
         WHERE a.street IN (${marks(ids[0])}) AND c.node>?
         ${other?'AND EXISTS(SELECT 1 FROM approach b WHERE b.node=c.node AND b.street!=a.street AND b.street IN ('+marks(other)+'))':''}
-        ${place?'AND c.place=?':''} ORDER BY c.node LIMIT ?`,
-        [...ids[0],i===start&&cursor?cursor.after:0,...(other||[]),...(place?[place]:[]),needed+1]);
+        ${place?'AND c.place IN ('+marks(placeIds(place))+')':''} ORDER BY c.node LIMIT ?`,
+        [...ids[0],i===start&&cursor?cursor.after:0,...(other||[]),...(place?placeIds(place):[]),needed+1]);
     });
     results.push(...found.slice(0,needed).map(r=>({...r,county,type:'Intersection'})));
     if(found.length>needed || results.length===35 && i+1<tiles.length){
@@ -183,11 +187,11 @@ async function streetMatches(index,query,county,place){
     for(let n=0;n<ordered.length && names.length<12;n+=24){
       const batch=ordered.slice(n,n+24), verified=new Set();
       for(const [i,candidates] of byTile(batch)){
-        if(!index.parts[i].places.includes(place))continue;
+        if(!partHasPlace(index.parts[i],place))continue;
         const remaining=candidates.filter(v=>!verified.has(v));
         if(!remaining.length)continue;
         const rowsHere=await withDatabase(index.parts[i].file,db=>rows(db,`SELECT s.name FROM street s WHERE s.name IN (${marks(remaining)}) AND EXISTS (
-          SELECT 1 FROM approach a JOIN crossing c ON a.node=c.node WHERE a.street=s.id AND c.place=?)`,[...remaining,place]));
+          SELECT 1 FROM approach a JOIN crossing c ON a.node=c.node WHERE a.street=s.id AND c.place IN (${marks(placeIds(place))}))`,[...remaining,...placeIds(place)]));
         for(const row of rowsHere)verified.add(row.name);
       }
       names.push(...batch.filter(entry=>verified.has(entry.name)));
@@ -200,7 +204,7 @@ async function stopMatches(file,query,county,place,agencyNames){
   if(!tokens.length)return [];
   const conditions=tokens.map(()=>"lower(coalesce(name,'') || ' ' || coalesce(stop_id,'') || ' ' || coalesce(agency,'')) LIKE ?");
   const params=tokens.map(t=>'%'+t+'%');
-  if(place){conditions.push('place=?');params.push(place);}
+  if(place){conditions.push('place IN ('+marks(placeIds(place))+')');params.push(...placeIds(place));}
   if(agencyNames?.length){
     conditions.push('('+agencyNames.map(()=>'lower(agency) LIKE ?').join(' OR ')+')');
     params.push(...agencyNames.map(a=>'%'+a.toLowerCase()+'%'));
@@ -232,7 +236,7 @@ async function onStreet({street,county,place,cursor}){
   const data=(await getManifest()).countyLayers[county];
   if(!data)throw Error('County index unavailable');
   const index=await streetIndex(data.intersections.index);
-  const tiles=(index.streets[street]||[]).filter(i=>!place||index.parts[i].places.includes(place))
+  const tiles=(index.streets[street]||[]).filter(i=>!place||partHasPlace(index.parts[i],place))
     .map(i=>({file:index.parts[i].file,groups:[[street]]}));
   return crossingPage(tiles,{street,county,place,cursor});
 }

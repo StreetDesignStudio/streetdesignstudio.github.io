@@ -1,0 +1,31 @@
+#map-la-scope,#map-la-scope>div,#la-panel>div:first-child,.la-actions{display:flex;align-items:center;gap:.4rem}
+#map-la-scope{padding-bottom:.5rem;margin-bottom:.5rem;border-bottom:1px solid var(--um-line);flex-wrap:wrap}
+#map-la-scope:empty{display:none}
+#map-la-scope>div:first-child{gap:0;border:1px solid #adc4bd;border-radius:.4rem;overflow:hidden}
+#map-la-scope button{font-weight:600;min-height:2.2rem}
+#map-la-scope [data-reach]{border:0;border-radius:0;padding-inline:.85rem}
+#map-la-scope [data-reach]:focus-visible{outline-offset:-3px}
+#map-la-scope>span{color:var(--um-muted);font-size:.8rem;margin-inline:.45rem}
+#map-la-scope>div:last-child{margin-left:auto}
+#map-la-scope [aria-expanded=true]{background:var(--um-ink);color:white}
+#la-panel{z-index:6;line-height:1.4;width:22.6rem;overflow:hidden}
+#la-panel>div:first-child{justify-content:space-between;padding:.5rem .7rem;background:#f2f6f5;border-bottom:1px solid var(--um-line)}
+#la-panel h2{margin:0;font-size:1.04rem}
+#la-panel>div:last-child{padding:.8rem;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+#la-panel h3{margin:.9rem 0 .25rem}
+#la-panel h3:first-child{margin-top:0}
+#la-panel p{font-size:.8rem;color:#40575a}
+#la-panel button{font-weight:600}
+#la-panel table{width:100%;font-size:.8rem;border-collapse:collapse;margin:.75rem 0;display:table}
+#la-panel :is(th,td){padding:.3rem .35rem;text-align:right;font-variant-numeric:tabular-nums;border:0;border-bottom:1px solid #dfe8e5}
+#la-panel :is(th,td):first-child{text-align:left}
+#la-panel th{background:#e7f1ed;color:#12483c}
+#la-panel :is(input,textarea,select){display:block;color:var(--um-ink);width:100%;border:1px solid #aabbb8;border-radius:.3rem;padding:.4rem;background:#fff;font:inherit;font-weight:400;margin:.3rem 0 .5rem;min-width:0}
+#la-panel>div:last-child>div:not(.la-actions)>button{width:100%;text-align:left;margin:0 0 .28rem}
+.la-actions{flex-wrap:wrap;gap:.32rem;font-size:.8rem}
+#la-panel .la-actions a{margin-inline:.18rem}
+#la-panel .la-form{margin:0}
+@media(max-width:900px){#map-la-scope>span{display:none}}
+@media(max-width:759px){#la-panel{width:auto;top:auto;max-height:52%}#map-la-scope [data-reach]{padding-inline:.55rem}}
+@media(max-width:575px){#map-la-scope{gap:.28rem}#map-la-scope>div{width:100%}#map-la-scope button{flex:1 0 auto;font-size:.8rem;min-height:2rem}#map-la-scope [data-reach]{padding-inline:.25rem}}
+@media print{#map-la-scope,#la-panel{display:none}}

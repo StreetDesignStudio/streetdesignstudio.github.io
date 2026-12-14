@@ -73,3 +73,16 @@ test('unavailable reference layers are omitted and reported without inventing ge
   assert.deepEqual(result.reference,['curbs']);assert.equal(result.unavailable,TASK_PRESETS.concept.references.length-1);assert.equal(result.ready,true);
   assert.equal(resolveTaskPreset('unknown'),null);
 });
+
+test('a signal reference is useful even when the intersection control registry is missing',()=>{
+  const result=resolveTaskPreset('signals',{referenceReady:id=>id==='signals'});
+  assert.equal(result.ready,true);assert.deepEqual(result.street,[]);assert.deepEqual(result.reference,['signals']);
+  assert.equal(result.unavailable,3);
+});
+
+test('background streets alone never enable a quick view',()=>{
+  for(const id of Object.keys(TASK_PRESETS)){
+    const result=resolveTaskPreset(id,{referenceReady:layer=>['street_names','county_street_centerlines'].includes(layer)});
+    assert.equal(result.ready,false,id);
+  }
+});

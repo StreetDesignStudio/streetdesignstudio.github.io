@@ -1,67 +1,202 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "afd682ae790ac575c6f5f5988310f81e4a886611",
-  "purpose": "Map: pavement marking layers, lane and curb dimensions, markings-file bus lanes and bikeway lines, and the street extractor taken off the live map; data and code kept. Module token 20261210a.",
+  "baseline_commit": "549674eb7b512888b9eb5179c5d3bf312db66792",
+  "purpose": "LA-first map, reproducible inventory and private review intake, shared display and CAD filters. Withheld paint and the street extractor stay off.",
   "changes": {
-    "data/reference/map-hide-markings-patch-20261210a.json": {
+    ".github/workflows/map-review.yml": {
       "before": null,
-      "after": "8a49fe3b5d0d66b5d619866d3d0ae3f9af98373b344b8003e7700cbf6c31f98e"
+      "after": "618587b2dd0b7a4660e8c1c89736031e33054ff691e842284855f2b774a44352"
     },
-    "public/js/map/data-utils.js": {
-      "before": "667e06f33f3b23d2d3eae2aadec6faa5e40d80488525b7162e034e583bf8f25e",
-      "after": "fdc2e87306ea60279685dc22ea8040e317f0fe8ae5c571b21f521d51b382d8ca"
-    },
-    "public/js/map/layers.js": {
-      "before": "c363e01b02b586a4c236eb2fa4c5f59e2746a1d955994f4d4b3c12e89cf0eae8",
-      "after": "26e131516aa53d811a7738d108b98d3fd512da001aa373012e8093a1ba36bb78"
-    },
-    "public/js/map/main.js": {
-      "before": "c83401d5184e3428b63b0848043e8c3dab1d2ca562322e0e9538421dbf717b1d",
-      "after": "448fddfd9d318a2b806e63a704704f886c3755eb085beee682db302bcafb4633"
-    },
-    "public/js/map/panel.js": {
-      "before": "0d1e5bad38b0a24b5fb4bdc8533c6aaa64149d6e4841c946ecb67495e1cc2776",
-      "after": "6c0d27c565e37872a93a9dd461f888f54d6120bd6ff7618674a05be9d67b079e"
-    },
-    "public/js/map/presentation.js": {
-      "before": "02ee8ca6fe55f0a80a9ca603530a35ce9320f5f272346f7cf43abcf0c9baa0e3",
-      "after": "31261fc0d3a95e9cc90c9e86982d9aa9ec92a1b55e83a06dbf69c4506675c193"
-    },
-    "public/js/map/reference-layers.js": {
-      "before": "86c0d7de2a96e2673e506a5465566771871e0b779e49fe1451d4c5ddf29a1225",
-      "after": "f177f05d21ca1ca614e574e13f1d5871ebaf40d7fd26bf8031bdbad4b87b2699"
-    },
-    "public/js/map/task-presets.js": {
-      "before": "4ef8a3a7f0c7875786fa31073798c076394824f2ed07fe8e6d6eb8f4298a9ce8",
-      "after": "642378707b39f8759d08ab9776bda4136326983088162d52423274acdeb5fdbe"
-    },
-    "src/map/unified.html": {
-      "before": "1a40334e4cff464974ffed0eee1632a073d4c796c27b06df399c4063ef8675b5",
-      "after": "512500dbc0d4cacfd0b4dd84de1f6176bce5f12d6105368d864fb25d5bd1ebbf"
+    "data/reference/map-la-review-patch-20261214a.json": {
+      "before": null,
+      "after": "cbb4efdd5c3f1e7c574d9d938f44d40db36a6257de3ffa3f7fb3a44e40e5f097"
     },
     "data/reference/targeted-release.json": {
-      "before": "bfaa28efea6f356231d5ff0591d9c9b37b0f5d98e39946e52956f2f218baad95",
+      "before": "d75b1679caa8e774d1c881f95d49cf71332e2a9bf8b4cf0fe7726726a9641310",
       "after": "$manifest"
+    },
+    "pipeline/test_la_review_browser.py": {
+      "before": null,
+      "after": "969c5ec639748b3365340ba39799e7b04f2e5f0a069b6c26ca625c51c7a47fa8"
+    },
+    "pipeline/test_map_cad_sources.mjs": {
+      "before": "38b69f50e2391849f61daec3bb30d4f879eab1d929a2d42f1fc4aa77f73c9f15",
+      "after": "5081e747ecc98e25ce7c10140f55a64337f8d0c101be7937e2a121c2f95ac88f"
+    },
+    "pipeline/test_map_cad_transfer.mjs": {
+      "before": "77dd5bc5cf41163087341482e068b2453960ed7a0fbfa233b6fcb6e2c010461c",
+      "after": "e66f4c02ee42a8d730efd968fa1c1a4542e2f45d62975317ceb17fb57a910a83"
+    },
+    "pipeline/test_map_evidence.mjs": {
+      "before": null,
+      "after": "da4718ddaffcf100f99decff1dd4b662f56c052942d33badd50e9b5bf0c0deb7"
+    },
+    "pipeline/test_map_inventory.mjs": {
+      "before": null,
+      "after": "b9bb1467b6c155de12152dbe62459bc22cbb55cfa9f20a5d0165ba882b636cdf"
+    },
+    "pipeline/test_map_la_scope.mjs": {
+      "before": null,
+      "after": "97e18a7c3e6058ff5fedd850e8d8c4fee9d2d9f4076c614042ecdf102c4d0e1f"
+    },
+    "pipeline/test_map_task_presets.mjs": {
+      "before": "b2cc4267550feb5d427504692bdd7ebd30b49536759b278eb6adb39116df6f1c",
+      "after": "c6fcca9a613206ea81053c0f573a4714729fd3b97d8e9da7cdd75883dda26f8f"
+    },
+    "pipeline/test_map_workbench_browser.py": {
+      "before": "5b6ff574ad0664220808f6c8758d21a7326a853e5d5bc9e47efca430ea65b432",
+      "after": "67bf6a84419fb358984a2ab6205176fd7b1019bdac6950b93b8c6b91adeb347f"
+    },
+    "pipeline/test_unified_map_browser.py": {
+      "before": "a3caa9e4572ced58aa51154bee95b0aee7e58dcac793a487655813aa6418cba1",
+      "after": "2637de5117467d5302266766fcecbefc478a8652cb6dc31aab17b0b4f3da452f"
+    },
+    "public/data/la-review/20261214/checks.json": {
+      "before": null,
+      "after": "ea9f619010390ce78f27e9764bdc1d0087fa53fb555e5c1812cc08113553d4f3"
+    },
+    "public/data/la-review/20261214/corridors.json": {
+      "before": null,
+      "after": "d6a97815d57390461f194e734341c63a66967c2f291d860681231d63c2685daa"
+    },
+    "public/data/la-review/20261214/curbs.json": {
+      "before": null,
+      "after": "88d1025e918d8aed5b34974d9253cb0d5bbe5e3b7465b3906e6178d2ff54bca4"
+    },
+    "public/data/la-review/20261214/focus.geojson": {
+      "before": null,
+      "after": "3e13c89363357b8c1efda865d505a24831e6820dc4b719508224f646d1cebad6"
+    },
+    "public/data/la-review/20261214/inventory.json": {
+      "before": null,
+      "after": "7b71ddeb42ebafbbdc1d10322cb6f53fc303b0a16027a2f170936b1e70ad0bd6"
+    },
+    "public/data/la-review/20261214/release.json": {
+      "before": null,
+      "after": "5c2255fabbd4849b57337aa9152212c081395f431c22908dea70737ac09ab334"
+    },
+    "public/data/la-review/20261214/source-lock.json": {
+      "before": null,
+      "after": "349f96ff770e11703a5714cf45d4a8d1d59d9e962dd84fa391a3345e0abac3c7"
+    },
+    "public/js/atlas/worker.js": {
+      "before": "f50be38263eaa256560d430d13552da18c41edfff205b6a39d5bf2f6f7f95026",
+      "after": "f6c881aaf60a4b7c5d489aea22e985862d6477d1a2c596f2cd1249367f053147"
+    },
+    "public/js/map/cad-export-worker.js": {
+      "before": "8b3f72d6adc71d1036ea74506e30dc28cdfe6204f76be9fa709cb63b0faa7892",
+      "after": "0e779e3a6a679569a98c03f25e0187e99663e9a9706e168407209dc005034923"
+    },
+    "public/js/map/cad-export.js": {
+      "before": "5cf3c0735e82c07e32f63a42537633a711c85920ead84763d84cc60394b8d7ee",
+      "after": "a956c84c979bbcacbe95b1b34298e27ddd1b675636ee4d8ed3835b6b243fff5b"
+    },
+    "public/js/map/cad-sources.js": {
+      "before": "e8b9e8b1633a899e40ee00cb1b1bdf97b6d501b89eea2ad6597bdab4f50bf20b",
+      "after": "e9bf8d592cb363fb1ec76aa8fc9710d86768f288d54651ee4686b7ff1ec99b34"
+    },
+    "public/js/map/data-utils.js": {
+      "before": "fdc2e87306ea60279685dc22ea8040e317f0fe8ae5c571b21f521d51b382d8ca",
+      "after": "13ab0fed6671f45b4257844367542f77f747950b0a51112efe2d0abff832b345"
+    },
+    "public/js/map/la-review.js": {
+      "before": null,
+      "after": "12b54fb23b5392c4276aa1253b6b55a423379cb274e5b6c606b548b37ce7c90c"
+    },
+    "public/js/map/la-scope.css": {
+      "before": null,
+      "after": "2ede8286d7c8d202031612773845074c1526430c4d004580159a0b44e0696cfb"
+    },
+    "public/js/map/la-scope.js": {
+      "before": null,
+      "after": "64e0624c165dbeb208dbf4aed0c6d2141db3c74ef1628218e26bd473728d7cf7"
+    },
+    "public/js/map/layers.js": {
+      "before": "26e131516aa53d811a7738d108b98d3fd512da001aa373012e8093a1ba36bb78",
+      "after": "c9de118db34218a0f397c674c626f343185225035c6614fbf83ba5c28107816c"
+    },
+    "public/js/map/main.js": {
+      "before": "448fddfd9d318a2b806e63a704704f886c3755eb085beee682db302bcafb4633",
+      "after": "225929e0ba5dd93c356e4d76047de7a138b5bbdd9fd1e62ac1d34ca304df4615"
+    },
+    "public/js/map/municipal-layers.js": {
+      "before": "3bddd61145483993b4e688a830e7f8d5e9ad3f5eecd563afec7c417bc3c471a7",
+      "after": "3c83ce1a8df62ab1d08ced69a14432e3397c1c054692206b4a962ff8a619f351"
+    },
+    "public/js/map/municipal.js": {
+      "before": "05587952e2c05bbd8b341b39b67f5fa963d24e83ebd0be7e457431d6bc0527f5",
+      "after": "a60b72e175052b634ed7bac6df79c7a2754558d78eb32af612c384f63b838769"
+    },
+    "public/js/map/panel.js": {
+      "before": "6c0d27c565e37872a93a9dd461f888f54d6120bd6ff7618674a05be9d67b079e",
+      "after": "ba3955dee9e7e68bf56da04116a69e67d84fc9d4379ac9fe598d0c49533436a9"
+    },
+    "public/js/map/presentation.js": {
+      "before": "31261fc0d3a95e9cc90c9e86982d9aa9ec92a1b55e83a06dbf69c4506675c193",
+      "after": "aa005e29dfe4e26678b82dceb743ebf7e8bfb8ad50e503365a80c0b857de2151"
+    },
+    "public/js/map/reference-layers.js": {
+      "before": "f177f05d21ca1ca614e574e13f1d5871ebaf40d7fd26bf8031bdbad4b87b2699",
+      "after": "1aa67fdd1c6c41f093d520b8cbd4a547dfe649477ad190c9dc665d0a870936c8"
+    },
+    "public/js/map/selection-card.js": {
+      "before": "d13234ccb333a9791760fab44410d8ebb50d960f5b18fefee08dca6909e7fed5",
+      "after": "2a73cd3bee4bcd013e6da4f4753ffa16e11123d33ca7360826aeaad6370491a8"
+    },
+    "public/js/map/state.js": {
+      "before": "f95152e18b0a9b0329020e3ad9ea43a99c922d8de8ccfbd0dec11a783605876f",
+      "after": "557754ed6259c78dcd41e89b2bc65030a71bc8ce7255fab8b977c021208699fd"
+    },
+    "public/js/map/task-presets.js": {
+      "before": "642378707b39f8759d08ab9776bda4136326983088162d52423274acdeb5fdbe",
+      "after": "2d621dda604b3d90ff79bc3ecfaad137728ac71f11dbb3225b8010558695086a"
+    },
+    "public/js/map/unified.css": {
+      "before": "c55efea945c9e7211def7b4fbf4dae0a4b891a71bf926a99d5ae2989e7ae2fa1",
+      "after": "9c40800e94307bd836d2feecd54bebb3815b86d67a003433291fa33e0b010550"
+    },
+    "src/map/unified.html": {
+      "before": "512500dbc0d4cacfd0b4dd84de1f6176bce5f12d6105368d864fb25d5bd1ebbf",
+      "after": "b75c548a74e18223877c10f7703962f6e2f72703b4138179474fa64cf5156d2c"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/data/la-review/20261214/checks.json",
+        "public/data/la-review/20261214/corridors.json",
+        "public/data/la-review/20261214/curbs.json",
+        "public/data/la-review/20261214/focus.geojson",
+        "public/data/la-review/20261214/inventory.json",
+        "public/data/la-review/20261214/release.json",
+        "public/data/la-review/20261214/source-lock.json",
+        "public/js/atlas/worker.js",
+        "public/js/map/cad-export-worker.js",
+        "public/js/map/cad-export.js",
+        "public/js/map/cad-sources.js",
         "public/js/map/data-utils.js",
+        "public/js/map/la-review.js",
+        "public/js/map/la-scope.css",
+        "public/js/map/la-scope.js",
         "public/js/map/layers.js",
         "public/js/map/main.js",
+        "public/js/map/municipal-layers.js",
+        "public/js/map/municipal.js",
         "public/js/map/panel.js",
         "public/js/map/presentation.js",
         "public/js/map/reference-layers.js",
-        "public/js/map/task-presets.js"
+        "public/js/map/selection-card.js",
+        "public/js/map/state.js",
+        "public/js/map/task-presets.js",
+        "public/js/map/unified.css"
       ]
     },
     {
       "type": "text_replacements",
-      "source": "data/reference/map-hide-markings-patch-20261210a.json"
+      "source": "data/reference/map-la-review-patch-20261214a.json"
     }
   ],
-  "checksum": "3e80928eacc271c7c4fc14e278e5c4609a07e2270bb7efa8d4213c5fe19d8abe"
+  "checksum": "91abd39da19c18a3cc8672bdf10730bb9a487abd4ab6984a6e850af716663fb2"
 }
