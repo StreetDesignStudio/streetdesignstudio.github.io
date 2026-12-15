@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=2';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=3';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path==='/cad/'?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
@@ -51,10 +51,10 @@
       document.title='Dynamic blocks | Street Design Studio';
       pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a> &nbsp; / &nbsp; BlockLab</div>
         <h1>Dynamic blocks</h1>
-        <p>Open the DWG in AutoCAD and copy the block reference into your plan. Select it and use the visibility grip or Properties to switch variants in place.</p>
+        <p>In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=1';
+      const script=document.createElement('script');script.src='/js/families.js?v=2';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
