@@ -1,0 +1,105 @@
+// Separate the historical multi-state drawings from the current individual catalog.
+(async () => {
+  const host=document.getElementById('families');
+  const groups={signs:'Sign series',markings:'Markings & curbs',signals:'Signals & survey',project:'Project symbols'};
+  const group=new URLSearchParams(location.search).get('dynamic');
+  const selected=Object.hasOwn(groups,group)?group:'signs';
+  const original='https://raw.githubusercontent.com/StreetDesignStudio/streetdesignstudio.github.io/6cda68131471950990e8c74d3aae45486290bc5d/public/blocklab/dwg/';
+  const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
+  const get=async url=>{
+    const r=await fetch(url,{credentials:'omit'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    return r;
+  };
+  let embedded;
+  async function bundled(name){
+    if(!embedded)embedded=get('/blocklab/').then(r=>r.text()).then(html=>{
+      const script=html.match(/<script id="studio-data" type="application\/json">([\s\S]*?)<\/script>/);
+      const data=JSON.parse(script[1]);
+      return new Map(Object.entries(data.native_meta).map(([id,m])=>[m.export_stem,data.verified_dwgs[id]]));
+    }).catch(e=>{embedded=null;throw e});
+    return Uint8Array.from(atob((await embedded).get(name)),x=>x.charCodeAt(0));
+  }
+  async function drawing(row){
+    const bytes=row.group==='markings'?await bundled(row.name):new Uint8Array(await (await get(original+row.name+'.dwg')).arrayBuffer());
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+    if(hash!==row.sha)throw Error('Drawing version mismatch');
+    return bytes;
+  }
+  function download(button,rows,zip){
+    const label=button.textContent;
+    button.onclick=async()=>{
+      button.disabled=true;
+      const status=button.nextElementSibling;
+      status.replaceChildren();
+      let current;
+      try{
+        let bytes,file;
+        if(zip){
+          if(!window.fflate)await import('/vendor/atlas/fflate.js');
+          const files={};
+          for(let i=0;i<rows.length;i+=4){
+            button.textContent='Preparing '+(i+1)+' of '+rows.length;
+            await Promise.all(rows.slice(i,i+4).map(async row=>{
+              try{files[row.name+'.dwg']=await drawing(row)}catch(error){current=row;throw error}
+            }));
+          }
+          bytes=window.fflate.zipSync(files,{level:0});
+          file='BlockLab-'+selected+'.zip';
+        }else{
+          current=rows[0];button.textContent='Checking DWG…';
+          bytes=await drawing(current);file=current.name+'.dwg';
+        }
+        const a=el('a','Save '+file);
+        a.href=URL.createObjectURL(new Blob([bytes],{type:zip?'application/zip':'application/acad'}));
+        a.download=file;status.append(a);a.click();
+        setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},120000);
+      }catch(e){
+        status.textContent=(current?.name||'ZIP')+' unavailable. '+e.message+'. Please retry.';
+      }finally{button.disabled=false;button.textContent=label}
+    };
+  }
+  try{
+    const all=await (await get('/js/block-families.json?v=1')).json();
+    const rows=all.filter(r=>r.group===selected);
+    host.innerHTML='<div class="family-tabs"></div><p class="source-note"></p><div class="family-tools"><input type="search" aria-label="Find a family or state"><div><button type="button"></button><small role="status"></small></div></div><div class="family-list"></div>';
+    for(const [id,label] of Object.entries(groups)){
+      const link=el('a',label+' · '+all.filter(row=>row.group===id).length);
+      link.href='/cad/?dynamic='+id;
+      if(id===selected)link.setAttribute('aria-current','page');
+      host.querySelector('.family-tabs').append(link);
+    }
+    host.querySelector('.source-note').textContent=selected==='markings'?
+      'BlockLab originals · Eight families have 47 visibility states in total. The limit line and STOP text use adjustable grips.':
+      'BlockLab archive · These multi-visibility drawings predate the current individual catalog. Check the selected variant against the applicable standard before use.';
+    const zip=host.querySelector('button');
+    zip.textContent='Download all '+rows.length+' DWGs (ZIP)';
+    download(zip,rows,true);
+    const list=host.querySelector('.family-list'),input=host.querySelector('input');
+    input.placeholder=selected==='signs'?'Find a series or sign code, e.g. R3-17':'Find a family or state';
+    const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+    function render(){
+      list.replaceChildren();
+      const q=normalize(input.value);
+      for(const row of rows){
+        const matches=row.states.filter(state=>normalize(state).includes(q));
+        if(!matches.length&&!normalize([row.name,row.title,row.desc,...row.controls].join(' ')).includes(q))continue;
+        const card=el('article',''),info=el('div',''),action=el('div','');
+        info.append(el('h3',row.title),el('p',row.desc));
+        const details=el('details','');
+        details.append(el('summary',row.states.length?row.states.length+' visibility states':'Adjustable grips'));
+        if(row.controls.length)details.append(el('p','Controls · '+row.controls.join(' / ')));
+        const items=el('div','');
+        for(const state of row.states)items.append(el(q&&matches.includes(state)?'mark':'span',state));
+        details.open=!!q&&matches.length>0&&matches.length<6;
+        details.append(items);info.append(details);
+        const button=el('button','Download DWG'),status=el('small','');
+        status.setAttribute('role','status');button.setAttribute('aria-label','Download DWG · '+row.title);
+        action.append(button,status);download(button,[row],false);
+        card.append(info,action);list.append(card);
+      }
+      if(!list.childElementCount)list.append(el('p','No matches in '+groups[selected]+'. Try a different collection or clear the search.'));
+    }
+    input.oninput=render;render();
+  }catch{host.innerHTML='Family list unavailable. <a href="">Reload the collection</a>.'}
+})();

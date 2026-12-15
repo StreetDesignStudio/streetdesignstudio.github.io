@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=1';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=2';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path==='/cad/'?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
@@ -47,14 +47,31 @@
     root.classList.add('landing');
     document.title=(cad?'CAD blocks':'Design library')+' | Street Design Studio';
     const pane=document.createElement('div');pane.id='library-home';
+    if(cad&&params.has('dynamic')){
+      document.title='Dynamic blocks | Street Design Studio';
+      pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a> &nbsp; / &nbsp; BlockLab</div>
+        <h1>Dynamic blocks</h1>
+        <p>Open the DWG in AutoCAD and copy the block reference into your plan. Select it and use the visibility grip or Properties to switch variants in place.</p>
+        <div id="families">Loading families…</div>`;
+      main.prepend(pane);
+      const script=document.createElement('script');script.src='/js/families.js?v=1';
+      script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
+      document.head.append(script);return;
+    }
+    const feature=`<div class="dynamic-feature"><div class="eyebrow">BlockLab &nbsp; / &nbsp; 42 families</div>
+      <h2>Dynamic blocks</h2><p>Place one block, then switch sign codes or marking styles in AutoCAD. For example, the R3 family includes 74 variants.</p>
+      <div><a href="/cad/?dynamic=signs">15 sign series</a><a href="/cad/?dynamic=markings">Markings &amp; curbs</a><a href="/cad/?dynamic=signals">Signals &amp; survey</a><a href="/cad/?dynamic=project">Project symbols</a></div></div>`;
     pane.innerHTML=`<div class="eyebrow">Southern California &nbsp; / &nbsp; ${cad?'CAD repository':'Internal library'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
-      ${cad?'<p>Choose a collection to preview a block or download the original DWG.</p>':'<form action="/search/" role="search"><input type="search" name="q" required aria-label="Search library" placeholder="Search by code, drawing number or topic"><button>Search</button></form>'}
+      ${cad?'<p>Browse dynamic families or download individual drawings from the current catalog.</p>':'<form action="/search/" role="search"><input type="search" name="q" required aria-label="Search library" placeholder="Search by code, drawing number or topic"><button>Search</button></form>'}
+      ${cad?feature+'<h2>Individual DWGs</h2>':''}
       <div class="collections">${cards.map(([name,url,desc])=>`<a href="${url}"><strong>${name} <span>↗</span></strong>${desc}</a>`).join('')}</div>
+      ${cad?'':'<div class="featured-pair">'+feature}
       <section><div><div class="eyebrow">Sign legend creator</div><h2>Build a sign legend</h2>
       <p>Select signs and sizes, set the table layout, then export a DWG or PDF.</p>
       <a href="/signs/?legend=1">Create a legend</a><a href="/signs/?import=1">Import PDF or screenshot</a></div>
       <div class="faces" aria-hidden="true">${['R1-1','W11-2','R3-17'].map(code=>`<figure><img src="/signs/${code}.svg" alt=""><figcaption>${code}</figcaption></figure>`).join('')}</div></section>
+      ${cad?'':'</div>'}
       <nav aria-label="Reference shortcuts">${choices(cad?[['Review block cart','/markings/cad/?cart=1'],['Browse sign faces','/signs/']]:refs)}</nav>`;
     main.prepend(pane);
   }
@@ -74,11 +91,15 @@
     if(path==='/'||path==='/cad/')landing(path==='/cad/');
     if(catalog){
       const store=$('.cad-store');
-      if(store)store.innerHTML=`<nav aria-label="Block collections" class="collections-nav">${choices(categories)}</nav>`;
+      if(store)store.innerHTML=`<nav aria-label="Block collections" class="collections-nav">${choices([['Dynamic blocks','/cad/?dynamic='+path.split('/')[1]],...categories])}</nav>`;
     }
     if(path==='/regions/')document.querySelectorAll('.county-group details').forEach(group=>{if(!group.querySelector('a:not([href^="/map/"])'))group.hidden=true});
     if(path==='/guides/'){
       const intro=$('.sds-hub-intro');if(intro)intro.innerHTML='<nav class="collections-nav">'+choices([['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']])+'</nav>';
+    }
+    if(path==='/signs/'){
+      const link=document.createElement('a');link.href='/cad/?dynamic=signs';link.textContent='Dynamic sign series';
+      $('.sign-chart-actions')?.append(link);
     }
     if(path==='/signs/'||path==='/guides/'){
       const title=path==='/guides/'?'Standards':legend?'Sign legend creator':'Sign library';
