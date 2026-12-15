@@ -1,32 +1,32 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "93da65a8defa312af59d10fef479445882654d5e",
-  "purpose": "Present standards, signs, sign legend creator and original CAD block collections in a shared internal library.",
+  "baseline_commit": "6cda68131471950990e8c74d3aae45486290bc5d",
+  "purpose": "Feature the original BlockLab dynamic sign, marking and symbol families beside current individual drawings.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "89dfeafc1252f0cf212806db666bde51de7fcf546a5de05f294b2814cc8a986b",
+      "before": "a1b32f36f0cbf43556c22dd26df10846725a5bd62f883fd9387daa54669bc36b",
       "after": "$manifest"
     },
-    "astro.config.mjs": {
-      "before": "baa72dc97762631338a37f0579b8e73460c57ebf1316f7ec138e0d413eaea8ab",
-      "after": "956bc320ae949c11669bec376eabe41c1f244820b770557e16b8862de9f8cf3b"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "097cea98a4eb5580e3828654af4ab10db625a79e1648f2ad6b4683495533db51",
-      "after": "66e271ea38f15e2c353827d274b56f8b80c1c8e2a3b5b0b77cd99af25c3f7276"
-    },
     "public/js/library.css": {
-      "before": null,
-      "after": "a028a1f1a6c173cf3a99a7565eca4fa8de3a4f263f1aac94050ab81c02cad03b"
+      "before": "a028a1f1a6c173cf3a99a7565eca4fa8de3a4f263f1aac94050ab81c02cad03b",
+      "after": "71d83633279321d7d0af873bbdfd2d3bfb195cf952807847c8003b2be519705a"
     },
     "public/js/library.js": {
+      "before": "8996a47ea5ca74c6f2d7ad5aff4c7a0e80464d0b24477ebd8f3de259eac6f14e",
+      "after": "1f902df1059259e7665a1403904a43d692327e067e2ccf8a2785035df53e76a0"
+    },
+    "public/js/families.js": {
       "before": null,
-      "after": "8996a47ea5ca74c6f2d7ad5aff4c7a0e80464d0b24477ebd8f3de259eac6f14e"
+      "after": "d8e7a6350b71c647f8f01f21a2b946960c25f708e05ce3d0c1a78f9bce898197"
+    },
+    "public/js/block-families.json": {
+      "before": null,
+      "after": "90c1182b750af9012eb9f3a1644c9a230322da282feb33076faad9365e932e76"
     },
     "public/js/search.js": {
-      "before": "ffbc62d9f68279fe09df5ca69a86f3784c7593b3dae38974afa81e4dba602830",
-      "after": "a1205fd77bb7be676b8dd39d8aff602abb8be436524410f4a29e76dfa78c522e"
+      "before": "a1205fd77bb7be676b8dd39d8aff602abb8be436524410f4a29e76dfa78c522e",
+      "after": "2490c0891e11e74455c1ba2120dc26c5804dd7588bdd661d9277ca38f531b57a"
     }
   },
   "operations": [
@@ -35,12 +35,11 @@
       "paths": [
         "public/js/library.css",
         "public/js/library.js",
+        "public/js/families.js",
+        "public/js/block-families.json",
         "public/js/search.js"
       ]
-    },
-    {
-      "type": "library_shell"
     }
   ],
-  "checksum": "0363bcad197be643575f443b388d387e5b67555bda947a9868f2d6b7956ed0bb"
+  "checksum": "177c6e8c72719d94ff8d02ad83e5dbfc1c4f26f7ce9d2a5b33e1781e038d0ae5"
 }
