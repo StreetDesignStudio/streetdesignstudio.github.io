@@ -747,6 +747,28 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'library_shell':
+            # Only insert the presentation bootstrap on Starlight documents.
+            # Standalone development apps and all binary files stay byte-identical.
+            for asset in ('js/library.js', 'js/library.css'):
+                source = checked_source(repo, manifest, 'public/' + asset)
+                require((destination / asset).read_bytes() == source.read_bytes(),
+                        'Library runtime was not staged')
+            marker = b'<script src="/js/library.js?v=1"></script>'
+            updated = set()
+            for path in sorted(original_paths):
+                if not path.endswith('.html'):
+                    continue
+                content = (destination / path).read_bytes()
+                if b'src="/js/site.js' not in content:
+                    continue
+                require(content.count(b'</head>') == 1 and marker not in content,
+                        'Ambiguous library document head: ' + path)
+                write(path, content.replace(b'</head>', marker + b'</head>'))
+                updated.add(path)
+            require({'index.html', 'cad/index.html', 'guides/index.html', 'signs/index.html',
+                     'signs/cad/index.html', 'signals/cad/index.html', 'markings/cad/index.html',
+                     'search/index.html'} <= updated, 'Missing library entry point')
         elif kind == 'retire_public':
             for path in operation['paths']:
                 space = next((n for n in RETIRABLE if path.startswith('public/' + n + '/')), None)
