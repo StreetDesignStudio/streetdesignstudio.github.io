@@ -1,32 +1,200 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "6cda68131471950990e8c74d3aae45486290bc5d",
-  "purpose": "Feature the original BlockLab dynamic sign, marking and symbol families beside current individual drawings.",
+  "baseline_commit": "bd26b362b19bc2b9809075594a9132bf56a9a388",
+  "purpose": "Interactive CAD visibility previews for all 42 BlockLab families, preserving original DWGs.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "a1b32f36f0cbf43556c22dd26df10846725a5bd62f883fd9387daa54669bc36b",
+      "before": "cdc7922f7dba31101bfe44eab90141b231042f1e0a184c9314344b2ec73b46c1",
       "after": "$manifest"
     },
+    "pipeline/build_family_previews.mjs": {
+      "before": null,
+      "after": "425fd35030953f10c9e63509d9384c118a7ed8a9bf1b3debc73d23fe8db651cf"
+    },
     "public/js/library.css": {
-      "before": "a028a1f1a6c173cf3a99a7565eca4fa8de3a4f263f1aac94050ab81c02cad03b",
-      "after": "71d83633279321d7d0af873bbdfd2d3bfb195cf952807847c8003b2be519705a"
+      "before": "71d83633279321d7d0af873bbdfd2d3bfb195cf952807847c8003b2be519705a",
+      "after": "57ec1172589810a4e8d6daa3dc9b977d5e5d07c0317e623d6070a23be173570c"
     },
     "public/js/library.js": {
-      "before": "8996a47ea5ca74c6f2d7ad5aff4c7a0e80464d0b24477ebd8f3de259eac6f14e",
-      "after": "1f902df1059259e7665a1403904a43d692327e067e2ccf8a2785035df53e76a0"
+      "before": "1f902df1059259e7665a1403904a43d692327e067e2ccf8a2785035df53e76a0",
+      "after": "ca5e650b37c6d0ff70251196342fe2a99e1f35e31ea5ab5220e8a735743faa72"
     },
     "public/js/families.js": {
-      "before": null,
-      "after": "d8e7a6350b71c647f8f01f21a2b946960c25f708e05ce3d0c1a78f9bce898197"
+      "before": "d8e7a6350b71c647f8f01f21a2b946960c25f708e05ce3d0c1a78f9bce898197",
+      "after": "0f9c740498e0763c0987b8e8c6192a000ed09c908203c4b40432566be20f47d0"
     },
-    "public/js/block-families.json": {
+    "public/js/family-view.js": {
       "before": null,
-      "after": "90c1182b750af9012eb9f3a1644c9a230322da282feb33076faad9365e932e76"
+      "after": "3ab0518ab61f0fa986675c781e2ffe608302ef5333c36167840b5060107e3133"
     },
-    "public/js/search.js": {
-      "before": "a1205fd77bb7be676b8dd39d8aff602abb8be436524410f4a29e76dfa78c522e",
-      "after": "2490c0891e11e74455c1ba2120dc26c5804dd7588bdd661d9277ca38f531b57a"
+    "public/js/family-plots/DYNBLK-ARROW-LT.json.gz": {
+      "before": null,
+      "after": "58c6fd83ff63d1ed53c9117823bcfbc02b1da2ec809a69e103b4c40e0ffc5e57"
+    },
+    "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz": {
+      "before": null,
+      "after": "4e5a5427ea119a6046545f35921432017c32230d64e7778a43636c1ac80a426f"
+    },
+    "public/js/family-plots/DYNBLK-BSYM-PRE.json.gz": {
+      "before": null,
+      "after": "bb1b69c528fb3d3051e856ca97ea776fe644ac81c7ab3540fb48934664b989bc"
+    },
+    "public/js/family-plots/DYNBLK-CALM-YLD.json.gz": {
+      "before": null,
+      "after": "1e3bf1bd11e1ac32d70b776cb3434a3112fc8892e81acb22eb9ff0997dcff293"
+    },
+    "public/js/family-plots/DYNBLK-CHEV-WHT.json.gz": {
+      "before": null,
+      "after": "d787043ce89fb4039a72f1dec66867c57fd058f5e10333ffd5c7f1876aa6e77e"
+    },
+    "public/js/family-plots/DYNBLK-CSTOP-POST.json.gz": {
+      "before": null,
+      "after": "b178659ced0f481d188a5b13a16e8540ef5325adc6d52b0c16df9434cac40062"
+    },
+    "public/js/family-plots/DYNBLK-DRV-ANNOT.json.gz": {
+      "before": null,
+      "after": "dfa9814b54e0926216ed8ce63f786e6a81d67591776cb8a365d0b8d2dec17390"
+    },
+    "public/js/family-plots/DYNBLK-DRV-DETECTORS.json.gz": {
+      "before": null,
+      "after": "ec7d96517e92bda8c22efeb7b84bf3377ad12595a40206d00cac06645b90f495"
+    },
+    "public/js/family-plots/DYNBLK-DRV-MARKINGS.json.gz": {
+      "before": null,
+      "after": "f5f57eccc8072edbc2811edc3ca592ce4ad9a6a0b247826eb66b971f2ddf6749"
+    },
+    "public/js/family-plots/DYNBLK-DRV-SIG-HEADS.json.gz": {
+      "before": null,
+      "after": "6f296bf74dc1d4803d4cd43502c491731236b4eb6f2dd1436b69ea163f93a352"
+    },
+    "public/js/family-plots/DYNBLK-DRV-SIG-POLES.json.gz": {
+      "before": null,
+      "after": "169a375b316be57f41c829b41981921188fa6c31a796f463b743a84f440c9a6f"
+    },
+    "public/js/family-plots/DYNBLK-DRV-SIGNS.json.gz": {
+      "before": null,
+      "after": "1b8710c4cbcc07e8321a029940e4abb24169f54bfce3874b7e3acf74ede762d7"
+    },
+    "public/js/family-plots/DYNBLK-DRV-SITE-UTIL.json.gz": {
+      "before": null,
+      "after": "54aac3e88f42dfcfda4a3bd8fe7ea4a3291eac49a980eb23c7171a2bde1d19ab"
+    },
+    "public/js/family-plots/DYNBLK-HOV-DIAM.json.gz": {
+      "before": null,
+      "after": "93ac08dc564dbb5cb9b4e337a3ec082904eb61938cc7b12ea9757ffd878a1848"
+    },
+    "public/js/family-plots/DYNBLK-SDS-ANNOT.json.gz": {
+      "before": null,
+      "after": "1c675c242b27e3c2062df2eb9d3c85b3e724f7837b925b4df29e8692235a32b5"
+    },
+    "public/js/family-plots/DYNBLK-SDS-CABINETS.json.gz": {
+      "before": null,
+      "after": "cd432b6a865d80c039236b569c3da987a4a65f2a9e793cf13b67392bef2fc76a"
+    },
+    "public/js/family-plots/DYNBLK-SDS-DETECTION.json.gz": {
+      "before": null,
+      "after": "e6e5eb3fd120bb19880cc03e88468a1aa839de2288ea998c3490b113d03f2d0b"
+    },
+    "public/js/family-plots/DYNBLK-SDS-HEADS.json.gz": {
+      "before": null,
+      "after": "9b43b73cd76abe5ab89f4d725bda656a27fb856715b34f365f6d7025ca711852"
+    },
+    "public/js/family-plots/DYNBLK-SDS-LIGHTING.json.gz": {
+      "before": null,
+      "after": "fc173f2552cfa38f0f0ecedd1ae5f25bf704c0fee27dc8c69e5f0ba341f9f4a3"
+    },
+    "public/js/family-plots/DYNBLK-SDS-OVERHEAD.json.gz": {
+      "before": null,
+      "after": "8498edbc6550fcff7f4c41f9429b51be6f538775eab5428d606927196f21bc39"
+    },
+    "public/js/family-plots/DYNBLK-SDS-POLES.json.gz": {
+      "before": null,
+      "after": "a3edfba7903278032dbf88ab08966cc09cffccb19d0cfeef87ecc695ea0954ea"
+    },
+    "public/js/family-plots/DYNBLK-SDS-SIGNPOSTS.json.gz": {
+      "before": null,
+      "after": "1877173d4e220524fe3eee33627405220794d8168eba107e7a3cba0c3a1ebc30"
+    },
+    "public/js/family-plots/DYNBLK-SDS-SITE.json.gz": {
+      "before": null,
+      "after": "f33da0ee1048e9f6e64f27d7e0e59c094ea18934fd8de0d15fbcd9f53e3e539c"
+    },
+    "public/js/family-plots/DYNBLK-SDS-SURVEY.json.gz": {
+      "before": null,
+      "after": "70ee2eaaae460af8e81f077a643a84af8a880db03a28dae1e75401aa7ab04fb1"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-GUIDE-D.json.gz": {
+      "before": null,
+      "after": "034ee1967048f90aafa862230411a43e905dba50bf8bb3f314fca1aa19753d35"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-GUIDE-M.json.gz": {
+      "before": null,
+      "after": "a8c41560d793c4bb039f0cd3fbff5df8455842aade9d91599233324affea57d2"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-LOCAL.json.gz": {
+      "before": null,
+      "after": "3877217a933182af6dac66f435b6cfe9b6a3e2b31953c1e1ce051271a7539e56"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-OM.json.gz": {
+      "before": null,
+      "after": "8a65e3b95c2ad5dfa92b615ae31e4c73dc60c3d3bc23cd29340805c7da6e924b"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R1-R2.json.gz": {
+      "before": null,
+      "after": "25e018ce265bcbd2e89469c3244e893717ca1814c82a6307303c4aaef4aa7a62"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R11-CA.json.gz": {
+      "before": null,
+      "after": "55c19cd0c791b74ff68d200421d21a73922e1003c04ede275a71341d5b53d160"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R3.json.gz": {
+      "before": null,
+      "after": "f6e2bf46c4189cece590f2e2adc0b1e42d8abc24294eec2592747f03e301446d"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R4-R6.json.gz": {
+      "before": null,
+      "after": "36c80a7a63e598dcb42ae65cf3879f9d92d9c5d1177eca0ac34fa042e16c1889"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R7-R8.json.gz": {
+      "before": null,
+      "after": "2043bbac49f11f9a7f66a5d0d71fffa968f2cba86a733947770cbd3044e0013c"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-R9-R10.json.gz": {
+      "before": null,
+      "after": "cfecd91ccd85a948cf6a554732f37a28ae7d218cf8dfbffbcd90b8ca49f27d7a"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-SCHOOL.json.gz": {
+      "before": null,
+      "after": "e865e0c5a43e4adc54beb0b63ee925ff8ce1c6f31305ff486a36e6334bffb84a"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-TTC.json.gz": {
+      "before": null,
+      "after": "d9c35c151810e82e242d99ea84bde764ed0a0348a3768ce21171cfaead6559e3"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-W1-W4.json.gz": {
+      "before": null,
+      "after": "39a18c74a981c7a1ac39af4ea7c6035767a876bc0cd7899f7958b7a73bffa7d8"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-W11-W16.json.gz": {
+      "before": null,
+      "after": "36ae482d88e23d3d09876e48abb288cb68df8efbe09d21a5aaa84e73750a2a9a"
+    },
+    "public/js/family-plots/DYNBLK-SIGN-W5-W10.json.gz": {
+      "before": null,
+      "after": "2a16de7ae4c2c79c4102b186e715978064fdff163867fddb81ef8b833f6d9004"
+    },
+    "public/js/family-plots/DYNBLK-STOP-BAR.json.gz": {
+      "before": null,
+      "after": "c47306a1decaafab2c3f7786e3bda8dbe09bfb2c452741ede6f668670a135143"
+    },
+    "public/js/family-plots/DYNBLK-TXT-STOP.json.gz": {
+      "before": null,
+      "after": "6751bede9f869fec5eefd618d4766aa74d1a3b16a3004d9969b62c33d0514988"
+    },
+    "public/js/family-plots/DYNBLK-XWALK-CONT.json.gz": {
+      "before": null,
+      "after": "05847d6772c497949b7d6fc1e39dcddbb7ce678204984c7273e9df027dad97e3"
     }
   },
   "operations": [
@@ -36,10 +204,51 @@
         "public/js/library.css",
         "public/js/library.js",
         "public/js/families.js",
-        "public/js/block-families.json",
-        "public/js/search.js"
+        "public/js/family-view.js",
+        "public/js/family-plots/DYNBLK-ARROW-LT.json.gz",
+        "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz",
+        "public/js/family-plots/DYNBLK-BSYM-PRE.json.gz",
+        "public/js/family-plots/DYNBLK-CALM-YLD.json.gz",
+        "public/js/family-plots/DYNBLK-CHEV-WHT.json.gz",
+        "public/js/family-plots/DYNBLK-CSTOP-POST.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-ANNOT.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-DETECTORS.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-MARKINGS.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-SIG-HEADS.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-SIG-POLES.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-SIGNS.json.gz",
+        "public/js/family-plots/DYNBLK-DRV-SITE-UTIL.json.gz",
+        "public/js/family-plots/DYNBLK-HOV-DIAM.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-ANNOT.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-CABINETS.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-DETECTION.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-HEADS.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-LIGHTING.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-OVERHEAD.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-POLES.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-SIGNPOSTS.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-SITE.json.gz",
+        "public/js/family-plots/DYNBLK-SDS-SURVEY.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-GUIDE-D.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-GUIDE-M.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-LOCAL.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-OM.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R1-R2.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R11-CA.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R3.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R4-R6.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R7-R8.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-R9-R10.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-SCHOOL.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-TTC.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-W1-W4.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-W11-W16.json.gz",
+        "public/js/family-plots/DYNBLK-SIGN-W5-W10.json.gz",
+        "public/js/family-plots/DYNBLK-STOP-BAR.json.gz",
+        "public/js/family-plots/DYNBLK-TXT-STOP.json.gz",
+        "public/js/family-plots/DYNBLK-XWALK-CONT.json.gz"
       ]
     }
   ],
-  "checksum": "177c6e8c72719d94ff8d02ad83e5dbfc1c4f26f7ce9d2a5b33e1781e038d0ae5"
+  "checksum": "311fffd1d8b30745fbadff8f0ecf401f4cea6155221dc4e411415951b9d03800"
 }

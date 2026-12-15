@@ -78,7 +78,10 @@
     const list=host.querySelector('.family-list'),input=host.querySelector('input');
     input.placeholder=selected==='signs'?'Find a series or sign code, e.g. R3-17':'Find a family or state';
     const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const viewer=await import('/js/family-view.js?v=1').catch(()=>null);
+    let dispose=[];
     function render(){
+      dispose.forEach(fn=>fn());dispose=[];
       list.replaceChildren();
       const q=normalize(input.value);
       for(const row of rows){
@@ -86,20 +89,24 @@
         if(!matches.length&&!normalize([row.name,row.title,row.desc,...row.controls].join(' ')).includes(q))continue;
         const card=el('article',''),info=el('div',''),action=el('div','');
         info.append(el('h3',row.title),el('p',row.desc));
-        const details=el('details','');
-        details.append(el('summary',row.states.length?row.states.length+' visibility states':'Adjustable grips'));
-        if(row.controls.length)details.append(el('p','Controls · '+row.controls.join(' / ')));
-        const items=el('div','');
-        for(const state of row.states)items.append(el(q&&matches.includes(state)?'mark':'span',state));
-        details.open=!!q&&matches.length>0&&matches.length<6;
-        details.append(items);info.append(details);
+        if(row.controls.length){
+          const details=el('details','');
+          details.append(el('summary','AutoCAD controls'),el('p',row.controls.join(' / ')));
+          info.append(details);
+        }
+        if(viewer){
+          const initial=matches.find(name=>normalize(name)===q)||matches[0]||row.states[0];
+          card.append(info);dispose.push(viewer.mount(card,row,initial));
+        }else info.append(el('p','Preview unavailable. Reload to try again.'));
         const button=el('button','Download DWG'),status=el('small','');
         status.setAttribute('role','status');button.setAttribute('aria-label','Download DWG · '+row.title);
         action.append(button,status);download(button,[row],false);
-        card.append(info,action);list.append(card);
+        info.append(action);if(!viewer)card.append(info);list.append(card);
       }
       if(!list.childElementCount)list.append(el('p','No matches in '+groups[selected]+'. Try a different collection or clear the search.'));
     }
+    const note=el('p','Switch states to preview a variant. Each DWG includes the entire family.');
+    note.className='plot-note';list.before(note);
     input.oninput=render;render();
   }catch{host.innerHTML='Family list unavailable. <a href="">Reload the collection</a>.'}
 })();
