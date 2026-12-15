@@ -1,96 +1,46 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b0d4f3af2deda1e79f03e96025f662926a64f4be",
-  "purpose": "Separate local intersection inspection from the public map. Preserve projected CAD coordinates and curves on maps and sheets.",
+  "baseline_commit": "93da65a8defa312af59d10fef479445882654d5e",
+  "purpose": "Present standards, signs, sign legend creator and original CAD block collections in a shared internal library.",
   "changes": {
-    "data/reference/map-public-patch-20261214d.json": {
-      "before": null,
-      "after": "81761be4a92a79c3e858cc883b73f5fb7e55131a8674e6e4ab9abe534007d1b3"
-    },
     "data/reference/targeted-release.json": {
-      "before": "86abb0083ef291a28ca41518bdf937674826d9e9cf827fed32f4a91607a77dd5",
+      "before": "89dfeafc1252f0cf212806db666bde51de7fcf546a5de05f294b2814cc8a986b",
       "after": "$manifest"
     },
-    "docs/quality/la-intersections-20261214.md": {
-      "before": "00896137ee8445ac74e63bd0ab7684af77278a561fa66ff9d23d052a684568a9",
-      "after": "f0ee1ec9b08b5c1ddb65bff3f0bb86784b4be1a5e28dd9a40b0dc8e102fcb58b"
+    "astro.config.mjs": {
+      "before": "baa72dc97762631338a37f0579b8e73460c57ebf1316f7ec138e0d413eaea8ab",
+      "after": "956bc320ae949c11669bec376eabe41c1f244820b770557e16b8862de9f8cf3b"
     },
-    "pipeline/serve_la_review.py": {
+    "pipeline/targeted_publish.py": {
+      "before": "097cea98a4eb5580e3828654af4ab10db625a79e1648f2ad6b4683495533db51",
+      "after": "66e271ea38f15e2c353827d274b56f8b80c1c8e2a3b5b0b77cd99af25c3f7276"
+    },
+    "public/js/library.css": {
       "before": null,
-      "after": "46a9aa406130fb4462c5b18d758b4425b9d39c03e12ec3963b463db9bd84bab0"
+      "after": "a028a1f1a6c173cf3a99a7565eca4fa8de3a4f263f1aac94050ab81c02cad03b"
     },
-    "pipeline/test_la_review_browser.py": {
-      "before": "ba390608b28eca76e7683183d07500f2829c6eb6679479564f1f2e569a666d10",
-      "after": "857b8e79f03a721bef8829f5a5a8f313d6b3a7ff149c91cc4fd708f1391a11af"
+    "public/js/library.js": {
+      "before": null,
+      "after": "8996a47ea5ca74c6f2d7ad5aff4c7a0e80464d0b24477ebd8f3de259eac6f14e"
     },
-    "pipeline/test_map_cad_writer.mjs": {
-      "before": "caf3ec8ced3d6924678145653ad8449a2a1b58ea35f16233e03c79b095f54ee7",
-      "after": "92cf18a0fc277576a0a14acd070c91e5805025fbc4cfdfc7261d2eba04ce611d"
-    },
-    "pipeline/test_map_la_scope.mjs": {
-      "before": "687d7f5d337406e7ef83452de6fac294e9c352df4baf18c25668b013c82e7933",
-      "after": "ce0bc3cf4c3149adb510887375b2c466caa3264e224f72c7805dc5b0cf57c0c1"
-    },
-    "pipeline/test_map_pilot_hold.mjs": {
-      "before": "9e24fedcb0c91fdcb17b1360b2b51e6b4c1c0f8484a04772848bd67e1b6af91d",
-      "after": "233e561f3f502f782f6972330aa6b6ba52980383b8f98a7f071fd08000cfd209"
-    },
-    "public/js/map/cad-export-worker.js": {
-      "before": "b25234433397d5f048dc99c8dbe7f35dc256d73daa5dc606b82d17c9d337630f",
-      "after": "39b7fc3bf0490552c60f0e49596d3849c2a86cfadd7f9f099397e57744d10739"
-    },
-    "public/js/map/cad-export.js": {
-      "before": "649ebe5ea31845113d50d017476b7bb4908b2b2c286c66fe688260b9edaa48e7",
-      "after": "34cad1f24751628583af2db03dce31dcc8d1134cf6fa37382f57469f9834d523"
-    },
-    "public/js/map/cad-writer.js": {
-      "before": "b7179806c60c7874f3fcb1131be2b6d7eb332702cea7f03ad4eb089a15b4ccba",
-      "after": "d9bbf5809953b12e1784a3dc693b9068e6245bbf0d9dd01cd5bb339e6ba5cb0a"
-    },
-    "public/js/map/la-scope.js": {
-      "before": "b784e7a50fe6d17ab54494d43ff0b128118cb0ae4c8472a53e8a1498016f221b",
-      "after": "b0c8c02cb4ec6779779b119b4adef0ea924a0d023d58a9fa198145a09a844a88"
-    },
-    "public/js/map/main.js": {
-      "before": "a9bb6afa9406c6bcc93ef4aa2d12efc9cb71790de31915501f894bed491391b5",
-      "after": "53fbf069b12f86a68d04d0c63ab9de450ecb4dc50fc8d44c72b285bd1ffef7fa"
-    },
-    "public/js/map/sheet-dxf.js": {
-      "before": "f9705147fc9528398f3797a649e46c56d4d44be603f1377b155b56f93a7a124f",
-      "after": "12ee2c2aea5f23186230a607811fe127244f02b17342a214d4165108518dc477"
-    },
-    "public/js/map/sheet-layout.js": {
-      "before": "638b13fefb6f22194ae4cd4a43136e996f0256a0113c15e4a5684ac668794122",
-      "after": "58c5c768c9e2b4871fea7d5ab74d2e13effb51cd0901dc4b2d65a3fa8153286b"
-    },
-    "public/poc/index.html": {
-      "before": "fe7a73110920a45a6e20b3ca95c6125793c5fe42eb98fbe60e14ccb562415b64",
-      "after": "5fa1e59951a93fe8e9628c536d520a14355dec2f1e381d29fffdf7ea5fab290b"
-    },
-    "src/map/unified.html": {
-      "before": "6bd343df29046dd0b1f922b5e5d95e5888f8d1efac0583b1c07e9924067bfab6",
-      "after": "73266f07badd4197d56f9ccf07bb0bc0d01f4c7f3d4ba44c117637daa364ec83"
+    "public/js/search.js": {
+      "before": "ffbc62d9f68279fe09df5ca69a86f3784c7593b3dae38974afa81e4dba602830",
+      "after": "a1205fd77bb7be676b8dd39d8aff602abb8be436524410f4a29e76dfa78c522e"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/map/cad-export-worker.js",
-        "public/js/map/cad-export.js",
-        "public/js/map/cad-writer.js",
-        "public/js/map/la-scope.js",
-        "public/js/map/main.js",
-        "public/js/map/sheet-dxf.js",
-        "public/js/map/sheet-layout.js",
-        "public/poc/index.html"
+        "public/js/library.css",
+        "public/js/library.js",
+        "public/js/search.js"
       ]
     },
     {
-      "type": "text_replacements",
-      "source": "data/reference/map-public-patch-20261214d.json"
+      "type": "library_shell"
     }
   ],
-  "checksum": "b5644685b2f7e2c17513bad8ea6373301d42b65786eb5bf2f906d69bc8470b8b"
+  "checksum": "0363bcad197be643575f443b388d387e5b67555bda947a9868f2d6b7956ed0bb"
 }

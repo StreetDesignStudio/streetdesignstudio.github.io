@@ -173,6 +173,7 @@
     const seenUrls = new Set();
     const pool=(!scope||scope==='Signs')&&signIds.has(id)?signIds.get(id):records;
     for (const record of pool) {
+      if (window.sdsLibraryExcludes?.(record.url)) continue;
       if (window.SSSAgency && !window.SSSAgency.inScope(record.url)) continue;
       if (issuer && !window.SSSAgency.inScope(record.url,issuer))continue;
       if (scope && scope !== record.tag) continue;
@@ -205,6 +206,7 @@
       const qPhrase = clean(query);
       for (const item of curatedTasks) {
         const fullUrl = base + item.url;
+        if (window.sdsLibraryExcludes?.(fullUrl)) continue;
         if (seenUrls.has(fullUrl)) continue;
         if (window.SSSAgency && !window.SSSAgency.inScope(fullUrl)) continue;
         if (issuer && !window.SSSAgency.inScope(fullUrl, issuer)) continue;
@@ -443,6 +445,7 @@
     for (const hit of rows) {
       const url = new URL(hit.url, location.href);
       if (window.SSSAgency?.active && !window.SSSAgency.inScope(url.href)) continue;
+      if (window.sdsLibraryExcludes?.(url.href)) continue;
       if (seen.has(url.href)) continue;
       seen.add(url.href);
       const item = document.createElement('li'), a = document.createElement('a'), label = document.createElement('small');
