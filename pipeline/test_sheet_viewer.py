@@ -153,9 +153,24 @@ with TemporaryDirectory() as temp:
         field.send_keys('no such engineering phrase')
         assert 'No matching sections' in browser.find_element(By.ID,'boe-count').text
         browser.get(base+'search/?q=BOE+E+664.12')
-        storage=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#standards-results li a'))
-        assert storage.get_attribute('href').endswith('#e-664-12'), storage.text
-        storage.click()
+        # The results list re-renders as the search index loads, so read the first result afresh each time
+        # until it settles; a link replaced mid-read is read again rather than failing the run.
+        def first_result(d):
+            try:
+                link=d.find_element(By.CSS_SELECTOR,'#standards-results li a')
+                return link.get_attribute('href') and link
+            except StaleElementReferenceException:
+                return False
+        def settled(d):
+            link=first_result(d)
+            return link and link.get_attribute('href').endswith('#e-664-12') and link
+        steady=WebDriverWait(browser,15,ignored_exceptions=[StaleElementReferenceException])
+        try:
+            steady.until(settled)
+        except Exception:
+            link=first_result(browser)
+            raise AssertionError(link.text if link else 'no search results') from None
+        steady.until(lambda d:(lambda a:a and (a.click() or True))(settled(d)))
         assert browser.find_element(By.ID,'e-664-12').text == 'E 664.12 Storage Length'
         boe_page=browser.current_url.split('#')[0]
         for width, menu in [(1280,'starlight-toc'),(390,'mobile-starlight-toc')]:
