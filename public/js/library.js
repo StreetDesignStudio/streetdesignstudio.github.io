@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=3';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=4';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path==='/cad/'?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
@@ -51,16 +51,16 @@
       document.title='Dynamic blocks | Street Design Studio';
       pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a> &nbsp; / &nbsp; BlockLab</div>
         <h1>Dynamic blocks</h1>
-        <p>In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.</p>
+        <p>${params.get('dynamic')==='markings'?'Preview a style, then edit its dimensions, spacing and hatch pattern.':'In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.'}</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=2';
+      const script=document.createElement('script');script.src='/js/families.js?v=3';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
     const feature=`<div class="dynamic-feature"><div class="eyebrow">BlockLab &nbsp; / &nbsp; 42 families</div>
       <h2>Dynamic blocks</h2><p>Place one block, then switch sign codes or marking styles in AutoCAD. For example, the R3 family includes 74 variants.</p>
-      <div><a href="/cad/?dynamic=signs">15 sign series</a><a href="/cad/?dynamic=markings">Markings &amp; curbs</a><a href="/cad/?dynamic=signals">Signals &amp; survey</a><a href="/cad/?dynamic=project">Project symbols</a></div></div>`;
+      <div><a href="/cad/?dynamic=signs">15 sign series</a><a href="/cad/?dynamic=markings">Edit markings &amp; curbs</a><a href="/cad/?dynamic=signals">Signals &amp; survey</a><a href="/cad/?dynamic=project">Project symbols</a></div></div>`;
     pane.innerHTML=`<div class="eyebrow">Southern California &nbsp; / &nbsp; ${cad?'CAD repository':'Internal library'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
       ${cad?'<p>Browse dynamic families or download individual drawings from the current catalog.</p>':'<form action="/search/" role="search"><input type="search" name="q" required aria-label="Search library" placeholder="Search by code, drawing number or topic"><button>Search</button></form>'}
@@ -91,7 +91,7 @@
     if(path==='/'||path==='/cad/')landing(path==='/cad/');
     if(catalog){
       const store=$('.cad-store');
-      if(store)store.innerHTML=`<nav aria-label="Block collections" class="collections-nav">${choices([['Dynamic blocks','/cad/?dynamic='+path.split('/')[1]],...categories])}</nav>`;
+      if(store)store.innerHTML=`<nav aria-label="Block collections" class="collections-nav">${choices([[path.startsWith('/markings/')?'Edit dynamic markings':'Dynamic blocks','/cad/?dynamic='+path.split('/')[1]],...categories])}</nav>`;
     }
     if(path==='/regions/')document.querySelectorAll('.county-group details').forEach(group=>{if(!group.querySelector('a:not([href^="/map/"])'))group.hidden=true});
     if(path==='/guides/'){
