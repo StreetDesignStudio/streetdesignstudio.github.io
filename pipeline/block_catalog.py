@@ -30,8 +30,19 @@ COLUMNS = [('Block', 26), ('Description', 60), ('Discipline', 18), ('Group', 26)
 LINKS = {'Block page', 'Single drawing', 'Whole libraries'}
 
 
+def served(path):
+    """The address a published file is served from: folders moved to a media shard site
+    (data/reference/storage.json, pipeline/media_shards.py) are served under /<shard repo>/."""
+    rel = path.lstrip('/')
+    shards = json.loads(Path('data/reference/storage.json').read_text())['shards']
+    for repo, prefixes in shards.items():
+        if any(rel.startswith(prefix) for prefix in prefixes):
+            return repo + '/' + rel
+    return rel
+
+
 def url(path):
-    return SITE + '/' + quote(path.lstrip('/'), safe='/?=&')
+    return SITE + '/' + quote(served(path), safe='/?=&')
 
 
 def rows(public=Path('public')):

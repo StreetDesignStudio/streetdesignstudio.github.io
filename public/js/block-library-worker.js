@@ -168,7 +168,8 @@ async function build({items, options}) {
   let done = 0;
   const originals = list.filter(b => b.file);
   for (const b of originals) {
-    files['individual/' + b.file] = await get(new URL('downloads/' + b.file.split('/').map(encodeURIComponent).join('/'), root));
+    // Root-relative on purpose: the publish step relinks root-relative download paths to the media site.
+    files['individual/' + b.file] = await get(new URL('/downloads/' + b.file.split('/').map(encodeURIComponent).join('/'), root));
     self.postMessage({progress: ++done, total: originals.length});
   }
   let palette = '';
