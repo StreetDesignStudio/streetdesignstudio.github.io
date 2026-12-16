@@ -1,80 +1,63 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "c9761d22ad9ad139e778200b95d8683f321f96bb",
-  "purpose": "Stretch associative hatch boundaries for four native marking families and synchronize 26 preview states and DWGs.",
+  "baseline_commit": "07a9a318748e4de0caabda5147367f3d94bd838a",
+  "purpose": "Restore live customization and separate native DWG export for the ten marking and curb families in the internal library.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "8dc49684ba1b69de9690d8e3fafaa4c19e27f391ec2288bb7f3972ce3926a9eb",
+      "before": "ded0e426b30d0caebf2707cb8301aa54eacfe1ed93d8e5315c70a5b6d7f6bfca",
       "after": "$manifest"
     },
-    "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
-      "before": "6877e08c9df5ad6af930044f4a3173f261d6a09994d19b129f7e75f92efb3965",
-      "after": "65e759ab357f4f950515179f42df42d3038776ef122f9d11bbf15bdfdde083fd"
+    "pipeline/sync_marking_engine.mjs": {
+      "before": null,
+      "after": "d58f4c54cd1912823e8d77b9370e6014e7497c4663333652e9cda1759abc7b5c"
     },
-    "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg": {
-      "before": "974b779408c907ce41905058e6aca5462af480fbcd443dbb469dac6d16201442",
-      "after": "87bee0143070928d97e5e40f97878158d6fd3be00868d0d8d7bf23fcfadb283a"
-    },
-    "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg": {
-      "before": "8de815922133178841c9cae7d30353ffaba4b881331933492c50455c6e45a4bc",
-      "after": "1cf4ce4728ace9df54eed548995c5eaf02bf97d832fe92e3b3ae3625496b79c7"
-    },
-    "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg": {
-      "before": "11beb6f25a9115328a7b315c0ccd7637e647002177fefb243f6b70a55553987b",
-      "after": "845d6bab7709a2fac4971dd49dca2b5f66ab0d8aed386d1136d1725c8fa6bfe2"
-    },
-    "public/blocklab/index.html": {
-      "before": "69b4a70bfc152fa5b4ccb7c175392034eaf1a78fc3c7375889d67d99756578a6",
-      "after": "1f483fdc37ba543315b018ca0ef79c3789a966b2ded288fa508e24f78ebe82d3"
-    },
-    "public/js/block-families.json": {
-      "before": "90c1182b750af9012eb9f3a1644c9a230322da282feb33076faad9365e932e76",
-      "after": "fd441a2b786a5932f9a559d549defd0e8364b55e344339760943e19f2e80a3da"
+    "pipeline/test_marking_editor.mjs": {
+      "before": null,
+      "after": "1ffa343be41bc1ca2124721f0efc3a83403ee6625dbcd6fbf0fd7a7dcbbc78e1"
     },
     "public/js/families.js": {
-      "before": "0f9c740498e0763c0987b8e8c6192a000ed09c908203c4b40432566be20f47d0",
-      "after": "28a7192a188fd472fd41f2613496c6b9dffd809f460c7aae01e9f7d5ae4dc606"
+      "before": "28a7192a188fd472fd41f2613496c6b9dffd809f460c7aae01e9f7d5ae4dc606",
+      "after": "c82d300b71e1119ff56b04d5d282a206e1470c2b2ab07fb3a0d6ce922e2c04dd"
     },
-    "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz": {
-      "before": "4e5a5427ea119a6046545f35921432017c32230d64e7778a43636c1ac80a426f",
-      "after": "7d12512ebabca46e415d30c8821df3451524da00b526a695f60b08b627faf2cd"
+    "public/js/library.css": {
+      "before": "57ec1172589810a4e8d6daa3dc9b977d5e5d07c0317e623d6070a23be173570c",
+      "after": "2b1ec3a12a925e6dd26f38424f1ef8f3fa6fb8b6eb053de106589517e928d7e8"
     },
-    "public/js/family-plots/DYNBLK-BSYM-PRE.json.gz": {
-      "before": "bb1b69c528fb3d3051e856ca97ea776fe644ac81c7ab3540fb48934664b989bc",
-      "after": "67c07af04ea250e727894d7813d28354ed2ff1f2f745d88f8d3e869f03e08822"
+    "public/js/library.js": {
+      "before": "ca5e650b37c6d0ff70251196342fe2a99e1f35e31ea5ab5220e8a735743faa72",
+      "after": "842a9ceac7d68fef5b63e4a41735a094e1d3ccfc4cce8304c15b6fcfba182400"
     },
-    "public/js/family-plots/DYNBLK-CALM-YLD.json.gz": {
-      "before": "1e3bf1bd11e1ac32d70b776cb3434a3112fc8892e81acb22eb9ff0997dcff293",
-      "after": "cfdb793bb83cac81123e166cfb7169c6284366f44d6a478dbb0591f437476ef8"
+    "public/js/marking-draw.js": {
+      "before": null,
+      "after": "122558f664eab0d8c46a48a95f990c10920386bfe334e8477472c0f79ae5485e"
     },
-    "public/js/family-plots/DYNBLK-HOV-DIAM.json.gz": {
-      "before": "93ac08dc564dbb5cb9b4e337a3ec082904eb61938cc7b12ea9757ffd878a1848",
-      "after": "142c1ea6ad9216ebc0565d236eafb1ad747595784c7a451915819cfb4ed3dcb2"
+    "public/js/marking-editor.js": {
+      "before": null,
+      "after": "d9b98d8a573162835bbe9c07a068c2d5f524aec8b49097a29a8d3a9da4589484"
     },
-    "public/js/family-view.js": {
-      "before": "3ab0518ab61f0fa986675c781e2ffe608302ef5333c36167840b5060107e3133",
-      "after": "374ce1b5c430f44f35dab50aa340020d37b60118f63578eac27555f290f42b19"
+    "public/js/marking-engine.js": {
+      "before": null,
+      "after": "ce402f165e7b2a48957255078d3854153f458949654754506d7db66be58634fb"
+    },
+    "public/js/marking-model.js": {
+      "before": null,
+      "after": "44322916dc2e61289f9b9c14b9275b72d862c4435d451977f9651dd5c3fa1362"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg",
-        "public/blocklab/dwg/DYNBLK-BSYM-PRE.dwg",
-        "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg",
-        "public/blocklab/dwg/DYNBLK-HOV-DIAM.dwg",
-        "public/blocklab/index.html",
-        "public/js/block-families.json",
         "public/js/families.js",
-        "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz",
-        "public/js/family-plots/DYNBLK-BSYM-PRE.json.gz",
-        "public/js/family-plots/DYNBLK-CALM-YLD.json.gz",
-        "public/js/family-plots/DYNBLK-HOV-DIAM.json.gz",
-        "public/js/family-view.js"
+        "public/js/library.css",
+        "public/js/library.js",
+        "public/js/marking-draw.js",
+        "public/js/marking-editor.js",
+        "public/js/marking-engine.js",
+        "public/js/marking-model.js"
       ]
     }
   ],
-  "checksum": "49f6a177ebb9c01cc0c37bc22955b8b7a1d182346cddfbf5ca8b443142220fd9"
+  "checksum": "04461eb8bbf12666341dd17b7ac18755aca95a0cae945a40d2673efa6021558e"
 }

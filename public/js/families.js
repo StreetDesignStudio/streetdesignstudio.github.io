@@ -12,13 +12,18 @@
     return r;
   };
   let embedded;
-  async function bundled(name){
+  async function source(){
     if(!embedded)embedded=get('/blocklab/?v=hatch2').then(r=>r.text()).then(html=>{
       const script=html.match(/<script id="studio-data" type="application\/json">([\s\S]*?)<\/script>/);
       const data=JSON.parse(script[1]);
-      return new Map(Object.entries(data.native_meta).map(([id,m])=>[m.export_stem,data.verified_dwgs[id]]));
+      return data;
     }).catch(e=>{embedded=null;throw e});
-    return Uint8Array.from(atob((await embedded).get(name)),x=>x.charCodeAt(0));
+    return embedded;
+  }
+  async function bundled(name){
+    const data=await source();
+    const id=Object.keys(data.native_meta).find(k=>data.native_meta[k].export_stem===name);
+    return Uint8Array.from(atob(data.verified_dwgs[id]),x=>x.charCodeAt(0));
   }
   async function drawing(row){
     const bytes=row.group==='markings'?await bundled(row.name):new Uint8Array(await (await get(original+row.name+'.dwg')).arrayBuffer());
@@ -70,7 +75,7 @@
       host.querySelector('.family-tabs').append(link);
     }
     host.querySelector('.source-note').textContent=selected==='markings'?
-      'For revised DWGs, redefine existing blocks before use. Edit hatch patterns in the Block Editor.':
+      'Choose Edit block to create a custom DWG. The ZIP contains the original families.':
       'BlockLab archive · These multi-visibility drawings predate the current individual catalog. Check the selected variant against the applicable standard before use.';
     const zip=host.querySelector('button');
     zip.textContent='Download all '+rows.length+' DWGs (ZIP)';
@@ -98,9 +103,27 @@
           const initial=matches.find(name=>normalize(name)===q)||matches[0]||row.states[0];
           card.append(info);dispose.push(viewer.mount(card,row,initial));
         }else info.append(el('p','Preview unavailable. Reload to try again.'));
-        const button=el('button','Download DWG'),status=el('small','');
+        const button=el('button',selected==='markings'?'Original DWG':'Download DWG'),status=el('small','');
         status.setAttribute('role','status');button.setAttribute('aria-label','Download DWG · '+row.title);
         action.append(button,status);download(button,[row],false);
+        if(selected==='markings'){
+          action.className='marking-actions';
+          const edit=el('button','Edit block');
+          edit.className='edit-marking';
+          edit.setAttribute('aria-label','Edit block · '+row.title);
+          edit.onclick=async()=>{
+            if(document.documentElement.classList.contains('locked'))return;
+            edit.disabled=true;edit.textContent='Opening…';status.replaceChildren();
+            try{
+              const [editor,data]=await Promise.all([import('/js/marking-editor.js'),source(),drawing(row)]);
+              if(edit.isConnected)editor.openEditor(data,row,card.querySelector('select'));
+            }catch(e){
+              console.error(e);status.textContent='Could not load the editor. Please retry.';
+            }finally{edit.disabled=false;edit.textContent='Edit block'}
+          };
+          action.prepend(edit);
+          card.dataset.family=row.name;
+        }
         info.append(action);if(!viewer)card.append(info);list.append(card);
       }
       if(!list.childElementCount)list.append(el('p','No matches in '+groups[selected]+'. Try a different collection or clear the search.'));
@@ -108,5 +131,12 @@
     const note=el('p','Switch states to preview a variant. Each DWG includes the entire family.');
     note.className='plot-note';list.before(note);
     input.oninput=render;render();
+    const requested=new URLSearchParams(location.search).get('edit');
+    const target=[...list.children].find(el=>requested&&el.dataset.family===requested);
+    if(target){
+      const open=()=>target.querySelector('.edit-marking').click();
+      const gate=document.querySelector('#access');
+      if(gate)gate.addEventListener('close',open,{once:true});else open();
+    }
   }catch{host.innerHTML='Family list unavailable. <a href="">Reload the collection</a>.'}
 })();
