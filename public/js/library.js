@@ -10,10 +10,10 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=5';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=6';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
-  const active=legend?'Legend creator':catalog||path==='/cad/'?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
+  const active=legend?'Legend creator':catalog||path.startsWith('/cad/')?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
   const links=[['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/'],['Legend creator','/signs/?legend=1'],['Search','/search/']];
   const logo='<img src="/brand/wordmark.svg" alt="Street Design Studio" width="186" height="41">';
   function unlock(){
@@ -74,6 +74,13 @@
       ${cad?'':'</div>'}
       <nav aria-label="Reference shortcuts">${choices(cad?[['Review block cart','/markings/cad/?cart=1'],['Browse sign faces','/signs/']]:refs)}</nav>`;
     main.prepend(pane);
+    const whole=cad&&document.getElementById('whole-libraries');
+    if(whole){   // every whole library and the tool palettes, one click from the CAD landing
+      const box=document.createElement('div');box.className='whole-libraries';
+      box.innerHTML='<div class="eyebrow">One file each</div><h2>Whole libraries</h2><p>Every sign, marking, signal and survey block as one drawing, and AutoCAD tool palettes for all of them.</p>';
+      box.append(...whole.cloneNode(true).childNodes);
+      pane.querySelector('.collections').after(box);
+    }
   }
   const excluded=/^\/(map|blocklab|tools|poc|guide|cad\/(base-map|linelab|ctb|autolisp|burbank)|markings\/line-types)(\/|$)/i;
   window.sdsLibraryExcludes=url=>excluded.test(new URL(url,location.href).pathname);

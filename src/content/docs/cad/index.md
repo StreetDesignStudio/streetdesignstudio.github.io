@@ -25,10 +25,14 @@ tableOfContents: false
 
 <h2 id="whole">2 · Whole Libraries, One File Each</h2>
 
+<div id="whole-libraries">
+
 <!-- cad-libraries:start -->
 <!-- cad-libraries:end -->
 
 <p><a href="/cad/tool-palettes/"><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>
+
+</div>
 
 <h2 id="studios">3 · Interactive CAD Studios</h2>
 
