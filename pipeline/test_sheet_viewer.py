@@ -69,6 +69,7 @@ with TemporaryDirectory() as temp:
         browser.get(base)
         q=browser.find_element(By.CSS_SELECTOR,'.quick-lookup input')
         wait=WebDriverWait(browser,15)
+        steady=WebDriverWait(browser,15,ignored_exceptions=[StaleElementReferenceException])
         q.send_keys('R81 (CA)')
         wait.until(lambda d:'Retired' in d.find_element(By.CSS_SELECTOR,'.ql-item').text)
         q.send_keys(Keys.ARROW_DOWN)
@@ -164,7 +165,6 @@ with TemporaryDirectory() as temp:
         def settled(d):
             link=first_result(d)
             return link and link.get_attribute('href').endswith('#e-664-12') and link
-        steady=WebDriverWait(browser,15,ignored_exceptions=[StaleElementReferenceException])
         try:
             steady.until(settled)
         except Exception:
@@ -271,14 +271,17 @@ with TemporaryDirectory() as temp:
                                 ('CA MUTCD Figure 9E-3(CA) sheet 7','#fig-9e-3ca-sheet-7'),
                                 ('Santa Monica TTCP page 6','#sheet-ttcp-requirements-6')]:
             browser.get(base+'search/?q='+__import__('urllib.parse',fromlist=['quote']).quote(query))
-            first=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#standards-results li a'))
-            assert first.get_attribute('href').endswith(fragment), (query,first.text)
+            try:
+                steady.until(lambda d:(d.find_element(By.CSS_SELECTOR,'#standards-results li a').get_attribute('href') or '').endswith(fragment))
+            except Exception:
+                raise AssertionError((query,browser.find_element(By.CSS_SELECTOR,'#standards-results li a').text)) from None
         browser.get(base+'search/?q=pedestrian&source=Federal+MUTCD')
-        more=wait.until(lambda d:d.find_element(By.ID,'standards-more') if d.find_element(By.ID,'standards-more').is_displayed() else False)
+        more=steady.until(lambda d:d.find_element(By.ID,'standards-more') if d.find_element(By.ID,'standards-more').is_displayed() else False)
         more.click()
-        returned=wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18] if len(d.find_elements(By.CSS_SELECTOR,'#standards-results li a'))>18 else False)
-        target=returned.get_attribute('href')
-        returned.click()
+        nineteenth=lambda d: d.find_elements(By.CSS_SELECTOR,'#standards-results li a')[18] if len(d.find_elements(By.CSS_SELECTOR,'#standards-results li a'))>18 else False
+        target=steady.until(lambda d:(lambda a:a and a.get_attribute('href'))(nineteenth(d)))
+        # the list re-renders while results load: click the 19th link as it stands, read again if replaced
+        steady.until(lambda d:(lambda a:a and a.get_attribute('href')==target and (a.click() or True))(nineteenth(d)))
         wait.until(lambda d:'/search/' not in d.current_url)
         browser.back()
         wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#standards-results li a'))>18)
