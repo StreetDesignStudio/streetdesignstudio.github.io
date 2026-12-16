@@ -13,6 +13,9 @@ The ZIP holds the six library drawings and their palettes in one folder, written
 <!-- tool-palettes:start -->
 <!-- tool-palettes:end -->
 
+<!-- block-catalog:start -->
+<!-- block-catalog:end -->
+
 <h2 id="setup">2 · Load the Palettes in AutoCAD</h2>
 
 1. Open **Options**, **Files**, **Tool Palettes File Locations**, and add <code>{{FOLDER}}\TOOL-PALETTES</code>.
