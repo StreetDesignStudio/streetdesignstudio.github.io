@@ -1,0 +1,18 @@
+{
+  "file": "catalog-master.patch.zst",
+  "patchBytes": 4315631,
+  "patchSha256": "c05e6a1b8dc1b2845184412b50a207b9dba3cb51d200b0ee6bb238f0e4b98b98",
+  "from": "49c2e13a21df2f5d1980799b8ac692e6784d8b79f6ccca332f21d9676b238a5b",
+  "to": "13a43d0ad03931ac4846fc17c6f46e4d572eff9217a6ff992604672f22f5a6ca",
+  "bytes": 35730691,
+  "blocks": 1537,
+  "native": 733,
+  "faces": 804,
+  "sheetRows": 72,
+  "contents": "222455ce0ed5364dac3ab28f5f8b2a5ba946c0f3b450d5b378c2daefc132380f",
+  "encoder": "LibreDWG dxf2dwg R2000",
+  "readers": [
+    "LibreDWG dwg2dxf",
+    "LibreCAD libdxfrw"
+  ]
+}

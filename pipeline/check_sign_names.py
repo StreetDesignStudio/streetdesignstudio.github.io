@@ -32,6 +32,11 @@ SOURCE_LABEL = re.compile(r'^(CAL-|O[RWBDE]\d|OB[RW]|NLU-|FTP-|MOT-|NWZ|SP-\d|SS
 for r in rows:
     if SOURCE_LABEL.search(r['blockName']):
         fails.append(f'{r["id"]}: {r["blockName"]} carries a source label, not a sign name')
+# the master catalog is rebuilt with the sign records, so the drawing a designer opens holds these blocks
+import master_catalog
+step = master_catalog.pin()
+if step and step['contents'] != master_catalog.contents(rows):
+    fails.append('the master catalog does not hold these sign blocks: run master_catalog.py build')
 for line in fails[:30]:
     print('FAIL', line)
 if fails:
