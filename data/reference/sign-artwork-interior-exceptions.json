@@ -55,6 +55,24 @@
       "sourceReference": "FHWA SHS 2024, Releases 1-4; OBJECT MARKER TYPE 2",
       "sourceAsset": "public/signs/OM2-2H.svg",
       "sourceSha256": "2400a7db628defa03234293ffeae4145540a667eeaed6af7a7b55c120b1ec32c"
+    },
+    {
+      "asset": "figs/cad-blocks/shs-om2-2h.webp",
+      "sha256": "64fc80128d5f795698ac8bcd527af12adf9ca498b4f7b8c7d6d3bb7e5202273f",
+      "code": "OM2-2H",
+      "reason": "The Type 2 object marker is a plain retroreflective panel: the standard shows a yellow background with no border and no legend, so the face is drawn as the panel outline only.",
+      "sourceReference": "FHWA Standard Highway Signs 2024, page 3-240, OM2-2H",
+      "sourceAsset": "public/signs/OM2-2H.svg",
+      "sourceSha256": "2400a7db628defa03234293ffeae4145540a667eeaed6af7a7b55c120b1ec32c"
+    },
+    {
+      "asset": "figs/cad-blocks/shs-om2-2v.webp",
+      "sha256": "4f6371ae27888929186bc617c6a11beccfc2af88c7efc5deb84410d7a62788a4",
+      "code": "OM2-2V",
+      "reason": "The Type 2 object marker is a plain retroreflective panel: the standard shows a yellow background with no border and no legend, so the face is drawn as the panel outline only.",
+      "sourceReference": "FHWA Standard Highway Signs 2024, page 3-239, OM2-2V",
+      "sourceAsset": "public/signs/OM2-2V.svg",
+      "sourceSha256": "8affe6fb043e6706729a5b32faf2d704d55edad08701eb685fe33d4f87dff0a8"
     }
   ]
 }

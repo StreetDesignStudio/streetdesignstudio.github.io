@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 
 from selenium import webdriver
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import Select, WebDriverWait
@@ -86,7 +87,11 @@ with TemporaryDirectory() as temp:
         assert 'deletion notice' in wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'#standards-results li a')).text
         browser.get(base+'search/?q=pedestrian&source=Federal+MUTCD')
         wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#standards-results li'))>0)
-        assert all(x.text=='Federal MUTCD' for x in browser.find_elements(By.CSS_SELECTOR,'#standards-results small'))
+        def result_sources(d):            # the list is redrawn as ranking settles: read it again if it changed underneath
+            try: return [x.text for x in d.find_elements(By.CSS_SELECTOR,'#standards-results small')]
+            except StaleElementReferenceException: return None
+        sources=wait.until(result_sources)
+        assert sources and all(text=='Federal MUTCD' for text in sources), sources
         browser.get(base+'topics/bikeways/')
         assert len(browser.find_elements(By.CSS_SELECTOR,'.type-example img'))>=4
         assert 'Motorcycle Parking' not in browser.find_element(By.CSS_SELECTOR,'.sl-markdown-content').get_attribute('textContent')
