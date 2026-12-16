@@ -13,7 +13,7 @@
   };
   let embedded;
   async function source(){
-    if(!embedded)embedded=get('/blocklab/?v=polar2').then(r=>r.text()).then(html=>{
+    if(!embedded)embedded=get('/blocklab/?v=pitch1').then(r=>r.text()).then(html=>{
       const script=html.match(/<script id="studio-data" type="application\/json">([\s\S]*?)<\/script>/);
       const data=JSON.parse(script[1]);
       return data;
@@ -65,7 +65,7 @@
     };
   }
   try{
-    const all=await (await get('/js/block-families.json?v=polar2')).json();
+    const all=await (await get('/js/block-families.json?v=pitch1')).json();
     const rows=all.filter(r=>r.group===selected);
     host.innerHTML='<div class="family-tabs"></div><p class="source-note"></p><div class="family-tools"><input type="search" aria-label="Find a family or state"><div><button type="button"></button><small role="status"></small></div></div><div class="family-list"></div>';
     for(const [id,label] of Object.entries(groups)){
@@ -83,7 +83,7 @@
     const list=host.querySelector('.family-list'),input=host.querySelector('input');
     input.placeholder=selected==='signs'?'Find a series or sign code, e.g. R3-17':'Find a family or state';
     const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-    const viewer=await import('/js/family-view.js?v=polar2').catch(()=>null);
+    const viewer=await import('/js/family-view.js?v=pitch1').catch(()=>null);
     let dispose=[];
     function render(){
       dispose.forEach(fn=>fn());dispose=[];
@@ -115,7 +115,7 @@
             if(document.documentElement.classList.contains('locked'))return;
             edit.disabled=true;edit.textContent='Opening…';status.replaceChildren();
             try{
-              const [editor,data]=await Promise.all([import('/js/marking-editor.js?v=polar2'),source(),drawing(row)]);
+              const [editor,data]=await Promise.all([import('/js/marking-editor.js?v=pitch1'),source(),drawing(row)]);
               if(edit.isConnected)editor.openEditor(data,row,card.querySelector('select'));
             }catch(e){
               console.error(e);status.textContent='Could not load the editor. Please retry.';

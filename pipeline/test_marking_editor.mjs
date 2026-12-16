@@ -24,7 +24,8 @@ for(const row of rows){
     const selection={...m.defaults,[m.vis.name]:state};
     const {block}=drawing(m,selection,row.name);
     const vis=block.parameters.find(p=>p.type==='visibility');
-    assert.equal(vis.defaultState,state);
+    const dashed=m.crossing?.bike&&m.evaluate(selection).count;
+    assert.equal(vis.defaultState,dashed?selection[m.pitch.name]+' FT · '+state:state);
     if(m.crossing){
       for(const editPitch of [false,true]){
         const opts={...selection,editPitch};
@@ -51,13 +52,14 @@ for(const row of rows){
         for(const a of b.actions.filter(a=>a.parameter==='length'&&a.type!=='array'))
           assert.equal(a.component,'end');
         const repeat=b.actions.find(a=>a.type==='array');
-        assert.equal(!!repeat,!editPitch);
-        assert.equal(params.has('spacing'),editPitch);
+        const fixedCount=editPitch&&!m.crossing.bike;
+        assert.equal(!!repeat,!fixedCount);
+        assert.equal(params.has('spacing'),fixedCount);
         if(repeat){
           assert.equal(repeat.parameter,'length');
           assert.equal(repeat.columnOffset,selection[m.pitch.name]);
         }
-        const expected=m.evaluate(selection).entities.filter(e=>editPitch||!e._source_id);
+        const expected=m.evaluate(selection).entities.filter(e=>fixedCount||!e._source_id);
         const painted=b.geometry.filter(e=>active.includes(e.id)&&!e.id.endsWith('b')&&e.id!=='widthGuide');
         assert.equal(painted.length,expected.length);
         const {bytes}=await exportDwg(m,opts);
@@ -86,6 +88,14 @@ for(const row of rows){
           assert.deepEqual([guide.start,guide.end],[[0,0,0],[0,-6,0]]);
           assert.deepEqual(stretch.vertexTargets.find(v=>v.entity===guide.id).indices,[1]);
           assert.equal(active.includes(guide.id),state==='EXT LINES ONLY · LEFT LINE ONLY');
+          assert.ok(!b.actions.some(a=>a.type==='move'));
+          assert.equal(vis.name,'DASH SPACING (FT) / STYLE');
+          for(const variant of b.parameters[0].states){
+            const arrays=b.actions.filter(a=>a.type==='array'&&a.targetEntities.some(id=>variant.visibleEntities.includes(id)));
+            const bare=variant.name==='GREEN CONTINUOUS · NO BOUNDARY LINES';
+            assert.equal(arrays.length,bare?0:1);
+            if(!bare)assert.equal(arrays[0].columnOffset,parseFloat(variant.name));
+          }
           // Replay a 6 to 9.4954 ft edit on every dash and both painted edges.
           for(const g of b.geometry.filter(e=>e.type==='lwpolyline')){
             const moving=stretch.vertexTargets.find(v=>v.entity===g.id)?.indices||[];
@@ -134,34 +144,42 @@ const options={...bike.defaults,'LANE WIDTH (FT)':10,'DASH SPACING (FT)':7.5,
   'LINE WIDTH (IN)':6,'HATCH PATTERN':'ANSI31','HATCH SCALE':4,'HATCH ANGLE':30};
 const automatic=drawing(bike,options,'crossing').block;
 assert.equal(automatic.actions.find(a=>a.type==='array').columnOffset,7.5);
-const custom=drawing(bike,{...options,editPitch:true},'crossing').block;
-const hatches=custom.geometry.filter(e=>e.type==='hatch'&&e.loops[0][1][0]-e.loops[0][0][0]===2);
-assert.equal(hatches.length,5);
-for(const [i,h] of hatches.entries()){
-  const x=2.75+7.5*i;
+// Old saved settings must never restore the proportional station moves.
+assert.deepEqual(drawing(bike,{...options,editPitch:true},'crossing').block,automatic);
+const choices={...options,'DASH SPACING (FT)':5,otherSpacings:'4, 5, 6, 8'};
+const custom=drawing(bike,choices,'crossing').block;
+const arrays=custom.actions.filter(a=>a.type==='array');
+assert.deepEqual(arrays.map(a=>a.columnOffset),[5,4,6,8]);
+assert.equal(custom.parameters[0].states.length,41);
+assert.equal(custom.parameters[0].defaultState,'5 FT · GREEN DASHED · BOTH LINES');
+assert.equal(new Set(arrays.flatMap(a=>a.targetEntities)).size,16);
+for(const a of arrays){
+  assert.equal(a.parameter,'length');
+  const seed=custom.geometry.filter(g=>a.targetEntities.includes(g.id));
+  const h=seed.find(g=>g.type==='hatch');
+  const x=(a.columnOffset-2)/2;
   assert.deepEqual(h.loops[0],[[x,-10],[x+2,-10],[x+2,0],[x,0]]);
   assert.deepEqual([h.pattern,h.scale,h.angleDegrees],['ANSI31',4,30]);
+  assert.ok(seed.some(g=>g.id===h.id+'b'));
+  assert.equal(seed.filter(g=>g.constantWidth===0.5).length,2);
 }
-assert.equal(custom.geometry.filter(e=>e.constantWidth===0.5).length,10);
-assert.equal(custom.parameters.find(p=>p.id==='spacing').default,7.5);
-assert.deepEqual(custom.actions.filter(a=>a.parameter==='spacing').map(a=>a.distanceMultiplier),[0.5,1.5,2.5,3.5,4.5]);
-// Swing a 40-foot polar endpoint to (32,24), then widen by 3.4954 feet.
-// Each fixed-count station must receive both components of the polar delta.
-for(const [i,h] of hatches.entries()){
-  const action=custom.actions.find(a=>a.parameter==='length'&&a.targetEntities.includes(h.id+'b'));
-  assert.equal(action.type,'move');
-  const f=(i+0.5)*7.5/40;
-  assert.equal(action.distanceMultiplier,f);
-  const lines=custom.geometry.filter(g=>action.targetEntities.includes(g.id)&&!g.closed);
-  assert.equal(lines.length,2);
-  for(const line of lines){
-    const [a,b]=line.vertices;
-    const y=a[1]+24*action.distanceMultiplier;
-    assert.equal((a[0]+b[0])/2-8*action.distanceMultiplier,32*f);
-    const stretch=custom.actions.find(a=>a.parameter==='width');
-    assert.equal(y-(stretch.targetEntities.includes(line.id)?3.4954:0),24*f-(a[1]===0?0:13.4954));
+// A 5 ft selection keeps 2 ft panels and 3 ft gaps over independent edits.
+for(const [length,count] of [[40,8],[50,10],[10,2]])for(const width of [6,9.4954,12]){
+  const ev=bike.evaluate({...choices,'XING LENGTH (FT)':length,'LANE WIDTH (FT)':width});
+  assert.equal(ev.count,count);
+  const panels=ev.entities.filter(e=>e.type==='HATCH');
+  assert.equal(panels.length,count);
+  for(const [i,panel] of panels.entries()){
+    const x=1.5+i*5;
+    assert.deepEqual(panel.boundary.map(pt=>pt.map(v=>Number(v.toFixed(8)))),[[x,-width],[x+2,-width],[x+2,0],[x,0]]);
   }
 }
+const flex=drawing(bike,{...choices,'DASH SPACING (FT)':5.75,otherSpacings:'4.5, 6.25, 8.5'},'crossing').block;
+assert.deepEqual(flex.actions.filter(a=>a.type==='array').map(a=>a.columnOffset),[5.75,4.5,6.25,8.5]);
+assert.equal(bike.evaluate({...choices,'DASH SPACING (FT)':5.75}).count,6);
+assert.equal(bike.evaluate({...choices,'XING LENGTH (FT)':49.9999}).count,9);
+for(const bad of ['2,4','4,41','4, bad','3,4,6,7,8,9,10,11','5,,6'])
+  assert.throws(()=>drawing(bike,{...choices,otherSpacings:bad},'crossing'),/spacing/);
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':2}),/spacing/);
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':20,'XING LENGTH (FT)':8}),/length/);
 assert.equal(bike.evaluate({...options,'DASH SPACING (FT)':4}).count,10);
@@ -170,11 +188,12 @@ for(const pattern of ['SOLID','ANSI31','ANSI32','ANSI37','DOTS','LINE']){
   assert.ok(bike.evaluate(selected).entities.filter(e=>e.type==='HATCH').every(e=>e.pattern===pattern));
   await exportDwg(bike,selected);
 }
-// Stress page and handle table rewriting with 26 associated hatch boundaries.
-const dense={...options,editPitch:true,'LANE WIDTH (FT)':6,'HATCH PATTERN':'LINE',
+// Stress the array and visibility records at the maximum of eight pitches.
+const dense={...options,otherSpacings:'2.5,3,4,5,6,7,8','LANE WIDTH (FT)':6,'HATCH PATTERN':'LINE',
   'HATCH SCALE':7.23,'HATCH ANGLE':23,'DASH SPACING (FT)':1.55,'DASH WIDTH (FT)':1.5,'LINE WIDTH (IN)':7.25};
 const {bytes:denseBytes}=await exportDwg(bike,dense);
-editDrawing(denseBytes,records=>assert.ok(records.size>200));
+assert.equal(drawing(bike,dense,'dense').block.parameters[0].states.length,81);
+editDrawing(denseBytes,records=>assert.ok(records.size>100));
 const walk=families.get('DYNBLK-XWALK-CONT');
 const ladder=walk.evaluate({...walk.defaults,'CROSSWALK STYLE':'LADDER','CW WIDTH (FT)':12,
   'BAR SPACING (FT)':4.5,'BAR WIDTH (FT)':1.5,'LINE WIDTH (IN)':8});

@@ -35,8 +35,12 @@ for(const name of ['DYNBLK-BIKE-XEXT','DYNBLK-XWALK-CONT','DYNBLK-CALM-YLD']){
   const doc=drawing(m,m.defaults,name);
   const bytes=associate(await compile(doc),doc.block);
   row.sha=createHash('sha256').update(bytes).digest('hex');
-  const meta=data.native_meta[key];
-  if(m.calming)row.controls=doc.block.parameters.map(p=>p.name);
+  const meta={...data.native_meta[key]};
+  if(m.calming||m.crossing?.bike)row.controls=doc.block.parameters.map(p=>p.name);
+  if(m.crossing?.bike){
+    row.desc='Choose green panels and edge lines. Length adds or removes dashes at the selected spacing. Edit width and skew independently.';
+    meta.studio_only_controls=meta.studio_only_controls.filter(label=>!label.startsWith('DASH SPACING (FT)'));
+  }
   replaceEntry('native_meta',key,{...meta,native_parameters:row.controls,native_actions:doc.block.actions.map(a=>a.type+':'+a.id)});
   replaceEntry('native_intents',key,doc);
   replaceEntry('verified_dwgs',key,Buffer.from(bytes).toString('base64'));

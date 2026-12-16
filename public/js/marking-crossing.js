@@ -49,7 +49,7 @@ export function addCrossingControls(m,chosen,block,sources,manual){
   const {bike,width,length}=m.crossing;
   const W=chosen[width],L=chosen[length],spacing=chosen[m.pitch.name];
   const widthEnd=[0,bike?-W:W,0],lengthEnd=[L,0,0];
-  // EndXDelta and EndYDelta must both reach the station moves in fixed-count mode.
+  // Preserve the combined direction and length grip in every configuration.
   const lengthParam={...dim('length',length,lengthEnd),type:'polar',
     angleName:polar.angle_name,angleIncrementDegrees:polar.angle_increment};
   parameters.push({...dim('width',width,widthEnd),minimum:bike?0.01:chosen['LINE WIDTH (IN)']/6+0.01},lengthParam);
@@ -87,26 +87,38 @@ export function addCrossingControls(m,chosen,block,sources,manual){
     stretch('length',targets('lad_bot','lad_top','std_bot','std_top'),L/2,-1,L+1,W+1);
   }
   const repeat=targets(...m.array.targets,'dash_panel_border');
+  if(bike){
+    // Never distribute a span delta among individual dashes. Each visibility
+    // choice activates one array with a constant center-to-center distance.
+    const arrays=new Map();
+    for(const id of repeat){
+      const pitch=sources.get(id).spacing;
+      if(!arrays.has(pitch))arrays.set(pitch,[]);
+      arrays.get(pitch).push(id);
+    }
+    for(const [pitch,ids] of arrays){
+      actions.push({id:'repeat'+actions.length,type:'array',parameter:'length',
+        targetEntities:ids,columnOffset:pitch,rowOffset:1});
+    }
+    return;
+  }
   if(!manual){
     actions.push({id:'repeat',type:'array',parameter:'length',targetEntities:repeat,
       columnOffset:spacing,rowOffset:1});
     return;
   }
 
-  // An array action has a constant column offset. For editable spacing, keep
-  // one independently addressable item per position. Distribute length changes
-  // by the center's fractional station. Spacing is measured at the base length.
+  // Fixed-count crosswalk bars retain the existing adjustable layout.
   const stations=new Map();
   for(const id of repeat){
-    const {index,key}=sources.get(id);
-    if(key==='dash_panel')continue; // the hatch follows its boundary
+    const {index}=sources.get(id);
     if(!stations.has(index))stations.set(index,[]);
     stations.get(index).push(id);
   }
-  const y=bike?2:-1.5;
+  const y=-1.5;
   const adjust=dim('spacing',m.pitch.name,[spacing,y,0]);
   adjust.start=[0,y,0];
-  adjust.minimum=(chosen['DASH WIDTH (FT)']||chosen['BAR WIDTH (FT)'])+0.001;
+  adjust.minimum=chosen['BAR WIDTH (FT)']+0.001;
   parameters.push(adjust);
   for(const [index,group] of stations){
     for(const [parameter,factor] of [['length',(index+0.5)*spacing/L],['spacing',index+0.5]]){

@@ -1,4 +1,4 @@
-import {model,exportDwg} from './marking-model.js?v=polar2';
+import {model,bikeSpacings,exportDwg} from './marking-model.js?v=pitch1';
 import {drawMarking} from './marking-draw.js';
 
 const captions={
@@ -70,13 +70,22 @@ export function openEditor(data,row,picker){
   const params=m.spec.parameters.filter(p=>p.name!==axis?.length&&p.name!==axis?.width&&p.name!=='CONDITION'&&p.type!=='flip'&&(p.type!=='rotation'||p.name==='HATCH ANGLE'));
   const fields=params.sort((a,b)=>order(a)-order(b)).map(field);
   for(const f of fields)grid.append(f.wrap);
-  let behavior;
-  if(axis){
+  let behavior,extra;
+  if(axis?.bike){
+    extra=field({name:'Other spacings (ft)',type:'text'});
+    extra.input.removeAttribute('pattern');
+    extra.input.required=false;
+    extra.input.maxLength=100;
+    extra.input.placeholder='Optional, separated by commas';
+    const tip=document.createElement('small');
+    tip.textContent='Separate with commas';
+    extra.wrap.firstChild.append(tip);
+    fields.find(f=>f.p.name==='DASH WIDTH (FT)').wrap.after(extra.wrap);
+    $('.me-hint').textContent='In AutoCAD, set length and skew with the far grip. The width grip moves only the opposite edge.';
+  }else if(axis){
     behavior=field({name:'Length grip behavior',type:'choice',options:['Keep spacing · change count','Keep count · edit spacing']});
     grid.append(behavior.wrap);
-    $('.me-hint').textContent=axis.bike?
-      'In AutoCAD, drag the far grip for length and skew. The width grip keeps the insertion edge fixed and moves the opposite edge.':
-      'In AutoCAD, drag the far grip for length and skew. Use the width grip to set the crosswalk width.';
+    $('.me-hint').textContent='In AutoCAD, drag the far grip for length and skew. Use the width grip to set the crosswalk width.';
   }
   let current,preview,loading=false;
   function error(message){
@@ -101,11 +110,17 @@ export function openEditor(data,row,picker){
       'In AutoCAD, use the grips or Properties to set crossing width and length. The ramps stay 6 ft long.':
       'Adjust the span in AutoCAD using the length grip.';
     if(axis){
-      values.editPitch=behavior.input.selectedIndex===1;
+      if(behavior)values.editPitch=behavior.input.selectedIndex===1;
+      if(extra)values.otherSpacings=extra.input.value;
       // A wide spacing should not be rejected by the illustrative starting span.
       values[axis.length]=Math.max(values[axis.length],values[m.pitch.name]);
     }
-    try{preview=m.evaluate(values)}catch(e){
+    let pitches;
+    try{
+      preview=m.evaluate(values);
+      if(extra)pitches=bikeSpacings({...preview.state,otherSpacings:values.otherSpacings});
+    }catch(e){
+      if(extra)extra.wrap.hidden=false;
       for(const f of fields)if([m.pitch?.name,'LINE WIDTH (IN)'].includes(f.p.name))f.wrap.hidden=false;
       error(e.message);return;
     }
@@ -125,7 +140,12 @@ export function openEditor(data,row,picker){
       if(unit==='dash')dims.push(Number((values[m.pitch.name]-values['DASH WIDTH (FT)']).toFixed(4))+' ft clear');
     }
     $('.me-metrics').textContent=dims.length?dims.join('   ·   '):state;
-    if(axis){
+    if(extra){
+      extra.wrap.hidden=!preview.count;
+      $('.me-guidance').textContent=!preview.count?'This style has a continuous hatch with no dashed lines.':
+        pitches.length===1?'Length adds or removes dashes at this spacing. Enter other spacings to include more choices in AutoCAD.':
+        'Length adds or removes dashes. To change spacing in AutoCAD, choose a value under Dash Spacing (ft) / Style in Properties.';
+    }else if(axis){
       behavior.wrap.hidden=!preview.count;
       $('.me-guidance').textContent=!preview.count?'Width and length remain editable in every style.':
         values.editPitch?'The length grip spreads the same marks. The spacing property refers to the starting length.':
@@ -140,6 +160,7 @@ export function openEditor(data,row,picker){
     submit.disabled=false;
   }
   function fill(values){
+    if(extra)extra.input.value=values.otherSpacings;
     if(behavior)behavior.input.selectedIndex=values.editPitch?1:0;
     for(const {p,input} of fields)input.value=values[p.name];
     render();
