@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=7';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=8';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path.startsWith('/cad/')?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
