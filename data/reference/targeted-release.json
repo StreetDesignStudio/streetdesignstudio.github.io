@@ -1,63 +1,103 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "07a9a318748e4de0caabda5147367f3d94bd838a",
-  "purpose": "Restore live customization and separate native DWG export for the ten marking and curb families in the internal library.",
+  "baseline_commit": "9a3bce623de13c215162615e5237ecde06d04e65",
+  "purpose": "Keep width and length editable in AutoCAD for bike crossings, crosswalks and raised crosswalks. Synchronize the source, custom exports and original family downloads.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "ded0e426b30d0caebf2707cb8301aa54eacfe1ed93d8e5315c70a5b6d7f6bfca",
+      "before": "0f6ef958ca1715455eab8ff6c99b355055a0912f844502c073ddaef8784e1493",
       "after": "$manifest"
     },
-    "pipeline/sync_marking_engine.mjs": {
+    "pipeline/rebuild_crossing_dwgs.mjs": {
       "before": null,
-      "after": "d58f4c54cd1912823e8d77b9370e6014e7497c4663333652e9cda1759abc7b5c"
+      "after": "887ad4f8872811fe8f849aa9f7e94e789ffd6a16e4d5cb59c68edc0a2e7ef5f5"
     },
     "pipeline/test_marking_editor.mjs": {
-      "before": null,
-      "after": "1ffa343be41bc1ca2124721f0efc3a83403ee6625dbcd6fbf0fd7a7dcbbc78e1"
+      "before": "1ffa343be41bc1ca2124721f0efc3a83403ee6625dbcd6fbf0fd7a7dcbbc78e1",
+      "after": "b32b7e01ea82faa32bf013ba5616c7f905c5df6b05766bd31e194593905fa273"
+    },
+    "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
+      "before": "65e759ab357f4f950515179f42df42d3038776ef122f9d11bbf15bdfdde083fd",
+      "after": "f2f617160e3cc09f3a74ca7f18b6e442f5615e4ef02f1b7eca8cfc56dff39831"
+    },
+    "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg": {
+      "before": "1cf4ce4728ace9df54eed548995c5eaf02bf97d832fe92e3b3ae3625496b79c7",
+      "after": "9896018ab69fcc69249086384613e597f1ccf1c653547502a2bc850869975e4d"
+    },
+    "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg": {
+      "before": "0c7e7f3877e5618245289eb4e083e3823816498ed294b4622716f53ad412733a",
+      "after": "53a5749f46c13fce445c9a76f3738585161f793a8834610ae0676d7689154e90"
+    },
+    "public/blocklab/index.html": {
+      "before": "1f483fdc37ba543315b018ca0ef79c3789a966b2ded288fa508e24f78ebe82d3",
+      "after": "6ae0caa4f9ae830079f59e94d2a53d72eca41bbd0dabd900be96afd4242d3ef8"
+    },
+    "public/js/block-families.json": {
+      "before": "fd441a2b786a5932f9a559d549defd0e8364b55e344339760943e19f2e80a3da",
+      "after": "f4c42c8dccc26a3024835179226f658dd5e61690e9fa58332583fa652634bd31"
     },
     "public/js/families.js": {
-      "before": "28a7192a188fd472fd41f2613496c6b9dffd809f460c7aae01e9f7d5ae4dc606",
-      "after": "c82d300b71e1119ff56b04d5d282a206e1470c2b2ab07fb3a0d6ce922e2c04dd"
+      "before": "c82d300b71e1119ff56b04d5d282a206e1470c2b2ab07fb3a0d6ce922e2c04dd",
+      "after": "ebf4a8694363eb7f0afaddc8b25ebbc135ed3087b1d41edb340a014fb1fa9169"
     },
-    "public/js/library.css": {
-      "before": "57ec1172589810a4e8d6daa3dc9b977d5e5d07c0317e623d6070a23be173570c",
-      "after": "2b1ec3a12a925e6dd26f38424f1ef8f3fa6fb8b6eb053de106589517e928d7e8"
+    "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz": {
+      "before": "7d12512ebabca46e415d30c8821df3451524da00b526a695f60b08b627faf2cd",
+      "after": "edd29fcd019fc9a9f03ea041aebb260f6b73502b299558d1858896454c74c707"
+    },
+    "public/js/family-plots/DYNBLK-CALM-YLD.json.gz": {
+      "before": "cfdb793bb83cac81123e166cfb7169c6284366f44d6a478dbb0591f437476ef8",
+      "after": "9b3f88d3792e4c78c025287632b820203a03dd9908c05d4e4a2bfe2d9511bcc0"
+    },
+    "public/js/family-plots/DYNBLK-XWALK-CONT.json.gz": {
+      "before": "05847d6772c497949b7d6fc1e39dcddbb7ce678204984c7273e9df027dad97e3",
+      "after": "924e994b1ef26a0752c5d2613e97cb781182ed300e3d29fe874fd0752ff8693e"
     },
     "public/js/library.js": {
-      "before": "ca5e650b37c6d0ff70251196342fe2a99e1f35e31ea5ab5220e8a735743faa72",
-      "after": "842a9ceac7d68fef5b63e4a41735a094e1d3ccfc4cce8304c15b6fcfba182400"
+      "before": "842a9ceac7d68fef5b63e4a41735a094e1d3ccfc4cce8304c15b6fcfba182400",
+      "after": "d5a2bda159ae100f385e31b7f31f2c6fdd567188564da65586c4b89544a5c7fa"
     },
-    "public/js/marking-draw.js": {
+    "public/js/marking-crossing.js": {
       "before": null,
-      "after": "122558f664eab0d8c46a48a95f990c10920386bfe334e8477472c0f79ae5485e"
+      "after": "082c14e45b03eeae868a82f54ce76576163b9eb044be8a9470ec9a4dc3627ffe"
+    },
+    "public/js/marking-dwg.js": {
+      "before": null,
+      "after": "0cabcfcbee3d548eae562d304c1966c9c05eee00f0297851de6344ad97bcface"
     },
     "public/js/marking-editor.js": {
-      "before": null,
-      "after": "d9b98d8a573162835bbe9c07a068c2d5f524aec8b49097a29a8d3a9da4589484"
+      "before": "d9b98d8a573162835bbe9c07a068c2d5f524aec8b49097a29a8d3a9da4589484",
+      "after": "698f78972da4c57f054ed2031191b1bbd92b173819b10e656a8b7ed410be9579"
     },
-    "public/js/marking-engine.js": {
+    "public/js/marking-hatches.js": {
       "before": null,
-      "after": "ce402f165e7b2a48957255078d3854153f458949654754506d7db66be58634fb"
+      "after": "4780d14c5272c2077fd28f3a84fbb6a8103e4e5f3d28f783da8df5f93189181b"
     },
     "public/js/marking-model.js": {
-      "before": null,
-      "after": "44322916dc2e61289f9b9c14b9275b72d862c4435d451977f9651dd5c3fa1362"
+      "before": "44322916dc2e61289f9b9c14b9275b72d862c4435d451977f9651dd5c3fa1362",
+      "after": "9677d5e207f75bcbb793bc760ad2bcab9c89645497dce8ae99faee3d1b1c2a10"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg",
+        "public/blocklab/dwg/DYNBLK-CALM-YLD.dwg",
+        "public/blocklab/dwg/DYNBLK-XWALK-CONT.dwg",
+        "public/blocklab/index.html",
+        "public/js/block-families.json",
         "public/js/families.js",
-        "public/js/library.css",
+        "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz",
+        "public/js/family-plots/DYNBLK-CALM-YLD.json.gz",
+        "public/js/family-plots/DYNBLK-XWALK-CONT.json.gz",
         "public/js/library.js",
-        "public/js/marking-draw.js",
+        "public/js/marking-crossing.js",
+        "public/js/marking-dwg.js",
         "public/js/marking-editor.js",
-        "public/js/marking-engine.js",
+        "public/js/marking-hatches.js",
         "public/js/marking-model.js"
       ]
     }
   ],
-  "checksum": "04461eb8bbf12666341dd17b7ac18755aca95a0cae945a40d2673efa6021558e"
+  "checksum": "11280841852f2fb6ed178d3ab7fe522e3c7f3330ab7956d09dc251a43341f161"
 }

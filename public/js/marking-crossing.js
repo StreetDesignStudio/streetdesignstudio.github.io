@@ -1,0 +1,104 @@
+// The catalog and custom outputs share the same grip definitions. Keep the
+// length axis polar for the original skew grip and keep width orthogonal.
+import {editDrawing} from './marking-dwg.js';
+import {linkHatches} from './marking-hatches.js';
+
+export function associate(bytes,block){
+  const selected=block.geometry.filter(e=>e.type==='hatch').map(e=>e.loops[0].length===4);
+  const count=selected.filter(Boolean).length;
+  if(!count)return bytes;
+  return editDrawing(bytes,records=>{
+    if(linkHatches(records,selected)!==count)throw Error('Incomplete crossing hatch associations');
+  });
+}
+export function dimensions(m){
+  const bike=m.spec.name==='DYNBLK-BIKE-XING';
+  if(!bike&&m.spec.name!=='DYNBLK-XWALK-STD')return null;
+  return {bike,width:bike?'LANE WIDTH (FT)':'CW WIDTH (FT)',length:m.array.parameter};
+}
+export function addCrossingControls(m,chosen,block,sources,manual){
+  const {parameters,actions,geometry}=block;
+  const polar=m.spec.parameters.find(p=>p.type==='polar');
+  const targets=(...keys)=>geometry.filter(e=>keys.includes(sources.get(e.id).key)).map(e=>e.id);
+  const dim=(id,name,end)=>({
+    id,name,type:'linear',start:[0,0,0],end,default:chosen[name],grips:[{role:'end',position:end}]
+  });
+  if(m.calming){
+    // Road span controls the extent of each ramp and repeats the crosswalk
+    // bars. The second axis changes the deck, keeping both six-foot ramps.
+    const span=chosen[polar.name],end=[span,0,0],deck=[0,16,0];
+    const flip=m.spec.parameters.find(p=>p.type==='flip');
+    parameters.push({...dim('length','SPAN / CW LENGTH (FT)',end),type:'polar',
+      default:span,angleName:polar.angle_name,angleIncrementDegrees:1},
+      {id:'width',name:'CW WIDTH (FT)',type:'linear',start:[0,6,0],end:deck,default:10,minimum:1.01,
+        grips:[{role:'end',position:deck}]},
+      {id:'flip',name:flip.name,type:'flip',axisStart:[...flip.p1,0],axisEnd:[...flip.p2,0],
+        baseStateLabel:flip.labels[0],flippedStateLabel:flip.labels[1],labelPosition:[...flip.grip,0]});
+    stretch('length',targets('hump_border','table_border','table_r1','table_r2'),span/2,-1,span+1,23);
+    stretch('width',targets('table_border','table_r2','rcw_bar'),-1,11,span+1,23);
+    for(const a of m.spec.actions.filter(a=>a.type==='array')){
+      actions.push({id:'repeat'+actions.length,type:'array',parameter:'length',
+        targetEntities:targets(...a.targets),columnOffset:a.col_offset,rowOffset:1});
+    }
+    actions.push({id:'mirror',type:'flip',parameter:'flip',targetEntities:geometry.map(e=>e.id)});
+    return;
+  }
+  const {bike,width,length}=m.crossing;
+  const W=chosen[width],L=chosen[length],spacing=chosen[m.pitch.name];
+  const widthEnd=[0,bike?-W:W,0],lengthEnd=[L,0,0];
+  const lengthParam=dim('length',length,lengthEnd);
+  if(!manual)Object.assign(lengthParam,{type:'polar',angleName:polar.angle_name,angleIncrementDegrees:1});
+  parameters.push({...dim('width',width,widthEnd),minimum:bike?0.01:chosen['LINE WIDTH (IN)']/6+0.01},lengthParam);
+
+  function stretch(parameter,targets,x1,y1,x2,y2,multiplier=1,angle=0){
+    const vertexTargets=targets.map(entity=>{
+      const e=geometry.find(g=>g.id===entity);
+      const indices=(e.vertices||[e.start,e.end]).flatMap(([x,y],i)=>x>=x1&&x<=x2&&y>=y1&&y<=y2?[i]:[]);
+      if(!indices.length)throw Error('Missing stretch vertices '+entity);
+      return {entity,indices};
+    });
+    actions.push({id:'stretch'+actions.length,type:'stretch',parameter,component:'end',
+      targetEntities:targets,stretchFrame:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],
+      vertexTargets,distanceMultiplier:multiplier,angleOffsetRadians:angle});
+  }
+
+  // Stretch only associative boundary vertices. Both single-sided bike
+  // extensions retain width control by sharing the change about the lane axis.
+  if(bike){
+    const boundaries=targets('dash_panel_border','cont_panel_border');
+    stretch('width',[...boundaries,...targets('ext_bot')],-1,-W-1,L+spacing,-W/2,0.5);
+    stretch('width',[...boundaries,...targets('ext_top')],-1,-W/2,L+spacing,1,0.5,Math.PI);
+    stretch('length',targets('cont_panel_border'),L/2,-W-1,L+1,1);
+  }else{
+    stretch('width',targets(...m.array.targets,'lad_top','std_top'),-4,W/2,L+spacing+4,W+1);
+    stretch('length',targets('lad_bot','lad_top','std_bot','std_top'),L/2,-1,L+1,W+1);
+  }
+  const repeat=targets(...m.array.targets,'dash_panel_border');
+  if(!manual){
+    actions.push({id:'repeat',type:'array',parameter:'length',targetEntities:repeat,
+      columnOffset:spacing,rowOffset:1});
+    return;
+  }
+
+  // An array action has a constant column offset. For editable spacing, keep
+  // one independently addressable item per position. Distribute length changes
+  // by the center's fractional station. Spacing is measured at the base length.
+  const stations=new Map();
+  for(const id of repeat){
+    const {index,key}=sources.get(id);
+    if(key==='dash_panel')continue; // the hatch follows its boundary
+    if(!stations.has(index))stations.set(index,[]);
+    stations.get(index).push(id);
+  }
+  const y=bike?2:-1.5;
+  const adjust=dim('spacing',m.pitch.name,[spacing,y,0]);
+  adjust.start=[0,y,0];
+  adjust.minimum=(chosen['DASH WIDTH (FT)']||chosen['BAR WIDTH (FT)'])+0.001;
+  parameters.push(adjust);
+  for(const [index,group] of stations){
+    for(const [parameter,factor] of [['length',(index+0.5)*spacing/L],['spacing',index+0.5]]){
+      actions.push({id:'advance'+actions.length,type:'move',parameter,component:'end',
+        targetEntities:group,distanceMultiplier:factor});
+    }
+  }
+}
