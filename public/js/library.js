@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=6';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=7';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path.startsWith('/cad/')?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
@@ -60,7 +60,7 @@
     }
     const feature=`<div class="dynamic-feature"><div class="eyebrow">BlockLab &nbsp; / &nbsp; 42 families</div>
       <h2>Dynamic blocks</h2><p>Place one block, then switch sign codes or marking styles in AutoCAD. For example, the R3 family includes 74 variants.</p>
-      <div><a href="/cad/?dynamic=signs">15 sign series</a><a href="/cad/?dynamic=markings">Edit markings &amp; curbs</a><a href="/cad/?dynamic=signals">Signals &amp; survey</a><a href="/cad/?dynamic=project">Project symbols</a></div></div>`;
+      <div><a href="/blocklab/#catalog">Open the block editor</a><a href="/cad/?dynamic=signs">15 sign series</a><a href="/cad/?dynamic=markings">Edit markings &amp; curbs</a><a href="/cad/?dynamic=signals">Signals &amp; survey</a><a href="/cad/?dynamic=project">Project symbols</a></div></div>`;
     pane.innerHTML=`<div class="eyebrow">Southern California &nbsp; / &nbsp; ${cad?'CAD repository':'Internal library'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
       ${cad?'<p>Browse dynamic families or download individual drawings from the current catalog.</p>':'<form action="/search/" role="search"><input type="search" name="q" required aria-label="Search library" placeholder="Search by code, drawing number or topic"><button>Search</button></form>'}
@@ -82,7 +82,7 @@
       pane.querySelector('.collections').after(box);
     }
   }
-  const excluded=/^\/(map|blocklab|tools|poc|guide|cad\/(base-map|linelab|ctb|autolisp|burbank)|markings\/line-types)(\/|$)/i;
+  const excluded=/^\/(map|tools|poc|guide|cad\/(base-map|linelab|ctb|autolisp|burbank)|markings\/line-types)(\/|$)/i;
   window.sdsLibraryExcludes=url=>excluded.test(new URL(url,location.href).pathname);
   function clean(a){
     if(a.origin!==location.origin)return;

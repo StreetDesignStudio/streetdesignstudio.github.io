@@ -56,7 +56,7 @@ html.library{--sl-nav-height:92px!important}
 #library-home button{padding-inline:12px}
 }
 @media print{.library header.header{display:none!important}}
-.library :is(.sds-save-btn,[data-set-mode],[data-cad-editor],a[href^="/blocklab/"],a[href^="/map/"],a[href^="/tools/"],.bc-editor,.jurisdiction-intro){display:none!important}
+.library :is(.sds-save-btn,[data-set-mode],a[href^="/map/"],a[href^="/tools/"],.bc-editor,.jurisdiction-intro){display:none!important}
 .library .sds-hub-intro:has(.collections-nav)::before,.library .sds-hub-intro:has(.collections-nav)::after{display:none!important}
 .library .collections-nav a[aria-current]{background:var(--pine);color:white}
 .library .sign-chart-actions{position:relative;z-index:4}
