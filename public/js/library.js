@@ -54,7 +54,7 @@
         <p>${params.get('dynamic')==='markings'?'Choose a style and edit the markings. Set crossing width and length in AutoCAD.':'In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.'}</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=5';
+      const script=document.createElement('script');script.src='/js/families.js?v=6';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }

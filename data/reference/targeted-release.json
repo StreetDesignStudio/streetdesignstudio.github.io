@@ -1,64 +1,56 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "3fb6d7e2e46a31d1ca157baeb5254d390c21cce0",
-  "purpose": "Anchor bike crossing width edits at the insertion edge, hide associative hatch helpers and allow zero-width marking lines.",
+  "baseline_commit": "e750e35a21e21f84c401a52fe08aa42e0b5e68f2",
+  "purpose": "Restore polar length and skew with editable spacing and fully exclude the insertion edge from bike width edits.",
   "changes": {
     "data/reference/targeted-release.json": {
-      "before": "e513b02ffd5f02e16ab69e72bb92c4e0236dc3eddbe88a58e6b88e64a1ebadaf",
+      "before": "025ec1f7729632aee415730587f0644b0a5c75f3e431d8470fd5603178725929",
       "after": "$manifest"
     },
     "pipeline/test_marking_editor.mjs": {
-      "before": "b32b7e01ea82faa32bf013ba5616c7f905c5df6b05766bd31e194593905fa273",
-      "after": "ba1890c5cf8c2810af7ac36bbd02538a26edf84005d3ae360760e42d88dd2e56"
+      "before": "ba1890c5cf8c2810af7ac36bbd02538a26edf84005d3ae360760e42d88dd2e56",
+      "after": "4107fead49cbe0c76586c8ff7942a7b7912d4d315795eafb708b0bb18ac97d8c"
     },
     "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
-      "before": "f2f617160e3cc09f3a74ca7f18b6e442f5615e4ef02f1b7eca8cfc56dff39831",
-      "after": "f06d4f664b787c23ad883cc64c7cbdc45e46c062f94aaf808b2119a47b6c3dc7"
+      "before": "f06d4f664b787c23ad883cc64c7cbdc45e46c062f94aaf808b2119a47b6c3dc7",
+      "after": "3d1a36534fd36091417498187373132ce7adae0ddc586fe3938a6a46310b600e"
     },
     "public/blocklab/index.html": {
-      "before": "6ae0caa4f9ae830079f59e94d2a53d72eca41bbd0dabd900be96afd4242d3ef8",
-      "after": "74e7f898e07c96b4c3d5135ba8f958250e3f22e833af03f8f04e7cb745244734"
+      "before": "74e7f898e07c96b4c3d5135ba8f958250e3f22e833af03f8f04e7cb745244734",
+      "after": "e23c878f515b5200f585fa9787c825a0446c41a436a0b96a519b0b8e03254ee2"
     },
     "public/js/block-families.json": {
-      "before": "f4c42c8dccc26a3024835179226f658dd5e61690e9fa58332583fa652634bd31",
-      "after": "693369d9a4eb8796af1982bfe8c81939edde4212aec81cc93005d46a87f2ff1e"
+      "before": "693369d9a4eb8796af1982bfe8c81939edde4212aec81cc93005d46a87f2ff1e",
+      "after": "d3b024b747f02da971d65a4ebc2d6518800c988c2a821711986d33e08674231b"
     },
     "public/js/families.js": {
-      "before": "ebf4a8694363eb7f0afaddc8b25ebbc135ed3087b1d41edb340a014fb1fa9169",
-      "after": "4e989d5f9aca50aef2096c82979153627c804df8bf73536dd02f15c6eeed3f8f"
+      "before": "4e989d5f9aca50aef2096c82979153627c804df8bf73536dd02f15c6eeed3f8f",
+      "after": "d4e7ffad17964398f7ba170631fb75a10f8e336a61817a5ca62186ea87a1632e"
     },
     "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz": {
-      "before": "edd29fcd019fc9a9f03ea041aebb260f6b73502b299558d1858896454c74c707",
-      "after": "84f0acfda3447b6b8efb47e16632c4fffa15220386effb81d96772ef0817c08c"
-    },
-    "public/js/library.css": {
-      "before": "2b1ec3a12a925e6dd26f38424f1ef8f3fa6fb8b6eb053de106589517e928d7e8",
-      "after": "89425eaef01f0f39deb52a91f17a4254fef9395c1df83a0c133bd9d75ac5bf6f"
+      "before": "84f0acfda3447b6b8efb47e16632c4fffa15220386effb81d96772ef0817c08c",
+      "after": "55113f91b81eea401f9c5b49abfba4310234d54cb79d3886c5ff888dc1d0f696"
     },
     "public/js/library.js": {
-      "before": "d5a2bda159ae100f385e31b7f31f2c6fdd567188564da65586c4b89544a5c7fa",
-      "after": "38c217ace94cb2dc83a61a84b29a9680cd51c734303a7f63201095b913c361b9"
+      "before": "38c217ace94cb2dc83a61a84b29a9680cd51c734303a7f63201095b913c361b9",
+      "after": "69d817af80f81e728c13897ac2dfd202978a2f7e59d2d1ae3f28eadb89bb206d"
     },
     "public/js/marking-crossing.js": {
-      "before": "082c14e45b03eeae868a82f54ce76576163b9eb044be8a9470ec9a4dc3627ffe",
-      "after": "9eb1f808476721673a1873d0ba3f34f1afa7ef6bd7997b2eaf0fe0bee0d04563"
-    },
-    "public/js/marking-dwg.js": {
-      "before": "0cabcfcbee3d548eae562d304c1966c9c05eee00f0297851de6344ad97bcface",
-      "after": "4ece44700219da86a93104825bdd051611c5f8b84db0ecbd8233b87967d97c89"
+      "before": "9eb1f808476721673a1873d0ba3f34f1afa7ef6bd7997b2eaf0fe0bee0d04563",
+      "after": "d49b87c0730e891d506dc24fa7c63c3c42a629e0fa42b37451d4f069c0628ed8"
     },
     "public/js/marking-editor.js": {
-      "before": "698f78972da4c57f054ed2031191b1bbd92b173819b10e656a8b7ed410be9579",
-      "after": "96122f00abe58dade8b3101da0b5e249dbe57daf1870c27929783f21bd3d55e1"
+      "before": "96122f00abe58dade8b3101da0b5e249dbe57daf1870c27929783f21bd3d55e1",
+      "after": "d46471248f7384f7a94564fdc0691bf33981d685472dfee03c0c618a977f3f50"
     },
     "public/js/marking-hatches.js": {
-      "before": "4780d14c5272c2077fd28f3a84fbb6a8103e4e5f3d28f783da8df5f93189181b",
-      "after": "8a016db42efef06e26875fbba1f3414d4cc12686cf32df70e5144be79d09c9cc"
+      "before": "8a016db42efef06e26875fbba1f3414d4cc12686cf32df70e5144be79d09c9cc",
+      "after": "145c574e00b480c779586d0447a3d75a41340c2ef0d068d5b8737e69d039d5c8"
     },
     "public/js/marking-model.js": {
-      "before": "9677d5e207f75bcbb793bc760ad2bcab9c89645497dce8ae99faee3d1b1c2a10",
-      "after": "7b2333bdb6a5734ec8f19977ddb4a66f4150ff6c8b7c784e2f9388b8cf4b7f52"
+      "before": "7b2333bdb6a5734ec8f19977ddb4a66f4150ff6c8b7c784e2f9388b8cf4b7f52",
+      "after": "3eeee0d8614dbac9475031a5c2d77a941cfa7a8aef6d17d1087ff883743a6440"
     }
   },
   "operations": [
@@ -70,15 +62,13 @@
         "public/js/block-families.json",
         "public/js/families.js",
         "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz",
-        "public/js/library.css",
         "public/js/library.js",
         "public/js/marking-crossing.js",
-        "public/js/marking-dwg.js",
         "public/js/marking-editor.js",
         "public/js/marking-hatches.js",
         "public/js/marking-model.js"
       ]
     }
   ],
-  "checksum": "d32765ebf57d35728d7f7c1c4af6711aba9f1310baafab9ea325691cfc101803"
+  "checksum": "ece8fc6a9cceba058bafbdf456549e1faa2414897532d16116fe00efee442a79"
 }

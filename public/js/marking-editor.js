@@ -1,4 +1,4 @@
-import {model,exportDwg} from './marking-model.js?v=anchor1';
+import {model,exportDwg} from './marking-model.js?v=polar2';
 import {drawMarking} from './marking-draw.js';
 
 const captions={
@@ -75,8 +75,8 @@ export function openEditor(data,row,picker){
     behavior=field({name:'Length grip behavior',type:'choice',options:['Keep spacing · change count','Keep count · edit spacing']});
     grid.append(behavior.wrap);
     $('.me-hint').textContent=axis.bike?
-      'Set width and length in AutoCAD. The width grip keeps the insertion edge fixed.':
-      'In AutoCAD, select the block and use its grips or Properties to set the width and length.';
+      'In AutoCAD, drag the far grip for length and skew. The width grip keeps the insertion edge fixed and moves the opposite edge.':
+      'In AutoCAD, drag the far grip for length and skew. Use the width grip to set the crosswalk width.';
   }
   let current,preview,loading=false;
   function error(message){

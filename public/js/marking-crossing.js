@@ -1,13 +1,15 @@
 // The catalog and custom outputs share the same grip definitions. Keep the
 // length axis polar for the original skew grip and keep width orthogonal.
 import {editDrawing} from './marking-dwg.js?v=anchor1';
-import {linkHatches} from './marking-hatches.js?v=anchor1';
+import {linkHatches} from './marking-hatches.js?v=polar2';
 
 export function associate(bytes,block){
   const selected=block.geometry.filter(e=>e.type==='hatch').map(e=>e.loops[0].length===4);
   const count=selected.filter(Boolean).length;
   if(!count)return bytes;
   const helpers=block.geometry.some(e=>e.id.endsWith('b')&&e.closed);
+  if(helpers&&block.geometry.some(e=>e.type==='line'&&e.id!=='widthGuide'))
+    throw Error('Unexpected LINE in the bike crossing definition');
   return editDrawing(bytes,records=>{
     if(linkHatches(records,selected,helpers)!==count)throw Error('Incomplete crossing hatch associations');
   });
@@ -47,11 +49,12 @@ export function addCrossingControls(m,chosen,block,sources,manual){
   const {bike,width,length}=m.crossing;
   const W=chosen[width],L=chosen[length],spacing=chosen[m.pitch.name];
   const widthEnd=[0,bike?-W:W,0],lengthEnd=[L,0,0];
-  const lengthParam=dim('length',length,lengthEnd);
-  if(!manual)Object.assign(lengthParam,{type:'polar',angleName:polar.angle_name,angleIncrementDegrees:1});
+  // EndXDelta and EndYDelta must both reach the station moves in fixed-count mode.
+  const lengthParam={...dim('length',length,lengthEnd),type:'polar',
+    angleName:polar.angle_name,angleIncrementDegrees:polar.angle_increment};
   parameters.push({...dim('width',width,widthEnd),minimum:bike?0.01:chosen['LINE WIDTH (IN)']/6+0.01},lengthParam);
 
-  function stretch(parameter,targets,x1,y1,x2,y2,stationary=[]){
+  function stretch(parameter,targets,x1,y1,x2,y2){
     const vertexTargets=targets.map(entity=>{
       const e=geometry.find(g=>g.id===entity);
       const indices=(e.vertices||[e.start,e.end]).flatMap(([x,y],i)=>x>=x1&&x<=x2&&y>=y1&&y<=y2?[i]:[]);
@@ -59,16 +62,25 @@ export function addCrossingControls(m,chosen,block,sources,manual){
       return {entity,indices};
     });
     actions.push({id:'stretch'+actions.length,type:'stretch',parameter,component:'end',
-      targetEntities:[...targets,...stationary],stretchFrame:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],
+      targetEntities:targets,stretchFrame:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],
       vertexTargets,distanceMultiplier:1,angleOffsetRadians:0});
   }
 
-  // The insertion edge is the fixed datum. Keep that edge in the action's
-  // selection for the top-only visibility state, outside the stretch frame
-  // with no moving vertices. The opposite edge follows the entire grip delta.
   if(bike){
-    const boundaries=targets('dash_panel_border','cont_panel_border');
-    stretch('width',[...boundaries,...targets('ext_bot')],-1,-W-1,L+spacing,-W/2,targets('ext_top'));
+    // Never select the fixed edge, even without vertex indices. AutoCAD can
+    // translate an unindexed entity as a whole. The left-line-only extension
+    // has no panel or far edge, so give that state its own nonplot width axis.
+    const moving=targets('dash_panel_border','cont_panel_border','ext_bot');
+    const empty=parameters.find(p=>p.type==='visibility').states.filter(s=>
+      !s.visibleEntities.some(id=>moving.includes(id)));
+    if(empty.length){
+      const id='widthGuide';
+      geometry.push({id,type:'line',start:[0,0,0],end:widthEnd,aci:7,layer:'0'});
+      sources.set(id,{key:id});
+      for(const s of empty)s.visibleEntities.push(id);
+      moving.push(id);
+    }
+    stretch('width',moving,-1,-W-1,L+spacing,-W/2);
     stretch('length',targets('cont_panel_border'),L/2,-W-1,L+1,1);
   }else{
     stretch('width',targets(...m.array.targets,'lad_top','std_top'),-4,W/2,L+spacing+4,W+1);

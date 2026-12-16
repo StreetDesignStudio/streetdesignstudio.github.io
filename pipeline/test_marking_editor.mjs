@@ -41,6 +41,15 @@ for(const row of rows){
           assert.equal(p.allowedValues,undefined);
           assert.ok(b.actions.some(a=>a.parameter===id&&a.targetEntities.some(h=>active.includes(h))),state+' '+key);
         }
+        // The custom spacing grip must not replace the polar endpoint.
+        const length=params.get('length');
+        assert.equal(length.type,'polar');
+        assert.equal(length.angleName,m.crossing.bike?'XING SKEW ANGLE':'CW SKEW ANGLE');
+        assert.equal(length.angleIncrementDegrees,1);
+        assert.equal(params.get('turn').type,'rotation');
+        assert.equal(params.get('width').type,'linear');
+        for(const a of b.actions.filter(a=>a.parameter==='length'&&a.type!=='array'))
+          assert.equal(a.component,'end');
         const repeat=b.actions.find(a=>a.type==='array');
         assert.equal(!!repeat,!editPitch);
         assert.equal(params.has('spacing'),editPitch);
@@ -49,7 +58,7 @@ for(const row of rows){
           assert.equal(repeat.columnOffset,selection[m.pitch.name]);
         }
         const expected=m.evaluate(selection).entities.filter(e=>editPitch||!e._source_id);
-        const painted=b.geometry.filter(e=>active.includes(e.id)&&!e.id.endsWith('b'));
+        const painted=b.geometry.filter(e=>active.includes(e.id)&&!e.id.endsWith('b')&&e.id!=='widthGuide');
         assert.equal(painted.length,expected.length);
         const {bytes}=await exportDwg(m,opts);
         assert.ok(bytes.length>10000);
@@ -66,6 +75,17 @@ for(const row of rows){
           assert.equal(stretch.angleOffsetRadians,0);
           assert.deepEqual(params.get('width').start,[0,0,0]);
           assert.deepEqual(params.get('width').end,[0,-6,0]);
+          // An unindexed entity in a stretch selection can move as a whole.
+          // Verify the entire selection, including hidden visibility states.
+          assert.deepEqual(stretch.targetEntities,stretch.vertexTargets.map(v=>v.entity));
+          for(const g of b.geometry.filter(e=>e.type==='lwpolyline'&&!e.closed)){
+            const onFixedEdge=g.vertices.every(([,y])=>y===0);
+            assert.equal(stretch.targetEntities.includes(g.id),!onFixedEdge);
+          }
+          const guide=b.geometry.find(e=>e.id==='widthGuide');
+          assert.deepEqual([guide.start,guide.end],[[0,0,0],[0,-6,0]]);
+          assert.deepEqual(stretch.vertexTargets.find(v=>v.entity===guide.id).indices,[1]);
+          assert.equal(active.includes(guide.id),state==='EXT LINES ONLY · LEFT LINE ONLY');
           // Replay a 6 to 9.4954 ft edit on every dash and both painted edges.
           for(const g of b.geometry.filter(e=>e.type==='lwpolyline')){
             const moving=stretch.vertexTargets.find(v=>v.entity===g.id)?.indices||[];
@@ -125,6 +145,23 @@ for(const [i,h] of hatches.entries()){
 assert.equal(custom.geometry.filter(e=>e.constantWidth===0.5).length,10);
 assert.equal(custom.parameters.find(p=>p.id==='spacing').default,7.5);
 assert.deepEqual(custom.actions.filter(a=>a.parameter==='spacing').map(a=>a.distanceMultiplier),[0.5,1.5,2.5,3.5,4.5]);
+// Swing a 40-foot polar endpoint to (32,24), then widen by 3.4954 feet.
+// Each fixed-count station must receive both components of the polar delta.
+for(const [i,h] of hatches.entries()){
+  const action=custom.actions.find(a=>a.parameter==='length'&&a.targetEntities.includes(h.id+'b'));
+  assert.equal(action.type,'move');
+  const f=(i+0.5)*7.5/40;
+  assert.equal(action.distanceMultiplier,f);
+  const lines=custom.geometry.filter(g=>action.targetEntities.includes(g.id)&&!g.closed);
+  assert.equal(lines.length,2);
+  for(const line of lines){
+    const [a,b]=line.vertices;
+    const y=a[1]+24*action.distanceMultiplier;
+    assert.equal((a[0]+b[0])/2-8*action.distanceMultiplier,32*f);
+    const stretch=custom.actions.find(a=>a.parameter==='width');
+    assert.equal(y-(stretch.targetEntities.includes(line.id)?3.4954:0),24*f-(a[1]===0?0:13.4954));
+  }
+}
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':2}),/spacing/);
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':20,'XING LENGTH (FT)':8}),/length/);
 assert.equal(bike.evaluate({...options,'DASH SPACING (FT)':4}).count,10);

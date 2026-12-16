@@ -1,5 +1,5 @@
 // A custom drawing is separate from the byte-verified library DWG.
-import {dimensions,addCrossingControls,associate} from './marking-crossing.js?v=anchor1';
+import {dimensions,addCrossingControls,associate} from './marking-crossing.js?v=polar2';
 import {engine,compile} from './marking-engine.js';
 const edge='LINE WIDTH (IN)';
 const hatch='HATCH PATTERN';
