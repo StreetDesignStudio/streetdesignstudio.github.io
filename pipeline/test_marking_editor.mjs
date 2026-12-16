@@ -1,6 +1,9 @@
 // From the repository root with Node 22+ run node pipeline/test_marking_editor.mjs
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {editDrawing} from '../public/js/marking-dwg.js';
 import {model,drawing,exportDwg} from '../public/js/marking-model.js';
 
 const page=readFileSync('public/blocklab/index.html','utf8');
@@ -22,8 +25,70 @@ for(const row of rows){
     const {block}=drawing(m,selection,row.name);
     const vis=block.parameters.find(p=>p.type==='visibility');
     assert.equal(vis.defaultState,state);
-    assert.equal(vis.states[0].visibleEntities.length,m.evaluate(selection).entities.length);
+    if(m.crossing){
+      for(const editPitch of [false,true]){
+        const opts={...selection,editPitch};
+        const {block:b}=drawing(m,opts,row.name);
+        const params=new Map(b.parameters.map(p=>[p.id,p]));
+        const labels={width:m.crossing.width,length:m.crossing.length};
+        const active=b.parameters[0].states[0].visibleEntities;
+        for(const [id,key] of Object.entries(labels)){
+          const p=params.get(id);
+          assert.equal(p.name,key);
+          assert.deepEqual(p.grips,[{role:'end',position:p.end}]);
+          assert.equal(p.increment,undefined);
+          assert.equal(p.maximum,undefined);
+          assert.equal(p.allowedValues,undefined);
+          assert.ok(b.actions.some(a=>a.parameter===id&&a.targetEntities.some(h=>active.includes(h))),state+' '+key);
+        }
+        const repeat=b.actions.find(a=>a.type==='array');
+        assert.equal(!!repeat,!editPitch);
+        assert.equal(params.has('spacing'),editPitch);
+        if(repeat){
+          assert.equal(repeat.parameter,'length');
+          assert.equal(repeat.columnOffset,selection[m.pitch.name]);
+        }
+        const expected=m.evaluate(selection).entities.filter(e=>editPitch||!e._source_id);
+        const painted=b.geometry.filter(e=>active.includes(e.id)&&!e.id.endsWith('b'));
+        assert.equal(painted.length,expected.length);
+        const {bytes}=await exportDwg(m,opts);
+        assert.ok(bytes.length>10000);
+        if(m.crossing.bike){
+          // Check that rewriting the page directory retained every object.
+          editDrawing(bytes,records=>assert.ok(records.size>b.geometry.length));
+          for(const g of b.geometry.filter(e=>e.type==='hatch')){
+            assert.ok(b.geometry.some(e=>e.id===g.id+'b'&&e.closed));
+            assert.equal(active.includes(g.id),active.includes(g.id+'b'));
+            for(const a of b.actions.filter(a=>a.type==='stretch'))assert.ok(!a.targetEntities.includes(g.id));
+            const sides=b.actions.filter(a=>a.parameter==='width'&&a.targetEntities.includes(g.id+'b'));
+            assert.equal(sides.length,2);
+            assert.deepEqual(sides.map(a=>a.distanceMultiplier),[0.5,0.5]);
+            assert.deepEqual(sides.map(a=>a.angleOffsetRadians),[0,Math.PI]);
+            assert.deepEqual(sides.map(a=>a.vertexTargets.find(v=>v.entity===g.id+'b').indices),[[0,1],[2,3]]);
+          }
+        }
+      }
+    }else if(m.calming){
+      if(state==='RAISED CROSSWALK'){
+        assert.deepEqual(block.parameters.slice(1,3).map(p=>p.name),['SPAN / CW LENGTH (FT)','CW WIDTH (FT)']);
+        const width=block.actions.find(a=>a.parameter==='width');
+        assert.deepEqual(width.vertexTargets.map(v=>v.indices),[[2,3],[0,1],[1]]);
+        assert.equal(block.actions.filter(a=>a.type==='array').length,3);
+      }
+      await exportDwg(m,selection);
+    }else assert.equal(vis.states[0].visibleEntities.length,m.evaluate(selection).entities.length);
     assert.ok(vis.states.every(s=>s.visibleEntities.length>0));
+  }
+  if(m.crossing||m.calming){
+    const stock=readFileSync('public/blocklab/dwg/'+row.name+'.dwg');
+    assert.deepEqual(stock,Buffer.from(data.verified_dwgs[m.spec.name],'base64'));
+    assert.equal(createHash('sha256').update(stock).digest('hex'),row.sha);
+    const plot=JSON.parse(gunzipSync(readFileSync('public/js/family-plots/'+row.name+'.json.gz')));
+    assert.equal(plot.sha,row.sha);
+    for(const [i,state] of row.states.entries()){
+      const ev=m.evaluate({...m.defaults,[m.vis.name]:state});
+      assert.deepEqual(plot.plots[i],JSON.parse(JSON.stringify(ev.entities)));
+    }
   }
   const {bytes,name}=await exportDwg(m,m.defaults);
   assert.match(name,/-[0-9A-F]{8}\.dwg$/);
@@ -32,7 +97,9 @@ for(const row of rows){
 const bike=families.get('DYNBLK-BIKE-XEXT');
 const options={...bike.defaults,'LANE WIDTH (FT)':10,'DASH SPACING (FT)':7.5,
   'LINE WIDTH (IN)':6,'HATCH PATTERN':'ANSI31','HATCH SCALE':4,'HATCH ANGLE':30};
-const custom=drawing(bike,options,'crossing').block;
+const automatic=drawing(bike,options,'crossing').block;
+assert.equal(automatic.actions.find(a=>a.type==='array').columnOffset,7.5);
+const custom=drawing(bike,{...options,editPitch:true},'crossing').block;
 const hatches=custom.geometry.filter(e=>e.type==='hatch'&&e.loops[0][1][0]-e.loops[0][0][0]===2);
 assert.equal(hatches.length,5);
 for(const [i,h] of hatches.entries()){
@@ -42,7 +109,7 @@ for(const [i,h] of hatches.entries()){
 }
 assert.equal(custom.geometry.filter(e=>e.constantWidth===0.5).length,10);
 assert.equal(custom.parameters.find(p=>p.id==='spacing').default,7.5);
-assert.deepEqual(custom.actions.filter(a=>a.type==='move').map(a=>a.distanceMultiplier),[0.5,1.5,2.5,3.5,4.5]);
+assert.deepEqual(custom.actions.filter(a=>a.parameter==='spacing').map(a=>a.distanceMultiplier),[0.5,1.5,2.5,3.5,4.5]);
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':2}),/spacing/);
 assert.throws(()=>bike.evaluate({...options,'DASH SPACING (FT)':20,'XING LENGTH (FT)':8}),/length/);
 assert.equal(bike.evaluate({...options,'DASH SPACING (FT)':4}).count,10);
@@ -51,6 +118,11 @@ for(const pattern of ['SOLID','ANSI31','ANSI32','ANSI37','DOTS','LINE']){
   assert.ok(bike.evaluate(selected).entities.filter(e=>e.type==='HATCH').every(e=>e.pattern===pattern));
   await exportDwg(bike,selected);
 }
+// Linking these 26 hatch boundaries pushes the object stream onto a new page.
+const dense={...options,editPitch:true,'LANE WIDTH (FT)':6,'HATCH PATTERN':'LINE',
+  'HATCH SCALE':7.23,'HATCH ANGLE':23,'DASH SPACING (FT)':1.55,'DASH WIDTH (FT)':1.5,'LINE WIDTH (IN)':7.25};
+const {bytes:denseBytes}=await exportDwg(bike,dense);
+editDrawing(denseBytes,records=>assert.ok(records.size>200));
 const walk=families.get('DYNBLK-XWALK-CONT');
 const ladder=walk.evaluate({...walk.defaults,'CROSSWALK STYLE':'LADDER','CW WIDTH (FT)':12,
   'BAR SPACING (FT)':4.5,'BAR WIDTH (FT)':1.5,'LINE WIDTH (IN)':8});

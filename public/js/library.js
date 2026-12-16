@@ -51,10 +51,10 @@
       document.title='Dynamic blocks | Street Design Studio';
       pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a> &nbsp; / &nbsp; BlockLab</div>
         <h1>Dynamic blocks</h1>
-        <p>${params.get('dynamic')==='markings'?'Preview a style, then edit its dimensions, spacing and hatch pattern.':'In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.'}</p>
+        <p>${params.get('dynamic')==='markings'?'Choose a style and edit the markings. Set crossing width and length in AutoCAD.':'In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.'}</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=3';
+      const script=document.createElement('script');script.src='/js/families.js?v=4';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }

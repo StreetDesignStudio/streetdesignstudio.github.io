@@ -1,4 +1,5 @@
 // A custom drawing is separate from the byte-verified library DWG.
+import {dimensions,addCrossingControls,associate} from './marking-crossing.js';
 import {engine,compile} from './marking-engine.js';
 const edge='LINE WIDTH (IN)';
 const hatch='HATCH PATTERN';
@@ -63,7 +64,10 @@ export function model(data,row){
     result.count=new Set(items.map(e=>e.id.split('__arr_')[1]||'0')).size;
     return result;
   };
-  return {row,spec,defaults,evaluate,vis,array,pitch,api};
+  const result={row,spec,defaults,evaluate,vis,array,pitch,api};
+  result.crossing=dimensions(result);
+  result.calming=spec.name==='DYNBLK-YLD-CALM';
+  return result;
 }
 
 const rnd=x=>Math.round(x*1e6)/1e6;
@@ -93,20 +97,30 @@ export function drawing(m,values,name){
   const {row,vis,spec,api,pitch,array}=m;
   const chosen=m.evaluate(values).state;
   const geometry=[],parameters=[],actions=[],states=[];
-  const seen=new Map(),moves=new Map();
+  const seen=new Map(),moves=new Map(),sources=new Map();
+  const manual=m.crossing&&values.editPitch===true;
   const selected=vis?chosen[vis.name]:'';
   // Compile exactly the evaluated entities for all states. Put the active one first.
   for(const key of [selected,...row.states.filter(k=>k!==selected)]){
     const result=m.evaluate(vis?{...chosen,[vis.name]:key}:chosen);
     const visibleEntities=[];
     for(const e of result.entities){
+      const key=arrayKey(e),index=Number(e.id.split('__arr_')[1]||0);
+      // The native array generates the repetitions at the chosen pitch.
+      if((m.crossing||m.calming)&&!manual&&index)continue;
       const tag=JSON.stringify(e);
       if(!seen.has(tag)){
         const id='g'+geometry.length;
         seen.set(tag,id);
         geometry.push(entity(e,id,api));
-        if(array?.targets.includes(arrayKey(e))){
-          const index=Number(e.id.split('__arr_')[1]||0);
+        if(m.crossing||m.calming){
+          sources.set(id,{key,index});
+          if(m.crossing&&e.type==='HATCH'){
+            const g=geometry.at(-1),border=id+'b';
+            geometry.push({id:border,type:'lwpolyline',aci:g.aci,rgb:g.rgb,layer:'0',closed:true,vertices:g.loops[0]});
+            sources.set(border,{key:key+'_border',index});
+          }
+        }else if(array?.targets.includes(key)){
           const factor=index+(['half_spacing','half_gap'].includes(array.start_offset_mode) ? 0.5 : 0);
           if(factor){
             if(!moves.has(factor))moves.set(factor,[]);
@@ -115,11 +129,12 @@ export function drawing(m,values,name){
         }
       }
       visibleEntities.push(seen.get(tag));
+      if(m.crossing&&e.type==='HATCH')visibleEntities.push(seen.get(tag)+'b');
     }
     states.push({name:key,visibleEntities});
   }
   if(vis)parameters.push({id:'style',type:'visibility',name:vis.name,position:xyz(vis.grip||[0,-3]),defaultState:selected,states});
-  // No hatch array. Move the individual native HATCH and edge entities together.
+  if(m.crossing||m.calming)addCrossingControls(m,chosen,{geometry,parameters,actions},sources,manual);
   if(moves.size){
     const end=[chosen[pitch.name],0,0];
     const width=chosen[array.item_span_param]||chosen['BAR WIDTH (FT)']||0;
@@ -138,7 +153,8 @@ export async function exportDwg(m,values){
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(doc)));
   const code=Array.from(new Uint8Array(hash).slice(0,4),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
   doc.block.name+='-'+code;
-  const bytes=await compile(doc);
+  let bytes=await compile(doc);
+  if(m.crossing?.bike||m.calming)bytes=associate(bytes,doc.block);
   if(new TextDecoder().decode(bytes.slice(0,6))!=='AC1032')throw Error('DWG export failed. Retry the download.');
   return {bytes,name:doc.block.name+'.dwg'};
 }
