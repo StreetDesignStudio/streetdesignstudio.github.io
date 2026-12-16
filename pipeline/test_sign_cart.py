@@ -22,13 +22,23 @@ from selenium.webdriver.support.ui import WebDriverWait
 from test_atlas_browser import serve_build
 
 
+def segment(entity):
+    """Ends of one grid line: sign-legend-dxf.js draws each as a two-point open LWPOLYLINE."""
+    if entity.dxftype() == 'LINE':
+        return tuple(entity.dxf.start)[:2], tuple(entity.dxf.end)[:2]
+    assert entity.dxftype() == 'LWPOLYLINE' and not entity.closed, entity.dxftype()
+    points = [tuple(point) for point in entity.get_points('xy')]
+    assert len(points) == 2, points
+    return points[0], points[1]
+
+
 def check_legend(doc, groups, rows):
     """Each sign is one cell block at its cell's lower-left corner, with its code as MTEXT centered below the face."""
     model = doc.modelspace()
     placements = [e for e in model.query('INSERT') if e.dxf.layer == 'P-SIGN']
     labels = [e for e in model.query('MTEXT') if e.dxf.layer == 'P-SIGN-TEXT']
     titles = [e for e in model.query('MTEXT') if e.dxf.layer == 'P-SIGN-TITL']
-    grid = [e for e in model.query('LINE') if e.dxf.layer == 'P-SIGN-TABL']
+    grid = [segment(e) for e in model if e.dxf.layer == 'P-SIGN-TABL']
     ordered = [key for _,keys in groups for key in keys]
     assert len(placements) == len(labels) == len(ordered)
     expected_names = {rows[key]['blockName'] for key in ordered}
@@ -49,8 +59,8 @@ def check_legend(doc, groups, rows):
     cursor = 0
     for n,(_,keys) in enumerate(tables):
         table_lines = grid[n*18:(n+1)*18]
-        xs = sorted({round(e.dxf.start.x,3) for e in table_lines if abs(e.dxf.start.x-e.dxf.end.x)<.001})
-        ys = sorted({round(e.dxf.start.y,3) for e in table_lines if abs(e.dxf.start.y-e.dxf.end.y)<.001})
+        xs = sorted({round(a[0],3) for a,b in table_lines if abs(a[0]-b[0])<.001})
+        ys = sorted({round(a[1],3) for a,b in table_lines if abs(a[1]-b[1])<.001})
         assert len(xs)==3 and xs[1]-xs[0]==xs[2]-xs[1]==41
         assert len(ys)==15 and all(b-a==48 for a,b in zip(ys,ys[1:]))
         for index,key in enumerate(keys):
