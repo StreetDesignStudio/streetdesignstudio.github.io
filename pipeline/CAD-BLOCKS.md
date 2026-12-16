@@ -40,8 +40,22 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
 - Hand: `sign_names.handed()` makes W1-4(LT), W1-4(L) and W1-4L one sign, so plan-set drawings of a handed
   sign fold into the standard one (1,523 blocks). `sign_cells.py build` fits them to the cell; `plan_face_blocks.publish()` publishes them and
   the CAD Store lists them with the native drawings (`data-face="standard"`). 1,523 blocks in all.
-- Master DWG: `/tmp/master/rebuild.py` lays the contact sheet out by `sign_names.group`; re-encode, read back
-  with both readers, `zstd --patch-from` into `names-master.patch.zst`, and pin the new hash in `MASTER_NAMES`.
+- Fourth block (2026-12-16): the 11 FHWA chart faces that had no block of any kind: M4-9c, OM2-1H, OM2-1V,
+  OM2-2H, OM2-2V, OM4-1, R4-17, R10-13, W18-1, and the left hands W2-7L and W24-1L. The chart draws the right
+  hand of those two under the plain code (the nearer side road, or the first curve, is on the right: FHWA
+  MUTCD 2009 Figure 2C-9 for W2-7, and the same rule as W1-4L and W1-4R for W24-1), so the left-hand block is
+  the chart face mirrored (`MIRRORED`). Sizes not in the CA table are the first row of the SHS dimension
+  table. Type 2 object markers have nothing dark on the chart: the panel edge and reflectors are drawn as
+  lines (`OUTLINED`). 754 records in the pack, 1,534 cells.
+- Adding faces: `python3 pipeline/build_additional_signs.py <dxf2dwg> CODE ...` builds only the named codes and
+  carries every other member of the pack over unchanged. Then hydrate the native geometry
+  (`python3 pipeline/cad_blocks/web_entities.py`) and fit the new records to the cell with
+  `sign_cells.refresh(ids, libredwg, libdxfrw)`, which also leaves every other cell unchanged.
+- Master DWG: holds the native drawings only (733 blocks). Standard-face and plan-face blocks are not in it,
+  so adding standard faces needs no master patch. When native names or groups change, lay the contact sheet
+  out again by `sign_names.group`, re-encode, read back with both readers, `zstd --patch-from` into a new
+  patch and pin its hash beside `MASTER_NAMES`. The layout script that made `names-master.patch.zst` was not
+  committed.
 - Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`
   (`sign_descriptions.py`, also written into sign pages and the chart), then the base code, then the group.
 - One sign, one record: a plan drawing whose standard name is another record's sign folds into that record as
