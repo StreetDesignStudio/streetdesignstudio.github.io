@@ -12,6 +12,8 @@ from pathlib import Path, PurePosixPath
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import master_catalog
+
 SPEC = Path('data/reference/native-sign-identity-corrections.json')
 RELEASE = 'static-sign-identity-20261130'
 
@@ -131,7 +133,7 @@ def apply_release(manifest, public):
     if manifest.get('nativeIdentityCorrection') == RELEASE:
         for row in manifest['records']:
             checked((public / safe_path(row['file'])).read_bytes(), row, row['id'])
-        checked((public / manifest['master']).read_bytes(), meta['master']['after'], 'corrected master')
+        checked((public / manifest['master']).read_bytes(), master_catalog.published(meta['master']['after']), 'corrected master')
         reference = meta['standardReference']
         checked((public / reference['file']).read_bytes(), reference['after'], 'corrected standards reference')
         _archive_originals(public, meta, payloads)
@@ -168,6 +170,7 @@ def apply_release(manifest, public):
     checked(converted, meta['master']['after'], 'corrected master')
     if converted[:6] != b'AC1015':
         raise ValueError('Corrected master is not the verified R2000 DWG')
+    converted = master_catalog.apply(converted)      # the sheet with every published sign block (master_catalog.py)
     outputs = {}
     reference = meta['standardReference']
     original_reference = result.get('standardReference', {})

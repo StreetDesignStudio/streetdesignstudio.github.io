@@ -51,11 +51,14 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   carries every other member of the pack over unchanged. Then hydrate the native geometry
   (`python3 pipeline/cad_blocks/web_entities.py`) and fit the new records to the cell with
   `sign_cells.refresh(ids, libredwg, libdxfrw)`, which also leaves every other cell unchanged.
-- Master DWG: holds the native drawings only (733 blocks). Standard-face and plan-face blocks are not in it,
-  so adding standard faces needs no master patch. When native names or groups change, lay the contact sheet
-  out again by `sign_names.group`, re-encode, read back with both readers, `zstd --patch-from` into a new
-  patch and pin its hash beside `MASTER_NAMES`. The layout script that made `names-master.patch.zst` was not
-  committed.
+- Master DWG: holds every published sign block, native drawings and standard-face and plan-face blocks
+  alike, one definition per sign at true size, placed once on a contact sheet laid out by `sign_names.group`.
+  `master_catalog.py` builds it from the identity-corrected native master and the browser geometry, reads it
+  back with both readers and writes `catalog-master.patch.zst` with its pin `catalog-master.json`; the site
+  build only applies the pinned patch (`master_catalog.apply`, called from `native_sign_identity.apply`).
+  Rebuild after any change to the sign records, standard faces included:
+  `python3 pipeline/master_catalog.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2dxf>`.
+  `check_sign_names.py` fails when the pinned master does not hold the published blocks and sizes.
 - Every coded sign carries a description: the SHS name, then `data/reference/sign-descriptions.json`
   (`sign_descriptions.py`, also written into sign pages and the chart), then the base code, then the group.
 - One sign, one record: a plan drawing whose standard name is another record's sign folds into that record as
@@ -162,7 +165,7 @@ python3 pipeline/signal_blocks.py --json es01a.json es01b.json es01c.json --libr
   A hand-renamed drawing never displaces a drawing that already carries the code. CI: `check_sign_names.py`.
 - Sign cards show the published size only. Source library, match status and geometry status are build records.
   After any change to the sign records rebuild the cells (`sign_cells.py build`) and the master catalog
-  (`names-master.patch.zst`, pinned in `cad_block_package.MASTER_NAMES`); `check_sign_names.py` runs in CI.
+  (`master_catalog.py build`, pinned in `catalog-master.json`); `check_sign_names.py` runs in CI.
 - One arrow, one card: a mirrored arrow (`-R`, `-MIRROR`) is the Caltrans figure placed for the other hand. Its
   DWG stays for the dynamic families and the cart, and it is offered on the card of the figure it mirrors
   (`design_blocks.HANDED`), never as a card of its own. `check_duplicates.py` runs in CI.

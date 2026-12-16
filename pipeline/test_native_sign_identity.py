@@ -7,6 +7,7 @@ from pathlib import Path
 import unittest
 from zipfile import ZipFile
 
+import master_catalog
 import native_sign_identity as correction
 import sign_names
 
@@ -108,7 +109,8 @@ class NativeSignIdentityTests(unittest.TestCase):
     def test_native_geometry_zip_and_master_checksums(self):
         index = json.loads(Path('public/data/cad-sign-entities/index.json').read_text())
         self.assertEqual(len(self.rows), self.meta['expectedFinalRecords'])
-        correction.checked((self.folder / self.published['master']).read_bytes(), self.meta['master']['after'], 'master')
+        # the corrected master is the base of the full catalog (master_catalog.py), which is what is published
+        correction.checked((self.folder / self.published['master']).read_bytes(), master_catalog.published(self.meta['master']['after']), 'master')
         with ZipFile(self.folder / self.published['bundle']) as package:
             for key in self.meta['files']:
                 row = self.rows[key]
