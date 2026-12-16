@@ -83,6 +83,14 @@ def cad_libraries(root, public=Path('public'), reference=Path('data/reference'))
         holds = (f'All {blocks:,} sign blocks' if blocks else 'Every sign block') + ' in one drawing, laid out by sign type'
         rows.append((f'{BASE}/downloads/sign-blocks/{data["master"]}', 'SOCAL-SIGN-CATALOG.dwg', 'Sign master', holds,
                      data.get('masterBytes'), f'{BASE}/signs/cad/'))
+        for spec in (('MUTCD-SIGN-CATALOG.dwg', 'catalog-mutcd.json', 'Federal MUTCD sign master', 'federal MUTCD'),
+                     ('CA-MUTCD-SIGN-CATALOG.dwg', 'catalog-ca-mutcd.json', 'California MUTCD sign master', 'California MUTCD')):
+            file, step = public / 'downloads' / 'sign-blocks' / spec[0], reference / 'cad-block-downloads' / spec[1]
+            if file.is_file() and step.is_file():
+                count = json.loads(step.read_text())['blocks']
+                rows.append((f'{BASE}/downloads/sign-blocks/{spec[0]}', spec[0], spec[2],
+                             f'The {count:,} sign blocks with a {spec[3]} size table row, laid out by sign type',
+                             file.stat().st_size, f'{BASE}/signs/cad/'))
         rows.append((f'{BASE}/downloads/sign-blocks/{data["bundle"]}', 'SOCAL-SIGN-BLOCKS.zip', 'Sign drawings',
                      'One drawing per sign, sized to the plan sign legend cell', data.get('bundleBytes'), f'{BASE}/signs/cad/'))
     for route, name, holds in CAD_LIBRARY_FILES:

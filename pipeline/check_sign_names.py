@@ -37,6 +37,10 @@ import master_catalog
 step = master_catalog.pin()
 if step and step['contents'] != master_catalog.contents(rows):
     fails.append('the master catalog does not hold these sign blocks: run master_catalog.py build')
+for key, spec in master_catalog.SUBSETS.items():   # the federal and California masters hold their standard's signs
+    sub = master_catalog.subset_pin(key)
+    if sub and sub['contents'] != master_catalog.contents(master_catalog.subset(rows, key)):
+        fails.append(f'{spec["file"]} does not hold its standard\'s sign blocks: run master_catalog.py subsets')
 for line in fails[:30]:
     print('FAIL', line)
 if fails:
