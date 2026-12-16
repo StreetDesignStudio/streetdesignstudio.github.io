@@ -80,3 +80,5 @@
 .block-viewer .bv-dwg{display:inline-block;padding:.5rem .9rem;border:1px solid var(--sl-color-gray-4,#00242e4b);border-radius:.4rem;text-decoration:none;color:inherit}
 .block-viewer .bv-dwg::after{content:none!important}
 .block-viewer .bv-dwg:hover{border-color:#1b795a;color:#1b795a}
+
+.bc-hint{margin:.35rem 0 0;font-size:.8rem;line-height:1.4;color:#00242eb3}

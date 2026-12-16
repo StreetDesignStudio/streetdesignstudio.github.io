@@ -44,6 +44,7 @@ jobs:
           for f in public/js/*.js public/js/atlas/*.js public/js/map/*.js; do
             node --check "$f"
           done
+          node pipeline/test_palette_pack.mjs
           node --check public/blocklab/catalog-runtime.js
           node --check public/blocklab/catalog-vectors.js
           node --check public/blocklab/catalog-workspace.js

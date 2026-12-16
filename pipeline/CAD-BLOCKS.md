@@ -379,3 +379,7 @@ may report findings.
 ## Block catalog download
 
 `pipeline/block_catalog.py` runs after the tool palettes and writes `downloads/cad-tools/BLOCK-CATALOG.xlsx` and `.csv`: one row per block of the sign master and the five library drawings (1,864 blocks), with description, discipline, group, library drawing, tool palette, dynamic flag, federal and California master membership, and absolute links (block page, single drawing, whole libraries). Sign descriptions: `sign-descriptions.json`, then the published size-table names (FHWA first), then `data/signs` names; hand, value and (MOD) variants take the name of the sign they vary, and signs with no published name get their MUTCD series or group. Whole-library links point to the CAD landing because files over 1 MB move to the download store under hashed names. The workbook is written without extra packages; `test_block_catalog.py` checks it parses.
+
+## Custom library tool palette (block cart)
+
+The block cart's "Tool palette" option adds `TOOL-PALETTES/` to the cart ZIP (`public/js/palette-pack.js`, loaded by `block-library-worker.js`): one palette named after the library title, a label per block group, a tool per block with its 64 px picture (drawn in the page from the block preview, because workers cannot draw SVG) and description. Tools point at the folder the user types: static blocks at `<folder>\<TITLE>.dwg`, dynamic blocks at their original drawing in `<folder>\individual\`. Same file format as `tool_palettes.py`. `pipeline/test_palette_pack.mjs` checks it.

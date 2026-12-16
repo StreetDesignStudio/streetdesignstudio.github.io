@@ -14,7 +14,7 @@
     node.append(...kids.filter(Boolean));
     return node;
   };
-  const defaults = {title: '', scale: 20, sheets: true, labels: true, groupBy: 'group', sort: 'code', dots: false, signs: true};
+  const defaults = {title: '', scale: 20, sheets: true, labels: true, groupBy: 'group', sort: 'code', dots: false, signs: true, palette: false, folder: ''};
   let state = load(), index, busy = false;
   function load() {
     try {
@@ -69,6 +69,14 @@
   title.value = state.options.title;
   title.addEventListener('input', () => { state.options.title = title.value; try { localStorage.setItem(key, JSON.stringify(state)); } catch {} });
   const signsCheck = check('signs', '');
+  const stemOf = t => (String(t || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY');
+  const folder = el('input', {type: 'text', name: 'folder', spellcheck: 'false', autocomplete: 'off', placeholder: 'C:\\CAD\\BLOCK-LIBRARY'});
+  folder.value = state.options.folder;
+  folder.addEventListener('input', () => { state.options.folder = folder.value; try { localStorage.setItem(key, JSON.stringify(state)); } catch {} });
+  const paletteCheck = check('palette', 'AutoCAD tool palette for this library');
+  const paletteBox = el('details', {class: 'bc-layout', open: state.options.palette || undefined}, el('summary', {text: 'Tool palette'}),
+    paletteCheck, field('Library folder', folder),
+    el('p', {class: 'bc-hint', text: 'Unzip the download to this folder. Each tool inserts its block from there, with its picture and description.'}));
   const download = el('button', {type: 'button', class: 'bc-primary', onclick: build}, 'Download library');
   const drawer = el('aside', {class: 'bc-drawer', 'aria-label': 'Block cart', hidden: true},
     el('header', {}, el('h2', {text: 'Block cart'}), el('button', {type: 'button', class: 'bc-close', 'aria-label': 'Close cart', onclick: () => closeCart()}, '×')),
@@ -82,6 +90,7 @@
       check('sheets', 'Sheet frames and title strip'),
       check('labels', 'Code under each block'),
       check('dots', 'Green fields as the LADOT dots hatch')),
+    paletteBox,
     el('div', {class: 'bc-actions'}, download,
       el('button', {type: 'button', onclick: () => openEditor()}, 'Edit a block…'),
       el('button', {type: 'button', class: 'bc-quiet', onclick: () => { state.items = []; save(); }}, 'Clear')),
@@ -127,6 +136,14 @@
     if (state.options.signs) for (const id of signIds()) items.push({kind: 'sign', id});
     if (!items.length) return;
     busy = true; render(); status.textContent = 'Building the library…';
+    let images = {};
+    if (state.options.palette) {
+      const where = (state.options.folder || '').trim() || 'C:\\CAD\\' + stemOf(title.value);
+      if (!/^(?:[A-Za-z]:\\|\\\\[^\\/:*?"<>|]+\\[^\\/:*?"<>|]+)[^/:*?"<>|]*$/.test(where.replace(/\//g, '\\'))) { busy = false; render(); status.textContent = 'Type the library folder as a Windows path, such as C:\\CAD\\' + stemOf(title.value) + '.'; return; }
+      status.textContent = 'Drawing the palette pictures…';
+      try { images = await pictures(items); } catch { images = {}; }
+      state.options.folder = where; folder.value = where;
+    }
     const worker = new Worker(base + '/js/block-library-worker.js');
     worker.onmessage = ({data}) => {
       if (data.progress) { status.textContent = 'Adding original drawings · ' + data.progress + ' of ' + data.total; return; }
@@ -135,10 +152,45 @@
       const name = ((state.options.title || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY') + '.zip';
       const url = URL.createObjectURL(new Blob([data.buffer], {type: 'application/zip'})), a = el('a', {href: url, download: name});
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr.';
+      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr' + (state.options.palette ? ', and a tool palette for ' + state.options.folder + '.' : '.');
       render();
     };
-    worker.postMessage({items, options: {...state.options, title: title.value}});
+    worker.postMessage({items, options: {...state.options, title: title.value, images}});
+  }
+
+  // 64 px palette pictures, drawn here because workers cannot draw SVG. Keys match the worker's block names.
+  async function pictures(items) {
+    const m = await meta(), out = {};
+    let signs;
+    const raster = src => new Promise(done => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 64;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64);
+        const k = Math.min(60 / (img.naturalWidth || 60), 60 / (img.naturalHeight || 60));
+        const w = (img.naturalWidth || 60) * k, h = (img.naturalHeight || 60) * k;
+        g.drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
+        c.toBlob(b => b ? b.arrayBuffer().then(a => done(new Uint8Array(a))) : done(null), 'image/png');
+      };
+      img.onerror = () => done(null);
+      img.src = src;
+    });
+    for (const item of items) {
+      let name, src;
+      if (item.kind === 'custom') {
+        const made = G().make(item.gen, item.params);
+        name = made.name; src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(G().svg(made));
+      } else if (item.kind === 'sign') {
+        signs ??= new Map((await (await fetch(base + '/data/sign-block-options.json')).json()).map(r => [r.id, r]));
+        const r = signs.get(item.id);
+        if (!r) continue;
+        name = 'SN-' + String(r.code).toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''); src = r.preview && base + r.preview;
+      } else {
+        name = item.code; src = m[item.code]?.preview && base + '/' + m[item.code].preview;
+      }
+      if (name && src && !out[name]) { const png = await raster(src); if (png) out[name] = png; }
+    }
+    return out;
   }
 
   // ---- block editor --------------------------------------------------------------------------------
