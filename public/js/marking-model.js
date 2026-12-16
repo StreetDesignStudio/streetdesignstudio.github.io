@@ -1,5 +1,5 @@
 // A custom drawing is separate from the byte-verified library DWG.
-import {dimensions,addCrossingControls,associate} from './marking-crossing.js';
+import {dimensions,addCrossingControls,associate} from './marking-crossing.js?v=anchor1';
 import {engine,compile} from './marking-engine.js';
 const edge='LINE WIDTH (IN)';
 const hatch='HATCH PATTERN';
@@ -17,11 +17,11 @@ export function model(data,row){
   const chev=spec.name==='DYNBLK-CHEV-ARR';
   if(walk||chev){
     const targets=walk?['lad_bot','lad_top','std_bot','std_top']:['edge_top','edge_bot'];
-    spec.parameters.push({name:edge,type:'linear',min:1,max:36,value:walk?12:6,no_grip:true});
+    spec.parameters.push({name:edge,type:'linear',min:0,max:36,value:walk?12:6,no_grip:true});
     spec.actions.unshift({type:'set_width',targets,parameter:edge,unit_scale:1/12});
   }
   const byName=k=>spec.parameters.find(p=>p.name===k);
-  if(byName(edge))Object.assign(byName(edge),{min:1,max:36});
+  if(byName(edge))Object.assign(byName(edge),{min:0,max:36});
   if(pitch)Object.assign(pitch,{min:1,max:40});
   if(byName(hatch)){
     byName(hatch).options=patterns;
@@ -79,7 +79,7 @@ function entity(e,id,api){
   switch(obj.type){
     case 'lwpolyline':
       obj.vertices=e.points.map(pt);obj.closed=!!e.closed;
-      if(e.width>0)obj.constantWidth=rnd(e.width);
+      if(e.width>0||(!e.closed&&e.width===0))obj.constantWidth=rnd(e.width);
       if(e.bulges?.length)obj.bulges=e.bulges;
       break;
     case 'line':obj.start=xyz(e.start);obj.end=xyz(e.end);break;
