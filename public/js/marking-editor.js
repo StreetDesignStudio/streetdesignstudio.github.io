@@ -1,4 +1,4 @@
-import {model,exportDwg} from './marking-model.js?v=dimensions1';
+import {model,exportDwg} from './marking-model.js?v=anchor1';
 import {drawMarking} from './marking-draw.js';
 
 const captions={
@@ -30,8 +30,14 @@ function field(p){
     const suffix=document.createElement('span');suffix.className='me-unit';suffix.textContent=unit;
     wrap.append(suffix);
   }
-  if(opts||text)wrap.className='me-wide';
-  return {wrap,input,p,label:label.textContent};
+  const caption=label.textContent;
+  if(key==='LINE WIDTH (IN)'){
+    const hint=document.createElement('small');
+    hint.textContent='0 = default line';
+    label.append(hint);
+  }
+  if(opts||text||key==='LINE WIDTH (IN)')wrap.className='me-wide';
+  return {wrap,input,p,label:caption};
 }
 
 export function openEditor(data,row,picker){
@@ -68,7 +74,9 @@ export function openEditor(data,row,picker){
   if(axis){
     behavior=field({name:'Length grip behavior',type:'choice',options:['Keep spacing · change count','Keep count · edit spacing']});
     grid.append(behavior.wrap);
-    $('.me-hint').textContent='In AutoCAD, select the block and use its grips or Properties to set the width and length.';
+    $('.me-hint').textContent=axis.bike?
+      'Set width and length in AutoCAD. The width grip keeps the insertion edge fixed.':
+      'In AutoCAD, select the block and use its grips or Properties to set the width and length.';
   }
   let current,preview,loading=false;
   function error(message){

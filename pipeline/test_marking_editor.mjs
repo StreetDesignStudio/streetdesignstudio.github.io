@@ -54,17 +54,32 @@ for(const row of rows){
         const {bytes}=await exportDwg(m,opts);
         assert.ok(bytes.length>10000);
         if(m.crossing.bike){
-          // Check that rewriting the page directory retained every object.
-          editDrawing(bytes,records=>assert.ok(records.size>b.geometry.length));
+          // The generated helper layer must survive rebuilding the handle table.
+          editDrawing(bytes,records=>{
+            assert.ok(records.size>b.geometry.length);
+            assert.ok(records.has(0x0f));
+          });
+          const width=b.actions.filter(a=>a.parameter==='width');
+          assert.equal(width.length,1);
+          const [stretch]=width;
+          assert.equal(stretch.distanceMultiplier,1);
+          assert.equal(stretch.angleOffsetRadians,0);
+          assert.deepEqual(params.get('width').start,[0,0,0]);
+          assert.deepEqual(params.get('width').end,[0,-6,0]);
+          // Replay a 6 to 9.4954 ft edit on every dash and both painted edges.
+          for(const g of b.geometry.filter(e=>e.type==='lwpolyline')){
+            const moving=stretch.vertexTargets.find(v=>v.entity===g.id)?.indices||[];
+            for(const [i,[,y]] of g.vertices.entries()){
+              assert.ok(y===0||y===-6);
+              assert.equal(y-(moving.includes(i)?3.4954:0),y===0?0:-9.4954);
+            }
+          }
           for(const g of b.geometry.filter(e=>e.type==='hatch')){
             assert.ok(b.geometry.some(e=>e.id===g.id+'b'&&e.closed));
             assert.equal(active.includes(g.id),active.includes(g.id+'b'));
             for(const a of b.actions.filter(a=>a.type==='stretch'))assert.ok(!a.targetEntities.includes(g.id));
-            const sides=b.actions.filter(a=>a.parameter==='width'&&a.targetEntities.includes(g.id+'b'));
-            assert.equal(sides.length,2);
-            assert.deepEqual(sides.map(a=>a.distanceMultiplier),[0.5,0.5]);
-            assert.deepEqual(sides.map(a=>a.angleOffsetRadians),[0,Math.PI]);
-            assert.deepEqual(sides.map(a=>a.vertexTargets.find(v=>v.entity===g.id+'b').indices),[[0,1],[2,3]]);
+            assert.ok(stretch.targetEntities.includes(g.id+'b'));
+            assert.deepEqual(stretch.vertexTargets.find(v=>v.entity===g.id+'b').indices,[0,1]);
           }
         }
       }
@@ -118,7 +133,7 @@ for(const pattern of ['SOLID','ANSI31','ANSI32','ANSI37','DOTS','LINE']){
   assert.ok(bike.evaluate(selected).entities.filter(e=>e.type==='HATCH').every(e=>e.pattern===pattern));
   await exportDwg(bike,selected);
 }
-// Linking these 26 hatch boundaries pushes the object stream onto a new page.
+// Stress page and handle table rewriting with 26 associated hatch boundaries.
 const dense={...options,editPitch:true,'LANE WIDTH (FT)':6,'HATCH PATTERN':'LINE',
   'HATCH SCALE':7.23,'HATCH ANGLE':23,'DASH SPACING (FT)':1.55,'DASH WIDTH (FT)':1.5,'LINE WIDTH (IN)':7.25};
 const {bytes:denseBytes}=await exportDwg(bike,dense);
@@ -129,4 +144,19 @@ const ladder=walk.evaluate({...walk.defaults,'CROSSWALK STYLE':'LADDER','CW WIDT
 assert.equal(ladder.count,7);
 assert.equal(ladder.entities.filter(e=>e.width===1.5).length,7);
 assert.equal(ladder.entities.filter(e=>Math.abs(e.width-8/12)<1e-6).length,2);
+// Global width zero keeps the ordinary edge polylines in both preview and DWG.
+for(const m of [bike,walk,families.get('DYNBLK-CHEV-WHT')]){
+  const key='LINE WIDTH (IN)';
+  assert.equal(m.spec.parameters.find(p=>p.name===key).min,0);
+  const opts={...m.defaults,[key]:0};
+  if(m===walk)opts['CROSSWALK STYLE']='LADDER';
+  const preview=m.evaluate(opts);
+  assert.ok(preview.entities.filter(e=>e.type==='LWPOLYLINE'&&e.width===0).length>=2);
+  const {block}=drawing(m,opts,m.row.name);
+  const active=block.parameters[0].states[0].visibleEntities;
+  const lines=block.geometry.filter(g=>active.includes(g.id)&&g.type==='lwpolyline'&&!g.closed&&g.constantWidth===0);
+  assert.equal(lines.length,2);
+  assert.ok(lines.every(g=>g.layer==='0'&&g.vertices.length===2));
+  await exportDwg(m,opts);
+}
 console.log('Verified',rows.length,'families and',rows.flatMap(r=>r.states).length,'visibility states.');

@@ -189,7 +189,7 @@ function align(page){return join([page,mask.subarray(0,(-page.length)&31)])}
 function remask(head,pos){
   for(let i=0;i<32;i+=4)put(head,i,get(head,i)^0x4164536b^pos);
 }
-function rebuild(file,objects,table){
+function rebuild(file,objects,table,added){
   const {header,base,bytes,sections,pages}=file;
   let {map,meta}=file;
   const changes=new Map();
@@ -215,7 +215,13 @@ function rebuild(file,objects,table){
     put(map,map.length-8,id+2);
     for(const field of [40,64,80,92,96])put(header,field,get(header,field)+1);
   }
-  for(const [name,raw] of [['AcDb:AcDbObjects',objects],['AcDb:Handles',table]]){
+  const replacements=[['AcDb:AcDbObjects',objects],['AcDb:Handles',table]];
+  if(added){
+    const stats=file.read('AcDb:ObjFreeSpace');
+    put(stats,8,get(stats,8)+added);
+    replacements.push(['AcDb:ObjFreeSpace',stats]);
+  }
+  for(const [name,raw] of replacements){
     const {p,list,limit,code}=sections.get(name);
     check(code===2&&list.length===Math.ceil(raw.length/limit));
     put(meta,p,raw.length);
@@ -272,7 +278,12 @@ export function editDrawing(bytes,edit){
     total+=byId.get(item.id).length;
   }
   check(total===data.length);
+  const before=byId.size;
   edit(byId);
+  if(byId.size!==before){
+    const old=new Set(items.map(e=>e.id));
+    for(const id of byId.keys())if(!old.has(id))items.push({id});
+  }
   const parts=[preamble];
   let pos=preamble.length;
   for(const item of items){
@@ -281,5 +292,5 @@ export function editDrawing(bytes,edit){
     parts.push(b);
     pos+=b.length;
   }
-  return rebuild(file,join(parts),handleTable(items));
+  return rebuild(file,join(parts),handleTable(items),byId.size-before);
 }

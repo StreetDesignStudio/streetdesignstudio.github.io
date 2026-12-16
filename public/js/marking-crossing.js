@@ -1,14 +1,15 @@
 // The catalog and custom outputs share the same grip definitions. Keep the
 // length axis polar for the original skew grip and keep width orthogonal.
-import {editDrawing} from './marking-dwg.js';
-import {linkHatches} from './marking-hatches.js';
+import {editDrawing} from './marking-dwg.js?v=anchor1';
+import {linkHatches} from './marking-hatches.js?v=anchor1';
 
 export function associate(bytes,block){
   const selected=block.geometry.filter(e=>e.type==='hatch').map(e=>e.loops[0].length===4);
   const count=selected.filter(Boolean).length;
   if(!count)return bytes;
+  const helpers=block.geometry.some(e=>e.id.endsWith('b')&&e.closed);
   return editDrawing(bytes,records=>{
-    if(linkHatches(records,selected)!==count)throw Error('Incomplete crossing hatch associations');
+    if(linkHatches(records,selected,helpers)!==count)throw Error('Incomplete crossing hatch associations');
   });
 }
 export function dimensions(m){
@@ -50,7 +51,7 @@ export function addCrossingControls(m,chosen,block,sources,manual){
   if(!manual)Object.assign(lengthParam,{type:'polar',angleName:polar.angle_name,angleIncrementDegrees:1});
   parameters.push({...dim('width',width,widthEnd),minimum:bike?0.01:chosen['LINE WIDTH (IN)']/6+0.01},lengthParam);
 
-  function stretch(parameter,targets,x1,y1,x2,y2,multiplier=1,angle=0){
+  function stretch(parameter,targets,x1,y1,x2,y2,stationary=[]){
     const vertexTargets=targets.map(entity=>{
       const e=geometry.find(g=>g.id===entity);
       const indices=(e.vertices||[e.start,e.end]).flatMap(([x,y],i)=>x>=x1&&x<=x2&&y>=y1&&y<=y2?[i]:[]);
@@ -58,16 +59,16 @@ export function addCrossingControls(m,chosen,block,sources,manual){
       return {entity,indices};
     });
     actions.push({id:'stretch'+actions.length,type:'stretch',parameter,component:'end',
-      targetEntities:targets,stretchFrame:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],
-      vertexTargets,distanceMultiplier:multiplier,angleOffsetRadians:angle});
+      targetEntities:[...targets,...stationary],stretchFrame:[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],
+      vertexTargets,distanceMultiplier:1,angleOffsetRadians:0});
   }
 
-  // Stretch only associative boundary vertices. Both single-sided bike
-  // extensions retain width control by sharing the change about the lane axis.
+  // The insertion edge is the fixed datum. Keep that edge in the action's
+  // selection for the top-only visibility state, outside the stretch frame
+  // with no moving vertices. The opposite edge follows the entire grip delta.
   if(bike){
     const boundaries=targets('dash_panel_border','cont_panel_border');
-    stretch('width',[...boundaries,...targets('ext_bot')],-1,-W-1,L+spacing,-W/2,0.5);
-    stretch('width',[...boundaries,...targets('ext_top')],-1,-W/2,L+spacing,1,0.5,Math.PI);
+    stretch('width',[...boundaries,...targets('ext_bot')],-1,-W-1,L+spacing,-W/2,targets('ext_top'));
     stretch('length',targets('cont_panel_border'),L/2,-W-1,L+1,1);
   }else{
     stretch('width',targets(...m.array.targets,'lad_top','std_top'),-4,W/2,L+spacing+4,W+1);
