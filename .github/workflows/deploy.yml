@@ -236,7 +236,8 @@ jobs:
       - name: Build the site
         id: site_build
         run: |
-          python -m pip install onnxruntime tokenizers numpy
+          # tokenizers 1.0 (2026-12-15) removed Tokenizer.enable_truncation and enable_padding, which search_embeddings.py calls
+          python -m pip install onnxruntime 'tokenizers==0.23.3' numpy
           python -m py_compile pipeline/publish_map_review.py pipeline/test_unified_map_browser.py pipeline/search_embeddings.py
           npm ci
           npm run build
