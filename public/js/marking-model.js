@@ -1,11 +1,26 @@
 // A custom drawing is separate from the byte-verified library DWG.
-import {dimensions,addCrossingControls,associate} from './marking-crossing.js?v=polar2';
+import {dimensions,addCrossingControls,associate} from './marking-crossing.js?v=pitch1';
 import {engine,compile} from './marking-engine.js';
 const edge='LINE WIDTH (IN)';
 const hatch='HATCH PATTERN';
 const angle='HATCH ANGLE';
 const patterns=['AUTO','SOLID','ANSI31','ANSI32','ANSI37','DOTS','LINE'];
 const arrayKey=e=>e._source_id||e.id;
+// AutoCAD uses a literal offset per array. Each spacing gets its own seed
+// and array, selected with the style. Only the selected array is active.
+export function bikeSpacings(values){
+  const primary=values['DASH SPACING (FT)'];
+  const extra=(values.otherSpacings??'').trim();
+  const choices=new Set([primary]);
+  for(const value of extra?extra.split(','):[]){
+    const n=Number(value);
+    if(!/^\s*(?:\d+(?:\.\d{1,4})?|\.\d{1,4})\s*$/.test(value)||n<=values['DASH WIDTH (FT)']||n>40)
+      throw Error('Use comma-separated spacings above the dash length and up to 40 ft.');
+    choices.add(n);
+  }
+  if(choices.size>8)throw Error('Include up to 8 different spacings per DWG.');
+  return [...choices];
+}
 export function model(data,row){
   const api=engine(data);
   const spec=structuredClone(data.blocks.find(b=>data.native_meta[b.name]?.export_stem===row.name));
@@ -21,6 +36,9 @@ export function model(data,row){
     spec.actions.unshift({type:'set_width',targets,parameter:edge,unit_scale:1/12});
   }
   const byName=k=>spec.parameters.find(p=>p.name===k);
+  // Match the DWG grip range when evaluating width edits, including widths
+  // beyond the original BlockLab inspector's 10-foot preview limit.
+  if(bike)Object.assign(byName('LANE WIDTH (FT)'),{min:0.01,max:null,allowed_values:[],increment:0});
   if(byName(edge))Object.assign(byName(edge),{min:0,max:36});
   if(pitch)Object.assign(pitch,{min:1,max:40});
   if(byName(hatch)){
@@ -31,6 +49,7 @@ export function model(data,row){
     }
   }
   const defaults=api.defaultState(spec);
+  if(bike)defaults.otherSpacings='4, 5, 6, 8';
   const evaluate=values=>{
     let result=api.evaluateBlock(spec,values);
     // Shortening a continuous crossing must also leave the hidden dashed
@@ -60,6 +79,12 @@ export function model(data,row){
         throw Error('Shorten the spacing or increase the crossing length to fit a full marking.');
     }
     if(!result.entities.length)throw Error('No markings fit. Increase the length or reduce the spacing.');
+    // Native column arrays keep their seed and add the next occurrence at
+    // each full pitch. A partial final cell can fit paint but has no copy.
+    if(bike){
+      const count=Math.max(1,Math.floor(result.state[array.parameter]/result.state[pitch.name]+1e-9));
+      result.entities=result.entities.filter(e=>!e._source_id||Number(e.id.split('__arr_')[1])<count);
+    }
     const items=array?result.entities.filter(e=>array.targets.includes(arrayKey(e))):[];
     result.count=new Set(items.map(e=>e.id.split('__arr_')[1]||'0')).size;
     return result;
@@ -98,11 +123,16 @@ export function drawing(m,values,name){
   const chosen=m.evaluate(values).state;
   const geometry=[],parameters=[],actions=[],states=[];
   const seen=new Map(),moves=new Map(),sources=new Map();
-  const manual=m.crossing&&values.editPitch===true;
+  const bike=m.crossing?.bike;
+  const manual=m.crossing&&!bike&&values.editPitch===true;
   const selected=vis?chosen[vis.name]:'';
+  const spacings=bike?bikeSpacings({...chosen,otherSpacings:values.otherSpacings??m.defaults.otherSpacings}):[null];
   // Compile exactly the evaluated entities for all states. Put the active one first.
-  for(const key of [selected,...row.states.filter(k=>k!==selected)]){
-    const result=m.evaluate(vis?{...chosen,[vis.name]:key}:chosen);
+  for(const style of [selected,...row.states.filter(k=>k!==selected)])for(const spacing of spacings){
+    const options=vis?{...chosen,[vis.name]:style}:chosen;
+    if(bike)options[pitch.name]=spacing;
+    const result=m.evaluate(options);
+    if(bike&&!result.count&&spacing!==spacings[0])continue;
     const visibleEntities=[];
     for(const e of result.entities){
       const key=arrayKey(e),index=Number(e.id.split('__arr_')[1]||0);
@@ -114,11 +144,11 @@ export function drawing(m,values,name){
         seen.set(tag,id);
         geometry.push(entity(e,id,api));
         if(m.crossing||m.calming){
-          sources.set(id,{key,index});
+          sources.set(id,{key,index,spacing});
           if(m.crossing&&e.type==='HATCH'){
             const g=geometry.at(-1),border=id+'b';
             geometry.push({id:border,type:'lwpolyline',aci:g.aci,rgb:g.rgb,layer:'0',closed:true,vertices:g.loops[0]});
-            sources.set(border,{key:key+'_border',index});
+            sources.set(border,{key:key+'_border',index,spacing});
           }
         }else if(array?.targets.includes(key)){
           const factor=index+(['half_spacing','half_gap'].includes(array.start_offset_mode) ? 0.5 : 0);
@@ -131,9 +161,10 @@ export function drawing(m,values,name){
       visibleEntities.push(seen.get(tag));
       if(m.crossing&&e.type==='HATCH')visibleEntities.push(seen.get(tag)+'b');
     }
-    states.push({name:key,visibleEntities});
+    states.push({name:bike&&result.count?spacing+' FT · '+style:style,visibleEntities});
   }
-  if(vis)parameters.push({id:'style',type:'visibility',name:vis.name,position:xyz(vis.grip||[0,-3]),defaultState:selected,states});
+  if(vis)parameters.push({id:'style',type:'visibility',name:bike?'DASH SPACING (FT) / STYLE':vis.name,
+    position:xyz(vis.grip||[0,-3]),defaultState:states[0].name,states});
   if(m.crossing||m.calming)addCrossingControls(m,chosen,{geometry,parameters,actions},sources,manual);
   if(moves.size){
     const end=[chosen[pitch.name],0,0];
