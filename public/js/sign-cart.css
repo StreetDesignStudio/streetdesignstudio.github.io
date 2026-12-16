@@ -32,7 +32,7 @@
 .sign-cart-dialog .legend-preview,.sign-cart-dialog .legend-order,.sign-cart-dialog .legend-preview figcaption{margin:0}
 .legend-preview[hidden],.legend-nav[hidden]{display:none}
 .legend-preview figcaption,.legend-order>p{font-size:.75rem;font-weight:700;line-height:1.35;margin:0 0 .35rem!important}
-.legend-frame{max-height:54vh;overflow:auto;border:1px solid #9aa8ad;background:white}
+.legend-frame{max-height:54vh;overflow:auto;border:1px solid #00242e65;background:white}
 .legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:#202929;gap:1px;background:#c3c9c7}
 .legend-grid>div{margin:0!important;aspect-ratio:1.25;min-width:0;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;padding:.1rem}
 .legend-grid img{margin:0!important;height:66%;width:82%;object-fit:contain}
@@ -44,7 +44,7 @@
 .sign-cart-dialog .cart-line-label strong{font-size:.88rem}.sign-cart-dialog .cart-line-label small{font-size:.74rem;line-height:1.3}
 .chart-import{font-size:.85rem;font-weight:600}
 @media(max-width:31rem){.sign-cart-workspace{grid-template-columns:5.8rem minmax(0,1fr)}.cart-line-controls button{padding:.07rem .24rem;min-width:1.4rem}.sign-cart-dialog [data-cart-items]>li:not(.cart-sheet-heading){display:grid}.sign-cart-dialog .cart-line-controls{justify-content:start}.legend-grid span{font-size:.49rem}.sign-cart-dialog header h2{font-size:1.1rem}}
-.legend-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .6rem;margin:.4rem 0 .2rem;padding:.5rem .6rem;border:1px solid #c3c9c7;border-radius:.3rem;align-items:end}
+.legend-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .6rem;margin:.4rem 0 .2rem;padding:.5rem .6rem;border:1px solid #00242e3f;border-radius:.3rem;align-items:end}
 .legend-layout legend{font-size:.75rem;font-weight:700;padding:0 .25rem}
 .legend-layout label{display:flex;flex-direction:column;gap:.15rem;font-size:.72rem;font-weight:600;margin:0!important}
 .legend-layout .legend-title{grid-column:1/-1}

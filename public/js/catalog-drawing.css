@@ -4,7 +4,7 @@
 :is(.cad-preview,.block-zoom,.simg) > .catalog-thumb { width:100%; height:100%; }
 .catalog-plot { position:relative; }
 .catalog-plot > canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
-.catalog-plot-status { position:absolute; inset:0; display:grid; place-items:center; padding:.25rem; text-align:center; font-family:inherit; font-size:.75rem; line-height:1.25; color:#202620; background:#f6f5f0; }
+.catalog-plot-status { position:absolute; inset:0; display:grid; place-items:center; padding:.25rem; text-align:center; font-family:inherit; font-size:.75rem; line-height:1.25; color:#00242e; background:#eeede8; }
 .catalog-plot-status[hidden] { display:none; }
 .catalog-lightbox { flex:1; align-self:stretch; min-width:0; }
 .block-viewer .catalog-view { flex:1; align-self:stretch; min-height:12rem; }

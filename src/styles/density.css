@@ -103,15 +103,15 @@ details.page-sec:has(> summary [hidden]){display:none}
 @media print{.page-nav,.dl-filter,.slide-bar{display:none}}
 
 /* ---- CAD Store band: one container for every CAD page ---- */
-.cad-store{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.35rem .4rem .35rem .75rem;border-radius:.7rem;background:var(--sss-green,#00483a);color:#fff}
+.cad-store{display:flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.35rem .4rem .35rem .75rem;border-radius:.7rem;background:var(--sss-green,#00242e);color:#fff}
 .cad-store-name{flex:none;font-weight:750;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none;padding-right:.6rem;border-right:1px solid #ffffff55}
 .cad-store .cad-tabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:.15rem;margin:0;padding:0;border:0;background:none;overflow-x:auto;scrollbar-width:none}
 .cad-store .cad-tabs::-webkit-scrollbar{display:none}
 .cad-store .cad-tabs>a{flex:none;white-space:nowrap;color:#ffffffd9;padding:.32rem .65rem;font-size:.84rem}
 .cad-store .cad-tabs>a:hover{background:#ffffff22;color:#fff}
-.cad-store .cad-tabs>a[aria-current=page]{background:#fff;color:var(--sss-green,#00483a);box-shadow:none}
-.cad-store-cart{flex:none;font-weight:700;font-size:.84rem;color:var(--sss-green,#00483a);background:#fff;border-radius:.5rem;padding:.32rem .8rem;text-decoration:none}
-.cad-store-cart:hover{background:#eaf3ef}
+.cad-store .cad-tabs>a[aria-current=page]{background:#fff;color:var(--sss-green,#00242e);box-shadow:none}
+.cad-store-cart{flex:none;font-weight:700;font-size:.84rem;color:var(--sss-green,#00242e);background:#fff;border-radius:.5rem;padding:.32rem .8rem;text-decoration:none}
+.cad-store-cart:hover{background:#f2f2f2}
 @media(max-width:40rem){.cad-store{padding-left:.55rem;gap:.35rem}.cad-store-name{font-size:.8rem;padding-right:.4rem}.cad-store .cad-tabs>a{font-size:.78rem;padding:.3rem .5rem}}
 
 .nav-dropdown .nav-group{display:block;margin:.45rem .6rem .1rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sl-color-gray-3)}
@@ -119,4 +119,4 @@ details.page-sec:has(> summary [hidden]){display:none}
 @media(max-width:40rem){.sdetail .sss-ms-wrap{--reader-window-height:36dvh}}
 .sl-markdown-content:has(.mtiles) .page-nav-links{display:none}
 /* CAD Store band on phones: name and cart on one row, departments scroll on their own full-width row */
-@media (max-width:40rem){.cad-store{flex-wrap:wrap;row-gap:.3rem}.cad-store-name{border-right:0;margin-right:auto}.cad-store .cad-tabs{order:3;flex-basis:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+@media (max-width:40rem){.cad-store{flex-wrap:wrap;row-gap:.3rem}.cad-store-name{border-right:0;margin-right:auto}.cad-store .cad-tabs{order:3;flex-basis:100%;-webkit-mask-image:linear-gradient(90deg,#00242e 88%,transparent);mask-image:linear-gradient(90deg,#00242e 88%,transparent)}}

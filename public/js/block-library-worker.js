@@ -4,7 +4,7 @@
 // title strip; encoded to DWG in the browser (LibreDWG). The ZIP also holds the original DWG of every
 // block (dynamic grips intact) and ASSEMBLE.scr, which inserts those originals in AutoCAD at the
 // same positions.
-importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js');
+importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js');
 
 const root = new URL('../', self.location.href);
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
@@ -33,13 +33,14 @@ async function blocks(items, options) {
       const raw = await get(new URL('data/cad-sign-entities/' + encodeURIComponent(item.id) + '.dxf.gz', root), meta.sha256);
       const text = new TextDecoder('windows-1252').decode(fflate.gunzipSync(raw)).replace(/\n62\n7\n/g, '\n');
       out.push({name: 'SN-' + String(rec.code).toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''), text, bounds: meta.bounds,
-        layer: 'P-SIGN', group: 'Signs', label: rec.code, scale: 1 / 12, file: rec.file ? 'sign-blocks/' + rec.file : null});
+        layer: 'P-SIGN', group: 'Signs', label: rec.code, scale: 1 / 12, file: rec.file ? 'sign-blocks/' + rec.file : null,
+        description: rec.name && rec.name !== rec.code ? rec.name : ''});
       continue;
     }
     if (item.kind === 'custom') {
       const made = self.SSSBlockGenerators.make(item.gen, item.params);
       out.push({name: made.name, text: options.dots ? self.SSSBlockGenerators.dotsFor(made.text) : made.text, bounds: made.bounds, layer: 'P-PMARK', group: 'Edited blocks',
-        label: made.name, scale: 1, file: null});
+        label: made.name, scale: 1, file: null, description: made.label || ''});
       continue;
     }
     const meta = index[item.code];
@@ -49,7 +50,7 @@ async function blocks(items, options) {
     if (options.dots) text = self.SSSBlockGenerators.dotsFor(text);
     const scale = meta.units === 'in' ? options.scale : 1;    // plotted-inch symbols insert at the plan scale
     out.push({name: item.code, text, bounds: meta.bounds, layer: meta.layer, group: meta.group, label: item.code,
-      scale, file: meta.file, dynamic: meta.dynamic});
+      scale, file: meta.file, dynamic: meta.dynamic, description: meta.name || ''});
   }
   return out;
 }
@@ -170,7 +171,13 @@ async function build({items, options}) {
     files['individual/' + b.file] = await get(new URL('downloads/' + b.file.split('/').map(encodeURIComponent).join('/'), root));
     self.postMessage({progress: ++done, total: originals.length});
   }
-  files['README.txt'] = new TextEncoder().encode(
+  let palette = '';
+  if (options.palette) {
+    const order = new Map(placed.map((p, i) => [p.b, i]));
+    const tools = [...new Map(list.map(b => [b.name, b])).values()].sort((a, b) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9));
+    palette = (await self.SSSPalettePack.add(files, tools, {stem, folder: options.folder, title: options.title, images: options.images || {}})).text;
+  }
+  files['README.txt'] = new TextEncoder().encode(palette +
     stem + '.dwg: every selected block in one drawing, one 24 x 36 sheet frame per group at 1" = ' + options.scale + "'.\r\n" +
     'Blocks combined here are static (AutoCAD 2000). For dynamic grips, start a drawing in this folder and run SCRIPT ASSEMBLE.scr:\r\n' +
     'it inserts the original drawings from individual\\ at the same positions.\r\n');

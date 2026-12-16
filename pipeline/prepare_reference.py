@@ -221,6 +221,8 @@ from landing_pages import build as build_landing_pages
 build_landing_pages(root)
 from tool_palettes import build as build_tool_palettes
 build_tool_palettes(root)
+from block_catalog import build as build_block_catalog
+build_block_catalog(root)
 from agency_homes import build as one_home_per_agency
 one_home_per_agency(root)
 from agency_identity import build as agency_marks

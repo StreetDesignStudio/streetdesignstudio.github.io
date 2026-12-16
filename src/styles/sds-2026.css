@@ -2,7 +2,7 @@
 
 /* Street Design Studio / task-first workbench / 2026-12
    Visual language: a legible industrial reference desk, not a decorative portal. */
-:root{--sds-ink:#00242e;--sds-green:#00574a;--sds-jade:#1b795a;--sds-mint:#bcefc7;--sds-orange:#e76535;--sds-paper:#f5f4ef;--sds-line:#cdd9d1}
+:root{--sds-ink:#00242e;--sds-green:#00574a;--sds-jade:#1b795a;--sds-mint:#d9f1d6;--sds-accent:#1b795a;--sds-paper:#eeede8;--sds-line:#00242e30}
 :root[data-theme=dark]{--sds-ink:#e9f3ee;--sds-paper:#1a2d30;--sds-line:#405456;--sds-green:#78dca5}
 :root:not([data-readerpanels=auto]) .main-pane{min-width:0}
 body:has(.sds-workbench-home){--sl-content-width:96rem}
@@ -11,13 +11,13 @@ body:has(.sds-workbench-home) main>.content-panel:first-child{padding-top:.85rem
 body:has(.sds-workbench-home) main h1{font-size:clamp(1.75rem,2.6vw,2.4rem);font-weight:700;max-width:none;letter-spacing:-.04em;line-height:1.1;margin-bottom:.35rem}
 .sds-workbench-home{--studio-border:var(--sds-line);--studio-ink:var(--sl-color-text)}
 .sds-workbench-home :where(h2,h3,p){margin:0}
-.sds-workbench-home :where(a,button,input,select):focus-visible,.sds-hub-intro a:focus-visible{outline:3px solid var(--sds-orange);outline-offset:3px}
+.sds-workbench-home :where(a,button,input,select):focus-visible,.sds-hub-intro a:focus-visible{outline:3px solid var(--sds-accent);outline-offset:3px}
 .sds-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(21rem,.85fr);gap:clamp(1rem,2.4vw,2.2rem);align-items:start;padding:.45rem 0 1.35rem}
 .sds-hero-copy{min-width:0}
 .sds-eyebrow,.sds-index{font-size:.73rem;font-weight:800;letter-spacing:.12em;color:var(--sds-green);text-transform:uppercase}
 .sds-eyebrow{display:flex;align-items:center;gap:.5rem}
 .sds-eyebrow-sep{opacity:.55}
-.sds-status-dot{width:.5rem;height:.5rem;background:var(--sds-orange);border-radius:50%;display:inline-block}
+.sds-status-dot{width:.5rem;height:.5rem;background:var(--sds-accent);border-radius:50%;display:inline-block}
 .sds-workbench-home .sds-hero-lede{font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.45;max-width:56ch;margin:.45rem 0 .9rem;color:var(--studio-muted)}
 .sds-workbench-home .sds-search{margin:0}
 .sds-search .studio-search-label{font-size:.84rem;font-weight:700;margin-bottom:.4rem}
@@ -140,13 +140,13 @@ body:has([data-concept-export]) .concept-export{width:100%;max-width:none!import
 
 
 /* Reference and tools hubs use a coherent SDS engineering desk system. */
-.sds-hub-intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#e8f1e8 0%,#f8f8f4 62%,#eaf1ee 100%);border:1px solid #bcd1c2;border-left:5px solid #00574a}
-.sds-hub-intro:before{content:"";position:absolute;inset:0 0 0 55%;z-index:-1;opacity:.16;background-image:repeating-linear-gradient(90deg,transparent 0 29px,#2b6a58 30px 31px),repeating-linear-gradient(0deg,transparent 0 29px,#2b6a58 30px 31px);transform:skew(-12deg) scale(1.2);pointer-events:none}
+.sds-hub-intro{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#e7e8e8 0%,#eeede8 62%,#f2f2f2 100%);border:1px solid #00242e3e;border-left:5px solid #00574a}
+.sds-hub-intro:before{content:"";position:absolute;inset:0 0 0 55%;z-index:-1;opacity:.16;background-image:repeating-linear-gradient(90deg,transparent 0 29px,#1b795a 30px 31px),repeating-linear-gradient(0deg,transparent 0 29px,#1b795a 30px 31px);transform:skew(-12deg) scale(1.2);pointer-events:none}
 .sds-hub-intro .sds-index{color:#00574a}
 .sds-hub-intro h2{color:#00242e;max-width:24ch}
-.sds-hub-intro p{color:#395450}
-.sds-hub-intro nav a{border:1px solid #a8c4b2;border-radius:4px;background:#fff;box-shadow:0 2px 0 #c8d9c7}
-.sds-hub-intro nav a:hover{background:#e5f3e8;transform:translateY(-1px)}
+.sds-hub-intro p{color:#00242ecb}
+.sds-hub-intro nav a{border:1px solid #00242e50;border-radius:4px;background:#fff;box-shadow:0 2px 0 #00242e34}
+.sds-hub-intro nav a:hover{background:#d9f1d6;transform:translateY(-1px)}
 :root[data-theme=dark] .sds-hub-intro{background:linear-gradient(125deg,#1c3735,#1e2f31);border-color:#416c5d}
 :root[data-theme=dark] .sds-hub-intro :is(h2,p){color:#e2f4e8}
 :root[data-theme=dark] .sds-hub-intro .sds-index{color:#91e2b5}
