@@ -3,7 +3,7 @@ const cache=new Map();
 async function family(row){
   if(!cache.has(row.name)){
     cache.set(row.name,(async()=>{
-      const response=await fetch('/js/family-plots/'+row.name+'.json.gz');
+      const response=await fetch('/js/family-plots/'+row.name+'.json.gz?v='+row.sha);
       if(!response.ok)throw Error('Drawing unavailable');
       let bytes=new Uint8Array(await response.arrayBuffer());
       if(bytes[0]===31&&bytes[1]===139){

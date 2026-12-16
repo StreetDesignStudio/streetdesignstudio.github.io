@@ -13,7 +13,7 @@
   };
   let embedded;
   async function bundled(name){
-    if(!embedded)embedded=get('/blocklab/').then(r=>r.text()).then(html=>{
+    if(!embedded)embedded=get('/blocklab/?v=hatch2').then(r=>r.text()).then(html=>{
       const script=html.match(/<script id="studio-data" type="application\/json">([\s\S]*?)<\/script>/);
       const data=JSON.parse(script[1]);
       return new Map(Object.entries(data.native_meta).map(([id,m])=>[m.export_stem,data.verified_dwgs[id]]));
@@ -60,7 +60,7 @@
     };
   }
   try{
-    const all=await (await get('/js/block-families.json?v=1')).json();
+    const all=await (await get('/js/block-families.json?v=hatch2')).json();
     const rows=all.filter(r=>r.group===selected);
     host.innerHTML='<div class="family-tabs"></div><p class="source-note"></p><div class="family-tools"><input type="search" aria-label="Find a family or state"><div><button type="button"></button><small role="status"></small></div></div><div class="family-list"></div>';
     for(const [id,label] of Object.entries(groups)){
@@ -70,7 +70,7 @@
       host.querySelector('.family-tabs').append(link);
     }
     host.querySelector('.source-note').textContent=selected==='markings'?
-      'BlockLab originals · Eight families have 47 visibility states in total. The limit line and STOP text use adjustable grips.':
+      'For revised DWGs, redefine existing blocks before use. Edit hatch patterns in the Block Editor.':
       'BlockLab archive · These multi-visibility drawings predate the current individual catalog. Check the selected variant against the applicable standard before use.';
     const zip=host.querySelector('button');
     zip.textContent='Download all '+rows.length+' DWGs (ZIP)';
@@ -78,7 +78,7 @@
     const list=host.querySelector('.family-list'),input=host.querySelector('input');
     input.placeholder=selected==='signs'?'Find a series or sign code, e.g. R3-17':'Find a family or state';
     const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-    const viewer=await import('/js/family-view.js?v=1').catch(()=>null);
+    const viewer=await import('/js/family-view.js?v=hatch2').catch(()=>null);
     let dispose=[];
     function render(){
       dispose.forEach(fn=>fn());dispose=[];
