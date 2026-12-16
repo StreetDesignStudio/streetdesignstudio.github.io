@@ -1,0 +1,17 @@
+{
+  "file": "catalog-mutcd.patch.zst",
+  "patchBytes": 212909,
+  "patchSha256": "d788dfa37acfef054b7cff1f091e2c1cdce67ce3d961ea36d072c117b446ce1e",
+  "from": "13a43d0ad03931ac4846fc17c6f46e4d572eff9217a6ff992604672f22f5a6ca",
+  "to": "7195035c2aa02fe8ef5807d98763b097afd4d747b8dea4d9abd7d17197117af8",
+  "bytes": 18782623,
+  "blocks": 746,
+  "sheetRows": 40,
+  "contents": "1178f0c646a0fd23336e3700754d37619f72bc5d4d476017e66f82cfd89309ca",
+  "rule": "designation has a FHWA size-table row in CA-FHWA-SIGN-STANDARDS-REFERENCE.zip",
+  "encoder": "LibreDWG dxf2dwg R2000",
+  "readers": [
+    "LibreDWG dwg2dxf",
+    "LibreCAD libdxfrw"
+  ]
+}

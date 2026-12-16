@@ -8,7 +8,9 @@
   "names": {
     "downloads/sign-blocks/master.dwg": "SOCAL-SIGN-CATALOG.dwg",
     "downloads/sign-blocks/blocks.zip": "SOCAL-SIGN-BLOCKS.zip",
-    "downloads/cad-tools/CAD-TOOL-PALETTES.zip": "CAD-TOOL-PALETTES.zip"
+    "downloads/cad-tools/CAD-TOOL-PALETTES.zip": "CAD-TOOL-PALETTES.zip",
+    "downloads/sign-blocks/MUTCD-SIGN-CATALOG.dwg": "MUTCD-SIGN-CATALOG.dwg",
+    "downloads/sign-blocks/CA-MUTCD-SIGN-CATALOG.dwg": "CA-MUTCD-SIGN-CATALOG.dwg"
   },
   "always": [
     "downloads/ladot-cad/"

@@ -299,6 +299,126 @@ def build(libredwg: Path, libdxfrw: Path, work: Path):
     return step
 
 
+# Federal and California masters: the same sheet, holding only the published blocks whose sign has a row in
+# that publisher's size tables (FHWA MUTCD 11th edition; California MUTCD 2026, signs retired in California
+# left out). Signs with no published table row (modified, local and unresolved designations) stay only in
+# the full master. Each is pinned as a patch from the full master and applied when the full master is published.
+SUBSETS = {
+    'mutcd': {'publisher': 'FHWA', 'file': 'MUTCD-SIGN-CATALOG.dwg', 'pin': 'catalog-mutcd.json',
+              'title': 'Federal MUTCD sign master'},
+    'ca-mutcd': {'publisher': 'Caltrans', 'file': 'CA-MUTCD-SIGN-CATALOG.dwg', 'pin': 'catalog-ca-mutcd.json',
+                 'title': 'California MUTCD sign master'},
+}
+REFERENCE = 'CA-FHWA-SIGN-STANDARDS-REFERENCE.zip'
+
+
+def subset_pin(key):
+    path = SOURCE / SUBSETS[key]['pin']
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def subset(rows, key, reference=None):
+    """The rows of one standard's master: a size-table row from that publisher for the sign's designation."""
+    import zipfile
+    from cad_sign_catalog import designation_key
+    with zipfile.ZipFile(reference or PUBLIC / REFERENCE) as archive:
+        index = json.loads(archive.read('sign-standards.json'))
+    table = index['tableRows']
+    records = {designation_key(v['code']): v for v in index['records'].values()}
+    publisher = SUBSETS[key]['publisher']
+    out = []
+    for row in rows:
+        record = records.get(designation_key(row['code']))
+        if not record or (key == 'ca-mutcd' and record.get('status') == 'retired-in-california'):
+            continue
+        if any(table[i]['publisher'] == publisher for i in record.get('sizeRows') or []):
+            out.append(row)
+    return out
+
+
+def write_subsets(full, folder):
+    """Write the federal and California masters next to the full master, from their pinned patches."""
+    for key, spec in SUBSETS.items():
+        step = subset_pin(key)
+        if step is None or BYPASS:
+            continue
+        if sha(full) != step['from']:
+            raise ValueError(f'{spec["file"]} patch was not made from this master')
+        patch = (SOURCE / step['file']).read_bytes()
+        if len(patch) != step['patchBytes'] or sha(patch) != step['patchSha256']:
+            raise ValueError(f'{spec["file"]} patch differs from its pin')
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'master.base'
+            base.write_bytes(full)
+            made = subprocess.run(['zstd', '-dc', '--long=27', '--patch-from=' + str(base), str(SOURCE / step['file'])],
+                                  capture_output=True, check=True, timeout=300).stdout
+        if len(made) != step['bytes'] or sha(made) != step['to'] or made[:6] != b'AC1015':
+            raise ValueError(f'{spec["file"]} patch did not reproduce its drawing')
+        (Path(folder) / spec['file']).write_bytes(made)
+
+
+def build_subsets(libredwg: Path, libdxfrw: Path, work: Path):
+    """Build the federal and California masters from the published full master (run after `build`)."""
+    from ezdxf.addons import Importer
+    import cad_block_package
+    import plan_face_blocks
+    from cad_blocks import web_entities
+    work.mkdir(parents=True, exist_ok=True)
+    web_entities.hydrate()
+    release = cad_block_package.hydrate()
+    full = (PUBLIC / release['master']).read_bytes()
+    if sha(full) != pin()['to']:
+        raise ValueError('The published master is not the pinned full master')
+    rows = [dict(code=r['code'], blockName=r['blockName'], width=r['width'], height=r['height'], sizeStatus=r['sizeStatus'])
+            for r in release['records'] + plan_face_blocks.publish()]
+    decode = lambda path, out: [libredwg / 'dwg2dxf', '-y', '-o', out, path]
+    (work / 'full.dwg').write_bytes(full)
+    base = read_back(work / 'full.dwg', work / 'full.dxf', decode)
+    steps = {}
+    for key, spec in SUBSETS.items():
+        chosen = subset(rows, key)
+        doc = new_document()
+        copier = Importer(base, doc)
+        for row in chosen:
+            copier.import_block(row['blockName'], rename=False)
+        copier.finalize()
+        expected = {r['blockName']: (sorted(e.dxftype() for e in doc.blocks[r['blockName']]), shape(doc.blocks[r['blockName']]))
+                    for r in chosen}
+        for row in chosen:
+            if not same(shape(base.blocks[row['blockName']]), expected[row['blockName']][1], 0):
+                raise ValueError('Block changed in the copy: ' + row['blockName'])
+        lines = lay_out(doc, chosen)
+        dxf, dwg = work / f'{key}.dxf', work / f'{key}.dwg'
+        doc.saveas(dxf)
+        dwg.unlink(missing_ok=True)
+        log = subprocess.run([libredwg / 'dxf2dwg', '-y', '--as', 'r2000', '-o', dwg, dxf], check=True, capture_output=True,
+                             timeout=1800, text=True)
+        if re.search(r'warning|error', log.stdout + log.stderr, re.I):
+            raise ValueError('Encoder reported ' + (log.stdout + log.stderr).strip()[-300:])
+        made = dwg.read_bytes()
+        if made[:6] != b'AC1015':
+            raise ValueError(f'{spec["file"]} is not an AutoCAD 2000 drawing')
+        check(read_back(dwg, work / f'{key}.libredwg.dxf', decode), chosen, expected, exact=True)
+        check(read_back(dwg, work / f'{key}.libdxfrw.dxf', lambda path, out: [libdxfrw, path, '-o', out, '-v2000', '-y']),
+              chosen, expected, exact=False)
+        patch = SOURCE / (Path(spec['pin']).stem + '.patch.zst')
+        patch.unlink(missing_ok=True)
+        subprocess.run(['zstd', '-q', '-19', '--long=27', '--patch-from=' + str(work / 'full.dwg'), str(dwg), '-o', str(patch)],
+                       check=True, timeout=1800)
+        step = {'file': patch.name, 'patchBytes': patch.stat().st_size, 'patchSha256': sha(patch.read_bytes()),
+                'from': sha(full), 'to': sha(made), 'bytes': len(made), 'blocks': len(chosen), 'sheetRows': lines,
+                'contents': contents(chosen), 'rule': f'designation has a {spec["publisher"]} size-table row in {REFERENCE}',
+                'encoder': 'LibreDWG dxf2dwg R2000', 'readers': ['LibreDWG dwg2dxf', 'LibreCAD libdxfrw']}
+        (SOURCE / spec['pin']).write_text(json.dumps(step, indent=2) + '\n')
+        steps[key] = step
+    with tempfile.TemporaryDirectory() as tmp:
+        write_subsets(full, tmp)
+        for key, spec in SUBSETS.items():
+            if sha((Path(tmp) / spec['file']).read_bytes()) != steps[key]['to']:
+                raise ValueError(f'{spec["file"]} patch did not reproduce its drawing')
+    return steps
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='cmd', required=True)
@@ -306,6 +426,11 @@ if __name__ == '__main__':
     b.add_argument('--libredwg', type=Path, required=True, help='folder with dxf2dwg and dwg2dxf')
     b.add_argument('--libdxfrw', type=Path, required=True, help='LibreCAD dwg2dxf, the independent reader')
     b.add_argument('--work', type=Path, default=Path(tempfile.gettempdir()) / 'master-catalog', help='folder for the build drawings')
+    s = sub.add_parser('subsets', help='federal and California masters, from the published full master')
+    s.add_argument('--libredwg', type=Path, required=True)
+    s.add_argument('--libdxfrw', type=Path, required=True)
+    s.add_argument('--work', type=Path, default=Path(tempfile.gettempdir()) / 'master-subsets')
     args = parser.parse_args()
     import master_catalog                     # the module the publishing step imports, so its switch is the one read
-    print(json.dumps(master_catalog.build(args.libredwg, args.libdxfrw, args.work), indent=2))
+    run = master_catalog.build if args.cmd == 'build' else master_catalog.build_subsets
+    print(json.dumps(run(args.libredwg, args.libdxfrw, args.work), indent=2))
