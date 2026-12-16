@@ -4,6 +4,7 @@
   - pages with two or more sections carry the section bar, and their sections open and close
   - every CAD page carries the CAD Store band
   - pages that offer downloads carry a working filter
+  - the CAD Store home carries the sign search and every whole-library download
 """
 import os
 import sys
@@ -70,6 +71,14 @@ with TemporaryDirectory() as temp:
             load(route)
             if not d.execute_script("const b=document.querySelector('.cad-store');return !!b && /CAD Store/i.test(b.textContent) && !!b.querySelector('[aria-current=page]')"):
                 fails.append(f'{route}: no CAD Store band with the current department marked')
+        load('cad/')
+        find, whole = d.execute_script(
+            "return [!!document.querySelector('form.cad-hub-find[action$=\"/signs/cad/\"] input[name=q]'),"
+            "document.querySelectorAll('a[download][href$=\"master.dwg\"], a[download][href$=\"LIBRARY.dwg\"]').length]")
+        if not find:
+            fails.append('cad/: no sign search on the Store home')
+        if whole < 6:
+            fails.append(f'cad/: {whole} whole-library downloads on the Store home, expected 6')
         for route in FILES:
             load(route)
             result = d.execute_script(

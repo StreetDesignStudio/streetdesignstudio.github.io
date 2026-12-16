@@ -9,9 +9,26 @@ tableOfContents: false
 <script src="/js/block-generators.js" defer></script>
 <script src="/js/block-cart.js" defer></script>
 
-<p class="landing-lede">Street Design Studio's unified CAD ecosystem. Move directly between interactive dynamic blocks, lightweight CAD drafting, custom linetypes, plot styles, and street map geometry — all built on neutral Layer 0 standards with verified native AutoCAD exports.</p>
+<p class="landing-lede">Find a block by code, word or picture, download a whole library as one drawing, or build a custom block. Every block is drawn on Layer 0 and checked as a native AutoCAD drawing.</p>
 
-<h2 id="studios">1 · Interactive CAD Studios</h2>
+<form class="cad-hub-find" action="/signs/cad/" method="get" role="search"><label for="cad-hub-q">Find a sign block</label><input id="cad-hub-q" type="search" name="q" placeholder="Sign code, word or size: R3-17, bike lane, 24 x 24"><button type="submit">Search signs</button></form>
+
+<h2 id="find">1 · Find a Block</h2>
+
+<div class="cad-hub-grid">
+<a class="cad-hub-card" href="/signs/cad/"><img src="/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Every sign by code, with its description, size and drawing. Filter by sign type</span></a>
+<a class="cad-hub-card" href="/markings/cad/"><img src="/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans A24A–F arrows, words, symbols and crosswalks with proposed/existing states</span></a>
+<a class="cad-hub-card" href="/signals/cad/"><img src="/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal, lighting &amp; survey blocks</strong><span>Caltrans ES-1A–C electrical symbols, LA signal plan blocks and survey symbols</span></a>
+<a class="cad-hub-card" href="/blocklab/"><img src="/signs/R3-17.svg" alt="" loading="lazy"><strong>Dynamic block families</strong><span>One block per family: switch the sign code or marking style from a list inside AutoCAD</span></a>
+<a class="cad-hub-card" href="/markings/line-types/#cad-line-types"><img src="/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Standard line types</strong><span>Striping, signal and utility .LIN packages (also editable in LineLab)</span></a>
+</div>
+
+<h2 id="whole">2 · Whole Libraries, One File Each</h2>
+
+<!-- cad-libraries:start -->
+<!-- cad-libraries:end -->
+
+<h2 id="studios">3 · Interactive CAD Studios</h2>
 
 <div class="cad-make">
 <a href="/blocklab/"><strong>BlockLab · Dynamic Blocks</strong><span>Place and download the same native sign, pavement marking, signal and survey blocks as the CAD catalogs. Configure custom crosswalks, bike crossings and other pavement treatments.</span></a>
@@ -21,13 +38,9 @@ tableOfContents: false
 <a href="/map/"><strong>Street Map → CAD</strong><span>Filter unified traffic signals, speed limits, counts &amp; curbs, then open projected local-feet geometry directly inside CAD Workspace or export georeferenced .DWG.</span></a>
 </div>
 
-<h2 id="libraries">2 · Official Block Libraries &amp; Commands</h2>
+<h2 id="libraries">4 · Standard Drawings &amp; Commands</h2>
 
 <div class="cad-hub-grid">
-<a class="cad-hub-card" href="/signs/cad/"><img src="/signs/R1-1.svg" alt="" loading="lazy"><strong>Sign blocks</strong><span>Native sign drawings by code and variant, project legend cells and the PDF sign chart</span></a>
-<a class="cad-hub-card" href="/markings/cad/"><img src="/block-previews/markings/cad/CT-A24C-BIKE-SYMBOL.svg" alt="" loading="lazy"><strong>Pavement marking blocks</strong><span>Caltrans A24A–F arrows, words, symbols and crosswalks with proposed/existing states</span></a>
-<a class="cad-hub-card" href="/signals/cad/"><img src="/block-previews/signals/cad/SG-VEHICLE-HEAD-RYG-DYN.svg" alt="" loading="lazy"><strong>Signal &amp; survey blocks</strong><span>Caltrans ES-1A–C electrical symbols, LA signal plan blocks and survey symbols</span></a>
-<a class="cad-hub-card" href="/markings/line-types/#cad-line-types"><img src="/linetypes/detail-31.svg" alt="" loading="lazy"><strong>Standard line types</strong><span>Striping, signal and utility .LIN packages (also editable in LineLab)</span></a>
 <a class="cad-hub-card" href="/details/?agency=LADOT"><img src="/thumbs/figs/ladot/mpp-531/p0168.webp" alt="" loading="lazy"><strong>Agency standard drawings</strong><span>Reference MPP 531, MPP 521 and Red Book drawings as DWG sheets</span></a>
 <a class="cad-hub-card" href="/cad/autolisp/"><img src="/cad/autolisp/autolisp.svg" alt="" loading="lazy"><strong>AutoLISP commands</strong><span>129 documented AutoLISP commands for selection, text, layers, linework and housekeeping</span></a>
 
@@ -39,7 +52,7 @@ tableOfContents: false
 
 Earlier BlockLab family drawings and their project source previews are available in the [historical BlockLab archive](https://github.com/StreetDesignStudio/streetdesignstudio.github.io/tree/f9223a627ce1655f1ff891133302abf05abd1125/public/blocklab/dwg).
 
-<h2 id="make">3 · Quick Generators &amp; Block Cart</h2>
+<h2 id="make">5 · Quick Generators &amp; Block Cart</h2>
 
 <div class="cad-make">
 <button type="button" data-block-editor="pavetext"><strong>Pavement text</strong><span>Any legend, up to 5 characters a line, in FHWA elongated letters</span></button>
@@ -48,7 +61,7 @@ Earlier BlockLab family drawings and their project source previews are available
 <button type="button" onclick="window.SSSBlockCart&&SSSBlockCart.open()"><strong>Block cart</strong><span>Download one drawing containing every block added from the libraries</span></button>
 </div>
 
-<h2 id="setup">4 · Drawing Setup Files (Templates, Plot Styles &amp; Linetypes)</h2>
+<h2 id="setup">6 · Drawing Setup Files (Templates, Plot Styles &amp; Linetypes)</h2>
 
 <span id="tools"></span>
 
@@ -62,12 +75,13 @@ Earlier BlockLab family drawings and their project source previews are available
 | [SIGNAL-PLAN.lin](/downloads/cad-tools/SIGNAL-PLAN.lin) | Signal linetypes: conduit, remove conduit/equipment, substructure, abandon, in feet |
 | [SURVEY-UTILITY.lin](/downloads/cad-tools/SURVEY-UTILITY.lin) | Utility and survey linetypes: painted/plain utilities, fences, slopes, edge of pavement, in plotted inches |
 
-<h2 id="howto">5 · AutoCAD Standards &amp; Conventions</h2>
+<h2 id="howto">7 · AutoCAD Standards &amp; Conventions</h2>
 
 <details class="cad-more"><summary>Use the libraries in AutoCAD</summary>
 
 - **Blocks palette:** `BLOCKSPALETTE` → Libraries tab → browse to a downloaded `.DWG` (or folder). Drag a block in; it inserts on Layer 0 at its base point and opens zoomed to extents.
-- **DesignCenter:** `ADCENTER` → open a library `.DWG` → Blocks → drag or double-click. Right-click to Create Tool Palette.
+- **DesignCenter:** `ADCENTER` → open a library `.DWG` → Blocks → drag or double-click.
+- **Tool palette:** in DesignCenter, right-click a library `.DWG` and choose Create Tool Palette. AutoCAD makes one palette with a picture of every block in that drawing.
 - **Layer 0 inheritance:** Every block is authored on Layer 0 with ByLayer geometry so reassigning the block reference to `P-PMARK`, `P-BIKE`, `P-SIGN`, or `P-SIGNAL` inherits layer properties cleanly without exploding.
 
 </details>

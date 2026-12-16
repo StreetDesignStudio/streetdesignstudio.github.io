@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 
 BASE = ''
-CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Markings'),
+CAD_TABS = [('cad', 'Store home'), ('signs/cad', 'Signs'), ('markings/cad', 'Pavement markings'),
             ('signals/cad', 'Signals and survey'),
             ('cad/autolisp', 'AutoLISP'), ('cad/burbank', 'Burbank'),
             ('markings/line-types', 'Line types', 'cad-line-types'), ('cad/base-map', 'Base map'),
@@ -47,6 +47,58 @@ def add_cad_tabs(root):
             text = head + sep + '\n' + cad_tabs(route) + '\n' + body
         if text != original:
             page.write_text(text)
+
+
+CAD_LIBRARY_FILES = [
+    # route, file, what it holds
+    ('markings/cad', 'PAVEMENT-MARKING-LIBRARY.dwg', 'Pavement marking blocks at true size, in feet: arrows, words, numerals, symbols and crosswalks'),
+    ('markings/cad', 'STRIPING-PLAN-LIBRARY.dwg', 'Striping plan blocks from the LA signing and striping plan library'),
+    ('signals/cad', 'SIGNAL-LIBRARY.dwg', 'Caltrans electrical symbols, Standard Plans ES-1A to ES-1C'),
+    ('signals/cad', 'SIGNAL-PLAN-LIBRARY.dwg', 'Signal plan blocks from the LA signal plan library'),
+    ('signals/cad', 'SURVEY-LIBRARY.dwg', 'Survey, utility and site symbols for base maps'),
+]
+
+
+def _mb(n):
+    return f'{n / 1048576:.1f} MB' if n >= 1048576 else f'{max(1, round(n / 1024)):,} KB'
+
+
+def cad_libraries(root, public=Path('public'), reference=Path('data/reference')):
+    """The Store home lists every one-file library: the sign master, the sign drawing archive and the
+    marking, signal and survey libraries, each with its real size, so a whole set is one click away."""
+    import json
+    page = root / 'cad' / 'index.md'
+    if not page.is_file():
+        return
+    text = page.read_text()
+    start, end = '<!-- cad-libraries:start -->', '<!-- cad-libraries:end -->'
+    if start not in text or end not in text:
+        return
+    rows = []
+    manifest = public / 'downloads' / 'sign-blocks' / 'manifest.json'
+    pin = reference / 'cad-block-downloads' / 'catalog-master.json'
+    if manifest.is_file():
+        data = json.loads(manifest.read_text())
+        blocks = json.loads(pin.read_text()).get('blocks') if pin.is_file() else None
+        holds = (f'All {blocks:,} sign blocks' if blocks else 'Every sign block') + ' in one drawing, laid out by sign type'
+        rows.append((f'{BASE}/downloads/sign-blocks/{data["master"]}', 'SOCAL-SIGN-CATALOG.dwg', 'Sign master', holds,
+                     data.get('masterBytes'), f'{BASE}/signs/cad/'))
+        rows.append((f'{BASE}/downloads/sign-blocks/{data["bundle"]}', 'SOCAL-SIGN-BLOCKS.zip', 'Sign drawings',
+                     'One drawing per sign, sized to the plan sign legend cell', data.get('bundleBytes'), f'{BASE}/signs/cad/'))
+    for route, name, holds in CAD_LIBRARY_FILES:
+        file = public / 'downloads' / route / name
+        if file.is_file():
+            rows.append((f'{BASE}/downloads/{route}/{name}', name, name, holds, file.stat().st_size, f'{BASE}/{route}/'))
+    if not rows:
+        return
+    body = ['| Library | Holds | Size | Pick single blocks |', '|---|---|---|---|']
+    for url, save_as, label, holds, size, browse in rows:
+        body.append(f'| <a download="{escape(save_as)}" href="{escape(url)}">{escape(label)}</a> | {escape(holds)} | '
+                    f'{_mb(size) if size else ""} | [Browse]({browse}) |')
+    a, b = text.index(start) + len(start), text.index(end)
+    new = text[:a] + '\n\n' + '\n'.join(body) + '\n\n' + text[b:]
+    if new != text:
+        page.write_text(new)
 
 
 CATEGORY_LABELS = {
@@ -143,9 +195,9 @@ def secure_links(root):
 # SDS task-first second-level landing headers. Added after source generators have run.
 HUBS = {
     'cad': ('CAD / PRODUCTION', 'CAD blocks, linetypes & drawing workspace',
-      'Download original catalog DWGs, configure parametric blocks in BlockLab, or draft in the CAD Workspace.',
-      [('Open CAD Workspace', '/blocklab/#workspace'), ('Open BlockLab','/blocklab/'),
-       ('Sign & marking DWGs','/signs/cad/'), ('AutoLISP toolkit','/cad/autolisp/')]),
+      'Find a block by code or picture, download a whole library as one drawing, or draft in the CAD Workspace.',
+      [('Find a sign block','/signs/cad/'), ('Whole libraries','/cad/#whole'),
+       ('Open BlockLab','/blocklab/'), ('Open CAD Workspace', '/blocklab/#workspace')]),
     'tools': ('TOOLS / ENGINEERING CHECKS', 'Calculators, plot styles & drafting utilities',
       'Direct access to engineering checks, linetype and CTB editors, sign legend exports, and street data.',
       [('CAD Workspace','/blocklab/#workspace'), ('Engineering calculators','/tools/#calculators'),
@@ -183,6 +235,7 @@ def build(root):
     secure_links(root)
     from inline_lists import build as inline_lists
     inline_lists(root)
+    cad_libraries(root)
     add_cad_tabs(root)
     markings_landing(root)
     signs_landing(root)
