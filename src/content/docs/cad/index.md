@@ -28,6 +28,8 @@ tableOfContents: false
 <!-- cad-libraries:start -->
 <!-- cad-libraries:end -->
 
+<p><a href="/cad/tool-palettes/"><strong>Tool palettes for every library</strong></a>: one AutoCAD palette per sign type and per library, with a picture and description on every block.</p>
+
 <h2 id="studios">3 · Interactive CAD Studios</h2>
 
 <div class="cad-make">

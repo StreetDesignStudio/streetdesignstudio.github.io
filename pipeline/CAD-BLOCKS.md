@@ -371,3 +371,7 @@ may report findings.
   dimension arrows, AutoTURN paths, bus stop layouts tied to locations, match lines and note flags.
 - Westwood survey and signal-plan symbols whose abbreviation was not certain (GP, WF, BK1, BSL, NEW ML,
   20ML R) are left out until named.
+
+## Tool palettes for the whole libraries
+
+`pipeline/tool_palettes.py` runs in the site build (after the landing pages) and writes `downloads/cad-tools/CAD-TOOL-PALETTES.zip` (the six library drawings with their palettes, for `C:\CAD\BLOCK-LIBRARIES`) and `downloads/cad-tools/TOOL-PALETTES-ONLY.zip` (kept on Pages so `/cad/tool-palettes/` can rewrite the folder in the browser). One palette per sign group and per library drawing; tool name = block name, tooltip = catalog description, picture 64 px. Settings in `data/reference/tool-palettes.json`. After any change to a library drawing, re-pin which blocks it holds (`python3 pipeline/tool_palettes.py libraries <DXF folder>`, DXF copies made with ODA) and the marking, signal and survey pictures (`python3 pipeline/tool_palettes.py images`, needs `rsvg-convert`). The sign palettes must list exactly the blocks of the sign master pin, or the build stops. Not yet loaded in AutoCAD.

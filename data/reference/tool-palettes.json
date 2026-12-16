@@ -1,0 +1,32 @@
+{
+  "folder": "C:\\CAD\\BLOCK-LIBRARIES",
+  "pack": "downloads/cad-tools/CAD-TOOL-PALETTES.zip",
+  "palettesOnly": "downloads/cad-tools/TOOL-PALETTES-ONLY.zip",
+  "groupsFile": "BLOCK-LIBRARIES-GROUPS.xpg",
+  "signs": {
+    "file": "SOCAL-SIGN-CATALOG.dwg",
+    "source": "downloads/sign-blocks/master.dwg",
+    "group": "SIGNS",
+    "rotate": false,
+    "palettes": {
+      "Regulatory": "SIGNS Regulatory",
+      "Warning": "SIGNS Warning",
+      "School": "SIGNS School",
+      "Temporary traffic control": "SIGNS Temporary traffic control",
+      "Guide and route markers": "SIGNS Guide and route markers",
+      "Object markers": "SIGNS Object markers"
+    }
+  },
+  "libraries": [
+    {"file": "PAVEMENT-MARKING-LIBRARY.dwg", "source": "downloads/markings/cad/PAVEMENT-MARKING-LIBRARY.dwg",
+     "palette": "MARKINGS Pavement markings", "group": "PAVEMENT MARKINGS", "rotate": true},
+    {"file": "STRIPING-PLAN-LIBRARY.dwg", "source": "downloads/markings/cad/STRIPING-PLAN-LIBRARY.dwg",
+     "palette": "MARKINGS Striping plan", "group": "PAVEMENT MARKINGS", "rotate": true},
+    {"file": "SIGNAL-LIBRARY.dwg", "source": "downloads/signals/cad/SIGNAL-LIBRARY.dwg",
+     "palette": "SIGNALS Caltrans ES-1 symbols", "group": "SIGNALS AND LIGHTING", "rotate": true},
+    {"file": "SIGNAL-PLAN-LIBRARY.dwg", "source": "downloads/signals/cad/SIGNAL-PLAN-LIBRARY.dwg",
+     "palette": "SIGNALS Signal plan", "group": "SIGNALS AND LIGHTING", "rotate": true},
+    {"file": "SURVEY-LIBRARY.dwg", "source": "downloads/signals/cad/SURVEY-LIBRARY.dwg",
+     "palette": "SURVEY Survey and site", "group": "SURVEY AND BASE MAP", "rotate": true}
+  ]
+}
