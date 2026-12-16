@@ -1340,6 +1340,12 @@ details.action-menu > .reference-actions > *{text-align:left;}
 .cad-hub-find input{flex:1 1 14rem;min-width:0;margin:0;padding:.55rem .7rem;border:1px solid var(--sl-color-gray-5);border-radius:.5rem;background:var(--sl-color-black);color:var(--sl-color-white);font:inherit}
 .cad-hub-find button{margin:0;padding:.55rem .9rem;border:1px solid var(--sl-color-accent);border-radius:.5rem;background:var(--sl-color-accent);color:var(--sl-color-text-invert);font:inherit;font-weight:600;cursor:pointer}
 .sl-markdown-content .cad-hub-find > *{margin-top:0}
+.tp-folder{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem}
+.tp-folder label{flex-basis:100%;font-weight:600;color:var(--sl-color-white)}
+.tp-folder input{flex:1 1 16rem;min-width:0;margin:0;padding:.55rem .7rem;border:1px solid var(--sl-color-gray-5);border-radius:.5rem;background:var(--sl-color-black);color:var(--sl-color-white);font:inherit}
+.tp-folder button{margin:0;padding:.55rem .9rem;border:1px solid var(--sl-color-accent);border-radius:.5rem;background:var(--sl-color-accent);color:var(--sl-color-text-invert);font:inherit;font-weight:600;cursor:pointer}
+.tp-folder [data-tp-status]{flex-basis:100%;margin:0;font-size:.85rem}
+.sl-markdown-content .tp-folder > *{margin-top:0}
 .cad-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.75rem;margin:.5rem 0 1rem}
 .cad-hub-card{display:flex;flex-direction:column;gap:.25rem;padding:.75rem;border:1px solid var(--sl-color-gray-5);border-radius:.6rem;text-decoration:none;color:inherit;background:var(--sl-color-bg)}
 .cad-hub-card:hover{border-color:var(--sl-color-accent)}

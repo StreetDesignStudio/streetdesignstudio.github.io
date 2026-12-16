@@ -219,6 +219,8 @@ from basemap_page import build as build_basemap_page
 build_basemap_page(root)          # CAD Store: existing-conditions base map template and rules
 from landing_pages import build as build_landing_pages
 build_landing_pages(root)
+from tool_palettes import build as build_tool_palettes
+build_tool_palettes(root)
 from agency_homes import build as one_home_per_agency
 one_home_per_agency(root)
 from agency_identity import build as agency_marks

@@ -196,3 +196,8 @@ html:has(.marking-editor[open]){overflow:hidden}
   .me-grid :is(input,select){font-size:16px}
 }
 @media(max-height:600px){.marking-editor .me-preview{position:static}}
+#library-home .whole-libraries{background:white;border:1px solid var(--line);border-radius:10px;padding:22px;margin:0 0 20px}
+#library-home .whole-libraries table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px}
+#library-home .whole-libraries th,#library-home .whole-libraries td{text-align:left;vertical-align:middle;padding:8px 10px;border-bottom:1px solid var(--line)}
+@media (max-width:640px){#library-home .whole-libraries td:nth-child(2),#library-home .whole-libraries th:nth-child(2){display:none}}
+#library-home .whole-libraries strong{display:inline;font-size:inherit;margin:0}
