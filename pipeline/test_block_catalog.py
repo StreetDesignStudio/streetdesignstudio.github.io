@@ -36,6 +36,9 @@ class BlockCatalogTests(unittest.TestCase):
         self.assertIn('Stop &amp; go &lt;test&gt;', sheet)
         self.assertEqual(sheet.count('<hyperlink '), 3)
         self.assertIn('https://streetdesignstudio.github.io/signs/cad/?q=R1-1', rels)
+        self.assertEqual(block_catalog.url('/downloads/signals/cad/SV-WELL.dwg'),
+                         'https://streetdesignstudio.github.io/streetdesign-media-2/downloads/signals/cad/SV-WELL.dwg')
+        self.assertEqual(block_catalog.url('/signs/cad/?q=R1-1'), 'https://streetdesignstudio.github.io/signs/cad/?q=R1-1')
         rows = list(csv.DictReader(io.StringIO(block_catalog.csv_bytes(table).decode('utf-8-sig'))))
         self.assertEqual([r['Block'] for r in rows], ['R1-1', 'SV-WELL'])
 
