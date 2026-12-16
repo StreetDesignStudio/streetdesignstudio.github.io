@@ -197,6 +197,7 @@ def apply_release(manifest, public):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     master.write_bytes(converted)
+    master_catalog.write_subsets(converted, master.parent)   # federal and California masters
     _archive_originals(public, meta, payloads)
     result.update(masterBytes=len(converted), masterSha256=digest(converted), nativeIdentityCorrection=RELEASE)
     result.pop('bundleBytes', None)
