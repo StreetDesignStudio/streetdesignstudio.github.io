@@ -18,7 +18,7 @@
     },
     "pipeline/test_west.mjs": {
       "before": "6620939c1aea73211694827153977608f9c6ea68833fa7d30de0e84fb2078696",
-      "after": "409d4e8dd34d388fd0657f12efb09bfacf8b6d12cbd02dda8950df8844c79bac"
+      "after": "e6cbd9904843ce6c16b07e5922abc0382ab2efef84e3b435546ef8a830d928f7"
     },
     "public/js/library.js": {
       "before": "ccbc6bdd3a1f46b9d65748b8b9e9d7c7e8afd3490dc516414733d09c7b3d1d39",
@@ -48,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "315550e68af0cc1efd89c10ae1968baf68d0ddf281ce741db24306130d7ec5d2"
+  "checksum": "01cdb75b0e5892127cda5f56ff2beddc567727ff2935d876e5e9991bba7e27eb"
 }

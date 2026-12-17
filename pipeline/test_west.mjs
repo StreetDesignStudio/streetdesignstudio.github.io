@@ -394,7 +394,7 @@ try{
   assert.equal(await rwhCard.locator('a').first().getAttribute('href'),rwh.url);
   assert.equal(await rwhCard.locator('a.wc-download').innerText(),'Open official DWG ↗');
   assert.equal(await rwhCard.locator('a.wc-download').getAttribute('href'),rwhCad.url);
-  assert.ok((await rwhCard.locator('.wc-units:not(.wc-base)').innerText()).includes('DWG header · Feet'));
+  assert.ok((await rwhCard.locator('.wc-units:not(.wc-base):not(.wc-context)').innerText()).includes('DWG header · Feet'));
   assert.ok((await rwhCard.locator('.wc-base').innerText()).includes('INSBASE · 0, 0, 0 · At origin'));
   assert.ok((await rwhCard.locator('.wc-context').innerText()).includes('not a roadway sign or standard plan'));
   assert.ok((await rwhCard.locator('.wc-context').innerText()).includes('NOT RUN'));
