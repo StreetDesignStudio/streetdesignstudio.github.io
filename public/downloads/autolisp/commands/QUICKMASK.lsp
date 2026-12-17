@@ -208,7 +208,14 @@
   T
 )
 
-(defun c:QUICKMASK ( / ss ssf i ent etype mcount lcount lfailcount cmdecho)
+(defun c:QUICKMASK ( / *error* ss ssf i ent etype mcount lcount lfailcount cmdecho undo-open)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "._undo" "_end")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nQUICKMASK error: " msg)))
+    (princ))
   (RC:defaults)
   (setq ss (ssget "_I"))
   (if ss
@@ -225,6 +232,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "._undo" "_begin")
+      (setq undo-open T)
 
       (setq mcount 0 lcount 0 lfailcount 0)
       (setq i 0)
@@ -247,6 +255,7 @@
       )
 
       (command "._undo" "_end")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
       (command "_.REGEN")
 

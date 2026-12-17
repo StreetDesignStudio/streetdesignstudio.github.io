@@ -126,7 +126,15 @@
   cnt
 )
 
-(defun C:BRKALL ( / ss ssf objs i j n obj1 obj2 pts ptmap ent existing brkcount entcount cmdecho)
+(defun C:BRKALL ( / *error* ss ssf objs i j n obj1 obj2 pts ptmap ent existing brkcount entcount cmdecho undo-open)
+
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "._undo" "_end")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nBRKALL error: " msg)))
+    (princ))
 
   (setq ss (ssget "_I"))
   (if ss
@@ -146,6 +154,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "._undo" "_begin")
+      (setq undo-open T)
 
       (setq objs nil)
       (setq i 0)
@@ -190,6 +199,7 @@
       )
 
       (command "._undo" "_end")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
 
       (princ (strcat "\n" (itoa entcount) " entity(s) checked, "
@@ -211,8 +221,16 @@
   )
 )
 
-(defun C:BRKSPINE ( / ss ssf objs i j n obj1 obj2 pts ptmap ent existing brkcount entcount cmdecho
-                     spine-ent spine-len this-len)
+(defun C:BRKSPINE ( / *error* ss ssf objs i j n obj1 obj2 pts ptmap ent existing brkcount entcount cmdecho
+                     undo-open spine-ent spine-len this-len)
+
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "._undo" "_end")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nBRKSPINE error: " msg)))
+    (princ))
 
   (setq ss (ssget "_I"))
   (if ss
@@ -232,6 +250,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "._undo" "_begin")
+      (setq undo-open T)
 
       (setq objs nil)
       (setq i 0)
@@ -292,6 +311,7 @@
       )
 
       (command "._undo" "_end")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
 
       (princ (strcat "\n" (itoa entcount) " entity(s) checked, "
@@ -1507,11 +1527,18 @@
   pss
 )
 
-(defun C:SUPERBREAK ( / ss n i ent ents-corner ents-other result
+(defun C:SUPERBREAK ( / *error* ss n i ent ents-corner ents-other result
                  total-split total-pieces total-skip total-err
                  surviving-corner combined-ss ssf entcount objs
                  obj1 obj2 pts ptmap j existing brkcount lockskip cmdecho
-                 e entry)
+                 undo-open e entry)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "._undo" "_end")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nSUPERBREAK error: " msg)))
+    (princ))
 
   (setq *bac:debug* nil)
   (setq *bac:angle-tol* 0.0)
@@ -1586,6 +1613,7 @@
           (setq cmdecho (getvar "CMDECHO"))
           (setvar "CMDECHO" 0)
           (command "._undo" "_begin")
+          (setq undo-open T)
 
           (setq objs nil)
           (setq i 0)
@@ -1634,6 +1662,7 @@
           )
 
           (command "._undo" "_end")
+          (setq undo-open nil)
           (setvar "CMDECHO" cmdecho)
 
           (princ (strcat "\nSUPERBREAK: corner-break at <= " (rtos *braa:angle* 2 1)

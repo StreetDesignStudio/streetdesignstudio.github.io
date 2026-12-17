@@ -1,32 +1,64 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9b8d17c9e7e36e300c8027d2f9cbd807e3e85ff8",
-  "purpose": "Add eight verified Oak Lodge native drawings with ordered sheet context and visible dependency warnings",
+  "baseline_commit": "61621dfb1edabd9dd373a65a4aa58de79e264b14",
+  "purpose": "Restore CMDECHO and close open undo groups when six AutoLISP commands are cancelled or interrupted",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "a180eef96f118e749795834dd3e45917c5684424f97e86887c699ae6cd3495eb",
-      "after": "76520a83a0ec2ce41001766e6305d9a4f9720a424baaac3b6ac53d4d4ef7c6e9"
+    ".github/workflows/deploy.yml": {
+      "before": "36b3e076cd43b41f57384833e6cc667bf1af7a2ad7dfd4222bcfedf2784c80a6",
+      "after": "5c479aa176ec0e9ca7e88e8016a77ce65a311c8789510c75a472bc0f6c578381"
     },
     "data/reference/targeted-release.json": {
-      "before": "9262d34c658e4fe32df8f3970d852603e62748c8e4f3bfb91758a07b2e34c063",
+      "before": "39536e66dd9ef271a7bc4bd80c44d8d6c22996212d729501915b3ad3535aa33a",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "3c5d6da9073e27e31f45e50bd74c7781e941a4a3ed57084e6a9020246104e2ab",
-      "after": "6620939c1aea73211694827153977608f9c6ea68833fa7d30de0e84fb2078696"
-    },
-    "public/js/library.js": {
-      "before": "cc9c1a543623e9ac238e8d12facd381d857976e35ebb22538306f2a3fc6cb5b7",
-      "after": "4b4923154e92b135348dd5b2e30f52d6d3627c3d7ef96e11c82af09f2d2efdd0"
-    },
-    "public/js/west-oak-lodge.json": {
+    "pipeline/test_cmdecho_hardening.py": {
       "before": null,
-      "after": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7"
+      "after": "578f79b5631e45bd63f3b18731ff65eeb014bade9a606bc24a39780972a677e4"
     },
-    "public/js/west.js": {
-      "before": "d2111f3629f66c54e81491200e18d63ee06bab2e217dcbf68ff5c8c7f99d945c",
-      "after": "6fac3901d083f0f8e48e3c1391d4e1a564573255d74bf9c887558143deb7378f"
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "fcaf9d30b6b37f7287d6bc28de33a174c201a4398a7407c6ca5c9bfa791ae244",
+      "after": "695d92e3d7ce68c7e7670ee8e3687272cf54e2497c4d68edd7cc5cc03c14130b"
+    },
+    "public/downloads/autolisp/EASYEDIT.lsp": {
+      "before": "8284f84447f94aa046c67395871b1dbcfa5c3664fb56179ca4e1ec6ae4c0514b",
+      "after": "0807c3c4bebfb1ca62bcd9ec11ea177c9c5920121948f8f0b9cf576616fb837e"
+    },
+    "public/downloads/autolisp/EASYEDIT.zip": {
+      "before": "e32888c3171048d0c70f3695711597035238b7c9efc67eaed33df951dea09b00",
+      "after": "1cacd2a3ee519ddd2501006ea435d9c70a527bc830fa8737f6459ebc198faefd"
+    },
+    "public/downloads/autolisp/EASYTEXT.lsp": {
+      "before": "7e24631e58ee8663c4fd0f1a85861ead51dba830dee706b9631ff85f9e4d51d9",
+      "after": "c38d83b60623422c41446ff761f3617717e40b24a842d492787699068e2272ca"
+    },
+    "public/downloads/autolisp/EASYTEXT.zip": {
+      "before": "60a9f309f3259ce27b687dbeeea73c832ed13eaa31103af73c624ab19a2340f5",
+      "after": "584bee0c5a0f86d5b91f352d3074b98aeb0550ca87e9f48129ebde901673764d"
+    },
+    "public/downloads/autolisp/commands/BRKALL.lsp": {
+      "before": "d2015e703437909e7d22402f859a8dc92a41dafff13d8a33e084f107cb4ccec2",
+      "after": "997ff50faee7559ab1f234e499d3cf2a84fe1579a4ba9661d99f3f36bb5851be"
+    },
+    "public/downloads/autolisp/commands/BRKSPINE.lsp": {
+      "before": "087cfbc99f524b9c4a655979d724e29acbd78a0a04e91b9963b0aee6311a7b05",
+      "after": "0bdf1444fcca7cfdcbb4ec3c2838162fbe84291b27559d15b4e9e3e55b30007c"
+    },
+    "public/downloads/autolisp/commands/MTFIT.lsp": {
+      "before": "9a5b8805d06f7c5e5ce40c1ed1bbe31bc751484b507b9fb08be8804fbaff32e4",
+      "after": "d050d1616ac3d02b131bde6e42a1232f5b6e924ebf40c06a496c0baedc062c0a"
+    },
+    "public/downloads/autolisp/commands/QUICKMASK.lsp": {
+      "before": "55c7f76eb69489c929bc3a54524476513697783602a9e68768977a5850252498",
+      "after": "73feaedec08dd92e81fbcd6906d2e975a12b125cafae2a4692f537e0bb3ae4d4"
+    },
+    "public/downloads/autolisp/commands/SUPERBREAK.lsp": {
+      "before": "20a67866f93655607ba4b9f1d9209c0f6936f23f5716d177b256afaf8c826d0d",
+      "after": "f4b25b8a198369892ec898e010763ffbc3856f79eb3c4c8767a2109314b543d1"
+    },
+    "public/downloads/autolisp/commands/UNWRAPTEXT.lsp": {
+      "before": "dd285e432168a9a06bcc809ec5f317e9e8f445aa554e7a7262881f6eb0b51d95",
+      "after": "7087e0885c3cfccbcec8708b840ca2f870e11b9247b769371fdf08c8ea8a238f"
     }
   },
   "source_inputs": {},
@@ -34,15 +66,19 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.js",
-        "public/js/west-oak-lodge.json",
-        "public/js/west.js"
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYEDIT.lsp",
+        "public/downloads/autolisp/EASYEDIT.zip",
+        "public/downloads/autolisp/EASYTEXT.lsp",
+        "public/downloads/autolisp/EASYTEXT.zip",
+        "public/downloads/autolisp/commands/BRKALL.lsp",
+        "public/downloads/autolisp/commands/BRKSPINE.lsp",
+        "public/downloads/autolisp/commands/MTFIT.lsp",
+        "public/downloads/autolisp/commands/QUICKMASK.lsp",
+        "public/downloads/autolisp/commands/SUPERBREAK.lsp",
+        "public/downloads/autolisp/commands/UNWRAPTEXT.lsp"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "45e1f43ebfd808526467ee509c0e6d174e9b714ff7f496e85a77723050bbabb3"
+  "checksum": "738cb0c1fdf73bd848cda2699a9f5f90de4dac465b499775bc1c41fd130046a4"
 }
