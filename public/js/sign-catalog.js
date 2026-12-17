@@ -50,6 +50,7 @@
   const actions=document.querySelector('.sign-chart-actions');
   const dock=el('div','sign-dock not-content');
   const clear=button('sign-reset','Reset'), empty=el('section','sign-empty');
+  clear.id='sign-clear';
   const reset=button('sign-reset','Clear search and filters');
   empty.append(el('h3','','No signs found'),el('p','','Try a shorter code or a different name.'),reset);
   empty.hidden=true;
@@ -265,11 +266,14 @@
       if(match)totals.set(row.category,seen+1);
       const later=browsing&&match&&seen>=batches.get(row.category)?.limit;
       setHidden(row.tile,!match||later);
-      setHidden(row.card,!match||later);
+      setHidden(row.card,!match);
       if(!match)continue;
       if(later){visible++;continue;}
       if(strict||row.record||row.modified.length||row.choices.length>1){
-        const specific=strict&&exact!==key(d.code);
+        // R61(CA) names the series. Its reference is shared by the numbered
+        // layouts and must leave each layout's drawing available.
+        const series=exact===key('R61(CA)')&&/^R61-\d+\(CA\)$/.test(d.code);
+        const specific=strict&&!series&&exact!==key(d.code);
         let c=row.choices.find(c=>literal(c.code)===typed);
         let record=row.modified.find(r=>literal(r.code)===typed);
         if(!c&&specific)c=row.choices.find(c=>c.keys[0]===exact)
