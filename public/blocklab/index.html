@@ -43,26 +43,22 @@
   button { font-family: inherit; cursor: pointer; }
   a { color: inherit; text-decoration: none; }
 
-  .app { display: grid; grid-template-rows: 34px 46px 1fr; height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
+  .app { display: grid; grid-template-rows: var(--library-height) 46px minmax(0,1fr); height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
   .app-main { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; min-width: 0; min-height: 0; }
-  .app.public-mode { grid-template-rows: 34px 46px 1fr; }
-
-  /* Shared Street Design Studio Ecosystem Navigation Bar */
-  .sds-eco-bar {
-    display: flex; align-items: center; gap: 6px; padding: 0 14px;
-    background: #F6F5F0; border-bottom: 1px solid #E2E0D8;
-    font-size: 11.5px; font-weight: 600; color: #56666C; overflow-x: auto; white-space: nowrap;
+  #appRoot { --library-height: 68px; height: 100dvh; }
+  .library-shell { min-width: 0; background: white; border-bottom: 1px solid #e7e8e8; }
+  #library-bar { --lib-link: #006575; --lib-soft: #eff7f8; }
+  #appRoot .sds-site-brand { display: none; } /* Wordmark is in the shared bar. */
+  #appRoot #btnBackSds { color: #006575; white-space: nowrap; font-size: 12px; }
+  #appRoot #btnHdrDwg { color: white; background: #00574a; font-size: 12px; }
+  #appRoot #btnHdrDwg:hover { background: #003e36; }
+  #appRoot .home-screen { top: calc(var(--library-height) + 46px); }
+  .related-tools { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; color: #006575; font-weight: 650; }
+  .related-tools a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { #appRoot { --library-height: 92px; } }
+  @media (max-width: 365px) {
+    #library-bar nav a { font-size: 11px; padding-inline: 2px; }
   }
-  .sds-eco-brand {
-    display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #00242E;
-    padding-right: 10px; margin-right: 4px; border-right: 1px solid #D8D5CB;
-  }
-  .sds-eco-brand:hover { color: #00574A; }
-  .sds-eco-link {
-    padding: 3px 9px; border-radius: 999px; color: #4A5A60; font-weight: 600; transition: background .12s, color .12s;
-  }
-  .sds-eco-link:hover { background: #E9E7DF; color: #00242E; }
-  .sds-eco-link.active { background: #00574A; color: #FFFFFF; font-weight: 700; }
 
   /* Tool Header */
   header {
@@ -623,21 +619,26 @@
 body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg); }
 </style>
 <link rel="stylesheet" href="/blocklab/sds-shell.css?v=983f27336e14" />
+<link rel="stylesheet" href="/js/library.css?v=11" />
 </head>
 <body>
 <div class="app" id="appRoot">
-  <nav class="sds-eco-bar" aria-label="Street Design Studio CAD Tools" data-section-identity="CAD workspace">
-    <a class="sds-eco-brand" href="/">← Street Design Studio</a>
-    <a class="sds-eco-link" href="/cad/">CAD Portal</a>
-    <a class="sds-eco-link active" id="ecoLinkBlocklab" href="/blocklab/">BlockLab</a>
-    <a class="sds-eco-link" id="ecoLinkWorkspace" href="/blocklab/#workspace">CAD Workspace</a>
-    <a class="sds-eco-link" href="/cad/linelab/">LineLab (.LIN)</a>
-    <a class="sds-eco-link" href="/cad/ctb/">CTB Studio</a>
-    <a class="sds-eco-link" href="/signs/cad/">Sign Library</a>
-    <a class="sds-eco-link" href="/map/">Street Map</a>
-  </nav>
+  <div class="library-shell">
+    <div id="library-bar">
+      <a href="/"><img src="/brand/wordmark.svg" alt="Street Design Studio" width="186" height="41"></a>
+      <nav class="sds-eco-bar" aria-label="Street Design Studio" data-section-identity="CAD workspace">
+        <a href="/guides/" aria-label="Standards"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q4-2 9 0 5-2 9 0v15q-4-2-9 0-5-2-9 0zM12 5v15"/></svg><span>Standards</span></a>
+        <a href="/signs/" aria-label="Signs"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 4h14l3 3-3 3H4zM20 13H6l-3 3 3 3h14z"/></svg><span>Signs</span></a>
+        <a href="/cad/" aria-label="CAD blocks" aria-current="location"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg><span>CAD<span class="lib-long"> blocks</span></span></a>
+        <a href="/cad/tool-palettes/" aria-label="Tool Palettes"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h15v18H3zM7 3v18M18 6h3v5h-3m0 2h3v5h-3M10 8h5m-5 4h5m-5 4h5"/></svg><span>Tool Palettes</span></a>
+        <a href="/signs/?legend=1" aria-label="Legend creator"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 8h18M3 14h18M9 8v13"/></svg><span>Legend<span class="lib-long"> creator</span></span></a>
+        <a href="/search/" aria-label="Search"><svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><span>Search</span></a>
+      </nav>
+    </div>
+  </div>
   <main class="app-main" aria-labelledby="blocklab-title">
   <header>
+    <a class="btn" id="btnBackSds" href="/cad/">← CAD blocks</a>
     <div class="brand">
       <h1 class="app-title" id="blocklab-title"><button type="button" class="brand-home-btn" id="btnBrandHome" data-tip="Return to BlockLab home">
         <span class="brand-logo" aria-hidden="true">
@@ -668,8 +669,6 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
     <button class="btn btn-quiet-ai hidden" id="btnAiAssist" data-tip="Optional free AI command assist">✦ AI</button>
     <button class="btn" id="btnExportGuide" data-tip="Quick guide to native .DWGs &amp; Workspace">?</button>
 
-    <a class="btn hidden" id="btnBackSds" href="/cad/" data-tip="Return to CAD Tools Portal">← CAD Portal</a>
-
     <button class="btn btn-primary" id="btnHdrDwg" data-tip="Download the current drawing">Download .DWG</button>
     <button class="btn btn-dwg hidden" id="btnHdrSec" data-tip="Export the workspace drawing and its catalog sources">Export .DWG</button>
   </header>
@@ -681,6 +680,11 @@ body.mode-workspace .stage-wrap:not(.paper) { background: var(--cad-workspace-bg
         <div>
           <h2>Block<em>Lab</em> &amp; CAD Workspace</h2>
           <p>Browse the CAD catalog, build parametric blocks and draft in a street-design workspace.</p>
+          <nav class="related-tools" aria-label="Related CAD tools">
+            <a href="/cad/linelab/">LineLab (.LIN)</a>
+            <a href="/cad/ctb/">CTB Studio</a>
+            <a href="/signs/cad/">Sign blocks</a>
+          </nav>
         </div>
         <div class="home-meta-badges">
           <span class="badge badge-ok">10 parametric tools</span>
@@ -1200,9 +1204,30 @@ const EPS = 1e-6;
 const HATCH_SCALES = [1, 2, 3, 4, 5, 10, 12, 15, 20, 40];
 const ZOOM_MIN = 3, WS_ZOOM_MIN = 0.33, ZOOM_DEFAULT = 12, ZOOM_MAX = 100;
 
+// Preserve the caller's exact query, record fragment and available session state.
+(() => {
+  const back = document.getElementById('btnBackSds');
+  const nav = window.navigation;
+  const caller = nav?.entries().slice(0, nav.currentEntry.index).reverse()
+    .find(entry => entry.url && !new URL(entry.url).pathname.startsWith('/blocklab/'));
+  const address = caller?.url || document.referrer;
+  if (!address) return;
+  const url = new URL(address);
+  if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin || url.pathname.startsWith('/blocklab/')) return;
+  back.href = url.href;
+  back.textContent = '← Back';
+  back.title = 'Return to ' + url.pathname + url.search + url.hash;
+  back.setAttribute('aria-label', back.title);
+  if (caller) back.addEventListener('click', event => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!nav.entries().some(entry => entry.key === caller.key)) return;
+    event.preventDefault();
+    nav.traverseTo(caller.key);
+  });
+})();
+
 if (IS_PUBLIC) {
   document.getElementById('appRoot').classList.add('public-mode');
-  document.getElementById('btnBackSds').classList.remove('hidden');
   document.getElementById('editionTag').textContent = 'CAD STORE';
 } else {
   document.getElementById('editionTag').textContent = 'CANONICAL';
@@ -3383,8 +3408,6 @@ function setAppMode(mode) {
   document.getElementById('wsBar').classList.toggle('open', mode === 'workspace');
   document.getElementById('wsCmdBar')?.classList.toggle('open', mode === 'workspace');
   document.getElementById('wsInspTabs')?.classList.toggle('hidden', mode !== 'workspace');
-  document.getElementById('ecoLinkBlocklab')?.classList.toggle('active', mode !== 'workspace');
-  document.getElementById('ecoLinkWorkspace')?.classList.toggle('active', mode === 'workspace');
   document.getElementById('btnPlaceInWs').classList.toggle('hidden', mode === 'workspace');
   const hdrSec = document.getElementById('btnHdrSec');
   if (hdrSec) hdrSec.classList.toggle('hidden', mode !== 'workspace');

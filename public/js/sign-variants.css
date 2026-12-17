@@ -6,6 +6,9 @@
 #sv-dialog :is(header,footer,.sv-actions,.sv-zoom,.sv-filters){display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #sv-dialog :is(header,footer,.sv-filters){padding:10px 16px;background:white;color:inherit;position:static;margin:0;border:0;border-bottom:1px solid #d4dfe4}
 #sv-dialog header{justify-content:space-between}
+#sv-dialog .sv-examples{display:flex;gap:5px;padding:6px 12px;border-bottom:1px solid #d4dfe4}
+#sv-dialog .sv-examples:empty{display:none}
+#sv-dialog .sv-examples button{font-size:13px;padding:4px 6px}
 #sv-dialog footer{border-top:1px solid #d4dfe4;border-bottom:none}
 #sv-dialog :is(h2,h3,p){margin:0;color:inherit;line-height:1.25;overflow-wrap:anywhere}
 #sv-dialog h2{font-size:19px}

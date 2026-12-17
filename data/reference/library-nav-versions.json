@@ -1,6 +1,16 @@
 [
   {
     "paths": [
+      "cad/index.html",
+      "signs/cad/index.html",
+      "markings/cad/index.html",
+      "signals/cad/index.html"
+    ],
+    "before": "/js/block-cart.js?v=baa525e212c6",
+    "after": "/js/block-cart.js?v=e45f3eb3fdf5"
+  },
+  {
+    "paths": [
       "index.html",
       "signs/index.html",
       "cad/index.html",
@@ -12,13 +22,7 @@
       "search/index.html",
       "signs/r1-1/index.html",
       "signs/r2-1/index.html",
-      "signs/r31ca/index.html"
-    ],
-    "before": "/js/library.js?v=316a9c5edf77",
-    "after": "/js/library.js?v=4db8ea82b1bf"
-  },
-  {
-    "paths": [
+      "signs/r31ca/index.html",
       "ca-mutcd/index.html",
       "ca-mutcd/3b/index.html",
       "mutcd/index.html",
@@ -29,17 +33,109 @@
       "signs/r61ca/index.html",
       "signs/r10-15/index.html"
     ],
-    "before": "/js/library.js?v=d7e3db370ec6",
-    "after": "/js/library.js?v=4db8ea82b1bf"
+    "before": "/js/library.js?v=4db8ea82b1bf",
+    "after": "/js/library.js?v=4e5e8baae31b"
+  },
+  {
+    "paths": [
+      "signs/index.html",
+      "signs/cad/index.html",
+      "signs/r1-1/index.html",
+      "signs/r2-1/index.html",
+      "signs/r31ca/index.html",
+      "signs/r28ca/index.html",
+      "signs/r30ca/index.html",
+      "signs/r107ca/index.html",
+      "signs/r10-15/index.html"
+    ],
+    "before": "/js/sign-cart.js?v=810ab4aee824",
+    "after": "/js/sign-cart.js?v=145dc8107c03"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "<td>SIGNS Regulatory</td>\n<td>Signs</td>\n<td>832</td>",
+    "after": "<td>SIGNS Regulatory</td>\n<td>Signs</td>\n<td>884</td>"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "<td>SIGNS Warning</td>\n<td>Signs</td>\n<td>377</td>",
+    "after": "<td>SIGNS Warning</td>\n<td>Signs</td>\n<td>388</td>"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "<td>SIGNS School</td>\n<td>Signs</td>\n<td>110</td>",
+    "after": "<td>SIGNS School</td>\n<td>Signs</td>\n<td>116</td>"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "<td>SIGNS Temporary traffic control</td>\n<td>Signs</td>\n<td>70</td>",
+    "after": "<td>SIGNS Temporary traffic control</td>\n<td>Signs</td>\n<td>105</td>"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "<td>SIGNS Guide and route markers</td>\n<td>Signs</td>\n<td>133</td>",
+    "after": "<td>SIGNS Guide and route markers</td>\n<td>Signs</td>\n<td>557</td>"
   },
   {
     "paths": [
       "cad/index.html",
-      "signs/cad/index.html",
-      "markings/cad/index.html",
-      "signals/cad/index.html"
+      "cad/tool-palettes/index.html"
     ],
-    "before": "/js/block-cart.js?v=6212435e0bf7",
-    "after": "/js/block-cart.js?v=baa525e212c6"
+    "before": "/streetdesign-media-2/downloads/cad-tools/BLOCK-CATALOG.csv",
+    "after": "/downloads/cad-tools/v2392/BLOCK-CATALOG.csv"
+  },
+  {
+    "paths": [
+      "cad/index.html",
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "/streetdesign-media-2/downloads/cad-tools/BLOCK-CATALOG.xlsx",
+    "after": "/downloads/cad-tools/v2392/BLOCK-CATALOG.xlsx"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "/streetdesign-media-2/downloads/cad-tools/TOOL-PALETTES-ONLY.zip",
+    "after": "/downloads/cad-tools/v2392/TOOL-PALETTES-ONLY.zip"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "/streetdesign-media-2/downloads/cad-tools/CAD-TOOL-PALETTES.zip",
+    "after": "/downloads/cad-tools/v2392/CAD-TOOL-PALETTES.zip"
+  },
+  {
+    "paths": [
+      "cad/index.html",
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "Excel, 1,864 blocks",
+    "after": "Excel, 2,392 blocks"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "ZIP, 17.7 MB",
+    "after": "ZIP, 20.2 MB"
+  },
+  {
+    "paths": [
+      "cad/tool-palettes/index.html"
+    ],
+    "before": "Signs are true size in inches.",
+    "after": "The sign library uses inches. Check each tool description before insertion. The 696 signs without verified sizes require a source check."
   }
 ]

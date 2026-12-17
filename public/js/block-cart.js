@@ -18,7 +18,7 @@
   const customPalette = /^\/signs\/cad\/(index\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('palette') === '1';
   let state = load(), index, busy = false, invoker;
   // Builder intent is local to this page. Leave the ordinary cart's saved export settings alone.
-  function persist() {
+  function persist(strict = false) {
     try {
       const options = {...state.options};
       if (customPalette) {
@@ -27,7 +27,7 @@
         options.palette = saved.palette ?? defaults.palette;
       }
       localStorage.setItem(key, JSON.stringify({items: state.items, options}));
-    } catch {}
+    } catch (error) { if (strict) throw error; }
   }
   function load() {
     let s;
@@ -39,8 +39,16 @@
   function save() { persist(); render(); }
   const keyOf = item => item.kind === 'custom' ? 'custom:' + item.gen + ':' + JSON.stringify(item.params) : item.code;
   const has = code => state.items.some(i => i.code === code);
+  function signGroups() {
+    if (window.SSSSignCart) return window.SSSSignCart.getGroups();
+    const stored = localStorage.getItem(signKey);
+    const groups = stored === null ? [{sheetId:'@manual', label:'Sign legend',
+      records: JSON.parse(localStorage.getItem('sss-selected-sign-dwgs-v1') || '[]')}] : JSON.parse(stored);
+    return groups.map(g => ({...g, records: g.records.map(r => typeof r === 'string' ? r : r.id)}))
+      .filter(g => g.records.length);
+  }
   function signIds() {
-    try { return [...new Set((window.SSSSignCart?.getGroups() ?? JSON.parse(localStorage.getItem(signKey) || '[]')).flatMap(g => (g.records || []).map(r => typeof r === 'string' ? r : r?.id)).filter(Boolean))]; }
+    try { return [...new Set(signGroups().flatMap(g => g.records).filter(Boolean))]; }
     catch { return []; }
   }
   // Use the published row labels. Preserve source codes and record IDs for search and export.
@@ -118,6 +126,101 @@
   title.value = state.options.title;
   title.addEventListener('input', () => { state.options.title = title.value; persist(); });
   const signsCheck = check('signs', '');
+  const projectsKey = 'sss-block-projects-v1';
+  const projectName = el('input', {type:'text', maxlength:60, name:'project', autocomplete:'off'});
+  const projectList = el('select', {name:'projects'});
+  const projectNote = el('div', {class:'bc-hint', role:'status'});
+  const projectId = name => name.normalize('NFC').toLowerCase();
+  function projects() {
+    const rows = JSON.parse(localStorage.getItem(projectsKey) ?? '[]');
+    if (!Array.isArray(rows) || rows.some(p => !p?.name || !Array.isArray(p.items) ||
+      !(p.groups === null || Array.isArray(p.groups)))) throw Error('Invalid projects');
+    return rows;
+  }
+  function refreshProjects(selected = projectList.value) {
+    try {
+      const rows = projects().sort((a,b) => a.name.localeCompare(b.name));
+      projectList.replaceChildren(...rows.map(p => el('option', {value:projectId(p.name), text:p.name})));
+      if (rows.some(p => projectId(p.name) === selected)) projectList.value = selected;
+      projectTools.hidden = !rows.length;
+      return !!rows.length;
+    } catch {
+      projectNote.textContent = 'Cannot read saved projects in this browser.';
+      return false;
+    }
+  }
+  function restoreSelection(project, merge) {
+    const items = merge ? [...state.items] : [];
+    const seen = new Set(items.map(keyOf));
+    for (const item of project.items) {
+      if (item.kind === 'custom' && !G()?.families?.[item.gen]) throw Error('Unknown edited block');
+      const id = keyOf(item);
+      if (!seen.has(id)) { items.push(item); seen.add(id); }
+    }
+    const groups = merge ? signGroups() : [];
+    for (const group of project.groups || []) {
+      const sheet = groups.find(g => g.sheetId === group.sheetId);
+      if (sheet) sheet.records = [...new Set([...sheet.records, ...group.records])];
+      else groups.push(group);
+    }
+    const previous = state, original = localStorage.getItem(key);
+    const signs = customPalette || (merge && state.options.signs) || project.groups !== null;
+    state = {items, options:{...state.options, signs}};
+    try {
+      persist(true);
+      if (project.groups !== null) {
+        if (window.SSSSignCart) window.SSSSignCart.restoreProject(groups);
+        else localStorage.setItem(signKey, JSON.stringify(groups));
+      }
+    } catch (error) {
+      state = previous;
+      if (original === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, original);
+      throw error;
+    }
+    signsCheck.querySelector('input').checked = signs;
+    render();
+  }
+  function projectAction(action) {
+    if (busy) { projectNote.textContent = 'Finish the download first.'; return; }
+    try {
+      const rows = projects(), saveNew = action === 'Save';
+      const name = projectName.value.trim().replace(/\s+/g, ' ');
+      const id = saveNew ? projectId(name) : projectList.value;
+      const found = rows.find(p => projectId(p.name) === id);
+      if (saveNew) {
+        if (!name) { projectName.focus(); projectNote.textContent = 'Enter a project name.'; return; }
+        const groups = state.options.signs ? signGroups() : null;
+        if (!state.items.length && !groups?.length) { projectNote.textContent = 'Select signs or blocks first.'; return; }
+        if (found && !confirm('Overwrite the saved selection for “' + found.name + '”?')) return;
+        rows.push({name:found?.name || name, items:state.items, groups});
+      } else if (!found) {
+        refreshProjects(); projectNote.textContent = 'Choose a saved project.'; return;
+      } else if (action === 'Remove') {
+        if (!confirm('Remove “' + found.name + '” from saved projects? The current cart will stay unchanged.')) return;
+      } else {
+        const target = found.groups === null ? 'blocks' : 'blocks and the entire sign legend, including imported sheets';
+        if (action === 'Replace' && !confirm('Replace current ' + target + ' with “' + found.name + '”?')) return;
+        restoreSelection(found, action === 'Merge');
+        projectNote.textContent = (action === 'Merge' ? 'Merged ' : 'Restored ') + found.name + '.';
+        return;
+      }
+      localStorage.setItem(projectsKey, JSON.stringify(rows.filter(p => p !== found)));
+      hasProjects = refreshProjects(id);
+      projectName.value = '';
+      projectNote.textContent = (saveNew ? 'Saved ' : 'Removed ') + (found?.name || name) + '.';
+      render();
+    } catch {
+      projectNote.textContent = 'Project action failed. Check browser storage and retry after any downloads finish.';
+    }
+  }
+  const projectButton = action => el('button', {type:'button', text:action, onclick:() => projectAction(action)});
+  const projectTools = el('div', {}, field('Saved project', projectList),
+    el('div', {class:'bc-actions'}, ...['Merge','Replace','Remove'].map(projectButton)));
+  const projectBox = el('details', {class:'bc-layout'}, el('summary', {text:'Project selections'}),
+    el('div', {class:'bc-hint', text:'Save selected blocks and included sign sheets in this browser.'}),
+    field('Project name', projectName), el('div', {class:'bc-actions'}, projectButton('Save')), projectTools, projectNote);
+  let hasProjects = refreshProjects();
   const stemOf = t => (String(t || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY');
   const folder = el('input', {type: 'text', name: 'folder', spellcheck: 'false', autocomplete: 'off', placeholder: 'C:\\CAD\\BLOCK-LIBRARY'});
   folder.value = state.options.folder;
@@ -136,7 +239,7 @@
   const drawerTitle = customPalette ? 'Custom tool palette' : 'Block cart';
   const drawer = el('aside', {id: 'block-cart', class: 'bc-drawer', 'aria-label': drawerTitle, hidden: true},
     el('header', {}, el('h2', {text: drawerTitle}), el('button', {type: 'button', class: 'bc-close', 'aria-label': 'Close cart', onclick: () => closeCart()}, '×')),
-    list,
+    projectBox, list,
     signsCheck,
     el('details', {class: 'bc-layout', open: !customPalette}, el('summary', {text: 'Library layout'}),
       field('Title', title),
@@ -178,7 +281,7 @@
     const total = state.items.length + (state.options.signs ? signs.length : 0);
     count.textContent = String(total);
     review.textContent = 'Review palette (' + total + ')';
-    launcher.hidden = !showLauncher || (!total && !document.querySelector('[data-block-add]'));
+    launcher.hidden = !showLauncher || (!total && !hasProjects && !document.querySelector('[data-block-add]'));
     signsCheck.hidden = customPalette || !signs.length;
     signsCheck.querySelector('span').textContent = 'Include the ' + signs.length + ' sign' + (signs.length === 1 ? '' : 's') + ' in your sign legend';
     for (const b of document.querySelectorAll('[data-block-add]')) {
@@ -480,7 +583,11 @@
     if (ed) { e.preventDefault(); openEditor(ed.dataset.blockEditor || 'crosswalk'); }
   }, true);
   window.addEventListener('sds-legend-change', render);
-  window.addEventListener('storage', e => { if (e.key === key) { state = load(); render(); } if (e.key === signKey) render(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === key) state = load();
+    if (!e.key || e.key === projectsKey) hasProjects = refreshProjects();
+    if (!e.key || [key, signKey, projectsKey].includes(e.key)) render();
+  });
   window.SSSBlockCart = {open: openCart, add: toggle, edit: openEditor};
   if (new URLSearchParams(location.search).get('cart')) openCart();     // the CAD Store band's Cart link from pages without the cart
   render();
