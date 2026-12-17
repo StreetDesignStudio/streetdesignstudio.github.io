@@ -30,11 +30,13 @@
     return /^(?:[A-Za-z]:\\|\\\\[^\\/:*?"<>|]+\\[^\\/:*?"<>|]+)(?:[^/:*?"<>|]*)$/.test(f.replace(/\//g, '\\')) ? f.replace(/\//g, '\\') : null;
   }
 
-  async function tool(palette, b, source, rotate) {
-    const image = esc('Images\\' + picture(b.name)), tip = b.description ? `<Description>${esc(b.description)}</Description>` : '';
+  async function tool(palette, b, source, rotate, file) {
+    const image = file && esc('Images\\' + file), tip = b.description ? `<Description>${esc(b.description)}</Description>` : '';
+    const icons = !image ? '<Images option="0"/>' :
+      '<Images option="0"><Image cx="32" cy="32" IsDark="false" src="' + image + '"/>' +
+      '<Image cx="64" cy="64" IsDark="false" src="' + image + '"/></Images>';
     return `<Tool Revision="${REV}" option="0"><ItemID idValue="${await gid(palette, 'block', b.name)}"/><Properties>` +
-      `<ItemName>${esc(b.label || b.name)}</ItemName><Images option="0"><Image cx="32" cy="32" IsDark="false" src="${image}"/>` +
-      `<Image cx="64" cy="64" IsDark="false" src="${image}"/></Images>${b.dynamic ? DYNAMIC : ''}${tip}${TIME}</Properties>` +
+      `<ItemName>${esc(b.label || b.name)}</ItemName>${icons}${b.dynamic ? DYNAMIC : ''}${tip}${TIME}</Properties>` +
       `<Source/><ToolType>1</ToolType><StockToolRef idValue="${STOCK}"/><Data><GeneralProperties>${PROPS}</GeneralProperties>` +
       `<Block><BlockType>1</BlockType><BlockTypeEx>${b.dynamic ? 1 : 0}</BlockTypeEx><BlockName>${esc(b.name)}</BlockName>` +
       `<SourceFile>${esc(source)}</SourceFile><InsertAs>1</InsertAs><XrefType>0</XrefType><Scale>${+(b.scale || 1).toFixed(6)}</Scale>` +
@@ -46,7 +48,7 @@
     const root = folderOk(folder);
     if (!root) throw Error('Type the library folder as a Windows path, such as C:\\CAD\\' + stem + '.');
     const name = (title || stem).trim().slice(0, 60) || stem;
-    const tools = [];
+    const tools = [], missing = [], pictures = new Map(), used = new Set();
     let last = null, n = 0;
     for (const b of list) {
       if (b.group !== last) {
@@ -55,7 +57,16 @@
         last = b.group;
       }
       const source = b.dynamic && b.file ? root + '\\individual\\' + b.file.replace(/\//g, '\\') : root + '\\' + stem + '.dwg';
-      tools.push(await tool(name, b, source, b.layer !== 'P-SIGN'));
+      // Keep the tool usable when a thumbnail is unavailable. Never point
+      // AutoCAD at a nonexistent image or another variant's sanitized name.
+      let file;
+      if (Object.hasOwn(images, b.name) && images[b.name]?.byteLength) {
+        file = picture(b.name);
+        for (let i = 2; used.has(file.toLowerCase()); i++) file = picture(b.name + '-' + i);
+        used.add(file.toLowerCase());
+        pictures.set(file, images[b.name]);
+      } else missing.push(b.name);
+      tools.push(await tool(name, b, source, b.layer !== 'P-SIGN', file));
     }
     const pid = await gid('palette', name), base = 'TOOL-PALETTES/';
     const enc = s => new TextEncoder().encode(s);
@@ -67,9 +78,10 @@
       `<Properties><ItemName>${esc(name)}</ItemName><Images option="0"/></Properties><Source/></Palette></Palettes><Packages/><Categories/><StockTools/><Catalogs/></Catalog>`);
     files[base + stem + '-GROUP.xpg'] = enc(`<ToolPaletteGroupExport><ToolPaletteGroups><ToolPaletteGroup><Name>${esc(name)}</Name><CustomData/>` +
       `<ActivePaletteIndex>0</ActivePaletteIndex><Contents><ToolPalette ID="${pid}"/></Contents></ToolPaletteGroup></ToolPaletteGroups></ToolPaletteGroupExport>`);
-    for (const b of list) if (images[b.name]) files[base + 'Palettes/Images/' + picture(b.name)] = images[b.name];
-    return {folder: root, tools: list.length, text:
+    for (const [file, png] of pictures) files[base + 'Palettes/Images/' + file] = png;
+    return {folder: root, tools: list.length, missing, text:
       `Tool palette: ${name} (${list.length} blocks), written for ${root}.\r\n` +
+      (missing.length ? 'Tools without pictures: ' + missing.join(', ') + '. Download again to retry pictures.\r\n' : '') +
       `1. Unzip this folder to ${root}.\r\n` +
       `2. In AutoCAD, open Options, Files, Tool Palettes File Locations, and add ${root}\\TOOL-PALETTES.\r\n` +
       `3. Open the Tool Palettes window (Ctrl+3), right-click its title bar, Customize Palettes, Import, and pick ${stem}-GROUP.xpg.\r\n` +

@@ -1,28 +1,72 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "859cf16e79bff6d838971791c692cf7a2ff933c9",
-  "purpose": "Keep equivalent sign, import and legend download actions visually consistent, including mobile.",
+  "baseline_commit": "cd71fd8a4b4c67cc91d586d6e0ba73e2a4058efe",
+  "purpose": "Compare original sign drawings and download verified pairs, preserve source context in standards, and repair palette labels, preview and export reliability.",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "156b1152f5f07cd0e45ae883a22786f247213315a743a9279900d0f102d67c2f",
-      "after": "f790aab562998e576965722b876ed9d0c9ed463ed469a5ff8ed8eddf99018353"
+      "before": "f790aab562998e576965722b876ed9d0c9ed463ed469a5ff8ed8eddf99018353",
+      "after": "dba2a2a293d66deb6041eacb477884d2e5bd5020b339c54aee1652832fa391e4"
     },
     "data/reference/targeted-release.json": {
-      "before": "e2fffa87591fec5a4c425da0c69151dd35fe32bf6122533be7cc54cf95e43f08",
+      "before": "fe38cbbb9c15f7c583acf1613ec9e6a1d76833cdd645d77a15fa6d6be4558968",
       "after": "$manifest"
     },
-    "pipeline/test_sign_navigation_browser.py": {
-      "before": "6721ded78e4510c3a0e73ebfd5b5cd552d4ba1d9732832cac8c9e67264c7d9a5",
-      "after": "ada1b2e5639d16f4ced6ac433a44a7e6e2c7cc051be607125c86ab726a4ae021"
+    "pipeline/test_palette_pack.mjs": {
+      "before": "6ef194cfc0da70b3526a07e295ea83668288a8154c5974bc5a7800983f95549b",
+      "after": "75b5ef5301dc5e69aad632d37e01cff0a58cd4d30231375ada72654c58eb686b"
     },
-    "public/js/library.css": {
-      "before": "38f10afa17245262e282cbfed44b5cfd4338e20de3256943e4789300268e3b96",
-      "after": "410b3a101d3c67c6f09324720eaa2fc8455548a3cb7486e57472af09ea2d0aec"
+    "pipeline/test_palette_properties.mjs": {
+      "before": null,
+      "after": "b5a3f9438e36bdebf39f9cfa20ce8bae3f9650406322667a5d655e240e2a6285"
+    },
+    "pipeline/test_sds_reading.mjs": {
+      "before": null,
+      "after": "b7158be57c5d841be1fb3cc0728a700266aecc7573d28fd9e347f864229e0521"
+    },
+    "pipeline/test_sign_variants.mjs": {
+      "before": null,
+      "after": "546dd00f4ceef8be293ff22739204641746649f02b7f27f42b277e6685ebe8d9"
+    },
+    "public/js/block-cart.js": {
+      "before": "6212435e0bf7d5b75040633b8c3110f407bb126b44a395e177f0f1cdad9a2cc2",
+      "after": "baa525e212c6df98e00c251fdb8623fb0fe25071f015d0b899f7d9da19cae054"
+    },
+    "public/js/block-library-worker.js": {
+      "before": "2588cee9e88fb4af81b0626bee3ad14fda1608e127798ca534f3b7c34f9f1265",
+      "after": "6fd873a5b81a0d8a92aa8b2de9ab139a8c574b0780b4c0ea94f3e1a52d596f08"
     },
     "public/js/library.js": {
-      "before": "e3dcd3e11d14040614682384b30e97505106d125f07f6a458fa8d1dd4008b74f",
-      "after": "316a9c5edf779d2e98f6922389dacd4c3cf3a430c642377481799f3154c8f6f0"
+      "before": "316a9c5edf779d2e98f6922389dacd4c3cf3a430c642377481799f3154c8f6f0",
+      "after": "4db8ea82b1bf9c3888da27329d6319f68795d6e366fa2328f00bd4603fb18f6f"
+    },
+    "public/js/palette-pack.js": {
+      "before": "1e6c08c20616c0210e7b932bc6eb458e80330b1e81e57bcafe4a6f098a33eee6",
+      "after": "e1cee63cc17c3269e89242287ea31bc0b2b21051be80b83b46b30ed597e51431"
+    },
+    "public/js/sds-palettes.css": {
+      "before": "784fe29668badf06197b175c6f5b48ebd7c89a6f19951fc81a38fec180791695",
+      "after": "c9f76322933caf44fca44b767f44487a7d075e257824e7d3556013739ec08227"
+    },
+    "public/js/sds-palettes.js": {
+      "before": "37be3cf894f35cf12cf9b521e8a301a447cb915d25b376fc603e3546848f1175",
+      "after": "36e7ea3d3c27c1e3691f00a102af901ba42b4b282383eddc8380524391c77c72"
+    },
+    "public/js/sds-reading.css": {
+      "before": null,
+      "after": "6e98767f328181deaf0bf43eb60c33061a1baccb2273425f7575d3b086d34700"
+    },
+    "public/js/sds-reading.js": {
+      "before": null,
+      "after": "4fad87319bc711b9b8c7b0ca4c81850421a1575bc9890cf37b1cb9f1212f896d"
+    },
+    "public/js/sign-variants.css": {
+      "before": null,
+      "after": "0e41abf9cec440e87c4dadc4d620674d21cb344a526faafce4acc750c8076187"
+    },
+    "public/js/sign-variants.js": {
+      "before": null,
+      "after": "8bad0472762b59520014e024a6409e88fea7eed39798f65d78a1fd379bdee78a"
     }
   },
   "source_inputs": {},
@@ -30,8 +74,16 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.css",
-        "public/js/library.js"
+        "public/js/block-cart.js",
+        "public/js/block-library-worker.js",
+        "public/js/library.js",
+        "public/js/palette-pack.js",
+        "public/js/sds-palettes.css",
+        "public/js/sds-palettes.js",
+        "public/js/sds-reading.css",
+        "public/js/sds-reading.js",
+        "public/js/sign-variants.css",
+        "public/js/sign-variants.js"
       ]
     },
     {
@@ -39,5 +91,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "969a9ccc9d6e683fb81e0eabf39a57fd81586bb5ca3e245bace61f1d63fca970"
+  "checksum": "c357d1b9db637eab9503c1c00f6e1a811e7c94e11224e0d0e22eee1ef39178ee"
 }

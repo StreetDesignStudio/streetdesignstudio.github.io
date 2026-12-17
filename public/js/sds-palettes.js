@@ -49,6 +49,19 @@
             <div class="tp-tabs" role="group" aria-label="Palettes"></div>
           </div>
           <div class="tp-detail" aria-live="polite"></div>
+          <div class="tp-properties" hidden>
+            <dl>
+              <div><dt>Block type</dt><dd data-kind></dd></div>
+              <div><dt>Rotation</dt><dd data-rotation></dd></div>
+              <div><dt>Tool scale</dt><dd data-scale></dd></div>
+              <div><dt>Layer</dt><dd data-layer></dd></div>
+            </dl>
+            <div class="tp-source">
+              <div><strong>Source drawing</strong><span data-path></span></div>
+              <button type="button" data-copy>Copy path</button>
+            </div>
+            <small role="status" data-copy-status></small>
+          </div>
         </section>
         <div class="tp-guide">
           <section><h2 id="setup">Install in AutoCAD</h2>
@@ -91,12 +104,41 @@
     const list = $('.tp-tools');
     const tabs = $('.tp-tabs');
     const info = $('.tp-detail');
+    const properties = $('.tp-properties');
+    const directory = folder.querySelector('input[name=folder]');
+    const pathText = $('[data-path]');
+    const copy = $('[data-copy]');
+    const copyStatus = $('[data-copy-status]');
     const counter = $('.tp-counter');
     const rail = $('.tp-rail span');
     for (const group of groups) select.add(new Option(group, group));
     let current = palettes[0], tools = [], matches = [], selected = -1, files;
     const urls = new Map();
     const normal = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    function updatePath() {
+      const tool = matches[selected];
+      if (!tool) return;
+      // Match the prefix replacement in tool-palettes.js, including UNC shares.
+      const base = folder.dataset.folder;
+      const path = (directory.value || base).trim().replace(/[\\/]+$/, '').replace(/\//g, '\\');
+      const valid = /^([A-Za-z]:|\\\\[^\\]+\\[^\\]+)(\\[^\\<>:"|?*]+)*$/.test(path);
+      copy.disabled = !valid;
+      copyStatus.textContent = '';
+      pathText.textContent = valid ? tool.source.replace(base + '\\', () => path + '\\')
+        : 'Enter a drive or shared folder path.';
+    }
+    directory.addEventListener('input', updatePath);
+    copy.addEventListener('click', async () => {
+      const value = pathText.textContent;
+      try {
+        await navigator.clipboard.writeText(value);
+        if (value === pathText.textContent) copyStatus.textContent = 'Path copied.';
+      } catch {
+        if (value !== pathText.textContent) return;
+        window.getSelection()?.selectAllChildren(pathText);
+        copyStatus.textContent = 'Path selected. Press Ctrl+C to copy.';
+      }
+    });
     function icon(tool) {
       if (!urls.has(tool.image)) urls.set(tool.image,
         URL.createObjectURL(new Blob([files[tool.image]], {type:'image/png'})));
@@ -121,9 +163,15 @@
       const meta = document.createElement('div');
       const code = document.createElement('strong'), source = document.createElement('small');
       code.textContent = tool.name;
-      source.textContent = tool.palette.title + ' · ' + tool.file;
-      meta.append(code, tool.desc || tool.palette.name, source);
+      source.textContent = tool.palette.title;
+      meta.append(code, tool.desc, source);
       info.replaceChildren(img, meta);
+      $('[data-kind]').textContent = tool.kind;
+      $('[data-rotation]').textContent = tool.rotation;
+      $('[data-scale]').textContent = tool.scale;
+      $('[data-layer]').textContent = tool.layer;
+      properties.hidden = false;
+      updatePath();
     }
     function appendRows(end) {
       const frag = document.createDocumentFragment();
@@ -134,7 +182,11 @@
         row.setAttribute('aria-selected','false');
         row.setAttribute('aria-posinset',i+1);
         row.setAttribute('aria-setsize',matches.length);
-        row.title = tool.desc;
+        row.title = [tool.desc, tool.kind, tool.rotation].filter(Boolean).join(' · ');
+        if (tool.kind === 'Dynamic') {
+          row.classList.add('tp-dynamic');
+          row.setAttribute('aria-label', tool.name + ', dynamic block');
+        }
         img.loading = 'lazy';
         img.alt = '';
         img.src = icon(tool);
@@ -162,12 +214,19 @@
       for (const button of tabs.children) button.setAttribute('aria-pressed', !query.length && button.title === current.title);
       $('.tp-panel').classList.toggle('tp-empty', !matches.length);
       if (!matches.length) {
+        properties.hidden = true;
         counter.textContent = 'No matches. Try another code or keyword.';
         const reset = document.createElement('button');
         reset.type = 'button';
         reset.textContent = 'Clear search';
         reset.onclick = () => { search.value = ''; render(); search.focus(); };
         info.replaceChildren(reset);
+        if (!/^(?:PM-|CT-|SG-|SV-)/i.test(search.value.trim())) {
+          const link = document.createElement('a');
+          link.href = '/signs/cad/?' + new URLSearchParams({palette:'1', q:search.value.trim()});
+          link.textContent = 'Find signs in custom palette';
+          info.append(link);
+        }
         return;
       }
       appendRows(50);
@@ -216,6 +275,7 @@
       select.disabled = search.disabled = true;
       counter.textContent = 'Loading palette preview…';
       info.replaceChildren();
+      properties.hidden = true;
       try {
         const response = await fetch(folder.dataset.source);
         if (!response.ok) throw new Error('Archive unavailable');
@@ -233,11 +293,25 @@
             const get = tag => node.getElementsByTagName(tag)[0]?.textContent || '';
             const name = get('BlockName');
             if (!name) continue;
-            const desc = get('Description'), file = get('SourceFile').split('\\').pop();
+            const desc = get('Description'), source = get('SourceFile');
+            if (!source.startsWith(folder.dataset.folder + '\\')) throw new Error('Unexpected source path');
+            const kind = ({0:'Static',1:'Dynamic'})[get('BlockTypeEx')] || 'Unspecified';
+            const rotation = get('PromptRotation') === '1' ? 'Prompt on insert'
+              : get('Rotation') === '0' ? 'Fixed at 0°' : 'See tool settings';
+            const scale = get('Scale') || 'Unspecified';
+            const layerProp = node.querySelector('GeneralProperties > Layer > BasicPropInfo > PropValue');
+            const layer = layerProp?.getAttribute('unspecified') === 'TRUE' ? 'Current'
+              : layerProp?.getAttribute('value') || 'Unspecified';
             const image = path.slice(0,path.lastIndexOf('/')+1) + node.querySelector('Images > Image').getAttribute('src').replaceAll('\\','/');
             if (!files[image]) throw new Error('Image missing');
-            items.push({name, file, desc, image, palette, code: normal(name),
-              key: [name, desc, palette.name, palette.group].map(normal).join(' ')});
+            // Keep marking IDs searchable, but display the human description in the preview.
+            const marking = palette.name.startsWith('MARKINGS ');
+            const [label, detail = ''] = marking ? desc
+              .replace(/Caltrans Std\. Plan A24[A-Z](?: Type [IVX]+)?/g, 'Caltrans')
+              .replace(/ from Caltrans A24[A-Z] words, /, '; ')
+              .split(/\s*(?:\u00b7|;)\s*([\s\S]*)/, 2) : [name, desc];
+            items.push({name:label || palette.title, source, desc:detail, image, palette, kind, rotation, scale, layer, code: normal(name),
+              key: [name, desc, palette.name, palette.group, source.split('\\').pop()].map(normal).join(' ')});
           }
           if (items.length !== palette.count) throw new Error('Palette count mismatch');
           byName.set(name,items);

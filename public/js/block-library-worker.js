@@ -4,7 +4,7 @@
 // title strip; encoded to DWG in the browser (LibreDWG). The ZIP also holds the original DWG of every
 // block (dynamic grips intact) and ASSEMBLE.scr, which inserts those originals in AutoCAD at the
 // same positions.
-importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js');
+importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-generators.js', 'palette-pack.js?v=e1cee63cc17c');
 
 const root = new URL('../', self.location.href);
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');

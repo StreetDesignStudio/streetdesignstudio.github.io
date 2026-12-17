@@ -43,6 +43,34 @@
     try { return [...new Set((window.SSSSignCart?.getGroups() ?? JSON.parse(localStorage.getItem(signKey) || '[]')).flatMap(g => (g.records || []).map(r => typeof r === 'string' ? r : r?.id)).filter(Boolean))]; }
     catch { return []; }
   }
+  // Use the published row labels. Preserve source codes and record IDs for search and export.
+  const signLabels = new Map();
+  for (const input of document.querySelectorAll('.cad-records input[data-cart-select]')) {
+    const row = input.closest('li');
+    const label = ['cad-code', 'cad-name', 'cad-spec'].map(cls =>
+      row?.querySelector(':scope > div > .' + cls)?.textContent.trim()).filter(Boolean).join(' · ');
+    if (!label) continue;
+    signLabels.set(input.dataset.cartSelect, label);
+    input.setAttribute('aria-label', 'Select ' + label);
+    row.querySelector(':scope > .cad-preview')?.setAttribute('aria-label', 'Open geometry preview for ' + label);
+  }
+  let signCatalog;
+  function signRecords() {
+    return signCatalog ??= fetch(base + '/data/sign-block-options.json').then(async response => {
+      if (!response.ok) throw Error('Could not load the sign catalog. Retry the download.');
+      return new Map((await response.json()).map(r => [r.id, r]));
+    }).catch(error => { signCatalog = undefined; throw error; });
+  }
+  function signEntry(id, i) {
+    const label = signLabels.get(id);
+    const entry = el('li', {text: label || 'Loading sign drawing…'});
+    if (!label) signRecords().then(records => {
+      const r = records.get(id);
+      entry.textContent = r?.blockName ? [r.blockName, r.name].filter(Boolean).join(' · ')
+        : 'Sign drawing ' + (i + 1) + ' unavailable. Check your sign legend.';
+    }).catch(() => { entry.textContent = 'Sign drawing ' + (i + 1) + '. Reopen the cart to retry loading labels.'; });
+    return entry;
+  }
   async function meta() {
     if (index) return index;
     const r = await fetch(base + '/data/cad-block-entities/index.json');
@@ -175,11 +203,9 @@
         el('span', {class: 'bc-name'}, el('strong', {text: (info.name || item.code).split(' · ')[0]}), info.route === 'markings/cad' ? null : el('small', {text: item.code})), remove);
     }));
     if (state.options.signs && signs.length) {
-      const names = new Map([...document.querySelectorAll('input[data-cart-select]')].map(node =>
-        [node.dataset.cartSelect, node.getAttribute('aria-label')?.replace(/^Select /, '').replace(/ · $/, '')]));
       list.prepend(el('li', {class: 'bc-signs'},
         el('strong', {text: 'Sign drawings (' + signs.length + ')'}),
-        el('ul', {}, ...signs.map(id => el('li', {text: names.get(id) || id}))),
+        el('ul', {}, ...signs.map(signEntry)),
         el('small', {text: 'Edit selections in your sign legend.'})));
     }
     if (!total) list.append(el('li', {class: 'bc-empty', text: customPalette ? 'Select one or more sign drawings, then review your palette here.' : 'Select signs or add blocks from the CAD catalogs.'}));
@@ -191,16 +217,22 @@
     if (state.options.signs) for (const id of signIds()) items.push({kind: 'sign', id});
     if (!items.length) return;
     busy = true; render(); status.textContent = 'Building the library…';
-    let images = {}, missingPictures = 0;
-    if (state.options.palette) {
-      const where = (state.options.folder || '').trim() || 'C:\\CAD\\' + stemOf(title.value);
+    const options = {...state.options, title: title.value};
+    let images = {}, missing = [];
+    if (options.palette) {
+      const where = (options.folder || '').trim() || 'C:\\CAD\\' + stemOf(options.title);
       if (!/^(?:[A-Za-z]:\\|\\\\[^\\/:*?"<>|]+\\[^\\/:*?"<>|]+)[^/:*?"<>|]*$/.test(where.replace(/\//g, '\\'))) { busy = false; render(); status.textContent = 'Type the library folder as a Windows path, such as C:\\CAD\\' + stemOf(title.value) + '.'; return; }
       status.textContent = 'Drawing the palette pictures…';
-      try { images = await pictures(items); } catch { images = {}; }
-      missingPictures = Math.max(0, items.length - Object.keys(images).length);
-      state.options.folder = where; folder.value = where;
+      try {
+        ({images, missing} = await pictures(items));
+      } catch (e) {
+        busy = false; render();
+        status.textContent = 'Palette unavailable. ' + e.message + ' Your selections are saved.';
+        return;
+      }
+      options.folder = where;
     }
-    const worker = new Worker(base + '/js/block-library-worker.js?v=2588cee9e88f');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=6fd873a5b81a');
     worker.onerror = () => {
       worker.terminate(); busy = false; render();
       status.textContent = 'Download failed. Reload the page and try again. Your selections are saved.';
@@ -209,49 +241,68 @@
       if (data.progress) { status.textContent = 'Adding original drawings · ' + data.progress + ' of ' + data.total; return; }
       worker.terminate(); busy = false;
       if (data.error) { status.textContent = 'Download failed. ' + data.error; render(); return; }
-      const name = ((state.options.title || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY') + '.zip';
+      const name = stemOf(options.title) + '.zip';
       const url = URL.createObjectURL(new Blob([data.buffer], {type: 'application/zip'})), a = el('a', {href: url, download: name});
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr' + (state.options.palette ? ', and a tool palette for ' + state.options.folder + '.' : '.');
-      if (missingPictures) status.textContent += ' Missing tool previews (' + missingPictures + '). Retry the download to include them.';
+      status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr' + (options.palette ? ', and a tool palette for ' + options.folder + '.' : '.');
+      if (missing.length) {
+        const names = missing.slice(0, 3).join(', ') + (missing.length > 3 ? ' and ' + (missing.length - 3) + ' more' : '');
+        status.textContent += ' Tools without pictures: ' + names + '. See README.txt for the full list. Download again to retry.';
+      }
       render();
     };
-    worker.postMessage({items, options: {...state.options, title: title.value, images}});
+    worker.postMessage({items, options: {...options, images}});
   }
 
   // 64 px palette pictures, drawn here because workers cannot draw SVG. Keys match the worker's block names.
   async function pictures(items) {
-    const m = await meta(), out = {};
-    let signs;
-    const raster = src => new Promise(done => {
-      const img = new Image();
-      img.onload = () => {
+    const images = Object.create(null), requests = [], seen = new Set();
+    let signs, m;
+    async function raster(src) {
+      if (!src) return null;
+      try {
+        const img = new Image();
+        img.src = src;
+        const timeout = setTimeout(() => img.removeAttribute('src'), 15000);
+        try { await img.decode(); } finally { clearTimeout(timeout); }
         const c = document.createElement('canvas'); c.width = c.height = 64;
         const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64);
         const k = Math.min(60 / (img.naturalWidth || 60), 60 / (img.naturalHeight || 60));
         const w = (img.naturalWidth || 60) * k, h = (img.naturalHeight || 60) * k;
         g.drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
-        c.toBlob(b => b ? b.arrayBuffer().then(a => done(new Uint8Array(a))) : done(null), 'image/png');
-      };
-      img.onerror = () => done(null);
-      img.src = src;
-    });
+        const blob = await new Promise(done => c.toBlob(done, 'image/png'));
+        return blob?.size ? new Uint8Array(await blob.arrayBuffer()) : null;
+      } catch { return null; }
+    }
     for (const item of items) {
       let name, src;
       if (item.kind === 'custom') {
         const made = G().make(item.gen, item.params);
         name = made.name; src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(G().svg(made));
       } else if (item.kind === 'sign') {
-        signs ??= new Map((await (await fetch(base + '/data/sign-block-options.json')).json()).map(r => [r.id, r]));
+        signs ??= await signRecords();
         const r = signs.get(item.id);
-        if (!r) continue;
+        if (!r?.blockName) throw Error('A sign drawing is unavailable. Refresh the catalog and check your sign legend.');
         name = 'SN-' + r.blockName; src = r.preview && base + r.preview;
       } else {
+        m ??= await meta();
         name = item.code; src = m[item.code]?.preview && base + '/' + m[item.code].preview;
       }
-      if (name && src && !out[name]) { const png = await raster(src); if (png) out[name] = png; }
+      if (seen.has(name.toUpperCase())) throw Error('Two selections use block name ' + name + '. Export them separately.');
+      seen.add(name.toUpperCase());
+      requests.push({name, src});
     }
-    return out;
+    // Bound concurrent image decodes and keep the missing list in cart order.
+    let next = 0;
+    async function draw() {
+      while (next < requests.length) {
+        const {name, src} = requests[next++];
+        const png = await raster(src);
+        if (png) images[name] = png;
+      }
+    }
+    await Promise.all(Array.from({length: Math.min(6, requests.length)}, draw));
+    return {images, missing: requests.filter(r => !images[r.name]).map(r => r.name)};
   }
 
   // ---- block editor --------------------------------------------------------------------------------
@@ -266,7 +317,7 @@
   function downloadOne(gen, params, status) {
     const made = G().make(gen, params);
     status.textContent = 'Building ' + made.name + '.dwg…';
-    const worker = new Worker(base + '/js/block-library-worker.js?v=2588cee9e88f');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=6fd873a5b81a');
     worker.onmessage = ({data}) => {
       worker.terminate();
       if (data.error) { status.textContent = 'Download failed. ' + data.error; return; }
