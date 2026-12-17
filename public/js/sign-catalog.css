@@ -36,7 +36,9 @@ main:has(.sign-dock) .section-heading p{color:var(--sc-dim)}
 #sfilter #sq{display:block;margin:0;width:100%;min-width:0;height:46px;border-radius:9px;border:1px solid #adbfbc;
   background:#f8faf9;color:var(--sc-ink);padding:.55rem .9rem .55rem 2.7rem;font-size:1rem;box-shadow:inset 0 1px 2px #00383106}
 #sfilter #sq:focus{background:white;border-color:var(--sc-accent);outline:3px solid #d5ece4}
+/* The expanded panel must span both controls, including the native details wrapper. */
 #sfilter #sign-filter-options{display:contents}
+#sfilter #sign-filter-options[open]::details-content{display:contents}
 #sfilter #sign-filter-options>summary{grid-column:2;grid-row:1;min-height:46px}
 #sfilter .sign-cart-shell{grid-column:3;grid-row:1}
 #sfilter .sign-cart-open{background:var(--sc-accent);color:white;border-color:transparent;min-height:46px;box-shadow:0 2px 4px #00242e19}
@@ -133,6 +135,9 @@ main:has(.sign-dock) .section-heading p{color:var(--sc-dim)}
   #sfilter .sign-cart-shell{grid-column:2}
   #sfilter .sign-cart-open{width:100%}
   #sfilter .sign-cart-open,#sfilter #sign-filter-options>summary{min-height:39px}
+  @media(max-width:360px){
+    #sfilter .sign-cart-open,#sfilter #sign-filter-options>summary{padding-inline:.45rem;gap:.3rem}
+  }
   #sfilter .sign-chart-options{grid-row:3;max-height:35dvh;overflow-y:auto}
   .sign-dock .sbtns{flex-wrap:wrap;gap:.1rem}
   .sign-dock .sbtns button{white-space:nowrap;padding:.5rem .38rem;font-size:.8rem}
