@@ -38,11 +38,23 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7493,'record coverage changed');
+assert.equal(rows.length,7507,'record coverage changed');
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
-  baseRows.filter(r=>r.cad?.format==='DWG').length],[7484,3185,85,9,1131]);
+  baseRows.filter(r=>r.cad?.format==='DWG').length,
+  baseRows.filter(r=>r.state==='WA'&&r.cad?.format==='ZIP').length,
+  rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP').length,
+  rows.filter(r=>r.agency==='WSDOT'&&r.members?.length===1).length,
+  rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length],
+  [7498,3185,85,9,1145,373,371,246,14]);
+for(const code of ['C-7','C-85.10-00','M-3.10-04']){
+  const rec=rows.find(r=>r.agency==='WSDOT'&&r.code===code);
+  assert.ok(rec&&!rec.cad,'WSDOT excluded/misrouted plan must remain unpaired: '+code);
+}
+const spokaneRows=rows.filter(r=>r.agency==='City of Spokane');
+assert.equal(spokaneRows.length,1);
+assert.ok(!spokaneRows[0].cad,'Spokane WAF-blocked assets must remain unlinked');
 const desMoinesExpected={
   'DM.E2.2':{
     title:'Regulatory and Warning Sign Installations',pdf:'cc16ae3020356384f046515fe32d3943b421ade7f206c681b73578d0291fedb7',pdfBytes:260763,
@@ -406,6 +418,23 @@ try{
   assert.equal(await oakSet.locator('div').count(),8);
   assert.ok((await oakSet.innerText()).includes('combined PDF has an older drawing 208'));
   assert.deepEqual(await oakSet.locator('b').allTextContents(),['200','202','204','206','207','208 · current','209','210']);
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  const rvss=rows.filter(r=>r.agency==='Rogue Valley Sewer Services');
+  assert.equal(rvss.length,14);
+  assert.equal(new Set(rvss.flatMap(r=>[r.pdf,r.cad.url])).size,28);
+  assert.ok(rvss.every((r,i)=>r.set.id==='rvss-appendix-f-bmp'&&r.set.position===i+1&&r.set.total===14&&
+    r.cad.format==='DWG'&&r.cad.version==='AC1032'&&r.cad.insunits===2&&r.sheetHash&&r.sheetBytes));
+  assert.equal(rvss.filter(r=>r.cad.insbase.some(x=>Math.abs(x)>1e-9)).length,13);
+  await click('Oregon');await agency.selectOption('Rogue Valley Sewer Services');await count(14);
+  await click('DWG files');await count(14);await units.selectOption('offset');await count(13);
+  await units.selectOption('');await search.fill('BMP 4.4.1.a');await count(1);
+  const rvssSet=card.first().locator('.wc-sheets');
+  assert.equal(await rvssSet.locator('summary').innerText(),'Drawing 1 of 14 · RVSS Appendix F BMP set · View set');
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await click('Washington');await click('DWG archives');await agency.selectOption('WSDOT');await count(371);
+  await search.fill('A-10.10-00');await count(1);
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG ZIP ↗');
+  assert.equal(await card.first().locator('.wc-archive summary').innerText(),'1 indexed DWGs in ZIP · Find a sheet');
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);

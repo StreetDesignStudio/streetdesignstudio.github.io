@@ -1,32 +1,32 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "e40322dc5a9c09664ec26f758332c38a9e611eed",
-  "purpose": "Recover three correctly named City of Des Moines Section E PDF/DWG pairs with stored inspection evidence while keeping all native AutoCAD checks explicit",
+  "baseline_commit": "7e2df25f7d5002ec7ffcadc4005d7dc63ba2cef5",
+  "purpose": "Publish verified West Coast CAD pairings for 333 WSDOT Standard Plans and 14 RVSS Appendix F BMP drawings while keeping Bellevue verified at 149 and Spokane WAF-blocked assets unlinked",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "e7efd0d7d07cf57fd1a7ba137c4114591c9a286ecaa91285a0d9d4f724350076",
-      "after": "eb2b2f39c5c924b1be2b2c28877100d3f39e44e49d3f4ef4f39d66addacbbe3c"
+      "before": "eb2b2f39c5c924b1be2b2c28877100d3f39e44e49d3f4ef4f39d66addacbbe3c",
+      "after": "29878a90b5e45de9739aa0aadbfa7a862e5694f91df5bfb174ce52775314a7be"
     },
     "data/reference/targeted-release.json": {
-      "before": "ae9ee0874ea533c45f984da7b31f1b9a0e281100eb394bcce961b7b766bae204",
+      "before": "cf4f31c49801e9b7e262df489d9d0fcdc84a828f9662f5e7480064fe979d94f5",
       "after": "$manifest"
     },
     "pipeline/test_west.mjs": {
-      "before": "13edd663aab76e932462297557e79b0929a63953da106213b1548b15a1b4f82b",
-      "after": "b96462c49be877248a805e37e1a273bb47965747fbb716a929f79e0a0ff6afe1"
+      "before": "b96462c49be877248a805e37e1a273bb47965747fbb716a929f79e0a0ff6afe1",
+      "after": "ca67766a92c2fbb04cbbb5ae6658a249599a03e302bd25c1825ba67c6f31d4fe"
     },
     "public/js/library.js": {
-      "before": "1490b91c54e1a759c843ff797e08caab31e5192fd39dd70269b6dedee6e6ee49",
-      "after": "8f62fcebf98cd65b37fb881158f08e71994285b05c2e777bf1b03bbf719b97a1"
+      "before": "8f62fcebf98cd65b37fb881158f08e71994285b05c2e777bf1b03bbf719b97a1",
+      "after": "781dd71966575a4e0de3906595f5b8d43928f71e6aaa26db4a0147abd971ed83"
     },
     "public/js/west-index.json": {
-      "before": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe",
-      "after": "57d1bcd099271c58add577d90982e2bbfb3d3379d3d0633330168ef21a048e9b"
+      "before": "57d1bcd099271c58add577d90982e2bbfb3d3379d3d0633330168ef21a048e9b",
+      "after": "47514f7153040eaf6a4e048b98ca45d3c40c1fb3b32bf1a588c5e3f933cc1629"
     },
     "public/js/west.js": {
-      "before": "432e7d117d58e7e952565a138134ae989150d7d6b33655e04b0cd42e4a725cb8",
-      "after": "97cd1ec490524c06ad6fc13ec23d24e73ee28e3aa3a80786a456eab136703bfe"
+      "before": "97cd1ec490524c06ad6fc13ec23d24e73ee28e3aa3a80786a456eab136703bfe",
+      "after": "174494e2d5edb1f6c080b5ac1bd14610a3f02858aed5d7ea647423f98b83d0e4"
     }
   },
   "source_inputs": {
@@ -48,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "0007d68848465d87a179d5d6aa56fce22b4e45c50b79d72d7d6a149be9836a72"
+  "checksum": "0d0ea05050f299b0231cc05c49ddbe25cc8c4097ecc830c52e13d4a0936a544d"
 }
