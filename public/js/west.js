@@ -94,6 +94,31 @@
       ' · save/reopen '+q.saveReopen+' · round trip '+q.roundTrip));
     el.append(box);
   }
+  function showCadQA(el,r){
+    const q=r?.cad?.qa;
+    if(q?.profile!=='des-moines-section-e-v1')return;
+    const box=make('details','');
+    box.className='wc-archive wc-cad-qa';
+    box.append(make('summary','Stored DWG inspection · '+q.modelRecords+' model records'));
+    if(r.cad.exportHold)box.append(make('strong',r.cad.exportHold));
+    const preview=q.embeddedPreview;
+    if(preview)box.append(make('small','Embedded preview · '+preview.width+' × '+preview.height+' '+preview.format+
+      ' · '+preview.bytes.toLocaleString('en-US')+' bytes · '+(preview.nonblank?'nonblank':'blank')),make('code',preview.sha256));
+    const layouts=Object.entries(q.paperLayouts||{}).map(([name,types])=>name+' · '+
+      (Object.entries(types).map(([type,count])=>type+' '+count).join(', ')||'no inventoried paper records'));
+    if(layouts.length)box.append(make('small','Paper layouts · '+layouts.join(' / ')));
+    if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status));
+    const native=q.nativeAutoCAD;
+    if(native)box.append(make('small','Native AutoCAD · insertion '+native.insertion+' · plot '+native.plot+
+      ' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip));
+    const entities=Object.entries(q.entityTypes||{});
+    if(entities.length){
+      const types=make('details','');
+      types.append(make('summary','Entity inventory · '+entities.length+' types'),make('small',entities.map(([type,count])=>type+' '+count).join(' · ')));
+      box.append(types);
+    }
+    el.append(box);
+  }
   function downloadList(records,filename){
     const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
       ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
@@ -244,6 +269,7 @@
     addSet(dlg,r);
     showContext(dlg,r);
     showDependencies(dlg,r);
+    showCadQA(dlg,r);
     dlg.append(media,status,facts,make('small',r.cad.note||'Review agency terms before use.'),downloads);
     root.append(dlg);dlg.showModal();
     const url=blob=>{const u=URL.createObjectURL(blob);urls.push(u);return u};
@@ -480,6 +506,7 @@
           showUnits(item,r.cad);
           showContext(item,r);
           showDependencies(item,r);
+          showCadQA(item,r);
           if(r.revision)item.append(link('Revised sheet · July 2024',r.revision));
           if(r.cad.exportHold)item.append(make('strong',r.cad.exportHold));
           if(r.cad.note)item.append(make('small',r.cad.note));
@@ -529,6 +556,7 @@
     addSet(body,r);archiveList(r,body);
     showUnits(body,c,r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH');
     showContext(body,r);
+    showCadQA(body,r);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
     const input=document.createElement('input');input.type='file';input.setAttribute('aria-label','Verify '+r.code+' on this device');
@@ -619,7 +647,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=be48df73a06a'),
+        fetch('/js/west-index.json?v=57d1bcd09927'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')

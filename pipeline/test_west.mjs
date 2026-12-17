@@ -10,7 +10,7 @@ const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/publ
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
-const rows=[...JSON.parse(data),...JSON.parse(oakData),...JSON.parse(sfpucData)];
+const baseRows=JSON.parse(data),rows=[...baseRows,...JSON.parse(oakData),...JSON.parse(sfpucData)];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
 for(const r of rows){
@@ -38,7 +38,45 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7490,'record coverage changed');
+assert.equal(rows.length,7493,'record coverage changed');
+assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
+  rows.filter(r=>r.agency==='City of Des Moines').length,
+  rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
+  baseRows.filter(r=>r.cad?.format==='DWG').length],[7484,3185,85,9,1131]);
+const desMoinesExpected={
+  'DM.E2.2':{
+    title:'Regulatory and Warning Sign Installations',pdf:'cc16ae3020356384f046515fe32d3943b421ade7f206c681b73578d0291fedb7',pdfBytes:260763,
+    dwg:'6b88fcce076474c96de38d12e551f1f3ae44edc0f64e745daa8e66932190b0dc',dwgBytes:699828,units:2,model:88,preview:[256,139,2010,'7e4aa3f3b99391f2facafe89fa3ce7d138f23087c7ab1b2a65ea38c63d861cff']
+  },
+  'DM.E3.1':{
+    title:'Bollards',pdf:'862eb482e3c2a08c26d273b4a3f69119da45665e1991ddd251e1337476d8c44b',pdfBytes:276119,
+    dwg:'a35a70553ad10b0a992c2553a4de4df7a33b8eaacb04ea63d397c91054a76ad9',dwgBytes:733676,units:0,model:315,preview:[256,130,2302,'1898332757de6819be76a13737908939de76c98f3b8f26363289a8de7bb25dfe']
+  },
+  'DM.E3.2':{
+    title:'Directional Bollards',pdf:'641a4c8e59b0a5ac582a55f7a30a44063ce5ad164f6f33f06e78a77e27686a26',pdfBytes:320910,
+    dwg:'78c37d3add57c18e9a034109fa449426e6aa7852d371700f85410386bc5c7e1b',dwgBytes:719519,units:2,model:347,preview:[256,139,2566,'c528f126a81fd295926c054acb5aa5f855cbac5acf1aedf93184acd9204fd6ca']
+  }
+};
+const desMoines=rows.filter(r=>r.agency==='City of Des Moines'&&Object.hasOwn(desMoinesExpected,r.code));
+assert.deepEqual(desMoines.map(r=>r.code),Object.keys(desMoinesExpected));
+for(const r of desMoines){
+  const expected=desMoinesExpected[r.code],q=r.cad.qa;
+  assert.deepEqual([r.title,r.format,r.sheetHash,r.sheetBytes,r.cad.format,r.cad.sha256,r.cad.bytes,r.cad.version,r.cad.insunits,r.cad.insbase],
+    [expected.title,'PDF',expected.pdf,expected.pdfBytes,'DWG',expected.dwg,expected.dwgBytes,'AC1032',expected.units,[0,0,0]]);
+  assert.ok(r.url===r.pdf&&r.url.includes('/PDFs/'+r.code+'.pdf')&&!r.url.includes('/DocumentCenter/'));
+  assert.ok(r.cad.url.includes('/CadFiles/'+r.code+'.dwg')&&!r.cad.url.includes('/DocumentCenter/'));
+  assert.ok(r.contextNote.includes('current City index routes')&&r.contextNote.includes('NOT RUN'));
+  assert.ok(r.cad.exportHold.startsWith('Working DXF withheld.'));
+  assert.deepEqual([q.profile,q.modelRecords,q.embeddedPreview.width,q.embeddedPreview.height,q.embeddedPreview.bytes,q.embeddedPreview.sha256,q.embeddedPreview.nonblank],
+    ['des-moines-section-e-v1',expected.model,...expected.preview,true]);
+  assert.deepEqual(q.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+}
+const dmF11=rows.find(r=>r.agency==='City of Des Moines'&&r.code==='DM.F1.1');
+assert.deepEqual([dmF11.url,dmF11.cad.url,dmF11.cad.sha256,dmF11.cad.bytes],[
+  'https://www.desmoineswa.gov/DocumentCenter/View/1074/DMF11-STANDARD-MONUMENT-CASE-AND-COVER--PDF',
+  'https://www.desmoineswa.gov/DocumentCenter/View/1075/DMF11-STANDARD-MONUMENT-CASE-AND-COVER--dwg',
+  'd25aba859130ce5eccace7ed8680f42f73870ba096fda7157d64f40e0f94f756',825980
+]);
 assert.deepEqual([seattleUnderlays.version,seattleUnderlays.kind],[1,'seattle-pdf-underlay-evidence']);
 assert.deepEqual(seattleUnderlays.records.map(r=>r.code),['730','740']);
 assert.deepEqual([seattleUnderlays.archive.agency,seattleUnderlays.archive.code,seattleUnderlays.archive.sha256,seattleUnderlays.archive.bytes],[
@@ -436,6 +474,26 @@ try{
   await search.fill('Dublin GSI-2D');await count(1);
   assert.equal(await card.first().getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
   assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),rows.find(x=>x.agency==='City of Dublin'&&x.code==='GSI-2D').cad.url);
+  for(const r of desMoines){
+    await search.fill(r.code);await count(1);
+    const dm=card.first(),qa=dm.locator('.wc-cad-qa');
+    assert.equal(await dm.locator('a').first().getAttribute('href'),r.pdf);
+    assert.equal(await dm.locator('a.wc-download').getAttribute('href'),r.cad.url);
+    assert.ok((await dm.locator('.wc-context').innerText()).includes('current City index routes'));
+    assert.ok((await dm.locator('.wc-context').innerText()).includes('NOT RUN'));
+    assert.equal(await qa.count(),1);await qa.locator(':scope > summary').click();
+    const qaText=await qa.innerText();
+    assert.ok(qaText.includes(r.cad.exportHold));
+    assert.ok(qaText.includes('Stored DWG inspection · '+r.cad.qa.modelRecords+' model records'));
+    assert.ok(qaText.includes('Embedded preview · '+r.cad.qa.embeddedPreview.width+' × '+r.cad.qa.embeddedPreview.height+' PNG'));
+    assert.ok(qaText.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+    assert.ok((await dm.locator('code').allTextContents()).includes(r.cad.sha256));
+    assert.ok((await dm.locator('code').allTextContents()).includes(r.sheetHash));
+  }
+  await fit(390);await click('Reset');await click('Sign resources');
+  await agency.selectOption('City of Des Moines');await count(9);
+  assert.equal((await card.locator('.wc-cad-qa').count()),3);
+  await click('Reset');
   await search.fill('DM.F2.5');await count(1);
   const set=card.first().locator('.wc-sheets');
   await set.locator('summary').click();

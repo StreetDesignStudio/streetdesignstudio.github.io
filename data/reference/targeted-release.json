@@ -1,54 +1,46 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2ef0a4bc54cf1e0827b42834476ff305d2b56e6f",
-  "purpose": "Verify ordinary DWG integrity and the four-record mixed custom-palette browser/archive workflow without claiming native AutoCAD completion",
+  "baseline_commit": "e40322dc5a9c09664ec26f758332c38a9e611eed",
+  "purpose": "Recover three correctly named City of Des Moines Section E PDF/DWG pairs with stored inspection evidence while keeping all native AutoCAD checks explicit",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "e37a721c337ed126c819bb23024963f1f18347c6217349e5f7258bd3794955f2",
-      "after": "72209b41e23db21d5abbdeedbb1afdd525cecfb79b98716efd9e9ec3c0a78ee6"
-    },
     "data/reference/library-nav-versions.json": {
-      "before": "a9a8dedcca348f69223639ec3bc42d63487960d6de02409b9ad0075a3a569d15",
-      "after": "e7efd0d7d07cf57fd1a7ba137c4114591c9a286ecaa91285a0d9d4f724350076"
+      "before": "e7efd0d7d07cf57fd1a7ba137c4114591c9a286ecaa91285a0d9d4f724350076",
+      "after": "310ac9b6d500b8cf6271495a956602a09a4bd361f6d9ed04e6348f02af921fc8"
     },
     "data/reference/targeted-release.json": {
-      "before": "e2cdc41473103728c53611a862983e705aa9a9eb84bc1ede48da5fe51c01194e",
+      "before": "ae9ee0874ea533c45f984da7b31f1b9a0e281100eb394bcce961b7b766bae204",
       "after": "$manifest"
     },
-    "pipeline/cad_block_web.py": {
-      "before": "28eaeea712714b178d28f27c1e4eb3d2b450b6c2f7508f85c78aac409c910573",
-      "after": "bfa72012a55c335f549cc825a31018c3f7c1ebee08aef71ed5d0ea0fd4a8f690"
+    "pipeline/test_west.mjs": {
+      "before": "13edd663aab76e932462297557e79b0929a63953da106213b1548b15a1b4f82b",
+      "after": "b96462c49be877248a805e37e1a273bb47965747fbb716a929f79e0a0ff6afe1"
     },
-    "pipeline/test_mixed_palette.mjs": {
-      "before": "e754de8dfb607272b741efd0e5a112a876ea30b2c9d63f662527022a9cb9db50",
-      "after": "25a0b56013ca9bb4155c1c88aa8a49a58d200c0eae9fa6e628375bf49b0d9d98"
+    "public/js/library.js": {
+      "before": "1490b91c54e1a759c843ff797e08caab31e5192fd39dd70269b6dedee6e6ee49",
+      "after": "8f62fcebf98cd65b37fb881158f08e71994285b05c2e777bf1b03bbf719b97a1"
     },
-    "pipeline/test_palette_pack.mjs": {
-      "before": "75b5ef5301dc5e69aad632d37e01cff0a58cd4d30231375ada72654c58eb686b",
-      "after": "02b530c94e22e4f5a64ecfc7918234cb2ba2af966e472946bca2817dd5540de8"
+    "public/js/west-index.json": {
+      "before": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe",
+      "after": "57d1bcd099271c58add577d90982e2bbfb3d3379d3d0633330168ef21a048e9b"
     },
-    "public/data/cad-block-entities/index.json": {
-      "before": "c5e6be76f0fdae879b16797a65c9fe10182203db2299181682e24855be055b72",
-      "after": "60342aebbf9f5b718e5a4a366d5105b46993ad3759a6540923ae419b99b3ea61"
-    },
-    "public/js/block-cart.js": {
-      "before": "8886afed18783b90fcb7531f51cffad6ab57d68b05a79167ec158bfbf48624a2",
-      "after": "9be0835f71adaafc1c40dfb406fe2d51dd7e48a1c70942070dcce9f4bb73b17f"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "6fd873a5b81a0d8a92aa8b2de9ab139a8c574b0780b4c0ea94f3e1a52d596f08",
-      "after": "a66d8699471ead8fb7f5c86afd89c1c808263149f0bb1073e8243f2d8afa9dca"
+    "public/js/west.js": {
+      "before": "432e7d117d58e7e952565a138134ae989150d7d6b33655e04b0cd42e4a725cb8",
+      "after": "97cd1ec490524c06ad6fc13ec23d24e73ee28e3aa3a80786a456eab136703bfe"
     }
   },
-  "source_inputs": {},
+  "source_inputs": {
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+  },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/data/cad-block-entities/index.json",
-        "public/js/block-cart.js",
-        "public/js/block-library-worker.js"
+        "public/js/library.js",
+        "public/js/west-index.json",
+        "public/js/west.js"
       ]
     },
     {
@@ -56,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "53fb07cd23454b684e72bf652c799ac327c8625ce6faf318631d8e11bcf6d3e5"
+  "checksum": "cec25700582f84da432f7f96f37c80fe660b37caa2467317fcfd517dde223fd6"
 }
