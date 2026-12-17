@@ -45,6 +45,7 @@ jobs:
             node --check "$f"
           done
           node pipeline/test_palette_pack.mjs
+          node pipeline/test_blocklab_dwg_units.mjs
           node --check public/blocklab/catalog-runtime.js
           node --check public/blocklab/catalog-vectors.js
           node --check public/blocklab/catalog-workspace.js
