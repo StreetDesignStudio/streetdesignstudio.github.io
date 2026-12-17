@@ -49,8 +49,8 @@
     el.append(note);
   }
   function downloadList(records,filename){
-    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check'],
-      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad)])];
+    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide'],
+      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide])];
     const q=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -112,9 +112,139 @@
   });
   controls.append(add,clear);controls.hidden=true;
   panel.append(make('summary','Identify downloaded CAD files'),
-    make('p','Choose original DWGs, unopened ZIPs or DGNs. PDF matching is available for sheets marked “PDF check”. Files stay on this device. SHA-256 checks run against all collections, regardless of filters. A match confirms file identity only.'),
+    make('p','Choose original DWGs, unopened ZIPs or DGNs. PDF matching is available for sheets marked “PDF check”. Files stay on this device. SHA-256 checks run against all collections, regardless of filters. Inspect a matched DWG to check units and layers or save a working DXF. A match confirms file identity only.'),
     files,meter,summary,controls,found);
   review.after(panel);
+  // Group only explicitly numbered, complete, unambiguous sets. A query
+  // matching just one member must not disconnect it from the other sheets.
+  const companions=new Map();
+  function indexSets(){
+    const groups=new Map();
+    for(const r of rows){
+      const m=r.title.match(/^(.+?)\s+\((\d+) of (\d+)\)$/i);
+      if(!m||r.cad?.sds||!r.sourceUrl||+m[3]<2||+m[3]>100)continue;
+      const key=JSON.stringify([r.agency,r.state,r.category,r.edition,r.sourceUrl,m[1]]);
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push({r,pos:+m[2],total:+m[3]});
+    }
+    companions.clear();
+    for(const group of groups.values()){
+      group.sort((a,b)=>a.pos-b.pos);
+      if(!group.every(({r,pos,total},i)=>pos===i+1&&total===group.length&&r.code&&
+        r.pdf&&hasCAD(r)&&r.cad.format==='DWG'))continue;
+      const set=group.map(s=>s.r);
+      if([r=>r.code,r=>r.pdf,r=>r.cad.url,idFor].some(key=>new Set(set.map(key)).size!==set.length))continue;
+      for(const r of set)companions.set(r,set);
+    }
+  }
+  function addSet(parent,r){
+    const set=companions.get(r);
+    if(!set)return;
+    const box=make('details',''),notice=make('output','');
+    box.className='wc-sheets';
+    box.append(make('summary','Sheet '+(set.indexOf(r)+1)+' of '+set.length+' · View set'));
+    for(const item of set){
+      const row=make('div','');
+      row.append(make('b',item.code+(item===r?' · current':'')),link('Sheet',item.pdf),link('DWG',item.cad.url));
+      box.append(row);
+    }
+    box.append(btn('Save all '+set.length+' drawings',()=>{
+      const next=new Set([...saved,...set.map(idFor)]);
+      try{localStorage.setItem(storage,JSON.stringify([...next]));saved=next;}
+      catch{notice.textContent='Storage unavailable.';return}
+      filter();report.textContent='Saved all '+set.length+' drawings in this set.';
+      if(parent.isConnected)notice.textContent=report.textContent;
+    }),notice);
+    parent.append(box);
+  }
+
+  function inspectButton(file,r){
+    return btn('Inspect DWG',()=>inspect(file,r));
+  }
+  const unitName=u=>({0:'Unitless',1:'Inches',2:'Feet',4:'Millimeters',5:'Centimeters',6:'Meters'})[u]||
+    (Number.isInteger(u)?'INSUNITS '+u:'Unreported');
+  function inspect(file,r){
+    const dlg=make('dialog',''),head=make('div',''),title=make('h2',r.code||r.title);
+    const media=make('div',''),status=make('output','Reading the verified DWG…'),facts=make('div','');
+    const source=make('div',''),downloads=make('div',''),urls=[];
+    let worker,timer;
+    dlg.className='wc-inspector';title.id='wc-drawing-title';
+    dlg.setAttribute('aria-labelledby',title.id);
+    head.append(title,btn('Close',()=>dlg.close()));
+    head.className='wc-drawing-head';source.className='wc-links';downloads.className='wc-links';
+    source.append(link('Source sheet',r.pdf||r.url));
+    if(r.sourceUrl)source.append(link('Agency index',r.sourceUrl));
+    if(r.guide)source.append(link('Design guide',r.guide));
+    if(r.localUrl)source.append(link('View in SDS',r.localUrl));
+    dlg.append(head,make('strong',r.title),make('p',[r.agency,r.edition||'Edition unlisted',r.cad.version].filter(Boolean).join(' · ')),source);
+    addSet(dlg,r);
+    dlg.append(media,status,facts,make('small',r.cad.note||'Review agency terms before use.'),downloads);
+    root.append(dlg);dlg.showModal();
+    const url=blob=>{const u=URL.createObjectURL(blob);urls.push(u);return u};
+    const stop=()=>{clearTimeout(timer);worker?.terminate()};
+    dlg.addEventListener('close',()=>{stop();for(const u of urls)URL.revokeObjectURL(u);dlg.remove()},{once:true});
+    function save(blob,ext,label){
+      const a=make('a',label);
+      a.href=url(blob);a.download=(r.code||'drawing').replace(/[^a-z0-9_.()-]/gi,'_')+ext;
+      downloads.append(a);
+    }
+    function fail(message){
+      stop();
+      status.replaceChildren(make('span',message),btn('Retry',()=>{dlg.close();dlg.remove();inspect(file,r)}));
+    }
+    function list(label,items){
+      if(!items.length)return;
+      const box=make('details','');box.append(make('summary',label+' ('+items.length+')'));
+      const entries=make('dl','');
+      for(const [name,value] of items)entries.append(make('dt',name),make('dd',String(value)));
+      box.append(entries);facts.append(box);
+    }
+    try{
+      worker=new Worker('/js/west-inspect.js?v=9c493287a56e',{type:'module'});
+      timer=setTimeout(()=>fail('Reading timed out. Try again or open the original in AutoCAD.'),45000);
+      worker.onerror=()=>fail('The CAD reader could not load. Check your connection.');
+      worker.onmessage=({data})=>{
+        if(!dlg.open)return;
+        if(data.error){fail(data.error);return}
+        if(data.original){
+          save(data.original,'.dwg','Original DWG');
+          const absent=()=>media.replaceChildren(make('small','No readable embedded PNG. See the source sheet.'));
+          if(data.preview){
+            const img=document.createElement('img');img.alt='Embedded thumbnail for '+r.code;
+            img.onerror=absent;img.src=url(data.preview);
+            media.append(img,make('small','Embedded DWG thumbnail · saved view only'));
+          }else absent();
+          status.textContent='Reading units, layers and block definitions on this device…';return;
+        }
+        stop();status.textContent='Decoded drawing inventory';
+        const d=data.report,metrics=make('div','');
+        metrics.className='wc-metrics';
+        for(const [name,v] of [['Insertion units',unitName(d.units)],['Layers',d.layerCount],['Model records',d.model],['Paper records',d.paper]]){
+          const item=make('div','');item.append(make('small',name),make('b',String(v)));metrics.append(item);
+        }
+        facts.append(metrics,make('p','Insertion base · '+(d.base?d.base.join(', '):'Unreported')));
+        const risks=d.blocks.filter(([,u])=>u>0&&u!==d.units);
+        const unscaled=!d.units;
+        const warning=make('p',d.units===0||d.units===null?'Establish drawing scale before insertion.':
+          d.units===1?'Check the 12× conversion risk in a feet drawing.':'Confirm a known dimension after insertion.');
+        warning.className='wc-unit-check';
+        if(risks.length&&unscaled)warning.append(' Named blocks declare '+[...new Set(risks.map(([,u])=>unitName(u).toLowerCase()))].join(', ')+'.');
+        else if(risks.length)warning.append(risks.length===1?' One named block definition declares different units.':' '+risks.length+' named block definitions declare different units.');
+        facts.append(warning);
+        list(unscaled?'Blocks with declared units':'Different block units',risks.map(([k,v])=>[k,unitName(v)]));
+        list('Model records by layer',d.active);
+        list('Model records by type',d.types);
+        list('Named block definitions',d.blocks.map(([k,v])=>[k,unitName(v)]));
+        const caution=make('p',(d.missing?d.missing+' unresolved DXF dictionary references. ':'')+
+          'Run AUDIT on the working DXF. Conversion can lose metadata, fonts and dynamic behavior. Check geometry and scale against the original.');
+        if(d.missing)caution.className='wc-unit-check';
+        facts.append(make('small','Counts exclude nested objects, vertices and attributes.'),caution);
+        save(data.dxf,'-working.dxf','Working DXF');
+      };
+      worker.postMessage({file,hash:r.cad.sha256,expectedUnits:r.cad.insunits});
+    }catch{fail('The CAD reader is unavailable in this browser.')}
+  }
+
   function indexFile(r,hash,bytes,format){
     if(!hash||!bytes)return;
     if(!byHash.has(hash))byHash.set(hash,[]);
@@ -160,6 +290,9 @@
           item.append(make('span',meta.join(' · ')),link(r.title,r.pdf||r.url));
           if(format==='PDF')item.append(link('Get '+r.cad.format,r.cad.url));
           if(r.sourceUrl&&r.sourceUrl!==(r.pdf||r.url))item.append(link('Agency index',r.sourceUrl));
+          if(r.guide)item.append(link("Design guide",r.guide));
+          if(format==='DWG')item.append(inspectButton(file,r));
+          addSet(item,r);
           showUnits(item,r.cad);
           if(r.cad.note)item.append(make('small',r.cad.note));
         }
@@ -200,17 +333,20 @@
     const dwg=link(c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
     const pdf=r.pdf||(r.format==='PDF'?r.url:null);
     if(pdf&&r.url!==pdf)actions.append(link('PDF sheet ↗',pdf));
+    addSet(body,r);
     showUnits(body,c);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
     const input=document.createElement('input');input.type='file';input.setAttribute('aria-label','Verify '+r.code+' on this device');
     const out=make('output','Choose the downloaded file to compare it locally.');
     input.onchange=async()=>{
-      const f=input.files[0];if(!f)return;
+      const f=input.files[0];if(!f){out.replaceChildren();return}
       out.textContent='Checking file…';
       try{
         const match=(!c.bytes||f.size===c.bytes)&&await digestFile(f)===c.sha256;
-        if(f===input.files[0])out.textContent=match?'Exact match to the indexed '+c.format+' file.':'Different file or revision. Confirm with the issuing agency.';
+        if(f!==input.files[0])return;
+        out.textContent=match?'Exact match to the indexed '+c.format+' file.':'Different file or revision. Confirm with the issuing agency.';
+        if(match&&c.format==='DWG')out.append(inspectButton(f,r));
       }catch{out.textContent='Unable to verify this file on this device.'}
     };
     info.append(meta,make('small',c.note||'Check usage terms with the agency.'),make('code',c.sha256),input,out);
@@ -241,6 +377,7 @@
       const actions=make('div','');
       actions.append(make('small',[r.category,r.format,r.sheetHash?'PDF check':''].filter(Boolean).join('  ·  ')));
       if(r.sourceUrl&&r.sourceUrl!==r.url)actions.append(link('Agency index',r.sourceUrl));
+      if(r.guide){actions.append(link('Design guide',r.guide));body.append(make('small','Template · Adapt to site conditions before use.'))}
       if(r.localUrl)actions.prepend(link(r.cad?.sds?'View in SDS':'View sheet',r.localUrl));
       if(hasCAD(r))cadActions(r,body,actions);
       actions.append(saveBtn(r));
@@ -269,12 +406,12 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=50ddce3724f6');
+      const res=await fetch('/js/west-index.json?v=3709aec8a436');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,unitLabel(r.cad)].join(' '))}));
-      indexFiles();
+      indexFiles();indexSets();
       type.replaceChildren(new Option('All collections',''),...distinct(rows,'category').map(t=>new Option(t,t)));
       place=Object.values(places).includes(params.get('place'))?params.get('place'):'';
       state.value=params.get('state')||'';choose();agency.value=params.get('agency')||'';type.value=params.get('kind')||'';query.value=params.get('q')||'';

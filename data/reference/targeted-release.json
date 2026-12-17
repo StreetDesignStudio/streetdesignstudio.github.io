@@ -1,40 +1,40 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b208b41df217bd7be72060a4ce21485cb7a17aed",
-  "purpose": "Filter and export regional drawings by declared DWG units and guard BlockLab drawing and definition units",
+  "baseline_commit": "b5250a6e870c15db62c22492e497d4ad5246ffa0",
+  "purpose": "Inspect verified regional DWGs with local DXF export, companion sets and Dublin CAD templates",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "877a2888d3bcaa4559e09ad84a17a1537d18de9148773434a0c3dc65668c2495",
-      "after": "36b3e076cd43b41f57384833e6cc667bf1af7a2ad7dfd4222bcfedf2784c80a6"
-    },
     "data/reference/library-nav-versions.json": {
-      "before": "e6a601c5ba459a19d9b76d6f30a0b2b9cb1f9c07991a3d74d67e271fd1b7fe4e",
-      "after": "f72c7b8fb1f3e25d9108f50cef6f0eb343a71425f7ed1d8a06ef72b3c2b0819a"
+      "before": "f72c7b8fb1f3e25d9108f50cef6f0eb343a71425f7ed1d8a06ef72b3c2b0819a",
+      "after": "18d10b85b8251e2d9e6a134aad8c5dd1cd0290f525d68e8ce64231bf8ee6d3c4"
     },
     "data/reference/targeted-release.json": {
-      "before": "aba69de12346e7849f88337445e5e810478e046b245a569638d8cffcf7e6fcf6",
+      "before": "1df258292e61d12860c0d660171b81dda542dd2512215b071f7cc57da2f55ba1",
       "after": "$manifest"
     },
-    "pipeline/test_blocklab_dwg_units.mjs": {
-      "before": null,
-      "after": "5d06e9c5792f449a6de6a77d4ab2e47d5fdedefa4c617c0cf5234c8b7f27cf8f"
-    },
     "pipeline/test_west.mjs": {
-      "before": "d912da87bee2644e469500d8c9f6ea1de9fedb592655cf70ce6ba2207332cf06",
-      "after": "3998c62c28655e32280835f17ca01dbc6919f649d45efdc45dd1fa6148d92ad5"
+      "before": "3998c62c28655e32280835f17ca01dbc6919f649d45efdc45dd1fa6148d92ad5",
+      "after": "6a945548d770bd2a377c8bfdb9d1a03cd9781edf7f528c88a127e158f7569a22"
     },
     "public/js/library.css": {
-      "before": "6ac86eae355dbf7aeb7f0783b20d5af98f74a19b9b1737c680536e665238c136",
-      "after": "17ac679dfad6f248bf12819fe0e4b1962326d867422627673fddaa760bd00ccf"
+      "before": "17ac679dfad6f248bf12819fe0e4b1962326d867422627673fddaa760bd00ccf",
+      "after": "7a32a8c0bacd5400367d12190f63d3a687609473b2a05d6079c0f44b6e9bda7f"
     },
     "public/js/library.js": {
-      "before": "ae99c20f11d489878e3060dccb2abd589e8e7ee167e1ebb77eda90bd2b57f8a8",
-      "after": "a07af8ad3a5e83b4061bf97d81e15d3cd4618552f79e240557ce40a7395ff96c"
+      "before": "a07af8ad3a5e83b4061bf97d81e15d3cd4618552f79e240557ce40a7395ff96c",
+      "after": "0ba25da6c7daa0f6ae15d1fd6e33ad38a45d593a678c45c960e1d0f18fc6584f"
+    },
+    "public/js/west-index.json": {
+      "before": "50ddce3724f6d9d5d90df38f785f25773d006a2d09a7e801f080d1c955f97cb3",
+      "after": "3709aec8a43626ab838594cb368f3987ef422c7fe084a786022d6c56e947ffff"
+    },
+    "public/js/west-inspect.js": {
+      "before": null,
+      "after": "9c493287a56e2fa47039e193b93bacb039eaa5effe8c84429a01fd18c924f960"
     },
     "public/js/west.js": {
-      "before": "ffda54abdcb6625c319a97043cee6acba106e190a0c6fd252c7ffecaa3840e6f",
-      "after": "52ef0813bad8683d714a079a1467287ae2447bf3cae025bb374d97109125d26c"
+      "before": "52ef0813bad8683d714a079a1467287ae2447bf3cae025bb374d97109125d26c",
+      "after": "0f6aa19f53ff8ed48709dcd968e21735f54d3322e9be5c5f87d77d6468e820da"
     }
   },
   "source_inputs": {},
@@ -44,6 +44,8 @@
       "paths": [
         "public/js/library.css",
         "public/js/library.js",
+        "public/js/west-index.json",
+        "public/js/west-inspect.js",
         "public/js/west.js"
       ]
     },
@@ -52,5 +54,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "2845513c123eec8ef2552a41e08247c4f4b19fcecb3989b4bbbc11e95c49be0b"
+  "checksum": "859d6792ec344e74f80eaf4cd0c4dd874c6dd84dacee2aef83e3ab39d9eedb1a"
 }

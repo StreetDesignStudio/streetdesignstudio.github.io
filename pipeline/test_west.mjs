@@ -31,6 +31,7 @@ try{
       if(failOnce){failOnce=false;return r.fulfill({status:503});}
       return r.fulfill({contentType:'application/json',body:data});
     }
+    if(u.pathname==='/js/west-inspect.js'||u.pathname.startsWith('/cad-codec/'))return r.fulfill({path:resolve(dir,'..',u.pathname.slice(1))});
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
   });
@@ -199,6 +200,9 @@ try{
   if(process.env.SDS_DWG_SAMPLE){
     await picker.setInputFiles(process.env.SDS_DWG_SAMPLE);
     await card.first().getByText(/Exact match/).waitFor();
+    await card.first().getByRole('button',{name:'Inspect DWG'}).click();
+    await page.locator('dialog.wc-inspector').getByRole('button',{name:'Close'}).click();
+    await page.locator('dialog.wc-inspector').waitFor({state:'detached'});
   }
   await card.first().getByRole('button',{name:'Save',exact:true}).click();
   await page.reload();await card.first().waitFor();await click('Saved (1)');await count(1);
@@ -206,6 +210,20 @@ try{
   const csv=readFileSync(await (await downloaded).path(),'utf8');
   assert.ok(csv.includes(checked.cad.sha256)&&csv.includes(checked.pdf)&&csv.includes(checked.cad.url));
   await card.first().getByRole('button',{name:/Saved/}).click();await count(0);
+  await click('Reset');
+  await search.fill('Dublin GSI-2D');await count(1);
+  assert.equal(await card.first().getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
+  assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),rows.find(x=>x.agency==='City of Dublin'&&x.code==='GSI-2D').cad.url);
+  await search.fill('DM.F2.5');await count(1);
+  const set=card.first().locator('.wc-sheets');
+  await set.locator('summary').click();
+  assert.deepEqual(await set.locator('b').allTextContents(),['DM.F2.4','DM.F2.5 · current','DM.F2.6']);
+  await set.getByRole('button',{name:'Save all 3 drawings'}).click();
+  await click('Reset');await click('Saved (3)');await count(3);
+  for(let i=0;i<3;i++)await card.first().getByRole('button',{name:/Saved/}).click();
+  await click('Reset');await search.fill('5-015');
+  const king=card.filter({hasText:'Mailbox Installation Type 1 & 2 (2 of 3)'}).locator('.wc-sheets');
+  assert.deepEqual(await king.locator('a').evaluateAll(links=>links.filter(a=>a.textContent.startsWith('Sheet')).map(a=>a.hash)),['#page=54','#page=55','#page=56']);
   await click('Reset');await click('DGN files');
   await count(rows.filter(r=>r.cad?.format==='DGN').length);
   assert.equal(await card.first().locator('a.wc-download').innerText(),'DGN ↗');
@@ -232,6 +250,65 @@ try{
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
   await fit(320);
+  // Exercise the shipped codec, byte-preserving download and failure recovery.
+  if(process.env.SDS_INSPECT){
+    const {createHash}=await import('node:crypto');
+    const samples=JSON.parse(process.env.SDS_INSPECT);
+    const dlg=page.locator('dialog.wc-inspector');
+    const inspect=async (sample,width)=>{
+      const bytes=readFileSync(sample),hash=createHash('sha256').update(bytes).digest('hex');
+      const row=rows.find(r=>r.cad?.sha256===hash);
+      assert.equal(row.cad.format,'DWG');
+      await fit(width);
+      await upload.setInputFiles(sample);
+      await batch.getByRole('button',{name:'Inspect DWG'}).click();
+      await dlg.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:50000});
+      assert.equal(await dlg.locator('h2').textContent(),row.code||row.title);
+      assert.equal(await dlg.locator('a').first().getAttribute('href'),row.pdf||row.url);
+      assert.ok(await dlg.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+      if(row.cad.insunits!==undefined)assert.equal(await dlg.locator('.wc-metrics b').first().innerText(),['Unitless','Inches','Feet'][row.cad.insunits]);
+      if(['010','SW-304','2-001'].includes(row.code))assert.ok(await dlg.locator('img').evaluate(img=>img.naturalWidth>0));
+      if(row.code==='SW-100'){
+        assert.ok((await dlg.innerText()).includes('No readable embedded PNG'));
+        assert.ok((await dlg.innerText()).includes('Named blocks declare'));
+      }
+      if(hash.startsWith('7d63fa43'))assert.ok((await dlg.innerText()).includes('553 unresolved DXF dictionary references'));
+      for(const label of ['Original DWG','Working DXF']){
+        const dl=page.waitForEvent('download');
+        await dlg.getByText(label,{exact:true}).click();
+        const d=await dl,data=readFileSync(await d.path());
+        if(label==='Original DWG')assert.ok(data.equals(bytes));
+        else{
+          assert.ok(data.toString().trimEnd().endsWith('EOF'));
+          if(process.env.SDS_QA_OUTPUT)await d.saveAs(resolve(process.env.SDS_QA_OUTPUT,d.suggestedFilename()));
+        }
+      }
+      const reference={
+        '010':[13,256,0],'2-013':[18,66,6],'200':[22,358,2],'C20A(CA)':[6,2,0],
+        'GSI-2A':[29,405,160],'SW-100':[18,408,677],'SW-304':[200,271,10]
+      }[row.code];
+      // Independent reader counts apply only to the recorded source revision.
+      if(reference&&['7d63fa43','d62bd98d','9abde6ca','5366c286','8a41af77','74961b40','e83260c5'].includes(hash.slice(0,8))){
+        assert.deepEqual((await dlg.locator('.wc-metrics b').allTextContents()).slice(1).map(Number),reference);
+      }
+      console.log('PASS DWG',row.code,await dlg.locator('.wc-metrics b').allTextContents());
+      if(process.env.SDS_QA_OUTPUT){
+        await dlg.evaluate(d=>d.scrollTop=0);
+        await page.screenshot({path:resolve(process.env.SDS_QA_OUTPUT,hash.slice(0,8)+'.png')});
+      }
+      await page.keyboard.press('Escape');await dlg.waitFor({state:'detached'});
+    };
+    for(const [i,sample]of samples.entries())await inspect(sample,[390,1440,320][i%3]);
+    await page.route('**/cad-codec/libredwg.wasm.gz',r=>r.fulfill({status:503}),{times:1});
+    await batch.getByRole('button',{name:'Inspect DWG'}).click();
+    await dlg.getByRole('button',{name:'Retry'}).click({timeout:30000});
+    await dlg.getByText('Working DXF',{exact:true}).waitFor({timeout:50000});
+    await dlg.getByRole('button',{name:'Close'}).click();
+    await batch.getByRole('button',{name:'Inspect DWG'}).click();
+    await dlg.getByRole('button',{name:'Close'}).click();
+    await dlg.waitFor({state:'detached'});
+    await click('Clear files');
+  }
   // Optional original files, including duplicate selections and an unrelated file.
   if(process.env.SDS_CAD_BATCH){
     const {createHash}=await import('node:crypto');
@@ -254,6 +331,7 @@ try{
     for(const [i,{record,hash}] of selected.entries()){
       const hit=batch.locator('li').nth(i);
       assert.ok((await hit.innerText()).includes(record.agency));
+      assert.equal(await hit.getByRole('button',{name:'Inspect DWG'}).count(),Number(record.cad.format==='DWG'&&record.cad.sha256===hash));
       assert.equal(await hit.locator('a').first().getAttribute('href'),record.pdf||record.url);
       if(record.sheetHash===hash)assert.equal(await hit.locator('a').nth(1).getAttribute('href'),record.cad.url);
     }
