@@ -324,7 +324,7 @@
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('compare')+'Compare signs</a>');
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=ecd831cec6cb','/js/sign-editor.js?v=2bf8a0b3f544');
+        enhance('/js/sign-editor.css?v=d2f49c5a7e7a','/js/sign-editor.js?v=9069003256e4');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }

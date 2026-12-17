@@ -1,9 +1,14 @@
 // Run from repository root. Optional first argument points to staged editor JS and CSS.
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE):'playwright');
 const root=process.argv[2]||'public/js';
+const shortHash=path=>createHash('sha256').update(readFileSync(path)).digest('hex').slice(0,12);
+const loader=readFileSync(root+'/library.js','utf8');
+assert(loader.includes('/js/sign-editor.css?v='+shortHash(root+'/sign-editor.css')));
+assert(loader.includes('/js/sign-editor.js?v='+shortHash(root+'/sign-editor.js')));
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
 try{
   const page=await browser.newPage({viewport:{width:1120,height:870}});
@@ -94,6 +99,34 @@ try{
     const [file]=await Promise.all([page.waitForEvent('download'),d.locator('[data-export='+format+']').click()]);
     return readFileSync(await file.path());
   };
+  const contours=data=>{
+    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim()),loops=[];
+    let entity=[];
+    for(let i=0;i<lines.length-1;i+=2){
+      if(lines[i]==='0'){
+        if(entity[0]?.[1]==='LWPOLYLINE'&&entity.some(([k,v])=>k==='8'&&v==='P-SIGN-TEXT')){
+          assert(entity.some(([k,v])=>k==='70'&&+v===1));
+          const x=entity.filter(([k])=>k==='10'),y=entity.filter(([k])=>k==='20');
+          loops.push(x.map(([,a],j)=>[+a,+y[j][1]]));
+        }
+        entity=[];
+      }
+      entity.push([lines[i],lines[i+1]]);
+    }
+    return loops;
+  };
+  const textEntities=data=>{
+    const lines=data.replaceAll('\r','').split('\n').map(s=>s.trim()),values=[];
+    let entity=[];
+    const flush=()=>{
+      if(entity[0]?.[1]==='TEXT'&&entity.some(([k,v])=>k==='8'&&v==='P-SIGN-TEXT'))values.push(entity.find(([k])=>k==='1')?.[1]);
+    };
+    for(let i=0;i<lines.length-1;i+=2){
+      if(lines[i]==='0'){flush();entity=[];}
+      entity.push([lines[i],lines[i+1]]);
+    }
+    flush();return values;
+  };
   const svg=(await download('svg')).toString();
   assert(!svg.includes('se-dim')&&svg.includes('rx="1.5"'));
   assert(svg.includes('&lt;TEST&gt;')&&svg.includes('width="22.25in"')&&svg.includes('Unverified'));
@@ -155,6 +188,74 @@ try{
   assert.equal(requests,2);
   const outlined=(await download('svg')).toString();
   assert(outlined.includes('<path')&&!outlined.includes('<text')&&outlined.includes('data-series="F"'));
+  await field('height').fill('36');
+  await text.fill('O\n7 AM – 9 AM\n25');
+  const exactHeight=field('lines').getByLabel('Line 1 letter height in inches');
+  await exactHeight.fill('4.2');
+  await d.getByRole('status').filter({hasText:'quarter-inch steps'}).waitFor();
+  assert(await d.locator('[data-export=dwg]').isDisabled());
+  await field('font').selectOption('700');
+  const [arialProject]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  await field('reset').click();
+  await input.setInputFiles({name:'arial-height-dormant.json',mimeType:'application/json',buffer:readFileSync(await arialProject.path())});
+  await d.getByText('Opened arial-height-dormant.json').waitFor();
+  assert.equal(await field('font').inputValue(),'700');
+  assert(!(await field('save').isDisabled()));
+  await field('font').selectOption('F');
+  await d.getByRole('status').filter({hasText:'quarter-inch steps'}).waitFor();
+  await exactHeight.fill('24');
+  await d.getByRole('status').filter({hasText:'does not fit this panel'}).waitFor();
+  assert(await d.locator('[data-export=dwg]').isDisabled());
+  await exactHeight.fill('4.25');
+  assert((await d.locator('svg g').first().getAttribute('transform')).includes('scale(0.00425)'));
+  const exactSvg=(await download('svg')).toString();
+  const expectedExact=await d.locator('.se-stage svg').evaluate(svg=>{
+    const result=[],height=svg.viewBox.baseVal.height;
+    for(const path of svg.querySelectorAll('path')){
+      const matrix=svg.getScreenCTM().inverse().multiply(path.getScreenCTM());
+      for(const ring of path.getAttribute('d').slice(1,-1).split('ZM')){
+        const samples=ring.split(' '),unique=samples.filter((point,i)=>point!==samples[(i+1)%samples.length]);
+        result.push(unique.map(pair=>{
+          const [x,y]=pair.split(',').map(Number),point=new DOMPoint(x,y).matrixTransform(matrix);
+          return [point.x,height-point.y];
+        }));
+      }
+    }
+    return result;
+  });
+  await d.getByText('Panel schedule',{exact:true}).click();
+  await field('contours').check();
+  const exactDxf=(await download('dxf')).toString(),exactDwg=await download('dwg');
+  const exactDecoded=await page.evaluate(async bytes=>{
+    const {decodeDwg}=await import('/cad-codec/codec.js');
+    return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+  },[...exactDwg]);
+  for(const source of [exactDxf,exactDecoded]){
+    const actual=contours(source);assert.equal(actual.length,expectedExact.length);
+    expectedExact.forEach((ring,i)=>ring.forEach(([x,y],j)=>assert(Math.hypot(x-actual[i][j][0],y-actual[i][j][1])<0.0001)));
+  }
+  await field('contours').uncheck();
+  await d.getByText('Panel schedule',{exact:true}).click();
+  await field('font').selectOption('700');
+  assert(!(await d.locator('[data-export=dwg]').isDisabled()));
+  await field('font').selectOption('F');
+  const exactProject=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  await field('reset').click();
+  await input.setInputFiles({name:'exact-height.json',mimeType:'application/json',buffer:readFileSync(await exactProject[0].path())});
+  await d.getByText('Opened exact-height.json').waitFor();
+  assert.equal(await field('lines').getByLabel('Line 1 letter height in inches').inputValue(),'4.25');
+  assert((await d.locator('svg g').first().getAttribute('transform')).includes('scale(0.00425)'));
+  const exactCollection=JSON.parse(readFileSync(await exactProject[0].path()));
+  exactCollection.panels.push(structuredClone(exactCollection.panels[0]));
+  exactCollection.panels[1].name='Exact height copy';
+  await input.setInputFiles({name:'exact-height-set.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exactCollection))});
+  await d.getByText('Opened exact-height-set.json').waitFor();
+  for(const index of ['0','1']){
+    await field('picker').selectOption(index);
+    assert.equal(await field('lines').getByLabel('Line 1 letter height in inches').inputValue(),'4.25');
+  }
+  await input.setInputFiles({name:'exact-height.json',mimeType:'application/json',buffer:readFileSync(await exactProject[0].path())});
+  await d.getByText('Opened exact-height.json').waitFor();
   await field('print').click();
   assert.equal(await page.frameLocator('.se-proof').locator('svg path').first().getAttribute('d'),alphabet.F.letters.O[5]);
   const lettersDwg=await download('dwg');
@@ -162,12 +263,12 @@ try{
     const {decodeDwg}=await import('/cad-codec/codec.js');
     return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
   },[...lettersDwg]);
-  assert(decoded.includes('Oregon')&&decoded.includes('7 AM - 9 AM'));
+  assert.deepEqual(textEntities(decoded),['O','7 AM - 9 AM','25']);
   const [draft]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
   await field('reset').click();
   await input.setInputFiles({name:'fhwa.json',mimeType:'application/json',buffer:readFileSync(await draft.path())});
   await d.getByText('Opened fhwa.json').waitFor();
-  assert.equal((await download('svg')).toString(),outlined);
+  assert.equal((await download('svg')).toString(),exactSvg);
   await text.fill('');assert(await d.locator('[data-export=dwg]').isDisabled());
   await field('reset').click();assert.equal((await labels())[0],'NO PARKING');
   await d.getByText('Panel schedule',{exact:true}).click();
@@ -213,5 +314,5 @@ try{
   await page.keyboard.press('Escape');
   await page.locator('[data-sign-editor]').click();await d.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS multi-panel projects, CSV escaping and area totals, old projects, six FHWA series, unsupported character and network recovery, proof paths, editable DWG, sign editor gate, 5 presets, draft retention, 5 viewports, SVG, inch DXF and decoded AC1015 DWG text and outlines.');
+  console.log('PASS multi-panel projects, CSV escaping and area totals, old projects, six FHWA series, exact FHWA line height persistence, unsupported character and network recovery, proof paths, editable DWG, sign editor gate, 5 presets, draft retention, 5 viewports, SVG, inch DXF and decoded AC1015 DWG text and outlines.');
 }finally{await browser.close();}
