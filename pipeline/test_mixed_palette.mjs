@@ -147,6 +147,13 @@ try {
   page.setDefaultTimeout(20000);
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
+  const libraryShell = fs.readFileSync(path.join(source, 'js/library.js'), 'utf8');
+  const access = ['session', 'digest'].map(key => {
+    const match = libraryShell.match(new RegExp("const " + key + "='([^']+)'"));
+    assert.ok(match, 'library access constant is missing: ' + key);
+    return match[1];
+  });
+  await page.addInitScript(([key, value]) => sessionStorage.setItem(key, value), access);
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
