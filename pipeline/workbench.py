@@ -137,7 +137,7 @@ def home_tasks():
         for key,name,url,title,description,action in paths)
     shortcuts = ''.join(f'<a href="{BASE}/{url}">{escape(name)}</a>' for name,url in [
         ('Map & DWG export','map/'), ('Engineering checks','tools/#calculators'),
-        ('AutoLISP','cad/autolisp/'), ('Burbank CAD','cad/burbank/'),
+        ('West Coast states','states/'), ('AutoLISP','cad/autolisp/'), ('Burbank CAD','cad/burbank/'),
         ('CA MUTCD','ca-mutcd/'), ('Assignment walkthroughs','guide/')])
     return (f'<nav class="studio-journeys" aria-label="Start a design task">{cards}</nav>'
             f'<nav class="studio-shortcuts" aria-label="Quick references"><span>Go directly to</span>{shortcuts}</nav>')
@@ -180,7 +180,7 @@ def home_page(place):
         'Browse the municipal standards map →', 'Open municipal map').replace('>Select city</option>', '>Choose a city</option>')
     examples = ''.join(f'<button type="button" data-q="{escape(query)}">{escape(label)}</button>' for label,query in [
         ('R2-1','R2-1'), ('Bike lane width','bike lane width'), ('Continental crosswalk','continental crosswalk'),
-        ('Pasadena','Pasadena'), ('S-481.0','S-481.0'), ('AutoLISP','AutoLISP')])
+        ('WSDOT','WSDOT'), ('Seattle','Seattle'), ('Pasadena','Pasadena'), ('AutoLISP','AutoLISP')])
     utilities = [
         ('01','BlockLab','Configure dynamic blocks & download DWGs','blocklab/'),
         ('02','AutoLISP','Automate striping, callouts & layer cleanup','cad/autolisp/'),
@@ -198,21 +198,21 @@ def home_page(place):
         ('Work zones','temporary-traffic-control')])
     return f'''---
 title: Street Design Studio
-description: "Southern California transportation engineering workspace: CA MUTCD, Caltrans, LADOT, LA BOE and municipal standard drawings, CAD blocks, and existing-conditions street geometry."
+description: "West Coast transportation engineering workspace for California, Washington and Oregon: CA MUTCD, Caltrans, WSDOT, ODOT and city standard drawings, CAD blocks, and existing-conditions street geometry."
 template: splash
 ---
 
 <div class="studio-home home-columns sds-workbench-home">
   <div class="sds-hero">
     <div class="sds-hero-copy">
-      <p class="sds-eyebrow"><span class="sds-status-dot"></span>SOUTHERN CALIFORNIA TRANSPORTATION ENGINEERING WORKSPACE</p>
+      <p class="sds-eyebrow"><span class="sds-status-dot"></span>WEST COAST TRANSPORTATION ENGINEERING WORKSPACE · CA · WA · OR</p>
       <p class="sds-hero-lede">Search governing standards, look up MUTCD signs and local details, extract verified street geometry &amp; lane controls from any map selection, or draft directly in CAD.</p>
       <div class="studio-search sds-search" aria-label="Search all standards">
         <label class="studio-search-label" for="studio-search-query">Universal engineering search — code, drawing number, agency, or design question</label>
         <div class="home-search-wrap">
           <div class="quick-lookup big" data-mode="unified">
             <form class="ql-box" action="{BASE}/search/" method="get" role="search">
-              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="R2-1, bike lane width, S-481.0, Pasadena, existing curb lines..." autocomplete="off" aria-label="Search standards and drawing resources"/>
+              {home_icon('search')}<input id="studio-search-query" name="q" type="search" placeholder="R2-1, bike lane width, WSDOT, Seattle, Pasadena, S-481.0..." autocomplete="off" aria-label="Search standards and drawing resources"/>
               <button type="button" class="ql-clear" aria-label="Clear search" hidden>&times;</button>
               <button type="submit" class="ql-full" data-open-search>Search</button>
             </form><div class="ql-res" role="listbox" aria-label="Suggested results"></div>
@@ -224,13 +224,14 @@ template: splash
         <a class="sds-primary-action" href="{BASE}/blocklab/#workspace">Open CAD Workspace <span aria-hidden="true">↗</span></a>
         <a class="sds-secondary-action" href="{BASE}/map/">Open Street Map</a>
         <a class="sds-secondary-action" href="{BASE}/signs/">Sign Catalog</a>
+        <a class="sds-secondary-action" href="{BASE}/states/">West Coast states</a>
       </div>
-      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>7 SoCal counties</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
+      <p class="sds-coverage-strip"><span>1,468 indexed signs</span> · <span>3 states · 7,498 agency standard records</span> · <span>43 published map layers</span> · <span>DWG / DXF / PDF exports</span></p>
     </div>
     <aside class="sds-desk-panel" aria-label="Interactive engineering workbench">
       <div class="sds-desk-head"><span class="sds-desk-title">QUICK WORKBENCH</span><a class="sds-desk-mini-link" href="{BASE}/signs/">1,468 signs ↗</a></div>
       <div class="sds-desk-fallback">
-        <p>Quick lookup for CA MUTCD signs, SoCal street locations, and taper/daylighting checks.</p>
+        <p>Quick lookup for CA MUTCD signs, Southern California street-map locations, and taper/daylighting checks.</p>
         <div class="sds-loc-chips"><a href="{BASE}/signs/r2-1/">R2-1 Speed Limit</a><a href="{BASE}/signs/r1-1/">R1-1 Stop</a><a href="{BASE}/signs/r3-17/">R3-17 Bike Lane</a><a href="{BASE}/map/">Street Map</a><a href="{BASE}/tools/#calculators">Calculators</a></div>
       </div>
     </aside>

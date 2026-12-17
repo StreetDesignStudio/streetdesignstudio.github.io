@@ -3,7 +3,7 @@ import { agencyCatalogVersion } from '../lib/agency-catalog';
 const BASE = '';
 const path = Astro.url.pathname;
 const primary = [
-  ['Standards','guides'], ['Street Map','map'], ['CAD Studio','blocklab'], ['CAD Library','cad'], ['Tools','tools'],
+  ['Standards','guides'], ['Street Map','map'], ['CAD Studio','blocklab'], ['CAD Library','cad'], ['AutoLISP','cad/autolisp'], ['Tools','tools'],
 ];
 const directories = [
   ['Start a task'],
@@ -17,7 +17,8 @@ const directories = [
   ['West Coast states','states'], ['City and agency directory','regions'], ['Map sources and downloads','map/data'],
 ];
 const cadPage = /^\/(?:cad\/|[^/]+\/cad\/|markings\/line-types\/)/.test(path);
-const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'
+const lispPage = path.startsWith(BASE+'/cad/autolisp/');
+const active = (slug: string) => slug === 'cad' ? cadPage && !lispPage : slug === 'guides'
   ? path !== '/' && !cadPage && !/^\/(?:map|tools|search)\//.test(path)
   : path.startsWith(BASE+'/'+slug+'/');
 ---
