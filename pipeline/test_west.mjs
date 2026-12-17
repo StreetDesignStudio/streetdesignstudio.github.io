@@ -35,7 +35,7 @@ try{
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
   });
-  const card=page.locator('.wc-results article'),search=page.locator('input[type=search]');
+  const card=page.locator('.wc-results article'),search=page.locator('.wc-filters input[type=search]');
   const state=page.locator('#wc-state'),agency=page.locator('#wc-agency'),type=page.locator('#wc-type');
   const click=name=>page.getByRole('button',{name,exact:true}).click();
   const params=()=>new URL(page.url()).searchParams;
@@ -158,7 +158,7 @@ try{
   assert.equal(offsetCSV.split('\r\n').length,offsets.length+1);
   for(const {cad:c} of offsets){
     const line=offsetCSV.split('\r\n').find(s=>s.includes(c.sha256));
-    assert.ok(line.endsWith(',"'+c.insbase.join('","')+'","Off origin"'));
+    assert.ok(line.endsWith(',"'+c.insbase.join('","')+'","Off origin","","","",""'));
   }
   assert.equal(await card.locator('.wc-base').count(),40);
   await agency.selectOption('King County');
@@ -168,7 +168,7 @@ try{
   await fit(320);
   await card.getByRole('button',{name:'Save',exact:true}).click();
   await click('Saved (1)');await count(1);
-  assert.ok((await download(page.getByRole('button',{name:'Export all saved'}),'SDS-agency-drawings.csv')).includes('"Off origin"'));
+  assert.ok((await download(page.getByRole('button',{name:'Export all saved'}),'SDS-agency-drawings.csv')).includes('"Off origin","","","",""'));
   await card.getByRole('button',{name:/Saved/}).click();
   await click('Reset');await click('DWG files');
   await units.selectOption('unchecked');await count(unchecked.length);
@@ -249,6 +249,45 @@ try{
   assert.ok(csv.includes(checked.cad.sha256)&&csv.includes(checked.pdf)&&csv.includes(checked.cad.url));
   await card.first().getByRole('button',{name:/Saved/}).click();await count(0);
   await click('Reset');
+  const bellevue=rows.filter(r=>r.agency==='City of Bellevue');
+  assert.equal(bellevue.length,149);
+  assert.equal(bellevue.filter(r=>r.category==='Sign drawing').length,7);
+  for(const r of bellevue){
+    assert.ok(!['SL-121-1','BR-160-1','CW-110-1','SG-160-1'].includes(r.code));
+    assert.ok(r.pdf===r.url&&r.sourceUrl&&r.sheetHash&&r.cad.format==='DWG');
+  }
+  await agency.selectOption('City of Bellevue');await count(bellevue.length);
+  await click('DWG files');await units.selectOption('caution');await count(8);
+  await units.selectOption('');await type.selectOption('Sign drawing');await count(7);
+  await search.fill('SG-130-1');await count(1);
+  await fit(390);
+  await click('Reset');
+  const bundles=rows.filter(r=>r.members?.length);
+  assert.equal(bundles.length,2);
+  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,112);
+  for(const parent of bundles){
+    await click('Bay Area');await click('DWG archives');
+    await agency.selectOption(parent.agency);await count(1);
+    const box=card.locator('.wc-archive');
+    await box.locator('summary').click();
+    const listed=box.locator('div>a');
+    await listed.first().waitFor();
+    assert.deepEqual(await listed.evaluateAll(links=>links.map(a=>a.hash)),parent.members.map(m=>'#page='+m.page));
+    const csv=await download(box.getByRole('button',{name:'Export member list'}),'SDS-archive-members.csv');
+    assert.equal(csv.split('\r\n').length,parent.members.length+1);
+    for(const m of parent.members){
+      const line=csv.split('\r\n').find(s=>s.includes(m.sha256));
+      assert.ok(line.includes(parent.cad.sha256)&&line.includes(m.member.join(' / '))&&line.includes('#page='+m.page));
+    }
+    const m=parent.members.at(-1);
+    await box.locator('input').fill(m.code);
+    assert.equal(await listed.count(),1);
+    await fit(320);await fit(1440);
+    await click('Reset');await search.fill(m.member.at(-1));
+    assert.ok(await card.locator('.wc-archive').count());
+    await click('DWG files');await count(0);await click('Reset');
+  }
+  console.log('PASS Bellevue pairs and exclusions, archived drawing paths, page links, search and CSV');
   await search.fill('Dublin GSI-2D');await count(1);
   assert.equal(await card.first().getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
   assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),rows.find(x=>x.agency==='City of Dublin'&&x.code==='GSI-2D').cad.url);
@@ -288,6 +327,43 @@ try{
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
   await fit(320);
+  if(process.env.SDS_ARCHIVE_CHECKS){
+    const {createHash}=await import('node:crypto');
+    for(const file of JSON.parse(process.env.SDS_ARCHIVE_CHECKS)){
+      const sha=createHash('sha256').update(readFileSync(file)).digest('hex');
+      const parent=rows.find(r=>r.members?.some(m=>m.sha256===sha)||r.cad?.sha256===sha);
+      const entry=parent.members?.find(m=>m.sha256===sha);
+      const sheet=entry?parent.pdf.split('#')[0]+'#page='+entry.page:parent.pdf;
+      await upload.setInputFiles(file);
+      const hit=batch.locator('li');
+      await hit.getByText(/DWG matched/).waitFor();
+      assert.equal(await hit.locator('a').first().getAttribute('href'),sheet);
+      await hit.getByRole('button',{name:'Inspect DWG'}).click();
+      const dlg=page.locator('dialog.wc-inspector');
+      await dlg.getByText('Decoded drawing inventory',{exact:true}).waitFor({timeout:50000});
+      assert.equal(await dlg.getByText('Source sheet',{exact:true}).getAttribute('href'),sheet);
+      const hatch=(entry||parent.cad).hatchDigest;
+      assert.equal(await dlg.locator('.wc-hatch').count(),Number(Boolean(hatch)));
+      assert.equal(await dlg.getByText('Working DXF',{exact:true}).count(),1);
+      if(hatch){
+        const fixed=await downloadBinary(dlg.getByText('Working DXF',{exact:true}));
+        assert.equal(createHash('sha256').update(fixed).digest('hex'),hatch);
+      }
+      const original=await downloadBinary(dlg.getByText('Original DWG',{exact:true}));
+      assert.equal(createHash('sha256').update(original).digest('hex'),sha);
+      await page.keyboard.press('Escape');await dlg.waitFor({state:'detached'});
+      await click('Save matches (1)');await click('Seattle');
+      await click('Saved (1)');await count(1);
+      assert.equal(params().has('place'),false);
+      assert.equal(await card.locator('a.wc-download').getAttribute('href'),parent.cad.url);
+      await card.getByRole('button',{name:/Saved/}).click();await click('Reset');await click('Clear files');
+    }
+    async function downloadBinary(button){
+      const [file]=await Promise.all([page.waitForEvent('download'),button.click()]);
+      return readFileSync(await file.path());
+    }
+    console.log('PASS extracted DWG inspection, parent saves, original bytes and verified spline outputs');
+  }
   // Exercise the shipped codec, byte-preserving download and failure recovery.
   if(process.env.SDS_INSPECT){
     const {createHash}=await import('node:crypto');
