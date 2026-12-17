@@ -104,7 +104,7 @@ def scope_for(url):
         if path[1].startswith('caltrans-'): return 'Caltrans'
         if path[1].startswith('ladot-'): return 'LADOT'
     if path[0] == 'transit': return 'Transit operators'
-    if path[0] == 'regions': return 'Regional standards'
+    if path[0] in ('regions', 'states'): return 'Regional standards'
     if path[0] in CITIES: return 'Local cities'
     return SCOPES.get(path[0], 'Guides and references')
 
@@ -194,6 +194,14 @@ def build(root,lookup,details):
     options = PUBLIC/'sign-block-options.json'
     if options.is_file():
         index_sign_blocks(rows, json.loads(options.read_text()))
+    from build_state_pages import INDEX_PATH as WEST_INDEX_PATH, load_index as load_west_states, state_search_catalog_rows
+    if WEST_INDEX_PATH.is_file():
+        existing_by_url = {row[0]: row for row in rows}
+        for state_row in state_search_catalog_rows(load_west_states(WEST_INDEX_PATH)):
+            if state_row[0] in existing_by_url:
+                existing_by_url[state_row[0]][3] = list(dict.fromkeys([*existing_by_url[state_row[0]][3], *state_row[3]]))
+            else:
+                rows.append(state_row)
     save(PUBLIC/'search-catalog.json', rows)
     folder=PUBLIC/'collections'
     folder.mkdir(exist_ok=True)

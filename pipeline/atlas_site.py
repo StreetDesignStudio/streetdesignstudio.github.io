@@ -41,7 +41,8 @@ SECTIONS={
  'ca-mutcd':('California MUTCD','Caltrans · California MUTCD 2026','green'),
  'details':('Drawings and details','Find the drawing number, source publication, and all sheets in the set.','amber'),
  'transit':('Transit agencies','Select the operating agency and trace the boarding, vehicle, and street design requirements.','violet'),
- 'regions':('Agencies','State, federal, county, city and transit agencies, by county.','green'),
+ 'states':('States','California, Washington, and Oregon state DOT and municipal street design standards.','green'),
+ 'regions':('Agencies','California, Washington, and Oregon state, county, municipal, and transit agencies.','green'),
  'cities':('Municipal standards','Locate city standards and check the street jurisdiction for your project.','green'),
  'guides':('Design guides','Compare design guidance by publisher and application.','teal'),
  'bulletins':('Design bulletins and policy','Read the issuing agency, applicability, and related manual sections together.','blue'),
@@ -153,8 +154,10 @@ def prepare(root,look):
     save(Path('.standards/section-identity.json'),SECTIONS)
     # Keep county anchors from previous editions and route every issuer through its profile.
     directory=root/'regions/index.md';text=directory.read_text()
+    from build_state_pages import load_index as load_west_states, render_regions_states_section
+    states_block=render_regions_states_section(load_west_states())
     start=text.index('<div class="geobrowse">');end=text.index('<section class="county-group"',start)
-    text=text[:start]+('<p class="jurisdiction-intro">Browse by county or '+anchor(route('map'),'choose a city on the map')+'.</p>\n\n')+text[end:]
+    text=text[:start]+states_block+'\n\n'+('<p class="jurisdiction-intro">Browse Southern California by county or '+anchor(route('map'),'choose a city on the map')+'.</p>\n\n')+text[end:]
     for key,_,_,_,_ in editions:
         text=text.replace('"'+route('transit/'+key)+'"','"'+profiles[key]['home']+'"')
     for name,code in county_names.items():

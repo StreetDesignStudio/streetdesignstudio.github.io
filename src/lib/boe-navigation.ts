@@ -10,7 +10,7 @@ const manual = BASE + '/boe/street-design/';
 const directoryNames: Record<string, [string, string, string]> = JSON.parse(
   readFileSync('.standards/section-identity.json', 'utf8'));
 const operators: string[][] = JSON.parse(readFileSync('data/reference/transit-guides.json', 'utf8'));
-const directories = ['topics', 'guides', 'map', 'regions', 'signs', 'details', 'markings', 'cad', 'tools'];
+const directories = ['states', 'topics', 'guides', 'map', 'regions', 'signs', 'details', 'markings', 'cad', 'tools'];
 const pages: Record<string, Page> = JSON.parse(readFileSync('.standards/boe-navigation.json', 'utf8'));
 const children = new Map<string, string[]>();
 for (const [url, page] of Object.entries(pages)) {
@@ -32,6 +32,23 @@ const GUIDES = [
 
 function sectionLink(label: string, href: string, current: string): Entry {
   return { type: 'link', label, href, isCurrent: current === href, attrs: {}, badge: undefined };
+}
+
+function statesGroup(current: string): Group {
+  const stateLink = (label: string, href: string): Entry => ({
+    type: 'link',
+    label,
+    href,
+    isCurrent: current === href || (href !== BASE + '/states/' && current.startsWith(href)),
+    attrs: {},
+    badge: undefined,
+  });
+  return group('States', [
+    stateLink('All states', BASE + '/states/'),
+    stateLink('California', BASE + '/states/california/'),
+    stateLink('Washington', BASE + '/states/washington/'),
+    stateLink('Oregon', BASE + '/states/oregon/'),
+  ], false);
 }
 
 function sections(parent: string, current: string): Entry[] {
@@ -79,6 +96,9 @@ function collection(current: string, route: StarlightRouteData): Group | undefin
   const id = current.slice(BASE.length + 1).replace(/\/$/, '');
   const [section] = id.split('/');
   const index = sectionHome(section);
+  if (section === 'states') {
+    return undefined;
+  }
   if (current.startsWith(manual)) {
     return group('BOE Street Design Manual', [sectionLink('Manual index', manual, current), ...sections(manual, current)]);
   }
@@ -123,10 +143,12 @@ export const onRequest = defineRouteMiddleware(({ url, locals }) => {
   const current = url.pathname.replace(/\/?$/, '/');
   const route = locals.starlightRoute;
   const local = collection(current, route);
+  const states = statesGroup(current);
   const directory = directories
-    .filter(key => !(local?.entries.some(item => item.type === 'link' && item.href === BASE + '/' + key + '/')))
+    .filter(key => key !== 'states' && !(local?.entries.some(item => item.type === 'link' && item.href === BASE + '/' + key + '/')))
+    .filter(key => Boolean(directoryNames[key]))
     .map(key => sectionLink(directoryNames[key][0], BASE + '/' + key + '/', current));
-  route.sidebar = [...(local ? [local] : []), group('Browse standards', directory, Boolean(local))];
+  route.sidebar = [states, ...(local ? [local] : []), group('Browse standards', directory, Boolean(local))];
   // chapters of the California and federal MUTCD share titles; the browser tab and search results say which book
   const book = current.startsWith(BASE + '/ca-mutcd/') ? 'CA MUTCD' : current.startsWith(BASE + '/mutcd/') ? 'MUTCD' : '';
   if (book) {

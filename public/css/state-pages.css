@@ -1,0 +1,537 @@
+/* West Coast state hubs, agency catalogs, and all-state directory styling. */
+.state-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: var(--sl-color-gray-2);
+}
+.state-breadcrumb a {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.state-breadcrumb span[aria-hidden="true"] {
+  opacity: 0.65;
+}
+
+.state-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.4rem;
+}
+.sl-markdown-content .state-hub-grid > *,
+.sl-markdown-content .state-agency-grid > *,
+.sl-markdown-content .state-ca-collections > *,
+.sl-markdown-content .state-directory-grid > *,
+.sl-markdown-content .state-cat-nav > *,
+.sl-markdown-content .state-hub-links > *,
+.sl-markdown-content .state-source-links > * {
+  margin-top: 0;
+}
+.state-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.55rem;
+  background: var(--sl-color-bg);
+}
+.state-hub-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.state-hub-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.state-hub-card h2 a:hover,
+.state-hub-card h2 a:focus-visible {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+}
+.state-hub-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--sl-color-gray-2);
+}
+.state-hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--sl-color-text);
+}
+.state-hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: 0.86rem;
+}
+.state-hub-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.state-hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.state-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  background: var(--sl-color-bg-nav, var(--sl-color-bg));
+}
+.state-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.state-toolbar input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.35rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-size: 0.92rem;
+}
+.state-toolbar select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.35rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-size: 0.88rem;
+  max-width: 100%;
+}
+.state-toolbar button {
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.35rem;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.state-toolbar button:hover {
+  border-color: var(--sl-color-text-accent);
+}
+.state-filter-status {
+  font-size: 0.84rem;
+  color: var(--sl-color-gray-2);
+  font-weight: 600;
+}
+
+.state-agency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 1.4rem;
+}
+.state-agency-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.45rem;
+  background: var(--sl-color-bg);
+  text-decoration: none;
+  color: inherit;
+}
+.state-agency-card:hover,
+.state-agency-card:focus-visible {
+  border-color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+.state-agency-card strong {
+  color: var(--sl-color-text-accent);
+  font-size: 0.98rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.state-agency-card:hover strong {
+  text-decoration: underline;
+}
+.state-agency-meta-line {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.35;
+}
+.state-agency-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+}
+.state-badge {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sl-color-text);
+  background: var(--sl-color-bg-nav, transparent);
+}
+.state-badge-cad {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.state-ca-collections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem 0.9rem;
+  margin: 0.65rem 0 1.35rem;
+}
+.state-ca-collections a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 2px solid var(--sl-color-hairline);
+  text-decoration: none;
+  color: inherit;
+}
+.state-ca-collections a:hover,
+.state-ca-collections a:focus-visible {
+  border-color: var(--sl-color-text-accent);
+}
+.state-ca-collections a strong {
+  color: var(--sl-color-text-accent);
+  font-size: 0.92rem;
+}
+.state-ca-collections a span {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.35;
+}
+
+.state-agency-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  background: var(--sl-color-bg-nav, var(--sl-color-bg));
+  font-size: 0.9rem;
+}
+.state-agency-summary p {
+  margin: 0;
+  line-height: 1.45;
+}
+.state-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.88rem;
+}
+.state-source-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.state-cat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  margin: 0.65rem 0 1rem;
+}
+.state-cat-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.35rem;
+  text-decoration: none;
+  font-size: 0.84rem;
+  color: var(--sl-color-text);
+}
+.state-cat-nav a:hover,
+.state-cat-nav a:focus-visible {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.state-category-section {
+  margin: 1.25rem 0;
+}
+.state-category-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.22rem;
+}
+.state-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.sl-markdown-content table.state-records {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.9rem;
+  table-layout: auto;
+}
+table.state-records thead th {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 2px solid var(--sl-color-hairline);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--sl-color-gray-2);
+  white-space: nowrap;
+}
+table.state-records tbody td {
+  padding: 0.52rem 0.6rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  vertical-align: top;
+  line-height: 1.4;
+}
+table.state-records td.col-code {
+  font-family: var(--sl-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 1%;
+}
+table.state-records td.col-title {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+table.state-records td.col-edition {
+  font-size: 0.84rem;
+  color: var(--sl-color-gray-2);
+  white-space: nowrap;
+}
+table.state-records td.col-files {
+  white-space: nowrap;
+  width: 1%;
+}
+.state-file-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.state-file-link {
+  display: inline-block;
+  padding: 0.16rem 0.52rem;
+  border: 1px solid var(--sl-color-text-accent);
+  border-radius: 0.28rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sl-color-text-accent);
+  line-height: 1.35;
+}
+.state-file-link:hover,
+.state-file-link:focus-visible {
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-bg);
+}
+.state-file-link-cad {
+  border-color: var(--sl-color-gray-3, var(--sl-color-hairline));
+  color: var(--sl-color-text);
+}
+.state-file-link-cad:hover,
+.state-file-link-cad:focus-visible {
+  border-color: var(--sl-color-text-accent);
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-bg);
+}
+.state-extra-links {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-2);
+}
+.state-extra-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.state-note {
+  margin-top: 0.3rem;
+  padding: 0.35rem 0.55rem;
+  border-inline-start: 2px solid var(--sl-color-text-accent);
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.4;
+}
+.state-members {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+}
+.state-members summary {
+  cursor: pointer;
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+.state-members ul {
+  margin: 0.3rem 0 0;
+  padding-inline-start: 1.15rem;
+}
+.state-members li {
+  margin: 0.12rem 0;
+}
+
+/* All-state directory block inside /regions/ */
+.state-directory-overview {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  background: var(--sl-color-bg-nav, var(--sl-color-bg));
+}
+.state-directory-overview > h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.18rem;
+}
+.state-directory-overview > p {
+  margin: 0 0 0.65rem;
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-2);
+}
+.state-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+.state-directory-col {
+  min-width: 0;
+  padding-top: 0.45rem;
+  border-top: 2px solid var(--sl-color-hairline);
+}
+.state-directory-col h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+.state-directory-col h3 a {
+  text-decoration: none;
+  color: var(--sl-color-text-accent);
+}
+.state-directory-col h3 a:hover {
+  text-decoration: underline;
+}
+.state-directory-col .juris-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  margin: 0.25rem 0 0.4rem;
+}
+.state-directory-col .juris-list a {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.12rem 0;
+  margin: 0;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.state-directory-col details {
+  margin: 0.35rem 0 0;
+  border: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.state-directory-col details summary {
+  cursor: pointer;
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+.state-directory-col details ul {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.1rem;
+  columns: 1;
+}
+.state-directory-col details li {
+  margin: 0.15rem 0;
+}
+
+@media (max-width: 44rem) {
+  .state-toolbar {
+    padding: 0.6rem 0.65rem;
+  }
+  .state-toolbar label {
+    flex-basis: 100%;
+  }
+  .sl-markdown-content table.state-records,
+  table.state-records thead,
+  table.state-records tbody,
+  table.state-records tr,
+  table.state-records td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  table.state-records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table.state-records tbody tr {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  table.state-records tbody td {
+    border: 0;
+    padding: 0.12rem 0;
+    white-space: normal;
+    width: auto;
+    min-width: 0;
+  }
+  table.state-records td.col-code {
+    color: var(--sl-color-text-accent);
+    font-size: 0.86rem;
+  }
+  table.state-records td.col-title {
+    font-weight: 500;
+  }
+  table.state-records td.col-edition {
+    font-size: 0.8rem;
+  }
+  table.state-records td.col-files {
+    margin-top: 0.35rem;
+  }
+  .state-file-link {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.84rem;
+  }
+}

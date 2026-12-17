@@ -916,6 +916,16 @@ def apply_operations(repo, destination, manifest):
                 write(path, data)
             for path, expected in plan['removals'].items():
                 remove_generated(path, expected, 'illustrations')
+        elif kind == 'state_pages':
+            checked_source(repo, manifest, 'public/js/west-index.json')
+            checked_source(repo, manifest, 'public/css/state-pages.css')
+            checked_source(repo, manifest, 'public/js/state-pages.js')
+            module = release_module(repo, manifest, 'pipeline/build_state_pages.py', 'targeted_state_pages')
+            result = module.publish_targeted(repo, destination, write)
+            require(result['pages_written'] == operation['expected_pages'] and
+                    result['total_records'] == operation['expected_records'] and
+                    result['sidebar_updated'] >= operation.get('minimum_sidebar_pages', 1),
+                    'State pages output counts differ from the reviewed release')
         elif kind == 'reindex_pagefind':
             require(operation is operations[-1], 'Pagefind reindex must follow every content operation')
             config = json.loads(checked_source(repo, manifest, operation['source']).read_text())

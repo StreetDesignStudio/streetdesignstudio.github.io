@@ -35,9 +35,9 @@ pages = sorted(root.rglob('*.html'))
 if not pages: raise SystemExit('Build the site before checking links.')
 ids, refs = {}, defaultdict(set)
 remote_refs = defaultdict(set)
-# The map snapshot is a separate Pages project on this origin. Check its live
-# response instead of looking for its files inside the main site's build.
-separate_projects = ('/streetdesign-map-data/',)
+# The map snapshot and media shards are separate Pages projects on this origin.
+# Check their live responses instead of looking for their files inside dist/.
+separate_projects = ('/streetdesign-map-data/', '/streetdesign-media-1/', '/streetdesign-media-2/')
 for path in pages:
     source = base + path.relative_to(root).as_posix().removesuffix('index.html')
     body = path.read_text()

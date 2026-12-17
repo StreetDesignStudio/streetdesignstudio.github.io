@@ -1,0 +1,260 @@
+"""Unit tests for statewide West Coast Starlight pages, sidebar States group, and regions directory."""
+from __future__ import annotations
+
+from html import unescape
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'pipeline'))
+
+import build_state_pages as bsp
+
+
+DECLUTTER_BANNED = re.compile(
+    r'\bmanual pages? \d|\bshort link\b|Also published as|sheet\(s\)|Every page of every|'
+    r'\bindex entries\b|Searchable page text|Source and size evidence|checked by two independent|'
+    r'\b\d[\d,]* documents\b|\bOCR text\b|Plain-language digest|\bValues checked\b|'
+    r'Verified Digest|\bTODO\b|\bFIXME\b|\bsha-?256\b|\bchecksum\b|Site coverage'
+)
+
+
+def sample_starlight_shell() -> str:
+    return (
+        '<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz>'
+        '<head><meta charset="utf-8"/><title>How to use this site | Street Design Studio</title>'
+        '<link rel="canonical" href="https://streetdesignstudio.github.io/guide/"/>'
+        '<meta property="og:title" content="How to use this site"/>'
+        '<meta property="og:url" content="https://streetdesignstudio.github.io/guide/"/>'
+        '<meta property="og:description" content="Guide"/>'
+        '<meta name="description" content="Guide"/></head>'
+        '<body><header class="header"><div class="sss-header"><nav class="sss-topnav">'
+        '<details class="nav-menu studio-browse"><summary>Browse</summary><div class="nav-dropdown">'
+        '<a href="/regions/">City and agency directory</a></div></details></nav></div></header>'
+        '<nav class="sidebar" aria-label="Main"><sl-sidebar-pane id="starlight__sidebar">'
+        '<div class="sidebar-content"><sl-sidebar-state-persist>'
+        '<ul class="top-level" data-astro-cid-rmhv4bp6>'
+        '<li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6>'
+        '<summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6>'
+        '<span class="large" data-astro-cid-rmhv4bp6>How to use this site</span></span>'
+        '<svg class="caret" data-astro-cid-rmhv4bp6="true" data-astro-cid-hkc32dio><path d="M0 0"/></svg>'
+        '</summary><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6>'
+        '<a href="/guide/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>How to use this site</span></a>'
+        '</li></ul></details></li>'
+        '<li data-astro-cid-rmhv4bp6><details data-astro-cid-rmhv4bp6>'
+        '<summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6>'
+        '<span class="large" data-astro-cid-rmhv4bp6>Browse standards</span></span>'
+        '<svg class="caret" data-astro-cid-rmhv4bp6="true" data-astro-cid-hkc32dio><path d="M0 0"/></svg>'
+        '</summary><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6>'
+        '<a href="/regions/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Agencies</span></a>'
+        '</li></ul></details></li>'
+        '</ul><script aria-hidden="true"></script></sl-sidebar-state-persist></div></sl-sidebar-pane></nav>'
+        '<aside class="right-sidebar-container"></aside>'
+        '<main data-pagefind-body lang="en" dir="ltr">'
+        '<div class="content-panel" data-astro-cid-p><div class="sl-container" data-astro-cid-c>'
+        '<header class="section-heading" data-section-identity="Section index" data-tone="blue">'
+        '<div class="page-title-row"><h1 id="_top" data-astro-cid-h>How to use this site</h1></div>'
+        '<p>Guide intro.</p></header></div></div>'
+        '<div class="content-panel" data-astro-cid-p><div class="sl-container" data-astro-cid-c>'
+        '<div class="sl-markdown-content"><p>Body</p></div>'
+        '<footer class="sl-flex"><div class="meta sl-flex"></div></footer></div></div>'
+        '</main></body></html>'
+    )
+
+
+def sample_regions_html() -> str:
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>'
+        '<title>Agencies by county | Street Design Studio</title></head>'
+        '<body><header class="header"><a href="/regions/">City and agency directory</a></header>'
+        '<main data-pagefind-body><div class="content-panel"><div class="sl-container">'
+        '<header class="section-heading" data-section-identity="Section index" data-tone="green">'
+        '<div class="page-title-row"><h1 id="_top">Agencies by county</h1></div>'
+        '<p>State, federal, county, city and transit agencies, by county.</p></header>'
+        '</div></div><div class="content-panel"><div class="sl-container"><div class="sl-markdown-content">'
+        '<p class="jurisdiction-intro">Browse by county or <a href="/map/">choose a city on the map</a>.</p>'
+        '<div class="county-directory"><section class="county-group" id="county-los-angeles">'
+        '<h2>Los Angeles County</h2><div class="juris-list">'
+        '<a href="/regions/ladot/">LADOT</a><a href="/regions/la-boe/">LA BOE</a>'
+        '</div></section></div></div></div></div></main></body></html>'
+    )
+
+
+class StatePagesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = json.loads((ROOT / bsp.INDEX_PATH).read_text(encoding='utf-8'))
+        cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
+
+    def test_index_counts_and_unique_agency_routes(self):
+        self.assertEqual(self.model['total_records'], 7498)
+        by_code = {s['code']: s for s in self.model['states']}
+        self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
+        self.assertEqual(by_code['CA']['agency_count'], 58)
+        self.assertEqual(by_code['CA']['record_count'], 2903)
+        self.assertEqual(by_code['WA']['agency_count'], 13)
+        self.assertEqual(by_code['WA']['record_count'], 3185)
+        self.assertEqual(by_code['OR']['agency_count'], 7)
+        self.assertEqual(by_code['OR']['record_count'], 1410)
+        self.assertEqual(self.model['total_agencies'], 78)
+        self.assertEqual(self.model['total_pages'], 82)
+
+        routes = [a['route'] for s in self.model['states'] for a in s['agencies']]
+        self.assertEqual(len(routes), len(set(routes)))
+        for expected in (
+            '/states/washington/city-of-seattle/',
+            '/states/oregon/pbot/',
+            '/states/oregon/odot/',
+            '/states/california/oakland/',
+            '/states/california/city-of-sacramento/',
+            '/states/california/caltrans/',
+        ):
+            self.assertIn(expected, routes)
+
+    def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
+        allowed_external = set()
+        for r in self.raw:
+            for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments'):
+                val = r.get(key)
+                if isinstance(val, str) and val.startswith(('http://', 'https://')):
+                    allowed_external.add(val)
+            cad = r.get('cad')
+            if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
+                allowed_external.add(cad['url'])
+
+        with tempfile.TemporaryDirectory(prefix='sds-state-md-') as tmp:
+            docs_root = Path(tmp)
+            bsp.build_markdown(docs_root, ROOT / bsp.INDEX_PATH)
+            md_files = sorted((docs_root / 'states').rglob('*.md'))
+            self.assertEqual(len(md_files), 82)
+            self.assertTrue((docs_root / 'states/index.md').is_file())
+            self.assertTrue((docs_root / 'states/california/index.md').is_file())
+            self.assertTrue((docs_root / 'states/washington/index.md').is_file())
+            self.assertTrue((docs_root / 'states/oregon/index.md').is_file())
+
+            # California links to preserved LA collections without moving them.
+            ca_text = (docs_root / 'states/california/index.md').read_text(encoding='utf-8')
+            for la_route in ('/regions/ladot/', '/regions/la-boe/', '/boe/street-design/', '/cities/', '/ca-mutcd/', '/caltrans/standard-plans-2026/'):
+                self.assertIn(f'href="{la_route}"', ca_text)
+
+            # Spot-check Des Moines contextNote, ODOT DGN, Seattle archive members & amendments, Oakland & Sacramento PDFs.
+            dm = (docs_root / 'states/washington/city-of-des-moines/index.md').read_text(encoding='utf-8')
+            self.assertIn('DM.E2.2', dm)
+            self.assertIn('Native AutoCAD insertion, plot and save/reopen are NOT RUN.', dm)
+            odot = (docs_root / 'states/oregon/odot/index.md').read_text(encoding='utf-8')
+            self.assertIn('TM200', odot)
+            self.assertIn('>DGN<', odot)
+            seattle = (docs_root / 'states/washington/city-of-seattle/index.md').read_text(encoding='utf-8')
+            self.assertIn('Amendment summary', seattle)
+            self.assertIn('Archive contents (', seattle)
+            oakland = (docs_root / 'states/california/oakland/index.md').read_text(encoding='utf-8')
+            self.assertIn('>PDF<', oakland)
+            sacramento = (docs_root / 'states/california/city-of-sacramento/index.md').read_text(encoding='utf-8')
+            self.assertIn('March 2025', sacramento)
+
+            # Verify zero invented external URLs and zero declutter banned strings.
+            for md in md_files:
+                text = md.read_text(encoding='utf-8')
+                body = text.split('---', 2)[2]
+                visible = re.sub(r'<[^>]+>', ' ', body)
+                self.assertIsNone(DECLUTTER_BANNED.search(visible), f'Declutter violation in {md}: {DECLUTTER_BANNED.search(visible)}')
+                for href in re.findall(r'href="(https?://[^"]+)"', body):
+                    self.assertIn(unescape(href), allowed_external, f'Unlisted external URL in {md}: {href}')
+
+    def test_sidebar_config_and_regions_source(self):
+        astro_cfg = (ROOT / 'astro.config.mjs').read_text(encoding='utf-8')
+        self.assertIn("label: 'States'", astro_cfg)
+        for link in ("'/states/'", "'/states/california/'", "'/states/washington/'", "'/states/oregon/'"):
+            self.assertIn(link, astro_cfg)
+        for existing in ("'/regions/'", "'/regions/ladot/'", "'/regions/la-boe/'", "'/cities/'"):
+            self.assertIn(existing, astro_cfg)
+
+        boe_nav = (ROOT / 'src/lib/boe-navigation.ts').read_text(encoding='utf-8')
+        self.assertIn("group('States'", boe_nav)
+        self.assertIn("'/states/california/'", boe_nav)
+        self.assertIn("'/states/washington/'", boe_nav)
+        self.assertIn("'/states/oregon/'", boe_nav)
+
+        header = (ROOT / 'src/components/Header.astro').read_text(encoding='utf-8')
+        self.assertIn("['West Coast states','states']", header)
+
+        regions_md = (ROOT / 'src/content/docs/regions/index.md').read_text(encoding='utf-8')
+        self.assertNotIn('Southern California standards by county', regions_md)
+        for link in ('(/states/)', '(/states/california/)', '(/states/washington/)', '(/states/oregon/)', '(/regions/ladot/)', '(/regions/la-boe/)'):
+            self.assertIn(link, regions_md)
+
+    def test_targeted_html_publish_generates_valid_pages_and_sidebar(self):
+        with tempfile.TemporaryDirectory(prefix='sds-state-html-') as tmp:
+            dist = Path(tmp)
+            (dist / 'guide').mkdir(parents=True)
+            (dist / 'guide/index.html').write_text(sample_starlight_shell(), encoding='utf-8')
+            (dist / 'regions').mkdir(parents=True)
+            (dist / 'regions/index.html').write_text(sample_regions_html(), encoding='utf-8')
+            (dist / 'data').mkdir(parents=True)
+            baseline_catalog = [['/bulletins/lane-widths/', 'Lane width comparison', 'Guides and references', ['lane width']]]
+            (dist / 'data/search-catalog.json').write_text(json.dumps(baseline_catalog), encoding='utf-8')
+
+            written = {}
+
+            def write(rel: str, data: bytes):
+                target = dist / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+                written[rel] = data
+
+            result = bsp.publish_targeted(ROOT, dist, write)
+            self.assertEqual(result['pages_written'], 82)
+            self.assertEqual(result['total_records'], 7498)
+            self.assertEqual(result['sidebar_updated'], 1)
+
+            # Verify existing guide/index.html got the top-level States sidebar group.
+            guide_html = (dist / 'guide/index.html').read_text(encoding='utf-8')
+            self.assertIn(bsp.STATES_MARKER, guide_html)
+            self.assertIn('>States<', guide_html)
+            self.assertIn('href="/states/washington/"', guide_html)
+            self.assertIn('href="/states/oregon/"', guide_html)
+            self.assertIn('href="/states/california/"', guide_html)
+            # Idempotent sidebar injection.
+            self.assertEqual(bsp.inject_states_sidebar(guide_html, '/guide/'), guide_html)
+
+            # Verify /regions/index.html keeps LA links and adds all-state directory.
+            regions_html = (dist / 'regions/index.html').read_text(encoding='utf-8')
+            self.assertIn('href="/regions/ladot/"', regions_html)
+            self.assertIn('href="/regions/la-boe/"', regions_html)
+            self.assertIn('href="/states/washington/"', regions_html)
+            self.assertIn('href="/states/oregon/"', regions_html)
+            self.assertIn('href="/states/california/"', regions_html)
+            self.assertIn('href="/states/washington/city-of-seattle/"', regions_html)
+            self.assertIn('href="/states/oregon/pbot/"', regions_html)
+
+            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 82 state pages.
+            for page in sorted((dist / 'states').rglob('index.html')):
+                text = page.read_text(encoding='utf-8')
+                main = re.search(r'<main.*?</main>', text, re.S)
+                self.assertIsNotNone(main, str(page))
+                levels = [int(n) for n in re.findall(r'<h([1-6])[\s>]', main.group(0))]
+                self.assertEqual(levels.count(1), 1, f'Expected 1 h1 in {page}')
+                prev = 1
+                for lv in levels:
+                    self.assertLessEqual(lv, prev + 1, f'Heading skip h{prev}->h{lv} in {page}')
+                    prev = lv
+                self.assertIn('data-pagefind-body', text)
+                self.assertIn(bsp.STATES_MARKER, text)
+
+            # Verify search-catalog.json preserved baseline index 0 and appended all 82 state/agency routes.
+            merged = json.loads((dist / 'data/search-catalog.json').read_text(encoding='utf-8'))
+            self.assertEqual(merged[0], baseline_catalog[0])
+            self.assertEqual(len(merged), 1 + 82)
+            urls = {row[0] for row in merged}
+            self.assertIn('/states/washington/city-of-seattle/', urls)
+            self.assertIn('/states/oregon/pbot/', urls)
+            self.assertIn('/states/california/oakland/', urls)
+            self.assertIn('/states/california/city-of-sacramento/', urls)
+
+
+if __name__ == '__main__':
+    unittest.main()

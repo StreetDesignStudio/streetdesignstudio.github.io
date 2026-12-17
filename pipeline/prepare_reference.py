@@ -241,6 +241,8 @@ from studio_illustrations import build as build_studio_illustrations
 build_studio_illustrations(root)
 from burbank_cad.site import build as build_burbank_cad_pages
 build_burbank_cad_pages(root)     # Preserve CAD links after reference-page transforms.
+from build_state_pages import build_markdown as build_state_pages
+build_state_pages(root, lookup=look)
 from search_catalog import build as build_search_catalog
 build_search_catalog(root, look, current_details)
 from search_embeddings import build as build_search_embeddings
