@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=62fb97e1ac48';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=5efe8cae40f4';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
@@ -86,7 +86,7 @@
     ['Sign library','/signs/','Look up a sign face, dimensions and governing sections.','signs'],
     ['CAD blocks','/cad/','Download individual DWGs or complete drawing libraries.','blocks'],
     ['Legend creator','/signs/?legend=1','Select signs and export a plan legend to DWG or PDF.','legend'],
-    palettes,dynamic,lisp,design,west];
+    palettes,dynamic,lisp,design,['Agency CAD','/guides/?west=1&files=dwg','Check the PDF, download the original DWG or DGN and verify its contents.','west']];
   const cadCards=[...categories,palettes,dynamic,lisp,workspace,design,
     ['Custom palette','/signs/cad/?palette=1','Select only the blocks you need for your AutoCAD palette.','custom']];
   const refs=[['California MUTCD','/ca-mutcd/'],['Federal MUTCD','/mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['LADOT','/regions/ladot/'],['LA BOE','/regions/la-boe/']];
@@ -277,7 +277,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=3678b9ea40d8';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=a57aa4b8ef8b';document.head.append(script);
       return;
     }
     if(path==='/guides/'){

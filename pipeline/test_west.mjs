@@ -109,6 +109,36 @@ try{
   await card.first().waitFor();
   assert.equal(await agency.inputValue(),'San José');
   assert.equal(await search.inputValue(),'San José R1');
+  await click('Reset');
+  await click('DWG files');
+  await count(rows.filter(r=>r.cad&&r.cad.format!=='DGN').length);
+  for(const a of ['Campbell','King County','City of Beaverton']){
+    await agency.selectOption(a);
+    await count(rows.filter(r=>r.agency===a&&r.cad&&r.cad.format!=='DGN').length);
+    await fit(360);
+  }
+  await agency.selectOption('King County');
+  await search.fill('2-001');
+  const checked=rows.find(r=>r.agency==='King County'&&r.code==='2-001');
+  assert.equal(await card.first().locator('a.wc-download').getAttribute('href'),checked.cad.url);
+  assert.equal(await card.first().locator('a').first().getAttribute('href'),checked.pdf);
+  await card.first().locator('summary').click();
+  const picker=card.first().locator('input[type=file]');
+  await picker.setInputFiles({name:'wrong.dwg',mimeType:'application/octet-stream',buffer:Buffer.from('AC1027')});
+  await card.first().getByText(/Different file/).waitFor();
+  if(process.env.SDS_DWG_SAMPLE){
+    await picker.setInputFiles(process.env.SDS_DWG_SAMPLE);
+    await card.first().getByText(/Exact match/).waitFor();
+  }
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await page.reload();await card.first().waitFor();await click('Saved (1)');await count(1);
+  const downloaded=page.waitForEvent('download');await click('Export saved list');
+  const csv=readFileSync(await (await downloaded).path(),'utf8');
+  assert.ok(csv.includes(checked.cad.sha256)&&csv.includes(checked.pdf)&&csv.includes(checked.cad.url));
+  await card.first().getByRole('button',{name:/Saved/}).click();await count(0);
+  await click('Reset');await click('DGN files');
+  await count(rows.filter(r=>r.cad?.format==='DGN').length);
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DGN ↗');
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
   console.log('PASS West Coast',rows.length,'records, retry, pagination, agency filters, Seattle 616, San José, URL restore, source links, 320/360/1440 px');
