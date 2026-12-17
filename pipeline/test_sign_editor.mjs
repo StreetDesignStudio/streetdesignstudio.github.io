@@ -37,7 +37,7 @@ try{
     await field('type').selectOption(type);
     assert.equal((await labels()).at(-1),last);
   }
-  await d.locator('summary').first().click();
+  await d.getByText('Layout and lettering',{exact:true}).click();
   await field('panel').selectOption('SF1');
   assert.equal(await field('width').inputValue(),'48');
   assert.equal(await field('height').inputValue(),'18');
@@ -107,7 +107,11 @@ try{
   await d.getByText('Opened draft.json').waitFor();
   assert.equal((await download('svg')).toString(),svg);
   const bad=JSON.parse(project);
-  bad.settings.width='999999';
+  const legacy={format:'SDS-sign-v1',type:bad.panels[0].type,settings:bad.panels[0].settings};
+  await input.setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});
+  await d.getByText('Opened legacy.json').waitFor();
+  assert.equal((await download('svg')).toString(),svg);
+  bad.panels[0].settings.width='999999';
   await input.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});
   await d.getByText(/Cannot open/).waitFor();
   assert.equal((await download('svg')).toString(),svg);
@@ -166,8 +170,48 @@ try{
   assert.equal((await download('svg')).toString(),outlined);
   await text.fill('');assert(await d.locator('[data-export=dwg]').isDisabled());
   await field('reset').click();assert.equal((await labels())[0],'NO PARKING');
+  await d.getByText('Panel schedule',{exact:true}).click();
+  await field('panel-name').fill('  =SUM(A1), "Main"');
+  await field('quantity').fill('3');
+  await text.fill('+Test\nA,B');
+  await field('duplicate').click();
+  await field('panel-name').fill('@Second');
+  await field('type').selectOption('Street name');
+  await field('quantity').fill('2');
+  await text.fill('Soto St');
+  assert((await field('totals').textContent()).includes('5 panels · 10.50 ft²'));
+  const [csvFile]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
+  const csv=readFileSync(await csvFile.path(),'utf8');
+  assert(csv.includes('"\'  =SUM(A1), ""Main"""')&&csv.includes('"\'@Second"')&&csv.includes('"\'+'+'Test / A,B"'));
+  assert(csv.includes('"Project total","","","","",5,"",10.5'));
+  for(const q of ['0','1.5','10000']){
+    await field('quantity').fill(q);
+    assert(await field('csv').isDisabled()&&await field('save').isDisabled());
+  }
+  await field('quantity').fill('2');
+  const [multi]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  const collection=readFileSync(await multi.path());
+  await field('picker').selectOption('0');
+  assert.equal(await text.inputValue(),'+Test\nA,B');
+  await field('remove').click();
+  assert.equal(await text.inputValue(),'Soto St');
+  await field('undo').click();
+  assert.equal(await field('quantity').inputValue(),'3');
+  await input.setInputFiles({name:'collection.json',mimeType:'application/json',buffer:collection});
+  await d.getByText('Opened collection.json').waitFor();
+  assert.equal(await text.inputValue(),'Soto St');
+  assert.equal(await field('picker').inputValue(),'1');
+  const broken=JSON.parse(collection);
+  broken.panels[0].quantity=0;
+  await input.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(broken))});
+  await d.getByText(/Cannot open/).waitFor();
+  assert.equal(await text.inputValue(),'Soto St');
+  await field('picker').selectOption('0');
+  assert.equal(await field('quantity').inputValue(),'3');
+  await page.setViewportSize({width:320,height:568});
+  assert(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await page.keyboard.press('Escape');
   await page.locator('[data-sign-editor]').click();await d.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS six FHWA series, unsupported character and network recovery, proof paths, editable DWG, sign editor gate, 5 presets, draft retention, 5 viewports, SVG, inch DXF and decoded AC1015 DWG text and outlines.');
+  console.log('PASS multi-panel projects, CSV escaping and area totals, old projects, six FHWA series, unsupported character and network recovery, proof paths, editable DWG, sign editor gate, 5 presets, draft retention, 5 viewports, SVG, inch DXF and decoded AC1015 DWG text and outlines.');
 }finally{await browser.close();}

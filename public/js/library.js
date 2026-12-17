@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=5cd533696321';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=62fb97e1ac48';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
@@ -305,7 +305,7 @@
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('signs')+'Compare signs</a>');
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=f8a3b9198b58','/js/sign-editor.js?v=b69f4653ac6d');
+        enhance('/js/sign-editor.css?v=494e2d75add8','/js/sign-editor.js?v=85878329a943');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }

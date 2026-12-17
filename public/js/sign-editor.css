@@ -77,3 +77,9 @@
 #se-dialog .se-x{width:var(--se-w);left:50%;top:calc(50% - var(--se-h)/2 - 15px);transform:translate(-50%,-50%)}
 #se-dialog .se-y{width:var(--se-h);left:calc(50% - var(--se-w)/2 - 15px);top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
 #se-dialog .se-proof{position:absolute;width:1px;height:1px;border:0;clip-path:inset(50%)}
+
+#se-dialog .se-panel-fields{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;padding-top:8px}
+#se-dialog .se-buttons{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#se-dialog .se-buttons button{font-size:13px;padding:6px}
+#se-dialog [data-totals]{font-size:14px;font-weight:600;color:#00574a;margin:5px 0}
+#se-dialog [data-panel-name]:invalid,#se-dialog [data-quantity]:invalid{border-color:#ad202e}

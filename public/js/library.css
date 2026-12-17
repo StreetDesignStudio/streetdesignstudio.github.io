@@ -421,3 +421,5 @@ html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-mute
 .sds-west #west-sources .wc-results{padding:0 10px}
 .sds-west #west-sources nav button{padding:6px 8px;font-size:14px}
 }
+
+#block-cart .bc-signs .bc-palette-row{display:flex;align-items:center;gap:8px;min-height:40px}#block-cart .bc-palette-row .bc-name{flex:1;overflow-wrap:anywhere}#block-cart .bc-palette-row button{min-width:40px;min-height:40px}

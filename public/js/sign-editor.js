@@ -13,6 +13,10 @@
     '<label>Sign type<select data-type></select></label><div class="se-grid" data-presets></div>'+
     '<label>Sign text<textarea rows="4" spellcheck="false" maxlength="400" aria-describedby="se-hint"></textarea></label>'+
     '<p id="se-hint">Up to eight lines. <button data-add>Add line</button></p>'+
+    '<details data-schedule><summary>Panel schedule</summary>'+
+    '<label>Current panel<select data-picker></select></label><div class="se-panel-fields"><label>Panel name<input data-panel-name maxlength="80" value="Panel 1" required></label><label>Quantity<input data-quantity type="number" min="1" max="9999" step="1" value="1" required></label></div>'+
+    '<p data-totals aria-live="polite"></p><div class="se-buttons"><button data-duplicate>Add a copy</button><button data-remove>Remove</button><button data-undo hidden>Undo removal</button><button data-csv>Schedule CSV</button></div>'+
+    '<p>Edits update the selected panel. Add a copy for a new design. Areas use full width × height. Save project includes every row.</p></details>'+
     '<details><summary>Layout and lettering</summary><div class="se-grid">'+
     '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
     '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
@@ -134,7 +138,7 @@
     if(loading)return;
     loading=true;failed=false;
     try{
-      const response=await fetch('/js/sign-alphabets.json?v=7dce3fd44a23');
+      const response=await fetch('/js/sign-alphabets.json?v=9e9a3c16');
       if(!response.ok)throw Error();
       const data=await response.json();
       if(data.unitsPerCap!==1000||!['B','C','D','E','EM','F'].every(key=>{
@@ -208,7 +212,7 @@
     stage.replaceChildren();stage.classList.remove('se-measured');
     field('size').textContent='';
     design=null;
-    if(problem){stage.textContent=problem;return;}
+    if(problem){stage.textContent=problem;summary();return;}
     const [ink,background]=colors[s.color], unit=Math.min(w,h), margin=unit*s.margin/100;
     const weights=lines.map((_,i)=>s.layout==='first'&&i===0?1.6:s.layout==='last'&&i===lines.length-1?2.4:1);
     const rowHeight=(h-2*margin)/weights.reduce((a,b)=>a+b,0);
@@ -255,6 +259,7 @@
     }
     field('size').textContent=w+' × '+h+' in';
     design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,svg:new XMLSerializer().serializeToString(svg),name:'SDS-concept-'+type.value.replace(' ','-').toLowerCase()};
+    summary();
   }
 
   // Model space in inches, origin at the lower left. TEXT uses two-point Fit
@@ -322,38 +327,125 @@
   };
   const input=$('input[type=file]');
   field('open').onclick=()=>input.click();
-  field('save').onclick=()=>{
-    if(!design)return;
-    const project=JSON.stringify({format:'SDS-sign-v1',type:type.value,settings:save()},null,2);
-    const url=URL.createObjectURL(new Blob([project],{type:'application/json'}));
-    const a=document.createElement('a');
-    a.href=url;a.download=design.name+'.json';a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-    status.textContent='Project saved. Use Open to edit this sign again.';
+  // Each panel has an independent type and draft. Dimensions are nominal face sizes.
+  const panelName=field('panel-name'), quantity=field('quantity'), picker=field('picker');
+  let collection=[], active=0, removed;
+  const faceArea=entry=>Number(entry.settings.width)*Number(entry.settings.height)/144;
+  const area=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function summary(){
+    const saved={name:panelName.value,quantity:Number(quantity.value),type:type.value,settings:save()};
+    collection[active]=saved;
+    const valid=Boolean(design&&saved.name.trim()&&saved.quantity&&quantity.validity.valid);
+    picker.disabled=field('save').disabled=field('csv').disabled=field('duplicate').disabled=!valid;
+    field('remove').disabled=collection.length===1;
+    field('undo').hidden=!removed;
+    field('undo').disabled=!valid;
+    picker.replaceChildren();
+    let total=0,count=0;
+    collection.forEach((entry,i)=>{
+      const sq=faceArea(entry)*entry.quantity;
+      total+=sq;count+=entry.quantity;
+      picker.add(new Option((i+1)+'. '+entry.name+' · '+entry.quantity+' × '+entry.settings.width+' × '+entry.settings.height+' in',String(i)));
+    });
+    picker.selectedIndex=active;
+    field('totals').textContent=valid?
+      area(faceArea(saved))+' ft² each · '+area(faceArea(saved)*saved.quantity)+' ft² this row. Project total '+count+' panel'+(count===1?'':'s')+' · '+area(total)+' ft².':
+      !saved.name.trim()?'Enter a panel name.':!saved.quantity||!quantity.validity.valid?'Enter a whole quantity from 1 to 9,999.':'Complete this sign to update totals.';
+  }
+  function activate(index){
+    const entry=collection[index];
+    active=index;panelName.value=entry.name;quantity.value=entry.quantity;
+    drafts.clear();type.value=entry.type;drafts.set(type.value,entry.settings);load();
+  }
+  panelName.oninput=quantity.oninput=summary;
+  picker.onchange=()=>activate(picker.selectedIndex);
+  field('duplicate').onclick=()=>{
+    const entry=structuredClone(collection[active]);
+    entry.name='Panel '+(collection.length+1);entry.quantity=1;
+    collection.push(entry);activate(collection.length-1);
+    panelName.focus();panelName.select();
   };
+  field('remove').onclick=()=>{
+    if(collection.length<2)return;
+    removed={index:active,item:collection.splice(active,1)[0]};
+    activate(Math.min(active,collection.length-1));
+  };
+  field('undo').onclick=()=>{
+    if(!removed)return;
+    const {index,item}=removed;removed=null;
+    collection.splice(index,0,item);activate(index);
+  };
+  function saveFile(content,mime,name){
+    const url=URL.createObjectURL(new Blob([content],{type:mime}));
+    const a=document.createElement('a');
+    a.href=url;a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  function csvCell(value){
+    if(typeof value==='number')return String(value);
+    // Quoting alone does not prevent spreadsheet formula evaluation.
+    const unsafe=/^[\s\p{Cf}\p{Cc}]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(value);
+    return '"'+(unsafe?"'":'')+value.replaceAll('"','""')+'"';
+  }
+  field('csv').onclick=()=>{
+    const rows=[['Panel','Sign type','Text','Width (in)','Height (in)','Quantity','Each (sq ft)','Total (sq ft)','Color','Lettering','Size reference','Status']];
+    let total=0,count=0;
+    for(const entry of collection){
+      const s=entry.settings, each=faceArea(entry);
+      const words=s.text.split('\n').map(str=>str.trim().replace(/\s+/g,' ')).join(' / ');
+      const basic=['400','700'].includes(s.font);
+      const legend=s.caps?words.toUpperCase():words;
+      rows.push([entry.name,entry.type,basic?legend:legend.replaceAll('–','-'),+s.width,+s.height,entry.quantity,
+        round(each),round(each*entry.quantity),s.color,basic?(s.font==='400'?'Arial regular':'Arial bold'):'FHWA '+s.font,
+        s.ref?'SFMTA '+s.ref:'','Unverified concept']);
+      count+=entry.quantity;total+=each*entry.quantity;
+    }
+    rows.push(['Project total','','','','',count,'',round(total),'','','','Nominal rectangular area']);
+    saveFile('\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8','SDS-panel-schedule.csv');
+    status.textContent='Prepared panel schedule CSV.';
+  };
+  field('save').onclick=()=>{
+    const project=JSON.stringify({format:'SDS-sign-v2',active,panels:collection});
+    saveFile(project,'application/json','SDS-sign-project.json');
+    status.textContent='Project saved. Use Open to edit all panels again.';
+  };
+  function validatePanel(entry){
+    const s=entry.settings;
+    if(typeof entry.name!=='string'||!entry.name.trim()||entry.name.length>80||/[\x00-\x1f]/.test(entry.name)
+      ||!Number.isInteger(entry.quantity)||entry.quantity<1||entry.quantity>9999
+      ||typeof entry.type!=='string'||!Object.hasOwn(templates,entry.type)
+      ||typeof s.text!=='string'||!s.text.trim()||s.text.length>400||/[\x00-\x08\x0b-\x1f]/.test(s.text)
+      ||s.text.split('\n').length>8||s.text.split('\n').some(line=>line.trim().replace(/\s+/g,' ').length>80))throw Error();
+    s.radius??='0';
+    if(+s.radius>Math.min(+s.width,+s.height)/2)throw Error();
+    if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(!['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)))))throw Error();
+    if(s.ref&&!sizes.some(([code,,w,h])=>code===s.ref&&w===+s.width&&h===+s.height))throw Error();
+    for(const key of settings){
+      const control=field(key).cloneNode(true);
+      if(control.type==='checkbox'){
+        if(typeof s[key]!=='boolean')throw Error();
+      }else{
+        control.value=s[key];
+        if(!control.value||control.value!==s[key]||!control.validity.valid)throw Error();
+      }
+    }
+    return {type:entry.type,name:entry.name,quantity:entry.quantity,settings:s};
+  }
   input.onchange=async()=>{
     const file=input.files[0];input.value='';
     if(!file)return;
     try{
-      if(file.size>32768)throw Error();
-      const project=JSON.parse(await file.text()), s=project.settings;
-      if(project.format!=='SDS-sign-v1'||typeof project.type!=='string'||!Object.hasOwn(templates,project.type)
-        ||typeof s.text!=='string'||!s.text.trim()||s.text.length>400||/[\x00-\x08\x0b-\x1f]/.test(s.text)
-        ||s.text.split('\n').length>8||s.text.split('\n').some(line=>line.trim().length>80))throw Error();
-      s.radius??='0';
-      if(+s.radius>Math.min(+s.width,+s.height)/2)throw Error();
-      if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(!['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)))))throw Error();
-      // Validate on detached controls first. A malformed project cannot replace a draft.
-      for(const key of settings){
-        const control=field(key).cloneNode(true);
-        if(control.type==='checkbox'){
-          if(typeof s[key]!=='boolean')throw Error();
-        }else{
-          control.value=s[key];
-          if(!control.value||control.value!==s[key]||!control.validity.valid)throw Error();
-        }
-      }
-      type.value=project.type;drafts.set(project.type,s);load();
+      if(file.size>8*1024*1024)throw Error();
+      const project=JSON.parse(await file.text());
+      const old=project.format==='SDS-sign-v1';
+      if(!old&&project.format!=='SDS-sign-v2')throw Error();
+      const selected=old?0:project.active;
+      const panels=old?[{...project,name:'Panel 1',quantity:1}]:project.panels;
+      if(!Array.isArray(panels)||!Number.isInteger(selected)||!panels[selected])throw Error();
+      // Validate the complete collection before replacing any live draft.
+      const parsed=panels.map(validatePanel);
+      collection=parsed;removed=null;activate(selected);
+      field('schedule').open=parsed.length>1;
       status.textContent='Opened '+file.name;
     }catch{status.textContent='Cannot open this file. Choose an SDS sign project (.json).';}
   };

@@ -69,9 +69,9 @@
       return new Map((await response.json()).map(r => [r.id, r]));
     }).catch(error => { signCatalog = undefined; throw error; });
   }
-  function signEntry(id, i) {
+  function signEntry(id, i, tag = 'li') {
     const label = signLabels.get(id);
-    const entry = el('li', {text: label || 'Loading sign drawing…'});
+    const entry = el(tag, {text: label || 'Loading sign drawing…'});
     if (!label) signRecords().then(records => {
       const r = records.get(id);
       entry.textContent = r?.blockName ? [r.blockName, r.name].filter(Boolean).join(' · ')
@@ -276,7 +276,32 @@
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeCart(); });
 
+  function paletteRow(id, i, manualIds, sheetIds) {
+    if (!customPalette) return signEntry(id, i);
+    const row = el('li', {class:'bc-palette-row'});
+    const text = signEntry(id, i, 'span');
+    text.className = 'bc-name';
+    row.append(text);
+    if (sheetIds.has(id)) row.append(el('small', {text:'Imported sheet'}));
+    if (manualIds.has(id)) row.append(el('button', {type:'button', class:'bc-remove', disabled:busy,
+      'aria-label':'Remove manual sign ' + (i+1), onclick:() => {
+        if (busy) return;
+        try {
+          const stored = localStorage.getItem(signKey);
+          const groups = window.SSSSignCart || stored === null ? signGroups() : JSON.parse(stored);
+          const next = groups.map(g => g.sheetId === '@manual' ? {...g, records:g.records.filter(r => (typeof r === 'string' ? r : r.id) !== id)} : g);
+          if (window.SSSSignCart) window.SSSSignCart.restoreProject(next);
+          else localStorage.setItem(signKey, JSON.stringify(next));
+          status.textContent = sheetIds.has(id) ? 'Manual copy removed. The imported sheet still includes this sign.' : 'Sign removed from the manual legend and palette.';
+          render();
+          drawer.querySelector('.bc-close')?.focus();
+        } catch { status.textContent = 'Unable to update the legend. Check storage and finish active exports.'; }
+      }}, '×'));
+    return row;
+  }
+  let revision = 0;
   async function render() {
+    const current = ++revision;
     const signs = signIds();
     const total = state.items.length + (state.options.signs ? signs.length : 0);
     count.textContent = String(total);
@@ -294,6 +319,7 @@
     download.disabled = busy || !total;
     let m = {};
     try { if (state.items.length) m = await meta(); } catch (e) { status.textContent = e.message; }
+    if (current !== revision || drawer.hidden) return;
     list.replaceChildren(...state.items.map((item, i) => {
       const remove = el('button', {type: 'button', class: 'bc-remove', 'aria-label': 'Remove', onclick: () => { state.items.splice(i, 1); save(); }}, '×');
       if (item.kind === 'custom') {
@@ -306,10 +332,14 @@
         el('span', {class: 'bc-name'}, el('strong', {text: (info.name || item.code).split(' · ')[0]}), info.route === 'markings/cad' ? null : el('small', {text: item.code})), remove);
     }));
     if (state.options.signs && signs.length) {
+      const manualIds = new Set(), sheetIds = new Set();
+      if (customPalette) for (const g of signGroups()) {
+        for (const id of g.records) (g.sheetId === '@manual' ? manualIds : sheetIds).add(id);
+      }
       list.prepend(el('li', {class: 'bc-signs'},
         el('strong', {text: 'Sign drawings (' + signs.length + ')'}),
-        el('ul', {}, ...signs.map(signEntry)),
-        el('small', {text: 'Edit selections in your sign legend.'})));
+        el('ul', {}, ...signs.map((id,i) => paletteRow(id,i,manualIds,sheetIds))),
+        el('small', {text: customPalette ? 'Removing a manual sign updates the legend. Imported sheets stay intact.' : 'Edit selections in your sign legend.'})));
     }
     if (!total) list.append(el('li', {class: 'bc-empty', text: customPalette ? 'Add signs, markings or signal blocks, then review your palette here.' : 'Select signs or add blocks from the CAD catalogs.'}));
   }
@@ -582,6 +612,9 @@
     const ed = e.target.closest('[data-block-editor]');
     if (ed) { e.preventDefault(); openEditor(ed.dataset.blockEditor || 'crosswalk'); }
   }, true);
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) { state = load(); hasProjects = refreshProjects(); render(); }
+  });
   window.addEventListener('sds-legend-change', render);
   window.addEventListener('storage', e => {
     if (!e.key || e.key === key) state = load();
