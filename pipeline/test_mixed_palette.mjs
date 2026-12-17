@@ -162,10 +162,10 @@ try {
     await page.locator('.lib-build button').waitFor({state:'attached'});
   };
   await go('signals');
-  await page.locator('[data-block-add="CT-ES1A-AB"]').first().click();
+  await page.locator('[data-block-add="CT-ES1A-AB"]:visible').first().click();
   await go('markings');
   for (const code of ['CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN'])
-    await page.locator('[data-block-add="' + code + '"]').first().click();
+    await page.locator('[data-block-add="' + code + '"]:visible').first().click();
   await go('signs');
   await page.locator('.cad-find input[name=q]').fill('R1-1');
   await page.locator('[data-cart-select="official-r1-1"]').locator('..').click();
