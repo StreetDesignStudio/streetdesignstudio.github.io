@@ -245,8 +245,15 @@
   (list brk widthfailed)
 )
 
-(defun c:UNWRAPTEXT ( / ss ssf n i ent result totalbrk failcount
-                          widthfailcount cmdecho skippedcount)
+(defun c:UNWRAPTEXT ( / *error* ss ssf n i ent result totalbrk failcount
+                          widthfailcount cmdecho skippedcount undo-open)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "_.UNDO" "_End")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nUNWRAPTEXT error: " msg)))
+    (princ))
   (RC:defaults)
   (setq ss (ssget "_I"))
   (if ss
@@ -277,6 +284,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "_.UNDO" "_Begin")
+      (setq undo-open T)
       (setq totalbrk 0 failcount 0 widthfailcount 0)
       (setq n (sslength ssf) i 0)
       (while (< i n)
@@ -295,6 +303,7 @@
         (setq i (1+ i))
       )
       (command "_.UNDO" "_End")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
       (command "_.REGEN")
       (princ (strcat "\nUNWRAPTEXT: " (itoa (sslength ssf)) " MTEXT unwrapped to single line.  "

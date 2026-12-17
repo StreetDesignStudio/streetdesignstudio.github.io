@@ -2002,7 +2002,14 @@
   T
 )
 
-(defun c:QUICKMASK ( / ss ssf i ent etype mcount lcount lfailcount cmdecho)
+(defun c:QUICKMASK ( / *error* ss ssf i ent etype mcount lcount lfailcount cmdecho undo-open)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "._undo" "_end")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nQUICKMASK error: " msg)))
+    (princ))
   (RC:defaults)
   (setq ss (ssget "_I"))
   (if ss
@@ -2019,6 +2026,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "._undo" "_begin")
+      (setq undo-open T)
 
       (setq mcount 0 lcount 0 lfailcount 0)
       (setq i 0)
@@ -2041,6 +2049,7 @@
       )
 
       (command "._undo" "_end")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
       (command "_.REGEN")
 
@@ -2440,8 +2449,15 @@
   (list brk widthfailed)
 )
 
-(defun c:UNWRAPTEXT ( / ss ssf n i ent result totalbrk failcount
-                          widthfailcount cmdecho skippedcount)
+(defun c:UNWRAPTEXT ( / *error* ss ssf n i ent result totalbrk failcount
+                          widthfailcount cmdecho skippedcount undo-open)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "_.UNDO" "_End")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nUNWRAPTEXT error: " msg)))
+    (princ))
   (RC:defaults)
   (setq ss (ssget "_I"))
   (if ss
@@ -2472,6 +2488,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "_.UNDO" "_Begin")
+      (setq undo-open T)
       (setq totalbrk 0 failcount 0 widthfailcount 0)
       (setq n (sslength ssf) i 0)
       (while (< i n)
@@ -2490,6 +2507,7 @@
         (setq i (1+ i))
       )
       (command "_.UNDO" "_End")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
       (command "_.REGEN")
       (princ (strcat "\nUNWRAPTEXT: " (itoa (sslength ssf)) " MTEXT unwrapped to single line.  "
@@ -2583,7 +2601,14 @@
   )
 )
 
-(defun c:MTFIT ( / ss ssf n i ent result total skipped failcount cmdecho)
+(defun c:MTFIT ( / *error* ss ssf n i ent result total skipped failcount cmdecho undo-open)
+  (defun *error* (msg)
+    (if undo-open
+      (vl-catch-all-apply 'command-s (list "_.UNDO" "_End")))
+    (if cmdecho (setvar "CMDECHO" cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
+      (princ (strcat "\nMTFIT error: " msg)))
+    (princ))
   (RC:defaults)
   (setq ss (ssget "_I" '((0 . "MTEXT"))))
   (if (and ss (> (sslength ss) 0))
@@ -2614,6 +2639,7 @@
       (setq cmdecho (getvar "CMDECHO"))
       (setvar "CMDECHO" 0)
       (command "_.UNDO" "_Begin")
+      (setq undo-open T)
       (setq total 0 failcount 0)
       (setq n (sslength ssf) i 0)
       (while (< i n)
@@ -2636,6 +2662,7 @@
         (setq i (1+ i))
       )
       (command "_.UNDO" "_End")
+      (setq undo-open nil)
       (setvar "CMDECHO" cmdecho)
       (command "_.REGEN")
       (princ (strcat "\nMTFIT: " (itoa total) " MTEXT width-fit to contents."))
