@@ -117,6 +117,19 @@ try{
     await count(rows.filter(r=>r.agency===a&&r.cad?.format==='DWG').length);
     await fit(360);
   }
+  for(const [label,unit] of [['Unitless',0],['Inches',1],['Feet',2]]){
+    const available=rows.filter(r=>r.cad?.insunits===unit);
+    assert.ok(available.length);
+    const r=available[0];
+    await agency.selectOption(r.agency);
+    await search.fill(r.code+' '+label);
+    const match=card.filter({has:page.locator('a.wc-download[href="'+r.cad.url+'"]')});
+    await match.waitFor();
+    assert.ok((await match.locator('.wc-units').innerText()).includes(label));
+    assert.equal(await match.locator('.wc-caution').count(),unit===2?0:1);
+    await fit(320);
+  }
+  await search.fill('');
   await agency.selectOption('King County');
   await search.fill('2-001');
   const checked=rows.find(r=>r.agency==='King County'&&r.code==='2-001');
@@ -195,6 +208,10 @@ try{
     const body=readFileSync(await (await receipt).path(),'utf8');
     for(const {record,hash} of selected){
       assert.ok(body.includes(hash)&&body.includes(new URL(record.cad.url,base).href));
+      if(record.cad.insunits!==undefined){
+        const label=['Unitless','Inches','Feet'][record.cad.insunits];
+        assert.ok(body.split('\r\n').some(line=>line.includes(hash)&&line.includes('"'+record.cad.insunits+'","'+label+'"')));
+      }
     }
     await click('Clear files');await page.reload();await card.first().waitFor();await count(ids.size);
     console.log('PASS',selected.length,'original files, duplicate, changed bytes, distinct records',ids.size,'and absolute CAD links');

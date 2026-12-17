@@ -6,7 +6,7 @@
   root.innerHTML='<div class="eyebrow"><a href="/guides/">Standards</a> / Agency collections</div><h1>West Coast standards</h1>'+
     '<p>Select a title for the source sheet. Filter by format, save drawings or match downloaded files to their source sheets.</p>'+
     '<nav aria-label="Featured collections"></nav>'+
-    '<div class="wc-filters"><label>Search by number or topic<input type="search" placeholder="Try curb ramps, signs or bicycle"></label>'+
+    '<div class="wc-filters"><label>Search by number or topic<input type="search" placeholder="Try curb ramps, signs or unitless"></label>'+
     '<label>State<select id="wc-state"><option value="">All states</option><option value="CA">California</option><option value="OR">Oregon</option><option value="WA">Washington</option></select></label>'+
     '<label>Agency<select id="wc-agency"></select></label><label>Collection<select id="wc-type"></select></label></div>'+
     '<div class="wc-bar"><span role="status">Opening the index…</span><button type="button">Reset</button></div><div class="wc-results"></div><button class="wc-more" hidden>Show more</button>';
@@ -28,10 +28,24 @@
   const only=btn('DWG',()=>{mode=mode==='dwg'?'':'dwg';filter()});
   const basket=btn('Saved',()=>{mode=mode==='saved'?'':'saved';filter()});
   const absolute=url=>url?new URL(url,location.href).href:'';
+  // Header values describe the file only. Never apply an automatic scale factor.
+  const unitLabel=c=>({0:'Unitless',1:'Inches',2:'Feet'})[c?.insunits]||'';
+  function unitNote(c){
+    if(!unitLabel(c))return '';
+    const hint=c.insunits===0?'Establish scale before insertion.':
+      c.insunits===1?'Check the 12× conversion risk in a feet drawing.':'Verify a known dimension after insertion.';
+    return 'DWG header · '+unitLabel(c)+' · '+hint;
+  }
+  function showUnits(el,c){
+    if(!unitLabel(c))return;
+    const note=make('small',unitNote(c));
+    note.className='wc-units'+(c.insunits===2?'':' wc-caution');
+    el.append(note);
+  }
   function downloadList(){
     const records=rows.filter(r=>saved.has(idFor(r)));
-    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes'],
-      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes])];
+    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check'],
+      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad)])];
     const q=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='SDS-agency-drawings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -114,6 +128,7 @@
           item.append(make('span',meta.join(' · ')),link(r.title,r.pdf||r.url));
           if(format==='PDF')item.append(link('Get '+r.cad.format,r.cad.url));
           if(r.sourceUrl&&r.sourceUrl!==(r.pdf||r.url))item.append(link('Agency index',r.sourceUrl));
+          showUnits(item,r.cad);
           if(r.cad.note)item.append(make('small',r.cad.note));
         }
       }
@@ -153,6 +168,7 @@
     const dwg=link(c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
     const pdf=r.pdf||(r.format==='PDF'?r.url:null);
     if(pdf&&r.url!==pdf)actions.append(link('PDF sheet ↗',pdf));
+    showUnits(body,c);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
     const input=document.createElement('input');input.type='file';input.setAttribute('aria-label','Verify '+r.code+' on this device');
@@ -221,11 +237,11 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=f9f79a3e56d6');
+      const res=await fetch('/js/west-index.json?v=50ddce3724f6');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
-          ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords].join(' '))}));
+          ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,unitLabel(r.cad)].join(' '))}));
       indexFiles();
       type.replaceChildren(new Option('All collections',''),...distinct(rows,'category').map(t=>new Option(t,t)));
       place=Object.values(places).includes(params.get('place'))?params.get('place'):'';

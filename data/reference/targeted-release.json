@@ -1,44 +1,40 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "6ade852ed8982e12c1c818820970b089bf519d21",
-  "purpose": "Pair Oregon agency drawings and verify regional downloads by exact file identity",
+  "baseline_commit": "0d66edc7826a3f8222061dcd28306bc9f23f09b0",
+  "purpose": "Expose DWG insertion unit warnings and pair two recovered Beaverton sheets",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "54ddcb0770236863915570063dcf0af44e08389ae03851f2462e9d37f3a5d3d3",
-      "after": "57e5d29fd6cc5a47ce1491eeaa4865592132485d44d904755613d7060a633e69"
+      "before": "57e5d29fd6cc5a47ce1491eeaa4865592132485d44d904755613d7060a633e69",
+      "after": "e6a601c5ba459a19d9b76d6f30a0b2b9cb1f9c07991a3d74d67e271fd1b7fe4e"
     },
     "data/reference/targeted-release.json": {
-      "before": "ef5bca8c841f2713b0adb75333668bfe8648bebe14ce0a74bc1422fd23163bb5",
+      "before": "4e4b87c3ba72661db86cf9f58f604069df6905d57d1e8afc1f97263d3c6c2f5d",
       "after": "$manifest"
     },
     "pipeline/check_oregon_dwg.mjs": {
-      "before": null,
-      "after": "ec255125f84f4214b613044a4e37739d0b22d049a704b7f41b7e1bcb154324d3"
-    },
-    "pipeline/oregon_intake.py": {
-      "before": null,
-      "after": "112b7dc3dc961868f57c71388b9d1d7428271a6e7a0c67ae5ba3ff113ecd43c6"
+      "before": "ec255125f84f4214b613044a4e37739d0b22d049a704b7f41b7e1bcb154324d3",
+      "after": "7c6861b1f3c3fab5e1672d32cf05d7c04aac4be01048761b471f82679051887b"
     },
     "pipeline/test_west.mjs": {
-      "before": "a23c5b43cf3590ef483a508470641dda3cbe1961aa617ce666a8cf1ac8c1b5e2",
-      "after": "f4b2892424dfe6feae35f14646497f5692d915d4cde2dec107bd168cc47aa630"
+      "before": "f4b2892424dfe6feae35f14646497f5692d915d4cde2dec107bd168cc47aa630",
+      "after": "d912da87bee2644e469500d8c9f6ea1de9fedb592655cf70ce6ba2207332cf06"
     },
     "public/js/library.css": {
-      "before": "abdfc82ab6c7023633a4f9138ac7f535db7bb1e73b888f2c7de751239923629d",
-      "after": "15fa003dfce721b52806943cc8d98c1275b5b4604708d95008dbb610bd0a0241"
+      "before": "15fa003dfce721b52806943cc8d98c1275b5b4604708d95008dbb610bd0a0241",
+      "after": "6ac86eae355dbf7aeb7f0783b20d5af98f74a19b9b1737c680536e665238c136"
     },
     "public/js/library.js": {
-      "before": "f707532355b8d27a7a7fd6ec084f649c0c8702fe9c954523f280e89f2b9deba3",
-      "after": "a2830d59057e3021f570b693ffdd5a0cacb9696db1616cb231f466a143a671ac"
+      "before": "a2830d59057e3021f570b693ffdd5a0cacb9696db1616cb231f466a143a671ac",
+      "after": "ae99c20f11d489878e3060dccb2abd589e8e7ee167e1ebb77eda90bd2b57f8a8"
     },
     "public/js/west-index.json": {
-      "before": "ac458aa27d1163427d1f538357bb2d5edcff2f5855484257150fc34b2d73a12d",
-      "after": "f9f79a3e56d6a640e6bb4a31c7ff1d3470c74d014d49e9f697ff944d23d02ca5"
+      "before": "f9f79a3e56d6a640e6bb4a31c7ff1d3470c74d014d49e9f697ff944d23d02ca5",
+      "after": "50ddce3724f6d9d5d90df38f785f25773d006a2d09a7e801f080d1c955f97cb3"
     },
     "public/js/west.js": {
-      "before": "e06d873eeef933398a0c3518338391e75001369da41a1ed4961150fe2d1c3865",
-      "after": "4fe94ab69d152e164a862a61b48907052b9c016a44e47f1d22ed9385662d4a2f"
+      "before": "4fe94ab69d152e164a862a61b48907052b9c016a44e47f1d22ed9385662d4a2f",
+      "after": "ffda54abdcb6625c319a97043cee6acba106e190a0c6fd252c7ffecaa3840e6f"
     }
   },
   "source_inputs": {},
@@ -57,5 +53,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "04795e981dabc4bef6959ce535578228ea7d3469569ad51e5c8698473500de96"
+  "checksum": "98fca0da1717f38201923ff1e713093a780a0347e53684d6122254502f728136"
 }

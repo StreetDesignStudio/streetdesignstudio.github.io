@@ -25,15 +25,20 @@ if(code){
     .map(s=>s.split(';').pop().trim().replace(/^drawing no\.\s*/i,''));
   const sheetTag=all.some(e=>e.type==='ATTDEF'&& e.tag===code&& e.prompt==='Sheet Name?');
   assert.ok(ids.length ? ids.every(id=>id===code) : text.includes(code)||sheetTag);
+  const insunits=db.header.INSUNITS;
   api.dwg_free(ptr);
-  console.log(JSON.stringify({code,entities,layers,method:ids.length?'attribute':text.includes(code)?'text':'sheet tag'}));
+  console.log(JSON.stringify({code,entities,layers,insunits,method:ids.length?'attribute':text.includes(code)?'text':'sheet tag'}));
 }else{
   const report=[];
   for(const row of JSON.parse(readFileSync(source,'utf8'))){
     assert.match(row.code,/^[\w-]+$/);
     assert.equal(createHash('sha256').update(file(row.code)).digest('hex'),row.cad.sha256);
     const run=spawnSync(process.execPath,[self,pkg,source,row.code],{encoding:'utf8',timeout:30000});
-    if(run.status===0)report.push(JSON.parse(run.stdout.trim().split('\n').pop()));
+    if(run.status===0){
+      const info=JSON.parse(run.stdout.trim().split('\n').pop());
+      if(row.cad.insunits!==undefined)assert.equal(info.insunits,row.cad.insunits,row.code);
+      report.push(info);
+    }
     else{
       report.push({code:row.code,hold:true});
       console.error('HOLD',row.code,run.error?.message||run.stderr.slice(-800));
