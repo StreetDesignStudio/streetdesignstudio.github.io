@@ -2189,7 +2189,12 @@
   (princ)
 )
 
-(defun c:LISPY ( / old-cmdecho)
+(defun c:LISPY ( / *error* old-cmdecho)
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*BREAK*")))
+      (princ (strcat "\nLISPY error: " msg)))
+    (princ))
   (if (not (LISPY:folder))
     (progn
       (princ "\n[LISPY] First run: choose your LISP folder.")
@@ -2251,7 +2256,7 @@
   (while (not done)
     (LISPY:show)
     (initget "Folder Hours Subfolders Skip Name Save Done")
-    (setq kw (getkword "\n  [Folder/Hours/Subfolders/Skip/Name filter/Save/Done] <Done>: "))
+    (setq kw (getkword "\n  [Folder/Hours/Subfolders/Skip/Name/Save/Done] <Done>: "))
     (cond
       ((or (not kw) (= kw "Done")) (setq done T))
       ((= kw "Folder") (LISPY:setfolder))

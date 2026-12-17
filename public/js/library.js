@@ -277,7 +277,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=a57aa4b8ef8b';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=c22598f6d3c7';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
@@ -298,14 +298,14 @@
       document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:cssURL}));
       document.head.append(Object.assign(document.createElement('script'),{src:scriptURL}));
     }
-    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=0dafcb03e829','/js/sds-autolisp.js?v=bfeabc79cf38');
+    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=8bdffab81038','/js/sds-autolisp.js?v=966b2a5dbb39');
     if(path.startsWith('/signs/')&&params.get('palette')!=='1'){
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('signs')+'Compare signs</a>');
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=494e2d75add8','/js/sign-editor.js?v=85878329a943');
+        enhance('/js/sign-editor.css?v=e2e9a6b04178','/js/sign-editor.js?v=04c5b2708f6b');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }

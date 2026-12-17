@@ -16,7 +16,8 @@
     '<details data-schedule><summary>Panel schedule</summary>'+
     '<label>Current panel<select data-picker></select></label><div class="se-panel-fields"><label>Panel name<input data-panel-name maxlength="80" value="Panel 1" required></label><label>Quantity<input data-quantity type="number" min="1" max="9999" step="1" value="1" required></label></div>'+
     '<p data-totals aria-live="polite"></p><div class="se-buttons"><button data-duplicate>Add a copy</button><button data-remove>Remove</button><button data-undo hidden>Undo removal</button><button data-csv>Schedule CSV</button></div>'+
-    '<p>Edits update the selected panel. Add a copy for a new design. Areas use full width × height. Save project includes every row.</p></details>'+
+    '<p>Edits update the selected panel. Add a copy for a new design. Areas use full width × height. Save project includes every row.</p>'+
+    '<div class="se-set"><strong>All panels in one drawing</strong><p>One face per row, in inches. Panel names and counts are on P-SIGN-TITL. CAD uses editable ROMANS text.</p><div class="se-buttons"><button data-set="dwg">Project DWG</button><button data-set="dxf">Project DXF</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div></details>'+
     '<details><summary>Layout and lettering</summary><div class="se-grid">'+
     '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
     '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
@@ -264,7 +265,13 @@
 
   // Model space in inches, origin at the lower left. TEXT uses two-point Fit
   // so a substituted CAD typeface still spans the measured preview width.
-  async function drawing({w,h,inset,rows,radius}){
+  async function drawing(source){
+    const sheet=Array.isArray(source);
+    const faces=sheet?source:[source];
+    const columns=Math.ceil(Math.sqrt(faces.length));
+    const cellWidth=Math.max(...faces.map(face=>face.w))+(sheet?8:0);
+    const cellHeight=Math.max(...faces.map(face=>face.h))+(sheet?12:0);
+    const w=columns*cellWidth,h=Math.ceil(faces.length/columns)*cellHeight;
     const response=await fetch('/cad-legend/template.dxf.in');
     if(!response.ok)throw Error('Drawing template unavailable.');
     const template=(await response.text()).replace(/\r\n/g,'\n');
@@ -272,19 +279,31 @@
     let next=0x100;
     const handle=()=>(next++).toString(16).toUpperCase();
     const entity=(type,layer,sub,...fields)=>[0,type,5,handle(),330,'17',100,'AcDbEntity',8,layer,100,sub,...fields].join('\n')+'\n';
-    const outline=d=>{
-      const r=Math.max(0,radius-d), x=w-d, y=h-d, q=Math.SQRT2-1;
-      const points=r?[[d+r,d],[x-r,d,q],[x,d+r],[x,y-r,q],[x-r,y],[d+r,y,q],[d,y-r],[d,d+r,q]]:[[d,d],[x,d],[x,y],[d,y]];
-      const unique=points.filter(([a,b],i)=>{const next=points[(i+1)%points.length];return a!==next[0]||b!==next[1];});
-      return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...unique.flatMap(([a,b,bulge])=>[10,a,20,b,42,bulge||0]));
+    const encode=value=>{
+      const escaped=value.replace(/[^\x20-\x7e]|[\\%]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
+      if(escaped.length>250)throw Error('Shorten the text for CAD export.');
+      return escaped;
     };
-    let model=outline(0)+(inset?outline(inset):'');
-    for(const row of rows){
-      const value=row.value.replace(/[^\x20-\x7e]|[\\%]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
-      if(value.length>250)throw Error('Shorten the text for CAD export.');
-      const base=round(row.y-row.height/2);
-      model+=entity('TEXT','P-SIGN-TEXT','AcDbText',10,round(row.left),20,base,30,0,40,row.height,1,value,7,'ROMANS',72,5,11,round(row.left+row.width),21,base,31,0,100,'AcDbText',73,0);
-    }
+    let model='';
+    faces.forEach(({w,h,inset,rows,radius,label},i)=>{
+      const x0=i%columns*cellWidth,y0=Math.floor(i/columns)*cellHeight+(sheet?6:0);
+      const outline=d=>{
+        const r=Math.max(0,radius-d), x=w-d, y=h-d, q=Math.SQRT2-1;
+        const points=r?[[d+r,d],[x-r,d,q],[x,d+r],[x,y-r,q],[x-r,y],[d+r,y,q],[d,y-r],[d,d+r,q]]:[[d,d],[x,d],[x,y],[d,y]];
+        const unique=points.filter(([a,b],i)=>{const next=points[(i+1)%points.length];return a!==next[0]||b!==next[1];});
+        return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...unique.flatMap(([a,b,bulge])=>[10,x0+a,20,y0+b,42,bulge||0]));
+      };
+      model+=outline(0)+(inset?outline(inset):'');
+      for(const row of rows){
+        const value=encode(row.value);
+        const base=round(y0+row.y-row.height/2);
+        model+=entity('TEXT','P-SIGN-TEXT','AcDbText',10,round(x0+row.left),20,base,30,0,40,row.height,1,value,7,'ROMANS',72,5,11,round(x0+row.left+row.width),21,base,31,0,100,'AcDbText',73,0);
+      }
+      if(sheet){
+        const size=Math.min(1.5,(cellWidth-2)/label.length);
+        model+=entity('TEXT','P-SIGN-TITL','AcDbText',10,x0,20,y0-3,30,0,40,size,1,encode(label),7,'ROMANS',100,'AcDbText',73,0);
+      }
+    });
     const values={RECORDS:'',BLOCKS:'',ENTITIES:model,NEXT:handle(),COUNT:2,EXTMINX:0,EXTMINY:0,LIMMINX:0,LIMMINY:0,
       EXTMAXX:w,EXTMAXY:h,LIMMAXX:w,LIMMAXY:h,ZERO:0,CENTERX:w/2,CENTERY:h/2,VHEIGHT:Math.max(h,w/1.34)*1.08};
     return template.replace(/@([A-Z]+)@(\n?)/g,(_,key,nl)=>{
@@ -292,9 +311,31 @@
       return String(values[key])+(['RECORDS','BLOCKS','ENTITIES'].includes(key)?'':nl);
     });
   }
-  async function download(format){
+  const projectButtons=[...dialog.querySelectorAll('[data-set]')];
+  function projectFaces(){
+    // Reuse the actual preview geometry without committing temporary switches.
+    const original=active, savedDrafts=new Map(drafts);
+    try{
+      return collection.map((entry,i)=>{
+        activate(i);
+        if(!design)throw Error('Panel '+(i+1)+': '+stage.textContent);
+        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  CONCEPT'};
+      });
+    }finally{
+      activate(original);
+      for(const [key,draft] of savedDrafts)drafts.set(key,draft);
+    }
+  }
+  projectButtons.forEach(button=>button.onclick=()=>download(button.dataset.set,true));
+  async function download(format,sheet=false){
     if(!design||busy)return;
-    const source=design;
+    let source=design;
+    if(sheet){
+      if(collection.length>250){status.textContent='Use up to 250 rows per drawing.';return;}
+      try{source=projectFaces();}
+      catch(error){status.textContent=error.message;return;}
+    }
+    projectButtons.forEach(b=>b.disabled=true);
     busy=true;
     buttons.forEach(b=>b.disabled=true);
     status.textContent='Preparing '+format.toUpperCase()+'…';
@@ -309,13 +350,14 @@
       }
       const anchor=document.createElement('a');
       const url=URL.createObjectURL(new Blob([bytes],{type:format==='svg'?'image/svg+xml':'application/octet-stream'}));
-      anchor.href=url;anchor.download=source.name+'.'+format;anchor.click();
+      anchor.href=url;anchor.download=(sheet?'SDS-panel-set':source.name)+'.'+format;anchor.click();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
       status.textContent='Prepared '+anchor.download;
     }catch(error){
       status.textContent=error.message.includes('Shorten')?error.message:'Export failed. Retry or use '+(format==='dwg'?'DXF':'SVG')+'.';
     }finally{
       busy=false;
+      projectButtons.forEach(b=>b.disabled=field('save').disabled);
       buttons.forEach(b=>b.disabled=!design);
     }
   }
@@ -336,6 +378,8 @@
     const saved={name:panelName.value,quantity:Number(quantity.value),type:type.value,settings:save()};
     collection[active]=saved;
     const valid=Boolean(design&&saved.name.trim()&&saved.quantity&&quantity.validity.valid);
+    projectButtons.forEach(b=>b.disabled=busy||!valid);
+    field('batch').disabled=!valid;
     picker.disabled=field('save').disabled=field('csv').disabled=field('duplicate').disabled=!valid;
     field('remove').disabled=collection.length===1;
     field('undo').hidden=!removed;
@@ -431,6 +475,51 @@
     }
     return {type:entry.type,name:entry.name,quantity:entry.quantity,settings:s};
   }
+  const paste=$('#se-paste');
+  field('batch').onclick=()=>{
+    paste.hidden=!paste.hidden;
+    field('batch').setAttribute('aria-expanded',String(!paste.hidden));
+    if(paste.hidden)return;
+    if(!paste.children.length){
+      paste.innerHTML='<label>Paste rows without a header<textarea rows="4" maxlength="150000" data-table spellcheck="false"></textarea></label>'+
+        '<p>Use separate columns for name, quantity, then each line of text. The new faces use the current design. The original stays in the project.</p>'+
+        '<div class="se-example"><span>A1</span><span>2</span><span>NO PARKING</span><span>8 AM - 6 PM</span></div>'+
+        '<p data-feedback aria-live="polite"></p><button data-append>Add rows</button>';
+      const table=field('table'), feedback=field('feedback');
+      function parse(){
+        if(field('save').disabled)throw Error('Finish the current panel first.');
+        const rows=table.value.replace(/\n+$/,'').split('\n');
+        if(!table.value.trim())throw Error('Paste at least one row.');
+        if(collection.length+rows.length>250)throw Error('Keep the project within 250 rows for batch export.');
+        return rows.map((row,i)=>{
+          const [name,qty,...lines]=row.split('\t').map(cell=>cell.trim());
+          while(lines.length&&!lines.at(-1))lines.pop();
+          if(!name||!/^\d+$/.test(qty)||!lines.length)throw Error('Row '+(i+1)+' needs a name, whole quantity and legend in separate columns.');
+          const entry=structuredClone(collection[active]);
+          entry.name=name;entry.quantity=Number(qty);entry.settings.text=lines.join('\n');
+          const {font,caps}=entry.settings;
+          const alphabet=alphabets?.[font];
+          if(alphabet&&[...(caps?entry.settings.text.toUpperCase():entry.settings.text).replaceAll('–','-')].some(c=>!(/\s/.test(c)||Object.hasOwn(alphabet.letters,c))))throw Error('Row '+(i+1)+' contains unsupported lettering.');
+          try{return validatePanel(entry);}
+          catch{throw Error('Check row '+(i+1)+'. Use 1–9,999 copies and up to eight lines of 80 characters each.');}
+        });
+      }
+      table.oninput=()=>{
+        try{
+          const rows=parse();
+          feedback.textContent=rows.length+' rows, '+rows.reduce((n,r)=>n+r.quantity,0)+' additional panels.';
+        }catch(error){feedback.textContent=error.message;}
+      };
+      field('append').onclick=()=>{
+        try{
+          const rows=parse(),first=collection.length;
+          collection.push(...rows);activate(first);
+          table.value='';feedback.textContent='Added '+rows.length+' rows. Review each face before use.';
+        }catch(error){feedback.textContent=error.message;}
+      };
+    }
+    field('table').focus();
+  };
   input.onchange=async()=>{
     const file=input.files[0];input.value='';
     if(!file)return;
