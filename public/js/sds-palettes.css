@@ -1,0 +1,64 @@
+/* The preview mirrors AutoCAD's docked palette. Site actions remain on the white library surface. */
+#sds-palette{--tp-line:#cedde2;--tp-link:#006575;color:#17353d;font:15px/1.48 "Albert Sans",Arial,sans-serif;min-width:0;max-width:none;margin:0}
+#sds-palette *{box-sizing:border-box;margin:0;min-width:0}
+#sds-palette :is(a,button,input,select,summary){font:inherit;color:var(--tp-link);cursor:pointer}
+#sds-palette :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid #088da3;outline-offset:2px}
+#sds-palette .tp-intro,#sds-palette .tp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#sds-palette .tp-intro{justify-content:space-between;gap:12px;margin-bottom:20px}
+#sds-palette .tp-intro p{flex:1 1 350px;max-width:62ch}
+#sds-palette .tp-actions a,#sds-palette :is(.tp-guide,.tp-detail) button{display:inline-flex;justify-content:center;align-items:center;text-align:center;border:1px solid var(--tp-line);background:white;border-radius:6px;font-weight:650;font-size:14px;line-height:1.3;padding:9px 13px;min-height:40px;text-decoration:none}
+#sds-palette .tp-actions a:hover,#sds-palette :is(.tp-guide,.tp-detail) button:hover{background:#f0f8f9;border-color:#7bacb4}
+#sds-palette .tp-layout{display:grid;grid-template-columns:minmax(330px, .83fr) minmax(350px,1.17fr);gap:clamp(18px,3vw,46px);align-items:start}
+#sds-palette .tp-guide section{border-top:1px solid var(--tp-line);padding:16px 0;display:grid;gap:10px;align-content:start}
+#sds-palette h2{font:700 20px/1.25 "Albert Sans",Arial,sans-serif;letter-spacing:-.02em;color:#00242e;border:none;padding:0;scroll-margin-top:calc(var(--sl-nav-height,70px) + 72px)}
+#sds-palette .tp-steps{padding-left:1.35em;display:grid;gap:8px}
+#sds-palette .tp-steps li{padding-left:4px}
+#sds-palette .tp-steps li::marker{font-weight:700;color:var(--tp-link)}
+#sds-palette :is(code,td){white-space:normal;overflow-wrap:anywhere}
+#sds-palette code{color:#254554;background:#eff4f6;font-size:.86em;padding:1px 4px}
+#sds-palette .tp-folder{display:flex;flex-wrap:wrap;gap:6px}
+#sds-palette .tp-folder input,#sds-palette .tp-search :is(input,select){border:1px solid var(--tp-line);background:white;color:#17353d;min-height:40px;font-size:14px;cursor:text;padding:8px 10px;border-radius:6px}
+#sds-palette .tp-folder input{flex:1 1 190px}
+#sds-palette details{border:none;padding:0;background:none;font-size:14px}
+#sds-palette summary{font-weight:650;padding:4px 0;list-style:revert;display:list-item}
+#sds-palette summary::before,#sds-palette summary::after{display:none}
+#sds-palette table{width:100%;display:table;border-collapse:collapse}
+#sds-palette :is(th,td){padding:6px;border-bottom:1px solid var(--tp-line);font-size:13px}
+#sds-palette .tp-search{display:grid;gap:8px;grid-template-columns:1fr 1.1fr;margin-bottom:10px}
+#sds-palette .tp-search select{cursor:pointer;padding-right:2px}
+#sds-palette .tp-panel{display:grid;grid-template-columns:24px minmax(0,1fr) 32px;background:#212733;color:#ecf1fa;border:1px solid #131923;box-shadow:0 3px 9px #20334a1a;font:13px/1.25 "Segoe UI",Tahoma,Arial,sans-serif;min-height:500px}
+#sds-palette .tp-rail,#sds-palette .tp-tabs button{background:#3c4759;color:#e3e9f1;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;white-space:nowrap}
+#sds-palette .tp-rail{display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px;letter-spacing:.04em;background:#374253}
+#sds-palette .tp-rail::before,#sds-palette .tp-rail::after{content:"";width:7px;flex:1;background:radial-gradient(#8a95a5 .8px,transparent 1px) center/4px 4px;max-height:65px}
+#sds-palette .tp-screen{display:grid;grid-template-rows:auto 1fr;border:1px solid #1f2632;background:#303a48}
+#sds-palette .tp-counter{padding:9px 10px;background:#242c38;color:#d9e5f2;line-height:1.35;font-weight:600}
+#sds-palette .tp-tools{height:0;min-height:100%;overflow:auto;scrollbar-color:#758293 #2c3441;scrollbar-width:thin}
+#sds-palette .tp-panel :is(button,[tabindex]):focus-visible{outline:2px solid #90c9ff;outline-offset:-2px}
+#sds-palette .tp-tools [role=option]{display:flex;align-items:center;gap:10px;padding:5px 8px;min-height:46px;border:1px solid transparent;cursor:pointer;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 34px}
+#sds-palette .tp-tools [role=option]:hover{background:#414f60}
+#sds-palette .tp-tools [aria-selected=true]{background:#385678;border-color:#75b8f3}
+#sds-palette .tp-tools img{flex:none;width:34px;height:34px;object-fit:contain}
+#sds-palette .tp-tabs{display:flex;flex-direction:column;gap:2px;padding:2px 2px 2px 0}
+#sds-palette .tp-tabs button{display:grid;place-items:center;font-size:12px;border-radius:3px 0 0 3px;min-height:54px;max-height:190px;padding:9px 3px;border:1px solid #647182;line-height:1.1;flex:auto}
+#sds-palette .tp-tabs button:hover{background:#495c73;color:#fff}
+#sds-palette .tp-tabs button[aria-pressed=true]{background:#303a48;box-shadow:inset 3px 0 #76b9f2;color:white;border-right:none}
+#sds-palette .tp-detail{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--tp-line);min-height:90px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#sds-palette .tp-detail :is(strong,small){display:block}
+#sds-palette .tp-detail img{width:64px;height:64px;flex:none}
+#sds-palette .tp-detail small{color:#47606b;margin-top:3px}
+@media(max-width:860px){
+  #sds-palette .tp-layout{grid-template-columns:1fr}
+  #sds-palette .tp-actions>a{flex:1}
+  #sds-palette .tp-actions{width:100%}
+  #sds-palette .tp-search :is(input,select),#sds-palette .tp-folder input{font-size:16px}
+  #sds-palette .tp-panel{grid-template-columns:22px minmax(0,1fr) 38px;min-height:430px}
+  #sds-palette .tp-tabs button{padding-block:5px}
+  #sds-palette .tp-guide .tp-folder button{flex:1 1 100%}
+}
+@media(max-width:420px){
+  #sds-palette .tp-search{grid-template-columns:1fr}
+  #sds-palette .tp-actions a{padding-inline:6px}
+}
+@media print{#sds-palette .tp-preview{display:none}#sds-palette .tp-layout{display:block}}
+#sds-palette .tp-panel:is(.tp-empty,.tp-failed){min-height:0;grid-template-columns:1fr}
+#sds-palette .tp-panel:is(.tp-empty,.tp-failed) :is(.tp-tabs,.tp-tools,.tp-rail){display:none}

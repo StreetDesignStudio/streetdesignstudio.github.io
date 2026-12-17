@@ -17,6 +17,8 @@ const labels={
   '/ladot/mpp-531/':['LADOT MPP 531: Application and Design for Striping','LADOT'],
 };
 const signFixtures=[
+  ['/cad/tool-palettes/','Tool Palettes','Guides and references',[]],
+  ['/signs/cad/','Sign blocks','Signs',[]],
   ['/signs/r1-1/','Sign R1-1 Stop regulatory sign','Signs',['R1-1']],
   ['/signs/g1-4ca/','Sign G1-4(CA) Redlands guide sign','Signs',['G1-4(CA)']],
   ['/signs/plan-g14ca/','Sign G14(CA) guide sign','Signs',['G14(CA)']],
@@ -52,6 +54,23 @@ for(const query of ['bike lane width','bicycle lane widths','how wide should a b
   const hits=await api.direct(query);
   assert.equal(hits[0]?.url,lane,query+' must lead to the dedicated lane-width comparison');
 }
+const palettes='/cad/tool-palettes/', custom='/signs/cad/?palette=1';
+for(const [route,queries] of [
+  [palettes,['tool palettes','AutoCAD palettes','TOOLPALETTES','Ctrl+3','ATC','XPG','.xpg/.atc','sign tool palette',
+    'where do I find tool palettes in AutoCAD','download AutoCAD tool palettes','pavement marking palettes']],
+  [custom,['build a custom palette','custom sign tool palettes','AutoCAD palette builder','create a tool palette']],
+  [palettes+'#setup',['install tool palettes','import XPG']],
+  [palettes+'#folder',['tool palette file locations','change the AutoCAD palette folder']],
+])for(const query of queries)assert.equal((await api.direct(query))[0]?.url,route,query);
+assert.equal((await api.direct('tool palettes'))[1]?.url,custom);
+assert.equal((await api.direct('Tool Palettes','',12,'exact'))[0]?.url,palettes);
+assert.equal((await api.direct('sign palettes','Signs'))[0]?.url,custom);
+for(const hits of [await api.direct('Ctrl+3','',12,'exact'),await api.direct('tool palettes','Caltrans'),
+  await search('ladot').direct('tool palettes'),await api.direct('palette','',12,'all','caltrans'),
+  await api.direct('sign blocks'),await api.direct('color palette')]){
+  assert.ok(!hits.some(row=>row.url.startsWith(palettes)||row.url===custom),'unrelated queries and filters must not receive palette shortcuts');
+}
+console.log('PASS: AutoCAD Tool Palettes, custom selection, setup, folder and filtered search.');
 const width=await api.direct('bike lane width');
 assert.equal(width[1]?.url,bikeway,'the broader bikeway comparison follows the width comparison');
 for(const query of ['bikeway design','bicycle facility selection','cycle track width','protected bicycle lane widths'])

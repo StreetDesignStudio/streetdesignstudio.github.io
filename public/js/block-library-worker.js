@@ -29,11 +29,12 @@ async function blocks(items, options) {
       signIndex ??= JSON.parse(new TextDecoder().decode(await get(new URL('data/cad-sign-entities/index.json', root))));
       signOptions ??= new Map(JSON.parse(new TextDecoder().decode(await get(new URL('data/sign-block-options.json', root)))).map(r => [r.id, r]));
       const meta = signIndex.records?.[item.id] || signIndex[item.id], rec = signOptions.get(item.id);
-      if (!meta || !rec) throw Error('A selected sign is no longer published. Remove it and try again.');
+      if (!meta || !rec?.blockName || !rec.file || !rec.sha256) throw Error('A selected sign is no longer published. Remove it and try again.');
       const raw = await get(new URL('data/cad-sign-entities/' + encodeURIComponent(item.id) + '.dxf.gz', root), meta.sha256);
       const text = new TextDecoder('windows-1252').decode(fflate.gunzipSync(raw)).replace(/\n62\n7\n/g, '\n');
-      out.push({name: 'SN-' + String(rec.code).toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''), text, bounds: meta.bounds,
-        layer: 'P-SIGN', group: 'Signs', label: rec.code, scale: 1 / 12, file: rec.file ? 'sign-blocks/' + rec.file : null,
+      out.push({name: 'SN-' + rec.blockName, text, bounds: meta.bounds,
+        layer: 'P-SIGN', group: 'Signs', label: rec.blockName, scale: 1 / 12, file: 'sign-blocks/' + rec.file,
+        downloadUrl: rec.downloadUrl, originalSha: rec.sha256,
         description: rec.name && rec.name !== rec.code ? rec.name : ''});
       continue;
     }
@@ -156,6 +157,29 @@ async function single(item, options) {
   return encodeDwg(dxf);
 }
 
+// A focused release can leave some drawings on the main site and others on
+// its media shard. Always honor the catalog URL for the exact sign variant.
+let drawings = new URL('/downloads/', root);
+const published = new URL('/streetdesign-media-2/downloads/', root);
+async function originalDrawing(b) {
+  const path = b.file.split('/').map(encodeURIComponent).join('/');
+  const url = b.downloadUrl ? new URL(b.downloadUrl, root) : new URL(path, drawings);
+  if (url.origin !== root.origin || url.username || url.password || url.search || url.hash ||
+      !url.pathname.endsWith('/' + 'downloads/' + path)) throw Error('Invalid drawing URL for ' + b.label);
+  // Markings and signal records have no URL. Resolve their shared directory
+  // once, falling back only on 404, never on a failed integrity check.
+  let response = await fetch(url);
+  if (response.status === 404 && !b.downloadUrl && drawings.href !== published.href) {
+    response = await fetch(new URL(path, published));
+    if (response.ok) drawings = published;
+  }
+  if (!response.ok) throw Error('Could not load ' + b.label + ' (' + response.status + '). Try again.');
+  const data = await response.arrayBuffer();
+  if (b.originalSha && hex(await crypto.subtle.digest('SHA-256', data)) !== b.originalSha)
+    throw Error('A drawing changed. Refresh the page and try again.');
+  return new Uint8Array(data);
+}
+
 async function build({items, options}) {
   const list = await blocks(items, options);
   if (!list.length) throw Error('The cart is empty.');
@@ -168,8 +192,7 @@ async function build({items, options}) {
   let done = 0;
   const originals = list.filter(b => b.file);
   for (const b of originals) {
-    // Root-relative on purpose: the publish step relinks root-relative download paths to the media site.
-    files['individual/' + b.file] = await get(new URL('/downloads/' + b.file.split('/').map(encodeURIComponent).join('/'), root));
+    files['individual/' + b.file] = await originalDrawing(b);
     self.postMessage({progress: ++done, total: originals.length});
   }
   let palette = '';

@@ -51,3 +51,35 @@ assert.equal(pack.folderOk('c:/CAD/LIB/'), 'c:\\CAD\\LIB');
 const worker = fs.readFileSync(new URL('../public/js/block-library-worker.js', import.meta.url), 'utf8');
 assert.match(worker, /'palette-pack\.js'/);
 console.log('palette pack: 3 tools, 2 groups, well-formed, stable ids, folder checks: PASS');
+
+// The catalog can mix root-hosted and sharded originals. Two rows can share
+// a MUTCD code but must generate separate definitions and separate tools.
+const mockDwg = new TextEncoder().encode('AC1015-test');
+const sha = Buffer.from(await crypto.subtle.digest('SHA-256', mockDwg)).toString('hex');
+const variants = ['R3-12', 'R3-12-HIST-FP'].map((blockName, i) => ({
+  blockName, id: 'face-' + i, code: 'R3-12', file: 'individual/' + blockName + '.dwg',
+  downloadUrl: (i ? '/streetdesign-media-2' : '') + '/downloads/sign-blocks/individual/' + blockName + '.dwg',
+  sha256: sha
+}));
+const calls = [];
+const scope = {
+  importScripts() {}, self: {location: {href: 'https://sds.test/js/block-library-worker.js'}},
+  crypto, TextEncoder, TextDecoder, URL, fflate: {gunzipSync: v => v},
+  fetch: async ({pathname}) => {
+    calls.push(pathname);
+    if (pathname.endsWith('/sign-block-options.json')) return Response.json(variants);
+    if (pathname.endsWith('/index.json')) return Response.json({'face-0': {}, 'face-1': {}});
+    if (pathname === '/downloads/signals/cad/TEST.dwg') return new Response('', {status: 404});
+    return new Response(mockDwg);
+  },
+};
+vm.runInNewContext(worker, scope);
+const blocks = await scope.blocks(variants.map(({id}) => ({kind: 'sign', id})), {});
+assert.deepEqual(Array.from(blocks, b => b.name), ['SN-R3-12', 'SN-R3-12-HIST-FP']);
+for (const block of blocks) await scope.originalDrawing(block);
+assert.deepEqual(calls.slice(-2), variants.map(r => r.downloadUrl));
+await assert.rejects(scope.originalDrawing({...blocks[0], originalSha: '0'.repeat(64)}), /drawing changed/);
+await assert.rejects(scope.originalDrawing({...blocks[1], downloadUrl: 'https://other.test' + variants[1].downloadUrl}), /Invalid drawing URL/);
+await scope.originalDrawing({file: 'signals/cad/TEST.dwg'});
+assert.deepEqual(calls.slice(-2), ['/downloads/signals/cad/TEST.dwg', '/streetdesign-media-2/downloads/signals/cad/TEST.dwg']);
+console.log('cart worker: distinct variants, local + published originals, checksum and URL checks: PASS');

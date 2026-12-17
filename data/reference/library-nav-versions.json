@@ -1,0 +1,48 @@
+[
+  {
+    "paths": [
+      "index.html",
+      "signs/index.html",
+      "cad/index.html",
+      "cad/tool-palettes/index.html",
+      "signs/cad/index.html",
+      "markings/cad/index.html",
+      "signals/cad/index.html",
+      "guides/index.html",
+      "search/index.html",
+      "signs/r1-1/index.html",
+      "signs/r2-1/index.html",
+      "signs/r31ca/index.html"
+    ],
+    "before": "/js/library.js?v=d7e3db370ec6",
+    "after": "/js/library.js?v=e3dcd3e11d14"
+  },
+  {
+    "paths": [
+      "index.html",
+      "signs/index.html",
+      "cad/index.html",
+      "cad/tool-palettes/index.html",
+      "signs/cad/index.html",
+      "markings/cad/index.html",
+      "signals/cad/index.html",
+      "guides/index.html",
+      "search/index.html",
+      "signs/r1-1/index.html",
+      "signs/r2-1/index.html",
+      "signs/r31ca/index.html"
+    ],
+    "before": "/js/search.js?v=1e4a27632cb2",
+    "after": "/js/search.js?v=b980e1909c09"
+  },
+  {
+    "paths": [
+      "cad/index.html",
+      "signs/cad/index.html",
+      "markings/cad/index.html",
+      "signals/cad/index.html"
+    ],
+    "before": "/js/block-cart.js?v=de37cc12f017",
+    "after": "/js/block-cart.js?v=6212435e0bf7"
+  }
+]
