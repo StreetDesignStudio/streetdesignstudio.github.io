@@ -185,7 +185,7 @@ def install_text(config, palettes):
               '4. Pick a palette group from the title bar menu. Drag or click a tool to insert its block.', '',
               'Palettes:']
     lines += [f'   {name}: {count:,} blocks' for _, name, _, _, count in palettes]
-    lines += ['', 'Signs are true size in inches. Pavement markings are true size in feet. Caltrans ES-1 symbols are',
+    lines += ['', 'Check sign sizes in the tool descriptions. Unverified signs require a source check. Pavement markings are true size in feet. Caltrans ES-1 symbols are',
               'drawn at plotted size in inches: set the tool scale to the drawing scale.', '']
     return '\r\n'.join(lines)
 

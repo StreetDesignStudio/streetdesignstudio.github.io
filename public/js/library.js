@@ -42,7 +42,7 @@
     const style=document.createElement('link');
     style.rel='stylesheet'; style.href='/js/sds-palettes.css?v=c9f76322933c';
     const script=document.createElement('script');
-    script.src='/js/sds-palettes.js?v=36e7ea3d3c27';
+    script.src='/js/sds-palettes.js?v=37744d961193';
     document.head.append(style,script);
   }
   const logo='<img src="/brand/wordmark.svg" alt="Street Design Studio" width="186" height="41">';
@@ -252,7 +252,7 @@
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('signs')+'Compare signs</a>');
-        enhance('/js/sign-variants.css?v=0e41abf9cec4','/js/sign-variants.js?v=8bad0472762b');
+        enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }
     if(!/^\/(?:signs|cad|map)(\/|$)/.test(path)&&$('main figure.mfig,main figure.dfig,main .publication-window')){

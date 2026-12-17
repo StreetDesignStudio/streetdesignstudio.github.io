@@ -381,7 +381,15 @@
     return cleaned(groups);
   }
   if(items?.parentElement)enhanceDialog();
-  window.SSSSignCart={importGroups,toggle,getGroups:()=>cleaned(stored()),open:show};
+  // A saved project includes manual selections as well as imported sheets.
+  // Report a failed write before changing the live legend so the block cart can roll back.
+  function restoreProject(list){
+    if(busy)throw Error('Finish the legend download first.');
+    const live=alphabetize(cleaned(list));
+    localStorage.setItem(key,JSON.stringify(live));
+    persistent=true;setUndo(null);tableIndex=0;sync(live);
+  }
+  window.SSSSignCart={importGroups,toggle,getGroups:()=>cleaned(stored()),restoreProject,open:show};
   window.addEventListener('storage',e=>{if(e.key===key||e.key===null){setUndo(null);sync(stored());}});
   window.addEventListener('pageshow',e=>{if(e.persisted){setUndo(null);sync(stored());}});
   window.dispatchEvent(new Event('sss-sign-cart-ready'));

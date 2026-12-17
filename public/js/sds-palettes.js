@@ -69,7 +69,7 @@
             <details><summary>Drawing units and scale</summary></details>
           </section>
           <section><h2 id="folder">Use a different folder</h2>
-            <p>Move the six DWGs to your local or shared folder. Enter its path and extract the new palettes there. This ZIP contains only the palettes.</p>
+            <p>Use the six DWGs from this release. Replace older copies before changing the folder. Enter its path and extract the new palettes there. This ZIP contains only the palettes.</p>
           </section>
           <section><h2>Block catalog</h2>
             <p>Look up each block’s description, palette and source drawing.</p>
@@ -165,6 +165,12 @@
       code.textContent = tool.name;
       source.textContent = tool.palette.title;
       meta.append(code, tool.desc, source);
+      if (tool.palette.name.startsWith('SIGNS ')) {
+        const link = document.createElement('a');
+        link.href = '/signs/cad/?palette=1&q=' + encodeURIComponent(tool.name);
+        link.textContent = 'Find in custom palette';
+        meta.append(link);
+      }
       info.replaceChildren(img, meta);
       $('[data-kind]').textContent = tool.kind;
       $('[data-rotation]').textContent = tool.rotation;

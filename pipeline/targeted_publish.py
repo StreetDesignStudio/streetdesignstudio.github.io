@@ -747,6 +747,38 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'expanded_tool_pack':
+            # Keep the large native master in one place. Rebuild the offline ZIP
+            # from this exact deployed drawing and the two reviewed archives.
+            import io
+            folder = 'downloads/cad-tools/v2392/'
+            prefix = 'BLOCK-LIBRARIES/'
+            master = (destination / 'downloads/sign-blocks/master.dwg').read_bytes()
+            require(digest(master) == '8078a15259513a5a3d59b19e385f58712d6eed23d9f1202c3e5f7c4a25dbbbcf',
+                    'Expanded sign master revision changed')
+            extras = checked_source(repo, manifest, 'data/reference/palette-source-libraries.zip')
+            tools = checked_source(repo, manifest, 'public/' + folder + 'TOOL-PALETTES-ONLY.zip')
+            libraries = {prefix + name + '-LIBRARY.dwg' for name in
+                         ('PAVEMENT-MARKING', 'STRIPING-PLAN', 'SIGNAL', 'SIGNAL-PLAN', 'SURVEY')}
+            output = io.BytesIO()
+            with zipfile.ZipFile(extras) as drawings, zipfile.ZipFile(tools) as palettes, zipfile.ZipFile(output, 'w') as pack:
+                require(set(drawings.namelist()) == libraries and len(drawings.infolist()) == 5, 'Bad DWG sources')
+                require(len(set(palettes.namelist())) == len(palettes.infolist()) and
+                        'TOOL-PALETTES/AcTpCatalog.atc' in palettes.namelist(), 'Bad palette catalog')
+                require(sum(f.file_size for z in (drawings, palettes) for f in z.infolist()) < 64_000_000,
+                        'Unexpected size of palette inputs')
+                def add_member(name, content):
+                    relative(name)
+                    info = zipfile.ZipInfo(name, (2026, 12, 16, 0, 0, 0))
+                    pack.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED)
+                add_member(prefix + 'SOCAL-SIGN-CATALOG.dwg', master)
+                for name in drawings.namelist():
+                    add_member(name, drawings.read(name))
+                for name in palettes.namelist():
+                    require(name.startswith('TOOL-PALETTES/') or name in ('INSTALL.txt', 'SIZE-NOTES.txt'),
+                            'Unexpected palette member')
+                    add_member(prefix + name, palettes.read(name))
+            write(folder + 'CAD-TOOL-PALETTES.zip', output.getvalue())
         elif kind == 'sign_card_anchors':
             checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
             module = release_module(repo, manifest, 'pipeline/sign_library.py', 'targeted_sign_library')

@@ -1,72 +1,84 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "cd71fd8a4b4c67cc91d586d6e0ba73e2a4058efe",
-  "purpose": "Compare original sign drawings and download verified pairs, preserve source context in standards, and repair palette labels, preview and export reliability.",
+  "baseline_commit": "884ad6f2003cf382d293af687b3f62317211badb",
+  "purpose": "Synchronize all 2392 AutoCAD tools with the verified expanded sign master, add saved project selections, exact sign comparisons and shared BlockLab navigation.",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "f790aab562998e576965722b876ed9d0c9ed463ed469a5ff8ed8eddf99018353",
-      "after": "dba2a2a293d66deb6041eacb477884d2e5bd5020b339c54aee1652832fa391e4"
+      "before": "dba2a2a293d66deb6041eacb477884d2e5bd5020b339c54aee1652832fa391e4",
+      "after": "ad02913c8e3c37a6792344e3830bdba56654a7c9bc071f9b6da51f91acefbd76"
+    },
+    "data/reference/palette-source-libraries.zip": {
+      "before": null,
+      "after": "d86fe410da3012532447858c68f36436c3303017b2f8c669981e92b903787ff0"
     },
     "data/reference/targeted-release.json": {
-      "before": "fe38cbbb9c15f7c583acf1613ec9e6a1d76833cdd645d77a15fa6d6be4558968",
+      "before": "f9ac47f34e9516c5e44061efc849677a0f3bbe26e9281c02fb5e362ea9a386d4",
       "after": "$manifest"
     },
-    "pipeline/test_palette_pack.mjs": {
-      "before": "6ef194cfc0da70b3526a07e295ea83668288a8154c5974bc5a7800983f95549b",
-      "after": "75b5ef5301dc5e69aad632d37e01cff0a58cd4d30231375ada72654c58eb686b"
-    },
-    "pipeline/test_palette_properties.mjs": {
+    "pipeline/refresh_sign_palettes.py": {
       "before": null,
-      "after": "b5a3f9438e36bdebf39f9cfa20ce8bae3f9650406322667a5d655e240e2a6285"
+      "after": "74c0d06c93c8438bf0cd63255fbcf340f7f13c9de72d4ca762d5aa4c67fece51"
     },
-    "pipeline/test_sds_reading.mjs": {
+    "pipeline/targeted_publish.py": {
+      "before": "40653c10818650be407a7f57c23574e8f63d0754a87d483773d5cb15f91e819e",
+      "after": "366a94d673e121d2b43dd790241838cce583286b62a23d6a979c872963d46961"
+    },
+    "pipeline/test_block_projects.mjs": {
       "before": null,
-      "after": "b7158be57c5d841be1fb3cc0728a700266aecc7573d28fd9e347f864229e0521"
+      "after": "258392054ddc2cb76c0428fb75f99a8c7ac90abef1d77a2151d1e2514adfe0cf"
+    },
+    "pipeline/test_blocklab_nav.mjs": {
+      "before": null,
+      "after": "7ebf88cb96d077fbf71abca2f035f9f5e294acbaaede4624232b8fee7bd5863f"
     },
     "pipeline/test_sign_variants.mjs": {
+      "before": "546dd00f4ceef8be293ff22739204641746649f02b7f27f42b277e6685ebe8d9",
+      "after": "81883231ce73da088af75ec46d9fcef7a7d3fd8da115a669c36a6b02a8ccddf1"
+    },
+    "pipeline/tool_palettes.py": {
+      "before": "3f553fb3f5599f3429b18f09242364b1c3cce6c52a3c3da4ad0a7d374c3b2a52",
+      "after": "19d5d7bf6602350e54c856f92d4f49bf743a1d05eb01b9aeeb7209ef29621bbd"
+    },
+    "public/blocklab/index.html": {
+      "before": "e40c1322f32952213fe4cabc3529e438648d6665558d98644d3bf12fa90b04b4",
+      "after": "fe565c99ae74bdcefef869b3423968a525dabe012d8284c3ebd457d894bb9936"
+    },
+    "public/downloads/cad-tools/v2392/BLOCK-CATALOG.csv": {
       "before": null,
-      "after": "546dd00f4ceef8be293ff22739204641746649f02b7f27f42b277e6685ebe8d9"
+      "after": "759872433947116eb0bfad813901a5176135c69390c25e010d0c6fc3c69d59d8"
+    },
+    "public/downloads/cad-tools/v2392/BLOCK-CATALOG.xlsx": {
+      "before": null,
+      "after": "f7ba2d82aa1be344b91a09566b133a934bfd8407673aeb7d660c6921aecdcbc2"
+    },
+    "public/downloads/cad-tools/v2392/TOOL-PALETTES-ONLY.zip": {
+      "before": null,
+      "after": "3353f98d183fda53bc9a7abd6cb9f95ba34010dd656543fca289f23ff878f778"
     },
     "public/js/block-cart.js": {
-      "before": "6212435e0bf7d5b75040633b8c3110f407bb126b44a395e177f0f1cdad9a2cc2",
-      "after": "baa525e212c6df98e00c251fdb8623fb0fe25071f015d0b899f7d9da19cae054"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "2588cee9e88fb4af81b0626bee3ad14fda1608e127798ca534f3b7c34f9f1265",
-      "after": "6fd873a5b81a0d8a92aa8b2de9ab139a8c574b0780b4c0ea94f3e1a52d596f08"
+      "before": "baa525e212c6df98e00c251fdb8623fb0fe25071f015d0b899f7d9da19cae054",
+      "after": "e45f3eb3fdf510cc56425aba64d0e3c1ed9e286fa4af5730232aa7fa02b3f147"
     },
     "public/js/library.js": {
-      "before": "316a9c5edf779d2e98f6922389dacd4c3cf3a430c642377481799f3154c8f6f0",
-      "after": "4db8ea82b1bf9c3888da27329d6319f68795d6e366fa2328f00bd4603fb18f6f"
-    },
-    "public/js/palette-pack.js": {
-      "before": "1e6c08c20616c0210e7b932bc6eb458e80330b1e81e57bcafe4a6f098a33eee6",
-      "after": "e1cee63cc17c3269e89242287ea31bc0b2b21051be80b83b46b30ed597e51431"
-    },
-    "public/js/sds-palettes.css": {
-      "before": "784fe29668badf06197b175c6f5b48ebd7c89a6f19951fc81a38fec180791695",
-      "after": "c9f76322933caf44fca44b767f44487a7d075e257824e7d3556013739ec08227"
+      "before": "4db8ea82b1bf9c3888da27329d6319f68795d6e366fa2328f00bd4603fb18f6f",
+      "after": "4e5e8baae31b874445f056e2ff9e95083c2c922637636862e4adc1667e423ccc"
     },
     "public/js/sds-palettes.js": {
-      "before": "37be3cf894f35cf12cf9b521e8a301a447cb915d25b376fc603e3546848f1175",
-      "after": "36e7ea3d3c27c1e3691f00a102af901ba42b4b282383eddc8380524391c77c72"
+      "before": "36e7ea3d3c27c1e3691f00a102af901ba42b4b282383eddc8380524391c77c72",
+      "after": "37744d9611936ee3b114c6bdcf9d768606a453f13b4493c7ec79fdacee5d428d"
     },
-    "public/js/sds-reading.css": {
-      "before": null,
-      "after": "6e98767f328181deaf0bf43eb60c33061a1baccb2273425f7575d3b086d34700"
-    },
-    "public/js/sds-reading.js": {
-      "before": null,
-      "after": "4fad87319bc711b9b8c7b0ca4c81850421a1575bc9890cf37b1cb9f1212f896d"
+    "public/js/sign-cart.js": {
+      "before": "810ab4aee8241de3083b7dde96a2e0e43294f77013491a6de747d99f88e38abe",
+      "after": "145dc8107c03fdc9536a95b35953b404f5d74ca3e89c32f2b429f7308c005869"
     },
     "public/js/sign-variants.css": {
-      "before": null,
-      "after": "0e41abf9cec440e87c4dadc4d620674d21cb344a526faafce4acc750c8076187"
+      "before": "0e41abf9cec440e87c4dadc4d620674d21cb344a526faafce4acc750c8076187",
+      "after": "028e814883d635ce7e40616fd49cf98b511bf2100d9721a36aff47342c1da2ef"
     },
     "public/js/sign-variants.js": {
-      "before": null,
-      "after": "8bad0472762b59520014e024a6409e88fea7eed39798f65d78a1fd379bdee78a"
+      "before": "8bad0472762b59520014e024a6409e88fea7eed39798f65d78a1fd379bdee78a",
+      "after": "5fcbe1bc816e48850128c324907f31e9e86517ee3d511c0359b64d7555afb9f9"
     }
   },
   "source_inputs": {},
@@ -74,22 +86,25 @@
     {
       "type": "copy_public",
       "paths": [
+        "public/blocklab/index.html",
+        "public/downloads/cad-tools/v2392/BLOCK-CATALOG.csv",
+        "public/downloads/cad-tools/v2392/BLOCK-CATALOG.xlsx",
+        "public/downloads/cad-tools/v2392/TOOL-PALETTES-ONLY.zip",
         "public/js/block-cart.js",
-        "public/js/block-library-worker.js",
         "public/js/library.js",
-        "public/js/palette-pack.js",
-        "public/js/sds-palettes.css",
         "public/js/sds-palettes.js",
-        "public/js/sds-reading.css",
-        "public/js/sds-reading.js",
+        "public/js/sign-cart.js",
         "public/js/sign-variants.css",
         "public/js/sign-variants.js"
       ]
+    },
+    {
+      "type": "expanded_tool_pack"
     },
     {
       "type": "text_replacements",
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "c357d1b9db637eab9503c1c00f6e1a811e7c94e11224e0d0e22eee1ef39178ee"
+  "checksum": "1573c081b6821c858cabd6390bf08ec2cd1df6e07369cd27b320f2e627970f4a"
 }

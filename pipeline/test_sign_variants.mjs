@@ -11,6 +11,7 @@ const speeds=rows.filter(r=>/^R2-1\(\d+\)$/.test(r.blockName)).sort((a,b)=>a.blo
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
 try{
   const p=await browser.newPage({viewport:{width:1280,height:860}});
+  await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{window.copied=value;}}}));
   p.setDefaultTimeout(12000);
   p.on('pageerror',e=>console.warn(e.message.slice(0,100)));
   let corrupt=false;
@@ -66,5 +67,28 @@ try{
   await p.locator('[data-sign-compare]').click();
   await d.locator('.sv-options [data-id]').first().waitFor();
   assert.equal(await d.locator('section').count(),1);
+  await p.setViewportSize({width:1280,height:860});
+  for(const [label,a,b] of [['25 vs 35 mph','R2-1(25)','R2-1(35)'],['Parking hours','R7-1','R7-2'],['Left vs right','W16-7PL','W16-7PR']]){
+    await d.getByText(label,{exact:true}).click();
+    const ids=[a,b].map(name=>rows.find(r=>r.blockName===name).id);
+    await d.locator('[data-share]').click();
+    const url=new URL(await p.evaluate(()=>window.copied));
+    assert.deepEqual(['first','second'].map(k=>url.searchParams.get(k)),ids);
+    await p.goto(url.href,{waitUntil:'domcontentloaded'});
+    await d.locator('canvas[data-catalog-drawing]').nth(1).waitFor();
+    assert.deepEqual(await d.locator('canvas[data-catalog-drawing]').evaluateAll(nodes=>nodes.map(n=>n.dataset.catalogDrawing)),ids);
+    assert.equal(await d.getByText(/Published reference size/).count(),2);
+  }
+  await p.goto('https://streetdesignstudio.github.io/signs/?compare=1&first=stale&second=missing');
+  await d.getByText('Saved comparison unavailable.').waitFor();
+  assert.equal(await d.locator('section').count(),0);
+  await d.getByText('Browse drawings').click();
+  await d.locator('select').selectOption('All sign blocks');
+  for(const [status,label] of [['source dimensions','Source dimensions'],['Reference size unknown','Reference size unknown'],['Normalized block: size not published','size not published']]){
+    const row=rows.find(r=>r.sizeStatus===status);
+    await d.locator('input').fill(row.blockName);
+    await d.locator('[data-id="'+row.id+'"]').click();
+    assert((await d.locator('section').textContent()).includes(label));
+  }
   console.log('PASS',rows.length,'signs, 9 vector plots, legend toggle, verified pair ZIP, corrupt rejection, 4 widths, reopen');
 }finally{await browser.close();}
