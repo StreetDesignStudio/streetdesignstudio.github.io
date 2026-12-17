@@ -14,7 +14,7 @@
 
 (vl-load-com)
 
-(defun c:RCURVE ( / old-error old-selcycle
+(defun c:RCURVE ( / old-error old-selcycle old-cmdecho undo-open
                     rc-sp rc-ep rc-xdir rc-tanang rc-raw-dx rc-raw-dy
                     rc-dx rc-dy rc-hx rc-hy rc-R rc-sign
                     rc-c1 rc-c2 rc-prc
@@ -23,12 +23,19 @@
                     rc-arc1-end rc-arc2-start rc-gap rc-joinset
                     arc1-ent arc2-ent rc-join-ok)
 
-  (setq old-error *error*)
+  (setq old-error    *error*
+        old-cmdecho  (getvar "CMDECHO")
+        old-selcycle (getvar "SELECTIONCYCLING")
+        undo-open     nil)
   (defun *error* (msg)
-    (if old-selcycle (setvar "SELECTIONCYCLING" old-selcycle))
-    (setvar "CMDECHO" 1)
+    (if undo-open
+      (progn
+        (vl-catch-all-apply 'command-s (list "_.UNDO" "_END"))
+        (setq undo-open nil)))
+    (setvar "SELECTIONCYCLING" old-selcycle)
+    (setvar "CMDECHO" old-cmdecho)
     (setq *error* old-error)
-    (if (and msg (/= msg "Function cancelled") (/= msg "quit / exit abort"))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
       (princ (strcat "\nRCURVE error: " msg))
     )
     (princ)
@@ -86,7 +93,8 @@
   )
 
   (setvar "CMDECHO" 0)
-  (command "_.UNDO" "BEGIN")
+  (command "_.UNDO" "_BEGIN")
+  (setq undo-open t)
 
   (setq arc1-ent
     (entmakex
@@ -132,7 +140,6 @@
       )
       (setq rc-joinset (ssadd))
       (ssadd arc2-ent rc-joinset)
-      (setq old-selcycle (getvar "SELECTIONCYCLING"))
       (setvar "SELECTIONCYCLING" 0)
 
       (command "_.PEDIT" arc1-ent "" "_J" rc-joinset "" "")
@@ -154,9 +161,11 @@
     (princ "\nArc creation failed (degenerate geometry) - nothing drawn.")
   )
 
-  (command "_.UNDO" "END")
+  (command "_.UNDO" "_END")
+  (setq undo-open nil)
 
-  (setvar "CMDECHO" 1)
+  (setvar "SELECTIONCYCLING" old-selcycle)
+  (setvar "CMDECHO" old-cmdecho)
   (setq *error* old-error)
   (princ)
 )

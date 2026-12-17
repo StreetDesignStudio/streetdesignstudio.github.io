@@ -1,52 +1,65 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "a50c2d8b0edd870318d99480c66c0bd2a00cb734",
-  "purpose": "Add fail-closed recovered PDF-underlay dependency evidence for Seattle SP730 and SP740 while keeping absent payloads and native AutoCAD QA explicit",
+  "baseline_commit": "f9a550a52f28b5f7e80ef586c0f1d575815a851a",
+  "purpose": "Preserve exact entering system state and close only owned UNDO groups when DCOMBO, DTAPER or RCURVE completes, cancels or is interrupted",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "6abe1c773fca650ddb6a1385a8f32a7a6e56635facd2493b308a129a6ce2a73a",
-      "after": "a9a8dedcca348f69223639ec3bc42d63487960d6de02409b9ad0075a3a569d15"
-    },
     "data/reference/targeted-release.json": {
-      "before": "41cea52cc1d21a4613d02c618535f54a7284386bc729f7b5f6f0388a903ac799",
+      "before": "c81d586c1b1711b062bca5db8dbdbff0de960ddfcc056f5ad3b2334007c5fa41",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "e6cbd9904843ce6c16b07e5922abc0382ab2efef84e3b435546ef8a830d928f7",
-      "after": "13edd663aab76e932462297557e79b0929a63953da106213b1548b15a1b4f82b"
+    "pipeline/test_cmdecho_hardening.py": {
+      "before": "578f79b5631e45bd63f3b18731ff65eeb014bade9a606bc24a39780972a677e4",
+      "after": "0dc46480c0d63bf4407020d5e09fb6251fe421d54ecf9241edaee00a87a8d507"
     },
-    "public/js/library.js": {
-      "before": "1abbed37d9bd8465065cc0d2b7a569a88c9a7573bb838647d4036b027c1cac91",
-      "after": "1490b91c54e1a759c843ff797e08caab31e5192fd39dd70269b6dedee6e6ee49"
+    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
+      "before": "695d92e3d7ce68c7e7670ee8e3687272cf54e2497c4d68edd7cc5cc03c14130b",
+      "after": "2edd7870bf82b2526486c806ce34e3e4a4052b990ea2d6fafa77debe32eacb02"
     },
-    "public/js/west-seattle-underlays.json": {
-      "before": null,
-      "after": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1"
+    "public/downloads/autolisp/EASYANNO.lsp": {
+      "before": "11057742ddfc5b12197155789e4c544070546fffde631be696d7a38270f30cf5",
+      "after": "e507bc08432f8eb6aa75ef46c51ac8c35f542351ca5282b9c694a9465d41b80c"
     },
-    "public/js/west.js": {
-      "before": "e61964b501af206c45312fe6a5a5b61ec91739660ee399164c4face916fcd68c",
-      "after": "432e7d117d58e7e952565a138134ae989150d7d6b33655e04b0cd42e4a725cb8"
+    "public/downloads/autolisp/EASYANNO.zip": {
+      "before": "1815dc85a14d8ff0fd407cc0b8ccc15295aa997855cc5de67668375cee32c143",
+      "after": "9d6a9dea65b0d7ad7127911b16400a4819d0bc85788f00c03b4c629f3147447e"
+    },
+    "public/downloads/autolisp/EASYCREATE.lsp": {
+      "before": "34e42b62d0c0054dd16151eb6eb8e4922396cbe7c42855c9dd882ab81163d431",
+      "after": "e92018e613da63ea45b4f44ce669a12c33ed6505324752e5d25ae38fc26ba36d"
+    },
+    "public/downloads/autolisp/EASYCREATE.zip": {
+      "before": "5edf3b77aa8e9cbdd1238e7a9a10eb6a4280b13eb55b624a649660b4f1df83e4",
+      "after": "45e8b62e342fe80c5829ddd9c882a358c9b559800584ccc070ff647a1b8e04ca"
+    },
+    "public/downloads/autolisp/commands/DCOMBO.lsp": {
+      "before": "f54788da7ac17c3f0b68a0f2dd9c01a085695f9261c2a7b4d199ed356454a514",
+      "after": "0892fc208780659e8b7628003689642a48b8210d04cdf54ef6c3b9515f7654a1"
+    },
+    "public/downloads/autolisp/commands/DTAPER.lsp": {
+      "before": "7d6335885d319b8ff979b186b98dc622afbc8491839772328c61d2d58ae5c519",
+      "after": "2802894c9185172461f6f8b19c70500411ee6fc09077e76e3e4237c215220b9c"
+    },
+    "public/downloads/autolisp/commands/RCURVE.lsp": {
+      "before": "54c6e0e01107adec4a5e57702e8900545412b9bcf0b17c198033b9455117d2bd",
+      "after": "9cf71b03ed72e7a87effbaf71e333977ccff67704cc12b93f82a7e461b545bd0"
     }
   },
-  "source_inputs": {
-    "public/js/west-index.json": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
-  },
+  "source_inputs": {},
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.js",
-        "public/js/west-seattle-underlays.json",
-        "public/js/west.js"
+        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
+        "public/downloads/autolisp/EASYANNO.lsp",
+        "public/downloads/autolisp/EASYANNO.zip",
+        "public/downloads/autolisp/EASYCREATE.lsp",
+        "public/downloads/autolisp/EASYCREATE.zip",
+        "public/downloads/autolisp/commands/DCOMBO.lsp",
+        "public/downloads/autolisp/commands/DTAPER.lsp",
+        "public/downloads/autolisp/commands/RCURVE.lsp"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "5db4f03893287a7664d2a36e7cd56fcbe35f905b6e647a140cbe390e42f59a7e"
+  "checksum": "5928d0eea8a8d8a00f29d09d7fdffee610ea437ea765ed2abd4d43c77fe9c078"
 }

@@ -85,26 +85,33 @@
                        taper-override old-dimtih old-dimtoh old-error
                        old-selcycle grdata curpt prev-side d1 d2
                        first-pick arrows-placed cancelled
-                       dim-ent dim-layer old-clayer)
+                       dim-ent dim-layer old-clayer old-cmdecho undo-open)
 
-  (setq old-error *error*)
+  (setq old-error    *error*
+        old-cmdecho  (getvar "CMDECHO")
+        old-selcycle (getvar "SELECTIONCYCLING")
+        old-dimtih    (getvar "DIMTIH")
+        old-dimtoh    (getvar "DIMTOH")
+        old-clayer    (getvar "CLAYER")
+        undo-open     nil)
   (defun *error* (msg)
+    (if undo-open
+      (progn
+        (vl-catch-all-apply 'command-s (list "_.UNDO" "_END"))
+        (setq undo-open nil)))
     (setvar "SELECTIONCYCLING" old-selcycle)
     (setvar "DIMTIH" old-dimtih)
     (setvar "DIMTOH" old-dimtoh)
-    (if old-clayer (setvar "CLAYER" old-clayer))
-    (setvar "CMDECHO" 1)
+    (setvar "CLAYER" old-clayer)
+    (setvar "CMDECHO" old-cmdecho)
     (setq *error* old-error)
-    (if (and msg (/= msg "Function cancelled") (/= msg "quit / exit abort"))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*EXIT*,*QUIT*")))
       (princ (strcat "\nDCOMBO error: " msg))
     )
     (princ)
   )
 
-  (setq old-dimtih     (getvar "DIMTIH")
-        old-dimtoh     (getvar "DIMTOH")
-        taper-mode     (if (= force-taper t) t nil)
-  )
+  (setq taper-mode (if (= force-taper t) t nil))
 
   (setq cancelled nil)
 
@@ -176,9 +183,7 @@
       )
 
       (princ "\nMove the cursor to the side you want the dimension on, then click: ")
-      (setq prev-side    nil
-            old-selcycle (getvar "SELECTIONCYCLING")
-      )
+      (setq prev-side nil)
       (setvar "SELECTIONCYCLING" 0)
       (while
         (progn
@@ -233,7 +238,8 @@
       )
 
       (setvar "CMDECHO" 0)
-      (command "_.UNDO" "BEGIN")
+      (command "_.UNDO" "_BEGIN")
+      (setq undo-open t)
 
       (if (/= old-dimtih 0) (setvar "DIMTIH" 0))
       (if (/= old-dimtoh 0) (setvar "DIMTOH" 0))
@@ -243,7 +249,7 @@
 
       (setq dim-ent   (entlast)
             dim-layer (if dim-ent (cdr (assoc 8 (entget dim-ent))) (getvar "CLAYER"))
-            old-clayer (getvar "CLAYER"))
+      )
 
       (if (and use-taper dim-ent)
         (vla-put-TextOverride (vlax-ename->vla-object dim-ent) taper-override)
@@ -263,7 +269,8 @@
       (if (/= (strcase dim-layer) (strcase old-clayer))
         (setvar "CLAYER" old-clayer))
 
-      (command "_.UNDO" "END")
+      (command "_.UNDO" "_END")
+      (setq undo-open nil)
     )
   )
 
@@ -289,7 +296,11 @@
     )
   )
 
-  (setvar "CMDECHO" 1)
+  (setvar "SELECTIONCYCLING" old-selcycle)
+  (setvar "DIMTIH" old-dimtih)
+  (setvar "DIMTOH" old-dimtoh)
+  (setvar "CLAYER" old-clayer)
+  (setvar "CMDECHO" old-cmdecho)
   (setq *error* old-error)
   (princ)
   (cond (cancelled 'cancelled) (taper-mode t) (t nil))
