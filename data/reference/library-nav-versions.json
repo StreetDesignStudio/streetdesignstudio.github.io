@@ -6,8 +6,8 @@
       "markings/cad/index.html",
       "signals/cad/index.html"
     ],
-    "before": "/js/block-cart.js?v=e45f3eb3fdf5",
-    "after": "/js/block-cart.js?v=5a4b209cf240"
+    "before": "/js/block-cart.js?v=5a4b209cf240",
+    "after": "/js/block-cart.js?v=8886afed1878"
   },
   {
     "paths": [
@@ -23,6 +23,7 @@
       "signs/r1-1/index.html",
       "signs/r2-1/index.html",
       "signs/r31ca/index.html",
+      "cad/autolisp/index.html",
       "ca-mutcd/index.html",
       "ca-mutcd/3b/index.html",
       "mutcd/index.html",
@@ -33,14 +34,7 @@
       "signs/r61ca/index.html",
       "signs/r10-15/index.html"
     ],
-    "before": "/js/library.js?v=4e5e8baae31b",
-    "after": "/js/library.js?v=83eb2115f3c8"
-  },
-  {
-    "paths": [
-      "cad/autolisp/index.html"
-    ],
-    "before": "/js/library.js?v=d7e3db370ec6",
-    "after": "/js/library.js?v=83eb2115f3c8"
+    "before": "/js/library.js?v=83eb2115f3c8",
+    "after": "/js/library.js?v=01a38c6143a8"
   }
 ]
