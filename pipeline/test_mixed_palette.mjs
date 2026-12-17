@@ -1,128 +1,213 @@
-// Run from the project root. Pass the snapshot directory containing the three
-// rendered catalog pages, common.css, fflate.js and published catalog indexes.
-// Uses published DXF, DWG and thumbnail bytes, with the local cart and worker.
+// Exercise the rendered custom-palette flow against exactly one signal block,
+// one static marking, one dynamic marking and one sign. Run after dist exists:
+//   PLAYWRIGHT_MODULE=... CHROME_BIN=... node pipeline/test_mixed_palette.mjs dist
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {createRequire} from 'node:module';
-import {createHash} from 'node:crypto';
-const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE):'playwright');
-const dir=path.resolve(process.argv[2]||'.');
-const source=path.resolve(process.argv[3]||'public');
-const {unzipSync}=createRequire(import.meta.url)(path.join(dir,'fflate.js'));
-const origin='https://streetdesignstudio.github.io';
-const local={'/signals/cad/':'signal.html','/markings/cad/':'marking.html','/signs/cad/':'signs-cad.html',
-  '/vendor/atlas/fflate.js':'fflate.js','/data/cad-block-entities/index.json':'cad-block-entities-index.json',
-  '/data/cad-sign-entities/index.json':'cad-sign-entities-index.json','/data/sign-block-options.json':'sign-block-options.json'};
-const signal='CT-ES1A-AB', marking='CT-A24A-TYPE-I-10FT',sign='official-r1-1';
-const names=[signal,marking,'SN-R1-1'];
-const index=JSON.parse(fs.readFileSync(path.join(dir,local['/data/cad-block-entities/index.json'])));
-const record=JSON.parse(fs.readFileSync(path.join(dir,local['/data/sign-block-options.json']))).find(x=>x.id===sign);
-const assets=new Set([record.preview,record.downloadUrl,'/data/cad-sign-entities/'+sign+'.dxf.gz']);
-for(const code of [signal,marking]){
-  const item=index[code];
-  for(const file of ['/'+item.preview,'/downloads/'+item.file,'/streetdesign-media-2/downloads/'+item.file,
-    '/data/cad-block-entities/'+code+'.dxf.gz'])assets.add(file);
+import vm from 'node:vm';
+
+const {chromium} = await import(process.env.PLAYWRIGHT_MODULE
+  ? pathToFileURL(process.env.PLAYWRIGHT_MODULE) : 'playwright');
+const site = path.resolve(process.argv[2] || 'dist');
+const source = path.resolve(process.argv[3] || 'public');
+const origin = 'https://streetdesignstudio.github.io';
+const readJson = name => JSON.parse(fs.readFileSync(path.join(site, name)));
+const index = readJson('data/cad-block-entities/index.json');
+const signRecord = readJson('data/sign-block-options.json').find(row => row.id === 'official-r1-1');
+assert.ok(signRecord, 'rendered sign catalog must publish official-r1-1');
+const codes = ['CT-ES1A-AB', 'CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN'];
+for (const code of codes) {
+  assert.ok(index[code], 'rendered block catalog must publish ' + code);
+  assert.match(index[code].originalSha || '', /^[0-9a-f]{64}$/, code + ' needs an original DWG checksum');
+  assert.notEqual(index[code].originalSha, index[code].sha256, code + ' original and compressed geometry checksums must stay distinct');
 }
-const sha=b=>createHash('sha256').update(b).digest('hex');
-const cache=new Map();
-async function remote(url){
-  const res=await fetch(url,{signal:AbortSignal.timeout(30000)});
-  return {status:res.status,contentType:res.headers.get('content-type')||'application/octet-stream',body:Buffer.from(await res.arrayBuffer())};
+assert.equal(index['PM-ARROW-SET-DYN'].dynamic, true);
+const names = [...codes, 'SN-R1-1'];
+const originalPaths = new Map(codes.map(code => [code, 'individual/' + index[code].file]));
+originalPaths.set('SN-R1-1', 'individual/sign-blocks/' + signRecord.file);
+const expectedSha = new Map(codes.map(code => [code, index[code].originalSha]));
+expectedSha.set('SN-R1-1', signRecord.sha256);
+
+const fflate = path.join(site, 'vendor/atlas/fflate.js');
+assert.ok(fs.isFileSync(fflate), 'rendered fflate runtime is missing');
+const module = {exports:{}};
+vm.runInNewContext(fs.readFileSync(fflate, 'utf8'), {module, exports:module.exports});
+const {unzipSync} = module.exports;
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const text = bytes => new TextDecoder().decode(bytes);
+const xmlId = (xml, expression, label) => {
+  const match = xml.match(expression);
+  assert.ok(match, 'missing ' + label);
+  return match[1];
+};
+function wellFormed(xml) {
+  const stack = [];
+  for (const [, close, name, singleton] of xml.matchAll(/<(\/?)([A-Za-z][\w.-]*)[^>]*?(\/?)>/g)) {
+    if (singleton) continue;
+    if (close) assert.equal(stack.pop(), name, 'unbalanced </' + name + '>');
+    else stack.push(name);
+  }
+  assert.deepEqual(stack, []);
 }
-const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
-try{
-  const ctx=await browser.newContext({viewport:{width:1280,height:920}});
-  const page=await ctx.newPage();
-  const errors=[];
-  page.setDefaultTimeout(15000);
-  page.on('pageerror',e=>errors.push(e.message));
-  await ctx.route('**/*',async route=>{
-    const url=new URL(route.request().url()),p=url.pathname;
-    if(url.origin!==origin)return route.abort();
-    const file=local[p]?path.join(dir,local[p]):p.includes('common.')?path.join(dir,'common.css'):
-      /^\/(?:js|cad-codec|cad-library|blocklab)\/.*\.(js|css|wasm(?:\.gz)?|in)$/.test(p)?path.join(source,p):null;
-    if(file&&fs.existsSync(file))return route.fulfill({path:file});
-    if(assets.has(p)){
-      if(!cache.has(p))cache.set(p,remote(url));
-      try{return await route.fulfill(await cache.get(p));}
-      catch(e){errors.push(p+' '+e.message);}
+function centralNames(bytes) {
+  const value = Buffer.from(bytes), out = [];
+  for (let at = 0; at + 46 <= value.length;) {
+    if (value.readUInt32LE(at) !== 0x02014b50) { at++; continue; }
+    const nameLength = value.readUInt16LE(at + 28);
+    const extraLength = value.readUInt16LE(at + 30);
+    const commentLength = value.readUInt16LE(at + 32);
+    out.push(value.subarray(at + 46, at + 46 + nameLength).toString());
+    at += 46 + nameLength + extraLength + commentLength;
+  }
+  return out;
+}
+function blockDefinitions(dxf) {
+  const lines = dxf.replace(/\r/g, '').split('\n'), out = [];
+  for (let i = 0; i + 3 < lines.length; i += 2) {
+    if (lines[i].trim() !== '0' || lines[i + 1].trim() !== 'BLOCK') continue;
+    for (let j = i + 2; j + 1 < lines.length; j += 2) {
+      const code = lines[j].trim(), value = lines[j + 1].trim();
+      if (code === '2') { out.push(value); break; }
+      if (code === '0') break;
     }
+  }
+  return out;
+}
+function inspect(download, folder) {
+  const bytes = fs.readFileSync(download);
+  const entries = centralNames(bytes);
+  assert.ok(entries.length, 'ZIP central directory is missing');
+  assert.equal(new Set(entries.map(name => name.toLowerCase())).size, entries.length, 'ZIP has duplicate path names');
+  const zip = unzipSync(bytes);
+  assert.match(text(zip['BLOCK-LIBRARY.dwg'].slice(0, 6)), /^AC10/, 'combined export is not a DWG payload');
+  const atc = text(zip['TOOL-PALETTES/Palettes/BLOCK-LIBRARY.atc']);
+  const catalog = text(zip['TOOL-PALETTES/AcTpCatalog.atc']);
+  const xpg = text(zip['TOOL-PALETTES/BLOCK-LIBRARY-GROUP.xpg']);
+  for (const xml of [atc, catalog, xpg]) wellFormed(xml);
+  assert.match(catalog, /<Url href="Palettes\\BLOCK-LIBRARY\.atc"\/>/);
+  const paletteId = xmlId(atc, /<Palette\b[^>]*><ItemID idValue="([^"]+)"\/>/, 'palette ItemID');
+  const catalogPaletteId = xmlId(catalog, /<Palettes><Palette\b[^>]*><ItemID idValue="([^"]+)"\/>/, 'catalog Palette ItemID');
+  const xpgPaletteId = xmlId(xpg, /<ToolPalette ID="([^"]+)"\/>/, 'XPG ToolPalette ID');
+  assert.equal(catalogPaletteId, paletteId);
+  assert.equal(xpgPaletteId, paletteId);
+  const catalogId = xmlId(catalog, /<Catalog\b[^>]*><ItemID idValue="([^"]+)"\/>/, 'catalog ItemID');
+  const tools = [...atc.matchAll(/<Tool\b[^>]*>(.*?)<\/Tool>/gs)]
+    .filter(match => /<ToolType>1<\/ToolType>/.test(match[1]));
+  assert.equal(tools.length, 4, 'palette must contain four block tools');
+  const toolIds = new Map();
+  for (const [, body] of tools) {
+    const name = xmlId(body, /<BlockName>([^<]+)<\/BlockName>/, 'tool BlockName');
+    toolIds.set(name, xmlId(body, /<ItemID idValue="([^"]+)"\/>/, name + ' ItemID'));
+    const expectedSource = name === 'PM-ARROW-SET-DYN'
+      ? folder + '\\individual\\markings\\cad\\PM-ARROW-SET-DYN.dwg'
+      : folder + '\\BLOCK-LIBRARY.dwg';
+    const sourceFile = xmlId(body, /<SourceFile>([^<]+)<\/SourceFile>/, name + ' SourceFile')
+      .replace(/&amp;/g, '&');
+    assert.equal(sourceFile, expectedSource);
+    assert.match(body, name === 'PM-ARROW-SET-DYN' ? /<BlockTypeEx>1<\/BlockTypeEx>/ : /<BlockTypeEx>0<\/BlockTypeEx>/);
+    assert.match(body, name === 'SN-R1-1' ? /<PromptRotation>0<\/PromptRotation>/ : /<PromptRotation>1<\/PromptRotation>/);
+  }
+  assert.deepEqual([...toolIds.keys()].sort(), [...names].sort());
+  const dxf = text(zip['BLOCK-LIBRARY.dxf']);
+  const definitions = blockDefinitions(dxf).filter(name => names.includes(name));
+  assert.deepEqual(definitions.sort(), [...names].sort(), 'combined DXF needs one definition per selected record');
+  assert.match(dxf, /SHEET 1 OF 4/);
+  assert.match(dxf, /SHEET 4 OF 4/, 'the four source groups must retain separate sheet context');
+  const script = text(zip['ASSEMBLE.scr']);
+  for (const name of names) {
+    const original = originalPaths.get(name);
+    const bytes = zip[original];
+    assert.ok(bytes, 'missing ' + original);
+    assert.match(text(bytes.slice(0, 6)), /^AC10/, original + ' is not a native DWG payload');
+    assert.equal(sha256(bytes), expectedSha.get(name), original + ' checksum');
+    const windowsPath = original.slice('individual/'.length).replaceAll('/', '\\');
+    assert.equal(script.split('"individual\\' + windowsPath + '"').length - 1, 1, 'ASSEMBLE must reference ' + original + ' once');
+    const png = zip['TOOL-PALETTES/Palettes/Images/' + name + '.png'];
+    assert.ok(png && Buffer.from(png).subarray(0, 4).equals(Buffer.from([137, 80, 78, 71])), name + ' PNG');
+  }
+  assert.equal((atc.match(/<BlockName>SN-R1-1<\/BlockName>/g) || []).length, 1, 'duplicate manual/imported sign must yield one tool');
+  assert.equal(entries.filter(name => name.toLowerCase() === originalPaths.get('SN-R1-1').toLowerCase()).length, 1,
+    'duplicate manual/imported sign must yield one original');
+  return {atc, catalog, xpg, paletteId, catalogId, toolIds, readme:text(zip['README.txt'])};
+}
+
+const remotePaths = new Set();
+for (const code of codes) {
+  const row = index[code];
+  remotePaths.add('/downloads/' + row.file);
+  remotePaths.add('/streetdesign-media-2/downloads/' + row.file);
+}
+for (const value of [signRecord.downloadUrl, signRecord.preview]) if (value) remotePaths.add(new URL(value, origin).pathname);
+const browser = await chromium.launch({executablePath:process.env.CHROME_BIN});
+try {
+  const context = await browser.newContext({viewport:{width:1280, height:920}, acceptDownloads:true});
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    const relative = decodeURIComponent(url.pathname).replace(/^\//, '');
+    const candidates = [path.join(site, relative), path.join(site, relative, 'index.html'), path.join(source, relative)];
+    const local = candidates.find(file => fs.existsSync(file) && fs.statSync(file).isFile());
+    if (local) return route.fulfill({path:local});
+    if (remotePaths.has(url.pathname)) return route.continue();
     return route.abort();
   });
-  const shell=fs.readFileSync(path.join(source,'js/library.js'),'utf8');
-  await page.addInitScript(([key,digest])=>sessionStorage.setItem(key,digest),['session','digest'].map(k=>shell.match(new RegExp("const "+k+"='([^']+)'"))[1]));
-  const nav=page.locator('[aria-label="Palette categories"]');
-  const builder=page.locator('.lib-build button');
-  const drawer=page.locator('#block-cart');
-  const go=async(kind,first=false)=>{
-    const target='/'+kind+'/cad/?palette=1';
-    if(first)await page.goto(origin+target,{waitUntil:'domcontentloaded'});
-    else await nav.locator('a[href="'+target+'"]').click();
-    await builder.waitFor();
-    assert.equal(page.url(),origin+target);
-    assert.equal(await nav.locator('a[aria-current="page"]').getAttribute('href'),target);
-    assert.equal(await nav.locator('a').count(),3);
-    assert.equal(await page.locator('.lib-build a').getAttribute('href'),target.split('?')[0]);
+  const go = async route => {
+    await page.goto(origin + '/' + route + '/cad/?palette=1', {waitUntil:'domcontentloaded'});
+    await page.locator('.lib-build button').waitFor();
   };
-  await go('signals',true);
-  await page.locator('[data-block-add="'+signal+'"]').first().click();
-  assert.match(await builder.innerText(),/\(1\)/);
+  await go('signals');
+  await page.locator('[data-block-add="CT-ES1A-AB"]').first().click();
   await go('markings');
-  await page.locator('[data-block-add="'+marking+'"]').first().click();
-  assert.match(await builder.innerText(),/\(2\)/);
+  for (const code of ['CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN'])
+    await page.locator('[data-block-add="' + code + '"]').first().click();
   await go('signs');
   await page.locator('.cad-find input[name=q]').fill('R1-1');
-  await page.locator('[data-cart-select="'+sign+'"]').locator('..').click();
-  assert.match(await builder.innerText(),/\(3\)/);
-  await page.reload({waitUntil:'domcontentloaded'});
-  assert.ok(await page.locator('[data-cart-select="'+sign+'"]').isChecked());
-  for(const kind of ['signs','signals','markings']){
-    if(kind!=='signs')await go(kind);
-    assert.match(await builder.innerText(),/\(3\)/);
-    await builder.click();
-    await drawer.locator('.bc-signs').waitFor();
-    const selected=await drawer.locator('.bc-items > li').count();
-    assert.equal(selected,3);
-    await drawer.locator('.bc-signs').getByText(/R1-1/).waitFor();
-    const download=page.waitForEvent('download',{timeout:90000});
+  await page.locator('[data-cart-select="official-r1-1"]').locator('..').click();
+  // Leave the sign page so its live legend controller does not mask the
+  // imported-sheet storage mutation used to exercise duplicate suppression.
+  await go('markings');
+  await page.evaluate(id => {
+    const key = 'sss-sign-legends-v2';
+    const groups = JSON.parse(localStorage.getItem(key));
+    groups.push({sheetId:'S-2', label:'Imported sheet', records:[id]});
+    localStorage.setItem(key, JSON.stringify(groups));
+    window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));
+  }, 'official-r1-1');
+  const builder = page.locator('.lib-build button'), drawer = page.locator('#block-cart');
+  assert.match(await builder.innerText(), /\(4\)/, 'duplicate sign must not inflate the selection count');
+  await builder.click();
+  await drawer.locator('.bc-signs').waitFor();
+  assert.equal(await drawer.locator('.bc-items > li').count(), 4);
+  const build = async folder => {
+    await drawer.locator('[name=folder]').fill(folder);
+    const download = page.waitForEvent('download', {timeout:120000});
     await drawer.locator('.bc-primary').click();
-    const file=await Promise.race([download,drawer.locator('.bc-status').filter({hasText:/failed|unavailable|try again/i}).waitFor({timeout:90000}).then(async()=>{throw Error([await drawer.locator('.bc-status').innerText(),...errors,...cache.keys()].join('\n'));})]);
-    const zip=unzipSync(fs.readFileSync(await file.path()));
-    const text=file=>new TextDecoder().decode(zip[file]);
-    assert.match(text('BLOCK-LIBRARY.dwg').slice(0,6),/^AC10/);
-    const atc=text('TOOL-PALETTES/Palettes/BLOCK-LIBRARY.atc');
-    assert.deepEqual([...atc.matchAll(/<BlockName>([^<]+)<\/BlockName>/g)].map(m=>m[1]).sort(),[...names].sort());
-    for(const name of names){
-      assert.ok(text('BLOCK-LIBRARY.dxf').includes('\n2\n'+name+'\n'),name);
-      assert.ok(zip['TOOL-PALETTES/Palettes/Images/'+name+'.png']?.length>8,name);
-    }
-    for(const [dwg,expected] of [[index[signal].file],[index[marking].file],['sign-blocks/'+record.file,record.sha256]]){
-      const bytes=zip['individual/'+dwg];
-      assert.equal(new TextDecoder().decode(bytes.slice(0,4)),'AC10');
-      if(expected)assert.equal(sha(bytes),expected);
-    }
-    console.log('PASS mixed palette from '+kind+': three drawings, tools, images and original DWGs');
-    if(kind==='markings'){
-      await page.evaluate(id=>{
-        const key='sss-sign-legends-v2';
-        const groups=JSON.parse(localStorage.getItem(key));
-        groups.push({sheetId:'S-2',label:'Imported sheet',records:[id]});
-        localStorage.setItem(key,JSON.stringify(groups));
-        window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
-      },sign);
-      await drawer.locator('.bc-palette-row small').waitFor();
-      await drawer.locator('.bc-palette-row button').click();
-      await drawer.locator('.bc-palette-row button').waitFor({state:'detached'});
-      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sss-sign-legends-v2')));
-      assert.deepEqual(saved.find(g=>g.sheetId==='S-2').records,[sign]);
-      assert.ok(!saved.find(g=>g.sheetId==='@manual')?.records.includes(sign));
-    }
-    await drawer.locator('.bc-close').click();
-  }
-  await page.locator('.lib-build a').click();
-  await page.locator('.bc-launch').click();
-  assert.equal(await drawer.locator('[name=palette]').isChecked(),false);
-  assert.deepEqual(errors,[]);
-}finally{await browser.close();}
+    const result = await Promise.race([download, drawer.locator('.bc-status').filter({hasText:/failed|unavailable|try again|changed/i})
+      .waitFor({timeout:120000}).then(async () => { throw Error(await drawer.locator('.bc-status').innerText()); })]);
+    return result.path();
+  };
+  const driveFolder = 'D:\\Project & CAD\\Mixed';
+  const uncFolder = '\\\\server\\share\\Mixed';
+  const drive = inspect(await build(driveFolder), driveFolder);
+  const unc = inspect(await build(uncFolder), uncFolder);
+  assert.equal(unc.paletteId, drive.paletteId);
+  assert.equal(unc.catalogId, drive.catalogId);
+  assert.deepEqual(unc.toolIds, drive.toolIds);
+  assert.equal(unc.catalog, drive.catalog, 'catalog identity must not change when the install folder moves');
+  assert.equal(unc.xpg, drive.xpg, 'XPG identity must not change when the install folder moves');
+  const xmlUnc = uncFolder.replaceAll('&', '&amp;'), xmlDrive = driveFolder.replaceAll('&', '&amp;');
+  assert.equal(unc.atc.replaceAll(xmlUnc, '<ROOT>'), drive.atc.replaceAll(xmlDrive, '<ROOT>'),
+    'only SourceFile roots may change in the palette ATC');
+  assert.equal(unc.readme.replaceAll(uncFolder, '<ROOT>'), drive.readme.replaceAll(driveFolder, '<ROOT>'),
+    'only install roots may change in README');
+  assert.deepEqual(pageErrors, []);
+  console.log('mixed palette: four distinct records, exact originals, ATC/XPG identity, D:/UNC relocation, PNG/script/duplicate checks: PASS');
+} finally {
+  await browser.close();
+}

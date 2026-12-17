@@ -365,7 +365,7 @@
       }
       options.folder = where;
     }
-    const worker = new Worker(base + '/js/block-library-worker.js?v=6fd873a5b81a');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=a66d8699471e');
     worker.onerror = () => {
       worker.terminate(); busy = false; render();
       status.textContent = 'Download failed. Reload the page and try again. Your selections are saved.';
@@ -450,7 +450,7 @@
   function downloadOne(gen, params, status) {
     const made = G().make(gen, params);
     status.textContent = 'Building ' + made.name + '.dwg…';
-    const worker = new Worker(base + '/js/block-library-worker.js?v=6fd873a5b81a');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=a66d8699471e');
     worker.onmessage = ({data}) => {
       worker.terminate();
       if (data.error) { status.textContent = 'Download failed. ' + data.error; return; }

@@ -51,7 +51,7 @@ async function blocks(items, options) {
     if (options.dots) text = self.SSSBlockGenerators.dotsFor(text);
     const scale = meta.units === 'in' ? options.scale : 1;    // plotted-inch symbols insert at the plan scale
     out.push({name: item.code, text, bounds: meta.bounds, layer: meta.layer, group: meta.group, label: item.code,
-      scale, file: meta.file, dynamic: meta.dynamic, description: meta.name || ''});
+      scale, file: meta.file, dynamic: meta.dynamic, originalSha: meta.originalSha, description: meta.name || ''});
   }
   return out;
 }
@@ -162,6 +162,8 @@ async function single(item, options) {
 let drawings = new URL('/downloads/', root);
 const published = new URL('/streetdesign-media-2/downloads/', root);
 async function originalDrawing(b) {
+  if (!/^[0-9a-f]{64}$/i.test(b.originalSha || ''))
+    throw Error('Missing or invalid original drawing checksum for ' + b.label + '. Refresh the page and try again.');
   const path = b.file.split('/').map(encodeURIComponent).join('/');
   const url = b.downloadUrl ? new URL(b.downloadUrl, root) : new URL(path, drawings);
   if (url.origin !== root.origin || url.username || url.password || url.search || url.hash ||
@@ -175,7 +177,7 @@ async function originalDrawing(b) {
   }
   if (!response.ok) throw Error('Could not load ' + b.label + ' (' + response.status + '). Try again.');
   const data = await response.arrayBuffer();
-  if (b.originalSha && hex(await crypto.subtle.digest('SHA-256', data)) !== b.originalSha)
+  if (hex(await crypto.subtle.digest('SHA-256', data)) !== b.originalSha.toLowerCase())
     throw Error('A drawing changed. Refresh the page and try again.');
   return new Uint8Array(data);
 }
@@ -183,6 +185,8 @@ async function originalDrawing(b) {
 async function build({items, options}) {
   const list = await blocks(items, options);
   if (!list.length) throw Error('The cart is empty.');
+  for (const b of list) if (b.file && !/^[0-9a-f]{64}$/i.test(b.originalSha || ''))
+    throw Error('Missing or invalid original drawing checksum for ' + b.label + '. Refresh the page and try again.');
   const template = new TextDecoder().decode(await get(new URL('cad-library/template.dxf.in', root)));
   const {dxf, placed} = compose(template, list, options);
   const {encodeDwg} = await import('../cad-codec/codec.js');
