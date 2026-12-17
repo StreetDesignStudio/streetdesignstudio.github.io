@@ -74,9 +74,13 @@ function inventory(bytes){
       types.set(kind,(types.get(kind)||0)+1);
     }
   };
-  let variable='';
+  let variable='',invalidLeader=false;
   for(let i=0;i+1<lines.length;i+=2){
     const key=Number(lines[i]),v=lines[i+1].trim();
+    // Extremely large or non-finite coordinates in a converted leader can
+    // erase its label or place it far off sheet. Do not modify or trim it.
+    if(kind==='MULTILEADER'&&((key>=10&&key<=59)||(key>=110&&key<=149))&&
+       (!Number.isFinite(Number(v))||Math.abs(Number(v))>1e15))invalidLeader=true;
     if(key===0){
       flush();kind=v;fields=new Map();variable='';depth=0;inLayout=false;acad=false;inColumns=false;
     }else if(kind==='SECTION'&&key===2&&v==='HEADER'){
@@ -122,7 +126,7 @@ function inventory(bytes){
   if(!complete||!layers.size||!(model+paper))throw Error('Incomplete drawing');
   const sortCounts=m=>[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   const missing=references.filter(h=>!handles.has(h)).length;
-  return {units,missing,base:base.length===3&&Array.from(base).every(Number.isFinite)?base:null,
+  return {units,missing,invalidLeader,base:base.length===3&&Array.from(base).every(Number.isFinite)?base:null,
     layerCount:layers.size,active:sortCounts(used),blocks,types:sortCounts(types),paper,model,sheets,linkedColumns};
 }
 
@@ -231,7 +235,15 @@ self.onmessage=async({data:{file,hash,expectedUnits,expectedBase,hatchDigest}})=
        !report.base.every((v,i)=>Math.abs(v-expectedBase[i])<=1e-9))){
       self.postMessage({error:'Decoded base differs from the indexed insertion point. Check the original in AutoCAD.'});return;
     }
-    self.postMessage({report,dxf:new Blob([dxf],{type:'application/dxf'})});
+    // Also withhold known defective source revisions if the current
+    // decoding happens to reproduce different uninitialized coordinates.
+    const withheld=report.invalidLeader||[
+      '83f0c01ccd0d2d6dea4eeaf720d67e22dab8a6ad48622f1aec0e9f807b2d54c2',
+      '8fe1f7ffb1b07844972fa9e89e8c9e792f574d74c44759b47e8c1b5fe9f8d151',
+      '8624c7951a81e110413c61a7a21ad848bedbd8e0ca870b6a676e81165ea91171',
+      'd24e3acb0457d189cb9f294892ace3909e9c6eaaff79c2d0b54ebaff944f8d10'
+    ].includes(hash);
+    self.postMessage({report,dxf:withheld?null:new Blob([dxf],{type:'application/dxf'})});
   }catch{
     self.postMessage({error:'Could not inspect this drawing. Check connectivity or open the original in AutoCAD.'});
   }

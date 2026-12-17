@@ -296,7 +296,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=07a07e6b01ad';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=d2111f3629f6';document.head.append(script);
       return;
     }
     if(path==='/guides/'){

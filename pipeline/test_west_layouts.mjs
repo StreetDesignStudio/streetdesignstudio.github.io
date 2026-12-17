@@ -41,3 +41,11 @@ separate[separate.indexOf('B')+2]='30';
 assert.equal(parse(separate).linkedColumns,0);
 assert.throws(()=>parse(data.slice(0,-2)),/Incomplete drawing/);
 console.log('PASS named layouts, tab order, nested blocks, repeated handles, reactors, linked columns and invalid references');
+
+// Keep valid and out-of-range leaders distinct, including nested blocks.
+for(const [value,blocked] of [['0',false],['-321.75',false],['5.3E+115',true],['-3E+137',true],['NaN',true]]){
+  const sample=data.slice();
+  sample.splice(sample.indexOf('ENDBLK')-1,0,0,'MULTILEADER',5,'CD',22,value);
+  assert.equal(parse(sample).invalidLeader,blocked);
+}
+console.log('PASS malformed leader detection');

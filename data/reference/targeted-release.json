@@ -1,48 +1,40 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "2fd1bcb63ab1fbd0e8ab98480a58fa52f1dd0334",
-  "purpose": "Verify Bellevue sheet pairs and C.3 template members with tested DXF hatch exports",
+  "baseline_commit": "38b99defa1bc1b21291a7ad7115a193da5d1a3c4",
+  "purpose": "Keep Seattle 2023 sign and marking archives edition-specific and withhold two incomplete C.3 DXFs",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "6adf4cfc07cec0fdc77ea8132c813befea28e7922e220cd4b5d2537c1e1ddcc9",
-      "after": "30f901d47d8ec9c027f51c1eac963f56891e125f9027ab66e6982a4a4d981eb4"
+      "before": "30f901d47d8ec9c027f51c1eac963f56891e125f9027ab66e6982a4a4d981eb4",
+      "after": "a180eef96f118e749795834dd3e45917c5684424f97e86887c699ae6cd3495eb"
     },
     "data/reference/targeted-release.json": {
-      "before": "bcd0eb6edc4fc76503492802da3219f194887f1422711ac17266a4625de82c7f",
+      "before": "49dfdf0ddee34d824d2500cd029269566f955f7a8f07e569f193b44f1e8f8897",
       "after": "$manifest"
     },
-    "pipeline/check_west_pairs.py": {
-      "before": null,
-      "after": "e5e852cd569df74c67d59b836106882ef6f969bbbe669f81555ca9275d64b630"
-    },
-    "pipeline/test_hatch_weights.mjs": {
-      "before": null,
-      "after": "cd5ca23193e8265f03f34b50b988034131e29d1cdaf7442794142dc40074454e"
-    },
     "pipeline/test_west.mjs": {
-      "before": "58b9fde9eca107bb8e02a9210d2982c34d290eddda2e5edc8a7fae304278a0a6",
-      "after": "c5fc665dc06cce84b394a7a2f201a706b5650277465d299f6e2e90e1ac0b5c66"
+      "before": "c5fc665dc06cce84b394a7a2f201a706b5650277465d299f6e2e90e1ac0b5c66",
+      "after": "3c5d6da9073e27e31f45e50bd74c7781e941a4a3ed57084e6a9020246104e2ab"
     },
-    "public/js/library.css": {
-      "before": "7a32a8c0bacd5400367d12190f63d3a687609473b2a05d6079c0f44b6e9bda7f",
-      "after": "f62cfe79a916a25b251d94e90bce7a79a2d517926df9dd5b12b692c9af2aca47"
+    "pipeline/test_west_layouts.mjs": {
+      "before": "e94d26c3b72580a6b67aa13f00fc7f3efc1be6630bbcc00971ecdf9fd6e2e2ae",
+      "after": "9ef0f424d07999f47be31d19a9e848a5a3cb66eb8360013a1106ce7afb7447d6"
     },
     "public/js/library.js": {
-      "before": "b687fa9888fd14e267b205d77c17385dcde0effd39ba42a03ccfcd2b16f7db94",
-      "after": "2619b4586ce31c84690caea888a22e03552eff1d0fbd7de81a8e8e86e126714e"
+      "before": "2619b4586ce31c84690caea888a22e03552eff1d0fbd7de81a8e8e86e126714e",
+      "after": "cc9c1a543623e9ac238e8d12facd381d857976e35ebb22538306f2a3fc6cb5b7"
     },
     "public/js/west-index.json": {
-      "before": "5ed62812dd14d3e443767f9fdc428f059c40c864398b95aef7cf9a0e4351046d",
-      "after": "73d60476f749990d083ee1539da40cba97f5ed71987c96d8620d759d2171d727"
+      "before": "73d60476f749990d083ee1539da40cba97f5ed71987c96d8620d759d2171d727",
+      "after": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe"
     },
     "public/js/west-inspect.js": {
-      "before": "02a336858f3a68edcf90e139c9feec982c1d14ef2e56007320c5e77a38300fdf",
-      "after": "4927f673bb07a94c9461c372aef27a320c5e40fafe8eea828095b4b7bc54d8b4"
+      "before": "4927f673bb07a94c9461c372aef27a320c5e40fafe8eea828095b4b7bc54d8b4",
+      "after": "64358244dbda06e79fb519a983685abf20ac45d979663efc11c1888580da26fb"
     },
     "public/js/west.js": {
-      "before": "e1041afe1d8682a538e16e623e698312e846cc7c7123ea59859e8c4206f08ec9",
-      "after": "07a07e6b01ad32cedf0083985a24de44ec6349de00fc0238abb0e3586e41d407"
+      "before": "07a07e6b01ad32cedf0083985a24de44ec6349de00fc0238abb0e3586e41d407",
+      "after": "d2111f3629f66c54e81491200e18d63ee06bab2e217dcbf68ff5c8c7f99d945c"
     }
   },
   "source_inputs": {},
@@ -50,7 +42,6 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.css",
         "public/js/library.js",
         "public/js/west-index.json",
         "public/js/west-inspect.js",
@@ -62,5 +53,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "674d2105b48bdcec11eb1395b1050e72fe1fe0df4fabddf3a4ceba394d287a0c"
+  "checksum": "f42227368c94f4b75f5ff2ca273ad98ce03936ea35aa796c7c79d900cd1ef096"
 }
