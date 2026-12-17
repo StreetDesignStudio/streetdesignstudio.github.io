@@ -235,6 +235,12 @@ def audit(public, chart_path):
     for code, row in issued.items():
         if row.get('svg'):
             add(row['svg'], 'issued reference', code)
+        elif row.get('family'):
+            # A series entry (e.g. R61(CA), set by sign_library.publish) has no
+            # single face; each listed member must carry its own artwork.
+            for member in row['family']:
+                if not issued.get(member.upper(), {}).get('svg'):
+                    failures.append('Family member has no artwork asset: ' + code + ' -> ' + member)
         else:
             failures.append('Issued reference has no artwork asset: ' + code)
     for row in plans:

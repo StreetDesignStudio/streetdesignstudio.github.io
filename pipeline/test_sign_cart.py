@@ -122,7 +122,11 @@ def run(browser, base, downloads):
 
     def picker(key):
         inputs = browser.find_elements(By.CSS_SELECTOR, f'input[data-cart-select="{key}"]')
-        return next((field for field in inputs if field.is_displayed()), None)
+        # Styled checkboxes are opacity 0 behind their label; Selenium calls those
+        # hidden. Use layout instead: rendered, sized and not in a closed disclosure.
+        rendered = lambda field: browser.execute_script(
+            "const r=arguments[0].getBoundingClientRect();return arguments[0].offsetParent!==null&&r.width>0&&r.height>0", field)
+        return next((field for field in inputs if rendered(field)), None)
 
     def count(expected):
         wait.until(lambda _: css('[data-cart-count]').text == str(expected))
@@ -320,6 +324,13 @@ if __name__ == '__main__':
         with webdriver.Chrome(options=options) as browser:
             browser.execute_cdp_cmd('Browser.setDownloadBehavior', {'behavior':'allow','downloadPath':str(downloads)})
             base = os.environ.get('STANDARDS_TEST_ORIGIN', origin).rstrip('/')+'/'
+            # The internal-library gate (public/js/library.js) hides page content
+            # until its session is present; open it the way an authorized user has it.
+            shell = urlopen(base + 'js/library.js').read().decode()
+            access = [re.search("const " + key + "='([^']+)'", shell) for key in ('session', 'digest')]
+            assert all(access), 'library access constant is missing'
+            browser.execute_cdp_cmd('Page.addScriptToEvaluateOnNewDocument', {'source':
+                'sessionStorage.setItem(%s,%s)' % (json.dumps(access[0][1]), json.dumps(access[1][1]))})
             for width,height in ((1440,900),(390,844)):
                 browser.execute_cdp_cmd('Emulation.setDeviceMetricsOverride',
                     {'width':width,'height':height,'deviceScaleFactor':1,'mobile':width<600})

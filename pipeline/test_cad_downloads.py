@@ -15,6 +15,11 @@ def local_asset(file):
 
 
 def drawing_rows(browser, records, extra, options):
+    # The verified sign supplement (sign_library.publish) appends issued drawings
+    # after the native catalog: one top-level row each, own DWG and sign page.
+    listed={record['id'] for record in records+extra}
+    supplement=[record for record in options if record['id'] not in listed]
+    supplement_ids={record['id'] for record in supplement}
     catalogs=browser.xpath('//*[@data-cad-downloads]//ul[@class="cad-records"]')
     assert len(catalogs)==1
     catalog=catalogs[0]
@@ -27,12 +32,21 @@ def drawing_rows(browser, records, extra, options):
         assert len(ids)==1 and ids[0] not in by_id, (row.get('id'), ids)
         by_id[ids[0]]=row
     assert len({row.get('id') for row in rows})==len(rows)
-    expected={record['id']:record for record in records+extra}
+    expected={record['id']:record for record in records+extra+supplement}
     assert set(by_id)==set(expected), ('Missing or extra drawing rows', set(expected)-set(by_id), set(by_id)-set(expected))
-    native_ids={record['id'] for record in records}
+    native_ids={record['id'] for record in records}|supplement_ids
     assert {key for key,row in by_id.items() if not row.get('data-face')}==native_ids
     destinations={record['id']:record['signUrl'] for record in options}
+    for key in supplement_ids:
+        row,record=by_id[key],expected[key]
+        assert row.getparent()==catalog and row.get('hidden') is None and not row.get('data-face'), key
+        assert row.get('data-code')==record['blockName'], key
+        assert row.xpath('./div[@class="cad-file-action"]/a[@download]/@href')==[record['downloadUrl']], key
+        link=row.xpath('./div/strong[@class="cad-code"]/a/@href')
+        assert len(link)==1 and link[0] in (destinations[key], destinations[key]+'#face-'+key), key
     for key,row in by_id.items():
+        if key in supplement_ids:
+            continue
         record=expected[key]
         assert row.get('data-code')==record['code'] and row.get('hidden') is None, key
         assert row.xpath('./div[@class="cad-file-action"]/a[@download]/@href')==[local_asset(record['file'])], key
@@ -43,8 +57,10 @@ def drawing_rows(browser, records, extra, options):
     # retain their own controls and downloads in a single direct disclosure.
     families=defaultdict(set)
     for key in expected:
-        families[destinations[key].split('#',1)[0]].add(key)
-    parents=catalog.xpath('./li[@data-availability="dwg"]')
+        if key not in supplement_ids:
+            families[destinations[key].split('#',1)[0]].add(key)
+    parents=[row for row in catalog.xpath('./li[@data-availability="dwg"]')
+             if row.xpath('./div[@class="cad-file-action"]//input/@data-cart-select')[0] not in supplement_ids]
     assert len(parents)==len(families)
     assert {row.get('data-sign-family') for row in parents}==set(families)
     nested=set()
