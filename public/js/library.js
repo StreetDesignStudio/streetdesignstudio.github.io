@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=8';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=9';document.head.append(css);
   const legend=path==='/signs/' && ['legend','cart','import'].some(k=>params.get(k)==='1');
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const active=legend?'Legend creator':catalog||path.startsWith('/cad/')?'CAD blocks':path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
@@ -106,15 +106,15 @@
     }
     if(path==='/signs/'){
       const link=document.createElement('a');link.href='/cad/?dynamic=signs';link.textContent='Dynamic sign series';
-      $('.sign-chart-actions')?.append(link);
+      $('.sign-chart-actions .sign-bulk-options>div')?.append(link);
     }
     if(path==='/signs/'||path==='/guides/'){
       const title=path==='/guides/'?'Standards':legend?'Sign legend creator':'Sign library';
       $('main h1').textContent=title;document.title=title+' | Street Design Studio';
       const sub=$('.section-heading p');
-      if(sub)sub.textContent=path==='/guides/'?'Choose a manual below or browse by agency, topic or drawing.':legend?'Check the size below each sign. Open Review legend to set the table layout and export a DWG or PDF.':'Search by code or name. Open a sign for details, or check a size to add it to a legend.';
+      if(sub)sub.textContent=path==='/guides/'?'Choose a manual below or browse by agency, topic or drawing.':'Select a sign for details. Use Add to build your legend.';
     }
-    document.querySelectorAll('.sign-chart-actions a[href*=import]').forEach(a=>a.textContent='Import PDF or screenshot');
+    document.querySelectorAll('.sign-chart-actions a[href*=import]').forEach(a=>a.textContent='Import plan');
     const open=$('[data-cart-open]');
     if(open&&open.firstChild.nodeType===3)open.firstChild.nodeValue='Review legend ';
     const dialog=$('.sign-cart-dialog h2');if(dialog)dialog.textContent='Sign legend';

@@ -3,7 +3,7 @@ import glob, html, json, re, sys
 import pymupdf
 CA, FED = sys.argv[1], sys.argv[2]
 idx = json.load(open("public/data/signs-index.json"))
-RX = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[RWSDMGEI])\d{1,3}[A-Za-z]?(?:-\d{1,3}[A-Za-z]{0,4})?(?:\(CA\))?)(?![A-Za-z0-9])")
+RX = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[CRWSDMGEI])\d{1,3}[A-Za-z]{0,2}(?:-\d{1,3}[A-Za-z]{0,4})?(?:\(CA\))?)(?![A-Za-z0-9])")
 esc = lambda t: html.escape(str(t), quote=False)
 def cell(t):
     t = esc(re.sub(r"\s+", " ", (t or "").replace("\n", " ")).strip())
@@ -59,9 +59,9 @@ for manual, pdf, sub in (("ca-mutcd", CA, "ca-mutcd"), ("mutcd", FED, "mutcd")):
                         tid = re.search(r'alt="(Table [^."]+)', fig).group(1)
                         for r in rows[1:]:
                             des = r[di].replace(" ", "")
-                            if not re.match(r"^(?:OM|SR|SW|SG|SC|CW|[RWSDMGEI])\d", des):
+                            if not re.match(r"^(?:OM|SR|SW|SG|SC|CW|[CRWSDMGEI])\d", des):
                                 continue
-                            base = re.match(r"^((?:OM|SR|SW|SG|SC|CW|[RWSDMGEI])\d{1,3}[A-Za-z]?)-?", des)
+                            base = re.match(r"^((?:OM|SR|SW|SG|SC|CW|[CRWSDMGEI])\d{1,3}[A-Za-z]{0,2})-?", des)
                             codes = []
                             for k, part in enumerate(re.split(r",", des)):
                                 if k == 0:

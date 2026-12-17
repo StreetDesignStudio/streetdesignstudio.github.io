@@ -2,7 +2,6 @@
 // whole set. One list of targets for the site; a grid that already fits on one row is left alone.
 (() => {
   const TARGETS = [
-    '.sseries .sgrid',            // sign chart, one row per series
     '.mcat-sec .mgrid',           // pavement markings, one row per category
     '.vis-strip',                 // agency landing: key drawings
     '.authority-books',           // agency profile: publications

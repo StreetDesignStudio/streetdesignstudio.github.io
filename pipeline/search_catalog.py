@@ -56,6 +56,45 @@ def task_alias_edits(rows):
     return edits
 
 
+def index_sign_blocks(rows, options, cad_page=None):
+    """Index the same selectable DWGs in full builds and focused Pages releases.
+
+    A raw source drawing code can differ from its published block name. Keep
+    both, and point to the exact file control, including nested variants.
+    """
+    if cad_page is None:
+        from cad_download_pages import mark
+        anchors = {option['id']: mark(option) for option in options}
+    else:
+        from lxml import html
+        catalog = html.parse(str(cad_page))
+        anchors = {}
+        for control in catalog.xpath('//li[@data-availability="dwg"]/div[@class="cad-file-action"]//input[@data-cart-select]'):
+            key = control.get('data-cart-select')
+            anchor = control.xpath('ancestor::li[1]/@id')
+            if key in anchors or len(anchor) != 1 or not anchor[0].startswith('block-'):
+                raise ValueError(f'Ambiguous CAD search destination for {key}')
+            anchors[key] = anchor[0]
+    if len(set(anchors.values())) != len(anchors) or set(anchors) != {row['id'] for row in options}:
+        raise ValueError('CAD anchors and sign block options differ')
+    by_url = {row[0]: row for row in rows}
+    for option in options:
+        url = '/signs/cad/#' + anchors[option['id']]
+        block = option['blockName']
+        codes = [block, option['code'], *option.get('aliases', [])]
+        record = by_url.get(url)
+        if record is None:
+            record = [url, '', 'Signs', []]
+            by_url[url] = record
+            rows.append(record)
+        issued = ' · CAD from issued artwork · ' in record[1] or option.get('variant') == 'Issued layout'
+        kind = 'CAD from issued artwork' if issued else 'CAD block'
+        name = option.get('name') or option['code']
+        record[1] = ' · '.join(filter(None, [block, kind, name, option.get('sizeLabel')]))
+        record[3] = list(dict.fromkeys([*('CAD ' + code.upper() for code in codes if code), *record[3]]))
+    return rows
+
+
 def scope_for(url):
     if url.startswith(BASE+'/map/?city='): return 'Local cities'
     path = url.removeprefix(BASE).strip('/').split('#')[0].split('/')
@@ -150,9 +189,12 @@ def build(root,lookup,details):
         head,sep,article=body.partition('\n---\n')
         if sep:path.write_text(head+sep+'\n'+marker+'\n'+article)
     save(PUBLIC/'search-sheets.json',sheet_sets)
-    save(PUBLIC/'search-catalog.json',[[url.removeprefix(BASE),*fields] for url,fields in records.items()])
 
     rows=[[url.removeprefix(BASE),*fields] for url,fields in records.items()]
+    options = PUBLIC/'sign-block-options.json'
+    if options.is_file():
+        index_sign_blocks(rows, json.loads(options.read_text()))
+    save(PUBLIC/'search-catalog.json', rows)
     folder=PUBLIC/'collections'
     folder.mkdir(exist_ok=True)
     for key,agency in json.loads((PUBLIC/'agency-modes.json').read_text()).items():

@@ -54,6 +54,7 @@ export default defineConfig({
       execFileSync('python3', ['pipeline/optimize_reader_media.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
       // Fail the build if current lane figures lose their governing article context.
       execFileSync('python3', ['pipeline/lane_placement_qa.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
+      execFileSync('python3', ['pipeline/sign_library.py', decodeURIComponent(dir.pathname)], { stdio: 'inherit' });
     } } },
     starlight({
       title: 'Street Design Studio',

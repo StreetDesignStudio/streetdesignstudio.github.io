@@ -176,8 +176,16 @@ def run(base, chrome):
         assert modified.locator('.simg img').get_attribute('src').startswith('/signs/')
         assert not modified.locator('canvas').count()
 
-        hover = page.locator('a[href="/signs/r2-1/#plan-r2-135"]').first
-        hover.evaluate('e=>{for(let n=e;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true}')
+        # The card now opens a visual chooser. Verify the selected face and
+        # the live variant destination before comparing its hover preview.
+        page.locator('.sign-tile:has(.scard[data-code="R2-1"]) .designs').click()
+        options = page.locator('dialog.sign-chooser .choice-btn')
+        assert options.count() == 9
+        thirty_five = options.filter(has_text='35 mph')
+        check_plot(thirty_five, native)
+        thirty_five.click()
+        hover = page.locator('a.scard[href="/signs/r2-1/#plan-r2-135"]')
+        check_plot(hover, native)
         def hover_link(link):
             page.mouse.move(1,1)
             link.evaluate('e=>e.scrollIntoView({block:"center",behavior:"instant"})')

@@ -101,3 +101,45 @@ for(const [query,expectedUrl] of [
 assert.equal((await api.direct('Existing curb lines','',12,'exact')).length,0,'curated cross-tool tasks must not bypass exact mode');
 assert.equal((await api.direct('AutoLISP','Caltrans')).length,0,'curated cross-tool tasks must respect source facet filters');
 console.log('PASS: task comparison ranking, natural phrasing, source/prefix/agency/issuer filters, exact matching, sign/CAD identity, and 13 engineering queries'+(artifact?' against '+rows.length+' catalog rows.':'.'));
+
+// Minimal additional sign records exercise the same published aliases without
+// making this unit test depend on a downloaded CAD bundle.
+if(!artifact){
+  const chart='/signs/?q=C44%28CA%29', block='/signs/cad/#block-c44ca';
+  rows.push([chart,'Sign C44(CA) · Temporary traffic control','Signs',['C44(CA)']],
+    [block,'C44(CA) · CAD block · Temporary traffic control','Signs',['CAD C44(CA)']],
+    ['/signs/cad/#block-stop','R1-1 · CAD from issued artwork · Stop regulatory sign','Signs',['CAD R1-1']],
+    ['/signs/cad/#block-left','W1-4L · CAD block · Reverse curve','Signs',['CAD W1-4L']],
+    ['/signs/cad/#block-right','W1-4R · CAD block · Reverse curve','Signs',['CAD W1-4R']],
+    ['/signs/cad/#block-mod','R31(CA)(MOD) · CAD block · Parking restrictions','Signs',['CAD R31(CA)(MOD)']],
+    ['/signs/r31ca/','Sign R31(CA) Parking restrictions','Signs',['R31(CA)']],
+    ['/signs/','Sign chart and CAD legends','Signs',['sign legend']]);
+  for(let speed=15;speed<=55;speed+=5) rows.push([
+    '/signs/cad/#block-speed-'+speed,'R2-1('+speed+') · CAD block · Speed limit','Signs',['CAD R2-1('+speed+')']]);
+  const signs=search();
+  for(const query of ['C44','C-44','c44 ca','C44(CA)','C 44 (CA)','sign C44(CA)']){
+    const result=await signs.direct(query);
+    assert.equal(result[0]?.url,chart,query);
+    assert.equal(result[1]?.url,block,query);
+  }
+  for(const query of ['C44.dwg','C44(CA) DWG','CAD C44','download C44 CA dwg','C44CA block'])
+    assert.equal((await signs.direct(query))[0]?.url,block,query);
+  for(let speed=15;speed<=55;speed+=5){
+    for(const query of ['R2-1('+speed+') DWG',speed+' mph','R2-1 '+speed,'speed limit '+speed+' cad'])
+      assert.equal((await signs.direct(query))[0]?.url,'/signs/cad/#block-speed-'+speed,query);
+  }
+  for(const [query,path] of [
+    ['W1-4 right dwg','/signs/cad/#block-right'], ['DWG W1-4 left','/signs/cad/#block-left'],
+    ['stop sign','/signs/r1-1/'], ['stop sign dwg','/signs/cad/#block-stop'],
+    ['signs','/signs/'], ['create a sign legend','/signs/?legend=1'], ['import signs','/signs/?import=1'],
+    ['work zone signs','/signs/?cat=ttc'], ['temporary traffic control','/signs/?cat=ttc'],
+    ['R31(CA)(MOD) DWG','/signs/cad/#block-mod'], ['R31(CA) DWG','/signs/r31ca/']
+  ])assert.equal((await signs.direct(query))[0]?.url,path,query);
+  assert.equal((await signs.direct('DWG R31(CA)','Signs',12,'exact')).length,0);
+  assert.equal((await signs.direct('C44','Signs',12,'exact')).length,0);
+  assert.equal((await signs.direct('R3-1(CA)','Signs')).length,0,'R31(CA) is a different sign');
+  assert.equal((await signs.direct('R1-1(CA)','Signs')).length,0,'unavailable CA variant must not offer a federal block');
+  assert.equal((await signs.direct('C44(CA)','LADOT')).length,0);
+  assert.equal((await signs.direct('C44(CA) DWG','',12,'all','ladot')).length,0);
+  console.log('PASS: California code forms, DWG names, speed, handedness, MOD isolation, sign tasks and scope.');
+}

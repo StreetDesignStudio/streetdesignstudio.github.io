@@ -1,5 +1,5 @@
 // Keep printed designations intact when several drawings depict the same sign.
-const family = '(?:OM|SW|SR|SG|W|R|D|M|G|C|E|S|I|EM|CW|MOT|NLU)';
+const family = '(?:OM|SW|SR|SG|SC|W|R|D|M|G|C|E|S|I|EM|CW|MOT|NLU)';
 const dash = /[‐‑‒–—−]/g;
 const number = '(?:\\s*-\\s*)?\\d+[A-Za-z]*(?:\\s*-\\s*\\d+[A-Za-z]*){0,3}';
 const special = '(?:MOD(?:IFIED)?(?:[ -]+(?:\\d+|[A-Z](?![A-Z])))?|LEFT|RIGHT|LT|RT)';
@@ -16,7 +16,7 @@ export function designation(value) {
     .replace(/^([A-Z]{1,3})\s+(?=\d)/,'$1').replace(/\s+(MOD(?: [A-Z0-9]+)?|LT|RT|LEFT|RIGHT)$/,'($1)');
 }
 function baseCode(key) {
-  const first=key.match(/^(?:OM|SW|SR|SG|W|R|D|M|G|C|E|S|I|EM|CW|MOT|NLU)-?\d+[A-Z]*(?:-\d+[A-Z]*)*/);
+  const first=key.match(/^(?:OM|SW|SR|SG|SC|W|R|D|M|G|C|E|S|I|EM|CW|MOT|NLU)-?\d+[A-Z]*(?:-\d+[A-Z]*)*/);
   if(!first) return '';
   // L and R terminate many published directional numbers. Keep the remainder and California suffix.
   return first[0].replace(/(?<=\d|P)(?:LT|RT|L|R)$/,'')+(key.includes('(CA)')?'(CA)':'');

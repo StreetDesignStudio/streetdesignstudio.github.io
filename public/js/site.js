@@ -535,7 +535,7 @@ window.__ready(() => {
 // Published catalog pages can upgrade their existing CAD rows without rewriting their HTML.
 const catalogDrawings = () => import('/js/catalog-drawing.js');
 function watchCatalogTip(region) {
-  if (region.querySelector('img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]')) {
+  if (region.querySelector('img[src^="/signs/extra/"][src$="-cad.webp"],img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]')) {
     catalogDrawings().then(api => api.watch(region));
   }
 }
@@ -653,7 +653,7 @@ window.__ready(() => {
       if (!item) return;
       clearPlot();
       const image = item.el.matches('img') ? item.el : item.el.querySelector('img');
-      const isCAD = image?.matches('img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]');
+      const isCAD = image?.matches('img[src^="/signs/extra/"][src$="-cad.webp"],img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]');
       imgEl.hidden = !!isCAD;
       capEl.textContent = isCAD ? 'CAD block' : item.cap;
       if (isCAD) {

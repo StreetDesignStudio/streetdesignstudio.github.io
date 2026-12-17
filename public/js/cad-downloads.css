@@ -57,3 +57,10 @@
 @media(max-width:40rem){.sl-markdown-content .cad-source-inventory section{grid-template-columns:minmax(0,1fr);gap:.15rem}}
 .sl-markdown-content .cad-shortcut{border:1px solid var(--sl-color-gray-5);border-radius:.375rem;padding:.28rem .48rem;font-size:.79rem;color:var(--sl-color-text-accent);margin:0}
 .cad-local[id]{scroll-margin-top:calc(var(--sl-nav-height,3.2rem) + .8rem)}
+.cad-library .cad-preview,.cad-local .cad-preview{overflow:hidden;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+:is(.cad-library,.cad-local) .cad-preview :is(img,.catalog-thumb,canvas,.catalog-plot-status){max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;margin:0!important}
+:is(.cad-library,.cad-local) .cad-file-action .cad-download{padding:.52rem .8rem;border-radius:.5rem;box-shadow:0 1px 3px #00242e0a}
+.cad-library .cad-file-action .cad-download:hover{background:#edf6f2}
+.cad-library .cad-find input[type=search]:focus{outline:3px solid #d5ece4;border-color:#00574a}
+.cad-library .cad-file-action .sign-row-check{min-height:36px;font-size:.82rem}
+@media(max-width:35rem){.cad-library .cad-file-action .cad-download small{display:none}}
