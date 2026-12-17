@@ -1,56 +1,28 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "dc2a70d761a2d7710e5cb98e34dca4f1f1c75ad1",
-  "purpose": "Give the sign library, CAD blocks and AutoCAD Tool Palettes direct navigation, a searchable palette preview and exact-variant custom exports.",
+  "baseline_commit": "859cf16e79bff6d838971791c692cf7a2ff933c9",
+  "purpose": "Keep equivalent sign, import and legend download actions visually consistent, including mobile.",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": null,
-      "after": "156b1152f5f07cd0e45ae883a22786f247213315a743a9279900d0f102d67c2f"
+      "before": "156b1152f5f07cd0e45ae883a22786f247213315a743a9279900d0f102d67c2f",
+      "after": "f790aab562998e576965722b876ed9d0c9ed463ed469a5ff8ed8eddf99018353"
     },
     "data/reference/targeted-release.json": {
-      "before": "945068c9a664abf59377bdae5caf64fe0b23f944537bd9bb4f303b0c78c31648",
+      "before": "e2fffa87591fec5a4c425da0c69151dd35fe32bf6122533be7cc54cf95e43f08",
       "after": "$manifest"
     },
-    "pipeline/test_palette_pack.mjs": {
-      "before": "b9e1eb21903dcd85a4c53b8ee67764125ade15583beeabbdebd6c216cbfbeea4",
-      "after": "6ef194cfc0da70b3526a07e295ea83668288a8154c5974bc5a7800983f95549b"
-    },
-    "pipeline/test_search_tasks.mjs": {
-      "before": "7f8848c88fe54a17c4127a2078c65cf6d87e63d5a897f6904062bb5e0cb26188",
-      "after": "0deb004c4a73e52cae4f7e7bf6672c24286668d39a05ba221ca7433ed8824195"
-    },
     "pipeline/test_sign_navigation_browser.py": {
-      "before": null,
-      "after": "6721ded78e4510c3a0e73ebfd5b5cd552d4ba1d9732832cac8c9e67264c7d9a5"
-    },
-    "public/js/block-cart.js": {
-      "before": "de37cc12f017b78085fd8a704ed40158dcfc4728f9b94a18dd47b6cce5db9f3e",
-      "after": "6212435e0bf7d5b75040633b8c3110f407bb126b44a395e177f0f1cdad9a2cc2"
-    },
-    "public/js/block-library-worker.js": {
-      "before": "9bc5d4ab2d0ff9228affb373b2494d10f8b7374630b2f8fc38714da474b357dd",
-      "after": "2588cee9e88fb4af81b0626bee3ad14fda1608e127798ca534f3b7c34f9f1265"
+      "before": "6721ded78e4510c3a0e73ebfd5b5cd552d4ba1d9732832cac8c9e67264c7d9a5",
+      "after": "ada1b2e5639d16f4ced6ac433a44a7e6e2c7cc051be607125c86ab726a4ae021"
     },
     "public/js/library.css": {
-      "before": "cb422227f309033550c96e17874c48cf0049a513fb2f454b9d2d2b0677df9123",
-      "after": "38f10afa17245262e282cbfed44b5cfd4338e20de3256943e4789300268e3b96"
+      "before": "38f10afa17245262e282cbfed44b5cfd4338e20de3256943e4789300268e3b96",
+      "after": "410b3a101d3c67c6f09324720eaa2fc8455548a3cb7486e57472af09ea2d0aec"
     },
     "public/js/library.js": {
-      "before": "d7e3db370ec6e19fcf3eb2faa09e283c93421b1fa9863d966c9f740d8507ad5a",
-      "after": "e3dcd3e11d14040614682384b30e97505106d125f07f6a458fa8d1dd4008b74f"
-    },
-    "public/js/sds-palettes.css": {
-      "before": null,
-      "after": "784fe29668badf06197b175c6f5b48ebd7c89a6f19951fc81a38fec180791695"
-    },
-    "public/js/sds-palettes.js": {
-      "before": null,
-      "after": "37be3cf894f35cf12cf9b521e8a301a447cb915d25b376fc603e3546848f1175"
-    },
-    "public/js/search.js": {
-      "before": "1e4a27632cb231600e76533a6493407f0eb81b59892a9e1b893b8046827e477b",
-      "after": "b980e1909c09a68ecae9d5ae4a088a76b1f19ed335961e2bd810e38486fc78b2"
+      "before": "e3dcd3e11d14040614682384b30e97505106d125f07f6a458fa8d1dd4008b74f",
+      "after": "316a9c5edf779d2e98f6922389dacd4c3cf3a430c642377481799f3154c8f6f0"
     }
   },
   "source_inputs": {},
@@ -58,13 +30,8 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/js/block-cart.js",
-        "public/js/block-library-worker.js",
         "public/js/library.css",
-        "public/js/library.js",
-        "public/js/sds-palettes.css",
-        "public/js/sds-palettes.js",
-        "public/js/search.js"
+        "public/js/library.js"
       ]
     },
     {
@@ -72,5 +39,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "2f0e412e4d235c4cfbea9f349270bfc3bd8e2b2f2b695b8bcdc3f9e602d76edf"
+  "checksum": "969a9ccc9d6e683fb81e0eabf39a57fd81586bb5ca3e245bace61f1d63fca970"
 }
