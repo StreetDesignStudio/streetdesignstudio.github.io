@@ -68,9 +68,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full_build == true }}
         run: python pipeline/targeted_publish.py
-      - name: Verify sign cart downloads and native DWG conversion
+      - name: Verify public download artifacts
         if: steps.prepare.outputs.mode == 'fast'
-        run: node pipeline/test_sign_cart_worker.mjs
+        run: |
+          node pipeline/test_sign_cart_worker.mjs
+          python pipeline/test_sds_autolisp_runtime.py --site-root dist
       - name: Verify published BlockLab records match the CAD catalogs
         if: steps.prepare.outputs.mode == 'fast'
         run: |

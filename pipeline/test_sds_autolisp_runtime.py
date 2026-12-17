@@ -1,5 +1,6 @@
 """Static AutoLISP guards and distribution parity. Run with Python 3."""
 import re
+import sys
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -54,7 +55,26 @@ def test_command_guards():
                 assert "[Folder/Hours/Subfolders/Skip/Name/Save/Done]" in text
 
 
+def test_direct_downloads(site_root=None):
+    page = (ROOT.parents[2] / "data/cad/autolisp/release/page.html").read_text()
+    linked = set(re.findall(r'/downloads/autolisp/commands/([^"?]+\.lsp)', page))
+    sources = {path.name for path in (ROOT / "commands").glob("*.lsp")}
+    assert len(sources) == 129
+    assert linked == sources
+    if site_root:
+        published = Path(site_root) / "downloads/autolisp/commands"
+        for name in sources:
+            assert (published / name).read_bytes() == (ROOT / "commands" / name).read_bytes(), name
+
+
 if __name__ == "__main__":
+    site_root = None
+    if len(sys.argv) > 1:
+        assert len(sys.argv) == 3 and sys.argv[1] == "--site-root"
+        site_root = Path(sys.argv[2])
     test_command_guards()
     test_packages()
-    print("PASS static guards for 4 commands, 137 source files matched across 9 ZIPs")
+    test_direct_downloads(site_root)
+    published = ", 129 artifact bytes matched" if site_root else ""
+    print(f"PASS static guards for 4 commands, 137 source files matched across 9 ZIPs, "
+          f"129 direct links matched sources{published}")
