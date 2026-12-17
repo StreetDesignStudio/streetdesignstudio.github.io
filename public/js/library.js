@@ -10,7 +10,7 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=15fa003dfce7';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=6ac86eae355d';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
@@ -296,7 +296,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=4fe94ab69d15';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=ffda54abdcb6';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
