@@ -101,6 +101,28 @@ def verify(site):
                 field.fill(missing)
                 assert page.locator('.sign-empty').is_visible() and not drawings.count(), missing
             print(f'PASS: {width}px, chart aliases, directions, posted speeds and source-only variants')
+            page.goto(origin + '/signs/', wait_until='domcontentloaded')
+            page.wait_for_selector('.sign-next:visible')
+            if width == 390:
+                assert page.evaluate('document.documentElement.scrollHeight <= 40 * 844')
+            regulatory = page.locator('details.page-sec:has(#regulatory)')
+            rendered = regulatory.locator('.sign-tile:not([hidden])')
+            batch = 48 if width == 390 else 96
+            assert rendered.count() == batch
+            regulatory.locator('.sign-next').click()
+            assert rendered.count() == 2*batch
+            regulatory.locator('.sign-all').click()
+            assert rendered.count() == regulatory.locator('.sign-tile').count()
+            field.fill('C44(CA)')
+            assert drawings.count() == 1 and cards.locator('.scode').inner_text() == 'C44(CA)'
+            assert not page.locator('.sign-next:visible').count()
+            page.goto(origin + '/signs/?legend=1', wait_until='domcontentloaded')
+            dialog=page.locator('dialog[data-cart-dialog]:modal')
+            dialog.wait_for()
+            assert dialog.locator('[data-cart-search]').evaluate('e=>e===document.activeElement')
+            page.keyboard.press('Escape')
+            dialog.wait_for(state='hidden')
+            print(f'PASS: {width}px, browse batches, search across batches and direct legend modal')
         assert not errors, errors
         browser.close()
         server.shutdown()

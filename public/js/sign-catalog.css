@@ -156,3 +156,12 @@ main:has(.sign-dock) .section-heading p{color:var(--sc-dim)}
 #sign-import-root[hidden]{display:none!important}
 #sign-import-root .close-import{float:right;cursor:pointer;background:white;color:var(--sc-accent);border:1px solid var(--sc-line);border-radius:.5rem;font:600 .85rem/1.3 "Albert Sans",Arial,sans-serif;padding:.5rem .7rem}
 .sl-markdown-content:has(.sign-dock) .page-sec[hidden]{display:none!important}
+
+.sign-more{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.5rem 0}
+.sign-more[hidden],.sign-more [hidden]{display:none!important}
+.sign-more button{background:white;color:var(--sc-accent);border:1px solid var(--sc-line);font:650 .9rem/1.3 "Albert Sans",Arial,sans-serif;cursor:pointer;border-radius:8px;padding:.75rem 1rem}
+.sign-more button:hover{background:var(--sc-soft)}
+.sign-more .sign-all{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary .sgroup{display:flex;justify-content:space-between;align-items:center;width:100%}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary .sgroup::after{content:"";border-bottom:2px solid;border-right:2px solid;width:.5rem;height:.5rem;transform:rotate(-45deg);margin-right:.6rem}
+.sl-markdown-content:has(.sign-dock) .page-sec[open]>summary .sgroup::after{transform:rotate(45deg)}

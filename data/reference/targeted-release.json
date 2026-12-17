@@ -170,7 +170,7 @@
     },
     "pipeline/test_sign_search_browser.py": {
       "before": null,
-      "after": "d29351d20e3e8e00f1f6b36a42e3509229b9e0aba195689767e1c993dadf1ed9"
+      "after": "c7419ebfa2fad38b5bf44fd272a115d0093b25df3f299416bd334e46c181ddba"
     },
     "public/blocklab/catalog-vectors.js": {
       "before": "95c5e0b55035e5ec19d792f7fee2d1128de3e6048647e91c24c4c1ae1a273d23",
@@ -214,11 +214,11 @@
     },
     "public/js/sign-catalog.css": {
       "before": "452ff6e26df07ac74a33e3a7dae3091ee0b13cea464bb8d41583f38598f46bad",
-      "after": "84366f0bc82a17b6b946fe80ea67c4b9f533f02f653a8a80635c23b6c59c65af"
+      "after": "ea5ac419fcd18c302da7c27817c1fa86820d6c6e1ecd47de2a3f623cd8459329"
     },
     "public/js/sign-catalog.js": {
       "before": "fdefa9cb4de2e707572022791d5889f0fd641c371d14c88581f8ac258e036f1b",
-      "after": "d5c31672847920a3a06035a131d06350cebcfdfab4515b0ef7a48d3339fe7511"
+      "after": "4f3868755cac74a025ad91fe41d64b0a9cfab6945e66c74379d1b6bac53a71a7"
     },
     "public/js/sign-import-parser.mjs": {
       "before": "38733d47fe1396441b3f74516f51310c8f9593d979e11dfbaab59bea00d60752",
@@ -278,5 +278,5 @@
       "cards": 1850
     }
   ],
-  "checksum": "9cac17fb5b4a33086ae2cac8009964f39769e544b7f7def8416b91555077a033"
+  "checksum": "3f26aef8fdb18ebf6a90f9cb0f6e407c86116503e3d520c87334c2015ca29307"
 }

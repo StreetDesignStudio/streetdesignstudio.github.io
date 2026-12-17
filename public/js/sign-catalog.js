@@ -204,6 +204,36 @@
     }
     row.references=new Map([...row.tile.querySelectorAll('.sign-refs a[href]')].map(a=>[key(a.textContent),a]));
   }
+  // Keep each category within reach on phones. Queries always search the
+  // entire catalog, including drawings beyond the current browsing window.
+  const batch=matchMedia('(max-width: 48rem)').matches?48:96;
+  const batches=new Map();
+  for(const heading of headings){
+    const id=heading.id, groups=sections.filter(n=>n.dataset.cat===id);
+    if(!groups.length)continue;
+    const footer=el('div','sign-more'),next=button('sign-next',''),all=button('sign-all','Show all');
+    const state={limit:batch,footer,next,all,label:heading.textContent.trim().toLowerCase()};
+    batches.set(id,state);
+    footer.append(next,all);
+    groups.at(-1).after(footer);
+    function extend(limit){
+      const first=rows.find(r=>r.category===id&&r.tile.hidden);
+      state.limit=limit;
+      run(false);
+      first?.card.focus({preventScroll:true});
+    }
+    next.onclick=()=>extend(state.limit+batch);
+    all.onclick=()=>extend(Infinity);
+  }
+  function revealSeries(){
+    const target=document.getElementById(location.hash.slice(1))?.closest('.sseries');
+    if(!target)return;
+    const state=batches.get(target.dataset.cat);
+    if(state){state.limit=Infinity;run(false);}
+    const wrap=target.closest('details.page-sec');
+    if(wrap)wrap.open=true;
+  }
+  window.addEventListener('hashchange',revealSeries);
   let category='all';
   function restore(){
     const p=new URLSearchParams(location.search);
@@ -224,14 +254,20 @@
     const strict=block?new Set([block]):primary.get(exact)||printed.get(typed)||index.get(exact);
     const qualified=/^[A-Z]{1,6}\d[-0-9A-Z]*(?:\(.*\)|-MOD|CA)$/i.test(typed)
       || /^R2-1[- ]?\d{2}(?:\s*MPH)?$/i.test(query) || /^(?:SPEED(?: LIMIT)?\s*\d+|\d+\s*MPH)$/i.test(query);
-    const groups=new Set(),cats=new Set();
+    const groups=new Set(),cats=new Set(),totals=new Map();
+    const browsing=!phrase&&!ca&&!kind;
     let visible=0;
     for(const row of rows){
       const d=row.card.dataset;
       const match=(!ca||d.ca==='ca')&&(!kind||d[kind]==='1')&&(category==='all'||category===row.category)&&
         (strict?strict.has(row):!qualified&&terms.every(w=>row.words.includes(w)||row.ids.some(id=>id.startsWith(w))));
-      setHidden(row.tile,!match);
+      const seen=totals.get(row.category)||0;
+      if(match)totals.set(row.category,seen+1);
+      const later=browsing&&match&&seen>=batches.get(row.category)?.limit;
+      setHidden(row.tile,!match||later);
+      setHidden(row.card,!match||later);
       if(!match)continue;
+      if(later){visible++;continue;}
       if(strict||row.record||row.modified.length||row.choices.length>1){
         const specific=strict&&exact!==key(d.code);
         let c=row.choices.find(c=>literal(c.code)===typed);
@@ -260,6 +296,15 @@
       visible++;groups.add(row.group);cats.add(row.group.dataset.cat||row.category);
     }
     for(const section of sections)setHidden(section,!groups.has(section));
+    for(const [cat,state] of batches){
+      const total=totals.get(cat)||0,left=total-state.limit;
+      state.footer.hidden=!browsing||left<=0;
+      if(state.footer.hidden)continue;
+      state.next.textContent='Show '+Math.min(left,batch)+' more';
+      state.next.setAttribute('aria-label',state.next.textContent+' '+state.label);
+      state.all.hidden=left<=batch;
+      state.all.textContent='Show all '+total.toLocaleString();
+    }
     for(const heading of headings){
       const hidden=!cats.has(heading.id);
       const wrap=heading.closest('details.page-sec');
@@ -290,5 +335,6 @@
   dwgOnly.addEventListener('change',()=>{origin.value=dwgOnly.checked?'dwg':'';run();});
   if(new URLSearchParams(location.search).get('import')==='1')openImporter();
   restore();
-  document.addEventListener('DOMContentLoaded',()=>run(false),{once:true});
+  if(location.hash)revealSeries();
+  document.addEventListener('DOMContentLoaded',()=>{run(false);if(location.hash)revealSeries();},{once:true});
 })();
