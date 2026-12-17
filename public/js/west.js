@@ -74,6 +74,26 @@
     note.className='wc-units wc-caution wc-context';
     el.append(note);
   }
+  function showDependencies(el,r){
+    const d=r?.dependencyEvidence;
+    if(!d)return;
+    const box=make('details','');
+    box.className='wc-archive wc-dependencies';
+    box.append(make('summary',d.badge),make('p',d.detail));
+    for(const u of d.underlays){
+      const row=make('div','');
+      row.append(make('b',u.basename),make('small',[
+        u.layer,u.layerPlot===false?'nonplot':'plot-enabled',u.layerFrozen?'frozen layer':'layer on',
+        u.underlayOn?'underlay on':'underlay off',u.effectiveDisplay?'displayed in source':'not displayed in source',
+        'payload unavailable'
+      ].join(' · ')));
+      box.append(row);
+    }
+    const q=d.qa;
+    box.append(make('small','Native AutoCAD · insertion '+q.insertion+' · plot '+q.plot+
+      ' · save/reopen '+q.saveReopen+' · round trip '+q.roundTrip));
+    el.append(box);
+  }
   function downloadList(records,filename){
     const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
       ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
@@ -223,6 +243,7 @@
     }
     addSet(dlg,r);
     showContext(dlg,r);
+    showDependencies(dlg,r);
     dlg.append(media,status,facts,make('small',r.cad.note||'Review agency terms before use.'),downloads);
     root.append(dlg);dlg.showModal();
     const url=blob=>{const u=URL.createObjectURL(blob);urls.push(u);return u};
@@ -298,6 +319,62 @@
     }catch{fail('The CAD reader is unavailable in this browser.')}
   }
 
+  function applySeattleUnderlays(raw,evidence){
+    const fail=()=>{throw Error('Invalid Seattle underlay evidence')};
+    const a=evidence?.archive,records=evidence?.records;
+    const badge='3 external PDF underlays · payload unavailable';
+    const detail='Definitions were recovered from the official DWGs. The PDF payloads are absent from the official ZIP and retain legacy embedded P: drive paths; SP740 repeats the same 730-named definitions. Native AutoCAD insertion, plot, save/reopen and round-trip checks remain NOT RUN.';
+    if(evidence?.version!==1||evidence?.kind!=='seattle-pdf-underlay-evidence'||!a||
+      Object.keys(a).sort().join(',')!=='agency,availabilityObservedOn,bytes,code,recoveredUrl,sha256,url'||
+      Object.keys(evidence.ui||{}).sort().join(',')!=='badge,detail'||evidence.ui.badge!==badge||evidence.ui.detail!==detail||
+      !Array.isArray(records)||records.length!==2||a.availabilityObservedOn!=='2026-12-17'||
+      a.agency!=='City of Seattle'||a.code!=='700 Series'||a.bytes!==21515911||
+      a.sha256!=='53685d17346256cd231b46829c93f4c21d52c375d63480b9782978b1d5c87946'||
+      a.url!=='https://www.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip'||
+      a.recoveredUrl!=='https://web.archive.org/web/20260201075955id_/https://www1.seattle.gov/documents/Departments/SPU/construction-resources/standards-guidelines/2023SpecsPlans-CADdrawings/700-Series.zip')fail();
+    const parents=raw.filter(r=>r.agency===a.agency&&r.code===a.code&&r.cad?.sha256===a.sha256&&
+      r.cad?.bytes===a.bytes&&r.cad?.url===a.url);
+    if(parents.length!==1||records.map(r=>r.code).sort().join(',')!=='730,740')fail();
+    const expected=[
+      ['S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4 - 1','S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4.pdf','P:\\Tr\\ATr\\Std-Plans2017_Amendments\\CAD Drawings\\A-Plot_Files\\700 Series\\From SDOT\\S-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 4.pdf','8B13','8B14',[10.14516156224454,36.0650327886237,0],[7.2322,7.2322,7.2322],'l',false,true],
+      ['W-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 5 - 1','W-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 5.pdf','P:\\Tr\\ATr\\Std-Plans2017_Amendments\\CAD Drawings\\A-Plot_Files\\700 Series\\From SDOT\\W-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 5.pdf','8B7A','8B7B',[32.30860676097384,9.739131895411381,0],[7.319138348522005,7.319138348521998,7.319138348521999],'l',false,true],
+      ['L-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 3 - 1','L-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 3.pdf','P:\\Tr\\ATr\\Std-Plans2017_Amendments\\CAD Drawings\\A-Plot_Files\\700 Series\\From SDOT\\L-730_StandardHighwaySignsAndMarkingsBook_10-Pavement 3.pdf','8B7E','8B7F',[15.36015421466888,35.85079550252281,0],[7.288719580960183,7.288719580960177,7.288719580960176],'C-DETL-NPLT',true,false]
+    ];
+    const fields=['adjustForBackground','basename','clipping','contrast','definitionHandle','definitionName','definitionNoLoad','effectiveDisplay','fade','insert','layer','layerFrozen','layerPlot','monochrome','page','payloadBundled','publicPayloadUrl','referenceCount','referenceHandle','rotation','scale','sourcePath','space','underlayOn'].sort().join(',');
+    const parent=parents[0],underlays=JSON.stringify(records[0].pdfUnderlays),joined=[];
+    if(!Array.isArray(records[0].pdfUnderlays)||records[0].pdfUnderlays.length!==3)fail();
+    for(const record of records){
+      if(Object.keys(record).sort().join(',')!=='code,member,memberBytes,memberSha256,pdfUnderlays,qa'||
+        !Array.isArray(record.pdfUnderlays)||record.pdfUnderlays.length!==3||
+        JSON.stringify(record.pdfUnderlays)!==underlays||
+        Object.keys(record.qa||{}).sort().join(',')!=='insertion,plot,roundTrip,saveReopen'||
+        !['insertion','plot','saveReopen','roundTrip'].every(k=>record.qa[k]==='NOT RUN'))fail();
+      const names=new Set(),handles=new Set();
+      for(const [i,u] of record.pdfUnderlays.entries()){
+        const [definitionName,basename,sourcePath,definitionHandle,referenceHandle,insert,scale,layer,layerFrozen,effectiveDisplay]=expected[i];
+        if(Object.keys(u).sort().join(',')!==fields||u.definitionName!==definitionName||u.basename!==basename||
+          u.sourcePath!==sourcePath||
+          u.definitionHandle!==definitionHandle||u.referenceHandle!==referenceHandle||u.page!=='1'||u.space!=='model'||
+          !Array.isArray(u.insert)||u.insert.length!==3||!u.insert.every(Number.isFinite)||
+          !Array.isArray(u.scale)||u.scale.length!==3||!u.scale.every(Number.isFinite)||
+          JSON.stringify(u.insert)!==JSON.stringify(insert)||JSON.stringify(u.scale)!==JSON.stringify(scale)||
+          u.rotation!==0||u.clipping!==false||u.layer!==layer||u.layerPlot!==false||u.layerFrozen!==layerFrozen||
+          u.underlayOn!==true||u.effectiveDisplay!==effectiveDisplay||u.contrast!==100||u.fade!==0||
+          u.monochrome!==false||u.adjustForBackground!==true||u.definitionNoLoad!==true||
+          u.referenceCount!==1||u.payloadBundled!==false||u.publicPayloadUrl!==null)fail();
+        names.add(u.basename);handles.add(u.definitionHandle);handles.add(u.referenceHandle);
+      }
+      if(names.size!==3||handles.size!==6)fail();
+      const members=parent.members?.filter(m=>m.code===record.code&&m.sha256===record.memberSha256&&
+        m.bytes===record.memberBytes&&m.member?.length===1&&m.member[0]===record.member);
+      if(members?.length!==1||Object.hasOwn(members[0],'dependencyEvidence'))fail();
+      joined.push([members[0],record]);
+    }
+    for(const [member,record] of joined)member.dependencyEvidence={
+      badge:evidence.ui.badge,detail:evidence.ui.detail,underlays:record.pdfUnderlays,qa:record.qa
+    };
+    return raw;
+  }
   function indexFile(r,hash,bytes,format){
     if(!hash||!bytes)return;
     if(!byHash.has(hash))byHash.set(hash,[]);
@@ -311,6 +388,7 @@
     return {agency:parent.agency,category:parent.category,state:parent.state,
       edition:m.date+' · '+parent.edition,sourceUrl:parent.sourceUrl,guide:parent.guide,
       code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf.href,pdf:pdf.href,archive:parent,
+      dependencyEvidence:m.dependencyEvidence,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
         insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold,
         note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
@@ -340,6 +418,7 @@
         if(sheet.spec)row.append(make('small','Page '+sheet.page+' · '+sheet.date+' · '+unitLabel(sheet.cad)+' · '+sheet.spec));
         if(sheet.sheetNote)row.append(make('small',sheet.sheetNote));
         if(sheet.revision)row.append(link('Revised sheet · July 2024',sheet.revision));
+        showDependencies(row,sheet);
         entries.append(row);
       }
       if(!entries.childElementCount)entries.append(make('small','No matching sheets in this archive.'));
@@ -400,6 +479,7 @@
           addSet(item,r);
           showUnits(item,r.cad);
           showContext(item,r);
+          showDependencies(item,r);
           if(r.revision)item.append(link('Revised sheet · July 2024',r.revision));
           if(r.cad.exportHold)item.append(make('strong',r.cad.exportHold));
           if(r.cad.note)item.append(make('small',r.cad.note));
@@ -538,13 +618,17 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc]=await Promise.all([
+      const [res,oak,sfpuc,seattle]=await Promise.all([
         fetch('/js/west-index.json?v=be48df73a06a'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
-        fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922')
+        fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
+        fetch('/js/west-seattle-underlays.json?v=0ce38897043c')
       ]);
-      if(!res.ok||!oak.ok||!sfpuc.ok)throw Error();
-      const raw=[...await res.json(),...await oak.json(),...await sfpuc.json()];
+      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok)throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json()
+      ]);
+      const raw=applySeattleUnderlays([...baseRows,...oakRows,...sfpucRows],evidence);
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,...(r.members||[]).map(m=>[m.code,m.title,...m.member].join(' ')),unitLabel(r.cad)].join(' '))}));
       indexFiles();indexSets();

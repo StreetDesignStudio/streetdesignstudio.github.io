@@ -1,45 +1,45 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "766dcd3f7cef0d994e38601682c195f521ac1f82",
-  "purpose": "Add one exact-hash-pinned SFPUC rainwater-harvesting symbol-legend DWG source record with honest external-open and native-QA states",
+  "baseline_commit": "a50c2d8b0edd870318d99480c66c0bd2a00cb734",
+  "purpose": "Add fail-closed recovered PDF-underlay dependency evidence for Seattle SP730 and SP740 while keeping absent payloads and native AutoCAD QA explicit",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "12fa0deeb1ab86a02520b923880aeff8e03ac05aae9e969959edb1d3063eec1a",
-      "after": "e37a721c337ed126c819bb23024963f1f18347c6217349e5f7258bd3794955f2"
-    },
     "data/reference/library-nav-versions.json": {
-      "before": "76520a83a0ec2ce41001766e6305d9a4f9720a424baaac3b6ac53d4d4ef7c6e9",
-      "after": "6abe1c773fca650ddb6a1385a8f32a7a6e56635facd2493b308a129a6ce2a73a"
+      "before": "6abe1c773fca650ddb6a1385a8f32a7a6e56635facd2493b308a129a6ce2a73a",
+      "after": "a9a8dedcca348f69223639ec3bc42d63487960d6de02409b9ad0075a3a569d15"
     },
     "data/reference/targeted-release.json": {
-      "before": "bd0d4acd02366a14df87256dbc48701b7bf000e0fc21a510f77c20285946bc56",
+      "before": "41cea52cc1d21a4613d02c618535f54a7284386bc729f7b5f6f0388a903ac799",
       "after": "$manifest"
     },
     "pipeline/test_west.mjs": {
-      "before": "6620939c1aea73211694827153977608f9c6ea68833fa7d30de0e84fb2078696",
-      "after": "e6cbd9904843ce6c16b07e5922abc0382ab2efef84e3b435546ef8a830d928f7"
+      "before": "e6cbd9904843ce6c16b07e5922abc0382ab2efef84e3b435546ef8a830d928f7",
+      "after": "13edd663aab76e932462297557e79b0929a63953da106213b1548b15a1b4f82b"
     },
     "public/js/library.js": {
-      "before": "ccbc6bdd3a1f46b9d65748b8b9e9d7c7e8afd3490dc516414733d09c7b3d1d39",
-      "after": "1abbed37d9bd8465065cc0d2b7a569a88c9a7573bb838647d4036b027c1cac91"
+      "before": "1abbed37d9bd8465065cc0d2b7a569a88c9a7573bb838647d4036b027c1cac91",
+      "after": "1490b91c54e1a759c843ff797e08caab31e5192fd39dd70269b6dedee6e6ee49"
     },
-    "public/js/west-sfpuc-rwh.json": {
+    "public/js/west-seattle-underlays.json": {
       "before": null,
-      "after": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+      "after": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1"
     },
     "public/js/west.js": {
-      "before": "6fac3901d083f0f8e48e3c1391d4e1a564573255d74bf9c887558143deb7378f",
-      "after": "e61964b501af206c45312fe6a5a5b61ec91739660ee399164c4face916fcd68c"
+      "before": "e61964b501af206c45312fe6a5a5b61ec91739660ee399164c4face916fcd68c",
+      "after": "432e7d117d58e7e952565a138134ae989150d7d6b33655e04b0cd42e4a725cb8"
     }
   },
-  "source_inputs": {},
+  "source_inputs": {
+    "public/js/west-index.json": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+  },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-sfpuc-rwh.json",
+        "public/js/west-seattle-underlays.json",
         "public/js/west.js"
       ]
     },
@@ -48,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "01cdb75b0e5892127cda5f56ff2beddc567727ff2935d876e5e9991bba7e27eb"
+  "checksum": "5db4f03893287a7664d2a36e7cd56fcbe35f905b6e647a140cbe390e42f59a7e"
 }

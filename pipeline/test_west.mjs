@@ -9,6 +9,7 @@ const {chromium}=await import(moduleName ? (moduleName.startsWith('file:') ? mod
 const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/public/js');
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
+const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const rows=[...JSON.parse(data),...JSON.parse(oakData),...JSON.parse(sfpucData)];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -37,13 +38,45 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
+assert.equal(rows.length,7490,'record coverage changed');
+assert.deepEqual([seattleUnderlays.version,seattleUnderlays.kind],[1,'seattle-pdf-underlay-evidence']);
+assert.deepEqual(seattleUnderlays.records.map(r=>r.code),['730','740']);
+assert.deepEqual([seattleUnderlays.archive.agency,seattleUnderlays.archive.code,seattleUnderlays.archive.sha256,seattleUnderlays.archive.bytes],[
+  'City of Seattle','700 Series','53685d17346256cd231b46829c93f4c21d52c375d63480b9782978b1d5c87946',21515911
+]);
+const seattleArchive=rows.filter(r=>r.agency===seattleUnderlays.archive.agency&&r.code===seattleUnderlays.archive.code&&
+  r.cad?.url===seattleUnderlays.archive.url&&r.cad?.sha256===seattleUnderlays.archive.sha256&&r.cad?.bytes===seattleUnderlays.archive.bytes);
+assert.equal(seattleArchive.length,1,'Seattle archive join');
+assert.equal(seattleArchive[0].members.length,28,'700 Series member coverage');
+assert.equal(new Set(rows.filter(r=>r.agency==='City of Seattle'&&r.members).flatMap(r=>r.members.map(m=>m.sha256))).size,44,'Seattle unique member coverage');
+assert.deepEqual(seattleUnderlays.records[0].pdfUnderlays,seattleUnderlays.records[1].pdfUnderlays);
+for(const record of seattleUnderlays.records){
+  assert.equal(seattleArchive[0].members.filter(m=>m.code===record.code&&m.member?.[0]===record.member&&
+    m.sha256===record.memberSha256&&m.bytes===record.memberBytes).length,1,'Seattle member join '+record.code);
+  assert.equal(record.pdfUnderlays.length,3);
+  assert.deepEqual(record.qa,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+  assert.equal(new Set(record.pdfUnderlays.map(u=>u.basename)).size,3);
+  assert.equal(new Set(record.pdfUnderlays.flatMap(u=>[u.definitionHandle,u.referenceHandle])).size,6);
+  for(const u of record.pdfUnderlays){
+    assert.ok(u.sourcePath.endsWith('\\'+u.basename)&&u.sourcePath.startsWith('P:\\'));
+    assert.deepEqual([u.page,u.space,u.layerPlot,u.underlayOn,u.payloadBundled,u.publicPayloadUrl],['1','model',false,true,false,null]);
+    assert.ok(u.insert.length===3&&u.scale.length===3&&[...u.insert,...u.scale].every(Number.isFinite));
+  }
+  assert.deepEqual(record.pdfUnderlays.map(u=>[u.layerFrozen,u.effectiveDisplay]),[[false,true],[false,true],[true,false]]);
+}
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined});
 try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
+  await page.addInitScript(({bytes,hash})=>{
+    const digest=crypto.subtle.digest.bind(crypto.subtle);
+    crypto.subtle.digest=(algorithm,data)=>data.byteLength===bytes
+      ? Promise.resolve(Uint8Array.from(hash.match(/../g),x=>parseInt(x,16)).buffer)
+      : digest(algorithm,data);
+  },{bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
   const errors=[],external=[];
-  let failOnce=true;
+  let failOnce=true,seattleUnderlayBody=seattleUnderlayData;
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>{
     const u=new URL(r.request().url());
@@ -55,6 +88,7 @@ try{
     }
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
+    if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
     if(u.pathname==='/js/west-inspect.js'||u.pathname.startsWith('/cad-codec/'))return r.fulfill({path:resolve(dir,'..',u.pathname.slice(1))});
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
@@ -74,10 +108,35 @@ try{
       [...document.querySelectorAll('input,select,button:not([hidden])')].every(x=>x.getBoundingClientRect().right<=innerWidth+1)),
       'horizontal overflow at '+width);
   };
+  const assertSeattleDependency=async scope=>{
+    const dependency=scope.locator('.wc-dependencies');
+    assert.equal(await dependency.count(),1);
+    assert.equal(await dependency.locator(':scope > summary').innerText(),'3 external PDF underlays · payload unavailable');
+    await dependency.locator(':scope > summary').click();
+    const text=await dependency.innerText();
+    for(const basename of seattleUnderlays.records[0].pdfUnderlays.map(u=>u.basename))assert.ok(text.includes(basename));
+    assert.ok(text.includes('C-DETL-NPLT · nonplot · frozen layer · underlay on · not displayed in source · payload unavailable'));
+    assert.ok(text.includes('l · nonplot · layer on · underlay on · displayed in source · payload unavailable'));
+    assert.ok(text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+    assert.ok(text.includes('PDF payloads are absent')&&text.includes('SP740 repeats the same 730-named definitions'));
+    assert.ok(!text.includes('P:\\'),'legacy embedded path rendered');
+  };
   await page.goto(base+'/guides/?west=1');
   await click('Retry index');
   await card.first().waitFor();
   await count(rows.length);
+  const invalidArchive=JSON.parse(seattleUnderlayData);invalidArchive.archive.sha256='0'.repeat(64);
+  seattleUnderlayBody=JSON.stringify(invalidArchive);await page.reload();
+  await page.getByRole('button',{name:'Retry index',exact:true}).waitFor();
+  assert.ok((await page.locator('[role=status]').innerText()).startsWith('Index unavailable.'));
+  assert.equal(await card.count(),0);
+  seattleUnderlayBody=seattleUnderlayData;await click('Retry index');await card.first().waitFor();await count(rows.length);
+  const invalidMember=JSON.parse(seattleUnderlayData);invalidMember.records[0].memberSha256='0'.repeat(64);
+  seattleUnderlayBody=JSON.stringify(invalidMember);await page.reload();
+  await page.getByRole('button',{name:'Retry index',exact:true}).waitFor();
+  assert.ok((await page.locator('[role=status]').innerText()).startsWith('Index unavailable.'));
+  assert.equal(await card.count(),0);
+  seattleUnderlayBody=seattleUnderlayData;await click('Retry index');await card.first().waitFor();await count(rows.length);
   await click('Show more');
   assert.equal(await card.count(),80);
   assert.ok(await card.nth(40).evaluate(x=>x.contains(document.activeElement)));
@@ -340,6 +399,13 @@ try{
     assert.equal(await links.count(),1);
     await fit(320);await fit(390);await fit(1440);await click('Reset');
   }
+  for(const code of ['730','740']){
+    await click('Seattle');await click('DWG archives');await search.fill(code);await count(1);
+    const box=card.locator('details.wc-archive:not(.wc-dependencies)');await box.locator(':scope > summary').click();
+    await box.locator('input').fill(code);
+    await assertSeattleDependency(box);
+    await fit(320);await fit(360);await fit(390);await fit(1440);await click('Reset');
+  }
 
   const bundles=rows.filter(r=>r.region==='bay'&&r.members?.length);
   assert.equal(bundles.length,2);
@@ -426,6 +492,19 @@ try{
   assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
+  const localSeattle=seattleUnderlays.records[0];
+  await upload.setInputFiles({
+    name:'730 PAVEMENT MARKINGS LEGENDS.dwg',mimeType:'application/acad',buffer:Buffer.alloc(localSeattle.memberBytes)
+  });
+  const seattleHit=batch.locator('li');
+  await seattleHit.getByText(/DWG matched/).waitFor();
+  await assertSeattleDependency(seattleHit);
+  await seattleHit.getByRole('button',{name:'Inspect DWG'}).click();
+  const seattleDlg=page.locator('dialog.wc-inspector');
+  await assertSeattleDependency(seattleDlg);
+  await seattleDlg.getByRole('button',{name:'Close'}).click();
+  await seattleDlg.waitFor({state:'detached'});
+  await click('Clear files');
   await fit(320);
   if(process.env.SDS_ARCHIVE_CHECKS){
     const {createHash}=await import('node:crypto');
