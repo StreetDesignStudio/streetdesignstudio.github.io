@@ -1,16 +1,6 @@
 [
   {
     "paths": [
-      "cad/index.html",
-      "signs/cad/index.html",
-      "markings/cad/index.html",
-      "signals/cad/index.html"
-    ],
-    "before": "/js/block-cart.js?v=8886afed1878",
-    "after": "/js/block-cart.js?v=9be0835f71ad"
-  },
-  {
-    "paths": [
       "index.html",
       "signs/index.html",
       "cad/index.html",
