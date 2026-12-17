@@ -64,9 +64,9 @@
 #se-dialog .se-files button{font-size:13px;padding:4px 7px;min-height:34px}
 }
 
-#se-dialog .se-line{display:grid;grid-template-columns:1fr 100px 85px;gap:5px;align-items:center;margin-bottom:7px}
+#se-dialog .se-line{display:grid;grid-template-columns:minmax(38px,1fr) 78px 62px 76px;gap:5px;align-items:center;margin-bottom:7px}
 #se-dialog .se-line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-#se-dialog .se-line select{padding:4px;font-size:14px}
+#se-dialog .se-line :is(select,input){padding:4px;font-size:14px}
 #se-dialog details p{padding:6px 0}
 #se-dialog [data-print]{align-self:end}
 #se-dialog .se-measured{position:relative;padding:29px}

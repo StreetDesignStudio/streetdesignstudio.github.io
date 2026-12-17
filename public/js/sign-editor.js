@@ -26,7 +26,7 @@
     '<label>Lettering<select data-font><option value="700">Arial bold</option><option value="400">Arial regular</option><optgroup label="FHWA Standard Alphabets"><option value="B">Series B</option><option value="C">Series C</option><option value="D">Series D</option><option value="E">Series E</option><option value="EM">E Modified</option><option value="F">Series F</option></optgroup></select></label>'+
     '<label>Text size<input type="range" min="55" max="100" data-scale></label>'+
     '<p class="se-wide" data-letter-note hidden><a href="https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf" target="_blank" rel="noopener">FHWA letterforms</a> in SVG and print. Spacing is approximate. Time ranges use hyphens. To keep these shapes in CAD, turn on Preserve FHWA letter shapes in Panel schedule.<button data-retry hidden>Retry lettering</button></p><label>Edge margin (%)<input type="number" min="6" max="30" step="0.5" data-margin></label><label>Line spacing (%)<input type="number" min="50" max="100" step="5" data-spacing></label><label>Corner radius (in)<input type="number" data-radius min="0" max="12" step="0.25"></label><label><input type="checkbox" data-border> Inner border</label><label><input type="checkbox" data-caps> Uppercase</label>'+
-    '</div></details><details><summary>Adjust individual lines</summary><div data-lines></div></details>'+
+    '</div></details><details><summary>Adjust individual lines</summary><p>Set alignment and relative size, or enter an exact FHWA capital-letter height in inches. Auto keeps the line fitted to the panel.</p><div data-lines></div></details>'+
     '<details><summary>Review and print</summary><label><input type="checkbox" data-dims> Show panel dimensions</label>'+
     '<p>Dimensions appear in the preview only. Print at actual size with no scaling. Check the one-inch rule.</p>'+
     '<div class="se-grid"><label>Print scale<select data-ratio><option value="8">1:8</option><option value="4">1:4</option><option value="2">1:2</option><option value="1">Full size</option></select></label><button data-print>Print proof</button></div></details><button data-reset>Reset this sign</button></section></div>'+
@@ -70,10 +70,10 @@
       lines.slice(0,8).forEach((_,i)=>{
         const row=document.createElement('div');
         row.className='se-line';
-        row.innerHTML='<span></span><select aria-label="Line '+(i+1)+' alignment"><option value="middle">Center</option><option value="start">Left</option><option value="end">Right</option></select><select aria-label="Line '+(i+1)+' size"></select>';
-        const [align,scale]=row.querySelectorAll('select');
+        row.innerHTML='<span></span><select aria-label="Line '+(i+1)+' alignment"><option value="middle">Center</option><option value="start">Left</option><option value="end">Right</option></select><select aria-label="Line '+(i+1)+' size"></select><input type="number" min="0.5" max="24" step="0.25" placeholder="Auto in" aria-label="Line '+(i+1)+' letter height in inches" title="Exact FHWA capital-letter height in inches">';
+        const [align,scale]=row.querySelectorAll('select'), height=row.querySelector('input');
         for(const value of [100,90,80,70,60,50])scale.add(new Option(value+'%',value));
-        row.onchange=()=>{styles[i]={align:align.value,scale:+scale.value};render();};
+        row.oninput=()=>{styles[i]={align:align.value,scale:+scale.value,height:height.value?+height.value:null};render();};
         host.append(row);
       });
     }
@@ -81,6 +81,8 @@
       row.firstChild.textContent=(i+1)+'. '+lines[i];
       row.children[1].value=styles[i]?.align||'middle';
       row.children[2].value=styles[i]?.scale||100;
+      row.children[3].value=styles[i]?.height||'';
+      row.children[3].disabled=['400','700'].includes(field('font').value);
     });
   }
   panel.onchange=()=>{
@@ -152,7 +154,7 @@
     finally{loading=false;render();}
   }
   field('retry').onclick=()=>{failed=false;render();};
-  function plotLetters(svg,node,alphabet,value,ink,align,w,margin,room,y,scale,series){
+  function plotLetters(svg,node,alphabet,value,ink,align,w,margin,room,y,scale,series,exactHeight){
     const letters=[];
     let pen=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
     for(const char of value){
@@ -163,14 +165,15 @@
       minY=Math.min(minY,y0);maxY=Math.max(maxY,y1);
       pen+=advance;
     }
-    const k=scale*Math.min(room*.75/Math.max(1000,maxY-minY),(w-2*margin)/(maxX-minX));
+    const maximum=Math.min(room*.75/Math.max(1000,maxY-minY),(w-2*margin)/(maxX-minX));
+    const k=exactHeight?exactHeight/1000:scale*maximum;
     const width=(maxX-minX)*k;
     const left=align==='start'?margin:align==='end'?w-margin-width:(w-width)/2;
     const group=node('g',{fill:ink,'fill-rule':'evenodd','data-series':series,'aria-label':value,
       transform:'translate('+(left-minX*k)+' '+(y-(minY+maxY)*k/2)+') scale('+k+')'});
     for(const [x,path] of letters)group.append(node('path',{d:path,transform:'translate('+x+' 0)'}));
     svg.append(group);
-    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width),
+    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width),fits:k<=maximum+1e-9,
       contours:field('contours').checked?{letters,k,x:left-minX*k,y:y-(minY+maxY)*k/2}:null};
   }
   function render(){
@@ -203,8 +206,10 @@
       return outlineMode?row.replaceAll('–','-'):row;
     });
     const missing=alphabet?[...new Set([...formatted.join('')].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))]:[];
+    const invalidExactHeight=outlineMode&&[...field('lines').querySelectorAll('input')].some(input=>input.value&&!input.validity.valid);
     const problem=outlineMode&&!alphabet?(failed?'Lettering unavailable. Retry or choose Arial.':'Loading FHWA lettering…'):
       missing.length?'Unsupported characters: '+missing.join(' ')+' · Edit the text or choose Arial.':
+      invalidExactHeight?'Use FHWA letter heights from 0.5 to 24 inches in quarter-inch steps.':
       !s.radius||!field('radius').validity.valid||+s.radius>Math.min(w,h)/2?'Use a radius up to half the short edge, maximum 12 inches.':!s.margin||!s.spacing||!field('margin').validity.valid||!field('spacing').validity.valid?'Use 6–30% margins and 50–100% spacing in 5% steps.':!lines.some(Boolean)?'Enter sign text.':lines.length>8?'Use up to eight lines.':
       lines.some(line=>line.length>80)?'Use up to 80 characters per line.':
       !w||!h||!field('width').validity.valid||!field('height').validity.valid?'Use 6–144 inches in quarter-inch steps.':'';
@@ -239,7 +244,8 @@
       if(!value)return;
       const align=styles[i]?.align||'middle';
       if(alphabet){
-        rows.push(plotLetters(svg,svgNode,alphabet,value,ink,align,w,margin,room,y,(styles[i]?.scale||100)*s.scale/10000,s.font));
+        const row=plotLetters(svg,svgNode,alphabet,value,ink,align,w,margin,room,y,(styles[i]?.scale||100)*s.scale/10000,s.font,styles[i]?.height);
+        row.line=i+1;rows.push(row);
         return;
       }
       const metrics=measure.measureText(value);
@@ -250,6 +256,15 @@
       svg.append(svgNode('text',{x:round(left+width/2),y:round(baseline),fill:ink,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':s.font,'font-size':round(factor*100),textLength:round(width),lengthAdjust:'spacingAndGlyphs'},value));
       rows.push({value,left,y:round(h-y),height:round(factor*70),width:round(width)});
     });
+    const overflow=rows.find(row=>row.fits===false);
+    if(overflow){
+      stage.textContent='Line '+overflow.line+' at '+overflow.height+' in does not fit this panel. Reduce its exact letter height or use Auto.';
+      status.textContent=stage.textContent;
+      field('print').disabled=field('save').disabled=true;
+      buttons.forEach(button=>button.disabled=true);
+      summary();
+      return;
+    }
     stage.append(svg);
     if(field('dims').checked){
       stage.classList.add('se-measured');
@@ -494,7 +509,11 @@
       ||s.text.split('\n').length>8||s.text.split('\n').some(line=>line.trim().replace(/\s+/g,' ').length>80))throw Error();
     s.radius??='0';
     if(+s.radius>Math.min(+s.width,+s.height)/2)throw Error();
-    if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(!['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)))))throw Error();
+    const fhwa=!['400','700'].includes(s.font);
+    if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(
+      !['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)||
+      (fhwa&&o.height!==undefined&&o.height!==null&&(!Number.isFinite(o.height)||o.height<.5||o.height>24||o.height*4%1))
+    ))))throw Error();
     if(s.ref&&!sizes.some(([code,,w,h])=>code===s.ref&&w===+s.width&&h===+s.height))throw Error();
     for(const key of settings){
       const control=field(key).cloneNode(true);
