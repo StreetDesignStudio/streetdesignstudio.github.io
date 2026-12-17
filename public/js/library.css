@@ -461,3 +461,15 @@ html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-mute
 @media(forced-colors:active) {
   #library-bar nav a[aria-current] {text-decoration:underline 3px;text-underline-offset:4px}
 }
+#west-sources .wc-match{border-block:1px solid #c6d7ce;padding:12px 0;color:#00242e}
+#west-sources .wc-match summary{font-weight:650;color:#00574a}
+#west-sources .wc-match p{font-size:15px;line-height:1.5;margin:8px 0}
+#west-sources .wc-match input{cursor:pointer;width:min(100%,32rem);min-height:44px;font-size:15px}
+#west-sources .wc-match progress{width:min(100%,32rem);accent-color:#00574a}
+#west-sources .wc-match output{font-size:15px;margin:10px 0}
+#west-sources .wc-match button{margin:4px 8px 4px 0}
+#west-sources .wc-match button:disabled{opacity:.6;cursor:default}
+#west-sources .wc-match ol{padding:0;list-style:none;max-height:45vh;overflow:auto;margin:0}
+#west-sources .wc-match li{border-top:1px solid #d8e4dc;padding:10px 0;overflow-wrap:anywhere}
+#west-sources .wc-match li :is(b,span,small){display:block}
+#west-sources .wc-match li a{display:inline-block;color:#00574a;padding:6px 12px 6px 0;text-decoration:underline}

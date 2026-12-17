@@ -1,64 +1,44 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "e1c2da90c6ef76ab1b0e52ec7ec837aedaa9e5fd",
-  "purpose": "Add Washington CAD sources, FHWA outlines, command preflight and shared navigation icons",
+  "baseline_commit": "6ade852ed8982e12c1c818820970b089bf519d21",
+  "purpose": "Pair Oregon agency drawings and verify regional downloads by exact file identity",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "822495eb949592cb32c52767111b206bf51a378e6e8bd4b062adc4dd7c732029",
-      "after": "54ddcb0770236863915570063dcf0af44e08389ae03851f2462e9d37f3a5d3d3"
+      "before": "54ddcb0770236863915570063dcf0af44e08389ae03851f2462e9d37f3a5d3d3",
+      "after": "57e5d29fd6cc5a47ce1491eeaa4865592132485d44d904755613d7060a633e69"
     },
     "data/reference/targeted-release.json": {
-      "before": "b435f78908aa42bfd593d57722ff8cb7fd02bca0b6d0c474dcc586dcfec40213",
+      "before": "ef5bca8c841f2713b0adb75333668bfe8648bebe14ce0a74bc1422fd23163bb5",
       "after": "$manifest"
     },
-    "pipeline/README-runtime.md": {
+    "pipeline/check_oregon_dwg.mjs": {
       "before": null,
-      "after": "d48e446e30174f80d7379816065eeae0ce2dd4fed87c12ed5777b2f060f2e69e"
+      "after": "ec255125f84f4214b613044a4e37739d0b22d049a704b7f41b7e1bcb154324d3"
     },
-    "pipeline/check_sds_runtime_logs.py": {
+    "pipeline/oregon_intake.py": {
       "before": null,
-      "after": "856b2b7b7401db46116562eeb6a6a7a01097e15fd59f1735ae8bdf3dea424002"
+      "after": "112b7dc3dc961868f57c71388b9d1d7428271a6e7a0c67ae5ba3ff113ecd43c6"
     },
-    "pipeline/sds_runtime_acceptance.lsp": {
-      "before": null,
-      "after": "819868f4afd9f0bf2ca8501e4af64e8fddfaed8d9969acc1cbb4c997a9311615"
-    },
-    "pipeline/test_lisp_kits.mjs": {
-      "before": "24c8705fa91dbba72732ee0f98010f2c8ef51c1ad1691588f0cff95579cedffd",
-      "after": "11eb76704e83f33eb410b117ea852449a8a0929b80cb984e2562dc377e9c1341"
-    },
-    "pipeline/test_sign_project.mjs": {
-      "before": "569e4a89a22699922e8c0d05e27ea204c3c86c6349c61be6e9ccb443132204a2",
-      "after": "8bfe45b6a1a318093bf52f07a56e892e91637e67f43b0d883cb96624439ef656"
+    "pipeline/test_west.mjs": {
+      "before": "a23c5b43cf3590ef483a508470641dda3cbe1961aa617ce666a8cf1ac8c1b5e2",
+      "after": "f4b2892424dfe6feae35f14646497f5692d915d4cde2dec107bd168cc47aa630"
     },
     "public/js/library.css": {
-      "before": "5efe8cae40f49b1a02b57ba44b168ee71ead875fc54231d4fd1107ed85380d2b",
-      "after": "abdfc82ab6c7023633a4f9138ac7f535db7bb1e73b888f2c7de751239923629d"
+      "before": "abdfc82ab6c7023633a4f9138ac7f535db7bb1e73b888f2c7de751239923629d",
+      "after": "15fa003dfce721b52806943cc8d98c1275b5b4604708d95008dbb610bd0a0241"
     },
     "public/js/library.js": {
-      "before": "09a8fb9e1972522c01e079cf954e729e045bfb72886cc733603896e8dcf3f190",
-      "after": "f707532355b8d27a7a7fd6ec084f649c0c8702fe9c954523f280e89f2b9deba3"
-    },
-    "public/js/sds-autolisp.css": {
-      "before": "da8bdac7bacf0351fa3a99fa66562215721a3616d2b6bdf395b688643b774d38",
-      "after": "3f88a0ee61fc3a9221272f560ce21b68058d193eb13a59ee36333484bf87aa6d"
-    },
-    "public/js/sds-autolisp.js": {
-      "before": "dff461f85ab5e78bda7659fbfc2c49872a83453f57ef714a7d01257ad31f1f46",
-      "after": "e1eb356fc71fef720e804aee8413810b51b0a940ab2a1e8129dee0779729a602"
-    },
-    "public/js/sign-editor.js": {
-      "before": "2ff698fce048f15017a89db21085417b3b104d77f31f6335f74015a68faea72b",
-      "after": "2bf8a0b3f54494663d05c840c3b647e41a77c0bdb8184dfc2e014bc85d23c6f3"
+      "before": "f707532355b8d27a7a7fd6ec084f649c0c8702fe9c954523f280e89f2b9deba3",
+      "after": "a2830d59057e3021f570b693ffdd5a0cacb9696db1616cb231f466a143a671ac"
     },
     "public/js/west-index.json": {
-      "before": "398f5ddf97741d0adb5131da621ebbab5e3de05b3f8e6f3dbde47c015f2a9631",
-      "after": "ac458aa27d1163427d1f538357bb2d5edcff2f5855484257150fc34b2d73a12d"
+      "before": "ac458aa27d1163427d1f538357bb2d5edcff2f5855484257150fc34b2d73a12d",
+      "after": "f9f79a3e56d6a640e6bb4a31c7ff1d3470c74d014d49e9f697ff944d23d02ca5"
     },
     "public/js/west.js": {
-      "before": "c22598f6d3c74d9b553657dda439e70c4311e340d40e714ffbf117e0a41fb5e9",
-      "after": "e06d873eeef933398a0c3518338391e75001369da41a1ed4961150fe2d1c3865"
+      "before": "e06d873eeef933398a0c3518338391e75001369da41a1ed4961150fe2d1c3865",
+      "after": "4fe94ab69d152e164a862a61b48907052b9c016a44e47f1d22ed9385662d4a2f"
     }
   },
   "source_inputs": {},
@@ -68,9 +48,6 @@
       "paths": [
         "public/js/library.css",
         "public/js/library.js",
-        "public/js/sds-autolisp.css",
-        "public/js/sds-autolisp.js",
-        "public/js/sign-editor.js",
         "public/js/west-index.json",
         "public/js/west.js"
       ]
@@ -80,5 +57,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "6a4fef8bf300b1c38615d9fd69cffc68c71d878e9fbb8b45211c42df31285f15"
+  "checksum": "04795e981dabc4bef6959ce535578228ea7d3469569ad51e5c8698473500de96"
 }

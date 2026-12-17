@@ -58,7 +58,7 @@ try{
   assert.ok(await card.nth(40).evaluate(x=>x.contains(document.activeElement)));
   await fit(1440);
   for(const [label,id,subset] of [
-    ['San Francisco','sf',r=>r.region==='sf'],['Seattle','sea',r=>r.region==='sea'],
+    ['San Francisco','sf',r=>r.region==='sf'||r.agency==='San Francisco Public Utilities Commission'],['Seattle','sea',r=>r.region==='sea'],
     ['Bay Area','bay',r=>['bay','sf'].includes(r.region)],['Oregon','OR',r=>r.state==='OR'],
     ['Washington','WA',r=>r.state==='WA']]){
     await click(label);
@@ -111,10 +111,10 @@ try{
   assert.equal(await search.inputValue(),'San José R1');
   await click('Reset');
   await click('DWG files');
-  await count(rows.filter(r=>r.cad&&r.cad.format!=='DGN').length);
-  for(const a of ['Campbell','King County','City of Beaverton']){
+  await count(rows.filter(r=>r.cad?.format==='DWG').length);
+  for(const a of ['Campbell','King County','City of Beaverton','Portland Bureau of Environmental Services']){
     await agency.selectOption(a);
-    await count(rows.filter(r=>r.agency===a&&r.cad&&r.cad.format!=='DGN').length);
+    await count(rows.filter(r=>r.agency===a&&r.cad?.format==='DWG').length);
     await fit(360);
   }
   await agency.selectOption('King County');
@@ -132,13 +132,73 @@ try{
   }
   await card.first().getByRole('button',{name:'Save',exact:true}).click();
   await page.reload();await card.first().waitFor();await click('Saved (1)');await count(1);
-  const downloaded=page.waitForEvent('download');await click('Export saved list');
+  const downloaded=page.waitForEvent('download');await click('Export all saved');
   const csv=readFileSync(await (await downloaded).path(),'utf8');
   assert.ok(csv.includes(checked.cad.sha256)&&csv.includes(checked.pdf)&&csv.includes(checked.cad.url));
   await card.first().getByRole('button',{name:/Saved/}).click();await count(0);
   await click('Reset');await click('DGN files');
   await count(rows.filter(r=>r.cad?.format==='DGN').length);
   assert.equal(await card.first().locator('a.wc-download').innerText(),'DGN ↗');
+  await click('Reset');
+  await click('San Francisco');
+  const sf=rows.filter(r=>r.region==='sf'||r.agency==='San Francisco Public Utilities Commission');
+  await count(sf.length);
+  await click('DWG archives');
+  await count(sf.filter(r=>r.cad?.format==='ZIP').length);
+  assert.equal(params().get('files'),'zip');
+  await page.reload();await card.first().waitFor();
+  assert.ok((await card.first().innerText()).includes('San Francisco Public Utilities Commission'));
+  await click('Washington');
+  await count(rows.filter(r=>r.state==='WA'&&r.cad?.format==='ZIP').length);
+  await click('DWG files');
+  await count(rows.filter(r=>r.state==='WA'&&r.cad?.format==='DWG').length);
+  await click('Reset');
+  const batch=page.locator('.wc-match');
+  await batch.locator('summary').click();
+  const upload=batch.locator('input');
+  await upload.setInputFiles({name:'unknown.dwg',mimeType:'application/octet-stream',buffer:Buffer.from('AC1032')});
+  await batch.getByText(/No exact match/).waitFor();
+  assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
+  await click('Clear files');
+  assert.equal(await batch.locator('li').count(),0);
+  await fit(320);
+  // Optional original files, including duplicate selections and an unrelated file.
+  if(process.env.SDS_CAD_BATCH){
+    const {createHash}=await import('node:crypto');
+    const samples=JSON.parse(process.env.SDS_CAD_BATCH);
+    const selected=samples.map(path=>{
+      const buffer=readFileSync(path);
+      const hash=createHash('sha256').update(buffer).digest('hex');
+      const record=rows.find(r=>r.cad?.sha256===hash||r.sheetHash===hash);
+      assert.ok(record,path);
+      return {record,buffer,hash};
+    });
+    const ids=new Set(selected.map(s=>s.record.cad.sha256));
+    const inputs=[...selected,selected[0]].map(({buffer},i)=>({buffer,name:'renamed-'+i+'.bin',mimeType:'application/octet-stream'}));
+    const altered=Buffer.from(inputs[0].buffer);altered[0]^=1;
+    inputs.push({buffer:altered,name:'incorrect-revision.dwg',mimeType:'application/octet-stream'});
+    await upload.setInputFiles(inputs);
+    const saveMatches=batch.getByRole('button',{name:'Save matches ('+ids.size+')',exact:true});
+    await saveMatches.waitFor();
+    assert.equal(await batch.locator('li').count(),inputs.length);
+    for(const [i,{record,hash}] of selected.entries()){
+      const hit=batch.locator('li').nth(i);
+      assert.ok((await hit.innerText()).includes(record.agency));
+      assert.equal(await hit.locator('a').first().getAttribute('href'),record.pdf||record.url);
+      if(record.sheetHash===hash)assert.equal(await hit.locator('a').nth(1).getAttribute('href'),record.cad.url);
+    }
+    assert.ok((await batch.locator('li').last().innerText()).includes('No exact match'));
+    await fit(320);await fit(1440);
+    await saveMatches.click();
+    await click('Saved ('+ids.size+')');await count(ids.size);
+    const receipt=page.waitForEvent('download');await click('Export all saved');
+    const body=readFileSync(await (await receipt).path(),'utf8');
+    for(const {record,hash} of selected){
+      assert.ok(body.includes(hash)&&body.includes(new URL(record.cad.url,base).href));
+    }
+    await click('Clear files');await page.reload();await card.first().waitFor();await count(ids.size);
+    console.log('PASS',selected.length,'original files, duplicate, changed bytes, distinct records',ids.size,'and absolute CAD links');
+  }
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
   console.log('PASS West Coast',rows.length,'records, retry, pagination, agency filters, Seattle 616, San José, URL restore, source links, 320/360/1440 px');
