@@ -1,40 +1,32 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "38b99defa1bc1b21291a7ad7115a193da5d1a3c4",
-  "purpose": "Keep Seattle 2023 sign and marking archives edition-specific and withhold two incomplete C.3 DXFs",
+  "baseline_commit": "9b8d17c9e7e36e300c8027d2f9cbd807e3e85ff8",
+  "purpose": "Add eight verified Oak Lodge native drawings with ordered sheet context and visible dependency warnings",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "30f901d47d8ec9c027f51c1eac963f56891e125f9027ab66e6982a4a4d981eb4",
-      "after": "a180eef96f118e749795834dd3e45917c5684424f97e86887c699ae6cd3495eb"
+      "before": "a180eef96f118e749795834dd3e45917c5684424f97e86887c699ae6cd3495eb",
+      "after": "76520a83a0ec2ce41001766e6305d9a4f9720a424baaac3b6ac53d4d4ef7c6e9"
     },
     "data/reference/targeted-release.json": {
-      "before": "49dfdf0ddee34d824d2500cd029269566f955f7a8f07e569f193b44f1e8f8897",
+      "before": "9262d34c658e4fe32df8f3970d852603e62748c8e4f3bfb91758a07b2e34c063",
       "after": "$manifest"
     },
     "pipeline/test_west.mjs": {
-      "before": "c5fc665dc06cce84b394a7a2f201a706b5650277465d299f6e2e90e1ac0b5c66",
-      "after": "3c5d6da9073e27e31f45e50bd74c7781e941a4a3ed57084e6a9020246104e2ab"
-    },
-    "pipeline/test_west_layouts.mjs": {
-      "before": "e94d26c3b72580a6b67aa13f00fc7f3efc1be6630bbcc00971ecdf9fd6e2e2ae",
-      "after": "9ef0f424d07999f47be31d19a9e848a5a3cb66eb8360013a1106ce7afb7447d6"
+      "before": "3c5d6da9073e27e31f45e50bd74c7781e941a4a3ed57084e6a9020246104e2ab",
+      "after": "6620939c1aea73211694827153977608f9c6ea68833fa7d30de0e84fb2078696"
     },
     "public/js/library.js": {
-      "before": "2619b4586ce31c84690caea888a22e03552eff1d0fbd7de81a8e8e86e126714e",
-      "after": "cc9c1a543623e9ac238e8d12facd381d857976e35ebb22538306f2a3fc6cb5b7"
+      "before": "cc9c1a543623e9ac238e8d12facd381d857976e35ebb22538306f2a3fc6cb5b7",
+      "after": "4b4923154e92b135348dd5b2e30f52d6d3627c3d7ef96e11c82af09f2d2efdd0"
     },
-    "public/js/west-index.json": {
-      "before": "73d60476f749990d083ee1539da40cba97f5ed71987c96d8620d759d2171d727",
-      "after": "be48df73a06aaa5d82f1d8e372c0414068260e36c5f1ad7fc43fdb0a087abbfe"
-    },
-    "public/js/west-inspect.js": {
-      "before": "4927f673bb07a94c9461c372aef27a320c5e40fafe8eea828095b4b7bc54d8b4",
-      "after": "64358244dbda06e79fb519a983685abf20ac45d979663efc11c1888580da26fb"
+    "public/js/west-oak-lodge.json": {
+      "before": null,
+      "after": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7"
     },
     "public/js/west.js": {
-      "before": "07a07e6b01ad32cedf0083985a24de44ec6349de00fc0238abb0e3586e41d407",
-      "after": "d2111f3629f66c54e81491200e18d63ee06bab2e217dcbf68ff5c8c7f99d945c"
+      "before": "d2111f3629f66c54e81491200e18d63ee06bab2e217dcbf68ff5c8c7f99d945c",
+      "after": "6fac3901d083f0f8e48e3c1391d4e1a564573255d74bf9c887558143deb7378f"
     }
   },
   "source_inputs": {},
@@ -43,8 +35,7 @@
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-index.json",
-        "public/js/west-inspect.js",
+        "public/js/west-oak-lodge.json",
         "public/js/west.js"
       ]
     },
@@ -53,5 +44,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "f42227368c94f4b75f5ff2ca273ad98ce03936ea35aa796c7c79d900cd1ef096"
+  "checksum": "45e1f43ebfd808526467ee509c0e6d174e9b714ff7f496e85a77723050bbabb3"
 }

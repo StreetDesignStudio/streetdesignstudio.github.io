@@ -67,6 +67,13 @@
       el.append(point);
     }
   }
+  function showContext(el,r){
+    const message=r?.contextNote||r?.cad?.contextNote;
+    if(!message)return;
+    const note=make('small',message);
+    note.className='wc-units wc-caution wc-context';
+    el.append(note);
+  }
   function downloadList(records,filename){
     const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
       ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
@@ -142,6 +149,15 @@
   function indexSets(){
     const groups=new Map();
     for(const r of rows){
+      if(r.set?.id){
+        const {id,position,total}=r.set;
+        if(typeof id!=='string'||!id||!Number.isInteger(position)||!Number.isInteger(total)||
+          position<1||position>total||total<2||total>100)continue;
+        const key=JSON.stringify([r.agency,r.state,id]);
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push({r,pos:position,total,explicit:true});
+        continue;
+      }
       const m=r.title.match(/^(.+?)\s+\((\d+) of (\d+)\)$/i);
       if(!m||r.cad?.sds||!r.sourceUrl||+m[3]<2||+m[3]>100)continue;
       const key=JSON.stringify([r.agency,r.state,r.category,r.edition,r.sourceUrl,m[1]]);
@@ -162,8 +178,10 @@
     const set=companions.get(r);
     if(!set)return;
     const box=make('details',''),notice=make('output','');
+    const item=r.set?.item||'Sheet',label=r.set?.label?' · '+r.set.label:'';
     box.className='wc-sheets';
-    box.append(make('summary','Sheet '+(set.indexOf(r)+1)+' of '+set.length+' · View set'));
+    box.append(make('summary',item+' '+(set.indexOf(r)+1)+' of '+set.length+label+' · View set'));
+    if(r.set?.context)box.append(make('p',r.set.context));
     for(const item of set){
       const row=make('div','');
       row.append(make('b',item.code+(item===r?' · current':'')),link('Sheet',item.pdf),link('DWG',item.cad.url));
@@ -204,6 +222,7 @@
       dlg.append(make('small',r.member.join(' / ')));
     }
     addSet(dlg,r);
+    showContext(dlg,r);
     dlg.append(media,status,facts,make('small',r.cad.note||'Review agency terms before use.'),downloads);
     root.append(dlg);dlg.showModal();
     const url=blob=>{const u=URL.createObjectURL(blob);urls.push(u);return u};
@@ -380,6 +399,7 @@
           if(format==='DWG')item.append(inspectButton(file,r));
           addSet(item,r);
           showUnits(item,r.cad);
+          showContext(item,r);
           if(r.revision)item.append(link('Revised sheet · July 2024',r.revision));
           if(r.cad.exportHold)item.append(make('strong',r.cad.exportHold));
           if(r.cad.note)item.append(make('small',r.cad.note));
@@ -427,6 +447,7 @@
     }
     addSet(body,r);archiveList(r,body);
     showUnits(body,c);
+    showContext(body,r);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
     const input=document.createElement('input');input.type='file';input.setAttribute('aria-label','Verify '+r.code+' on this device');
@@ -516,9 +537,12 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=be48df73a06a');
-      if(!res.ok)throw Error();
-      const raw=await res.json();
+      const [res,oak]=await Promise.all([
+        fetch('/js/west-index.json?v=be48df73a06a'),
+        fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4')
+      ]);
+      if(!res.ok||!oak.ok)throw Error();
+      const raw=[...await res.json(),...await oak.json()];
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,...(r.members||[]).map(m=>[m.code,m.title,...m.member].join(' ')),unitLabel(r.cad)].join(' '))}));
       indexFiles();indexSets();
