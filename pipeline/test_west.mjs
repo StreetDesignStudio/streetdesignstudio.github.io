@@ -8,7 +8,8 @@ const moduleName=process.env.PLAYWRIGHT_MODULE;
 const {chromium}=await import(moduleName ? (moduleName.startsWith('file:') ? moduleName : pathToFileURL(resolve(moduleName)).href) : 'playwright');
 const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/public/js');
 const read=name=>readFileSync(resolve(dir,name),'utf8');
-const data=read('west-index.json'), rows=JSON.parse(data);
+const data=read('west-index.json'),oakData=read('west-oak-lodge.json');
+const rows=[...JSON.parse(data),...JSON.parse(oakData)];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
 for(const r of rows){
@@ -31,6 +32,7 @@ try{
       if(failOnce){failOnce=false;return r.fulfill({status:503});}
       return r.fulfill({contentType:'application/json',body:data});
     }
+    if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-inspect.js'||u.pathname.startsWith('/cad-codec/'))return r.fulfill({path:resolve(dir,'..',u.pathname.slice(1))});
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
@@ -268,6 +270,24 @@ try{
   await search.fill('SG-130-1');await count(1);
   await fit(390);
   await click('Reset');
+  const oak=rows.filter(r=>r.agency==='Oak Lodge Water Services');
+  assert.deepEqual(oak.map(r=>r.code),['200','202','204','206','207','208','209','210']);
+  assert.equal(oak.filter(r=>r.category==='Catalog').length,1);
+  assert.equal(oak.filter(r=>r.category==='Standard plan').length,7);
+  assert.equal(new Set(oak.flatMap(r=>[r.pdf,r.cad.url])).size,16);
+  assert.ok(oak.every((r,i)=>r.set.id==='oak-lodge-stormwater'&&r.set.position===i+1&&r.set.total===8&&
+    r.cad.format==='DWG'&&r.cad.version==='AC1032'&&r.sheetHash&&r.sheetBytes));
+  assert.equal(oak.find(r=>r.code==='208').edition,'September 30, 2025');
+  await click('Oregon');await agency.selectOption('Oak Lodge Water Services');await count(8);
+  await click('DWG files');await count(8);await search.fill('208');await count(1);
+  assert.ok((await card.first().innerText()).includes('embedded Excel object'));
+  const oakSet=card.first().locator('.wc-sheets');
+  assert.equal(await oakSet.locator('summary').innerText(),'Drawing 6 of 8 · Oak Lodge stormwater set · View set');
+  await oakSet.locator('summary').click();
+  assert.equal(await oakSet.locator('div').count(),8);
+  assert.ok((await oakSet.innerText()).includes('combined PDF has an older drawing 208'));
+  assert.deepEqual(await oakSet.locator('b').allTextContents(),['200','202','204','206','207','208 · current','209','210']);
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
