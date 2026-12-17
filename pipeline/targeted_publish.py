@@ -747,6 +747,14 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'sign_card_anchors':
+            checked_source(repo, manifest, 'pipeline/sign_catalog_groups.py')
+            module = release_module(repo, manifest, 'pipeline/sign_library.py', 'targeted_sign_library')
+            options = json.loads((destination / module.CATALOG).read_bytes())
+            extra = [r for r in options if r.get('chartImage', '').startswith('/signs/extra/')]
+            require(len(extra) == operation['count'] == module.link_chart_faces(destination, write, extra),
+                    'Sign card count differs from the reviewed set')
+            module.refresh_scripts(destination, write)
         elif kind == 'sign_library':
             # Keep every source dependency in the release hash manifest. No CAD
             # encoder or network request is necessary on the publication runner.

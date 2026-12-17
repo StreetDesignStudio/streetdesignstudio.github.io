@@ -539,7 +539,54 @@ def publish(repo, site, write, *, bulk=True):
     if missing or receipt['failures']:
         raise ValueError('Missing sign options: '+str([*missing,*receipt['failures']][:12]))
     write('data/sign-completeness.json',encoded(receipt))
+    link_chart_faces(site,write,extra)
     return len(options),receipt['chartCards']
+
+def link_chart_faces(site,write,extra):
+    """Keep the sign search and give each referring link a real HTML destination."""
+    codes={r['code']:r for r in extra}
+    seen=set()
+    if len(codes)!=len(extra):
+        raise ValueError('Ambiguous sign destinations')
+    def anchor(match):
+        markup=match[0]
+        if match[1]=='R61-1(CA)':
+            return markup[:-1]+' id="family-r61ca">'
+        row=codes.get(match[1])
+        if not row:
+            return markup
+        if row['id'] in seen or ' id="' in markup:
+            raise ValueError('Existing or duplicate sign anchor '+row['id'])
+        seen.add(row['id'])
+        return markup[:-1]+' id="face-'+checked_path(row['id'])+'">'
+    chart=re.sub(r'<a (?=[^>]*?class="scard")[^>]*?data-code="([^"]+)"[^>]*>',anchor,(site/CHART).read_text())
+    if len(seen)!=len(extra):
+        raise ValueError('Not every drawing has a unique sign card')
+    family='signs/r61ca/index.html'
+    reference=(site/family).read_text()
+    href='/signs/?q=R61%28CA%29'
+    if chart.count('id="family-r61ca"')!=1 or reference.count(href)!=1:
+        raise ValueError('Missing R61 family reference')
+    write(family,reference.replace(href,href+'#family-r61ca').encode())
+    write(CHART,chart.encode())
+    pages={}
+    for row in extra:
+        url=row['signUrl']
+        page=CAD if url.startswith('/signs/?') else checked_path(url.removeprefix('/')+'index.html')
+        if not page.startswith('signs/') or not page.endswith('/index.html'):
+            raise ValueError('Invalid sign reference '+page)
+        if page not in pages:
+            pages[page]=(site/page).read_text()
+        href='/signs/?q='+quote(row['code'])
+        before='href="'+href+'">'+escape(row['blockName'])+'</a>'
+        after=before.replace(href,href+'#face-'+row['id'])
+        if pages[page].count(before)!=1:
+            raise ValueError('Unexpected sign reference '+row['code'])
+        pages[page]=pages[page].replace(before,after)
+    for page,content in pages.items():
+        write(page,content.encode())
+    return len(seen)
+
 
 def refresh_scripts(site,write):
     versions={name:sha256((site/'js'/name).read_bytes()).hexdigest()[:12].encode() for name in
