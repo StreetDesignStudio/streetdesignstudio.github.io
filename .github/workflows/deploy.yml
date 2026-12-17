@@ -82,6 +82,8 @@ jobs:
           python pipeline/test_blocklab_catalog_parity.py --site-root dist --published
           python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
           python -m pip install playwright ezdxf pypdf pymupdf pillow
+          npm install --prefix "$RUNNER_TEMP/sds-playwright" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_mixed_palette.mjs dist
           python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --shard-origin https://streetdesignstudio.github.io --all-geometry --chrome "$(command -v google-chrome)"
           python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Preserve focused publication receipt
@@ -264,6 +266,8 @@ jobs:
         run: |
           python pipeline/blocklab_design_vectors.py --check --site-root dist --output dist/blocklab/design-vectors.json.gz
           python -m pip install playwright ezdxf pypdf pymupdf pillow
+          npm install --prefix "$RUNNER_TEMP/sds-playwright" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_mixed_palette.mjs dist
           python pipeline/test_blocklab_catalog_parity_browser.py --site-root dist --all-geometry --chrome "$(command -v google-chrome)"
           python pipeline/test_catalog_vector_previews_browser.py --site-root dist --chrome "$(command -v google-chrome)"
       - name: Test desktop and mobile sheet navigation and municipal map

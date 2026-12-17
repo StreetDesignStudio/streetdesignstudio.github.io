@@ -70,15 +70,28 @@ const worker = fs.readFileSync(new URL('../public/js/block-library-worker.js', i
 assert.match(worker, /'palette-pack\.js(?:\?v=[0-9a-f]{12})?'/);
 console.log('palette pack: 3 tools, 2 groups, well-formed, stable ids, folder checks: PASS');
 
+const publishedIndex = JSON.parse(fs.readFileSync(new URL('../public/data/cad-block-entities/index.json', import.meta.url)));
+for (const code of ['CT-ES1A-AB', 'CT-A24A-TYPE-I-10FT', 'PM-ARROW-SET-DYN']) {
+  const row = publishedIndex[code];
+  const original = fs.readFileSync(new URL('../public/downloads/' + row.file, import.meta.url));
+  assert.equal(row.originalSha, Buffer.from(await crypto.subtle.digest('SHA-256', original)).toString('hex'));
+  assert.notEqual(row.originalSha, row.sha256, code + ' must not reuse its compressed geometry checksum');
+}
+console.log('ordinary original checksums: signal, static marking and dynamic marking differ from browser geometry: PASS');
+
 // The catalog can mix root-hosted and sharded originals. Two rows can share
 // a MUTCD code but must generate separate definitions and separate tools.
 const mockDwg = new TextEncoder().encode('AC1015-test');
 const sha = Buffer.from(await crypto.subtle.digest('SHA-256', mockDwg)).toString('hex');
+const mockGeometry = new TextEncoder().encode('0\nCIRCLE\n');
+const geometrySha = Buffer.from(await crypto.subtle.digest('SHA-256', mockGeometry)).toString('hex');
 const variants = ['R3-12', 'R3-12-HIST-FP'].map((blockName, i) => ({
   blockName, id: 'face-' + i, code: 'R3-12', file: 'individual/' + blockName + '.dwg',
   downloadUrl: (i ? '/streetdesign-media-2' : '') + '/downloads/sign-blocks/individual/' + blockName + '.dwg',
   sha256: sha
 }));
+const ordinary = {bounds:[0,0,1,1], file:'signals/cad/TEST.dwg', group:'Signals', layer:'E-SYMBOL',
+  name:'Test signal', originalSha:sha, sha256:geometrySha, units:'ft'};
 const calls = [];
 const scope = {
   importScripts() {}, self: {location: {href: 'https://sds.test/js/block-library-worker.js'}},
@@ -86,7 +99,9 @@ const scope = {
   fetch: async ({pathname}) => {
     calls.push(pathname);
     if (pathname.endsWith('/sign-block-options.json')) return Response.json(variants);
-    if (pathname.endsWith('/index.json')) return Response.json({'face-0': {}, 'face-1': {}});
+    if (pathname.endsWith('/cad-block-entities/index.json')) return Response.json({TEST:ordinary});
+    if (pathname.endsWith('/cad-sign-entities/index.json')) return Response.json({'face-0': {}, 'face-1': {}});
+    if (pathname.endsWith('/cad-block-entities/TEST.dxf.gz')) return new Response(mockGeometry);
     if (pathname === '/downloads/signals/cad/TEST.dwg') return new Response('', {status: 404});
     return new Response(mockDwg);
   },
@@ -98,12 +113,37 @@ for (const block of blocks) await scope.originalDrawing(block);
 assert.deepEqual(calls.slice(-2), variants.map(r => r.downloadUrl));
 await assert.rejects(scope.originalDrawing({...blocks[0], originalSha: '0'.repeat(64)}), /drawing changed/);
 await assert.rejects(scope.originalDrawing({...blocks[1], downloadUrl: 'https://other.test' + variants[1].downloadUrl}), /Invalid drawing URL/);
-await scope.originalDrawing({file: 'signals/cad/TEST.dwg'});
+const [catalogBlock] = await scope.blocks([{kind:'block', code:'TEST'}], {});
+assert.equal(catalogBlock.originalSha, sha);
+assert.notEqual(catalogBlock.originalSha, ordinary.sha256);
+await scope.originalDrawing(catalogBlock);
 assert.deepEqual(calls.slice(-2), ['/downloads/signals/cad/TEST.dwg', '/streetdesign-media-2/downloads/signals/cad/TEST.dwg']);
-console.log('cart worker: distinct variants, local + published originals, checksum and URL checks: PASS');
+await assert.rejects(scope.originalDrawing({...catalogBlock, originalSha:'0'.repeat(64)}), /drawing changed/);
+const beforeInvalid = calls.length;
+await assert.rejects(scope.originalDrawing({...catalogBlock, originalSha:undefined}), /invalid original drawing checksum/i);
+await assert.rejects(scope.originalDrawing({...blocks[0], originalSha:'not-a-sha'}), /invalid original drawing checksum/i);
+assert.equal(calls.length, beforeInvalid, 'invalid checksums must fail before an original fetch');
+ordinary.originalSha = undefined;
+const beforePack = calls.length;
+await assert.rejects(scope.build({items:[{kind:'block', code:'TEST'}], options:{}}), /invalid original drawing checksum/i);
+assert.ok(!calls.slice(beforePack).some(path => path.endsWith('/cad-library/template.dxf.in')),
+  'missing checksum must fail before drawing composition and packing');
+ordinary.originalSha = sha;
+console.log('cart worker: distinct variants, local + published originals, ordinary + sign checksum checks: PASS');
 
 // Exercise the drawer label helpers with a source alias and a selection from another page.
 const cart = fs.readFileSync(new URL('../public/js/block-cart.js', import.meta.url), 'utf8');
+let imageConstructed = 0;
+const collision = {
+  base:'', Image:class { constructor() { imageConstructed++; throw Error('picture decode started'); } },
+  meta:async () => ({'PAIR':{preview:'a.svg'}, 'pair':{preview:'b.svg'}}),
+  document:{createElement() { throw Error('canvas started'); }}
+};
+vm.runInNewContext(cart.slice(cart.indexOf('async function pictures'), cart.indexOf('// ---- block editor')), collision);
+await assert.rejects(collision.pictures([{kind:'block',code:'PAIR'}, {kind:'block',code:'pair'}]), /Two selections use block name pair/i);
+assert.equal(imageConstructed, 0, 'name collision must fail before picture decode and download');
+console.log('cart pictures: case-insensitive duplicate block names fail before decode/download: PASS');
+
 const attrs = {}, preview = {setAttribute(k, value) { attrs.preview = value; }};
 const row = {querySelector(selector) {
   if (selector.endsWith('.cad-preview')) return preview;

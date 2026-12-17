@@ -106,6 +106,7 @@ def build():
                                     layer=insert.dxf.layer, units='in' if r['code'].startswith('CT-ES') else 'ft',
                                     bounds=[round(v, 6) for v in bounds], entities=count, dynamic=bool(r.get('dynamic')),
                                     placement=r.get('placement', ''), bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                                    originalSha=hashlib.sha256((Path('public/downloads') / route / r['file']).read_bytes()).hexdigest(),
                                     preview=f'block-previews/{route}/{Path(r["file"]).stem}.svg')
     for old in OUT.glob('*.dxf.gz'):
         if old.name[:-7] not in index:
