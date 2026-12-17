@@ -14,7 +14,32 @@
       "signs/r2-1/index.html",
       "signs/r31ca/index.html"
     ],
-    "before": "/js/library.js?v=e3dcd3e11d14",
-    "after": "/js/library.js?v=316a9c5edf77"
+    "before": "/js/library.js?v=316a9c5edf77",
+    "after": "/js/library.js?v=4db8ea82b1bf"
+  },
+  {
+    "paths": [
+      "ca-mutcd/index.html",
+      "ca-mutcd/3b/index.html",
+      "mutcd/index.html",
+      "mutcd/3b/index.html",
+      "signs/r28ca/index.html",
+      "signs/r30ca/index.html",
+      "signs/r107ca/index.html",
+      "signs/r61ca/index.html",
+      "signs/r10-15/index.html"
+    ],
+    "before": "/js/library.js?v=d7e3db370ec6",
+    "after": "/js/library.js?v=4db8ea82b1bf"
+  },
+  {
+    "paths": [
+      "cad/index.html",
+      "signs/cad/index.html",
+      "markings/cad/index.html",
+      "signals/cad/index.html"
+    ],
+    "before": "/js/block-cart.js?v=6212435e0bf7",
+    "after": "/js/block-cart.js?v=baa525e212c6"
   }
 ]

@@ -40,9 +40,9 @@
   }
   function loadPalette(){
     const style=document.createElement('link');
-    style.rel='stylesheet'; style.href='/js/sds-palettes.css?v=1';
+    style.rel='stylesheet'; style.href='/js/sds-palettes.css?v=c9f76322933c';
     const script=document.createElement('script');
-    script.src='/js/sds-palettes.js?v=1';
+    script.src='/js/sds-palettes.js?v=36e7ea3d3c27';
     document.head.append(style,script);
   }
   const logo='<img src="/brand/wordmark.svg" alt="Street Design Studio" width="186" height="41">';
@@ -224,6 +224,9 @@
       root.classList.add('lib-palette');
       const heading=$('main .section-heading');
       if(heading)heading.insertAdjacentHTML('afterbegin','<nav class="article-trail" aria-label="Breadcrumb"><a href="/cad/">CAD blocks</a></nav>');
+      for(const b of document.querySelectorAll('main .reference-actions button')){
+        if(b.textContent.trim()==='Page PDF')b.remove();
+      }
       loadPalette();
     }
     if(path==='/regions/')document.querySelectorAll('.county-group details').forEach(group=>{if(!group.querySelector('a:not([href^="/map/"])'))group.hidden=true});
@@ -241,6 +244,20 @@
       if(sub)sub.textContent=path==='/guides/'?'Choose a manual below or browse by agency, topic or drawing.':'Select a sign for details. Use Add to build your legend.';
     }
     document.querySelectorAll('.sign-chart-actions a[href*=import]').forEach(a=>a.textContent='Import plan');
+    function enhance(cssURL,scriptURL){
+      document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:cssURL}));
+      document.head.append(Object.assign(document.createElement('script'),{src:scriptURL}));
+    }
+    if(path.startsWith('/signs/')&&params.get('palette')!=='1'){
+      const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
+      if(bar){
+        bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('signs')+'Compare signs</a>');
+        enhance('/js/sign-variants.css?v=0e41abf9cec4','/js/sign-variants.js?v=8bad0472762b');
+      }
+    }
+    if(!/^\/(?:signs|cad|map)(\/|$)/.test(path)&&$('main figure.mfig,main figure.dfig,main .publication-window')){
+      enhance('/js/sds-reading.css?v=6e98767f3281','/js/sds-reading.js?v=4fad87319bc7');
+    }
     const open=$('[data-cart-open]');
     if(open&&open.firstChild.nodeType===3)open.firstChild.nodeValue='Review legend ';
     const dialog=$('.sign-cart-dialog h2');if(dialog)dialog.textContent='Sign legend';

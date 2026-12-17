@@ -27,8 +27,8 @@ const list = [
   {name: 'CT-A24A-BIKE', label: 'CT-A24A-BIKE', group: 'Arrows', layer: 'P-PMARK', scale: 1},
 ];
 const files = {}, png = new Uint8Array([137, 80, 78, 71]);
-const out = await pack.add(files, list, {stem: 'MY-LIB', folder: '\\\\server\\cad & co\\MY-LIB\\', title: 'My library',
-  images: {'SN-R1-1': png, 'PM-ARROW-DYN': png}});
+const images = {'SN-R1-1': png, 'PM-ARROW-DYN': png};
+const out = await pack.add(files, list, {stem: 'MY-LIB', folder: '\\\\server\\cad & co\\MY-LIB\\', title: 'My library', images});
 const text = name => new TextDecoder().decode(files['TOOL-PALETTES/' + name]);
 for (const name of ['AcTpCatalog.atc', 'Palettes/MY-LIB.atc', 'MY-LIB-GROUP.xpg']) wellFormed(text(name));
 const palette = text('Palettes/MY-LIB.atc');
@@ -43,13 +43,31 @@ assert.equal((palette.match(/<BlockTypeEx>1<\/BlockTypeEx>/g) || []).length, 1);
 assert.match(palette, /<PromptRotation>0<\/PromptRotation>/);                     // signs insert upright
 assert.ok(files['TOOL-PALETTES/Palettes/Images/SN-R1-1.png'] && files['TOOL-PALETTES/Palettes/Images/PM-ARROW-DYN.png']);
 const again = {};
-await load().add(again, list, {stem: 'MY-LIB', folder: '\\\\server\\cad & co\\MY-LIB', title: 'My library'});
+await load().add(again, list, {stem: 'MY-LIB', folder: '\\\\server\\cad & co\\MY-LIB', title: 'My library', images});
 assert.equal(new TextDecoder().decode(again['TOOL-PALETTES/Palettes/MY-LIB.atc']), palette);   // stable ids
+assert.deepEqual(Array.from(out.missing), ['CT-A24A-BIKE']);
+assert.match(out.text, /Tools without pictures: CT-A24A-BIKE/);
+assert.match(palette, /<BlockName>CT-A24A-BIKE<\/BlockName>/);
+assert.doesNotMatch(palette, /CT-A24A-BIKE\.png/);
+for (const [, file] of palette.matchAll(/src="Images\\([^"]+)"/g)) assert.ok(files['TOOL-PALETTES/Palettes/Images/' + file]);
+const retry = {};
+const restored = await pack.add(retry, list, {stem:'MY-LIB', folder:'C:\\CAD', title:'My library', images:{...images,'CT-A24A-BIKE':png}});
+assert.equal(restored.missing.length, 0);
+assert.ok(retry['TOOL-PALETTES/Palettes/Images/CT-A24A-BIKE.png']);
+const ids = xml => xml.match(/<ItemID idValue="[^"]+"/g);
+assert.deepEqual(ids(new TextDecoder().decode(retry['TOOL-PALETTES/Palettes/MY-LIB.atc'])), ids(palette));
+const collisions = {}, other = new Uint8Array([1,2,3]);
+await pack.add(collisions, ['A B','A_B'].map(name => ({...list[0], name})), {
+  stem:'PAIR', folder:'C:\\CAD', images:{'A B':png, 'A_B':other}
+});
+assert.equal(collisions['TOOL-PALETTES/Palettes/Images/A_B.png'], png);
+assert.equal(collisions['TOOL-PALETTES/Palettes/Images/A_B-2.png'], other);
+assert.match(new TextDecoder().decode(collisions['TOOL-PALETTES/Palettes/PAIR.atc']), /src="Images\\A_B-2.png"/);
 for (const bad of ['', 'CAD\\LIB', 'C:\\CAD\\LI|B', '/home/cad'])
   await assert.rejects(pack.add({}, list, {stem: 'X', folder: bad}), /Windows path/);
 assert.equal(pack.folderOk('c:/CAD/LIB/'), 'c:\\CAD\\LIB');
 const worker = fs.readFileSync(new URL('../public/js/block-library-worker.js', import.meta.url), 'utf8');
-assert.match(worker, /'palette-pack\.js'/);
+assert.match(worker, /'palette-pack\.js(?:\?v=[0-9a-f]{12})?'/);
 console.log('palette pack: 3 tools, 2 groups, well-formed, stable ids, folder checks: PASS');
 
 // The catalog can mix root-hosted and sharded originals. Two rows can share
@@ -83,3 +101,33 @@ await assert.rejects(scope.originalDrawing({...blocks[1], downloadUrl: 'https://
 await scope.originalDrawing({file: 'signals/cad/TEST.dwg'});
 assert.deepEqual(calls.slice(-2), ['/downloads/signals/cad/TEST.dwg', '/streetdesign-media-2/downloads/signals/cad/TEST.dwg']);
 console.log('cart worker: distinct variants, local + published originals, checksum and URL checks: PASS');
+
+// Exercise the drawer label helpers with a source alias and a selection from another page.
+const cart = fs.readFileSync(new URL('../public/js/block-cart.js', import.meta.url), 'utf8');
+const attrs = {}, preview = {setAttribute(k, value) { attrs.preview = value; }};
+const row = {querySelector(selector) {
+  if (selector.endsWith('.cad-preview')) return preview;
+  return {textContent: {'cad-code':'END-WORK-ZONE','cad-name':'End work zone','cad-spec':''}[selector.split('.').pop()]};
+}};
+const selection = {dataset:{cartSelect:'fp-signs-block-14235'}, closest: () => row,
+  setAttribute(k, value) { attrs.selection = value; }};
+let fetches = 0;
+const labels = {
+  document: {querySelectorAll: () => [selection]}, base: '', el: (_, {text}) => ({textContent:text}),
+  fetch: async () => ++fetches === 1 ? new Response('', {status:503}) :
+    Response.json([{id:'other', code:'41-0335 & 41-0336', blockName:'W8-5-WITH-PLAQUE', name:'Slippery When Wet'}])
+};
+vm.runInNewContext(cart.slice(cart.indexOf('const signLabels'), cart.indexOf('async function meta()')), labels);
+assert.equal(labels.signEntry(selection.dataset.cartSelect, 0).textContent, 'END-WORK-ZONE · End work zone');
+assert.equal(attrs.selection, 'Select END-WORK-ZONE · End work zone');
+assert.equal(attrs.preview, 'Open geometry preview for END-WORK-ZONE · End work zone');
+assert.equal(fetches, 0);
+const failed = labels.signEntry('other', 0);
+await new Promise(setImmediate);
+assert.match(failed.textContent, /retry loading labels/);
+const recovered = labels.signEntry('other', 0), absent = labels.signEntry('fp-signs-missing', 1);
+await new Promise(setImmediate);
+assert.equal(recovered.textContent, 'W8-5-WITH-PLAQUE · Slippery When Wet');
+assert.equal(absent.textContent, 'Sign drawing 2 unavailable. Check your sign legend.');
+assert.equal(fetches, 2);
+console.log('sign labels: published row, linked preview, catalog retry and unavailable record: PASS');

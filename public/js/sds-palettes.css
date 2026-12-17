@@ -38,6 +38,8 @@
 #sds-palette .tp-tools [role=option]:hover{background:#414f60}
 #sds-palette .tp-tools [aria-selected=true]{background:#385678;border-color:#75b8f3}
 #sds-palette .tp-tools img{flex:none;width:34px;height:34px;object-fit:contain}
+#sds-palette .tp-dynamic{position:relative}
+#sds-palette .tp-dynamic::after{content:"";position:absolute;left:32px;top:calc(50% + 5px);width:12px;height:16px;background:#78d3ff;clip-path:polygon(42% 0,100% 0,60% 38%,100% 38%,12% 100%,36% 55%,0 55%)}
 #sds-palette .tp-tabs{display:flex;flex-direction:column;gap:2px;padding:2px 2px 2px 0}
 #sds-palette .tp-tabs button{display:grid;place-items:center;font-size:12px;border-radius:3px 0 0 3px;min-height:54px;max-height:190px;padding:9px 3px;border:1px solid #647182;line-height:1.1;flex:auto}
 #sds-palette .tp-tabs button:hover{background:#495c73;color:#fff}
@@ -46,6 +48,16 @@
 #sds-palette .tp-detail :is(strong,small){display:block}
 #sds-palette .tp-detail img{width:64px;height:64px;flex:none}
 #sds-palette .tp-detail small{color:#47606b;margin-top:3px}
+#sds-palette .tp-properties{border:1px solid var(--tp-line);border-top:0;padding:12px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+#sds-palette .tp-properties dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:0}
+#sds-palette .tp-properties :is(dt,.tp-source strong){display:block;color:#47606b;font:inherit}
+#sds-palette .tp-properties dd{padding:0;font-weight:650}
+#sds-palette .tp-source{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--tp-line);padding-top:10px;margin-top:10px}
+#sds-palette [data-path]{user-select:all}
+#sds-palette .tp-source button{flex:none;border:1px solid var(--tp-line);border-radius:6px;padding:8px 10px;min-height:40px;background:white;font-weight:650}
+#sds-palette .tp-source button:hover:enabled{background:#f0f8f9;border-color:#7bacb4}
+#sds-palette .tp-source button:disabled{opacity:.55;cursor:default}
+#sds-palette [data-copy-status]:not(:empty){display:block;margin-top:6px;font-size:13px}
 @media(max-width:860px){
   #sds-palette .tp-layout{grid-template-columns:1fr}
   #sds-palette .tp-actions>a{flex:1}
