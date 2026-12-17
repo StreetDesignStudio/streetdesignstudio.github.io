@@ -127,7 +127,7 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=e24ade65d6ee');
+      const res=await fetch('/js/west-index.json?v=ac458aa27d11');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],

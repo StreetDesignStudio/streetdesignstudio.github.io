@@ -10,11 +10,12 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=5efe8cae40f4';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=abdfc82ab6c7';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
-  const active=palette?'Tool Palettes':catalog||path.startsWith('/cad/')?'CAD blocks':
+  const active=path==='/signs/'&&params.get('legend')==='1'?'Legend creator':
+    palette||catalog&&params.get('palette')==='1'?'Tool Palettes':catalog||path.startsWith('/cad/')?'CAD blocks':
     path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
   const links=[['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/'],
     ['Tool Palettes',palettePath],['Legend creator','/signs/?legend=1'],['Search','/search/']];
@@ -30,9 +31,20 @@
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
     dynamic:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
     import:'M12 2v13m-5-5 5 5 5-5M4 14v7h16v-7',
+    // Drafting tools, not engineering symbols. Each glyph fits a 24-unit tile.
+    markings:'M3 3v18M21 3v18M7 6v8m5-8v8m5-8v8M6 18h12',
+    signals:'M7 21V4h14M4 21h6M17 4v3M13 7h8v13h-8zM17 10h.01M17 13.5h.01M17 17h.01',
+    workspace:'M4 8v12h12M8 4h12v12M2 2h5v5H2zM17 17h5v5h-5zM8 12h8m-4-4v8',
+    cart:'M3 4h3l2 12h12l2-9H7M12 7v6m5-6v6M9 20a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+    agency:'M3 9l9-6 9 6H3zm3 3v6m4-6v6m4-6v6m4-6v6M3 21h18',
+    topics:'M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z',
+    detail:'M3 3h18v18H3zM6 6v12h12M10 14a4 4 0 0 1 4-4h4M14 16h4',
+    manual:'M5 4h15v17H5zM3 8h4m-4 5h4m-4 5h4M11 9h5m-5 4h3',
+    drawing:'M3 5h18v14H3zM3 15h18M14 15v4M7 12l4-4 4 4',
+    compare:'M3 4h6v16H3zM15 4h6v16h-6zM12 2v20',
     next:'M9 5l7 7-7 7'
   };
-  const icon=key=>`<svg class="lib-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key]}"/></svg>`;
+  const icon=key=>`<svg class="lib-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key]}"/></svg>`;
   const symbols=['book','signs','blocks','palette','legend','search'];
   function headerLinks(){
     return links.map(([name,url],i)=>{
@@ -90,7 +102,14 @@
   const cadCards=[...categories,palettes,dynamic,lisp,workspace,design,
     ['Custom palette','/signs/cad/?palette=1','Select only the blocks you need for your AutoCAD palette.','custom']];
   const refs=[['California MUTCD','/ca-mutcd/'],['Federal MUTCD','/mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['LADOT','/regions/ladot/'],['LA BOE','/regions/la-boe/']];
-  const choices=rows=>rows.map(([label,url])=>`<a href="${url}">${label}</a>`).join('');
+  const shortcutIcons={
+    '/signs/?import=1':'import','/blocklab/#catalog':'workspace','/cad/?dynamic=markings':'markings',
+    '/markings/cad/?cart=1':'cart','/signs/':'signs','/ca-mutcd/':'manual','/mutcd/':'manual',
+    '/caltrans/standard-plans-2026/':'drawing','/regions/ladot/':'agency','/regions/la-boe/':'agency',
+    '/guides/?west=1':'west','/regions/':'agency','/topics/':'topics','/details/':'detail','/markings/':'markings'
+  };
+  const choices=rows=>rows.map(([label,url])=>
+    `<a href="${url}">${icon(shortcutIcons[url]||'book')}<span>${label}</span></a>`).join('');
   // Small illustrations use the same 96 x 60 drawing grid. Keep sign faces separate.
   // Decorative streetscape for the three collection headers.
   function streetscape(){
@@ -277,7 +296,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=c22598f6d3c7';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=e06d873eeef9';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
@@ -298,14 +317,14 @@
       document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:cssURL}));
       document.head.append(Object.assign(document.createElement('script'),{src:scriptURL}));
     }
-    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=8bdffab81038','/js/sds-autolisp.js?v=966b2a5dbb39');
+    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=3f88a0ee61fc','/js/sds-autolisp.js?v=f68df7af4081');
     if(path.startsWith('/signs/')&&params.get('palette')!=='1'){
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){
-        bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('signs')+'Compare signs</a>');
+        bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('compare')+'Compare signs</a>');
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=e2e9a6b04178','/js/sign-editor.js?v=04c5b2708f6b');
+        enhance('/js/sign-editor.css?v=e2e9a6b04178','/js/sign-editor.js?v=766a406b34df');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }

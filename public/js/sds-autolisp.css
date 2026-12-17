@@ -46,3 +46,10 @@
 .lisp-browser .lp-files button{background:#00574a;color:white}
 .lisp-browser .lp-files button:disabled{opacity:.65;cursor:wait}
 .lisp-browser .lisp-kits [role=status]{font-size:.875rem}
+.lisp-browser .lp-preflight{margin-top:.7rem;font-size:.925rem}
+.lisp-browser .lp-preflight summary{font-weight:650;cursor:pointer;color:#00574a}
+.lisp-browser .lp-preflight p{max-width:76ch;margin:.6rem 0}
+.lisp-browser .lp-note{flex:1 0 100%;box-sizing:border-box;border-inline-start:3px solid #d9a21b;background:#fff9e8;padding:.55rem .75rem;margin:.4rem 0;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere;color:var(--lp-ink)}
+.lisp-browser .lp-note div{margin:0;max-width:80ch}
+.lisp-browser .lp-note a{display:inline-block;margin:0 .2rem;color:#00574a;text-underline-offset:3px;font-weight:600}
+.lisp-browser .lp-preflight .lp-note{background:#f1f6f6;border-color:#00574a}
