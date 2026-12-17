@@ -35,6 +35,12 @@
     c.insunits===1?'inches':c.insunits===2?'feet':'unchecked';
   const unitNames={unitless:'Unitless',inches:'Inches',feet:'Feet',unchecked:'Unchecked'};
   const unitLabel=c=>unitNames[unitKey(c)]||'';
+  // Retain the native XYZ, including negative coordinates. Ignore only
+  // sub-nanounit floating-point noise when flagging off-origin drawings.
+  const hasBase=c=>c?.format==='DWG'&&Array.isArray(c.insbase)&&c.insbase.length===3&&c.insbase.every(Number.isFinite);
+  const offset=c=>hasBase(c)&&c.insbase.some(x=>Math.abs(x)>1e-9);
+  const baseLabel=c=>!hasBase(c)?'Unchecked':offset(c)?'Off origin':'At origin (±1e-9)';
+  const baseHint='Check the insertion point in the host drawing before placing copies.';
   function unitNote(c){
     if(!unitLabel(c))return '';
     if(unitKey(c)==='unchecked')return 'DWG units unchecked · Inspect INSUNITS and verify a known dimension before insertion.';
@@ -47,11 +53,17 @@
     const note=make('small',unitNote(c));
     note.className='wc-units'+([0,1].includes(c.insunits)?' wc-caution':'');
     el.append(note);
+    if(offset(c)){
+      const point=make('small','Insertion base · '+c.insbase.join(', ')+' · '+baseHint);
+      point.className='wc-units wc-caution wc-base';
+      el.append(point);
+    }
   }
   function downloadList(records,filename){
-    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide'],
-      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide])];
-    const q=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check'],
+      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
+        ...(hasBase(r.cad)?r.cad.insbase:['','','']),direct(r)?baseLabel(r.cad):''])];
+    const q=v=>typeof v==='number'&&Number.isFinite(v)?'"'+v+'"':'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
@@ -61,21 +73,21 @@
   tools.append(only,zip,dgn,basket,csv,report);
   root.querySelector('.wc-bar').before(tools);
   // Filter actual header values, never words such as “feet” in a sheet title.
-  const review=make('div',''),label=make('label','DWG units'),units=make('select','');
+  const review=make('div',''),label=make('label','DWG checks'),units=make('select','');
   review.className='wc-review';review.hidden=true;
   units.id='wc-units';label.htmlFor=units.id;
-  const unitOptions={'':'All units',caution:'Inches or unitless',...unitNames};
+  const unitOptions={'':'All units',caution:'Inches or unitless',offset:'Base off origin',...unitNames};
   for(const [key,name] of Object.entries(unitOptions))units.add(new Option(name,key));
   units.value=Object.hasOwn(unitOptions,params.get('units'))?params.get('units'):'';
   units.onchange=()=>filter();
   const exportDWGs=btn('Export DWG list',()=>downloadList(matches.filter(direct),'SDS-DWG-unit-review.csv'));
-  review.append(label,units,exportDWGs,make('small','Header values only. Check scale against a known dimension. The CSV includes all filtered DWGs, even on later pages.'));
+  review.append(label,units,exportDWGs,make('small','Header values only. Confirm placement and a known dimension in the host drawing. CSV includes all filtered DWGs and available XYZ bases.'));
   tools.after(review);
   function filterUnits(subset){
     review.hidden=mode!=='dwg'&&mode!=='saved';
     if(review.hidden){units.value='';return subset}
     const dwgs=subset.filter(direct);
-    const hasUnit=(r,k)=>k==='caution'?['inches','unitless'].includes(unitKey(r.cad)):unitKey(r.cad)===k;
+    const hasUnit=(r,k)=>k==='offset'?offset(r.cad):k==='caution'?['inches','unitless'].includes(unitKey(r.cad)):unitKey(r.cad)===k;
     for(const option of units.options){
       const key=option.value;
       const n=key?dwgs.filter(r=>hasUnit(r,key)).length:subset.length;
@@ -200,7 +212,7 @@
       box.append(entries);facts.append(box);
     }
     try{
-      worker=new Worker('/js/west-inspect.js?v=9c493287a56e',{type:'module'});
+      worker=new Worker('/js/west-inspect.js?v=3dc63053deae',{type:'module'});
       timer=setTimeout(()=>fail('Reading timed out. Try again or open the original in AutoCAD.'),45000);
       worker.onerror=()=>fail('The CAD reader could not load. Check your connection.');
       worker.onmessage=({data})=>{
@@ -230,7 +242,9 @@
         warning.className='wc-unit-check';
         if(risks.length&&unscaled)warning.append(' Named blocks declare '+[...new Set(risks.map(([,u])=>unitName(u).toLowerCase()))].join(', ')+'.');
         else if(risks.length)warning.append(risks.length===1?' One named block definition declares different units.':' '+risks.length+' named block definitions declare different units.');
+        if(d.base?.some(x=>Math.abs(x)>1e-9))warning.append(' '+baseHint);
         facts.append(warning);
+        list('Paper records by layout',d.sheets);
         list(unscaled?'Blocks with declared units':'Different block units',risks.map(([k,v])=>[k,unitName(v)]));
         list('Model records by layer',d.active);
         list('Model records by type',d.types);
@@ -238,10 +252,10 @@
         const caution=make('p',(d.missing?d.missing+' unresolved DXF dictionary references. ':'')+
           'Run AUDIT on the working DXF. Conversion can lose metadata, fonts and dynamic behavior. Check geometry and scale against the original.');
         if(d.missing)caution.className='wc-unit-check';
-        facts.append(make('small','Counts exclude nested objects, vertices and attributes.'),caution);
+        facts.append(make('small','Counts exclude nested objects, vertices and attributes.'+(d.linkedColumns?' Linked text columns are counted with their parent.':'')),caution);
         save(data.dxf,'-working.dxf','Working DXF');
       };
-      worker.postMessage({file,hash:r.cad.sha256,expectedUnits:r.cad.insunits});
+      worker.postMessage({file,hash:r.cad.sha256,expectedUnits:r.cad.insunits,expectedBase:r.cad.insbase});
     }catch{fail('The CAD reader is unavailable in this browser.')}
   }
 
@@ -349,7 +363,9 @@
         if(match&&c.format==='DWG')out.append(inspectButton(f,r));
       }catch{out.textContent='Unable to verify this file on this device.'}
     };
-    info.append(meta,make('small',c.note||'Check usage terms with the agency.'),make('code',c.sha256),input,out);
+    info.append(meta);
+    if(direct(r))info.append(make('small','INSBASE · '+(hasBase(c)?c.insbase.join(', '):'Unchecked')));
+    info.append(make('small',c.note||'Check usage terms with the agency.'),make('code',c.sha256),input,out);
     if(r.sheetHash)info.append(make('small','PDF check · Use Identify downloaded CAD files to check this companion PDF.'),make('code',r.sheetHash));
     body.append(info);
   }
@@ -406,7 +422,7 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=7d86dbe5f53e');
+      const res=await fetch('/js/west-index.json?v=884ee710e624');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
