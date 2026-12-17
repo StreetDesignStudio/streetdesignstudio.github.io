@@ -383,3 +383,50 @@ may report findings.
 ## Custom library tool palette (block cart)
 
 The block cart's "Tool palette" option adds `TOOL-PALETTES/` to the cart ZIP (`public/js/palette-pack.js`, loaded by `block-library-worker.js`): one palette named after the library title, a label per block group, a tool per block with its 64 px picture (drawn in the page from the block preview, because workers cannot draw SVG) and description. Tools point at the folder the user types: static blocks at `<folder>\<TITLE>.dwg`, dynamic blocks at their original drawing in `<folder>\individual\`. Same file format as `tool_palettes.py`. `pipeline/test_palette_pack.mjs` checks it.
+
+## Complete illustrated sign collection
+
+The build starts with 1,537 individual sign cells. Both the Astro finish hook and
+the focused publication path run `pipeline/sign_library.py` on that same input.
+The supplement adds 528 static AC1015 sign cells. Its 317 verified reference
+sizes and 211 normalized cells are distinguished in the catalog. Treat all
+cells as sign-legend graphics. Never use normalized dimensions as panel sizes.
+The published example faces for G85-4(CA) and G85-11(CA) retain the clipped
+destination lettering in the agency artwork.
+
+The 1,850 illustrated cards include 2,065 separate DWG choices. The drawing
+selector keeps sheet records and alternatives together. Plan references without
+verified artwork remain separate. The two dated size-table collections keep
+their original scopes. The site-wide master and ZIP contain the entire set.
+
+### Reproduce and verify
+
+Join the numbered parts in order, then use the baseline options from the
+unmodified build. The archive holds hash-checked DWGs, DXF fragments, paired
+artwork, the option table, geometry index and readback measurements.
+
+```sh
+cat data/reference/sign-supplement.zip.0?? > /tmp/sign-supplement.zip
+sha256sum /tmp/sign-supplement.zip
+python pipeline/sign_collection.py --options /path/to/baseline/data/sign-block-options.json \
+  --supplement /tmp/sign-supplement.zip --work /tmp/new-sign-master \
+  --libredwg /path/to/libredwg/bin --libdxfrw /path/to/dxfrw-dwg2dxf
+```
+
+Compare the digest with PACK_HASH in sign_library.py. The master is pinned to
+the verified baseline, option inventory, patch and output hashes. Regenerate
+the pins after a deliberate drawing change. Inspect both readbacks before
+publishing new pins. The existing master contains layer 0 inserts, repeated
+vertices and zero-length lines. The expanded master has the same audit categories.
+
+For a source rebuild, use the frozen sign-supplement-input.json with
+extract_ca_charts.py, extract_ca_ttc.py and extract_fhwa_releases.py. Combine
+the images and manifest arrays from extract_ca_other.py and extract_ca_spec.py
+in the directory passed to build_sign_supplement.py as `--more`. The source
+scripts retain publisher references, figure locations and identification checks.
+Check every replacement against the issued panel. The build fails on duplicate
+blocks, mismatched geometry, missing artwork or an unreachable DWG.
+
+After publication preparation, run test_sign_collection.py, test_sign_search_browser.py,
+test_sign_cart_editor.py, test_catalog_vector_previews_browser.py and the full
+BlockLab catalog parity check with `--all-geometry`. The search test uses CHROME_BIN.

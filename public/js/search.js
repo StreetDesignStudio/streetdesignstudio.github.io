@@ -11,7 +11,7 @@
     paths:'path',buffers:'buffer',markings:'marking',striping:'marking',
     crosswalks:'crosswalk',signals:'signal',poles:'pole',ramps:'ramp',
     curbs:'curb',kerbs:'curb',kerb:'curb',lines:'line',
-    signs:'sign',blocks:'block',drawings:'drawing',plans:'plan',standards:'standard',
+    signs:'sign',trucks:'truck',blocks:'block',drawings:'drawing',plans:'plan',standards:'standard',
     curves:'curve',dwg:'cad',dwgs:'cad',lisp:'autolisp'
   };
   function taskWords(value) {
@@ -25,6 +25,17 @@
   const taskKey = value => [...new Set(taskWords(value))].sort().join(' ');
   // Verified SDS cross-tool destinations for common engineering task queries that span map, CAD, and standards.
   const curatedTasks = [
+    {url:'/signs/', label:'Sign library', tag:'Signs', score:150,
+     triggers:['sign','sign library','traffic sign','sign catalog','sign chart','browse signs']},
+    {url:'/signs/?legend=1', label:'Build a sign legend · DWG or PDF', tag:'Signs', score:150,
+     triggers:['sign legend','legend maker','sign legend maker','build sign legend','create sign legend',
+       'sign legend creator','sign legend builder','sign builder','sign cart','DWG sign legend','PDF sign legend']},
+    {url:'/signs/?import=1', label:'Import signs from a plan sheet', tag:'Signs', score:150,
+     triggers:['import signs','import sign codes','sign import','sign legend from PDF','PDF sign import','sign OCR']},
+    {url:'/signs/?cat=ttc', label:'Temporary traffic control and work zone signs', tag:'Signs', score:150,
+     triggers:['temporary traffic control sign','temporary traffic control','work zone sign','work zone','construction signs','TTC signs']},
+    {url:'/signs/?origin=dwg', label:'Sign library · DWG blocks', tag:'Signs', score:150,
+     triggers:['sign DWG','sign CAD block','sign blocks','DWG sign library','sign block library','sign downloads']},
     {url:'/cad/?dynamic=signs',label:'BlockLab · Dynamic sign blocks by series',tag:'CAD',triggers:['blocklab','dynamic blocks','dynamic block','sign series','dynamic signs','visibility states']},
     {url:'/cad/?dynamic=markings',label:'BlockLab · Dynamic pavement markings and curbs',tag:'CAD',triggers:['blocklab','dynamic blocks','dynamic markings','dynamic crosswalk','dynamic arrows']},
     {url:'/poc/', label:'LA Street Inventory Proof of Concept (Sunset Blvd, Westwood Blvd, Cesar Chavez Ave · LADOT CAD)', tag:'Map',
@@ -60,6 +71,13 @@
     {url:'/signs/w1-4/', label:'Sign W1-4 · Horizontal Alignment — Reverse Curve warning sign', tag:'Signs',
      triggers:['reverse curve','reverse curve sign']}
   ];
+  const taskTriggers = new Map();
+  for (const item of curatedTasks) for (const trigger of item.triggers) {
+    for (const key of [taskKey(trigger), taskKey('figure ' + trigger)]) {
+      if (!taskTriggers.has(key)) taskTriggers.set(key, new Set());
+      taskTriggers.get(key).add(item);
+    }
+  }
   // Hyphens distinguish California designations, e.g. G1-4(CA) and G14(CA).
   function designation(raw) {
     let id=raw.trim().toUpperCase().replace(/[–—−]/g,'-').replace(/\(([^()]*)\)/g,(_,part)=>{
@@ -84,12 +102,10 @@
   }
   function catalog() {
     return catalogPromise ||= Promise.all([json(window.SSSAgency?.active ? 'collections/'+window.SSSAgency.active : 'search-catalog'), json('retired'), json('glossary')]).then(([rows, retired, glossary]) => {
-      const records = rows.map(([path, label, tag, keys]) => {
-        const hay = clean(label + ' ' + tag + ' ' + path.replaceAll('/', ' ') + ' ' + keys.join(' '));
-        return {url:base+path, label, tag, names:clean(label), hay, words:hay.split(' '),
-          taskWords:[...new Set(taskWords(hay))], taskKeys:keys.map(taskKey),
-          keys:keys.map(compact), exact:keys.map(designation)};
-      });
+      // Keep the common exact-code path independent of full title tokenization.
+      const records = rows.map(([path, label, tag, keys]) => ({
+        url:base+path, label, tag, rawKeys:keys, exact:keys.map(designation)
+      }));
       const signIds=new Map();
       for(const row of records)if(row.tag==='Signs')for(const code of row.exact){
         if((/^[A-Z]{1,5}-?\d/.test(code)||row.url.includes('/signs/plan-')||row.url.includes('/signs/cad/#block-')||row.url.includes('#plan-'))&&!signIds.has(code))signIds.set(code,[]);
@@ -106,6 +122,57 @@
       }
       return {records, withdrawn, synonyms, signIds};
     }).catch(error => { catalogPromise = null; throw error; });
+  }
+  function indexTitle(row) {
+    if (row.hay !== undefined) return;
+    const {label, tag, url, rawKeys} = row;
+    row.hay = clean(label + ' ' + tag + ' ' + url + ' ' + rawKeys.join(' '));
+    row.names = clean(label);
+    row.words = row.hay.split(' ');
+    row.keys = rawKeys.map(compact);
+    row.taskWords = [...new Set(taskWords(row.hay))];
+    row.taskKeys = rawKeys.map(taskKey);
+    if (tag === 'Signs') {
+      const face = url.includes('/signs/cad/#block-') ? label.split(' · ')[2] : label.match(/^Sign \S+ (.+)$/i)?.[1];
+      if (face) row.face = taskWords(face.replace(/(?:regulatory|warning|guide|school|work zone)?\s*sign$/i,'')).join(' ');
+    }
+  }
+
+  // Parse the request separately from the sign identity. Only expand shorthand
+  // onto indexed aliases; never discard a hand, posted speed or MOD suffix.
+  function signRequest(raw, query, signIds, match = 'all') {
+    const request = raw.trim().match(/^(?:download\s+)?(?:dwg|cad)(?:\s+block)?\s+(.+)$|^(?:download\s+)?(.+?)(?:\.dwg|\s+(?:dwg|cad)(?:\s+block)?|\s+block)$/i);
+    const body = (request?.[1] || request?.[2] || query).trim();
+    const id = designation(body);
+    const has = code => signIds.has(code) || signIds.has('CAD' + code);
+    let code = has(id) ? id : '';
+    if (match !== 'exact' && /^r2-1\s+\d{2}$/i.test(body)) {
+      const posted = 'R2-1-' + body.slice(-2);
+      if (has(posted)) code = posted;
+    }
+    if (!request && raw.trim() !== query && signIds.has(designation(raw))) code = designation(raw);
+    if (!code && match !== 'exact') {
+      const term = body.replace(/^sign\s+|\s+sign$/ig,'');
+      const california = term.match(/^(?:CA\s+)?C[ -]?(\d+[a-z]?)(?:[ -]?\(?CA\)?)?$/i);
+      const speed = term.match(/^(?:r2-1\s+|speed limit\s+)(\d{2})(?:\s*mph)?$|^(\d{2})\s*mph(?:\s+speed limit)?$/i);
+      const hand = term.match(/^([a-z]+\d+-?\d*[a-z]*)\s+(left|right|lt|rt|l|r)(.*)$/i);
+      const candidates = [designation(term)];
+      if (california) candidates.push('C' + california[1].toUpperCase() + 'CA');
+      if (speed) candidates.push('R2-1-' + (speed[1] || speed[2]));
+      if (hand) {
+        const side = hand[2][0].toUpperCase();
+        for (const suffix of [side, '(' + side + 'T)', '(' + side + ')']) {
+          candidates.push(designation(hand[1] + suffix + hand[3]));
+        }
+      }
+      if (/^[A-Z]{1,5}\d+(?:-\d+)?[A-Z]?$/.test(candidates[0])) candidates.push(candidates[0] + 'CA');
+      code = candidates.find(has) || '';
+    }
+    if (!code) return null;
+    const dwg = 'CAD' + code;
+    if (request && !signIds.has(dwg) && match === 'exact') return {missing:true};
+    if ((request || !signIds.has(code)) && signIds.has(dwg)) return {id:dwg, drawing:true, typed:body.toUpperCase(), withdrawalKey:request ? dwg : code};
+    return {id:code, typed:body.toUpperCase(), companion:!request && signIds.has(dwg) ? dwg : ''};
   }
   const sources = [
     [/^sign\s+(?=[a-z]{1,4}-?\d)/i,'Signs'],
@@ -155,36 +222,43 @@
       if (sheets.length) return sheets.filter(hit=>!issuer||window.SSSAgency.inScope(hit.url,issuer)).slice(0, limit);
     }
     const {records, withdrawn, synonyms, signIds} = await catalog();
-    // A literal block name can itself begin with "SIGN ", e.g. SIGN SP-1.
-    if ((!scope || scope==='Signs') && signIds.has(designation(raw))) query=raw.trim();
-    const request = raw.trim().match(/^(?:DWG|CAD)\s+(.+)$|^(.+?)\s+(?:DWG|CAD)$/i);
-    if (request && (!scope || scope==='Signs')) {
-      const alias = 'CAD '+(request[1] || request[2]);
-      if (signIds.has(designation(alias))) query = alias;
-    }
+    const sign = (!scope || scope === 'Signs') && signRequest(raw, query, signIds, match);
+    if (sign?.missing) return [];
     const code = compact(query), phrase = clean(query);
     if (!code) return [];
-    const id=designation(query);
-    const retired=!issuer && !window.SSSAgency?.active && (!scope || ['Caltrans','Signs','CA MUTCD'].includes(scope)) ? withdrawn.get(id) : null;
+    const id = sign?.id || designation(query);
+    const retired=!issuer && !window.SSSAgency?.active && (!scope || ['Caltrans','Signs','CA MUTCD'].includes(scope)) ? withdrawn.get(sign?.withdrawalKey || id) : null;
     const words = phrase.split(' '), expanded = synonyms.get(phrase);
     const signCode=signIds.has(id)||/^[A-Z]{1,5}-?\d/.test(id);
+    // Never collapse an unknown qualified code onto an unrelated sign. For
+    // example R3-1(CA) cannot borrow R31(CA) or the federal R3-1 block.
+    const partial = !sign && /^(?:[a-z]{1,5}\d+[a-z]?(?:-\d+[a-z]{0,2})?)(?:\s*\([^)]+\))*$/i.test(query);
+    const qualified = partial && (/\(/.test(query) || id.endsWith('CA'));
     const natural = !/\d/.test(query) && !signCode, intentWords = natural ? taskWords(query) : [];
     const intent = natural ? taskKey(query) : '';
+    const wantDrawing = /\b(?:dwgs?|cad|blocks?)\b/i.test(query);
+    const signPhrase = natural && (scope === 'Signs' || wantDrawing || /\bsigns?\b/i.test(query))
+      ? intentWords.filter(w=>!['sign','cad','block','download'].includes(w)).join(' ') : '';
     const priority = {'CA MUTCD': 6, LADOT: 5, Caltrans: 5, 'LA BOE': 4};
     const hits = [];
-    const seenUrls = new Set();
-    const pool=(!scope||scope==='Signs')&&signIds.has(id)?signIds.get(id):records;
+    const byUrl = new Map();
+    const pool=sign ? [...signIds.get(id), ...(sign.companion ? signIds.get(sign.companion) : [])] : records;
     for (const record of pool) {
-      if (window.sdsLibraryExcludes?.(record.url)) continue;
-      if (window.SSSAgency && !window.SSSAgency.inScope(record.url)) continue;
-      if (issuer && !window.SSSAgency.inScope(record.url,issuer))continue;
       if (scope && scope !== record.tag) continue;
-      const exact=record.exact.includes(id);
-      const taskAlias=natural && intentWords.length>=2 && record.taskKeys.includes(intent);
+      if (partial && record.tag === 'Signs' && (qualified || !record.exact.some(k=>k.startsWith(id) || k.startsWith('CAD' + id)))) continue;
+      const companion = !!sign?.companion && record.exact.includes(sign.companion);
+      const exact=companion || record.exact.includes(id);
       if(retired&&!(exact&&record.tag==='Signs'&&record.url.includes('/signs/plan-')))continue;
       if(match==='exact' && !exact && designation(record.label)!==id)continue;
+      if (!exact) indexTitle(record);
+      const taskAlias=!exact && natural && intentWords.length>=2 && record.taskKeys.includes(intent);
       let score;
-      if (exact) score = record.tag==='Signs' && signCode ? 155 : 135;
+      const faceMatch = signPhrase && record.face && (record.face === signPhrase || record.face.startsWith(signPhrase + ' '));
+      if (exact) score = companion ? 144 : record.tag==='Signs' && signCode ? 155 : 135;
+      else if (faceMatch) {
+        score = record.face === signPhrase ? 130 : 104;
+        if (wantDrawing === record.url.includes('/signs/cad/#block-')) score += 10;
+      }
       else if (record.keys.includes(code)) score = 120;
       else if (taskAlias) score = 118;
       else if (record.names === phrase) score = 110;
@@ -194,32 +268,35 @@
       else if (expanded && record.hay.includes(expanded)) score = 43;
       else if (code.length >= 2 && /\d/.test(code) && record.keys.some(k => k.startsWith(code))) score = 38;
       else continue;
-      if (exact && request && record.label.includes(' · CAD from issued artwork · ')) score += 8;
+      if (window.sdsLibraryExcludes?.(record.url)) continue;
+      if (window.SSSAgency && !window.SSSAgency.inScope(record.url)) continue;
+      if (issuer && !window.SSSAgency.inScope(record.url,issuer)) continue;
+      if (companion || sign?.drawing) {
+        if (record.label.includes(' · CAD from issued artwork · ')) score += 8;
+        // W13-1(15) and W13-1-15 are different published block names.
+        if (record.label.split(' · ', 1)[0].toUpperCase() === sign.typed) score += 2;
+      }
       // A curated comparison answers a task directly. Source/agency filters above still win.
-      if (natural && (exact || taskAlias) && /\bcomparison\b/.test(record.names)) score += 12;
+      if (natural && (exact || taskAlias) && /\bcomparison\b/i.test(record.label)) score += 12;
       if (record.url.includes('/keywords/#')) score -= 10;
       if (record.url.includes('/topics/') && !/\d/.test(query)) score += 5;
       if (record.url.endsWith('/standard-plans/') && phrase === clean(record.url.split('/').at(-3))) score += 42;
-      seenUrls.add(record.url);
-      hits.push({signMatch:exact&&signCode&&record.tag==='Signs', exact, score: score+(priority[record.tag]||0), label:record.label, tag:record.tag, url:record.url, cls:'c'});
+      const hit = {signMatch:exact&&signCode&&record.tag==='Signs', exact, score: score+(priority[record.tag]||0), label:record.label, tag:record.tag, url:record.url, cls:'c'};
+      hits.push(hit); byUrl.set(record.url,hit);
     }
     if (match !== 'exact' && !retired) {
-      const qTask = taskKey(query);
-      const qPhrase = clean(query);
-      for (const item of curatedTasks) {
+      for (const item of taskTriggers.get(taskKey(query)) || []) {
         const fullUrl = base + item.url;
         if (window.sdsLibraryExcludes?.(fullUrl)) continue;
-        if (seenUrls.has(fullUrl)) continue;
         if (window.SSSAgency && !window.SSSAgency.inScope(fullUrl)) continue;
         if (issuer && !window.SSSAgency.inScope(fullUrl, issuer)) continue;
         if (scope && scope !== item.tag) continue;
-        const matched = item.triggers.some(tr => {
-          const tKey = taskKey(tr), tClean = clean(tr);
-          return qPhrase === tClean || (qTask && tKey && qTask === tKey) || qPhrase === 'figure ' + tClean;
-        });
-        if (!matched) continue;
-        seenUrls.add(fullUrl);
-        hits.push({signMatch:false, exact:false, score: 114 + (priority[item.tag] || 0), label:item.label, tag:item.tag, url:fullUrl, cls:'c'});
+        const existing = byUrl.get(fullUrl);
+        if (existing) {
+          if (existing.score < item.score) Object.assign(existing, {score:item.score, label:item.label});
+          continue;
+        }
+        hits.push({signMatch:false, exact:false, score: (item.score || 114) + (priority[item.tag] || 0), label:item.label, tag:item.tag, url:fullUrl, cls:'c'});
       }
     }
     if(retired)hits.unshift({...retired,score:200,exact:true});
@@ -404,7 +481,7 @@
     );
   }
 
-  window.SSSSearch = {direct, full, fullRow, semantic, blendResults, urlFor, designation};
+  window.SSSSearch = {direct, full, fullRow, semantic, blendResults, urlFor, designation, signRequest};
   window.__openSiteSearch = q => {
     if (location.pathname === base+'/search/' && !q) { document.getElementById('standards-query')?.focus(); return; }
     location.assign(urlFor(q || ''));
@@ -433,10 +510,19 @@
     for(const term of vocabulary.filter(t=>t.includes(q)||closeWord(q,t)<=Math.min(2,Math.floor(q.length/3))).slice(0,7))suggestions.append(new Option(term,term));
     try {
       const {records}=await catalog();if(q!==clean(input.value))return;
-      const labels=new Set(Array.from(suggestions.options,o=>o.value));
-      const add=record=>{if((!issuer.value||window.SSSAgency.inScope(record.url,issuer.value))&&(!source.value||record.tag===source.value)&&labels.size<10&&record.label.length<=105)labels.add(record.label);};
-      for(const record of records){if(record.names.startsWith(q)||record.exact.some(k=>k.startsWith(designation(input.value))))add(record);if(labels.size===10)break;}
-      suggestions.replaceChildren(...[...labels].map(t=>new Option(t,t)));
+      const labels=new Map(Array.from(suggestions.options, o=>[o.value,o.text]));
+      const prefix=designation(input.value);
+      for(const record of records){
+        if(source.value && record.tag!==source.value)continue;
+        const key=record.exact.findIndex(k=>k.startsWith(prefix));
+        if(key<0 && !(record.names ??= clean(record.label)).startsWith(q))continue;
+        if(window.sdsLibraryExcludes?.(record.url) || (issuer.value && !window.SSSAgency.inScope(record.url,issuer.value)))continue;
+        // Selecting a suggestion must leave an executable lookup in the field.
+        const value=key>=0 && record.tag==='Signs' ? record.rawKeys[key] : record.label;
+        if(value.length<=105 && !labels.has(value))labels.set(value,record.label);
+        if(labels.size===10)break;
+      }
+      suggestions.replaceChildren(...[...labels].map(([value,label])=>new Option(label,value)));
     }catch{} }
   input.addEventListener('input',complete);
   source.addEventListener('change',complete);
@@ -451,7 +537,10 @@
       if (seen.has(url.href)) continue;
       seen.add(url.href);
       const item = document.createElement('li'), a = document.createElement('a'), label = document.createElement('small');
-      a.href = url.href; a.textContent = hit.label; label.textContent = hit.tag;
+      a.href = url.origin === location.origin ? url.pathname + url.search + url.hash : url.href;
+      const drawing = hit.url.includes('/signs/cad/#block-');
+      a.textContent = drawing ? hit.label.replace(' · CAD block · ',' · ').replace(' · CAD from issued artwork · ',' · ') : hit.label;
+      label.textContent = drawing ? 'Sign DWG' : hit.tag;
       item.append(label, a);
       if (hit.excerpt) { const p = document.createElement('p'); p.textContent = hit.excerpt; item.append(p); }
       results.append(item);
@@ -495,22 +584,32 @@
     status.textContent='Searching…';
     const matches = direct(q,scope,250,matching.value,issuer.value);
     // Exact drawing and sign identifiers can resolve from the local catalog alone.
-    const identifier=sheetQualifier.test(q)||/^(?:sign\s+)?[a-z]{1,5}\s*-?\d|^(?:CAD|DWG)\s|\s(?:CAD|DWG)$/i.test(q);
+    const identifier=sheetQualifier.test(q)||/^(?:sign\s+)?[a-z]{1,5}\s*-?\d|\b(?:CAD|DWG|mph)\b|^speed limit \d+/i.test(q);
     const useFull = matching.value === 'all';
     const text = !useFull ? Promise.resolve([]) : identifier
       ? matches.then(hits => hits[0]?.sheetMatch||hits[0]?.signMatch||hits[0]?.tag==='Retired' ? [] : full(q,scope,issuer.value), () => full(q,scope,issuer.value))
       : full(q,scope,issuer.value);
     const shouldSemantic = useFull && !identifier;
     const semPromise = shouldSemantic ? semantic(q, scope, issuer.value).catch(() => null) : Promise.resolve(null);
-    const [d,f] = await Promise.allSettled([matches, text]);
+    // Render catalog hits immediately, even on a slow or failed Pagefind request.
+    const early = matches.then(hits => {
+      if (id === generation && hits.length) {
+        showRows(hits.slice(0,15));
+        status.textContent = seen.size+' catalog result'+(seen.size===1?'':'s')+' shown';
+      }
+      return hits;
+    });
+    const [d,f] = await Promise.allSettled([early, text]);
     if (id !== generation) return;
     directUnavailable=d.status==='rejected'; fullUnavailable=f.status==='rejected';
     const directHits = d.value || [];
     const pagefindRaw = (directHits[0]?.tag==='Retired') ? [] : (f.value || []);
-    ready = [...directHits];
+    ready = directHits.slice(15);
     pages = [...pagefindRaw];
     if (shouldSemantic && directHits[0]?.tag !== 'Retired') semanticMode = 'loading';
-    await append(id);
+    if (ready.length) {
+      more.disabled=false; more.hidden=false; renderStatus();
+    } else await append(id);
     if (shouldSemantic && directHits[0]?.tag !== 'Retired') {
       const semData = await semPromise;
       if (id !== generation) return;

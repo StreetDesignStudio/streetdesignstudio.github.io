@@ -23,7 +23,7 @@ for f in sorted(glob.glob("data/clean2/*.json")) + sorted(glob.glob("data/clean3
         P2[(r["id"].split("|")[0], int(r["page"]))] = r
 
 SIGNS = set(json.load(open("public/data/signs-index.json"))) if os.path.exists("public/data/signs-index.json") else set()
-SIGN_RE = re.compile(r"(?<![A-Za-z0-9-])((?:[RWSDGMOE]|SW|SR|SG)\d{1,3}(?:-\d{1,3})?[A-Za-z]{0,2}(?:\(CA\))?)(?![A-Za-z0-9-])")
+SIGN_RE = re.compile(r"(?<![A-Za-z0-9-])((?:[CRWSDGMOE]|SC|SW|SR|SG)\d{1,3}(?:-\d{1,3})?[A-Za-z]{0,2}(?:\(CA\))?)(?![A-Za-z0-9-])")
 OV = json.load(open("data/dwg_overrides.json")) if os.path.exists("data/dwg_overrides.json") else {}
 n_pages = n_md = 0
 for f in sorted(glob.glob("data/docs/*__*.json")):

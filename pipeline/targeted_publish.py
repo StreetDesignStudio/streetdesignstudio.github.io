@@ -747,6 +747,22 @@ def apply_operations(repo, destination, manifest):
                 require(path.startswith('public/'), 'Copy must come from public assets')
                 source = checked_source(repo, manifest, path)
                 write(path.removeprefix('public/'), source.read_bytes())
+        elif kind == 'sign_library':
+            # Keep every source dependency in the release hash manifest. No CAD
+            # encoder or network request is necessary on the publication runner.
+            for name in ('sign_names', 'sign_catalog_groups', 'current_catalog', 'search_catalog',
+                         'municipal_scope', 'sign_completeness', 'sign_collection'):
+                checked_source(repo, manifest, 'pipeline/' + name + '.py')
+            module = release_module(repo, manifest, 'pipeline/sign_library.py', 'targeted_sign_library')
+            collection = release_module(repo, manifest, 'pipeline/sign_collection.py', 'targeted_sign_collection')
+            for path in (*collection.SOURCES, collection.PIN, collection.PATCH,
+                         *module.PACK_PARTS, module.REGISTRY, module.STORAGE,
+                         'data/reference/ttc/c30ca.webp', 'data/reference/ttc/c30aca.webp'):
+                checked_source(repo, manifest, path)
+            counts = module.publish(repo, destination, write)
+            require(counts == (operation['options'], operation['cards']),
+                    'Native sign inventory or illustrated card count differs from the release')
+            module.refresh_scripts(destination, write)
         elif kind == 'library_shell':
             # Only insert the presentation bootstrap on Starlight documents.
             # Standalone development apps and all binary files stay byte-identical.

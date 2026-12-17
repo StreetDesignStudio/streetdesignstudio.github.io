@@ -1,34 +1,167 @@
-.sl-markdown-content #sfilter.sign-chart-tools {
-  display:grid; grid-template-columns:minmax(7rem,1fr) auto auto auto; align-items:center;
-  gap:.35rem .65rem; padding:.55rem .7rem; margin:.8rem 0 1rem; position:static;
-  background:var(--sl-color-bg); color:var(--sl-color-text); box-shadow:none;
+/* The agency face opens the reference. The controls below it act on one exact DWG. */
+:root:has(.sign-chart-tools),.sign-chooser {
+  --sc-ink:#092e36;--sc-accent:#00574a;--sc-dim:#4b646a;--sc-line:#d6e2df;--sc-soft:#edf6f2;
 }
-#sfilter.sign-chart-tools[hidden] {display:none!important}
-#sfilter.sign-chart-tools > * {margin:0}
-#sfilter.sign-chart-tools input[type=search] {width:100%; min-width:0; margin:0; font:inherit}
-#sfilter.sign-chart-tools details {display:contents}
-#sfilter.sign-chart-tools summary {
-  grid-row:1; grid-column:2; display:list-item; width:max-content; cursor:pointer;
-  padding:.35rem .55rem; border:1px solid var(--sl-color-hairline); border-radius:.45rem; font-weight:600;
+.sl-markdown-content .sign-chart-actions:has([data-sign-cart]){display:flex;gap:1rem}
+#sfilter[hidden],.sign-dock [hidden],.sign-empty[hidden],.sseries[hidden],.sgrid .sign-tile[hidden],
+.sgrid .sign-tile [hidden],.sign-chooser [hidden]{display:none!important}
+main:has(.sign-dock) .section-heading .page-navigation,main:has(.sign-dock) .sign-jumps{display:none}
+main:has(.sign-dock) .section-heading{padding-top:.85rem}
+main:has(.sign-dock) .section-heading h1{font-size:clamp(1.7rem,2.4vw,2.25rem);letter-spacing:-.04em}
+main:has(.sign-dock) .section-heading p{color:var(--sc-dim)}
+.sign-utilities{display:flex;justify-content:flex-end;align-items:center;margin:0 0 .65rem}
+.sign-utilities .sign-chart-actions{display:flex;align-items:center;gap:.55rem;margin:0}
+.sign-utilities .sign-chart-actions>*{margin:0}
+.sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary,#sfilter #sign-filter-options>summary,.sign-dock .sign-cart-open {
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;margin:0;padding:0 1rem;min-height:42px;
+  font:650 .9rem/1.25 "Albert Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;
+  color:var(--sc-accent);background:white;border:1px solid var(--sc-line);border-radius:9px;cursor:pointer;
 }
-#sfilter .scount {grid-row:1; grid-column:3; white-space:nowrap; margin:0}
-#sfilter #sign-clear {grid-row:1;grid-column:4;padding:.35rem .55rem;font-size:.8rem}
-#sfilter .sign-chart-options {
-  grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; gap:.55rem 1rem; align-items:center;
-  padding:.6rem 0 .2rem; border-top:1px solid var(--sl-color-hairline);
+.sign-utilities summary::before,#sfilter #sign-filter-options>summary::before{display:none!important}
+.sign-utilities summary::after,#sfilter #sign-filter-options>summary::after{content:"";width:.4rem;height:.4rem;transform:rotate(45deg) translateY(-2px);border-right:1.5px solid;border-bottom:1.5px solid}
+.sign-utilities details[open] summary::after,#sfilter #sign-filter-options[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+.sign-utilities .sign-bulk-options{position:relative;padding:0;border:0}
+.sign-utilities .sign-bulk-options>div{right:0;min-width:min(18rem,90vw);z-index:30;border-radius:12px;box-shadow:0 8px 28px #0e3f3620;gap:0}
+.sign-bulk-options>div a{margin:0;padding:.6rem .7rem;color:var(--sc-ink);font-weight:550;text-decoration:none;border-radius:6px}
+.sign-bulk-options>div a:hover,.sign-utilities .chart-import:hover,.sign-utilities summary:hover,#sfilter #sign-filter-options>summary:hover{background:var(--sc-soft)}
+.sign-dock{position:sticky;top:var(--sl-nav-height,68px);z-index:12;background:white;padding:.75rem 0 .55rem;margin:0!important;
+  border-bottom:1px solid var(--sc-line);box-shadow:0 8px 12px -12px #00312d42}
+.sl-markdown-content .sign-dock #sfilter{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.65rem;align-items:center;
+  margin:0;padding:0;position:static;border:0;box-shadow:none;backdrop-filter:none}
+#sfilter>*{margin:0;min-width:0}
+#sfilter .sign-search{position:relative}
+#sfilter .sign-search::before,#sfilter .sign-search::after{content:"";position:absolute;pointer-events:none;color:#456561}
+#sfilter .sign-search::before{border:2px solid;border-radius:50%;height:.84rem;width:.84rem;top:calc(50% - .55rem);left:1rem}
+#sfilter .sign-search::after{background:currentColor;width:.52rem;height:2px;transform:rotate(45deg);top:calc(50% + .35rem);left:1.64rem}
+#sfilter #sq{display:block;margin:0;width:100%;min-width:0;height:46px;border-radius:9px;border:1px solid #adbfbc;
+  background:#f8faf9;color:var(--sc-ink);padding:.55rem .9rem .55rem 2.7rem;font-size:1rem;box-shadow:inset 0 1px 2px #00383106}
+#sfilter #sq:focus{background:white;border-color:var(--sc-accent);outline:3px solid #d5ece4}
+#sfilter #sign-filter-options{display:contents}
+#sfilter #sign-filter-options>summary{grid-column:2;grid-row:1;min-height:46px}
+#sfilter .sign-cart-shell{grid-column:3;grid-row:1}
+#sfilter .sign-cart-open{background:var(--sc-accent);color:white;border-color:transparent;min-height:46px;box-shadow:0 2px 4px #00242e19}
+#sfilter .sign-cart-open:hover{background:#003e36}
+#sfilter .sign-cart-open strong{padding:.2rem .4rem;background:#ffffff26;border-radius:5px;font-size:.8rem;min-width:1.5rem}
+#sfilter .sign-chart-options{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.4rem;grid-column:1/-1;grid-row:2;
+  background:#f4f8f6;padding:.85rem;border-radius:8px;font-size:.88rem}
+#sfilter .sign-chart-options>*{margin:0;font-size:.86rem}
+#sfilter .sign-chart-options small{flex-basis:100%;font-size:.8rem}
+#sfilter .sign-chart-options label{display:inline-flex;align-items:center;gap:.5rem}
+#sfilter .sign-chart-options select{max-width:100%;min-width:0}
+.sign-dock .sbtns{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;margin:.55rem 0 0}
+.sign-dock .sbtns button,.sign-empty button,.sign-chooser button{background:white;color:var(--sc-dim);font:600 .87rem/1.3 "Albert Sans",Arial,sans-serif;
+  border:0;border-radius:7px;padding:.48rem .8rem;cursor:pointer}
+.sign-dock .sbtns button:hover,.sign-empty button,.sign-dock .sbtns button.on{background:var(--sc-soft);color:var(--sc-accent)}
+.sign-dock .sbtns button.on{background:#d9efe6}
+.sign-dock .sbtns .sign-reset{color:var(--sc-accent);text-decoration:underline;text-underline-offset:3px}
+.sign-dock .scount{margin:0 0 0 auto;font-size:.84rem;color:var(--sc-dim);font-variant-numeric:tabular-nums}
+.sign-empty{margin:2rem auto;text-align:center;padding:1.5rem}
+.sl-markdown-content:has(.sign-dock) .page-sec{border:0;margin:0;padding:0}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary{padding:1rem 0 0;font-size:1.1rem}
+.sl-markdown-content:has(.sign-dock) .sgroup{color:var(--sc-ink);font-size:1.25rem;letter-spacing:-.025em;margin:0}
+.sl-markdown-content:has(.sign-dock) .sseries{margin-top:1.25rem}
+.sl-markdown-content:has(.sign-dock) .sseries h3{font-size:.94rem;padding:0;margin:.25rem 0 .6rem;font-weight:620;color:var(--sc-dim)}
+.sl-markdown-content:has(.sign-dock) .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--card-size,100px) + 80px)),1fr));
+  grid-auto-flow:row;grid-auto-columns:auto;gap:.9rem;overflow:visible;margin:0}
+.sl-markdown-content .sgrid .sign-tile{
+  display:flex;min-width:0;flex-direction:column;align-self:stretch;background:white;margin:0;border-radius:13px;
+  border:1px solid var(--sc-line);box-shadow:0 2px 3px #00242e07,0 3px 9px #00242e04;
+  transition:box-shadow .15s,border-color .15s;content-visibility:auto;contain-intrinsic-block-size:auto 240px;
 }
-#sfilter .sign-chart-options > * {margin:0}
-#sfilter .sign-chart-options small {flex-basis:100%}
-#sfilter .sign-chart-options .sbtns {flex-basis:100%}
-#sfilter .sign-chart-options label {display:inline-flex;gap:.3rem;align-items:center}
-@media(max-width:40rem) {
-  #sfilter.sign-chart-tools {grid-template-columns:minmax(0,1fr) auto}
-  #sfilter.sign-chart-tools input[type=search] {grid-column:1/-1;grid-row:1}
-  #sfilter.sign-chart-tools summary {grid-column:1;grid-row:2}
-  #sfilter #sign-clear {grid-column:2;grid-row:2}
-  #sfilter .scount {grid-column:1/-1;grid-row:3;text-align:start;font-size:.74rem}
-  #sfilter .sign-chart-options {grid-row:4}
+.sl-markdown-content .sgrid .sign-tile:hover{border-color:#98bcb2;box-shadow:0 5px 16px #00242e12}
+.sl-markdown-content .sgrid .sign-tile:has(input:checked){outline:2px solid #12836c;outline-offset:-2px}
+.sl-markdown-content .sgrid .sign-tile>.scard{padding:.9rem .62rem .25rem;color:var(--sc-ink);position:relative;flex:1;text-decoration:none}
+.sgrid .sign-tile .scard .simg{height:clamp(70px,calc(var(--art-size,70px) + 22px),165px);width:100%;margin:0}
+.sgrid .sign-tile .simg img{max-width:100%;max-height:100%;object-fit:contain;margin:0}
+.sgrid .sign-tile .scard .scode{color:var(--sc-ink);font-size:1rem;line-height:1.25;letter-spacing:-.015em;margin:.7rem 0 .16rem;overflow-wrap:anywhere}
+.sgrid .sign-tile .scard .sname{position:static;clip-path:none;color:var(--sc-dim);font-size:.83rem;line-height:1.32;
+  width:auto;height:auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:0}
+.sgrid .sign-tile .sflag{top:5px;right:6px;font-size:.62rem;background:#f6f3e9;color:#6d572a}
+.sgrid .sign-tile .sign-meta{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:0 .4rem;
+  min-height:1.8rem;font-size:.76rem;line-height:1.3;color:var(--sc-dim)}
+.sgrid .sign-meta>*{margin:0}
+.sgrid .sign-meta .designs{color:var(--sc-accent);display:inline-block;border:none;background:none;cursor:pointer;
+  font:inherit;font-weight:700;padding:.3rem .1rem;text-decoration:underline;text-underline-offset:3px}
+.sgrid .sign-tile .sign-tile-pick{padding:.55rem .65rem .68rem;border:0}
+.sgrid .sign-choice{display:grid;grid-template-columns:1.05fr 1fr;gap:.4rem;margin:0}
+.sgrid .sign-choice .sign-check,.sgrid .sign-dwg,.sgrid .sign-reference{
+  display:flex;align-items:center;justify-content:center;gap:.3rem;position:relative;min-height:36px;
+  margin:0;padding:.2rem .12rem;border-radius:7px;font-size:.84rem;font-weight:650;text-decoration:none;
+  border:1px solid var(--sc-line);color:var(--sc-accent);line-height:1.15;cursor:pointer
 }
-#sfilter.sign-chart-tools summary {display:block;list-style:none}
-#sfilter.sign-chart-tools summary::-webkit-details-marker {display:none}
-.sign-chart-tools ~ .sgroup {margin-block-start:1.35rem}
+.sgrid .sign-reference{margin:.55rem .65rem .68rem}
+.sgrid .sign-choice .sign-check{background:var(--sc-soft);border-color:transparent}
+.sgrid .sign-choice .sign-check input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}
+.sgrid .sign-choice .sign-check span{margin:0}
+.sgrid .sign-choice .sign-check:before{content:"+";font-size:1.1rem;font-weight:500}
+.sgrid .sign-choice .sign-check:has(input:checked){background:var(--sc-accent);color:white}
+.sgrid .sign-choice .sign-check:has(input:checked)::before{content:"✓";font-size:.85rem}
+.sgrid .sign-choice input:checked+span{font-size:0}
+.sgrid .sign-choice input:checked+span::after{content:"Added";font-size:.8rem}
+.sgrid .sign-choice .sign-check:hover,.sgrid .sign-dwg:hover,.sgrid .sign-reference:hover{background:#dfefe9;border-color:var(--sc-accent)}
+.sgrid .sign-choice .sign-check:has(input:focus-visible),.sgrid .sign-tile :focus-visible,.sign-chooser :focus-visible{outline:3px solid #428e80;outline-offset:2px}
+.sign-chooser{position:fixed;inset:0;margin:auto!important;width:min(40rem,94vw);max-width:94vw;max-height:86dvh;
+  overflow:auto;overscroll-behavior:contain;padding:1.35rem;border:1px solid var(--sc-line);border-radius:16px;
+  color:var(--sc-ink);background:white;font:400 1rem/1.45 "Albert Sans",Arial,sans-serif;box-shadow:0 20px 80px #00242e26}
+.sign-chooser::backdrop{background:#0b2f3970}
+.sign-chooser header{display:flex;align-items:center;justify-content:space-between}
+.sign-chooser h2{font-size:1.35rem;margin:0}
+.sign-chooser p{font-size:.92rem;color:var(--sc-dim);margin:.5rem 0 1rem}
+.sign-chooser .choice-close{background:var(--sc-soft);color:var(--sc-accent)}
+.choice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.7rem}
+.choice-list .choice-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;overflow-wrap:anywhere;
+  border:1px solid var(--sc-line);padding:.75rem .45rem;color:var(--sc-ink)}
+.choice-list .choice-btn:is(:hover,[aria-pressed=true]){border-color:var(--sc-accent);background:var(--sc-soft)}
+.choice-list .choice-btn :is(img,.catalog-thumb){width:100%;height:5rem;object-fit:contain}
+.choice-list .choice-btn small{font-weight:450}
+.sign-chooser .choice-sources{margin:1rem 0}
+.choice-sources summary,.design-source{color:var(--sc-accent);cursor:pointer;font-weight:600;font-size:.88rem}
+.sign-refs{display:flex;flex-wrap:wrap;gap:.6rem 1rem;font-size:.88rem;margin-top:.75rem}
+.design-source{display:inline-block;margin-top:1rem}
+@media(min-width:800px){
+  .sl-markdown-content>.sign-utilities:not(#sign-import-root + *){margin-top:-3.7rem;margin-bottom:.65rem}
+  main:has(.sign-dock) .section-heading p{max-width:56%}
+}
+@media(max-width:700px){
+  .sign-utilities{justify-content:flex-start;margin:0}
+  .sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary{padding:0 .75rem;min-height:37px;font-size:.83rem}
+  .sign-utilities .sign-bulk-options>div{right:auto;left:-6rem}
+  .sl-markdown-content .sign-dock #sfilter{grid-template-columns:auto 1fr;gap:.4rem}
+  #sfilter .sign-search{grid-column:1/-1}
+  #sfilter #sign-filter-options>summary,#sfilter .sign-cart-shell{grid-row:2}
+  #sfilter #sign-filter-options>summary{grid-column:1}
+  #sfilter .sign-cart-shell{grid-column:2}
+  #sfilter .sign-cart-open{width:100%}
+  #sfilter .sign-cart-open,#sfilter #sign-filter-options>summary{min-height:39px}
+  #sfilter .sign-chart-options{grid-row:3;max-height:35dvh;overflow-y:auto}
+  .sign-dock .sbtns{flex-wrap:wrap;gap:.1rem}
+  .sign-dock .sbtns button{white-space:nowrap;padding:.5rem .38rem;font-size:.8rem}
+  .sign-dock .scount{display:none}
+  .sl-markdown-content:has(.sign-dock) .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .sgrid .sign-tile .sign-tile-pick{padding:.35rem .45rem .55rem}
+  .sgrid .sign-choice{gap:.25rem}
+  .sgrid .sign-choice .sign-check,.sgrid .sign-choice .sign-dwg{min-height:40px;font-size:.8rem}
+  .sgrid .sign-tile .sign-meta{gap:.25rem;font-size:.7rem}
+  .choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{.sign-dock,.sign-utilities,.sign-tile .sign-meta button{display:none!important}.sgrid .sign-tile{content-visibility:visible!important}}
+.sgrid .sign-tile .simg :is(.catalog-thumb,canvas,.catalog-plot-status),.choice-list .choice-btn :is(.catalog-thumb,canvas,.catalog-plot-status){margin:0!important}
+.sgrid .sign-tile .simg img{width:100%;height:100%;max-width:100%;max-height:100%;margin:0!important}
+
+.sl-markdown-content .sgrid .sign-tile .scard::after{content:none!important}
+#sfilter .sign-cart-dialog :is(input,select){flex:none!important;height:2.5rem!important;min-width:0!important}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary::before{display:none!important}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary{list-style:none}
+
+#sign-import-root[hidden]{display:none!important}
+#sign-import-root .close-import{float:right;cursor:pointer;background:white;color:var(--sc-accent);border:1px solid var(--sc-line);border-radius:.5rem;font:600 .85rem/1.3 "Albert Sans",Arial,sans-serif;padding:.5rem .7rem}
+.sl-markdown-content:has(.sign-dock) .page-sec[hidden]{display:none!important}
+
+.sign-more{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.5rem 0}
+.sign-more[hidden],.sign-more [hidden]{display:none!important}
+.sign-more button{background:white;color:var(--sc-accent);border:1px solid var(--sc-line);font:650 .9rem/1.3 "Albert Sans",Arial,sans-serif;cursor:pointer;border-radius:8px;padding:.75rem 1rem}
+.sign-more button:hover{background:var(--sc-soft)}
+.sign-more .sign-all{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary .sgroup{display:flex;justify-content:space-between;align-items:center;width:100%}
+.sl-markdown-content:has(.sign-dock) .page-sec>summary .sgroup::after{content:"";border-bottom:2px solid;border-right:2px solid;width:.5rem;height:.5rem;transform:rotate(-45deg);margin-right:.6rem}
+.sl-markdown-content:has(.sign-dock) .page-sec[open]>summary .sgroup::after{transform:rotate(45deg)}

@@ -157,8 +157,8 @@ for code, rec in signs.items():
 # ------------------------------------------------------------------ California status
 ca = pymupdf.open(CAPDF)
 crossed, mentioned = set(), set()
-CODE_RE = re.compile(r"(?<![A-Za-z0-9-])((?:OM|CW|[RWSDMEIG])\d{1,3}[A-Za-z]?-\d{1,3}[A-Za-z]{0,4})(?![A-Za-z0-9-])")
-CA_RE = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[RWSDMGEI])\d{1,3}[A-Z]?(?:-\d{1,3}[A-Za-z]{0,3})?\(CA\))")
+CODE_RE = re.compile(r"(?<![A-Za-z0-9-])((?:OM|CW|[RWSDMEIG])\d{1,3}[A-Za-z]{0,2}-\d{1,3}[A-Za-z]{0,4})(?![A-Za-z0-9-])")
+CA_RE = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[CRWSDMGEI])\d{1,3}[A-Z]{0,2}(?:-\d{1,3}[A-Za-z]{0,3})?\(CA\))")
 for pno in range(54, len(ca)):
     pg = ca[pno]
     txt = pg.get_text()

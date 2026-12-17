@@ -1,73 +1,282 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d5ba24be94ce64ced964b6007788c93ea9f5e1c7",
-  "purpose": "Keep bike crossing spacing fixed with automatic count and an AutoCAD spacing and style property.",
+  "baseline_commit": "fb7a2925b981a81bcdd04a239d5cab6118761535",
+  "purpose": "Connect every illustrated sign to a verified DWG and streamline sign search, selection and legend export.",
   "changes": {
+    "astro.config.mjs": {
+      "before": "23c99120c932560321f711f76505d68b18591bea42cd392c896198742a7b4264",
+      "after": "e27aa439f575fc1dd8d99d5a0b692682e11187e1feb9e835607308bb2e76c0e0"
+    },
+    "data/reference/cad-block-downloads/expanded-master.json": {
+      "before": null,
+      "after": "2c4deb7eb68d21bb8ac07ff8fd84dc1fefdde650a25868812edda3ce4e2fbf3b"
+    },
+    "data/reference/cad-block-downloads/expanded-master.patch.zst": {
+      "before": null,
+      "after": "2ca08711209da94e8cce68e321214314d181a56a3b51699caf6cec43808f1726"
+    },
+    "data/reference/california-work-zone.json": {
+      "before": null,
+      "after": "f9d11875c5eaf1e3762ba554a23dafbee901ea73d9828c4d3d1f2e24f21a56fa"
+    },
+    "data/reference/sign-supplement-input.json": {
+      "before": null,
+      "after": "cf8fc208f0b8d471145952c5746c06e3a9815bc68e5aa3bfe9521b85e45fdb9d"
+    },
+    "data/reference/sign-supplement.zip.001": {
+      "before": null,
+      "after": "cf621674caffc7ef12faf5a03b20f2ea4fa790293aa249ecae4f6d15562e0631"
+    },
+    "data/reference/sign-supplement.zip.002": {
+      "before": null,
+      "after": "788d052749adddf4b0c20d9ffee47a2d9c5190993259052773eb53862ebad1aa"
+    },
+    "data/reference/sign-supplement.zip.003": {
+      "before": null,
+      "after": "9fe1b85905cba57c853f2fe2c4fd66e54da0fb90d17177dfa4bd17440738a482"
+    },
+    "data/reference/sign-supplement.zip.004": {
+      "before": null,
+      "after": "7d0390fc027643833b53d90a31a243af813d62f8d3357076468470bf6c1cde5f"
+    },
+    "data/reference/sign-supplement.zip.005": {
+      "before": null,
+      "after": "9ee7cf8e7ed7edb9c38033fe1d809bd71d1b78fb6f684683d8992ec2548c3419"
+    },
+    "data/reference/sign-supplement.zip.006": {
+      "before": null,
+      "after": "0cbed1f94693df60ba3693d3063ab2de0186a2ff039a5e44b2616eb438d0d114"
+    },
+    "data/reference/sign-supplement.zip.007": {
+      "before": null,
+      "after": "226db2f4c440cba5879c249cde630cbf8f2488b14a57c22b6993e6b7084dc399"
+    },
+    "data/reference/sign-supplement.zip.008": {
+      "before": null,
+      "after": "3bfa8d69c55f8812fbe98f1d5070f0662c976f57346f7d0affbcb8e64265eb31"
+    },
+    "data/reference/sign-supplement.zip.009": {
+      "before": null,
+      "after": "7adf63cb590d618e06f39c72778750695e5d1682d16ee32040a64c390fa02086"
+    },
+    "data/reference/sign-supplement.zip.010": {
+      "before": null,
+      "after": "e34112ab7dbf5e07fc8d32461b2d3eaf502f1e7b3730b7be5b6cd31cf6a91994"
+    },
+    "data/reference/sign-supplement.zip.011": {
+      "before": null,
+      "after": "5896176798a9516e5fc242a1590269b038e6a9f8cb53c75bf00b7d111a93ef94"
+    },
     "data/reference/targeted-release.json": {
-      "before": "9f58ed4c8dd29b194d6b0044551b084c98b9a1a1d741d537e50765d24dfa16fd",
+      "before": "f0232d1da2689d989f1dc6bd5ac25f4ef9e27730e7a8acee0689b0c4a2f86419",
       "after": "$manifest"
     },
-    "pipeline/rebuild_crossing_dwgs.mjs": {
-      "before": "887ad4f8872811fe8f849aa9f7e94e789ffd6a16e4d5cb59c68edc0a2e7ef5f5",
-      "after": "af1f7ffb3bc5c310391a7e052fce351b6afbae45c5d656808bf71676b34f6430"
+    "data/reference/ttc/c30aca.webp": {
+      "before": null,
+      "after": "5a51cdbe26f95df7fce490ca3b3bf3df00d26703b00d9b604a5bfd7fe732ca94"
     },
-    "pipeline/test_marking_editor.mjs": {
-      "before": "4107fead49cbe0c76586c8ff7942a7b7912d4d315795eafb708b0bb18ac97d8c",
-      "after": "1fb3400cf7f692f805b2f715358d4e103d2b605c055dcca7846227fa6eaacdc2"
+    "data/reference/ttc/c30ca.webp": {
+      "before": null,
+      "after": "2173a360a9dac9bdad89544ab1e3b7460201cf950e83456e9e1685d03450454d"
     },
-    "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg": {
-      "before": "3d1a36534fd36091417498187373132ce7adae0ddc586fe3938a6a46310b600e",
-      "after": "4e4c63798aa270f1f9a8fecd98bf8317d46d3e633636c98b15ebfeb3d02bc741"
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "1b47a0be2cb3f8782f08ae94146f8a4aede2082cfcb3d2c5368739871dd0bfdb",
+      "after": "743102e86d3ce0ae65e244a17d7e1c9063697b9f6bd174c7cac7de3e488ab4f4"
     },
-    "public/blocklab/index.html": {
-      "before": "e23c878f515b5200f585fa9787c825a0446c41a436a0b96a519b0b8e03254ee2",
-      "after": "c5c8ee282fd10e434fb319fd36c32c2ee2bf9242a3a2192e501a6f8487f11d99"
+    "pipeline/apply_clean.py": {
+      "before": "c1d909ddd4a9e555a10a6fdb2808bcb2672cb8adb4ee2f369bbb6efcfbec58ca",
+      "after": "b11390351318dbe35481ca681cdb253305f213ca4e92e428ea2af312775f6b36"
     },
-    "public/js/block-families.json": {
-      "before": "d3b024b747f02da971d65a4ebc2d6518800c988c2a821711986d33e08674231b",
-      "after": "50ee2321de78d634220bb1b7de354ee7282be8617a1c5d3f580c7829711dcfa8"
+    "pipeline/build_sign_supplement.py": {
+      "before": null,
+      "after": "5e275dba2d99c8db16daedcdcddecc5e179bf01f57219b1fa6d96cb99b475ade"
     },
-    "public/js/families.js": {
-      "before": "d4e7ffad17964398f7ba170631fb75a10f8e336a61817a5ca62186ea87a1632e",
-      "after": "6ce6e25b095849ec3d40d236a2cab0f74dcdad86408c79eb9306172f87c17015"
+    "pipeline/build_signs.py": {
+      "before": "9041b870ca8803a9e450e36cce79b1fc2729f355b6bdf08530d09f647dfed399",
+      "after": "5fb30503774b70c983cca56424134f802daee24bd9192e1611c23b823a3710d4"
     },
-    "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz": {
-      "before": "55113f91b81eea401f9c5b49abfba4310234d54cb79d3886c5ff888dc1d0f696",
-      "after": "f99f8366738452c106c06c2f2f6275d43d8347887682487a14a9f64b4349f618"
+    "pipeline/extract_ca_charts.py": {
+      "before": null,
+      "after": "b1e959d51a41c44db9227822a3951742e515bbea34f65c9ef20cc3b3fb699490"
+    },
+    "pipeline/extract_ca_other.py": {
+      "before": null,
+      "after": "5c212795cb422c0727dbeb8cff3e7701859cfee28972b1a2e473e361e4105356"
+    },
+    "pipeline/extract_ca_signs.py": {
+      "before": "76a0ed0c1f2a4489d912b8716068c370c13792de1c73b52af2c69fb13b0d6ca1",
+      "after": "f384bd14ae944801de74899384090c07c0b757af4fff33751fa96ef1f2bd1816"
+    },
+    "pipeline/extract_ca_spec.py": {
+      "before": null,
+      "after": "085016905a87257f5e6a52c41c5278f62b76212adecaf5e62b420eecf886746f"
+    },
+    "pipeline/extract_ca_ttc.py": {
+      "before": null,
+      "after": "e0ccb8e9536ff7e4e03556af83ce111d144f8789a8de5c6a3c939983ed551032"
+    },
+    "pipeline/extract_fhwa_releases.py": {
+      "before": null,
+      "after": "7eeeab42e6c6b33093d54c9ef7b4dd24980aa615ea9475bf09d7e9f1c3b34ff8"
+    },
+    "pipeline/link_signs_docs.py": {
+      "before": "f1b685ec95e7b5631cee3d0a367c26e8fe6c8c23a739295454fc336e7e346055",
+      "after": "69e13a2304d2edb7a42d8dcef01e2bb9b3d9ce3310b31dd6b0867316248cb11f"
+    },
+    "pipeline/search_catalog.py": {
+      "before": "05e7a61fcc33d2a82de0c3aa9f947f35310aeed727b690ecdcad829f4dd0c082",
+      "after": "93ce44fed4088d6e4d46e27d08ad9e257161e094bcabafb4537dbbe2737803fa"
+    },
+    "pipeline/sign_collection.py": {
+      "before": null,
+      "after": "b97c727bf90cd36d62d6ff96a28f0a0a6f04bf1a70a67328be831866d094147d"
+    },
+    "pipeline/sign_library.py": {
+      "before": null,
+      "after": "626cde014a0af2cc93dc7ee4749b85264683fd90afb3e8e31c6c4e2c9415fa96"
+    },
+    "pipeline/sign_names.py": {
+      "before": "dcd8719d576135cd69c44b99d1e6b0173b1bc70686003ddea91016393a202213",
+      "after": "c933b43858dab0666b2fab1cee800d5d360524b217bb588fe8c243d9cc9e0dfc"
+    },
+    "pipeline/tables_html.py": {
+      "before": "97c35722d12f34703f9e43170ebd1b0fc4b04961c3cdace3f00b04684525e68a",
+      "after": "833b4bc438d9bd1c04c1037c5f407340dc92f6c6b650fb745afde6c2839f910c"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "66e271ea38f15e2c353827d274b56f8b80c1c8e2a3b5b0b77cd99af25c3f7276",
+      "after": "11a6815ca85a6c8684093622db884fad6ecf26b232dd5986f249c3f9ce56d284"
+    },
+    "pipeline/test_catalog_vector_previews_browser.py": {
+      "before": "41d00c8c62f8032204c97e96646e6fc8729b9d7fe6fbedfee0083e37bcc65736",
+      "after": "19d9b73f35db8ce7ae7563ba5dcdaba64db4dbe90e26243a07e8a9f404dee19e"
+    },
+    "pipeline/test_search_tasks.mjs": {
+      "before": "1996436796f39db0bfe28e336c45da9583ce62116e540aa697741d64669c5a6e",
+      "after": "7f8848c88fe54a17c4127a2078c65cf6d87e63d5a897f6904062bb5e0cb26188"
+    },
+    "pipeline/test_sign_cart_download.mjs": {
+      "before": "43431cbe19ca8b2d2dc8f91f5c5e35a405841d588a731ddeed9a70e0e6f3d7ba",
+      "after": "371839a103214bfca840001d43783870ece38a7e4542c55b06150a2e573c79b9"
+    },
+    "pipeline/test_sign_cart_editor.py": {
+      "before": null,
+      "after": "0b71bb97ef4e9abfdcf188bd3e6097f81ccc059809d6b8c8131bee1d32b3496a"
+    },
+    "pipeline/test_sign_collection.py": {
+      "before": null,
+      "after": "31f5b5fc1fc77717380d59f5595eced7be77d434c0aaa1b83de8af77ed524b82"
+    },
+    "pipeline/test_sign_search_browser.py": {
+      "before": null,
+      "after": "c7419ebfa2fad38b5bf44fd272a115d0093b25df3f299416bd334e46c181ddba"
+    },
+    "public/blocklab/catalog-vectors.js": {
+      "before": "95c5e0b55035e5ec19d792f7fee2d1128de3e6048647e91c24c4c1ae1a273d23",
+      "after": "951c6ca057bdb98bb138ad15c0365e9e5719cc9f00df8c384f4f9807de55eec5"
+    },
+    "public/js/cad-downloads.css": {
+      "before": "edd16f7526e923549617570ff9ddfbbd8d381e435fd4c13d9b8f0b11a540d9b9",
+      "after": "98af9ef98069f8acb2cef9b526726d3f182d4215a83a5ad8f37b04b6d9aefb16"
+    },
+    "public/js/cad-downloads.js": {
+      "before": "50aca146368f73d0521227f236ea30a73cb50053fec90b50a4627f71d0af8c1d",
+      "after": "8d3f921502f85af060e01d6b2d3e132ca46fbae6642b432344cc6dd39cfb2ca7"
+    },
+    "public/js/catalog-drawing.js": {
+      "before": "c745a0f4c968fcd8f4ca03f34b6595921906b227cf30b0dba62a198e055d12ab",
+      "after": "d4ebe5d865511bea3e2034d49d5c49ccdd9affaf59446129272b1aa3db9c45d4"
+    },
+    "public/js/library.css": {
+      "before": "02158c3ccb35b408762e0a1007f2dead26545ada3663ab18441608146308aca8",
+      "after": "cb422227f309033550c96e17874c48cf0049a513fb2f454b9d2d2b0677df9123"
     },
     "public/js/library.js": {
-      "before": "69d817af80f81e728c13897ac2dfd202978a2f7e59d2d1ae3f28eadb89bb206d",
-      "after": "6f73adf86493fe45ac52880487baec25214ae2a9b487d68c999cd36009180482"
+      "before": "a918609d186c22f376710cb39e931477c835e39c43fec92ffc92efcdfac83060",
+      "after": "d7e3db370ec6e19fcf3eb2faa09e283c93421b1fa9863d966c9f740d8507ad5a"
     },
-    "public/js/marking-crossing.js": {
-      "before": "d49b87c0730e891d506dc24fa7c63c3c42a629e0fa42b37451d4f069c0628ed8",
-      "after": "15f68573648bbbbf69313faefa10439dbf1bede0af70e42e328dbf25569c2de4"
+    "public/js/page-tools.js": {
+      "before": "2b09892dfd591a77b5234f77275a12f0e7fde0dc6dd9c2986e218152b5583767",
+      "after": "88ab70aae6166e90d4412ef4fd0aa31b14d064c0c537bd67a4b6fa8b5120e9cc"
     },
-    "public/js/marking-editor.js": {
-      "before": "d46471248f7384f7a94564fdc0691bf33981d685472dfee03c0c618a977f3f50",
-      "after": "e2a951e1c95de9f586a6d9cf269c6eedfe31571583dac414a2283a5b4072586f"
+    "public/js/search.js": {
+      "before": "2490c0891e11e74455c1ba2120dc26c5804dd7588bdd661d9277ca38f531b57a",
+      "after": "1e4a27632cb231600e76533a6493407f0eb81b59892a9e1b893b8046827e477b"
     },
-    "public/js/marking-model.js": {
-      "before": "3eeee0d8614dbac9475031a5c2d77a941cfa7a8aef6d17d1087ff883743a6440",
-      "after": "1bbd9fb938c8ac3b5c073fad21bbab053aee988a09f56d37000931aabcb82f8b"
+    "public/js/sign-cart.css": {
+      "before": "2d2873307edefbf65660f6e3f20e47d867bd74403614b91d9c19dcb7a9662d9e",
+      "after": "4aa0a89f3c02a0988c5ef2fd67fa28bf8c986c126360315a7f8cd942dc8e4cec"
+    },
+    "public/js/sign-cart.js": {
+      "before": "9b2d3e7b509b0fefe03914f50c44d13510fefd2b249d5a43a1fe1fa066b3432b",
+      "after": "810ab4aee8241de3083b7dde96a2e0e43294f77013491a6de747d99f88e38abe"
+    },
+    "public/js/sign-catalog.css": {
+      "before": "452ff6e26df07ac74a33e3a7dae3091ee0b13cea464bb8d41583f38598f46bad",
+      "after": "ea5ac419fcd18c302da7c27817c1fa86820d6c6e1ecd47de2a3f623cd8459329"
+    },
+    "public/js/sign-catalog.js": {
+      "before": "fdefa9cb4de2e707572022791d5889f0fd641c371d14c88581f8ac258e036f1b",
+      "after": "4f3868755cac74a025ad91fe41d64b0a9cfab6945e66c74379d1b6bac53a71a7"
+    },
+    "public/js/sign-import-parser.mjs": {
+      "before": "38733d47fe1396441b3f74516f51310c8f9593d979e11dfbaab59bea00d60752",
+      "after": "f6a829f53fc38ce0d1efebad292bf5bd6ef081c690741a311cc02f357ce8fb49"
+    },
+    "public/js/site.js": {
+      "before": "e260294863644353e27fe381abd076b2feb31f7569e113f5ca4c58340f4d918b",
+      "after": "3c50823d861edb73524b36191a76d4c3b6d7a1322c112084f7170e7a6e45c492"
+    },
+    "public/js/sliders.js": {
+      "before": "e1425c9b1e5a73300e959569e9366555bba7feb1ead57e7c11bb8a218f02d856",
+      "after": "a35a1a7f40e3bf077feaf452627e80d03549f137e9a0c0751cd06ed0bf34c837"
     }
+  },
+  "source_inputs": {
+    "data/reference/cad-block-downloads/catalog-master.json": "4ab78f4da5d307bde2e577a91b957a9a335965f77fd503ccb93b2ae6aace1e05",
+    "data/reference/cad-block-downloads/catalog-master.patch.zst": "c05e6a1b8dc1b2845184412b50a207b9dba3cb51d200b0ee6bb238f0e4b98b98",
+    "data/reference/cad-block-downloads/lettering-master.patch.zst": "2060f77256c80b4e5b9298a5a325b21fe9758bf1162c54bf7f64c2d61331cb49",
+    "data/reference/cad-block-downloads/master-fix.patch.zst": "dffb29653abe59f6f35be860e544d95ee0efc592fdd28c23cdf358c16d2df4ad",
+    "data/reference/cad-block-downloads/master.dwg.xz": "d000639caa5138b13607c417ef32bdd16774f6716b786ef0cce4fc8b30bf16eb",
+    "data/reference/cad-block-downloads/names-master.patch.zst": "48a0fa9eb920ca5fd29b23906a35543e97dd8cdd4fd547595644ea88404c8766",
+    "data/reference/cad-block-downloads/speed-master.patch.zst": "1a93b71d2777e55af550b0793ca477ae5fd42f6f1feac580408e6be504c50707",
+    "data/reference/native-sign-identity-corrections.zip": "628687e72820b3597d41a78f66106cd3d82ccf79800e1cf9c34df70ffc3e2c0a",
+    "data/reference/sign-cells.zip": "2bd3dd3aa3ae22114c0f3a8340a802436114116c662d952b581cf6ebb47e5670",
+    "data/reference/storage.json": "fbbbd1d3667dde87f571618b5937250d618061bd31bacc20eaac4267448ff13e",
+    "data/reference/weight-sign-faces/w20aca.dwg": "2143b070f561a59c361c60a35b754be78d28aab65a36c05a614a9adc2dd06636",
+    "data/reference/weight-sign-faces/w20ca.dwg": "f0193f39cbc2ae45d7ae516bcc621709b5182ca768b4dd34e693032e9aaff53b",
+    "pipeline/current_catalog.py": "84a92009c99d1c13994e8e9c07adf87c978538d62cbcbd3aa911068d1c3e3056",
+    "pipeline/municipal_scope.py": "7a5729bffeae3b66539ff512f2ccf2d8499a7a38f4f4d0b55b8c37a1671717bd",
+    "pipeline/sign_catalog_groups.py": "35699865c9abd27b1cb47fc6d892295c850d6d0aef49d9ddfd695bf9eb0269d3",
+    "pipeline/sign_completeness.py": "d84023a8f04d306be22e927fd6fc024837364ada5d0ef02ffcbc31ee3da4ceda"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/blocklab/dwg/DYNBLK-BIKE-XEXT.dwg",
-        "public/blocklab/index.html",
-        "public/js/block-families.json",
-        "public/js/families.js",
-        "public/js/family-plots/DYNBLK-BIKE-XEXT.json.gz",
+        "public/blocklab/catalog-vectors.js",
+        "public/js/cad-downloads.css",
+        "public/js/cad-downloads.js",
+        "public/js/catalog-drawing.js",
+        "public/js/library.css",
         "public/js/library.js",
-        "public/js/marking-crossing.js",
-        "public/js/marking-editor.js",
-        "public/js/marking-model.js"
+        "public/js/page-tools.js",
+        "public/js/search.js",
+        "public/js/sign-cart.css",
+        "public/js/sign-cart.js",
+        "public/js/sign-catalog.css",
+        "public/js/sign-catalog.js",
+        "public/js/sign-import-parser.mjs",
+        "public/js/site.js",
+        "public/js/sliders.js"
       ]
+    },
+    {
+      "type": "sign_library",
+      "options": 2065,
+      "cards": 1850
     }
   ],
-  "checksum": "56196b599c97245023ac436c97edcdaa1dd8a9ef37e3f0ae6ea11f60ead78c64"
+  "checksum": "3f26aef8fdb18ebf6a90f9cb0f6e407c86116503e3d520c87334c2015ca29307"
 }

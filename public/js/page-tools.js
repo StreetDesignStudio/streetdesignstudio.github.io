@@ -186,6 +186,8 @@
       clear.onclick = () => { query.value = ''; search(); query.focus(); };
       search();
     } else {
+      // The illustrated sign chart controls both its tiles and its section headings.
+      if (catalog === '/signs') return;
       const input = article.querySelector('#sq, #mq, #ltq');
       if (!input) return;
       const sync = () => {

@@ -1,0 +1,16 @@
+{
+  "from": "13a43d0ad03931ac4846fc17c6f46e4d572eff9217a6ff992604672f22f5a6ca",
+  "bytes": 41055996,
+  "sha256": "8078a15259513a5a3d59b19e385f58712d6eed23d9f1202c3e5f7c4a25dbbbcf",
+  "patchBytes": 1619060,
+  "patchSha256": "2ca08711209da94e8cce68e321214314d181a56a3b51699caf6cec43808f1726",
+  "inventory": "becffe0f71863610b90af4057ad671a333c5e690fa3c4ff313fb4e66f31b4cf5",
+  "blocks": 2065,
+  "added": 528,
+  "sheetRows": 95,
+  "encoder": "LibreDWG dxf2dwg R2000",
+  "readers": [
+    "LibreDWG dwg2dxf",
+    "LibreCAD libdxfrw"
+  ]
+}

@@ -201,3 +201,12 @@ html:has(.marking-editor[open]){overflow:hidden}
 #library-home .whole-libraries th,#library-home .whole-libraries td{text-align:left;vertical-align:middle;padding:8px 10px;border-bottom:1px solid var(--line)}
 @media (max-width:640px){#library-home .whole-libraries td:nth-child(2),#library-home .whole-libraries th:nth-child(2){display:none}}
 #library-home .whole-libraries strong{display:inline;font-size:inherit;margin:0}
+/* Shared elevation and keyboard feedback across the library. */
+.library header.header{box-shadow:0 2px 8px #00242e06}
+#library-home .collections a,#library-home .whole-libraries{box-shadow:0 1px 2px #00242e06,0 3px 12px #00242e05}
+#library-home .collections a:hover{box-shadow:0 4px 14px #00242e0e;border-color:#91b5ad}
+#library-home .dynamic-feature .eyebrow{color:#bce7d9}
+#library-home .dynamic-feature a:hover{background:#ffffff20}
+#library-home button:hover,#library-home section a:first-of-type:hover,#library-bar nav a:nth-child(4):hover,#access button:hover{background:#003e36}
+:is(#access,#library-home,#library-bar,.collections-nav) :is(button,a,input):focus-visible{outline:3px solid #4aa594;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#library-home .collections a,#library-bar nav a,#library-home button{transition:box-shadow .16s,background-color .16s,border-color .16s}}

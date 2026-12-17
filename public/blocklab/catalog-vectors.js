@@ -446,7 +446,8 @@ export function compileSign(fragment, units, cellScale) {
   const unit=units==='in'?1/12:1, paths=[];
   for (const record of tagsByEntity(fragment)) {
     if (number(record.tags,60,0)) continue;
-    if (number(record.tags,62,7)!==7 || first(record.tags,420)!=null) {
+    // ByBlock (0) inherits the same foreground as ACI 7 in a legend cell.
+    if (![0,7].includes(number(record.tags,62,7)) || first(record.tags,420)!=null) {
       throw Error('Unexpected color in a monochrome catalog sign.');
     }
     const {commands,xSign,paint}=signPath(record);

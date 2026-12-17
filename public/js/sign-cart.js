@@ -16,7 +16,7 @@
   }
   const layoutKey='sss-sign-legend-layout-v1', fields={title:pick('data-layout-title'),columns:pick('data-layout-columns'),
     rows:pick('data-layout-rows'),page:pick('data-layout-page'),cellScale:pick('data-layout-scale')};
-  const whole=(v,lo,hi,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;};
+  const whole=(v,lo,hi,d)=>{if(v==='')return d;const n=Math.round(Number(v));return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):d;};
   // One layout drives the preview, the DWG legend tables and the PDF chart.
   function layout(){
     return {title:(fields.title?.value||'').trim(),columns:whole(fields.columns?.value,1,8,2),rows:whole(fields.rows?.value,1,24,14),
@@ -31,6 +31,10 @@
     nodes.get(id).push(input);
   }
   let groups=[],selected=new Set(),catalog,catalogRequest,busy=false,persistent=true,tableIndex=0,prepared=null;
+  let undoState, search, results, target, undo, fit, retry, total, previewTitle, previewCount, searchIndex;
+  let lastGrid,activeResult=-1;
+  const setUndo=state=>{undoState=state;if(undo)undo.hidden=!state;};
+  const remember=()=>setUndo({list:stored(),tableIndex});
   function clearPrepared(){
     if(prepared)URL.revokeObjectURL(prepared.url);
     prepared=null;
@@ -46,7 +50,7 @@
   const selectionSignature=(list,settings)=>JSON.stringify({groups:list,layout:settings});
   const idsOf=group=>group.records.map(r=>typeof r==='string'?r:r?.id).filter(id=>typeof id==='string'&&id);
   const cleaned=list=>(Array.isArray(list)?list:[]).filter(g=>g&&typeof g.sheetId==='string'&&Array.isArray(g.records))
-    .map(g=>({sheetId:g.sheetId,label:String(g.label||g.sheetId),records:[...new Set(idsOf(g))]})).filter(g=>g.records.length);
+    .map(g=>({sheetId:g.sheetId,label:g.sheetId===manual?'Sign legend':String(g.label||g.sheetId),records:[...new Set(idsOf(g))]})).filter(g=>g.records.length);
   // Every legend is kept in sign-code order (R1-1, R1-2, R1-10P, R2-1 ...), so charts are always alphabetized.
   const natural=code=>String(code).toUpperCase().match(/\d+|[^\d]+/g)||[];
   function compareCodes(a,b){
@@ -67,7 +71,7 @@
     try{
       const saved=localStorage.getItem(key);
       if(saved!==null)return cleaned(JSON.parse(saved));
-      return cleaned([{sheetId:manual,label:'Manual selection',records:JSON.parse(localStorage.getItem('sss-selected-sign-dwgs-v1')||'[]')}]);
+      return cleaned([{sheetId:manual,label:'Sign legend',records:JSON.parse(localStorage.getItem('sss-selected-sign-dwgs-v1')||'[]')}]);
     }catch{return cleaned(groups);}
   }
   function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
@@ -82,84 +86,259 @@
     }).then(records=>catalog=new Map(records.map(r=>[r.id,r]))).catch(error=>{catalogRequest=null;throw error;});
     return catalogRequest;
   }
+  // Hydrate the same shell in new builds and retained publication snapshots.
+  function enhanceDialog(){
+    const header=dialog.querySelector('header'),footer=dialog.querySelector('footer');
+    const workspace=dialog.querySelector('.sign-cart-workspace'),order=items.parentElement;
+    const heading=pick('data-cart-order-label'),close=pick('data-cart-close');
+    header.querySelector('h2').textContent='Sign legend';
+    total=el('span');total.className='cart-total';total.setAttribute('aria-live','polite');close.before(total);
+    header.querySelector('h2').tabIndex=-1;
+    close.textContent='×';close.setAttribute('aria-label','Close sign legend');
+    if(open.firstChild?.nodeType===3)open.firstChild.nodeValue='Review legend ';
+    const body=el('div');body.className='cart-body';workspace.before(body);
+    body.append(workspace);workspace.prepend(order);
+    const tools=el('div');tools.className='cart-list-tools';
+    heading.textContent='Selected signs';clear.textContent='Clear all';
+    undo=button('Undo','Undo last change');undo.hidden=true;undo.dataset.cartUndo='';
+    undo.addEventListener('click',()=>{
+      if(!undoState||busy)return;
+      const restore=undoState;setUndo(null);tableIndex=restore.tableIndex;search.value='';store(restore.list);search.focus();
+    });
+    tools.append(heading,undo,clear);
+    search=el('input');search.type='search';search.autocomplete='off';search.dataset.cartSearch='';
+    search.placeholder='Add by code or name';search.setAttribute('aria-label','Add by sign code or name');
+    search.setAttribute('role','combobox');search.setAttribute('aria-autocomplete','list');
+    results=el('ul');results.id='cart-search-results';results.hidden=true;results.setAttribute('role','listbox');
+    search.setAttribute('aria-controls',results.id);search.setAttribute('aria-expanded','false');
+    search.addEventListener('input',findSigns);
+    search.addEventListener('keydown',e=>{
+      if(results.hidden||e.isComposing)return;
+      if(e.key==='Escape'){e.preventDefault();search.value='';findSigns();return;}
+      if(e.key==='Enter'){e.preventDefault();addResult(results.children[activeResult]);return;}
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        chooseResult(activeResult+(e.key==='ArrowDown'?1:-1));
+      }
+    });
+    results.addEventListener('click',e=>addResult(e.target.closest('[data-add-record]')));
+    target=el('select');target.setAttribute('aria-label','Add signs to sheet');target.hidden=true;
+    target.addEventListener('change',()=>{
+      tableIndex=tablesFor(groups).findIndex(t=>t.group.sheetId===target.value);drawPreview();findSigns();
+    });
+    order.prepend(tools,target,search,results);
+    previewTitle=el('strong');previewTitle.className='legend-table-title';grid.before(previewTitle);
+    previewCount=el('span');previewCount.className='legend-page';previous.after(previewCount);
+    preview.prepend(pick('data-legend-nav'));
+    const layoutFields=pick('data-legend-layout');
+    body.append(layoutFields);fields.title.placeholder='Sign legend';
+    fit=button('Fit rows','Fit rows to the largest sheet');fit.title='Use just enough rows for the largest sheet, up to 24.';
+    fit.addEventListener('click',()=>{
+      fields.rows.value=Math.min(24,Math.max(1,...groups.map(g=>Math.ceil(g.records.length/layout().columns))));
+      updateLayout();
+    });
+    const pdfOptions=el('details');pdfOptions.className='cart-pdf-options';
+    const options=el('div');options.append(fields.page.parentElement,fields.cellScale.parentElement);
+    pdfOptions.append(el('summary','PDF settings'),options);
+    dwg.title='Each DWG cell contains an editable sign block and its code in ROMANS.';
+    layoutFields.append(fit,pdfOptions);
+    const feedback=el('div');feedback.className='cart-feedback';footer.before(feedback);
+    retry=button('Retry','Reload sign list');retry.hidden=true;retry.addEventListener('click',show);
+    feedback.append(status,retry,saveLink);
+    pdf.textContent='PDF';pdf.title='Download PDF chart';pdf.setAttribute('aria-label',pdf.title);
+    download.replaceChildren(el('span','Download sign legend '),'ZIP');
+    download.title='Download sign legend ZIP with individual DWGs, legend DWG and DXF';
+    download.setAttribute('aria-label',download.title);
+    dwg.textContent='Download DWG';
+    const hint=el('small','ZIP includes the legend, DXF and individual DWGs.');
+    footer.replaceChildren(hint,pdf,download,dwg);
+  }
+  function describe(record){
+    const detail=el('span');detail.className='cart-line-label';
+    const title=el('strong',record.code);
+    if(record.sizeLabel)title.append(el('span',record.sizeLabel));
+    detail.append(title);
+    if(record.name&&record.name!==record.code)detail.append(el('small',record.name));
+    return detail;
+  }
+
+  // Search indexes only available native blocks. Never infer a record from the
+  // card's base code: e.g. each posted speed is its own immutable drawing.
+  const compact=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+  function chooseResult(n){
+    const rows=results.querySelectorAll('[data-add-record]');
+    if(!rows.length)return;
+    rows[activeResult]?.setAttribute('aria-selected','false');
+    activeResult=Math.max(0,Math.min(rows.length-1,n));
+    const row=rows[activeResult];
+    row.setAttribute('aria-selected','true');search.setAttribute('aria-activedescendant',row.id);
+    row.scrollIntoView({block:'nearest'});
+  }
+  function findSigns(){
+    if(!search)return;
+    const query=search.value.trim().toLowerCase(),key=compact(query);
+    const speed=/^(?:(?:speed(?: *limit)?|r2-1)[ (.-]*)?(\d{1,2}) *(?:mph)?\)?$/.exec(query);
+    const speedCode=speed?'R2-1('+speed[1]+')':'';
+    pick('data-cart-order-label').textContent=query?'Matching signs':'Selected signs';
+    clear.hidden=!!query||!selected.size;
+    results.hidden=!query;items.hidden=!!query;activeResult=-1;
+    search.setAttribute('aria-expanded',String(!!query));search.removeAttribute('aria-activedescendant');
+    results.replaceChildren();
+    if(!query||!catalog)return;
+    if(!searchIndex)searchIndex=[...catalog.values()].map(r=>({
+      r,code:compact(r.code),aliases:[r.blockName,...(r.aliases||[])].filter(Boolean).map(compact),
+      words:(r.name+' '+r.code+' '+r.blockName).toLowerCase()
+    }));
+    const terms=query.split(/\s+/).filter(t=>t!=='and');
+    const ranked=[];
+    for(const entry of searchIndex){
+      const {r,code,aliases,words}=entry;
+      // Keep all posted speeds together. Base-code aliases occur on only
+      // some of the nine records and must not bias the first result.
+      const rank=r.code.toLowerCase()===query||speedCode===r.code?0:
+        key==='r21'&&/^R2-1\(\d+\)$/.test(r.code)?1:
+        code===key?2:aliases.includes(key)?3:key&&code.startsWith(key)?4:
+        terms.every(t=>words.includes(t))?5:-1;
+      if(rank>=0)ranked.push({r,rank});
+    }
+    ranked.sort((a,b)=>a.rank-b.rank||compareCodes(a.r.code,b.r.code));
+    if(ranked.length>30)pick('data-cart-order-label').textContent='Top 30 of '+ranked.length+' matches';
+    const current=new Set(groups.find(g=>g.sheetId===target.value)?.records);
+    for(const {r} of ranked.slice(0,30)){
+      const row=el('li');row.dataset.addRecord=r.id;row.id='cart-result-'+results.children.length;
+      row.setAttribute('role','option');row.setAttribute('aria-selected','false');
+      row.setAttribute('aria-disabled',String(current.has(r.id)));
+      row.append(describe(r),el('span',current.has(r.id)?'Added':'+ Add'));results.append(row);
+    }
+    if(!ranked.length)results.append(el('li','No matching DWGs. Try a different code or name.'));
+    else if(ranked.length===1||(ranked[0].rank<ranked[1].rank&&ranked[0].rank<=2))chooseResult(0);
+    results.scrollTop=0;
+  }
+  function addResult(row){
+    if(!row?.dataset.addRecord||busy)return;
+    const id=row.dataset.addRecord,list=stored(),sheetId=target.value||manual;
+    let g=list.find(group=>group.sheetId===sheetId);
+    if(!g&&sheetId===manual){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
+    if(!g||g.records.includes(id))return;
+    remember();g.records.push(id);
+    search.value='';
+    tableIndex=tablesFor(alphabetize(list)).findIndex(t=>t.group.sheetId===sheetId&&t.records.includes(id));
+    store(list);search.focus();
+    [...items.children].find(li=>li.dataset.group===sheetId&&li.dataset.recordId===id)?.scrollIntoView({block:'nearest'});
+  }
+
   function tablesFor(list){
-    const tables=[];
+    const tables=[],size=perTable();
     for(const group of list){
-      const size=perTable();
       for(let i=0;i<group.records.length;i+=size)tables.push({group,records:group.records.slice(i,i+size),number:1+i/size,total:Math.ceil(group.records.length/size)});
     }
     return tables;
   }
   function drawPreview(){
     const tables=tablesFor(groups);
-    preview.hidden=!tables.length;if(!tables.length){grid.replaceChildren();return;}
+    preview.hidden=!tables.length;
+    if(!tables.length||!catalog){grid.replaceChildren();lastGrid=null;preview.hidden=true;return;}
     tableIndex=Math.max(0,Math.min(tables.length-1,tableIndex));
-    const t=tables[tableIndex], fragment=document.createDocumentFragment();
-    const l=layout();grid.style.gridTemplateColumns='repeat('+l.columns+',minmax(0,1fr))';
-    caption.textContent=(l.title||(t.group.sheetId===manual?'Sign legend':t.group.label))+' · Table '+t.number+' of '+t.total+' · '+l.columns+' × '+l.rows;
+    const t=tables[tableIndex],l=layout(),label=t.group.label;
+    if(target&&target.value!==t.group.sheetId){target.value=t.group.sheetId;findSigns();}
+    const title=l.title||label;
+    if(previewTitle)previewTitle.textContent=title.toUpperCase()+(t.total>1?' ('+t.number+' OF '+t.total+')':'');
+    if(previewCount)previewCount.textContent=(tableIndex+1)+' / '+tables.length;
+    caption.textContent=(t.group.sheetId===manual?'Preview':label)+' · '+l.columns+' × '+l.rows;
+    pick('data-legend-nav').hidden=tables.length===1;
+    previous.disabled=tableIndex===0;next.disabled=tableIndex===tables.length-1;
+    // Keep verified canvases attached while typing a title or preparing a file.
+    const identity=JSON.stringify([!!catalog,l.columns,l.rows,t.records]);
+    if(lastGrid===identity)return;
+    lastGrid=identity;
+    const fragment=document.createDocumentFragment();
+    grid.style.gridTemplateColumns='repeat('+l.columns+',minmax(0,1fr))';
+    grid.style.width='clamp('+(l.columns*64)+'px, 100%, '+(l.columns*84)+'px)';
     for(let i=0;i<l.columns*l.rows;i++){
       const cell=el('div');cell.dataset.legendCell=String(i+1);
       if(i<t.records.length){
         const id=t.records[i],record=catalog?.get(id);cell.dataset.recordId=id;cell.title=record?.code||id;
         if(record?.preview){const image=el('img');image.src=base+record.preview;image.alt='';cell.append(image);}
-        cell.append(el('span',record?.code||'…'));
+        cell.append(el('span',record?.code||(catalog?'Unavailable':'…')));
       }else cell.setAttribute('aria-hidden','true');
       fragment.append(cell);
     }
-    grid.replaceChildren(fragment);pick('data-legend-nav').hidden=tables.length===1;
-    previous.disabled=tableIndex===0;next.disabled=tableIndex===tables.length-1;
+    grid.replaceChildren(fragment);
+    if(grid.parentElement)grid.parentElement.scrollTop=0;
   }
   function review(){
     if(!dialog?.open)return;
     const fragment=document.createDocumentFragment();
+    if(target){
+      target.replaceChildren();
+      target.hidden=groups.length<2;
+      fields.title.placeholder=groups.length>1?'Use sheet names':(groups[0]?.label||'Sign legend');
+      for(const group of groups){
+        const option=el('option','Add to '+group.label);option.value=group.sheetId;target.append(option);
+      }
+      const n=groups.reduce((sum,g)=>sum+g.records.length,0);
+      total.textContent=n+' sign'+(n===1?'':'s')+(groups.length>1?' · '+groups.length+' sheets':'');
+      search.disabled=busy;target.disabled=busy;undo.disabled=busy;
+      fit.disabled=!selected.size;
+      const layoutFields=pick('data-legend-layout');layoutFields.hidden=!selected.size;
+      if(!n)fragment.append(el('li',catalog?'Search for a sign above or add one from the library.':'Loading signs…'));
+    }
     for(const group of groups){
       if(groups.length>1 || group.sheetId!==manual){
         const heading=el('li',group.label);heading.className='cart-sheet-heading';fragment.append(heading);
       }
-      group.records.forEach((id,index)=>{
+      group.records.forEach(id=>{
         const r=catalog?.get(id),li=el('li');
         li.dataset.group=group.sheetId;li.dataset.recordId=id;
-        const description=el('div');description.className='cart-line-label';
-        description.append(el('strong',(index+1)+'. '+(r?.code||id)),
-          el('small',r?[r.sizeLabel,r.variant].filter(Boolean).join(' · '):(catalog?'Drawing unavailable in this edition':'Loading drawing…')));
-        const controls=el('div');controls.className='cart-line-controls';
-        for(const [action,text,label,disabled] of [['remove','×','Remove',false]]){
-          const b=button(text,label+' · '+(r?.code||id)+' · '+group.label);b.setAttribute('data-cart-'+action,id);b.title=label;b.disabled=busy||disabled;controls.append(b);
-        }
-        li.append(description,controls);fragment.append(li);
+        const description=r?describe(r):el('span',catalog?id+' · Drawing unavailable':'Loading drawing…');
+        if(!r&&catalog)li.className='cart-missing';
+        const b=button('×','Remove '+(r?.code||id)+' from '+group.label);
+        b.setAttribute('data-cart-remove',id);b.title='Remove';b.disabled=busy;
+        li.append(description,b);fragment.append(li);
       });
     }
-    items.replaceChildren(fragment);drawPreview();
-    pick('data-cart-order-label').hidden=!selected.size;
-    clear.disabled=busy||!selected.size;download.disabled=busy||!selected.size||Boolean(catalog&&[...selected].some(id=>!catalog.has(id)));
+    items.replaceChildren(fragment);drawPreview();findSigns();
+    const missing=catalog&&[...selected].some(id=>!catalog.has(id));
+    clear.disabled=busy||!selected.size;
+    download.disabled=busy||!selected.size||!catalog||missing;
     if(pdf)pdf.disabled=download.disabled;
     if(dwg)dwg.disabled=download.disabled;
     const layoutFields=pick('data-legend-layout');if(layoutFields)layoutFields.disabled=busy;
-    if(!selected.size)status.textContent='No signs selected.';
+    if(missing)status.textContent='Remove unavailable drawings before exporting.';
+    if(!persistent&&!status.textContent)status.textContent='Browser storage is unavailable. Your edits will only last on this page.';
   }
   function sync(updated){
     const live=cleaned(updated),ids=new Set(live.flatMap(g=>g.records));
-    if(prepared&&selectionSignature(live,layout())!==prepared.selection)clearPrepared();
+    if(prepared&&selectionSignature(live,layout())!==prepared.selection){
+      clearPrepared();
+      if(status)status.textContent='';
+    }
     const manualIds=new Set(live.find(g=>g.sheetId===manual)?.records);
     for(const id of new Set([...selected,...ids]))for(const input of nodes.get(id)||[]){
       input.checked=manualIds.has(id);input.indeterminate=ids.has(id)&&!manualIds.has(id);
-      input.title=input.indeterminate?'On an imported sheet. Edit its placement in Selected signs.':'';
+      input.title=input.indeterminate?'On an imported sheet. Edit its placement in Review legend.':'';
     }
     groups=live;selected=ids;
-    if(count){const placements=groups.reduce((s,g)=>s+g.records.length,0);count.textContent=String(placements);open.setAttribute('aria-label','Review sign legend ('+placements+' placements)');}
+    if(count){
+      const placements=groups.reduce((s,g)=>s+g.records.length,0);
+      count.textContent=String(placements);
+      open.setAttribute('aria-label','Review sign legend ('+placements+' placement'+(placements===1?'':'s')+')');
+    }
+    window.dispatchEvent(new CustomEvent('sds-legend-change',{detail:{ids:[...manualIds]}}));
     review();
   }
   function store(updated){
     const live=alphabetize(cleaned(updated));
     try{localStorage.setItem(key,JSON.stringify(live));}catch{persistent=false;}
-    sync(live);
     if(status)status.textContent=prepared?prepared.message:'';
-    if(!selected.size&&status)status.textContent='No signs selected.';
+    sync(live);
   }
   function toggle(id,on){
+    if(typeof id!=='string'||!id)return;
+    setUndo(null);
     const list=stored();
     if(on){
-      let g=list.find(x=>x.sheetId===manual);if(!g){g={sheetId:manual,label:'Manual selection',records:[]};list.unshift(g);}
+      let g=list.find(x=>x.sheetId===manual);if(!g){g={sheetId:manual,label:'Sign legend',records:[]};list.unshift(g);}
       if(!g.records.includes(id))g.records.push(id);
     }else {
       const g=list.find(x=>x.sheetId===manual);
@@ -169,8 +348,21 @@
   }
   async function show(){
     if(!dialog){location.assign(base+'/signs/?cart=1');return;}
-    status.textContent='';if(!dialog.open)dialog.showModal();review();
-    try{await options();store(stored());}catch(error){status.textContent=error.message;}
+    if(!dialog.open){
+      dialog.showModal();
+      (search||dialog.querySelector?.('header h2'))?.focus({preventScroll:true});
+    }
+    if(!busy)status.textContent=prepared?.message||'';
+    if(retry)retry.hidden=true;
+    review();
+    if(busy)return;
+    try{await options();}
+    catch{
+      status.textContent='Sign list unavailable. Check your connection and retry.';
+      if(retry)retry.hidden=false;
+      return;
+    }
+    store(stored());
   }
   async function importGroups(input,{mode='merge',open:openCart=true}={}){
     if(!['merge','replace'].includes(mode))throw Error('Choose merge or replace.');
@@ -185,35 +377,39 @@
       if(existing){existing.records=[...new Set([...existing.records,...g.records])];existing.label=g.label;}
       else list.push(g);
     }
-    tableIndex=0;store(list);if(openCart)await show();
+    setUndo(null);tableIndex=0;store(list);if(openCart)await show();
     return cleaned(groups);
   }
-  window.SSSSignCart={importGroups,getGroups:()=>cleaned(stored()),open:show};
-  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync(stored());});
-  window.addEventListener('pageshow',()=>sync(stored()));
+  if(items?.parentElement)enhanceDialog();
+  window.SSSSignCart={importGroups,toggle,getGroups:()=>cleaned(stored()),open:show};
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null){setUndo(null);sync(stored());}});
+  window.addEventListener('pageshow',e=>{if(e.persisted){setUndo(null);sync(stored());}});
   window.dispatchEvent(new Event('sss-sign-cart-ready'));
   sync(stored());if(!shell)return;
   document.addEventListener('change',e=>{const input=e.target.closest('input[data-cart-select]');if(input)toggle(input.dataset.cartSelect,input.checked);});
   open.addEventListener('click',show);pick('data-cart-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>open.focus({preventScroll:true}));
+  dialog.addEventListener('close',()=>{
+    if(search){search.value='';findSigns();}
+    const url=new URL(location.href);
+    if(url.searchParams.has('legend')||url.searchParams.has('cart')){
+      url.searchParams.delete('legend');url.searchParams.delete('cart');history.replaceState(history.state,'',url);
+    }
+    open.focus({preventScroll:true});
+  });
   previous.addEventListener('click',()=>{tableIndex--;drawPreview();});next.addEventListener('click',()=>{tableIndex++;drawPreview();});
   items.addEventListener('click',e=>{
     const b=e.target.closest('button'),row=b?.closest('li[data-group]');if(!row||busy)return;
     const list=stored(),g=list.find(x=>x.sheetId===row.dataset.group);if(!g)return;
     const current=g.records.indexOf(row.dataset.recordId);if(current<0)return;
-    const remove=b.hasAttribute('data-cart-remove'),to=current+(b.hasAttribute('data-cart-earlier')?-1:1);
-    if(remove)g.records.splice(current,1);
-    else if(to>=0 && to<g.records.length)[g.records[current],g.records[to]]=[g.records[to],g.records[current]];
-    if(!remove){
-      const size=perTable(),offset=list.slice(0,list.indexOf(g)).reduce((s,x)=>s+Math.ceil(x.records.length/size),0);
-      tableIndex=offset+Math.floor(to/size);
-    }
-    store(list);
+    remember();g.records.splice(current,1);store(list);
     const rows=[...items.querySelectorAll('li[data-group]')].filter(x=>x.dataset.group===g.sheetId);
-    const focus=rows[Math.max(0,Math.min(rows.length-1,remove?current:to))];
-    (focus?.querySelector('button:not([disabled])')||pick('data-cart-close')).focus({preventScroll:true});
+    const focus=rows[Math.min(rows.length-1,current)];
+    (focus?.querySelector('[data-cart-remove]')||undo||pick('data-cart-close')).focus({preventScroll:true});
   });
-  clear.addEventListener('click',()=>{if(!busy){tableIndex=0;store([]);}});
+  clear.addEventListener('click',()=>{
+    if(busy||!selected.size)return;
+    remember();tableIndex=0;store([]);undo?.focus();
+  });
   async function exportLegend(kind){
     if(busy||!selected.size)return;
     const snapshot=cleaned(groups),settings=layout(),selection=selectionSignature(snapshot,settings);
@@ -231,7 +427,7 @@
       const extension=kind==='pdf'?'pdf':kind==='native-dwg'?'dwg':'zip';
       const filename=fileStem(settings.title,kind==='pdf'?'SIGN-LEGEND-CHART':'LADOT-SIGN-LEGEND')+'.'+extension;
       const url=URL.createObjectURL(blob);
-      const message=filename+' is ready. If the download did not start, use the Save link below.';
+      const message='File ready. If the download did not start, use the Save link.';
       prepared={url,selection,message,kind,filename};
       saveLink.href=url;saveLink.download=filename;saveLink.textContent='Save '+filename;saveLink.hidden=false;
       // Keep the result reachable: a browser may block an automatic save after CAD generation.
@@ -244,10 +440,30 @@
   pdf?.addEventListener('click',()=>exportLegend('pdf'));
   window.addEventListener('pagehide',event=>{if(!event.persisted)clearPrepared();});
   try{const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}');for(const [k,f] of Object.entries(fields))if(f&&saved[k]!==undefined)f.value=saved[k];}catch{}
-  for(const f of Object.values(fields))f?.addEventListener('input',()=>{
+  function updateLayout(){
+    const sheet=target?.value;
     try{localStorage.setItem(layoutKey,JSON.stringify(layout()));}catch{}
-    clearPrepared();status.textContent='';tableIndex=0;drawPreview();
-  });
-  shell.hidden=false;sync(stored());
-  if(new URL(location.href).searchParams.get('cart')==='1')show();
+    clearPrepared();status.textContent='';tableIndex=Math.max(0,tablesFor(groups).findIndex(t=>t.group.sheetId===sheet));
+    drawPreview();
+  }
+  for(const [k,f] of Object.entries(fields)){
+    if(!f)continue;
+    f.addEventListener('input',updateLayout);
+    if(k==='rows'||k==='columns'){
+      f.value=layout()[k];
+      f.addEventListener('change',()=>{f.value=layout()[k];});
+    }
+  }
+  shell.hidden=false;
+  if(['cart','legend'].some(key=>new URL(location.href).searchParams.get(key)==='1')){
+    // The chart moves this shell into its dock during startup. Open the modal
+    // after that move and after any internal library prompt has closed.
+    const start=()=>{
+      const access=document.querySelector('#access[open]');
+      if(access)access.addEventListener('close',show,{once:true});
+      else show();
+    };
+    if(document.readyState==='complete')start();
+    else document.addEventListener('DOMContentLoaded',start,{once:true});
+  }
 })();

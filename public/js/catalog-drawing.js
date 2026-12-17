@@ -1,5 +1,5 @@
 // The catalog and BlockLab share one model loader, digest check and CAD plotter.
-const sources = 'img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]';
+const sources = 'img[src^="/signs/extra/"][src$="-cad.webp"],img[src^="/figs/cad-blocks/"],img[src^="/block-previews/"]';
 const paper = '#f6f5f0';
 let catalog;
 const thumbnails = new WeakMap();

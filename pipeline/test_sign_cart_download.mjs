@@ -34,7 +34,10 @@ function fixture({blocked=false,buildError=false,pending=false}={}){
   const catalog=[{id:'r1',code:'R1-1',sizeLabel:'30 × 30 in'},{id:'r2',code:'R2-1',sizeLabel:'24 × 30 in'}];
   let release;
   const waiting=pending?new Promise(resolve=>{release=resolve;}):null;
-  const window={addEventListener:(kind,fn)=>events.set(kind,fn),dispatchEvent(){},
+  const changes=[];
+  const window={addEventListener:(kind,fn)=>events.set(kind,fn),dispatchEvent(event){
+      if(event.type==='sds-legend-change')changes.push(Array.from(event.detail.ids));
+    },
     async SSSBuildSignZip(records,progress,ordered,settings,kind){
       builds.push({records,ordered,settings,kind});if(waiting)await waiting;if(buildError)throw Error('Verified source missing');
       progress(records.length,records.length);return new Blob(['verified fixture bytes']);
@@ -45,11 +48,11 @@ function fixture({blocked=false,buildError=false,pending=false}={}){
   }
   const document={querySelector:()=>shell,querySelectorAll:()=>[],addEventListener(){},
     createElement:()=>new Node(),createDocumentFragment:()=>new Node()};
-  const context=vm.createContext({window,document,URL:DownloadURL,Blob,Event,location:{href:'https://streetdesignstudio.github.io/signs/'},
+  const context=vm.createContext({window,document,URL:DownloadURL,Blob,Event,CustomEvent,location:{href:'https://streetdesignstudio.github.io/signs/'},
     localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
     fetch:async url=>{fetches.push(url);return {ok:true,json:async()=>catalog};}});
   vm.runInContext(source,context);
-  return {nodes,save,dialog,events,created,revoked,builds,fetches,release,
+  return {nodes,save,dialog,events,created,revoked,builds,fetches,release,changes,cart:window.SSSSignCart,
     click:kind=>nodes[kind==='zip'?'data-cart-download':kind==='native-dwg'?'data-cart-dwg':'data-cart-pdf'].emit('click'),
     select(id){storage.set('sss-sign-legends-v2',JSON.stringify(groups(id)));events.get('storage')({key:'sss-sign-legends-v2'});}};
 }
@@ -92,4 +95,39 @@ test('a selection changed during generation is rejected before any automatic sav
   const f=fixture({pending:true});const work=f.click('zip');await Promise.resolve();await Promise.resolve();
   f.select('r2');f.release();await work;
   assert.equal(f.save.clicks,0);assert.equal(f.created.length,0);assert.match(f.nodes['data-cart-status'].textContent,/selection changed/);
+});
+
+test('catalog toggles publish manual IDs and preserve duplicate placements on imported sheets',async()=>{
+  const f=fixture();
+  assert.deepEqual(f.changes.at(-1),['r1']);
+  await f.cart.importGroups([{sheetId:'S1',label:'SS-1',records:['r1']}],{open:false});
+  f.cart.toggle('r2',true);
+  f.cart.toggle('r2',true);
+  assert.deepEqual(f.changes.at(-1),['r1','r2']);
+  f.cart.toggle('r1',false);
+  assert.deepEqual(f.changes.at(-1),['r2']);
+  await f.click('native-dwg');
+  const [manual,sheet]=f.builds[0].ordered;
+  assert.equal(manual.label,'Sign legend');
+  assert.equal(manual.records.length,1);
+  assert.equal(manual.records[0].id,'r2');
+  assert.equal(sheet.label,'SS-1');
+  assert.equal(sheet.records[0].id,'r1');
+  f.select('r1');
+  assert.deepEqual(f.changes.at(-1),['r1']);
+});
+
+test('clearing and editing layout both invalidate a prepared export',async()=>{
+  const f=fixture();
+  await f.click('native-dwg');
+  const rows=f.nodes['data-layout-rows'];
+  rows.value='3';await rows.emit('input');
+  assert.equal(f.save.hidden,true);
+  await f.click('zip');
+  assert.equal(f.builds[1].settings.rows,3);
+  await f.nodes['data-cart-clear'].emit('click');
+  assert.deepEqual(f.changes.at(-1),[]);
+  assert.equal(f.save.hidden,true);
+  assert.equal(f.cart.getGroups().length,0);
+  assert.equal(f.revoked.length,2);
 });

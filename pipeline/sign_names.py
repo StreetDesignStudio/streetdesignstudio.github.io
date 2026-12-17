@@ -220,7 +220,7 @@ _WORDS = [
 def group(name):
     """The sign type a designer looks for, from the sign's name. Every sign has one; there is no catch-all."""
     n = name.upper()
-    if re.match(r'(W2[0-3]|CW|G20)', n):
+    if re.match(r'(W2[0-3]|CW|C\d|G20)', n):
         return 'Temporary traffic control'
     for prefix, kind in [('OM', 'Object markers'), ('SR', 'School'), ('SW', 'School'), ('SC', 'School'), ('S', 'School'),
                          ('EM', 'Guide and route markers'), ('R', 'Regulatory'), ('W', 'Warning'),

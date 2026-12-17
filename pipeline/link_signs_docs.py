@@ -1,7 +1,7 @@
 """Link every sign code (federal and (CA)) in document readers and drawing pages to the Sign Library with hover previews."""
 import glob, json, re
 idx = json.load(open("public/data/signs-index.json"))
-RX = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[RWSDMGEI])\d{1,3}[A-Za-z]?(?:-\d{1,3}[A-Za-z]{0,4})?(?:\(CA\))?)(?![A-Za-z0-9])")
+RX = re.compile(r"(?<![A-Za-z0-9-])((?:OM|SR|SW|SG|SC|CW|[CRWSDMGEI])\d{1,3}[A-Za-z]{0,2}(?:-\d{1,3}[A-Za-z]{0,4})?(?:\(CA\))?)(?![A-Za-z0-9])")
 dirs = ["ladot", "burbank", "pasadena", "details", "fhwa", "ada", "topics"]
 n = 0
 for d in dirs:
