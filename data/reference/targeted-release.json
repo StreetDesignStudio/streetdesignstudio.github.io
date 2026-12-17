@@ -1,108 +1,64 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "65634d93f7d8c6eaab0dc409207a2f15f098096e",
-  "purpose": "Add drafting kits and sign schedule CAD output, repair command state and link verified municipal templates",
+  "baseline_commit": "e1c2da90c6ef76ab1b0e52ec7ec837aedaa9e5fd",
+  "purpose": "Add Washington CAD sources, FHWA outlines, command preflight and shared navigation icons",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "481feb938b769b093d6b3bf191e3e6f5c70ff555667fc632f0a02d266c5a096d",
-      "after": "822495eb949592cb32c52767111b206bf51a378e6e8bd4b062adc4dd7c732029"
+      "before": "822495eb949592cb32c52767111b206bf51a378e6e8bd4b062adc4dd7c732029",
+      "after": "54ddcb0770236863915570063dcf0af44e08389ae03851f2462e9d37f3a5d3d3"
     },
     "data/reference/targeted-release.json": {
-      "before": "843fc615fcf011193797c51a282fdbabfb79afc1eb610d41648563cb75627ccb",
+      "before": "b435f78908aa42bfd593d57722ff8cb7fd02bca0b6d0c474dcc586dcfec40213",
       "after": "$manifest"
     },
-    "pipeline/test_lisp_kits.mjs": {
+    "pipeline/README-runtime.md": {
       "before": null,
-      "after": "24c8705fa91dbba72732ee0f98010f2c8ef51c1ad1691588f0cff95579cedffd"
+      "after": "d48e446e30174f80d7379816065eeae0ce2dd4fed87c12ed5777b2f060f2e69e"
     },
-    "pipeline/test_sds_autolisp_runtime.py": {
+    "pipeline/check_sds_runtime_logs.py": {
       "before": null,
-      "after": "eb479469bd2db29211d88f83dc02f6f37818d99a1293d31b46ec649f6cd0fb9f"
+      "after": "856b2b7b7401db46116562eeb6a6a7a01097e15fd59f1735ae8bdf3dea424002"
+    },
+    "pipeline/sds_runtime_acceptance.lsp": {
+      "before": null,
+      "after": "819868f4afd9f0bf2ca8501e4af64e8fddfaed8d9969acc1cbb4c997a9311615"
+    },
+    "pipeline/test_lisp_kits.mjs": {
+      "before": "24c8705fa91dbba72732ee0f98010f2c8ef51c1ad1691588f0cff95579cedffd",
+      "after": "11eb76704e83f33eb410b117ea852449a8a0929b80cb984e2562dc377e9c1341"
     },
     "pipeline/test_sign_project.mjs": {
-      "before": null,
-      "after": "569e4a89a22699922e8c0d05e27ea204c3c86c6349c61be6e9ccb443132204a2"
+      "before": "569e4a89a22699922e8c0d05e27ea204c3c86c6349c61be6e9ccb443132204a2",
+      "after": "8bfe45b6a1a318093bf52f07a56e892e91637e67f43b0d883cb96624439ef656"
     },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "713e6b177f60862bf41556b17732d0038868faea062c0be84a143d97ed79ef28",
-      "after": "fcaf9d30b6b37f7287d6bc28de33a174c201a4398a7407c6ca5c9bfa791ae244"
-    },
-    "public/downloads/autolisp/EASYEDIT.lsp": {
-      "before": "93e6a03224c632fd176941049541701ff219e6f07475770ad1198919d48730b3",
-      "after": "8284f84447f94aa046c67395871b1dbcfa5c3664fb56179ca4e1ec6ae4c0514b"
-    },
-    "public/downloads/autolisp/EASYEDIT.zip": {
-      "before": "09d2b178c2940edf1e1d21ccd9d6ffb203376044187b24d3d9463b3a865cbff1",
-      "after": "e32888c3171048d0c70f3695711597035238b7c9efc67eaed33df951dea09b00"
-    },
-    "public/downloads/autolisp/EASYSELECT.lsp": {
-      "before": "560259920d812efeeeae905f3b611a81fda1bb5f25a3cf7de7fd1cb5d60d34e8",
-      "after": "270d43acf8d8c4a4b2b9d3d4e9654d64e9438a737e58872377b5f5f2bd0fdee5"
-    },
-    "public/downloads/autolisp/EASYSELECT.zip": {
-      "before": "0c61abdc90bbb89cae8e266b97fd49de6edef4c7317174bfdfbc4fd52d00d37e",
-      "after": "94478eb33eb79c8abbe37866eecaaff68d163d1a1086f8e42b529a3d42f353ab"
-    },
-    "public/downloads/autolisp/EASYTEXT.lsp": {
-      "before": "2ba6e4e66ad3d29f57aedec0bfc43fea6013f86597d3e7b818c0c75bc07ee18b",
-      "after": "7e24631e58ee8663c4fd0f1a85861ead51dba830dee706b9631ff85f9e4d51d9"
-    },
-    "public/downloads/autolisp/EASYTEXT.zip": {
-      "before": "6d29ad26ee99bef3f4c36bd7b1667bcd5ab15d6c20e96f19a31bedd4f4ca28e0",
-      "after": "60a9f309f3259ce27b687dbeeea73c832ed13eaa31103af73c624ab19a2340f5"
-    },
-    "public/downloads/autolisp/EASYWORKFLOW.lsp": {
-      "before": "dc37559ef7ba6da9a34c1d08048b197a71d5d57851bee5c402ac5cf665bff4ea",
-      "after": "e3984a0759989e3a88fbb153b5353e94c6a86fbff5c36122670ab1e57494cd7f"
-    },
-    "public/downloads/autolisp/EASYWORKFLOW.zip": {
-      "before": "32772a659645051efc855d48570852ce7c0926195da189ae44d8caeb876dbfdf",
-      "after": "34f9b6f0a846bea33882d4562e0a7863c025f925a041d45848cf1362a86e8c63"
-    },
-    "public/downloads/autolisp/commands/COPYINPLACE.lsp": {
-      "before": "03d5272c14fa35a118bf12a24f7f6857c6233a4997c55ab9bde17d55d7d345e7",
-      "after": "fdad52bb8a42558696ebede2110dea69eb2b856882a60353a7d5ccd89b0cd073"
-    },
-    "public/downloads/autolisp/commands/LAYCB.lsp": {
-      "before": "8c76a661369c4685395fe2d838389a46bae3f6b6f0806164104625d11a04d780",
-      "after": "477b88860362747efb112c8191cad1a2a340d8183756295d9a481fc6a79344f6"
-    },
-    "public/downloads/autolisp/commands/LISPY.lsp": {
-      "before": "fc05a5ad5375c3fee74304d13380205f70f66808c315c2277e732d5d767a544c",
-      "after": "9fade7117872a75ec4b4df0c3a4c1c73298546f670b34c4f795fbbfcc6f1d093"
-    },
-    "public/downloads/autolisp/commands/TEXTFLIP.lsp": {
-      "before": "a759c0ddfc61f442a5520ae38b92ebd03c72988f90bb17a309ece057c96e0304",
-      "after": "cd1bf358cc92c9eabac311488da86502f6bc309175112dcf403dfcf31cf7d57e"
+    "public/js/library.css": {
+      "before": "5efe8cae40f49b1a02b57ba44b168ee71ead875fc54231d4fd1107ed85380d2b",
+      "after": "abdfc82ab6c7023633a4f9138ac7f535db7bb1e73b888f2c7de751239923629d"
     },
     "public/js/library.js": {
-      "before": "3e1571389206177ac13a7bc603dd0b52bb3574c7ed411ef6f78b60624b06f6f9",
-      "after": "09a8fb9e1972522c01e079cf954e729e045bfb72886cc733603896e8dcf3f190"
+      "before": "09a8fb9e1972522c01e079cf954e729e045bfb72886cc733603896e8dcf3f190",
+      "after": "f707532355b8d27a7a7fd6ec084f649c0c8702fe9c954523f280e89f2b9deba3"
     },
     "public/js/sds-autolisp.css": {
-      "before": "0dafcb03e829c6f9673c9f5d397e3cbe905aecc9fe2957cba597d2526182fdb6",
-      "after": "da8bdac7bacf0351fa3a99fa66562215721a3616d2b6bdf395b688643b774d38"
+      "before": "da8bdac7bacf0351fa3a99fa66562215721a3616d2b6bdf395b688643b774d38",
+      "after": "3f88a0ee61fc3a9221272f560ce21b68058d193eb13a59ee36333484bf87aa6d"
     },
     "public/js/sds-autolisp.js": {
-      "before": "bfeabc79cf38831de73026f746b5f7cb7d55f64d2840405442394cc880af5319",
-      "after": "dff461f85ab5e78bda7659fbfc2c49872a83453f57ef714a7d01257ad31f1f46"
-    },
-    "public/js/sign-editor.css": {
-      "before": "494e2d75add83abbbe0e6100b1f83a9ba39504dec1b4ead69a4abaf2433e8778",
-      "after": "ecd831cec6cb337aa2cca8b1e72aef12b2683a787e4219d3d75fc4f74a6f8133"
+      "before": "dff461f85ab5e78bda7659fbfc2c49872a83453f57ef714a7d01257ad31f1f46",
+      "after": "e1eb356fc71fef720e804aee8413810b51b0a940ab2a1e8129dee0779729a602"
     },
     "public/js/sign-editor.js": {
-      "before": "85878329a9438f16111fed9dc1ba3eb95a265843116847b8fead7a9830a94a7e",
-      "after": "2ff698fce048f15017a89db21085417b3b104d77f31f6335f74015a68faea72b"
+      "before": "2ff698fce048f15017a89db21085417b3b104d77f31f6335f74015a68faea72b",
+      "after": "2bf8a0b3f54494663d05c840c3b647e41a77c0bdb8184dfc2e014bc85d23c6f3"
     },
     "public/js/west-index.json": {
-      "before": "4e7158279fee4ebbae36620e509c6334c80f0d4e3f1ff9c47da8a8aafe47fa99",
-      "after": "398f5ddf97741d0adb5131da621ebbab5e3de05b3f8e6f3dbde47c015f2a9631"
+      "before": "398f5ddf97741d0adb5131da621ebbab5e3de05b3f8e6f3dbde47c015f2a9631",
+      "after": "ac458aa27d1163427d1f538357bb2d5edcff2f5855484257150fc34b2d73a12d"
     },
     "public/js/west.js": {
-      "before": "a57aa4b8ef8bdec55b61c34266912014f76a7463ddcee2040d53ff087a84bcef",
-      "after": "c22598f6d3c74d9b553657dda439e70c4311e340d40e714ffbf117e0a41fb5e9"
+      "before": "c22598f6d3c74d9b553657dda439e70c4311e340d40e714ffbf117e0a41fb5e9",
+      "after": "e06d873eeef933398a0c3518338391e75001369da41a1ed4961150fe2d1c3865"
     }
   },
   "source_inputs": {},
@@ -110,23 +66,10 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYEDIT.lsp",
-        "public/downloads/autolisp/EASYEDIT.zip",
-        "public/downloads/autolisp/EASYSELECT.lsp",
-        "public/downloads/autolisp/EASYSELECT.zip",
-        "public/downloads/autolisp/EASYTEXT.lsp",
-        "public/downloads/autolisp/EASYTEXT.zip",
-        "public/downloads/autolisp/EASYWORKFLOW.lsp",
-        "public/downloads/autolisp/EASYWORKFLOW.zip",
-        "public/downloads/autolisp/commands/COPYINPLACE.lsp",
-        "public/downloads/autolisp/commands/LAYCB.lsp",
-        "public/downloads/autolisp/commands/LISPY.lsp",
-        "public/downloads/autolisp/commands/TEXTFLIP.lsp",
+        "public/js/library.css",
         "public/js/library.js",
         "public/js/sds-autolisp.css",
         "public/js/sds-autolisp.js",
-        "public/js/sign-editor.css",
         "public/js/sign-editor.js",
         "public/js/west-index.json",
         "public/js/west.js"
@@ -137,5 +80,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "6194970cdb1a733f11600dba0ba87c8fe2086fe01ddf5a9047d108221747993b"
+  "checksum": "6a4fef8bf300b1c38615d9fd69cffc68c71d878e9fbb8b45211c42df31285f15"
 }

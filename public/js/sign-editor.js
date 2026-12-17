@@ -17,7 +17,7 @@
     '<label>Current panel<select data-picker></select></label><div class="se-panel-fields"><label>Panel name<input data-panel-name maxlength="80" value="Panel 1" required></label><label>Quantity<input data-quantity type="number" min="1" max="9999" step="1" value="1" required></label></div>'+
     '<p data-totals aria-live="polite"></p><div class="se-buttons"><button data-duplicate>Add a copy</button><button data-remove>Remove</button><button data-undo hidden>Undo removal</button><button data-csv>Schedule CSV</button></div>'+
     '<p>Edits update the selected panel. Add a copy for a new design. Areas use full width × height. Save project includes every row.</p>'+
-    '<div class="se-set"><strong>All panels in one drawing</strong><p>One face per row, in inches. Panel names and counts are on P-SIGN-TITL. CAD uses editable ROMANS text.</p><div class="se-buttons"><button data-set="dwg">Project DWG</button><button data-set="dxf">Project DXF</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div></details>'+
+    '<div class="se-set"><strong>All panels in one drawing</strong><p>One face per row, in inches. Panel names and counts are on P-SIGN-TITL. Choose the CAD lettering below.</p><div class="se-buttons"><button data-set="dwg">Project DWG</button><button data-set="dxf">Project DXF</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div><label><input type="checkbox" data-contours> Preserve FHWA letter shapes in CAD</label><p>Applies to single panels and project drawings. FHWA letters become closed, unfilled polylines. Other lettering stays editable ROMANS text.</p></details>'+
     '<details><summary>Layout and lettering</summary><div class="se-grid">'+
     '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
     '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
@@ -25,7 +25,7 @@
     '<label>Colors<select data-color></select></label>'+
     '<label>Lettering<select data-font><option value="700">Arial bold</option><option value="400">Arial regular</option><optgroup label="FHWA Standard Alphabets"><option value="B">Series B</option><option value="C">Series C</option><option value="D">Series D</option><option value="E">Series E</option><option value="EM">E Modified</option><option value="F">Series F</option></optgroup></select></label>'+
     '<label>Text size<input type="range" min="55" max="100" data-scale></label>'+
-    '<p class="se-wide" data-letter-note hidden><a href="https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf" target="_blank" rel="noopener">FHWA letterforms</a> in SVG and print. Spacing is approximate. Time ranges use hyphens. CAD keeps editable ROMANS text.<button data-retry hidden>Retry lettering</button></p><label>Edge margin (%)<input type="number" min="6" max="30" step="0.5" data-margin></label><label>Line spacing (%)<input type="number" min="50" max="100" step="5" data-spacing></label><label>Corner radius (in)<input type="number" data-radius min="0" max="12" step="0.25"></label><label><input type="checkbox" data-border> Inner border</label><label><input type="checkbox" data-caps> Uppercase</label>'+
+    '<p class="se-wide" data-letter-note hidden><a href="https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf" target="_blank" rel="noopener">FHWA letterforms</a> in SVG and print. Spacing is approximate. Time ranges use hyphens. To keep these shapes in CAD, turn on Preserve FHWA letter shapes in Panel schedule.<button data-retry hidden>Retry lettering</button></p><label>Edge margin (%)<input type="number" min="6" max="30" step="0.5" data-margin></label><label>Line spacing (%)<input type="number" min="50" max="100" step="5" data-spacing></label><label>Corner radius (in)<input type="number" data-radius min="0" max="12" step="0.25"></label><label><input type="checkbox" data-border> Inner border</label><label><input type="checkbox" data-caps> Uppercase</label>'+
     '</div></details><details><summary>Adjust individual lines</summary><div data-lines></div></details>'+
     '<details><summary>Review and print</summary><label><input type="checkbox" data-dims> Show panel dimensions</label>'+
     '<p>Dimensions appear in the preview only. Print at actual size with no scaling. Check the one-inch rule.</p>'+
@@ -170,7 +170,8 @@
       transform:'translate('+(left-minX*k)+' '+(y-(minY+maxY)*k/2)+') scale('+k+')'});
     for(const [x,path] of letters)group.append(node('path',{d:path,transform:'translate('+x+' 0)'}));
     svg.append(group);
-    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width)};
+    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width),
+      contours:field('contours').checked?{letters,k,x:left-minX*k,y:y-(minY+maxY)*k/2}:null};
   }
   function render(){
     const s=save(), w=Number(s.width), h=Number(s.height);
@@ -209,7 +210,7 @@
       !w||!h||!field('width').validity.valid||!field('height').validity.valid?'Use 6–144 inches in quarter-inch steps.':'';
     field('print').disabled=field('save').disabled=Boolean(problem);
     for(const b of buttons)b.disabled=busy||Boolean(problem);
-    if(!busy)status.textContent=problem||(outlineMode?'FHWA outlines in SVG and print. CAD uses editable ROMANS.':'CAD uses editable text and outlines. Fonts may differ.');
+    if(!busy)status.textContent=problem||(outlineMode?(field('contours').checked?'FHWA contours in CAD, SVG and print.':'FHWA outlines in SVG and print. CAD uses editable ROMANS.'):'CAD uses editable text and outlines. Fonts may differ.');
     stage.replaceChildren();stage.classList.remove('se-measured');
     field('size').textContent='';
     design=null;
@@ -284,6 +285,29 @@
       if(escaped.length>250)throw Error('Shorten the text for CAD export.');
       return escaped;
     };
+    // Each sampled SVG subpath becomes its own closed loop, including counters.
+    // Apply the same translation and scale as plotLetters before flipping Y.
+    let vertices=0;
+    function letterLoops({letters,k,x,y},x0,y0,h){
+      let result='';
+      for(const [pen,path] of letters){
+        if(!/^(M-?\d+,-?\d+( -?\d+,-?\d+){2,}Z)+$/.test(path))throw Error('Invalid FHWA contour.');
+        for(const loop of path.slice(1,-1).split('ZM')){
+          // Closed LWPOLYLINE supplies the final edge. Repeating its origin
+          // or any adjacent sample would add a zero-length CAD segment.
+          const points=loop.split(' ').filter((p,i,list)=>!i||p!==list[i-1]);
+          if(points.at(-1)===points[0])points.pop();
+          if(points.length<3)throw Error('Invalid FHWA contour.');
+          vertices+=points.length;
+          if(vertices>300000)throw Error('Too many letter vertices. Split this set or choose editable CAD text.');
+          result+=entity('LWPOLYLINE','P-SIGN-TEXT','AcDbPolyline',90,points.length,70,1,...points.flatMap(point=>{
+            const [u,v]=point.split(',').map(Number);
+            return [10,x0+x+(pen+u)*k,20,y0+h-(y+v*k)];
+          }));
+        }
+      }
+      return result;
+    }
     let model='';
     faces.forEach(({w,h,inset,rows,radius,label},i)=>{
       const x0=i%columns*cellWidth,y0=Math.floor(i/columns)*cellHeight+(sheet?6:0);
@@ -295,6 +319,10 @@
       };
       model+=outline(0)+(inset?outline(inset):'');
       for(const row of rows){
+        if(row.contours){
+          model+=letterLoops(row.contours,x0,y0,h);
+          continue;
+        }
         const value=encode(row.value);
         const base=round(y0+row.y-row.height/2);
         model+=entity('TEXT','P-SIGN-TEXT','AcDbText',10,round(x0+row.left),20,base,30,0,40,row.height,1,value,7,'ROMANS',72,5,11,round(x0+row.left+row.width),21,base,31,0,100,'AcDbText',73,0);
@@ -312,16 +340,19 @@
     });
   }
   const projectButtons=[...dialog.querySelectorAll('[data-set]')];
+  let staging=false;
   function projectFaces(){
     // Reuse the actual preview geometry without committing temporary switches.
     const original=active, savedDrafts=new Map(drafts);
     try{
+      staging=true;
       return collection.map((entry,i)=>{
         activate(i);
         if(!design)throw Error('Panel '+(i+1)+': '+stage.textContent);
         return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  CONCEPT'};
       });
     }finally{
+      staging=false;
       activate(original);
       for(const [key,draft] of savedDrafts)drafts.set(key,draft);
     }
@@ -354,7 +385,7 @@
       setTimeout(()=>URL.revokeObjectURL(url),60000);
       status.textContent='Prepared '+anchor.download;
     }catch(error){
-      status.textContent=error.message.includes('Shorten')?error.message:'Export failed. Retry or use '+(format==='dwg'?'DXF':'SVG')+'.';
+      status.textContent=/^(Shorten|Too many letter|Invalid FHWA)/.test(error.message)?error.message:'Export failed. Retry or use '+(format==='dwg'?'DXF':'SVG')+'.';
     }finally{
       busy=false;
       projectButtons.forEach(b=>b.disabled=field('save').disabled);
@@ -375,6 +406,7 @@
   const faceArea=entry=>Number(entry.settings.width)*Number(entry.settings.height)/144;
   const area=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   function summary(){
+    if(staging)return;
     const saved={name:panelName.value,quantity:Number(quantity.value),type:type.value,settings:save()};
     collection[active]=saved;
     const valid=Boolean(design&&saved.name.trim()&&saved.quantity&&quantity.validity.valid);
@@ -449,7 +481,7 @@
     status.textContent='Prepared panel schedule CSV.';
   };
   field('save').onclick=()=>{
-    const project=JSON.stringify({format:'SDS-sign-v2',active,panels:collection});
+    const project=JSON.stringify({format:'SDS-sign-v2',active,panels:collection,contours:field('contours').checked});
     saveFile(project,'application/json','SDS-sign-project.json');
     status.textContent='Project saved. Use Open to edit all panels again.';
   };
@@ -533,6 +565,7 @@
       if(!Array.isArray(panels)||!Number.isInteger(selected)||!panels[selected])throw Error();
       // Validate the complete collection before replacing any live draft.
       const parsed=panels.map(validatePanel);
+      field('contours').checked=project.contours===true;
       collection=parsed;removed=null;activate(selected);
       field('schedule').open=parsed.length>1;
       status.textContent='Opened '+file.name;
@@ -547,6 +580,7 @@
     stage.style.setProperty('--se-h',height*k+'px');
   }
   new ResizeObserver(measureGuides).observe(stage);
+  field('contours').onchange=render;
   field('dims').onchange=render;
   field('print').onclick=()=>{
     if(!design)return;

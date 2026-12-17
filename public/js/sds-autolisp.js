@@ -29,6 +29,44 @@
   if (guide) count.after(guide);
   // Each entry uses its own footer. An alternate may precede its parent's footer.
   const catalog = new Map();
+  // The standalone sources declare the same Windows host. These notes are
+  // checked against the actual LSPs in test_lisp_kits.mjs, not a runtime scan.
+  const needs = [
+    ['DCOMBO DTAPER','Optional block','Include DIM-ARROW in the drawing for end arrows. Without it the dimension still draws, but the arrows are omitted.'],
+    ['QTYBASE','Optional Excel conversion','Choose a writable folder. Desktop Excel converts the workbook to XLSX. If conversion fails, keep the XML workbook.'],
+    ['DSTTREE','Sheet set','Select a .dst file. ADODB.Stream reads it. The command tries to save a text report beside the sheet set or in the temp folder and opens it in Notepad if saved. If both folders refuse writes, read the tree at the command line.'],
+    ['LISPY','Automatic reload','Run LISPYCFG to choose a folder of trusted routines. LISPY uses Scripting.FileSystemObject to check file dates and loads matching LSP files. It skips files with unreadable timestamps.'],
+    ['CB RB','Block definitions','AutoCAD needs its version of ObjectDBX to clone a block definition. Check this component if copying fails.'],
+    ['PSCTB','Plot styles','Check that the selected CTB or STB is available and matches the drawing’s plot style mode. Tries every layout, including Model. Check the assignment and refusal counts.'],
+    ['EXPLAYALL','Layout export','Save the drawing in a writable folder. Check each EXPORTLAYOUT drawing in the Layouts subfolder. Existing file names can collide.'],
+    ['FLAYFREEZE FLAYRENAME FLAYTHAW LAYCB LQSEL VPLAYFRZ VPLAYTHW','Layer picker','The dialog needs write access to the AutoCAD temp folder (TEMPPREFIX). If the DCL file cannot be written, use Wildcard for freeze and thaw commands or preselect objects for FLAYRENAME, LQSEL and LAYCB.']
+  ].map(([names,label,text])=>({codes:names.split(' '),label,text}));
+  const preflight = document.createElement('details');
+  preflight.className = 'lp-preflight';
+  preflight.innerHTML = '<summary>Before you load · Full AutoCAD for Windows</summary><p>Every command loads Visual LISP COM support (ActiveX). Extract ZIP files first, run APPLOAD, then enter the command name. Test on a drawing copy. These requirements come from the source files. This page cannot check your installation.</p>';
+  nav.after(preflight);
+  function addNotes(parent,codes,links=false){
+    for(const {codes:names,label,text} of needs){
+      const related = names.filter(name=>codes.includes(name));
+      if(!related.length) continue;
+      const line = document.createElement('div');
+      line.className = 'lp-note';
+      const title = document.createElement('strong');
+      title.textContent = label;
+      line.append(title);
+      if(links) for(const name of related){
+        const link = document.createElement('a');
+        link.href = '#'+catalog.get(name).row.id;
+        link.textContent = name;
+        line.append(' ',link);
+      }
+      else if(codes.length>1) title.textContent += ' · '+related.join(', ');
+      const detail = document.createElement('div');
+      detail.textContent = text;
+      line.append(detail);
+      parent.append(line);
+    }
+  }
   const key = 'sds.lisp.saved.1';
   const kits = [
     ['Striping','M4 5h24M4 23h24M4 14h4m5 0h6m5 0h4','TWINOFFSET PLDASH GORE WQSEL'],
@@ -67,7 +105,11 @@
     pin.setAttribute('aria-label','Save '+code);
     link.before(pin);
     catalog.set(code,{row,link,pin});
+    const notes = document.createDocumentFragment();
+    addNotes(notes,[code]);
+    link.closest('.lisp-foot').before(notes);
   }
+  addNotes(preflight,[...catalog.keys()],true);
   try {
     const names = JSON.parse(localStorage.getItem(key)||'[]');
     if(Array.isArray(names)) for(const code of names) if(catalog.has(code)) saved.add(code);
@@ -106,6 +148,7 @@
       b.disabled = busy;
       files.append(b);
     }
+    addNotes(files,codes);
   }
   async function pack(title,codes){
     if(busy) return;

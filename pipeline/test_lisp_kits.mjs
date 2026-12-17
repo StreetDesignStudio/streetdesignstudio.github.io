@@ -1,4 +1,4 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const read = path=>readFile(new URL('../'+path,import.meta.url));
@@ -22,8 +22,41 @@ try {
   const choices = page.locator('.lp-choices button');
   await choices.first().waitFor();
   assert.equal(await page.locator('.lp-pin').count(),129);
+  const special = {
+    'DIM-ARROW':'DIM-ARROW',
+    'Excel.Application':'XML workbook',
+    'ADODB.Stream':'ADODB.Stream',
+    'Scripting.FileSystemObject':'Scripting.FileSystemObject',
+    'ObjectDBX.AxDbDocument':'ObjectDBX',
+    'PSTYLEMODE':'CTB or STB',
+    '_.EXPORTLAYOUT':'Layouts subfolder',
+    '(load_dialog':'TEMPPREFIX',
+  };
+  const dir='public/downloads/autolisp/commands/';
+  const sources=(await readdir(new URL('../'+dir,import.meta.url))).filter(f=>f.endsWith('.lsp'));
+  assert.equal(sources.length,129);
+  const notes=await page.locator('[data-lisp-row]').evaluateAll(rows=>Object.fromEntries(rows.map(r=>[
+    r.id.slice(4).toUpperCase(),r.querySelector(':scope > .lisp-body > .lp-note')?.textContent||''
+  ])));
+  const linked=await page.locator('.lp-preflight a').allTextContents();
+  assert.equal(linked.length,16);
+  for(const file of sources){
+    const code=file.slice(0,-4);
+    const src=(await read(dir+file)).toString('latin1');
+    assert.ok(src.includes('Requires full AutoCAD for Windows') && src.includes('(vl-load-com)'),code);
+    const expected=Object.entries(special).filter(([token])=>src.includes(token));
+    assert.equal(linked.includes(code),Boolean(expected.length),code);
+    assert.equal(Boolean(notes[code]),Boolean(expected.length),code);
+    for(const [,text] of expected)assert.ok(notes[code].includes(text),code+' missing '+text);
+  }
+  await page.click('.lp-preflight summary');
+  await page.click('.lp-preflight a[href="#cmd-dtaper"]');
+  await page.waitForSelector('#cmd-dtaper .lp-note');
+  await page.click('.lp-preflight summary');
+  console.log('129 host requirements and 16 preflight notes checked against source');
   for(let i=0;i<4;i++){
     await choices.nth(i).click();
+    assert.equal(await page.locator('.lp-files .lp-note').count(),[0,1,0,2][i]);
     const links=page.locator('.lp-files a');
     assert.equal(await links.count(),4);
     const [dl]=await Promise.all([page.waitForEvent('download'),page.click('.lp-files button')]);
