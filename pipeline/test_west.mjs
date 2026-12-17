@@ -148,6 +148,29 @@ try{
       eligible.slice(0,40).map(r=>r.cad.url));
     await fit(320);
   }
+  const offsets=dwgs.filter(r=>r.cad.insbase?.some(x=>Math.abs(x)>1e-9));
+  assert.ok(offsets.length>=107&&offsets.some(r=>r.cad.insunits===0));
+  assert.ok(!offsets.some(r=>r.agency==='City of Beaverton'&&r.code==='1300'));
+  await units.selectOption('offset');await count(offsets.length);
+  await page.reload();await card.first().waitFor();await count(offsets.length);
+  assert.equal(await units.inputValue(),'offset');
+  const offsetCSV=await download(reviewButton,reviewFile);
+  assert.equal(offsetCSV.split('\r\n').length,offsets.length+1);
+  for(const {cad:c} of offsets){
+    const line=offsetCSV.split('\r\n').find(s=>s.includes(c.sha256));
+    assert.ok(line.endsWith(',"'+c.insbase.join('","')+'","Off origin"'));
+  }
+  assert.equal(await card.locator('.wc-base').count(),40);
+  await agency.selectOption('King County');
+  await count(offsets.filter(r=>r.agency==='King County').length);
+  await search.fill('3-005');await count(1);
+  assert.ok((await card.locator('.wc-base').innerText()).includes('12.6019'));
+  await fit(320);
+  await card.getByRole('button',{name:'Save',exact:true}).click();
+  await click('Saved (1)');await count(1);
+  assert.ok((await download(page.getByRole('button',{name:'Export all saved'}),'SDS-agency-drawings.csv')).includes('"Off origin"'));
+  await card.getByRole('button',{name:/Saved/}).click();
+  await click('Reset');await click('DWG files');
   await units.selectOption('unchecked');await count(unchecked.length);
   assert.ok((await card.first().innerText()).includes('DWG units unchecked'));
   const checkCSV=await download(reviewButton,reviewFile);
@@ -198,8 +221,8 @@ try{
     await search.fill(r.code+' '+label);
     const match=card.filter({has:page.locator('a.wc-download[href="'+r.cad.url+'"]')});
     await match.waitFor();
-    assert.ok((await match.locator('.wc-units').innerText()).includes(label));
-    assert.equal(await match.locator('.wc-caution').count(),unit===2?0:1);
+    assert.ok((await match.locator('.wc-units:not(.wc-base)').innerText()).includes(label));
+    assert.equal(await match.locator('.wc-caution:not(.wc-base)').count(),unit===2?0:1);
     await fit(320);
   }
   await search.fill('');
@@ -282,6 +305,13 @@ try{
       assert.equal(await dlg.locator('a').first().getAttribute('href'),row.pdf||row.url);
       assert.ok(await dlg.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       if(row.cad.insunits!==undefined)assert.equal(await dlg.locator('.wc-metrics b').first().innerText(),['Unitless','Inches','Feet'][row.cad.insunits]);
+      if(row.cad.insbase)assert.ok((await dlg.innerText()).includes('Insertion base'));
+      if(row.code==='GSI-1.1 / GSI-1.2'){
+        assert.equal(await dlg.locator('.wc-metrics b').last().innerText(),'360');
+        const layouts=dlg.getByText('Paper records by layout',{exact:false});
+        await layouts.click();
+        assert.ok((await dlg.innerText()).includes('GSI-1.2 Designer Notes'));
+      }
       if(['010','SW-304','2-001'].includes(row.code))assert.ok(await dlg.locator('img').evaluate(img=>img.naturalWidth>0));
       if(row.code==='SW-100'){
         assert.ok((await dlg.innerText()).includes('No readable embedded PNG'));
