@@ -83,3 +83,9 @@
 #se-dialog .se-buttons button{font-size:13px;padding:6px}
 #se-dialog [data-totals]{font-size:14px;font-weight:600;color:#00574a;margin:5px 0}
 #se-dialog [data-panel-name]:invalid,#se-dialog [data-quantity]:invalid{border-color:#ad202e}
+#se-dialog .se-set{background:#eff7f4;padding:12px;border-radius:8px;margin-top:10px}
+#se-dialog .se-set strong{font-size:15px}
+#se-dialog #se-paste{padding-top:10px}
+#se-dialog .se-example{display:flex;flex-wrap:wrap;gap:2px;font-size:12px}
+#se-dialog .se-example span{background:white;padding:4px 6px}
+#se-dialog [data-feedback]{font-weight:600}

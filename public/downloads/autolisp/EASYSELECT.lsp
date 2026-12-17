@@ -1732,7 +1732,13 @@
   )
 )
 
-(defun c:LAYCB (/ ss n i ent lyr lyrs)
+(defun c:LAYCB (/ *error* old-cmdecho ss n i ent lyr lyrs)
+  (defun *error* (msg)
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*BREAK*")))
+      (princ (strcat "\nLAYCB error: " msg)))
+    (princ))
+  (setq old-cmdecho (getvar "CMDECHO"))
   (setvar "CMDECHO" 0)
   (setq ss (ssget "_I"))
   (cond
@@ -1756,6 +1762,7 @@
       )
     )
   )
+  (setvar "CMDECHO" old-cmdecho)
   (princ)
 )
 

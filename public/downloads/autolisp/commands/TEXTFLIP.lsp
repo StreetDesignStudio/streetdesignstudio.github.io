@@ -30,10 +30,10 @@
 (defun TXF:flip (ent / ed old new)
   (setq ed  (entget ent)
         old (TXF:get71 ed)
-        new (logxor old 4))
-  (entmod (TXF:set71 ed new))
-  (entupd ent)
-  T
+        new (boole 6 old 4))
+  (if (entmod (TXF:set71 ed new))
+    (progn (entupd ent) T)
+  )
 )
 
 (defun c:TEXTFLIP ( / *error* ss n i ent total skipped result)
@@ -57,11 +57,11 @@
       (while (< i n)
         (setq ent (ssname ss i))
         (setq result (vl-catch-all-apply 'TXF:flip (list ent)))
-        (if (vl-catch-all-error-p result)
+        (if (or (null result) (vl-catch-all-error-p result))
           (progn
             (setq skipped (1+ skipped))
             (princ (strcat "\n  Skipped entity (error: "
-                           (vl-catch-all-error-message result)
+                           (if result (vl-catch-all-error-message result) "entmod rejected edit")
                            ")  handle=" (cdr (assoc 5 (entget ent)))))
           )
           (setq total (1+ total))

@@ -35,3 +35,14 @@
   .lisp-browser .lisp-alternate-grid { padding:.25rem }
   .lisp-browser .lisp-body { padding:.7rem }
 }
+.lisp-browser .lisp-kits {margin:.75rem 0 1rem}
+.lisp-browser :is(.lp-choices,.lp-files){display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:0}
+.lisp-browser :is(.lisp-kits button,.lp-pin){display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--lp-rule);padding:.45rem .65rem;border-radius:6px;background:white;color:var(--lp-ink);font:650 .9rem/1.4 "Albert Sans",Arial,sans-serif;cursor:pointer;min-height:40px;margin:0}
+.lisp-browser .lp-choices svg{width:1.7rem;stroke:#00574a;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lisp-browser .lp-choices span{margin:0}
+.lisp-browser :is(.lp-choices button[aria-expanded=true],.lp-pin[aria-pressed=true],.lp-pin:hover,.lp-choices button:hover){background:#e2f4e7;border-color:#00574a;color:#00574a}
+.lisp-browser .lp-files{margin-top:.5rem;padding:.7rem;background:#f1f6f6;border-radius:6px;gap:.6rem 1rem}
+.lisp-browser .lp-files a{margin:0;color:#00574a;font-size:.9rem;text-underline-offset:3px;overflow-wrap:anywhere}
+.lisp-browser .lp-files button{background:#00574a;color:white}
+.lisp-browser .lp-files button:disabled{opacity:.65;cursor:wait}
+.lisp-browser .lisp-kits [role=status]{font-size:.875rem}
