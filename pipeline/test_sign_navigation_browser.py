@@ -132,6 +132,34 @@ def verify(site):
         header.get_by_role('link', name='Legend creator').click()
         page.wait_for_url('**/signs/?legend=1', wait_until='domcontentloaded')
         expect(page.locator('dialog[data-cart-dialog]:modal')).to_be_visible()
+        dialog = page.locator('dialog[data-cart-dialog]:modal')
+        outputs = dialog.locator('footer button')
+        expect(outputs).to_have_count(3)
+        expect(dialog.locator('[data-cart-dwg]')).to_be_enabled()
+        page.mouse.move(0, 0)
+        for width in (320, 390, 700, 768, 1440):
+            page.set_viewport_size({'width': width, 'height': 844})
+            assert outputs.evaluate_all('''buttons => {
+                const styles = buttons.map(button => {
+                    const s = getComputedStyle(button);
+                    return [s.backgroundColor, s.color, s.border, s.borderRadius, s.font].join('|');
+                });
+                return new Set(styles).size === 1 && buttons.every(button => {
+                    const r = button.getBoundingClientRect();
+                    return r.left >= 0 && r.right <= innerWidth && r.height >= 40 &&
+                        r.bottom <= innerHeight && button.scrollWidth <= button.clientWidth + 1;
+                });
+            }'''), ('legend exports', width)
+        for attr, suffix, signature in [('pdf','.pdf',b'%PDF'), ('dwg','.dwg',b'AC10'), ('download','.zip',b'PK')]:
+            with page.expect_download(timeout=30000) as event:
+                dialog.locator('[data-cart-' + attr + ']').click()
+            assert event.value.suggested_filename.lower().endswith(suffix)
+            assert event.value.path().read_bytes().startswith(signature)
+        with ZipFile(event.value.path()) as archive:
+            assert archive.testzip() is None
+            assert sha256(archive.read(row['file'])).hexdigest() == row['sha256']
+            assert all(any(n.endswith(ext) for n in archive.namelist()) for ext in ('.dxf', '.dwg'))
+        print('PASS matching PDF, ZIP and DWG controls, all three downloads and original sign SHA')
         assert not errors, errors[:3]
         print('PASS palette search, custom selection, folder, ZIP, DWG, thumbnail, focus and legend')
         browser.close()

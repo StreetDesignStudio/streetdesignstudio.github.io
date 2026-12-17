@@ -193,12 +193,12 @@ html.library{--lib-link:#006575;--lib-line:#cedde2;--lib-soft:#eff7f8;--lib-mute
 .art-custom svg:nth-child(2){width:16px;height:16px}
 .library .lib-tasks{margin:0!important;gap:7px}
 .library .lib-tasks a{margin:0!important}
-.library :is(:where(#library-home) form button,.lib-tasks a,.collections-nav a,.sign-library-actions>a,.lib-downloads summary,.sign-cart-shell .sign-cart-open,.cad-bulk .cad-download,.sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary,:where(#sign-filter-options)>summary,.lib-build button,.cad-find button,.cad-find summary,.cad-file-action>.cad-download,:where(#families) .family-tabs a,:where(#families) .family-tools button){
+.library :is(:where(#library-home) form button,.lib-tasks a,.collections-nav a,.sign-library-actions>a,.lib-downloads summary,.sign-cart-shell .sign-cart-open,.sign-cart-dialog footer button,.sign-import button,.cad-bulk .cad-download,.sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary,:where(#sign-filter-options)>summary,.lib-build button,.cad-find button,.cad-find summary,.cad-file-action>.cad-download,:where(#families) .family-tabs a,:where(#families) .family-tools button){
   display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;box-sizing:border-box;
   border:1px solid var(--lib-line)!important;border-radius:6px;background:white!important;color:var(--lib-link)!important;
   padding:9px 13px;box-shadow:none!important;font:650 14px/1.3 "Albert Sans",Arial,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap
 }
-.library :is(:where(#library-home) form button,.lib-tasks a,.collections-nav a,.sign-library-actions>a,.lib-downloads summary,.sign-cart-shell .sign-cart-open,.cad-bulk .cad-download,.sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary,:where(#sign-filter-options)>summary,.lib-build button,.cad-find button,.cad-find summary,.cad-file-action>.cad-download,:where(#families) .family-tabs a,:where(#families) .family-tools button):is(:hover,[aria-current]){
+.library :is(:where(#library-home) form button,.lib-tasks a,.collections-nav a,.sign-library-actions>a,.lib-downloads summary,.sign-cart-shell .sign-cart-open,.sign-cart-dialog footer button,.sign-import button,.cad-bulk .cad-download,.sign-utilities .chart-import,.sign-utilities .sign-bulk-options summary,:where(#sign-filter-options)>summary,.lib-build button,.cad-find button,.cad-find summary,.cad-file-action>.cad-download,:where(#families) .family-tabs a,:where(#families) .family-tools button):is(:hover,[aria-current]){
   background:var(--lib-soft)!important;border-color:#7bacb4!important
 }
 .library .lib-tasks a[aria-current]{box-shadow:inset 0 -2px var(--lib-link)!important}
@@ -209,7 +209,16 @@ html.library{--lib-link:#006575;--lib-line:#cedde2;--lib-soft:#eff7f8;--lib-mute
 .library main:has(.sign-dock) .section-heading p{max-width:none}
 .library .sign-dock #sfilter .sign-cart-open,.library #sfilter #sign-filter-options>summary{min-height:46px}
 .library .sign-dock .sbtns .on{background:#e1eff2;color:#064454}
-.library .sgrid .sign-choice .sign-check:not(:has(input:checked)){background:white;border-color:var(--lib-line);color:var(--lib-link)}
+/* Use color to distinguish a sign already selected for the legend. All output formats are peers. */
+.library .sign-cart-shell{--cart-green:var(--lib-link);--cart-tint:var(--lib-soft);--cart-border:var(--lib-line)}
+.library .sgrid :is(.sign-dwg,.sign-reference,.sign-check:not(:has(input:checked))){
+  background:white;border-color:var(--lib-line);color:var(--lib-link);border-radius:6px
+}
+.library .sgrid .sign-choice .sign-check:has(input:checked){background:var(--lib-link);border-color:var(--lib-link);color:white}
+.library .sgrid :is(.sign-dwg,.sign-reference,.sign-check:not(:has(input:checked))):hover{background:var(--lib-soft);border-color:#7bacb4}
+.library .sign-cart-dialog footer button:disabled,.library .sign-import button:disabled{cursor:default}
+.library .sign-import button{white-space:normal}
+.library .sign-cart-dialog footer button:focus-visible,.library .sign-import button:focus-visible{outline:3px solid #098699;outline-offset:2px}
 .library main:has(.sign-dock,.cad-library,#sds-palette) .section-heading{padding:16px 0 8px}
 .library main:has(.cad-library) .cad-store{margin:0!important}
 .library .sign-library-actions,.lib-build{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 10px!important}
@@ -317,6 +326,9 @@ html.library{--lib-link:#006575;--lib-line:#cedde2;--lib-soft:#eff7f8;--lib-mute
   .library .cad-find>button{grid-area:2/2}
   .library .cad-find .cad-filter-grid{grid-row:3}
   .library .sign-library-actions{gap:6px!important}
+  .library .sign-cart-dialog footer{display:grid;grid-template-columns:1fr 1fr 1.85fr;gap:6px}
+  .library .sign-cart-dialog footer small{grid-column:1/-1}
+  .library .sign-cart-dialog footer button{font-size:13px;padding:8px 4px;min-height:42px}
 }
 @media(max-width:365px){
   .library .sign-utilities .lib-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
