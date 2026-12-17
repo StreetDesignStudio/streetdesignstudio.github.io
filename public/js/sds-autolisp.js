@@ -34,12 +34,12 @@
   const needs = [
     ['DCOMBO DTAPER','Optional block','Include DIM-ARROW in the drawing for end arrows. Without it the dimension still draws, but the arrows are omitted.'],
     ['QTYBASE','Optional Excel conversion','Choose a writable folder. Desktop Excel converts the workbook to XLSX. If conversion fails, keep the XML workbook.'],
-    ['DSTTREE','Sheet set','Select a .dst file. ADODB.Stream reads it. The command tries to save a text report beside the sheet set or in the temp folder and opens it in Notepad.'],
-    ['LISPY','Automatic reload','Run LISPYCFG to choose a folder of trusted routines. LISPY uses Scripting.FileSystemObject to check file dates and loads matching LSP files.'],
+    ['DSTTREE','Sheet set','Select a .dst file. ADODB.Stream reads it. The command tries to save a text report beside the sheet set or in the temp folder and opens it in Notepad if saved. If both folders refuse writes, read the tree at the command line.'],
+    ['LISPY','Automatic reload','Run LISPYCFG to choose a folder of trusted routines. LISPY uses Scripting.FileSystemObject to check file dates and loads matching LSP files. It skips files with unreadable timestamps.'],
     ['CB RB','Block definitions','AutoCAD needs its version of ObjectDBX to clone a block definition. Check this component if copying fails.'],
-    ['PSCTB','Plot styles','Check that the selected CTB or STB is available and matches the drawing’s plot style mode. This changes every layout, including Model.'],
-    ['EXPLAYALL','Layout export','Save the drawing in a writable folder. EXPORTLAYOUT writes separate DWGs to a Layouts subfolder beside it.'],
-    ['FLAYFREEZE FLAYRENAME FLAYTHAW LAYCB LQSEL VPLAYFRZ VPLAYTHW','Layer picker','The dialog needs write access to the AutoCAD temp folder (TEMPPREFIX). The routine creates its own DCL file.']
+    ['PSCTB','Plot styles','Check that the selected CTB or STB is available and matches the drawing’s plot style mode. Tries every layout, including Model. Check the assignment and refusal counts.'],
+    ['EXPLAYALL','Layout export','Save the drawing in a writable folder. Check each EXPORTLAYOUT drawing in the Layouts subfolder. Existing file names can collide.'],
+    ['FLAYFREEZE FLAYRENAME FLAYTHAW LAYCB LQSEL VPLAYFRZ VPLAYTHW','Layer picker','The dialog needs write access to the AutoCAD temp folder (TEMPPREFIX). If the DCL file cannot be written, use Wildcard for freeze and thaw commands or preselect objects for FLAYRENAME, LQSEL and LAYCB.']
   ].map(([names,label,text])=>({codes:names.split(' '),label,text}));
   const preflight = document.createElement('details');
   preflight.className = 'lp-preflight';

@@ -63,7 +63,9 @@ try{
       for(const path of svg.querySelectorAll('path')){
         const matrix=svg.getScreenCTM().inverse().multiply(path.getScreenCTM());
         for(const ring of path.getAttribute('d').slice(1,-1).split('ZM')){
-          result.push(ring.split(' ').map(pair=>{
+          const samples=ring.split(' ');
+          const unique=samples.filter((point,i)=>point!==samples[(i+1)%samples.length]);
+          result.push(unique.map(pair=>{
             const [x,y]=pair.split(',').map(Number);
             const point=new DOMPoint(x,y).matrixTransform(matrix);
             return [point.x,18-point.y];
@@ -100,11 +102,14 @@ try{
     return loops;
   }
   for(const source of [setDxf,setDecoded]){
+    assert.match(source,/\$INSUNITS\s+70\s+1\s/);
     assert(source.includes('LOADING ONLY')&&!source.includes('O8 A'));
     const actual=contours(source);
     assert.equal(actual.length,expected.length);
     expected.forEach((ring,i)=>{
       assert.equal(actual[i].length,ring.length);
+      assert(actual[i].length>=3);
+      actual[i].forEach((p,j)=>assert.notDeepEqual(p,actual[i][(j+1)%ring.length]));
       ring.forEach(([x,y],j)=>assert(Math.hypot(x-actual[i][j][0],y-actual[i][j][1])<0.0001));
     });
   }

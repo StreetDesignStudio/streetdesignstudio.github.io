@@ -317,14 +317,14 @@
       document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:cssURL}));
       document.head.append(Object.assign(document.createElement('script'),{src:scriptURL}));
     }
-    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=3f88a0ee61fc','/js/sds-autolisp.js?v=f68df7af4081');
+    if(path==='/cad/autolisp/')enhance('/js/sds-autolisp.css?v=3f88a0ee61fc','/js/sds-autolisp.js?v=e1eb356fc71f');
     if(path.startsWith('/signs/')&&params.get('palette')!=='1'){
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('compare')+'Compare signs</a>');
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
-        enhance('/js/sign-editor.css?v=e2e9a6b04178','/js/sign-editor.js?v=766a406b34df');
+        enhance('/js/sign-editor.css?v=ecd831cec6cb','/js/sign-editor.js?v=2bf8a0b3f544');
         enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
       }
     }

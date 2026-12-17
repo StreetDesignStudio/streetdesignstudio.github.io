@@ -293,7 +293,11 @@
       for(const [pen,path] of letters){
         if(!/^(M-?\d+,-?\d+( -?\d+,-?\d+){2,}Z)+$/.test(path))throw Error('Invalid FHWA contour.');
         for(const loop of path.slice(1,-1).split('ZM')){
-          const points=loop.split(' ');
+          // Closed LWPOLYLINE supplies the final edge. Repeating its origin
+          // or any adjacent sample would add a zero-length CAD segment.
+          const points=loop.split(' ').filter((p,i,list)=>!i||p!==list[i-1]);
+          if(points.at(-1)===points[0])points.pop();
+          if(points.length<3)throw Error('Invalid FHWA contour.');
           vertices+=points.length;
           if(vertices>300000)throw Error('Too many letter vertices. Split this set or choose editable CAD text.');
           result+=entity('LWPOLYLINE','P-SIGN-TEXT','AcDbPolyline',90,points.length,70,1,...points.flatMap(point=>{
