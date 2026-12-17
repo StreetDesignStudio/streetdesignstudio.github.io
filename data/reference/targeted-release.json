@@ -4,6 +4,10 @@
   "baseline_commit": "61621dfb1edabd9dd373a65a4aa58de79e264b14",
   "purpose": "Restore CMDECHO and close open undo groups when six AutoLISP commands are cancelled or interrupted",
   "changes": {
+    ".github/workflows/deploy.yml": {
+      "before": "36b3e076cd43b41f57384833e6cc667bf1af7a2ad7dfd4222bcfedf2784c80a6",
+      "after": "5c479aa176ec0e9ca7e88e8016a77ce65a311c8789510c75a472bc0f6c578381"
+    },
     "data/reference/targeted-release.json": {
       "before": "39536e66dd9ef271a7bc4bd80c44d8d6c22996212d729501915b3ad3535aa33a",
       "after": "$manifest"
@@ -76,5 +80,5 @@
       ]
     }
   ],
-  "checksum": "ab1816a172ce537b0935ccd97e3008ceb2dbd31065cca068033879578b94cab7"
+  "checksum": "738cb0c1fdf73bd848cda2699a9f5f90de4dac465b499775bc1c41fd130046a4"
 }
