@@ -330,10 +330,11 @@ try{
       }
       const reference={
         '010':[13,256,0],'2-013':[18,66,6],'200':[22,358,2],'C20A(CA)':[6,2,0],
+        '735':[474,2761,2],'Document 3456':[107,42,60149],'Document 7854':[191,42,99227],
         'GSI-2A':[29,405,160],'SW-100':[18,408,677],'SW-304':[200,271,10]
       }[row.code];
       // Independent reader counts apply only to the recorded source revision.
-      if(reference&&['7d63fa43','d62bd98d','9abde6ca','5366c286','8a41af77','74961b40','e83260c5'].includes(hash.slice(0,8))){
+      if(reference&&['7d63fa43','d62bd98d','9abde6ca','5366c286','8a41af77','74961b40','e83260c5','a05c14a8','3bb9f67f','f8405b6d'].includes(hash.slice(0,8))){
         assert.deepEqual((await dlg.locator('.wc-metrics b').allTextContents()).slice(1).map(Number),reference);
       }
       console.log('PASS DWG',row.code,await dlg.locator('.wc-metrics b').allTextContents());

@@ -2,6 +2,38 @@
 import WASI from './vendor/wasi.js';
 import {File, OpenFile, PreopenDirectory} from './vendor/fs_mem.js';
 
+// LibreDWG emits DXF in many small fd_write calls. Grow capacity geometrically
+// on append but keep the file's visible length exact for WASI seek/read/stat.
+// Writes after a seek and all non-output descriptors retain vendor semantics.
+class DxfOutput extends OpenFile {
+  fd_write(data) {
+    const file=this.file, old=file.data;
+    if (!file.readonly && this.file_pos===file.size && data.byteLength) {
+      const end=old.byteLength+data.byteLength;
+      let buffer=old.buffer;
+      if (old.byteOffset || end>buffer.byteLength) {
+        const next=new Uint8Array(Math.max(end,8192,old.byteLength*2));
+        next.set(old);
+        buffer=next.buffer;
+      }
+      file.data=new Uint8Array(buffer,0,end);
+    }
+    return super.fd_write(data);
+  }
+}
+
+class DxfDirectory extends PreopenDirectory {
+  path_open(flags,path,...args) {
+    const result=super.path_open(flags,path,...args);
+    if (path==='output' && result.fd_obj instanceof OpenFile) {
+      const fd=new DxfOutput(result.fd_obj.file);
+      fd.file_pos=result.fd_obj.file_pos;
+      result.fd_obj=fd;
+    }
+    return result;
+  }
+}
+
 let compiledModule;
 
 async function loadModule() {
@@ -21,7 +53,8 @@ export async function convertDrawing(bytes, encode) {
     throw error;
   });
   const mod = await compiledModule;
-  const dir = new PreopenDirectory('.', new Map([['input', new File(bytes, {readonly:true})]]));
+  const Directory = encode ? PreopenDirectory : DxfDirectory;
+  const dir = new Directory('.', new Map([['input', new File(bytes, {readonly:true})]]));
   const wasi = new WASI([], [], [
     new OpenFile(new File([])), new OpenFile(new File([])), new OpenFile(new File([])), dir
   ]);
@@ -33,5 +66,5 @@ export async function convertDrawing(bytes, encode) {
   if (encode && String.fromCharCode(...result.subarray(0, 6)) !== 'AC1015') {
     throw new Error('The converter returned an unexpected DWG format.');
   }
-  return result;
+  return result.byteLength===result.buffer.byteLength ? result : result.slice();
 }
