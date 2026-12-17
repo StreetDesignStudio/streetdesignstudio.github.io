@@ -159,7 +159,7 @@ try {
   });
   const go = async route => {
     await page.goto(origin + '/' + route + '/cad/?palette=1', {waitUntil:'domcontentloaded'});
-    await page.locator('.lib-build button').waitFor();
+    await page.locator('.lib-build button').waitFor({state:'attached'});
   };
   await go('signals');
   await page.locator('[data-block-add="CT-ES1A-AB"]').first().click();
