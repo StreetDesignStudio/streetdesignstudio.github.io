@@ -124,6 +124,21 @@ try{
     return readFileSync(await file.path(),'utf8');
   };
   const reviewFile='SDS-DWG-unit-review.csv';
+  const signs=dwgs.filter(r=>r.cad.sds);
+  assert.ok(signs.length>=408&&signs.every(r=>r.cad.insunits===1&&r.cad.version==='AC1015'));
+  await click('Sign resources');
+  await agency.selectOption('Caltrans');await units.selectOption('inches');
+  const imported=signs.filter(r=>r.agency==='Caltrans');
+  await count(imported.length);
+  const signList=await download(reviewButton,reviewFile);
+  assert.equal(signList.split('\r\n').length,imported.length+1);
+  for(const r of imported){
+    const line=signList.split('\r\n').find(x=>x.includes(r.cad.sha256));
+    assert.ok(line&&line.includes(new URL(r.cad.url,base).href)&&line.includes(r.url)&&
+      line.includes('"DWG","SDS"')&&line.includes('"1","Inches"'));
+  }
+  await units.selectOption('unchecked');await count(0);
+  await click('Reset');await click('DWG files');
   for(const [value,expected] of [['unitless',0],['inches',1],['feet',2]]){
     await units.selectOption(value);
     const eligible=dwgs.filter(r=>r.cad.insunits===expected);

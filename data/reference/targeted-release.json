@@ -1,40 +1,36 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b5250a6e870c15db62c22492e497d4ad5246ffa0",
-  "purpose": "Inspect verified regional DWGs with local DXF export, companion sets and Dublin CAD templates",
+  "baseline_commit": "f363f7325ca767ad429fe6a098eee99d5facada5",
+  "purpose": "Verify declared units and exact insert identities for SDS California sign DWGs",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "f72c7b8fb1f3e25d9108f50cef6f0eb343a71425f7ed1d8a06ef72b3c2b0819a",
-      "after": "18d10b85b8251e2d9e6a134aad8c5dd1cd0290f525d68e8ce64231bf8ee6d3c4"
+      "before": "18d10b85b8251e2d9e6a134aad8c5dd1cd0290f525d68e8ce64231bf8ee6d3c4",
+      "after": "7482c7cfbd54ba66dac711d4eac132562974533cb570d4dd016197757086476c"
     },
     "data/reference/targeted-release.json": {
-      "before": "1df258292e61d12860c0d660171b81dda542dd2512215b071f7cc57da2f55ba1",
+      "before": "155f6d5a903e880f60bbb07cdb170f767294545a1efcaf0517457ef4e10b7229",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "3998c62c28655e32280835f17ca01dbc6919f649d45efdc45dd1fa6148d92ad5",
-      "after": "6a945548d770bd2a377c8bfdb9d1a03cd9781edf7f528c88a127e158f7569a22"
+    "pipeline/check_west_sign_dwg.mjs": {
+      "before": null,
+      "after": "69f4147140f00f28f6945d983fae12250833c81ce02d4c92cce3f4bf18d8cfda"
     },
-    "public/js/library.css": {
-      "before": "17ac679dfad6f248bf12819fe0e4b1962326d867422627673fddaa760bd00ccf",
-      "after": "7a32a8c0bacd5400367d12190f63d3a687609473b2a05d6079c0f44b6e9bda7f"
+    "pipeline/test_west.mjs": {
+      "before": "6a945548d770bd2a377c8bfdb9d1a03cd9781edf7f528c88a127e158f7569a22",
+      "after": "9615ef0f58acc43cae8ad908b9c1839651fa218f3e8321b3a87c50b68b56f103"
     },
     "public/js/library.js": {
-      "before": "a07af8ad3a5e83b4061bf97d81e15d3cd4618552f79e240557ce40a7395ff96c",
-      "after": "0ba25da6c7daa0f6ae15d1fd6e33ad38a45d593a678c45c960e1d0f18fc6584f"
+      "before": "0ba25da6c7daa0f6ae15d1fd6e33ad38a45d593a678c45c960e1d0f18fc6584f",
+      "after": "652e11fac1ac2ebe8d0c7ac4369a656ac33213a2a1e86ff5b7d528bcac689fcf"
     },
     "public/js/west-index.json": {
-      "before": "50ddce3724f6d9d5d90df38f785f25773d006a2d09a7e801f080d1c955f97cb3",
-      "after": "3709aec8a43626ab838594cb368f3987ef422c7fe084a786022d6c56e947ffff"
-    },
-    "public/js/west-inspect.js": {
-      "before": null,
-      "after": "9c493287a56e2fa47039e193b93bacb039eaa5effe8c84429a01fd18c924f960"
+      "before": "3709aec8a43626ab838594cb368f3987ef422c7fe084a786022d6c56e947ffff",
+      "after": "7d86dbe5f53eca91c7e01752f36d7d37caec803c76d3cf8ec3d1722d093886af"
     },
     "public/js/west.js": {
-      "before": "52ef0813bad8683d714a079a1467287ae2447bf3cae025bb374d97109125d26c",
-      "after": "0f6aa19f53ff8ed48709dcd968e21735f54d3322e9be5c5f87d77d6468e820da"
+      "before": "0f6aa19f53ff8ed48709dcd968e21735f54d3322e9be5c5f87d77d6468e820da",
+      "after": "94b0d3a9d0ac32e443d4bbca2e22d564158a8f37da45ce35abd9022919d62c42"
     }
   },
   "source_inputs": {},
@@ -42,10 +38,8 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/js/library.css",
         "public/js/library.js",
         "public/js/west-index.json",
-        "public/js/west-inspect.js",
         "public/js/west.js"
       ]
     },
@@ -54,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "859d6792ec344e74f80eaf4cd0c4dd874c6dd84dacee2aef83e3ab39d9eedb1a"
+  "checksum": "4ff210d447dbe385d76e21d3a89bb9a6fd9a0cd703d28507c21012e1b6ae108c"
 }
