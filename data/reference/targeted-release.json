@@ -22,7 +22,7 @@
     },
     "pipeline/test_mixed_palette.mjs": {
       "before": "e754de8dfb607272b741efd0e5a112a876ea30b2c9d63f662527022a9cb9db50",
-      "after": "b70a04398fe5b26b71b73873601206c4b800fd10d71ca5ccbe57c66720d983d1"
+      "after": "cd740b7788da53208c85137ac146732ec01e1c4e2e83e96921b9012b678f6fe6"
     },
     "pipeline/test_palette_pack.mjs": {
       "before": "75b5ef5301dc5e69aad632d37e01cff0a58cd4d30231375ada72654c58eb686b",
@@ -56,5 +56,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "55b52f64357a422d4f45d6a19fdb8c9ab4cb47f02b4b971880b1bf8c5bec229f"
+  "checksum": "8bf54c871fd6aeab53c5aa176b21a9fcf754f594bdaea86bb23b95938c1c91d1"
 }
