@@ -647,7 +647,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=57d1bcd09927'),
+        fetch('/js/west-index.json?v=47514f715304'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')
