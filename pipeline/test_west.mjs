@@ -112,6 +112,63 @@ try{
   await click('Reset');
   await click('DWG files');
   await count(rows.filter(r=>r.cad?.format==='DWG').length);
+  const units=page.locator('#wc-units');
+  const dwgs=rows.filter(r=>r.cad?.format==='DWG');
+  const risks=dwgs.filter(r=>[0,1].includes(r.cad.insunits));
+  const unchecked=dwgs.filter(r=>![0,1,2].includes(r.cad.insunits));
+  const reviewButton=page.getByRole('button',{name:/^Export DWG list/});
+  const download=async (button,filename)=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),button.click()]);
+    assert.equal(file.suggestedFilename(),filename);
+    return readFileSync(await file.path(),'utf8');
+  };
+  const reviewFile='SDS-DWG-unit-review.csv';
+  for(const [value,expected] of [['unitless',0],['inches',1],['feet',2]]){
+    await units.selectOption(value);
+    const eligible=dwgs.filter(r=>r.cad.insunits===expected);
+    await count(eligible.length);
+    assert.equal(params().get('units'),value);
+    assert.deepEqual(await card.locator('.wc-download').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+      eligible.slice(0,40).map(r=>r.cad.url));
+    await fit(320);
+  }
+  await units.selectOption('unchecked');await count(unchecked.length);
+  assert.ok((await card.first().innerText()).includes('DWG units unchecked'));
+  const checkCSV=await download(reviewButton,reviewFile);
+  assert.ok(checkCSV.includes('"","Unchecked","DWG units unchecked'));
+  assert.deepEqual(checkCSV.split('\r\n').slice(1).map(line=>line.match(/,"([a-f0-9]{64})",/)[1]),
+    unchecked.map(r=>r.cad.sha256));
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await units.selectOption('caution');await count(risks.length);
+  await page.reload();await card.first().waitFor();
+  assert.equal(await units.inputValue(),'caution');
+  const riskCSV=await download(reviewButton,reviewFile);
+  assert.equal(riskCSV.split('\r\n').length,risks.length+1);
+  for(const r of risks){
+    const line=riskCSV.split('\r\n').find(s=>s.includes(r.cad.sha256));
+    assert.ok(line&&line.includes(r.pdf||r.url)&&line.includes(r.cad.url));
+    assert.ok(line.includes(r.cad.insunits===0?'"0","Unitless"':'"1","Inches"'));
+  }
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await click('Washington');
+  await count(risks.filter(r=>r.state==='WA').length);
+  if(!risks.some(r=>r.state==='WA'))assert.ok(await reviewButton.isDisabled());
+  await click('DWG archives');
+  assert.ok(await units.isHidden());assert.ok(!params().has('units'));
+  await click('Reset');await click('DGN files');
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await click('Saved (3)');await count(3);
+  await units.selectOption('caution');await count(1);
+  const oneDWG=await download(reviewButton,reviewFile);
+  assert.ok(oneDWG.includes(risks[0].cad.sha256)&&!oneDWG.includes(unchecked[0].cad.sha256));
+  const allSaved=await download(page.getByRole('button',{name:'Export all saved'}),'SDS-agency-drawings.csv');
+  assert.ok(allSaved.includes(risks[0].cad.sha256)&&allSaved.includes(unchecked[0].cad.sha256)&&allSaved.includes('"DGN"'));
+  await units.selectOption('');await count(3);
+  for(let i=0;i<3;i++)await card.first().getByRole('button',{name:/Saved/}).click();
+  await count(0);await click('Reset');
+  await page.goto(base+'/guides/?west=1&files=dwg&units=bogus');
+  await card.first().waitFor();await count(dwgs.length);assert.ok(!params().has('units'));
+  console.log('PASS DWG header filters,',risks.length,'cautions,',unchecked.length,'unchecked, paginated CSV, mixed saved formats and URL recovery');
   for(const a of ['Campbell','King County','City of Beaverton','Portland Bureau of Environmental Services']){
     await agency.selectOption(a);
     await count(rows.filter(r=>r.agency===a&&r.cad?.format==='DWG').length);

@@ -25,13 +25,19 @@
   try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'));}catch{}
   const tools=make('div','');tools.className='wc-set';
   const report=make('output','');
-  const only=btn('DWG',()=>{mode=mode==='dwg'?'':'dwg';filter()});
-  const basket=btn('Saved',()=>{mode=mode==='saved'?'':'saved';filter()});
+  const toggleMode=next=>{mode=mode===next?'':next;units.value='';filter()};
+  const only=btn('DWG',()=>toggleMode('dwg'));
+  const basket=btn('Saved',()=>toggleMode('saved'));
   const absolute=url=>url?new URL(url,location.href).href:'';
   // Header values describe the file only. Never apply an automatic scale factor.
-  const unitLabel=c=>({0:'Unitless',1:'Inches',2:'Feet'})[c?.insunits]||'';
+  const direct=r=>hasCAD(r)&&r.cad.format==='DWG';
+  const unitKey=c=>c?.format!=='DWG'?'':c.insunits===0?'unitless':
+    c.insunits===1?'inches':c.insunits===2?'feet':'unchecked';
+  const unitNames={unitless:'Unitless',inches:'Inches',feet:'Feet',unchecked:'Unchecked'};
+  const unitLabel=c=>unitNames[unitKey(c)]||'';
   function unitNote(c){
     if(!unitLabel(c))return '';
+    if(unitKey(c)==='unchecked')return 'DWG units unchecked · Inspect INSUNITS and verify a known dimension before insertion.';
     const hint=c.insunits===0?'Establish scale before insertion.':
       c.insunits===1?'Check the 12× conversion risk in a feet drawing.':'Verify a known dimension after insertion.';
     return 'DWG header · '+unitLabel(c)+' · '+hint;
@@ -39,22 +45,48 @@
   function showUnits(el,c){
     if(!unitLabel(c))return;
     const note=make('small',unitNote(c));
-    note.className='wc-units'+(c.insunits===2?'':' wc-caution');
+    note.className='wc-units'+([0,1].includes(c.insunits)?' wc-caution':'');
     el.append(note);
   }
-  function downloadList(){
-    const records=rows.filter(r=>saved.has(idFor(r)));
+  function downloadList(records,filename){
     const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check'],
       ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.cad?.sha256,r.cad?.bytes,r.cad?.version,r.cad?.note,r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad)])];
     const q=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='SDS-agency-drawings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
-  const zip=btn('DWG archives',()=>{mode=mode==='zip'?'':'zip';filter()});
-  const dgn=btn('DGN files',()=>{mode=mode==='dgn'?'':'dgn';filter()});
-  const csv=btn('Export all saved',downloadList);
+  const zip=btn('DWG archives',()=>toggleMode('zip'));
+  const dgn=btn('DGN files',()=>toggleMode('dgn'));
+  const csv=btn('Export all saved',()=>downloadList(rows.filter(r=>saved.has(idFor(r))),'SDS-agency-drawings.csv'));
   tools.append(only,zip,dgn,basket,csv,report);
   root.querySelector('.wc-bar').before(tools);
+  // Filter actual header values, never words such as “feet” in a sheet title.
+  const review=make('div',''),label=make('label','DWG units'),units=make('select','');
+  review.className='wc-review';review.hidden=true;
+  units.id='wc-units';label.htmlFor=units.id;
+  const unitOptions={'':'All units',caution:'Inches or unitless',...unitNames};
+  for(const [key,name] of Object.entries(unitOptions))units.add(new Option(name,key));
+  units.value=Object.hasOwn(unitOptions,params.get('units'))?params.get('units'):'';
+  units.onchange=()=>filter();
+  const exportDWGs=btn('Export DWG list',()=>downloadList(matches.filter(direct),'SDS-DWG-unit-review.csv'));
+  review.append(label,units,exportDWGs,make('small','Header values only. Check scale against a known dimension. The CSV includes all filtered DWGs, even on later pages.'));
+  tools.after(review);
+  function filterUnits(subset){
+    review.hidden=mode!=='dwg'&&mode!=='saved';
+    if(review.hidden){units.value='';return subset}
+    const dwgs=subset.filter(direct);
+    const hasUnit=(r,k)=>k==='caution'?['inches','unitless'].includes(unitKey(r.cad)):unitKey(r.cad)===k;
+    for(const option of units.options){
+      const key=option.value;
+      const n=key?dwgs.filter(r=>hasUnit(r,key)).length:subset.length;
+      const title=!key&&mode==='saved'?'All saved formats':unitOptions[key];
+      option.text=title+' ('+n+')';
+    }
+    const filtered=units.value?dwgs.filter(r=>hasUnit(r,units.value)):dwgs;
+    exportDWGs.disabled=!filtered.length;
+    exportDWGs.textContent='Export DWG list ('+filtered.length+')';
+    return units.value?filtered:subset;
+  }
   // Match original bytes, never a filename or a similar drawing number.
   const byHash=new Map(), sizes=new Set();
   const panel=make('details','');
@@ -82,7 +114,7 @@
   panel.append(make('summary','Identify downloaded CAD files'),
     make('p','Choose original DWGs, unopened ZIPs or DGNs. PDF matching is available for sheets marked “PDF check”. Files stay on this device. SHA-256 checks run against all collections, regardless of filters. A match confirms file identity only.'),
     files,meter,summary,controls,found);
-  tools.after(panel);
+  review.after(panel);
   function indexFile(r,hash,bytes,format){
     if(!hash||!bytes)return;
     if(!byHash.has(hash))byHash.set(hash,[]);
@@ -222,12 +254,12 @@
     const rank=norm(query.value);
     const scoped=rows.filter(r=>inPlace(r)&&(!state.value||r.state===state.value)&&(!agency.value||agency.value===r.agency)&&(!type.value||type.value===r.category)&&words.every(w=>r.key.includes(w)));
     updateFormats(scoped);updateSet();
-    matches=scoped.filter(r=>!mode||(mode==='saved'?saved.has(idFor(r)):hasCAD(r)&&r.cad.format===mode.toUpperCase()));
+    matches=filterUnits(scoped.filter(r=>!mode||(mode==='saved'?saved.has(idFor(r)):hasCAD(r)&&r.cad.format===mode.toUpperCase())));
     if(rank)matches.sort((a,b)=>Number(norm(b.code)===rank)-Number(norm(a.code)===rank));
     results.replaceChildren();limit=40;draw();
     for(const b of root.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(places[b.textContent]===place));
     const p=new URLSearchParams({west:'1'});
-    Object.entries({files:mode,place,q:query.value,state:state.value,agency:agency.value,kind:type.value}).forEach(([k,v])=>{if(v)p.set(k,v)});
+    Object.entries({files:mode,units:units.value,place,q:query.value,state:state.value,agency:agency.value,kind:type.value}).forEach(([k,v])=>{if(v)p.set(k,v)});
     history.replaceState(history.state,'','?'+p);
   }
   function reset(next='',keepFormat=false){

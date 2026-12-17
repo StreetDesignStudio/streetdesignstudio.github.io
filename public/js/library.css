@@ -476,3 +476,8 @@ html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-mute
 
 #west-sources .wc-units{display:block;margin:6px 0 2px;line-height:1.4;color:#355858;letter-spacing:normal;text-transform:none}
 #west-sources .wc-units.wc-caution{background:#fff1ce;color:#563c03;border-left:3px solid #ca8f22;padding:5px 9px;font-weight:600;width:fit-content;max-width:100%}
+#west-sources .wc-review:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 14px;background:#edf5f0;border-radius:8px;padding:12px 14px}
+#west-sources .wc-review label{font-weight:650;color:#003b37}
+#west-sources .wc-review select{width:auto;min-width:0;max-width:100%;margin:0}
+#west-sources .wc-review small{flex-basis:100%;margin:0;font-size:14px;line-height:1.45}
+@media(max-width:560px){#west-sources .wc-review :is(label,select,button){width:100%}}
