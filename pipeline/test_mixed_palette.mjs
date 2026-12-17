@@ -31,7 +31,7 @@ const expectedSha = new Map(codes.map(code => [code, index[code].originalSha]));
 expectedSha.set('SN-R1-1', signRecord.sha256);
 
 const fflate = path.join(site, 'vendor/atlas/fflate.js');
-assert.ok(fs.isFileSync(fflate), 'rendered fflate runtime is missing');
+assert.ok(fs.existsSync(fflate) && fs.statSync(fflate).isFile(), 'rendered fflate runtime is missing');
 const module = {exports:{}};
 vm.runInNewContext(fs.readFileSync(fflate, 'utf8'), {module, exports:module.exports});
 const {unzipSync} = module.exports;
