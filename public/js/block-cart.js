@@ -15,18 +15,32 @@
     return node;
   };
   const defaults = {title: '', scale: 20, sheets: true, labels: true, groupBy: 'group', sort: 'code', dots: false, signs: true, palette: false, folder: ''};
-  let state = load(), index, busy = false;
-  function load() {
+  const customPalette = /^\/signs\/cad\/(index\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('palette') === '1';
+  let state = load(), index, busy = false, invoker;
+  // Builder intent is local to this page. Leave the ordinary cart's saved export settings alone.
+  function persist() {
     try {
-      const s = JSON.parse(localStorage.getItem(key) || '{}');
-      return {items: Array.isArray(s.items) ? s.items : [], options: {...defaults, ...(s.options || {})}};
-    } catch { return {items: [], options: {...defaults}}; }
+      const options = {...state.options};
+      if (customPalette) {
+        const saved = JSON.parse(localStorage.getItem(key) || '{}').options || {};
+        options.signs = saved.signs ?? defaults.signs;
+        options.palette = saved.palette ?? defaults.palette;
+      }
+      localStorage.setItem(key, JSON.stringify({items: state.items, options}));
+    } catch {}
   }
-  function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} render(); }
+  function load() {
+    let s;
+    try { s = JSON.parse(localStorage.getItem(key)) || {}; } catch { s = {}; }
+    const options = {...defaults, ...s.options};
+    if (customPalette) options.palette = options.signs = true;
+    return {items: Array.isArray(s.items) ? s.items : [], options};
+  }
+  function save() { persist(); render(); }
   const keyOf = item => item.kind === 'custom' ? 'custom:' + item.gen + ':' + JSON.stringify(item.params) : item.code;
   const has = code => state.items.some(i => i.code === code);
   function signIds() {
-    try { return [...new Set((JSON.parse(localStorage.getItem(signKey) || '[]')).flatMap(g => (g.records || []).map(r => typeof r === 'string' ? r : r?.id)).filter(Boolean))]; }
+    try { return [...new Set((window.SSSSignCart?.getGroups() ?? JSON.parse(localStorage.getItem(signKey) || '[]')).flatMap(g => (g.records || []).map(r => typeof r === 'string' ? r : r?.id)).filter(Boolean))]; }
     catch { return []; }
   }
   async function meta() {
@@ -47,9 +61,16 @@
   }
 
   // ---- launcher and drawer -------------------------------------------------------------------------
+  const review = el('button', {type: 'button', 'aria-expanded': 'false', 'aria-controls': 'block-cart', onclick: () => openCart()});
+  if (customPalette) {
+    document.querySelector('.cad-find')?.before(el('div', {class: 'lib-build'},
+      el('div', {}, el('strong', {text: 'Choose sign drawings'}),
+        el('small', {text: 'Your sign legend and block cart supply the tools. Selecting a sign also adds it to your legend.'})),
+      review, el('a', {href: '/signs/cad/', text: 'Exit builder'})));
+  }
   const count = el('span', {class: 'bc-count'});
-  const launcher = el('button', {type: 'button', class: 'bc-launch', 'aria-haspopup': 'dialog', onclick: () => openCart()},
-    el('span', {text: 'Block cart'}), count);
+  const launcher = el('button', {type: 'button', class: 'bc-launch', 'aria-controls': 'block-cart', 'aria-expanded': 'false', onclick: () => openCart()},
+    el('span', {text: customPalette ? 'Review palette' : 'Block cart'}), count);
   const list = el('ul', {class: 'bc-items'});
   const status = el('p', {class: 'bc-status', role: 'status', 'aria-live': 'polite'});
   const field = (label, input) => el('label', {class: 'bc-field'}, el('span', {text: label}), input);
@@ -67,22 +88,29 @@
   };
   const title = el('input', {type: 'text', name: 'title', maxlength: 60, placeholder: 'BLOCK LIBRARY'});
   title.value = state.options.title;
-  title.addEventListener('input', () => { state.options.title = title.value; try { localStorage.setItem(key, JSON.stringify(state)); } catch {} });
+  title.addEventListener('input', () => { state.options.title = title.value; persist(); });
   const signsCheck = check('signs', '');
   const stemOf = t => (String(t || 'BLOCK-LIBRARY').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '') || 'BLOCK-LIBRARY');
   const folder = el('input', {type: 'text', name: 'folder', spellcheck: 'false', autocomplete: 'off', placeholder: 'C:\\CAD\\BLOCK-LIBRARY'});
   folder.value = state.options.folder;
-  folder.addEventListener('input', () => { state.options.folder = folder.value; try { localStorage.setItem(key, JSON.stringify(state)); } catch {} });
+  folder.addEventListener('input', () => { state.options.folder = folder.value; persist(); });
   const paletteCheck = check('palette', 'AutoCAD tool palette for this library');
   const paletteBox = el('details', {class: 'bc-layout', open: state.options.palette || undefined}, el('summary', {text: 'Tool palette'}),
     paletteCheck, field('Library folder', folder),
     el('p', {class: 'bc-hint', text: 'Unzip the download to this folder. Each tool inserts its block from there, with its picture and description.'}));
-  const download = el('button', {type: 'button', class: 'bc-primary', onclick: build}, 'Download library');
-  const drawer = el('aside', {class: 'bc-drawer', 'aria-label': 'Block cart', hidden: true},
-    el('header', {}, el('h2', {text: 'Block cart'}), el('button', {type: 'button', class: 'bc-close', 'aria-label': 'Close cart', onclick: () => closeCart()}, '×')),
+  if (customPalette) {
+    paletteCheck.hidden = true;
+    signsCheck.hidden = true;
+    folder.placeholder = 'C:\\CAD\\' + stemOf(title.value);
+    title.addEventListener('input', () => { folder.placeholder = 'C:\\CAD\\' + stemOf(title.value); });
+  }
+  const download = el('button', {type: 'button', class: 'bc-primary', onclick: build}, customPalette ? 'Download palette ZIP' : 'Download library');
+  const drawerTitle = customPalette ? 'Custom tool palette' : 'Block cart';
+  const drawer = el('aside', {id: 'block-cart', class: 'bc-drawer', 'aria-label': drawerTitle, hidden: true},
+    el('header', {}, el('h2', {text: drawerTitle}), el('button', {type: 'button', class: 'bc-close', 'aria-label': 'Close cart', onclick: () => closeCart()}, '×')),
     list,
     signsCheck,
-    el('details', {class: 'bc-layout', open: true}, el('summary', {text: 'Library layout'}),
+    el('details', {class: 'bc-layout', open: !customPalette}, el('summary', {text: 'Library layout'}),
       field('Title', title),
       field('Plan scale', opt('scale', [[10, '1" = 10\''], [20, '1" = 20\''], [40, '1" = 40\''], [50, '1" = 50\'']])),
       field('Sheets', opt('groupBy', [['group', 'One 24 x 36 sheet per block group'], ['none', 'Fill sheets in cart order']])),
@@ -92,20 +120,38 @@
       check('dots', 'Green fields as the LADOT dots hatch')),
     paletteBox,
     el('div', {class: 'bc-actions'}, download,
-      el('button', {type: 'button', onclick: () => openEditor()}, 'Edit a block…'),
-      el('button', {type: 'button', class: 'bc-quiet', onclick: () => { state.items = []; save(); }}, 'Clear')),
+      customPalette ? null : el('button', {type: 'button', class:'bc-edit', onclick: () => openEditor()}, 'Edit a block…'),
+      el('button', {type: 'button', class: 'bc-quiet', onclick: () => { state.items = []; save(); }}, customPalette ? 'Clear other blocks' : 'Clear blocks')),
     status);
   document.body.append(launcher, drawer);
-  function openCart() { drawer.hidden = false; launcher.setAttribute('aria-expanded', 'true'); render(); drawer.querySelector('.bc-close').focus(); }
-  function closeCart() { drawer.hidden = true; launcher.setAttribute('aria-expanded', 'false'); launcher.focus(); }
+  let showLauncher = true;
+  if (review.isConnected && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      showLauncher = !entry.isIntersecting;
+      render();
+    }, {rootMargin: '-95px 0px 0px 0px'}).observe(review);
+  }
+  function openCart() {
+    invoker = document.activeElement;
+    drawer.hidden = false;
+    for (const b of [launcher, review]) b.setAttribute('aria-expanded', 'true');
+    render();
+    drawer.querySelector('.bc-close').focus();
+  }
+  function closeCart() {
+    drawer.hidden = true;
+    for (const b of [launcher, review]) b.setAttribute('aria-expanded', 'false');
+    (invoker?.isConnected && invoker !== document.body ? invoker : (customPalette ? review : launcher)).focus();
+  }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeCart(); });
 
   async function render() {
     const signs = signIds();
     const total = state.items.length + (state.options.signs ? signs.length : 0);
     count.textContent = String(total);
-    launcher.hidden = !total && !document.querySelector('[data-block-add]');
-    signsCheck.hidden = !signs.length;
+    review.textContent = 'Review palette (' + total + ')';
+    launcher.hidden = !showLauncher || (!total && !document.querySelector('[data-block-add]'));
+    signsCheck.hidden = customPalette || !signs.length;
     signsCheck.querySelector('span').textContent = 'Include the ' + signs.length + ' sign' + (signs.length === 1 ? '' : 's') + ' in your sign legend';
     for (const b of document.querySelectorAll('[data-block-add]')) {
       const on = has(b.dataset.blockAdd);
@@ -113,8 +159,10 @@
       b.setAttribute('aria-pressed', String(on));
     }
     if (drawer.hidden) return;
+    drawer.querySelector('.bc-quiet').hidden = !state.items.length;
+    download.disabled = busy || !total;
     let m = {};
-    try { m = await meta(); } catch (e) { status.textContent = e.message; }
+    try { if (state.items.length) m = await meta(); } catch (e) { status.textContent = e.message; }
     list.replaceChildren(...state.items.map((item, i) => {
       const remove = el('button', {type: 'button', class: 'bc-remove', 'aria-label': 'Remove', onclick: () => { state.items.splice(i, 1); save(); }}, '×');
       if (item.kind === 'custom') {
@@ -126,8 +174,15 @@
       return el('li', {}, el('span', {class: 'bc-thumb'}, el('img', {src: base + '/' + (info.preview || ''), alt: ''})),
         el('span', {class: 'bc-name'}, el('strong', {text: (info.name || item.code).split(' · ')[0]}), info.route === 'markings/cad' ? null : el('small', {text: item.code})), remove);
     }));
-    if (!state.items.length) list.append(el('li', {class: 'bc-empty', text: 'Add blocks with the Add button on any block card.'}));
-    download.disabled = busy || !total;
+    if (state.options.signs && signs.length) {
+      const names = new Map([...document.querySelectorAll('input[data-cart-select]')].map(node =>
+        [node.dataset.cartSelect, node.getAttribute('aria-label')?.replace(/^Select /, '').replace(/ · $/, '')]));
+      list.prepend(el('li', {class: 'bc-signs'},
+        el('strong', {text: 'Sign drawings (' + signs.length + ')'}),
+        el('ul', {}, ...signs.map(id => el('li', {text: names.get(id) || id}))),
+        el('small', {text: 'Edit selections in your sign legend.'})));
+    }
+    if (!total) list.append(el('li', {class: 'bc-empty', text: customPalette ? 'Select one or more sign drawings, then review your palette here.' : 'Select signs or add blocks from the CAD catalogs.'}));
   }
 
   async function build() {
@@ -136,15 +191,20 @@
     if (state.options.signs) for (const id of signIds()) items.push({kind: 'sign', id});
     if (!items.length) return;
     busy = true; render(); status.textContent = 'Building the library…';
-    let images = {};
+    let images = {}, missingPictures = 0;
     if (state.options.palette) {
       const where = (state.options.folder || '').trim() || 'C:\\CAD\\' + stemOf(title.value);
       if (!/^(?:[A-Za-z]:\\|\\\\[^\\/:*?"<>|]+\\[^\\/:*?"<>|]+)[^/:*?"<>|]*$/.test(where.replace(/\//g, '\\'))) { busy = false; render(); status.textContent = 'Type the library folder as a Windows path, such as C:\\CAD\\' + stemOf(title.value) + '.'; return; }
       status.textContent = 'Drawing the palette pictures…';
       try { images = await pictures(items); } catch { images = {}; }
+      missingPictures = Math.max(0, items.length - Object.keys(images).length);
       state.options.folder = where; folder.value = where;
     }
-    const worker = new Worker(base + '/js/block-library-worker.js');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=2588cee9e88f');
+    worker.onerror = () => {
+      worker.terminate(); busy = false; render();
+      status.textContent = 'Download failed. Reload the page and try again. Your selections are saved.';
+    };
     worker.onmessage = ({data}) => {
       if (data.progress) { status.textContent = 'Adding original drawings · ' + data.progress + ' of ' + data.total; return; }
       worker.terminate(); busy = false;
@@ -153,6 +213,7 @@
       const url = URL.createObjectURL(new Blob([data.buffer], {type: 'application/zip'})), a = el('a', {href: url, download: name});
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
       status.textContent = 'Downloaded ' + name + ': the library DWG, the original files and ASSEMBLE.scr' + (state.options.palette ? ', and a tool palette for ' + state.options.folder + '.' : '.');
+      if (missingPictures) status.textContent += ' Missing tool previews (' + missingPictures + '). Retry the download to include them.';
       render();
     };
     worker.postMessage({items, options: {...state.options, title: title.value, images}});
@@ -184,7 +245,7 @@
         signs ??= new Map((await (await fetch(base + '/data/sign-block-options.json')).json()).map(r => [r.id, r]));
         const r = signs.get(item.id);
         if (!r) continue;
-        name = 'SN-' + String(r.code).toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, ''); src = r.preview && base + r.preview;
+        name = 'SN-' + r.blockName; src = r.preview && base + r.preview;
       } else {
         name = item.code; src = m[item.code]?.preview && base + '/' + m[item.code].preview;
       }
@@ -205,7 +266,7 @@
   function downloadOne(gen, params, status) {
     const made = G().make(gen, params);
     status.textContent = 'Building ' + made.name + '.dwg…';
-    const worker = new Worker(base + '/js/block-library-worker.js');
+    const worker = new Worker(base + '/js/block-library-worker.js?v=2588cee9e88f');
     worker.onmessage = ({data}) => {
       worker.terminate();
       if (data.error) { status.textContent = 'Download failed. ' + data.error; return; }
@@ -367,6 +428,7 @@
     const ed = e.target.closest('[data-block-editor]');
     if (ed) { e.preventDefault(); openEditor(ed.dataset.blockEditor || 'crosswalk'); }
   }, true);
+  window.addEventListener('sds-legend-change', render);
   window.addEventListener('storage', e => { if (e.key === key) { state = load(); render(); } if (e.key === signKey) render(); });
   window.SSSBlockCart = {open: openCart, add: toggle, edit: openEditor};
   if (new URLSearchParams(location.search).get('cart')) openCart();     // the CAD Store band's Cart link from pages without the cart

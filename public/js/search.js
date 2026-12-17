@@ -22,7 +22,15 @@
       .replace(/\bstandard drawings?\b/g,'standard plan')
       .split(' ').filter(word=>word && !filler.has(word)).map(word=>terms[word]||word);
   }
-  const taskKey = value => [...new Set(taskWords(value))].sort().join(' ');
+  // Normalize command spelling and natural palette requests only in task routing.
+  // Leave literal sign IDs and exact-identifier matching untouched.
+  function taskKey(value) {
+    if (/\b(?:tool[ -]?)?palettes?\b/i.test(value)) {
+      value = clean(value).replace(/\b(?:tool ?)?palettes?\b/g,'palette')
+        .replace(/\b(?:where|find|get|in|my|sds|autocad|cad|civil 3d)\b/g,' ');
+    }
+    return [...new Set(taskWords(value))].sort().join(' ');
+  }
   // Verified SDS cross-tool destinations for common engineering task queries that span map, CAD, and standards.
   const curatedTasks = [
     {url:'/signs/', label:'Sign library', tag:'Signs', score:150,
@@ -36,6 +44,20 @@
      triggers:['temporary traffic control sign','temporary traffic control','work zone sign','work zone','construction signs','TTC signs']},
     {url:'/signs/?origin=dwg', label:'Sign library · DWG blocks', tag:'Signs', score:150,
      triggers:['sign DWG','sign CAD block','sign blocks','DWG sign library','sign block library','sign downloads']},
+    {url:'/cad/tool-palettes/', label:'Tool Palettes · Preview and download AutoCAD libraries', tag:'Guides and references', score:150,
+     triggers:['palette','sign palette','block palette','sign block palette','traffic sign palette','pavement marking palette',
+       'marking palette','signal palette','survey palette','palette library','palette pack','ready made palette',
+       'download palette','download sign palette','download palette pack','ctrl 3','ctrl3','xpg','atc','xpg atc']},
+    {url:'/signs/cad/?palette=1', label:'Build a custom palette · Select sign blocks', tag:'Signs', score:145,
+     triggers:['palette','sign palette','custom palette','custom sign palette','palette builder','palette creator',
+       'build palette','build custom palette','build sign palette','build custom sign palette','create palette',
+       'create custom palette','create sign palette','create custom sign palette','make palette','make custom palette',
+       'make own palette','palette from selected blocks','select blocks for palette']},
+    {url:'/cad/tool-palettes/#setup', label:'Tool Palettes · Set up in AutoCAD', tag:'Guides and references', score:150,
+     triggers:['palette setup','set up palette','add palette','load palette','install palette','import palette','import xpg']},
+    {url:'/cad/tool-palettes/#folder', label:'Tool Palettes · Change the library folder', tag:'Guides and references', score:150,
+     triggers:['palette folder','palette path','palette library folder','palette file locations','change palette folder',
+       'custom palette folder','palette shared drive']},
     {url:'/cad/?dynamic=signs',label:'BlockLab · Dynamic sign blocks by series',tag:'CAD',triggers:['blocklab','dynamic blocks','dynamic block','sign series','dynamic signs','visibility states']},
     {url:'/cad/?dynamic=markings',label:'BlockLab · Dynamic pavement markings and curbs',tag:'CAD',triggers:['blocklab','dynamic blocks','dynamic markings','dynamic crosswalk','dynamic arrows']},
     {url:'/poc/', label:'LA Street Inventory Proof of Concept (Sunset Blvd, Westwood Blvd, Cesar Chavez Ave · LADOT CAD)', tag:'Map',
@@ -504,7 +526,7 @@
   const matching=form.elements.match, suggestions=document.getElementById('query-guesses');
   const clear=document.getElementById('standards-clear');
   matching.value=params.get('match')||'all';
-  const vocabulary=['accessible parking','bus stop','bus boarding island','bicycle lane','bike lane width','lane width','bikeway design','California MUTCD','crosswalk','curb ramp','delineator','driveway','intersection','pavement marking','pedestrian refuge','protected intersection','traffic signal','transit signal priority','turn pocket','yield line'];
+  const vocabulary=['accessible parking','autocad tool palettes','build a custom palette','bus stop','bus boarding island','bicycle lane','bike lane width','lane width','bikeway design','California MUTCD','crosswalk','curb ramp','delineator','driveway','intersection','pavement marking','pedestrian refuge','protected intersection','traffic signal','transit signal priority','turn pocket','yield line'];
   const closeWord=(a,b)=>{let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1]));row=next;}return row[b.length];};
   async function complete(){const q=clean(input.value);suggestions.replaceChildren();if(q.length<2)return;
     for(const term of vocabulary.filter(t=>t.includes(q)||closeWord(q,t)<=Math.min(2,Math.floor(q.length/3))).slice(0,7))suggestions.append(new Option(term,term));
