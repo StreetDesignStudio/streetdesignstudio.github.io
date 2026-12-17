@@ -78,6 +78,12 @@ try{
   await search.fill('616');
   const target=rows.find(r=>r.agency==='City of Seattle'&&r.code==='616');
   assert.ok(target&&target.url.includes('#page='));
+  assert.equal(await card.first().locator('.wc-download').count(),0);
+  const earlier=card.first().locator('details.wc-archive');
+  await earlier.locator('summary').click();
+  assert.ok((await earlier.getByText('2023 sheet · 616').getAttribute('href')).endsWith('2023-Standard-Plans.pdf#page=279'));
+  assert.ok((await earlier.getByText('2023 DWG ZIP').getAttribute('href')).endsWith('/600-Series.zip'));
+  await fit(320);
   const first=card.first().locator('a').first();
   assert.equal(await first.getAttribute('href'),target.url);
   assert.equal(await card.first().getByText('Agency index').getAttribute('href'),target.sourceUrl);
@@ -262,7 +268,38 @@ try{
   await search.fill('SG-130-1');await count(1);
   await fit(390);
   await click('Reset');
-  const bundles=rows.filter(r=>r.members?.length);
+  const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
+  assert.equal(archived.length,2);
+  assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
+  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6']);
+  for(const parent of archived){
+    assert.equal(parent.category,'CAD archive');
+    assert.equal(parent.cad.format,'ZIP');
+    assert.ok(parent.pdf.includes('2023-Standard-Plans.pdf#page='));
+    assert.ok(parent.cad.url.includes('2023SpecsPlans-CADdrawings/'));
+    const signs=parent.code==='600 Series';
+    assert.equal(parent.members.length,signs?16:28);
+    await click('Seattle');await click('DWG archives');
+    await search.fill(signs?'621b':'712');
+    await count(1);
+    const box=card.locator('.wc-archive');
+    await box.locator('summary').click();
+    const links=box.locator('div>a[href*="2023-Standard-Plans.pdf"]');
+    await links.first().waitFor();
+    assert.deepEqual(await links.evaluateAll(els=>els.map(a=>a.hash)),
+      parent.members.map((_,i)=>'#page='+(i+(signs?274:290))));
+    const csv=await download(box.getByRole('button',{name:'Export member list'}),'SDS-archive-members.csv');
+    for(const m of parent.members){
+      const line=csv.split('\r\n').find(s=>s.includes(m.sha256));
+      assert.ok(line.includes(parent.cad.sha256)&&line.includes('#page='+m.page)&&line.includes(m.date)&&line.includes('2023 Standard Plans'));
+    }
+    if(!signs)assert.ok((await box.getByText('Revised sheet · July 2024').getAttribute('href')).endsWith('2023-Revised-Standard-Plans.pdf#page=18'));
+    await box.locator('input').fill(signs?'621b':'712');
+    assert.equal(await links.count(),1);
+    await fit(320);await fit(390);await fit(1440);await click('Reset');
+  }
+
+  const bundles=rows.filter(r=>r.region==='bay'&&r.members?.length);
   assert.equal(bundles.length,2);
   assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,112);
   for(const parent of bundles){
@@ -344,7 +381,9 @@ try{
       assert.equal(await dlg.getByText('Source sheet',{exact:true}).getAttribute('href'),sheet);
       const hatch=(entry||parent.cad).hatchDigest;
       assert.equal(await dlg.locator('.wc-hatch').count(),Number(Boolean(hatch)));
-      assert.equal(await dlg.getByText('Working DXF',{exact:true}).count(),1);
+      const held=entry?.exportHold;
+      assert.equal(await dlg.getByText('Working DXF',{exact:true}).count(),held?0:1);
+      if(held)assert.ok((await dlg.innerText()).includes(held));
       if(hatch){
         const fixed=await downloadBinary(dlg.getByText('Working DXF',{exact:true}));
         assert.equal(createHash('sha256').update(fixed).digest('hex'),hatch);

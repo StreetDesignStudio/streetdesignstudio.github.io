@@ -71,7 +71,7 @@
     const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
       ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
         ...(hasBase(r.cad)?r.cad.insbase:['','','']),direct(r)?baseLabel(r.cad):'',
-        r.member?.join(' / '),r.archive?r.cad.sha256:'',r.archive?r.cad.bytes:'',r.cad?.hatchNote])];
+        r.member?.join(' / '),r.archive?r.cad.sha256:'',r.archive?r.cad.bytes:'',r.cad?.exportHold||r.cad?.hatchNote])];
     const q=v=>typeof v==='number'&&Number.isFinite(v)?'"'+v+'"':'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -200,6 +200,7 @@
     dlg.append(head,make('strong',r.title),make('p',[r.agency,r.edition||'Edition unlisted',r.cad.version].filter(Boolean).join(' · ')),source);
     if(r.archive){
       source.append(link('Source ZIP',r.archive.cad.url));
+      if(r.revision)source.append(link('Revised sheet · July 2024',r.revision));
       dlg.append(make('small',r.member.join(' / ')));
     }
     addSet(dlg,r);
@@ -225,7 +226,7 @@
       box.append(entries);facts.append(box);
     }
     try{
-      worker=new Worker('/js/west-inspect.js?v=4927f673bb07',{type:'module'});
+      worker=new Worker('/js/west-inspect.js?v=64358244dbda',{type:'module'});
       timer=setTimeout(()=>fail('Reading timed out. Try again or open the original in AutoCAD.'),45000);
       worker.onerror=()=>fail('The CAD reader could not load. Check your connection.');
       worker.onmessage=({data})=>{
@@ -269,7 +270,10 @@
         if(r.cad.hatchNote){
           const hold=make('p',r.cad.hatchNote);hold.className='wc-unit-check wc-hatch';facts.prepend(hold);
         }
-        save(data.dxf,'-working.dxf','Working DXF');
+        if(r.cad.exportHold||!data.dxf){
+          const warning=make('p',r.cad.exportHold||'Working DXF withheld. Invalid leader data in this conversion. Use the original DWG.');
+          warning.className='wc-unit-check';facts.prepend(warning);
+        }else save(data.dxf,'-working.dxf','Working DXF');
       };
       worker.postMessage({file,hash:r.cad.sha256,expectedUnits:r.cad.insunits,expectedBase:r.cad.insbase,hatchDigest:r.cad.hatchDigest});
     }catch{fail('The CAD reader is unavailable in this browser.')}
@@ -282,14 +286,15 @@
   }
   // Extracted DWGs can be inspected but never treated as direct downloads.
   // Saved selections point to the enclosing archive. No ZIP is unpacked here.
-  const memberRows=new Map();
+  const memberRows=new Map(),seattle2023=new Map();
   function archiveSheet(parent,m){
     const pdf=new URL(parent.pdf);pdf.hash='page='+m.page;
     return {agency:parent.agency,category:parent.category,state:parent.state,
       edition:m.date+' · '+parent.edition,sourceUrl:parent.sourceUrl,guide:parent.guide,
-      code:m.code,title:m.title,member:m.member,url:pdf.href,pdf:pdf.href,archive:parent,
+      code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf.href,pdf:pdf.href,archive:parent,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
-        insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,note:parent.cad.note}};
+        insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold,
+        note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
   }
   function archiveList(parent,body){
     const members=memberRows.get(parent);
@@ -297,7 +302,7 @@
     const box=make('details',''),entries=make('div','');
     box.className='wc-archive';
     box.append(make('summary',members.length+' indexed DWGs in ZIP · Find a sheet'),
-      make('p',parent.cad.note),
+      ...(parent.category==='CAD archive'?[]:[make('p',parent.cad.note)]),
       make('p','Extract the ZIP, then choose a DWG under Identify downloaded CAD files. Saving a match saves the archive.'),
       btn('Export member list',()=>downloadList(members,'SDS-archive-members.csv')));
     const filter=document.createElement('input');
@@ -312,6 +317,10 @@
         const row=make('div','');
         row.append(link(sheet.code+' · '+sheet.title,sheet.pdf),make('small',sheet.member.join(' / ')));
         if(sheet.cad.hatchNote)row.append(make('small',sheet.cad.hatchNote));
+        if(sheet.cad.exportHold)row.append(make('strong',sheet.cad.exportHold));
+        if(sheet.spec)row.append(make('small','Page '+sheet.page+' · '+sheet.date+' · '+unitLabel(sheet.cad)+' · '+sheet.spec));
+        if(sheet.sheetNote)row.append(make('small',sheet.sheetNote));
+        if(sheet.revision)row.append(link('Revised sheet · July 2024',sheet.revision));
         entries.append(row);
       }
       if(!entries.childElementCount)entries.append(make('small','No matching sheets in this archive.'));
@@ -320,7 +329,7 @@
     box.append(filter,entries);body.append(box);
   }
   function indexFiles(){
-    byHash.clear();sizes.clear();memberRows.clear();
+    byHash.clear();sizes.clear();memberRows.clear();seattle2023.clear();
     for(const r of rows.filter(hasCAD)){
       const c=r.cad;
       indexFile(r,c.sha256,c.bytes,c.format);
@@ -328,6 +337,8 @@
       if(c.format==='ZIP'&&r.members?.length){
         const items=r.members.map(m=>archiveSheet(r,m));
         memberRows.set(r,items);
+        if(r.agency==='City of Seattle'&&r.edition.startsWith('2023 '))
+          for(const item of items)seattle2023.set(item.code.toUpperCase(),item);
         for(const item of items)indexFile(item,item.cad.sha256,item.cad.bytes,'DWG');
       }
     }
@@ -369,6 +380,8 @@
           if(format==='DWG')item.append(inspectButton(file,r));
           addSet(item,r);
           showUnits(item,r.cad);
+          if(r.revision)item.append(link('Revised sheet · July 2024',r.revision));
+          if(r.cad.exportHold)item.append(make('strong',r.cad.exportHold));
           if(r.cad.note)item.append(make('small',r.cad.note));
         }
       }
@@ -408,6 +421,10 @@
     const dwg=link(c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
     const pdf=r.pdf||(r.format==='PDF'?r.url:null);
     if(pdf&&r.url!==pdf)actions.append(link('PDF sheet ↗',pdf));
+    if(r.category==='CAD archive'){
+      body.append(make('small',r.cad.note));
+      if(r.amendments)actions.append(link('2024 amendments',r.amendments));
+    }
     addSet(body,r);archiveList(r,body);
     showUnits(body,c);
     const info=make('details','');
@@ -457,6 +474,22 @@
       if(r.guide){actions.append(link('Design guide',r.guide));body.append(make('small','Template · Adapt to site conditions before use.'))}
       if(r.localUrl)actions.prepend(link(r.cad?.sds?'View in SDS':'View sheet',r.localUrl));
       if(hasCAD(r))cadActions(r,body,actions);
+      // Historical references are separate from the current sheet. A
+      // matching number must never make a 2026 record pass the DWG filter.
+      if(r.agency==='City of Seattle'&&r.edition==='2026'&&!hasCAD(r)){
+        const past=seattle2023.get(r.code?.toUpperCase());
+        if(past){
+          const history=make('details','');
+          history.className='wc-archive';
+          history.append(make('summary','2023 archive · Same plan number'),
+            make('p','Earlier edition only. The ZIP contains no verified 2026 replacement.'),
+            link('2023 sheet · '+past.code,past.pdf),make('small',past.member.join(' / ')),
+            link('2023 DWG ZIP',past.archive.cad.url));
+          if(past.revision)history.append(make('p',past.sheetNote),link('Revised sheet · July 2024',past.revision));
+          if(past.cad.exportHold)history.append(make('p',past.cad.exportHold));
+          body.append(history);
+        }
+      }
       actions.append(saveBtn(r));
       box.append(body,actions);frag.append(box);
     }
@@ -483,7 +516,7 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=73d60476f749');
+      const res=await fetch('/js/west-index.json?v=be48df73a06a');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
