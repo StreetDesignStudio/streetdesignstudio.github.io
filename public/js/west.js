@@ -53,7 +53,7 @@
       c.insunits===1?'Check the 12× conversion risk in a feet drawing.':'Verify a known dimension after insertion.';
     return 'DWG header · '+unitLabel(c)+' · '+hint;
   }
-  function showUnits(el,c){
+  function showUnits(el,c,showOrigin=false){
     if(c?.hatchNote){
       const hold=make('small',c.hatchNote);hold.className='wc-units wc-caution wc-hatch';el.append(hold);
     }
@@ -61,9 +61,9 @@
     const note=make('small',unitNote(c));
     note.className='wc-units'+([0,1].includes(c.insunits)?' wc-caution':'');
     el.append(note);
-    if(offset(c)){
-      const point=make('small','Insertion base · '+c.insbase.join(', ')+' · '+baseHint);
-      point.className='wc-units wc-caution wc-base';
+    if(offset(c)||showOrigin){
+      const point=make('small','INSBASE · '+c.insbase.join(', ')+' · '+baseLabel(c)+(offset(c)?' · '+baseHint:''));
+      point.className='wc-units wc-base'+(offset(c)?' wc-caution':'');
       el.append(point);
     }
   }
@@ -438,7 +438,8 @@
   }
   function cadActions(r,body,actions){
     const c=r.cad;
-    const dwg=link(c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
+    const officialLegend=r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH';
+    const dwg=link(officialLegend?'Open official DWG ↗':c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
     const pdf=r.pdf||(r.format==='PDF'?r.url:null);
     if(pdf&&r.url!==pdf)actions.append(link('PDF sheet ↗',pdf));
     if(r.category==='CAD archive'){
@@ -446,7 +447,7 @@
       if(r.amendments)actions.append(link('2024 amendments',r.amendments));
     }
     addSet(body,r);archiveList(r,body);
-    showUnits(body,c);
+    showUnits(body,c,r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH');
     showContext(body,r);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
@@ -537,12 +538,13 @@
   }
   async function load(){
     try{
-      const [res,oak]=await Promise.all([
+      const [res,oak,sfpuc]=await Promise.all([
         fetch('/js/west-index.json?v=be48df73a06a'),
-        fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4')
+        fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
+        fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922')
       ]);
-      if(!res.ok||!oak.ok)throw Error();
-      const raw=[...await res.json(),...await oak.json()];
+      if(!res.ok||!oak.ok||!sfpuc.ok)throw Error();
+      const raw=[...await res.json(),...await oak.json(),...await sfpuc.json()];
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,...(r.members||[]).map(m=>[m.code,m.title,...m.member].join(' ')),unitLabel(r.cad)].join(' '))}));
       indexFiles();indexSets();

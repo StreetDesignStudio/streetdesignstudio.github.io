@@ -8,14 +8,35 @@ const moduleName=process.env.PLAYWRIGHT_MODULE;
 const {chromium}=await import(moduleName ? (moduleName.startsWith('file:') ? moduleName : pathToFileURL(resolve(moduleName)).href) : 'playwright');
 const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/public/js');
 const read=name=>readFileSync(resolve(dir,name),'utf8');
-const data=read('west-index.json'),oakData=read('west-oak-lodge.json');
-const rows=[...JSON.parse(data),...JSON.parse(oakData)];
+const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
+const rows=[...JSON.parse(data),...JSON.parse(oakData),...JSON.parse(sfpucData)];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
 for(const r of rows){
   assert.ok(['CA','WA','OR'].includes(r.state)&&r.agency&&r.title&&Array.isArray(r.keywords),r.url);
   for(const u of [r.url,r.sourceUrl].filter(Boolean))assert.equal(new URL(u).protocol,'https:',u);
 }
+const sfpucRecords=JSON.parse(sfpucData);
+assert.equal(sfpucRecords.length,1);
+const rwh=sfpucRecords[0],rwhCad=rwh.cad,rwhQA=rwhCad.qa;
+assert.deepEqual([rwh.agency,rwh.code,rwh.title,rwh.state,rwh.region,rwh.category,rwh.edition,rwh.format],[
+  'San Francisco Public Utilities Commission','RWH','Rainwater harvesting plumbing symbol legend','CA','sf','CAD symbol legend','','HTML'
+]);
+assert.equal(rwh.url,'https://www.sfpuc.gov/construction-contracts/design-guidelines-standards/stormwater-requirements');
+assert.equal(rwh.sourceUrl,rwh.url);
+assert.equal(rwhCad.url,'https://www.sfpuc.gov/sites/default/files/construction-and-contracts/design-guidelines/RWH-PlumbingSymbol-Legend.dwg');
+assert.deepEqual([rwhCad.format,rwhCad.sha256,rwhCad.bytes,rwhCad.version,rwhCad.insunits,rwhCad.insbase],[
+  'DWG','4e438cf82605abbd8205261492080744e5fba418736dc0d5b57590d87c1731f6',617380,'AC1032',2,[0,0,0]
+]);
+assert.deepEqual([rwhQA.layouts,rwhQA.modelRecords,rwhQA.paperRecords,rwhQA.layers,rwhQA.blockRecords,
+  rwhQA.blockDefinitions,rwhQA.definitionRecords,rwhQA.totalRecords,rwhQA.textRecords,rwhQA.uniqueTextRecords],
+  [2,4,2,11,31,29,199,205,33,32]);
+assert.deepEqual(rwhQA.xrefs,[]);
+assert.deepEqual(rwhQA.embeddedPreview,{format:'PNG',width:256,height:105,bytes:1272,nonblank:true});
+assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:24,LEADER:5,LINE:92,LWPOLYLINE:22,MTEXT:25,TEXT:8,VIEWPORT:2});
+assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
+assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
+assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined});
 try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
@@ -33,6 +54,7 @@ try{
       return r.fulfill({contentType:'application/json',body:data});
     }
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
+    if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-inspect.js'||u.pathname.startsWith('/cad-codec/'))return r.fulfill({path:resolve(dir,'..',u.pathname.slice(1))});
     if(u.pathname==='/js/west.js'||u.pathname==='/js/library.css')return r.fulfill({path:resolve(dir,u.pathname.slice(4))});
     return r.abort();
@@ -365,6 +387,27 @@ try{
   await click('San Francisco');
   const sf=rows.filter(r=>r.region==='sf'||r.agency==='San Francisco Public Utilities Commission');
   await count(sf.length);
+  for(const [q,expected] of [['RWH',1],['rainwater',1],['plumbing',1],['SFPUC',2]]){
+    await search.fill(q);await count(expected);
+  }
+  const rwhCard=card.filter({hasText:rwh.title});
+  assert.equal(await rwhCard.locator('a').first().getAttribute('href'),rwh.url);
+  assert.equal(await rwhCard.locator('a.wc-download').innerText(),'Open official DWG ↗');
+  assert.equal(await rwhCard.locator('a.wc-download').getAttribute('href'),rwhCad.url);
+  assert.ok((await rwhCard.locator('.wc-units:not(.wc-base):not(.wc-context)').innerText()).includes('DWG header · Feet'));
+  assert.ok((await rwhCard.locator('.wc-base').innerText()).includes('INSBASE · 0, 0, 0 · At origin'));
+  assert.ok((await rwhCard.locator('.wc-context').innerText()).includes('not a roadway sign or standard plan'));
+  assert.ok((await rwhCard.locator('.wc-context').innerText()).includes('NOT RUN'));
+  assert.ok(!(await rwhCard.innerText()).includes('Working DXF withheld'));
+  assert.deepEqual(await rwhCard.locator(':scope > div').nth(1).locator('a').allTextContents(),['Open official DWG ↗']);
+  await fit(320);await fit(390);await fit(1440);
+  await click('DWG files');await units.selectOption('feet');await count(1);
+  await search.fill('');
+  await click('Bay Area');
+  const bayFeet=rows.filter(r=>['sf','bay'].includes(r.region)&&r.cad?.format==='DWG'&&r.cad?.insunits===2);
+  await count(bayFeet.length);assert.equal(await rwhCard.count(),1);
+  assert.equal(await rwhCard.locator('a.wc-download').getAttribute('href'),rwhCad.url);
+  await click('Reset');await click('San Francisco');
   await click('DWG archives');
   await count(sf.filter(r=>r.cad?.format==='ZIP').length);
   assert.equal(params().get('files'),'zip');

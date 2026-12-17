@@ -1,0 +1,78 @@
+[
+  {
+    "agency": "San Francisco Public Utilities Commission",
+    "code": "RWH",
+    "title": "Rainwater harvesting plumbing symbol legend",
+    "state": "CA",
+    "region": "sf",
+    "category": "CAD symbol legend",
+    "edition": "",
+    "keywords": [
+      "San Francisco",
+      "SFPUC",
+      "rainwater harvesting",
+      "plumbing",
+      "symbol legend",
+      "CAD",
+      "DWG",
+      "AC1032",
+      "feet"
+    ],
+    "sourceUrl": "https://www.sfpuc.gov/construction-contracts/design-guidelines-standards/stormwater-requirements",
+    "url": "https://www.sfpuc.gov/construction-contracts/design-guidelines-standards/stormwater-requirements",
+    "format": "HTML",
+    "contextNote": "Original agency CAD symbol legend for rainwater-harvesting plumbing. It is not a roadway sign or standard plan. No companion PDF was linked with this DWG on the reviewed SFPUC page. Native AutoCAD insertion, plot, save/reopen and DWG round trip are NOT RUN.",
+    "cad": {
+      "format": "DWG",
+      "url": "https://www.sfpuc.gov/sites/default/files/construction-and-contracts/design-guidelines/RWH-PlumbingSymbol-Legend.dwg",
+      "sha256": "4e438cf82605abbd8205261492080744e5fba418736dc0d5b57590d87c1731f6",
+      "bytes": 617380,
+      "version": "AC1032",
+      "insunits": 2,
+      "insbase": [0, 0, 0],
+      "exportHold": "Working DXF withheld: the reviewed conversion logged unsupported AEC/Civil classes, 522 audit repairs and ignored ACDB_BLOCKREPRESENTATION_DATA. Use the original agency DWG.",
+      "note": "Original SFPUC DWG. No xrefs were detected. The embedded PNG preview is nonblank (256 × 105). The file contains two layouts, 11 layers, 31 block records and 205 records across spaces and block definitions. Layout1 names AutoCAD PDF (General Documentation).pc3 and SWD-BW.ctb; those plot resources are not bundled. Native AutoCAD insertion, plot, save/reopen, round trip and dynamic-block behavior are NOT RUN.",
+      "qa": {
+        "decoder": "LibreDWG Web direct original-DWG read",
+        "layouts": 2,
+        "modelRecords": 4,
+        "paperRecords": 2,
+        "layers": 11,
+        "blockRecords": 31,
+        "blockDefinitions": 29,
+        "definitionRecords": 199,
+        "totalRecords": 205,
+        "textRecords": 33,
+        "uniqueTextRecords": 32,
+        "xrefs": [],
+        "embeddedPreview": {
+          "format": "PNG",
+          "width": 256,
+          "height": 105,
+          "bytes": 1272,
+          "nonblank": true
+        },
+        "entityTypes": {
+          "ACAD_TABLE": 1,
+          "ARC": 7,
+          "CIRCLE": 12,
+          "HATCH": 7,
+          "INSERT": 24,
+          "LEADER": 5,
+          "LINE": 92,
+          "LWPOLYLINE": 22,
+          "MTEXT": 25,
+          "TEXT": 8,
+          "VIEWPORT": 2
+        },
+        "nativeAutoCAD": {
+          "insertion": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "dynamicBlockBehavior": "NOT RUN"
+        }
+      }
+    }
+  }
+]

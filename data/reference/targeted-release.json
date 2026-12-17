@@ -1,43 +1,52 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b95c05f02ca9aed21c16fe62260b0c87c1dae643",
-  "purpose": "Add exact per-line FHWA capital-letter heights to custom sign SVG and CAD exports without silently shrinking a specified height",
+  "baseline_commit": "766dcd3f7cef0d994e38601682c195f521ac1f82",
+  "purpose": "Add one exact-hash-pinned SFPUC rainwater-harvesting symbol-legend DWG source record with honest external-open and native-QA states",
   "changes": {
     ".github/workflows/deploy.yml": {
-      "before": "44e41531eef27e541c1495acb1a52d8a511b0a6abf84757dd8128b8dffbeeed8",
-      "after": "12fa0deeb1ab86a02520b923880aeff8e03ac05aae9e969959edb1d3063eec1a"
+      "before": "12fa0deeb1ab86a02520b923880aeff8e03ac05aae9e969959edb1d3063eec1a",
+      "after": "e37a721c337ed126c819bb23024963f1f18347c6217349e5f7258bd3794955f2"
+    },
+    "data/reference/library-nav-versions.json": {
+      "before": "76520a83a0ec2ce41001766e6305d9a4f9720a424baaac3b6ac53d4d4ef7c6e9",
+      "after": "6abe1c773fca650ddb6a1385a8f32a7a6e56635facd2493b308a129a6ce2a73a"
     },
     "data/reference/targeted-release.json": {
-      "before": "6d3c15bb0f1c3a8ee13a9989a240760574201a69c06bd5baf32611bbf069ad05",
+      "before": "bd0d4acd02366a14df87256dbc48701b7bf000e0fc21a510f77c20285946bc56",
       "after": "$manifest"
     },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "1db5a9f4863ae8574edd79d1464f65e2fbcfd963760626d534f3f6dd3e8416c3",
-      "after": "1a6ea521b535a8529b1a6113b47b532b264a7fc7e0056210525a07db56ea74e7"
-    },
-    "public/js/sign-editor.css": {
-      "before": "ecd831cec6cb337aa2cca8b1e72aef12b2683a787e4219d3d75fc4f74a6f8133",
-      "after": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4"
+    "pipeline/test_west.mjs": {
+      "before": "6620939c1aea73211694827153977608f9c6ea68833fa7d30de0e84fb2078696",
+      "after": "e6cbd9904843ce6c16b07e5922abc0382ab2efef84e3b435546ef8a830d928f7"
     },
     "public/js/library.js": {
-      "before": "4b4923154e92b135348dd5b2e30f52d6d3627c3d7ef96e11c82af09f2d2efdd0",
-      "after": "ccbc6bdd3a1f46b9d65748b8b9e9d7c7e8afd3490dc516414733d09c7b3d1d39"
+      "before": "ccbc6bdd3a1f46b9d65748b8b9e9d7c7e8afd3490dc516414733d09c7b3d1d39",
+      "after": "1abbed37d9bd8465065cc0d2b7a569a88c9a7573bb838647d4036b027c1cac91"
     },
-    "public/js/sign-editor.js": {
-      "before": "2bf8a0b3f54494663d05c840c3b647e41a77c0bdb8184dfc2e014bc85d23c6f3",
-      "after": "9069003256e40427f0b75a9e981d4c858475a8b20fd926287198da5d1c9d2d82"
+    "public/js/west-sfpuc-rwh.json": {
+      "before": null,
+      "after": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+    },
+    "public/js/west.js": {
+      "before": "6fac3901d083f0f8e48e3c1391d4e1a564573255d74bf9c887558143deb7378f",
+      "after": "e61964b501af206c45312fe6a5a5b61ec91739660ee399164c4face916fcd68c"
     }
   },
+  "source_inputs": {},
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/sign-editor.css",
-        "public/js/sign-editor.js"
+        "public/js/west-sfpuc-rwh.json",
+        "public/js/west.js"
       ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "1172f2fef69296432c8ebf11bba611b184f84d0e4fb03d3f5cc68bb59f9131d1"
+  "checksum": "01cdb75b0e5892127cda5f56ff2beddc567727ff2935d876e5e9991bba7e27eb"
 }
