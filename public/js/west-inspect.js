@@ -134,7 +134,7 @@ self.onmessage=async({data:{file,hash,expectedUnits,expectedBase}})=>{
       self.postMessage({error:'File changed. Select the indexed DWG again.'});return;
     }
     self.postMessage({preview:embeddedPNG(b)||null,original:new Blob([b])});
-    const {convertDrawing}=await import('../cad-codec/engine.js');
+    const {convertDrawing}=await import('../cad-codec/engine.js?v=08132697327d');
     const dxf=await convertDrawing(b,false);
     const report=inventory(dxf);
     if(expectedUnits!==undefined&&report.units!==expectedUnits){

@@ -212,7 +212,7 @@
       box.append(entries);facts.append(box);
     }
     try{
-      worker=new Worker('/js/west-inspect.js?v=3dc63053deae',{type:'module'});
+      worker=new Worker('/js/west-inspect.js?v=02a336858f3a',{type:'module'});
       timer=setTimeout(()=>fail('Reading timed out. Try again or open the original in AutoCAD.'),45000);
       worker.onerror=()=>fail('The CAD reader could not load. Check your connection.');
       worker.onmessage=({data})=>{
@@ -422,7 +422,7 @@
   }
   async function load(){
     try{
-      const res=await fetch('/js/west-index.json?v=884ee710e624');
+      const res=await fetch('/js/west-index.json?v=5ed62812dd14');
       if(!res.ok)throw Error();
       const raw=await res.json();
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],

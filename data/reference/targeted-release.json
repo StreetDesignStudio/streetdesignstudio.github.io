@@ -1,44 +1,44 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "3084b6e99718dfcf6117b209639173ac3e476da4",
-  "purpose": "Check regional DWG insertion bases and inspect every paper layout",
+  "baseline_commit": "b377da8ba06e6e4b90bffa4559659ab5b891e33d",
+  "purpose": "Reduce copying on DXF output and recover three large regional DWG inspections",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "7482c7cfbd54ba66dac711d4eac132562974533cb570d4dd016197757086476c",
-      "after": "f0953ffae235b8b94aca5bccbfad075d2071d02c7f800555f7063cab6cd3458d"
+      "before": "f0953ffae235b8b94aca5bccbfad075d2071d02c7f800555f7063cab6cd3458d",
+      "after": "6adf4cfc07cec0fdc77ea8132c813befea28e7922e220cd4b5d2537c1e1ddcc9"
     },
     "data/reference/targeted-release.json": {
-      "before": "ac19a94c5b238aaf19195d6c7098fa87ebbd7e631adb1244f1a98828962d09a5",
+      "before": "9467cb1bc18cb620db4f035a29cded7a49f666caf4fbecbc816b57e82beb10d2",
       "after": "$manifest"
     },
-    "pipeline/check_west_bases.mjs": {
+    "pipeline/test_dxf_buffer.mjs": {
       "before": null,
-      "after": "a47e57a99e6ce4ad0a21db5a4be7386c43057996340041649d15d1616641978d"
+      "after": "03eda00a965327ed287e832e07da044a543a4352cf9ed3098668c4516796f5a9"
     },
     "pipeline/test_west.mjs": {
-      "before": "9615ef0f58acc43cae8ad908b9c1839651fa218f3e8321b3a87c50b68b56f103",
-      "after": "fc77b813be857849e4cf97056050a0c2a4dadd5899d476422fa7bd347a5de342"
+      "before": "fc77b813be857849e4cf97056050a0c2a4dadd5899d476422fa7bd347a5de342",
+      "after": "58b9fde9eca107bb8e02a9210d2982c34d290eddda2e5edc8a7fae304278a0a6"
     },
-    "pipeline/test_west_layouts.mjs": {
-      "before": null,
-      "after": "e94d26c3b72580a6b67aa13f00fc7f3efc1be6630bbcc00971ecdf9fd6e2e2ae"
+    "public/cad-codec/engine.js": {
+      "before": "8c580e1f391ab19c64311d995436ebea53710adf455a5df7cc7e20d65321f87c",
+      "after": "08132697327d06db7c3b40e3b0da38ffc3399fe3de61d59ce4a09dd3c16fcf29"
     },
     "public/js/library.js": {
-      "before": "652e11fac1ac2ebe8d0c7ac4369a656ac33213a2a1e86ff5b7d528bcac689fcf",
-      "after": "e734272ed27c33c2c0189c7cee4d56dcd93371aabde6328fcb1886cd9fb34305"
+      "before": "e734272ed27c33c2c0189c7cee4d56dcd93371aabde6328fcb1886cd9fb34305",
+      "after": "b687fa9888fd14e267b205d77c17385dcde0effd39ba42a03ccfcd2b16f7db94"
     },
     "public/js/west-index.json": {
-      "before": "7d86dbe5f53eca91c7e01752f36d7d37caec803c76d3cf8ec3d1722d093886af",
-      "after": "884ee710e6245e56ed643d9e6258558618533bce1a6a131b1fa2ae05fe7f9c8b"
+      "before": "884ee710e6245e56ed643d9e6258558618533bce1a6a131b1fa2ae05fe7f9c8b",
+      "after": "5ed62812dd14d3e443767f9fdc428f059c40c864398b95aef7cf9a0e4351046d"
     },
     "public/js/west-inspect.js": {
-      "before": "9c493287a56e2fa47039e193b93bacb039eaa5effe8c84429a01fd18c924f960",
-      "after": "3dc63053deaee1bcd8291f92b0a7ca49fb008398b1c8e70fd10c84753b5bbdd3"
+      "before": "3dc63053deaee1bcd8291f92b0a7ca49fb008398b1c8e70fd10c84753b5bbdd3",
+      "after": "02a336858f3a68edcf90e139c9feec982c1d14ef2e56007320c5e77a38300fdf"
     },
     "public/js/west.js": {
-      "before": "94b0d3a9d0ac32e443d4bbca2e22d564158a8f37da45ce35abd9022919d62c42",
-      "after": "b40118ac7f0f6a0a6b0e4d5367f20ef74df8d70aeccea697510931de2d2079b8"
+      "before": "b40118ac7f0f6a0a6b0e4d5367f20ef74df8d70aeccea697510931de2d2079b8",
+      "after": "e1041afe1d8682a538e16e623e698312e846cc7c7123ea59859e8c4206f08ec9"
     }
   },
   "source_inputs": {},
@@ -46,6 +46,7 @@
     {
       "type": "copy_public",
       "paths": [
+        "public/cad-codec/engine.js",
         "public/js/library.js",
         "public/js/west-index.json",
         "public/js/west-inspect.js",
@@ -57,5 +58,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "a923cc4aca012dee49793f2e3c8272df6e2bbffc8bc4631ee2206e91d89f348b"
+  "checksum": "3a8c0626451e473da3929ffcce07f923cf3f48dde742b95f77a29ea23f97a7b5"
 }
