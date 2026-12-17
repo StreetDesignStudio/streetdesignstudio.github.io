@@ -14,7 +14,7 @@ const directories = [
   ['Read a manual'],
   ['California MUTCD','ca-mutcd'], ['Federal MUTCD','mutcd'], ['Transit guidance','transit'],
   ['Choose a place'],
-  ['City and agency directory','regions'], ['Map sources and downloads','map/data'],
+  ['West Coast states','states'], ['City and agency directory','regions'], ['Map sources and downloads','map/data'],
 ];
 const cadPage = /^\/(?:cad\/|[^/]+\/cad\/|markings\/line-types\/)/.test(path);
 const active = (slug: string) => slug === 'cad' ? cadPage : slug === 'guides'

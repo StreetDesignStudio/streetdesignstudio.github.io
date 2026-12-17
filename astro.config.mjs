@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 execFileSync('python3', ['pipeline/prepare_reference.py'], { stdio: 'inherit' });
 import { createHash } from 'node:crypto';
 const scriptVersion = name => createHash('sha256').update(fs.readFileSync('public/js/'+name+'.js')).digest('hex').slice(0,12);
+const assetVersion = rel => createHash('sha256').update(fs.readFileSync('public/'+rel)).digest('hex').slice(0,12);
 
 const chapters = JSON.parse(fs.readFileSync('./data/ca-mutcd/chapters.json', 'utf8'));
 const fedChapters = JSON.parse(fs.readFileSync('./data/mutcd/chapters.json', 'utf8'));
@@ -60,7 +61,7 @@ export default defineConfig({
       title: 'Street Design Studio',
       logo: { src: './src/assets/logo.svg', alt: '' },
       favicon: '/favicon.svg',
-      description: 'Southern California transportation design standards hub. Browse by municipality, issuing agency, guide, design topic or drawing number.',
+      description: 'West Coast transportation design standards hub (California, Washington, Oregon). Browse by state, municipality, issuing agency, guide, design topic or drawing number.',
       customCss: [
         '@fontsource/albert-sans/400.css',
         '@fontsource/albert-sans/500.css',
@@ -89,6 +90,7 @@ export default defineConfig({
       },
       head: [
         { tag: 'script', attrs: { src: '/js/library.js?v=4' } },
+        { tag: 'link', attrs: { rel: 'stylesheet', href: '/css/state-pages.css?v=' + assetVersion('css/state-pages.css') } },
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
@@ -106,11 +108,18 @@ export default defineConfig({
         { tag: 'script', attrs: { src: '/js/calculations.js?v=' + scriptVersion('calculations'), defer: true } },
         { tag: 'script', attrs: { src: '/js/panel.js?v=' + scriptVersion('panel'), defer: true } },
         { tag: 'script', attrs: { src: '/js/illustrations.js?v=' + scriptVersion('illustrations'), defer: true } },
+        { tag: 'script', attrs: { src: '/js/state-pages.js?v=' + scriptVersion('state-pages'), defer: true } },
       ],
       routeMiddleware: './src/lib/boe-navigation.ts',
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 2 },
       sidebar: [
+        { label: 'States', collapsed: false, items: [
+          { label: 'All states', link: '/states/' },
+          { label: 'California', link: '/states/california/' },
+          { label: 'Washington', link: '/states/washington/' },
+          { label: 'Oregon', link: '/states/oregon/' },
+        ] },
         { label: 'Find', items: [
           { label: 'Search all standards', link: '/search/' },
           { label: 'Drawings and details', link: '/details/' },

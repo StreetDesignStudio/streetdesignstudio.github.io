@@ -1,52 +1,96 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "7e2df25f7d5002ec7ffcadc4005d7dc63ba2cef5",
-  "purpose": "Publish verified West Coast CAD pairings for 333 WSDOT Standard Plans and 14 RVSS Appendix F BMP drawings while keeping Bellevue verified at 149 and Spokane WAF-blocked assets unlinked",
+  "baseline_commit": "9a15745e565bac927ceb7a2c230bb94928a4e000",
+  "purpose": "Publish statewide West Coast (CA, WA, OR) Starlight pages, top-level States sidebar group, all-state /regions/ directory, and Pagefind reindex from public/js/west-index.json",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "eb2b2f39c5c924b1be2b2c28877100d3f39e44e49d3f4ef4f39d66addacbbe3c",
-      "after": "29878a90b5e45de9739aa0aadbfa7a862e5694f91df5bfb174ce52775314a7be"
+    "astro.config.mjs": {
+      "before": "e27aa439f575fc1dd8d99d5a0b692682e11187e1feb9e835607308bb2e76c0e0",
+      "after": "7a6313488e4d8abb0df91257b5b08f41746d7cff20d39a83376d04bb9e2ca601"
+    },
+    "data/reference/pagefind-release.json": {
+      "before": "b1c44526d3faff5983a0f5ac67dc5752c42c0055e95cdbb652ab1587939ba2b8",
+      "after": "9e2bc4702b717cdba4de18f8a42ec216dd3364c024e2b4d0222ddc8c5eda331d"
     },
     "data/reference/targeted-release.json": {
-      "before": "cf4f31c49801e9b7e262df489d9d0fcdc84a828f9662f5e7480064fe979d94f5",
+      "before": "da2e81fb233c29574d5de6b96d4374864626077657d958f4b75be2d7f6dd8aaf",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "b96462c49be877248a805e37e1a273bb47965747fbb716a929f79e0a0ff6afe1",
-      "after": "ca67766a92c2fbb04cbbb5ae6658a249599a03e302bd25c1825ba67c6f31d4fe"
+    "pipeline/atlas_site.py": {
+      "before": "d7b29328ef374067618dcc97383304fc9045a6c94ce787684337a14d0afea7f2",
+      "after": "6ab699c9aca8056a230e06be4fae86355f87de477a9112fbbecc4ede3241fdcf"
     },
-    "public/js/library.js": {
-      "before": "8f62fcebf98cd65b37fb881158f08e71994285b05c2e777bf1b03bbf719b97a1",
-      "after": "781dd71966575a4e0de3906595f5b8d43928f71e6aaa26db4a0147abd971ed83"
+    "pipeline/build_state_pages.py": {
+      "before": null,
+      "after": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461"
     },
-    "public/js/west-index.json": {
-      "before": "57d1bcd099271c58add577d90982e2bbfb3d3379d3d0633330168ef21a048e9b",
-      "after": "47514f7153040eaf6a4e048b98ca45d3c40c1fb3b32bf1a588c5e3f933cc1629"
+    "pipeline/check_links.py": {
+      "before": "c9330cd9a7a80374436e0cebf169a187bc3903e42b0b3b86a9480c2a00f2b147",
+      "after": "b303a2327f085a7467e247b0626f88c0d6c5422483bb5f97912d3789cab4cf68"
     },
-    "public/js/west.js": {
-      "before": "97cd1ec490524c06ad6fc13ec23d24e73ee28e3aa3a80786a456eab136703bfe",
-      "after": "174494e2d5edb1f6c080b5ac1bd14610a3f02858aed5d7ea647423f98b83d0e4"
+    "pipeline/prepare_reference.py": {
+      "before": "ccb857e6d6e5d327c5e9a143d02e4a15d881fca19dd5764562a3643a9b150a02",
+      "after": "1020b536bdcaf01e32759559c7ef8989b40f2da391c01b710d89d73ade06b180"
+    },
+    "pipeline/search_catalog.py": {
+      "before": "93ce44fed4088d6e4d46e27d08ad9e257161e094bcabafb4537dbbe2737803fa",
+      "after": "4e7c61730bfed9efd70112ebc2cc6772cfeb3af4c0fc531e6c3e99858ea912df"
+    },
+    "pipeline/targeted_publish.py": {
+      "before": "366a94d673e121d2b43dd790241838cce583286b62a23d6a979c872963d46961",
+      "after": "282c103a6d37c276437f8ea95ff87a94f57e2241613ae4032cc86873214c35b9"
+    },
+    "pipeline/test_state_pages.py": {
+      "before": null,
+      "after": "97d2296f8faf3364440e7082ced030c166b869ce05da27a571e518a01bb54088"
+    },
+    "pipeline/test_state_pages_browser.mjs": {
+      "before": null,
+      "after": "5beae250a54de6dcf514196f0a30391a7407acce161f85053f7f231cc64c7d71"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "3a110fe0476cceb5cb400a121e654c18bee9b8f90d32e7157e2f4bcdb4117392",
+      "after": "6cab98c9a78987bbf0eb34dbb26bcc8b5c84028899abc14c08c46775e46f0079"
+    },
+    "public/css/state-pages.css": {
+      "before": null,
+      "after": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2"
+    },
+    "public/js/state-pages.js": {
+      "before": null,
+      "after": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386"
+    },
+    "src/components/Header.astro": {
+      "before": "342a1622d423d0c4179da1d836b343708c32a0f06a8d7197c7168c0000014a54",
+      "after": "1c18665f7b2e0e0424420fa32ad34d833a964bfa35ea49f092e71c75453658ee"
+    },
+    "src/content/docs/regions/index.md": {
+      "before": "e23fed5292abd64254103667fb0a7a67a6f77b429eb023973527c4b90b8931ab",
+      "after": "844b5f5699c3ba69e7a0e455d61907cff3c08d2c79a096e95f9142958e982b4f"
+    },
+    "src/lib/boe-navigation.ts": {
+      "before": "fcf54365e7c5d7941663dba29e8cc85cf4945b940bf77eac759891e87904ff06",
+      "after": "d12ab43707d36d36ee2f3f9133554fc6986faefeec133753a19fcf115a966067"
+    },
+    "src/lib/section-identity.ts": {
+      "before": "7339a17440715e8295109e8121c7e594a68206faf789814bca6d1e4184ec14aa",
+      "after": "3e0867996a6cb5042b08b7ee470de6604ca645875c5f44285695f6bdc855d6fb"
     }
   },
   "source_inputs": {
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+    "public/js/west-index.json": "47514f7153040eaf6a4e048b98ca45d3c40c1fb3b32bf1a588c5e3f933cc1629"
   },
   "operations": [
     {
-      "type": "copy_public",
-      "paths": [
-        "public/js/library.js",
-        "public/js/west-index.json",
-        "public/js/west.js"
-      ]
+      "type": "state_pages",
+      "expected_pages": 82,
+      "expected_records": 7498,
+      "minimum_sidebar_pages": 2500
     },
     {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
     }
   ],
-  "checksum": "0d0ea05050f299b0231cc05c49ddbe25cc8c4097ecc830c52e13d4a0936a544d"
+  "checksum": "1bfe6d3dacd987dd910ce3e25c1075896ebc07b09e0d40293deadd7fc7bf4350"
 }

@@ -1285,5 +1285,92 @@ class PagefindReleaseTests(unittest.TestCase):
             release.apply_operations(self.repo, self.output, manifest)
 
 
+class StatePagesReleaseTests(unittest.TestCase):
+    def test_state_pages_operation_runs_before_pagefind_reindex(self):
+        with tempfile.TemporaryDirectory(prefix='sds-targeted-states-') as tmp:
+            root = Path(tmp)
+            repo = root / 'repo'
+            output = root / 'dist'
+            repo.mkdir()
+            output.mkdir()
+            project = Path(__file__).resolve().parents[1]
+            for rel in (
+                'pipeline/build_state_pages.py',
+                'public/js/west-index.json',
+                'public/css/state-pages.css',
+                'public/js/state-pages.js',
+                'package-lock.json',
+            ):
+                IllustrationReleaseTests.put(repo, rel, (project / rel).read_bytes())
+
+            from pipeline import test_state_pages as tsp
+            IllustrationReleaseTests.put(output, 'guide/index.html', tsp.sample_starlight_shell().encode())
+            IllustrationReleaseTests.put(output, 'regions/index.html', tsp.sample_regions_html().encode())
+            IllustrationReleaseTests.put(output, 'index.html', b'<html>Home</html>')
+            IllustrationReleaseTests.put(output, 'data/search-catalog.json', b'[]')
+            entry = {'version': '1.6.0', 'languages': {'en': {'hash': 'en_old', 'wasm': 'en', 'page_count': 2}}}
+            IllustrationReleaseTests.put(output, 'pagefind/pagefind-entry.json', json.dumps(entry).encode())
+            IllustrationReleaseTests.put(output, 'pagefind/pagefind.js', b'// old runtime')
+
+            pf_cfg = {
+                'version': 1,
+                'package_version': '1.6.0',
+                'package_lock_sha256': release.digest((repo / 'package-lock.json').read_bytes()),
+                'baseline_entry_sha256': release.digest((output / 'pagefind/pagefind-entry.json').read_bytes()),
+            }
+            IllustrationReleaseTests.put(repo, 'data/reference/pagefind-release.json', json.dumps(pf_cfg).encode())
+
+            pf_bin = root / 'pagefind'
+            after_entry = {'version': '1.6.0', 'languages': {'en': {'hash': 'en_new', 'wasm': 'en', 'page_count': 83}}}
+            pf_bin.write_text(
+                '#!/usr/bin/env python3\nimport json,sys\nfrom pathlib import Path\n'
+                'if "--version" in sys.argv:\n print("pagefind 1.6.0");sys.exit(0)\n'
+                'site=Path(sys.argv[sys.argv.index("--site")+1])\n'
+                'assert (site/"states/washington/city-of-seattle/index.html").is_file()\n'
+                'out=Path(sys.argv[sys.argv.index("--output-path")+1]);out.mkdir()\n'
+                '(out/"pagefind-entry.json").write_text(' + repr(json.dumps(after_entry)) + ')\n'
+                '(out/"pagefind.js").write_text("// rebuilt runtime")\n'
+            )
+            pf_bin.chmod(0o755)
+
+            manifest = {
+                'changes': {
+                    rel: {'after': release.digest((repo / rel).read_bytes())}
+                    for rel in (
+                        'pipeline/build_state_pages.py',
+                        'public/css/state-pages.css',
+                        'public/js/state-pages.js',
+                        'data/reference/pagefind-release.json',
+                    )
+                },
+                'source_inputs': {
+                    'public/js/west-index.json': release.digest((repo / 'public/js/west-index.json').read_bytes()),
+                },
+                'operations': [
+                    {'type': 'state_pages', 'expected_pages': 82, 'expected_records': 7498, 'minimum_sidebar_pages': 1},
+                    {'type': 'reindex_pagefind', 'source': 'data/reference/pagefind-release.json'},
+                ],
+            }
+            with patch.dict(os.environ, {'PAGEFIND_BIN': str(pf_bin)}):
+                changed = release.apply_operations(repo, output, manifest)
+            self.assertIn('states/index.html', changed)
+            self.assertIn('states/washington/city-of-seattle/index.html', changed)
+            self.assertIn('states/oregon/pbot/index.html', changed)
+            self.assertIn('states/california/oakland/index.html', changed)
+            self.assertIn('states/california/city-of-sacramento/index.html', changed)
+            self.assertIn('regions/index.html', changed)
+            self.assertIn('data/pagefind-release-coverage.json', changed)
+            receipt = json.loads((output / 'data/pagefind-release-coverage.json').read_text())
+            self.assertEqual(receipt['pages_before'], 2)
+            self.assertEqual(receipt['pages_after'], 83)
+
+    def test_state_pages_suite_passes(self):
+        from pipeline import test_state_pages as tsp
+        suite = unittest.defaultTestLoader.loadTestsFromModule(tsp)
+        result = unittest.TestResult()
+        suite.run(result)
+        self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
+
+
 if __name__ == '__main__':
     unittest.main()
