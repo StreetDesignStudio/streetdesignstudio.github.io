@@ -123,6 +123,28 @@ def verify(site):
             page.keyboard.press('Escape')
             dialog.wait_for(state='hidden')
             print(f'PASS: {width}px, browse batches, search across batches and direct legend modal')
+        for width in (320, 390, 700, 1440):
+            page.set_viewport_size({'width': width, 'height': 900})
+            page.goto(origin + '/signs/?q=R1-1&origin=dwg&cat=regulatory&ca=1', wait_until='domcontentloaded')
+            summary = page.locator('#sign-filter-options > summary')
+            legend = page.locator('#sfilter .sign-cart-open')
+            page.locator('.sign-chart-options').wait_for(state='visible')
+            for expanded in (True, False):
+                assert page.locator('#sign-filter-options').evaluate('n=>n.open') == expanded
+                assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), width
+                for control in (summary, legend):
+                    box = control.bounding_box()
+                    assert box and box['x'] >= 0 and box['x'] + box['width'] <= width + 0.5, (width, box)
+                    assert control.evaluate('n=>n.scrollWidth <= n.clientWidth + 1'), width
+                legend.click()
+                dialog.wait_for()
+                page.keyboard.press('Escape')
+                dialog.wait_for(state='hidden')
+                if expanded:
+                    summary.click()
+            page.locator('#sign-clear').click()
+            assert not page.locator('#sq').input_value() and not page.locator('#sorigin').input_value()
+            print(f'PASS: {width}px, sign filters and legend stay accessible in both states')
         assert not errors, errors
         browser.close()
         server.shutdown()

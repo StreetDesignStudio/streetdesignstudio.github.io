@@ -1,45 +1,38 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "dddf8cfea98d193bc31f3029a0b70f540d8141a7",
-  "purpose": "Give every added drawing a direct, source-verifiable chart destination beneath the fixed header.",
+  "baseline_commit": "c317156f57f69148b8c7beb210eb09a54729d52f",
+  "purpose": "Keep the legend action and search controls visible with expanded filters at all phone widths.",
   "changes": {
+    "data/reference/sign-mobile-css-version.json": {
+      "before": null,
+      "after": "d94619eb30935aaff2446132b4a83596b916aa06d79f42b8d5727569fec6c6fa"
+    },
     "data/reference/targeted-release.json": {
-      "before": "b4faf84b1b2a4cec9aa21384a638bc8e305fef0b0a54e50845ffb0769313468a",
+      "before": "4312acdfb57bcbc76897e9e0d7fb81216e15879d208751d9e9debacaa4abe377",
       "after": "$manifest"
     },
-    "pipeline/sign_library.py": {
-      "before": "626cde014a0af2cc93dc7ee4749b85264683fd90afb3e8e31c6c4e2c9415fa96",
-      "after": "9ab63c249501c36fa20e235135a7f4c0787939854433f5625c49a65c27bf6cb2"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "11a6815ca85a6c8684093622db884fad6ecf26b232dd5986f249c3f9ce56d284",
-      "after": "40653c10818650be407a7f57c23574e8f63d0754a87d483773d5cb15f91e819e"
+    "pipeline/test_sign_search_browser.py": {
+      "before": "c7419ebfa2fad38b5bf44fd272a115d0093b25df3f299416bd334e46c181ddba",
+      "after": "a863888f69e7d8d8756b0e1e85b23ca253d36731fbcbd6fb32785016cc4c9d81"
     },
     "public/js/sign-catalog.css": {
-      "before": "ea5ac419fcd18c302da7c27817c1fa86820d6c6e1ecd47de2a3f623cd8459329",
-      "after": "e31a4c7abc71c5772168cfb6c2e950d401a55cc39dd27bfc86a4bf49b3054486"
-    },
-    "public/js/sign-catalog.js": {
-      "before": "4f3868755cac74a025ad91fe41d64b0a9cfab6945e66c74379d1b6bac53a71a7",
-      "after": "a8ee90827ef2201be022b10ba7f12aa005474b0f91bc3a8bc12d9842dbc020aa"
+      "before": "e31a4c7abc71c5772168cfb6c2e950d401a55cc39dd27bfc86a4bf49b3054486",
+      "after": "192ded0577d07212398395c0ad87a4a311cb346e52bfd881b7941d45bfb2b746"
     }
   },
-  "source_inputs": {
-    "pipeline/sign_catalog_groups.py": "35699865c9abd27b1cb47fc6d892295c850d6d0aef49d9ddfd695bf9eb0269d3"
-  },
+  "source_inputs": {},
   "operations": [
     {
       "type": "copy_public",
       "paths": [
-        "public/js/sign-catalog.css",
-        "public/js/sign-catalog.js"
+        "public/js/sign-catalog.css"
       ]
     },
     {
-      "type": "sign_card_anchors",
-      "count": 528
+      "type": "text_replacements",
+      "source": "data/reference/sign-mobile-css-version.json"
     }
   ],
-  "checksum": "5b1aaec264ce83f38afc09a3791e41ef5d18740c50f1a94d6d0c17c45998c5ad"
+  "checksum": "406306d82b2b11f162127bac1a5629b8e8f49e3e9d538dfadd466ec915681406"
 }
