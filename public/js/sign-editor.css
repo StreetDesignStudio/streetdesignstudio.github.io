@@ -1,0 +1,79 @@
+#se-dialog{margin:auto;padding:0;width:min(930px,96vw);max-width:98vw;max-height:95dvh;border:1px solid #c4d3d1;border-radius:14px;box-shadow:0 24px 80px #00242e30;background:white;color:#00242e;color-scheme:light;font:15px/1.4 "Albert Sans",Arial,sans-serif}
+#se-dialog[open]{display:flex;flex-direction:column}
+#se-dialog::backdrop{background:#00242e99}
+#se-dialog *{box-sizing:border-box;min-width:0;margin:0}
+#se-dialog :is(header,footer,.se-caption){display:flex;align-items:center;gap:8px;justify-content:space-between}
+#se-dialog :is(header,footer){position:static;flex:none;padding:12px 20px;background:#fff;border:0;color:inherit}
+#se-dialog header{border-bottom:1px solid #dae4e2}
+#se-dialog footer{border-top:1px solid #dae4e2}
+#se-dialog footer span{flex:1;font-size:13px;color:#47636a;overflow-wrap:anywhere}
+#se-dialog h2{font-size:21px;line-height:1.2;color:inherit;font-weight:700}
+#se-dialog :is(button,select,input,textarea){display:block;width:100%;font:inherit;min-height:40px;padding:8px 10px;background:white;color:#00242e;border:1px solid #b6c9c8;border-radius:6px;accent-color:#00574a}
+#se-dialog :is(button,select,summary){cursor:pointer}
+#se-dialog button{width:auto;font-size:14px;font-weight:650;color:#00574a}
+#se-dialog button:hover{background:#e8f5f0}
+#se-dialog [data-export=dwg]{background:#00574a;border-color:#00574a;color:white}
+#se-dialog [data-export=dwg]:hover{background:#003f36}
+#se-dialog button:disabled{opacity:.5;cursor:default}
+#se-dialog :focus-visible{outline:2px solid #00795e;outline-offset:1px}
+#se-dialog .se-body{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);min-height:0;overflow:auto}
+#se-dialog .se-preview{padding:20px;background:#f1f6f5;align-self:stretch}
+#se-dialog .se-stage{display:grid;place-items:center;background:radial-gradient(#c6d6d3 .8px,transparent .9px) 0 0/14px 14px;height:clamp(260px,49dvh,440px);padding:18px;text-align:center;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#se-dialog .se-stage svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 5px #0a33271a)}
+#se-dialog .se-caption{font-size:14px;margin:12px 0 5px}
+#se-dialog .se-caption strong{color:#82421b}
+#se-dialog p{font-size:13px;color:#47636a}
+#se-dialog a{color:#00574a;text-decoration:underline}
+#se-dialog .se-controls{display:grid;gap:14px;padding:20px;align-content:start}
+#se-dialog label,#se-dialog summary{display:block;font-weight:650;font-size:14px}
+#se-dialog summary{display:list-item;padding:9px 0;color:#00574a}
+#se-dialog label :is(input,select,textarea){margin-top:4px;font-size:16px;font-weight:400}
+#se-dialog input[type=checkbox]{display:inline;vertical-align:middle;width:17px;min-height:17px;margin:0}
+#se-dialog textarea{resize:vertical;min-height:90px}
+#se-dialog #se-hint{margin-top:-10px}
+#se-dialog .se-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#se-dialog .se-grid:empty{display:none}
+#se-dialog [data-presets] label:first-child{grid-column:1/-1}
+#se-dialog details{border-block:1px solid #dae4e2}
+#se-dialog details .se-grid{padding-bottom:12px}
+#se-dialog [data-reset]{justify-self:start;border:0;padding:2px;min-height:28px;font-size:13px;text-decoration:underline}
+@media(max-width:690px){
+#se-dialog .se-body{grid-template-columns:1fr}
+#se-dialog :is(header,footer,.se-preview,.se-controls){padding:10px 12px}
+#se-dialog .se-stage{height:clamp(138px,26dvh,220px);padding:4px}
+#se-dialog .se-caption{margin:6px 0 2px}
+#se-dialog footer{flex-wrap:wrap;gap:5px}
+#se-dialog footer span{flex:1 0 100%;font-size:12px}
+#se-dialog footer button{flex:auto;padding:6px;font-size:13px}
+#se-dialog .se-controls{gap:10px}
+}
+@media(max-height:460px){#se-dialog[open]{display:block;overflow:auto}#se-dialog .se-body{overflow:visible}}
+
+#se-dialog [hidden]{display:none!important}
+#se-dialog .se-wide{grid-column:1/-1}
+#se-dialog .se-files{display:flex;gap:5px}
+#se-dialog [data-add]{display:inline;min-height:24px;padding:0 4px;background:transparent;border:0;font-size:13px;text-decoration:underline}
+@media(min-width:691px) and (min-height:580px){
+#se-dialog .se-preview{position:sticky;top:0;align-self:start}
+#se-dialog .se-body{background:linear-gradient(to right,#f1f6f5 53.91%,white 53.91%)}
+#se-dialog .se-stage{height:min(440px,calc(90dvh - 280px))}
+}
+@media(max-width:520px){
+#se-dialog header{flex-wrap:wrap;gap:6px}
+#se-dialog h2{font-size:17px}
+#se-dialog .se-files button{font-size:13px;padding:4px 7px;min-height:34px}
+}
+
+#se-dialog .se-line{display:grid;grid-template-columns:1fr 100px 85px;gap:5px;align-items:center;margin-bottom:7px}
+#se-dialog .se-line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#se-dialog .se-line select{padding:4px;font-size:14px}
+#se-dialog details p{padding:6px 0}
+#se-dialog [data-print]{align-self:end}
+#se-dialog .se-measured{position:relative;padding:29px}
+#se-dialog .se-dim{position:absolute;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;font:600 12px Arial;color:#00574a}
+#se-dialog .se-dim:before,#se-dialog .se-dim:after{content:"";height:7px;background:linear-gradient(#00574a,#00574a) center/100% 1px no-repeat;flex:1}
+#se-dialog .se-dim:before{border-left:1px solid}
+#se-dialog .se-dim:after{border-right:1px solid}
+#se-dialog .se-x{width:var(--se-w);left:50%;top:calc(50% - var(--se-h)/2 - 15px);transform:translate(-50%,-50%)}
+#se-dialog .se-y{width:var(--se-h);left:calc(50% - var(--se-w)/2 - 15px);top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+#se-dialog .se-proof{position:absolute;width:1px;height:1px;border:0;clip-path:inset(50%)}

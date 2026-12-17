@@ -1,0 +1,404 @@
+// Custom concepts only. This editor never changes a catalog record or its CAD geometry.
+(() => {
+  const trigger=document.querySelector('[data-sign-editor]');
+  if(!trigger||document.getElementById('se-dialog'))return;
+  const dialog=document.createElement('dialog');
+  dialog.id='se-dialog';
+  dialog.setAttribute('aria-labelledby','se-title');
+  dialog.innerHTML='<header><h2 id="se-title">Design a sign</h2><div class="se-files"><button data-open>Open</button><input type="file" accept=".json,application/json" hidden><button data-save>Save project</button><button data-close>Close</button></div></header>'+
+    '<div class="se-body"><section class="se-preview" aria-label="Sign preview"><div class="se-stage"></div>'+
+    '<div class="se-caption"><strong>Unverified concept</strong><span data-size></span></div>'+
+    '<p>Check lettering, dimensions and local requirements before use. <a data-source target="_blank" rel="noopener"></a></p></section>'+
+    '<section class="se-controls" aria-label="Design controls">'+
+    '<label>Sign type<select data-type></select></label><div class="se-grid" data-presets></div>'+
+    '<label>Sign text<textarea rows="4" spellcheck="false" maxlength="400" aria-describedby="se-hint"></textarea></label>'+
+    '<p id="se-hint">Up to eight lines. <button data-add>Add line</button></p>'+
+    '<details><summary>Layout and lettering</summary><div class="se-grid">'+
+    '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
+    '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
+    '<label>Layout<select data-layout><option value="even">Even rows</option><option value="first">Large heading</option><option value="last">Large last line</option></select></label>'+
+    '<label>Colors<select data-color></select></label>'+
+    '<label>Lettering<select data-font><option value="700">Arial bold</option><option value="400">Arial regular</option><optgroup label="FHWA Standard Alphabets"><option value="B">Series B</option><option value="C">Series C</option><option value="D">Series D</option><option value="E">Series E</option><option value="EM">E Modified</option><option value="F">Series F</option></optgroup></select></label>'+
+    '<label>Text size<input type="range" min="55" max="100" data-scale></label>'+
+    '<p class="se-wide" data-letter-note hidden><a href="https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf" target="_blank" rel="noopener">FHWA letterforms</a> in SVG and print. Spacing is approximate. Time ranges use hyphens. CAD keeps editable ROMANS text.<button data-retry hidden>Retry lettering</button></p><label>Edge margin (%)<input type="number" min="6" max="30" step="0.5" data-margin></label><label>Line spacing (%)<input type="number" min="50" max="100" step="5" data-spacing></label><label>Corner radius (in)<input type="number" data-radius min="0" max="12" step="0.25"></label><label><input type="checkbox" data-border> Inner border</label><label><input type="checkbox" data-caps> Uppercase</label>'+
+    '</div></details><details><summary>Adjust individual lines</summary><div data-lines></div></details>'+
+    '<details><summary>Review and print</summary><label><input type="checkbox" data-dims> Show panel dimensions</label>'+
+    '<p>Dimensions appear in the preview only. Print at actual size with no scaling. Check the one-inch rule.</p>'+
+    '<div class="se-grid"><label>Print scale<select data-ratio><option value="8">1:8</option><option value="4">1:4</option><option value="2">1:2</option><option value="1">Full size</option></select></label><button data-print>Print proof</button></div></details><button data-reset>Reset this sign</button></section></div>'+
+    '<footer><span role="status"></span><button data-export="svg">SVG</button><button data-export="dxf">DXF</button><button data-export="dwg">Download DWG</button></footer>';
+  document.body.append(dialog);
+  const $=sel=>dialog.querySelector(sel);
+  const field=k=>$('[data-'+k+']');
+  const type=field('type'), text=$('textarea'), presets=field('presets'), stage=$('.se-stage'), status=$('[role=status]');
+  const buttons=[...dialog.querySelectorAll('[data-export]')];
+  const colors={'Red on white':['#ad202e','#fff'],'Green on white':['#00604b','#fff'],'White on green':['#fff','#00604b'],'Black on white':['#13191c','#fff'],'White on blue':['#fff','#154b88']};
+  const templates={
+    'Parking':{w:12,h:18,layout:'first',color:'Red on white',page:'r7-2',lines:['NO PARKING','7 AM – 9 AM','MON – FRI'],options:[
+      ['Restriction','NO PARKING','NO STOPPING','2 HOUR PARKING','LOADING ONLY'],['Hours','7 AM – 9 AM','4 PM – 6 PM','8 AM – 6 PM','ANY TIME'],['Days','MON – FRI','MON – SAT','SAT – SUN','DAILY','Omit days']]},
+    'Street name':{w:48,h:9,layout:'even',color:'White on green',page:'d3-1',lines:['Wilshire Blvd']},
+    'Direction':{w:48,h:24,layout:'first',color:'White on green',page:'d1-1',lines:['Union Station','NEXT RIGHT'],options:[null,['Direction','NEXT RIGHT','NEXT LEFT','STRAIGHT AHEAD','NORTH','SOUTH','EAST','WEST']]},
+    'Speed':{w:24,h:30,layout:'last',color:'Black on white',page:'r2-1',lines:['SPEED','LIMIT','25'],options:[null,null,['Speed (mph)',...Array.from({length:9},(_,i)=>String(15+i*5))]]},
+    'Custom':{w:36,h:24,layout:'even',color:'White on blue',lines:['PUBLIC PARKING','OPEN DAILY']}
+  };
+  Object.keys(templates).forEach(key=>type.add(new Option(key,key)));
+  Object.keys(colors).forEach(key=>field('color').add(new Option(key,key)));
+  const drafts=new Map();
+  const panel=field('panel');
+  for(const size of ['12 × 18','18 × 24','24 × 30','24 × 36','30 × 36','36 × 36','36 × 24','48 × 9','48 × 12','48 × 24','60 × 12','72 × 18']){
+    panel.add(new Option(size+' in',size));
+  }
+  // Only dimensions are borrowed. No agency artwork is generated here.
+  const sizes=[
+    ['SF1','Temporary street name',48,18,8],
+    ['SF10-L / R','Street detour',48,24,8],
+    ['D4-1 (SF)L / R','Parking garage',30,36,9]
+  ];
+  const group=document.createElement('optgroup');
+  group.label='SFMTA · size only';
+  sizes.forEach(([code,title,w,h])=>group.append(new Option(title+' · '+w+' × '+h,code)));
+  panel.append(group);
+  let ref='', styles=[];
+  function adjustLines(lines){
+    const host=field('lines');
+    if(host.children.length!==Math.min(8,lines.length)){
+      host.replaceChildren();
+      lines.slice(0,8).forEach((_,i)=>{
+        const row=document.createElement('div');
+        row.className='se-line';
+        row.innerHTML='<span></span><select aria-label="Line '+(i+1)+' alignment"><option value="middle">Center</option><option value="start">Left</option><option value="end">Right</option></select><select aria-label="Line '+(i+1)+' size"></select>';
+        const [align,scale]=row.querySelectorAll('select');
+        for(const value of [100,90,80,70,60,50])scale.add(new Option(value+'%',value));
+        row.onchange=()=>{styles[i]={align:align.value,scale:+scale.value};render();};
+        host.append(row);
+      });
+    }
+    [...host.children].forEach((row,i)=>{
+      row.firstChild.textContent=(i+1)+'. '+lines[i];
+      row.children[1].value=styles[i]?.align||'middle';
+      row.children[2].value=styles[i]?.scale||100;
+    });
+  }
+  panel.onchange=()=>{
+    if(!panel.value){field('width').focus();return;}
+    const source=sizes.find(row=>row[0]===panel.value);
+    ref=source?.[0]||'';
+    const [w,h]=source?source.slice(2,4):panel.value.split(' × ');
+    field('width').value=w;field('height').value=h;render();
+  };
+  const settings=['width','height','layout','color','scale','font','border','caps','margin','spacing','radius'];
+  function save(){
+    const draft={text:text.value,ref,styles:styles.slice()};
+    for(const key of settings){
+      const node=field(key);
+      draft[key]=node.type==='checkbox'?node.checked:node.value;
+    }
+    drafts.set(type.value,draft);
+    return draft;
+  }
+  function load(){
+    const t=templates[type.value], draft=drafts.get(type.value)||{text:t.lines.join('\n'),width:t.w,height:t.h,layout:t.layout,color:t.color,font:'700',scale:95,radius:0,margin:10.5,spacing:80,border:true,caps:false};
+    text.value=draft.text;
+    ref=draft.ref||'';styles=draft.styles?.slice()||[];
+    for(const key of settings){
+      const node=field(key);
+      if(node.type==='checkbox')node.checked=draft[key];else node.value=draft[key];
+    }
+    presets.replaceChildren();
+    t.options?.forEach((options,i)=>{
+      if(!options)return;
+      const label=document.createElement('label'), select=document.createElement('select');
+      label.textContent=options[0];
+      select.add(new Option('Custom',''));
+      select.options[0].disabled=true;
+      for(const value of options.slice(1))select.add(new Option(value,value));
+      select.dataset.line=i;
+      select.onchange=()=>{
+        const rows=text.value.split('\n');
+        rows[i]=select.value==='Omit days'?'':select.value;
+        if(type.value==='Parking'&&i===1&&select.value==='ANY TIME')rows[2]='';
+        text.value=rows.join('\n').trimEnd();
+        render();
+      };
+      label.append(select);presets.append(label);
+    });
+    field('source').href=t.page?'/signs/'+t.page+'/':'/signs/';
+    field('source').textContent=t.page?'View '+t.page.toUpperCase()+' in catalog':'Browse sign catalog';
+    render();
+  }
+  const measure=document.createElement('canvas').getContext('2d');
+  const round=n=>Math.round(n*10000)/10000;
+  let design,busy=false;
+  // Sampled FHWA sign letterforms. No browser font substitution or pavement alphabets.
+  let alphabets,loading=false,failed=false;
+  async function fetchLetters(){
+    if(loading)return;
+    loading=true;failed=false;
+    try{
+      const response=await fetch('/js/sign-alphabets.json?v=7dce3fd44a23');
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(data.unitsPerCap!==1000||!['B','C','D','E','EM','F'].every(key=>{
+        const set=data.series[key];
+        return set.space>0&&Object.keys(set.letters).length===80&&Object.values(set.letters).every(g=>
+          g.length===6&&g.slice(0,5).every(Number.isFinite)&&g[0]>0&&/^M[MZ0-9, -]+Z$/.test(g[5]));
+      }))throw Error();
+      alphabets=data.series;
+    }catch{failed=true;}
+    finally{loading=false;render();}
+  }
+  field('retry').onclick=()=>{failed=false;render();};
+  function plotLetters(svg,node,alphabet,value,ink,align,w,margin,room,y,scale,series){
+    const letters=[];
+    let pen=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    for(const char of value){
+      if(char===' '){pen+=alphabet.space;continue;}
+      const [advance,x0,y0,x1,y1,path]=alphabet.letters[char];
+      letters.push([pen,path]);
+      minX=Math.min(minX,pen+x0);maxX=Math.max(maxX,pen+x1);
+      minY=Math.min(minY,y0);maxY=Math.max(maxY,y1);
+      pen+=advance;
+    }
+    const k=scale*Math.min(room*.75/Math.max(1000,maxY-minY),(w-2*margin)/(maxX-minX));
+    const width=(maxX-minX)*k;
+    const left=align==='start'?margin:align==='end'?w-margin-width:(w-width)/2;
+    const group=node('g',{fill:ink,'fill-rule':'evenodd','data-series':series,'aria-label':value,
+      transform:'translate('+(left-minX*k)+' '+(y-(minY+maxY)*k/2)+') scale('+k+')'});
+    for(const [x,path] of letters)group.append(node('path',{d:path,transform:'translate('+x+' 0)'}));
+    svg.append(group);
+    return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width)};
+  }
+  function render(){
+    const s=save(), w=Number(s.width), h=Number(s.height);
+    const lines=s.text.split('\n').map(line=>line.trim().replace(/\s+/g,' '));
+    for(const menu of presets.querySelectorAll('select')){
+      const value=lines[menu.dataset.line]||'Omit days';
+      menu.value=[...menu.options].some(o=>o.value===value)?value:'';
+    }
+    adjustLines(lines);
+    const source=sizes.find(row=>row[0]===ref&&row[2]===w&&row[3]===h);
+    field('sf').hidden=!source;
+    if(source){
+      const link=document.createElement('a');
+      link.href='https://www.sfmta.com/media/44463/download?inline#page='+source[4];
+      link.target='_blank';link.rel='noopener';
+      link.textContent='SFMTA '+source[0]+' · source PDF, page '+source[4];
+      field('sf').replaceChildren(link,' · Panel dimensions only.');
+    }else ref=s.ref='';
+    panel.value=ref||w+' × '+h;
+    if(panel.selectedIndex<0)panel.selectedIndex=0;
+    field('add').disabled=lines.length>=8||s.text.length>=400;
+    const outlineMode=!['400','700'].includes(s.font);
+    field('letter-note').hidden=!outlineMode;
+    field('retry').hidden=!failed;
+    if(outlineMode&&!alphabets&&!failed)fetchLetters();
+    const alphabet=outlineMode&&alphabets?.[s.font];
+    const formatted=lines.map(line=>{
+      const row=s.caps?line.toUpperCase():line;
+      return outlineMode?row.replaceAll('–','-'):row;
+    });
+    const missing=alphabet?[...new Set([...formatted.join('')].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))]:[];
+    const problem=outlineMode&&!alphabet?(failed?'Lettering unavailable. Retry or choose Arial.':'Loading FHWA lettering…'):
+      missing.length?'Unsupported characters: '+missing.join(' ')+' · Edit the text or choose Arial.':
+      !s.radius||!field('radius').validity.valid||+s.radius>Math.min(w,h)/2?'Use a radius up to half the short edge, maximum 12 inches.':!s.margin||!s.spacing||!field('margin').validity.valid||!field('spacing').validity.valid?'Use 6–30% margins and 50–100% spacing in 5% steps.':!lines.some(Boolean)?'Enter sign text.':lines.length>8?'Use up to eight lines.':
+      lines.some(line=>line.length>80)?'Use up to 80 characters per line.':
+      !w||!h||!field('width').validity.valid||!field('height').validity.valid?'Use 6–144 inches in quarter-inch steps.':'';
+    field('print').disabled=field('save').disabled=Boolean(problem);
+    for(const b of buttons)b.disabled=busy||Boolean(problem);
+    if(!busy)status.textContent=problem||(outlineMode?'FHWA outlines in SVG and print. CAD uses editable ROMANS.':'CAD uses editable text and outlines. Fonts may differ.');
+    stage.replaceChildren();stage.classList.remove('se-measured');
+    field('size').textContent='';
+    design=null;
+    if(problem){stage.textContent=problem;return;}
+    const [ink,background]=colors[s.color], unit=Math.min(w,h), margin=unit*s.margin/100;
+    const weights=lines.map((_,i)=>s.layout==='first'&&i===0?1.6:s.layout==='last'&&i===lines.length-1?2.4:1);
+    const rowHeight=(h-2*margin)/weights.reduce((a,b)=>a+b,0);
+    const ns='http://www.w3.org/2000/svg';
+    function svgNode(tag,attrs,content){
+      const node=document.createElementNS(ns,tag);
+      for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+      if(content)node.textContent=content;
+      return node;
+    }
+    const svg=svgNode('svg',{viewBox:'0 0 '+w+' '+h,width:w+'in',height:h+'in',role:'img','aria-label':'Unverified concept. '+lines.join(' ')});
+    svg.append(svgNode('title',{},'Unverified sign concept · Check before use'),svgNode('rect',{width:w,height:h,rx:+s.radius,fill:background}));
+    const inset=unit*.045;
+    if(s.border)svg.append(svgNode('rect',{x:inset,y:inset,rx:Math.max(0,s.radius-inset),width:w-2*inset,height:h-2*inset,stroke:ink,'stroke-width':unit*.022,fill:'none'}));
+    if(!outlineMode)measure.font=s.font+' 100px Arial, sans-serif';
+    let cursor=margin+(h-2*margin)*(1-s.spacing/100)/2;
+    const rows=[];
+    lines.forEach((line,i)=>{
+      const value=formatted[i];
+      const room=weights[i]*rowHeight*s.spacing/100,y=cursor+room/2;
+      cursor+=room;
+      if(!value)return;
+      const align=styles[i]?.align||'middle';
+      if(alphabet){
+        rows.push(plotLetters(svg,svgNode,alphabet,value,ink,align,w,margin,room,y,(styles[i]?.scale||100)*s.scale/10000,s.font));
+        return;
+      }
+      const metrics=measure.measureText(value);
+      const factor=(styles[i]?.scale||100)/100*Math.min(room*.88/100,(w-2*margin)/metrics.width)*s.scale/100;
+      const baseline=y+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)*factor/2;
+      const width=metrics.width*factor;
+      const left=align==='start'?margin:align==='end'?w-margin-width:(w-width)/2;
+      svg.append(svgNode('text',{x:round(left+width/2),y:round(baseline),fill:ink,'text-anchor':'middle','font-family':'Arial, sans-serif','font-weight':s.font,'font-size':round(factor*100),textLength:round(width),lengthAdjust:'spacingAndGlyphs'},value));
+      rows.push({value,left,y:round(h-y),height:round(factor*70),width:round(width)});
+    });
+    stage.append(svg);
+    if(field('dims').checked){
+      stage.classList.add('se-measured');
+      for(const [axis,length] of [['x',w],['y',h]]){
+        const tag=document.createElement('span');
+        tag.className='se-dim se-'+axis;tag.textContent=length+' in';stage.append(tag);
+      }
+      measureGuides();
+    }
+    field('size').textContent=w+' × '+h+' in';
+    design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,svg:new XMLSerializer().serializeToString(svg),name:'SDS-concept-'+type.value.replace(' ','-').toLowerCase()};
+  }
+
+  // Model space in inches, origin at the lower left. TEXT uses two-point Fit
+  // so a substituted CAD typeface still spans the measured preview width.
+  async function drawing({w,h,inset,rows,radius}){
+    const response=await fetch('/cad-legend/template.dxf.in');
+    if(!response.ok)throw Error('Drawing template unavailable.');
+    const template=(await response.text()).replace(/\r\n/g,'\n');
+    if(!template.includes('@ENTITIES@')||!template.includes('$INSUNITS\n70\n1\n'))throw Error('Unexpected drawing template.');
+    let next=0x100;
+    const handle=()=>(next++).toString(16).toUpperCase();
+    const entity=(type,layer,sub,...fields)=>[0,type,5,handle(),330,'17',100,'AcDbEntity',8,layer,100,sub,...fields].join('\n')+'\n';
+    const outline=d=>{
+      const r=Math.max(0,radius-d), x=w-d, y=h-d, q=Math.SQRT2-1;
+      const points=r?[[d+r,d],[x-r,d,q],[x,d+r],[x,y-r,q],[x-r,y],[d+r,y,q],[d,y-r],[d,d+r,q]]:[[d,d],[x,d],[x,y],[d,y]];
+      const unique=points.filter(([a,b],i)=>{const next=points[(i+1)%points.length];return a!==next[0]||b!==next[1];});
+      return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...unique.flatMap(([a,b,bulge])=>[10,a,20,b,42,bulge||0]));
+    };
+    let model=outline(0)+(inset?outline(inset):'');
+    for(const row of rows){
+      const value=row.value.replace(/[^\x20-\x7e]|[\\%]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
+      if(value.length>250)throw Error('Shorten the text for CAD export.');
+      const base=round(row.y-row.height/2);
+      model+=entity('TEXT','P-SIGN-TEXT','AcDbText',10,round(row.left),20,base,30,0,40,row.height,1,value,7,'ROMANS',72,5,11,round(row.left+row.width),21,base,31,0,100,'AcDbText',73,0);
+    }
+    const values={RECORDS:'',BLOCKS:'',ENTITIES:model,NEXT:handle(),COUNT:2,EXTMINX:0,EXTMINY:0,LIMMINX:0,LIMMINY:0,
+      EXTMAXX:w,EXTMAXY:h,LIMMAXX:w,LIMMAXY:h,ZERO:0,CENTERX:w/2,CENTERY:h/2,VHEIGHT:Math.max(h,w/1.34)*1.08};
+    return template.replace(/@([A-Z]+)@(\n?)/g,(_,key,nl)=>{
+      if(!Object.hasOwn(values,key))throw Error('Unexpected template field.');
+      return String(values[key])+(['RECORDS','BLOCKS','ENTITIES'].includes(key)?'':nl);
+    });
+  }
+  async function download(format){
+    if(!design||busy)return;
+    const source=design;
+    busy=true;
+    buttons.forEach(b=>b.disabled=true);
+    status.textContent='Preparing '+format.toUpperCase()+'…';
+    try{
+      let bytes=source.svg;
+      if(format!=='svg'){
+        bytes=await drawing(source);
+        if(format==='dwg'){
+          const codec=await import('/cad-codec/codec.js');
+          bytes=await codec.encodeDwg(bytes);
+        }
+      }
+      const anchor=document.createElement('a');
+      const url=URL.createObjectURL(new Blob([bytes],{type:format==='svg'?'image/svg+xml':'application/octet-stream'}));
+      anchor.href=url;anchor.download=source.name+'.'+format;anchor.click();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      status.textContent='Prepared '+anchor.download;
+    }catch(error){
+      status.textContent=error.message.includes('Shorten')?error.message:'Export failed. Retry or use '+(format==='dwg'?'DXF':'SVG')+'.';
+    }finally{
+      busy=false;
+      buttons.forEach(b=>b.disabled=!design);
+    }
+  }
+  for(const b of buttons)b.onclick=()=>download(b.dataset.export);
+  field('add').onclick=()=>{
+    if(field('add').disabled)return;
+    text.value+='\n';render();text.focus();text.setSelectionRange(text.value.length,text.value.length);
+    text.scrollTop=text.scrollHeight;
+  };
+  const input=$('input[type=file]');
+  field('open').onclick=()=>input.click();
+  field('save').onclick=()=>{
+    if(!design)return;
+    const project=JSON.stringify({format:'SDS-sign-v1',type:type.value,settings:save()},null,2);
+    const url=URL.createObjectURL(new Blob([project],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;a.download=design.name+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status.textContent='Project saved. Use Open to edit this sign again.';
+  };
+  input.onchange=async()=>{
+    const file=input.files[0];input.value='';
+    if(!file)return;
+    try{
+      if(file.size>32768)throw Error();
+      const project=JSON.parse(await file.text()), s=project.settings;
+      if(project.format!=='SDS-sign-v1'||typeof project.type!=='string'||!Object.hasOwn(templates,project.type)
+        ||typeof s.text!=='string'||!s.text.trim()||s.text.length>400||/[\x00-\x08\x0b-\x1f]/.test(s.text)
+        ||s.text.split('\n').length>8||s.text.split('\n').some(line=>line.trim().length>80))throw Error();
+      s.radius??='0';
+      if(+s.radius>Math.min(+s.width,+s.height)/2)throw Error();
+      if(s.styles!==undefined&&(!Array.isArray(s.styles)||s.styles.length>8||s.styles.some(o=>o!==null&&(!['middle','start','end'].includes(o.align)||![50,60,70,80,90,100].includes(o.scale)))))throw Error();
+      // Validate on detached controls first. A malformed project cannot replace a draft.
+      for(const key of settings){
+        const control=field(key).cloneNode(true);
+        if(control.type==='checkbox'){
+          if(typeof s[key]!=='boolean')throw Error();
+        }else{
+          control.value=s[key];
+          if(!control.value||control.value!==s[key]||!control.validity.valid)throw Error();
+        }
+      }
+      type.value=project.type;drafts.set(project.type,s);load();
+      status.textContent='Opened '+file.name;
+    }catch{status.textContent='Cannot open this file. Choose an SDS sign project (.json).';}
+  };
+  function measureGuides(){
+    const svg=stage.querySelector('svg');
+    if(!svg||!stage.classList.contains('se-measured'))return;
+    const {width,height}=svg.viewBox.baseVal;
+    const k=Math.min(svg.clientWidth/width,svg.clientHeight/height);
+    stage.style.setProperty('--se-w',width*k+'px');
+    stage.style.setProperty('--se-h',height*k+'px');
+  }
+  new ResizeObserver(measureGuides).observe(stage);
+  field('dims').onchange=render;
+  field('print').onclick=()=>{
+    if(!design)return;
+    const {w,h}=design, ratio=Number(field('ratio').value);
+    const frame=document.createElement('iframe');
+    frame.className='se-proof';frame.title='Print proof';
+    dialog.querySelector('.se-proof')?.remove();
+    dialog.append(frame);
+    const doc=frame.contentDocument;
+    const css=doc.createElement('style');
+    css.textContent='@page{size:'+Math.max(8.5,w/ratio+1)+'in '+Math.max(11,h/ratio+2)+'in;margin:0}'+
+      'body{margin:.45in;font:11pt Arial;color:#00242e;print-color-adjust:exact}svg{display:block;margin:.2in 0;outline:.5pt solid #bbb}'+
+      'div{width:1in;height:5pt;border:1pt solid currentColor;border-top:0;box-sizing:border-box}';
+    doc.head.append(css);
+    doc.title='SDS unverified sign proof';
+    const svg=doc.importNode(stage.querySelector('svg'),true);
+    svg.setAttribute('width',w/ratio+'in');svg.setAttribute('height',h/ratio+'in');
+    doc.body.append('Unverified concept · '+w+' × '+h+' in · 1:'+ratio,svg,doc.createElement('div'),'1 in · Check scale after printing');
+    frame.contentWindow.print();
+  };
+  type.onchange=load;
+  text.oninput=render;
+  for(const key of settings)field(key).oninput=render;
+  field('reset').onclick=()=>{drafts.delete(type.value);load();};
+  field('close').onclick=()=>dialog.close();
+  dialog.onclose=()=>trigger.focus({preventScroll:true});
+  function show(){
+    if(dialog.open||document.getElementById('access'))return;
+    load();dialog.showModal();
+  }
+  trigger.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show();};
+  if(new URLSearchParams(location.search).get('editor')==='1'){
+    const gate=document.getElementById('access');
+    if(gate)gate.addEventListener('close',show,{once:true});else show();
+  }
+})();

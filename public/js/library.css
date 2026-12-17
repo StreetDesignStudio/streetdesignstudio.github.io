@@ -344,3 +344,80 @@ html.library{--lib-link:#006575;--lib-line:#cedde2;--lib-soft:#eff7f8;--lib-mute
   .library .cad-library .cad-find>button{margin:0!important}
   .library .cad-library .cad-find .cad-filter-options>summary{width:100%}
 }
+
+/* FP presentation styling applies to the site, leaving issued drawings and AutoCAD previews intact. */
+html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-muted:#345253;--fog:#eeede8;--sl-font:"Albert Sans";--sl-color-text-accent:#00574a}
+.library :is(#library-home,#library-bar,#access,#west-sources,.collections-nav,.sl-markdown-content,.section-heading,.lib-tasks,#sv-dialog,#sds-palette){font-family:"Albert Sans",sans-serif}
+.library :is(#library-home,#library-bar,#west-sources,.lib-tasks,.collections-nav) :is(input,select,button){font-family:inherit}
+.library ::selection{color:#00242e;background:#d9f1d6}
+.library main mark,.library main .search-highlight{color:#00242e;background:linear-gradient(transparent 24%,#d9f1d6 24% 96%,transparent 96%);font-weight:600}
+.library main .sl-markdown-content>blockquote{border-inline-start:4px solid #6bd688;background:#d9f1d6;color:#00242e;padding:16px 22px}
+#library-home .eyebrow,#west-sources .eyebrow{font-size:12px;font-weight:700;letter-spacing:.095em;text-transform:uppercase;color:#00574a}
+#library-home .lib-grid>a{grid-template-rows:64px auto 1fr;border-radius:9px;box-shadow:none;border-color:#c6d7ce;position:relative;isolation:isolate}
+#library-home .lib-grid>a:hover,#library-home .lib-grid>a:focus-visible{border-color:#1b795a;box-shadow:0 4px 16px #00242e0d}
+#library-home .lib-grid>a:hover strong{color:#00574a}
+#library-home .lib-art{position:relative;height:60px;width:max-content}
+#library-home .lib-art:before{content:"";position:absolute;inset:7px -6px 1px 8px;z-index:-1;background:radial-gradient(#1b795a40 1px,transparent 1.2px) 0 0/8px 8px;mask-image:linear-gradient(80deg,transparent,black)}
+#library-home .sds-plate{display:block;width:96px;height:60px}
+#library-home .lib-grid>a strong span,#west-sources h1 span{background:linear-gradient(transparent 65%,#d9f1d6 65% 94%,transparent 94%)}
+#library-home h1,#west-sources h1{letter-spacing:-.045em;font-weight:650;color:#00242e}
+.library .collections-nav a:hover,#library-bar nav a:hover{background:#d9f1d6;color:#00242e}
+#library-bar nav a[aria-current=page]{color:#00574a;box-shadow:inset 0 -3px #1b795a}
+#west-sources{padding:24px clamp(14px,3vw,36px) 64px;max-width:1250px;margin:auto;color:#00242e}
+#west-sources h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:10px 0}
+#west-sources p{max-width:65ch;font-size:17px;line-height:1.45}
+#west-sources :is(nav,.wc-bar){display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:18px 0}
+#west-sources :is(select,input,button){min-height:44px;max-width:100%;border:1px solid #b4cbc0;border-radius:6px;background:#fff;color:#00574a;padding:8px 12px;font-size:15px;font-weight:600;cursor:pointer}
+#west-sources :is(select,input){display:block;width:100%;margin-top:4px;font-size:16px;font-weight:400}
+#west-sources input{cursor:text}
+#west-sources button:is(:hover,[aria-pressed=true]){background:#d9f1d6;border-color:#1b795a}
+#west-sources .wc-filters{display:grid;gap:12px;grid-template-columns:1.3fr .65fr 1fr .8fr;padding:16px;background:#eeede8;border-radius:8px}
+#west-sources .wc-filters label{min-width:0;font-weight:650;font-size:14px}
+#west-sources .wc-bar{justify-content:space-between;font-weight:600}
+#west-sources article{display:grid;grid-template-columns:1fr minmax(135px,25%);gap:12px;padding:14px 0;border-top:1px solid #c6d7ce;overflow-wrap:anywhere}
+#west-sources article div:last-child{text-align:right;font-size:14px}
+#west-sources small{display:block;color:#345253;font-size:13px;margin-bottom:4px}
+#west-sources a{font-weight:650;color:#00574a;text-decoration:underline;text-underline-offset:.2em}
+#west-sources article div:first-child a{font-size:18px;line-height:1.3;text-decoration:none}
+#west-sources article div:first-child a:hover{text-decoration:underline}
+#west-sources .wc-more{margin:14px 0}
+#west-sources :focus-visible{outline:3px solid #1b795a;outline-offset:2px}
+@media(max-width:900px){#west-sources .wc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.library .cad-store .lib-tasks a,#library-bar nav a{min-height:44px}}
+@media(max-width:700px){
+#library-home .lib-grid>a{grid-template-rows:auto auto;grid-template-columns:78px minmax(0,1fr)}
+#library-home .lib-art{width:100%;height:auto;max-width:76px}
+#library-home .sds-plate{flex:none;width:82px}
+#library-home .whole-libraries td:nth-child(2){display:table-cell;font-size:12px;overflow-wrap:anywhere}
+#library-home .whole-libraries th:nth-child(2){display:table-cell}
+#library-home .whole-libraries :is(th,td){padding:6px 3px;overflow-wrap:anywhere}
+#west-sources article{grid-template-columns:1fr;gap:5px}
+#west-sources article div:last-child{display:flex;align-items:baseline;gap:12px;text-align:left;flex-wrap:wrap}
+#west-sources .wc-filters{padding:10px;gap:8px}
+#west-sources .wc-filters label:first-child,#west-sources .wc-filters label:last-child{grid-column:1/-1}
+}
+
+.library .west-jump{display:inline-block;font-weight:650;color:#00574a;padding:10px 0}
+
+#library-home{position:relative}
+#library-home .sds-street{position:absolute;right:30px;top:26px;width:27%;max-width:320px;pointer-events:none}
+#library-home:has(.sds-street) :is(.lib-purpose,form){max-width:69%}
+.sds-west #library-home .sds-street{top:32px;right:60px;width:23%}
+.sds-west #west-sources{padding:8px 0 40px}
+.sds-west #west-sources p{max-width:min(65ch,68%)}
+.sds-west #west-sources .wc-filters{background:#fff;border:1px solid #c6d7ce}
+.sds-west #west-sources .wc-results{padding:0 18px;background:#fff;border-radius:8px}
+.sds-west #west-sources nav{gap:6px;margin-top:24px}
+.library.lib-custom .block-tools{display:none}
+.library .lib-build{margin:12px 0}
+#library-home .lib-art.art-blocks b{display:none}
+@media(max-width:900px){#library-home .sds-street{width:24%;right:16px;top:48px}
+.sds-west #library-home .sds-street{top:64px;right:18px}
+#library-home:has(.sds-street) :is(.lib-purpose,form){max-width:72%}}
+@media(max-width:700px){
+#library-home .sds-street{display:none}
+#library-home:has(.sds-street) :is(.lib-purpose,form),.sds-west #west-sources p{max-width:100%}
+.sds-west #west-sources nav{margin-top:12px}
+.sds-west #west-sources .wc-results{padding:0 10px}
+.sds-west #west-sources nav button{padding:6px 8px;font-size:14px}
+}

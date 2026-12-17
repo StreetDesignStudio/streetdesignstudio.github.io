@@ -15,7 +15,7 @@
     return node;
   };
   const defaults = {title: '', scale: 20, sheets: true, labels: true, groupBy: 'group', sort: 'code', dots: false, signs: true, palette: false, folder: ''};
-  const customPalette = /^\/signs\/cad\/(index\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('palette') === '1';
+  const customPalette = /^\/(?:signs|markings|signals)\/cad\/(index\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('palette') === '1';
   let state = load(), index, busy = false, invoker;
   // Builder intent is local to this page. Leave the ordinary cart's saved export settings alone.
   function persist(strict = false) {
@@ -99,10 +99,10 @@
   // ---- launcher and drawer -------------------------------------------------------------------------
   const review = el('button', {type: 'button', 'aria-expanded': 'false', 'aria-controls': 'block-cart', onclick: () => openCart()});
   if (customPalette) {
-    document.querySelector('.cad-find')?.before(el('div', {class: 'lib-build'},
-      el('div', {}, el('strong', {text: 'Choose sign drawings'}),
+    (document.querySelector('.cad-find')||document.querySelector('.block-tools')||document.querySelector('.block-grid')||document.querySelector('main .sl-markdown-content'))?.before(el('div', {class: 'lib-build'},
+      el('div', {}, el('strong', {text: 'Choose blocks for your palette'}),
         el('small', {text: 'Your sign legend and block cart supply the tools. Selecting a sign also adds it to your legend.'})),
-      review, el('a', {href: '/signs/cad/', text: 'Exit builder'})));
+      review, el('a', {href: location.pathname, text: 'Exit builder'})));
   }
   const count = el('span', {class: 'bc-count'});
   const launcher = el('button', {type: 'button', class: 'bc-launch', 'aria-controls': 'block-cart', 'aria-expanded': 'false', onclick: () => openCart()},
@@ -311,7 +311,7 @@
         el('ul', {}, ...signs.map(signEntry)),
         el('small', {text: 'Edit selections in your sign legend.'})));
     }
-    if (!total) list.append(el('li', {class: 'bc-empty', text: customPalette ? 'Select one or more sign drawings, then review your palette here.' : 'Select signs or add blocks from the CAD catalogs.'}));
+    if (!total) list.append(el('li', {class: 'bc-empty', text: customPalette ? 'Add signs, markings or signal blocks, then review your palette here.' : 'Select signs or add blocks from the CAD catalogs.'}));
   }
 
   async function build() {
