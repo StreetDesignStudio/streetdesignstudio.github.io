@@ -481,3 +481,27 @@ html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-mute
 #west-sources .wc-review select{width:auto;min-width:0;max-width:100%;margin:0}
 #west-sources .wc-review small{flex-basis:100%;margin:0;font-size:14px;line-height:1.45}
 @media(max-width:560px){#west-sources .wc-review :is(label,select,button){width:100%}}
+
+/* Keep the original drawing, inventory and agency references in one view. */
+#west-sources dialog.wc-inspector{box-sizing:border-box;width:min(640px,96vw);max-width:96vw;max-height:90dvh;padding:0 22px 22px;margin:auto;border:0;border-radius:16px;color:#002e37;background:white;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;font:16px/1.45 'Albert Sans',sans-serif}
+#west-sources .wc-inspector::backdrop{background:rgb(0 36 46 / 55%)}
+#west-sources .wc-inspector .wc-drawing-head{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 0 10px}
+#west-sources .wc-inspector h2{margin:0;font-size:24px}
+#west-sources .wc-inspector p{margin:6px 0 12px;font-size:15px}
+#west-sources .wc-inspector img{display:block;max-width:100%;max-height:200px;margin:10px auto;object-fit:contain}
+#west-sources .wc-inspector img+small{text-align:center}
+#west-sources .wc-inspector small{display:block;font-size:14px;line-height:1.4;color:#415f61}
+#west-sources .wc-inspector output{display:block;font-weight:650;margin:14px 0 8px}
+#west-sources .wc-inspector summary{cursor:pointer;font-weight:600;color:#00574a;padding:7px 0}
+#west-sources .wc-inspector details{border-top:1px solid #d3e0db}
+#west-sources .wc-inspector dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 10px;max-height:220px;overflow:auto;font-size:14px;line-height:1.5}
+#west-sources .wc-inspector dd{text-align:right;margin:0 8px}
+#west-sources .wc-inspector .wc-links,#west-sources .wc-sheets>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:8px 0}
+#west-sources .wc-inspector .wc-links a,#west-sources .wc-inspector button,#west-sources .wc-match button{font:600 14px 'Albert Sans',sans-serif;padding:10px 13px;border:1px solid #92aca6;border-radius:8px;color:#00574a;background:white;text-decoration:none;cursor:pointer}
+#west-sources .wc-inspector a[download]:first-child{background:#00574a;color:white}
+#west-sources .wc-inspector .wc-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#eaf5ed;padding:12px;border-radius:10px}
+#west-sources .wc-inspector .wc-metrics b{display:block;font-size:19px}
+#west-sources .wc-inspector .wc-unit-check{border-left:3px solid #daaa3a;background:#fff5da;padding:8px 12px}
+#west-sources .wc-sheets a{font-size:14px;color:#00574a;text-decoration:underline}
+#west-sources .wc-sheets b{font-size:14px;margin-right:auto}
+@media(max-width:540px){#west-sources .wc-inspector .wc-metrics{grid-template-columns:1fr 1fr}#west-sources dialog.wc-inspector{padding:0 15px 15px}}
