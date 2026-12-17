@@ -505,3 +505,11 @@ html.library{--lib-link:#00574a;--lib-line:#c6d7ce;--lib-soft:#d9f1d6;--lib-mute
 #west-sources .wc-sheets a{font-size:14px;color:#00574a;text-decoration:underline}
 #west-sources .wc-sheets b{font-size:14px;margin-right:auto}
 @media(max-width:540px){#west-sources .wc-inspector .wc-metrics{grid-template-columns:1fr 1fr}#west-sources dialog.wc-inspector{padding:0 15px 15px}}
+
+#west-sources .wc-archive{margin-top:10px;min-width:0}
+#west-sources .wc-archive p{font-size:14px;margin:8px 0;line-height:1.45}
+#west-sources .wc-archive input{display:block;width:100%;margin:10px 0}
+#west-sources .wc-archive>div{max-height:42vh;overflow:auto;overflow-wrap:anywhere}
+#west-sources .wc-archive>div>div{border-top:1px solid #cddbd5;padding:10px 0}
+#west-sources .wc-archive>div a{font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#west-sources .wc-archive>div small{display:block;letter-spacing:normal;text-transform:none;margin-top:4px}

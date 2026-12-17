@@ -1,44 +1,48 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "b377da8ba06e6e4b90bffa4559659ab5b891e33d",
-  "purpose": "Reduce copying on DXF output and recover three large regional DWG inspections",
+  "baseline_commit": "2fd1bcb63ab1fbd0e8ab98480a58fa52f1dd0334",
+  "purpose": "Verify Bellevue sheet pairs and C.3 template members with tested DXF hatch exports",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "f0953ffae235b8b94aca5bccbfad075d2071d02c7f800555f7063cab6cd3458d",
-      "after": "6adf4cfc07cec0fdc77ea8132c813befea28e7922e220cd4b5d2537c1e1ddcc9"
+      "before": "6adf4cfc07cec0fdc77ea8132c813befea28e7922e220cd4b5d2537c1e1ddcc9",
+      "after": "30f901d47d8ec9c027f51c1eac963f56891e125f9027ab66e6982a4a4d981eb4"
     },
     "data/reference/targeted-release.json": {
-      "before": "9467cb1bc18cb620db4f035a29cded7a49f666caf4fbecbc816b57e82beb10d2",
+      "before": "bcd0eb6edc4fc76503492802da3219f194887f1422711ac17266a4625de82c7f",
       "after": "$manifest"
     },
-    "pipeline/test_dxf_buffer.mjs": {
+    "pipeline/check_west_pairs.py": {
       "before": null,
-      "after": "03eda00a965327ed287e832e07da044a543a4352cf9ed3098668c4516796f5a9"
+      "after": "e5e852cd569df74c67d59b836106882ef6f969bbbe669f81555ca9275d64b630"
+    },
+    "pipeline/test_hatch_weights.mjs": {
+      "before": null,
+      "after": "cd5ca23193e8265f03f34b50b988034131e29d1cdaf7442794142dc40074454e"
     },
     "pipeline/test_west.mjs": {
-      "before": "fc77b813be857849e4cf97056050a0c2a4dadd5899d476422fa7bd347a5de342",
-      "after": "58b9fde9eca107bb8e02a9210d2982c34d290eddda2e5edc8a7fae304278a0a6"
+      "before": "58b9fde9eca107bb8e02a9210d2982c34d290eddda2e5edc8a7fae304278a0a6",
+      "after": "c5fc665dc06cce84b394a7a2f201a706b5650277465d299f6e2e90e1ac0b5c66"
     },
-    "public/cad-codec/engine.js": {
-      "before": "8c580e1f391ab19c64311d995436ebea53710adf455a5df7cc7e20d65321f87c",
-      "after": "08132697327d06db7c3b40e3b0da38ffc3399fe3de61d59ce4a09dd3c16fcf29"
+    "public/js/library.css": {
+      "before": "7a32a8c0bacd5400367d12190f63d3a687609473b2a05d6079c0f44b6e9bda7f",
+      "after": "f62cfe79a916a25b251d94e90bce7a79a2d517926df9dd5b12b692c9af2aca47"
     },
     "public/js/library.js": {
-      "before": "e734272ed27c33c2c0189c7cee4d56dcd93371aabde6328fcb1886cd9fb34305",
-      "after": "b687fa9888fd14e267b205d77c17385dcde0effd39ba42a03ccfcd2b16f7db94"
+      "before": "b687fa9888fd14e267b205d77c17385dcde0effd39ba42a03ccfcd2b16f7db94",
+      "after": "2619b4586ce31c84690caea888a22e03552eff1d0fbd7de81a8e8e86e126714e"
     },
     "public/js/west-index.json": {
-      "before": "884ee710e6245e56ed643d9e6258558618533bce1a6a131b1fa2ae05fe7f9c8b",
-      "after": "5ed62812dd14d3e443767f9fdc428f059c40c864398b95aef7cf9a0e4351046d"
+      "before": "5ed62812dd14d3e443767f9fdc428f059c40c864398b95aef7cf9a0e4351046d",
+      "after": "73d60476f749990d083ee1539da40cba97f5ed71987c96d8620d759d2171d727"
     },
     "public/js/west-inspect.js": {
-      "before": "3dc63053deaee1bcd8291f92b0a7ca49fb008398b1c8e70fd10c84753b5bbdd3",
-      "after": "02a336858f3a68edcf90e139c9feec982c1d14ef2e56007320c5e77a38300fdf"
+      "before": "02a336858f3a68edcf90e139c9feec982c1d14ef2e56007320c5e77a38300fdf",
+      "after": "4927f673bb07a94c9461c372aef27a320c5e40fafe8eea828095b4b7bc54d8b4"
     },
     "public/js/west.js": {
-      "before": "b40118ac7f0f6a0a6b0e4d5367f20ef74df8d70aeccea697510931de2d2079b8",
-      "after": "e1041afe1d8682a538e16e623e698312e846cc7c7123ea59859e8c4206f08ec9"
+      "before": "e1041afe1d8682a538e16e623e698312e846cc7c7123ea59859e8c4206f08ec9",
+      "after": "07a07e6b01ad32cedf0083985a24de44ec6349de00fc0238abb0e3586e41d407"
     }
   },
   "source_inputs": {},
@@ -46,7 +50,7 @@
     {
       "type": "copy_public",
       "paths": [
-        "public/cad-codec/engine.js",
+        "public/js/library.css",
         "public/js/library.js",
         "public/js/west-index.json",
         "public/js/west-inspect.js",
@@ -58,5 +62,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "3a8c0626451e473da3929ffcce07f923cf3f48dde742b95f77a29ea23f97a7b5"
+  "checksum": "674d2105b48bdcec11eb1395b1050e72fe1fe0df4fabddf3a4ceba394d287a0c"
 }

@@ -126,7 +126,85 @@ function inventory(bytes){
     layerCount:layers.size,active:sortCounts(used),blocks,types:sortCounts(types),paper,model,sheets,linkedColumns};
 }
 
-self.onmessage=async({data:{file,hash,expectedUnits,expectedBase}})=>{
+// LibreDWG's ASCII DXF writer can tag rational HATCH control-point weights
+// as 40 (knot) instead of 42. Accept only the exact observed edge grammar.
+// Work on bytes so coordinates, formatting, and non-ASCII strings survive.
+function repairHatchWeights(bytes) {
+  if (bytes.length > 64000000) return bytes;
+  // One code unit per byte. Never round-trip the decoded text.
+  const text = new TextDecoder('latin1').decode(bytes);
+  if (!/\n *72\r?\n *4\r?\n *94\r?\n/.test(text)) return bytes;
+  const edits = [];
+  function boundary(tags) {
+    const start = tags.findIndex(t => t.code === 100 && t.v === 'AcDbHatch');
+    let i = tags.findIndex(t => t.code === 91);
+    if (start < 0 || i <= start || tags.some(t => t.code === 102)) return;
+    const take = code => tags[i]?.code === code ? tags[i++].v : undefined;
+    const number = code => {
+      const v = take(code);
+      return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?$/.test(v) ? Number(v) : NaN;
+    };
+    if (take(91) !== '1' || !['1','5'].includes(take(92))) return;
+    const count = number(93), pending = [];
+    if (!Number.isSafeInteger(count) || count < 1 || count > tags.length) return;
+    for (let j = 0; j < count; j++) {
+      const type = take(72);
+      if (type === '1') {
+        if (![10,20,11,21].every(c => Number.isFinite(number(c)))) return;
+        continue;
+      }
+      if (type !== '4') return;
+      const degree = number(94);
+      if (![2,3].includes(degree) || take(73) !== '1' || take(74) !== '0') return;
+      const knots = number(95), controls = number(96);
+      if (!Number.isSafeInteger(controls) || controls <= degree ||
+          knots !== controls + degree + 1 || i + knots + 3 * controls > tags.length) return;
+      let previous = -Infinity;
+      for (let k = 0; k < knots; k++) {
+        const t = number(40);
+        if (!Number.isFinite(t) || t < previous) return;
+        previous = t;
+      }
+      for (let k = 0; k < controls; k++) {
+        if (!Number.isFinite(number(10)) || !Number.isFinite(number(20))) return;
+        const offset = tags[i]?.offset;
+        const weight = number(40);
+        if (!Number.isFinite(weight) || weight <= 0 || bytes[offset] !== 48) return;
+        pending.push(offset);
+      }
+      if (take(97) !== '0') return;
+    }
+    if (take(97) !== '0' || !['0','1','2'].includes(take(75))) return;
+    for (const pos of pending) edits.push(pos);
+  }
+  let section = '', entity = '', tags = null, eof = false;
+  const pair = / *(\d+) *\r?\n([^\r\n]*)\r?\n/y;
+  for (let i = 0; i < text.length;) {
+    pair.lastIndex = i;
+    const m = pair.exec(text);
+    if (!m || eof) return bytes;
+    const code = Number(m[1]), v = m[2].trim();
+    if (code === 0) {
+      if (tags) boundary(tags);
+      entity = v;
+      if (entity === 'ENDSEC') section = '';
+      eof = entity === 'EOF';
+      tags = entity === 'HATCH' && ['ENTITIES','BLOCKS'].includes(section) ? [] : null;
+    } else if (entity === 'SECTION' && code === 2 && !section) {
+      section = v;
+    } else if (tags) {
+      if (tags.length >= 65536) return bytes;
+      tags.push({code,v,offset:i + m[0].indexOf(m[1]) + m[1].length - 1});
+    }
+    i = pair.lastIndex;
+  }
+  if (!eof || section || !edits.length) return bytes;
+  const repaired = new Uint8Array(bytes);
+  for (const offset of edits) repaired[offset] = 50; // ASCII 0 -> 2
+  return repaired;
+}
+
+self.onmessage=async({data:{file,hash,expectedUnits,expectedBase,hatchDigest}})=>{
   try{
     const b=new Uint8Array(await file.arrayBuffer());
     const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',b));
@@ -135,7 +213,16 @@ self.onmessage=async({data:{file,hash,expectedUnits,expectedBase}})=>{
     }
     self.postMessage({preview:embeddedPNG(b)||null,original:new Blob([b])});
     const {convertDrawing}=await import('../cad-codec/engine.js?v=08132697327d');
-    const dxf=await convertDrawing(b,false);
+    let dxf=await convertDrawing(b,false);
+    // Opt in only for byte-matched revisions with independently verified
+    // native control points and a known good digest of the entire output.
+    if(hatchDigest){
+      dxf=repairHatchWeights(dxf);
+      const actual=new Uint8Array(await crypto.subtle.digest('SHA-256',dxf));
+      if(Array.from(actual,x=>x.toString(16).padStart(2,'0')).join('')!==hatchDigest){
+        self.postMessage({error:'Working DXF withheld. The hatch check failed. Use the original DWG.'});return;
+      }
+    }
     const report=inventory(dxf);
     if(expectedUnits!==undefined&&report.units!==expectedUnits){
       self.postMessage({error:'Decoded units differ from the indexed header. Check the original in AutoCAD.'});return;
