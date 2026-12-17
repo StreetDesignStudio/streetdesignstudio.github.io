@@ -6,7 +6,7 @@
   "changes": {
     "data/reference/library-nav-versions.json": {
       "before": "e7efd0d7d07cf57fd1a7ba137c4114591c9a286ecaa91285a0d9d4f724350076",
-      "after": "310ac9b6d500b8cf6271495a956602a09a4bd361f6d9ed04e6348f02af921fc8"
+      "after": "eb2b2f39c5c924b1be2b2c28877100d3f39e44e49d3f4ef4f39d66addacbbe3c"
     },
     "data/reference/targeted-release.json": {
       "before": "ae9ee0874ea533c45f984da7b31f1b9a0e281100eb394bcce961b7b766bae204",
@@ -48,5 +48,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "cec25700582f84da432f7f96f37c80fe660b37caa2467317fcfd517dde223fd6"
+  "checksum": "0007d68848465d87a179d5d6aa56fce22b4e45c50b79d72d7d6a149be9836a72"
 }
