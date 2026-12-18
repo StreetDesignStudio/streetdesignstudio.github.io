@@ -26,7 +26,7 @@
     },
     "pipeline/test_catalog_vector_previews_browser.py": {
       "before": "19d9b73f35db8ce7ae7563ba5dcdaba64db4dbe90e26243a07e8a9f404dee19e",
-      "after": "c89966ecbc7fbb507f8641957bb98b593439286839017be8ab5a30e1cb015f6a"
+      "after": "b6bbc9cdfdb18f63f6f4f49c73cb361f4e716dda0559c3448ae609e1fbc3d6cf"
     },
     "pipeline/test_library_shell.mjs": {
       "before": null,
@@ -190,5 +190,5 @@
       "source": "data/reference/bike-symbol-catalog-patch.json"
     }
   ],
-  "checksum": "c04f5ffeacb3f2024a9dac5c1a384ae33e94fb65aade1d1ada63eea9c198df4c"
+  "checksum": "d00d30646e59949a6c862b9e8226122658dd3c863ea599660d7a100ef9c0536e"
 }

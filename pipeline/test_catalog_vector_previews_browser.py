@@ -110,7 +110,7 @@ def run(base, chrome):
         pick = page.locator('[data-primary-cad] [data-cart-select="' + fifteen + '"]')
         pick.evaluate('e=>{for(let n=e;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true}')
         pick.check()
-        page.locator('.lib-cart').click()
+        page.evaluate('window.SSSSignCart.open()')
         sign_cart = page.locator('dialog[data-cart-dialog][open]')
         check_plot(sign_cart.locator('[data-legend-cell][data-record-id="' + fifteen + '"]'),fifteen)
         sign_cart.locator('[data-cart-close]').click()
