@@ -118,8 +118,10 @@ if expanded:
         for record in supplement:
             assert record['file'] in names and sha256(z.read(record['file'])).hexdigest()==record['sha256'],record['id']
 else:
+    supplement=[]
     verify(master,manifest['masterBytes'],manifest['masterSha256'])
     verify(packed,manifest['bundleBytes'],manifest['bundleSha256'],False)
+supplement_ids={r['id'] for r in supplement}
 files={c.xpath('./div[@class="cad-file-action"]/a[@download]/@href')[0]:c for c in cards}
 pages={}
 with ZipFile(folder/packed) as z:
@@ -159,7 +161,9 @@ with ZipFile(folder/packed) as z:
             image=dist/record['preview'].lstrip('/')
             preview=image.read_bytes()
             assert len(preview)==record['previewBytes'] and sha256(preview).hexdigest()==record['previewSha256']
-            assert z.read('previews/'+image.name)==preview and card.xpath('./a[contains(@class,"cad-preview")]/img')
+            # The rebuilt (expanded) archive carries drawings only; previews stay on the site.
+            assert card.xpath('./a[contains(@class,"cad-preview")]/img')
+            if not expanded:assert z.read('previews/'+image.name)==preview
         if record.get('publishedSides'):
             assert [float(card.get('data-published-width')),float(card.get('data-published-height'))]==record['publishedSides'][:2]
             assert card.xpath('.//a[@href=$url]',url=record['sizeTableUrl'])
@@ -167,22 +171,23 @@ with ZipFile(folder/packed) as z:
     reference=manifest.get('standardReference')
     if reference:
         file=reference['file']
-        assert z.read(file)==verify(file,reference['bytes'],reference['sha256'],False)
+        data=verify(file,reference['bytes'],reference['sha256'],False)
+        if not expanded or file in z.namelist():assert z.read(file)==data
         assert browser.xpath('//a[@href=$target]',target=local_asset(file))
-    allowed=previews|({reference['file']} if reference else set())|{r['file'] for r in manifest['records']}|{'manifest.json','README.txt',master}
+    allowed=previews|({reference['file']} if reference else set())|{r['file'] for r in manifest['records']+supplement+(extra if expanded else [])}|{'manifest.json','README.txt',master}
     assert not set(z.namelist())-allowed,'Unexpected material in downloadable archive'
 chart=html.parse(str(dist/'signs/index.html'))
 assert chart.xpath('//a[@href=$url]',url=BASE+'/signs/cad/')
 assert chart.xpath('//*[@id="sorigin"]//option[@value="dwg"]')
 for row in extra: verify(row['file'],row['bytes'],row['sha256'])
-native_ids={r['id'] for r in manifest['records']+extra}
+native_ids={r['id'] for r in manifest['records']+extra}|supplement_ids
 chart_ids=set(chart.xpath('//input[@type="checkbox"]/@data-cart-select'))
 assert chart_ids<=native_ids
 chart_aliases={a.upper() for v in chart.xpath('//a[contains(@class,"scard")]/@data-aliases') for a in v.split('|')}
 for r in manifest['records']+extra:      # other drawings and plan variants are picked on their sign page, which the chart links
     if r['id'] not in chart_ids:assert r['code'].upper().startswith('R2-1') or r['code'].upper() in chart_aliases,r['code']
 assert not chart.xpath('//input[@data-cart-select]/ancestor::a'),'Checkboxes must sit outside the sign detail links'
-assert {r['id']:(r['file'],r['sha256']) for r in options}=={r['id']:(r['file'],r['sha256']) for r in manifest['records']+extra}
+assert {r['id']:(r['file'],r['sha256']) for r in options}=={r['id']:(r['file'],r['sha256']) for r in manifest['records']+extra+supplement}
 for view in (browser,chart):
     assert len(view.xpath('//dialog[@data-cart-dialog]'))==1
     assert view.xpath('//*[@data-cart-open]') and view.xpath('//*[@data-cart-download]')
@@ -214,10 +219,13 @@ assert codes.index('R1-2')<codes.index('R1-3')<codes.index('R1-4')<codes.index('
 speed_cards=chart.xpath('(//h3[@id="series-r2"])[1]/following-sibling::div[1]//a[contains(@class,"scard") and @data-code="R2-1"]')
 assert len(speed_cards)==1,'Posted speeds must share one canonical family card'
 speed_choices=speed_cards[0].getparent().xpath('.//input/@data-cart-select')
-expected_speeds={row['id']:row for row in options if row['signUrl'].split('#',1)[0]==BASE+'/signs/r2-1/'}
+# The chart groups every posted-speed drawing on the R2-1 card, including plan
+# faces whose records link to their own plan pages (e.g. /signs/plan-or2-1-40/).
+import re
+speed=lambda row: row['signUrl'].split('#',1)[0]==BASE+'/signs/r2-1/' or re.fullmatch(r'R2-1(\(\d{1,2}\))?',row['blockName'])
+expected_speeds={row['id']:row for row in options if speed(row)}
 assert len(speed_choices)==len(set(speed_choices)) and set(speed_choices)==set(expected_speeds)
-source_speeds={row['id']:row['blockName'] for row in manifest['records']+extra
-               if row['signUrl'].split('#',1)[0]==BASE+'/signs/r2-1/'}
+source_speeds={row['id']:row['blockName'] for row in manifest['records']+extra+supplement if speed(row)}
 assert {key:row['code'] for key,row in expected_speeds.items()}==source_speeds
 assert set(source_speeds.values())<=set(speed_cards[0].get('data-aliases','').split('|'))
 for control in speed_cards[0].getparent().xpath('.//input[@data-cart-select]'):
