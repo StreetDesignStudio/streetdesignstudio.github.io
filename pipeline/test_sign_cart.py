@@ -136,14 +136,20 @@ def run(browser, base, downloads):
         field.clear()
         field.send_keys(query)
 
+    def opener():
+        # The published shell (public/js/library.js) puts the cart in the header. It stays off on a
+        # local build, where the page keeps its own Selected signs button.
+        found = browser.find_elements(By.CSS_SELECTOR, '.lib-cart')
+        return found[0] if found else css('[data-cart-open]')
+
     def list_selections():
-        click(css('.lib-cart'))
+        click(opener())
         wait.until(lambda _: css('[data-cart-dialog]').is_displayed())
         return set(wait.until(lambda _: browser.execute_script("return [...document.querySelectorAll('[data-cart-remove]')].map(button => button.dataset.cartRemove)")))
 
     def close():
         click(css('[data-cart-close]'))
-        wait.until(lambda _: browser.switch_to.active_element == css('.lib-cart'))
+        wait.until(lambda _: browser.switch_to.active_element == opener())
 
     browser.get(base+'signs/')
     width = browser.execute_script('return innerWidth')

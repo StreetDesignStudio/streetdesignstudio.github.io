@@ -4,13 +4,13 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 const root = new URL('../public/', import.meta.url);
-const ctx = {self: {}, URL, TextDecoder, TextEncoder, crypto: globalThis.crypto, console};
+const ctx = {self: {}, URL, TextDecoder, TextEncoder, Response: globalThis.Response, crypto: globalThis.crypto, console};
 ctx.self = ctx;
 ctx.importScripts = () => {};
 ctx.fflate = {gunzipSync: b => new Uint8Array(zlib.gunzipSync(b))};
 ctx.fetch = async url => {
   const b = fs.readFileSync(new URL(url));
-  return {ok: true, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length)};
+  return {ok: true, status: 200, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length)};
 };
 ctx.location = {href: new URL('js/x.js', root).href};
 vm.createContext(ctx);
