@@ -79,8 +79,10 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
 - `python3 pipeline/svg_sign_faces.py --plan-faces <dxf2dwg>` redraws `PLAN_FACES`: plan legend
   reproductions of an unchanged chart sign (R10-23, R10-6, R3-17b, W8-26a, the R15-1 crossbuck) whose
   legend crops are too coarse to trace.
-- Then `sign_cells.refresh(ids, ...)`, `master_catalog.py build` and `master_catalog.py subsets`.
-  `test_svg_sign_faces.py` checks the packs.
+- Then `sign_cells.refresh(ids, ...)`, `master_catalog.py build`, `master_catalog.py subsets` (move the two
+  subset pins aside first: the hydrate inside it checks them against the old master) and `sign_collection.py`
+  for the expanded master. Its `--options` are the published `data/sign-block-options.json` without the
+  supplement rows, with the new cell checksums and sizes. `test_svg_sign_faces.py` checks the packs.
 
 ### Sign lettering: `reletter_signs.py`, `chart_faces.py`, `fhwa_alphabets.py`, `sign_spelling.py`
 
