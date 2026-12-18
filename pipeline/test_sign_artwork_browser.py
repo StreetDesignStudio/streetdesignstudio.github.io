@@ -64,10 +64,22 @@ def verify(browser, base):
     assert len(expected) == 7, expected  # Issued base sign plus six native variants.
     assert len(choices) == len(expected), [choice.get_attribute('data-cart-select') for choice in choices]
     assert {choice.get_attribute('data-cart-select') for choice in choices} == expected
-    disclosure = tile.find_element(By.CSS_SELECTOR, 'details.sign-variants')
-    assert len(disclosure.find_elements(By.CSS_SELECTOR, 'input[data-cart-select]')) == 6
-    disclosure.find_element(By.TAG_NAME, 'summary').click()
-    wait.until(lambda driver: all(choice.is_displayed() and choice.is_enabled() for choice in choices))
+    # Since 171c15a2 the card shows its main drawing and opens a chooser for the
+    # rest; the six native variants stay in the tile as hidden choices.
+    assert len(tile.find_elements(By.CSS_SELECTOR, '.sign-choice[hidden] input[data-cart-select]')) == 6
+    assert len(tile.find_elements(By.CSS_SELECTOR, '.sign-choice:not([hidden]) input[data-cart-select]')) == 1
+    query = browser.find_element(By.ID, 'sq')
+    query.clear()
+    query.send_keys('R5-2')
+    designs = tile.find_element(By.CSS_SELECTOR, '.sign-meta .designs')
+    wait.until(lambda driver: designs.is_displayed())
+    assert designs.text.strip() == '7 options', designs.text
+    browser.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})", designs)
+    designs.click()
+    wait.until(lambda driver: driver.find_elements(By.CSS_SELECTOR, 'dialog.sign-chooser[open] .choice-btn'))
+    assert len(browser.find_elements(By.CSS_SELECTOR, 'dialog.sign-chooser[open] .choice-btn')) == len(expected)
+    browser.find_element(By.CSS_SELECTOR, 'dialog.sign-chooser .choice-close').click()
+    wait.until(lambda driver: not driver.find_elements(By.CSS_SELECTOR, 'dialog.sign-chooser[open]'))
     for row in variants:
         query = browser.find_element(By.ID, 'sq')
         query.clear()
@@ -84,7 +96,15 @@ def verify(browser, base):
     required_urls = ['/signs/r5-2/', *(rows[code]['url'] for code in codes)]
     def result_links(url):
         return browser.find_elements(By.CSS_SELECTOR, '#standards-results a[href$="' + url + '"]')
+    def settled(driver):
+        # Results stream in (lexical first, then semantic); wait for the links
+        # or for the next-page control before concluding anything is missing.
+        more = driver.find_elements(By.ID, 'standards-more')
+        return all(result_links(url) for url in required_urls) or (more and more[0].is_displayed())
     while not all(result_links(url) for url in required_urls):
+        WebDriverWait(browser, 30).until(settled)
+        if all(result_links(url) for url in required_urls):
+            break
         more = browser.find_element(By.ID, 'standards-more')
         assert more.is_displayed(), ('Missing exact R5 search links', required_urls)
         before = len(browser.find_elements(By.CSS_SELECTOR, '#standards-results a'))

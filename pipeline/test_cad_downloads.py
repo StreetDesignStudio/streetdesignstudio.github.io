@@ -101,8 +101,25 @@ def verify(file,n,expected,drawing=True):
     assert n==len(data) and sha256(data).hexdigest()==expected,file
     if drawing:assert data[:4]==b'AC10',file
     return data
-verify(master,manifest['masterBytes'],manifest['masterSha256'])
-verify(packed,manifest['bundleBytes'],manifest['bundleSha256'],False)
+# sign_library.publish upgrades the native master with the reviewed, pinned patch
+# (sign_collection.generate) and rebuilds the archive with the 528 supplement
+# drawings. Accept the original pair, or exactly that pinned upgrade of it.
+pin=json.loads(Path('data/reference/cad-block-downloads/expanded-master.json').read_text())
+expanded=(folder/master).stat().st_size==pin['bytes']
+if expanded:
+    assert manifest['masterSha256']==pin['from'], 'Expanded master does not follow the manifest master'
+    verify(master,pin['bytes'],pin['sha256'])
+    supplement={r['id']:r for r in options}
+    supplement=[r for k,r in supplement.items() if k not in {x['id'] for x in manifest['records']+extra}]
+    assert len(supplement)==pin['added'], (len(supplement), pin['added'])
+    with ZipFile(folder/packed) as z:
+        assert z.testzip() is None
+        names=set(z.namelist())
+        for record in supplement:
+            assert record['file'] in names and sha256(z.read(record['file'])).hexdigest()==record['sha256'],record['id']
+else:
+    verify(master,manifest['masterBytes'],manifest['masterSha256'])
+    verify(packed,manifest['bundleBytes'],manifest['bundleSha256'],False)
 files={c.xpath('./div[@class="cad-file-action"]/a[@download]/@href')[0]:c for c in cards}
 pages={}
 with ZipFile(folder/packed) as z:
