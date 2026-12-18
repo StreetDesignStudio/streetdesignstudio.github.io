@@ -36,10 +36,10 @@ TIMES = ['6 AM', '7 AM', '7:30 AM', '8 AM', '8:30 AM', '9 AM', '10 AM', '3 PM', 
 CONFIG = [
     {'code': 'R7-2', 'file': 'R07-02', 'title': 'No Parking (Part-Time)', 'group': 'Parking', 'inner': 3, 'slots': [
         {'id': 'from', 'label': 'From', 'band': [60, 830, 805, 1000], 'text': '8:30 AM', 'options': TIMES},
-        {'id': 'to', 'label': 'To', 'band': [60, 1030, 805, 1200], 'text': 'TO 5:30 PM', 'options': ['TO ' + t for t in TIMES]}]},
+        {'id': 'to', 'label': 'To', 'band': [60, 1030, 805, 1200], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}]},
     {'code': 'R7-2a', 'file': 'R07-02A', 'title': 'No Parking (Part-Time) with arrow', 'group': 'Parking', 'inner': 3, 'slots': [
         {'id': 'from', 'label': 'From', 'band': [60, 660, 805, 830], 'text': '8:30 AM', 'options': TIMES},
-        {'id': 'to', 'label': 'To', 'band': [60, 850, 805, 1020], 'text': 'TO 5:30 PM', 'options': ['TO ' + t for t in TIMES]}],
+        {'id': 'to', 'label': 'To', 'band': [60, 850, 805, 1020], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}],
      'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'right'}]},
     {'code': 'R7-1', 'file': 'R07-01', 'title': 'No Parking Any Time', 'group': 'Parking', 'inner': 3, 'slots': [],
      'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'left'}]},
@@ -50,7 +50,7 @@ CONFIG = [
         {'id': 'limit', 'label': 'Hour limit', 'band': [60, 100, 245, 420], 'text': '2', 'options': ['1', '2', '3', '4'],
          'limits': [60, 245]},
         {'id': 'from', 'label': 'From', 'band': [60, 580, 805, 750], 'text': '8:30 AM', 'options': TIMES},
-        {'id': 'to', 'label': 'To', 'band': [60, 815, 805, 985], 'text': 'TO 5:30 PM', 'options': ['TO ' + t for t in TIMES]}],
+        {'id': 'to', 'label': 'To', 'band': [60, 815, 805, 985], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}],
      'inner_box': [54, 54, 810, 1242]},
     {'code': 'R7-107', 'file': 'R07-107', 'title': 'No Parking Bus Stop', 'group': 'Parking', 'slots': [],
      'inner_box': [54, 54, 810, 1242],
@@ -255,7 +255,7 @@ def build():
                           'cap': round(cap / UNITS, 3), 'track': round(track, 4), 'space': round(space) if space else None, 'fitError': round(error, 4),
                           'align': align, 'anchor': round((left + right) / 2 if align == 'middle' else left, 2),
                           'baseline': baseline, 'fill': fills.pop(), 'officialWidth': round(right - left, 2),
-                          'limits': slot.get('limits'), 'options': slot.get('options'),
+                          'limits': slot.get('limits'), 'options': slot.get('options'), 'prefix': slot.get('prefix', ''),
                           'case': 'upper' if slot['text'].upper() == slot['text'] else 'mixed',
                           'right': round(right, 2)})
             if 'after' in slot:

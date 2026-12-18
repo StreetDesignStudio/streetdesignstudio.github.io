@@ -46,13 +46,14 @@ try{
   // Official types first, custom panel last and labeled.
   const options=await field('type').locator('option').evaluateAll(os=>os.map(o=>o.value));
   assert.deepEqual(options.slice(0,-1),official.templates.map(t=>t.code));
-  assert.equal(options.at(-1),'Custom panel (non-standard)');
+  assert.equal(options.at(-1),'Custom (not a standard sign)');
   assert.equal(await field('type').inputValue(),official.templates[0].code);
   // Every default reproduces the official legend: series, size and placement.
   for(const t of official.templates){
     await field('type').selectOption(t.code);
-    assert.equal(await field('kind').textContent(),'FHWA 2024 SHS layout · '+t.code);
-    assert.equal(await field('size').textContent(),t.w+' × '+t.h+' in · official size',t.code);
+    assert.equal(await field('kind').textContent(),'MUTCD '+t.code);
+    assert.equal(await d.getByRole('status').textContent(),'');
+    assert.equal(await field('size').textContent(),t.w+' × '+t.h+' in',t.code);
     assert.deepEqual(await legends(),t.slots.map(s=>s.case==='upper'?s.text.toUpperCase():s.text));
     for(const slot of t.slots){
       const g=d.locator('.se-stage svg g[data-slot="'+slot.id+'"]');
@@ -70,15 +71,15 @@ try{
   await field('type').selectOption('R7-2');
   await d.locator('input[data-slot=from]').fill('7 am');
   assert.deepEqual(await legends(),['7 AM','TO 5:30 PM']);
-  assert.match(await status(),/Series B 2 in/);
-  await d.locator('input[data-slot=to]').fill('TO 10:30 PM EXCEPT SUNDAY');
-  assert.match(await status(),/does not fit R7-2 at 12 × 18 in with the official 2 in Series B/);
+  assert.equal(await d.locator('input[data-slot=to]').inputValue(),'5:30 PM');
+  await d.locator('input[data-slot=to]').fill('10:30 PM EXCEPT SUNDAY');
+  assert.equal(await status(),'Too long: “TO 10:30 PM EXCEPT SUNDAY”');
   assert(await d.locator('[data-export=dwg]').isDisabled());
-  await d.locator('input[data-slot=to]').fill('TO 6 PM');
+  await d.locator('input[data-slot=to]').fill('6 PM');
   assert(!(await d.locator('[data-export=dwg]').isDisabled()));
-  await d.locator('input[data-slot=to]').fill('TO 6 PM ¶');
-  assert.match(await status(),/Series B has no ¶/);
-  await d.locator('input[data-slot=to]').fill('TO 6 PM');
+  await d.locator('input[data-slot=to]').fill('6 PM ¶');
+  assert.equal(await status(),'Not on road signs: ¶');
+  await d.locator('input[data-slot=to]').fill('6 PM');
   // Arrow sign: the arrow mirrors about the panel center.
   await field('type').selectOption('R7-2a');
   const arrowX=()=>d.locator('.se-stage svg > g:not([data-slot])').last().evaluate(g=>{const b=g.getBoundingClientRect(),s=g.ownerSVGElement.getBoundingClientRect();return (b.left+b.right)/2-(s.left+s.right)/2;});
@@ -89,7 +90,7 @@ try{
   await field('type').selectOption('R2-1');
   await d.locator('input[data-slot=speed]').fill('25');
   assert.deepEqual(await legends(),['25']);
-  assert.match(await status(),/Series EM 12 in/);
+  assert.equal(await d.locator('.se-stage svg g[data-slot=speed]').getAttribute('data-series'),'EM');
   // Guide sign: arrow side moves the legend as the official D1-2 shows, and a long legend lengthens the panel.
   await field('type').selectOption('D1-1');
   const t1=official.templates.find(t=>t.code==='D1-1'),line=t1.slots[0];
@@ -98,8 +99,10 @@ try{
   assert(Math.abs((await box('line1'))[0]-line.layouts.right.start)<1.5);
   await d.locator('input[data-slot=line1]').fill('Union Station Gateway');
   const size=await field('size').textContent();
-  assert.match(size,/^\d+ × 18 in · length set by legend$/);
+  assert.match(size,/^\d+ × 18 in$/);
   const width=+size.split(' ')[0];assert(width>54&&Number.isInteger(width));
+  // Interface stays plain: no series, SHS or measurement wording on screen.
+  assert(!/Series|SHS|FHWA|measured|official/i.test(await d.locator('.se-preview,.se-controls,footer').evaluateAll(n=>n.map(e=>e.innerText).join(' '))));
   const [,,textRight]=await box('line1');
   const arrowLeft=await svg().evaluate(s=>{const g=[...s.querySelectorAll(':scope > g:not([data-slot])')].at(-1),b=g.getBBox(),m=s.getCTM().inverse().multiply(g.getCTM());return new DOMPoint(b.x,b.y).matrixTransform(m).x;});
   const officialGap=line.layouts.left.start-t1.arrows[0].span[1];
@@ -150,7 +153,7 @@ try{
   await input.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(tampered))});
   await d.getByText(/Cannot open/).waitFor();
   // Schedule: two official rows in one drawing and CSV with SHS series.
-  await d.getByText('Panel schedule',{exact:true}).click();
+  await d.getByText('Several signs',{exact:true}).click();
   await field('panel-name').fill('=Gateway');
   await field('quantity').fill('2');
   await field('duplicate').click();
@@ -168,9 +171,9 @@ try{
     scale:'95',font:'700',border:true,caps:false,margin:'10.5',spacing:'80',radius:'0.5',ref:'',styles:[]}};
   await input.setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});
   await d.getByText('Opened legacy.json').waitFor();
-  assert.equal(await field('type').inputValue(),'Custom panel (non-standard)');
+  assert.equal(await field('type').inputValue(),'Custom (not a standard sign)');
   assert.equal(await field('font').inputValue(),'D');
-  assert.equal(await field('kind').textContent(),'Custom panel · not an SHS layout');
+  assert.equal(await field('kind').textContent(),'Custom · not a standard sign');
   await page.waitForFunction(()=>document.querySelector('#se-dialog .se-stage svg g[data-series="D"]'));
   assert.equal(await d.locator('.se-stage svg text').count(),0);
   const custom=(await download('svg')).toString();
