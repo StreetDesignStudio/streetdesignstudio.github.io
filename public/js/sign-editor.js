@@ -1,4 +1,6 @@
-// Custom concepts only. This editor never changes a catalog record or its CAD geometry.
+// Official mode starts from FHWA 2024 SHS faces (sign-official.json) and only
+// changes their variable legend. Custom mode is a labeled non-standard panel.
+// This editor never changes a catalog record or its CAD geometry.
 (() => {
   const trigger=document.querySelector('[data-sign-editor]');
   if(!trigger||document.getElementById('se-dialog'))return;
@@ -7,26 +9,26 @@
   dialog.setAttribute('aria-labelledby','se-title');
   dialog.innerHTML='<header><h2 id="se-title">Design a sign</h2><div class="se-files"><button data-open>Open</button><input type="file" accept=".json,application/json" hidden><button data-save>Save project</button><button data-close>Close</button></div></header>'+
     '<div class="se-body"><section class="se-preview" aria-label="Sign preview"><div class="se-stage"></div>'+
-    '<div class="se-caption"><strong>Unverified concept</strong><span data-size></span></div>'+
-    '<p>Check lettering, dimensions and local requirements before use. <a data-source target="_blank" rel="noopener"></a></p></section>'+
+    '<div class="se-caption"><strong data-kind>FHWA 2024 SHS layout</strong><span data-size></span></div>'+
+    '<p data-basis></p><p><a data-source target="_blank" rel="noopener"></a></p></section>'+
     '<section class="se-controls" aria-label="Design controls">'+
-    '<label>Sign type<select data-type></select></label><div class="se-grid" data-presets></div>'+
-    '<label>Sign text<textarea rows="4" spellcheck="false" maxlength="400" aria-describedby="se-hint"></textarea></label>'+
-    '<p id="se-hint">Up to eight lines. <button data-add>Add line</button></p>'+
+    '<label>Sign type<select data-type></select></label><div class="se-grid" data-official></div>'+
+    '<label class="se-custom">Sign text<textarea rows="4" spellcheck="false" maxlength="400" aria-describedby="se-hint"></textarea></label>'+
+    '<p id="se-hint" class="se-custom">Up to eight lines. <button data-add>Add line</button></p>'+
     '<details data-schedule><summary>Panel schedule</summary>'+
     '<label>Current panel<select data-picker></select></label><div class="se-panel-fields"><label>Panel name<input data-panel-name maxlength="80" value="Panel 1" required></label><label>Quantity<input data-quantity type="number" min="1" max="9999" step="1" value="1" required></label></div>'+
     '<p data-totals aria-live="polite"></p><div class="se-buttons"><button data-duplicate>Add a copy</button><button data-remove>Remove</button><button data-undo hidden>Undo removal</button><button data-csv>Schedule CSV</button></div>'+
     '<p>Edits update the selected panel. Add a copy for a new design. Areas use full width × height. Save project includes every row.</p>'+
-    '<div class="se-set"><strong>All panels in one drawing</strong><p>One face per row, in inches. Panel names and counts are on P-SIGN-TITL. Choose the CAD lettering below.</p><div class="se-buttons"><button data-set="dwg">Project DWG</button><button data-set="dxf">Project DXF</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div><label><input type="checkbox" data-contours> Preserve FHWA letter shapes in CAD</label><p>Applies to single panels and project drawings. FHWA letters become closed, unfilled polylines. Other lettering stays editable ROMANS text.</p></details>'+
-    '<details><summary>Layout and lettering</summary><div class="se-grid">'+
+    '<div class="se-set"><strong>All panels in one drawing</strong><p>One face per row, in inches. Panel names and counts are on P-SIGN-TITL. Choose the CAD lettering below.</p><div class="se-buttons"><button data-set="dwg">Project DWG</button><button data-set="dxf">Project DXF</button><button data-batch aria-expanded="false" aria-controls="se-paste">Paste from Excel</button></div><div id="se-paste" hidden></div></div><label><input type="checkbox" data-contours checked> Preserve FHWA letter shapes in CAD</label><p>Applies to custom panels. FHWA letters become closed, unfilled polylines. Off, custom legends export as editable ROMANS text. Official signs always keep FHWA letter shapes.</p></details>'+
+    '<details class="se-custom"><summary>Layout and lettering</summary><div class="se-grid">'+
     '<label class="se-wide">Panel size<select data-panel><option value="">Custom dimensions</option></select></label><p data-sf hidden class="se-wide"></p><label>Width (in)<input type="number" min="6" max="144" step="0.25" data-width></label>'+
     '<label>Height (in)<input type="number" min="6" max="144" step="0.25" data-height></label>'+
     '<label>Layout<select data-layout><option value="even">Even rows</option><option value="first">Large heading</option><option value="last">Large last line</option></select></label>'+
     '<label>Colors<select data-color></select></label>'+
-    '<label>Lettering<select data-font><option value="700">Arial bold</option><option value="400">Arial regular</option><optgroup label="FHWA Standard Alphabets"><option value="B">Series B</option><option value="C">Series C</option><option value="D">Series D</option><option value="E">Series E</option><option value="EM">E Modified</option><option value="F">Series F</option></optgroup></select></label>'+
+    '<label>FHWA alphabet<select data-font><option value="B">Series B</option><option value="C">Series C</option><option value="D">Series D</option><option value="E">Series E</option><option value="EM">E Modified</option><option value="F">Series F</option></select></label>'+
     '<label>Text size<input type="range" min="55" max="100" data-scale></label>'+
     '<p class="se-wide" data-letter-note hidden><a href="https://mutcd.fhwa.dot.gov/SHSe/Alphabets.pdf" target="_blank" rel="noopener">FHWA letterforms</a> in SVG and print. Spacing is approximate. Time ranges use hyphens. To keep these shapes in CAD, turn on Preserve FHWA letter shapes in Panel schedule.<button data-retry hidden>Retry lettering</button></p><label>Edge margin (%)<input type="number" min="6" max="30" step="0.5" data-margin></label><label>Line spacing (%)<input type="number" min="50" max="100" step="5" data-spacing></label><label>Corner radius (in)<input type="number" data-radius min="0" max="12" step="0.25"></label><label><input type="checkbox" data-border> Inner border</label><label><input type="checkbox" data-caps> Uppercase</label>'+
-    '</div></details><details><summary>Adjust individual lines</summary><p>Set alignment and relative size, or enter an exact FHWA capital-letter height in inches. Auto keeps the line fitted to the panel.</p><div data-lines></div></details>'+
+    '</div></details><details class="se-custom"><summary>Adjust individual lines</summary><p>Set alignment and relative size, or enter an exact FHWA capital-letter height in inches. Auto keeps the line fitted to the panel.</p><div data-lines></div></details>'+
     '<details><summary>Review and print</summary><label><input type="checkbox" data-dims> Show panel dimensions</label>'+
     '<p>Dimensions appear in the preview only. Print at actual size with no scaling. Check the one-inch rule.</p>'+
     '<div class="se-grid"><label>Print scale<select data-ratio><option value="8">1:8</option><option value="4">1:4</option><option value="2">1:2</option><option value="1">Full size</option></select></label><button data-print>Print proof</button></div></details><button data-reset>Reset this sign</button></section></div>'+
@@ -34,18 +36,35 @@
   document.body.append(dialog);
   const $=sel=>dialog.querySelector(sel);
   const field=k=>$('[data-'+k+']');
-  const type=field('type'), text=$('textarea'), presets=field('presets'), stage=$('.se-stage'), status=$('[role=status]');
+  const type=field('type'), text=$('textarea'), stage=$('.se-stage'), status=$('[role=status]');
   const buttons=[...dialog.querySelectorAll('[data-export]')];
-  const colors={'Red on white':['#ad202e','#fff'],'Green on white':['#00604b','#fff'],'White on green':['#fff','#00604b'],'Black on white':['#13191c','#fff'],'White on blue':['#fff','#154b88']};
-  const templates={
-    'Parking':{w:12,h:18,layout:'first',color:'Red on white',page:'r7-2',lines:['NO PARKING','7 AM – 9 AM','MON – FRI'],options:[
-      ['Restriction','NO PARKING','NO STOPPING','2 HOUR PARKING','LOADING ONLY'],['Hours','7 AM – 9 AM','4 PM – 6 PM','8 AM – 6 PM','ANY TIME'],['Days','MON – FRI','MON – SAT','SAT – SUN','DAILY','Omit days']]},
-    'Street name':{w:48,h:9,layout:'even',color:'White on green',page:'d3-1',lines:['Wilshire Blvd']},
-    'Direction':{w:48,h:24,layout:'first',color:'White on green',page:'d1-1',lines:['Union Station','NEXT RIGHT'],options:[null,['Direction','NEXT RIGHT','NEXT LEFT','STRAIGHT AHEAD','NORTH','SOUTH','EAST','WEST']]},
-    'Speed':{w:24,h:30,layout:'last',color:'Black on white',page:'r2-1',lines:['SPEED','LIMIT','25'],options:[null,null,['Speed (mph)',...Array.from({length:9},(_,i)=>String(15+i*5))]]},
-    'Custom':{w:36,h:24,layout:'even',color:'White on blue',lines:['PUBLIC PARKING','OPEN DAILY']}
-  };
-  Object.keys(templates).forEach(key=>type.add(new Option(key,key)));
+  // Colors sampled from the FHWA 2024 SHS vector faces.
+  const colors={'Red on white':['#bf311a','#fff'],'Green on white':['#006f53','#fff'],'White on green':['#fff','#006f53'],'Black on white':['#231f20','#fff'],'White on blue':['#fff','#005a9c']};
+  const CUSTOM='Custom panel (non-standard)';
+  const templates={[CUSTOM]:{w:36,h:24,layout:'even',color:'White on blue',lines:['PUBLIC PARKING','OPEN DAILY']}};
+  // Earlier editor types were generic panels. Projects saved with them open as custom panels.
+  const legacyTypes=new Set(['Parking','Street name','Direction','Speed','Custom']);
+  let officialSet={},officialFailed=false,officialLoad=null;
+  const officialBox=field('official');
+  function fetchOfficial(){
+    officialLoad??=fetch('/js/sign-official.json?v=5d2c9596f702').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+      if(!Array.isArray(data.templates)||!data.templates.length)throw Error();
+      const groups=new Map();
+      for(const t of data.templates){
+        officialSet[t.code]=t;
+        if(!groups.has(t.group)){const g=document.createElement('optgroup');g.label=t.group+' · FHWA 2024 SHS';groups.set(t.group,g);}
+        groups.get(t.group).append(new Option(t.code+' · '+t.title,t.code));
+      }
+      const custom=type.querySelector('optgroup');
+      type.replaceChildren(...groups.values(),custom);
+    }).catch(()=>{officialFailed=true;officialLoad=null;});
+    return officialLoad;
+  }
+  const customGroup=document.createElement('optgroup');
+  customGroup.label='Custom · not an SHS layout';
+  customGroup.append(new Option(CUSTOM,CUSTOM));
+  type.append(customGroup);
+  const isOfficial=()=>Object.hasOwn(officialSet,type.value);
   Object.keys(colors).forEach(key=>field('color').add(new Option(key,key)));
   const drafts=new Map();
   const panel=field('panel');
@@ -93,7 +112,25 @@
     field('width').value=w;field('height').value=h;render();
   };
   const settings=['width','height','layout','color','scale','font','border','caps','margin','spacing','radius'];
+  function officialDraft(t,draft){
+    const values={},arrows={};
+    for(const slot of t.slots){
+      const input=officialBox.querySelector('[data-slot="'+slot.id+'"]');
+      values[slot.id]=input?input.value:(draft?.values?.[slot.id]??slot.text);
+    }
+    for(const arrow of t.arrows){
+      const select=officialBox.querySelector('[data-arrow="'+arrow.id+'"]');
+      arrows[arrow.id]=select?select.value:(draft?.arrows?.[arrow.id]??arrow.official);
+    }
+    return {official:t.code,values,arrows,width:String(design?.code===t.code?design.w:t.w),height:String(t.h),
+      text:t.slots.map(slot=>values[slot.id]).join('\n')};
+  }
   function save(){
+    if(isOfficial()){
+      const draft=officialDraft(officialSet[type.value],drafts.get(type.value));
+      drafts.set(type.value,draft);
+      return draft;
+    }
     const draft={text:text.value,ref,styles:styles.slice()};
     for(const key of settings){
       const node=field(key);
@@ -103,33 +140,53 @@
     return draft;
   }
   function load(){
-    const t=templates[type.value], draft=drafts.get(type.value)||{text:t.lines.join('\n'),width:t.w,height:t.h,layout:t.layout,color:t.color,font:'700',scale:95,radius:0,margin:10.5,spacing:80,border:true,caps:false};
+    const official=isOfficial();
+    for(const node of dialog.querySelectorAll('.se-custom'))node.hidden=official;
+    officialBox.hidden=!official;
+    if(official)return loadOfficial(officialSet[type.value]);
+    officialBox.replaceChildren();
+    const t=templates[type.value], draft=drafts.get(type.value)||{text:t.lines.join('\n'),width:t.w,height:t.h,layout:t.layout,color:t.color,font:'D',scale:95,radius:0,margin:10.5,spacing:80,border:true,caps:false};
     text.value=draft.text;
     ref=draft.ref||'';styles=draft.styles?.slice()||[];
     for(const key of settings){
       const node=field(key);
       if(node.type==='checkbox')node.checked=draft[key];else node.value=draft[key];
     }
-    presets.replaceChildren();
-    t.options?.forEach((options,i)=>{
-      if(!options)return;
-      const label=document.createElement('label'), select=document.createElement('select');
-      label.textContent=options[0];
-      select.add(new Option('Custom',''));
-      select.options[0].disabled=true;
-      for(const value of options.slice(1))select.add(new Option(value,value));
-      select.dataset.line=i;
-      select.onchange=()=>{
-        const rows=text.value.split('\n');
-        rows[i]=select.value==='Omit days'?'':select.value;
-        if(type.value==='Parking'&&i===1&&select.value==='ANY TIME')rows[2]='';
-        text.value=rows.join('\n').trimEnd();
-        render();
-      };
-      label.append(select);presets.append(label);
-    });
-    field('source').href=t.page?'/signs/'+t.page+'/':'/signs/';
-    field('source').textContent=t.page?'View '+t.page.toUpperCase()+' in catalog':'Browse sign catalog';
+    field('kind').textContent='Custom panel · not an SHS layout';
+    field('basis').textContent='Your own size, spacing and colors in FHWA alphabets. Not a MUTCD sign layout. Check against the MUTCD and local requirements before use.';
+    field('source').href='/signs/';field('source').textContent='Browse sign catalog';
+    render();
+  }
+  function loadOfficial(t){
+    const draft=drafts.get(t.code);
+    officialBox.replaceChildren();
+    for(const slot of t.slots){
+      const label=document.createElement('label'),input=document.createElement('input');
+      label.textContent=slot.label;
+      input.dataset.slot=slot.id;input.maxLength=40;input.spellcheck=false;input.autocomplete='off';
+      input.value=draft?.values?.[slot.id]??slot.text;
+      if(slot.options){
+        const list=document.createElement('datalist');
+        list.id='se-list-'+t.code+'-'+slot.id;
+        for(const value of slot.options)list.append(new Option(value,value));
+        input.setAttribute('list',list.id);label.append(list);
+      }
+      input.oninput=render;
+      label.append(input);officialBox.append(label);
+    }
+    for(const arrow of t.arrows){
+      const label=document.createElement('label'),select=document.createElement('select');
+      label.textContent=arrow.label;select.dataset.arrow=arrow.id;
+      select.add(new Option('Left','left'));select.add(new Option('Right','right'));
+      select.value=draft?.arrows?.[arrow.id]??arrow.official;
+      select.onchange=render;
+      label.append(select);officialBox.append(label);
+    }
+    field('kind').textContent='FHWA 2024 SHS layout · '+t.code;
+    field('basis').textContent=t.stretch?
+      'Border, colors, arrows and shields are the official face. Legend uses the measured FHWA series, letter height and spacing. Panel length follows the legend with the official margins.':
+      'Border, colors and symbols are the official face. Legend uses the measured FHWA series, letter height, spacing and position. Official size only.';
+    field('source').href=t.page;field('source').textContent='View '+t.code+' in catalog';
     render();
   }
   const measure=document.createElement('canvas').getContext('2d');
@@ -176,13 +233,135 @@
     return {value,left,y:round(svg.viewBox.baseVal.height-y),height:round(k*1000),width:round(width),fits:k<=maximum+1e-9,
       contours:field('contours').checked?{letters,k,x:left-minX*k,y:y-(minY+maxY)*k/2}:null};
   }
+  const svgNS='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs){
+    const node=document.createElementNS(svgNS,tag);
+    for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+    return node;
+  }
+  // Lay out one legend with the series, cap height, letter spacing and word
+  // spacing measured from the official face. Positions are face units.
+  function setLegend(slot,value,alphabet){
+    const kf=slot.cap*72/1000, space=(slot.space??alphabet.space*slot.track);
+    const glyphs=[];let pen=0,spaces=0,minX=Infinity,maxX=-Infinity;
+    for(const char of value){
+      if(char===' '){spaces++;continue;}
+      const [advance,x0,,x1,,path]=alphabet.letters[char];
+      const origin=(slot.track*pen+space*spaces)*kf;
+      glyphs.push([origin/kf,path]);
+      minX=Math.min(minX,origin+x0*kf);maxX=Math.max(maxX,origin+x1*kf);
+      pen+=advance;
+    }
+    return {glyphs,kf,minX,width:maxX-minX};
+  }
+  function renderOfficial(t){
+    const draft=save();
+    const status_=msg=>{stage.textContent=msg;status.textContent=msg;field('size').textContent='';
+      design=null;for(const b of buttons)b.disabled=true;field('print').disabled=field('save').disabled=true;summary();};
+    stage.replaceChildren();stage.classList.remove('se-measured');
+    if(!alphabets){if(!failed)fetchLetters();field('retry').hidden=!failed;return status_(failed?'FHWA lettering unavailable. Retry lettering in the Panel schedule.':'Loading FHWA lettering…');}
+    const units=72,W=t.viewBox[2],H=t.viewBox[3];
+    const laid={};
+    for(const slot of t.slots){
+      const alphabet=alphabets[slot.series];
+      let value=(draft.values[slot.id]||'').trim().replace(/\s+/g,' ').replaceAll('–','-');
+      if(slot.case==='upper')value=value.toUpperCase();
+      if(!value)return status_('Enter the '+slot.label.toLowerCase()+'.');
+      const missing=[...new Set([...value].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))];
+      if(missing.length)return status_(slot.label+': FHWA Series '+slot.series+' has no '+missing.join(' ')+' · Edit the legend.');
+      laid[slot.id]={slot,value,...setLegend(slot,value,alphabet)};
+    }
+    // Place each legend. Guide panels lengthen at the panel center line.
+    const cut=W/2;
+    const side=id=>{const a=t.arrows.find(a=>a.carries.includes(id));return a?draft.arrows[a.id]:null;};
+    function place(delta){
+      let over=0;
+      for(const slot of t.slots){
+        const item=laid[slot.id],layout=slot.layouts?.[side(slot.id)];
+        let [lo,hi]=layout?layout.limits:slot.limits;
+        if(t.stretch&&hi>cut)hi+=delta;
+        let left;
+        if(slot.after){const prior=laid[slot.after];left=prior.left+prior.width+slot.gap;}
+        else if(slot.align==='middle')left=slot.anchor-item.width/2;
+        else left=layout?layout.start:slot.anchor;
+        item.left=left;item.hi=hi;item.lo=lo;
+        over=Math.max(over,left+item.width-hi,lo-left);
+      }
+      return over;
+    }
+    let delta=0;
+    const over=place(0);
+    if(over>.5){
+      if(!t.stretch){
+        const worst=t.slots.map(s=>laid[s.id]).find(i=>i.left+i.width-i.hi>.5||i.lo-i.left>.5);
+        return status_('“'+worst.value+'” does not fit '+t.code+' at '+t.w+' × '+t.h+' in with the official '+worst.slot.cap+' in Series '+worst.slot.series+'. Use a shorter legend.');
+      }
+      // Whole inches, so the face keeps its SHS margins on a standard dimension.
+      delta=Math.ceil((W+over)/units)*units-W;
+      place(delta);
+      if(W+delta>144*units)return status_('This legend needs a panel over 144 in long. Use a shorter legend.');
+    }
+    const w=(W+delta)/units,h=H/units;
+    const svg=svgEl('svg',{viewBox:'0 0 '+(W+delta)+' '+H,width:w+'in',height:h+'in',role:'img',
+      'aria-label':t.code+' '+t.title+'. '+t.slots.map(s=>laid[s.id].value).join(' ')});
+    svg.append(svgEl('title',{}));svg.lastChild.textContent=t.code+' · FHWA 2024 SHS layout';
+    if(delta){
+      // Lengthen the official face: every vertex right of the center line moves
+      // by delta, so panel, border and divider grow while their ends keep shape.
+      const g=svgEl('g',{});
+      for(const shape of t.shapes){
+        let i=0;
+        const d=shape.d.replace(/-?[\d.]+/g,n=>(i++%2===0&&+n>cut)?String(round(+n+delta)):n);
+        g.append(svgEl('path',{d,fill:shape.fill}));
+      }
+      svg.append(g);
+    }else{const g=svgEl('g',{});g.innerHTML=t.fixed;svg.append(g);}
+    // Arrows: official or mirrored about the official axis, then shifted with the long side.
+    const arrowPlacements=[];
+    for(const arrow of t.arrows){
+      const flip=draft.arrows[arrow.id]!==arrow.official;
+      const span=flip?[2*arrow.axis-arrow.span[1],2*arrow.axis-arrow.span[0]]:arrow.span;
+      const shift=t.stretch&&(span[0]+span[1])/2>cut?delta:0;
+      const transform=(shift?'translate('+shift+' 0) ':'')+(flip?'translate('+2*arrow.axis+' 0) scale(-1 1)':'');
+      const g=svgEl('g',transform?{transform}:{});g.innerHTML=arrow.svg;svg.append(g);
+      arrowPlacements.push({arrow,flip,shift});
+    }
+    const rows=[];
+    for(const slot of t.slots){
+      const item=laid[slot.id],x=item.left-item.minX;
+      const g=svgEl('g',{fill:slot.fill,'fill-rule':'evenodd','data-series':slot.series,'data-slot':slot.id,'aria-label':item.value,
+        transform:'translate('+round(x)+' '+slot.baseline+') scale('+round(item.kf)+')'});
+      for(const [pen,path] of item.glyphs)g.append(svgEl('path',{d:path,transform:'translate('+round(pen)+' 0)'}));
+      svg.append(g);
+      rows.push({value:item.value,left:item.left/units,width:item.width/units,height:slot.cap,y:h-slot.baseline/units,
+        contours:{letters:item.glyphs,k:item.kf/units,x:x/units,y:slot.baseline/units}});
+    }
+    stage.append(svg);
+    if(field('dims').checked){
+      stage.classList.add('se-measured');
+      for(const [axis,length] of [['x',w],['y',h]]){
+        const tag=document.createElement('span');tag.className='se-dim se-'+axis;tag.textContent=length+' in';stage.append(tag);
+      }
+      measureGuides();
+    }
+    field('size').textContent=w+' × '+h+' in'+(delta?' · length set by legend':' · official size');
+    const art=[];
+    const move=(loop,dx)=>loop.map((v,i)=>i%2?v:(v>cut?v+dx:v));
+    for(const piece of t.art)for(const loop of piece.loops)art.push(move(loop,t.stretch?delta:0));
+    for(const {arrow,flip,shift} of arrowPlacements)for(const loop of arrow.loops)
+      art.push(loop.map((v,i)=>i%2?v:(flip?2*arrow.axis-v:v)+shift));
+    design={code:t.code,w,h,rows,radius:0,inset:0,official:true,art:art.map(loop=>loop.map(v=>v/units)),
+      svg:new XMLSerializer().serializeToString(svg),name:'SDS-'+t.code+'-'+t.slots.map(s=>laid[s.id].value).join('-').replace(/[^A-Za-z0-9]+/g,'-').slice(0,48)};
+    draft.width=String(w);draft.height=String(h);
+    const series=[...new Set(t.slots.map(s=>'Series '+s.series+' '+s.cap+' in'))].join(', ');
+    status.textContent=busy?status.textContent:(t.slots.length?'FHWA '+series+' as measured on the SHS face. CAD keeps FHWA letter shapes.':'Official face. CAD exports the SHS outlines.');
+    for(const b of buttons)b.disabled=busy;field('print').disabled=field('save').disabled=false;
+    summary();
+  }
   function render(){
+    if(isOfficial())return renderOfficial(officialSet[type.value]);
     const s=save(), w=Number(s.width), h=Number(s.height);
     const lines=s.text.split('\n').map(line=>line.trim().replace(/\s+/g,' '));
-    for(const menu of presets.querySelectorAll('select')){
-      const value=lines[menu.dataset.line]||'Omit days';
-      menu.value=[...menu.options].some(o=>o.value===value)?value:'';
-    }
     adjustLines(lines);
     const source=sizes.find(row=>row[0]===ref&&row[2]===w&&row[3]===h);
     field('sf').hidden=!source;
@@ -207,15 +386,15 @@
     });
     const missing=alphabet?[...new Set([...formatted.join('')].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))]:[];
     const invalidExactHeight=outlineMode&&[...field('lines').querySelectorAll('input')].some(input=>input.value&&!input.validity.valid);
-    const problem=outlineMode&&!alphabet?(failed?'Lettering unavailable. Retry or choose Arial.':'Loading FHWA lettering…'):
-      missing.length?'Unsupported characters: '+missing.join(' ')+' · Edit the text or choose Arial.':
+    const problem=outlineMode&&!alphabet?(failed?'Lettering unavailable. Retry lettering.':'Loading FHWA lettering…'):
+      missing.length?'Unsupported characters: '+missing.join(' ')+' · Edit the text.':
       invalidExactHeight?'Use FHWA letter heights from 0.5 to 24 inches in quarter-inch steps.':
       !s.radius||!field('radius').validity.valid||+s.radius>Math.min(w,h)/2?'Use a radius up to half the short edge, maximum 12 inches.':!s.margin||!s.spacing||!field('margin').validity.valid||!field('spacing').validity.valid?'Use 6–30% margins and 50–100% spacing in 5% steps.':!lines.some(Boolean)?'Enter sign text.':lines.length>8?'Use up to eight lines.':
       lines.some(line=>line.length>80)?'Use up to 80 characters per line.':
       !w||!h||!field('width').validity.valid||!field('height').validity.valid?'Use 6–144 inches in quarter-inch steps.':'';
     field('print').disabled=field('save').disabled=Boolean(problem);
     for(const b of buttons)b.disabled=busy||Boolean(problem);
-    if(!busy)status.textContent=problem||(outlineMode?(field('contours').checked?'FHWA contours in CAD, SVG and print.':'FHWA outlines in SVG and print. CAD uses editable ROMANS.'):'CAD uses editable text and outlines. Fonts may differ.');
+    if(!busy)status.textContent=problem||(field('contours').checked?'Custom panel. FHWA contours in CAD, SVG and print.':'Custom panel. FHWA outlines in SVG and print. CAD uses editable ROMANS.');
     stage.replaceChildren();stage.classList.remove('se-measured');
     field('size').textContent='';
     design=null;
@@ -230,8 +409,8 @@
       if(content)node.textContent=content;
       return node;
     }
-    const svg=svgNode('svg',{viewBox:'0 0 '+w+' '+h,width:w+'in',height:h+'in',role:'img','aria-label':'Unverified concept. '+lines.join(' ')});
-    svg.append(svgNode('title',{},'Unverified sign concept · Check before use'),svgNode('rect',{width:w,height:h,rx:+s.radius,fill:background}));
+    const svg=svgNode('svg',{viewBox:'0 0 '+w+' '+h,width:w+'in',height:h+'in',role:'img','aria-label':'Custom panel, not an SHS layout. '+lines.join(' ')});
+    svg.append(svgNode('title',{},'Custom panel · Not an SHS layout · Check before use'),svgNode('rect',{width:w,height:h,rx:+s.radius,fill:background}));
     const inset=unit*.045;
     if(s.border)svg.append(svgNode('rect',{x:inset,y:inset,rx:Math.max(0,s.radius-inset),width:w-2*inset,height:h-2*inset,stroke:ink,'stroke-width':unit*.022,fill:'none'}));
     if(!outlineMode)measure.font=s.font+' 100px Arial, sans-serif';
@@ -275,7 +454,7 @@
       measureGuides();
     }
     field('size').textContent=w+' × '+h+' in';
-    design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,svg:new XMLSerializer().serializeToString(svg),name:'SDS-concept-'+type.value.replace(' ','-').toLowerCase()};
+    design={w,h,rows,radius:+s.radius,inset:s.border?inset:0,svg:new XMLSerializer().serializeToString(svg),name:'SDS-custom-panel'};
     summary();
   }
 
@@ -324,7 +503,7 @@
       return result;
     }
     let model='';
-    faces.forEach(({w,h,inset,rows,radius,label},i)=>{
+    faces.forEach(({w,h,inset,rows,radius,label,art},i)=>{
       const x0=i%columns*cellWidth,y0=Math.floor(i/columns)*cellHeight+(sheet?6:0);
       const outline=d=>{
         const r=Math.max(0,radius-d), x=w-d, y=h-d, q=Math.SQRT2-1;
@@ -332,7 +511,16 @@
         const unique=points.filter(([a,b],i)=>{const next=points[(i+1)%points.length];return a!==next[0]||b!==next[1];});
         return entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,unique.length,70,1,...unique.flatMap(([a,b,bulge])=>[10,x0+a,20,y0+b,42,bulge||0]));
       };
-      model+=outline(0)+(inset?outline(inset):'');
+      if(art){
+        // Official SHS face outlines, already in inches with Y down from the top edge.
+        for(const loop of art){
+          vertices+=loop.length/2;
+          if(vertices>300000)throw Error('Too many letter vertices. Split this set or choose editable CAD text.');
+          const points=[];
+          for(let j=0;j<loop.length;j+=2)points.push(10,round(x0+loop[j]),20,round(y0+h-loop[j+1]));
+          model+=entity('LWPOLYLINE','P-SIGN','AcDbPolyline',90,loop.length/2,70,1,...points);
+        }
+      }else model+=outline(0)+(inset?outline(inset):'');
       for(const row of rows){
         if(row.contours){
           model+=letterLoops(row.contours,x0,y0,h);
@@ -364,7 +552,7 @@
       return collection.map((entry,i)=>{
         activate(i);
         if(!design)throw Error('Panel '+(i+1)+': '+stage.textContent);
-        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  CONCEPT'};
+        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  '+(design.official?'SHS '+design.code:'CUSTOM')};
       });
     }finally{
       staging=false;
@@ -483,12 +671,20 @@
     let total=0,count=0;
     for(const entry of collection){
       const s=entry.settings, each=faceArea(entry);
+      const t=officialSet[entry.type];
+      if(t){
+        rows.push([entry.name,t.code+' '+t.title,t.slots.map(slot=>s.values[slot.id]).join(' / '),+s.width,+s.height,entry.quantity,
+          round(each),round(each*entry.quantity),'SHS face',[...new Set(t.slots.map(slot=>'FHWA '+slot.series+' '+slot.cap+' in'))].join('; ')||'SHS legend',
+          t.source,'FHWA 2024 SHS layout']);
+        count+=entry.quantity;total+=each*entry.quantity;
+        continue;
+      }
       const words=s.text.split('\n').map(str=>str.trim().replace(/\s+/g,' ')).join(' / ');
       const basic=['400','700'].includes(s.font);
       const legend=s.caps?words.toUpperCase():words;
       rows.push([entry.name,entry.type,basic?legend:legend.replaceAll('–','-'),+s.width,+s.height,entry.quantity,
-        round(each),round(each*entry.quantity),s.color,basic?(s.font==='400'?'Arial regular':'Arial bold'):'FHWA '+s.font,
-        s.ref?'SFMTA '+s.ref:'','Unverified concept']);
+        round(each),round(each*entry.quantity),s.color,'FHWA '+s.font,
+        s.ref?'SFMTA '+s.ref:'','Custom panel, not an SHS layout']);
       count+=entry.quantity;total+=each*entry.quantity;
     }
     rows.push(['Project total','','','','',count,'',round(total),'','','','Nominal rectangular area']);
@@ -502,6 +698,21 @@
   };
   function validatePanel(entry){
     const s=entry.settings;
+    if(typeof entry.type==='string'&&legacyTypes.has(entry.type))entry.type=CUSTOM;
+    if(s&&['400','700'].includes(s.font))s.font='D';
+    const t=officialSet[entry.type];
+    if(t){
+      if(typeof entry.name!=='string'||!entry.name.trim()||entry.name.length>80||/[\x00-\x1f]/.test(entry.name)
+        ||!Number.isInteger(entry.quantity)||entry.quantity<1||entry.quantity>9999||typeof s!=='object'||!s
+        ||typeof s.values!=='object'||!s.values||typeof s.arrows!=='object'||!s.arrows
+        ||t.slots.some(slot=>typeof s.values[slot.id]!=='string'||s.values[slot.id].length>40||/[\x00-\x1f]/.test(s.values[slot.id]))
+        ||t.arrows.some(a=>!['left','right'].includes(s.arrows[a.id])))throw Error();
+      const values={},arrows={};
+      for(const slot of t.slots)values[slot.id]=s.values[slot.id];
+      for(const a of t.arrows)arrows[a.id]=s.arrows[a.id];
+      return {type:t.code,name:entry.name,quantity:entry.quantity,settings:{official:t.code,values,arrows,width:String(s.width||t.w),height:String(s.height||t.h),
+        text:t.slots.map(slot=>values[slot.id]).join('\n')}};
+    }
     if(typeof entry.name!=='string'||!entry.name.trim()||entry.name.length>80||/[\x00-\x1f]/.test(entry.name)
       ||!Number.isInteger(entry.quantity)||entry.quantity<1||entry.quantity>9999
       ||typeof entry.type!=='string'||!Object.hasOwn(templates,entry.type)
@@ -533,7 +744,7 @@
     if(paste.hidden)return;
     if(!paste.children.length){
       paste.innerHTML='<label>Paste rows without a header<textarea rows="4" maxlength="150000" data-table spellcheck="false"></textarea></label>'+
-        '<p>Use separate columns for name, quantity, then each line of text. The new faces use the current design. The original stays in the project.</p>'+
+        '<p>Use separate columns for name, quantity, then each legend in order. The new faces use the current sign type. The original stays in the project.</p>'+
         '<div class="se-example"><span>A1</span><span>2</span><span>NO PARKING</span><span>8 AM - 6 PM</span></div>'+
         '<p data-feedback aria-live="polite"></p><button data-append>Add rows</button>';
       const table=field('table'), feedback=field('feedback');
@@ -547,7 +758,14 @@
           while(lines.length&&!lines.at(-1))lines.pop();
           if(!name||!/^\d+$/.test(qty)||!lines.length)throw Error('Row '+(i+1)+' needs a name, whole quantity and legend in separate columns.');
           const entry=structuredClone(collection[active]);
-          entry.name=name;entry.quantity=Number(qty);entry.settings.text=lines.join('\n');
+          entry.name=name;entry.quantity=Number(qty);
+          const t=officialSet[entry.type];
+          if(t){
+            if(lines.length>t.slots.length)throw Error('Row '+(i+1)+' has more columns than '+t.code+' has legends ('+t.slots.length+').');
+            t.slots.forEach((slot,j)=>{if(lines[j])entry.settings.values[slot.id]=lines[j];});
+            try{return validatePanel(entry);}catch{throw Error('Check row '+(i+1)+'.');}
+          }
+          entry.settings.text=lines.join('\n');
           const {font,caps}=entry.settings;
           const alphabet=alphabets?.[font];
           if(alphabet&&[...(caps?entry.settings.text.toUpperCase():entry.settings.text).replaceAll('–','-')].some(c=>!(/\s/.test(c)||Object.hasOwn(alphabet.letters,c))))throw Error('Row '+(i+1)+' contains unsupported lettering.');
@@ -614,10 +832,11 @@
       'body{margin:.45in;font:11pt Arial;color:#00242e;print-color-adjust:exact}svg{display:block;margin:.2in 0;outline:.5pt solid #bbb}'+
       'div{width:1in;height:5pt;border:1pt solid currentColor;border-top:0;box-sizing:border-box}';
     doc.head.append(css);
-    doc.title='SDS unverified sign proof';
+    const kind=design.official?'FHWA 2024 SHS layout '+design.code:'Custom panel · not an SHS layout';
+    doc.title='SDS sign proof · '+kind;
     const svg=doc.importNode(stage.querySelector('svg'),true);
     svg.setAttribute('width',w/ratio+'in');svg.setAttribute('height',h/ratio+'in');
-    doc.body.append('Unverified concept · '+w+' × '+h+' in · 1:'+ratio,svg,doc.createElement('div'),'1 in · Check scale after printing');
+    doc.body.append(kind+' · '+w+' × '+h+' in · 1:'+ratio,svg,doc.createElement('div'),'1 in · Check scale after printing');
     frame.contentWindow.print();
   };
   type.onchange=load;
@@ -626,9 +845,17 @@
   field('reset').onclick=()=>{drafts.delete(type.value);load();};
   field('close').onclick=()=>dialog.close();
   dialog.onclose=()=>trigger.focus({preventScroll:true});
-  function show(){
+  async function show(){
     if(dialog.open||document.getElementById('access'))return;
-    load();dialog.showModal();
+    dialog.showModal();
+    if(!Object.keys(officialSet).length){
+      stage.textContent='Loading FHWA sign layouts…';
+      await fetchOfficial();
+      if(officialFailed)status.textContent='SHS layouts unavailable. Custom panels only. Reopen to retry.';
+      const first=type.querySelector('optgroup option');
+      if(first&&!collection.length)type.value=first.value;
+    }
+    load();
   }
   trigger.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show();};
   if(new URLSearchParams(location.search).get('editor')==='1'){

@@ -1,23 +1,91 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "7114f02fcd3edbac784c74f54192ff85889ab5c3",
-  "purpose": "Retry transient GitHub Pages errors in the AutoLISP media-copy check",
+  "baseline_commit": "423cb0ae2a3892f520249291ea99ec388a5aef30",
+  "purpose": "Sign editor starts from FHWA 2024 SHS faces: official borders, colors and symbols, legend in the measured FHWA series, height and position; guide panels lengthen by legend; custom panels labeled non-standard in FHWA lettering",
   "changes": {
-    "pipeline/test_sds_autolisp_runtime.py": {
-      "before": "a7ed425f964ccfbf6a0889200f22a12d1101344155b9f9902117149aa2db5b9a",
-      "after": "66fc5d523a9236a841c918e37b5c8621e92d3717bd4d68b4fe251d2aea023f45"
+    "public/js/library.js": {
+      "before": "c9742c0ff6f2fb571e62377804ad931c8aada059fa0e2d90bb70aef863c6066a",
+      "after": "b0eead78f4896a5fb2ef4b23073e30f64cade877b1920ea7b089bb854fea9e98"
+    },
+    "public/js/sign-editor.js": {
+      "before": "9069003256e40427f0b75a9e981d4c858475a8b20fd926287198da5d1c9d2d82",
+      "after": "89f541083c59c03489b29c75af6897aba7e0634859c9f69f98fa5f5b6a32469d"
+    },
+    "public/js/sign-official.json": {
+      "before": null,
+      "after": "5d2c9596f7022b381baadc861321cb9d43532b6f848c19f6341fa83d60d1ab2f"
+    },
+    "data/reference/shs-2024-faces/D01-01.svg": {
+      "before": null,
+      "after": "028a2eafab09c380198edf183ff1cc9ce5554f1c42b9343efa6f3d5a2aa35167"
+    },
+    "data/reference/shs-2024-faces/D01-02.svg": {
+      "before": null,
+      "after": "000ebda69913f19d2ea5247f05eb1d30b36f6dd6363263174f20ad786abdb9d9"
+    },
+    "data/reference/shs-2024-faces/D03-01A.svg": {
+      "before": null,
+      "after": "afc3530376288ea23617300cdade1dc3f872295b1cecfcfb8dea099d107c8d69"
+    },
+    "data/reference/shs-2024-faces/R02-01.svg": {
+      "before": null,
+      "after": "f434afdfad73f205b4c6462f512c0c84d91be4b824589155754786753937139a"
+    },
+    "data/reference/shs-2024-faces/R07-01.svg": {
+      "before": null,
+      "after": "4734876df6582d74485cbc52f3d041ba2e44339b61791bf0a49b4868e6f65076"
+    },
+    "data/reference/shs-2024-faces/R07-02.svg": {
+      "before": null,
+      "after": "7a5a75e4b2efe53c667aa432aaa55d559ae4393dbfadadb57485bf4def7d1611"
+    },
+    "data/reference/shs-2024-faces/R07-02A.svg": {
+      "before": null,
+      "after": "788b2e3981b950c808f8de3c509ec689d75fbe8a4cc54f8b3891a1b898d9106c"
+    },
+    "data/reference/shs-2024-faces/R07-05.svg": {
+      "before": null,
+      "after": "c76a2580541e48bf741ad336e62ff8c9c64b7a8f191a38f20c98800ed25949f1"
+    },
+    "data/reference/shs-2024-faces/R07-107.svg": {
+      "before": null,
+      "after": "1de529e756eef719c8012a01eea30e7a0e94d29dca174be516b8d01ab43d4ebc"
+    },
+    "data/reference/shs-2024-faces/R07-108.svg": {
+      "before": null,
+      "after": "a5bc1febba855d889734277e7a1059cc46075ea225588859fe4203e38ad1c2c2"
+    },
+    "pipeline/build_official_sign_templates.py": {
+      "before": null,
+      "after": "efaeb8de45c20323944c21e947386be5e5f3ff9703a6534d4c45257e51b86181"
+    },
+    "pipeline/test_sign_editor.mjs": {
+      "before": "1a6ea521b535a8529b1a6113b47b532b264a7fc7e0056210525a07db56ea74e7",
+      "after": "de286c75a9f10165f0f8ccd6231cc85e35f44258f70f31c3f41dfc4cee2e292d"
+    },
+    "data/reference/library-nav-versions.json": {
+      "before": "9d2babbe7618bcae6ee6abeb693bc979601edddcdf82b34708807cea72cd00ca",
+      "after": "f78aeb08cdbf7576d2e76a3770e1e8f7d3ae6ca47a2656184e3835ddae3368fe"
     },
     "data/reference/targeted-release.json": {
-      "before": "bf8061188d929f5c903b588896a00d70a97c74177305344dc93dd11c005ed906",
+      "before": "efd9fdd4a58016aa0ddc4f1af59002c026fc7f92c680957191013317130ed4f8",
       "after": "$manifest"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "282c103a6d37c276437f8ea95ff87a94f57e2241613ae4032cc86873214c35b9",
-      "after": "874aeeb8e9c3feff5c3a39140bf3ffedb48cf544781fa79ba15e5aa6fc04a68b"
     }
   },
-  "operations": [],
-  "checksum": "72cb8b9b3ddba717da2396d5776ea52f75c52e249a6aff557d4bbb79ba81a204",
-  "backend_only": true
+  "operations": [
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/js/library.js",
+        "public/js/sign-editor.js",
+        "public/js/sign-official.json"
+      ]
+    },
+    {
+      "type": "text_replacements",
+      "source": "data/reference/library-nav-versions.json"
+    }
+  ],
+  "checksum": "147bb6a2f4815bba5c05d461988424b6dd25f4885beb7caa3de6b0fba3ce36b7"
 }
