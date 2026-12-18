@@ -1,56 +1,23 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "6dc2cbfde3c113215ae4334c17ca091474aced4e",
-  "purpose": "Home page: equal California, Washington and Oregon entry cards; header tabs and home cards in one order with AutoLISP; West Coast catalog place chips grouped by state, city and topic; AutoLISP download check accepts the streetdesign-media-2 copy",
+  "baseline_commit": "7114f02fcd3edbac784c74f54192ff85889ab5c3",
+  "purpose": "Retry transient GitHub Pages errors in the AutoLISP media-copy check",
   "changes": {
-    "public/js/library.js": {
-      "before": "781dd71966575a4e0de3906595f5b8d43928f71e6aaa26db4a0147abd971ed83",
-      "after": "c9742c0ff6f2fb571e62377804ad931c8aada059fa0e2d90bb70aef863c6066a"
-    },
-    "public/js/library.css": {
-      "before": "f62cfe79a916a25b251d94e90bce7a79a2d517926df9dd5b12b692c9af2aca47",
-      "after": "a309063a542e9e338d45b1a19e3b336f58eecc5fdd0eb3d4678c340d305a8cb0"
-    },
-    "public/js/west.js": {
-      "before": "174494e2d5edb1f6c080b5ac1bd14610a3f02858aed5d7ea647423f98b83d0e4",
-      "after": "e4b2a21ceeaa5951e34f2b5752ca17fd3758bfc62e8721ef567995abf236521d"
-    },
-    "public/blocklab/index.html": {
-      "before": "fe565c99ae74bdcefef869b3423968a525dabe012d8284c3ebd457d894bb9936",
-      "after": "ff25e31a213ee59f1cda9938892e61026ce95029ec6a6be82e62c6f797ce8560"
-    },
-    "data/reference/library-nav-versions.json": {
-      "before": "29878a90b5e45de9739aa0aadbfa7a862e5694f91df5bfb174ce52775314a7be",
-      "after": "9d2babbe7618bcae6ee6abeb693bc979601edddcdf82b34708807cea72cd00ca"
-    },
-    "pipeline/test_blocklab_nav.mjs": {
-      "before": "7ebf88cb96d077fbf71abca2f035f9f5e294acbaaede4624232b8fee7bd5863f",
-      "after": "539383f86e56eada51bc08659c8e6a3ede8996d20f5c8b0aa5018211fae38f6d"
+    "pipeline/test_sds_autolisp_runtime.py": {
+      "before": "a7ed425f964ccfbf6a0889200f22a12d1101344155b9f9902117149aa2db5b9a",
+      "after": "66fc5d523a9236a841c918e37b5c8621e92d3717bd4d68b4fe251d2aea023f45"
     },
     "data/reference/targeted-release.json": {
-      "before": "55c376d0809b3a1a2a1af2ba2d728dd393701851c9be9a3b51364359460ad37c",
+      "before": "bf8061188d929f5c903b588896a00d70a97c74177305344dc93dd11c005ed906",
       "after": "$manifest"
     },
-    "pipeline/test_sds_autolisp_runtime.py": {
-      "before": "82d7d069a12516e343b8467ce32db47ab777d958ea53a88aaaa1f45c4545bda4",
-      "after": "a7ed425f964ccfbf6a0889200f22a12d1101344155b9f9902117149aa2db5b9a"
+    "pipeline/targeted_publish.py": {
+      "before": "282c103a6d37c276437f8ea95ff87a94f57e2241613ae4032cc86873214c35b9",
+      "after": "874aeeb8e9c3feff5c3a39140bf3ffedb48cf544781fa79ba15e5aa6fc04a68b"
     }
   },
-  "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/js/library.js",
-        "public/js/library.css",
-        "public/js/west.js",
-        "public/blocklab/index.html"
-      ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
-    }
-  ],
-  "checksum": "9ee0c43ac45cd9af5e7680bbf03ef9822fad3b751e917afffd52279b324a6e48"
+  "operations": [],
+  "checksum": "72cb8b9b3ddba717da2396d5776ea52f75c52e249a6aff557d4bbb79ba81a204",
+  "backend_only": true
 }

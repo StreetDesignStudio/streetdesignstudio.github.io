@@ -73,9 +73,17 @@ def test_direct_downloads(site_root=None):
                 assert (published / name).read_bytes() == expected, name
                 continue
             assert f'"{media}{name}"' in deployed, "unpublished command: " + name
-            import urllib.request
-            with urllib.request.urlopen("https://streetdesignstudio.github.io" + media + name, timeout=60) as reply:
-                assert reply.read() == expected, "media copy differs: " + name
+            import time, urllib.error, urllib.request
+            for attempt in range(5):  # Pages returns brief 5xx bursts during deploys.
+                try:
+                    with urllib.request.urlopen("https://streetdesignstudio.github.io" + media + name, timeout=60) as reply:
+                        data = reply.read()
+                    break
+                except (urllib.error.URLError, ConnectionError, TimeoutError):
+                    if attempt == 4:
+                        raise
+                    time.sleep(2 ** attempt)
+            assert data == expected, "media copy differs: " + name
 
 
 if __name__ == "__main__":
