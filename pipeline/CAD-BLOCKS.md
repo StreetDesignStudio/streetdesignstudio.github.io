@@ -71,7 +71,9 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
 - The FHWA chart art (`public/signs/*.svg`) is filled paths only. `face_document` reads each fill as ink or
   sheeting by the same color rule as `build_issued_block_faces.monochrome` and writes the face with the
   chart's own lines and cubic Beziers (hatch edge paths and B-splines). Sheeting painted over ink becomes a
-  hatch island. A yellow, orange or lime field keeps its panel edge as an outline. Faces whose paint order
+  hatch island. A yellow, orange or lime field keeps its panel edge as an outline (the largest field only).
+  Ink mostly outside the panel (the largest painted outline) is chart annotation, such as alternate legends
+  and hand markers printed beside warning signs, and is left out as `isolate_issued_panel` does for traces. Faces whose paint order
   cannot be written that way (a light fill crossing an ink edge, a symbol under a red slash) raise
   `ValueError` and keep the traced face; 679 of the 751 chart vectors convert.
 - `build_additional_signs.py` uses the vector face for every chart code that converts (441 of 754), fitted

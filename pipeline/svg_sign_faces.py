@@ -8,6 +8,7 @@ paint order cannot be written as islands (a light fill crossing the edge of an i
 black symbol) are reported and left to the traced faces.
 
 A yellow, orange or lime field keeps its physical panel edge as an outline, like the traced faces do.
+Ink mostly outside the panel (alternate legends and hand markers printed beside a warning sign) is left out.
 """
 from __future__ import annotations
 
@@ -137,7 +138,7 @@ def compose(svg_path, tol_share=2e-5):
     size = max(view.width, view.height)
     tol = size * tol_share
     eps = size * size * 1e-7
-    hatches, edges, reds = [], [], []
+    hatches, edges, reds, shapes = [], [], [], []
     for element in doc.elements():
         if not isinstance(element, SvgPath) or element.fill is None or element.fill.value is None:
             continue
@@ -154,6 +155,7 @@ def compose(svg_path, tol_share=2e-5):
         if not clean:
             raise ValueError('self-crossing chart path')
         kind = tone(element.fill)
+        shapes.append(area)
         if kind == 'ink':
             if prohibition(element.fill):
                 reds.append(area)
@@ -163,7 +165,7 @@ def compose(svg_path, tol_share=2e-5):
             continue
         if kind == 'field' and area.area > .17 * view.width * view.height:
             outer = max(loops, key=lambda lp: lp.polygon(tol).area)
-            edges.append(outer)
+            edges.append((outer.polygon(tol).area, outer))
         keep = []
         for h in hatches:
             hit = h['area'].intersection(area).area
@@ -181,6 +183,12 @@ def compose(svg_path, tol_share=2e-5):
     for i, h in enumerate(hatches):                          # a black symbol under a red slash keeps a gap
         if not h['red'] and any(r.intersection(h['area']).area > eps for r in reds[:]):
             raise ValueError('black symbol under a red slash')
+    # The panel is the largest painted shape. Ink wholly outside it is chart annotation, as in
+    # build_issued_block_faces.isolate_issued_panel, and only the largest field keeps its edge.
+    panel = max((Polygon(g.exterior) for a in shapes for g in getattr(a, 'geoms', [a]) if hasattr(g, 'exterior')),
+                key=lambda g: g.area)
+    hatches = [h for h in hatches if h['area'].intersection(panel).area > .5 * h['area'].area]
+    edges = [max(edges, key=lambda t: t[0])[1]] if edges else []
     return hatches, edges, view
 
 
