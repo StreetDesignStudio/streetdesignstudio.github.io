@@ -3,7 +3,7 @@ const cache=new Map();
 async function family(row){
   if(!cache.has(row.name)){
     cache.set(row.name,(async()=>{
-      const response=await fetch('/js/family-plots/'+row.name+'.json.gz?v='+row.sha);
+      const response=await fetch('/js/family-plots/'+row.name+'.json.gz?v='+row.sha+'.2');
       if(!response.ok)throw Error('Drawing unavailable');
       let bytes=new Uint8Array(await response.arrayBuffer());
       if(bytes[0]===31&&bytes[1]===139){
@@ -20,6 +20,16 @@ async function family(row){
   return cache.get(row.name);
 }
 const rings=e=>e.rings?.length?e.rings:[e.boundary,...(e.holes||[])];
+// A ring item is [x,y] (line) or [x1,y1,x2,y2,x,y] (cubic Bezier from the DWG).
+const mid=(a,p)=>{const t=.5,u=.5;return [u*u*u*a[0]+3*u*u*t*p[0]+3*u*t*t*p[2]+t*t*t*p[4],u*u*u*a[1]+3*u*u*t*p[1]+3*u*t*t*p[3]+t*t*t*p[5]];};
+function corners(ring){
+  const out=[];let last=null;
+  for(const p of ring){
+    if(p.length===6&&last)out.push(mid(last,p));
+    last=p.length===6?[p[4],p[5]]:p;out.push(last);
+  }
+  return out;
+}
 const rad=d=>d*Math.PI/180;
 function bounds(items){
   let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
@@ -28,13 +38,13 @@ function bounds(items){
     y1=Math.min(y1,y-pad);y2=Math.max(y2,y+pad);
   }
   for(const e of items){
-    if(e.type==='HATCH')for(const r of rings(e))for(const p of r)include(p);
+    if(e.type==='HATCH')for(const r of rings(e))for(const p of corners(r))include(p);
     else if(e.type==='TEXT'){
       const h=e.height||.6, w=h*.4*e.text.length;
       const cs=Math.cos(rad(e.rot||0)),sn=Math.sin(rad(e.rot||0));
       for(const dx of [-w,w])for(const dy of [-h*.65,h*.65])include([e.pos[0]+dx*cs-dy*sn,e.pos[1]+dy*cs+dx*sn]);
     }else if(e.center)include(e.center,e.radius);
-    else for(const p of e.points||[e.start,e.end])include(p,(e.width||0)/2);
+    else for(const p of e.points?corners(e.points):[e.start,e.end])include(p,(e.width||0)/2);
   }
   return {x:(x1+x2)/2,y:(y1+y2)/2,w:x2-x1,h:y2-y1};
 }
@@ -48,7 +58,8 @@ export function plot(canvas,items){
   const point=([x,y])=>[w/2+(x-b.x)*scale,h/2-(y-b.y)*scale];
   ctx.scale(ratio,ratio);
   function trace(points,close){
-    points.forEach((p,i)=>i?ctx.lineTo(...point(p)):ctx.moveTo(...point(p)));
+    points.forEach((p,i)=>!i?ctx.moveTo(...point(p)):p.length===6?
+      ctx.bezierCurveTo(...point(p),...point(p.slice(2)),...point(p.slice(4))):ctx.lineTo(...point(p)));
     if(close)ctx.closePath();
   }
   for(const e of items){

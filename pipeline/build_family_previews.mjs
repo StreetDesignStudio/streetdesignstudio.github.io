@@ -25,6 +25,9 @@ for(const row of JSON.parse(read('public/js/block-families.json'))){
       return result.entities;
     });
   }else{
+    // Sign, signal and project families come from pipeline/build_family_plots_exact.py,
+    // which redraws these legacy bundles with the DWG's true curves.
+    if(!process.argv.includes('--legacy-sign-plots'))continue;
     const bundle=JSON.parse(read('public/blocklab/dwg/previews/'+row.name+'.json'));
     assert.equal(bundle.blockName,row.name);
     assert.deepEqual(Object.keys(bundle.items),states);

@@ -198,7 +198,7 @@
         <p>${params.get('dynamic')==='markings'?'Pick a marking style. Set width and length with the grips in AutoCAD.':'One block holds a whole sign series. Switch signs with the visibility grip in AutoCAD.'}</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=c83949f65e2d';
+      const script=document.createElement('script');script.src='/js/families.js?v=de131e354e36';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
