@@ -62,9 +62,20 @@ def test_direct_downloads(site_root=None):
     assert len(sources) == 129
     assert linked == sources
     if site_root:
+        # Downloads ship either inside this site or from the separate
+        # streetdesign-media-2 Pages project the deployed page links to.
         published = Path(site_root) / "downloads/autolisp/commands"
+        deployed = (Path(site_root) / "cad/autolisp/index.html").read_text()
+        media = "/streetdesign-media-2/downloads/autolisp/commands/"
         for name in sources:
-            assert (published / name).read_bytes() == (ROOT / "commands" / name).read_bytes(), name
+            expected = (ROOT / "commands" / name).read_bytes()
+            if (published / name).is_file():
+                assert (published / name).read_bytes() == expected, name
+                continue
+            assert f'"{media}{name}"' in deployed, "unpublished command: " + name
+            import urllib.request
+            with urllib.request.urlopen("https://streetdesignstudio.github.io" + media + name, timeout=60) as reply:
+                assert reply.read() == expected, "media copy differs: " + name
 
 
 if __name__ == "__main__":

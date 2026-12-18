@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
   "baseline_commit": "6dc2cbfde3c113215ae4334c17ca091474aced4e",
-  "purpose": "Home page: equal California, Washington and Oregon entry cards; header tabs and home cards in one order with AutoLISP; West Coast catalog place chips grouped by state, city and topic",
+  "purpose": "Home page: equal California, Washington and Oregon entry cards; header tabs and home cards in one order with AutoLISP; West Coast catalog place chips grouped by state, city and topic; AutoLISP download check accepts the streetdesign-media-2 copy",
   "changes": {
     "public/js/library.js": {
       "before": "781dd71966575a4e0de3906595f5b8d43928f71e6aaa26db4a0147abd971ed83",
@@ -31,6 +31,10 @@
     "data/reference/targeted-release.json": {
       "before": "55c376d0809b3a1a2a1af2ba2d728dd393701851c9be9a3b51364359460ad37c",
       "after": "$manifest"
+    },
+    "pipeline/test_sds_autolisp_runtime.py": {
+      "before": "82d7d069a12516e343b8467ce32db47ab777d958ea53a88aaaa1f45c4545bda4",
+      "after": "a7ed425f964ccfbf6a0889200f22a12d1101344155b9f9902117149aa2db5b9a"
     }
   },
   "operations": [
@@ -48,5 +52,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "913208a6ed815b104a1c23e38abcd80c0bc56df24797c275a962ad613d132df3"
+  "checksum": "9ee0c43ac45cd9af5e7680bbf03ef9822fad3b751e917afffd52279b324a6e48"
 }
