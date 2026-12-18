@@ -247,7 +247,7 @@ template: splash
     </nav>
   </section>
 
-  <section class="sds-utility-section" aria-labelledby="sds-utility-title">
+  <section id="tools" class="sds-utility-section" aria-labelledby="sds-utility-title">
     <div class="sds-section-top"><div><span class="sds-index">02 / CAD &amp; CALCULATION TOOLS</span><h2 id="sds-utility-title">Production utilities</h2></div><a href="{BASE}/tools/">All tools ↗</a></div>
     <nav class="sds-utility-grid" aria-label="Production utilities">{utility_links}</nav>
     <div class="sds-output-strip"><span>DIRECT EXPORTS</span><a href="{BASE}/signs/?import=1">PDF → sign legend DWG ↗</a><a href="{BASE}/cad/">CAD Store &amp; block cart ↗</a><a href="{BASE}/markings/cad/">Pavement marking DWGs ↗</a><a href="{BASE}/signals/cad/">Signal CAD blocks ↗</a><a href="{BASE}/cad/base-map/">Base map template ↗</a></div>

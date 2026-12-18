@@ -66,6 +66,24 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   `check_duplicates.py` fails if two chart records share a name. Codes on the CA deletion notice keep the
   wording the plans used.
 
+### Faces drawn from the chart vectors: `svg_sign_faces.py` (2026-12-18)
+
+- The FHWA chart art (`public/signs/*.svg`) is filled paths only. `face_document` reads each fill as ink or
+  sheeting by the same color rule as `build_issued_block_faces.monochrome` and writes the face with the
+  chart's own lines and cubic Beziers (hatch edge paths and B-splines). Sheeting painted over ink becomes a
+  hatch island. A yellow, orange or lime field keeps its panel edge as an outline. Faces whose paint order
+  cannot be written that way (a light fill crossing an ink edge, a symbol under a red slash) raise
+  `ValueError` and keep the traced face; 679 of the 751 chart vectors convert.
+- `build_additional_signs.py` uses the vector face for every chart code that converts (441 of 754), fitted
+  to the published panel size like the traces were. Traced faces had dropped the panel edge and white margin.
+- `python3 pipeline/svg_sign_faces.py --plan-faces <dxf2dwg>` redraws `PLAN_FACES`: plan legend
+  reproductions of an unchanged chart sign (R10-23, R10-6, R3-17b, W8-26a, the R15-1 crossbuck) whose
+  legend crops are too coarse to trace.
+- Then `sign_cells.refresh(ids, ...)`, `master_catalog.py build`, `master_catalog.py subsets` (move the two
+  subset pins aside first: the hydrate inside it checks them against the old master) and `sign_collection.py`
+  for the expanded master. Its `--options` are the published `data/sign-block-options.json` without the
+  supplement rows, with the new cell checksums and sizes. `test_svg_sign_faces.py` checks the packs.
+
 ### Sign lettering: `reletter_signs.py`, `chart_faces.py`, `fhwa_alphabets.py`, `sign_spelling.py`
 
 - Faces whose chart artwork matches (aspect, overlap, same words and numbers on a re-read) are rebuilt
