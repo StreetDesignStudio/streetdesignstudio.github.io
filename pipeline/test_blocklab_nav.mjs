@@ -5,7 +5,7 @@ const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
 const origin = 'https://streetdesignstudio.github.io';
 const caller = origin + '/signs/r1-1/?compare=1#official-r1-1';
 const editor = origin + '/blocklab/';
-const routes = ['/guides/','/signs/','/cad/','/cad/tool-palettes/','/cad/autolisp/','/signs/?legend=1','/search/'];
+const routes = ['/guides/','/signs/','/cad/','/#tools'];
 try {
   const page = await browser.newPage();
   page.setDefaultTimeout(30000);
@@ -29,13 +29,13 @@ try {
     await page.setViewportSize({width,height:820});
     const metrics=await page.evaluate(()=>{
       const box = s=>document.querySelector(s).getBoundingClientRect();
-      return {right:box('#library-bar nav a:last-child').right,
-        end:box('#library-bar nav a:nth-child(5)').right,
+      return {right:box('#library-bar .lib-tools-toggle').right,
+        end:box('#library-bar .lib-find,#library-bar .lib-find-link').right,
         barEnd:box('.library-shell').bottom, toolbar:box('.app-main header').top,
         stage:box('.stage-wrap').width,brand:box('.sds-site-brand').width};
     });
     const overlap=await page.evaluate(()=>{
-      const items=[...document.querySelectorAll('#library-bar img,#library-bar nav a')].map(el=>el.getBoundingClientRect());
+      const items=[...document.querySelectorAll('#library-bar img,#library-bar nav a,#library-bar .lib-find,#library-bar .lib-find-link')].map(el=>el.getBoundingClientRect());
       const end=document.querySelector('.library-shell').getBoundingClientRect().bottom;
       return items.some((a,i)=>a.bottom>end || items.slice(i+1).some(b=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top));
     });

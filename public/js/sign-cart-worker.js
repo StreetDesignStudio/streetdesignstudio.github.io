@@ -5,6 +5,21 @@ importScripts('../vendor/atlas/fflate.js','sign-legend-dxf.js','sign-legend-pdf.
 // Focused releases and older catalogs can still use the original spelling, so
 // retain the published same-origin location from data/reference/storage.json.
 let directory = new URL('/downloads/sign-blocks/', self.location.href);
+// GitHub Pages answers short bursts with 429 or 5xx. Wait and ask again
+// before reporting a drawing as unavailable.
+async function steady(url, init) {
+  let last;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const response = await fetch(url, typeof init === 'function' ? init() : init);
+      if (response.status !== 429 && response.status < 500) return response;
+      last = response;
+    } catch (error) { last = error; }
+    if (typeof setTimeout === 'function') await new Promise(done => setTimeout(done, 350 * 2 ** attempt));
+  }
+  if (last instanceof Response) return last;
+  throw last;
+}
 const publishedDirectory = new URL('/streetdesign-media-2/downloads/sign-blocks/', self.location.href);
 const hashHex = bytes => Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
 const alphabetical = (a, b) => a.file < b.file ? -1 : a.file > b.file ? 1 : 0;
@@ -70,7 +85,7 @@ async function originalDrawing(record) {
         !url.pathname.endsWith('/' + 'downloads/sign-blocks/' + path) || url.search || url.hash) {
       throw new Error('A selected drawing has an invalid download URL.');
     }
-    const response = await fetch(url, {signal:AbortSignal.timeout(60000)});
+    const response = await steady(url, () => ({signal:AbortSignal.timeout(60000)}));
     // The original directory is absent after media publication. Do not hide
     // authentication, service, or content-integrity errors behind a fallback.
     if (response.status === 404) continue;

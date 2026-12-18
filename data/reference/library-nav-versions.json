@@ -24,7 +24,12 @@
       "signs/r61ca/index.html",
       "signs/r10-15/index.html"
     ],
-    "before": "/js/library.js?v=b0eead78f489",
-    "after": "/js/library.js?v=0f76cfcf51f8"
+    "before": "/js/library.js?v=0f76cfcf51f8",
+    "after": "/js/library.js?v=33e7f7f93d00"
+  },
+  {
+    "path": "markings/cad/index.html",
+    "before": "&quot;White&quot;,&quot;#ffffff&quot;,4.48]],&quot;base&quot;:&quot;Off the block: level with the bottom, 0.92 ft left of the left edge&quot;,&quot;size&quot;:[3.151,6.994]",
+    "after": "&quot;White&quot;,&quot;#ffffff&quot;,4.78]],&quot;base&quot;:&quot;Off the block: level with the bottom, 0.92 ft left of the left edge&quot;,&quot;size&quot;:[3.149,5.999]"
   }
 ]

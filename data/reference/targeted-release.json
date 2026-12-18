@@ -1,51 +1,194 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "d2596e472ab5210aab330ddc2fb429735b4c21a3",
-  "purpose": "Sign editor: plain interface (sign, its fields, downloads); TO prefix supplied by the sign",
+  "baseline_commit": "66bd21eebb11532c3077c77a6f87e0c9284aacc3",
+  "purpose": "Header and home page by importance (3 libraries, tools menu, search, cart); cart sidebar that opens on hover; bike symbol redrawn at 6 ft; drawing downloads retry; plain wording; layouts up to 3840 px",
   "changes": {
-    "public/js/library.js": {
-      "before": "b0eead78f4896a5fb2ef4b23073e30f64cade877b1920ea7b089bb854fea9e98",
-      "after": "0f76cfcf51f8c8e6f725cdc23060edf9006dd83a44b4846f28f67e4e5b30dd0f"
+    ".github/workflows/deploy.yml": {
+      "before": "72209b41e23db21d5abbdeedbb1afdd525cecfb79b98716efd9e9ec3c0a78ee6",
+      "after": "04250a2c415d69e03eda83b0aca51573df9190cfcfd5a8a90f2526c05e0fbdaa"
     },
-    "public/js/sign-editor.js": {
-      "before": "89f541083c59c03489b29c75af6897aba7e0634859c9f69f98fa5f5b6a32469d",
-      "after": "3b953fa58045b1c8eb080ddbfcc5e73b6d00ddb95d2b460ca29aec5419fd21c0"
-    },
-    "public/js/sign-official.json": {
-      "before": "5d2c9596f7022b381baadc861321cb9d43532b6f848c19f6341fa83d60d1ab2f",
-      "after": "e148a19903d0d6c30e7d5783dd053b3a97e1dabe96652c7906fb9eac630f3d60"
-    },
-    "pipeline/build_official_sign_templates.py": {
-      "before": "efaeb8de45c20323944c21e947386be5e5f3ff9703a6534d4c45257e51b86181",
-      "after": "0109f32e60a1c08fd55b36484e90c10cdcefd9ba26072a656f8c886882486e2b"
-    },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "de286c75a9f10165f0f8ccd6231cc85e35f44258f70f31c3f41dfc4cee2e292d",
-      "after": "9b31adf55d5479cfe85e12fecd021c78f1a6e2f7500f4aeb9c53741e4a82e22d"
+    "data/reference/bike-symbol-catalog-patch.json": {
+      "before": null,
+      "after": "cc2435d1c339f8eb66adc9a3421873b6ecf8ff4b954beff4cddbf0845df3b8c5"
     },
     "data/reference/library-nav-versions.json": {
-      "before": "f78aeb08cdbf7576d2e76a3770e1e8f7d3ae6ca47a2656184e3835ddae3368fe",
-      "after": "dc1fda3f8c91f62214633e6c54f6f45e664818d389cc09dec225d04eb65bce22"
+      "before": "dc1fda3f8c91f62214633e6c54f6f45e664818d389cc09dec225d04eb65bce22",
+      "after": "abaf1db55f90e515bfba6c2d2306bf6f480e61b85e074c170c305bbe5cdef086"
     },
     "data/reference/targeted-release.json": {
-      "before": "81a1d27abb5d943ee5da1a41b993ef781dba6ab502784f97d76e7a7902edfa8c",
+      "before": "f22968b923ac61dcdeae0832c60123aeef4f0dc597b3bcd7a74c9807273c72e5",
       "after": "$manifest"
+    },
+    "pipeline/test_blocklab_nav.mjs": {
+      "before": "539383f86e56eada51bc08659c8e6a3ede8996d20f5c8b0aa5018211fae38f6d",
+      "after": "3466b7e8f3577a0191ba13d3180f19d59df10587c517e177883b91150560abda"
+    },
+    "pipeline/test_catalog_vector_previews_browser.py": {
+      "before": "19d9b73f35db8ce7ae7563ba5dcdaba64db4dbe90e26243a07e8a9f404dee19e",
+      "after": "c89966ecbc7fbb507f8641957bb98b593439286839017be8ab5a30e1cb015f6a"
+    },
+    "pipeline/test_library_shell.mjs": {
+      "before": null,
+      "after": "3feef812e01e9fba20fb750f3c113b67938ae736d84e18b7640991dc4a145bd4"
+    },
+    "pipeline/test_sign_cart.py": {
+      "before": "0aaefe0ed35fda546f0aec3ae1c88d566497f37780f507ebb00216bcd77da224",
+      "after": "5e56d650b9786c7213e4bea375dc8277e7ed3256b56a66b441e4ca8edc004048"
+    },
+    "pipeline/test_sign_cart_editor.py": {
+      "before": "0b71bb97ef4e9abfdcf188bd3e6097f81ccc059809d6b8c8131bee1d32b3496a",
+      "after": "7b5f374690aa26aa3256b2bc4f23b7e83d5c87d728e23acfb37dfc73907d397f"
+    },
+    "pipeline/test_sign_navigation_browser.py": {
+      "before": "ada1b2e5639d16f4ced6ac433a44a7e6e2c7cc051be607125c86ab726a4ae021",
+      "after": "3a26e4e08b5393c4da58d38183bd10bd50ef54b075930c1c08f41c6126548e80"
+    },
+    "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN/0.svg": {
+      "before": "952891a60f25ef982acf7e6f64e453ab1b9adbcab3b8c4a1d5779bbfd6eb2ed6",
+      "after": "e38853074f1b53a60cc3f37d2914dfddcd5c06c134f03717edfba648987bd30a"
+    },
+    "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN/1.svg": {
+      "before": "90af2f6fa6be85e653cd85aefada02b7875066f1403c43b988190165efc7a6ef",
+      "after": "d380372967b825380f191740423e47ace7d47271bdcbd28ed6e4407b9f971b3e"
+    },
+    "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/0.svg": {
+      "before": "c7ec268d0c971a0700146fe12c22fa0cf3b31369af0794ac6cfa3d4dc2536b26",
+      "after": "c845b91dfedd900f6d6f07667bb42193a82a46f70790ce7ed31d6521ed34e2f2"
+    },
+    "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/1.svg": {
+      "before": "f13ae127232fa0b92dd019cf47c862f4b06b196a16b946c14368b5a765cbbcb7",
+      "after": "2612f628c1cb69493d2019bf33c49d5b26337c6705611302640873aa01d92004"
+    },
+    "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/2.svg": {
+      "before": "941a9aff1c7e48a7cec5eccdd2abd1e381e981ad2398872aa103ab5930cae6b6",
+      "after": "1ea8a968e0e17422774adbeaa4dbc748e3ef1c5dd699a57aa387af858dff6ceb"
+    },
+    "public/block-details/markings/cad/PM-BIKE-SYMBOL/0.svg": {
+      "before": "1db7dc3c8650f73dc3e425985185c6cdec0bfc43114b2ad6741af1ab09edfe6d",
+      "after": "9596026c04c9c4b0a83a346c1c9b223f163a19f4dbc1cd4951d967f531831224"
+    },
+    "public/block-previews/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN.svg": {
+      "before": "161ea31b8725ce53a8e40edd5de8dee35e1a84d60980a137584017d12963bab7",
+      "after": "cb42e75675d256c0157932fe37282e879b02141651c5134aca39b4c4ea009428"
+    },
+    "public/block-previews/markings/cad/PM-BIKE-LANE-GREEN-DYN.svg": {
+      "before": "62bde8629129e66734e3a845e3e9182fd7ec4349696e7f443231c51b5f753922",
+      "after": "bfd1da1be515eeea84716c389317a85cd5e4198b073bb1051a1c823b08213bbc"
+    },
+    "public/block-previews/markings/cad/PM-BIKE-SYMBOL.svg": {
+      "before": "fdbee6043c344489b0bbae230c0931245d41b953134ea90815e63a7f061437e6",
+      "after": "a412ac5ea1738d085437ba7a7438781073b1d21a6fd7e0ce55a7705944525b80"
+    },
+    "public/blocklab/catalog-runtime.js": {
+      "before": "021b405f416f6419351352a2eba04af38d546e1506edd43aa0c1785fe139f606",
+      "after": "3e638d9f9e15b32830cadf54ba0ab3bf6ed23707466f2dd43d2ebb8e45e298d4"
+    },
+    "public/blocklab/design-vectors.json.gz": {
+      "before": "72b2038846ff74e09bf06e3a835fcb7a86ff2a09db7e0e405aad3744be374c52",
+      "after": "cd8852f6a1ea75092606e2cde75048e46fb772e6596be4cbd8950eccf00792ff"
+    },
+    "public/blocklab/index.html": {
+      "before": "ff25e31a213ee59f1cda9938892e61026ce95029ec6a6be82e62c6f797ce8560",
+      "after": "4ff5036495851fd5a33c9c921f5dacdf51f103be62b950beb783350278c7652a"
+    },
+    "public/data/cad-block-entities/PM-BIKE-SYMBOL.dxf.gz": {
+      "before": "cdae7b62a33a9e59cc4fc275fa4de317fee2682dfaf1f87e0990db7c229e54d2",
+      "after": "62b131a5b8d4e56d155b36ddaca0a09213c8b2fb2e9fb54947e8682e3106316e"
+    },
+    "public/data/cad-block-entities/index.json": {
+      "before": "60342aebbf9f5b718e5a4a366d5105b46993ad3759a6540923ae419b99b3ea61",
+      "after": "6760687dc80d7cb2ba123ecace9d1988e039d63fca69af70b551b922a2fffed2"
+    },
+    "public/downloads/markings/cad/PM-BIKE-SYMBOL.dwg": {
+      "before": "5f3b54a83011a7d954bd4f116999d583aaca880236fbda68b2c8c9da0767ecb2",
+      "after": "9e7bcb6039693b86cd47d5b2bfadd2e740f5ddee3417090e72f40e68644d5c2e"
+    },
+    "public/js/block-library-worker.js": {
+      "before": "a66d8699471ead8fb7f5c86afd89c1c808263149f0bb1073e8243f2d8afa9dca",
+      "after": "fce867906ada4bf9fce2fd61abb27db3ca9bb512e0f1604405ebda5e0c842386"
+    },
+    "public/js/catalog-drawing.js": {
+      "before": "d4ebe5d865511bea3e2034d49d5c49ccdd9affaf59446129272b1aa3db9c45d4",
+      "after": "75ebbc2a3364bfe1cffaf7c00ac5d44f38b4678b7a6b0a14a33495698fad7c05"
+    },
+    "public/js/families.js": {
+      "before": "6ce6e25b095849ec3d40d236a2cab0f74dcdad86408c79eb9306172f87c17015",
+      "after": "c83949f65e2df2f5c1b489301322bfc28aff066b38dcfe1b5df5f23948da1e6c"
+    },
+    "public/js/library.css": {
+      "before": "a309063a542e9e338d45b1a19e3b336f58eecc5fdd0eb3d4678c340d305a8cb0",
+      "after": "9863c2a7f0a25192b03514d7a13396ea9155128f508c371efca65b30f4d9d6f1"
+    },
+    "public/js/library.js": {
+      "before": "0f76cfcf51f8c8e6f725cdc23060edf9006dd83a44b4846f28f67e4e5b30dd0f",
+      "after": "33e7f7f93d00234dfdc1c822f51cf0570649521d1facce76af0ea7762cc81bb1"
+    },
+    "public/js/sign-cart-worker.js": {
+      "before": "2b4ba0bd3a8af1c1ef02cb5ad101fdcf31b4c0605b6c935c856c49b08d589597",
+      "after": "e65d089346e1ee0a7c725ed443e9811804324f42ec3175918d568c99ea808b24"
+    },
+    "public/js/sign-cart.js": {
+      "before": "145dc8107c03fdc9536a95b35953b404f5d74ca3e89c32f2b429f7308c005869",
+      "after": "fcc94ea891b2b51a0a19d1c39f319bf07367d152eeef931f592125170a4d2172"
+    },
+    "public/js/sign-catalog.js": {
+      "before": "a8ee90827ef2201be022b10ba7f12aa005474b0f91bc3a8bc12d9842dbc020aa",
+      "after": "f6a46ec2a1beda0248d805239b4463614fc0a0179bc0389248d59feb3e87e126"
+    },
+    "public/js/sign-legend-dxf.js": {
+      "before": "40dacdb471ebc8f5ea30406ce73cf7736ce350631e43804ed477fdbe6568de79",
+      "after": "96ae6c2b99f6c4d1417a8a5444c19f2c876bd158659675b3c223b9df83dbc661"
+    },
+    "public/js/sign-variants.js": {
+      "before": "5fcbe1bc816e48850128c324907f31e9e86517ee3d511c0359b64d7555afb9f9",
+      "after": "16a4703ced6b203220ed2e8ce12f24656de2fb2c6c27af8b4ebc8c505e79876d"
+    },
+    "public/js/west.js": {
+      "before": "e4b2a21ceeaa5951e34f2b5752ca17fd3758bfc62e8721ef567995abf236521d",
+      "after": "184e14d5b7d6374b65cf671101ab0ee4993d6d9bdb9cb8424998ed14780fe092"
     }
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
+        "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN/0.svg",
+        "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN/1.svg",
+        "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/0.svg",
+        "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/1.svg",
+        "public/block-details/markings/cad/PM-BIKE-LANE-GREEN-DYN/2.svg",
+        "public/block-details/markings/cad/PM-BIKE-SYMBOL/0.svg",
+        "public/block-previews/markings/cad/PM-BIKE-LANE-GREEN-5FT-DYN.svg",
+        "public/block-previews/markings/cad/PM-BIKE-LANE-GREEN-DYN.svg",
+        "public/block-previews/markings/cad/PM-BIKE-SYMBOL.svg",
+        "public/blocklab/catalog-runtime.js",
+        "public/blocklab/design-vectors.json.gz",
+        "public/blocklab/index.html",
+        "public/data/cad-block-entities/PM-BIKE-SYMBOL.dxf.gz",
+        "public/data/cad-block-entities/index.json",
+        "public/downloads/markings/cad/PM-BIKE-SYMBOL.dwg",
+        "public/js/block-library-worker.js",
+        "public/js/catalog-drawing.js",
+        "public/js/families.js",
+        "public/js/library.css",
         "public/js/library.js",
-        "public/js/sign-editor.js",
-        "public/js/sign-official.json"
+        "public/js/sign-cart-worker.js",
+        "public/js/sign-cart.js",
+        "public/js/sign-catalog.js",
+        "public/js/sign-legend-dxf.js",
+        "public/js/sign-variants.js",
+        "public/js/west.js"
       ]
     },
     {
       "type": "text_replacements",
       "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "json_patch",
+      "source": "data/reference/bike-symbol-catalog-patch.json"
     }
   ],
-  "checksum": "d774090c4faaa2f5f7849c33bc05bf4ac7a9cf6383f9a0345d1c03e47bf76118"
+  "checksum": "6366eaa697d13f3d529e5a8ca948ffea0c884ccc0aa15574ee43ab6b9c333732"
 }

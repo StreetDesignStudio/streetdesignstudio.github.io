@@ -1,0 +1,113 @@
+// Run from repository root with PLAYWRIGHT_MODULE and CHROME_BIN if needed.
+// Checks the shell every page shares: three libraries, the tools menu, the tab
+// that is highlighted on each route, the home page order and plain wording.
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE):'playwright');
+const source=readFileSync('public/js/library.js','utf8');
+const session=source.match(/const session='([^']+)'/)[1], digest=source.match(/const digest='([^']+)'/)[1];
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+const page_=path=>'<!doctype html><html><head><meta charset="utf-8"><script src="/js/library.js"></script></head><body><header class="header"></header>'+
+  '<main><div class="sl-container"><header class="section-heading"><h1>Page</h1><p>Intro</p></header><span>Size unverified</span>'+
+  (path.startsWith('/signs/')?'<dialog data-cart-dialog class="sign-cart-dialog"><h2>Cart</h2><button data-cart-close>×</button></dialog>':'')+'</div></main></body></html>';
+try{
+  const context=await browser.newContext({viewport:{width:1440,height:900}});
+  await context.addInitScript(([key,value])=>{try{sessionStorage.setItem(key,value)}catch{}},[session,digest]);
+  const page=await context.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.pathname==='/js/library.js'||url.pathname==='/js/library.css')return route.fulfill({path:'public'+url.pathname});
+    if(url.pathname==='/brand/wordmark.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="186" height="41"/>'});
+    if(route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:page_(url.pathname)});
+    return route.fulfill({status:204,body:''});
+  });
+  const bar=page.locator('#library-bar');
+  const current=()=>bar.locator('[aria-current=page]').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim()));
+  // Each route highlights the place a person expects to be.
+  const routes=[['/',[]],['/guides/',['Standards']],['/states/oregon/',['Standards']],['/regions/ladot/',['Standards']],['/mutcd/2b/',['Standards']],
+    ['/signs/',['Signs']],['/signs/r1-1/',['Signs']],['/cad/',['CAD blocks']],['/markings/cad/',['CAD blocks']],['/signs/cad/',['CAD blocks']],
+    ['/signs/?legend=1',['Legend creator']],['/signs/?editor=1',['Design a sign']],['/signs/?import=1',['Import a plan']],
+    ['/cad/tool-palettes/',['Tool Palettes']],['/signs/cad/?palette=1',['Tool Palettes']],['/cad/autolisp/',['AutoLISP']],['/cad/?dynamic=signs',['Dynamic blocks']]];
+  for(const [path,expected] of routes){
+    await page.goto('https://sds.test'+path);
+    await bar.waitFor();
+    assert.deepEqual(await current(),expected,path);
+  }
+  await page.goto('https://sds.test/search/');
+  assert.deepEqual(await bar.locator('[aria-current=page]').evaluateAll(n=>n.map(a=>a.getAttribute('aria-label'))),['Search']);
+  // Header: three libraries, then tools, then search and the cart.
+  await page.goto('https://sds.test/signs/');
+  assert.deepEqual(await bar.locator('nav > a').evaluateAll(n=>n.map(a=>[a.textContent.trim(),a.getAttribute('href')])),
+    [['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/']]);
+  const menu=bar.locator('.lib-menu');
+  const tools=await menu.locator('a strong').allTextContents();
+  assert.deepEqual(tools,['Legend creator','Design a sign','Tool Palettes','AutoLISP','Dynamic blocks','Block editor','Import a plan']);
+  assert(await menu.isHidden());
+  await bar.locator('.lib-tools-toggle').hover();
+  assert(await menu.isVisible(),'tools open on hover');
+  await page.mouse.move(700,600);
+  await menu.waitFor({state:'hidden'});
+  await bar.locator('.lib-tools-toggle').focus();
+  assert(await menu.isVisible(),'tools open on keyboard focus');
+  assert(await bar.locator('.lib-find input').isVisible());
+  assert(await bar.locator('.lib-cart').isVisible());
+  // Cart: a sidebar that opens on hover and closes when the pointer leaves.
+  const drawer=page.locator('dialog[data-cart-dialog]');
+  await page.mouse.move(700,600);
+  await bar.locator('.lib-cart').hover();
+  await drawer.waitFor();
+  assert(!(await drawer.evaluate(d=>d.matches(':modal'))));
+  const box=await drawer.boundingBox();
+  assert(box.x+box.width>=1439&&box.width<=560&&box.height>700,'cart is a right sidebar');
+  await page.mouse.move(300,600);
+  await drawer.waitFor({state:'hidden'});
+  await bar.locator('.lib-cart').click();
+  await page.mouse.move(300,600);await page.waitForTimeout(800);
+  assert(await drawer.isVisible(),'a click keeps the cart open');
+  await page.keyboard.press('Escape');
+  await drawer.waitFor({state:'hidden'});
+  // Home: libraries, then states with equal cards, then the same tools as the menu.
+  await page.goto('https://sds.test/');
+  const home=page.locator('#library-home');
+  assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
+  assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),['California','Washington','Oregon']);
+  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),[4,4,4]);
+  assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
+  const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
+  assert.deepEqual(order,[...order].sort((a,b)=>a-b));
+  const widths=await home.locator('.lib-state').evaluateAll(n=>n.map(e=>Math.round(e.getBoundingClientRect().width)));
+  assert(Math.max(...widths)-Math.min(...widths)<=1,'state cards are equal');
+  // Plain wording: build and review terms stay off the shell.
+  const text=await page.evaluate(()=>document.querySelector('#library-bar').innerText+' '+document.querySelector('#library-home').innerText);
+  assert(!/BlockLab|verif|native|pipeline|archive|provenance|QA\b/i.test(text),text.match(/BlockLab|verif|native|pipeline|archive|provenance|QA\b/i)?.[0]);
+  await page.goto('https://sds.test/signs/r1-1/');
+  assert.equal(await page.getByText('Size unverified').count(),0);
+  // Layout holds from a phone to a 32 inch monitor.
+  for(const [width,height] of [[320,568],[390,844],[768,900],[1024,768],[1440,900],[1920,1080],[2560,1440],[3840,2160]]){
+    await page.setViewportSize({width,height});
+    for(const path of ['/','/signs/']){
+      await page.goto('https://sds.test'+path);await bar.waitFor();
+      const fit=await page.evaluate(()=>{
+        const boxes=[...document.querySelectorAll('#library-bar > *, #library-bar nav > *')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+        const inside=boxes.every(b=>b.left>=-1&&b.right<=innerWidth+1);
+        const kids=[...document.querySelectorAll('#library-bar > *')].filter(e=>e.getClientRects().length&&e.tagName!=='NAV').map(e=>e.getBoundingClientRect());
+        const nav=[...document.querySelectorAll('#library-bar nav > *')].map(e=>e.getBoundingClientRect());
+        const clash=list=>list.some((a,i)=>list.slice(i+1).some(b=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1));
+        return {inside,clash:clash(kids)||clash(nav),over:document.documentElement.scrollWidth>innerWidth};
+      });
+      assert.deepEqual(fit,{inside:true,clash:false,over:false},width+' '+path);
+    }
+    if(width>=1920){
+      await page.goto('https://sds.test/');
+      const used=await home.evaluate(el=>el.getBoundingClientRect().width/innerWidth);
+      assert(used>.7,'home uses the screen at '+width+' ('+used.toFixed(2)+')');
+      await page.goto('https://sds.test/signs/');
+      const main=await page.locator('.sl-container').evaluate(el=>el.getBoundingClientRect().width/innerWidth);
+      assert(main>.5,'pages use the screen at '+width+' ('+main.toFixed(2)+')');
+    }
+  }
+  assert.deepEqual(errors,[]);
+  console.log('PASS shell: '+routes.length+' routes highlight the right tab, 3 libraries and 7 tools match the home page, hover menu and cart sidebar, plain wording, 320 to 3840 px.');
+}finally{await browser.close();}

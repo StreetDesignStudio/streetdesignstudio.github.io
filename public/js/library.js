@@ -10,15 +10,26 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=a309063a542e';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=9863c2a7f0a2';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
-  const active=path==='/signs/'&&params.get('legend')==='1'?'Legend creator':
-    palette||catalog&&params.get('palette')==='1'?'Tool Palettes':path.startsWith('/cad/autolisp/')?'AutoLISP':catalog||path.startsWith('/cad/')?'CAD blocks':
+  // Three libraries lead. Everything that acts on them is a tool.
+  const on=key=>params.get(key)==='1';
+  const tools=[
+    ['Legend creator','/signs/?legend=1','Pick signs and export a legend table.','legend'],
+    ['Design a sign','/signs/?editor=1','Edit a standard sign and export it.','editor'],
+    ['Tool Palettes',palettePath,'AutoCAD palettes for signs and markings.','palette'],
+    ['AutoLISP','/cad/autolisp/','129 drafting commands for AutoCAD.','lisp'],
+    ['Dynamic blocks','/cad/?dynamic=signs','Blocks that switch between variants.','dynamic'],
+    ['Block editor','/blocklab/#catalog','Adjust a block, then download it.','workspace'],
+    ['Import a plan','/signs/?import=1','Read the signs on a PDF or screenshot.','import']];
+  const activeTool=path==='/signs/'&&on('legend')?'Legend creator':path==='/signs/'&&on('editor')?'Design a sign':
+    path==='/signs/'&&on('import')?'Import a plan':palette||catalog&&on('palette')?'Tool Palettes':
+    path.startsWith('/cad/autolisp/')?'AutoLISP':path==='/cad/'&&params.has('dynamic')?'Dynamic blocks':'';
+  const active=activeTool?'Tools':catalog||path.startsWith('/cad/')?'CAD blocks':
     path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
-  const links=[['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/'],
-    ['Tool Palettes',palettePath],['AutoLISP','/cad/autolisp/'],['Legend creator','/signs/?legend=1'],['Search','/search/']];
+  const links=[['Standards','/guides/','book'],['Signs','/signs/','signs'],['CAD blocks','/cad/','blocks']];
   const glyphs={
     lisp:'M2 4H22V20H2ZM2 9H22M6 12L9 15L6 18M12 18H17',
     editor:'M15 5H3V21H19V13M9 12L18 3L21 6L12 15L8 16Z',
@@ -42,17 +53,20 @@
     manual:'M5 4h15v17H5zM3 8h4m-4 5h4m-4 5h4M11 9h5m-5 4h3',
     drawing:'M3 5h18v14H3zM3 15h18M14 15v4M7 12l4-4 4 4',
     compare:'M3 4h6v16H3zM15 4h6v16h-6zM12 2v20',
-    next:'M9 5l7 7-7 7'
+    next:'M9 5l7 7-7 7',
+    down:'M6 9l6 6 6-6',
+    tools:'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M13 4v4M7 10v4M15 16v4'
   };
   const icon=key=>`<svg class="lib-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key]}"/></svg>`;
-  const symbols=['book','signs','blocks','palette','lisp','legend','search'];
   function headerLinks(){
-    return links.map(([name,url],i)=>{
-      const label=name==='Tool Palettes'?'<span class="lib-long">Tool </span>Palettes':name==='Legend creator'?'Legend<span class="lib-long"> creator</span>':
-        name==='CAD blocks'?'CAD<span class="lib-long"> blocks</span>':name==='AutoLISP'?'<span class="lib-long">Auto</span>LISP':name;
-      return `<a href="${url}" aria-label="${name}"${active===name?' aria-current="page"':''}>${icon(symbols[i])}<span>${label}</span></a>`;
-    }).join('');
+    const primary=links.map(([name,url,glyph])=>
+      `<a href="${url}"${active===name?' aria-current="page"':''}>${icon(glyph)}<span>${name==='CAD blocks'?'CAD<span class="lib-long"> blocks</span>':name}</span></a>`).join('');
+    const menu=tools.map(([name,url,note,glyph])=>
+      `<a href="${url}"${activeTool===name?' aria-current="true"':''}>${icon(glyph)}<span><strong>${name}</strong><small>${note}</small></span></a>`).join('');
+    return primary+`<div class="lib-tools"><a href="/#tools" class="lib-tools-toggle" aria-haspopup="true" aria-expanded="false"${active==='Tools'?' aria-current="page"':''}>${icon('tools')}<span>${activeTool||'Tools'}</span>${icon('down')}</a><div class="lib-menu" aria-label="Tools">${menu}</div></div>`;
   }
+  const finder=()=>path==='/'||path==='/search/'?'':
+    `<form class="lib-find" action="/search/" role="search"><label>${icon('search')}<input type="search" name="q" required placeholder="Search" aria-label="Search the library"></label></form>`;
   function loadPalette(){
     const style=document.createElement('link');
     style.rel='stylesheet'; style.href='/js/sds-palettes.css?v=c9f76322933c';
@@ -83,35 +97,33 @@
       }catch{error.textContent='Allow session storage and use HTTPS to open the library.'}
     };
   }
-  const signBlocks=['Sign blocks','/signs/cad/','Find an individual DWG by sign code, name or size.','blocks'];
-  const palettes=['Tool Palettes',palettePath,'Preview AutoCAD tools, download the full set or build a custom palette.','palette'];
-  const dynamic=['Dynamic blocks','/cad/?dynamic=signs','Preview visibility states and download a block family.','dynamic'];
+  const signBlocks=['Sign blocks','/signs/cad/','A DWG for every sign, by code, name or size.','blocks'];
+  const palettes=tools[2], lisp=tools[3], dynamic=tools[4];
   const categories=[signBlocks,
     ['Pavement markings','/markings/cad/','Arrows, legends, bike symbols and crosswalks.','markings'],
     ['Signals and survey','/signals/cad/','Signal equipment, lighting and survey symbols.','signals']];
-  const lisp=['AutoLISP','/cad/autolisp/','Preview 129 commands and download individual tools or entire suites.','lisp'];
-  const west=['West Coast standards','/guides/?west=1','Search state and city plans, sign drawings and agency manuals.','west'];
-  const design=['Design a sign','/signs/?editor=1','Choose a layout, edit the wording and export editable artwork.','editor'];
-  const workspace=['CAD workspace','/blocklab/#catalog','Inspect native geometry and place blocks in a drawing.','workspace'];
-  // Same sections, names and order as the header tabs; three extra tools follow.
-  const homeCards=[
-    ['Standards','/guides/','Browse manuals, standard plans and detail sheets by topic or agency.','book'],
-    ['Signs','/signs/','Look up a sign face, dimensions and governing sections.','signs'],
-    ['CAD blocks','/cad/','Download individual DWGs or complete drawing libraries.','blocks'],
-    palettes,lisp,
-    ['Legend creator','/signs/?legend=1','Select signs and export a plan legend to DWG or PDF.','legend'],
-    dynamic,design,['Agency CAD','/guides/?west=1&files=dwg','Check the PDF, download the original DWG or DGN and verify its contents.','west']];
+  // The three libraries, each with the places people go next.
+  const libraries=[
+    ['Standards','/guides/','Manuals, standard plans and details from state DOTs and cities.','book',
+      [['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']]],
+    ['Signs','/signs/','Every sign face with its sizes, layout and governing sections.','signs',
+      [['Sign blocks','/signs/cad/'],['Legend creator','/signs/?legend=1'],['Design a sign','/signs/?editor=1'],['Agency signs','/guides/?west=1&place=signs']]],
+    ['CAD blocks','/cad/','DWG blocks for signs, markings and signals, one at a time or as a library.','blocks',
+      [['Sign blocks','/signs/cad/'],['Pavement markings','/markings/cad/'],['Signals and survey','/signals/cad/'],['Agency DWG files','/guides/?west=1&files=dwg']]]];
   // Equal entry points for the three states; each lists four of its agencies.
   const states=[
     ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
     ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
-  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">Choose a state</h2><div>${
+  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">Standards by state</h2><div>${
     states.map(([name,url,agencies])=>`<div class="lib-state"><a class="lib-state-name" href="${url}">${icon('agency')}<strong>${name}</strong>${icon('next')}</a>`+
-      `<p>State DOT, cities and transit agencies.</p><nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')
+      `<nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')
   }</div></section>`;
-  const cadCards=[...categories,palettes,dynamic,lisp,workspace,design,
-    ['Custom palette','/signs/cad/?palette=1','Select only the blocks you need for your AutoCAD palette.','custom']];
+  const libraryBand=()=>`<div class="lib-main">${libraries.map(([name,url,desc,kind,next])=>
+    `<section class="lib-lead"><a class="lib-lead-link" href="${url}">${sample(kind)}<strong>${name} ${icon('next')}</strong><span>${desc}</span></a>`+
+    `<nav aria-label="${name} shortcuts">${next.map(([label,u])=>`<a href="${u}">${label}</a>`).join('')}</nav></section>`).join('')}</div>`;
+  const toolBand=rows=>`<section class="lib-toolband" id="tools" aria-labelledby="lib-tools-title"><h2 id="lib-tools-title">Tools</h2><div>${
+    rows.map(([name,url,note,glyph])=>`<a href="${url}">${icon(glyph)}<span><strong>${name}</strong><small>${note}</small></span></a>`).join('')}</div></section>`;
   const refs=[['Federal MUTCD','/mutcd/'],['California MUTCD','/ca-mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['WSDOT plans','/states/washington/wsdot/'],['ODOT plans','/states/oregon/odot/']];
   const shortcutIcons={
     '/signs/?import=1':'import','/blocklab/#catalog':'workspace','/cad/?dynamic=markings':'markings',
@@ -181,28 +193,23 @@
     const pane=document.createElement('div');pane.id='library-home';
     if(cad&&params.has('dynamic')){
       document.title='Dynamic blocks | Street Design Studio';
-      pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a> &nbsp; / &nbsp; BlockLab</div>
+      pane.innerHTML=`<div class="eyebrow"><a href="/cad/">CAD blocks</a></div>
         <h1>Dynamic blocks</h1>
-        <p>${params.get('dynamic')==='markings'?'Choose a style and edit the markings. Set crossing width and length in AutoCAD.':'In AutoCAD, copy the block reference into your plan. Use the visibility grip or Properties to change variants.'}</p>
-        ${taskNav([signBlocks,palettes,["Block editor","/blocklab/#catalog","","dynamic"]],"CAD tools")}
+        <p>${params.get('dynamic')==='markings'?'Pick a marking style. Set width and length with the grips in AutoCAD.':'One block holds a whole sign series. Switch signs with the visibility grip in AutoCAD.'}</p>
         <div id="families">Loading families…</div>`;
       main.prepend(pane);
-      const script=document.createElement('script');script.src='/js/families.js?v=7';
+      const script=document.createElement('script');script.src='/js/families.js?v=c83949f65e2d';
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
-    pane.innerHTML=`<div class="eyebrow">${cad?'West Coast':'West Coast · California · Washington · Oregon'} &nbsp; / &nbsp; ${cad?'<a href="/">Design library</a>':'Street Design Studio'}</div>
+    pane.innerHTML=`<div class="eyebrow">${cad?'<a href="/">Street design library</a>':'California · Washington · Oregon'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
-      <p class="lib-purpose">${cad?'Find a DWG, compare dynamic blocks or set up AutoCAD Tool Palettes.':'Check a design standard, find a traffic sign or prepare CAD files for a plan set.'}</p>
+      <p class="lib-purpose">${cad?'Download a block, a whole library or a ready-made tool palette.':'Look up a standard, find a sign or get the CAD blocks for a plan set.'}</p>
       <form action="/search/" role="search">${cad?'<input type="hidden" name="source" value="CAD">':''}
-        <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find signs, markings, signals or AutoLISP':'Search by code, drawing number or topic'}">
+        <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find a sign, marking or signal block':'Search a sign code, drawing number or topic'}">
         <button>${icon('search')}Search</button></form>
-      ${cad?'':stateBand()}
-      ${cards(cad?cadCards:homeCards)}
-      <nav aria-label="Production shortcuts">
-      ${choices(cad?[['Block editor','/blocklab/#catalog'],['Review block cart','/markings/cad/?cart=1'],['Browse sign faces','/signs/']]:
-        [['Import PDF or screenshot','/signs/?import=1'],['Block editor','/blocklab/#catalog'],['Edit markings and curbs','/cad/?dynamic=markings']])}</nav>
-      ${cad?'':'<nav aria-label="Reference shortcuts">'+choices(refs)+'</nav>'}`;
+      ${cad?cards(categories)+toolBand([palettes,dynamic,lisp,tools[5],tools[1],['Custom palette','/signs/cad/?palette=1','Build a palette from the blocks you pick.','palette']]):
+        libraryBand()+stateBand()+toolBand(tools)+'<nav aria-label="Manuals" class="lib-refs">'+choices(refs)+'</nav>'}`;
     pane.insertAdjacentHTML('afterbegin',streetscape());
     main.prepend(pane);
     const whole=cad&&document.getElementById('whole-libraries');
@@ -231,8 +238,7 @@
       if(search)search.placeholder='Code, description or size';
       return;
     }
-    const rows=[...categories,lisp,['Dynamic blocks','/cad/?dynamic='+kind,'','dynamic'],palettes];
-    if(store)store.innerHTML=taskNav(rows,'Block collections');
+    if(store)store.innerHTML=taskNav(categories,'Block collections');
     if(kind!=='signs')return;
     const actions=$('.sign-library-actions');
     const bulk=$('.cad-bulk');
@@ -259,8 +265,7 @@
     }
     if($('#required-sizes-in-california'))rows.push(['California sizes','#required-sizes-in-california','','book']);
     if($('#sign-layout'))rows.push(['Sign layout','#sign-layout','','signs']);
-    rows.push(['Dynamic signs',dynamic[1],'','dynamic'],palettes);
-    heading.insertAdjacentHTML('beforeend',taskNav(rows,'Sign tools'));
+    heading.insertAdjacentHTML('beforeend',taskNav(rows,'On this page'));
     // Some issued sheets have table columns appended to the color key by OCR.
     // Retain the complete transcription and direct users to the dimensioned layout.
     for(const label of document.querySelectorAll('.sdetail-info dt')){
@@ -271,7 +276,7 @@
       if(cut<1)continue;
       const raw=document.createElement('details');
       raw.className='lib-transcript';
-      raw.innerHTML='<summary>Source sheet transcription</summary>';
+      raw.innerHTML='<summary>Full text</summary>';
       raw.append(text);
       value.replaceChildren(text.slice(0,cut),raw);
     }
@@ -285,10 +290,119 @@
       (a.closest('li:has(>a:only-child),.search-result,article.result')||a).classList.add('withheld');
     }else if(a.textContent.trim()==='CAD Store')a.textContent='CAD blocks';
   }
+  // Tools open on hover or keyboard focus (CSS). A tap toggles them on touch screens.
+  function toolsMenu(){
+    const box=$('.lib-tools'),toggle=$('.lib-tools-toggle');
+    if(!box)return;
+    const set=open=>{box.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));};
+    toggle.addEventListener('click',e=>{e.preventDefault();set(!box.classList.contains('open'));});
+    box.addEventListener('mouseenter',()=>toggle.setAttribute('aria-expanded','true'));
+    box.addEventListener('mouseleave',()=>set(false));
+    document.addEventListener('click',e=>{if(!box.contains(e.target))set(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){set(false);toggle.focus();}});
+  }
+  // One cart for the page: a sidebar that opens when the pointer reaches the
+  // cart button or the tab on the right edge, and stays open after a click.
+  function cartRail(){
+    const button=$('.lib-cart'),label=button.querySelector('b');
+    const signDialog=$('dialog[data-cart-dialog]');
+    const blocks=()=>$('#block-cart'),launcher=()=>$('.bc-launch');
+    const useSigns=()=>signDialog&&(path.startsWith('/signs/')||!blocks());
+    const panel=()=>useSigns()?signDialog:blocks();
+    const isOpen=()=>{const p=panel();return Boolean(p)&&(p===signDialog?p.open:!p.hidden);};
+    if(signDialog){
+      // A sidebar leaves the page usable, so the dialog opens without a backdrop.
+      signDialog.showModal=function(){if(!this.open)this.show();};
+      signDialog.classList.add('lib-drawer');
+      if(signDialog.open&&signDialog.matches(':modal')){signDialog.close();signDialog.show();}
+    }
+    const tab=document.createElement('button');
+    tab.type='button';tab.className='lib-cart-tab';tab.setAttribute('aria-label','Open cart');
+    tab.innerHTML=icon('cart')+'<span>Cart</span><b>0</b>';
+    document.body.append(tab);
+    let pinned=false,hovered=false,timer,invoker,wired;
+    const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    function count(){
+      let signs=0,items=0;
+      try{signs=new Set(JSON.parse(localStorage.getItem('sss-sign-legends-v2')||'[]').flatMap(g=>g.records.map(r=>typeof r==='string'?r:r.id))).size;}catch{}
+      try{items=(JSON.parse(localStorage.getItem('sss-block-cart-v1')||'{}').items||[]).length;}catch{}
+      const total=signs+items;
+      for(const node of [label,tab.querySelector('b')])node.textContent=total;
+      button.toggleAttribute('data-empty',!total);tab.toggleAttribute('data-empty',!total);
+      const float=launcher();
+      if(float&&float!==wired){
+        // The block cart's own button becomes the edge tab on block pages.
+        wired=float;float.classList.add('lib-cart-tab');
+        const name=float.querySelector('span:not(.bc-count)');
+        if(name&&name.textContent==='Block cart')name.textContent='Cart';
+        if(!float.querySelector('svg'))float.insertAdjacentHTML('afterbegin',icon('cart'));
+        if(fine){float.addEventListener('mouseenter',enter);float.addEventListener('mouseleave',leave);}
+      }
+      tab.hidden=!panel()||Boolean(float&&!float.hidden&&panel()!==signDialog);
+      const state=String(isOpen());
+      button.setAttribute('aria-expanded',state);root.classList.toggle('lib-cart-open',isOpen());
+    }
+    function open(pin){
+      const p=panel();
+      if(!p){location.assign('/signs/?legend=1');return;}
+      if(pin)pinned=true;
+      if(!isOpen()){
+        const before=document.activeElement;
+        if(p===signDialog)(window.SSSSignCart?.open||(()=>signDialog.show()))();
+        else if(window.SSSBlockCart)window.SSSBlockCart.open();else launcher()?.click();
+        // Opening on hover must not take the keyboard away from the page.
+        if(!pin&&before&&before!==document.body)before.focus({preventScroll:true});
+        else if(!pin)document.activeElement?.blur?.();
+      }
+      count();
+    }
+    function close(){
+      const p=panel();
+      pinned=false;
+      if(isOpen()){if(p===signDialog)signDialog.close();else p.querySelector('.bc-close')?.click();}
+      count();
+    }
+    const busy=()=>{const p=panel();return Boolean(p&&p.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea'))||Boolean(p?.querySelector('[aria-busy=true]'));};
+    const leave=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(hovered&&!pinned&&!busy()&&![tab,button,panel()].some(n=>n?.matches(':hover'))){hovered=false;close();}},450);};
+    const enter=()=>{clearTimeout(timer);if(!isOpen()){hovered=true;open(false);}};
+    for(const node of [button,tab]){
+      if(fine){node.addEventListener('mouseenter',enter);node.addEventListener('mouseleave',leave);}
+      node.addEventListener('click',()=>{if(isOpen()&&pinned)close();else{hovered=false;invoker=node;open(true);}});
+    }
+    document.addEventListener('mouseover',e=>{const p=panel();if(p&&p.contains(e.target))clearTimeout(timer);});
+    document.addEventListener('mouseout',e=>{const p=panel();if(p&&p.contains(e.target)&&!p.contains(e.relatedTarget))leave();});
+    // Anything else that opens the cart (a page button, a link) keeps it open.
+    document.addEventListener('click',e=>{
+      const opener=e.target.closest?.('[data-cart-open],.bc-launch,[aria-controls="block-cart"]');
+      if(opener&&e.isTrusted!==false){pinned=true;hovered=false;}
+      setTimeout(count,60);
+    },true);
+    document.addEventListener('change',()=>setTimeout(count,60));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()&&panel()===signDialog&&!document.querySelector('dialog:modal'))close();});
+    signDialog?.addEventListener('close',()=>{pinned=false;count();if(invoker?.isConnected)invoker.focus({preventScroll:true});invoker=null;});
+    if(on('legend')||on('cart'))pinned=true;
+    addEventListener('storage',count);setInterval(count,1500);count();
+  }
+  // Plain wording for people using the library. Build and review notes stay out.
+  const wording=new Map([
+    ['Size unverified',''],['Native DWG available','DWG available'],['Open BlockLab','Open block editor'],
+    ['Open block cart','Cart'],['Sign face artwork',''],['Plan versions and source records','Earlier plan versions'],
+    ['Whole libraries and drawing conventions','Whole libraries'],['Review legend','Cart']]);
+  function declutter(scope){
+    if(!scope.querySelectorAll)return;
+    for(const node of scope.querySelectorAll('span,small,p,summary,a,button,figcaption,option,label,strong')){
+      if(node.children.length||node.closest('#se-dialog,.lib-menu'))continue;
+      const text=node.textContent.trim();
+      if(wording.has(text)){node.textContent=wording.get(text);if(!wording.get(text))node.classList.add('lib-blank');}
+    }
+  }
   function render(){
     const header=$('header.header');
     if(!header)return;
-    header.innerHTML=`<div id="library-bar"><a href="/" aria-label="Street Design Studio home">${logo}</a><nav aria-label="Library">${headerLinks()}</nav></div>`;
+    header.innerHTML=`<div id="library-bar" class="lib2"><a href="/" class="lib-brand" aria-label="Street Design Studio home">${logo}</a><nav aria-label="Library">${headerLinks()}</nav>${finder()}`+
+      `<a class="lib-find-link" href="/search/" aria-label="Search"${active==='Search'?' aria-current="page"':''}>${icon('search')}</a>`+
+      `<button type="button" class="lib-cart" aria-label="Cart" aria-expanded="false">${icon('cart')}<span>Cart</span><b>0</b></button></div>`;
+    toolsMenu();cartRail();
     if(path==='/'||path==='/cad/')landing(path==='/cad/');
     if(catalog)catalogLinks();
     else if(path.startsWith('/signs/'))signDetailLinks();
@@ -305,25 +419,25 @@
     if(path==='/guides/'&&params.get('west')==='1'){
       root.classList.add('landing','sds-west');
       const pane=document.createElement('div');pane.id='library-home';
-      pane.innerHTML='<div id="west-sources"><h1>West Coast standards</h1><a href="/guides/">All manuals</a></div>';
+      pane.innerHTML='<div id="west-sources"><h1>Agency standards</h1><a href="/guides/">All manuals</a></div>';
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
-      document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=e4b2a21ceeaa';document.head.append(script);
+      document.title='Agency standards | Street Design Studio';
+      const script=document.createElement('script');script.src='/js/west.js?v=184e14d5b7d6';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
-      const intro=$('.sds-hub-intro');if(intro)intro.innerHTML='<nav class="collections-nav">'+choices([['West Coast standards','/guides/?west=1'],['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']])+'</nav>';
+      const intro=$('.sds-hub-intro');if(intro)intro.innerHTML='<nav class="collections-nav">'+choices([['Agency standards','/guides/?west=1'],['By state','/states/'],['By agency','/regions/'],['By topic','/topics/'],['Drawings and details','/details/'],['Pavement markings','/markings/']])+'</nav>';
     }
     if(path==='/signs/'){
       const actions=$('.sign-utilities')||$('.sign-chart-actions');
-      if(actions)actions.insertAdjacentHTML('afterbegin',taskNav([signBlocks,['Dynamic signs',dynamic[1],'','dynamic'],palettes],'Sign tools'));
+      if(actions)actions.insertAdjacentHTML('afterbegin',taskNav([signBlocks],'Sign tools'));
     }
     if(path==='/signs/'||path==='/guides/'){
       const title=path==='/guides/'?'Standards':'Sign library';
       $('main h1').textContent=title;document.title=title+' | Street Design Studio';
       const sub=$('.section-heading p');
-      if(sub)sub.textContent=path==='/guides/'?'Choose a manual below or browse by agency, topic or drawing.':'Select a sign for details. Use Add to build your legend.';
+      if(sub)sub.textContent=path==='/guides/'?'Pick a manual, or browse by agency, topic or drawing.':'Open a sign for its sizes and layout. Add signs to the cart for a legend or DWGs.';
     }
     document.querySelectorAll('.sign-chart-actions a[href*=import]').forEach(a=>a.textContent='Import plan');
     function enhance(cssURL,scriptURL){
@@ -335,10 +449,11 @@
       const bar=path==='/signs/cad/'?$('.sign-library-actions'):$('.sign-utilities .lib-tasks,.sign-chart-actions .lib-tasks,.section-heading .lib-tasks');
       if(bar){
         bar.insertAdjacentHTML('beforeend','<a href="/signs/?compare=1" data-sign-compare>'+icon('compare')+'Compare signs</a>');
-        bar.insertAdjacentHTML('beforeend','<a href="/signs/?editor=1" data-sign-editor>'+icon('editor')+'Design a sign</a>');
+        // The Tools menu entry opens the sign designer in place on sign pages.
+        document.querySelector('.lib-menu a[href="/signs/?editor=1"]')?.setAttribute('data-sign-editor','');
         if(path==='/signs/')bar.insertAdjacentHTML('beforeend','<a href="/guides/?west=1&amp;place=signs">'+icon('west')+'Agency signs</a>');
         enhance('/js/sign-editor.css?v=d2f49c5a7e7a','/js/sign-editor.js?v=3b953fa58045');
-        enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=5fcbe1bc816e');
+        enhance('/js/sign-variants.css?v=028e814883d6','/js/sign-variants.js?v=16a4703ced6b');
       }
     }
     if(!/^\/(?:signs|cad|map)(\/|$)/.test(path)&&$('main figure.mfig,main figure.dfig,main .publication-window')){
@@ -348,20 +463,22 @@
       const h=$('main h1');
       if(h){
         const a=document.createElement('a');
-        a.textContent='Search West Coast agency drawings';a.className='west-jump';
+        a.textContent='Search agency drawings';a.className='west-jump';
         const update=()=>{a.href='/guides/?west=1&q='+encodeURIComponent($('main input[type=search]')?.value??params.get('q')??'');};
         h.after(a);update();document.addEventListener('input',update);
       }
     }
     const open=$('[data-cart-open]');
-    if(open&&open.firstChild.nodeType===3)open.firstChild.nodeValue='Review legend ';
-    const dialog=$('.sign-cart-dialog h2');if(dialog)dialog.textContent='Sign legend';
+    if(open&&open.firstChild.nodeType===3)open.firstChild.nodeValue='Cart ';
+    const dialog=$('.sign-cart-dialog h2');if(dialog)dialog.textContent='Sign cart';
+    declutter(document.body);
     document.querySelectorAll('a[href]').forEach(clean);
     new MutationObserver(records=>{
       for(const record of records)for(const node of record.addedNodes){
         if(node.nodeType!==1)continue;
         if(node.matches('a[href]'))clean(node);
         node.querySelectorAll('a[href]').forEach(clean);
+        declutter(node);
       }
     }).observe(document.body,{childList:true,subtree:true});
   }

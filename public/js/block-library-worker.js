@@ -9,11 +9,26 @@ importScripts('../vendor/atlas/fflate.js', 'pavement-alphabet.js', 'block-genera
 const root = new URL('../', self.location.href);
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
 const n = v => (Math.round(v * 1e6) / 1e6).toString();
+// GitHub Pages answers short bursts with 429 or 5xx. Wait and ask again
+// before reporting a drawing as unavailable.
+async function steady(url, init) {
+  let last;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const response = await fetch(url, typeof init === 'function' ? init() : init);
+      if (response.status !== 429 && response.status < 500) return response;
+      last = response;
+    } catch (error) { last = error; }
+    if (typeof setTimeout === 'function') await new Promise(done => setTimeout(done, 350 * 2 ** attempt));
+  }
+  if (last instanceof Response) return last;
+  throw last;
+}
 const tag = (...p) => p.map(String).join('\n') + '\n';
 const cad = s => Array.from(String(s).replace(/[\r\n\t]/g, ' ')).map(ch => ch.charCodeAt(0) > 127 ? '?' : ch).join('');
 
 async function get(url, sha) {
-  const r = await fetch(url);
+  const r = await steady(url);
   if (!r.ok) throw Error('Could not load ' + url.pathname.split('/').pop() + '. Try again.');
   const buf = await r.arrayBuffer();
   if (sha && hex(await crypto.subtle.digest('SHA-256', buf)) !== sha) throw Error('A drawing changed. Refresh the page and try again.');
@@ -170,9 +185,9 @@ async function originalDrawing(b) {
       !url.pathname.endsWith('/' + 'downloads/' + path)) throw Error('Invalid drawing URL for ' + b.label);
   // Markings and signal records have no URL. Resolve their shared directory
   // once, falling back only on 404, never on a failed integrity check.
-  let response = await fetch(url);
+  let response = await steady(url);
   if (response.status === 404 && !b.downloadUrl && drawings.href !== published.href) {
-    response = await fetch(new URL(path, published));
+    response = await steady(new URL(path, published));
     if (response.ok) drawings = published;
   }
   if (!response.ok) throw Error('Could not load ' + b.label + ' (' + response.status + '). Try again.');

@@ -10,7 +10,7 @@ function records() {
   if (!catalog) {
     catalog = Promise.all([
       self.fflate || import('/vendor/atlas/fflate.js'),
-      self.BlockLabCatalog?.drawing || import('/blocklab/catalog-runtime.js?v=native-vectors-1'),
+      self.BlockLabCatalog?.drawing || import('/blocklab/catalog-runtime.js?v=native-vectors-2'),
     ]).then(() => BlockLabCatalog.load()).then(({blocks}) => {
       const byId = new Map(), byPreview = new Map();
       for (const row of blocks) {
@@ -43,7 +43,7 @@ export function plot(host, source, caption, editorLink) {
   const canvas = document.createElement('canvas'), status = document.createElement('span');
   canvas.setAttribute('role','img');
   status.className = 'catalog-plot-status';
-  status.textContent = 'Loading CAD drawing…';
+  status.textContent = 'Loading…';
   host.classList.add('catalog-plot');
   if (editorLink) editorLink.hidden = true;
   host.append(canvas, status);
@@ -73,7 +73,7 @@ export function plot(host, source, caption, editorLink) {
   observer.observe(canvas);
   async function load() {
     status.hidden = false;
-    status.textContent = 'Loading CAD drawing…';
+    status.textContent = 'Loading…';
     try {
       const {byId, byPreview} = await records();
       if (disposed) return;
@@ -93,17 +93,21 @@ export function plot(host, source, caption, editorLink) {
       status.hidden = true;
     } catch (error) {
       if (disposed) return;
-      status.textContent = 'CAD drawing unavailable';
-      status.title = error.message;
       canvas.removeAttribute('data-catalog-drawing');
-      if (caption) {
-        caption.textContent = 'CAD drawing unavailable';
-        const retry = document.createElement('button');
-        retry.type = 'button';
-        retry.textContent = 'Retry CAD drawing';
-        retry.addEventListener('click', load, {once:true});
-        status.append(retry);
+      if (!caption) {
+        // A thumbnail keeps its published picture when the drawing cannot load.
+        disposed = true; observer.disconnect(); canvas.remove(); status.remove();
+        host.classList.remove('catalog-plot');
+        return;
       }
+      status.textContent = 'Could not load this drawing. ';
+      status.title = error.message;
+      caption.textContent = '';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Try again';
+      retry.addEventListener('click', load, {once:true});
+      status.append(retry);
     }
   }
   const ready = load();

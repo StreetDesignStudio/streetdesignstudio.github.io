@@ -1,0 +1,37 @@
+[
+  {
+    "path": "data/blocklab-catalog.json",
+    "edits": [
+      {
+        "pointer": "/blocks/1600/sha256",
+        "before": "5f3b54a83011a7d954bd4f116999d583aaca880236fbda68b2c8c9da0767ecb2",
+        "after": "9e7bcb6039693b86cd47d5b2bfadd2e740f5ddee3417090e72f40e68644d5c2e"
+      },
+      {
+        "pointer": "/blocks/1600/geometrySha256",
+        "before": "cdae7b62a33a9e59cc4fc275fa4de317fee2682dfaf1f87e0990db7c229e54d2",
+        "after": "62b131a5b8d4e56d155b36ddaca0a09213c8b2fb2e9fb54947e8682e3106316e"
+      },
+      {
+        "pointer": "/blocks/1600/previewSha256",
+        "before": "fdbee6043c344489b0bbae230c0931245d41b953134ea90815e63a7f061437e6",
+        "after": "a412ac5ea1738d085437ba7a7438781073b1d21a6fd7e0ce55a7705944525b80"
+      },
+      {
+        "pointer": "/blocks/1600/bounds",
+        "before": [
+          0.924693,
+          -0.0,
+          4.075307,
+          6.994226
+        ],
+        "after": [
+          0.9249,
+          0.0003,
+          4.0742,
+          5.9996
+        ]
+      }
+    ]
+  }
+]

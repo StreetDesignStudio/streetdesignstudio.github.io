@@ -95,7 +95,7 @@
       e.preventDefault();window.SSSSignCart.open();
     });
     const sub=document.querySelector('.section-heading p');
-    if(sub)sub.textContent='Select a sign for details. Use Add to build your legend.';
+    if(sub)sub.textContent='Open a sign for its sizes and layout. Add signs to the cart for a legend or DWGs.';
   },{once:true});
   document.addEventListener('click',e=>{if(!bulk.contains(e.target))bulk.open=false;});
   document.addEventListener('keydown',e=>{
