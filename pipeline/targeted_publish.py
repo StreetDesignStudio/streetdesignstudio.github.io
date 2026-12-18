@@ -41,6 +41,7 @@ BACKEND_PATHS = {
     WORKFLOW, MANIFEST, 'pipeline/targeted_publish.py', 'pipeline/test_targeted_publish.py',
     'pipeline/pages_snapshot.py', 'pipeline/test_pages_snapshot.py',
     'pipeline/test_catalog_vector_previews_browser.py',
+    'pipeline/test_sds_autolisp_runtime.py',
     'integrations/deployment/DEPLOYMENT_BACKEND.md',
 }
 
