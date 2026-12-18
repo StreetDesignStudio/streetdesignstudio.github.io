@@ -45,7 +45,7 @@
   let officialSet={},officialFailed=false,officialLoad=null;
   const officialBox=field('official');
   function fetchOfficial(){
-    officialLoad??=fetch('/js/sign-official.json?v=e148a19903d0').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+    officialLoad??=fetch('/js/sign-official.json?v=aa0e2605b054').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
       if(!Array.isArray(data.templates)||!data.templates.length)throw Error();
       const groups=new Map();
       for(const t of data.templates){
@@ -118,7 +118,7 @@
     }
     for(const arrow of t.arrows){
       const select=officialBox.querySelector('[data-arrow="'+arrow.id+'"]');
-      arrows[arrow.id]=select?select.value:(draft?.arrows?.[arrow.id]??arrow.official);
+      arrows[arrow.id]=select?select.value:(draft?.arrows?.[arrow.id]??arrow.default??arrow.official);
     }
     return {official:t.code,values,arrows,width:String(design?.code===t.code?design.w:t.w),height:String(t.h),
       text:t.slots.map(slot=>values[slot.id]).join('\n')};
@@ -174,8 +174,8 @@
     for(const arrow of t.arrows){
       const label=document.createElement('label'),select=document.createElement('select');
       label.textContent=arrow.label;select.dataset.arrow=arrow.id;
-      select.add(new Option('Left','left'));select.add(new Option('Right','right'));
-      select.value=draft?.arrows?.[arrow.id]??arrow.official;
+      select.add(new Option('Left','left'));select.add(new Option('Right','right'));if(arrow.both)select.add(new Option('Both ways','both'));
+      select.value=draft?.arrows?.[arrow.id]??arrow.default??arrow.official;
       select.onchange=render;
       label.append(select);officialBox.append(label);
     }
@@ -315,12 +315,13 @@
     // Arrows: official or mirrored about the official axis, then shifted with the long side.
     const arrowPlacements=[];
     for(const arrow of t.arrows){
-      const flip=draft.arrows[arrow.id]!==arrow.official;
-      const span=flip?[2*arrow.axis-arrow.span[1],2*arrow.axis-arrow.span[0]]:arrow.span;
+      const both=draft.arrows[arrow.id]==='both'&&arrow.both,art_=both||arrow;
+      const flip=!both&&draft.arrows[arrow.id]!==arrow.official;
+      const span=flip?[2*arrow.axis-arrow.span[1],2*arrow.axis-arrow.span[0]]:art_.span;
       const shift=t.stretch&&(span[0]+span[1])/2>cut?delta:0;
       const transform=(shift?'translate('+shift+' 0) ':'')+(flip?'translate('+2*arrow.axis+' 0) scale(-1 1)':'');
-      const g=svgEl('g',transform?{transform}:{});g.innerHTML=arrow.svg;svg.append(g);
-      arrowPlacements.push({arrow,flip,shift});
+      const g=svgEl('g',transform?{transform}:{});g.innerHTML=art_.svg;svg.append(g);
+      arrowPlacements.push({arrow,flip,shift,loops:art_.loops});
     }
     const rows=[];
     for(const slot of t.slots){
@@ -344,7 +345,7 @@
     const art=[];
     const move=(loop,dx)=>loop.map((v,i)=>i%2?v:(v>cut?v+dx:v));
     for(const piece of t.art)for(const loop of piece.loops)art.push(move(loop,t.stretch?delta:0));
-    for(const {arrow,flip,shift} of arrowPlacements)for(const loop of arrow.loops)
+    for(const {arrow,flip,shift,loops} of arrowPlacements)for(const loop of loops)
       art.push(loop.map((v,i)=>i%2?v:(flip?2*arrow.axis-v:v)+shift));
     design={code:t.code,w,h,rows,radius:0,inset:0,official:true,art:art.map(loop=>loop.map(v=>v/units)),
       svg:new XMLSerializer().serializeToString(svg),name:'SDS-'+t.code+'-'+t.slots.map(s=>laid[s.id].value).join('-').replace(/[^A-Za-z0-9]+/g,'-').slice(0,48)};
@@ -701,7 +702,7 @@
         ||!Number.isInteger(entry.quantity)||entry.quantity<1||entry.quantity>9999||typeof s!=='object'||!s
         ||typeof s.values!=='object'||!s.values||typeof s.arrows!=='object'||!s.arrows
         ||t.slots.some(slot=>typeof s.values[slot.id]!=='string'||s.values[slot.id].length>40||/[\x00-\x1f]/.test(s.values[slot.id]))
-        ||t.arrows.some(a=>!['left','right'].includes(s.arrows[a.id])))throw Error();
+        ||t.arrows.some(a=>!['left','right'].concat(a.both?['both']:[]).includes(s.arrows[a.id])))throw Error();
       const values={},arrows={};
       for(const slot of t.slots)values[slot.id]=s.values[slot.id];
       for(const a of t.arrows)arrows[a.id]=s.arrows[a.id];

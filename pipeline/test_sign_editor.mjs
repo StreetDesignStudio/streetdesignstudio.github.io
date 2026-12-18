@@ -86,6 +86,31 @@ try{
   const right=await arrowX();
   await d.locator('[data-arrow=arrow]').selectOption('left');
   assert(Math.abs(await arrowX()+right)<1,'arrow mirrored');
+  // Red any-time signs: the official two-way arrow by default, or the official one-way arrow either side.
+  const groupsOf=await field('type').locator('optgroup').evaluateAll(gs=>gs.map(g=>g.label));
+  assert.equal(groupsOf[0],'No parking and no stopping');
+  assert.equal(official.templates[0].code,'R7-4a');
+  const same=(html,svg,m)=>assert.equal(html.replace(/><\/\w+>/g,'/>'),svg,m);
+  for(const code of ['R7-4a','R7-4','R7-3']){
+    await field('type').selectOption(code);
+    const a=official.templates.find(t=>t.code===code).arrows[0];
+    assert.equal(await d.locator('[data-arrow=arrow]').inputValue(),'both');
+    const arrow=()=>d.locator('.se-stage svg > g:not([data-slot])').last();
+    same(await arrow().innerHTML(),a.both.svg,code+' two-way arrow is the official one');
+    assert(Math.abs(await arrowX())<1,code+' two-way arrow centered');
+    await d.locator('[data-arrow=arrow]').selectOption('left');
+    same(await arrow().innerHTML(),a.svg);
+    const left=await arrowX();
+    await d.locator('[data-arrow=arrow]').selectOption('right');
+    assert(Math.abs(await arrowX()+left)<1,code+' one-way arrow mirrored');
+    assert.equal(await d.getByRole('status').textContent(),'');
+  }
+  await field('type').selectOption('R7-1');
+  await d.locator('[data-arrow=arrow]').selectOption('both');
+  same(await d.locator('.se-stage svg > g:not([data-slot])').last().innerHTML(),official.templates.find(t=>t.code==='R7-1').arrows[0].both.svg);
+  assert.equal(await d.locator('[data-arrow=arrow] option').count(),3);
+  await field('type').selectOption('R7-2a');
+  assert.equal(await d.locator('[data-arrow=arrow] option').count(),2);
   // Speed limit: numerals stay 12 in Series E(M).
   await field('type').selectOption('R2-1');
   await d.locator('input[data-slot=speed]').fill('25');
