@@ -82,7 +82,7 @@
     const list=host.querySelector('.family-list'),input=host.querySelector('input');
     input.placeholder=selected==='signs'?'Find a series or sign code, e.g. R3-17':'Find a family or state';
     const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-    const viewer=await import('/js/family-view.js?v=pitch1').catch(()=>null);
+    const viewer=await import('/js/family-view.js?v=e5101a156134').catch(()=>null);
     let dispose=[];
     function render(){
       dispose.forEach(fn=>fn());dispose=[];
