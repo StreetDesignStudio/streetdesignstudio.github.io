@@ -10,7 +10,7 @@
   ).join('');
   const mtextString = text => cadString(String(text).replace(/\\/g,'\\\\').replace(/[{}]/g,c=>'\\'+c).split(/\s+/).filter(Boolean).join(' '));
   const tag = (...pairs) => pairs.join('\n')+'\n';
-  const req = async url => {const r=await fetch(url); if(!r.ok)throw Error('Could not load the sign drawing. Please try again.'); return r;};
+  const req = async url => {let r;for(let i=0;i<4;i++){try{r=await fetch(url);if(r.status!==429&&r.status<500)break;}catch(e){if(i===3)throw e;}await new Promise(done=>setTimeout(done,350*2**i));} if(!r?.ok)throw Error('Could not load the sign drawing. Please try again.'); return r;};
   const sha256 = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');
   const clampInt = (value, low, high, fallback) => {const n=Math.round(Number(value)); return Number.isFinite(n)?Math.max(low,Math.min(high,n)):fallback;};
   function layoutOf(options={}) {

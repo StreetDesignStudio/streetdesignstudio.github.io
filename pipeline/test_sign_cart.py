@@ -137,13 +137,13 @@ def run(browser, base, downloads):
         field.send_keys(query)
 
     def list_selections():
-        click(css('[data-cart-open]'))
+        click(css('.lib-cart'))
         wait.until(lambda _: css('[data-cart-dialog]').is_displayed())
         return set(wait.until(lambda _: browser.execute_script("return [...document.querySelectorAll('[data-cart-remove]')].map(button => button.dataset.cartRemove)")))
 
     def close():
         click(css('[data-cart-close]'))
-        wait.until(lambda _: browser.switch_to.active_element == css('[data-cart-open]'))
+        wait.until(lambda _: browser.switch_to.active_element == css('.lib-cart'))
 
     browser.get(base+'signs/')
     width = browser.execute_script('return innerWidth')

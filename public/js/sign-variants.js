@@ -138,7 +138,7 @@
     count.textContent='Opening sign catalogâ€¦';list.replaceChildren();
     family.disabled=search.disabled=pin.disabled=true;
     try {
-      await Promise.all([window.fflate||import('/vendor/atlas/fflate.js'),window.BlockLabCatalog||import('/blocklab/catalog-runtime.js?v=native-vectors-1')]);
+      await Promise.all([window.fflate||import('/vendor/atlas/fflate.js'),window.BlockLabCatalog||import('/blocklab/catalog-runtime.js?v=native-vectors-2')]);
       const [manifest,module]=await Promise.all([BlockLabCatalog.load(),import('/js/catalog-drawing.js')]);
       if(token!==generation)return;
       plot=module.plot;

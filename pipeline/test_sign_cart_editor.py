@@ -60,7 +60,7 @@ def run(base, chrome):
             assert records() == [[by_code['R1-1']], [by_code['R1-1'], by_code['R2-1(35)']]]
             dialog.locator('[data-cart-clear]').click()
             dialog.locator('[data-cart-close]').click()
-            page.wait_for_function("() => document.activeElement.matches('[data-cart-open]')")
+            page.wait_for_function("() => document.activeElement.matches('[data-cart-open],.lib-cart')")
         browser.close()
 
 

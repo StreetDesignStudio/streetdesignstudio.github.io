@@ -3,13 +3,13 @@
   const root=document.getElementById('west-sources');
   if(!root)return;
   const $=s=>root.querySelector(s), params=new URLSearchParams(location.search);
-  root.innerHTML='<div class="eyebrow"><a href="/guides/">Standards</a> / Agency collections</div><h1>West Coast standards</h1>'+
-    '<p>Select a title for the source sheet. Filter by format, save drawings or match downloaded files to their source sheets.</p>'+
+  root.innerHTML='<div class="eyebrow"><a href="/guides/">Standards</a></div><h1>Agency standards</h1>'+
+    '<p>Standard plans, details and CAD files from state DOTs, cities and transit agencies in California, Washington and Oregon.</p>'+
     '<nav aria-label="Featured collections"></nav>'+
     '<div class="wc-filters"><label>Search by number or topic<input type="search" placeholder="Try curb ramps, signs or unitless"></label>'+
     '<label>State<select id="wc-state"><option value="">All states</option><option value="CA">California</option><option value="OR">Oregon</option><option value="WA">Washington</option></select></label>'+
     '<label>Agency<select id="wc-agency"></select></label><label>Collection<select id="wc-type"></select></label></div>'+
-    '<div class="wc-bar"><span role="status">Opening the index…</span><button type="button">Reset</button></div><div class="wc-results"></div><button class="wc-more" hidden>Show more</button>';
+    '<div class="wc-bar"><span role="status">Loading…</span><button type="button">Reset</button></div><div class="wc-results"></div><button class="wc-more" hidden>Show more</button>';
   const query=$('.wc-filters input[type=search]'), state=$('#wc-state'), agency=$('#wc-agency'), type=$('#wc-type'), status=$('[role=status]'), results=$('.wc-results'), more=$('.wc-more');
   const make=(tag,txt)=>Object.assign(document.createElement(tag),{textContent:txt});
   const link=(txt,url)=>Object.assign(make('a',txt),{href:url,target:'_blank',rel:'noopener noreferrer'});
@@ -145,7 +145,7 @@
   units.value=Object.hasOwn(unitOptions,params.get('units'))?params.get('units'):'';
   units.onchange=()=>filter();
   const exportDWGs=btn('Export DWG list',()=>downloadList(matches.filter(direct),'SDS-DWG-unit-review.csv'));
-  review.append(label,units,exportDWGs,make('small','Header values only. Confirm placement and a known dimension in the host drawing. CSV includes all filtered DWGs and available XYZ bases.'));
+  review.append(label,units,exportDWGs,make('small','Units come from each drawing header. Check a known dimension after inserting.'));
   tools.after(review);
   function filterUnits(subset){
     review.hidden=mode!=='dwg'&&mode!=='saved';

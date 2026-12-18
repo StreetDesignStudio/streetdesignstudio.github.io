@@ -75,8 +75,7 @@
       host.querySelector('.family-tabs').append(link);
     }
     host.querySelector('.source-note').textContent=selected==='markings'?
-      'Choose Edit block to create a custom DWG. The ZIP contains the original families.':
-      'BlockLab archive · These multi-visibility drawings predate the current individual catalog. Check the selected variant against the applicable standard before use.';
+      'Choose Edit block to make your own version.':'';
     const zip=host.querySelector('button');
     zip.textContent='Download all '+rows.length+' DWGs (ZIP)';
     download(zip,rows,true);
@@ -102,7 +101,7 @@
         if(viewer){
           const initial=matches.find(name=>normalize(name)===q)||matches[0]||row.states[0];
           card.append(info);dispose.push(viewer.mount(card,row,initial));
-        }else info.append(el('p','Preview unavailable. Reload to try again.'));
+        }else info.append(el('p','Could not load the preview. Reload to try again.'));
         const button=el('button',selected==='markings'?'Original DWG':'Download DWG'),status=el('small','');
         status.setAttribute('role','status');button.setAttribute('aria-label','Download DWG · '+row.title);
         action.append(button,status);download(button,[row],false);
@@ -128,7 +127,7 @@
       }
       if(!list.childElementCount)list.append(el('p','No matches in '+groups[selected]+'. Try a different collection or clear the search.'));
     }
-    const note=el('p','Switch states to preview a variant. Each DWG includes the entire family.');
+    const note=el('p','Each DWG holds the whole series.');
     note.className='plot-note';list.before(note);
     input.oninput=render;render();
     const requested=new URLSearchParams(location.search).get('edit');
@@ -138,5 +137,5 @@
       const gate=document.querySelector('#access');
       if(gate)gate.addEventListener('close',open,{once:true});else open();
     }
-  }catch{host.innerHTML='Family list unavailable. <a href="">Reload the collection</a>.'}
+  }catch{host.innerHTML='Could not load the list. <a href="">Reload</a>.'}
 })();

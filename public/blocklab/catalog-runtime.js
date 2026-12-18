@@ -4,7 +4,7 @@
 
   const manifestURL = '/data/blocklab-catalog.json';
   const fingerprint = /^[a-f0-9]{64}$/;
-  const designPlotsSha256 = '72b2038846ff74e09bf06e3a835fcb7a86ff2a09db7e0e405aad3744be374c52';
+  const designPlotsSha256 = 'cd8852f6a1ea75092606e2cde75048e46fb772e6596be4cbd8950eccf00792ff';
   const drawingCache = new Map();
   let catalog, byId, designPlots, renderer, rendererReady;
 
@@ -16,10 +16,19 @@
     return url;
   }
 
+  // Pages answers short bursts with 429 or 5xx. Wait and ask again before failing.
   async function request(url) {
-    const response = await fetch(url, {cache: 'no-cache'});
-    if (!response.ok) throw Error('Catalog request failed (' + response.status + '): ' + url.pathname);
-    return response;
+    let failure;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const response = await fetch(url, {cache: 'no-cache'});
+        if (response.ok) return response;
+        failure = Error('Catalog request failed (' + response.status + '): ' + url.pathname);
+        if (response.status !== 429 && response.status < 500) break;
+      } catch (error) { failure = error; }
+      await new Promise(done => setTimeout(done, 350 * 2 ** attempt));
+    }
+    throw failure;
   }
 
   async function load() {

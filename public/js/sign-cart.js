@@ -259,7 +259,7 @@
       if(i<t.records.length){
         const id=t.records[i],record=catalog?.get(id);cell.dataset.recordId=id;cell.title=record?.code||id;
         if(record?.preview){const image=el('img');image.src=base+record.preview;image.alt='';cell.append(image);}
-        cell.append(el('span',record?.code||(catalog?'Unavailable':'…')));
+        cell.append(el('span',record?.code||'…'));
       }else cell.setAttribute('aria-hidden','true');
       fragment.append(cell);
     }
@@ -290,7 +290,7 @@
       group.records.forEach(id=>{
         const r=catalog?.get(id),li=el('li');
         li.dataset.group=group.sheetId;li.dataset.recordId=id;
-        const description=r?describe(r):el('span',catalog?id+' · Drawing unavailable':'Loading drawing…');
+        const description=r?describe(r):el('span',catalog?'Removed from the catalog':'Loading…');
         if(!r&&catalog)li.className='cart-missing';
         const b=button('×','Remove '+(r?.code||id)+' from '+group.label);
         b.setAttribute('data-cart-remove',id);b.title='Remove';b.disabled=busy;
@@ -304,7 +304,7 @@
     if(pdf)pdf.disabled=download.disabled;
     if(dwg)dwg.disabled=download.disabled;
     const layoutFields=pick('data-legend-layout');if(layoutFields)layoutFields.disabled=busy;
-    if(missing)status.textContent='Remove unavailable drawings before exporting.';
+    if(missing)status.textContent='Remove signs that are no longer in the catalog, then export.';
     if(!persistent&&!status.textContent)status.textContent='Browser storage is unavailable. Your edits will only last on this page.';
   }
   function sync(updated){
@@ -358,11 +358,16 @@
     if(busy)return;
     try{await options();}
     catch{
-      status.textContent='Sign list unavailable. Check your connection and retry.';
+      status.textContent='Could not load the sign list. Check your connection and retry.';
       if(retry)retry.hidden=false;
       return;
     }
-    store(stored());
+    // Signs saved from an earlier catalog may no longer exist under that
+    // record. Drop them so the rest of the cart can still be exported.
+    const kept=stored().map(g=>({...g,records:g.records.filter(id=>catalog.has(id))}));
+    const gone=stored().reduce((n,g)=>n+g.records.length,0)-kept.reduce((n,g)=>n+g.records.length,0);
+    store(kept);
+    if(gone)status.textContent=gone+(gone===1?' saved sign is':' saved signs are')+' no longer in the catalog and '+(gone===1?'was':'were')+' removed. Add '+(gone===1?'it':'them')+' again from the library.';
   }
   async function importGroups(input,{mode='merge',open:openCart=true}={}){
     if(!['merge','replace'].includes(mode))throw Error('Choose merge or replace.');
