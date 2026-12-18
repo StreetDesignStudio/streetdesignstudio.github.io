@@ -10,7 +10,7 @@
     },
     "data/reference/bike-symbol-catalog-patch.json": {
       "before": null,
-      "after": "cc2435d1c339f8eb66adc9a3421873b6ecf8ff4b954beff4cddbf0845df3b8c5"
+      "after": "a88b4f806726e7d242d711f6d1790b227e4b0d715b53e0222ded02784da190c8"
     },
     "data/reference/library-nav-versions.json": {
       "before": "dc1fda3f8c91f62214633e6c54f6f45e664818d389cc09dec225d04eb65bce22",
@@ -190,5 +190,5 @@
       "source": "data/reference/bike-symbol-catalog-patch.json"
     }
   ],
-  "checksum": "6366eaa697d13f3d529e5a8ca948ffea0c884ccc0aa15574ee43ab6b9c333732"
+  "checksum": "c04f5ffeacb3f2024a9dac5c1a384ae33e94fb65aade1d1ada63eea9c198df4c"
 }

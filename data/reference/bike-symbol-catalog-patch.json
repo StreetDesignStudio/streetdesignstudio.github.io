@@ -31,6 +31,16 @@
           4.0742,
           5.9996
         ]
+      },
+      {
+        "pointer": "/blocks/1618/previewSha256",
+        "before": "62bde8629129e66734e3a845e3e9182fd7ec4349696e7f443231c51b5f753922",
+        "after": "bfd1da1be515eeea84716c389317a85cd5e4198b073bb1051a1c823b08213bbc"
+      },
+      {
+        "pointer": "/blocks/1620/previewSha256",
+        "before": "161ea31b8725ce53a8e40edd5de8dee35e1a84d60980a137584017d12963bab7",
+        "after": "cb42e75675d256c0157932fe37282e879b02141651c5134aca39b4c4ea009428"
       }
     ]
   }
