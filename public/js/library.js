@@ -10,15 +10,15 @@
   root.classList.add('library');
   root.classList.toggle('locked',locked());
   const css=document.createElement('link');
-  css.rel='stylesheet';css.href='/js/library.css?v=f62cfe79a916';document.head.append(css);
+  css.rel='stylesheet';css.href='/js/library.css?v=a309063a542e';document.head.append(css);
   const catalog=/^\/(signs|signals|markings)\/cad\//.test(path);
   const palettePath='/cad/tool-palettes/';
   const palette=path===palettePath;
   const active=path==='/signs/'&&params.get('legend')==='1'?'Legend creator':
-    palette||catalog&&params.get('palette')==='1'?'Tool Palettes':catalog||path.startsWith('/cad/')?'CAD blocks':
+    palette||catalog&&params.get('palette')==='1'?'Tool Palettes':path.startsWith('/cad/autolisp/')?'AutoLISP':catalog||path.startsWith('/cad/')?'CAD blocks':
     path.startsWith('/signs/')?'Signs':path==='/search/'?'Search':path==='/'?'':'Standards';
   const links=[['Standards','/guides/'],['Signs','/signs/'],['CAD blocks','/cad/'],
-    ['Tool Palettes',palettePath],['Legend creator','/signs/?legend=1'],['Search','/search/']];
+    ['Tool Palettes',palettePath],['AutoLISP','/cad/autolisp/'],['Legend creator','/signs/?legend=1'],['Search','/search/']];
   const glyphs={
     lisp:'M2 4H22V20H2ZM2 9H22M6 12L9 15L6 18M12 18H17',
     editor:'M15 5H3V21H19V13M9 12L18 3L21 6L12 15L8 16Z',
@@ -45,11 +45,11 @@
     next:'M9 5l7 7-7 7'
   };
   const icon=key=>`<svg class="lib-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key]}"/></svg>`;
-  const symbols=['book','signs','blocks','palette','legend','search'];
+  const symbols=['book','signs','blocks','palette','lisp','legend','search'];
   function headerLinks(){
     return links.map(([name,url],i)=>{
       const label=name==='Tool Palettes'?'<span class="lib-long">Tool </span>Palettes':name==='Legend creator'?'Legend<span class="lib-long"> creator</span>':
-        name==='CAD blocks'?'CAD<span class="lib-long"> blocks</span>':name;
+        name==='CAD blocks'?'CAD<span class="lib-long"> blocks</span>':name==='AutoLISP'?'<span class="lib-long">Auto</span>LISP':name;
       return `<a href="${url}" aria-label="${name}"${active===name?' aria-current="page"':''}>${icon(symbols[i])}<span>${label}</span></a>`;
     }).join('');
   }
@@ -93,19 +93,31 @@
   const west=['West Coast standards','/guides/?west=1','Search state and city plans, sign drawings and agency manuals.','west'];
   const design=['Design a sign','/signs/?editor=1','Choose a layout, edit the wording and export editable artwork.','editor'];
   const workspace=['CAD workspace','/blocklab/#catalog','Inspect native geometry and place blocks in a drawing.','workspace'];
+  // Same sections, names and order as the header tabs; three extra tools follow.
   const homeCards=[
     ['Standards','/guides/','Browse manuals, standard plans and detail sheets by topic or agency.','book'],
-    ['Sign library','/signs/','Look up a sign face, dimensions and governing sections.','signs'],
+    ['Signs','/signs/','Look up a sign face, dimensions and governing sections.','signs'],
     ['CAD blocks','/cad/','Download individual DWGs or complete drawing libraries.','blocks'],
+    palettes,lisp,
     ['Legend creator','/signs/?legend=1','Select signs and export a plan legend to DWG or PDF.','legend'],
-    palettes,dynamic,lisp,design,['Agency CAD','/guides/?west=1&files=dwg','Check the PDF, download the original DWG or DGN and verify its contents.','west']];
+    dynamic,design,['Agency CAD','/guides/?west=1&files=dwg','Check the PDF, download the original DWG or DGN and verify its contents.','west']];
+  // Equal entry points for the three states; each lists four of its agencies.
+  const states=[
+    ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
+    ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
+    ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
+  const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">Choose a state</h2><div>${
+    states.map(([name,url,agencies])=>`<div class="lib-state"><a class="lib-state-name" href="${url}">${icon('agency')}<strong>${name}</strong>${icon('next')}</a>`+
+      `<p>State DOT, cities and transit agencies.</p><nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')
+  }</div></section>`;
   const cadCards=[...categories,palettes,dynamic,lisp,workspace,design,
     ['Custom palette','/signs/cad/?palette=1','Select only the blocks you need for your AutoCAD palette.','custom']];
-  const refs=[['California MUTCD','/ca-mutcd/'],['Federal MUTCD','/mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['LADOT','/regions/ladot/'],['LA BOE','/regions/la-boe/']];
+  const refs=[['Federal MUTCD','/mutcd/'],['California MUTCD','/ca-mutcd/'],['Caltrans plans','/caltrans/standard-plans-2026/'],['WSDOT plans','/states/washington/wsdot/'],['ODOT plans','/states/oregon/odot/']];
   const shortcutIcons={
     '/signs/?import=1':'import','/blocklab/#catalog':'workspace','/cad/?dynamic=markings':'markings',
     '/markings/cad/?cart=1':'cart','/signs/':'signs','/ca-mutcd/':'manual','/mutcd/':'manual',
     '/caltrans/standard-plans-2026/':'drawing','/regions/ladot/':'agency','/regions/la-boe/':'agency',
+    '/states/washington/wsdot/':'drawing','/states/oregon/odot/':'drawing',
     '/guides/?west=1':'west','/regions/':'agency','/topics/':'topics','/details/':'detail','/markings/':'markings'
   };
   const choices=rows=>rows.map(([label,url])=>
@@ -179,12 +191,13 @@
       script.onerror=()=>{$('#families').textContent='Could not load the family list. Refresh to retry.'};
       document.head.append(script);return;
     }
-    pane.innerHTML=`<div class="eyebrow">West Coast &nbsp; / &nbsp; ${cad?'<a href="/">Design library</a>':'Street Design Studio'}</div>
+    pane.innerHTML=`<div class="eyebrow">${cad?'West Coast':'West Coast · California · Washington · Oregon'} &nbsp; / &nbsp; ${cad?'<a href="/">Design library</a>':'Street Design Studio'}</div>
       <h1>${cad?'CAD blocks':'Street design library'}</h1>
       <p class="lib-purpose">${cad?'Find a DWG, compare dynamic blocks or set up AutoCAD Tool Palettes.':'Check a design standard, find a traffic sign or prepare CAD files for a plan set.'}</p>
       <form action="/search/" role="search">${cad?'<input type="hidden" name="source" value="CAD">':''}
         <input type="search" name="q" required aria-label="${cad?'Find a CAD block':'Search library'}" placeholder="${cad?'Find signs, markings, signals or AutoLISP':'Search by code, drawing number or topic'}">
         <button>${icon('search')}Search</button></form>
+      ${cad?'':stateBand()}
       ${cards(cad?cadCards:homeCards)}
       <nav aria-label="Production shortcuts">
       ${choices(cad?[['Block editor','/blocklab/#catalog'],['Review block cart','/markings/cad/?cart=1'],['Browse sign faces','/signs/']]:
@@ -296,7 +309,7 @@
       pane.insertAdjacentHTML('afterbegin',streetscape());
       $('main').prepend(pane);
       document.title='West Coast standards | Street Design Studio';
-      const script=document.createElement('script');script.src='/js/west.js?v=174494e2d5ed';document.head.append(script);
+      const script=document.createElement('script');script.src='/js/west.js?v=e4b2a21ceeaa';document.head.append(script);
       return;
     }
     if(path==='/guides/'){
