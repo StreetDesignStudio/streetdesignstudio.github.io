@@ -5,7 +5,7 @@ const browser = await chromium.launch({executablePath: process.env.CHROME_BIN});
 const origin = 'https://streetdesignstudio.github.io';
 const caller = origin + '/signs/r1-1/?compare=1#official-r1-1';
 const editor = origin + '/blocklab/';
-const routes = ['/guides/','/signs/','/cad/','/cad/tool-palettes/','/signs/?legend=1','/search/'];
+const routes = ['/guides/','/signs/','/cad/','/cad/tool-palettes/','/cad/autolisp/','/signs/?legend=1','/search/'];
 try {
   const page = await browser.newPage();
   page.setDefaultTimeout(30000);

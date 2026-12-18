@@ -16,7 +16,10 @@
   const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
   const distinct=(rows,field)=>[...new Set(rows.map(r=>r[field]))].sort();
   let rows=[], matches=[], limit=40, place='';
-  const places={'San Francisco':'sf','Seattle':'sea','Bay Area':'bay','Oregon':'OR','Washington':'WA','Sign resources':'signs'};
+  // States first, then city shortcuts under their state, then the topic filter.
+  const placeGroups=[['States',{'California':'CA','Washington':'WA','Oregon':'OR'}],
+    ['Cities',{'Bay Area':'bay','San Francisco':'sf','Seattle':'sea','Portland':'pdx'}],['Topic',{'Sign resources':'signs'}]];
+  const places=Object.assign({},...placeGroups.map(g=>g[1]));
   const storage='sds-agency-set-v1';
   const hasCAD=r=>Boolean(r.cad?.sha256);
   const idFor=r=>r.cad?.sha256||JSON.stringify([r.agency,r.code,r.url]);
@@ -585,6 +588,7 @@
     if(place==='sf')return r.region==='sf'||r.agency==='San Francisco Public Utilities Commission';
     if(place==='signs')return r.category==='Sign drawing'||/\bsign(s|ing|age)?\b/i.test(r.title);
     if(place==='bay')return ['bay','sf'].includes(r.region);
+    if(place==='pdx')return r.state==='OR'&&/portland/i.test(r.agency)||r.agency==='PBOT';
     return !place||place===r.region||place===r.state;
   }
   function choose(){
@@ -641,7 +645,7 @@
   }
   function reset(next='',keepFormat=false){
     if(!keepFormat)mode='';
-    place=next;state.value=['OR','WA'].includes(place)?place:'';
+    place=next;state.value=['CA','OR','WA'].includes(place)?place:'';
     agency.value=query.value=type.value='';choose();filter();
   }
   async function load(){
@@ -663,8 +667,13 @@
       type.replaceChildren(new Option('All collections',''),...distinct(rows,'category').map(t=>new Option(t,t)));
       place=Object.values(places).includes(params.get('place'))?params.get('place'):'';
       state.value=params.get('state')||'';choose();agency.value=params.get('agency')||'';type.value=params.get('kind')||'';query.value=params.get('q')||'';
-      for(const [label,id] of Object.entries(places)){
-        const b=make('button',label);b.onclick=()=>reset(place===id?'':id,true);$('nav').append(b);
+      for(const [group,items] of placeGroups){
+        const set=make('span');set.className='wc-place-group';set.setAttribute('role','group');set.setAttribute('aria-label',group);
+        set.append(make('small',group));
+        for(const [label,id] of Object.entries(items)){
+          const b=make('button',label);b.onclick=()=>reset(place===id?'':id,true);set.append(b);
+        }
+        $('nav').append(set);
       }
       $('.wc-bar button').onclick=()=>reset();
       state.onchange=()=>{place='';agency.value='';choose();filter();};

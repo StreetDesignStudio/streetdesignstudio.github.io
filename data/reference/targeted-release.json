@@ -1,96 +1,52 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9a15745e565bac927ceb7a2c230bb94928a4e000",
-  "purpose": "Publish statewide West Coast (CA, WA, OR) Starlight pages, top-level States sidebar group, all-state /regions/ directory, and Pagefind reindex from public/js/west-index.json",
+  "baseline_commit": "6dc2cbfde3c113215ae4334c17ca091474aced4e",
+  "purpose": "Home page: equal California, Washington and Oregon entry cards; header tabs and home cards in one order with AutoLISP; West Coast catalog place chips grouped by state, city and topic",
   "changes": {
-    "astro.config.mjs": {
-      "before": "e27aa439f575fc1dd8d99d5a0b692682e11187e1feb9e835607308bb2e76c0e0",
-      "after": "7a6313488e4d8abb0df91257b5b08f41746d7cff20d39a83376d04bb9e2ca601"
+    "public/js/library.js": {
+      "before": "781dd71966575a4e0de3906595f5b8d43928f71e6aaa26db4a0147abd971ed83",
+      "after": "c9742c0ff6f2fb571e62377804ad931c8aada059fa0e2d90bb70aef863c6066a"
     },
-    "data/reference/pagefind-release.json": {
-      "before": "b1c44526d3faff5983a0f5ac67dc5752c42c0055e95cdbb652ab1587939ba2b8",
-      "after": "9e2bc4702b717cdba4de18f8a42ec216dd3364c024e2b4d0222ddc8c5eda331d"
+    "public/js/library.css": {
+      "before": "f62cfe79a916a25b251d94e90bce7a79a2d517926df9dd5b12b692c9af2aca47",
+      "after": "a309063a542e9e338d45b1a19e3b336f58eecc5fdd0eb3d4678c340d305a8cb0"
+    },
+    "public/js/west.js": {
+      "before": "174494e2d5edb1f6c080b5ac1bd14610a3f02858aed5d7ea647423f98b83d0e4",
+      "after": "e4b2a21ceeaa5951e34f2b5752ca17fd3758bfc62e8721ef567995abf236521d"
+    },
+    "public/blocklab/index.html": {
+      "before": "fe565c99ae74bdcefef869b3423968a525dabe012d8284c3ebd457d894bb9936",
+      "after": "ff25e31a213ee59f1cda9938892e61026ce95029ec6a6be82e62c6f797ce8560"
+    },
+    "data/reference/library-nav-versions.json": {
+      "before": "29878a90b5e45de9739aa0aadbfa7a862e5694f91df5bfb174ce52775314a7be",
+      "after": "9d2babbe7618bcae6ee6abeb693bc979601edddcdf82b34708807cea72cd00ca"
+    },
+    "pipeline/test_blocklab_nav.mjs": {
+      "before": "7ebf88cb96d077fbf71abca2f035f9f5e294acbaaede4624232b8fee7bd5863f",
+      "after": "539383f86e56eada51bc08659c8e6a3ede8996d20f5c8b0aa5018211fae38f6d"
     },
     "data/reference/targeted-release.json": {
-      "before": "da2e81fb233c29574d5de6b96d4374864626077657d958f4b75be2d7f6dd8aaf",
+      "before": "55c376d0809b3a1a2a1af2ba2d728dd393701851c9be9a3b51364359460ad37c",
       "after": "$manifest"
-    },
-    "pipeline/atlas_site.py": {
-      "before": "d7b29328ef374067618dcc97383304fc9045a6c94ce787684337a14d0afea7f2",
-      "after": "6ab699c9aca8056a230e06be4fae86355f87de477a9112fbbecc4ede3241fdcf"
-    },
-    "pipeline/build_state_pages.py": {
-      "before": null,
-      "after": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461"
-    },
-    "pipeline/check_links.py": {
-      "before": "c9330cd9a7a80374436e0cebf169a187bc3903e42b0b3b86a9480c2a00f2b147",
-      "after": "b303a2327f085a7467e247b0626f88c0d6c5422483bb5f97912d3789cab4cf68"
-    },
-    "pipeline/prepare_reference.py": {
-      "before": "ccb857e6d6e5d327c5e9a143d02e4a15d881fca19dd5764562a3643a9b150a02",
-      "after": "1020b536bdcaf01e32759559c7ef8989b40f2da391c01b710d89d73ade06b180"
-    },
-    "pipeline/search_catalog.py": {
-      "before": "93ce44fed4088d6e4d46e27d08ad9e257161e094bcabafb4537dbbe2737803fa",
-      "after": "4e7c61730bfed9efd70112ebc2cc6772cfeb3af4c0fc531e6c3e99858ea912df"
-    },
-    "pipeline/targeted_publish.py": {
-      "before": "366a94d673e121d2b43dd790241838cce583286b62a23d6a979c872963d46961",
-      "after": "282c103a6d37c276437f8ea95ff87a94f57e2241613ae4032cc86873214c35b9"
-    },
-    "pipeline/test_state_pages.py": {
-      "before": null,
-      "after": "97d2296f8faf3364440e7082ced030c166b869ce05da27a571e518a01bb54088"
-    },
-    "pipeline/test_state_pages_browser.mjs": {
-      "before": null,
-      "after": "5beae250a54de6dcf514196f0a30391a7407acce161f85053f7f231cc64c7d71"
-    },
-    "pipeline/test_targeted_publish.py": {
-      "before": "3a110fe0476cceb5cb400a121e654c18bee9b8f90d32e7157e2f4bcdb4117392",
-      "after": "6cab98c9a78987bbf0eb34dbb26bcc8b5c84028899abc14c08c46775e46f0079"
-    },
-    "public/css/state-pages.css": {
-      "before": null,
-      "after": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2"
-    },
-    "public/js/state-pages.js": {
-      "before": null,
-      "after": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386"
-    },
-    "src/components/Header.astro": {
-      "before": "342a1622d423d0c4179da1d836b343708c32a0f06a8d7197c7168c0000014a54",
-      "after": "1c18665f7b2e0e0424420fa32ad34d833a964bfa35ea49f092e71c75453658ee"
-    },
-    "src/content/docs/regions/index.md": {
-      "before": "e23fed5292abd64254103667fb0a7a67a6f77b429eb023973527c4b90b8931ab",
-      "after": "844b5f5699c3ba69e7a0e455d61907cff3c08d2c79a096e95f9142958e982b4f"
-    },
-    "src/lib/boe-navigation.ts": {
-      "before": "fcf54365e7c5d7941663dba29e8cc85cf4945b940bf77eac759891e87904ff06",
-      "after": "d12ab43707d36d36ee2f3f9133554fc6986faefeec133753a19fcf115a966067"
-    },
-    "src/lib/section-identity.ts": {
-      "before": "7339a17440715e8295109e8121c7e594a68206faf789814bca6d1e4184ec14aa",
-      "after": "3e0867996a6cb5042b08b7ee470de6604ca645875c5f44285695f6bdc855d6fb"
     }
-  },
-  "source_inputs": {
-    "public/js/west-index.json": "47514f7153040eaf6a4e048b98ca45d3c40c1fb3b32bf1a588c5e3f933cc1629"
   },
   "operations": [
     {
-      "type": "state_pages",
-      "expected_pages": 82,
-      "expected_records": 7498,
-      "minimum_sidebar_pages": 2500
+      "type": "copy_public",
+      "paths": [
+        "public/js/library.js",
+        "public/js/library.css",
+        "public/js/west.js",
+        "public/blocklab/index.html"
+      ]
     },
     {
-      "type": "reindex_pagefind",
-      "source": "data/reference/pagefind-release.json"
+      "type": "text_replacements",
+      "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "1bfe6d3dacd987dd910ce3e25c1075896ebc07b09e0d40293deadd7fc7bf4350"
+  "checksum": "913208a6ed815b104a1c23e38abcd80c0bc56df24797c275a962ad613d132df3"
 }
