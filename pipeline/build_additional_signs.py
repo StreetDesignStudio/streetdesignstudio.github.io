@@ -17,6 +17,8 @@ from PIL import Image
 from scipy import ndimage
 from matplotlib.path import Path as VectorPath
 from build_issued_block_faces import render_pixels, monochrome, isolate_issued_panel
+import svg_sign_faces
+import center_sign_legends
 
 CODES = """R1-2aP R1-2bP R1-2cP R1-3P R1-10P R2-5P R2-5aP R2-5bP R2-5cP
 R2-6P R2-6aP R3-5bP R3-5dP R3-5fP R3-5gP R3-9dP R9-11a R9-12
@@ -81,7 +83,20 @@ def build(converter, only=()):
               size = next((v for k,v in sizes_by_use.items() if ('Single Lane' in k or k=='Conventional Road') and re.match(r'\d+ x \d+', v or '')),
                         next(v for v in sizes_by_use.values() if re.match(r'\d+ x \d+', v or '')))
               w,h = map(int,re.findall(r'\d+',size)[:2])
-            if face.exists():
+            vector = None
+            if not face.exists() and code not in OUTLINED:
+                # The chart's own lines and curves where its paint order reads as monochrome fills and islands.
+                try:
+                    art = Path('public'+r['svg'])
+                    if w is None:
+                        _, (a, b, c, d) = svg_sign_faces.face_document(art)
+                        w,h = (30,round(30*(d-b)/(c-a),1)) if c-a>=d-b else (round(30*(c-a)/(d-b),1),30)
+                    vector, _ = svg_sign_faces.face_document(art, w, h, mirror=built in MIRRORED)
+                except ValueError:
+                    vector = None
+            if vector is not None:
+                ink = None
+            elif face.exists():
                 ink = np.asarray(Image.open(face).convert('L'))<128
             else:
                 pixels = render_pixels(Path('public'+r['svg']),1000)
@@ -96,21 +111,24 @@ def build(converter, only=()):
                     panel = plate
                 y,x = np.where(panel if panel is not None else ink)
                 ink = ink[y.min():y.max()+1,x.min():x.max()+1]
-            if built in MIRRORED:
+            if vector is not None:
+                doc = vector;doc.units=1
+            else:
+              if built in MIRRORED:
                 ink = ink[:,::-1]
-            height,width = ink.shape
-            if w is None:                                  # no published size: drawn 30 in on its long side
+              height,width = ink.shape
+              if w is None:                                  # no published size: drawn 30 in on its long side
                 w,h = (30,round(30*height/width,1)) if width>=height else (round(30*width/height,1),30)
-            doc = ezdxf.new('R2000');doc.units=1
-            curves = contourpy.contour_generator(z=np.pad(ink.astype(float),1),fill_type='OuterOffset')
-            polys,cuts = curves.filled(.5,2)
-            hatch=doc.modelspace().add_hatch(color=7)        # one solid fill; rings alternate by nesting (odd parity)
-            for poly,offsets in zip(polys,cuts):
+              doc = ezdxf.new('R2000');doc.units=1
+              curves = contourpy.contour_generator(z=np.pad(ink.astype(float),1),fill_type='OuterOffset')
+              polys,cuts = curves.filled(.5,2)
+              hatch=doc.modelspace().add_hatch(color=7)        # one solid fill; rings alternate by nesting (odd parity)
+              for poly,offsets in zip(polys,cuts):
                 for i,(a,b) in enumerate(zip(offsets,offsets[1:])):
                     points=[((px-.5)*w/width-w/2,h/2-(py-.5)*h/height) for px,py in poly[a:b]]
                     path=VectorPath(points);path.simplify_threshold=min(w/width,h/height)*1.2;loop=path.cleaned(simplify=True).vertices[:-1]
                     if len(loop)>3:hatch.paths.add_polyline_path([(round(x,3),round(y,3)) for x,y in loop[:-1]],is_closed=True,flags=int(i==0))
-            if not hatch.paths:doc.modelspace().delete_entity(hatch)
+              if not hatch.paths:doc.modelspace().delete_entity(hatch)
             dxf=Path(temp)/'sign.dxf';dwg=dxf.with_suffix('.dwg');doc.saveas(dxf)
             subprocess.run([converter,'-y','-o',str(dwg),str(dxf)],check=True,capture_output=True)
             pairs=list(zip(*[iter(dxf.read_text().splitlines())]*2));tags=[]
@@ -121,7 +139,11 @@ def build(converter, only=()):
             chart,code=code,built
             key='shs-'+code.lower();native=dwg.read_bytes()
             preview='/figs/cad-blocks/'+key+'.webp';file='individual/FHWA/'+code+'.dwg'
-            image=Image.fromarray(np.where(ink,0,255).astype('uint8'));image.thumbnail((320,320))
+            if ink is None:
+                long = max(w,h);size = (max(1,round(320*w/long)),max(1,round(320*h/long)))
+                image = center_sign_legends.render(doc,[-w/2,-h/2,w/2,h/2],size).convert('L')
+            else:
+                image=Image.fromarray(np.where(ink,0,255).astype('uint8'));image.thumbnail((320,320))
             buf=io.BytesIO();image.save(buf,'WEBP',lossless=True)
             archive.writestr(file,native);archive.writestr(preview[1:],buf.getvalue());archive.writestr('geometry/'+key+'.dxf.gz',geom)
             geometry[key]=dict(name=code,sha256=sha256(geom).hexdigest(),bytes=len(geom),entities=len(doc.modelspace()),bounds=[-w/2,-h/2,w/2,h/2])

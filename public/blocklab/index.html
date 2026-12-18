@@ -7210,7 +7210,9 @@ const nbStyle = { col: '#FFFFFF', aci: 7, lbl: 'WHITE (ACI 7)', hCol: '#3C9002',
 const createModal = document.getElementById('createModal'), guideModal = document.getElementById('guideModal');
 const verifyModal = document.getElementById('verifyModal'), aiAssistModal = document.getElementById('aiAssistModal');
 
-function circlePoly(cx, cy, r, segs = 24) {
+// Hatch boundary for a fill inside a true CIRCLE. The editor writes hatch loops as points, so the ring
+// uses enough sides that it stays within 0.01% of the radius of the circle (about 0.007 in on a 12 ft circle).
+function circlePoly(cx, cy, r, segs = Math.ceil(Math.PI / Math.acos(1 - 1e-4))) {
   const pts = [];
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;
@@ -7280,7 +7282,7 @@ function buildCustomSpecFromModal() {
       const r = Math.max(0.25, arrSpan / 2);
       if (addHatch) {
         hatchId = 'arr_hatch';
-        entities.push({ id: hatchId, type: 'HATCH', layer: '0', aci: hAci, hex: hCol, pattern: hPat, scale: hScale, angle: hAng, boundary: circlePoly(r, 0, r, 24) });
+        entities.push({ id: hatchId, type: 'HATCH', layer: '0', aci: hAci, hex: hCol, pattern: hPat, scale: hScale, angle: hAng, boundary: circlePoly(r, 0, r) });
         arrTargets.push(hatchId);
       }
       entities.push({ id: 'arr_item', type: 'CIRCLE', layer: '0', aci, hex: col, center: [r, 0], radius: r });
@@ -7368,7 +7370,7 @@ function buildCustomSpecFromModal() {
     let hatchId = null;
     if (addHatch) {
       hatchId = 'sym_hatch';
-      entities.push({ id: hatchId, type: 'HATCH', layer: '0', aci: hAci, hex: hCol, pattern: hPat, scale: hScale, angle: hAng, boundary: circlePoly(0, 0, r, 24) });
+      entities.push({ id: hatchId, type: 'HATCH', layer: '0', aci: hAci, hex: hCol, pattern: hPat, scale: hScale, angle: hAng, boundary: circlePoly(0, 0, r) });
       targets.push(hatchId);
     }
     entities.push({ id: 'sym_ring', type: 'CIRCLE', layer: '0', aci, hex: col, center: [0, 0], radius: r });
