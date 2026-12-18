@@ -34,27 +34,41 @@ TIMES = ['6 AM', '7 AM', '7:30 AM', '8 AM', '8:30 AM', '9 AM', '10 AM', '3 PM', 
 # Bands are [x0, y0, x1, y1] in face units. An element belongs to a band when its
 # bounding box lies inside. "text" is the official legend the band replaces.
 CONFIG = [
-    {'code': 'R7-2', 'file': 'R07-02', 'title': 'No Parking (Part-Time)', 'group': 'Parking', 'inner': 3, 'slots': [
+    {'code': 'R7-4a', 'file': 'R07-04A', 'title': 'No Stopping Any Time', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [],
+     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'both', 'single': 'R07-01'}]},
+    {'code': 'R7-1', 'file': 'R07-01', 'title': 'No Parking Any Time', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [],
+     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'left', 'both': 'R07-04A'}]},
+    {'code': 'R7-2', 'file': 'R07-02', 'title': 'No Parking (Part-Time)', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [
         {'id': 'from', 'label': 'From', 'band': [60, 830, 805, 1000], 'text': '8:30 AM', 'options': TIMES},
         {'id': 'to', 'label': 'To', 'band': [60, 1030, 805, 1200], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}]},
-    {'code': 'R7-2a', 'file': 'R07-02A', 'title': 'No Parking (Part-Time) with arrow', 'group': 'Parking', 'inner': 3, 'slots': [
+    {'code': 'R7-2a', 'file': 'R07-02A', 'title': 'No Parking (Part-Time) with arrow', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [
         {'id': 'from', 'label': 'From', 'band': [60, 660, 805, 830], 'text': '8:30 AM', 'options': TIMES},
         {'id': 'to', 'label': 'To', 'band': [60, 850, 805, 1020], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}],
      'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'right'}]},
-    {'code': 'R7-1', 'file': 'R07-01', 'title': 'No Parking Any Time', 'group': 'Parking', 'inner': 3, 'slots': [],
-     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'left'}]},
-    {'code': 'R7-5', 'file': 'R07-05', 'title': 'Parking Permitted (Time Limit)', 'group': 'Parking', 'inner': 3, 'slots': [
-        {'id': 'hours', 'label': 'Hours', 'band': [60, 130, 805, 300], 'text': 'ONE', 'options': ['ONE', 'TWO', 'THREE', 'FOUR']},
-        {'id': 'unit', 'label': 'Unit', 'band': [60, 420, 805, 590], 'text': 'HOUR', 'options': ['HOUR', 'HOURS']}]},
-    {'code': 'R7-108', 'file': 'R07-108', 'title': 'Parking Allowed (Time Limit, Part-Time)', 'group': 'Parking', 'slots': [
+    {'code': 'R7-4', 'file': 'R07-04', 'title': 'No Standing Any Time', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [],
+     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'both', 'single': 'R07-01'}]},
+    {'code': 'R7-6', 'file': 'R07-06', 'title': 'No Parking Loading Zone', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 1242]},
+    {'code': 'R7-3', 'file': 'R07-03', 'title': 'No Parking Except Sundays and Holidays', 'group': 'No parking and no stopping', 'inner': 3, 'slots': [],
+     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'both', 'single': 'R07-01'}]},
+    {'code': 'R7-107', 'file': 'R07-107', 'title': 'No Parking Bus Stop', 'group': 'No parking and no stopping', 'slots': [],
+     'inner_box': [54, 54, 810, 1242],
+     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'right'}]},
+    {'code': 'R7-9', 'file': 'R07-09', 'title': 'No Parking Bike Lane', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 1242]},
+    {'code': 'R7-9a', 'file': 'R07-09A', 'title': 'No Parking Bike Lane (symbol)', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 1242]},
+    {'code': 'R8-3', 'file': 'R08-03', 'title': 'No Parking (symbol)', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [27, 27, 837, 837]},
+    {'code': 'R7-201aP', 'file': 'R07-201AP', 'title': 'Tow-Away Zone (plaque)', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 378]},
+    {'code': 'R7-201P', 'file': 'R07-201P', 'title': 'Tow-Away Zone (symbol plaque)', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 378]},
+    {'code': 'R7-202P', 'file': 'R07-202P', 'title': 'This Side of Sign (plaque)', 'group': 'No parking and no stopping', 'slots': [], 'inner_box': [54, 54, 810, 378]},
+    {'code': 'R7-108', 'file': 'R07-108', 'title': 'Parking Allowed (Time Limit, Part-Time)', 'group': 'Parking allowed', 'slots': [
         {'id': 'limit', 'label': 'Hour limit', 'band': [60, 100, 245, 420], 'text': '2', 'options': ['1', '2', '3', '4'],
          'limits': [60, 245]},
         {'id': 'from', 'label': 'From', 'band': [60, 580, 805, 750], 'text': '8:30 AM', 'options': TIMES},
         {'id': 'to', 'label': 'To', 'band': [60, 815, 805, 985], 'text': 'TO 5:30 PM', 'options': TIMES, 'prefix': 'TO '}],
      'inner_box': [54, 54, 810, 1242]},
-    {'code': 'R7-107', 'file': 'R07-107', 'title': 'No Parking Bus Stop', 'group': 'Parking', 'slots': [],
-     'inner_box': [54, 54, 810, 1242],
-     'arrows': [{'id': 'arrow', 'band': [140, 1030, 720, 1200], 'axis': 432, 'official': 'right'}]},
+    {'code': 'R7-5', 'file': 'R07-05', 'title': 'Parking Permitted (Time Limit)', 'group': 'Parking allowed', 'inner': 3, 'slots': [
+        {'id': 'hours', 'label': 'Hours', 'band': [60, 130, 805, 300], 'text': 'ONE', 'options': ['ONE', 'TWO', 'THREE', 'FOUR']},
+        {'id': 'unit', 'label': 'Unit', 'band': [60, 420, 805, 590], 'text': 'HOUR', 'options': ['HOUR', 'HOURS']}]},
+    {'code': 'R7-8', 'file': 'R07-08', 'title': 'Reserved Parking (accessible)', 'group': 'Parking allowed', 'slots': [], 'inner_box': [54, 54, 810, 1242]},
     {'code': 'R2-1', 'file': 'R02-01', 'title': 'Speed Limit', 'group': 'Speed', 'inner': 3, 'slots': [
         {'id': 'speed', 'label': 'Speed (mph)', 'band': [100, 1380, 2060, 2300], 'text': '50',
          'options': [str(n) for n in range(15, 75, 5)]}]},
@@ -278,10 +292,32 @@ def build():
                 raise SystemExit(spec['code'] + ': arrow not found')
             used.update(members)
             box = [min(rows[i]['box'][0] for i in members), max(rows[i]['box'][2] for i in members)]
-            arrows.append({'id': arrow['id'], 'label': arrow.get('label', 'Arrow'), 'axis': arrow['axis'],
-                           'official': arrow['official'], 'carries': arrow.get('carries', []), 'span': box,
-                           'svg': ''.join(markup(rows[i]) for i in members),
-                           'loops': [l for i in members for l in loops(rows[i]['shape'])]})
+            own = {'span': box, 'svg': ''.join(markup(rows[i]) for i in members),
+                   'loops': [l for i in members for l in loops(rows[i]['shape'])]}
+            entry = {'id': arrow['id'], 'label': arrow.get('label', 'Arrow'), 'axis': arrow['axis'],
+                     'official': arrow['official'], 'carries': arrow.get('carries', []), **own}
+            donor = arrow.get('both') or arrow.get('single')
+            if donor:
+                # The other official arrow of the same sign family: same band,
+                # same color and same height on its own official face.
+                other, _ = shapes(donor)
+                picks = [r for i, r in enumerate(other) if i > 3 and inside(r['box'], arrow['band'])]
+                mine = [rows[i] for i in members]
+                if (not picks or {r['fill'] for r in picks} != {r['fill'] for r in mine}
+                        or abs(min(r['box'][1] for r in picks) - min(r['box'][1] for r in mine)) > .5
+                        or abs(max(r['box'][3] for r in picks) - max(r['box'][3] for r in mine)) > .5):
+                    raise SystemExit(spec['code'] + ': ' + donor + ' arrow does not match')
+                alt = {'span': [min(r['box'][0] for r in picks), max(r['box'][2] for r in picks)],
+                       'svg': ''.join(markup(r) for r in picks),
+                       'loops': [l for r in picks for l in loops(r['shape'])]}
+                if arrow.get('both'):
+                    entry['both'] = alt
+                else:  # this face shows the two-way arrow; the one-way arrow comes from the donor
+                    entry.update(alt)
+                    entry['both'] = own
+                    entry['official'] = 'left'
+                    entry['default'] = 'both'
+            arrows.append(entry)
         # Guide signs: when an arrow moves to the other side its legend starts
         # where the arrow started, as the official D1-2 second line shows. A
         # left arrow keeps the gap measured on the official left-arrow line.
