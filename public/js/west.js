@@ -139,9 +139,12 @@
     if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status+
       (q.headlessInspection.decoder?' · '+q.headlessInspection.decoder:'')));
     if(q.layers?.length)box.append(make('small','Layers · '+q.layers.join(' · ')));
+    const browser=q.browser;
+    if(browser)box.append(make('small','SDS browser · preview '+browser.preview+' · export '+browser.export+
+      ' · download match '+browser.downloadMatch));
     const native=q.nativeAutoCAD;
     if(native)box.append(make('small','Native AutoCAD · insertion '+native.insertion+' · plot '+native.plot+
-      ' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip));
+      (native.scaleCheck?' · scale '+native.scaleCheck:'')+' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip));
     const entities=Object.entries(q.entityTypes||{});
     if(entities.length){
       const types=make('details','');
@@ -681,7 +684,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=4fa16b797644'),
+        fetch('/js/west-index.json?v=46a9bb67b580'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')
