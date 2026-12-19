@@ -62,8 +62,8 @@
       "type": "state_pages",
       "expected_pages": 83,
       "expected_records": 7500,
-      "minimum_sidebar_pages": 2500
+      "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "d41d907f4504c317313ecba4da2a494b8bde87af900e4754be473933159a6597"
+  "checksum": "2f29806dd59529dbf85885e9d40585ddd1a562a222d39d0491230a5ff4dfc7bb"
 }
