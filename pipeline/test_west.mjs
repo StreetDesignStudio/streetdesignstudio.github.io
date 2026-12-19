@@ -48,6 +48,39 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.members?.length===1).length,
   rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length],
   [7498,3185,85,9,1145,373,371,246,14]);
+const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
+const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
+const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
+const archiveNativeFormats=r=>{
+  const found=new Set((Array.isArray(r.cad?.nativeFormats)?r.cad.nativeFormats:[])
+    .map(x=>String(x).toUpperCase()).filter(x=>['DWG','DGN'].includes(x)));
+  for(const entry of r.members||[])for(const name of entry.member||[]){
+    const match=String(name).match(/\.([^.]+)$/);
+    if(match&&['DWG','DGN'].includes(match[1].toUpperCase()))found.add(match[1].toUpperCase());
+  }
+  const note=String(r.cad?.note||''),evidence=[r.title,note].filter(Boolean).join(' · ');
+  if(dgnOnlyNote(r))return new Set(['DGN']);
+  if(mixedCadNote(r)){found.add('DWG');found.add('DGN')}
+  else if(/\b(?:one|\d+)\s+DWGs?\b/i.test(evidence))found.add('DWG');
+  return found;
+};
+const wsdotDgnOnly=wsdotArchives.filter(dgnOnlyNote);
+const wsdotMixed=wsdotArchives.filter(mixedCadNote);
+assert.deepEqual([wsdotDgnOnly.length,wsdotMixed.length,wsdotDgnOnly.length+wsdotMixed.length],[87,284,371]);
+assert.ok(wsdotDgnOnly.every(r=>r.cad.version==='DGN V8'&&!r.members?.length&&!r.keywords.includes('DWG')));
+assert.ok(wsdotMixed.every(r=>r.keywords.includes('DWG')&&r.keywords.includes('DGN')));
+const zipArchives=rows.filter(r=>r.cad?.format==='ZIP');
+const archiveClass=r=>[...archiveNativeFormats(r)].sort().join('+')||'unknown';
+assert.deepEqual([
+  zipArchives.length,
+  zipArchives.filter(r=>archiveClass(r)==='DGN+DWG').length,
+  zipArchives.filter(r=>archiveClass(r)==='DGN').length,
+  zipArchives.filter(r=>archiveClass(r)==='DWG').length,
+  zipArchives.filter(r=>archiveClass(r)==='unknown').length,
+],[392,284,87,21,0],'all ZIP containers must have explicit native-format evidence');
+const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
+assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
+assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
 for(const code of ['C-7','C-85.10-00','M-3.10-04']){
   const rec=rows.find(r=>r.agency==='WSDOT'&&r.code===code);
   assert.ok(rec&&!rec.cad,'WSDOT excluded/misrouted plan must remain unpaired: '+code);
@@ -271,10 +304,11 @@ try{
   await count(imported.length);
   const signList=await download(reviewButton,reviewFile);
   assert.equal(signList.split('\r\n').length,imported.length+1);
+  assert.ok(signList.split('\r\n')[0].includes('"Container format","Native formats"'));
   for(const r of imported){
     const line=signList.split('\r\n').find(x=>x.includes(r.cad.sha256));
     assert.ok(line&&line.includes(new URL(r.cad.url,base).href)&&line.includes(r.url)&&
-      line.includes('"DWG","SDS"')&&line.includes('"1","Inches"'));
+      line.includes('"DWG","DWG","SDS"')&&line.includes('"1","Inches"'));
   }
   await units.selectOption('unchecked');await count(0);
   await click('Reset');await click('DWG files');
@@ -331,7 +365,7 @@ try{
   await click('Washington');
   await count(risks.filter(r=>r.state==='WA').length);
   if(!risks.some(r=>r.state==='WA'))assert.ok(await reviewButton.isDisabled());
-  await click('DWG archives');
+  await click('CAD archives');
   assert.ok(await units.isHidden());assert.ok(!params().has('units'));
   await click('Reset');await click('DGN files');
   await card.first().getByRole('button',{name:'Save',exact:true}).click();
@@ -431,11 +465,38 @@ try{
   const rvssSet=card.first().locator('.wc-sheets');
   assert.equal(await rvssSet.locator('summary').innerText(),'Drawing 1 of 14 · RVSS Appendix F BMP set · View set');
   await fit(320);await fit(390);await fit(1440);await click('Reset');
-  await click('Washington');await click('DWG archives');await agency.selectOption('WSDOT');await count(371);
+  await click('Washington');await click('CAD archives');await agency.selectOption('WSDOT');await count(371);
+  assert.equal(params().get('files'),'zip');
+  const mixedArchive=wsdotArchives.find(r=>r.code==='A-10.10-00');
+  const dgnArchive=wsdotArchives.find(r=>r.code==='A-40.20-05');
+  await click('DWG archives');await count(284);
   await search.fill('A-10.10-00');await count(1);
-  assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG ZIP ↗');
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
   assert.equal(await card.first().locator('.wc-archive summary').innerText(),'1 indexed DWGs in ZIP · Find a sheet');
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await search.fill('A-40.20-05');await count(0);
+  await click('DGN archives');await count(1);
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DGN ZIP ↗');
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  await search.fill('');await count(371);
+  await search.fill('A-10.10-00');await count(1);
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
   await fit(320);await fit(390);await fit(1440);await click('Reset');
+  const sanDiegoArchive=rows.find(r=>r.agency==='San Diego'&&r.code==='DS-3181D');
+  await agency.selectOption('San Diego');await click('DWG archives');await search.fill('DS-3181D');await count(1);
+  assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG ZIP ↗');
+  await card.first().getByRole('button',{name:'Save',exact:true}).click();
+  const archiveCSV=await download(page.getByRole('button',{name:'Export all saved'}),'SDS-agency-drawings.csv');
+  const archiveLines=archiveCSV.split('\r\n');
+  assert.ok(archiveLines[0].includes('"Container format","Native formats"'));
+  for(const [record,fields] of [[mixedArchive,'"ZIP","DWG + DGN","Agency"'],[dgnArchive,'"ZIP","DGN","Agency"'],[sanDiegoArchive,'"ZIP","DWG","Agency"']]){
+    const line=archiveLines.find(value=>value.includes(record.cad.sha256));
+    assert.ok(line?.includes(fields),record.agency+' '+record.code+' native-format CSV fields');
+  }
+  await page.evaluate(()=>localStorage.removeItem('sds-agency-set-v1'));
+  await page.reload();await card.first().waitFor();
+  assert.equal(await page.getByRole('button',{name:'Saved (0)',exact:true}).count(),1);
+  await click('Reset');
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
@@ -561,7 +622,7 @@ try{
   await count(bayFeet.length);assert.equal(await rwhCard.count(),1);
   assert.equal(await rwhCard.locator('a.wc-download').getAttribute('href'),rwhCad.url);
   await click('Reset');await click('San Francisco');
-  await click('DWG archives');
+  await click('CAD archives');
   await count(sf.filter(r=>r.cad?.format==='ZIP').length);
   assert.equal(params().get('files'),'zip');
   await page.reload();await card.first().waitFor();
@@ -745,3 +806,4 @@ try{
   assert.deepEqual(external,[]);
   console.log('PASS West Coast',rows.length,'records, retry, pagination, agency filters, Seattle 616, San José, URL restore, source links, 320/360/1440 px');
 }finally{await browser.close();}
+

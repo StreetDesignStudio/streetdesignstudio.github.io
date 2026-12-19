@@ -24,7 +24,7 @@
   const hasCAD=r=>Boolean(r.cad?.sha256);
   const idFor=r=>r.cad?.sha256||JSON.stringify([r.agency,r.code,r.url]);
   const btn=(label,fn)=>Object.assign(make('button',label),{type:'button',onclick:fn});
-  let saved=new Set(), mode=['dwg','zip','dgn','saved'].includes(params.get('files'))?params.get('files'):'';
+  let saved=new Set(), mode=['dwg','zip','zip-dwg','zip-dgn','dgn','saved'].includes(params.get('files'))?params.get('files'):'';
   try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'));}catch{}
   const tools=make('div','');tools.className='wc-set';
   const report=make('output','');
@@ -39,6 +39,30 @@
   const absolute=url=>url?new URL(url,location.href).href:'';
   // Header values describe the file only. Never apply an automatic scale factor.
   const direct=r=>hasCAD(r)&&r.cad.format==='DWG';
+  // ZIP is the container, not its native CAD format. Prefer an explicit
+  // inventory when present, then use exact member extensions and the agency's
+  // retained archive note. Do not turn an unopened ZIP into DWG evidence.
+  function nativeFormats(r){
+    const found=new Set((Array.isArray(r.cad?.nativeFormats)?r.cad.nativeFormats:[])
+      .map(x=>String(x).toUpperCase()).filter(x=>['DWG','DGN'].includes(x)));
+    if(['DWG','DGN'].includes(r.cad?.format))found.add(r.cad.format);
+    for(const entry of r.members||[])for(const name of entry.member||[]){
+      const match=String(name).match(/\.([^.]+)$/);if(match&&['DWG','DGN'].includes(match[1].toUpperCase()))found.add(match[1].toUpperCase());
+    }
+    const note=String(r.cad?.note||''),evidence=[r.title,note].filter(Boolean).join(' · ');
+    if(/\bDGN\s+only\s*\(no\s+DWG\)/i.test(note))return new Set(['DGN']);
+    if(/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(note)){found.add('DWG');found.add('DGN')}
+    else if(/\b(?:one|\d+)\s+DWGs?\b/i.test(evidence))found.add('DWG');
+    return found;
+  }
+  const archiveHas=(r,format)=>hasCAD(r)&&r.cad.format==='ZIP'&&nativeFormats(r).has(format);
+  const modeMatch=(r,next)=>next==='dwg'?direct(r):next==='dgn'?hasCAD(r)&&r.cad.format==='DGN':
+    next==='zip'?hasCAD(r)&&r.cad.format==='ZIP':next==='zip-dwg'?archiveHas(r,'DWG'):
+      next==='zip-dgn'?archiveHas(r,'DGN'):false;
+  function archiveDownloadLabel(r){
+    const formats=nativeFormats(r);
+    return formats.has('DWG')&&formats.has('DGN')?'DWG + DGN ZIP ↗':formats.has('DWG')?'DWG ZIP ↗':formats.has('DGN')?'DGN ZIP ↗':'CAD ZIP ↗';
+  }
   const unitKey=c=>c?.format!=='DWG'?'':c.insunits===0?'unitless':
     c.insunits===1?'inches':c.insunits===2?'feet':'unchecked';
   const unitNames={unitless:'Unitless',inches:'Inches',feet:'Feet',unchecked:'Unchecked'};
@@ -123,18 +147,20 @@
     el.append(box);
   }
   function downloadList(records,filename){
-    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Format','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
-      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
+    const lines=[['Agency','Detail','Title','Edition','CAD file','Sheet','Agency index','SHA-256','Size in bytes','Version','Notes','Container format','Native formats','Provider','Source record','Collection','State','Sheet SHA-256','Sheet bytes','INSUNITS','Declared units','Scale check','Sheet set in order','Design guide','INSBASE X','INSBASE Y','INSBASE Z','Insertion base check','Archive member','Member SHA-256','Member bytes','Working DXF check'],
+      ...records.map(r=>[r.agency,r.code,r.title,r.edition,absolute(r.archive?.cad.url||r.cad?.url),r.pdf||(r.format==='PDF'?r.url:''),r.sourceUrl,r.archive?.cad.sha256||r.cad?.sha256,r.archive?.cad.bytes||r.cad?.bytes,r.cad?.version,r.cad?.note,r.archive?'ZIP member':r.cad?.format,[...nativeFormats(r)].join(' + '),r.cad?(r.cad.sds?'SDS':'Agency'):'',r.url,r.category,r.state,r.sheetHash,r.sheetBytes,r.cad?.insunits,unitLabel(r.cad),unitNote(r.cad),companions.get(r)?.map(x=>x.code).join(' / '),r.guide,
         ...(hasBase(r.cad)?r.cad.insbase:['','','']),direct(r)?baseLabel(r.cad):'',
         r.member?.join(' / '),r.archive?r.cad.sha256:'',r.archive?r.cad.bytes:'',r.cad?.exportHold||r.cad?.hatchNote])];
     const q=v=>typeof v==='number'&&Number.isFinite(v)?'"'+v+'"':'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
-  const zip=btn('DWG archives',()=>toggleMode('zip'));
+  const zip=btn('CAD archives',()=>toggleMode('zip'));
+  const zipDWG=btn('DWG archives',()=>toggleMode('zip-dwg'));
+  const zipDGN=btn('DGN archives',()=>toggleMode('zip-dgn'));
   const dgn=btn('DGN files',()=>toggleMode('dgn'));
   const csv=btn('Export all saved',()=>downloadList(rows.filter(r=>saved.has(idFor(r))),'SDS-agency-drawings.csv'));
-  tools.append(only,zip,dgn,basket,csv,report);
+  tools.append(only,zip,zipDWG,zipDGN,dgn,basket,csv,report);
   root.querySelector('.wc-bar').before(tools);
   // Filter actual header values, never words such as “feet” in a sheet title.
   const review=make('div',''),label=make('label','DWG checks'),units=make('select','');
@@ -521,12 +547,12 @@
   };
 
   function updateFormats(scoped){
-    for(const [format,control,label] of [['DWG',only,'DWG files'],['ZIP',zip,'DWG archives'],['DGN',dgn,'DGN files']]){
-      const n=scoped.filter(r=>hasCAD(r)&&r.cad.format===format).length;
+    for(const [next,control,label] of [['dwg',only,'DWG files'],['zip',zip,'CAD archives'],['zip-dwg',zipDWG,'DWG archives'],['zip-dgn',zipDGN,'DGN archives'],['dgn',dgn,'DGN files']]){
+      const n=scoped.filter(r=>modeMatch(r,next)).length;
       control.textContent=label+' ('+n+')';
       control.setAttribute('aria-label',label);
       control.setAttribute('aria-description',n+' in this selection');
-      control.setAttribute('aria-pressed',String(mode===format.toLowerCase()));
+      control.setAttribute('aria-pressed',String(mode===next));
     }
   }
   function updateSet(){
@@ -549,7 +575,7 @@
   function cadActions(r,body,actions){
     const c=r.cad;
     const officialLegend=r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH';
-    const dwg=link(officialLegend?'Open official DWG ↗':c.sds?'SDS sign DWG ↗':c.format==='ZIP'?'DWG ZIP ↗':c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
+    const dwg=link(officialLegend?'Open official DWG ↗':c.sds?'SDS sign DWG ↗':c.format==='ZIP'?archiveDownloadLabel(r):c.format+' ↗',c.url);dwg.className='wc-download';actions.prepend(dwg);
     const pdf=r.pdf||(r.format==='PDF'?r.url:null);
     if(pdf&&r.url!==pdf)actions.append(link('PDF sheet ↗',pdf));
     if(r.category==='CAD archive'){
@@ -635,7 +661,7 @@
     const rank=norm(query.value);
     const scoped=rows.filter(r=>inPlace(r)&&(!state.value||r.state===state.value)&&(!agency.value||agency.value===r.agency)&&(!type.value||type.value===r.category)&&words.every(w=>r.key.includes(w)));
     updateFormats(scoped);updateSet();
-    matches=filterUnits(scoped.filter(r=>!mode||(mode==='saved'?saved.has(idFor(r)):hasCAD(r)&&r.cad.format===mode.toUpperCase())));
+    matches=filterUnits(scoped.filter(r=>!mode||(mode==='saved'?saved.has(idFor(r)):modeMatch(r,mode))));
     if(rank)matches.sort((a,b)=>Number(norm(b.code)===rank)-Number(norm(a.code)===rank));
     results.replaceChildren();limit=40;draw();
     for(const b of root.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(places[b.textContent]===place));
@@ -686,3 +712,4 @@
   }
   load();
 })();
+
