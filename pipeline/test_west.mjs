@@ -38,7 +38,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7507,'record coverage changed');
+assert.equal(rows.length,7508,'record coverage changed');
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
@@ -46,8 +46,9 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   baseRows.filter(r=>r.state==='WA'&&r.cad?.format==='ZIP').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.members?.length===1).length,
-  rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length],
-  [7498,3185,85,9,1145,373,371,246,14]);
+  rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length,
+  rows.filter(r=>r.agency==='City of Beaverton').length],
+  [7499,3185,85,9,1146,373,371,246,14,297]);
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -88,6 +89,36 @@ for(const code of ['C-7','C-85.10-00','M-3.10-04']){
 const spokaneRows=rows.filter(r=>r.agency==='City of Spokane');
 assert.equal(spokaneRows.length,1);
 assert.ok(!spokaneRows[0].cad,'Spokane WAF-blocked assets must remain unlinked');
+const beaverton4070=rows.find(r=>r.agency==='City of Beaverton'&&r.code==='4070');
+assert.ok(beaverton4070,'Beaverton 4070 missing');
+assert.deepEqual([
+  beaverton4070.title,beaverton4070.format,beaverton4070.url,beaverton4070.pdf,
+  beaverton4070.sheetHash,beaverton4070.sheetBytes,beaverton4070.cad.format,
+  beaverton4070.cad.url,beaverton4070.cad.sha256,beaverton4070.cad.bytes,
+  beaverton4070.cad.version,beaverton4070.cad.insunits,beaverton4070.cad.insbase
+],[
+  'Tree Crown Observations and Corrections','PDF',
+  'https://content.civicplus.com/api/assets/32fbf79d-f97c-43d9-bb40-ea3d0ed7a70b',
+  'https://content.civicplus.com/api/assets/32fbf79d-f97c-43d9-bb40-ea3d0ed7a70b',
+  'a15d812c27a9aa63e74af6a297cd5ced0f15e293177999a4f2ad74cf11aff786',302996,'DWG',
+  'https://content.civicplus.com/api/assets/402d4c99-5eed-453d-be32-fc26483ec5c0',
+  '8e5264529bd2fe1ccad732f3c4b6e89d407072deeac37125ba9ce543261a7e91',353945,'AC1032',2,[0,0,0]
+]);
+const beaverton4070QA=beaverton4070.cad.qa;
+assert.deepEqual([beaverton4070QA.profile,beaverton4070QA.entityRecords,beaverton4070QA.layerCount,
+  beaverton4070QA.embeddedPreviewStatus,beaverton4070QA.headlessInspection.status,
+  beaverton4070QA.headlessInspection.decoder],
+  ['beaverton-4070-v1',592,5,'NOT OBSERVED','PASS_NON_NATIVE','SDS pinned LibreDWG browser WASM']);
+assert.deepEqual(beaverton4070QA.layers,['0','DET-DIM','DET-OBJ','DET-TEXT','Defpoints']);
+assert.deepEqual(beaverton4070QA.textAgreement,{
+  title:'TREE CROWN OBSERVATIONS AND CORRECTIONS',code:'4070',date:'SEPT 2024',scale:'SCALE: NONE',matchesPdf:true
+});
+assert.equal(Object.values(beaverton4070QA.entityTypes).reduce((a,b)=>a+b,0),592);
+assert.deepEqual(beaverton4070QA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+assert.ok(beaverton4070.contextNote.includes('re-downloaded on December 19, 2026')&&
+  beaverton4070.contextNote.includes('Browser preview/export')&&beaverton4070.contextNote.includes('NOT RUN'));
+assert.ok(beaverton4070.cad.exportHold.startsWith('Working DXF withheld.'));
+assert.ok(!Object.hasOwn(beaverton4070QA,'embeddedPreview'));
 const desMoinesExpected={
   'DM.E2.2':{
     title:'Regulatory and Warning Sign Installations',pdf:'cc16ae3020356384f046515fe32d3943b421ade7f206c681b73578d0291fedb7',pdfBytes:260763,
@@ -464,6 +495,19 @@ try{
   await units.selectOption('');await search.fill('BMP 4.4.1.a');await count(1);
   const rvssSet=card.first().locator('.wc-sheets');
   assert.equal(await rvssSet.locator('summary').innerText(),'Drawing 1 of 14 · RVSS Appendix F BMP set · View set');
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await click('Oregon');await agency.selectOption('City of Beaverton');await count(297);
+  await search.fill('4070');await count(1);
+  const beaverton4070Card=card.first(),beaverton4070Panel=beaverton4070Card.locator('.wc-cad-qa');
+  const beaverton4070Summary=beaverton4070Panel.locator(':scope > summary');
+  assert.equal(await beaverton4070Summary.innerText(),'Stored DWG inspection · 592 entity records');
+  await beaverton4070Summary.click();
+  const beaverton4070Text=await beaverton4070Panel.innerText();
+  assert.ok(beaverton4070Text.includes('Embedded preview · NOT OBSERVED'));
+  assert.ok(beaverton4070Text.includes('Headless inspection · PASS_NON_NATIVE · SDS pinned LibreDWG browser WASM'));
+  assert.ok(beaverton4070Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  assert.ok(beaverton4070Text.includes('Layers · 0 · DET-DIM · DET-OBJ · DET-TEXT · Defpoints'));
+  assert.ok((await beaverton4070Card.innerText()).includes('Browser preview/export and native AutoCAD insertion'));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   await click('Washington');await click('CAD archives');await agency.selectOption('WSDOT');await count(371);
   assert.equal(params().get('files'),'zip');

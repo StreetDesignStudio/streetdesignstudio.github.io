@@ -91,7 +91,7 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7498)
+        self.assertEqual(self.model['total_records'], 7499)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 58)
@@ -99,7 +99,7 @@ class StatePagesTests(unittest.TestCase):
         self.assertEqual(by_code['WA']['agency_count'], 13)
         self.assertEqual(by_code['WA']['record_count'], 3185)
         self.assertEqual(by_code['OR']['agency_count'], 7)
-        self.assertEqual(by_code['OR']['record_count'], 1410)
+        self.assertEqual(by_code['OR']['record_count'], 1411)
         self.assertEqual(self.model['total_agencies'], 78)
         self.assertEqual(self.model['total_pages'], 82)
 
@@ -208,7 +208,7 @@ class StatePagesTests(unittest.TestCase):
 
             result = bsp.publish_targeted(ROOT, dist, write)
             self.assertEqual(result['pages_written'], 82)
-            self.assertEqual(result['total_records'], 7498)
+            self.assertEqual(result['total_records'], 7499)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
