@@ -123,18 +123,22 @@
   }
   function showCadQA(el,r){
     const q=r?.cad?.qa;
-    if(q?.profile!=='des-moines-section-e-v1')return;
+    if(!q?.profile)return;
     const box=make('details','');
     box.className='wc-archive wc-cad-qa';
-    box.append(make('summary','Stored DWG inspection · '+q.modelRecords+' model records'));
+    const records=q.modelRecords??q.entityRecords;
+    box.append(make('summary','Stored DWG inspection'+(Number.isFinite(records)?' · '+records+(q.modelRecords!==undefined?' model records':' entity records'):'')));
     if(r.cad.exportHold)box.append(make('strong',r.cad.exportHold));
     const preview=q.embeddedPreview;
     if(preview)box.append(make('small','Embedded preview · '+preview.width+' × '+preview.height+' '+preview.format+
       ' · '+preview.bytes.toLocaleString('en-US')+' bytes · '+(preview.nonblank?'nonblank':'blank')),make('code',preview.sha256));
+    else if(q.embeddedPreviewStatus)box.append(make('small','Embedded preview · '+q.embeddedPreviewStatus));
     const layouts=Object.entries(q.paperLayouts||{}).map(([name,types])=>name+' · '+
       (Object.entries(types).map(([type,count])=>type+' '+count).join(', ')||'no inventoried paper records'));
     if(layouts.length)box.append(make('small','Paper layouts · '+layouts.join(' / ')));
-    if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status));
+    if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status+
+      (q.headlessInspection.decoder?' · '+q.headlessInspection.decoder:'')));
+    if(q.layers?.length)box.append(make('small','Layers · '+q.layers.join(' · ')));
     const native=q.nativeAutoCAD;
     if(native)box.append(make('small','Native AutoCAD · insertion '+native.insertion+' · plot '+native.plot+
       ' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip));
@@ -677,7 +681,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=47514f715304'),
+        fetch('/js/west-index.json?v=227e1b0e1585'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')

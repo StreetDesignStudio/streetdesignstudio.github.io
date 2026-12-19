@@ -1,42 +1,69 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "cffc6aac6d116a12b7583a580658f2e3b8272aee",
-  "purpose": "Separate ZIP containers from native DWG and DGN member formats in the West Coast CAD library",
+  "baseline_commit": "f78cbe77457872512efda2530122d56820a13f75",
+  "purpose": "Release the verified City of Beaverton standard drawing 4070 PDF/DWG pair with stored non-native geometry evidence, explicit preview/export/native gates, and the current archive-format classifier intact",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "ecbaf7262ba519de457e15e2ae86ed2c74ae7241fea69ae28cb8d9c93dc70c5a",
-      "after": "6fb3ac5dbafcbb63786307af5d626729c3ee00d46fc830ea13cf99f09d96c462"
+      "before": "6fb3ac5dbafcbb63786307af5d626729c3ee00d46fc830ea13cf99f09d96c462",
+      "after": "f10ce99c4ca3cd5bcd50ba63cb231b9db0fcd8671b08fc0077f61e85746d1f7e"
     },
     "data/reference/targeted-release.json": {
-      "before": "97edeb986bc75f6edd2e3244448911c40431854254bd26d689991eabbca5fac1",
+      "before": "5b7ad74cde04433ba6f473c64959f3a166becde3f1674ad6eafeba1a479be64c",
       "after": "$manifest"
     },
+    "pipeline/test_state_pages.py": {
+      "before": "97d2296f8faf3364440e7082ced030c166b869ce05da27a571e518a01bb54088",
+      "after": "c025867784c10ac8c5547398454310e5feb1e4ca0e66e3ac8d9becf59013a45a"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "6cab98c9a78987bbf0eb34dbb26bcc8b5c84028899abc14c08c46775e46f0079",
+      "after": "c20691a037513aec5caa329b1ac6ec17e87a771bddf9c24286877c01137b2ac9"
+    },
     "pipeline/test_west.mjs": {
-      "before": "ca67766a92c2fbb04cbbb5ae6658a249599a03e302bd25c1825ba67c6f31d4fe",
-      "after": "93df166733a1e8d447120f0e1630ddfea4f5432ebb33392694292ce392155d67"
+      "before": "93df166733a1e8d447120f0e1630ddfea4f5432ebb33392694292ce392155d67",
+      "after": "7c55261e450b92e2778544d0a47a6f8417fb9f40518c6a40d5effa653fef6d4f"
     },
     "public/js/library.js": {
-      "before": "cc53bfa9d82ec116c73db484367be508b064bde1d0a6a6b7f52136467154785a",
-      "after": "97a5c85b331ed63a1897a410ef7421236919a5a0fc23b8b4a20badbcd3eb2826"
+      "before": "97a5c85b331ed63a1897a410ef7421236919a5a0fc23b8b4a20badbcd3eb2826",
+      "after": "d622e8804ef11f84adb85a42f68ad3505f2f7e2437a9750be60f8882222687cc"
+    },
+    "public/js/west-index.json": {
+      "before": "47514f7153040eaf6a4e048b98ca45d3c40c1fb3b32bf1a588c5e3f933cc1629",
+      "after": "227e1b0e1585ef2d8f6edf662aeb3de85564723625059d851fa6941006320fcc"
     },
     "public/js/west.js": {
-      "before": "184e14d5b7d6374b65cf671101ab0ee4993d6d9bdb9cb8424998ed14780fe092",
-      "after": "f2faa2ca39d033f5c36989a34d3db18390eff7300d8dff3a19cdfb9ca090a398"
+      "before": "f2faa2ca39d033f5c36989a34d3db18390eff7300d8dff3a19cdfb9ca090a398",
+      "after": "9db70a91b981fd37d4b058abd3e3b3d3e4cba32f6f7a317d72245bc2ce37076c"
     }
+  },
+  "source_inputs": {
+    "pipeline/build_state_pages.py": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
+        "public/js/west-index.json",
         "public/js/west.js"
       ]
     },
     {
       "type": "text_replacements",
       "source": "data/reference/library-nav-versions.json"
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 82,
+      "expected_records": 7499,
+      "minimum_sidebar_pages": 2500
     }
   ],
-  "checksum": "048afd1945a70663558fd8d8b8092fd988f009c3fdb41366b3284e47fb6d95c7"
+  "checksum": "e0923d643cff9ae5b6cdd3fc882ec30b625ca41ac9823b0ee420a1366e88dfc0"
 }
