@@ -1,10 +1,9 @@
-"""Build the official-sign editor templates from FHWA 2024 SHS vector faces.
+"""Build official-sign editor templates from pinned publisher vectors.
 
 python pipeline/build_official_sign_templates.py
 
-Inputs: data/reference/shs-2024-faces/*.svg, copied unmodified from the pinned
-whizy76/mutcd-svg mirror of the FHWA 2024 Standard Highway Signs graphics, and
-public/js/sign-alphabets.json (FHWA Standard Alphabets).
+Inputs: the pinned FHWA 2024 SHS faces, the exact vector crops generated from
+the pinned Caltrans PDFs, and public/js/sign-alphabets.json.
 Output: public/js/sign-official.json.
 
 Nothing here is drawn by hand. Each face keeps its official border, radius,
@@ -24,6 +23,8 @@ from svgelements import SVG, Shape, Path as SvgPath, Move, Close, Line, CubicBez
 
 ROOT = Path(__file__).resolve().parents[1]
 FACES = ROOT / 'data/reference/shs-2024-faces'
+CALTRANS_FACES = ROOT / 'data/reference/caltrans-sign-faces'
+CALTRANS_SOURCES = CALTRANS_FACES / 'sources.json'
 OUT = ROOT / 'public/js/sign-official.json'
 MIRROR = 'whizy76/mutcd-svg@e471f83eb6ec5cc00a78ff96d94f2194926ed71c'
 UNITS = 72  # SHS vector faces are drawn at 72 units per inch.
@@ -87,10 +88,32 @@ CONFIG = [
          'options': ['St', 'Ave', 'Blvd', 'Dr', 'Rd', 'Pl', 'Ln', 'Way', 'Ct']}]},
 ]
 
+CALTRANS_TITLES = {
+    'R26K(CA)': 'Tow-Away No Parking',
+    'R26L(CA)': 'Tow-Away No Stopping Any Time',
+    'R30C(CA)': 'No Parking 2 AM to 6 AM Except by Permit',
+    'R30D(CA)': 'Citywide No Parking 2 AM to 6 AM Except by Permit',
+    'R30E(CA)': 'No Parking with Double Arrow',
+    'R30F(CA)': 'No Stopping School Days',
+}
 
-def shapes(code):
+
+def caltrans_config():
+    """Fixed faces with native vector Caltrans sheets; exclusions stay explicit."""
+    sources = json.loads(CALTRANS_SOURCES.read_text())['sources']
+    if set(CALTRANS_TITLES) != {source['code'] for source in sources}:
+        raise SystemExit('Caltrans face manifest does not match the bounded template set')
+    return [{
+        'code': source['code'], 'file': source['file'], 'directory': CALTRANS_FACES,
+        'title': CALTRANS_TITLES[source['code']], 'group': 'California curb signs',
+        'inner_box': [0, 0, source['width'] * UNITS, source['height'] * UNITS],
+        'slots': [], 'sourceMeta': source,
+    } for source in sources]
+
+
+def shapes(code, directory=FACES):
     """Return lxml shape elements with computed fill and bbox, in document order."""
-    path = FACES / (code + '.svg')
+    path = directory / (code + '.svg')
     parsed = [e for e in SVG.parse(str(path), reify=True).elements()
               if isinstance(e, Shape) and not isinstance(e, SVG)]
     tree = etree.parse(str(path))
@@ -220,8 +243,12 @@ def fit(glyphs, text, letters):
 def build():
     letters = json.loads((ROOT / 'public/js/sign-alphabets.json').read_text())['series']
     templates = []
-    for spec in CONFIG:
-        rows, view = shapes(spec['file'])
+    # Keep curb restrictions together in the chooser; speed and guide signs
+    # remain after both national and California parking groups.
+    split = next(i for i, spec in enumerate(CONFIG) if spec['group'] == 'Speed')
+    specs = CONFIG[:split] + caltrans_config() + CONFIG[split:]
+    for spec in specs:
+        rows, view = shapes(spec['file'], spec.get('directory', FACES))
         w, h = view[2] / UNITS, view[3] / UNITS
         inner = rows[spec['inner']]['box'] if 'inner' in spec else spec['inner_box']
         used, slots, arrows = set(), [], []
@@ -350,14 +377,29 @@ def build():
         art = [{'fill': r['fill'], 'loops': loops(r['shape'])} for i, r in enumerate(rows) if i not in used]
         stretch = spec['group'] in ('Guide', 'Street name')
         shapes_ = [{'fill': r['fill'], 'd': absolute(r['shape'])} for i, r in enumerate(rows) if i not in used] if stretch else None
+        ca = spec.get('sourceMeta')
+        layout = ('Caltrans sign specification' if ca else 'FHWA 2024 SHS layout')
         templates.append({'code': spec['code'], 'title': spec['title'], 'group': spec['group'],
                           'w': round(w, 3), 'h': round(h, 3), 'viewBox': view, 'units': UNITS,
                           'fixed': fixed, 'shapes': shapes_, 'art': art, 'slots': slots, 'arrows': arrows,
                           'stretch': spec['group'] in ('Guide', 'Street name'),
-                          'source': 'FHWA 2024 Standard Highway Signs, ' + spec['code'],
-                          'page': '/signs/' + spec['code'].lower() + '/'})
-    data = {'source': 'FHWA 2024 Standard Highway Signs vector faces via ' + MIRROR,
-            'method': 'Fixed artwork unchanged. Variable legend measured from the official paths it replaces.',
+                          'authority': 'Caltrans' if ca else 'FHWA',
+                          'jurisdiction': 'California' if ca else 'United States',
+                          'kindLabel': ('CA MUTCD ' if ca else 'MUTCD ') + spec['code'],
+                          'layoutLabel': layout,
+                          'faceLabel': 'Caltrans face' if ca else 'SHS face',
+                          'letteringLabel': 'Caltrans fixed legend' if ca else 'SHS legend',
+                          'drawingPrefix': 'CA' if ca else 'SHS',
+                          'source': ('Caltrans sign specification, %s, %s' % (spec['code'], ca['date'])
+                                     if ca else 'FHWA 2024 Standard Highway Signs, ' + spec['code']),
+                          'sourceUrl': ca['url'] if ca else None,
+                          'sourceSha256': ca['sha256'] if ca else None,
+                          'page': ca['url'] if ca else '/signs/' + spec['code'].lower() + '/',
+                          'sourceLinkLabel': 'Caltrans PDF' if ca else 'Catalog page'})
+    data = {'source': 'Pinned FHWA 2024 SHS and Caltrans sign-specification vector faces',
+            'sources': [{'authority': 'FHWA', 'detail': '2024 Standard Highway Signs vector faces via ' + MIRROR},
+                        {'authority': 'Caltrans', 'detail': 'Pinned PDFs and hashes in data/reference/caltrans-sign-faces/sources.json'}],
+            'method': 'Fixed artwork unchanged. Variable legends are measured from the official paths they replace.',
             'templates': templates}
     OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n')
     # Keep the editor's cache token on this exact file.

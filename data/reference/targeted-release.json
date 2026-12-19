@@ -1,46 +1,109 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "bce9d5780c444982433f7180a4271b52a545496f",
-  "purpose": "Expose all 13 exact ACCWP GI archive members, including the GI-6B DWG hidden behind the agency index's GI-5 mislink, while preserving archive-format classification and Beaverton 4070 evidence",
+  "baseline_commit": "b8c414f38fe676ff1d62f32edc8dc095b59808b4",
+  "purpose": "Release six exact vector-backed Caltrans curb-regulation sign faces with agency-correct provenance, fixed-template export, and explicit exclusions for raster or dimension-conflicted sheets",
   "changes": {
+    ".github/workflows/deploy.yml": {
+      "before": "879089d8a524eed13e5ed1237348657d612e13203fb63f6890d17c94cda61cae",
+      "after": "073720c274bd47542ae44f7fe6b0bbd9a6f1113ebcdbdb142ca4b9b75198659d"
+    },
+    "data/reference/caltrans-sign-faces/R26K.svg": {
+      "before": null,
+      "after": "dde17af705f3da95b4047ce978892336175e82ebbfc81bc507ee3e96fa4d6728"
+    },
+    "data/reference/caltrans-sign-faces/R26L.svg": {
+      "before": null,
+      "after": "3ca0d7b75b4e1ce5eeeb2d45c326b64a3c7e8e789266e50f76536741175eecdf"
+    },
+    "data/reference/caltrans-sign-faces/R30C.svg": {
+      "before": null,
+      "after": "38a7460f4689936ca8d7bb8280b21d04d99afb2066eb83f14db00ee8ab92e65a"
+    },
+    "data/reference/caltrans-sign-faces/R30D.svg": {
+      "before": null,
+      "after": "e5599722e28a4b88ff1b65ad3f82cee09ee7d27645d2cd7d417a9a31d1b55db6"
+    },
+    "data/reference/caltrans-sign-faces/R30E.svg": {
+      "before": null,
+      "after": "bc4ccca0f2d762abd73b7f4db47750719498ccb8f3770c6b14b9cf24be9c35b8"
+    },
+    "data/reference/caltrans-sign-faces/R30F.svg": {
+      "before": null,
+      "after": "817d428e8d5c02f2e0aeda5896dbe39441edd58816e6412a1f769de8325281b3"
+    },
+    "data/reference/caltrans-sign-faces/f0019032-r30e-a11y.pdf": {
+      "before": null,
+      "after": "3a0895ffa93f2f22ef6576342180ca811aec5e6233f74fa1b1bcf7e1b5a5723c"
+    },
+    "data/reference/caltrans-sign-faces/r26k-a11y.pdf": {
+      "before": null,
+      "after": "bbe05d1891f3cc21b0417148f5895b72a9b434731239aef492ff4dfb7ec48720"
+    },
+    "data/reference/caltrans-sign-faces/r26l-a11y.pdf": {
+      "before": null,
+      "after": "1936ca6abe4c12b385090ae57973c4172bfdd65b633b926d7ea7ea6b803abff4"
+    },
+    "data/reference/caltrans-sign-faces/r30c-a11y.pdf": {
+      "before": null,
+      "after": "5b6313d18963482dea7eeb367dc0c3ed6e7265064053b80239b9c03f5fb4ad0e"
+    },
+    "data/reference/caltrans-sign-faces/r30d-a11y.pdf": {
+      "before": null,
+      "after": "08e85d5383dfe02dcafa6a6f5e71859b58be7fc23ed49c80c305192454a5d56f"
+    },
+    "data/reference/caltrans-sign-faces/r30f-a11y.pdf": {
+      "before": null,
+      "after": "ec43d2d7d0b0152433f85ba1892f28aac1b9aba33ee5d3b1db9bc875c007f530"
+    },
+    "data/reference/caltrans-sign-faces/sources.json": {
+      "before": null,
+      "after": "0097b209aa680c161434c484f4f604a8c25a0286733de93f94b57607c284f0dc"
+    },
     "data/reference/library-nav-versions.json": {
-      "before": "f10ce99c4ca3cd5bcd50ba63cb231b9db0fcd8671b08fc0077f61e85746d1f7e",
-      "after": "cf795188ac9211aeb692d40c2d9fc7b72d275677f4ea49d6d791e37819f461e7"
+      "before": "cf795188ac9211aeb692d40c2d9fc7b72d275677f4ea49d6d791e37819f461e7",
+      "after": "c046ef13a64736315a8c1bf44ddd34f8395dc9b2394c86c544ea87eac36c53c4"
     },
     "data/reference/targeted-release.json": {
-      "before": "cd244a9e65aede15c11a5ad341ef0200ce745e370462cbe84c5b75777a302f3f",
+      "before": "7c15d38bf057b27d79754243ad0944b6b68697139b18dad278a400baf60bcc25",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "ea60b10032c7cac7550dcbd0a59c9c4cfe4f839a5576a106cbea8551c8b2c14d",
-      "after": "dcd2a7237a3662873323629039e44eadd570256610fd337a773b1845103f780a"
+    "pipeline/build_caltrans_sign_faces.py": {
+      "before": null,
+      "after": "f8195c089a52e6b396f8ddcff226fa224086423570872b2eb195ea574ee4b37d"
+    },
+    "pipeline/build_official_sign_templates.py": {
+      "before": "c70a21a7df708bba5f8415ba20bec01a03db6c03ef9a39394b1d1545b900c3cc",
+      "after": "480faf33984e9ff9a32ff9b138d6e647e5060fbd7a5fea8b75f79a9cc5d5a47d"
+    },
+    "pipeline/test_caltrans_sign_faces.py": {
+      "before": null,
+      "after": "8822bbba705c7d2ab7a3e65cf778e3f9d5bc7911ef13ea2c90d4755dc341198f"
+    },
+    "pipeline/test_sign_editor.mjs": {
+      "before": "93221d4e852746210b78a707a551619919505cff5c7c51f8dae5fb7c61dcd774",
+      "after": "ef404f6b192fc54d4d3af8dbb1a2b74a1303170e8a5d91fe5b8b1aa20102a550"
     },
     "public/js/library.js": {
-      "before": "d622e8804ef11f84adb85a42f68ad3505f2f7e2437a9750be60f8882222687cc",
-      "after": "6ab81313346a974879b669a5aa0f84d37827359269bb13ad33cd8667c2f4a0e9"
+      "before": "6ab81313346a974879b669a5aa0f84d37827359269bb13ad33cd8667c2f4a0e9",
+      "after": "08298d0bd3f680cc3e16d0d1a36e1dfe98159a9569d540360465f4e6e6c035c4"
     },
-    "public/js/west-index.json": {
-      "before": "227e1b0e1585ef2d8f6edf662aeb3de85564723625059d851fa6941006320fcc",
-      "after": "4fa16b79764459c19d6cca04d98f731ad45f69b0e3637e5c5b818173e5c6b81f"
+    "public/js/sign-editor.js": {
+      "before": "69b338bbf07da6d2933ff884920663d2eadf23392dbb900f07b643147fec1143",
+      "after": "836f0a3c97b73ec2ac28bdec7759f898d20ab3fcfd18ccaacc92df408f214b4c"
     },
-    "public/js/west.js": {
-      "before": "9db70a91b981fd37d4b058abd3e3b3d3e4cba32f6f7a317d72245bc2ce37076c",
-      "after": "91a44fa070745e747b981a70895b636ae358c01e15ca883976271a94a4a34ceb"
+    "public/js/sign-official.json": {
+      "before": "aa0e2605b054b99c859df4b640bb30b65e8759ae9213fa829fd04e33f6850855",
+      "after": "2b51deec0c7ddc2d58b722e0a46315abbff7a4e94fa68606b3fadb752a03f2b2"
     }
-  },
-  "source_inputs": {
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-index.json",
-        "public/js/west.js"
+        "public/js/sign-editor.js",
+        "public/js/sign-official.json"
       ]
     },
     {
@@ -48,5 +111,5 @@
       "source": "data/reference/library-nav-versions.json"
     }
   ],
-  "checksum": "ab463c814c861285068d3bd2b8a7a9a62b4581c8a10c4f7c2daddfb052caa97e"
+  "checksum": "b2bd9a73e283786c71aa9cbb44594604e7dc2424707d2b4f257b0bf7e608b1e5"
 }
