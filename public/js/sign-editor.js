@@ -1,5 +1,5 @@
-// Official mode starts from FHWA 2024 SHS faces (sign-official.json) and only
-// changes their variable legend. Custom mode is a labeled non-standard panel.
+// Official mode starts from pinned publisher faces (sign-official.json) and
+// changes only an explicitly variable legend. Custom mode is non-standard.
 // This editor never changes a catalog record or its CAD geometry.
 (() => {
   const trigger=document.querySelector('[data-sign-editor]');
@@ -45,7 +45,7 @@
   let officialSet={},officialFailed=false,officialLoad=null;
   const officialBox=field('official');
   function fetchOfficial(){
-    officialLoad??=fetch('/js/sign-official.json?v=aa0e2605b054').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+    officialLoad??=fetch('/js/sign-official.json?v=2b51deec0c7d').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
       if(!Array.isArray(data.templates)||!data.templates.length)throw Error();
       const groups=new Map();
       for(const t of data.templates){
@@ -179,8 +179,8 @@
       select.onchange=render;
       label.append(select);officialBox.append(label);
     }
-    field('kind').textContent='MUTCD '+t.code;
-    field('source').href=t.page;field('source').textContent='Catalog page';
+    field('kind').textContent=t.kindLabel;
+    field('source').href=t.page;field('source').textContent=t.sourceLinkLabel;
     render();
   }
   const measure=document.createElement('canvas').getContext('2d');
@@ -300,7 +300,7 @@
     const w=(W+delta)/units,h=H/units;
     const svg=svgEl('svg',{viewBox:'0 0 '+(W+delta)+' '+H,width:w+'in',height:h+'in',role:'img',
       'aria-label':t.code+' '+t.title+'. '+t.slots.map(s=>laid[s.id].value).join(' ')});
-    svg.append(svgEl('title',{}));svg.lastChild.textContent=t.code+' · FHWA 2024 SHS layout';
+    svg.append(svgEl('title',{}));svg.lastChild.textContent=t.code+' · '+t.layoutLabel;
     if(delta){
       // Lengthen the official face: every vertex right of the center line moves
       // by delta, so panel, border and divider grow while their ends keep shape.
@@ -347,7 +347,8 @@
     for(const piece of t.art)for(const loop of piece.loops)art.push(move(loop,t.stretch?delta:0));
     for(const {arrow,flip,shift,loops} of arrowPlacements)for(const loop of loops)
       art.push(loop.map((v,i)=>i%2?v:(flip?2*arrow.axis-v:v)+shift));
-    design={code:t.code,w,h,rows,radius:0,inset:0,official:true,art:art.map(loop=>loop.map(v=>v/units)),
+    design={code:t.code,w,h,rows,radius:0,inset:0,official:true,layoutLabel:t.layoutLabel,drawingPrefix:t.drawingPrefix,
+      art:art.map(loop=>loop.map(v=>v/units)),
       svg:new XMLSerializer().serializeToString(svg),name:'SDS-'+t.code+'-'+t.slots.map(s=>laid[s.id].value).join('-').replace(/[^A-Za-z0-9]+/g,'-').slice(0,48)};
     draft.width=String(w);draft.height=String(h);
     if(!busy)status.textContent='';
@@ -548,7 +549,7 @@
       return collection.map((entry,i)=>{
         activate(i);
         if(!design)throw Error('Panel '+(i+1)+': '+stage.textContent);
-        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  '+(design.official?'SHS '+design.code:'CUSTOM')};
+        return {...design,label:(i+1)+'. '+entry.name+'  QTY '+entry.quantity+'  '+design.w+' x '+design.h+' IN  '+(design.official?design.drawingPrefix+' '+design.code:'CUSTOM')};
       });
     }finally{
       staging=false;
@@ -670,8 +671,8 @@
       const t=officialSet[entry.type];
       if(t){
         rows.push([entry.name,t.code+' '+t.title,t.slots.map(slot=>s.values[slot.id]).join(' / '),+s.width,+s.height,entry.quantity,
-          round(each),round(each*entry.quantity),'SHS face',[...new Set(t.slots.map(slot=>'FHWA '+slot.series+' '+slot.cap+' in'))].join('; ')||'SHS legend',
-          t.source,'FHWA 2024 SHS layout']);
+          round(each),round(each*entry.quantity),t.faceLabel,[...new Set(t.slots.map(slot=>'FHWA '+slot.series+' '+slot.cap+' in'))].join('; ')||t.letteringLabel,
+          t.source,t.layoutLabel]);
         count+=entry.quantity;total+=each*entry.quantity;
         continue;
       }
@@ -828,7 +829,7 @@
       'body{margin:.45in;font:11pt Arial;color:#00242e;print-color-adjust:exact}svg{display:block;margin:.2in 0;outline:.5pt solid #bbb}'+
       'div{width:1in;height:5pt;border:1pt solid currentColor;border-top:0;box-sizing:border-box}';
     doc.head.append(css);
-    const kind=design.official?'FHWA 2024 SHS layout '+design.code:'Custom panel · not an SHS layout';
+    const kind=design.official?design.layoutLabel+' '+design.code:'Custom panel · not an SHS layout';
     doc.title='SDS sign proof · '+kind;
     const svg=doc.importNode(stage.querySelector('svg'),true);
     svg.setAttribute('width',w/ratio+'in');svg.setAttribute('height',h/ratio+'in');
@@ -845,7 +846,7 @@
     if(dialog.open||document.getElementById('access'))return;
     dialog.showModal();
     if(!Object.keys(officialSet).length){
-      stage.textContent='Loading FHWA sign layouts…';
+      stage.textContent='Loading standard sign layouts…';
       await fetchOfficial();
       if(officialFailed)status.textContent='Standard signs did not load. Reopen to retry.';
       const first=type.querySelector('optgroup option');

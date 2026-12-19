@@ -59,6 +59,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_library_shell.mjs
           python pipeline/test_family_plots_exact.py
           python pipeline/test_svg_sign_faces.py
+          python pipeline/test_caltrans_sign_faces.py
           python -m py_compile pipeline/search_embeddings.py pipeline/test_search_embeddings.py pipeline/blocklab_design_vectors.py pipeline/blocklab_catalog.py pipeline/blocklab_legacy_assets.py pipeline/test_blocklab_catalog_parity.py pipeline/test_blocklab_catalog_parity_browser.py pipeline/test_catalog_vector_previews_browser.py
       - name: Install focused HTML and pinned search dependencies
         if: github.event_name != 'pull_request' && inputs.full_build != true

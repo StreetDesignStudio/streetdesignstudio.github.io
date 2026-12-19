@@ -1,0 +1,99 @@
+{
+  "authority": "California Department of Transportation",
+  "scope": "Fixed vector-backed California curb signs only. R30B(CA), raster-only sheets, and signs without individual specifications are intentionally excluded.",
+  "conversion": "Each face is an explicit allowlist of original vector objects from the pinned one-page Caltrans PDF. The panel window supplies only the coordinate origin and a complete review envelope; it does not select geometry. Every vector object wholly inside that envelope is classified as manufactured face geometry or specification annotation, then the face objects are translated to the panel origin and normalized to 72 units per inch without redrawing.",
+  "excluded": [
+    {
+      "codes": ["R30B(CA)"],
+      "reason": "The 2024 Caltrans specification draws an 18 x 24 inch face while CA MUTCD 2026 Table 2B-1(CA) lists 12 x 18 inches. Do not scale or choose between the conflicting official sources without resolution."
+    },
+    {
+      "codes": ["R26(CA)", "R26(S)(CA)", "R26A(CA)", "R26A(S)(CA)", "R26F(CA)", "R30(CA)", "R30A(CA)"],
+      "reason": "The posted specification is a full-page raster scan. Exact reconstruction is a separate reviewed slice."
+    },
+    {
+      "codes": ["R26M(CA)", "R26M-1(CA)"],
+      "reason": "CA MUTCD 2026 requires these signs, but Caltrans has not posted individual specification sheets."
+    }
+  ],
+  "sources": [
+    {
+      "code": "R26K(CA)",
+      "file": "R26K",
+      "pdf": "r26k-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26k-a11y.pdf",
+      "sha256": "bbe05d1891f3cc21b0417148f5895b72a9b434731239aef492ff4dfb7ec48720",
+      "date": "2012-01-13",
+      "width": 12,
+      "height": 18,
+      "cropPoints": [219.6, 136.8, 392.4, 396.0],
+      "faceSourcePathIndexes": [170, 171, 172, 219, 220, 221, 239, 240, 241, 242, 243, 244, 245, 246, 247, 251, 252, 253],
+      "annotationSourcePathIndexes": [207, 222, 223, 229, 255, 256, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 285, 289, 290, 291, 292, 293, 297]
+    },
+    {
+      "code": "R26L(CA)",
+      "file": "R26L",
+      "pdf": "r26l-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r26l-a11y.pdf",
+      "sha256": "1936ca6abe4c12b385090ae57973c4172bfdd65b633b926d7ea7ea6b803abff4",
+      "date": "2012-01-13",
+      "width": 12,
+      "height": 18,
+      "cropPoints": [219.6, 136.8, 392.4, 396.0],
+      "faceSourcePathIndexes": [170, 171, 172, 173, 174, 251, 252, 253, 254, 255, 256, 257, 311, 314, 318, 322, 325, 328, 331, 334, 337, 340, 344, 347, 350, 356, 359, 362, 365],
+      "annotationSourcePathIndexes": [193, 194, 195, 199, 200, 201, 228, 249, 250, 258, 259, 265]
+    },
+    {
+      "code": "R30C(CA)",
+      "file": "R30C",
+      "pdf": "r30c-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30c-a11y.pdf",
+      "sha256": "5b6313d18963482dea7eeb367dc0c3ed6e7265064053b80239b9c03f5fb4ad0e",
+      "date": "2009-02-17",
+      "width": 12,
+      "height": 18,
+      "cropPoints": [219.6, 136.8, 392.4, 396.0],
+      "faceSourcePathIndexes": [170, 171, 172, 224, 225, 226, 331, 335, 338, 342, 345, 349, 353, 356, 360, 363, 367, 370, 373, 376, 381, 385, 390, 393, 396, 399, 402, 405],
+      "annotationSourcePathIndexes": [187, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 242, 246, 247, 248, 249, 250, 254, 318, 319, 320, 321, 322, 326]
+    },
+    {
+      "code": "R30D(CA)",
+      "file": "R30D",
+      "pdf": "r30d-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30d-a11y.pdf",
+      "sha256": "08e85d5383dfe02dcafa6a6f5e71859b58be7fc23ed49c80c305192454a5d56f",
+      "date": "2009-02-17",
+      "width": 18,
+      "height": 30,
+      "cropPoints": [176.4, 108.0, 435.6, 540.0],
+      "faceSourcePathIndexes": [188, 189, 190, 284, 285, 286, 520, 524, 528, 531, 535, 538, 542, 545, 549, 552, 556, 559, 562, 565, 570, 574, 579, 582, 585, 588, 591, 594, 598, 601, 604, 608, 611, 614, 617, 620],
+      "annotationSourcePathIndexes": [220, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 302, 305, 308, 311, 315, 318, 319, 320, 321, 322, 326, 329, 332, 335, 515, 516]
+    },
+    {
+      "code": "R30E(CA)",
+      "file": "R30E",
+      "pdf": "f0019032-r30e-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/f0019032-r30e-a11y.pdf",
+      "sha256": "3a0895ffa93f2f22ef6576342180ca811aec5e6233f74fa1b1bcf7e1b5a5723c",
+      "date": "1987-01-28",
+      "width": 12,
+      "height": 18,
+      "cropPoints": [219.6, 136.8, 392.4, 396.0],
+      "faceSourcePathIndexes": [197, 198, 249, 291, 310, 311, 312],
+      "annotationSourcePathIndexes": [204, 292, 293, 294, 295, 296, 297, 298, 302, 306, 307, 308, 309, 991, 995]
+    },
+    {
+      "code": "R30F(CA)",
+      "file": "R30F",
+      "pdf": "r30f-a11y.pdf",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/safety-programs/documents/signs/r/r30f-a11y.pdf",
+      "sha256": "ec43d2d7d0b0152433f85ba1892f28aac1b9aba33ee5d3b1db9bc875c007f530",
+      "date": "2010-01-21",
+      "width": 12,
+      "height": 18,
+      "cropPoints": [219.6, 136.8, 392.4, 396.0],
+      "faceSourcePathIndexes": [188, 189, 190, 191, 195, 198, 202, 206, 209, 212, 215, 218, 221, 224, 311, 314, 318, 322, 325, 329, 333, 336, 340, 344, 347, 351, 355, 358, 362, 365, 369, 372, 377, 381, 385, 389],
+      "annotationSourcePathIndexes": [232, 233, 258, 390, 391]
+    }
+  ]
+}

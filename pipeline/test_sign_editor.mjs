@@ -51,7 +51,7 @@ try{
   // Every default reproduces the official legend: series, size and placement.
   for(const t of official.templates){
     await field('type').selectOption(t.code);
-    assert.equal(await field('kind').textContent(),'MUTCD '+t.code);
+    assert.equal(await field('kind').textContent(),t.kindLabel);
     assert.equal(await d.getByRole('status').textContent(),'');
     assert.equal(await field('size').textContent(),t.w+' × '+t.h+' in',t.code);
     assert.deepEqual(await legends(),t.slots.map(s=>s.case==='upper'?s.text.toUpperCase():s.text));
@@ -66,6 +66,16 @@ try{
       assert(Math.abs((x0+x1)/2-target)<1.5,t.code+' '+slot.id+' position');
     }
     assert(await svg().evaluate((s,code)=>s.querySelector('title').textContent.startsWith(code),t.code));
+  }
+  const caCodes=['R26K(CA)','R26L(CA)','R30C(CA)','R30D(CA)','R30E(CA)','R30F(CA)'];
+  assert.deepEqual(official.templates.filter(t=>t.authority==='Caltrans').map(t=>t.code),caCodes);
+  for(const code of caCodes){
+    const t=official.templates.find(row=>row.code===code);
+    await field('type').selectOption(code);
+    assert.equal(await field('source').textContent(),'Caltrans PDF');
+    assert.equal(await field('source').getAttribute('href'),t.sourceUrl);
+    assert.equal(await svg().locator('title').textContent(),code+' · Caltrans sign specification');
+    assert.equal(await field('official').locator('input,select').count(),0);
   }
   // Parking: time edits keep 2 in Series B and the official face; too long is refused.
   await field('type').selectOption('R7-2');
@@ -184,13 +194,19 @@ try{
   await field('duplicate').click();
   await field('type').selectOption('R7-2');
   await field('quantity').fill('3');
+  await field('duplicate').click();
+  await field('type').selectOption('R26K(CA)');
+  await field('quantity').fill('1');
   const [csvFile]=await Promise.all([page.waitForEvent('download'),field('csv').click()]);
   const csv=readFileSync(await csvFile.path(),'utf8');
   assert(csv.includes('"\'=Gateway","D1-1 Destination (1 line)","Union Station Gateway"'));
   assert(csv.includes('"FHWA B 2 in"')&&csv.includes('"FHWA 2024 SHS layout"'));
+  assert(csv.includes('"R26K(CA) Tow-Away No Parking"')&&csv.includes('"Caltrans face","Caltrans fixed legend"'));
+  assert(csv.includes('"Caltrans sign specification, R26K(CA), 2012-01-13","Caltrans sign specification"'));
   const [set]=await Promise.all([page.waitForEvent('download'),d.locator('[data-set=dxf]').click()]);
   const setDxf=readFileSync(await set.path()).toString();
   assert(setDxf.includes('SHS D1-1')&&setDxf.includes('SHS R7-2'));
+  assert(setDxf.includes('CA R26K(CA)'));
   // Old projects with generic types open as labeled custom panels in FHWA lettering.
   const legacy={format:'SDS-sign-v1',type:'Parking',settings:{text:'NO PARKING\n7 AM - 9 AM',width:'12',height:'18',layout:'first',color:'Red on white',
     scale:'95',font:'700',border:true,caps:false,margin:'10.5',spacing:'80',radius:'0.5',ref:'',styles:[]}};
@@ -213,5 +229,5 @@ try{
   await page.keyboard.press('Escape');
   await page.locator('[data-sign-editor]').click();await d.waitFor();
   assert.deepEqual(errors,[]);
-  console.log('PASS '+official.templates.length+' FHWA 2024 SHS faces reproduce their legends, measured series and heights on edit, fit refusal, arrow mirroring, guide length by legend, SVG/DXF/DWG outlines, projects, schedule CSV and set DXF, legacy projects as labeled FHWA custom panels, 4 viewports.');
+  console.log('PASS '+official.templates.length+' pinned publisher faces reproduce their geometry, provenance, measured edits, exports, projects, schedule CSV and set DXF, with 4 viewports.');
 }finally{await browser.close();}
