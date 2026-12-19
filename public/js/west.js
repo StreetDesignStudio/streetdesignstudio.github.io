@@ -450,7 +450,7 @@
       dependencyEvidence:m.dependencyEvidence,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
         insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold,
-        note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
+        qa:m.qa,note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
   }
   function archiveList(parent,body){
     const members=memberRows.get(parent);
@@ -681,7 +681,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=227e1b0e1585'),
+        fetch('/js/west-index.json?v=4fa16b797644'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')

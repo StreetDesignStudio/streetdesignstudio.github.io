@@ -82,6 +82,33 @@ assert.deepEqual([
 const alamedaArchive=zipArchives.find(r=>r.agency==='Alameda Countywide Clean Water Program'&&r.code==='GI 1–8');
 assert.ok(alamedaArchive?.title.includes('13 DWGs')&&alamedaArchive.sourceUrl==='https://cleanwaterprogram.org/c3-popular-files/');
 assert.equal(archiveClass(alamedaArchive),'DWG','Alameda ZIP uses its source-backed 13-DWG title');
+const accwp=alamedaArchive;
+assert.deepEqual([accwp.cad.format,accwp.cad.url,accwp.cad.sha256,accwp.cad.bytes,accwp.cad.version],[
+  'ZIP','https://cleanwaterprogram.org/wp-content/uploads/2022/11/GI_Example_Typical_Details_ACCWP_All_Details.zip',
+  'e8fc339594a50237f3d43b168cab3bdcac9e1a2dd577ba7efa4e60d1ab3fdeab',6494238,'AC1032'
+]);
+assert.deepEqual(accwp.members.map(m=>m.code),[
+  'GI-1','GI-2A','GI-2B','GI-2C','GI-3A','GI-3B','GI-4','GI-5','GI-6A','GI-6B','GI-6C','GI-7','GI-8'
+]);
+assert.equal(new Set(accwp.members.map(m=>m.sha256)).size,13,'ACCWP unique archive member identities');
+assert.equal(accwp.members.reduce((sum,m)=>sum+m.bytes,0),7755149,'ACCWP uncompressed DWG bytes');
+for(const [index,m] of accwp.members.entries()){
+  assert.deepEqual([m.page,m.version,m.insunits,m.insbase],[index+1,'AC1032',2,[0,0,0]]);
+  assert.match(m.member[0],/\.dwg$/i);
+}
+const accwpGi6b=accwp.members.find(m=>m.code==='GI-6B');
+assert.deepEqual([accwpGi6b.title,accwpGi6b.page,accwpGi6b.member,accwpGi6b.bytes,accwpGi6b.sha256],[
+  'Trench Drain Curb Cut Inlet Detail',10,['GI 6.B Trench Drain Curb Cut Detail.dwg'],620911,
+  'e9117ab8c92cdf48a06825d38b2d60080a683b6c501279b0a95dea4435439a46'
+]);
+assert.deepEqual(accwpGi6b.qa.embeddedPreview,{
+  format:'PNG',width:256,height:156,bytes:2787,
+  sha256:'4a217ebf61045700ea1c9e3608f042c62a2d0f674be13a272cee3c554b23cc25',nonblank:true
+});
+assert.deepEqual([accwpGi6b.qa.profile,accwpGi6b.qa.modelRecords,accwpGi6b.qa.paperRecords],['accwp-gi6b-v1',406,25]);
+assert.deepEqual(accwpGi6b.qa.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+assert.ok(accwp.cad.note.includes('routes the GI 6.B CAD link to the GI-5 drawing')&&accwp.cad.note.includes('NOT RUN'));
+assert.equal(baseRows.filter(r=>r.agency===accwp.agency&&r.code==='GI-6B').length,0,'GI-6B is an archive member, not a direct DWG');
 for(const code of ['C-7','C-85.10-00','M-3.10-04']){
   const rec=rows.find(r=>r.agency==='WSDOT'&&r.code===code);
   assert.ok(rec&&!rec.cad,'WSDOT excluded/misrouted plan must remain unpaired: '+code);
@@ -181,12 +208,16 @@ for(const record of seattleUnderlays.records){
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined});
 try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
-  await page.addInitScript(({bytes,hash})=>{
+  await page.addInitScript(({matches})=>{
     const digest=crypto.subtle.digest.bind(crypto.subtle);
-    crypto.subtle.digest=(algorithm,data)=>data.byteLength===bytes
-      ? Promise.resolve(Uint8Array.from(hash.match(/../g),x=>parseInt(x,16)).buffer)
-      : digest(algorithm,data);
-  },{bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256});
+    crypto.subtle.digest=(algorithm,data)=>{
+      const hit=matches.find(m=>m.bytes===data.byteLength);
+      return hit?Promise.resolve(Uint8Array.from(hit.hash.match(/../g),x=>parseInt(x,16)).buffer):digest(algorithm,data);
+    };
+  },{matches:[
+    {bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256},
+    {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256}
+  ]});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
   const errors=[],external=[];
@@ -580,8 +611,8 @@ try{
   }
 
   const bundles=rows.filter(r=>r.region==='bay'&&r.members?.length);
-  assert.equal(bundles.length,2);
-  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,112);
+  assert.equal(bundles.length,3);
+  assert.equal(new Set(bundles.flatMap(r=>r.members.map(m=>m.sha256))).size,125);
   for(const parent of bundles){
     await click('Bay Area');await click('DWG archives');
     await agency.selectOption(parent.agency);await count(1);
@@ -604,6 +635,12 @@ try{
     assert.ok(await card.locator('.wc-archive').count());
     await click('DWG files');await count(0);await click('Reset');
   }
+  await click('Bay Area');await click('DWG archives');await search.fill('GI-6B');await count(1);
+  const accwpBox=card.first().locator('.wc-archive');await accwpBox.locator(':scope > summary').click();
+  await accwpBox.locator('input').fill('GI-6B');
+  assert.equal(await accwpBox.locator('div>a').getAttribute('href'),accwp.pdf+'#page=10');
+  assert.ok((await card.first().innerText()).includes('routes the GI 6.B CAD link to the GI-5 drawing'));
+  await fit(320);await fit(1440);await click('Reset');
   console.log('PASS Bellevue pairs and exclusions, archived drawing paths, page links, search and CSV');
   await search.fill('Dublin GSI-2D');await count(1);
   assert.equal(await card.first().getByText('Design guide',{exact:true}).getAttribute('href'),'https://www.dublin.ca.gov/DocumentCenter/View/43756/City-of-Dublin-GSI-pg-1-5#page=3');
@@ -684,6 +721,20 @@ try{
   assert.ok(await batch.getByRole('button',{name:/Save matches/}).isDisabled());
   await click('Clear files');
   assert.equal(await batch.locator('li').count(),0);
+  await upload.setInputFiles({
+    name:'GI 6.B Trench Drain Curb Cut Detail.dwg',mimeType:'application/acad',buffer:Buffer.alloc(accwpGi6b.bytes)
+  });
+  const accwpHit=batch.locator('li');
+  await accwpHit.getByText(/DWG matched/).waitFor();
+  assert.equal(await accwpHit.locator('a').first().getAttribute('href'),accwp.pdf+'#page=10');
+  assert.equal(await accwpHit.getByText('Source ZIP',{exact:true}).getAttribute('href'),accwp.cad.url);
+  await accwpHit.getByRole('button',{name:'Inspect DWG'}).click();
+  const accwpDlg=page.locator('dialog.wc-inspector');
+  assert.ok((await accwpDlg.innerText()).includes('Stored DWG inspection · 406 model records'));
+  await accwpDlg.locator('.wc-cad-qa > summary').click();
+  assert.ok((await accwpDlg.innerText()).includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  await accwpDlg.getByRole('button',{name:'Close'}).click();
+  await accwpDlg.waitFor({state:'detached'});await click('Clear files');
   const localSeattle=seattleUnderlays.records[0];
   await upload.setInputFiles({
     name:'730 PAVEMENT MARKINGS LEGENDS.dwg',mimeType:'application/acad',buffer:Buffer.alloc(localSeattle.memberBytes)
