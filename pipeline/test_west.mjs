@@ -38,7 +38,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7508,'record coverage changed');
+assert.equal(rows.length,7509,'record coverage changed');
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
@@ -47,8 +47,9 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.members?.length===1).length,
   rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length,
-  rows.filter(r=>r.agency==='City of Beaverton').length],
-  [7499,3185,85,9,1146,373,371,246,14,297]);
+  rows.filter(r=>r.agency==='City of Beaverton').length,
+  rows.filter(r=>r.agency==='Stanford University').length],
+  [7500,3185,85,9,1147,373,371,246,14,297,1]);
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -116,6 +117,38 @@ for(const code of ['C-7','C-85.10-00','M-3.10-04']){
 const spokaneRows=rows.filter(r=>r.agency==='City of Spokane');
 assert.equal(spokaneRows.length,1);
 assert.ok(!spokaneRows[0].cad,'Spokane WAF-blocked assets must remain unlinked');
+const stanford=rows.find(r=>r.agency==='Stanford University'&&r.code==='CS-316');
+assert.ok(stanford,'Stanford CS-316 missing');
+assert.deepEqual([
+  stanford.title,stanford.format,stanford.url,stanford.pdf,stanford.sheetHash,stanford.sheetBytes,
+  stanford.cad.format,stanford.cad.url,stanford.cad.sha256,stanford.cad.bytes,stanford.cad.version,
+  stanford.cad.insunits,stanford.cad.insbase
+],[
+  'Standard Pavement Hump (Parabolic Hump)','PDF',
+  'https://drive.google.com/file/d/1knXKGSfcZGDa92ILUzqUnt85oMEnmeJX/view',
+  'https://drive.google.com/file/d/1knXKGSfcZGDa92ILUzqUnt85oMEnmeJX/view',
+  '35c5cf83e98b3074010708dbe026a272f8f5a97784ff13cbd2e08edf1423d661',251206,'DWG',
+  'https://drive.google.com/uc?export=download&id=1TRJIobEcC8y_l7ghHfvYO0Pm4wmNO2wG',
+  'e332c1716aed1eafd82afc35942401e308210b5d105e5b7ad7cb05325f68a29d',487443,'AC1027',0,[0,0,0]
+]);
+const stanfordQA=stanford.cad.qa;
+assert.deepEqual([stanfordQA.profile,stanfordQA.modelRecords,stanfordQA.expandedQuickViewEntities,
+  stanfordQA.layerCount,stanfordQA.embeddedPreviewStatus,stanfordQA.headlessInspection.status,
+  stanfordQA.headlessInspection.decoder],
+  ['stanford-cs316-v1',141,648,10,'NOT OBSERVED','PASS_NON_NATIVE','LibreDWG through fp-cad-convert']);
+assert.deepEqual(stanfordQA.layers,['0','DEFPOINTS','FD_LINE1','FD_TEXT','FD_DIM','TB_SEAL','TB_BDR','TB_TEXT','FD_LINE2','FD_HATCH']);
+assert.deepEqual(stanfordQA.textAgreement,{
+  title:'STANDARD PAVEMENT HUMP (PARABOLIC HUMP)',code:'CS-316',scale:'NTS',revisionDate:'01/12/18',matchesPdf:true
+});
+assert.deepEqual(stanfordQA.independentReader,{name:'libdxfrw',status:'FAIL',message:'Conversion failed'});
+assert.deepEqual(stanfordQA.conversion,{outputDxfVersion:'AC1015 / R2000',importAuditErrors:0,importAuditFixes:322,outputAuditErrors:0,outputAuditFixes:0});
+assert.deepEqual(stanfordQA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.deepEqual(stanfordQA.nativeAutoCAD,{insertion:'NOT RUN',scaleCheck:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+assert.equal(Object.values(stanfordQA.entityTypes).reduce((a,b)=>a+b,0),141);
+assert.ok(stanford.contextNote.includes('unitless INSUNITS')&&stanford.contextNote.includes('NTS title block')&&
+  stanford.contextNote.includes('SDS browser preview/export')&&stanford.contextNote.includes('NOT RUN'));
+assert.ok(stanford.cad.exportHold.startsWith('Working DXF withheld.')&&stanford.cad.exportHold.includes('322 import fixes'));
+assert.equal(stanford.sourceUrl,'https://mapsandrecords.stanford.edu/facilities-design-guidelines/available-drawings');
 const beaverton4070=rows.find(r=>r.agency==='City of Beaverton'&&r.code==='4070');
 assert.ok(beaverton4070,'Beaverton 4070 missing');
 assert.deepEqual([
@@ -345,6 +378,21 @@ try{
   assert.equal(await agency.inputValue(),'San José');
   assert.equal(await search.inputValue(),'San José R1');
   await click('Reset');
+  await click('Bay Area');await agency.selectOption('Stanford University');await count(1);
+  await search.fill('CS-316');await count(1);
+  const stanfordCard=card.first(),stanfordPanel=stanfordCard.locator('.wc-cad-qa');
+  assert.equal(await stanfordCard.locator('a').first().getAttribute('href'),stanford.pdf);
+  assert.equal(await stanfordCard.locator('a.wc-download').getAttribute('href'),stanford.cad.url);
+  assert.equal(await stanfordPanel.locator(':scope > summary').innerText(),'Stored DWG inspection · 141 model records');
+  await stanfordPanel.locator(':scope > summary').click();
+  const stanfordText=await stanfordCard.innerText();
+  assert.ok(stanfordText.includes('DWG header · Unitless · Establish scale before insertion.'));
+  assert.ok(stanfordText.includes('Embedded preview · NOT OBSERVED'));
+  assert.ok(stanfordText.includes('Headless inspection · PASS_NON_NATIVE · LibreDWG through fp-cad-convert'));
+  assert.ok(stanfordText.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(stanfordText.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  assert.ok(stanfordText.includes('Working DXF withheld.')&&stanfordText.includes('322 import fixes'));
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
   await click('DWG files');
   await count(rows.filter(r=>r.cad?.format==='DWG').length);
   const units=page.locator('#wc-units');
