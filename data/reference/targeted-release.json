@@ -22,7 +22,7 @@
     },
     "pipeline/test_west.mjs": {
       "before": "93df166733a1e8d447120f0e1630ddfea4f5432ebb33392694292ce392155d67",
-      "after": "7c55261e450b92e2778544d0a47a6f8417fb9f40518c6a40d5effa653fef6d4f"
+      "after": "ea60b10032c7cac7550dcbd0a59c9c4cfe4f839a5576a106cbea8551c8b2c14d"
     },
     "public/js/library.js": {
       "before": "97a5c85b331ed63a1897a410ef7421236919a5a0fc23b8b4a20badbcd3eb2826",
@@ -65,5 +65,5 @@
       "minimum_sidebar_pages": 2500
     }
   ],
-  "checksum": "e0923d643cff9ae5b6cdd3fc882ec30b625ca41ac9823b0ee420a1366e88dfc0"
+  "checksum": "e2f611a9569ebe3472d6d207e1bd03039874fee12f434818caaa514ac0d6f971"
 }

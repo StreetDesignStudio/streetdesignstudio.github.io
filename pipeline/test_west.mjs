@@ -499,8 +499,9 @@ try{
   await click('Oregon');await agency.selectOption('City of Beaverton');await count(297);
   await search.fill('4070');await count(1);
   const beaverton4070Card=card.first(),beaverton4070Panel=beaverton4070Card.locator('.wc-cad-qa');
-  assert.equal(await beaverton4070Panel.locator('summary').innerText(),'Stored DWG inspection · 592 entity records');
-  await beaverton4070Panel.locator('summary').click();
+  const beaverton4070Summary=beaverton4070Panel.locator(':scope > summary');
+  assert.equal(await beaverton4070Summary.innerText(),'Stored DWG inspection · 592 entity records');
+  await beaverton4070Summary.click();
   const beaverton4070Text=await beaverton4070Panel.innerText();
   assert.ok(beaverton4070Text.includes('Embedded preview · NOT OBSERVED'));
   assert.ok(beaverton4070Text.includes('Headless inspection · PASS_NON_NATIVE · SDS pinned LibreDWG browser WASM'));
