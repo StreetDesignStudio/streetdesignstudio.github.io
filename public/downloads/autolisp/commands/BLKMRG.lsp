@@ -1,7 +1,8 @@
 ;;; BLKMRG.lsp
 ;;;
 ;;; Combines two or more block references into one new block, in
-;;; place. Copy mode keeps the originals and Replace mode uses them
+;;; place. Pick a useful base point or accept the leftmost reference.
+;;; Copy mode keeps the originals and Replace mode uses them
 ;;; up. A failed merge requests a full undo and warns if AutoCAD cannot
 ;;; verify that rollback completed.
 ;;;
@@ -152,6 +153,13 @@
          (foreach object (cdr objects)
            (setq point (BMG:point-list (vla-get-InsertionPoint object)))
            (if (BMG:left-of-p point base) (setq base point)))
+
+         ;; A useful grip matters after the references become one block. GETPOINT
+         ;; reports the current UCS, while the ActiveX geometry below uses WCS.
+         ;; Enter preserves the deterministic leftmost-reference default.
+         (setq point (getpoint
+           "\nPick the merged block base point <leftmost reference>: "))
+         (if point (setq base (trans point 1 0)))
 
          (setq name (getstring T "\nName for the merged block: "))
          (while (and (/= name "") (tblsearch "BLOCK" name))

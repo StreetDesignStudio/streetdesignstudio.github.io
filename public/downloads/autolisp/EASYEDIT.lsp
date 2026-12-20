@@ -5584,6 +5584,13 @@
            (setq point (BMG:point-list (vla-get-InsertionPoint object)))
            (if (BMG:left-of-p point base) (setq base point)))
 
+         ;; A useful grip matters after the references become one block. GETPOINT
+         ;; reports the current UCS, while the ActiveX geometry below uses WCS.
+         ;; Enter preserves the deterministic leftmost-reference default.
+         (setq point (getpoint
+           "\nPick the merged block base point <leftmost reference>: "))
+         (if point (setq base (trans point 1 0)))
+
          (setq name (getstring T "\nName for the merged block: "))
          (while (and (/= name "") (tblsearch "BLOCK" name))
            (princ (strcat "\n  " name " already exists."))
