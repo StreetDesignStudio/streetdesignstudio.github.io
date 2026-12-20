@@ -487,11 +487,45 @@ def render_agency_body(state: dict, agency: dict) -> str:
                     m_title = (member.get('title') or '').strip()
                     m_label = f'{m_code} — {m_title}' if m_code and m_title else (m_code or m_title)
                     if m_label:
-                        member_items.append(f'<li>{escape(m_label)}</li>')
+                        names = member.get('member') if isinstance(member.get('member'), list) else []
+                        filenames = ' / '.join(str(name).strip() for name in names if str(name).strip())
+                        suffix = f' <code>{escape(filenames)}</code>' if filenames else ''
+                        member_items.append(f'<li>{escape(m_label)}{suffix}</li>')
                 if member_items:
                     title_parts.append(
                         f'<details class="state-members"><summary>Archive contents ({len(member_items)} drawings)</summary>'
                         f'<ul>{"".join(member_items)}</ul></details>'
+                    )
+            cad = rec.get('cad') if isinstance(rec.get('cad'), dict) else {}
+            separate_files = cad.get('separateFiles')
+            if isinstance(separate_files, list) and separate_files:
+                separate_items = []
+                formats = []
+                for file in separate_files:
+                    if not isinstance(file, dict):
+                        continue
+                    fmt = str(file.get('format') or '').strip()
+                    if fmt and fmt not in formats:
+                        formats.append(fmt)
+                    member = str(file.get('member') or 'Separate native file').strip()
+                    size = file.get('bytes')
+                    sha256 = str(file.get('sha256') or '').strip()
+                    note = str(file.get('note') or '').strip()
+                    meta = ' · '.join(filter(None, [fmt, f'{size:,} bytes' if isinstance(size, int) else '']))
+                    separate_items.append(
+                        '<li>'
+                        f'<strong>{escape(member)}</strong>'
+                        f'{f" <span>{escape(meta)}</span>" if meta else ""}'
+                        f'{f" <code>{escape(sha256)}</code>" if sha256 else ""}'
+                        f'{f" <div>{escape(note)}</div>" if note else ""}'
+                        '</li>'
+                    )
+                if separate_items:
+                    format_label = f' · {" + ".join(formats)}' if formats else ''
+                    title_parts.append(
+                        f'<details class="state-members state-separate-cad"><summary>{len(separate_items)} separate native file'
+                        f'{"" if len(separate_items) == 1 else "s"}{escape(format_label)}</summary>'
+                        f'<ul>{"".join(separate_items)}</ul></details>'
                     )
 
             file_links = ''.join(

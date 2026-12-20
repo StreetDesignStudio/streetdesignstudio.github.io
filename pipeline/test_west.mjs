@@ -73,6 +73,58 @@ const wsdotMixed=wsdotArchives.filter(mixedCadNote);
 assert.deepEqual([wsdotDgnOnly.length,wsdotMixed.length,wsdotDgnOnly.length+wsdotMixed.length],[87,284,371]);
 assert.ok(wsdotDgnOnly.every(r=>r.cad.version==='DGN V8'&&!r.members?.length&&!r.keywords.includes('DWG')));
 assert.ok(wsdotMixed.every(r=>r.keywords.includes('DWG')&&r.keywords.includes('DGN')));
+const wsdotG25=rows.find(r=>r.agency==='WSDOT'&&r.code==='G-25.10-05');
+assert.ok(wsdotG25,'WSDOT G-25.10-05 missing');
+assert.deepEqual([
+  wsdotG25.url,wsdotG25.pdf,wsdotG25.sheetHash,wsdotG25.sheetBytes,
+  wsdotG25.cad.format,wsdotG25.cad.url,wsdotG25.cad.sha256,wsdotG25.cad.bytes,
+  wsdotG25.cad.version,wsdotG25.cad.nativeFormats
+],[
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/g25.10-05_e.pdf',
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/g25.10-05_e.pdf',
+  'f29d73563585aa10883c528517919e0134865567a35a574532c9542d42db7470',2798407,'ZIP',
+  'https://wsdot.wa.gov/publications/fulltext/Standards/english/Zip/g25.10-05_e.zip',
+  '69c2f5442c713294bdf3daf5bc996b05ed6079e517c000603fd5d36c09c90311',182882,'AC1027',['DWG','DGN']
+]);
+assert.equal(wsdotG25.members.length,1,'DGN stays separate from the exact DWG member');
+assert.deepEqual(wsdotG25.cad.separateFiles,[{
+  format:'DGN',member:'g25.10-05_e.dgn',bytes:118272,
+  sha256:'53303f14d1c172e96347e87f875bf0f4828a7f5c59a18a3fb017923bb502e9db',
+  note:'Separate native DGN source from the official ZIP. It is not a DWG member and is not counted as DWG coverage.'
+}]);
+const wsdotG25Dwg=wsdotG25.members[0],wsdotG25QA=wsdotG25Dwg.qa;
+assert.ok(wsdotG25Dwg.member.every(name=>name.endsWith('.dwg')));
+assert.notEqual(wsdotG25.cad.separateFiles[0].sha256,wsdotG25Dwg.sha256);
+assert.deepEqual([
+  wsdotG25Dwg.code,wsdotG25Dwg.member,wsdotG25Dwg.page,wsdotG25Dwg.bytes,wsdotG25Dwg.sha256,
+  wsdotG25Dwg.version,wsdotG25Dwg.insunits,wsdotG25Dwg.insbase
+],[
+  'G-25.10-05',['g25.10-05_e.dwg'],1,99719,
+  '969398f64619053ebd6e5e078da9c6865d442f32ec62819f23164fb7a59817fb','AC1027',2,[0,0,0]
+]);
+assert.deepEqual([
+  wsdotG25QA.profile,wsdotG25QA.modelRecords,wsdotG25QA.paperRecords,wsdotG25QA.layerCount,
+  wsdotG25QA.embeddedPreviewStatus,wsdotG25QA.headlessInspection.status,
+  wsdotG25QA.headlessInspection.workerLayerCount,wsdotG25QA.independentReader.status,
+  wsdotG25QA.independentReader.layerCount
+],['wsdot-g25-10-05-v1',1763,0,16,'NOT OBSERVED','PASS_NON_NATIVE',15,'PASS',16]);
+assert.deepEqual(wsdotG25QA.sheetContext,{
+  publishedPdf:'sheet 1 of 1',drawingSpace:'model',completePublishedApprovalTitleBlock:false,pairedPdfRequired:true
+});
+assert.deepEqual(wsdotG25QA.conversion,{
+  outputDxfVersion:'AC1027',outputBytes:651210,
+  sha256:'9bcaeb7edaeffe663c715bae20a6f801e7d0db075385614e54f9f0fe4135f883',auditErrors:0,auditFixes:0
+});
+assert.deepEqual(wsdotG25QA.browser,{preview:'NOT OBSERVED',export:'PASS_NON_NATIVE',downloadMatch:'PASS'});
+assert.deepEqual(wsdotG25QA.nativeAutoCAD,{
+  insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',open:'NOT RUN',
+  layerEditability:'NOT RUN',restartRepeatInsertion:'NOT RUN'
+});
+assert.equal(Object.values(wsdotG25QA.entityTypes).reduce((a,b)=>a+b,0),1763);
+assert.ok(wsdotG25.contextNote.includes('official one-page PDF remains the sheet-context artifact')&&
+  wsdotG25.contextNote.includes('DGN is a separate native source')&&wsdotG25.contextNote.includes('repeat insertion after restart are NOT RUN'));
+assert.ok(wsdotG25Dwg.contextNote.includes('Layout1 is empty')&&
+  wsdotG25Dwg.contextNote.includes('complete published approval/title block is absent'));
 const zipArchives=rows.filter(r=>r.cad?.format==='ZIP');
 const archiveClass=r=>[...archiveNativeFormats(r)].sort().join('+')||'unknown';
 assert.deepEqual([
@@ -320,7 +372,8 @@ try{
     };
   },{matches:[
     {bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256},
-    {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256}
+    {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
+    {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256}
   ]});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
@@ -689,6 +742,37 @@ try{
   await search.fill('');await count(371);
   await search.fill('A-10.10-00');await count(1);
   assert.equal(await card.first().locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
+  await search.fill('G-25.10-05');await count(1);
+  const wsdotG25Card=card.first(),wsdotG25Box=wsdotG25Card.locator('details.wc-archive').first();
+  assert.equal(await wsdotG25Card.locator('a').first().getAttribute('href'),wsdotG25.pdf);
+  assert.equal(await wsdotG25Card.locator('a.wc-download').getAttribute('href'),wsdotG25.cad.url);
+  assert.equal(await wsdotG25Card.locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
+  assert.ok((await wsdotG25Card.locator(':scope > div').first().locator('.wc-context').innerText()).includes('DGN is a separate native source'));
+  await wsdotG25Box.locator(':scope > summary').click();
+  await wsdotG25Box.locator('input').fill('G-25.10-05');
+  assert.equal(await wsdotG25Box.locator('div>a').getAttribute('href'),wsdotG25.pdf+'#page=1');
+  assert.ok((await wsdotG25Box.innerText()).includes('g25.10-05_e.dwg'));
+  assert.ok(!(await wsdotG25Box.innerText()).includes('g25.10-05_e.dgn'));
+  const wsdotG25Separate=wsdotG25Card.locator('.wc-separate-cad');
+  assert.equal(await wsdotG25Separate.locator(':scope > summary').innerText(),'1 separate native file · DGN');
+  await wsdotG25Separate.locator(':scope > summary').click();
+  const wsdotG25SeparateText=await wsdotG25Separate.innerText();
+  assert.ok(wsdotG25SeparateText.includes('g25.10-05_e.dgn'));
+  assert.ok(wsdotG25SeparateText.includes('DGN · 118,272 bytes'));
+  assert.ok(wsdotG25SeparateText.includes('53303f14d1c172e96347e87f875bf0f4828a7f5c59a18a3fb017923bb502e9db'));
+  assert.ok(wsdotG25SeparateText.includes('not counted as DWG coverage'));
+  const wsdotG25Panel=wsdotG25Box.locator('.wc-cad-qa');
+  assert.equal(await wsdotG25Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 1763 model records');
+  await wsdotG25Panel.locator(':scope > summary').click();
+  const wsdotG25Text=await wsdotG25Panel.innerText();
+  assert.ok(wsdotG25Text.includes('Embedded preview · NOT OBSERVED'));
+  assert.ok(wsdotG25Text.includes('Sheet context · sheet 1 of 1 · model space · published approval/title block not present · paired PDF required'));
+  assert.ok(wsdotG25Text.includes('Headless inspection · PASS_NON_NATIVE · SDS pinned LibreDWG browser WASM · 15 worker layers'));
+  assert.ok(wsdotG25Text.includes('Independent reader · ezdxf 1.4.5 · PASS · 16 layers · audit 0 errors / 0 fixes'));
+  assert.ok(wsdotG25Text.includes('Working DXF · AC1027 · 651,210 bytes · audit 0 errors / 0 fixes'));
+  assert.ok(wsdotG25Text.includes(wsdotG25QA.conversion.sha256));
+  assert.ok(wsdotG25Text.includes('SDS browser · preview NOT OBSERVED · export PASS_NON_NATIVE · download match PASS'));
+  assert.ok(wsdotG25Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN · open NOT RUN · layer/editability NOT RUN · repeat insertion after restart NOT RUN'));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   const sanDiegoArchive=rows.find(r=>r.agency==='San Diego'&&r.code==='DS-3181D');
   await agency.selectOption('San Diego');await click('DWG archives');await search.fill('DS-3181D');await count(1);
@@ -881,6 +965,21 @@ try{
   assert.ok((await accwpDlg.innerText()).includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
   await accwpDlg.getByRole('button',{name:'Close'}).click();
   await accwpDlg.waitFor({state:'detached'});await click('Clear files');
+  await upload.setInputFiles({
+    name:'g25.10-05_e.dwg',mimeType:'application/acad',buffer:Buffer.alloc(wsdotG25Dwg.bytes)
+  });
+  const wsdotG25Hit=batch.locator('li');
+  await wsdotG25Hit.getByText(/DWG matched/).waitFor();
+  assert.equal(await wsdotG25Hit.locator('a').first().getAttribute('href'),wsdotG25.pdf+'#page=1');
+  assert.equal(await wsdotG25Hit.getByText('Source ZIP',{exact:true}).getAttribute('href'),wsdotG25.cad.url);
+  assert.ok((await wsdotG25Hit.locator('.wc-context').innerText()).includes('complete published approval/title block is absent'));
+  await wsdotG25Hit.getByRole('button',{name:'Inspect DWG'}).click();
+  const wsdotG25Dlg=page.locator('dialog.wc-inspector');
+  assert.ok((await wsdotG25Dlg.innerText()).includes('Stored DWG inspection · 1763 model records'));
+  await wsdotG25Dlg.locator('.wc-cad-qa > summary').click();
+  assert.ok((await wsdotG25Dlg.innerText()).includes('repeat insertion after restart NOT RUN'));
+  await wsdotG25Dlg.getByRole('button',{name:'Close'}).click();
+  await wsdotG25Dlg.waitFor({state:'detached'});await click('Clear files');
   const localSeattle=seattleUnderlays.records[0];
   await upload.setInputFiles({
     name:'730 PAVEMENT MARKINGS LEGENDS.dwg',mimeType:'application/acad',buffer:Buffer.alloc(localSeattle.memberBytes)
