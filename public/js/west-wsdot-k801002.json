@@ -1,0 +1,130 @@
+{
+  "agency": "WSDOT",
+  "state": "WA",
+  "category": "Standard plan",
+  "code": "K-80.10-02",
+  "title": "Class A Construction Signing Installation",
+  "url": "https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/k80.10-02_e.pdf",
+  "sourceUrl": "https://apps.wsdot.wa.gov/engineering-standards/all-manuals-and-standards/standard-plans",
+  "format": "PDF",
+  "edition": "2020-09-25",
+  "keywords": [
+    "Washington State",
+    "Standard Plans",
+    "CAD",
+    "ZIP",
+    "DWG",
+    "DGN",
+    "AutoCAD"
+  ],
+  "region": "nw",
+  "pdf": "https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/k80.10-02_e.pdf",
+  "sheetHash": "190d74a5044d8945e13a4658aab509726a226543f9cb74e680d968e1727f6ea9",
+  "sheetBytes": 165305,
+  "cad": {
+    "format": "ZIP",
+    "url": "https://wsdot.wa.gov/publications/fulltext/Standards/english/Zip/k80.10-02_e.zip",
+    "sha256": "aaddbd0ffb4bedb97878f4417b5d21cfc6c3712baa3270508426daf388582449",
+    "bytes": 187538,
+    "version": "AC1027",
+    "note": "WSDOT Standard Plans. The exact official ZIP contains the exact DWG and a separately reported DGN source. The issued one-page PDF is required for complete published sheet and approval context. The DWG is a full model-space sheet composition far from the origin, not an insertion-ready detail. Verify units, scale and revision before use; browser and native CAD gates are NOT RUN.",
+    "nativeFormats": [
+      "DWG",
+      "DGN"
+    ],
+    "separateFiles": [
+      {
+        "format": "DGN",
+        "member": "k80.10-02_e.dgn (reported; identity blocked)",
+        "bytes": 121856,
+        "sha256Status": "NOT OBSERVED",
+        "note": "Separate DGN source reported for the official ZIP. ZIP extraction and the DGN SHA-256 identity were NOT OBSERVED in this run, so the DGN is blocked, is not counted as DWG coverage, and receives no native-format completion credit. Native MicroStation open, display, edit, plot and save/reopen are NOT RUN."
+      }
+    ]
+  },
+  "members": [
+    {
+      "code": "K-80.10-02",
+      "title": "Class A Construction Signing Installation · one-sheet set",
+      "member": [
+        "k80.10-02_e.dwg"
+      ],
+      "page": 1,
+      "date": "2020-09-25",
+      "sha256": "20651ae9ad9e001fee97b80a795eca368faa443337f9b75cf7a9e8d99686d3d9",
+      "bytes": 101962,
+      "version": "AC1027",
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "insunits": 2,
+      "exportHold": "Working DXF withheld. This is full-sheet, far-off-origin model geometry rather than an insertion-ready detail. Use the exact original WSDOT DWG with the paired one-page PDF.",
+      "contextNote": "Exact AC1027 archive member in feet. The model is a full sheet far from the origin near X 99,829–103,151 and Y 99,953–102,076 while INSBASE remains 0,0,0; it is not insertion-ready detail geometry. Layout1 is empty. The paired one-page PDF remains required for complete published context. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero audit errors/fixes and no xrefs. Browser preview, export and exact download matching are NOT RUN. Native AutoCAD and MicroStation are NOT RUN.",
+      "qa": {
+        "profile": "wsdot-k80-10-02-v1",
+        "modelRecords": 1843,
+        "paperRecords": 0,
+        "layerCount": 15,
+        "blockDefinitions": 17,
+        "entityTypeCount": 10,
+        "paperLayouts": {
+          "Layout1": {}
+        },
+        "sheetContext": {
+          "publishedPdf": "sheet 1 of 1",
+          "drawingSpace": "model",
+          "fullSheet": true,
+          "farFromOrigin": true,
+          "insertionReady": false,
+          "pairedPdfRequired": true,
+          "modelExtentsApprox": {
+            "minX": 99829,
+            "maxX": 103151,
+            "minY": 99953,
+            "maxY": 102076,
+            "units": "feet"
+          },
+          "completePublishedApprovalTitleBlock": false
+        },
+        "dependencies": {
+          "xrefs": [],
+          "images": [],
+          "underlays": []
+        },
+        "embeddedPreviewStatus": "NOT OBSERVED",
+        "browser": {
+          "preview": "NOT RUN",
+          "export": "NOT RUN",
+          "downloadMatch": "NOT RUN"
+        },
+        "nativeAutoCAD": {
+          "open": "NOT RUN",
+          "insertion": "NOT RUN",
+          "scaleCheck": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "restartRepeatInsertion": "NOT RUN"
+        },
+        "nativeMicroStation": {
+          "open": "NOT RUN",
+          "display": "NOT RUN",
+          "edit": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN"
+        },
+        "independentReader": {
+          "name": "Audited non-native reader",
+          "status": "PASS_NON_NATIVE",
+          "layerCount": 15,
+          "auditErrors": 0,
+          "auditFixes": 0
+        }
+      }
+    }
+  ],
+  "contextNote": "The exact official one-page PDF, 187,538-byte ZIP and AC1027 DWG are paired by WSDOT code K-80.10-02. The DWG is a full model-space sheet far from the origin near X 99,829–103,151 and Y 99,953–102,076 feet, not an insertion-ready detail; INSBASE is 0,0,0 and Layout1 is empty. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero reader errors/fixes and no xrefs. The 121,856-byte DGN is a separately reported source, but ZIP extraction and DGN SHA-256 identity were NOT OBSERVED in this run; it is blocked and not counted as DWG coverage. Browser preview/export/download and all native AutoCAD/MicroStation gates are NOT RUN. This bounded evidence record gives no regional or native-completion credit."
+}

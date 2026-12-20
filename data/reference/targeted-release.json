@@ -1,33 +1,54 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "ec2b70066dcc40669d76258c6e9acf5b52cd07f4",
+  "baseline_commit": "d3ee645c3c711d9e815ba731aafded5441207490",
   "baseline_evidence": {
-    "workflow_run": 50581238570,
+    "workflow_run": 50583222105,
     "pages_artifact": {
-      "id": 17347489334,
-      "size_in_bytes": 270437536,
-      "digest": "sha256:cd3dc832bfb17beb874240b068fa2bd6178fa28fb25f85a886cd0d6476e89999"
+      "id": 17348538282,
+      "size_in_bytes": 270448880,
+      "digest": "sha256:af99a880250a4a664541440be5cbc87c40a9d3dcb9015c5d300b8ca9af6eea7e"
     },
     "receipt_artifact": {
-      "id": 17347558724,
-      "size_in_bytes": 785,
-      "digest": "sha256:e19c8d99bbb6d215a9159c2b37d36108f17fb79a403d1706e111b9e23e58e8f0"
+      "id": 17348588001,
+      "size_in_bytes": 23445,
+      "digest": "sha256:a6816c34486d656a1b44b58d14f4fa199dc5000d4bd80d405e693c146eaf5c1e"
     }
   },
-  "purpose": "Recover the failed Washington County 6111 deployment by pinning the focused Pagefind rebuild to the exact Pagefind entry in the successfully deployed BLKMRG artifact, while preserving the already-merged 6111 product, strict checksum equality, full-sheet and dependency warnings, and all browser/native AutoCAD NOT RUN gates",
+  "purpose": "Publish one bounded WSDOT K-80.10-02 evidence replacement from the exact deployed d3ee645 baseline: pair the official one-page PDF and exact official ZIP/DWG identities with full-sheet far-off-origin geometry and explicit NOT RUN gates, while keeping the unextracted DGN identity blocked and granting no regional or native completion credit.",
   "changes": {
-    "data/reference/library-nav-versions.json": {"before": "b8cab530804551bad8a7c68147a805464c6ed12714d8394126f0a20136a01b96", "after": "2f75abdcca5da2bc25853db593834c794fda21f921a3c41f1de0450894710d9a"},
-    "data/reference/pagefind-release.json": {"before": "1074a9336c89ae0a93f16a498c22f68f27561589894dd6effd7ac915754e9073", "after": "039f76fd1503e191a4a76ac4a75c40b92a0ff8ec5b36d8e1b1ff41b18335bbb5"},
-    "data/reference/targeted-release.json": {"before": "6ef9a97c262bfb48ce42cb0576e7236999d15e31279e7f2b719a181b0b2f8e71", "after": "$manifest"},
-    "pipeline/build_state_pages.py": {"before": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09", "after": "d813f799bab1d5c35a26be172fb2fba77f9a46d775a06ecf553a3ae87cba9672"},
-    "pipeline/test_library_shell.mjs": {"before": "3feef812e01e9fba20fb750f3c113b67938ae736d84e18b7640991dc4a145bd4", "after": "0af245812bacf834c30bff64a76251da40141a698c86b3d590b46dbc03c23579"},
-    "pipeline/test_state_pages.py": {"before": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d", "after": "653769e3e3460a01273778c8635047d9af22987d60f8bfd7957f96a92d0a730e"},
-    "pipeline/test_targeted_publish.py": {"before": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba", "after": "7d16e8302fcac8ed497fde32a3d72ec85453da1b1211a4324471123db090f848"},
-    "pipeline/test_west.mjs": {"before": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f", "after": "972221d017c8815fb91d2ebd09846a818073bd25f80ad88c36b105270e9b92f0"},
-    "public/js/library.js": {"before": "e2a5cd612b7b567a2c2cbc058aaee2c1f9f0366a96b0104e4694fcb0ad8ea611", "after": "518ba593672376273c4f6484c7cfce1aacdfaaa976201c61e419c1b4f2856fcb"},
-    "public/js/west-washington-county-6111.json": {"before": null, "after": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1"},
-    "public/js/west.js": {"before": "cfcb6797bd63de5ef46aa53f0a3506c1729d9b8696626d7669dcbd8f9f5d7f91", "after": "cfcbe67d757383a78968cb02927b5eaf365c1f9d28f92fa5aff7e0c24d2aaf7d"}
+    "data/reference/pagefind-release.json": {
+      "before": "039f76fd1503e191a4a76ac4a75c40b92a0ff8ec5b36d8e1b1ff41b18335bbb5",
+      "after": "84c22ef2eead33e9d14a066d4018048594ba00deb44dcbbf828d8ab31bac1da8"
+    },
+    "data/reference/targeted-release.json": {
+      "before": "a9d56685ded2ddb568932109b1578041fb7613181418414a8475db9a2fa0ac4a",
+      "after": "$manifest"
+    },
+    "pipeline/build_state_pages.py": {
+      "before": "d813f799bab1d5c35a26be172fb2fba77f9a46d775a06ecf553a3ae87cba9672",
+      "after": "c3afe38ccf3ec5de423a4071df253c065fe7ed7c04c46b0ef73e7c199d300719"
+    },
+    "pipeline/test_state_pages.py": {
+      "before": "653769e3e3460a01273778c8635047d9af22987d60f8bfd7957f96a92d0a730e",
+      "after": "fe532582f1c513048df51a9dd896a73e869e8d70d49ef6967dcf649b4a53b298"
+    },
+    "pipeline/test_targeted_publish.py": {
+      "before": "7d16e8302fcac8ed497fde32a3d72ec85453da1b1211a4324471123db090f848",
+      "after": "f481776dfda330cade348fecc1148e4f49826b14b982e777cf06413eec46e271"
+    },
+    "pipeline/test_west.mjs": {
+      "before": "972221d017c8815fb91d2ebd09846a818073bd25f80ad88c36b105270e9b92f0",
+      "after": "c184e480859c6a4fc34a3d212d6f8b7265990da5db43351efd31e381f8c6f17d"
+    },
+    "public/js/west-wsdot-k801002.json": {
+      "before": null,
+      "after": "26f2412cf51dcea9d6a4421eceaa1c57c63d9bf1151c1a14a6e5bdc4c60571ec"
+    },
+    "public/js/west.js": {
+      "before": "cfcbe67d757383a78968cb02927b5eaf365c1f9d28f92fa5aff7e0c24d2aaf7d",
+      "after": "03096f05458718300ae77615a25a67e1eef8f047816857fab1fd5a418d834a54"
+    }
   },
   "source_inputs": {
     "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
@@ -39,24 +60,37 @@
     "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-washington-county-6111.json": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1",
     "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "operations": [
-    {"type": "copy_public", "paths": ["public/js/library.js", "public/js/west-washington-county-6111.json", "public/js/west.js"]},
-    {"type": "text_replacements", "source": "data/reference/library-nav-versions.json"},
-    {"type": "state_pages", "expected_pages": 84, "expected_records": 7501, "minimum_sidebar_pages": 0},
-    {"type": "reindex_pagefind", "source": "data/reference/pagefind-release.json"}
+    {
+      "type": "copy_public",
+      "paths": [
+        "public/js/west-wsdot-k801002.json",
+        "public/js/west.js"
+      ]
+    },
+    {
+      "type": "state_pages",
+      "expected_pages": 84,
+      "expected_records": 7501,
+      "minimum_sidebar_pages": 0
+    },
+    {
+      "type": "reindex_pagefind",
+      "source": "data/reference/pagefind-release.json"
+    }
   ],
   "verification": {
-    "production_baseline": "PASS: main ec2b70066dcc40669d76258c6e9acf5b52cd07f4 deployed successfully in run 50581238570; Pages artifact 17347489334 is 270,437,536 bytes with SHA-256 cd3dc832bfb17beb874240b068fa2bd6178fa28fb25f85a886cd0d6476e89999; receipt artifact 17347558724 is 785 bytes with SHA-256 e19c8d99bbb6d215a9159c2b37d36108f17fb79a403d1706e111b9e23e58e8f0",
-    "pagefind_baseline": "PASS: direct extraction from Pages artifact 17347489334 measured pagefind/pagefind-entry.json at 174 bytes with SHA-256 fc2d1ded9d3a02f1ca4b6a959ed16ebbf8eec504b873094a6773933c9452a3e3; Pagefind 1.6.0, English hash en_dda1b46f95, 2,852 pages",
-    "failed_release": "FAIL-CLOSED: main push run 50582500048 job 156078535609 stopped before artifact creation because the prior config pinned entry 73f5bfac9bbf814022f9fcd5335b4d270830e85d09fef54df13390f3857cc526 (en_ec15f5c228, 2,851 pages)",
-    "source": "PASS: official one-page PDF and original AC1032 DWG byte counts, SHA-256 identities, code, title and July 1, 2026 effective date agree",
-    "sheet_context": "PASS_NON_NATIVE: complete US Letter published sheet is in unitless model space with nonzero INSBASE; Layout1 has two viewports; the file is not represented as an insertion-ready detail block",
-    "dependencies": "PARTIAL: no xrefs or underlays; one unbundled X-drive WashCo-Logo 2026.png image is recorded; County note 3 cites ODOT TM503 while ODOT's current December 2026 table marks TM503 unavailable, so current stencil coordination is held rather than silently substituting another sheet",
-    "non_native_readers": "PARTIAL: GNU LibreDWG exposes 57 model records, 28 layers and 27 blocks with 553 fixes and 6,558 diagnostics; libdxfrw failed; the diagnostic DXF is unpublished and withheld",
-    "browser": "NOT RUN locally: production preview, export and exact download matching; exact-head CI Chromium must cover additive identity, reference hold, warnings, responsive layout and upload-match behavior",
-    "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, missing-reference handling, plot comparison, save/reopen, round-trip and repeat insertion after restart"
+    "production_baseline": "PASS: main d3ee645c3c711d9e815ba731aafded5441207490 deployed successfully in run 50583222105; Pages artifact 17348538282 is 270,448,880 bytes with SHA-256 af99a880250a4a664541440be5cbc87c40a9d3dcb9015c5d300b8ca9af6eea7e; receipt artifact 17348588001 is 23,445 bytes with SHA-256 a6816c34486d656a1b44b58d14f4fa199dc5000d4bd80d405e693c146eaf5c1e.",
+    "pagefind_baseline": "PASS: live pagefind/pagefind-entry.json was independently observed at 174 bytes with SHA-256 c396822051776bdbf7f4d575b85cefe69bd3fb27370e0169b18ce996214a9f3b; Pagefind 1.6.0, English hash en_c019dd6712, 2,853 pages.",
+    "source": "PASS: bounded record uses the exact audited one-page PDF (165,305 bytes; SHA-256 190d74a5044d8945e13a4658aab509726a226543f9cb74e680d968e1727f6ea9), official ZIP (187,538 bytes; SHA-256 aaddbd0ffb4bedb97878f4417b5d21cfc6c3712baa3270508426daf388582449) and DWG member (101,962 bytes; SHA-256 20651ae9ad9e001fee97b80a795eca368faa443337f9b75cf7a9e8d99686d3d9).",
+    "sheet_context": "PASS_NON_NATIVE: AC1027 feet, INSBASE 0,0,0, 1,843 model entities, 15 layers, 17 blocks, 10 entity types, empty Layout1, no xrefs, zero audited reader errors/fixes, and a full sheet around X 99,829-103,151 / Y 99,953-102,076 rather than insertion-ready detail geometry.",
+    "dgn": "BLOCKED: the reported 121,856-byte k80.10-02_e.dgn could not be independently extracted or hashed in this run; SHA-256 is NOT OBSERVED, it remains separate from DWG coverage, and no native-format completion credit is assigned.",
+    "browser": "NOT RUN: local or production preview, export, exact download matching, responsive browser checks and upload-match behavior; exact-head CI must run the browser suite.",
+    "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, plot comparison, save/reopen, round-trip and repeat insertion after restart.",
+    "native_microstation": "NOT RUN: open, display, edit, plot and save/reopen."
   },
-  "checksum": "b9fffe9d81a6513bb499d3ff54de051a14ac4a55b6b58199dc5c693a64037978"
+  "checksum": "d63dc50aba978ffaedb5d555f3f537d608440d5da0bc93ed704702c43f994c54"
 }
