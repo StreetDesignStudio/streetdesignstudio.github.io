@@ -1055,7 +1055,6 @@ try{
   assert.equal(await wsdotK801002Card.locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
   assert.ok((await wsdotK801002Card.innerText()).includes('no regional or native-completion credit'));
   await wsdotK801002Box.locator(':scope > summary').click();
-  assert.ok((await wsdotK801002Box.innerText()).includes('Working DXF withheld.'));
   const wsdotK801002Separate=wsdotK801002Card.locator('.wc-separate-cad');
   await wsdotK801002Separate.locator(':scope > summary').click();
   const wsdotK801002SeparateText=await wsdotK801002Separate.innerText();
@@ -1066,6 +1065,7 @@ try{
   assert.equal(await wsdotK801002Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 1843 model records');
   await wsdotK801002Panel.locator(':scope > summary').click();
   const wsdotK801002Text=await wsdotK801002Panel.innerText();
+  assert.ok(wsdotK801002Text.includes('Working DXF withheld.'));
   assert.ok(wsdotK801002Text.includes('Paper layouts · Layout1 · no inventoried paper records'));
   assert.ok(wsdotK801002Text.includes('Independent reader · Audited non-native reader · PASS_NON_NATIVE · 15 layers · audit 0 errors / 0 fixes'));
   assert.ok(wsdotK801002Text.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
