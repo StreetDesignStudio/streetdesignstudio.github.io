@@ -119,6 +119,26 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
   SVG/DXF/DWG exports and decoded DWG divider/arrow geometry. Native AutoCAD insertion,
   plotting and re-save remain release gates; passing the browser codec round trip does not claim those checks.
 
+### LADOT S-438.0 Type B street-name blade
+
+- `S-438.0-B` is a dimensioned reproduction of LADOT MPP 531 (02/2023), S-438.0 sheets 3–5 of 9, not a
+  claim of publisher-vector artwork. The pinned PDF SHA-256 is
+  `68a77f604f7fd583bb973260f97d5cfd466588f4f65ea39d420dde026637cfa2`.
+- The blade has a 6 in main field and centered 4 in pendant, 24 in pendant span, R0.5 outer corners and the
+  source's R5/R3.5 tangent transition. The source shows three 4 in half-width segments, so the bottom flat is
+  8 in. A prior 12 in interpretation conflicts with the source and is not implemented.
+- Street-name character counts select only the issued 30, 36, 42, 48, 54 and 60 in widths. The six pinned
+  specimens are `Avenue 59 / 500`, `Sierra Bonita Av / 1100 S`, `Beverly Estate Dr / 1100`,
+  `Calle Pedro Infante / 2900`, `Paseo de las Lomas Altas / 1300` and
+  `Gabriel Garcia Marquez St / 100 N`.
+- Both rows use the pinned FHWA Series B outlines. Adjacent glyphs use pair-specific 45% spacing, and word
+  gaps equal the uppercase O outline width. Accents and tildes remain blocked until verified LADOT outlines
+  are available; the editor does not silently substitute a browser or CAD font.
+- Run `python pipeline/test_ladot_type_b.py` for static provenance/configuration checks and
+  `node pipeline/test_ladot_type_b.mjs` for all six SVG-control, DXF, AC1015 signature and decoded-DWG geometry
+  checks. `pipeline/test_sign_editor.mjs` covers the live controls and browser downloads. Native AutoCAD was
+  **NOT RUN**; insertion, plot and re-save remain explicit release holds.
+
 ## Pavement markings
 
 ```
