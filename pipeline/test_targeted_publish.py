@@ -1286,14 +1286,14 @@ class PagefindReleaseTests(unittest.TestCase):
 
 
     def test_production_baseline_entry_is_exactly_pinned(self):
-        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_dda1b46f95",'
-                    '"wasm":"en","page_count":2852}},"include_characters":["_","‿","⁀",'
+        observed = ('{"version":"1.6.0","languages":{"en":{"hash":"en_c019dd6712",'
+                    '"wasm":"en","page_count":2853}},"include_characters":["_","‿","⁀",'
                     '"⁔","︳","︴","﹍","﹎","﹏","＿"]}').encode()
         self.assertEqual(len(observed), 174)
         self.assertEqual(release.digest(observed),
-                         'fc2d1ded9d3a02f1ca4b6a959ed16ebbf8eec504b873094a6773933c9452a3e3')
+                         'c396822051776bdbf7f4d575b85cefe69bd3fb27370e0169b18ce996214a9f3b')
         self.assertEqual(json.loads(observed)['languages']['en'],
-                         {'hash': 'en_dda1b46f95', 'wasm': 'en', 'page_count': 2852})
+                         {'hash': 'en_c019dd6712', 'wasm': 'en', 'page_count': 2853})
         config = json.loads((Path(__file__).resolve().parents[1] /
                              'data/reference/pagefind-release.json').read_text())
         self.assertEqual(config['baseline_entry_sha256'], release.digest(observed))
@@ -1312,6 +1312,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'pipeline/build_state_pages.py',
                 'public/js/west-index.json',
                 'public/js/west-wsdot-m201004.json',
+                'public/js/west-wsdot-k801002.json',
                 'public/js/west-beaverton-2086.json',
                 'public/js/west-washington-county-6111.json',
                 'public/css/state-pages.css',
@@ -1363,6 +1364,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'source_inputs': {
                     'public/js/west-index.json': release.digest((repo / 'public/js/west-index.json').read_bytes()),
                     'public/js/west-wsdot-m201004.json': release.digest((repo / 'public/js/west-wsdot-m201004.json').read_bytes()),
+                    'public/js/west-wsdot-k801002.json': release.digest((repo / 'public/js/west-wsdot-k801002.json').read_bytes()),
                     'public/js/west-beaverton-2086.json': release.digest((repo / 'public/js/west-beaverton-2086.json').read_bytes()),
                     'public/js/west-washington-county-6111.json': release.digest((repo / 'public/js/west-washington-county-6111.json').read_bytes()),
                 },
