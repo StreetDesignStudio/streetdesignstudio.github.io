@@ -411,8 +411,9 @@ try{
   assert(await vd.locator('[data-export=dwg]').isDisabled());
   assert.deepEqual(validation.pageErrors,[]);await validation.p.close();
 
-  // Export from a separate fresh editor so neither the invalid state above nor
-  // the pre-existing project/schedule suite can couple to the download events.
+  // Export in two fresh editor batches so Chromium never accumulates more
+  // than seven downloads on one page. All six fixtures and endpoint DWGs remain covered.
+  const runTypeBExportBatch=async fixtures=>{
   const exportRun=await openTypeBPage(),ep=exportRun.p,ed=exportRun.dialog,eget=exportRun.get;
   const exportStreet=ed.locator('input[data-slot=street]'),exportBlock=ed.locator('input[data-slot=block]');
   const exportLegends=()=>ed.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
@@ -436,7 +437,7 @@ try{
     await ep.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
     return readFileSync(await outcome.file.path());
   };
-  for(const fixture of ladotTypeB.fixtures){
+  for(const fixture of fixtures){
     await exportStreet.fill(fixture.street);await exportBlock.fill(fixture.block);
     assert.equal(await ed.getByRole('status').textContent(),'');
     assert.equal(await eget('size').textContent(),fixture.width+' × 10 in');
@@ -464,5 +465,9 @@ try{
     }
   }
   assert.deepEqual(exportRun.pageErrors,[]);assert.deepEqual(exportRun.consoleErrors,[]);await exportRun.p.close();
-  console.log('PASS LADOT Type B spacing/accent validation is isolated from all-six SVG/DXF and endpoint AC1015 browser exports.');
+  };
+  for(let offset=0;offset<ladotTypeB.fixtures.length;offset+=3){
+    await runTypeBExportBatch(ladotTypeB.fixtures.slice(offset,offset+3));
+  }
+  console.log('PASS LADOT Type B spacing/accent validation is isolated from two fresh SVG/DXF batches and endpoint AC1015 browser exports.');
 }finally{await browser.close();}

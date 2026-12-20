@@ -240,6 +240,11 @@ def test_suite_archive_and_catalog_parity() -> None:
     assert len(patches) == 2
     assert 'id="cmd-vbuf"' not in patches[0]["before"]
     assert patches[0]["after"].count('id="cmd-vbuf"') == 1
+    media_prefix = 'href="/streetdesign-media-2/downloads/autolisp/'
+    assert patches[0]["before"].count(media_prefix) == 129
+    assert patches[0]["after"].count(media_prefix) == 130
+    assert 'href="/downloads/autolisp/' not in patches[0]["before"]
+    assert 'href="/downloads/autolisp/' not in patches[0]["after"]
     assert patches[1]["before"] == "129 AutoLISP commands"
     assert patches[1]["after"] == "130 AutoLISP commands"
     # The CAD-home card says documented AutoLISP; animated describes the catalog page.
