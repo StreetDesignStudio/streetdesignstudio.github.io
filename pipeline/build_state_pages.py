@@ -1,8 +1,9 @@
 """Generate Starlight pages and targeted HTML for California, Washington, and Oregon standards.
 
-Source of truth: public/js/west-index.json (read-only; never mutates source records
-or invents URLs, editions, or sheets). Keeps Los Angeles collections at their
-existing canonical URLs and links them under California.
+Source of truth: public/js/west-index.json plus bounded evidence replacement
+shards beside it (read-only; never mutates source records or invents URLs,
+editions, or sheets). Keeps Los Angeles collections at their existing canonical
+URLs and links them under California.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from urllib.parse import quote, urlencode
 BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
+SUPPLEMENT_NAMES = ('west-wsdot-m201004.json',)
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
 
@@ -180,10 +182,23 @@ def common_place_keywords(records: list[dict], agency_name: str, state_name: str
 
 
 def load_index(index_path: Path = INDEX_PATH) -> dict:
-    """Load west-index.json and structure states, agencies, and categories."""
+    """Load west-index.json, exact replacement shards, and structure the records."""
     raw = json.loads(Path(index_path).read_text(encoding='utf-8'))
     if not isinstance(raw, list) or not raw:
         raise ValueError(f'Expected non-empty JSON list in {index_path}')
+
+    for name in SUPPLEMENT_NAMES:
+        supplement_path = Path(index_path).with_name(name)
+        if not supplement_path.is_file():
+            continue
+        replacement = json.loads(supplement_path.read_text(encoding='utf-8'))
+        if not isinstance(replacement, dict):
+            raise ValueError(f'Expected one JSON object in {supplement_path}')
+        key = replacement.get('agency'), replacement.get('code')
+        matches = [i for i, rec in enumerate(raw) if (rec.get('agency'), rec.get('code')) == key]
+        if len(matches) != 1:
+            raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
+        raw[matches[0]] = replacement
 
     by_state_agency: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for rec in raw:
