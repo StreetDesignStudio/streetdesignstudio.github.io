@@ -1,44 +1,43 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "40bfeb4fde38eeb4aecef687eb9605c4c2fa5fe3",
-  "purpose": "Publish verified Dublin GSI-2D PDF/DWG source-pair evidence, including the signed-PDF versus editable-template distinction, decoder disagreement and explicit browser/native AutoCAD gates",
+  "baseline_commit": "42c5091020aebadf243f35a2f66323d402e86e1b",
+  "purpose": "Expose the exact WSDOT G-25.10-05 AC1027 DWG archive member with paired official PDF context, verified non-native inspection/export evidence, a separately identified DGN source, and explicit native AutoCAD holds while preserving Beaverton 2085 and Dublin GSI-2D",
   "changes": {
-    "data/reference/dublin-gsi2d-evidence.json": {
-      "before": null,
-      "after": "365699b36d9f52782c81fd82bf675c9a61961bb84446495b9438c5fb32ef9f14"
-    },
     "data/reference/library-nav-versions.json": {
-      "before": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e",
-      "after": "ce4587579d855600b4d702340da0178f17619e9106a92a7b432e43128cde47d2"
+      "before": "ce4587579d855600b4d702340da0178f17619e9106a92a7b432e43128cde47d2",
+      "after": "9eb8a61dc8fa19741656979f9390f0a8e23b44e1f9e8e2f70b7b6000f596fbc5"
     },
     "data/reference/targeted-release.json": {
-      "before": "15a5ce1974cd18a7822e939cd83e19288c3edbca1ffd8d3326a03874d795169e",
+      "before": "d53668c5c429e9e92aae48e900fa9aab195c05c84095f47c85e863b936db4a7f",
       "after": "$manifest"
     },
+    "pipeline/build_state_pages.py": {
+      "before": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461",
+      "after": "a8d2cad8968198b62f3fdcca33d29c9111a6be80f404968816559e7a7dd896c1"
+    },
     "pipeline/test_state_pages.py": {
-      "before": "22182426624549c803536613ca14dfc0266c10fa76ddd900e9ecf7e0da8c0580",
-      "after": "2dc5f223970c2d8d2ee3765812c9cc9c93d5ae2bd6afbc9da0542e490c9b7860"
+      "before": "2dc5f223970c2d8d2ee3765812c9cc9c93d5ae2bd6afbc9da0542e490c9b7860",
+      "after": "eb8d756755c4b2a1587d25575625c13cb02030ec46f60bc3eb2d99c5e12a85a4"
     },
     "pipeline/test_west.mjs": {
-      "before": "e9cbbc63249d128793faa603f5c6448ddf90a6f4c7e18789650433f914cd9502",
-      "after": "c6c86e7fcb95252c36f21a735636857837a797c07d80d117150bc4a3a2c74657"
+      "before": "c6c86e7fcb95252c36f21a735636857837a797c07d80d117150bc4a3a2c74657",
+      "after": "ad07622a80ba90e0741fccd1aa280fd8d50e7c5101b091e9b9d0373eb377c661"
     },
     "public/js/library.js": {
-      "before": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f",
-      "after": "c802f85267912331f29db0870bb9d8219b917309c527d3c1a17bec9008f6c2ab"
+      "before": "c802f85267912331f29db0870bb9d8219b917309c527d3c1a17bec9008f6c2ab",
+      "after": "2bb07f80fc7f7e1b2b6715b69f58e720eb26890680216d0c078be034dab25ddf"
     },
     "public/js/west-index.json": {
-      "before": "6c9ee79e980fdd58e0d3105dca1d2f7249871cae3d998d2129aedd4f1b8ce9ab",
-      "after": "24d15b31586215aa823077bd756496e4d6e66cc5e12a8f23fafd7aa1fcc3e351"
+      "before": "24d15b31586215aa823077bd756496e4d6e66cc5e12a8f23fafd7aa1fcc3e351",
+      "after": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc"
     },
     "public/js/west.js": {
-      "before": "9bcc1ada698d8a657974009672bd41c136ba11afabe5f7d19467261881178798",
-      "after": "1da1b2c9ad904c2c764c56f8ce87430788ec02195811de19237ea3879f292149"
+      "before": "1da1b2c9ad904c2c764c56f8ce87430788ec02195811de19237ea3879f292149",
+      "after": "43ad6a6eaaca292f27e132ae99f56f62a1b1d98dbec5b795a9f6518b5ee120ba"
     }
   },
   "source_inputs": {
-    "pipeline/build_state_pages.py": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461",
     "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
     "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
@@ -65,5 +64,5 @@
       "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "e19085b894ebf0fe6a6ad798fca69413bb9a0ad47ca444cf4a6e00c84da766ec"
+  "checksum": "4ee6a3e56ccf8ba8bca6ac35da3b96759b4de4b318de8a91b3ec128ea0c05e24"
 }

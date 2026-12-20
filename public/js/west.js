@@ -136,20 +136,54 @@
     const layouts=Object.entries(q.paperLayouts||{}).map(([name,types])=>name+' · '+
       (Object.entries(types).map(([type,count])=>type+' '+count).join(', ')||'no inventoried paper records'));
     if(layouts.length)box.append(make('small','Paper layouts · '+layouts.join(' / ')));
+    const context=q.sheetContext;
+    if(context)box.append(make('small','Sheet context · '+[
+      context.publishedPdf,context.drawingSpace+' space',
+      context.completePublishedApprovalTitleBlock?'published approval/title block present':'published approval/title block not present',
+      context.pairedPdfRequired?'paired PDF required':''
+    ].filter(Boolean).join(' · ')));
     if(q.headlessInspection)box.append(make('small','Headless inspection · '+q.headlessInspection.status+
-      (q.headlessInspection.decoder?' · '+q.headlessInspection.decoder:'')));
+      (q.headlessInspection.decoder?' · '+q.headlessInspection.decoder:'')+
+      (Number.isFinite(q.headlessInspection.workerLayerCount)?' · '+q.headlessInspection.workerLayerCount+' worker layers':'')));
+    if(q.independentReader)box.append(make('small','Independent reader · '+q.independentReader.name+' · '+q.independentReader.status+
+      (Number.isFinite(q.independentReader.layerCount)?' · '+q.independentReader.layerCount+' layers':'')+
+      (Number.isFinite(q.independentReader.auditErrors)?' · audit '+q.independentReader.auditErrors+' errors / '+q.independentReader.auditFixes+' fixes':'')));
+    if(q.conversion&&Number.isFinite(q.conversion.outputBytes)&&q.conversion.sha256)box.append(make('small','Working DXF · '+q.conversion.outputDxfVersion+' · '+
+      q.conversion.outputBytes.toLocaleString('en-US')+' bytes · audit '+q.conversion.auditErrors+' errors / '+q.conversion.auditFixes+' fixes'),
+      make('code',q.conversion.sha256));
     if(q.layers?.length)box.append(make('small','Layers · '+q.layers.join(' · ')));
     const browser=q.browser;
     if(browser)box.append(make('small','SDS browser · preview '+browser.preview+' · export '+browser.export+
       ' · download match '+browser.downloadMatch));
     const native=q.nativeAutoCAD;
     if(native)box.append(make('small','Native AutoCAD · insertion '+native.insertion+' · plot '+native.plot+
-      (native.scaleCheck?' · scale '+native.scaleCheck:'')+' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip));
+      (native.scaleCheck?' · scale '+native.scaleCheck:'')+' · save/reopen '+native.saveReopen+' · round trip '+native.roundTrip+
+      (native.open?' · open '+native.open:'')+(native.layerEditability?' · layer/editability '+native.layerEditability:'')+
+      (native.restartRepeatInsertion?' · repeat insertion after restart '+native.restartRepeatInsertion:'')));
     const entities=Object.entries(q.entityTypes||{});
     if(entities.length){
       const types=make('details','');
       types.append(make('summary','Entity inventory · '+entities.length+' types'),make('small',entities.map(([type,count])=>type+' '+count).join(' · ')));
       box.append(types);
+    }
+    el.append(box);
+  }
+  function showSeparateCadFiles(el,r){
+    const files=r?.cad?.separateFiles;
+    if(!Array.isArray(files)||!files.length)return;
+    const formats=[...new Set(files.map(file=>file.format).filter(Boolean))];
+    const box=make('details','');
+    box.className='wc-archive wc-separate-cad';
+    box.append(make('summary',files.length+' separate native file'+(files.length===1?'':'s')+
+      (formats.length?' · '+formats.join(' + '):'')));
+    for(const file of files){
+      const row=make('div','');
+      row.append(make('b',file.member||'Separate native file'));
+      if(file.format||Number.isFinite(file.bytes))row.append(make('small',[file.format,
+        Number.isFinite(file.bytes)?file.bytes.toLocaleString('en-US')+' bytes':''].filter(Boolean).join(' · ')));
+      if(file.sha256)row.append(make('code',file.sha256));
+      if(file.note)row.append(make('p',file.note));
+      box.append(row);
     }
     el.append(box);
   }
@@ -450,7 +484,7 @@
     return {agency:parent.agency,category:parent.category,state:parent.state,
       edition:m.date+' · '+parent.edition,sourceUrl:parent.sourceUrl,guide:parent.guide,
       code:m.code,title:m.title,spec:m.spec,page:m.page,date:m.date,sheetNote:m.sheetNote,member:m.member,url:pdf.href,pdf:pdf.href,archive:parent,
-      dependencyEvidence:m.dependencyEvidence,
+      contextNote:m.contextNote,dependencyEvidence:m.dependencyEvidence,
       cad:{format:'DWG',sha256:m.sha256,bytes:m.bytes,version:m.version,insunits:m.insunits,
         insbase:m.insbase,hatchDigest:m.hatchDigest,hatchNote:m.hatchNote,exportHold:m.exportHold,
         qa:m.qa,note:[parent.cad.note,m.spec,m.sheetNote,m.revision].filter(Boolean).join(' ')},revision:m.revision};
@@ -480,7 +514,9 @@
         if(sheet.spec)row.append(make('small','Page '+sheet.page+' · '+sheet.date+' · '+unitLabel(sheet.cad)+' · '+sheet.spec));
         if(sheet.sheetNote)row.append(make('small',sheet.sheetNote));
         if(sheet.revision)row.append(link('Revised sheet · July 2024',sheet.revision));
+        showContext(row,sheet);
         showDependencies(row,sheet);
+        showCadQA(row,sheet);
         entries.append(row);
       }
       if(!entries.childElementCount)entries.append(make('small','No matching sheets in this archive.'));
@@ -589,7 +625,7 @@
       body.append(make('small',r.cad.note));
       if(r.amendments)actions.append(link('2024 amendments',r.amendments));
     }
-    addSet(body,r);archiveList(r,body);
+    addSet(body,r);archiveList(r,body);showSeparateCadFiles(body,r);
     showUnits(body,c,r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH');
     showContext(body,r);
     showCadQA(body,r);
@@ -684,7 +720,7 @@
   async function load(){
     try{
       const [res,oak,sfpuc,seattle]=await Promise.all([
-        fetch('/js/west-index.json?v=24d15b315862'),
+        fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c')
