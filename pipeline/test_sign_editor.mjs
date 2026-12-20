@@ -396,13 +396,14 @@ try{
     const previewSvg=await svg().evaluate(s=>new XMLSerializer().serializeToString(s));
     assert(previewSvg.includes('<title>S-438.0-B · LADOT dimensioned reproduction · Type B</title>'));
     assert(previewSvg.includes('data-outline="ladot-s438-type-b"')&&previewSvg.includes('width="'+fixture.width+'in"'));
-    // The static Node suite exports and decodes all six issued fixtures. Keep
-    // browser download/codec coverage at the discrete 30- and 60-inch bounds.
+    const issuedSvg=(await download('svg')).toString();
+    assert.equal(issuedSvg,previewSvg,fixture.street+' downloaded SVG matches the rendered preview');
+    const issuedDxf=(await download('dxf')).toString();
+    assertTypeBCad(issuedDxf,fixture.width,fixture.street+' DXF');
+    // The browser exports SVG and DXF for all six issued fixtures. Bound only
+    // the heavier in-browser AC1015 encode/decode checks to the 30/60 endpoints;
+    // the static Node suite still exports and decodes every issued width.
     if(fixture.width===30||fixture.width===60){
-      const issuedSvg=(await download('svg')).toString();
-      assert.equal(issuedSvg,previewSvg,fixture.street+' downloaded SVG matches the rendered preview');
-      const issuedDxf=(await download('dxf')).toString();
-      assertTypeBCad(issuedDxf,fixture.width,fixture.street+' DXF');
       const issuedDwg=await download('dwg',60000);
       assert.equal(issuedDwg.subarray(0,6).toString(),'AC1015');
       const issuedDecoded=await page.evaluate(async bytes=>{
