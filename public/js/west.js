@@ -719,17 +719,19 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle]=await Promise.all([
+      const [res,oak,sfpuc,seattle,portlandSW305]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
-        fetch('/js/west-seattle-underlays.json?v=0ce38897043c')
+        fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
+        fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9')
       ]);
-      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok)throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json()
+      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok||!portlandSW305.ok)throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json()
       ]);
-      const raw=applySeattleUnderlays([...baseRows,...oakRows,...sfpucRows],evidence);
+      const boundedRows=baseRows.map(r=>r.agency===portlandEvidence.agency&&r.code===portlandEvidence.code?portlandEvidence:r);
+      const raw=applySeattleUnderlays([...boundedRows,...oakRows,...sfpucRows],evidence);
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,...(r.members||[]).map(m=>[m.code,m.title,...m.member].join(' ')),unitLabel(r.cad)].join(' '))}));
       indexFiles();indexSets();
