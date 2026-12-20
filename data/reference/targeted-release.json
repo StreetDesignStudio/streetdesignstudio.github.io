@@ -33,6 +33,7 @@
     "pipeline/build_state_pages.py": "a8d2cad8968198b62f3fdcca33d29c9111a6be80f404968816559e7a7dd896c1",
     "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
     "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
     "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
     "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
     "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
@@ -57,5 +58,5 @@
       "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "72c58f208f6e99f67a14f4e58cfbbf9f46fd85eb70ad81168f303073815402d6"
+  "checksum": "bfeb31e66666449b291253316abb646b88131695ab3c09c4eef33f6b56b20130"
 }
