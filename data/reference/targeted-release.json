@@ -7,6 +7,7 @@
     "data/reference/library-nav-versions.json": {"before": "b8cab530804551bad8a7c68147a805464c6ed12714d8394126f0a20136a01b96", "after": "2f75abdcca5da2bc25853db593834c794fda21f921a3c41f1de0450894710d9a"},
     "data/reference/targeted-release.json": {"before": "6ef9a97c262bfb48ce42cb0576e7236999d15e31279e7f2b719a181b0b2f8e71", "after": "$manifest"},
     "pipeline/build_state_pages.py": {"before": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09", "after": "d813f799bab1d5c35a26be172fb2fba77f9a46d775a06ecf553a3ae87cba9672"},
+    "pipeline/test_library_shell.mjs": {"before": "3feef812e01e9fba20fb750f3c113b67938ae736d84e18b7640991dc4a145bd4", "after": "0af245812bacf834c30bff64a76251da40141a698c86b3d590b46dbc03c23579"},
     "pipeline/test_state_pages.py": {"before": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d", "after": "653769e3e3460a01273778c8635047d9af22987d60f8bfd7957f96a92d0a730e"},
     "pipeline/test_targeted_publish.py": {"before": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba", "after": "2fbcfa0a5f273c5415931c9573999c35cba2c922ec1ce3fde6169cb1046d6f82"},
     "pipeline/test_west.mjs": {"before": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f", "after": "972221d017c8815fb91d2ebd09846a818073bd25f80ad88c36b105270e9b92f0"},
@@ -42,5 +43,5 @@
     "browser": "NOT RUN locally: production preview, export and exact download matching; exact-head CI Chromium must cover additive identity, reference hold, warnings, responsive layout and upload-match behavior",
     "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, missing-reference handling, plot comparison, save/reopen, round-trip and repeat insertion after restart"
   },
-  "checksum": "c4bf03ec446b5deb13728aae7323a0faa2a010397b839053e01492662e7cf3b5"
+  "checksum": "cf74764fb876bca9e68321f7c16c50d2ef15671734b7ac14e8489589c2e81ddf"
 }

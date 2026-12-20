@@ -73,7 +73,8 @@ try{
   const home=page.locator('#library-home');
   assert.deepEqual(await home.locator('.lib-lead-link strong').evaluateAll(n=>n.map(e=>e.textContent.trim())),['Standards','Signs','CAD blocks']);
   assert.deepEqual(await home.locator('.lib-state-name strong').allTextContents(),['California','Washington','Oregon']);
-  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),[4,4,4]);
+  assert.deepEqual(await home.locator('.lib-state nav').evaluateAll(n=>n.map(e=>e.children.length)),[4,4,5]);
+  assert.equal(await home.getByRole('link',{name:'Washington County',exact:true}).getAttribute('href'),'/states/oregon/washington-county/');
   assert.deepEqual(await home.locator('.lib-toolband a strong').allTextContents(),tools);
   const order=await home.evaluate(el=>['.lib-main','.lib-states','.lib-toolband','.lib-refs'].map(s=>el.querySelector(s).getBoundingClientRect().top));
   assert.deepEqual(order,[...order].sort((a,b)=>a-b));
