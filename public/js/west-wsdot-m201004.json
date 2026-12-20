@@ -1,0 +1,201 @@
+{
+  "agency": "WSDOT",
+  "state": "WA",
+  "category": "Standard plan",
+  "code": "M-20.10-04",
+  "title": "Longitudinal Marking Patterns",
+  "url": "https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf",
+  "sourceUrl": "https://apps.wsdot.wa.gov/engineering-standards/all-manuals-and-standards/standard-plans",
+  "format": "PDF",
+  "edition": "2022-08-02",
+  "keywords": [
+    "Washington State",
+    "Standard Plans",
+    "CAD",
+    "ZIP",
+    "DWG",
+    "DGN",
+    "AutoCAD"
+  ],
+  "region": "nw",
+  "pdf": "https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf",
+  "sheetHash": "587e44a7fd866d0352928129e77b1cb58929b26ff48ba171f071508b16207bff",
+  "sheetBytes": 536500,
+  "cad": {
+    "format": "ZIP",
+    "url": "https://wsdot.wa.gov/publications/fulltext/Standards/english/Zip/m20.10-04_e.zip",
+    "sha256": "4ae31de4fcd047f8f0bc817d8226ac97b2e24c91490f81b44a3175c9724b0406",
+    "bytes": 182412,
+    "version": "AC1024",
+    "note": "WSDOT Standard Plans. The ZIP contains the exact DWG and a separate DGN. The issued four-page PDF is required for the complete published sheet and approval context. Verify units, scale and revision before use; native AutoCAD and MicroStation acceptance are NOT RUN.",
+    "nativeFormats": [
+      "DWG",
+      "DGN"
+    ],
+    "separateFiles": [
+      {
+        "format": "DGN",
+        "member": "m20.10-04_e.dgn",
+        "bytes": 117248,
+        "sha256": "761c8943f09d0db74d15a883500c74d66e6679e3f8c3d3a5f2fa19d32064b4e6",
+        "note": "Separate native MicroStation DGN source from the official ZIP. It is not a DWG member and is not counted as DWG coverage; native MicroStation open, display, edit, plot and save/reopen are NOT RUN."
+      }
+    ]
+  },
+  "members": [
+    {
+      "code": "M-20.10-04",
+      "title": "Longitudinal Marking Patterns · four-sheet set",
+      "member": [
+        "m20.10-04_e.dwg"
+      ],
+      "page": 1,
+      "date": "2022-08-02",
+      "sha256": "17a1f89abe76d5a89e984b48fe93744fcb8edebac18c607ce7adb37553099052",
+      "bytes": 101618,
+      "version": "AC1024",
+      "insbase": [
+        0,
+        0,
+        0
+      ],
+      "insunits": 2,
+      "exportHold": "Working DXF withheld. Two non-native readers agree on the 1,506-record model inventory, but both outputs are diagnostic conversions rather than an issued fidelity-preserving deliverable. Use the exact original WSDOT DWG with the paired four-sheet PDF.",
+      "contextNote": "Exact AC1024 archive member in feet. The model contains all four sheet compositions and labels SHEET 1 OF 4 SHEETS through SHEET 4 OF 4 SHEETS; Layout1 has no inventoried paper records. Decoded text confirms the title and 8/2/2022 date on every sheet but does not expose the standard-plan number or approval text, so the issued four-page PDF remains required for complete published context. No xrefs, images or underlays were inventoried. Embedded preview NOT OBSERVED. The SDS card, source PDF, exact archive download and member match render PASS; working DXF is WITHHELD. Native AutoCAD and MicroStation are NOT RUN.",
+      "qa": {
+        "profile": "wsdot-m20-10-04-v1",
+        "modelRecords": 1506,
+        "paperRecords": 0,
+        "layerCount": 27,
+        "layers": [
+          "0",
+          "Level 1",
+          "Level 1_1",
+          "Level 2",
+          "Level 63",
+          "Level 4",
+          "Level 36",
+          "Level 9",
+          "Level 3",
+          "Level 7",
+          "Level 18",
+          "Level 10",
+          "Level 8",
+          "Level 6",
+          "Level 13",
+          "Level 16",
+          "Level 15",
+          "Level 14",
+          "Level 12",
+          "Level 23",
+          "Level 20",
+          "Level 27",
+          "Level 40",
+          "Level 59",
+          "Level 60",
+          "Level 62",
+          "Defpoints"
+        ],
+        "blockDefinitions": 11,
+        "paperLayouts": {
+          "Layout1": {}
+        },
+        "sheetContext": {
+          "publishedPdf": "sheets 1–4 of 4",
+          "drawingSpace": "model",
+          "completePublishedApprovalTitleBlock": false,
+          "pairedPdfRequired": true,
+          "modelSheetLabels": [
+            "SHEET 1 OF 4 SHEETS",
+            "SHEET 2 OF 4 SHEETS",
+            "SHEET 3 OF 4 SHEETS",
+            "SHEET 4 OF 4 SHEETS"
+          ]
+        },
+        "textAgreement": {
+          "title": "LONGITUDINAL MARKING PATTERNS",
+          "revisionDate": "8/2/2022",
+          "revisionDateOccurrences": 4,
+          "sheetLabelCount": 4,
+          "matchesPdf": true,
+          "decodedPlanNumber": false,
+          "decodedApprovalText": false
+        },
+        "dependencies": {
+          "xrefs": [],
+          "images": [],
+          "underlays": []
+        },
+        "embeddedPreviewStatus": "NOT OBSERVED",
+        "headlessInspection": {
+          "status": "PASS_NON_NATIVE",
+          "decoder": "GNU LibreDWG through fp-cad-convert",
+          "workerLayerCount": 27,
+          "modelRecords": 1506,
+          "auditErrors": 0,
+          "auditFixes": 0
+        },
+        "independentReader": {
+          "name": "libdxfrw through fp-cad-convert + ezdxf 1.4.5 audit",
+          "status": "PASS_NON_NATIVE",
+          "layerCount": 27,
+          "modelRecords": 1506,
+          "auditErrors": 0,
+          "auditFixes": 0,
+          "inventoryMatchesPrimary": true
+        },
+        "inspectionDxf": {
+          "outputDxfVersion": "AC1024",
+          "outputBytes": 622924,
+          "sha256": "627b470793de693d839871590dadaf5ccdf69588c3a5c7139c4343fef252aa80",
+          "auditErrors": 0,
+          "auditFixes": 0,
+          "published": false
+        },
+        "independentInspectionDxf": {
+          "outputDxfVersion": "AC1024",
+          "outputBytes": 479058,
+          "sha256": "1880cb62e7648ba7bd6051a31b39c9e191e976321d92f56a4758abbd7c7b314a",
+          "auditErrors": 0,
+          "auditFixes": 0,
+          "published": false
+        },
+        "browser": {
+          "source": "PASS",
+          "render": "PASS",
+          "preview": "NOT OBSERVED",
+          "export": "WITHHELD",
+          "downloadMatch": "PASS"
+        },
+        "nativeAutoCAD": {
+          "insertion": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN",
+          "roundTrip": "NOT RUN",
+          "open": "NOT RUN",
+          "layerEditability": "NOT RUN",
+          "restartRepeatInsertion": "NOT RUN"
+        },
+        "nativeMicroStation": {
+          "open": "NOT RUN",
+          "display": "NOT RUN",
+          "edit": "NOT RUN",
+          "plot": "NOT RUN",
+          "saveReopen": "NOT RUN"
+        },
+        "entityTypes": {
+          "LINE": 511,
+          "LWPOLYLINE": 138,
+          "INSERT": 63,
+          "TEXT": 149,
+          "HATCH": 119,
+          "SOLID": 439,
+          "MTEXT": 84,
+          "POINT": 2,
+          "ELLIPSE": 1
+        }
+      }
+    }
+  ],
+  "contextNote": "The exact official four-page PDF and AC1024 DWG are paired with the WSDOT archive. The DWG contains all four model-space sheet compositions, but Layout1 is empty and decoded inspection does not expose the standard-plan number or approval text; the PDF remains the publication record for complete context. The separately inventoried DGN is not counted as DWG coverage. Both non-native readers agree on 1,506 model records, 27 layers, 11 block definitions, an empty Layout1, zero dependencies and the nine-type entity inventory. Embedded preview NOT OBSERVED. SDS card/source/archive/member checks PASS; lossy working DXF is WITHHELD. Native AutoCAD open, insertion, layer/editability, plot, save/reopen, round-trip and repeat insertion after restart are NOT RUN. Native MicroStation open, display, edit, plot and save/reopen are NOT RUN."
+}

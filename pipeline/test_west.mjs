@@ -10,12 +10,13 @@ const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/publ
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
+const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),rows=[
-  ...baseRows.map(row=>row.agency===portlandSW305Evidence.agency&&row.code===portlandSW305Evidence.code?
-    portlandSW305Evidence:row),
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence]
+  .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
+  ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData)
 ];
 // One SFMTA plate can contain several coded signs.
@@ -130,6 +131,50 @@ assert.ok(wsdotG25.contextNote.includes('official one-page PDF remains the sheet
   wsdotG25.contextNote.includes('DGN is a separate native source')&&wsdotG25.contextNote.includes('repeat insertion after restart are NOT RUN'));
 assert.ok(wsdotG25Dwg.contextNote.includes('Layout1 is empty')&&
   wsdotG25Dwg.contextNote.includes('complete published approval/title block is absent'));
+const wsdotM201004=rows.find(r=>r.agency==='WSDOT'&&r.code==='M-20.10-04');
+assert.equal(wsdotM201004,wsdotM201004Evidence,'bounded WSDOT M-20.10-04 replacement missing');
+assert.deepEqual([
+  wsdotM201004.url,wsdotM201004.pdf,wsdotM201004.sheetHash,wsdotM201004.sheetBytes,
+  wsdotM201004.cad.format,wsdotM201004.cad.url,wsdotM201004.cad.sha256,wsdotM201004.cad.bytes,
+  wsdotM201004.cad.version,wsdotM201004.cad.nativeFormats
+],[
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf',
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/m20.10-04_e.pdf',
+  '587e44a7fd866d0352928129e77b1cb58929b26ff48ba171f071508b16207bff',536500,'ZIP',
+  'https://wsdot.wa.gov/publications/fulltext/Standards/english/Zip/m20.10-04_e.zip',
+  '4ae31de4fcd047f8f0bc817d8226ac97b2e24c91490f81b44a3175c9724b0406',182412,'AC1024',['DWG','DGN']
+]);
+assert.equal(wsdotM201004.members.length,1,'separate DGN must not receive DWG coverage');
+assert.deepEqual(wsdotM201004.cad.separateFiles,[{
+  format:'DGN',member:'m20.10-04_e.dgn',bytes:117248,
+  sha256:'761c8943f09d0db74d15a883500c74d66e6679e3f8c3d3a5f2fa19d32064b4e6',
+  note:'Separate native MicroStation DGN source from the official ZIP. It is not a DWG member and is not counted as DWG coverage; native MicroStation open, display, edit, plot and save/reopen are NOT RUN.'
+}]);
+const wsdotM201004Dwg=wsdotM201004.members[0],wsdotM201004QA=wsdotM201004Dwg.qa;
+assert.deepEqual([
+  wsdotM201004Dwg.code,wsdotM201004Dwg.member,wsdotM201004Dwg.page,wsdotM201004Dwg.bytes,
+  wsdotM201004Dwg.sha256,wsdotM201004Dwg.version,wsdotM201004Dwg.insunits,wsdotM201004Dwg.insbase
+],[
+  'M-20.10-04',['m20.10-04_e.dwg'],1,101618,
+  '17a1f89abe76d5a89e984b48fe93744fcb8edebac18c607ce7adb37553099052','AC1024',2,[0,0,0]
+]);
+assert.deepEqual([
+  wsdotM201004QA.profile,wsdotM201004QA.modelRecords,wsdotM201004QA.paperRecords,
+  wsdotM201004QA.layerCount,wsdotM201004QA.blockDefinitions,wsdotM201004QA.embeddedPreviewStatus,
+  wsdotM201004QA.headlessInspection.status,wsdotM201004QA.independentReader.status,
+  wsdotM201004QA.independentReader.inventoryMatchesPrimary
+],['wsdot-m20-10-04-v1',1506,0,27,11,'NOT OBSERVED','PASS_NON_NATIVE','PASS_NON_NATIVE',true]);
+assert.deepEqual(wsdotM201004QA.sheetContext,{
+  publishedPdf:'sheets 1–4 of 4',drawingSpace:'model',completePublishedApprovalTitleBlock:false,
+  pairedPdfRequired:true,modelSheetLabels:['SHEET 1 OF 4 SHEETS','SHEET 2 OF 4 SHEETS','SHEET 3 OF 4 SHEETS','SHEET 4 OF 4 SHEETS']
+});
+assert.deepEqual(wsdotM201004QA.dependencies,{xrefs:[],images:[],underlays:[]});
+assert.deepEqual(wsdotM201004QA.browser,{source:'PASS',render:'PASS',preview:'NOT OBSERVED',export:'WITHHELD',downloadMatch:'PASS'});
+assert.deepEqual(wsdotM201004QA.nativeMicroStation,{open:'NOT RUN',display:'NOT RUN',edit:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN'});
+assert.equal(Object.values(wsdotM201004QA.entityTypes).reduce((a,b)=>a+b,0),1506);
+assert.deepEqual(wsdotM201004QA.entityTypes,{LINE:511,LWPOLYLINE:138,INSERT:63,TEXT:149,HATCH:119,SOLID:439,MTEXT:84,POINT:2,ELLIPSE:1});
+assert.ok(wsdotM201004Dwg.exportHold.startsWith('Working DXF withheld.')&&
+  wsdotM201004.contextNote.includes('four-page PDF')&&wsdotM201004.contextNote.includes('Native MicroStation'));
 const zipArchives=rows.filter(r=>r.cad?.format==='ZIP');
 const archiveClass=r=>[...archiveNativeFormats(r)].sort().join('+')||'unknown';
 assert.deepEqual([
@@ -415,7 +460,8 @@ try{
   },{matches:[
     {bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256},
     {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
-    {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256}
+    {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256},
+    {bytes:wsdotM201004Dwg.bytes,hash:wsdotM201004Dwg.sha256}
   ]});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
@@ -431,6 +477,7 @@ try{
       return r.fulfill({contentType:'application/json',body:data});
     }
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
+    if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -831,6 +878,34 @@ try{
   assert.ok(wsdotG25Text.includes(wsdotG25QA.conversion.sha256));
   assert.ok(wsdotG25Text.includes('SDS browser · preview NOT OBSERVED · export PASS_NON_NATIVE · download match PASS'));
   assert.ok(wsdotG25Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN · open NOT RUN · layer/editability NOT RUN · repeat insertion after restart NOT RUN'));
+  await search.fill('M-20.10-04');await count(1);
+  const wsdotM201004Card=card.first(),wsdotM201004Box=wsdotM201004Card.locator('details.wc-archive').first();
+  assert.equal(await wsdotM201004Card.locator('a').first().getAttribute('href'),wsdotM201004.pdf);
+  assert.equal(await wsdotM201004Card.locator('a.wc-download').getAttribute('href'),wsdotM201004.cad.url);
+  assert.equal(await wsdotM201004Card.locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
+  assert.ok((await wsdotM201004Card.innerText()).includes('four-page PDF'));
+  await wsdotM201004Box.locator(':scope > summary').click();
+  await wsdotM201004Box.locator('input').fill('M-20.10-04');
+  assert.equal(await wsdotM201004Box.locator('div>a').getAttribute('href'),wsdotM201004.pdf+'#page=1');
+  assert.ok((await wsdotM201004Box.innerText()).includes('four-sheet set'));
+  assert.ok((await wsdotM201004Box.innerText()).includes('Working DXF withheld.'));
+  const wsdotM201004Separate=wsdotM201004Card.locator('.wc-separate-cad');
+  assert.equal(await wsdotM201004Separate.locator(':scope > summary').innerText(),'1 separate native file · DGN');
+  await wsdotM201004Separate.locator(':scope > summary').click();
+  const wsdotM201004SeparateText=await wsdotM201004Separate.innerText();
+  assert.ok(wsdotM201004SeparateText.includes('m20.10-04_e.dgn'));
+  assert.ok(wsdotM201004SeparateText.includes('DGN · 117,248 bytes'));
+  assert.ok(wsdotM201004SeparateText.includes('not counted as DWG coverage'));
+  const wsdotM201004Panel=wsdotM201004Box.locator('.wc-cad-qa');
+  assert.equal(await wsdotM201004Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 1506 model records');
+  await wsdotM201004Panel.locator(':scope > summary').click();
+  const wsdotM201004Text=await wsdotM201004Panel.innerText();
+  assert.ok(wsdotM201004Text.includes('Embedded preview · NOT OBSERVED'));
+  assert.ok(wsdotM201004Text.includes('Sheet context · sheets 1–4 of 4 · model space · published approval/title block not present · paired PDF required'));
+  assert.ok(wsdotM201004Text.includes('Headless inspection · PASS_NON_NATIVE · GNU LibreDWG through fp-cad-convert · 27 worker layers'));
+  assert.ok(wsdotM201004Text.includes('Independent reader · libdxfrw through fp-cad-convert + ezdxf 1.4.5 audit · PASS_NON_NATIVE · 27 layers · audit 0 errors / 0 fixes'));
+  assert.ok(wsdotM201004Text.includes('SDS browser · preview NOT OBSERVED · export WITHHELD · download match PASS'));
+  assert.ok(wsdotM201004Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN · open NOT RUN · layer/editability NOT RUN · repeat insertion after restart NOT RUN'));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   const sanDiegoArchive=rows.find(r=>r.agency==='San Diego'&&r.code==='DS-3181D');
   await agency.selectOption('San Diego');await click('DWG archives');await search.fill('DS-3181D');await count(1);
@@ -850,7 +925,7 @@ try{
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
-  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6']);
+  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6','M-20.10-04']);
   for(const parent of archived){
     assert.equal(parent.category,'CAD archive');
     assert.equal(parent.cad.format,'ZIP');
@@ -1038,6 +1113,22 @@ try{
   assert.ok((await wsdotG25Dlg.innerText()).includes('repeat insertion after restart NOT RUN'));
   await wsdotG25Dlg.getByRole('button',{name:'Close'}).click();
   await wsdotG25Dlg.waitFor({state:'detached'});await click('Clear files');
+  await upload.setInputFiles({
+    name:'m20.10-04_e.dwg',mimeType:'application/acad',buffer:Buffer.alloc(wsdotM201004Dwg.bytes)
+  });
+  const wsdotM201004Hit=batch.locator('li');
+  await wsdotM201004Hit.getByText(/DWG matched/).waitFor();
+  assert.equal(await wsdotM201004Hit.locator('a').first().getAttribute('href'),wsdotM201004.pdf+'#page=1');
+  assert.equal(await wsdotM201004Hit.getByText('Source ZIP',{exact:true}).getAttribute('href'),wsdotM201004.cad.url);
+  assert.ok((await wsdotM201004Hit.locator('.wc-context').innerText()).includes('all four sheet compositions'));
+  await wsdotM201004Hit.getByRole('button',{name:'Inspect DWG'}).click();
+  const wsdotM201004Dlg=page.locator('dialog.wc-inspector');
+  assert.ok((await wsdotM201004Dlg.innerText()).includes('Stored DWG inspection · 1506 model records'));
+  await wsdotM201004Dlg.locator('.wc-cad-qa > summary').click();
+  assert.ok((await wsdotM201004Dlg.innerText()).includes('Working DXF withheld.'));
+  assert.equal(await wsdotM201004Dlg.getByText('Working DXF',{exact:true}).count(),0);
+  await wsdotM201004Dlg.getByRole('button',{name:'Close'}).click();
+  await wsdotM201004Dlg.waitFor({state:'detached'});await click('Clear files');
   const localSeattle=seattleUnderlays.records[0];
   await upload.setInputFiles({
     name:'730 PAVEMENT MARKINGS LEGENDS.dwg',mimeType:'application/acad',buffer:Buffer.alloc(localSeattle.memberBytes)
