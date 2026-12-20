@@ -766,7 +766,7 @@
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
         fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9'),
         fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923'),
-        fetch('/js/west-wsdot-k801002.json?v=fd79e3eac246'),
+        fetch('/js/west-wsdot-k801002.json?v=26f2412cf51d'),
         fetch('/js/west-beaverton-2086.json?v=f789991020b7'),
         fetch('/js/west-washington-county-6111.json?v=63bb5babe507')
       ]);
