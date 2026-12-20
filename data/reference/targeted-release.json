@@ -10,7 +10,7 @@
     },
     "data/reference/library-nav-versions.json": {
       "before": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e",
-      "after": "df632bcdb7571ec4d4938b7a358cb16e4e7fa432da31582ad912c5659d28f68e"
+      "after": "ce4587579d855600b4d702340da0178f17619e9106a92a7b432e43128cde47d2"
     },
     "data/reference/targeted-release.json": {
       "before": "15a5ce1974cd18a7822e939cd83e19288c3edbca1ffd8d3326a03874d795169e",
@@ -65,5 +65,5 @@
       "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "1be5975b1f6fa327ae1de2e24199b74a5597c5873dd8e669af62c2ca5df34ff5"
+  "checksum": "e19085b894ebf0fe6a6ad798fca69413bb9a0ad47ca444cf4a6e00c84da766ec"
 }
