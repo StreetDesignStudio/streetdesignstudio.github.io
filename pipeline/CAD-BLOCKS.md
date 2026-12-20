@@ -98,6 +98,27 @@ python3 pipeline/sign_cells.py build --libredwg <dir> --libdxfrw <libdxfrw dwg2d
 - After writing: `sign_cells.refresh(ids, ...)`, `center_sign_legends.refresh_previews(ids)`, and a new
   master patch (`MASTER_LETTERING` in `cad_block_package.py`, applied after `MASTER_FIX`).
 
+### Official sign editor: `build_official_sign_templates.py` (2026-12-19)
+
+- `public/js/sign-official.json` is generated from the pinned FHWA 2024 SHS faces and pinned Caltrans
+  specification crops. Variable legends are measured from the paths they replace; the preview and CAD
+  export then use the matching FHWA alphabet series, cap height, tracking, baseline and official face art.
+- D1-3 now provides the 78 x 60 in three-line destination layout. Its `Horton`, `Hanover` and `Liberty`
+  specimens measure as 8 in Series D at face-unit baselines 1026, 2448 and 3870. Both full-width divider
+  bands stay fixed face geometry. The source is `D01-03.svg` from
+  `whizy76/mutcd-svg@e471f83eb6ec5cc00a78ff96d94f2194926ed71c`, SHA-256
+  `7bdc18445c14b7caf9f5a7f0cbdfb9b11d120112c4bb66b81656ead47f9ceb0d`.
+- The upper vertical arrow and lower horizontal arrow stay exact fixed SHS art. Only the middle horizontal
+  arrow gets a left/right control, so the plain interface does not imply that the upper arrow can be rotated
+  into a nonstandard state. The generator measures the official gap between the bottom legend and fixed lower
+  arrow; longer bottom destinations stretch the face and both divider bands in whole inches, shift that arrow
+  with the right side and preserve its clearance.
+- Rebuild with `python pipeline/build_official_sign_templates.py`; run `pipeline/test_sign_editor.mjs` with
+  Playwright and Chromium. The browser test checks all three line placements, both divider bands, middle-arrow
+  mirroring, stretched `Beaverton` and `Sacramento` bottom legends without arrow collisions, and D1-3's own
+  SVG/DXF/DWG exports and decoded DWG divider/arrow geometry. Native AutoCAD insertion,
+  plotting and re-save remain release gates; passing the browser codec round trip does not claim those checks.
+
 ## Pavement markings
 
 ```
