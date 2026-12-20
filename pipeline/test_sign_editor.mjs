@@ -59,7 +59,11 @@ try{
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
   const download=async(format,timeout=15000)=>{
-    const [file]=await Promise.all([page.waitForEvent('download',{timeout}),d.locator('[data-export='+format+']').click()]);
+    const button=d.locator('[data-export='+format+']');
+    const [file]=await Promise.all([page.waitForEvent('download',{timeout}),button.click()]);
+    // The download event can reach Playwright before the editor's finally block
+    // clears its busy flag. Do not let a following project save race that state.
+    await page.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
     return readFileSync(await file.path());
   };
   const polylines=data=>{
@@ -349,7 +353,8 @@ try{
   await d.locator('input[data-slot=line1]').fill('Union Station Gateway');
   // Projects: save, reset and reopen restores the official legend and arrow.
   const input=d.locator('input[type=file]');
-  const [saved]=await Promise.all([page.waitForEvent('download'),field('save').click()]);
+  await page.waitForFunction(()=>!document.querySelector('#se-dialog [data-save]').disabled);
+  const [saved]=await Promise.all([page.waitForEvent('download',{timeout:60000}),field('save').click()]);
   const project=readFileSync(await saved.path());
   assert.equal(JSON.parse(project).panels[0].type,'D1-1');
   await field('reset').click();

@@ -30,7 +30,7 @@
     },
     "pipeline/test_sign_editor.mjs": {
       "before": "bb82fb1c4b3fa6bcbac33d73a8916e6b9632b8e5ad042e6b97b17e8c552f3762",
-      "after": "62e6038fcf365ff44d20270c61adf789c65641fe665c68b9061490414b5c7703"
+      "after": "24265c4776a96d0dd162a03943a2845181b211fa58b0bf1e04b9def3eea3e8a2"
     },
     "public/js/library.js": {
       "before": "63bed5d11b6ef96f667c0e1d4efb1176ed8bb241a0084d553cc620fde9aae9b5",
@@ -71,5 +71,5 @@
     "static_exports": "PASS: six SVG controls, DXF exports, AC1015 signatures and decoded DWG geometry; source 8-inch flat, R5/R3.5 endpoint curvature and tangent continuity checked",
     "native_autocad": "NOT RUN: insertion, plot and re-save remain release gates"
   },
-  "checksum": "d0f18cf6a461f8083482757938c756b589d4c5f87baf135e1a2ee54311b503e4"
+  "checksum": "df385bc5f7f2647a1a3cdaeb116b84609cc2626c3bb94635cbf8902398e4020f"
 }
