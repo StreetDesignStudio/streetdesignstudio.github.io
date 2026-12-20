@@ -1089,7 +1089,7 @@ try{
   const archived=rows.filter(r=>r.agency==='City of Seattle'&&r.members?.length);
   assert.equal(archived.length,2);
   assert.equal(new Set(archived.flatMap(r=>r.members.map(m=>m.sha256))).size,44);
-  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6','M-20.10-04']);
+  assert.deepEqual(rows.flatMap(r=>r.members||[]).filter(m=>m.exportHold).map(m=>m.code).sort(),['620','710a','BC 1.6','BP 5.6','K-80.10-02','M-20.10-04']);
   for(const parent of archived){
     assert.equal(parent.category,'CAD archive');
     assert.equal(parent.cad.format,'ZIP');
