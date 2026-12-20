@@ -11,10 +11,11 @@ const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
+const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence]
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData)
@@ -352,6 +353,49 @@ assert.equal(Object.values(beaverton2085QA.entityTypes).reduce((a,b)=>a+b,0),419
 assert.ok(beaverton2085.contextNote.includes('8.502 by 11.001 drawing feet')&&
   beaverton2085.contextNote.includes('access-code gate')&&
   beaverton2085.contextNote.includes('Native AutoCAD')&&beaverton2085.contextNote.includes('NOT RUN'));
+const beaverton2086=rows.find(r=>r.agency==='City of Beaverton'&&r.code==='2086');
+assert.equal(beaverton2086,beaverton2086Evidence,'bounded Beaverton 2086 replacement missing');
+assert.equal(rows.filter(r=>r.agency==='City of Beaverton'&&r.code==='2086').length,1);
+assert.deepEqual([
+  beaverton2086.url,beaverton2086.pdf,beaverton2086.sheetHash,beaverton2086.sheetBytes,
+  beaverton2086.cad.format,beaverton2086.cad.url,beaverton2086.cad.sha256,beaverton2086.cad.bytes,
+  beaverton2086.cad.version,beaverton2086.cad.insunits,beaverton2086.cad.insbase
+],[
+  'https://content.civicplus.com/api/assets/8f2d0ff9-ac0d-4533-bb70-9770f19a0b37',
+  'https://content.civicplus.com/api/assets/8f2d0ff9-ac0d-4533-bb70-9770f19a0b37',
+  '401f042af1815b6842ba68d42de278defff3457e64e05ebe07ac70be3f39fc35',221139,'DWG',
+  'https://content.civicplus.com/api/assets/c12b3de4-eaa7-4091-9cf7-f8a2b1923e77',
+  '3c37b60ddf0966c5221db0152d579006aaad72237be7d281eeb5fc7ca831d6e5',600410,'AC1032',2,[0,0,0]
+]);
+assert.deepEqual(beaverton2086.sheetDependencies,[
+  {agency:'City of Beaverton',code:'2085',role:'Speed-table details'},
+  {agency:'City of Beaverton',code:'2308',role:'Barrier details'}
+]);
+const beaverton2086QA=beaverton2086.cad.qa;
+assert.deepEqual([
+  beaverton2086QA.profile,beaverton2086QA.modelRecords,beaverton2086QA.paperRecords,
+  beaverton2086QA.layerCount,beaverton2086QA.entityTypeCount,beaverton2086QA.headlessInspection.status,
+  beaverton2086QA.independentReader.status
+],['beaverton-2086-v1',527,2,8,10,'PASS_NON_NATIVE','FAIL']);
+assert.ok(!Object.hasOwn(beaverton2086QA,'layers')&&!Object.hasOwn(beaverton2086QA,'entityTypes'));
+assert.deepEqual(beaverton2086QA.paperLayouts,{'ASPHALTIC CONCRETE SPEED HUMP':{VIEWPORT:2}});
+assert.deepEqual(beaverton2086QA.embeddedPreview,{
+  format:'PNG',width:256,height:118,bytes:1433,
+  sha256:'d93fcf6fecadf35769051aeed85f1f05407fc63b02b4a6706d09f1e52c3f1ef0',nonblank:true,status:'NAVIGATION_ONLY'
+});
+assert.deepEqual(beaverton2086QA.inspectionDxf,{
+  outputDxfVersion:'AC1032',outputBytes:699752,
+  sha256:'c4e6e136e27411d7c013637b83b48e6662475db414510a3b9e6798fd83876ead',
+  auditErrors:0,auditFixes:564,published:false
+});
+assert.deepEqual(beaverton2086QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.deepEqual(beaverton2086QA.nativeAutoCAD,{
+  open:'NOT RUN',insertion:'NOT RUN',scaleCheck:'NOT RUN',layerEditability:'NOT RUN',plot:'NOT RUN',
+  saveReopen:'NOT RUN',roundTrip:'NOT RUN',restartRepeatInsertion:'NOT RUN'
+});
+assert.ok(beaverton2086.cad.exportHold.includes('564 import fixes')&&
+  beaverton2086.cad.exportHold.includes('Use the original City DWG'));
+assert.ok(beaverton2086.contextNote.includes('navigation thumbnail only')&&beaverton2086.contextNote.includes('NOT RUN'));
 const portlandSW305=rows.find(r=>r.agency==='Portland Bureau of Environmental Services'&&r.code==='SW-305');
 assert.ok(portlandSW305,'Portland BES SW-305 missing');
 assert.deepEqual([
@@ -461,7 +505,8 @@ try{
     {bytes:seattleUnderlays.records[0].memberBytes,hash:seattleUnderlays.records[0].memberSha256},
     {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
     {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256},
-    {bytes:wsdotM201004Dwg.bytes,hash:wsdotM201004Dwg.sha256}
+    {bytes:wsdotM201004Dwg.bytes,hash:wsdotM201004Dwg.sha256},
+    {bytes:beaverton2086.cad.bytes,hash:beaverton2086.cad.sha256}
   ]});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
@@ -478,6 +523,7 @@ try{
     }
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
+    if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -1008,6 +1054,27 @@ try{
   assert.ok(dublinText.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
   assert.ok(dublinText.includes('Entity inventory · 12 types'));
   await fit(320);await fit(1440);await click('Reset');
+  await search.fill('Beaverton 2086');await count(1);
+  const beaverton2086Card=card.first(),beaverton2086Panel=beaverton2086Card.locator('.wc-cad-qa');
+  assert.equal(await beaverton2086Card.locator('a').first().getAttribute('href'),beaverton2086.pdf);
+  assert.equal(await beaverton2086Card.locator('a.wc-download').getAttribute('href'),beaverton2086.cad.url);
+  assert.equal(await beaverton2086Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 527 model records');
+  await beaverton2086Panel.locator(':scope > summary').click();
+  const beaverton2086Text=await beaverton2086Card.innerText();
+  assert.ok(beaverton2086Text.includes('Embedded preview · 256 × 118 PNG · 1,433 bytes · nonblank · NAVIGATION_ONLY'));
+  assert.ok(beaverton2086Text.includes('Independent reader · libdxfrw · FAIL · Conversion failed'));
+  assert.ok(beaverton2086Text.includes('Inspection DXF · AC1032 · 699,752 bytes · audit 0 errors / 564 fixes · unpublished / withheld'));
+  assert.ok(beaverton2086Text.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(beaverton2086Text.includes('repeat insertion after restart NOT RUN'));
+  assert.ok(!beaverton2086Text.includes('Layers ·'));
+  const beavertonDependencies=beaverton2086Card.locator('.wc-sheet-dependencies');
+  assert.equal(await beavertonDependencies.locator(':scope > summary').innerText(),'2 cited drawings');
+  await beavertonDependencies.locator(':scope > summary').click();
+  const dependencyText=await beavertonDependencies.innerText();
+  for(const text of ['2085 · Speed Table with Crosswalk','Speed-table details','2308 · Crosswalk Closure Barricade','Barrier details'])assert.ok(dependencyText.includes(text));
+  assert.equal(await beavertonDependencies.getByText('Official PDF',{exact:true}).count(),2);
+  assert.equal(await beavertonDependencies.getByText('Official DWG',{exact:true}).count(),2);
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
   for(const r of desMoines){
     await search.fill(r.code);await count(1);
     const dm=card.first(),qa=dm.locator('.wc-cad-qa');
@@ -1129,6 +1196,20 @@ try{
   assert.equal(await wsdotM201004Dlg.getByText('Working DXF',{exact:true}).count(),0);
   await wsdotM201004Dlg.getByRole('button',{name:'Close'}).click();
   await wsdotM201004Dlg.waitFor({state:'detached'});await click('Clear files');
+  await upload.setInputFiles({
+    name:'2086.dwg',mimeType:'application/acad',buffer:Buffer.alloc(beaverton2086.cad.bytes)
+  });
+  const beaverton2086Hit=batch.locator('li');
+  await beaverton2086Hit.getByText(/DWG matched/).waitFor();
+  assert.equal(await beaverton2086Hit.locator('a').first().getAttribute('href'),beaverton2086.pdf);
+  assert.equal(await beaverton2086Hit.getByRole('button',{name:'Inspect DWG'}).count(),1);
+  assert.equal(await beaverton2086Hit.getByText('Working DXF',{exact:true}).count(),0);
+  const uploadDependencies=beaverton2086Hit.locator('.wc-sheet-dependencies');
+  assert.equal(await uploadDependencies.count(),1);
+  await uploadDependencies.locator(':scope > summary').click();
+  assert.equal(await uploadDependencies.getByText('Official PDF',{exact:true}).count(),2);
+  assert.equal(await uploadDependencies.getByText('Official DWG',{exact:true}).count(),2);
+  await click('Clear files');
   const localSeattle=seattleUnderlays.records[0];
   await upload.setInputFiles({
     name:'730 PAVEMENT MARKINGS LEGENDS.dwg',mimeType:'application/acad',buffer:Buffer.alloc(localSeattle.memberBytes)

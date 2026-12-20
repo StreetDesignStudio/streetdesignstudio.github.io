@@ -121,6 +121,24 @@
       ' · save/reopen '+q.saveReopen+' · round trip '+q.roundTrip));
     el.append(box);
   }
+  function showSheetDependencies(el,r){
+    const dependencies=r?.resolvedSheetDependencies;
+    if(!Array.isArray(dependencies)||!dependencies.length)return;
+    const box=make('details','');
+    box.className='wc-archive wc-sheet-dependencies';
+    box.append(make('summary',dependencies.length+' cited drawing'+(dependencies.length===1?'':'s')));
+    for(const {role,record} of dependencies){
+      const row=make('div','');
+      row.append(make('b',record.code+' · '+record.title),make('small',role));
+      const query=new URLSearchParams({west:'1',state:record.state,agency:record.agency,q:record.code});
+      row.append(link('View in SDS','/guides/?'+query));
+      const pdf=record.pdf||(record.format==='PDF'?record.url:'');
+      if(pdf)row.append(link('Official PDF',pdf));
+      if(record.cad?.format==='DWG'&&record.cad.url)row.append(link('Official DWG',record.cad.url));
+      box.append(row);
+    }
+    el.append(box);
+  }
   function showCadQA(el,r){
     const q=r?.cad?.qa;
     if(!q?.profile)return;
@@ -131,7 +149,8 @@
     if(r.cad.exportHold)box.append(make('strong',r.cad.exportHold));
     const preview=q.embeddedPreview;
     if(preview)box.append(make('small','Embedded preview · '+preview.width+' × '+preview.height+' '+preview.format+
-      ' · '+preview.bytes.toLocaleString('en-US')+' bytes · '+(preview.nonblank?'nonblank':'blank')),make('code',preview.sha256));
+      ' · '+preview.bytes.toLocaleString('en-US')+' bytes · '+(preview.nonblank?'nonblank':'blank')+
+      (preview.status?' · '+preview.status:'')),make('code',preview.sha256));
     else if(q.embeddedPreviewStatus)box.append(make('small','Embedded preview · '+q.embeddedPreviewStatus));
     const layouts=Object.entries(q.paperLayouts||{}).map(([name,types])=>name+' · '+
       (Object.entries(types).map(([type,count])=>type+' '+count).join(', ')||'no inventoried paper records'));
@@ -147,10 +166,17 @@
       (Number.isFinite(q.headlessInspection.workerLayerCount)?' · '+q.headlessInspection.workerLayerCount+' worker layers':'')));
     if(q.independentReader)box.append(make('small','Independent reader · '+q.independentReader.name+' · '+q.independentReader.status+
       (Number.isFinite(q.independentReader.layerCount)?' · '+q.independentReader.layerCount+' layers':'')+
-      (Number.isFinite(q.independentReader.auditErrors)?' · audit '+q.independentReader.auditErrors+' errors / '+q.independentReader.auditFixes+' fixes':'')));
+      (Number.isFinite(q.independentReader.auditErrors)?' · audit '+q.independentReader.auditErrors+' errors / '+q.independentReader.auditFixes+' fixes':'')+
+      (q.independentReader.message?' · '+q.independentReader.message:'')));
     if(q.conversion&&Number.isFinite(q.conversion.outputBytes)&&q.conversion.sha256)box.append(make('small','Working DXF · '+q.conversion.outputDxfVersion+' · '+
       q.conversion.outputBytes.toLocaleString('en-US')+' bytes · audit '+q.conversion.auditErrors+' errors / '+q.conversion.auditFixes+' fixes'),
       make('code',q.conversion.sha256));
+    if(q.inspectionDxf&&Number.isFinite(q.inspectionDxf.outputBytes)&&q.inspectionDxf.sha256){
+      box.append(make('small','Inspection DXF · '+q.inspectionDxf.outputDxfVersion+' · '+
+        q.inspectionDxf.outputBytes.toLocaleString('en-US')+' bytes · audit '+q.inspectionDxf.auditErrors+' errors / '+
+        q.inspectionDxf.auditFixes+' fixes · '+(q.inspectionDxf.published?'published':'unpublished / withheld')),
+      make('code',q.inspectionDxf.sha256));
+    }
     if(q.layers?.length)box.append(make('small','Layers · '+q.layers.join(' · ')));
     const browser=q.browser;
     if(browser)box.append(make('small','SDS browser · preview '+browser.preview+' · export '+browser.export+
@@ -339,6 +365,7 @@
     addSet(dlg,r);
     showContext(dlg,r);
     showDependencies(dlg,r);
+    showSheetDependencies(dlg,r);
     showCadQA(dlg,r);
     dlg.append(media,status,facts,make('small',r.cad.note||'Review agency terms before use.'),downloads);
     root.append(dlg);dlg.showModal();
@@ -374,7 +401,7 @@
           if(data.preview){
             const img=document.createElement('img');img.alt='Embedded thumbnail for '+r.code;
             img.onerror=absent;img.src=url(data.preview);
-            media.append(img,make('small','Embedded DWG thumbnail · saved view only'));
+            media.append(img,make('small','Embedded DWG navigation thumbnail · saved view only · not an engineering review image'));
           }else absent();
           status.textContent='Reading units, layers and block definitions on this device…';return;
         }
@@ -516,6 +543,7 @@
         if(sheet.revision)row.append(link('Revised sheet · July 2024',sheet.revision));
         showContext(row,sheet);
         showDependencies(row,sheet);
+        showSheetDependencies(row,sheet);
         showCadQA(row,sheet);
         entries.append(row);
       }
@@ -578,6 +606,7 @@
           showUnits(item,r.cad);
           showContext(item,r);
           showDependencies(item,r);
+          showSheetDependencies(item,r);
           showCadQA(item,r);
           if(r.revision)item.append(link('Revised sheet · July 2024',r.revision));
           if(r.cad.exportHold)item.append(make('strong',r.cad.exportHold));
@@ -628,6 +657,7 @@
     addSet(body,r);archiveList(r,body);showSeparateCadFiles(body,r);
     showUnits(body,c,r.agency==='San Francisco Public Utilities Commission'&&r.code==='RWH');
     showContext(body,r);
+    showSheetDependencies(body,r);
     showCadQA(body,r);
     const info=make('details','');
     const meta=make('summary',[c.version,c.bytes?Math.round(c.bytes/1024)+' KB':'','Verify file'].filter(Boolean).join(' · '));
@@ -719,21 +749,30 @@
   }
   async function load(){
     try{
-      const [res,oak,sfpuc,seattle,portlandSW305,wsdotM201004]=await Promise.all([
+      const [res,oak,sfpuc,seattle,portlandSW305,wsdotM201004,beaverton2086]=await Promise.all([
         fetch('/js/west-index.json?v=1d35c27c3f9e'),
         fetch('/js/west-oak-lodge.json?v=3f43a9b1a1f4'),
         fetch('/js/west-sfpuc-rwh.json?v=6f707fde8922'),
         fetch('/js/west-seattle-underlays.json?v=0ce38897043c'),
         fetch('/js/west-portland-sw305.json?v=3bea9bbed3c9'),
-        fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923')
+        fetch('/js/west-wsdot-m201004.json?v=dd9bf125b923'),
+        fetch('/js/west-beaverton-2086.json?v=f789991020b7')
       ]);
-      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok||!portlandSW305.ok||!wsdotM201004.ok)throw Error();
-      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence]=await Promise.all([
-        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json(),wsdotM201004.json()
+      if(!res.ok||!oak.ok||!sfpuc.ok||!seattle.ok||!portlandSW305.ok||!wsdotM201004.ok||!beaverton2086.ok)throw Error();
+      const [baseRows,oakRows,sfpucRows,evidence,portlandEvidence,wsdotM201004Evidence,beaverton2086Evidence]=await Promise.all([
+        res.json(),oak.json(),sfpuc.json(),seattle.json(),portlandSW305.json(),wsdotM201004.json(),beaverton2086.json()
       ]);
-      const replacements=new Map([portlandEvidence,wsdotM201004Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
+      const replacements=new Map([portlandEvidence,wsdotM201004Evidence,beaverton2086Evidence].map(row=>[[row.agency,row.code].join('\u0000'),row]));
+      for(const key of replacements.keys())if(baseRows.filter(r=>[r.agency,r.code].join('\u0000')===key).length!==1)throw Error();
       const boundedRows=baseRows.map(r=>replacements.get([r.agency,r.code].join('\u0000'))||r);
       const raw=applySeattleUnderlays([...boundedRows,...oakRows,...sfpucRows],evidence);
+      for(const r of raw.filter(r=>Array.isArray(r.sheetDependencies))){
+        r.resolvedSheetDependencies=r.sheetDependencies.map(dep=>{
+          const hits=raw.filter(candidate=>candidate.agency===dep.agency&&candidate.code===dep.code);
+          if(dep.agency!==r.agency||!dep.role||hits.length!==1)throw Error();
+          return {role:dep.role,record:hits[0]};
+        });
+      }
       rows=raw.map(r=>({...r,key:norm([r.code,r.agency,r.title,r.category,r.state,({CA:'California',WA:'Washington',OR:'Oregon'})[r.state],
           ({PBOT:'Portland',ODOT:'Oregon DOT',WSDOT:'Washington DOT',SFMTA:'San Francisco SF', 'San Francisco Public Works':'SF DPW','San Francisco Planning':'SF', 'Santa Clara Valley Transportation Authority':'VTA','Metropolitan Transportation Commission':'MTC'})[r.agency],...r.keywords,...(r.members||[]).map(m=>[m.code,m.title,...m.member].join(' ')),unitLabel(r.cad)].join(' '))}));
       indexFiles();indexSets();
