@@ -372,8 +372,10 @@ try{
     ['Calle Pedro Infante','2900',19,48],['Paseo de las Lomas Altas','1300',24,54],['Gabriel Garcia Marquez St','100 N',25,60]
   ]);
   const openTypeBPage=async()=>{
-    const p=await browser.newPage({viewport:{width:1120,height:870}}),pageErrors=[];
+    const p=await browser.newPage({viewport:{width:1120,height:870}}),pageErrors=[],consoleErrors=[],requestFailures=[];
     p.setDefaultTimeout(15000);p.on('pageerror',e=>pageErrors.push(e.message));
+    p.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
+    p.on('requestfailed',request=>requestFailures.push({url:new URL(request.url()).pathname,error:request.failure()?.errorText}));
     await p.route('**/*',route=>{
       const path=new URL(route.request().url()).pathname;
       if(path==='/signs/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html class="library"><head><meta charset="utf-8"><link rel="stylesheet" href="/js/library.css"><link rel="stylesheet" href="/js/sign-editor.css"></head><body><dialog id="access">Access required</dialog><a href="/signs/?editor=1" data-sign-editor>Design a sign</a><script>document.querySelector("#access").showModal()</script><script src="/js/sign-editor.js"></script></body></html>'});
@@ -388,7 +390,7 @@ try{
     await p.evaluate(()=>{const gate=document.querySelector('#access');gate.close();gate.remove();});
     await dialog.waitFor();await dialog.locator('.se-stage svg').waitFor();
     await get('type').selectOption('S-438.0-B');
-    return {p,dialog,get,pageErrors};
+    return {p,dialog,get,pageErrors,consoleErrors,requestFailures};
   };
   // Keep the intentional invalid-accent state in its own clean editor session.
   const validation=await openTypeBPage(),vd=validation.dialog,vget=validation.get;
@@ -414,13 +416,25 @@ try{
   const exportRun=await openTypeBPage(),ep=exportRun.p,ed=exportRun.dialog,eget=exportRun.get;
   const exportStreet=ed.locator('input[data-slot=street]'),exportBlock=ed.locator('input[data-slot=block]');
   const exportLegends=()=>ed.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
-  const typeBDownload=async(format,timeout=15000)=>{
+  const typeBDownload=async(format,label,timeout=15000)=>{
     const button=ed.locator('[data-export='+format+']');
     await ep.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format);
     assert.equal(await button.isDisabled(),false,format+' export enabled before click');
-    const [file]=await Promise.all([ep.waitForEvent('download',{timeout}),button.click()]);
+    const pending=ep.waitForEvent('download',{timeout}).then(file=>({file}),error=>({error}));
+    await button.click();
+    const failed=ep.waitForFunction(kind=>{
+      const selected=document.querySelector('#se-dialog [data-export="'+kind+'"]');
+      const message=document.querySelector('#se-dialog [role="status"]')?.textContent.trim();
+      return !selected.disabled&&message&&message!=='Preparing…'?message:false;
+    },format,{timeout}).then(async handle=>({status:await handle.jsonValue()}),()=>new Promise(()=>{}));
+    const outcome=await Promise.race([pending,failed]);
+    if(!outcome.file){
+      const diagnostic={status:await ed.getByRole('status').textContent(),disabled:await button.isDisabled(),
+        pageErrors:exportRun.pageErrors,consoleErrors:exportRun.consoleErrors,requestFailures:exportRun.requestFailures.slice(-5)};
+      throw Error(label+' '+format+' export '+(outcome.status?'failed':'timed out')+': '+JSON.stringify(diagnostic));
+    }
     await ep.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
-    return readFileSync(await file.path());
+    return readFileSync(await outcome.file.path());
   };
   for(const fixture of ladotTypeB.fixtures){
     await exportStreet.fill(fixture.street);await exportBlock.fill(fixture.block);
@@ -432,14 +446,14 @@ try{
     const previewSvg=await ed.locator('.se-stage svg').evaluate(s=>new XMLSerializer().serializeToString(s));
     assert(previewSvg.includes('<title>S-438.0-B · LADOT dimensioned reproduction · Type B</title>'));
     assert(previewSvg.includes('data-outline="ladot-s438-type-b"')&&previewSvg.includes('width="'+fixture.width+'in"'));
-    const issuedSvg=(await typeBDownload('svg')).toString();
+    const issuedSvg=(await typeBDownload('svg',fixture.street)).toString();
     assert.equal(issuedSvg,previewSvg,fixture.street+' downloaded SVG matches the rendered preview');
-    const issuedDxf=(await typeBDownload('dxf')).toString();
+    const issuedDxf=(await typeBDownload('dxf',fixture.street)).toString();
     assertTypeBCad(issuedDxf,fixture.width,fixture.street+' DXF');
     // Browser SVG and DXF cover all six issued fixtures. Bound only the heavier
     // in-browser AC1015 encode/decode to the 30/60 endpoints; Node covers all six.
     if(fixture.width===30||fixture.width===60){
-      const issuedDwg=await typeBDownload('dwg',60000);
+      const issuedDwg=await typeBDownload('dwg',fixture.street,60000);
       assert.equal(issuedDwg.subarray(0,6).toString(),'AC1015');
       const issuedDecoded=await ep.evaluate(async bytes=>{
         const {decodeDwg}=await import('/cad-codec/codec.js');
@@ -449,6 +463,6 @@ try{
       assert.deepEqual(layers(issuedDecoded),layers(issuedDxf));
     }
   }
-  assert.deepEqual(exportRun.pageErrors,[]);await exportRun.p.close();
+  assert.deepEqual(exportRun.pageErrors,[]);assert.deepEqual(exportRun.consoleErrors,[]);await exportRun.p.close();
   console.log('PASS LADOT Type B spacing/accent validation is isolated from all-six SVG/DXF and endpoint AC1015 browser exports.');
 }finally{await browser.close();}
