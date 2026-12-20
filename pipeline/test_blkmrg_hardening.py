@@ -212,6 +212,18 @@ def test_transaction_and_parity() -> None:
         assert lowered.index(check) < begin, check
     assert lowered.index('(if (= name "")') < begin
 
+    # The optional user-selected grip is captured before any edit and converted
+    # from the current UCS to the WCS used by every ActiveX geometry operation.
+    auto_base = lowered.index(
+        "(setq base (bmg:point-list (vla-get-insertionpoint (car objects))))"
+    )
+    base_prompt = lowered.index("(setq point (getpoint", auto_base)
+    base_transform = lowered.index("(if point (setq base (trans point 1 0)))", base_prompt)
+    name_prompt = lowered.index('(setq name (getstring t ', base_transform)
+    assert auto_base < base_prompt < base_transform < name_prompt < begin
+    assert "leftmost reference" in lowered[base_prompt:name_prompt]
+    assert lowered.count("(trans point 1 0)") == 1
+
     # Replace acceptance is fail closed: a caught verifier error or any false
     # predicate records failure. The definition member count is derived from
     # the geometry copied into it, and originals remain until after read-back.
