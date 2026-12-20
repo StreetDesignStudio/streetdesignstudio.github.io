@@ -1124,14 +1124,15 @@ try{
   assert.equal(await washcoCard.locator('a.wc-download').getAttribute('href'),washingtonCounty6111.cad.url);
   assert.equal(await washcoPanel.locator(':scope > summary').innerText(),'Stored DWG inspection · 57 model records');
   await washcoPanel.locator(':scope > summary').click();
+  const hold=washcoCard.locator('.wc-reference-hold');
+  assert.equal(await hold.locator(':scope > summary').innerText(),'COORDINATION REQUIRED · ODOT stencil reference changed after County issuance');
+  await hold.locator(':scope > summary').click();
   const washcoText=await washcoCard.innerText();
   assert.ok(washcoText.includes('Working DXF withheld.')&&washcoText.includes('553 fixes')&&washcoText.includes('6,558 diagnostics'));
   assert.ok(washcoText.includes('Independent reader · libdxfrw · FAIL · Conversion failed'));
   assert.ok(washcoText.includes('Inspection DXF · AC1032 · 566,883 bytes · audit 0 errors / 553 fixes · unpublished / withheld'));
   assert.ok(washcoText.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
-  assert.ok(washcoText.includes('COORDINATION REQUIRED · ODOT stencil reference changed after County issuance'));
   assert.ok(washcoText.includes('SDS does not silently substitute TM504'));
-  const hold=washcoCard.locator('.wc-reference-hold');
   assert.equal(await hold.getByText('Current ODOT traffic drawings',{exact:true}).count(),1);
   assert.equal(await hold.getByText('ODOT July 2026 reorganization report',{exact:true}).count(),1);
   await fit(320);await fit(390);await fit(1440);await click('Reset');

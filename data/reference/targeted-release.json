@@ -9,7 +9,7 @@
     "pipeline/build_state_pages.py": {"before": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09", "after": "d813f799bab1d5c35a26be172fb2fba77f9a46d775a06ecf553a3ae87cba9672"},
     "pipeline/test_state_pages.py": {"before": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d", "after": "653769e3e3460a01273778c8635047d9af22987d60f8bfd7957f96a92d0a730e"},
     "pipeline/test_targeted_publish.py": {"before": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba", "after": "2fbcfa0a5f273c5415931c9573999c35cba2c922ec1ce3fde6169cb1046d6f82"},
-    "pipeline/test_west.mjs": {"before": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f", "after": "e291b6d59c49d5c766e375e2fdeb2ebd051c231506c8d1ad8b1692e20989696e"},
+    "pipeline/test_west.mjs": {"before": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f", "after": "972221d017c8815fb91d2ebd09846a818073bd25f80ad88c36b105270e9b92f0"},
     "public/js/library.js": {"before": "e2a5cd612b7b567a2c2cbc058aaee2c1f9f0366a96b0104e4694fcb0ad8ea611", "after": "518ba593672376273c4f6484c7cfce1aacdfaaa976201c61e419c1b4f2856fcb"},
     "public/js/west-washington-county-6111.json": {"before": null, "after": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1"},
     "public/js/west.js": {"before": "cfcb6797bd63de5ef46aa53f0a3506c1729d9b8696626d7669dcbd8f9f5d7f91", "after": "cfcbe67d757383a78968cb02927b5eaf365c1f9d28f92fa5aff7e0c24d2aaf7d"}
@@ -42,5 +42,5 @@
     "browser": "NOT RUN locally: production preview, export and exact download matching; exact-head CI Chromium must cover additive identity, reference hold, warnings, responsive layout and upload-match behavior",
     "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, missing-reference handling, plot comparison, save/reopen, round-trip and repeat insertion after restart"
   },
-  "checksum": "30721bed6c9a80da991a61d8031102ea5407812276cd810d463b51c82a320b9f"
+  "checksum": "c4bf03ec446b5deb13728aae7323a0faa2a010397b839053e01492662e7cf3b5"
 }
