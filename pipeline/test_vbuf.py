@@ -242,6 +242,14 @@ def test_suite_archive_and_catalog_parity() -> None:
     assert patches[0]["after"].count('id="cmd-vbuf"') == 1
     assert patches[1]["before"] == "129 AutoLISP commands"
     assert patches[1]["after"] == "130 AutoLISP commands"
+    # The CAD-home card says documented AutoLISP; animated describes the catalog page.
+    release_patches = json.loads((ROOT / "data/cad/autolisp/release/text-replacements.json").read_text())
+    assert release_patches == [{
+        "path": "cad/index.html",
+        "before": "<span>129 documented AutoLISP commands for",
+        "after": "<span>130 documented AutoLISP commands for",
+        "expectedCount": 1,
+    }]
 
 
 if __name__ == "__main__":
