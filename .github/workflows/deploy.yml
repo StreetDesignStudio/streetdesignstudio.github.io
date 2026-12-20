@@ -36,6 +36,7 @@ jobs:
           python -m unittest pipeline/test_targeted_publish.py pipeline/test_pages_snapshot.py pipeline/test_mutcd_arrows.py pipeline/test_illustration_layout.py pipeline/test_lane_placement_qa.py pipeline/test_search_embeddings.py pipeline/test_tool_palettes.py pipeline/test_block_catalog.py
           python -m unittest pipeline.test_blocklab_legacy_assets
           python pipeline/test_cmdecho_hardening.py
+          python pipeline/test_blkmrg_hardening.py
           python pipeline/test_sds_autolisp_runtime.py
       - uses: actions/setup-node@v4
         with:
