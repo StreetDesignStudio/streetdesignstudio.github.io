@@ -1,40 +1,32 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "0bb511617ff6de7546b17dae4aed047d2db6d0fb",
-  "purpose": "Publish one verified Stanford CS-316 PDF/DWG source pair with unitless NTS context, a withheld working DXF, and explicit browser and native AutoCAD gates",
+  "baseline_commit": "b914924b03793fd912b1de48ad71e827f2c22334",
+  "purpose": "Add bounded source, sheet, geometry and embedded-preview evidence to the existing City of Beaverton 2085 Speed Table with Crosswalk PDF/DWG pair while explicitly recording blocked browser and unrun native AutoCAD gates",
   "changes": {
     "data/reference/library-nav-versions.json": {
-      "before": "c046ef13a64736315a8c1bf44ddd34f8395dc9b2394c86c544ea87eac36c53c4",
-      "after": "2fd3b53e3bf27befb46996d9917bc13a7c45aff39ad83c633f4e7b54dc513ce3"
+      "before": "2fd3b53e3bf27befb46996d9917bc13a7c45aff39ad83c633f4e7b54dc513ce3",
+      "after": "f5f80b2f3c0cbad05b648d6793fce310a9f7a7b71f9135afd296f24e2b07da4e"
     },
     "data/reference/targeted-release.json": {
-      "before": "8f6e4ba6360715c18ca49c7732523716a95586b25e2a02cadee793f2333c24db",
+      "before": "a651ecd18f3cdf004c16e3ab19c892b52e03869944a3c9504ebfd93ab66c387a",
       "after": "$manifest"
     },
-    "pipeline/test_state_pages.py": {
-      "before": "c025867784c10ac8c5547398454310e5feb1e4ca0e66e3ac8d9becf59013a45a",
-      "after": "22182426624549c803536613ca14dfc0266c10fa76ddd900e9ecf7e0da8c0580"
-    },
-    "pipeline/test_targeted_publish.py": {
-      "before": "c20691a037513aec5caa329b1ac6ec17e87a771bddf9c24286877c01137b2ac9",
-      "after": "8d387e54dd0f080fb8b357180558281278bf39151bf3c5e93063f2dabbf9a85f"
-    },
     "pipeline/test_west.mjs": {
-      "before": "dcd2a7237a3662873323629039e44eadd570256610fd337a773b1845103f780a",
-      "after": "940dfecbc0bd45637ad32c0d2aca022195a2032f61fcd517419fc0c0d26cd86b"
+      "before": "940dfecbc0bd45637ad32c0d2aca022195a2032f61fcd517419fc0c0d26cd86b",
+      "after": "e9cbbc63249d128793faa603f5c6448ddf90a6f4c7e18789650433f914cd9502"
     },
     "public/js/library.js": {
-      "before": "08298d0bd3f680cc3e16d0d1a36e1dfe98159a9569d540360465f4e6e6c035c4",
-      "after": "e7351b7a7ccfae17f303c0c75840825d6f8a54f25b6d990008767fb3cae3e5ec"
+      "before": "e7351b7a7ccfae17f303c0c75840825d6f8a54f25b6d990008767fb3cae3e5ec",
+      "after": "3ccbeb33ef5412ac550629854883e17f2d4d328b8a977c53de83dddc3497b94f"
     },
     "public/js/west-index.json": {
-      "before": "4fa16b79764459c19d6cca04d98f731ad45f69b0e3637e5c5b818173e5c6b81f",
-      "after": "46a9bb67b5808ee7666e6a71d1ba0396e1bd079e3e18178d5c86544a35cfc468"
+      "before": "46a9bb67b5808ee7666e6a71d1ba0396e1bd079e3e18178d5c86544a35cfc468",
+      "after": "6c9ee79e980fdd58e0d3105dca1d2f7249871cae3d998d2129aedd4f1b8ce9ab"
     },
     "public/js/west.js": {
-      "before": "91a44fa070745e747b981a70895b636ae358c01e15ca883976271a94a4a34ceb",
-      "after": "4875ffafbf3ac36a0308155eaa514e1a85fd77efa27581c84c912a67274e952c"
+      "before": "4875ffafbf3ac36a0308155eaa514e1a85fd77efa27581c84c912a67274e952c",
+      "after": "9bcc1ada698d8a657974009672bd41c136ba11afabe5f7d19467261881178798"
     }
   },
   "source_inputs": {
@@ -65,5 +57,5 @@
       "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "2f29806dd59529dbf85885e9d40585ddd1a562a222d39d0491230a5ff4dfc7bb"
+  "checksum": "d1ff8f85f4c4c21d4326da50779d7d15ae6bda6fab7e2d28e9788a81a14c8073"
 }

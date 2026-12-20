@@ -179,6 +179,44 @@ assert.ok(beaverton4070.contextNote.includes('re-downloaded on December 19, 2026
   beaverton4070.contextNote.includes('Browser preview/export')&&beaverton4070.contextNote.includes('NOT RUN'));
 assert.ok(beaverton4070.cad.exportHold.startsWith('Working DXF withheld.'));
 assert.ok(!Object.hasOwn(beaverton4070QA,'embeddedPreview'));
+const beaverton2085=rows.find(r=>r.agency==='City of Beaverton'&&r.code==='2085');
+assert.ok(beaverton2085,'Beaverton 2085 missing');
+assert.deepEqual([
+  beaverton2085.title,beaverton2085.format,beaverton2085.url,beaverton2085.pdf,
+  beaverton2085.sheetHash,beaverton2085.sheetBytes,beaverton2085.cad.format,
+  beaverton2085.cad.url,beaverton2085.cad.sha256,beaverton2085.cad.bytes,
+  beaverton2085.cad.version,beaverton2085.cad.insunits,beaverton2085.cad.insbase
+],[
+  'Speed Table with Crosswalk','PDF',
+  'https://content.civicplus.com/api/assets/4794ddc0-49a8-42ee-ac47-d98520e6efd3',
+  'https://content.civicplus.com/api/assets/4794ddc0-49a8-42ee-ac47-d98520e6efd3',
+  'c4a4e40e2a44a02ee0ce48773e1975f162aace22872f8cb3fbc6795d952b79ab',225962,'DWG',
+  'https://content.civicplus.com/api/assets/7ac2dbde-2024-4bba-b13c-fbd623645832',
+  '72eb5322b1c4b907e118c35f6335385795ac117c5eaba370325cef0f1890c15b',639583,'AC1032',2,[0,0,0]
+]);
+const beaverton2085QA=beaverton2085.cad.qa;
+assert.deepEqual([beaverton2085QA.profile,beaverton2085QA.modelRecords,beaverton2085QA.paperRecords,
+  beaverton2085QA.layerCount,beaverton2085QA.headlessInspection.status,beaverton2085QA.headlessInspection.decoder],
+  ['beaverton-2085-v1',419,2,8,'PASS_NON_NATIVE','SDS pinned LibreDWG browser WASM']);
+assert.deepEqual(beaverton2085QA.layers,['0','DET-DIM','DET-HATCH','DEFPOINTS','DET-TEXT','DET-OBJECT','DET-TBLOCK','DET-OBJ']);
+assert.deepEqual(beaverton2085QA.paperLayouts,{'ASPHALTIC CONCRETE SPEED HUMP':{VIEWPORT:2}});
+assert.deepEqual(beaverton2085QA.textAgreement,{
+  title:'SPEED TABLE WITH CROSSWALK',code:'2085',date:'JAN 2025',scale:'SCALE: NONE',matchesPdf:true
+});
+assert.deepEqual(beaverton2085QA.embeddedPreview,{
+  format:'PNG',width:256,height:118,bytes:1616,
+  sha256:'3f0ca2420bd3a29243f8dd8c9c4c0ce1ebb3f6f2f36d1a6598cbce43367f0a37',nonblank:true
+});
+assert.deepEqual(beaverton2085QA.inspectionDxf,{
+  sha256:'bb00f1299111f69f3d2e64aa5dae93b2cf54a599bea26d705f1feeaac39d573e',bytes:938076,
+  version:'AC1032',auditErrors:0,auditFixes:564,unresolvedDictionaryReferences:562
+});
+assert.deepEqual(beaverton2085QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.deepEqual(beaverton2085QA.nativeAutoCAD,{insertion:'NOT RUN',scaleCheck:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN'});
+assert.equal(Object.values(beaverton2085QA.entityTypes).reduce((a,b)=>a+b,0),419);
+assert.ok(beaverton2085.contextNote.includes('8.502 by 11.001 drawing feet')&&
+  beaverton2085.contextNote.includes('access-code gate')&&
+  beaverton2085.contextNote.includes('Native AutoCAD')&&beaverton2085.contextNote.includes('NOT RUN'));
 const desMoinesExpected={
   'DM.E2.2':{
     title:'Regulatory and Warning Sign Installations',pdf:'cc16ae3020356384f046515fe32d3943b421ade7f206c681b73578d0291fedb7',pdfBytes:260763,
@@ -587,6 +625,20 @@ try{
   assert.ok(beaverton4070Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
   assert.ok(beaverton4070Text.includes('Layers · 0 · DET-DIM · DET-OBJ · DET-TEXT · Defpoints'));
   assert.ok((await beaverton4070Card.innerText()).includes('Browser preview/export and native AutoCAD insertion'));
+  await fit(320);await fit(390);await fit(1440);
+  await search.fill('2085');await count(1);
+  const beaverton2085Card=card.first(),beaverton2085Panel=beaverton2085Card.locator('.wc-cad-qa');
+  assert.equal(await beaverton2085Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 419 model records');
+  await beaverton2085Panel.locator(':scope > summary').click();
+  const beaverton2085Text=await beaverton2085Card.innerText();
+  assert.ok(beaverton2085Text.includes('Embedded preview · 256 × 118 PNG · 1,616 bytes · nonblank'));
+  assert.ok(beaverton2085Text.includes('Paper layouts · ASPHALTIC CONCRETE SPEED HUMP · VIEWPORT 2'));
+  assert.ok(beaverton2085Text.includes('Headless inspection · PASS_NON_NATIVE · SDS pinned LibreDWG browser WASM'));
+  assert.ok(beaverton2085Text.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(beaverton2085Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN'));
+  assert.ok(beaverton2085Text.includes('Layers · 0 · DET-DIM · DET-HATCH · DEFPOINTS · DET-TEXT · DET-OBJECT · DET-TBLOCK · DET-OBJ'));
+  assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.sheetHash));
+  assert.ok((await beaverton2085Card.locator('code').allTextContents()).includes(beaverton2085.cad.sha256));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   await click('Washington');await click('CAD archives');await agency.selectOption('WSDOT');await count(371);
   assert.equal(params().get('files'),'zip');
