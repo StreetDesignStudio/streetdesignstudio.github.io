@@ -114,7 +114,7 @@
   const states=[
     ['California','/states/california/',[['Caltrans','/states/california/caltrans/'],['LADOT','/regions/ladot/'],['SFMTA','/states/california/sfmta/'],['San Diego','/states/california/city-of-san-diego/']]],
     ['Washington','/states/washington/',[['WSDOT','/states/washington/wsdot/'],['Seattle','/states/washington/city-of-seattle/'],['Bellevue','/states/washington/city-of-bellevue/'],['King County','/states/washington/king-county/']]],
-    ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
+    ['Oregon','/states/oregon/',[['ODOT','/states/oregon/odot/'],['Washington County','/states/oregon/washington-county/'],['Portland','/states/oregon/pbot/'],['Eugene','/states/oregon/city-of-eugene/'],['Bend','/states/oregon/city-of-bend/']]]];
   const stateBand=()=>`<section class="lib-states" aria-labelledby="lib-states-title"><h2 id="lib-states-title">Standards by state</h2><div>${
     states.map(([name,url,agencies])=>`<div class="lib-state"><a class="lib-state-name" href="${url}">${icon('agency')}<strong>${name}</strong>${icon('next')}</a>`+
       `<nav aria-label="${name} agencies">${agencies.map(([a,u])=>`<a href="${u}">${a}</a>`).join('')}</nav></div>`).join('')

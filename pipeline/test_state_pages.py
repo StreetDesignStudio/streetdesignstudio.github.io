@@ -91,17 +91,17 @@ class StatePagesTests(unittest.TestCase):
         cls.model = bsp.load_index(ROOT / bsp.INDEX_PATH)
 
     def test_index_counts_and_unique_agency_routes(self):
-        self.assertEqual(self.model['total_records'], 7500)
+        self.assertEqual(self.model['total_records'], 7501)
         by_code = {s['code']: s for s in self.model['states']}
         self.assertEqual(set(by_code), {'CA', 'WA', 'OR'})
         self.assertEqual(by_code['CA']['agency_count'], 59)
         self.assertEqual(by_code['CA']['record_count'], 2904)
         self.assertEqual(by_code['WA']['agency_count'], 13)
         self.assertEqual(by_code['WA']['record_count'], 3185)
-        self.assertEqual(by_code['OR']['agency_count'], 7)
-        self.assertEqual(by_code['OR']['record_count'], 1411)
-        self.assertEqual(self.model['total_agencies'], 79)
-        self.assertEqual(self.model['total_pages'], 83)
+        self.assertEqual(by_code['OR']['agency_count'], 8)
+        self.assertEqual(by_code['OR']['record_count'], 1412)
+        self.assertEqual(self.model['total_agencies'], 80)
+        self.assertEqual(self.model['total_pages'], 84)
 
         routes = [a['route'] for s in self.model['states'] for a in s['agencies']]
         self.assertEqual(len(routes), len(set(routes)))
@@ -109,6 +109,7 @@ class StatePagesTests(unittest.TestCase):
             '/states/washington/city-of-seattle/',
             '/states/oregon/pbot/',
             '/states/oregon/odot/',
+            '/states/oregon/washington-county/',
             '/states/california/oakland/',
             '/states/california/city-of-sacramento/',
             '/states/california/caltrans/',
@@ -124,6 +125,15 @@ class StatePagesTests(unittest.TestCase):
         self.assertNotIn('layers', drawing_2086['cad']['qa'])
         self.assertEqual([d['record']['code'] for d in drawing_2086['_resolvedSheetDependencies']], ['2085', '2308'])
 
+        washco = next(a for a in by_code['OR']['agencies'] if a['name'] == 'Washington County')
+        drawing_6111 = next(r for c in washco['categories'] for r in c['records'] if r['code'] == '6111')
+        self.assertEqual(drawing_6111['sheetHash'], '2e75d6b8eef4fd577f6bbd7ac7ff3cfddb612407ecef4941dc611913ac63fe7e')
+        self.assertEqual(drawing_6111['cad']['sha256'], 'b320df67506377cf2ac9370222e3eeeb81c061770a3378433cd2b35bd9aeaec8')
+        self.assertEqual(drawing_6111['cad']['qa']['modelRecords'], 57)
+        self.assertEqual(drawing_6111['cad']['qa']['paperLayouts'], {'Layout1': {'VIEWPORT': 2}})
+        self.assertEqual(drawing_6111['cad']['qa']['dependencies']['images'][0]['status'], 'MISSING_EXTERNAL')
+        self.assertEqual(drawing_6111['referenceHold']['status'], 'COORDINATION REQUIRED')
+
     def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
         allowed_external = set()
         for r in self.raw:
@@ -134,7 +144,7 @@ class StatePagesTests(unittest.TestCase):
             cad = r.get('cad')
             if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
                 allowed_external.add(cad['url'])
-        for name in bsp.SUPPLEMENT_NAMES:
+        for name in (*bsp.SUPPLEMENT_NAMES, *bsp.ADDITIVE_NAMES):
             path = ROOT / bsp.INDEX_PATH.with_name(name)
             if not path.is_file():
                 continue
@@ -146,12 +156,17 @@ class StatePagesTests(unittest.TestCase):
             cad = r.get('cad')
             if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
                 allowed_external.add(cad['url'])
+            hold = r.get('referenceHold')
+            if isinstance(hold, dict):
+                for link in hold.get('links') or []:
+                    if isinstance(link, dict) and isinstance(link.get('url'), str) and link['url'].startswith(('http://', 'https://')):
+                        allowed_external.add(link['url'])
 
         with tempfile.TemporaryDirectory(prefix='sds-state-md-') as tmp:
             docs_root = Path(tmp)
             bsp.build_markdown(docs_root, ROOT / bsp.INDEX_PATH)
             md_files = sorted((docs_root / 'states').rglob('*.md'))
-            self.assertEqual(len(md_files), 83)
+            self.assertEqual(len(md_files), 84)
             self.assertTrue((docs_root / 'states/index.md').is_file())
             self.assertTrue((docs_root / 'states/california/index.md').is_file())
             self.assertTrue((docs_root / 'states/washington/index.md').is_file())
@@ -211,6 +226,18 @@ class StatePagesTests(unittest.TestCase):
             ):
                 self.assertIn(text, beaverton)
 
+            washco = (docs_root / 'states/oregon/washington-county/index.md').read_text(encoding='utf-8')
+            self.assertEqual(washco.count('<td class="col-code">6111</td>'), 1)
+            for text in (
+                'BUFFERED BIKE LANE', 'effective July 1, 2026', 'unitless model space',
+                'WashCo-Logo 2026.png', '553 fixes', '6,558 diagnostics',
+                'Browser preview, export and download matching and every native AutoCAD gate are NOT RUN',
+                'COORDINATION REQUIRED', 'ODOT stencil reference changed after County issuance',
+                'SDS does not silently substitute TM504', 'Current ODOT traffic drawings',
+                'ODOT July 2026 reorganization report',
+            ):
+                self.assertIn(text, washco)
+
             # Verify zero invented external URLs and zero declutter banned strings.
             for md in md_files:
                 text = md.read_text(encoding='utf-8')
@@ -262,8 +289,8 @@ class StatePagesTests(unittest.TestCase):
                 written[rel] = data
 
             result = bsp.publish_targeted(ROOT, dist, write)
-            self.assertEqual(result['pages_written'], 83)
-            self.assertEqual(result['total_records'], 7500)
+            self.assertEqual(result['pages_written'], 84)
+            self.assertEqual(result['total_records'], 7501)
             self.assertEqual(result['sidebar_updated'], 1)
 
             # Verify existing guide/index.html got the top-level States sidebar group.
@@ -286,7 +313,7 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('href="/states/washington/city-of-seattle/"', regions_html)
             self.assertIn('href="/states/oregon/pbot/"', regions_html)
 
-            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 83 state pages.
+            # Verify heading hierarchy (exactly one h1, never skips heading levels) on all 84 state pages.
             for page in sorted((dist / 'states').rglob('index.html')):
                 text = page.read_text(encoding='utf-8')
                 main = re.search(r'<main.*?</main>', text, re.S)
@@ -300,10 +327,10 @@ class StatePagesTests(unittest.TestCase):
                 self.assertIn('data-pagefind-body', text)
                 self.assertIn(bsp.STATES_MARKER, text)
 
-            # Verify search-catalog.json preserved baseline index 0 and appended all 83 state/agency routes.
+            # Verify search-catalog.json preserved baseline index 0 and appended all 84 state/agency routes.
             merged = json.loads((dist / 'data/search-catalog.json').read_text(encoding='utf-8'))
             self.assertEqual(merged[0], baseline_catalog[0])
-            self.assertEqual(len(merged), 1 + 83)
+            self.assertEqual(len(merged), 1 + 84)
             urls = {row[0] for row in merged}
             self.assertIn('/states/washington/city-of-seattle/', urls)
             self.assertIn('/states/oregon/pbot/', urls)

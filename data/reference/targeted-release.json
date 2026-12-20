@@ -1,65 +1,46 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "9fb772db062280f7512ee7150ec3e6343e499aa5",
-  "baseline_evidence": {
-    "workflow_run": 50579917139,
-    "pages_artifact": {
-      "id": 17346613607,
-      "size_in_bytes": 270501547,
-      "digest": "sha256:57488ba11e53bcc7fc08cdcc0fca90b31d7cfd87b5b9446e46ee43073a98f31b"
-    },
-    "receipt_artifact": {
-      "id": 17347013625,
-      "size_in_bytes": 6913,
-      "digest": "sha256:d2f4a956d5c216e3a2203b5c529efd0d73641c67994f51d08b3592f5f9ec0ee3"
-    }
-  },
-  "purpose": "Publish the optional UCS-aware BLKMRG base-point control, matching EASYEDIT source, two rebuilt archives and the exact regression from the successfully deployed Beaverton 2086 baseline; preserve all regional records and keep native AutoCAD acceptance explicitly NOT RUN",
+  "baseline_commit": "ec2b70066dcc40669d76258c6e9acf5b52cd07f4",
+  "purpose": "Add Washington County drawing 6111 as bounded official PDF and native AC1032 DWG evidence, preserve full unitless model-sheet context and the missing County-logo dependency, expose the ODOT TM503/TM504 current-reference coordination hold, withhold the one-reader diagnostic DXF, add the County agency route and navigation, and keep browser and native AutoCAD checks explicitly NOT RUN",
   "changes": {
-    "data/reference/targeted-release.json": {
-      "before": "c1ff1b17982dc0b240bb3fd4044ce0caee192558caa5b0fe7d111a12be6f0237",
-      "after": "$manifest"
-    },
-    "pipeline/test_blkmrg_hardening.py": {
-      "before": "68576e8b4036360cdad166b9f2e1408935870535e4786a934a5f22b15beb7d48",
-      "after": "c7a1d0af81ff27f9c14b3146f3cd713900ef101a02869104094b6d28680af375"
-    },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "ae7f2e2e81463377b09d5474012341eb5c2ebb482db3394d7cb2b2dc61b7012b",
-      "after": "99e0aec9c04efbc8e35dbe015a30b3408a9f969c071077b61e1b1f7e7ba3ecdf"
-    },
-    "public/downloads/autolisp/EASYEDIT.lsp": {
-      "before": "769b134f51a2bf4860778c9987e710f8b1588cf549e8b852097e8710fbccf702",
-      "after": "e05fd70f5404153f4c0768962a8d2f5b4b14f26e1be37ab509c27237186d92d3"
-    },
-    "public/downloads/autolisp/EASYEDIT.zip": {
-      "before": "6f2dcf62470a907bbe85b702dab29246e93ec3e1204716ce8045dcad0defbc15",
-      "after": "c0ab6c77ce68f0be4a8b65716ccc7dfa01ab8fde3c69408aa5febe3af34831ce"
-    },
-    "public/downloads/autolisp/commands/BLKMRG.lsp": {
-      "before": "76db5f4ecc4391abe6d6952eb999a5e1bba6985dd6d649033d3c83be8762aab1",
-      "after": "82410df3e1f81add43cdbed0528c686ce4fbcdb2f5161c41bc50e41013485cd1"
-    }
+    "data/reference/library-nav-versions.json": {"before": "b8cab530804551bad8a7c68147a805464c6ed12714d8394126f0a20136a01b96", "after": "2f75abdcca5da2bc25853db593834c794fda21f921a3c41f1de0450894710d9a"},
+    "data/reference/targeted-release.json": {"before": "6ef9a97c262bfb48ce42cb0576e7236999d15e31279e7f2b719a181b0b2f8e71", "after": "$manifest"},
+    "pipeline/build_state_pages.py": {"before": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09", "after": "d813f799bab1d5c35a26be172fb2fba77f9a46d775a06ecf553a3ae87cba9672"},
+    "pipeline/test_state_pages.py": {"before": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d", "after": "653769e3e3460a01273778c8635047d9af22987d60f8bfd7957f96a92d0a730e"},
+    "pipeline/test_targeted_publish.py": {"before": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba", "after": "2fbcfa0a5f273c5415931c9573999c35cba2c922ec1ce3fde6169cb1046d6f82"},
+    "pipeline/test_west.mjs": {"before": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f", "after": "e291b6d59c49d5c766e375e2fdeb2ebd051c231506c8d1ad8b1692e20989696e"},
+    "public/js/library.js": {"before": "e2a5cd612b7b567a2c2cbc058aaee2c1f9f0366a96b0104e4694fcb0ad8ea611", "after": "518ba593672376273c4f6484c7cfce1aacdfaaa976201c61e419c1b4f2856fcb"},
+    "public/js/west-washington-county-6111.json": {"before": null, "after": "63bb5babe5073e180e1c804c996244f9503e0aec63d054b9eabddf5492bf95b1"},
+    "public/js/west.js": {"before": "cfcb6797bd63de5ef46aa53f0a3506c1729d9b8696626d7669dcbd8f9f5d7f91", "after": "cfcbe67d757383a78968cb02927b5eaf365c1f9d28f92fa5aff7e0c24d2aaf7d"}
   },
-  "source_inputs": {},
+  "source_inputs": {
+    "data/reference/pagefind-release.json": "1074a9336c89ae0a93f16a498c22f68f27561589894dd6effd7ac915754e9073",
+    "package-lock.json": "ff70cb6941195db45d758c43aa6e17c6430bbd01f9b2b53a17b784e1f7c2af34",
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-beaverton-2086.json": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
+  },
   "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYEDIT.lsp",
-        "public/downloads/autolisp/EASYEDIT.zip",
-        "public/downloads/autolisp/commands/BLKMRG.lsp"
-      ]
-    }
+    {"type": "copy_public", "paths": ["public/js/library.js", "public/js/west-washington-county-6111.json", "public/js/west.js"]},
+    {"type": "text_replacements", "source": "data/reference/library-nav-versions.json"},
+    {"type": "state_pages", "expected_pages": 84, "expected_records": 7501, "minimum_sidebar_pages": 0},
+    {"type": "reindex_pagefind", "source": "data/reference/pagefind-release.json"}
   ],
   "verification": {
-    "behavior": "PASS: optional GETPOINT occurs before UNDO Begin; Enter preserves the deterministic leftmost-reference base; a picked point is transformed exactly once from current UCS to WCS",
-    "packages": "PASS: standalone and EASYEDIT functions match; exact source bytes match their members; 138 AutoLISP sources match nine ZIPs and 130 direct links",
-    "archive_isolation": "PASS: EASYEDIT retains 38 ordered members with only its suite source changed; all-suite retains 278 ordered members with only BLKMRG and EASYEDIT payloads changed; metadata is unchanged",
-    "production_downloads": "NOT RUN: exact deployed standalone, suite and archive bytes require the focused main deployment",
-    "native_autocad": "NOT RUN: World and rotated UCS, picked and default base, Copy and Replace, model and paper space, cancel, one-step UNDO, save/reopen and repeat after restart"
+    "production_baseline": "PASS: main ec2b70066dcc40669d76258c6e9acf5b52cd07f4 deployed successfully in run 50581238570; Pages artifact 17347489334 is 270,437,536 bytes with SHA-256 cd3dc832bfb17beb874240b068fa2bd6178fa28fb25f85a886cd0d6476e89999; receipt artifact 17347558724 is 785 bytes with SHA-256 e19c8d99bbb6d215a9159c2b37d36108f17fb79a403d1706e111b9e23e58e8f0",
+    "source": "PASS: official one-page PDF and original AC1032 DWG byte counts, SHA-256 identities, code, title and July 1, 2026 effective date agree",
+    "sheet_context": "PASS_NON_NATIVE: complete US Letter published sheet is in unitless model space with nonzero INSBASE; Layout1 has two viewports; the file is not represented as an insertion-ready detail block",
+    "dependencies": "PARTIAL: no xrefs or underlays; one unbundled X-drive WashCo-Logo 2026.png image is recorded; County note 3 cites ODOT TM503 while ODOT's current December 2026 table marks TM503 unavailable, so current stencil coordination is held rather than silently substituting another sheet",
+    "non_native_readers": "PARTIAL: GNU LibreDWG exposes 57 model records, 28 layers and 27 blocks with 553 fixes and 6,558 diagnostics; libdxfrw failed; the diagnostic DXF is unpublished and withheld",
+    "browser": "NOT RUN locally: production preview, export and exact download matching; exact-head CI Chromium must cover additive identity, reference hold, warnings, responsive layout and upload-match behavior",
+    "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, missing-reference handling, plot comparison, save/reopen, round-trip and repeat insertion after restart"
   },
-  "checksum": "7ef25f604f62dbbddeae0a558c476f669119c2b1db9043d53c67a266aa273431"
+  "checksum": "30721bed6c9a80da991a61d8031102ea5407812276cd810d463b51c82a320b9f"
 }

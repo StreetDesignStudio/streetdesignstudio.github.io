@@ -1,0 +1,147 @@
+{
+  "agency": "Washington County",
+  "state": "OR",
+  "category": "Standard plan",
+  "code": "6111",
+  "title": "Buffered Bike Lane",
+  "url": "https://www.washingtoncountyor.gov/lut/documents/6111-buffered-bike-lane/download?inline=",
+  "sourceUrl": "https://www.washingtoncountyor.gov/lut/road-design-and-construction-standards",
+  "format": "PDF",
+  "edition": "Road Design and Construction Standards · effective July 1, 2026",
+  "keywords": [
+    "Washington County",
+    "Oregon",
+    "buffered bike lane",
+    "bicycle",
+    "pavement marking",
+    "striping",
+    "ODOT TM503",
+    "CAD",
+    "DWG",
+    "AutoCAD DWG"
+  ],
+  "region": "other",
+  "pdf": "https://www.washingtoncountyor.gov/lut/documents/6111-buffered-bike-lane/download?inline=",
+  "sheetHash": "2e75d6b8eef4fd577f6bbd7ac7ff3cfddb612407ecef4941dc611913ac63fe7e",
+  "sheetBytes": 123147,
+  "referenceHold": {
+    "status": "COORDINATION REQUIRED",
+    "title": "ODOT stencil reference changed after County issuance",
+    "text": "Washington County drawing 6111 note 3 directs the bike-lane stencil to ODOT TM503. The current ODOT table for December 1, 2026 through May 31, 2027 marks TM503 unavailable, and ODOT's July 2026 baseline report documents the TM500–TM504 reorganization. Confirm the currently applicable ODOT stencil sheet and County direction before design use; SDS does not silently substitute TM504 for the issued County note.",
+    "links": [
+      {
+        "label": "Current ODOT traffic drawings",
+        "url": "https://www.oregon.gov/odot/Engineering/Pages/Drawings-Traffic.aspx"
+      },
+      {
+        "label": "ODOT July 2026 reorganization report",
+        "url": "https://www.oregon.gov/ODOT/Engineering/BaselineReport/TM503B.pdf"
+      }
+    ]
+  },
+  "contextNote": "The exact one-page Washington County PDF and original AC1032 DWG agree on drawing 6111, BUFFERED BIKE LANE and the July 1, 2026 effective date. The complete letter-size published sheet is composed in unitless model space; Layout1 contains two viewports and is not an insertion-ready detail layout. The DWG declares a nonzero INSBASE and references an unbundled WashCo-Logo 2026.png image. One non-native reader succeeded with 553 fixes and 6,558 diagnostics; the independent reader failed, so the inspection DXF is withheld. Browser preview, export and download matching and every native AutoCAD gate are NOT RUN.",
+  "cad": {
+    "format": "DWG",
+    "url": "https://washcomultimedia.s3.us-east-1.amazonaws.com/CMSBigFiles/ETSCAD/6111.dwg",
+    "sha256": "b320df67506377cf2ac9370222e3eeeb81c061770a3378433cd2b35bd9aeaec8",
+    "bytes": 555164,
+    "version": "AC1032",
+    "insunits": 0,
+    "insbase": [19.15488981326136, 24.24947394631992, 0],
+    "note": "Washington County Road Design and Construction Standards. This is a complete unitless model-space sheet, not a ready-to-insert detail block. Verify the current ODOT stencil reference, insertion scale, missing logo and project applicability before use.",
+    "exportHold": "Working DXF withheld. GNU LibreDWG supplied a one-reader diagnostic conversion with 553 fixes and 6,558 diagnostics; libdxfrw failed. Use the exact original County DWG with the paired issued PDF.",
+    "qa": {
+      "profile": "washington-county-6111-v1",
+      "modelRecords": 57,
+      "paperRecords": 2,
+      "layerCount": 28,
+      "blockDefinitionCount": 27,
+      "modelEntityTypeCount": 8,
+      "modelEntityTypes": {
+        "LINE": 29,
+        "SOLID": 14,
+        "TEXT": 6,
+        "INSERT": 3,
+        "HATCH": 2,
+        "DIMENSION": 1,
+        "MTEXT": 1,
+        "MULTILEADER": 1
+      },
+      "paperLayouts": {
+        "Layout1": {
+          "VIEWPORT": 2
+        }
+      },
+      "sheetContext": {
+        "publishedPdf": "sheet 1 of 1 · US Letter",
+        "drawingSpace": "model",
+        "modelExtents": "80 × 103.75 drawing units",
+        "publishedTitleBlockTextPresent": true,
+        "unbundledLogoImage": true,
+        "pairedPdfRequired": true,
+        "insertionReadyDetail": false
+      },
+      "textAgreement": {
+        "title": "BUFFERED BIKE LANE",
+        "code": "6111",
+        "date": "07/01/2026",
+        "cadFile": "6111.DWG",
+        "matchesPdf": true
+      },
+      "dependencies": {
+        "xrefs": [],
+        "images": [
+          {
+            "path": "X:\\Civil3D Resources\\BORDERS\\WashCo-Logo 2026.png",
+            "status": "MISSING_EXTERNAL"
+          }
+        ],
+        "pdfUnderlays": [],
+        "dgnFiles": [],
+        "externalPaths": ["X:\\Civil3D Resources\\BORDERS\\WashCo-Logo 2026.png"]
+      },
+      "preservationFlags": {
+        "ACAD_PROXY_ENTITY": 2,
+        "IMAGE": 1,
+        "MULTILEADER": 1,
+        "dynamic block metadata": 1
+      },
+      "headlessInspection": {
+        "status": "PASS_NON_NATIVE",
+        "decoder": "GNU LibreDWG through fp-cad-convert",
+        "auditErrors": 0,
+        "auditFixes": 553,
+        "diagnosticCount": 6558
+      },
+      "independentReader": {
+        "name": "libdxfrw",
+        "status": "FAIL",
+        "message": "Conversion failed"
+      },
+      "inspectionDxf": {
+        "outputDxfVersion": "AC1032",
+        "outputBytes": 566883,
+        "sha256": "1cf4840c04c97a418e2eee66311dc4412f92f59a12908d401df9bba15d9b09c6",
+        "auditErrors": 0,
+        "auditFixes": 553,
+        "published": false
+      },
+      "browser": {
+        "preview": "NOT RUN",
+        "export": "NOT RUN",
+        "downloadMatch": "NOT RUN"
+      },
+      "nativeAutoCAD": {
+        "open": "NOT RUN",
+        "insertion": "NOT RUN",
+        "scaleCheck": "NOT RUN",
+        "layerEditability": "NOT RUN",
+        "missingReferenceResolution": "NOT RUN",
+        "plot": "NOT RUN",
+        "saveReopen": "NOT RUN",
+        "roundTrip": "NOT RUN",
+        "restartRepeatInsertion": "NOT RUN"
+      }
+    }
+  }
+}

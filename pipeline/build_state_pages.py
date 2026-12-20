@@ -21,6 +21,7 @@ BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
 SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-beaverton-2086.json')
+ADDITIVE_NAMES = ('west-washington-county-6111.json',)
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
 
@@ -46,8 +47,8 @@ STATE_DEFS = (
         'slug': 'oregon',
         'name': 'Oregon',
         'dot': 'ODOT',
-        'summary': 'ODOT, Portland (PBOT and Bureau of Environmental Services), Beaverton, Bend, and Eugene standard plans, sign drawings, manuals, and CAD files across Oregon.',
-        'featured': ('ODOT', 'PBOT', 'Portland Bureau of Environmental Services', 'City of Beaverton', 'City of Bend', 'City of Eugene'),
+        'summary': 'ODOT, Portland (PBOT and Bureau of Environmental Services), Washington County, Beaverton, Bend, and Eugene standard plans, sign drawings, manuals, and CAD files across Oregon.',
+        'featured': ('ODOT', 'Washington County', 'PBOT', 'Portland Bureau of Environmental Services', 'City of Beaverton', 'City of Bend', 'City of Eugene'),
     },
 )
 
@@ -199,6 +200,19 @@ def load_index(index_path: Path = INDEX_PATH) -> dict:
         if len(matches) != 1:
             raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
         raw[matches[0]] = replacement
+
+    for name in ADDITIVE_NAMES:
+        additive_path = Path(index_path).with_name(name)
+        if not additive_path.is_file():
+            continue
+        addition = json.loads(additive_path.read_text(encoding='utf-8'))
+        if not isinstance(addition, dict):
+            raise ValueError(f'Expected one JSON object in {additive_path}')
+        key = addition.get('agency'), addition.get('code')
+        matches = [rec for rec in raw if (rec.get('agency'), rec.get('code')) == key]
+        if matches:
+            raise ValueError(f'Additive record {key!r} already matched {len(matches)} rows in {index_path}')
+        raw.append(addition)
 
     record_index: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for rec in raw:
@@ -513,6 +527,24 @@ def render_agency_body(state: dict, agency: dict) -> str:
                 title_parts.append(f'<div class="state-extra-links">{" · ".join(extras)}</div>')
             if rec.get('contextNote'):
                 title_parts.append(f'<div class="state-note">{escape(rec["contextNote"])}</div>')
+            reference_hold = rec.get('referenceHold')
+            if isinstance(reference_hold, dict):
+                links = reference_hold.get('links')
+                if (reference_hold.get('status') != 'COORDINATION REQUIRED' or
+                        not reference_hold.get('title') or not reference_hold.get('text') or
+                        not isinstance(links, list) or not links):
+                    raise ValueError(f'Invalid referenceHold for {(rec.get("agency"), rec.get("code"))!r}')
+                rendered_links = []
+                for item in links:
+                    if not isinstance(item, dict) or not item.get('label') or not item.get('url'):
+                        raise ValueError(f'Invalid reference link for {(rec.get("agency"), rec.get("code"))!r}: {item!r}')
+                    rendered_links.append(_external_link(item['url'], item['label']))
+                title_parts.append(
+                    '<details class="state-members state-reference-hold">'
+                    f'<summary>{escape(reference_hold["status"])} · {escape(reference_hold["title"])}</summary>'
+                    f'<p>{escape(reference_hold["text"])}</p>'
+                    f'<div class="state-extra-links">{" · ".join(rendered_links)}</div></details>'
+                )
             dependencies = rec.get('_resolvedSheetDependencies')
             if isinstance(dependencies, list) and dependencies:
                 dep_items = []

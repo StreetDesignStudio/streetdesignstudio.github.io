@@ -12,13 +12,14 @@ const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
+const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
 const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
-  ...JSON.parse(oakData),...JSON.parse(sfpucData)
+  ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence
 ];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
@@ -47,7 +48,7 @@ assert.deepEqual(rwhQA.entityTypes,{ACAD_TABLE:1,ARC:7,CIRCLE:12,HATCH:7,INSERT:
 assert.deepEqual(rwhQA.nativeAutoCAD,{insertion:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN',roundTrip:'NOT RUN',dynamicBlockBehavior:'NOT RUN'});
 assert.ok(rwhCad.exportHold.includes('Working DXF withheld')&&rwhCad.exportHold.includes('522 audit repairs'));
 assert.ok(!Object.hasOwn(rwh,'pdf')&&!Object.hasOwn(rwh,'sheetHash'));
-assert.equal(rows.length,7509,'record coverage changed');
+assert.equal(rows.length,7510,'record coverage changed');
 assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='City of Des Moines').length,
   rows.filter(r=>r.agency==='City of Des Moines'&&r.category==='Sign drawing').length,
@@ -57,8 +58,9 @@ assert.deepEqual([baseRows.length,rows.filter(r=>r.state==='WA').length,
   rows.filter(r=>r.agency==='WSDOT'&&r.members?.length===1).length,
   rows.filter(r=>r.agency==='Rogue Valley Sewer Services'&&r.cad?.format==='DWG').length,
   rows.filter(r=>r.agency==='City of Beaverton').length,
+  rows.filter(r=>r.agency==='Washington County').length,
   rows.filter(r=>r.agency==='Stanford University').length],
-  [7500,3185,85,9,1147,373,371,246,14,297,1]);
+  [7500,3185,85,9,1147,373,371,246,14,297,1,1]);
 const wsdotArchives=rows.filter(r=>r.agency==='WSDOT'&&r.cad?.format==='ZIP');
 const dgnOnlyNote=r=>/\bDGN\s+only\s*\(no\s+DWG\)/i.test(r.cad.note||'');
 const mixedCadNote=r=>!dgnOnlyNote(r)&&/\bDWG\b[\s\S]{0,120}\bDGN\b|\bDGN\b[\s\S]{0,120}\bDWG\b/i.test(r.cad.note||'');
@@ -396,6 +398,44 @@ assert.deepEqual(beaverton2086QA.nativeAutoCAD,{
 assert.ok(beaverton2086.cad.exportHold.includes('564 import fixes')&&
   beaverton2086.cad.exportHold.includes('Use the original City DWG'));
 assert.ok(beaverton2086.contextNote.includes('navigation thumbnail only')&&beaverton2086.contextNote.includes('NOT RUN'));
+const washingtonCounty6111=rows.find(r=>r.agency==='Washington County'&&r.code==='6111');
+assert.equal(washingtonCounty6111,washingtonCounty6111Evidence,'additive Washington County 6111 evidence missing');
+assert.deepEqual([
+  washingtonCounty6111.url,washingtonCounty6111.pdf,washingtonCounty6111.sheetHash,washingtonCounty6111.sheetBytes,
+  washingtonCounty6111.cad.format,washingtonCounty6111.cad.url,washingtonCounty6111.cad.sha256,
+  washingtonCounty6111.cad.bytes,washingtonCounty6111.cad.version,washingtonCounty6111.cad.insunits,
+  washingtonCounty6111.cad.insbase
+],[
+  'https://www.washingtoncountyor.gov/lut/documents/6111-buffered-bike-lane/download?inline=',
+  'https://www.washingtoncountyor.gov/lut/documents/6111-buffered-bike-lane/download?inline=',
+  '2e75d6b8eef4fd577f6bbd7ac7ff3cfddb612407ecef4941dc611913ac63fe7e',123147,'DWG',
+  'https://washcomultimedia.s3.us-east-1.amazonaws.com/CMSBigFiles/ETSCAD/6111.dwg',
+  'b320df67506377cf2ac9370222e3eeeb81c061770a3378433cd2b35bd9aeaec8',555164,'AC1032',0,
+  [19.15488981326136,24.24947394631992,0]
+]);
+const washingtonCounty6111QA=washingtonCounty6111.cad.qa;
+assert.deepEqual([
+  washingtonCounty6111QA.profile,washingtonCounty6111QA.modelRecords,washingtonCounty6111QA.paperRecords,
+  washingtonCounty6111QA.layerCount,washingtonCounty6111QA.blockDefinitionCount,
+  washingtonCounty6111QA.modelEntityTypeCount,washingtonCounty6111QA.headlessInspection.auditFixes,
+  washingtonCounty6111QA.headlessInspection.diagnosticCount,washingtonCounty6111QA.independentReader.status
+],['washington-county-6111-v1',57,2,28,27,8,553,6558,'FAIL']);
+assert.deepEqual(washingtonCounty6111QA.paperLayouts,{Layout1:{VIEWPORT:2}});
+assert.deepEqual(washingtonCounty6111QA.dependencies.images,[{
+  path:'X:\\Civil3D Resources\\BORDERS\\WashCo-Logo 2026.png',status:'MISSING_EXTERNAL'
+}]);
+assert.deepEqual(washingtonCounty6111QA.inspectionDxf,{
+  outputDxfVersion:'AC1032',outputBytes:566883,
+  sha256:'1cf4840c04c97a418e2eee66311dc4412f92f59a12908d401df9bba15d9b09c6',
+  auditErrors:0,auditFixes:553,published:false
+});
+assert.deepEqual(washingtonCounty6111.referenceHold.links.map(x=>x.label),[
+  'Current ODOT traffic drawings','ODOT July 2026 reorganization report'
+]);
+assert.equal(washingtonCounty6111.referenceHold.status,'COORDINATION REQUIRED');
+assert.ok(washingtonCounty6111.referenceHold.text.includes('does not silently substitute TM504'));
+assert.deepEqual(washingtonCounty6111QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.ok(Object.values(washingtonCounty6111QA.nativeAutoCAD).every(x=>x==='NOT RUN'));
 const portlandSW305=rows.find(r=>r.agency==='Portland Bureau of Environmental Services'&&r.code==='SW-305');
 assert.ok(portlandSW305,'Portland BES SW-305 missing');
 assert.deepEqual([
@@ -506,7 +546,8 @@ try{
     {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
     {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256},
     {bytes:wsdotM201004Dwg.bytes,hash:wsdotM201004Dwg.sha256},
-    {bytes:beaverton2086.cad.bytes,hash:beaverton2086.cad.sha256}
+    {bytes:beaverton2086.cad.bytes,hash:beaverton2086.cad.sha256},
+    {bytes:washingtonCounty6111.cad.bytes,hash:washingtonCounty6111.cad.sha256}
   ]});
   page.setDefaultTimeout(8000);
   const base='https://sds.test';
@@ -524,6 +565,7 @@ try{
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
+    if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
@@ -701,7 +743,8 @@ try{
   assert.equal(offsetCSV.split('\r\n').length,offsets.length+1);
   for(const {cad:c} of offsets){
     const line=offsetCSV.split('\r\n').find(s=>s.includes(c.sha256));
-    assert.ok(line.endsWith(',"'+c.insbase.join('","')+'","Off origin","","","",""'));
+    const review='"'+String(c.exportHold||c.hatchNote||'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+    assert.ok(line.endsWith(',"'+c.insbase.join('","')+'","Off origin","","","",'+review));
   }
   assert.equal(await card.locator('.wc-base').count(),40);
   await agency.selectOption('King County');
@@ -1074,6 +1117,23 @@ try{
   for(const text of ['2085 · Speed Table with Crosswalk','Speed-table details','2308 · Crosswalk Closure Barricade','Barrier details'])assert.ok(dependencyText.includes(text));
   assert.equal(await beavertonDependencies.getByText('Official PDF',{exact:true}).count(),2);
   assert.equal(await beavertonDependencies.getByText('Official DWG',{exact:true}).count(),2);
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await search.fill('Washington County 6111');await count(1);
+  const washcoCard=card.first(),washcoPanel=washcoCard.locator('.wc-cad-qa');
+  assert.equal(await washcoCard.locator('a').first().getAttribute('href'),washingtonCounty6111.pdf);
+  assert.equal(await washcoCard.locator('a.wc-download').getAttribute('href'),washingtonCounty6111.cad.url);
+  assert.equal(await washcoPanel.locator(':scope > summary').innerText(),'Stored DWG inspection · 57 model records');
+  await washcoPanel.locator(':scope > summary').click();
+  const washcoText=await washcoCard.innerText();
+  assert.ok(washcoText.includes('Working DXF withheld.')&&washcoText.includes('553 fixes')&&washcoText.includes('6,558 diagnostics'));
+  assert.ok(washcoText.includes('Independent reader · libdxfrw · FAIL · Conversion failed'));
+  assert.ok(washcoText.includes('Inspection DXF · AC1032 · 566,883 bytes · audit 0 errors / 553 fixes · unpublished / withheld'));
+  assert.ok(washcoText.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(washcoText.includes('COORDINATION REQUIRED · ODOT stencil reference changed after County issuance'));
+  assert.ok(washcoText.includes('SDS does not silently substitute TM504'));
+  const hold=washcoCard.locator('.wc-reference-hold');
+  assert.equal(await hold.getByText('Current ODOT traffic drawings',{exact:true}).count(),1);
+  assert.equal(await hold.getByText('ODOT July 2026 reorganization report',{exact:true}).count(),1);
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   for(const r of desMoines){
     await search.fill(r.code);await count(1);
