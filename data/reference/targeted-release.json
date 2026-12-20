@@ -71,6 +71,10 @@
     "src/content/docs/cad/autolisp.md": {
       "before": "9673a05aa2e651ca8dfde8aa055b96a6d3806749cc025a1273d00eb521599a67",
       "after": "21484f1b31f21cc79d46c4a59f481073e4310eb0d86a9a8b816082680e0b50e0"
+    },
+    "pipeline/test_sign_editor.mjs": {
+      "before": "2db36295d37abbdd88db01bb60fc172b0ecb1194defa2d1e937c3b60680df1d1",
+      "after": "030c363532c20b793b47901e9eab13477c0543003177f2695d0a816e0149e607"
     }
   },
   "source_inputs": {
@@ -106,5 +110,5 @@
     "catalog_and_packages": "PASS: one new catalog task, EASYCREATE six-main-task and 12-command card/menu parity, SVG art, standalone/suite byte parity, EASYCREATE and all-suite ZIP parity, direct link, local catalog interactions and kit-builder browser checks",
     "native_autocad": "NOT RUN: feet and inches hosts, static and dynamic sample blocks, all preselection paths, straight and curved guides, duplicate-safe rerun, no-plot behavior, cancel/error restoration, one-step UNDO, save/reopen and restart rerun"
   },
-  "checksum": "3a3b2387143e1101903baf86fadfafc6ef9a2e198832c7d91ca8c3f58ab9201f"
+  "checksum": "e5a31e67c01622ad606c97bd73f22efb71bdf41052943419fedd9fd77584a9b7"
 }
