@@ -11,12 +11,13 @@ const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
 const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const wsdotM201004Data=read('west-wsdot-m201004.json'),wsdotM201004Evidence=JSON.parse(wsdotM201004Data);
+const wsdotK801002Data=read('west-wsdot-k801002.json'),wsdotK801002Evidence=JSON.parse(wsdotK801002Data);
 const beaverton2086Data=read('west-beaverton-2086.json'),beaverton2086Evidence=JSON.parse(beaverton2086Data);
 const washingtonCounty6111Data=read('west-washington-county-6111.json'),washingtonCounty6111Evidence=JSON.parse(washingtonCounty6111Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,beaverton2086Evidence]
+const baseRows=JSON.parse(data),boundedReplacements=new Map([portlandSW305Evidence,wsdotM201004Evidence,wsdotK801002Evidence,beaverton2086Evidence]
   .map(row=>[[row.agency,row.code].join('\u0000'),row])),rows=[
   ...baseRows.map(row=>boundedReplacements.get([row.agency,row.code].join('\u0000'))||row),
   ...JSON.parse(oakData),...JSON.parse(sfpucData),washingtonCounty6111Evidence
@@ -178,6 +179,53 @@ assert.equal(Object.values(wsdotM201004QA.entityTypes).reduce((a,b)=>a+b,0),1506
 assert.deepEqual(wsdotM201004QA.entityTypes,{LINE:511,LWPOLYLINE:138,INSERT:63,TEXT:149,HATCH:119,SOLID:439,MTEXT:84,POINT:2,ELLIPSE:1});
 assert.ok(wsdotM201004Dwg.exportHold.startsWith('Working DXF withheld.')&&
   wsdotM201004.contextNote.includes('four-page PDF')&&wsdotM201004.contextNote.includes('Native MicroStation'));
+const wsdotK801002=rows.find(r=>r.agency==='WSDOT'&&r.code==='K-80.10-02');
+assert.equal(wsdotK801002,wsdotK801002Evidence,'bounded WSDOT K-80.10-02 replacement missing');
+assert.equal(rows.filter(r=>r.agency==='WSDOT'&&r.code==='K-80.10-02').length,1);
+assert.deepEqual([
+  wsdotK801002.url,wsdotK801002.pdf,wsdotK801002.sheetHash,wsdotK801002.sheetBytes,
+  wsdotK801002.cad.format,wsdotK801002.cad.url,wsdotK801002.cad.sha256,wsdotK801002.cad.bytes,
+  wsdotK801002.cad.version,wsdotK801002.cad.nativeFormats
+],[
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/k80.10-02_e.pdf',
+  'https://apps.wsdot.wa.gov/publications/fulltext/Standards/english/PDF/k80.10-02_e.pdf',
+  '190d74a5044d8945e13a4658aab509726a226543f9cb74e680d968e1727f6ea9',165305,'ZIP',
+  'https://wsdot.wa.gov/publications/fulltext/Standards/english/Zip/k80.10-02_e.zip',
+  'aaddbd0ffb4bedb97878f4417b5d21cfc6c3712baa3270508426daf388582449',187538,'AC1027',['DWG','DGN']
+]);
+assert.equal(wsdotK801002.members.length,1,'blocked DGN must not receive DWG coverage');
+assert.deepEqual(wsdotK801002.cad.separateFiles,[{
+  format:'DGN',member:'k80.10-02_e.dgn (reported; identity blocked)',bytes:121856,sha256Status:'NOT OBSERVED',
+  note:'Separate DGN source reported for the official ZIP. ZIP extraction and the DGN SHA-256 identity were NOT OBSERVED in this run, so the DGN is blocked, is not counted as DWG coverage, and receives no native-format completion credit. Native MicroStation open, display, edit, plot and save/reopen are NOT RUN.'
+}]);
+assert.ok(!Object.hasOwn(wsdotK801002.cad.separateFiles[0],'sha256'));
+const wsdotK801002Dwg=wsdotK801002.members[0],wsdotK801002QA=wsdotK801002Dwg.qa;
+assert.deepEqual([
+  wsdotK801002Dwg.code,wsdotK801002Dwg.member,wsdotK801002Dwg.page,wsdotK801002Dwg.bytes,
+  wsdotK801002Dwg.sha256,wsdotK801002Dwg.version,wsdotK801002Dwg.insunits,wsdotK801002Dwg.insbase
+],[
+  'K-80.10-02',['k80.10-02_e.dwg'],1,101962,
+  '20651ae9ad9e001fee97b80a795eca368faa443337f9b75cf7a9e8d99686d3d9','AC1027',2,[0,0,0]
+]);
+assert.deepEqual([
+  wsdotK801002QA.profile,wsdotK801002QA.modelRecords,wsdotK801002QA.paperRecords,
+  wsdotK801002QA.layerCount,wsdotK801002QA.blockDefinitions,wsdotK801002QA.entityTypeCount,
+  wsdotK801002QA.independentReader.status,wsdotK801002QA.independentReader.auditErrors,wsdotK801002QA.independentReader.auditFixes
+],['wsdot-k80-10-02-v1',1843,0,15,17,10,'PASS_NON_NATIVE',0,0]);
+assert.equal(wsdotK801002QA.independentReader.name,'Audited non-native reader');
+assert.deepEqual(wsdotK801002QA.paperLayouts,{Layout1:{}});
+assert.deepEqual(wsdotK801002QA.dependencies,{xrefs:[],images:[],underlays:[]});
+assert.deepEqual(wsdotK801002QA.sheetContext.modelExtentsApprox,
+  {minX:99829,maxX:103151,minY:99953,maxY:102076,units:'feet'});
+assert.deepEqual(wsdotK801002QA.browser,{preview:'NOT RUN',export:'NOT RUN',downloadMatch:'NOT RUN'});
+assert.deepEqual(wsdotK801002QA.nativeAutoCAD,{
+  open:'NOT RUN',insertion:'NOT RUN',scaleCheck:'NOT RUN',layerEditability:'NOT RUN',plot:'NOT RUN',
+  saveReopen:'NOT RUN',roundTrip:'NOT RUN',restartRepeatInsertion:'NOT RUN'
+});
+assert.deepEqual(wsdotK801002QA.nativeMicroStation,{open:'NOT RUN',display:'NOT RUN',edit:'NOT RUN',plot:'NOT RUN',saveReopen:'NOT RUN'});
+assert.ok(wsdotK801002Dwg.exportHold.startsWith('Working DXF withheld.')&&
+  wsdotK801002.contextNote.includes('far')&&wsdotK801002.contextNote.includes('no regional or native-completion credit'));
+
 const zipArchives=rows.filter(r=>r.cad?.format==='ZIP');
 const archiveClass=r=>[...archiveNativeFormats(r)].sort().join('+')||'unknown';
 assert.deepEqual([
@@ -546,6 +594,7 @@ try{
     {bytes:accwpGi6b.bytes,hash:accwpGi6b.sha256},
     {bytes:wsdotG25Dwg.bytes,hash:wsdotG25Dwg.sha256},
     {bytes:wsdotM201004Dwg.bytes,hash:wsdotM201004Dwg.sha256},
+    {bytes:wsdotK801002Dwg.bytes,hash:wsdotK801002Dwg.sha256},
     {bytes:beaverton2086.cad.bytes,hash:beaverton2086.cad.sha256},
     {bytes:washingtonCounty6111.cad.bytes,hash:washingtonCounty6111.cad.sha256}
   ]});
@@ -564,6 +613,7 @@ try{
     }
     if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-wsdot-m201004.json')return r.fulfill({contentType:'application/json',body:wsdotM201004Data});
+    if(u.pathname==='/js/west-wsdot-k801002.json')return r.fulfill({contentType:'application/json',body:wsdotK801002Data});
     if(u.pathname==='/js/west-beaverton-2086.json')return r.fulfill({contentType:'application/json',body:beaverton2086Data});
     if(u.pathname==='/js/west-washington-county-6111.json')return r.fulfill({contentType:'application/json',body:washingtonCounty6111Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
@@ -995,6 +1045,29 @@ try{
   assert.ok(wsdotM201004Text.includes('Independent reader · libdxfrw through fp-cad-convert + ezdxf 1.4.5 audit · PASS_NON_NATIVE · 27 layers · audit 0 errors / 0 fixes'));
   assert.ok(wsdotM201004Text.includes('SDS browser · preview NOT OBSERVED · export WITHHELD · download match PASS'));
   assert.ok(wsdotM201004Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · save/reopen NOT RUN · round trip NOT RUN · open NOT RUN · layer/editability NOT RUN · repeat insertion after restart NOT RUN'));
+  await fit(320);await fit(390);await fit(1440);await click('Reset');
+  await search.fill('K-80.10-02');await count(1);
+  const wsdotK801002Card=card.first(),wsdotK801002Box=wsdotK801002Card.locator('details.wc-archive').first();
+  assert.equal(await wsdotK801002Card.locator('a').first().getAttribute('href'),wsdotK801002.pdf);
+  assert.equal(await wsdotK801002Card.locator('a.wc-download').getAttribute('href'),wsdotK801002.cad.url);
+  assert.equal(await wsdotK801002Card.locator('a.wc-download').innerText(),'DWG + DGN ZIP ↗');
+  assert.ok((await wsdotK801002Card.innerText()).includes('no regional or native-completion credit'));
+  await wsdotK801002Box.locator(':scope > summary').click();
+  assert.ok((await wsdotK801002Box.innerText()).includes('Working DXF withheld.'));
+  const wsdotK801002Separate=wsdotK801002Card.locator('.wc-separate-cad');
+  await wsdotK801002Separate.locator(':scope > summary').click();
+  const wsdotK801002SeparateText=await wsdotK801002Separate.innerText();
+  assert.ok(wsdotK801002SeparateText.includes('identity blocked'));
+  assert.ok(wsdotK801002SeparateText.includes('DGN SHA-256 identity were NOT OBSERVED'));
+  assert.equal(await wsdotK801002Separate.locator('code').count(),0);
+  const wsdotK801002Panel=wsdotK801002Box.locator('.wc-cad-qa');
+  assert.equal(await wsdotK801002Panel.locator(':scope > summary').innerText(),'Stored DWG inspection · 1843 model records');
+  await wsdotK801002Panel.locator(':scope > summary').click();
+  const wsdotK801002Text=await wsdotK801002Panel.innerText();
+  assert.ok(wsdotK801002Text.includes('Paper layouts · Layout1 · no inventoried paper records'));
+  assert.ok(wsdotK801002Text.includes('Independent reader · Audited non-native reader · PASS_NON_NATIVE · 15 layers · audit 0 errors / 0 fixes'));
+  assert.ok(wsdotK801002Text.includes('SDS browser · preview NOT RUN · export NOT RUN · download match NOT RUN'));
+  assert.ok(wsdotK801002Text.includes('Native AutoCAD · insertion NOT RUN · plot NOT RUN · scale NOT RUN · save/reopen NOT RUN · round trip NOT RUN · open NOT RUN · layer/editability NOT RUN · repeat insertion after restart NOT RUN'));
   await fit(320);await fit(390);await fit(1440);await click('Reset');
   const sanDiegoArchive=rows.find(r=>r.agency==='San Diego'&&r.code==='DS-3181D');
   await agency.selectOption('San Diego');await click('DWG archives');await search.fill('DS-3181D');await count(1);
