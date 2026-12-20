@@ -110,7 +110,7 @@ def group_catalog(text):
         return opening + summary + grid + ''.join(tasks) + closing
 
     result, group_total = SECTION.subn(section, text)
-    if group_total != 11 or len(seen) != 129 or set(ALTERNATE_OF) - seen:
+    if group_total != 11 or len(seen) != 130 or set(ALTERNATE_OF) - seen:
         raise ValueError('AutoLISP catalog changed; review the grouping before applying it')
     for group, (tasks, modes) in group_counts.items():
         pattern = re.compile(r'(<a href="#' + re.escape(group) + r'"[^>]*>.*?<b>)\d+(</b></a>)')
@@ -156,4 +156,4 @@ if __name__ == '__main__':
     source = args.repo / 'src/content/docs/cad/autolisp.md'
     source.write_text(version_assets(group_catalog(source.read_text()), args.repo))
     indexes = write_patches(args.artifact, args.repo)
-    print(f'Grouped 104 main tasks and 25 alternate modes; prepared exact patches for AutoLISP and {indexes} search indexes.')
+    print(f'Grouped 105 main tasks and 25 alternate modes; prepared exact patches for AutoLISP and {indexes} search indexes.')

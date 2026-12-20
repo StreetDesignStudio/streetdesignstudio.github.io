@@ -21,7 +21,7 @@ try {
   await page.goto('https://test.local/');
   const choices = page.locator('.lp-choices button');
   await choices.first().waitFor();
-  assert.equal(await page.locator('.lp-pin').count(),129);
+  assert.equal(await page.locator('.lp-pin').count(),130);
   const special = {
     'DIM-ARROW':'DIM-ARROW',
     'Excel.Application':'XML workbook',
@@ -34,7 +34,7 @@ try {
   };
   const dir='public/downloads/autolisp/commands/';
   const sources=(await readdir(new URL('../'+dir,import.meta.url))).filter(f=>f.endsWith('.lsp'));
-  assert.equal(sources.length,129);
+  assert.equal(sources.length,130);
   const notes=await page.locator('[data-lisp-row]').evaluateAll(rows=>Object.fromEntries(rows.map(r=>[
     r.id.slice(4).toUpperCase(),r.querySelector(':scope > .lisp-body > .lp-note')?.textContent||''
   ])));
@@ -53,7 +53,7 @@ try {
   await page.click('.lp-preflight a[href="#cmd-dtaper"]');
   await page.waitForSelector('#cmd-dtaper .lp-note');
   await page.click('.lp-preflight summary');
-  console.log('129 host requirements and 16 preflight notes checked against source');
+  console.log('130 host requirements and 16 preflight notes checked against source');
   for(let i=0;i<4;i++){
     await choices.nth(i).click();
     assert.equal(await page.locator('.lp-files .lp-note').count(),[0,1,0,2][i]);
