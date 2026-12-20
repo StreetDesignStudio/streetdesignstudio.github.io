@@ -1,68 +1,61 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "42c5091020aebadf243f35a2f66323d402e86e1b",
-  "purpose": "Expose the exact WSDOT G-25.10-05 AC1027 DWG archive member with paired official PDF context, verified non-native inspection/export evidence, a separately identified DGN source, and explicit native AutoCAD holds while preserving Beaverton 2085 and Dublin GSI-2D",
+  "baseline_commit": "bc693b8b8c112ddfeb51d6531e572b024addb0ef",
+  "purpose": "Publish the exact FHWA D1-3 three-line destination editor with measured Series D lettering, fixed-arrow clearance, whole-inch panel stretch and browser-verified SVG/DXF/DWG geometry while leaving native AutoCAD insertion, plot and re-save explicitly unrun",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "ce4587579d855600b4d702340da0178f17619e9106a92a7b432e43128cde47d2",
-      "after": "9eb8a61dc8fa19741656979f9390f0a8e23b44e1f9e8e2f70b7b6000f596fbc5"
+    "data/reference/shs-2024-faces/D01-03.svg": {
+      "before": null,
+      "after": "7bdc18445c14b7caf9f5a7f0cbdfb9b11d120112c4bb66b81656ead47f9ceb0d"
     },
     "data/reference/targeted-release.json": {
-      "before": "d53668c5c429e9e92aae48e900fa9aab195c05c84095f47c85e863b936db4a7f",
+      "before": "3a759b6ec6eebe8812bd60aeb2dbe47051ac06f0bedd88c189330bcc3c32982c",
       "after": "$manifest"
     },
-    "pipeline/build_state_pages.py": {
-      "before": "9836d03bc9aba5a1a6fa448d54cf9e8a8c84dfa34773d23ee8626f2f9b4ae461",
-      "after": "a8d2cad8968198b62f3fdcca33d29c9111a6be80f404968816559e7a7dd896c1"
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "e847ddc52ed115b0029a96723f1170261808559137e92b5ae0a3e7986d1edbc6",
+      "after": "65827db31ccc1dfecaa8d5471fed4ce8d49f5ab7081442645f6feeb1b89f6ab3"
     },
-    "pipeline/test_state_pages.py": {
-      "before": "2dc5f223970c2d8d2ee3765812c9cc9c93d5ae2bd6afbc9da0542e490c9b7860",
-      "after": "eb8d756755c4b2a1587d25575625c13cb02030ec46f60bc3eb2d99c5e12a85a4"
+    "pipeline/build_official_sign_templates.py": {
+      "before": "480faf33984e9ff9a32ff9b138d6e647e5060fbd7a5fea8b75f79a9cc5d5a47d",
+      "after": "163d62e6866f3c5517a02df21a5aaa8809c4c8ea7cfc272ccecfd975751d7e04"
     },
-    "pipeline/test_west.mjs": {
-      "before": "c6c86e7fcb95252c36f21a735636857837a797c07d80d117150bc4a3a2c74657",
-      "after": "ad07622a80ba90e0741fccd1aa280fd8d50e7c5101b091e9b9d0373eb377c661"
+    "pipeline/test_sign_editor.mjs": {
+      "before": "ef404f6b192fc54d4d3af8dbb1a2b74a1303170e8a5d91fe5b8b1aa20102a550",
+      "after": "bb82fb1c4b3fa6bcbac33d73a8916e6b9632b8e5ad042e6b97b17e8c552f3762"
     },
     "public/js/library.js": {
-      "before": "c802f85267912331f29db0870bb9d8219b917309c527d3c1a17bec9008f6c2ab",
-      "after": "2bb07f80fc7f7e1b2b6715b69f58e720eb26890680216d0c078be034dab25ddf"
+      "before": "2bb07f80fc7f7e1b2b6715b69f58e720eb26890680216d0c078be034dab25ddf",
+      "after": "0cd850eb3a0f2921cc8de5795ece5a2cbb44a3c251eb3b2708295d7322cfef10"
     },
-    "public/js/west-index.json": {
-      "before": "24d15b31586215aa823077bd756496e4d6e66cc5e12a8f23fafd7aa1fcc3e351",
-      "after": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc"
+    "public/js/sign-editor.js": {
+      "before": "836f0a3c97b73ec2ac28bdec7759f898d20ab3fcfd18ccaacc92df408f214b4c",
+      "after": "b241e2d5bf2f2f1a9bcfd01d08450df58f4cec336cd13eb090677862f6635741"
     },
-    "public/js/west.js": {
-      "before": "1da1b2c9ad904c2c764c56f8ce87430788ec02195811de19237ea3879f292149",
-      "after": "43ad6a6eaaca292f27e132ae99f56f62a1b1d98dbec5b795a9f6518b5ee120ba"
+    "public/js/sign-official.json": {
+      "before": "2b51deec0c7ddc2d58b722e0a46315abbff7a4e94fa68606b3fadb752a03f2b2",
+      "after": "d512378a1cb5c7d5f9a0981df3ada6d7ffa9d07fab805156ec7fc61a9e972717"
     }
   },
   "source_inputs": {
-    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
-    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+    "public/cad-codec/codec.js": "3138e6bf03d4a9bb63f3150f0366a656c109be4213a5c7c35db0718fc616436c",
+    "public/cad-legend/template.dxf.in": "0852b9291fc8abf5c1c51ddee329db941d9178e49470734a394a7068677687cc",
+    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
+    "public/js/sign-editor.css": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-index.json",
-        "public/js/west.js"
+        "public/js/sign-editor.js",
+        "public/js/sign-official.json"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
-    },
-    {
-      "type": "state_pages",
-      "expected_pages": 83,
-      "expected_records": 7500,
-      "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "4ee6a3e56ccf8ba8bca6ac35da3b96759b4de4b318de8a91b3ec128ea0c05e24"
+  "verification": {
+    "browser": "D1-3 preview, exact line placement, Beaverton and Sacramento lower-arrow clearance, SVG/DXF/DWG exports, decoded DWG geometry and four viewports passed",
+    "native_autocad": "NOT RUN: insertion, plot and re-save remain release gates"
+  },
+  "checksum": "a8af9aedc0b6ae0dcc3b4409debedced038d7accdebd7c658c9c6a021ce4c113"
 }

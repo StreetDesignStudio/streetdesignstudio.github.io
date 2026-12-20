@@ -81,6 +81,16 @@ CONFIG = [
         {'id': 'line2', 'label': 'Bottom destination', 'band': [400, 1360, 3200, 2000], 'text': 'Onondaga', 'align': 'start'}],
      'arrows': [{'id': 'arrow1', 'band': [400, 320, 1100, 800], 'axis': 2268, 'official': 'left', 'carries': ['line1'], 'label': 'Top arrow'},
                 {'id': 'arrow2', 'band': [3440, 1370, 4120, 1830], 'axis': 2268, 'official': 'right', 'carries': ['line2'], 'label': 'Bottom arrow'}]},
+    # D1-3 deliberately exposes only the horizontal middle arrow. The fixed
+    # vertical arrow on line 1 and horizontal arrow on line 3 remain the exact
+    # SHS artwork; the editor does not offer a misleading horizontal control
+    # for an upward arrow.
+    {'code': 'D1-3', 'file': 'D01-03', 'title': 'Destination (3 lines)', 'group': 'Guide', 'inner_box': [72, 72, 5544, 4248], 'slots': [
+        {'id': 'line1', 'label': 'Top destination', 'band': [2000, 400, 4400, 1100], 'text': 'Horton', 'align': 'start'},
+        {'id': 'line2', 'label': 'Middle destination', 'band': [2000, 1800, 5050, 2500], 'text': 'Hanover', 'align': 'start'},
+        {'id': 'line3', 'label': 'Bottom destination', 'band': [700, 3200, 3300, 4100], 'text': 'Liberty', 'align': 'start',
+         'fixedAfter': [4000, 3200, 5050, 4100]}],
+     'arrows': [{'id': 'arrow2', 'band': [600, 1800, 1550, 2500], 'axis': 2808, 'official': 'left', 'carries': ['line2'], 'label': 'Middle arrow'}]},
     {'code': 'D3-1a', 'file': 'D03-01A', 'title': 'Street Name with Route Sign', 'group': 'Street name', 'inner': 2, 'slots': [
         {'id': 'route', 'label': 'Route number', 'band': [250, 150, 760, 440], 'text': '124', 'limits': [230, 772]},
         {'id': 'street', 'label': 'Street name', 'band': [1050, 120, 2700, 450], 'text': 'Harrison', 'align': 'start'},
@@ -345,6 +355,26 @@ def build():
                     entry['official'] = 'left'
                     entry['default'] = 'both'
             arrows.append(entry)
+        # A legend can precede fixed art that is not an editable arrow. Derive
+        # its available width and clearance from the official face rather than
+        # allowing text to run under it. Because both the official legend end
+        # and the fixed art sit right of the stretch cut, a longer legend grows
+        # the panel and moves that art by the same delta, preserving the gap.
+        # Running after arrow extraction proves this band belongs to fixed art.
+        for source_slot, slot in zip(spec['slots'], slots):
+            band = source_slot.get('fixedAfter')
+            if not band:
+                continue
+            members = [r for i, r in enumerate(rows) if i not in used and inside(r['box'], band)]
+            if not members:
+                raise SystemExit(spec['code'] + ' ' + slot['id'] + ': fixed following art not found')
+            span = [min(r['box'][0] for r in members), max(r['box'][2] for r in members)]
+            gap = span[0] - slot['right']
+            cut = view[2] / 2
+            if gap <= 0 or slot['right'] <= cut or span[0] <= cut:
+                raise SystemExit(spec['code'] + ' ' + slot['id'] + ': fixed following art cannot preserve its gap')
+            slot['limits'][1] = round(span[0] - gap, 2)
+            slot['fixedAfter'] = {'span': [round(v, 2) for v in span], 'gap': round(gap, 2)}
         # Guide signs: when an arrow moves to the other side its legend starts
         # where the arrow started, as the official D1-2 second line shows. A
         # left arrow keeps the gap measured on the official left-arrow line.
