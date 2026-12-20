@@ -1312,6 +1312,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'pipeline/build_state_pages.py',
                 'public/js/west-index.json',
                 'public/js/west-wsdot-m201004.json',
+                'public/js/west-beaverton-2086.json',
                 'public/css/state-pages.css',
                 'public/js/state-pages.js',
                 'package-lock.json',
@@ -1361,6 +1362,7 @@ class StatePagesReleaseTests(unittest.TestCase):
                 'source_inputs': {
                     'public/js/west-index.json': release.digest((repo / 'public/js/west-index.json').read_bytes()),
                     'public/js/west-wsdot-m201004.json': release.digest((repo / 'public/js/west-wsdot-m201004.json').read_bytes()),
+                    'public/js/west-beaverton-2086.json': release.digest((repo / 'public/js/west-beaverton-2086.json').read_bytes()),
                 },
                 'operations': [
                     {'type': 'state_pages', 'expected_pages': 83, 'expected_records': 7500, 'minimum_sidebar_pages': 1},

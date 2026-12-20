@@ -1,119 +1,40 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "96df7a1c33ee8f43c66aefa4d78d882c866c7fb9",
-  "purpose": "Publish the bounded VBUF separator-placement workflow with independent guideline spacing, Zicla 7-foot and K-71 24-foot modes, centered and read-only diagnostic modes, duplicate suppression, transactional rollback, red non-plot guideline handling, catalog art, direct and suite downloads, focused search reindexing, and explicit native AutoCAD NOT RUN status",
+  "baseline_commit": "c177f42759e6dabd1e5c096656ea7126fc5d7164",
+  "purpose": "Replace the existing City of Beaverton 2086 row through one bounded shard with exact one-page PDF and AC1032 feet DWG identities, model-sheet context, cited 2085 and 2308 dependencies, navigation-only embedded preview, one-reader failure and withheld diagnostic DXF evidence; preserve counts and keep browser and native AutoCAD checks explicitly NOT RUN",
   "changes": {
-    ".github/workflows/deploy.yml": {
-      "before": "6adf50d7b77bbad370c8c1af4507413f4da8a65db5ae517e34c1168301d65168",
-      "after": "08611c3543b6bd75081ebdd70249a6530fc2f7dc7e9e1eb26dde239edb63f1bf"
-    },
-    "data/cad/autolisp/release/page.html": {
-      "before": "57c7ad165bbadd953e9338f756db8d1c2d428d67d020c20d73c098151ea16390",
-      "after": "78cb4b7d281e4fdbb3efa6d0ba35f340ede8ca7fc8d0cddd9d572703eb14250a"
-    },
-    "data/cad/autolisp/release/text-replacements.json": {
-      "before": "3383930e88a06d0ccbf854202446cbbb37cd3b313acf0f35aec171206cb8dc6c",
-      "after": "cd090272fc5b589e277c498e93af464c0dac6afd578586b489053d959eb9972d"
-    },
-    "data/reference/targeted-release.json": {
-      "before": "e8a555d1b92a671a61ebe4d366eb54c4eb9bf7202508c4b6de48b09b28e9e610",
-      "after": "$manifest"
-    },
-    "data/reference/ux-search-lisp-patches.json": {
-      "before": "22226269348f17cc0222de5d891ff0e0a85f5591928d4d789f40bf6d6a105556",
-      "after": "d7454de5ba9a4f8a7e6532ee9e7e0667c319ec2308a2ca8f8d547c7f2a701fc9"
-    },
-    "pipeline/autolisp_catalog_ui.py": {
-      "before": "7918ca399d1b42dc55c272a3df51d3ff670a5c9b3bcc0cfdc8f321eb320f17a8",
-      "after": "6482163fcccf7855a614d3c1282d68b164ab0e32a52f1215e63832cb71ee3553"
-    },
-    "pipeline/test_autolisp_catalog_ui.py": {
-      "before": "8efad886711e239c1853b448c09bea899184513dd7e489fb511c692a0835f3dc",
-      "after": "0d6bebd58faa4cab0574edfd6ce9eeec05c0d6d20cf53191b951da7af544df8e"
-    },
-    "pipeline/test_lisp_kits.mjs": {
-      "before": "11eb76704e83f33eb410b117ea852449a8a0929b80cb984e2562dc377e9c1341",
-      "after": "0a8bb13c2319d34e4951b368b9b094b1f6bd764fe11c4ab302a59b4d057ab3a2"
-    },
-    "pipeline/test_sds_autolisp.mjs": {
-      "before": "c3fb1b687357cd4070f5e8ea70c64e2ff7a5286b97d99786d21d2678dcc73531",
-      "after": "ca0ed92a9c445b9aa2e48a448e2ea220c8cf1d44aa6d493b346444bc1a146478"
-    },
-    "pipeline/test_sds_autolisp_runtime.py": {
-      "before": "66fc5d523a9236a841c918e37b5c8621e92d3717bd4d68b4fe251d2aea023f45",
-      "after": "31e9e9e0e3dab33f71f919d2c88276ddb8cabf5c80a2b543bb43682e50a5f4f6"
-    },
-    "pipeline/test_vbuf.py": {
-      "before": null,
-      "after": "12e47cc36b4ba6ea202a661156a54cf7dc58087df5908e32d41da672fd5ecfce"
-    },
-    "public/cad/autolisp/ill/VBUF.svg": {
-      "before": null,
-      "after": "660e5b1de031561ddaf52ad7dd563b7f73a04d11e098066c82d52c8c6c731607"
-    },
-    "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip": {
-      "before": "489ea8c836c45071cdf2afb421506b80beb2db05a55e91053127194b8de891d8",
-      "after": "ae7f2e2e81463377b09d5474012341eb5c2ebb482db3394d7cb2b2dc61b7012b"
-    },
-    "public/downloads/autolisp/EASYCREATE.lsp": {
-      "before": "e92018e613da63ea45b4f44ce669a12c33ed6505324752e5d25ae38fc26ba36d",
-      "after": "47dd9db81f002d1a4899fcb02b6c43fb0e8314870b6a6529fa43d3e5cd9e2b8d"
-    },
-    "public/downloads/autolisp/EASYCREATE.zip": {
-      "before": "45e8b62e342fe80c5829ddd9c882a358c9b559800584ccc070ff647a1b8e04ca",
-      "after": "2bcc57d2324fad8387c273b22d59f85c505390c8235788429c62dac411c42c7c"
-    },
-    "public/downloads/autolisp/commands/VBUF.lsp": {
-      "before": null,
-      "after": "a7be00a262c277a5944ede91be17060df22c47b5f2ff39b69578eb7b9e38499c"
-    },
-    "src/content/docs/cad/autolisp.md": {
-      "before": "9673a05aa2e651ca8dfde8aa055b96a6d3806749cc025a1273d00eb521599a67",
-      "after": "21484f1b31f21cc79d46c4a59f481073e4310eb0d86a9a8b816082680e0b50e0"
-    },
-    "pipeline/test_sign_editor.mjs": {
-      "before": "2db36295d37abbdd88db01bb60fc172b0ecb1194defa2d1e937c3b60680df1d1",
-      "after": "030c363532c20b793b47901e9eab13477c0543003177f2695d0a816e0149e607"
-    },
-    "data/reference/pagefind-release.json": {
-      "before": "9e2bc4702b717cdba4de18f8a42ec216dd3364c024e2b4d0222ddc8c5eda331d",
-      "after": "1074a9336c89ae0a93f16a498c22f68f27561589894dd6effd7ac915754e9073"
-    },
-    "pipeline/test_targeted_publish.py": {
-      "before": "b4cdc0e450cc5a7a0c666dc82e963d2dc549467220b1aa3c4788017b2bfee36f",
-      "after": "a4dbf0c43790f6fdc9ec77209367d0452ee364104efbe70c8f97745fc42845c8"
-    }
+    "data/reference/library-nav-versions.json": {"before": "bb688152df498a932d9ef17e1b11b457d1abb750006734d2dd2fd8e3b4aff839", "after": "b8cab530804551bad8a7c68147a805464c6ed12714d8394126f0a20136a01b96"},
+    "data/reference/targeted-release.json": {"before": "4dab87479640581866574a0ff0c8c5365ceaa3633341e35aa00e66340bf6afd5", "after": "$manifest"},
+    "pipeline/build_state_pages.py": {"before": "2e047aecd96e110c296419a5cb9d7f538e1280fe6755737b0956f979787231e7", "after": "def9efb48db3d6a2057947b86a68cee609d80c62a491541b98c013e8a68c8f09"},
+    "pipeline/test_state_pages.py": {"before": "a0667e474460642688054139e985357bdfbe8e154617348259070fd3539bf06d", "after": "ef5e64dab06e75f824564436c76ff81de1f0222e8578253bc98a0b3755eb1b1d"},
+    "pipeline/test_targeted_publish.py": {"before": "a4dbf0c43790f6fdc9ec77209367d0452ee364104efbe70c8f97745fc42845c8", "after": "8e90909cdd7a6c4947b08830eec2ab3464eface5784349c588b384f92db7b6ba"},
+    "pipeline/test_west.mjs": {"before": "a56e59a7cce63a39b87f596b9a2e8a8416ad674b59406d81a01ce5dc27837559", "after": "c7ba7aedd5fa0289cadf7dccceac9fc8d93c1b14236971b5149fbc8ea2537e9f"},
+    "public/js/library.js": {"before": "b6e2a6385710358e6b7b23ac576455b530a16944b39e03d82790efd70a890d1b", "after": "e2a5cd612b7b567a2c2cbc058aaee2c1f9f0366a96b0104e4694fcb0ad8ea611"},
+    "public/js/west-beaverton-2086.json": {"before": null, "after": "f789991020b79b7b8938c11002bd45a90412618ef7718941f88696b88762dfc1"},
+    "public/js/west.js": {"before": "15544ca59ddbb91ed72a845e7fb4b01a7c74013afd80aa7d96224eda96adf9e0", "after": "cfcb6797bd63de5ef46aa53f0a3506c1729d9b8696626d7669dcbd8f9f5d7f91"}
+  },
+  "source_inputs": {
+    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
+    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
+    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
+    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
+    "public/js/west-portland-sw305.json": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a",
+    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
+    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1",
+    "public/js/west-wsdot-m201004.json": "dd9bf125b923f16d88f5370b6d208f8de71707677578329108b6eafcce992b44"
   },
   "operations": [
-    {
-      "type": "copy_public",
-      "paths": [
-        "public/cad/autolisp/ill/VBUF.svg",
-        "public/downloads/autolisp/AUTOLISP-ALL-SUITES.zip",
-        "public/downloads/autolisp/EASYCREATE.lsp",
-        "public/downloads/autolisp/EASYCREATE.zip",
-        "public/downloads/autolisp/commands/VBUF.lsp"
-      ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/ux-search-lisp-patches.json"
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/cad/autolisp/release/text-replacements.json"
-    },
-    {
-      "type": "reindex_pagefind",
-      "source": "data/reference/pagefind-release.json"
-    }
+    {"type": "copy_public", "paths": ["public/js/library.js", "public/js/west-beaverton-2086.json", "public/js/west.js"]},
+    {"type": "text_replacements", "source": "data/reference/library-nav-versions.json"},
+    {"type": "state_pages", "expected_pages": 83, "expected_records": 7500, "minimum_sidebar_pages": 0}
   ],
   "verification": {
-    "pure_logic": "PASS: 4, 7.5, 8, 9, 11, 30 and 60-foot placement fixtures cover start-aligned, 7.5-foot straight-line auto-centering, centered, 7-foot, 24-foot, independent-guideline, overlapping planned-position suppression and feet/inches conversion behavior",
-    "static_lisp": "PASS: lispcheck reports zero errors and zero warnings for VBUF; source guards cover plan-before-mutation, checked command-s UNDO Begin/End/UNDO 1 rollback, CVPORT-aware current space and layout, existing and planned duplicate suppression, red non-plot layer verification, no OSMODE/UCS change and read-only VBUFDUMP",
-    "catalog_and_packages": "PASS: one new catalog task, EASYCREATE six-main-task and 12-command card/menu parity, SVG art, standalone/suite byte parity, EASYCREATE and all-suite ZIP parity, direct link, local catalog interactions and kit-builder browser checks",
-    "native_autocad": "NOT RUN: feet and inches hosts, static and dynamic sample blocks, all preselection paths, straight and curved guides, duplicate-safe rerun, no-plot behavior, cancel/error restoration, one-step UNDO, save/reopen and restart rerun"
+    "source": "PASS: official one-page PDF and original AC1032 feet DWG byte counts, SHA-256 identities, code, title, JAN 2025 date and SCALE: NONE agree",
+    "dependencies": "PASS: cited same-agency drawings 2085 and 2308 each resolve exactly once and expose SDS, official PDF and official DWG links; they remain separate records rather than a sheet set",
+    "non_native_readers": "PARTIAL: GNU LibreDWG exposes 527 model records, 8 layers and 10 entity types with 564 import fixes; libdxfrw failed; the diagnostic DXF is unpublished and withheld",
+    "browser": "NOT RUN: production preview, export and exact download matching; CI Chromium covers replacement identity, warnings, dependencies, responsive layout and upload-match behavior",
+    "native_autocad": "NOT RUN: open, insertion into a feet host, known-dimension scale, layer visibility/editability, plot comparison, save/reopen, round-trip and repeat insertion after restart"
   },
-  "checksum": "4d6466cbc1a5850542d46e1e9c834d109729007edf106a6633f760a56fb25ad5"
+  "checksum": "7c604471c546c54b1d62167ddb044fd23b4a936467710278c61d058c5ecb66f2"
 }

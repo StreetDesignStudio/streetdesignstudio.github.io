@@ -20,7 +20,7 @@ from urllib.parse import quote, urlencode
 BASE = ''
 ORIGIN = 'https://streetdesignstudio.github.io'
 INDEX_PATH = Path('public/js/west-index.json')
-SUPPLEMENT_NAMES = ('west-wsdot-m201004.json',)
+SUPPLEMENT_NAMES = ('west-wsdot-m201004.json', 'west-beaverton-2086.json')
 CSS_PATH = Path('public/css/state-pages.css')
 JS_PATH = Path('public/js/state-pages.js')
 
@@ -199,6 +199,25 @@ def load_index(index_path: Path = INDEX_PATH) -> dict:
         if len(matches) != 1:
             raise ValueError(f'Replacement {key!r} matched {len(matches)} rows in {index_path}; expected exactly one')
         raw[matches[0]] = replacement
+
+    record_index: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for rec in raw:
+        record_index[(rec.get('agency'), rec.get('code'))].append(rec)
+    for rec in raw:
+        dependencies = rec.get('sheetDependencies')
+        if dependencies is None:
+            continue
+        if not isinstance(dependencies, list) or not dependencies:
+            raise ValueError(f'Invalid sheetDependencies for {(rec.get("agency"), rec.get("code"))!r}')
+        resolved = []
+        for dep in dependencies:
+            if not isinstance(dep, dict) or dep.get('agency') != rec.get('agency') or not dep.get('code') or not dep.get('role'):
+                raise ValueError(f'Invalid sheet dependency for {(rec.get("agency"), rec.get("code"))!r}: {dep!r}')
+            matches = record_index[(dep['agency'], dep['code'])]
+            if len(matches) != 1:
+                raise ValueError(f'Sheet dependency {(dep["agency"], dep["code"])!r} matched {len(matches)} rows')
+            resolved.append({'role': dep['role'], 'record': matches[0]})
+        rec['_resolvedSheetDependencies'] = resolved
 
     by_state_agency: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for rec in raw:
@@ -494,6 +513,27 @@ def render_agency_body(state: dict, agency: dict) -> str:
                 title_parts.append(f'<div class="state-extra-links">{" · ".join(extras)}</div>')
             if rec.get('contextNote'):
                 title_parts.append(f'<div class="state-note">{escape(rec["contextNote"])}</div>')
+            dependencies = rec.get('_resolvedSheetDependencies')
+            if isinstance(dependencies, list) and dependencies:
+                dep_items = []
+                for dep in dependencies:
+                    target = dep['record']
+                    target_files = record_files(target)
+                    target_query = urlencode({'west': '1', 'state': target['state'], 'agency': target['agency'], 'q': target['code']})
+                    links = [f'<a href="/guides/?{escape(target_query, quote=True)}">View in SDS</a>']
+                    for target_file in target_files:
+                        if target_file['kind'] == 'pdf':
+                            links.append(_external_link(target_file['url'], 'Official PDF'))
+                        elif target_file['kind'] == 'dwg':
+                            links.append(_external_link(target_file['url'], 'Official DWG'))
+                    dep_items.append(
+                        f'<li><strong>{escape(target["code"])} — {escape(target["title"])}</strong>'
+                        f'<span>{escape(dep["role"])}</span><span class="state-extra-links">{" · ".join(links)}</span></li>'
+                    )
+                title_parts.append(
+                    f'<details class="state-members state-sheet-dependencies"><summary>Cited drawings ({len(dep_items)})</summary>'
+                    f'<ul>{"".join(dep_items)}</ul></details>'
+                )
             members = rec.get('members')
             if isinstance(members, list) and members:
                 member_items = []

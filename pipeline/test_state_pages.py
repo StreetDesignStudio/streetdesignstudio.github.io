@@ -116,10 +116,30 @@ class StatePagesTests(unittest.TestCase):
         ):
             self.assertIn(expected, routes)
 
+        beaverton = next(a for a in by_code['OR']['agencies'] if a['name'] == 'City of Beaverton')
+        drawing_2086 = next(r for c in beaverton['categories'] for r in c['records'] if r['code'] == '2086')
+        self.assertEqual(drawing_2086['sheetHash'], '401f042af1815b6842ba68d42de278defff3457e64e05ebe07ac70be3f39fc35')
+        self.assertEqual(drawing_2086['cad']['sha256'], '3c37b60ddf0966c5221db0152d579006aaad72237be7d281eeb5fc7ca831d6e5')
+        self.assertEqual(drawing_2086['cad']['qa']['modelRecords'], 527)
+        self.assertNotIn('layers', drawing_2086['cad']['qa'])
+        self.assertEqual([d['record']['code'] for d in drawing_2086['_resolvedSheetDependencies']], ['2085', '2308'])
+
     def test_markdown_generation_preserves_provenance_and_invents_no_urls(self):
         allowed_external = set()
         for r in self.raw:
             for key in ('url', 'pdf', 'sourceUrl', 'guide', 'amendments'):
+                val = r.get(key)
+                if isinstance(val, str) and val.startswith(('http://', 'https://')):
+                    allowed_external.add(val)
+            cad = r.get('cad')
+            if isinstance(cad, dict) and isinstance(cad.get('url'), str) and cad['url'].startswith(('http://', 'https://')):
+                allowed_external.add(cad['url'])
+        for name in bsp.SUPPLEMENT_NAMES:
+            path = ROOT / bsp.INDEX_PATH.with_name(name)
+            if not path.is_file():
+                continue
+            r = json.loads(path.read_text(encoding='utf-8'))
+            for key in ('url', 'pdf', 'sourceUrl'):
                 val = r.get(key)
                 if isinstance(val, str) and val.startswith(('http://', 'https://')):
                     allowed_external.add(val)
@@ -181,6 +201,15 @@ class StatePagesTests(unittest.TestCase):
             self.assertIn('metadata incorrectly names GSI-9', dublin)
             self.assertIn('Working DXF withheld.', dublin)
             self.assertIn('native AutoCAD insertion, scale, plot, save/reopen and round-trip are NOT RUN', dublin)
+            beaverton = (docs_root / 'states/oregon/city-of-beaverton/index.md').read_text(encoding='utf-8')
+            self.assertEqual(beaverton.count('<td class="col-code">2086</td>'), 1)
+            for text in (
+                'SPEED TABLE WITH CROSSWALK AND MEDIAN ISLAND', 'navigation thumbnail only',
+                '564 import fixes', 'Browser preview, export and download matching and every native AutoCAD gate are NOT RUN',
+                'Cited drawings (2)', '2085 — Speed Table with Crosswalk', 'Speed-table details',
+                '2308 — Crosswalk Closure Barricade', 'Barrier details', 'View in SDS', 'Official PDF', 'Official DWG',
+            ):
+                self.assertIn(text, beaverton)
 
             # Verify zero invented external URLs and zero declutter banned strings.
             for md in md_files:

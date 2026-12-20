@@ -1,0 +1,50 @@
+{
+  "agency": "City of Beaverton",
+  "state": "OR",
+  "category": "Standard plan",
+  "code": "2086",
+  "title": "Speed Table with Crosswalk and Median Island",
+  "url": "https://content.civicplus.com/api/assets/8f2d0ff9-ac0d-4533-bb70-9770f19a0b37",
+  "sourceUrl": "https://www.beavertonoregon.gov/2025-engineering-standard-drawings",
+  "format": "PDF",
+  "edition": "2025 Engineering Standard Drawings · sheet JAN 2025",
+  "keywords": ["Beaverton", "Engineering standard drawings", "speed table", "crosswalk", "median island", "CAD", "DWG", "AutoCAD DWG"],
+  "region": "other",
+  "pdf": "https://content.civicplus.com/api/assets/8f2d0ff9-ac0d-4533-bb70-9770f19a0b37",
+  "sheetHash": "401f042af1815b6842ba68d42de278defff3457e64e05ebe07ac70be3f39fc35",
+  "sheetBytes": 221139,
+  "previousDrawingNumber": "256",
+  "sheetDependencies": [
+    {"agency": "City of Beaverton", "code": "2085", "role": "Speed-table details"},
+    {"agency": "City of Beaverton", "code": "2308", "role": "Barrier details"}
+  ],
+  "contextNote": "The exact one-page City PDF and original AC1032 DWG agree on drawing 2086, SPEED TABLE WITH CROSSWALK AND MEDIAN ISLAND, JAN 2025 and SCALE: NONE. The full published sheet is in model space; the paper layout is named ASPHALTIC CONCRETE SPEED HUMP and contains two viewports. Related drawings 2085 and 2308 remain separate cited dependencies. The embedded DWG image is a navigation thumbnail only. One non-native reader succeeded, the independent reader failed, and the diagnostic DXF required 564 import fixes, so it is withheld. Browser preview, export and download matching and every native AutoCAD gate are NOT RUN.",
+  "cad": {
+    "format": "DWG",
+    "url": "https://content.civicplus.com/api/assets/c12b3de4-eaa7-4091-9cf7-f8a2b1923e77",
+    "sha256": "3c37b60ddf0966c5221db0152d579006aaad72237be7d281eeb5fc7ca831d6e5",
+    "bytes": 600410,
+    "version": "AC1032",
+    "note": "City of Beaverton 2025 Engineering Standard Drawings. Schematic, not to scale. Verify site suitability and current City modification rules before use.",
+    "insunits": 2,
+    "insbase": [0, 0, 0],
+    "exportHold": "Working DXF withheld. One non-native reader succeeded; the independent reader failed. The diagnostic DXF required 564 import fixes and is withheld. Use the original City DWG.",
+    "qa": {
+      "profile": "beaverton-2086-v1",
+      "modelRecords": 527,
+      "paperRecords": 2,
+      "layerCount": 8,
+      "entityTypeCount": 10,
+      "paperLayouts": {"ASPHALTIC CONCRETE SPEED HUMP": {"VIEWPORT": 2}},
+      "sheetContext": {"publishedPdf": "sheet 1 of 1 · 8.5 × 11", "drawingSpace": "model", "completePublishedApprovalTitleBlock": true, "pairedPdfRequired": true},
+      "textAgreement": {"title": "SPEED TABLE WITH CROSSWALK AND MEDIAN ISLAND", "code": "2086", "date": "JAN 2025", "scale": "SCALE: NONE", "matchesPdf": true},
+      "dependencies": {"xrefs": [], "images": [], "pdfUnderlays": [], "dgnFiles": [], "externalPaths": []},
+      "embeddedPreview": {"format": "PNG", "width": 256, "height": 118, "bytes": 1433, "sha256": "d93fcf6fecadf35769051aeed85f1f05407fc63b02b4a6706d09f1e52c3f1ef0", "nonblank": true, "status": "NAVIGATION_ONLY"},
+      "headlessInspection": {"status": "PASS_NON_NATIVE", "decoder": "GNU LibreDWG through fp-cad-convert", "workerLayerCount": 8, "modelRecords": 527, "auditErrors": 0, "auditFixes": 564},
+      "independentReader": {"name": "libdxfrw", "status": "FAIL", "message": "Conversion failed"},
+      "inspectionDxf": {"outputDxfVersion": "AC1032", "outputBytes": 699752, "sha256": "c4e6e136e27411d7c013637b83b48e6662475db414510a3b9e6798fd83876ead", "auditErrors": 0, "auditFixes": 564, "published": false},
+      "browser": {"preview": "NOT RUN", "export": "NOT RUN", "downloadMatch": "NOT RUN"},
+      "nativeAutoCAD": {"open": "NOT RUN", "insertion": "NOT RUN", "scaleCheck": "NOT RUN", "layerEditability": "NOT RUN", "plot": "NOT RUN", "saveReopen": "NOT RUN", "roundTrip": "NOT RUN", "restartRepeatInsertion": "NOT RUN"}
+    }
+  }
+}
