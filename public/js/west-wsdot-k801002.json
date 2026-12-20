@@ -61,7 +61,7 @@
       ],
       "insunits": 2,
       "exportHold": "Working DXF withheld. This is full-sheet, far-off-origin model geometry rather than an insertion-ready detail. Use the exact original WSDOT DWG with the paired one-page PDF.",
-      "contextNote": "Exact AC1027 archive member in feet. The model is a full sheet near X 99,829–103,151 and Y 99,953–102,076 while INSBASE remains 0,0,0; it is not insertion-ready detail geometry. Layout1 is empty. The paired one-page PDF remains required for complete published context. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero audit errors/fixes and no xrefs. Browser preview, export and exact download matching are NOT RUN. Native AutoCAD and MicroStation are NOT RUN.",
+      "contextNote": "Exact AC1027 archive member in feet. The model is a full sheet far from the origin near X 99,829–103,151 and Y 99,953–102,076 while INSBASE remains 0,0,0; it is not insertion-ready detail geometry. Layout1 is empty. The paired one-page PDF remains required for complete published context. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero audit errors/fixes and no xrefs. Browser preview, export and exact download matching are NOT RUN. Native AutoCAD and MicroStation are NOT RUN.",
       "qa": {
         "profile": "wsdot-k80-10-02-v1",
         "modelRecords": 1843,
@@ -126,5 +126,5 @@
       }
     }
   ],
-  "contextNote": "The exact official one-page PDF, 187,538-byte ZIP and AC1027 DWG are paired by WSDOT code K-80.10-02. The DWG is a full model-space sheet near X 99,829–103,151 and Y 99,953–102,076 feet, not an insertion-ready detail; INSBASE is 0,0,0 and Layout1 is empty. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero reader errors/fixes and no xrefs. The 121,856-byte DGN is a separately reported source, but ZIP extraction and DGN SHA-256 identity were NOT OBSERVED in this run; it is blocked and not counted as DWG coverage. Browser preview/export/download and all native AutoCAD/MicroStation gates are NOT RUN. This bounded evidence record gives no regional or native-completion credit."
+  "contextNote": "The exact official one-page PDF, 187,538-byte ZIP and AC1027 DWG are paired by WSDOT code K-80.10-02. The DWG is a full model-space sheet far from the origin near X 99,829–103,151 and Y 99,953–102,076 feet, not an insertion-ready detail; INSBASE is 0,0,0 and Layout1 is empty. Previously audited non-native inventory records 1,843 model entities, 15 layers, 17 block definitions, 10 entity types, zero reader errors/fixes and no xrefs. The 121,856-byte DGN is a separately reported source, but ZIP extraction and DGN SHA-256 identity were NOT OBSERVED in this run; it is blocked and not counted as DWG coverage. Browser preview/export/download and all native AutoCAD/MicroStation gates are NOT RUN. This bounded evidence record gives no regional or native-completion credit."
 }
