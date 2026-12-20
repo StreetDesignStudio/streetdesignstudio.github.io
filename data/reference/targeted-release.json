@@ -46,7 +46,7 @@
     },
     "pipeline/test_vbuf.py": {
       "before": null,
-      "after": "dd31d8c50dfbefb3d49b8f8e2b5e9946b7b9e86fa7738825a50cd3624e8b6282"
+      "after": "c63759af805f6c1994cf87775476a888b74870baf4631e215544231d75ce4c15"
     },
     "public/cad/autolisp/ill/VBUF.svg": {
       "before": null,
@@ -106,5 +106,5 @@
     "catalog_and_packages": "PASS: one new catalog task, EASYCREATE six-main-task and 12-command card/menu parity, SVG art, standalone/suite byte parity, EASYCREATE and all-suite ZIP parity, direct link, local catalog interactions and kit-builder browser checks",
     "native_autocad": "NOT RUN: feet and inches hosts, static and dynamic sample blocks, all preselection paths, straight and curved guides, duplicate-safe rerun, no-plot behavior, cancel/error restoration, one-step UNDO, save/reopen and restart rerun"
   },
-  "checksum": "06fa388b4a0162382960404db540d7ab626ef69d8e869c90c7322c2936d2f1e6"
+  "checksum": "c4cdec403e22ee1011892cb5a2c5fd07751889efff6728b26dc2e3675f10bb87"
 }
