@@ -6,11 +6,10 @@ Inputs: the pinned FHWA 2024 SHS faces, the exact vector crops generated from
 the pinned Caltrans PDFs, and public/js/sign-alphabets.json.
 Output: public/js/sign-official.json.
 
-Nothing here is drawn by hand. Each face keeps its official border, radius,
-colors, symbols and fixed legend. Only the listed variable legend is removed.
-Its letter height, baseline, alignment and FHWA series are measured from the
-official paths it replaces. Side limits come from the tightest clearance of any
-legend line on the same official face.
+FHWA and Caltrans faces keep their official border, radius, colors, symbols and
+fixed legend. Only the listed variable legend is removed. LADOT S-438.0 Type B
+is separately identified as a dimensioned reproduction of its scanned standard
+drawing; it is not represented as publisher vector artwork.
 """
 from pathlib import Path
 import json
@@ -31,6 +30,26 @@ UNITS = 72  # SHS vector faces are drawn at 72 units per inch.
 SHAPES = {'path', 'rect', 'polygon', 'polyline', 'circle', 'ellipse', 'line'}
 SERIES = ['B', 'C', 'D', 'E', 'EM', 'F']
 TIMES = ['6 AM', '7 AM', '7:30 AM', '8 AM', '8:30 AM', '9 AM', '10 AM', '3 PM', '4 PM', '5 PM', '5:30 PM', '6 PM', '7 PM', '8 PM', '10 PM']
+
+LADOT_S438_SOURCE = {
+    'url': 'https://ladot.lacity.gov/sites/default/files/2023-02/mpp_531_02212023.pdf',
+    'sha256': '68a77f604f7fd583bb973260f97d5cfd466588f4f65ea39d420dde026637cfa2',
+    'pages': [91, 92, 93],
+    'pageImages': {
+        '91': 'f79c2623ebf3f2699858919920033073558b38e94381dd83054d4f02845a7e0e',
+        '92': '187765e5df5e65445eadf99a805a7de2f9bbf33fdcc64e6d7a54e6ad1d275dc0',
+        '93': '46efec9bd1df4a6539924ea8b143a643a72d8ab45602e95ac0b69401e0f69e13',
+    },
+}
+
+LADOT_TYPE_B_FIXTURES = [
+    {'street': 'Avenue 59', 'block': '500', 'width': 30},
+    {'street': 'Sierra Bonita Av', 'block': '1100 S', 'width': 36},
+    {'street': 'Beverly Estate Dr', 'block': '1100', 'width': 42},
+    {'street': 'Calle Pedro Infante', 'block': '2900', 'width': 48},
+    {'street': 'Paseo de las Lomas Altas', 'block': '1300', 'width': 54},
+    {'street': 'Gabriel Garcia Marquez St', 'block': '100 N', 'width': 60},
+]
 
 # Bands are [x0, y0, x1, y1] in face units. An element belongs to a band when its
 # bounding box lies inside. "text" is the official legend the band replaces.
@@ -250,6 +269,83 @@ def fit(glyphs, text, letters):
     return series, cap, track, space, error, {r[1]: round(r[0], 4) for r in results}
 
 
+def ladot_type_b_template():
+    """Dimensioned reproduction of LADOT S-438.0 Type B, sheets 3–5 of 9.
+
+    The scanned standard supplies dimensions and notes rather than native vector
+    artwork. Geometry is therefore produced by the editor from these controls:
+    6-inch main field, 4-inch centered pendant, 24-inch pendant span, three
+    4-inch half-width segments (8-inch flat), R0.5 outer corners, and the R5 /
+    R3.5 transition callouts. `outlineMode` keeps it out of the publisher-vector
+    stretch path used by FHWA and Caltrans templates.
+    """
+    fixtures = []
+    for fixture in LADOT_TYPE_B_FIXTURES:
+        if len(fixture['street']) > 26:
+            raise SystemExit('LADOT Type B fixture exceeds the S-438.0 character table')
+        fixtures.append({**fixture, 'characters': len(fixture['street'])})
+    return {
+        'code': 'S-438.0-B',
+        'title': 'Local Street Name Blade · Type B',
+        'group': 'Street name',
+        'w': 30,
+        'h': 10,
+        'viewBox': [0, 0, 30 * UNITS, 10 * UNITS],
+        'units': UNITS,
+        'fixed': '',
+        'shapes': [],
+        'art': [],
+        'slots': [
+            {'id': 'street', 'label': 'Street name', 'text': 'Avenue 59', 'series': 'B',
+             'cap': 4, 'track': 1, 'space': None, 'fitError': 0, 'align': 'middle',
+             'anchor': 15 * UNITS, 'baseline': 5 * UNITS, 'fill': '#ffffff',
+             'officialWidth': None, 'limits': [2 * UNITS, 28 * UNITS], 'options': None,
+             'prefix': '', 'case': 'mixed', 'right': None, 'dynamicCenter': True,
+             'spacingMode': 'ladot45', 'wordSpaceGlyph': 'O'},
+            {'id': 'block', 'label': 'Block and cardinal', 'text': '500', 'series': 'B',
+             'cap': 3, 'track': 1, 'space': None, 'fitError': 0, 'align': 'middle',
+             'anchor': 15 * UNITS, 'baseline': 9 * UNITS, 'fill': '#ffffff',
+             'officialWidth': None, 'limits': [3 * UNITS, 27 * UNITS], 'options': None,
+             'prefix': '', 'case': 'upper', 'right': None, 'dynamicCenter': True,
+             'centeredLimits': True, 'spacingMode': 'ladot45', 'wordSpaceGlyph': 'O'},
+        ],
+        'arrows': [],
+        'stretch': True,
+        'outlineMode': 'ladotTypeB',
+        'widthSlot': 'street',
+        'widthTable': [
+            {'maxCharacters': 12, 'width': 30},
+            {'maxCharacters': 16, 'width': 36},
+            {'maxCharacters': 18, 'width': 42},
+            {'maxCharacters': 20, 'width': 48},
+            {'maxCharacters': 24, 'width': 54},
+            {'maxCharacters': 26, 'width': 60},
+        ],
+        'fixtures': fixtures,
+        'geometry': {
+            'mainHeight': 6, 'pendantHeight': 4, 'pendantSpan': 24,
+            'halfSegments': [4, 4, 4], 'flatWidth': 8,
+            'outerRadius': .5, 'transitionRadii': [5, 3.5],
+            'transitionBreak': [4, 2], 'symmetric': True,
+        },
+        'authority': 'LADOT',
+        'jurisdiction': 'Los Angeles, California',
+        'kindLabel': 'LADOT S-438.0 · Type B',
+        'layoutLabel': 'LADOT dimensioned reproduction · Type B',
+        'faceLabel': 'Dimensioned reproduction, not publisher vector artwork',
+        'letteringLabel': 'FHWA Series B · LADOT 45% pair spacing',
+        'drawingPrefix': 'LADOT',
+        'source': 'LADOT Manual of Policies and Procedures 531 (02/2023), S-438.0, sheets 3–5 of 9',
+        'sourceUrl': LADOT_S438_SOURCE['url'],
+        'sourceSha256': LADOT_S438_SOURCE['sha256'],
+        'sourcePages': LADOT_S438_SOURCE['pages'],
+        'sourcePageSha256': LADOT_S438_SOURCE['pageImages'],
+        'page': LADOT_S438_SOURCE['url'] + '#page=91',
+        'sourceLinkLabel': 'LADOT MPP 531 PDF · pp. 91–93',
+        'nativeAutoCAD': 'NOT RUN',
+    }
+
+
 def build():
     letters = json.loads((ROOT / 'public/js/sign-alphabets.json').read_text())['series']
     templates = []
@@ -426,10 +522,12 @@ def build():
                           'sourceSha256': ca['sha256'] if ca else None,
                           'page': ca['url'] if ca else '/signs/' + spec['code'].lower() + '/',
                           'sourceLinkLabel': 'Caltrans PDF' if ca else 'Catalog page'})
-    data = {'source': 'Pinned FHWA 2024 SHS and Caltrans sign-specification vector faces',
+    templates.append(ladot_type_b_template())
+    data = {'source': 'Pinned FHWA 2024 SHS, Caltrans vectors, and LADOT S-438.0 dimensions',
             'sources': [{'authority': 'FHWA', 'detail': '2024 Standard Highway Signs vector faces via ' + MIRROR},
-                        {'authority': 'Caltrans', 'detail': 'Pinned PDFs and hashes in data/reference/caltrans-sign-faces/sources.json'}],
-            'method': 'Fixed artwork unchanged. Variable legends are measured from the official paths they replace.',
+                        {'authority': 'Caltrans', 'detail': 'Pinned PDFs and hashes in data/reference/caltrans-sign-faces/sources.json'},
+                        {'authority': 'LADOT', 'detail': 'MPP 531 (02/2023) S-438.0 sheets 3–5; dimensioned reproduction with pinned PDF and page-image hashes'}],
+            'method': 'Publisher vectors remain unchanged. LADOT Type B is separately labeled as a dimensioned reproduction.',
             'templates': templates}
     OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n')
     # Keep the editor's cache token on this exact file.

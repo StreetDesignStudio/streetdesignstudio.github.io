@@ -54,6 +54,8 @@ jobs:
           node --check public/blocklab/catalog-workspace.js
           node pipeline/test_search_tasks.mjs
           node pipeline/test_search_semantic.mjs
+          python pipeline/test_ladot_type_b.py
+          node pipeline/test_ladot_type_b.mjs
           npm install --prefix "$RUNNER_TEMP/sds-playwright" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_sign_editor.mjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/sds-playwright/node_modules/playwright-core/index.mjs" CHROME_BIN="$(command -v google-chrome)" node pipeline/test_west.mjs

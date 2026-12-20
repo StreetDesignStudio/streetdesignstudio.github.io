@@ -1,62 +1,75 @@
 {
   "version": 1,
   "repository": "StreetDesignStudio/streetdesignstudio.github.io",
-  "baseline_commit": "95d16a6979ef595c5bb896615239c44496007570",
-  "purpose": "Add bounded source, sheet, geometry, preservation-risk and explicit browser/native holds to the existing Portland BES SW-305 Curb Extension With Planting Strip PDF/DWG pair without publishing the one-reader working DXF",
+  "baseline_commit": "3c9e2f0c84fb83c761de90171542d0c6130e0c0d",
+  "purpose": "Publish the bounded LADOT S-438.0 Type B local-street blade as an explicitly labeled dimensioned reproduction with six issued widths, Series B 45-percent pair spacing, O-width word gaps and verified SVG/DXF/decoded AC1015 DWG geometry while keeping native AutoCAD explicitly unrun",
   "changes": {
-    "data/reference/library-nav-versions.json": {
-      "before": "9eb8a61dc8fa19741656979f9390f0a8e23b44e1f9e8e2f70b7b6000f596fbc5",
-      "after": "6ff3c3b0443da860d11802724d76c784618e3bbf10405e09fb946bbb7b3d25c4"
+    ".github/workflows/deploy.yml": {
+      "before": "c144b924083c60d3da420d85734bc432891ff463d2d3dd8e3f55a4d2987a7192",
+      "after": "75daacc2e7acf1dfae8ea2de02677c87e5ca925d94485fba678a96da8ed8f567"
     },
     "data/reference/targeted-release.json": {
-      "before": "144d6546f4362d0055bb31ee4bc1f36f800528726dbd97bd338f2d2a3ef5358d",
+      "before": "0ce5841f0b1fd6d8d31fd1f50a417a8fe73833e0b7c6d785ed7964d78d5aa3c7",
       "after": "$manifest"
     },
-    "pipeline/test_west.mjs": {
-      "before": "ad07622a80ba90e0741fccd1aa280fd8d50e7c5101b091e9b9d0373eb377c661",
-      "after": "838f61820eccf41b2eaf43a232c8f1b1da89f48e802fcc81640c33d75179feec"
+    "pipeline/CAD-BLOCKS.md": {
+      "before": "65827db31ccc1dfecaa8d5471fed4ce8d49f5ab7081442645f6feeb1b89f6ab3",
+      "after": "82b25ce237b2611bb6b74242baa962c303fb9a1d7db409523aab206102ef1fa7"
+    },
+    "pipeline/build_official_sign_templates.py": {
+      "before": "163d62e6866f3c5517a02df21a5aaa8809c4c8ea7cfc272ccecfd975751d7e04",
+      "after": "cda6f540130088fa879172f77a95a7b18a26f59520b634806d99b8743b2d61a6"
+    },
+    "pipeline/test_ladot_type_b.mjs": {
+      "before": null,
+      "after": "892a14aee61c93fda714683a69a601573c7171c627967a2afa893923d8361508"
+    },
+    "pipeline/test_ladot_type_b.py": {
+      "before": null,
+      "after": "740ebcf86f6aa218a319d454d066c9bc475c52cd80773996557654c352e1e673"
+    },
+    "pipeline/test_sign_editor.mjs": {
+      "before": "bb82fb1c4b3fa6bcbac33d73a8916e6b9632b8e5ad042e6b97b17e8c552f3762",
+      "after": "6aa0a2844b584e4ada084d24818fd1e3ddfef8091de52e23bc3556a6a43c8f54"
     },
     "public/js/library.js": {
-      "before": "0cd850eb3a0f2921cc8de5795ece5a2cbb44a3c251eb3b2708295d7322cfef10",
-      "after": "63bed5d11b6ef96f667c0e1d4efb1176ed8bb241a0084d553cc620fde9aae9b5"
+      "before": "63bed5d11b6ef96f667c0e1d4efb1176ed8bb241a0084d553cc620fde9aae9b5",
+      "after": "d422d26caeb89eb521d1770e2705a026b40d130ece6562449e102c2e3227a015"
     },
-    "public/js/west-portland-sw305.json": {
-      "before": null,
-      "after": "3bea9bbed3c927e2bad5a20f440e9d26bd3f95e3a5227609ea5f029817b4e73a"
+    "public/js/sign-editor.js": {
+      "before": "b241e2d5bf2f2f1a9bcfd01d08450df58f4cec336cd13eb090677862f6635741",
+      "after": "e23f84d9902f9d9327290cefe8d50e261ee57db4232a499a0d1637abc67d0364"
     },
-    "public/js/west.js": {
-      "before": "43ad6a6eaaca292f27e132ae99f56f62a1b1d98dbec5b795a9f6518b5ee120ba",
-      "after": "7e510d86ab0fce89f02d9994dd955377150072ddf97a921624a0bb6a25fcb6ee"
+    "public/js/sign-official.json": {
+      "before": "d512378a1cb5c7d5f9a0981df3ada6d7ffa9d07fab805156ec7fc61a9e972717",
+      "after": "b0d81304e061dd3b1052f0324c679a5f0a56ce8b156c21cbdf6bb420aca663f3"
     }
   },
   "source_inputs": {
-    "pipeline/build_state_pages.py": "a8d2cad8968198b62f3fdcca33d29c9111a6be80f404968816559e7a7dd896c1",
-    "public/css/state-pages.css": "04504de60a49de5876b45473b6526fa6a80a55578491948234e174f3ff7f5ab2",
-    "public/js/state-pages.js": "834dfee5b26c50c66b110106549f568fbc85ad58f5f191a79e9d5c3e75a56386",
-    "public/js/west-index.json": "1d35c27c3f9e0512cd24714cf081e10dc213a4dc13e44c30c845502bdd891abc",
-    "public/js/west-oak-lodge.json": "3f43a9b1a1f469fc206b8872eb5a4db295e32b2a9c7b7e14ff170edb5f688df7",
-    "public/js/west-seattle-underlays.json": "0ce38897043c08c9602a067f5c5b6e9630d2ff22c3d207f6a76a336ffd8ad6d1",
-    "public/js/west-sfpuc-rwh.json": "6f707fde89222188544a3470bad0bbc7029430044ef3f5a9c6ab03a833ff2ae1"
+    "data/reference/fhwa-alphabets/SeriesB-2000.pfa": "c2fc66cfa5c75b1283d13212666121bc77e35fd6826aee1a85bb6bbaf3f1690c",
+    "public/cad-codec/codec.js": "3138e6bf03d4a9bb63f3150f0366a656c109be4213a5c7c35db0718fc616436c",
+    "public/cad-codec/engine.js": "08132697327d06db7c3b40e3b0da38ffc3399fe3de61d59ce4a09dd3c16fcf29",
+    "public/cad-legend/template.dxf.in": "0852b9291fc8abf5c1c51ddee329db941d9178e49470734a394a7068677687cc",
+    "public/figs/ladot/mpp-531/p0091.webp": "f79c2623ebf3f2699858919920033073558b38e94381dd83054d4f02845a7e0e",
+    "public/figs/ladot/mpp-531/p0092.webp": "187765e5df5e65445eadf99a805a7de2f9bbf33fdcc64e6d7a54e6ad1d275dc0",
+    "public/figs/ladot/mpp-531/p0093.webp": "46efec9bd1df4a6539924ea8b143a643a72d8ab45602e95ac0b69401e0f69e13",
+    "public/js/sign-alphabets.json": "7dce3fd44a239ec1e14b4ad92f1d6ce18a796f4b425ee0b14c0059d8eca3fabd",
+    "public/js/sign-editor.css": "d2f49c5a7e7a9f8fcfb43e071f377f436bcdc907df2a9f1611f9ef1bbda5daa4"
   },
   "operations": [
     {
       "type": "copy_public",
       "paths": [
         "public/js/library.js",
-        "public/js/west-portland-sw305.json",
-        "public/js/west.js"
+        "public/js/sign-editor.js",
+        "public/js/sign-official.json"
       ]
-    },
-    {
-      "type": "text_replacements",
-      "source": "data/reference/library-nav-versions.json"
-    },
-    {
-      "type": "state_pages",
-      "expected_pages": 83,
-      "expected_records": 7500,
-      "minimum_sidebar_pages": 0
     }
   ],
-  "checksum": "bfeb31e66666449b291253316abb646b88131695ab3c09c4eef33f6b56b20130"
+  "verification": {
+    "browser": "Six issued fixtures, source widths, 45-percent pair spacing, O-width word gaps, accent blocking, SVG/DXF/DWG downloads and decoded geometry are covered by pipeline/test_sign_editor.mjs; CI Chromium is required because this host has no working local Chrome binary",
+    "static_exports": "PASS: six SVG controls, DXF exports, AC1015 signatures and decoded DWG geometry; source 8-inch flat, R5/R3.5 endpoint curvature and tangent continuity checked",
+    "native_autocad": "NOT RUN: insertion, plot and re-save remain release gates"
+  },
+  "checksum": "c70f735ed7ce6d640a33e4a0965b60944793d8b132d8bfa3a5d13d0a2d85267e"
 }

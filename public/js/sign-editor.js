@@ -45,7 +45,7 @@
   let officialSet={},officialFailed=false,officialLoad=null;
   const officialBox=field('official');
   function fetchOfficial(){
-    officialLoad??=fetch('/js/sign-official.json?v=d512378a1cb5').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
+    officialLoad??=fetch('/js/sign-official.json?v=b0d81304e061').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{
       if(!Array.isArray(data.templates)||!data.templates.length)throw Error();
       const groups=new Map();
       for(const t of data.templates){
@@ -238,6 +238,26 @@
   function setLegend(slot,value,alphabet){
     const kf=slot.cap*72/1000, space=(slot.space??alphabet.space*slot.track);
     const glyphs=[];let pen=0,spaces=0,minX=Infinity,maxX=-Infinity;
+    if(slot.spacingMode==='ladot45'){
+      const word=alphabet.letters[slot.wordSpaceGlyph||'O'];
+      const wordWidth=word[3]-word[1];
+      let prior=null,origin=0,pendingWord=false;
+      for(const char of value){
+        if(char===' '){pendingWord=true;continue;}
+        const glyph=alphabet.letters[char], [advance,x0,,x1,,path]=glyph;
+        if(prior){
+          if(pendingWord)origin=prior.origin+prior.x1+wordWidth-x0;
+          else{
+            const standardGap=prior.advance-prior.x1+x0;
+            origin=prior.origin+prior.x1-x0+.45*standardGap;
+          }
+        }
+        glyphs.push([origin,path]);
+        minX=Math.min(minX,(origin+x0)*kf);maxX=Math.max(maxX,(origin+x1)*kf);
+        prior={origin,advance,x1};pendingWord=false;
+      }
+      return {glyphs,kf,minX,width:maxX-minX};
+    }
     for(const char of value){
       if(char===' '){spaces++;continue;}
       const [advance,x0,,x1,,path]=alphabet.letters[char];
@@ -247,6 +267,40 @@
       pen+=advance;
     }
     return {glyphs,kf,minX,width:maxX-minX};
+  }
+  function ladotTypeBOutline(W){
+    const u=72,c=W/2,r=.5*u,main=6*u,bottom=10*u,k=.5522847498;
+    const q=n=>round(n), loop=[r,0];
+    const line=(x,y)=>loop.push(q(x),q(y));
+    const cubic=(p0,p1,p2,p3)=>{
+      for(let i=1;i<=12;i++){
+        const t=i/12,s=1-t;
+        line(s*s*s*p0[0]+3*s*s*t*p1[0]+3*s*t*t*p2[0]+t*t*t*p3[0],
+          s*s*s*p0[1]+3*s*s*t*p1[1]+3*s*t*t*p2[1]+t*t*t*p3[1]);
+      }
+    };
+    const rightStart=[c+12*u,main],rightBreak=[c+8*u,8*u],rightFlat=[c+4*u,bottom];
+    const leftFlat=[c-4*u,bottom],leftBreak=[c-8*u,8*u],leftStart=[c-12*u,main];
+    line(W-r,0);cubic([W-r,0],[W-r+k*r,0],[W,r-k*r],[W,r]);
+    line(W,main-r);cubic([W,main-r],[W,main-r+k*r],[W-r+k*r,main],[W-r,main]);
+    line(...rightStart);
+    cubic(rightStart,[c+10*u,main],[c+8.6*u,7.2*u],rightBreak);
+    cubic(rightBreak,[c+7.4*u,8.8*u],[c+5.673320053*u,bottom],rightFlat);
+    line(...leftFlat);
+    cubic(leftFlat,[c-5.673320053*u,bottom],[c-7.4*u,8.8*u],leftBreak);
+    cubic(leftBreak,[c-8.6*u,7.2*u],[c-10*u,main],leftStart);
+    line(r,main);cubic([r,main],[r-k*r,main],[0,main-r+k*r],[0,main-r]);
+    line(0,r);cubic([0,r],[0,r-k*r],[r-k*r,0],[r,0]);
+    const f=n=>String(q(n));
+    const d='M'+f(r)+' 0H'+f(W-r)+'C'+[W-r+k*r,0,W,r-k*r,W,r].map(f).join(' ')+
+      'V'+f(main-r)+'C'+[W,main-r+k*r,W-r+k*r,main,W-r,main].map(f).join(' ')+'H'+f(rightStart[0])+
+      'C'+[c+10*u,main,c+8.6*u,7.2*u,...rightBreak].map(f).join(' ')+
+      'C'+[c+7.4*u,8.8*u,c+5.673320053*u,bottom,...rightFlat].map(f).join(' ')+'H'+f(leftFlat[0])+
+      'C'+[c-5.673320053*u,bottom,c-7.4*u,8.8*u,...leftBreak].map(f).join(' ')+
+      'C'+[c-8.6*u,7.2*u,c-10*u,main,...leftStart].map(f).join(' ')+'H'+f(r)+
+      'C'+[r-k*r,main,0,main-r+k*r,0,main-r].map(f).join(' ')+'V'+f(r)+
+      'C'+[0,r-k*r,r-k*r,0,r,0].map(f).join(' ')+'Z';
+    return {d,loop};
   }
   function renderOfficial(t){
     const draft=save();
@@ -264,8 +318,17 @@
       // A fixed word such as TO belongs to the sign, not the entry.
       if(slot.prefix&&!value.startsWith(slot.prefix))value=slot.prefix+value;
       const missing=[...new Set([...value].filter(c=>c!==' '&&!Object.hasOwn(alphabet.letters,c)))];
+      if(t.outlineMode==='ladotTypeB'&&missing.some(c=>/[^\x00-\x7f]/.test(c)))
+        return status_('Accents and tildes need verified LADOT outlines; export is blocked.');
       if(missing.length)return status_('Not on road signs: '+missing.join(' '));
       laid[slot.id]={slot,value,...setLegend(slot,value,alphabet)};
+    }
+    let delta=0;
+    if(t.widthTable){
+      const count=[...laid[t.widthSlot].value].length;
+      const rule=t.widthTable.find(row=>count<=row.maxCharacters);
+      if(!rule)return status_('Use an LADOT abbreviation; Type B supports up to 26 characters.');
+      delta=rule.width*units-W;
     }
     // Place each legend. Guide panels lengthen at the panel center line.
     const cut=W/2;
@@ -275,19 +338,20 @@
       for(const slot of t.slots){
         const item=laid[slot.id],layout=slot.layouts?.[side(slot.id)];
         let [lo,hi]=layout?layout.limits:slot.limits;
-        if(t.stretch&&hi>cut)hi+=delta;
+        if(slot.centeredLimits){lo+=delta/2;hi+=delta/2;}
+        else if(t.stretch&&hi>cut)hi+=delta;
         let left;
         if(slot.after){const prior=laid[slot.after];left=prior.left+prior.width+slot.gap;}
-        else if(slot.align==='middle')left=slot.anchor-item.width/2;
+        else if(slot.align==='middle')left=slot.anchor+(slot.dynamicCenter?delta/2:0)-item.width/2;
         else left=layout?layout.start:slot.anchor;
         item.left=left;item.hi=hi;item.lo=lo;
         over=Math.max(over,left+item.width-hi,lo-left);
       }
       return over;
     }
-    let delta=0;
-    const over=place(0);
+    const over=place(delta);
     if(over>.5){
+      if(t.widthTable)return status_('Legend does not fit its S-438.0 character-table width. Use an LADOT abbreviation.');
       if(!t.stretch){
         const worst=t.slots.map(s=>laid[s.id]).find(i=>i.left+i.width-i.hi>.5||i.lo-i.left>.5);
         return status_('Too long: “'+worst.value+'”');
@@ -301,7 +365,11 @@
     const svg=svgEl('svg',{viewBox:'0 0 '+(W+delta)+' '+H,width:w+'in',height:h+'in',role:'img',
       'aria-label':t.code+' '+t.title+'. '+t.slots.map(s=>laid[s.id].value).join(' ')});
     svg.append(svgEl('title',{}));svg.lastChild.textContent=t.code+' · '+t.layoutLabel;
-    if(delta){
+    let outline=null;
+    if(t.outlineMode==='ladotTypeB'){
+      outline=ladotTypeBOutline(W+delta);
+      svg.append(svgEl('path',{d:outline.d,fill:'#005a9c','data-outline':'ladot-s438-type-b'}));
+    }else if(delta){
       // Lengthen the official face: every vertex right of the center line moves
       // by delta, so panel, border and divider grow while their ends keep shape.
       const g=svgEl('g',{});
@@ -344,7 +412,8 @@
     field('size').textContent=w+' × '+h+' in';
     const art=[];
     const move=(loop,dx)=>loop.map((v,i)=>i%2?v:(v>cut?v+dx:v));
-    for(const piece of t.art)for(const loop of piece.loops)art.push(move(loop,t.stretch?delta:0));
+    if(outline)art.push(outline.loop);
+    else for(const piece of t.art)for(const loop of piece.loops)art.push(move(loop,t.stretch?delta:0));
     for(const {arrow,flip,shift,loops} of arrowPlacements)for(const loop of loops)
       art.push(loop.map((v,i)=>i%2?v:(flip?2*arrow.axis-v:v)+shift));
     design={code:t.code,w,h,rows,radius:0,inset:0,official:true,layoutLabel:t.layoutLabel,drawingPrefix:t.drawingPrefix,
