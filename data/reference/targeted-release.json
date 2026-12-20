@@ -39,7 +39,7 @@
     },
     "pipeline/test_west.mjs": {
       "before": "972221d017c8815fb91d2ebd09846a818073bd25f80ad88c36b105270e9b92f0",
-      "after": "40f3f9e2869c8b7ed74a072d1c1af837cccc048f05b433824b470e427a21a976"
+      "after": "c184e480859c6a4fc34a3d212d6f8b7265990da5db43351efd31e381f8c6f17d"
     },
     "public/js/west-wsdot-k801002.json": {
       "before": null,
@@ -92,5 +92,5 @@
     "native_autocad": "NOT RUN: open, insertion, known-dimension scale, layer visibility/editability, plot comparison, save/reopen, round-trip and repeat insertion after restart.",
     "native_microstation": "NOT RUN: open, display, edit, plot and save/reopen."
   },
-  "checksum": "517a9dee1d07179189d09bc6cef252cdaa06344296ef239f5b1e54f3d172d19f"
+  "checksum": "d63dc50aba978ffaedb5d555f3f537d608440d5da0bc93ed704702c43f994c54"
 }
