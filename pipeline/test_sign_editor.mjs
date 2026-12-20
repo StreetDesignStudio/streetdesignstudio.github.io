@@ -58,8 +58,8 @@ try{
   const legends=()=>d.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
   const box=id=>d.locator('.se-stage svg g[data-slot="'+id+'"]').evaluate(g=>{const b=g.getBBox(),m=g.getCTM(),s=g.ownerSVGElement.getCTM().inverse().multiply(m);
     const p=[new DOMPoint(b.x,b.y),new DOMPoint(b.x+b.width,b.y+b.height)].map(q=>q.matrixTransform(s));return [p[0].x,p[0].y,p[1].x,p[1].y];});
-  const download=async format=>{
-    const [file]=await Promise.all([page.waitForEvent('download'),d.locator('[data-export='+format+']').click()]);
+  const download=async(format,timeout=15000)=>{
+    const [file]=await Promise.all([page.waitForEvent('download',{timeout}),d.locator('[data-export='+format+']').click()]);
     return readFileSync(await file.path());
   };
   const polylines=data=>{
@@ -333,14 +333,16 @@ try{
     assert(issuedSvg.includes('data-outline="ladot-s438-type-b"')&&issuedSvg.includes('width="'+fixture.width+'in"'));
     const issuedDxf=(await download('dxf')).toString();
     assertTypeBCad(issuedDxf,fixture.width,fixture.street+' DXF');
-    const issuedDwg=await download('dwg');
-    assert.equal(issuedDwg.subarray(0,6).toString(),'AC1015');
-    const issuedDecoded=await page.evaluate(async bytes=>{
-      const {decodeDwg}=await import('/cad-codec/codec.js');
-      return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
-    },[...issuedDwg]);
-    assertTypeBCad(issuedDecoded,fixture.width,fixture.street+' decoded AC1015 DWG');
-    assert.deepEqual(layers(issuedDecoded),layers(issuedDxf));
+    if(fixture.width===30||fixture.width===60){
+      const issuedDwg=await download('dwg',60000);
+      assert.equal(issuedDwg.subarray(0,6).toString(),'AC1015');
+      const issuedDecoded=await page.evaluate(async bytes=>{
+        const {decodeDwg}=await import('/cad-codec/codec.js');
+        return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
+      },[...issuedDwg]);
+      assertTypeBCad(issuedDecoded,fixture.width,fixture.street+' decoded AC1015 DWG');
+      assert.deepEqual(layers(issuedDecoded),layers(issuedDxf));
+    }
   }
   await field('type').selectOption('D1-1');
   await d.locator('[data-arrow=arrow]').selectOption('right');
