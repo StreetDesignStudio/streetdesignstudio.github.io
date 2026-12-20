@@ -9,10 +9,15 @@ const {chromium}=await import(moduleName ? (moduleName.startsWith('file:') ? mod
 const dir=existsSync('public/js/west.js')?resolve('public/js'):resolve('sds/public/js');
 const read=name=>readFileSync(resolve(dir,name),'utf8');
 const data=read('west-index.json'),oakData=read('west-oak-lodge.json'),sfpucData=read('west-sfpuc-rwh.json');
+const portlandSW305Data=read('west-portland-sw305.json'),portlandSW305Evidence=JSON.parse(portlandSW305Data);
 const seattleUnderlayData=read('west-seattle-underlays.json'),seattleUnderlays=JSON.parse(seattleUnderlayData);
 const dublinEvidence=JSON.parse(readFileSync(existsSync('data/reference/dublin-gsi2d-evidence.json')?
   'data/reference/dublin-gsi2d-evidence.json':'sds/data/reference/dublin-gsi2d-evidence.json','utf8'));
-const baseRows=JSON.parse(data),rows=[...baseRows,...JSON.parse(oakData),...JSON.parse(sfpucData)];
+const baseRows=JSON.parse(data),rows=[
+  ...baseRows.map(row=>row.agency===portlandSW305Evidence.agency&&row.code===portlandSW305Evidence.code?
+    portlandSW305Evidence:row),
+  ...JSON.parse(oakData),...JSON.parse(sfpucData)
+];
 // One SFMTA plate can contain several coded signs.
 assert.equal(new Set(rows.map(r=>JSON.stringify([r.agency,r.code,r.url]))).size,rows.length,'duplicate records');
 for(const r of rows){
@@ -425,6 +430,7 @@ try{
       if(failOnce){failOnce=false;return r.fulfill({status:503});}
       return r.fulfill({contentType:'application/json',body:data});
     }
+    if(u.pathname==='/js/west-portland-sw305.json')return r.fulfill({contentType:'application/json',body:portlandSW305Data});
     if(u.pathname==='/js/west-oak-lodge.json')return r.fulfill({contentType:'application/json',body:oakData});
     if(u.pathname==='/js/west-sfpuc-rwh.json')return r.fulfill({contentType:'application/json',body:sfpucData});
     if(u.pathname==='/js/west-seattle-underlays.json')return r.fulfill({contentType:'application/json',body:seattleUnderlayBody});
