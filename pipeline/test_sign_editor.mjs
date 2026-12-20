@@ -352,10 +352,11 @@ try{
     assert(await d.evaluate(el=>[el,el.querySelector('.se-body'),el.querySelector('.se-controls')].every(n=>n.scrollWidth<=n.clientWidth+1)),'overflow '+width);
     if(process.env.SDS_SCREEN)await page.screenshot({path:process.env.SDS_SCREEN+width+'.png'});
   }
-  // Run the heavier LADOT export checks after project persistence, schedule,
-  // legacy-project and responsive-layout coverage. This keeps codec/browser
-  // export state from coupling to the independent save/reopen regression.
-  await page.setViewportSize({width:1120,height:870});
+  await page.keyboard.press('Escape');
+  await page.locator('[data-sign-editor]').click();await d.waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('PASS '+official.templates.length+' pinned publisher faces reproduce their geometry, provenance, measured edits, exports, projects, schedule CSV and set DXF, with 4 viewports.');
+
   // LADOT local-street blade: the scanned S-438.0 sheets are reproduced from
   // dimensions, never represented as native publisher-vector artwork. The
   // drawing's three 4-inch half-width segments mean an 8-inch flat; an earlier
@@ -370,43 +371,77 @@ try{
     ['Avenue 59','500',9,30],['Sierra Bonita Av','1100 S',16,36],['Beverly Estate Dr','1100',17,42],
     ['Calle Pedro Infante','2900',19,48],['Paseo de las Lomas Altas','1300',24,54],['Gabriel Garcia Marquez St','100 N',25,60]
   ]);
-  await field('type').selectOption('S-438.0-B');
-  assert.equal(await field('source').textContent(),'LADOT MPP 531 PDF · pp. 91–93');
-  assert.equal(await field('source').getAttribute('href'),ladotTypeB.page);
-  const streetInput=d.locator('input[data-slot=street]'),blockInput=d.locator('input[data-slot=block]');
-  await streetInput.fill('AV');
-  const pairOrigins=await d.locator('g[data-slot=street] path').evaluateAll(ps=>ps.map(p=>+p.getAttribute('transform').match(/translate\(([-\d.]+)/)[1]));
+  const openTypeBPage=async()=>{
+    const p=await browser.newPage({viewport:{width:1120,height:870}}),pageErrors=[];
+    p.setDefaultTimeout(15000);p.on('pageerror',e=>pageErrors.push(e.message));
+    await p.route('**/*',route=>{
+      const path=new URL(route.request().url()).pathname;
+      if(path==='/signs/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html class="library"><head><meta charset="utf-8"><link rel="stylesheet" href="/js/library.css"><link rel="stylesheet" href="/js/sign-editor.css"></head><body><dialog id="access">Access required</dialog><a href="/signs/?editor=1" data-sign-editor>Design a sign</a><script>document.querySelector("#access").showModal()</script><script src="/js/sign-editor.js"></script></body></html>'});
+      if(path==='/js/sign-alphabets.json')return route.fulfill({path:root+'/sign-alphabets.json'});
+      if(path==='/js/sign-official.json')return route.fulfill({path:root+'/sign-official.json'});
+      if(path.startsWith('/js/sign-editor.'))return route.fulfill({path:root+'/'+path.split('/').at(-1)});
+      if(/^\/(cad-codec\/|cad-legend\/|js\/library\.css)/.test(path))return route.fulfill({path:'public'+path});
+      return route.abort();
+    });
+    await p.goto('https://sds.test/signs/?editor=1');
+    const dialog=p.locator('#se-dialog'),get=k=>dialog.locator('[data-'+k+']');
+    await p.evaluate(()=>{const gate=document.querySelector('#access');gate.close();gate.remove();});
+    await dialog.waitFor();await dialog.locator('.se-stage svg').waitFor();
+    await get('type').selectOption('S-438.0-B');
+    return {p,dialog,get,pageErrors};
+  };
+  // Keep the intentional invalid-accent state in its own clean editor session.
+  const validation=await openTypeBPage(),vd=validation.dialog,vget=validation.get;
+  assert.equal(await vget('source').textContent(),'LADOT MPP 531 PDF · pp. 91–93');
+  assert.equal(await vget('source').getAttribute('href'),ladotTypeB.page);
+  const validationStreet=vd.locator('input[data-slot=street]');
+  await validationStreet.fill('AV');
+  const pairOrigins=await vd.locator('g[data-slot=street] path').evaluateAll(ps=>ps.map(p=>+p.getAttribute('transform').match(/translate\(([-\d.]+)/)[1]));
   const A=alphabet.B.letters.A,V=alphabet.B.letters.V;
   const pairExpected=A[3]-V[1]+.45*(A[0]-A[3]+V[1]);
   assert(Math.abs(pairOrigins[1]-pairExpected)<.0001,'LADOT uses pair-specific 45% spacing');
-  await streetInput.fill('A A');
-  const wordOrigins=await d.locator('g[data-slot=street] path').evaluateAll(ps=>ps.map(p=>+p.getAttribute('transform').match(/translate\(([-\d.]+)/)[1]));
+  await validationStreet.fill('A A');
+  const wordOrigins=await vd.locator('g[data-slot=street] path').evaluateAll(ps=>ps.map(p=>+p.getAttribute('transform').match(/translate\(([-\d.]+)/)[1]));
   const O=alphabet.B.letters.O;
   assert(Math.abs(wordOrigins[1]-(A[3]+(O[3]-O[1])-A[1]))<.0001,'LADOT word space equals uppercase O outline width');
-  await streetInput.fill('Cañon');
-  assert.equal(await status(),'Accents and tildes need verified LADOT outlines; export is blocked.');
-  assert(await d.locator('[data-export=dwg]').isDisabled());
+  await validationStreet.fill('Cañon');
+  assert.equal(await vd.getByRole('status').textContent(),'Accents and tildes need verified LADOT outlines; export is blocked.');
+  assert(await vd.locator('[data-export=dwg]').isDisabled());
+  assert.deepEqual(validation.pageErrors,[]);await validation.p.close();
+
+  // Export from a separate fresh editor so neither the invalid state above nor
+  // the pre-existing project/schedule suite can couple to the download events.
+  const exportRun=await openTypeBPage(),ep=exportRun.p,ed=exportRun.dialog,eget=exportRun.get;
+  const exportStreet=ed.locator('input[data-slot=street]'),exportBlock=ed.locator('input[data-slot=block]');
+  const exportLegends=()=>ed.locator('.se-stage svg g[data-slot]').evaluateAll(gs=>gs.map(g=>g.getAttribute('aria-label')));
+  const typeBDownload=async(format,timeout=15000)=>{
+    const button=ed.locator('[data-export='+format+']');
+    await ep.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format);
+    assert.equal(await button.isDisabled(),false,format+' export enabled before click');
+    const [file]=await Promise.all([ep.waitForEvent('download',{timeout}),button.click()]);
+    await ep.waitForFunction(kind=>!document.querySelector('#se-dialog [data-export="'+kind+'"]').disabled,format,{timeout});
+    return readFileSync(await file.path());
+  };
   for(const fixture of ladotTypeB.fixtures){
-    await streetInput.fill(fixture.street);await blockInput.fill(fixture.block);
-    assert.equal(await status(),'');
-    assert.equal(await field('size').textContent(),fixture.width+' × 10 in');
-    assert.deepEqual(await legends(),[fixture.street,fixture.block.toUpperCase()]);
-    assert.equal(await d.locator('g[data-slot=street]').getAttribute('data-series'),'B');
-    assert.equal(await d.locator('g[data-slot=block]').getAttribute('data-series'),'B');
-    const previewSvg=await svg().evaluate(s=>new XMLSerializer().serializeToString(s));
+    await exportStreet.fill(fixture.street);await exportBlock.fill(fixture.block);
+    assert.equal(await ed.getByRole('status').textContent(),'');
+    assert.equal(await eget('size').textContent(),fixture.width+' × 10 in');
+    assert.deepEqual(await exportLegends(),[fixture.street,fixture.block.toUpperCase()]);
+    assert.equal(await ed.locator('g[data-slot=street]').getAttribute('data-series'),'B');
+    assert.equal(await ed.locator('g[data-slot=block]').getAttribute('data-series'),'B');
+    const previewSvg=await ed.locator('.se-stage svg').evaluate(s=>new XMLSerializer().serializeToString(s));
     assert(previewSvg.includes('<title>S-438.0-B · LADOT dimensioned reproduction · Type B</title>'));
     assert(previewSvg.includes('data-outline="ladot-s438-type-b"')&&previewSvg.includes('width="'+fixture.width+'in"'));
-    const issuedSvg=(await download('svg')).toString();
+    const issuedSvg=(await typeBDownload('svg')).toString();
     assert.equal(issuedSvg,previewSvg,fixture.street+' downloaded SVG matches the rendered preview');
-    const issuedDxf=(await download('dxf')).toString();
+    const issuedDxf=(await typeBDownload('dxf')).toString();
     assertTypeBCad(issuedDxf,fixture.width,fixture.street+' DXF');
-    // The browser exports SVG and DXF for all six issued fixtures. Bound only
-    // the heavier in-browser AC1015 encode/decode checks to the 30/60 endpoints;
-    // the static Node suite still exports and decodes every issued width.
+    // Browser SVG and DXF cover all six issued fixtures. Bound only the heavier
+    // in-browser AC1015 encode/decode to the 30/60 endpoints; Node covers all six.
     if(fixture.width===30||fixture.width===60){
-      const issuedDwg=await download('dwg',60000);
+      const issuedDwg=await typeBDownload('dwg',60000);
       assert.equal(issuedDwg.subarray(0,6).toString(),'AC1015');
-      const issuedDecoded=await page.evaluate(async bytes=>{
+      const issuedDecoded=await ep.evaluate(async bytes=>{
         const {decodeDwg}=await import('/cad-codec/codec.js');
         return new TextDecoder().decode(await decodeDwg(new Uint8Array(bytes)));
       },[...issuedDwg]);
@@ -414,8 +449,6 @@ try{
       assert.deepEqual(layers(issuedDecoded),layers(issuedDxf));
     }
   }
-  await page.keyboard.press('Escape');
-  await page.locator('[data-sign-editor]').click();await d.waitFor();
-  assert.deepEqual(errors,[]);
-  console.log('PASS '+official.templates.length+' pinned publisher faces reproduce their geometry, provenance, measured edits, exports, projects, schedule CSV and set DXF, with 4 viewports.');
+  assert.deepEqual(exportRun.pageErrors,[]);await exportRun.p.close();
+  console.log('PASS LADOT Type B spacing/accent validation is isolated from all-six SVG/DXF and endpoint AC1015 browser exports.');
 }finally{await browser.close();}
